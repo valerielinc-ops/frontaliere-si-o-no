@@ -307,7 +307,7 @@ jobs:
       - name: Bootstrap write auth for frontaliere-si-o-no (GITHUB_PAT from Remote Config)
         run: |-
           if [ -z "${GITHUB_PAT:-}" ]; then
-            echo "::error::GITHUB_PAT missing from Remote Config (RC_TO_ENV in scripts/load-rc-env.mjs) — cannot push crawler data to valerielinc-ops/frontaliere-si-o-no or file crawler-failure issues there. Aborting before any crawler runs so this fails loud, not as 33 silent push failures."
+            echo "::error::GITHUB_PAT missing from Remote Config (RC_TO_ENV in scripts/load-rc-env.mjs) — cannot push crawler data to valerielinc-ops/frontaliere-si-o-no or file crawler-failure issues there. Aborting before any crawler runs so this fails loud, not as 34 silent push failures."
             exit 1
           fi
           git remote set-url origin "https://x-access-token:${GITHUB_PAT}@github.com/valerielinc-ops/frontaliere-si-o-no.git"
@@ -3951,6 +3951,111 @@ jobs:
           fi
           launcher_pid=$!
           printf '%s\n' "$launcher_pid" > "$pid_path"
+      - name: Launch canton-du-jura
+        id: crawler-launch-canton-du-jura
+        if: always() && steps.crawler_group_setup.outcome == 'success'
+        continue-on-error: true
+        env:
+          SLUG_HISTORY_SUMMARY_FILE: /tmp/slug-history-summary-canton-du-jura.txt
+          JOBS_CRAWLER_TIMEOUT_MS: ${{ inputs.timeout_ms || '' }}
+          JOBS_CRAWLER_USE_FIRESTORE_CONFIG: "1"
+          JOBS_CANTON_DU_JURA_STRICT: ${{ inputs.strict_localization || '1' }}
+          CRAWLER_SLICE_ONLY: "1"
+          SKIP_AI_TRANSLATION: ${{ inputs.skip_ai_translation || '0' }}
+          JOBS_HOUSEKEEPING_SCOPE: canton-du-jura
+          JOBS_SLICE_FILE: data/jobs/by-crawler/canton-du-jura.json
+          CODEX_AUTH_BROKER_SOCKET: ${{ steps.setup_claude_haiku_fallback.outputs.codex_auth_broker_socket }}
+        run: |-
+          # shellcheck disable=SC2016,SC1003
+          set -euo pipefail
+          state_dir="$RUNNER_TEMP/crawler-generation/group-05"
+          mkdir -p "$state_dir/slots"
+          script_path="$state_dir/canton-du-jura.sh"
+          launcher_path="$state_dir/launcher.sh"
+          log_path="$state_dir/canton-du-jura.log"
+          pid_path="$state_dir/canton-du-jura.pid"
+          status_path="$state_dir/canton-du-jura.status"
+          started_path="$state_dir/canton-du-jura.started"
+          watchdog_path="$state_dir/canton-du-jura.watchdog"
+          rm -f "$script_path" "$log_path" "$pid_path" "$status_path" "$started_path" "$watchdog_path"
+          rm -f "$state_dir/canton-du-jura.crawl-exit"
+          printf '%s\n' 'set -uo pipefail
+          set +e
+
+          # ---- canton-du-jura: run crawler (verbatim from original workflow) ----
+          node scripts/update-canton-du-jura-jobs.mjs
+          crawler_exit=$?
+          if [ -n "${CRAWLER_MEMBER_CRAWL_EXIT_FILE:-}" ]; then
+            crawl_exit_tmp="${CRAWLER_MEMBER_CRAWL_EXIT_FILE}.tmp.$$"
+            if ! { printf '\''%s\n'\'' "$crawler_exit" > "$crawl_exit_tmp" && mv -f "$crawl_exit_tmp" "${CRAWLER_MEMBER_CRAWL_EXIT_FILE}"; } 2>/dev/null; then
+              rm -f "$crawl_exit_tmp" 2>/dev/null
+              echo "::warning::canton-du-jura: could not record the crawl exit for the delivery gate; the finalizer will treat this member as unknown"
+            fi
+          fi
+          git_commit_exit=0
+          housekeeping_exit=0
+          report_exit=0
+
+          # ---- canton-du-jura: Housekeeping — remove expired job listings (scoped) (verbatim, only if crawler succeeded) ----
+          if [ "$crawler_exit" -eq 0 ] && [ "$housekeeping_exit" -eq 0 ]; then
+            (node scripts/cleanup-jobs.mjs)
+            housekeeping_exit=$?
+          fi
+
+          # ---- canton-du-jura: Commit and push (verbatim, only if crawler succeeded) ----
+          if [ "$crawler_exit" -eq 0 ] && [ "$housekeeping_exit" -eq 0 ]; then
+            CRAWLER_GROUP_DEFER_COMMIT=1 flock /tmp/crawler-group-git.lock -c '\''bash scripts/lib/git-commit-data.sh --slice-only "💼 Auto-update Canton du Jura jobs (dedicated crawler)" data/jobs-crawler-adapters/'\''
+            git_commit_exit=$?
+          fi
+
+          # ---- canton-du-jura: Report failure to GitHub Issues (verbatim except github.workflow -> literal per-crawler id, only on crawler OR commit failure) ----
+          if (( (crawler_exit != 0 && crawler_exit != 143) || housekeeping_exit != 0 || (git_commit_exit != 0 && git_commit_exit != 42 && git_commit_exit != 43 && git_commit_exit != 44 && git_commit_exit != 45 && git_commit_exit != 143) )); then
+            node scripts/lib/github-issue-creator.mjs --log-excerpt-file "${CRAWLER_MEMBER_LOG_FILE:-}" --require-persisted \
+              --title "Crawler Failure: Run canton-du-jura" \
+              --description "## Crawler fallito
+            **Run:** https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+            **Branch:** ${{ github.ref_name }}
+            **Trigger:** ${{ github.event_name }}" \
+              --priority 2 \
+              --label Bug \
+              --workflow "Run canton-du-jura"
+            report_exit=$?; [ "$report_exit" -eq 0 ] || echo "::error::alert reporter failed canton-du-jura"
+          fi
+          if [ "$crawler_exit" -eq 0 ] && [ "$git_commit_exit" -eq 42 ]; then
+            echo "::warning::canton-du-jura: crawl OK but push lost the ref race after all retries (contention). Cycle lost, self-heals next scheduled run — no issue filed (systemic class)."
+            echo "⚠️ canton-du-jura: push contention loss (exit 42) — crawl was fine, no issue filed" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ "$crawler_exit" -eq 0 ] && [ "$git_commit_exit" -eq 44 ]; then
+            echo "::warning::canton-du-jura: global data-pipeline lease is busy (exit 44); this writer staged nothing and will be retried by the next scheduled cycle — no per-crawler issue filed (systemic class)."
+            echo "⚠️ canton-du-jura: global data-pipeline lease busy (exit 44) — no data staged, no per-crawler issue filed" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+          fi
+          if [ "$crawler_exit" -eq 0 ] && [ "$git_commit_exit" -eq 43 ]; then
+            echo "::error::canton-du-jura: crawl OK but the crawler group'\''s shared deferred-commit precondition failed (exit 43). Group-wide fault, identical for every sibling — step stays red, no per-crawler issue filed (systemic class)."
+            echo "❌ canton-du-jura: shared group precondition failure (exit 43) — crawl was fine, no per-crawler issue filed" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+            exit 43
+          fi
+          if [ "$crawler_exit" -eq 143 ] || [ "$git_commit_exit" -eq 143 ]; then
+            echo "::warning::canton-du-jura: runner shutdown interrupted the crawler (exit 143); no per-crawler issue filed (systemic class)."
+            echo "⚠️ canton-du-jura: runner shutdown (exit 143) — no per-crawler issue filed" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+            exit 143
+          fi
+
+          (( git_commit_exit == 45 )) && exit 45
+          if (( (crawler_exit != 0 && crawler_exit != 143) || housekeeping_exit != 0 || (git_commit_exit != 0 && git_commit_exit != 42 && git_commit_exit != 44 && git_commit_exit != 143) )) || (( report_exit != 0 )); then
+            exit 1
+          fi
+          exit 0' > "$script_path"
+          export CRAWLER_LAUNCH_DIR="$state_dir" CRAWLER_LAUNCH_SLUG='canton-du-jura'
+          export CRAWLER_LAUNCH_MINUTES=74 CRAWLER_LAUNCH_PARALLEL=4
+          export CRAWLER_LAUNCH_WATCHDOG_FILE='canton-du-jura.watchdog'
+          export CRAWLER_LAUNCH_CRAWL_EXIT='canton-du-jura.crawl-exit'
+          if command -v setsid >/dev/null 2>&1; then
+            env -u RUNNER_TRACKING_ID nohup setsid bash "$launcher_path" > "$log_path" 2>&1 < /dev/null &
+          else
+            env -u RUNNER_TRACKING_ID nohup bash "$launcher_path" > "$log_path" 2>&1 < /dev/null &
+          fi
+          launcher_pid=$!
+          printf '%s\n' "$launcher_pid" > "$pid_path"
       - name: Run klinik-schuetzen
         id: crawler-klinik-schuetzen
         if: always()
@@ -5766,6 +5871,61 @@ jobs:
             exit 1
           fi
           exit "$status"
+      - name: Run canton-du-jura
+        id: crawler-canton-du-jura
+        if: always()
+        continue-on-error: true
+        env:
+          CRAWLER_LAUNCH_OUTCOME: ${{ steps['crawler-launch-canton-du-jura'].outcome }}
+        run: |-
+          set -uo pipefail
+          state_dir="$RUNNER_TEMP/crawler-generation/group-05"
+          status_file="$state_dir/canton-du-jura.status"
+          pid_file="$state_dir/canton-du-jura.pid"
+          log_file="$state_dir/canton-du-jura.log"
+          launch_outcome="${CRAWLER_LAUNCH_OUTCOME:-unknown}"
+          if [ "$launch_outcome" != "success" ]; then
+            echo "::error::canton-du-jura: launch step outcome is $launch_outcome; detached crawler was not started"
+            exit 1
+          fi
+          if [ ! -s "$status_file" ] && [ ! -s "$pid_file" ]; then
+            echo "::error::canton-du-jura: launch step succeeded but published neither status nor PID; refusing to wait for the group budget"
+            exit 1
+          fi
+          deadline=$((SECONDS + 340 * 60))
+          while [ ! -s "$status_file" ]; do
+            if [ "$SECONDS" -ge "$deadline" ]; then
+              echo "::error::canton-du-jura: detached crawler did not publish a status before the 340 minute group budget"
+              exit 1
+            fi
+            if [ -s "$pid_file" ]; then
+              pid="$(cat "$pid_file" 2>/dev/null || true)"
+              if ! [[ "$pid" =~ ^[1-9][0-9]*$ ]]; then
+                echo "::error::canton-du-jura: invalid detached crawler PID: $pid"
+                exit 1
+              fi
+              if [ -n "$pid" ] && ! kill -0 "$pid" 2>/dev/null; then
+                sleep 1
+                if [ ! -s "$status_file" ]; then
+                  echo "::error::canton-du-jura: detached crawler exited without publishing its status"
+                  exit 1
+                fi
+              fi
+            fi
+            sleep 2
+          done
+          if [ -f "$log_file" ]; then
+            cat "$log_file"
+          else
+            echo "::error::canton-du-jura: crawler log is missing"
+            exit 1
+          fi
+          status="$(cat "$status_file" 2>/dev/null || true)"
+          if ! [[ "$status" =~ ^[0-9]+$ ]]; then
+            echo "::error::canton-du-jura: invalid crawler status: $status"
+            exit 1
+          fi
+          exit "$status"
       - name: Aggregate crawler outcomes
         id: crawler_aggregate
         if: always()
@@ -5861,6 +6021,7 @@ jobs:
           aggregate_crawler_member 'vatel-ch'
           aggregate_crawler_member 'formacomm-ch'
           aggregate_crawler_member 'nefrocure'
+          aggregate_crawler_member 'canton-du-jura'
           printf '%s\n' "**Summary:** $success_count succeeded, $failure_count failed, $missing_count missing, $systemic_count systemic." >> "$summary_file"
           if [ "$failure_count" -gt 0 ] || [ "$missing_count" -gt 0 ] || [ "$systemic_count" -gt 0 ]; then
             wait_outcome=failure
@@ -5931,7 +6092,7 @@ jobs:
           CRAWLER_GENERATION_CALLER_RUN_ID: ${{ github.run_id }}
           CRAWLER_GENERATION_CALLER_RUN_ATTEMPT: ${{ github.run_attempt }}
           CRAWLER_GENERATION_WAIT_OUTCOME: ${{ steps.crawler_aggregate.outputs.wait_outcome || 'failure' }}
-          CRAWLER_GENERATION_EXPECTED_CRAWLERS: '[{"crawlerId":"agroscope","primarySlice":"data/jobs/by-crawler/agroscope.json"},{"crawlerId":"amstein-walthert","primarySlice":"data/jobs/by-crawler/amstein-walthert.json"},{"crawlerId":"berner-klinik-montana","primarySlice":"data/jobs/by-crawler/berner-klinik-montana.json"},{"crawlerId":"bms-building","primarySlice":"data/jobs/by-crawler/bms-building.json"},{"crawlerId":"bracco","primarySlice":"data/jobs/by-crawler/bracco.json"},{"crawlerId":"caseificio-gottardo","primarySlice":"data/jobs/by-crawler/caseificio-gottardo.json"},{"crawlerId":"cedes","primarySlice":"data/jobs/by-crawler/cedes.json"},{"crawlerId":"citta-di-bellinzona","primarySlice":"data/jobs/by-crawler/citta-di-bellinzona.json"},{"crawlerId":"citta-di-mendrisio","primarySlice":"data/jobs/by-crawler/citta-di-mendrisio.json"},{"crawlerId":"clinique-la-source","primarySlice":"data/jobs/by-crawler/clinique-la-source.json"},{"crawlerId":"conservatorio","primarySlice":"data/jobs/by-crawler/conservatorio.json"},{"crawlerId":"epi-geneve","primarySlice":"data/jobs/by-crawler/epi-geneve.json"},{"crawlerId":"eraneos","primarySlice":"data/jobs/by-crawler/eraneos.json"},{"crawlerId":"faulhaber","primarySlice":"data/jobs/by-crawler/faulhaber.json"},{"crawlerId":"fmi","primarySlice":"data/jobs/by-crawler/fmi.json"},{"crawlerId":"formacomm-ch","primarySlice":"data/jobs/by-crawler/formacomm-ch.json"},{"crawlerId":"gavi","primarySlice":"data/jobs/by-crawler/gavi.json"},{"crawlerId":"grand-hotel-des-bains-kempinski","primarySlice":"data/jobs/by-crawler/grand-hotel-des-bains-kempinski.json"},{"crawlerId":"h-ju-hopital-du-jura","primarySlice":"data/jobs/by-crawler/h-ju-hopital-du-jura.json"},{"crawlerId":"ipersonal","primarySlice":"data/jobs/by-crawler/ipersonal.json"},{"crawlerId":"klinik-schuetzen","primarySlice":"data/jobs/by-crawler/klinik-schuetzen.json"},{"crawlerId":"nefrocure","primarySlice":"data/jobs/by-crawler/nefrocure.json"},{"crawlerId":"neoproconseils","primarySlice":"data/jobs/by-crawler/neoproconseils.json"},{"crawlerId":"rituals-cosmetics","primarySlice":"data/jobs/by-crawler/rituals-cosmetics.json"},{"crawlerId":"schulthess-klinik","primarySlice":"data/jobs/by-crawler/schulthess-klinik.json"},{"crawlerId":"straumann","primarySlice":"data/jobs/by-crawler/straumann.json"},{"crawlerId":"talan","primarySlice":"data/jobs/by-crawler/talan.json"},{"crawlerId":"tether","primarySlice":"data/jobs/by-crawler/tether.json"},{"crawlerId":"valora","primarySlice":"data/jobs/by-crawler/valora.json"},{"crawlerId":"vatel-ch","primarySlice":"data/jobs/by-crawler/vatel-ch.json"},{"crawlerId":"vaxcyte","primarySlice":"data/jobs/by-crawler/vaxcyte.json"},{"crawlerId":"vista","primarySlice":"data/jobs/by-crawler/vista.json"},{"crawlerId":"vitrea-gesundheit","primarySlice":"data/jobs/by-crawler/vitrea-gesundheit.json"}]'
+          CRAWLER_GENERATION_EXPECTED_CRAWLERS: '[{"crawlerId":"agroscope","primarySlice":"data/jobs/by-crawler/agroscope.json"},{"crawlerId":"amstein-walthert","primarySlice":"data/jobs/by-crawler/amstein-walthert.json"},{"crawlerId":"berner-klinik-montana","primarySlice":"data/jobs/by-crawler/berner-klinik-montana.json"},{"crawlerId":"bms-building","primarySlice":"data/jobs/by-crawler/bms-building.json"},{"crawlerId":"bracco","primarySlice":"data/jobs/by-crawler/bracco.json"},{"crawlerId":"canton-du-jura","primarySlice":"data/jobs/by-crawler/canton-du-jura.json"},{"crawlerId":"caseificio-gottardo","primarySlice":"data/jobs/by-crawler/caseificio-gottardo.json"},{"crawlerId":"cedes","primarySlice":"data/jobs/by-crawler/cedes.json"},{"crawlerId":"citta-di-bellinzona","primarySlice":"data/jobs/by-crawler/citta-di-bellinzona.json"},{"crawlerId":"citta-di-mendrisio","primarySlice":"data/jobs/by-crawler/citta-di-mendrisio.json"},{"crawlerId":"clinique-la-source","primarySlice":"data/jobs/by-crawler/clinique-la-source.json"},{"crawlerId":"conservatorio","primarySlice":"data/jobs/by-crawler/conservatorio.json"},{"crawlerId":"epi-geneve","primarySlice":"data/jobs/by-crawler/epi-geneve.json"},{"crawlerId":"eraneos","primarySlice":"data/jobs/by-crawler/eraneos.json"},{"crawlerId":"faulhaber","primarySlice":"data/jobs/by-crawler/faulhaber.json"},{"crawlerId":"fmi","primarySlice":"data/jobs/by-crawler/fmi.json"},{"crawlerId":"formacomm-ch","primarySlice":"data/jobs/by-crawler/formacomm-ch.json"},{"crawlerId":"gavi","primarySlice":"data/jobs/by-crawler/gavi.json"},{"crawlerId":"grand-hotel-des-bains-kempinski","primarySlice":"data/jobs/by-crawler/grand-hotel-des-bains-kempinski.json"},{"crawlerId":"h-ju-hopital-du-jura","primarySlice":"data/jobs/by-crawler/h-ju-hopital-du-jura.json"},{"crawlerId":"ipersonal","primarySlice":"data/jobs/by-crawler/ipersonal.json"},{"crawlerId":"klinik-schuetzen","primarySlice":"data/jobs/by-crawler/klinik-schuetzen.json"},{"crawlerId":"nefrocure","primarySlice":"data/jobs/by-crawler/nefrocure.json"},{"crawlerId":"neoproconseils","primarySlice":"data/jobs/by-crawler/neoproconseils.json"},{"crawlerId":"rituals-cosmetics","primarySlice":"data/jobs/by-crawler/rituals-cosmetics.json"},{"crawlerId":"schulthess-klinik","primarySlice":"data/jobs/by-crawler/schulthess-klinik.json"},{"crawlerId":"straumann","primarySlice":"data/jobs/by-crawler/straumann.json"},{"crawlerId":"talan","primarySlice":"data/jobs/by-crawler/talan.json"},{"crawlerId":"tether","primarySlice":"data/jobs/by-crawler/tether.json"},{"crawlerId":"valora","primarySlice":"data/jobs/by-crawler/valora.json"},{"crawlerId":"vatel-ch","primarySlice":"data/jobs/by-crawler/vatel-ch.json"},{"crawlerId":"vaxcyte","primarySlice":"data/jobs/by-crawler/vaxcyte.json"},{"crawlerId":"vista","primarySlice":"data/jobs/by-crawler/vista.json"},{"crawlerId":"vitrea-gesundheit","primarySlice":"data/jobs/by-crawler/vitrea-gesundheit.json"}]'
           CRAWLER_GENERATION_OUTPUT: ${{ runner.temp }}/crawler-generation/crawler-group-05-terminal.json
           CRAWLER_GENERATION_LEDGER_PATH: data/crawler-generation-ledger.jsonl
         run: node scripts/crawler-group-generation-finalizer.mjs

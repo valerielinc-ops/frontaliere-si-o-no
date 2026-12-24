@@ -29,35 +29,34 @@ describe('Bridge page canton-aware UX', () => {
   );
 
   describe('F3: canton-aware breadcrumb text', () => {
-    it('exports a helper that adapts the breadcrumb label to the canton display name', () => {
-      expect(jobsSeoSrc).toContain('allJobsLinkLabel');
-      // The IT label must be a template that includes the canton placeholder.
-      expect(jobsSeoSrc).toMatch(/Tutte le offerte di lavoro in \$\{cantonDisplay\}/);
-      expect(jobsSeoSrc).toMatch(/All job offers in \$\{cantonDisplay\}/);
+    it('names the canton section with the canton display name', () => {
+      // Every locale of the section name is a template on the canton, so no
+      // canton can fall back to a hardcoded "in Ticino".
+      const helper = /const cantonSectionName = [\s\S]*?\n };/.exec(jobsSeoSrc)?.[0] ?? '';
+      expect(helper).toContain('it: `Cerca lavoro ${cantonPlacePhrase(cantonDisplay, locale)}`');
+      expect(helper).toContain('en: `Find jobs ${cantonPlacePhrase(cantonDisplay, locale)}`');
+      expect(helper).toContain('de: `Jobs ${germanCantonPrep(cantonDisplay)}`');
+      expect(helper).toContain('fr: `Trouver un emploi ${frenchCantonPrep(cantonDisplay)}`');
     });
 
-    it('uses the helper in the static job-detail breadcrumb (not the hardcoded "in Ticino" string)', () => {
-      // The job-detail breadcrumb nav must invoke allJobsLinkLabel with the
-      // job's canton display name, looked up via getCantonDisplayLabel per
-      // locale on the RAW job.canton (e.g. "AI"), NOT the resolved jobCanton
-      // (which is the URL-group code, e.g. "APPENZELLO" — AI+AR consolidated).
-      // Two incomplete predecessors:
-      //   - `dc` (CANTON_DISPLAY[job.canton]): keys come from
-      //     data/canton-url-slugs.json which doesn't register AI/AR/BS/BL
-      //     → fallback to raw 2-letter code ("in AI").
-      //   - getCantonDisplayLabel(jobCanton, locale): receives the URL group
-      //     "APPENZELLO" → falls through the localised table → returns the
-      //     raw token ("in APPENZELLO").
-      // Correct: getCantonDisplayLabel(String(job.canton || DEFAULT_CANTON), locale)
-      // — the helper has all 26 canton codes hardcoded with IT/EN/DE/FR.
-      const breadcrumbLine = jobsSeoSrc.split('\n').find((l) =>
-        l.includes('class="bn"') && l.includes('jobCanton'),
-      );
+    it('builds the job-detail breadcrumb from the canton of the job (not the hardcoded "in Ticino" string)', () => {
+      // The canton crumb must take its name from getCantonDisplayLabel on the
+      // RAW job.canton (e.g. "AI"), NOT on the resolved jobCanton, which is the
+      // URL-group code (e.g. "APPENZELLO" — AI+AR consolidated) and would be
+      // printed as is. Nor from CANTON_DISPLAY[job.canton]: its keys come from
+      // data/canton-url-slugs.json, which doesn't register AI/AR/BS/BL, so the
+      // crumb would read "in AI".
+      const trail = /const jobTrail = \[[\s\S]*?\n \];/.exec(jobsSeoSrc)?.[0] ?? '';
+      expect(trail).toContain('{ name: cantonSectionName(locale, dc), path: jobSectionPath }');
+      expect(trail).not.toContain('localeCopy[locale].allJobsLink');
+      // One definition each: the `dc` the trail reads is this one.
+      expect(jobsSeoSrc.match(/const dc = .*/g)).toEqual(['const dc = getCantonDisplayLabel(perJob_cantonCode, locale);']);
+      expect(jobsSeoSrc.match(/const perJob_cantonCode = .*/g)).toEqual(['const perJob_cantonCode = String(job.canton || DEFAULT_CANTON);']);
+      // The visible breadcrumb prints that trail.
+      const breadcrumbLine = jobsSeoSrc.split('\n').find((l) => l.includes('<nav class="bn'));
       expect(breadcrumbLine).toBeDefined();
-      expect(breadcrumbLine).toContain('allJobsLinkLabel(locale, getCantonDisplayLabel(String(job.canton || DEFAULT_CANTON), locale))');
-      expect(breadcrumbLine).not.toContain('allJobsLinkLabel(locale, dc)');
-      expect(breadcrumbLine).not.toContain('getCantonDisplayLabel(jobCanton');
-      expect(breadcrumbLine).not.toContain('localeCopy[locale].allJobsLink');
+      expect(breadcrumbLine).toContain('${jobTrail.map(');
+      expect(breadcrumbLine).toContain('${esc(crumb.name)}');
     });
 
     it('getCantonDisplayLabel returns localized names for AI/AR/BS/BL (4 canton codes missing from canton-url-slugs registry)', () => {

@@ -24,6 +24,7 @@ import {
 } from './lib/fuel-openstreetmap.mjs';
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
 import { assignItalianStationSlugs } from './lib/fuel-italian-station-routes.mjs';
+import { recordSwissStationRoutes } from './lib/fuel-swiss-station-routes.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -67,6 +68,9 @@ const ECB_DAILY_URL = 'https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily
 // europe-west6 — no auth, no App Check, just a Referer check. The function
 // returns clustered or unclustered stations for a given bbox + fuel filter.
 const SWISS_TCS_BBOX_URL = 'https://europe-west6-tcs-digitalbackend.cloudfunctions.net/benzinGetStationByBbox';
+// Same backend, one station at a time: the only answer that carries the day
+// the price was last reported (`fiability.lastPriceUpdate`, per fuel).
+const SWISS_TCS_DETAIL_URL = 'https://europe-west6-tcs-digitalbackend.cloudfunctions.net/benzinGetStationById';
 const SWISS_TCS_REFERER = 'https://gas-prices-prod.firebaseapp.com/';
 // The verified TCS Cloud Function accepts a bbox + fuel filter and returns
 // concrete station rows at zoom 18. The national bbox was verified against
@@ -793,11 +797,140 @@ async function mapWithConcurrency(items, concurrency, mapper) {
   return results;
 }
 
-// `fiability` is the TCS proxy for price freshness. The previous direct-
-// Firestore feed exposed a per-fuel timestamp; the public Cloud Function only
-// returns this categorical signal. We drop OUTDATED_LAST_PRICE_UPDATE (matches
-// the spirit of the old 30-day max-age cutoff) and keep the rest.
+// `fiability` is the TCS label for price freshness. A price labelled
+// OUTDATED_LAST_PRICE_UPDATE (about 16 days without a report, measured
+// 2026-12-23) stays out of every average and ranking, but the station keeps
+// its row with `lastKnownPrices`: dropping the row archived the page of 24
+// Ticino stations out of 110 because nobody had reported a price lately.
 const STALE_FIABILITY = new Set(['OUTDATED_LAST_PRICE_UPDATE']);
+
+const SWISS_PRICE_DETAIL_PAUSE_MS = 300;
+const SWISS_PRICE_DETAIL_BUDGET_MS = 6 * 60 * 1000;
+const SWISS_PRICE_DETAIL_TIMEOUT_MS = 10_000;
+const SWISS_PRICE_DETAIL_MAX_CONSECUTIVE_FAILURES = 5;
+const TCS_FUEL_KEY = Object.freeze({ sp95: 'SP95', diesel: 'DIESEL' });
+
+function tcsDetailFuel(raw, now) {
+  if (!raw || raw.isDeleted === true) return null;
+  const priceChf = round(Number(raw.displayPrice));
+  const seconds = Number(raw.fiability?.lastPriceUpdate?._seconds);
+  const ms = seconds * 1000;
+  // A date in the future is a broken clock, not a fresh price.
+  if (!hasUsableFuelPrice(priceChf) || !(ms > 0) || ms > now + 60 * 60 * 1000) return null;
+  return { priceChf, updatedAt: new Date(ms).toISOString() };
+}
+
+/**
+ * Read, one station at a time, the day each TCS price was last reported.
+ * Best effort by design: a missing answer leaves the price undated (the pages
+ * then say when we read it), it never costs the price itself. The pause, the
+ * budget and the stop after repeated failures keep the load on TCS small.
+ *
+ * @returns {Promise<Map<string, { sp95: {priceChf:number, updatedAt:string}|null, diesel: {priceChf:number, updatedAt:string}|null }>>}
+ */
+export async function fetchSwissPriceDates(ids, {
+  fetchImpl = fetch,
+  pauseMs = SWISS_PRICE_DETAIL_PAUSE_MS,
+  budgetMs = SWISS_PRICE_DETAIL_BUDGET_MS,
+  timeoutMs = SWISS_PRICE_DETAIL_TIMEOUT_MS,
+  now = () => Date.now(),
+  sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+} = {}) {
+  const byId = new Map();
+  const startedAt = now();
+  let consecutiveFailures = 0;
+  let failures = 0;
+  for (const id of ids) {
+    if (now() - startedAt > budgetMs) {
+      console.warn(`::warning::[fuel] TCS price dates: time budget reached after ${byId.size}/${ids.length} stations`);
+      break;
+    }
+    try {
+      const response = await fetchImpl(SWISS_TCS_DETAIL_URL, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', referer: SWISS_TCS_REFERER },
+        body: JSON.stringify({ id }),
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const detail = await response.json();
+      byId.set(String(id), {
+        sp95: tcsDetailFuel(detail?.fuelCollection?.[TCS_FUEL_KEY.sp95], now()),
+        diesel: tcsDetailFuel(detail?.fuelCollection?.[TCS_FUEL_KEY.diesel], now()),
+      });
+      consecutiveFailures = 0;
+    } catch (error) {
+      failures += 1;
+      consecutiveFailures += 1;
+      if (consecutiveFailures >= SWISS_PRICE_DETAIL_MAX_CONSECUTIVE_FAILURES) {
+        console.warn(`::warning::[fuel] TCS price dates: stopped after ${consecutiveFailures} failures in a row (${error?.message ?? error})`);
+        break;
+      }
+    }
+    if (pauseMs > 0) await sleep(pauseMs);
+  }
+  if (failures > 0) console.warn(`[fuel] TCS price dates: ${failures} stations without an answer`);
+  return byId;
+}
+
+const samePrice = (a, b) => hasUsableFuelPrice(a) && hasUsableFuelPrice(b) && Math.abs(Number(a) - Number(b)) < 0.0005;
+
+/**
+ * Attach to every price the day TCS says it was last reported. The date is
+ * taken from this run's detail answer or, when the detail was not read (hourly
+ * run) or did not answer, from the previous dataset: only while the price is
+ * the same, because a date belongs to a price and not to a station.
+ */
+export function applySwissPriceDates(stations, { details = new Map(), previousStations = [] } = {}) {
+  const previousById = new Map((previousStations ?? []).map((station) => [String(station?.id ?? ''), station]));
+  return (stations ?? []).map((station) => {
+    const detail = details.get(String(station.id));
+    const previous = previousById.get(String(station.id));
+    const dateFor = (fuel, priceChf, previousPairs) => {
+      const live = detail?.[fuel];
+      if (live && samePrice(live.priceChf, priceChf)) return live.updatedAt;
+      return previousPairs.find(([price, date]) => date && samePrice(price, priceChf))?.[1] ?? null;
+    };
+    const previousSp95 = [
+      [previous?.sp95PriceChf, previous?.updatedAt],
+      [previous?.lastKnownPrices?.sp95?.priceChf, previous?.lastKnownPrices?.sp95?.updatedAt],
+    ];
+    const previousDiesel = [
+      [previous?.dieselPriceChf, previous?.dieselUpdatedAt],
+      [previous?.lastKnownPrices?.diesel?.priceChf, previous?.lastKnownPrices?.diesel?.updatedAt],
+    ];
+    const lastKnown = station.lastKnownPrices;
+    return {
+      ...station,
+      updatedAt: hasUsableFuelPrice(station.sp95PriceChf) ? dateFor('sp95', station.sp95PriceChf, previousSp95) : null,
+      dieselUpdatedAt: hasUsableFuelPrice(station.dieselPriceChf) ? dateFor('diesel', station.dieselPriceChf, previousDiesel) : null,
+      ...(lastKnown ? {
+        lastKnownPrices: Object.fromEntries(Object.entries(lastKnown).map(([fuel, value]) => [fuel, {
+          priceChf: value.priceChf,
+          updatedAt: dateFor(fuel, value.priceChf, fuel === 'sp95' ? previousSp95 : previousDiesel),
+        }])),
+      } : {}),
+    };
+  });
+}
+
+/**
+ * Stations whose price date a page prints: the border strip of the comparator
+ * and the whole of Ticino. The rest of the country is only a dated sample.
+ */
+export function selectSwissPriceDateStations(stations, { municipalities = [], resolveStationCanton = null } = {}) {
+  return (stations ?? []).filter((station) => {
+    if (typeof resolveStationCanton === 'function') {
+      try {
+        if (resolveStationCanton(station) === 'TI') return true;
+      } catch {
+        // An unresolved address still qualifies by distance.
+      }
+    }
+    return municipalities.some((municipality) =>
+      haversineKm(municipality.lat, municipality.lng, station.lat, station.lng) <= SWISS_BORDER_FILTER_KM);
+  }).map((station) => String(station.id));
+}
 
 export async function fetchSwissStationsByFuel(
   fuel,
@@ -833,11 +966,11 @@ export async function fetchSwissStations({ fetchImpl = fetch, retries = 3, now =
       return [];
     }),
   ]);
-  const collectUsableById = (rows) => {
+  const collectById = (rows, { outdated }) => {
     const byId = new Map();
     for (const station of rows) {
       if (station.cluster || !station.id) continue;
-      if (STALE_FIABILITY.has(station.fiability)) continue;
+      if (STALE_FIABILITY.has(station.fiability) !== outdated) continue;
       if (!Number.isFinite(Number(station.price)) || Number(station.price) <= 0) continue;
       const id = String(station.id);
       // A provider duplicate is not a second physical station. Keep the
@@ -846,39 +979,51 @@ export async function fetchSwissStations({ fetchImpl = fetch, retries = 3, now =
     }
     return byId;
   };
-  const sp95ById = collectUsableById(sp95Raw);
-  const dieselById = collectUsableById(dieselRaw);
-  const stationIds = new Set([...sp95ById.keys(), ...dieselById.keys()]);
+  const sp95ById = collectById(sp95Raw, { outdated: false });
+  const dieselById = collectById(dieselRaw, { outdated: false });
+  const outdatedSp95ById = collectById(sp95Raw, { outdated: true });
+  const outdatedDieselById = collectById(dieselRaw, { outdated: true });
+  const stationIds = new Set([
+    ...sp95ById.keys(), ...dieselById.keys(), ...outdatedSp95ById.keys(), ...outdatedDieselById.keys(),
+  ]);
 
   const generatedAtIso = new Date(now).toISOString();
   const out = [];
   for (const id of stationIds) {
     const sp95 = sp95ById.get(id) || null;
     const diesel = dieselById.get(id) || null;
-    const station = sp95 || diesel;
+    const outdatedSp95 = sp95 ? null : outdatedSp95ById.get(id) || null;
+    const outdatedDiesel = diesel ? null : outdatedDieselById.get(id) || null;
+    // Identity rows, usable prices first so a mixed station keeps its name.
+    const rows = [sp95, diesel, outdatedSp95, outdatedDiesel].filter(Boolean);
+    const station = rows[0];
     const lat = Number(station.latitude);
     const lng = Number(station.longitude);
     if (!Number.isFinite(lat) || !Number.isFinite(lng)) continue;
+    const lastKnownPrices = {
+      ...(outdatedSp95 ? { sp95: { priceChf: round(Number(outdatedSp95.price)), updatedAt: null } } : {}),
+      ...(outdatedDiesel ? { diesel: { priceChf: round(Number(outdatedDiesel.price)), updatedAt: null } } : {}),
+    };
 
     const normalized = normaliseFuelStationObservation({
       id,
-      name: sp95?.displayName || sp95?.brand || diesel?.displayName || diesel?.brand || 'Station',
-      brand: (sp95?.brand && sp95.brand !== 'UNDEFINED' ? sp95.brand : diesel?.brand && diesel.brand !== 'UNDEFINED' ? diesel.brand : '') || '',
-      address: sp95?.formattedAddress || diesel?.formattedAddress || '',
+      name: rows.map((row) => row.displayName || row.brand).find(Boolean) || 'Station',
+      brand: rows.map((row) => row.brand).find((brand) => brand && brand !== 'UNDEFINED') || '',
+      address: rows.map((row) => row.formattedAddress).find(Boolean) || '',
       lat,
       lng,
       sp95PriceChf: sp95 ? Number(sp95.price) : null,
       dieselPriceChf: diesel ? Number(diesel.price) : null,
       dieselSource: diesel ? 'api' : 'unknown',
-      // The CF response carries no authoritative per-price timestamp. Keep
-      // retrieval time explicit; it is a snapshot timestamp, not a claim
-      // that the pump changed at that instant. Fiability stays per fuel.
-      // The Cloud Function response does not expose the pump-change time.
-      // Keep price-update fields null and store the retrieval moment only in
-      // `observedAt`; consumers must label it as an acquisition timestamp.
+      // The bbox answer has no price date, so the update fields stay null here
+      // and `applySwissPriceDates` fills them from the per-station answer.
+      // `observedAt` is when we read the price: consumers must never print it
+      // as the day of the price.
       dieselUpdatedAt: null,
       updatedAt: null,
       observedAt: generatedAtIso,
+      ...(Object.keys(lastKnownPrices).length > 0 ? { lastKnownPrices } : {}),
+      allowNoPrice: Object.keys(lastKnownPrices).length > 0,
       source: SWISS_TCS_SOURCE,
       // `sourceQuality` is the legacy SP95-first alias. The explicit fields
       // retain the provider fiability for each fuel independently.
@@ -1270,10 +1415,18 @@ export function buildDataset({
   swissInventory = null,
   italyByMunicipality,
   italyRouteMemory = new Map(),
+  previousNational = null,
   exchangeRate,
   italyStatus = null,
 }) {
   const nationalStations = sortStationsStable(nationalSwissStations || []);
+  // A published address stays with its station. A snapshot written before
+  // `stationRoutes` existed gives the assignment the build made from it, i.e.
+  // the addresses online today.
+  const stationRoutes = recordSwissStationRoutes(
+    nationalStations,
+    recordSwissStationRoutes(previousNational?.stations ?? [], previousNational?.stationRoutes),
+  );
   const nationalObservedAtValues = nationalStations.map(collectionTimestamp).filter(Boolean).sort();
   const nationalCoverage = {
     ...(swissCoverage || buildSwissCoverageDiagnostics(nationalStations, {
@@ -1486,6 +1639,7 @@ export function buildDataset({
       inventoryCompleteness: swissInventory?.inventoryCompleteness ?? 'not-verified',
       anchorFuel: 'SP95',
       stationCount: nationalStations.length,
+      stationRoutes,
       observedAt: nationalLatestObservedAt,
       source: {
         provider: nationalProvider,
@@ -1768,13 +1922,28 @@ async function main() {
     const italyByMunicipality = italySource.italyByMunicipality;
     const prices = { extractedAt: italySource.extractedAt };
 
+    // The per-station answers are read once a day, by the run that publishes
+    // the pages. The hourly run reuses those dates for unchanged prices.
+    const coverageConfig = readSwissCoverageConfig();
+    const priceDateIds = saveLocal
+      ? selectSwissPriceDateStations(swissDocs, { municipalities, resolveStationCanton: coverageConfig.resolveStationCanton })
+      : [];
+    const priceDates = priceDateIds.length > 0 ? await fetchSwissPriceDates(priceDateIds) : new Map();
+    const datedSwissDocs = applySwissPriceDates(swissDocs, {
+      details: priceDates,
+      previousStations: previousDataset?.national?.stations,
+    });
+    if (priceDateIds.length > 0) {
+      console.log(`⛽ TCS price dates: ${priceDates.size}/${priceDateIds.length} stations answered.`);
+    }
+
     // OSM is a physical-station registry, not a price source. Attach its
     // identity to nearby TCS rows where the address/brand match is strong and
     // keep unmatched OSM rows as explicit price-unavailable inventory rows.
     // The optional file is refreshed weekly, independently from the hourly
     // TCS price pull.
     const inventorySnapshot = readSwissFuelInventory();
-    const inventoryMerge = mergeSwissStationInventories(swissDocs, inventorySnapshot.stations);
+    const inventoryMerge = mergeSwissStationInventories(datedSwissDocs, inventorySnapshot.stations);
     const mergedSwissDocs = inventoryMerge.stations;
     if (inventorySnapshot.stations.length > 0) {
       console.log(`⛽ Swiss inventory union: ${inventorySnapshot.stations.length} OSM rows, ${inventoryMerge.matchCount} matched to TCS, ${inventoryMerge.inventoryOnlyCount} inventory-only rows.`);
@@ -1788,7 +1957,6 @@ async function main() {
       console.log(`⛽ Swiss station dedup: collapsed ${swissRemoved.length} duplicate record(s) (${swissDocs.length} → ${dedupedSwissDocs.length}).`);
     }
 
-    const coverageConfig = readSwissCoverageConfig();
     // Preserve the full TCS provider snapshot for national consumers, then
     // derive the historical 25 km border projection from the same canonical
     // rows. Canton is a derived URL-group field from the local Swiss postal /
@@ -1842,6 +2010,7 @@ async function main() {
       },
       italyByMunicipality,
       italyRouteMemory: italyRouteMemoryByMunicipality(previousDataset, italyByMunicipality),
+      previousNational: previousDataset?.national,
       exchangeRate,
       italyStatus: italySource.status === 'live' ? null : { status: italySource.status, reason: italySource.reason },
     });

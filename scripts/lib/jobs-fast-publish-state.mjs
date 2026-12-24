@@ -44,6 +44,14 @@ const CONTENT_VOLATILE_FIELDS = new Set([
 ]);
 // First definition of `contentHash` (#23055), still found in stored entries.
 const FIRST_CONTENT_VOLATILE_FIELDS = new Set([...VOLATILE_FIELDS, ...DEADLINE_FIELDS]);
+/**
+ * The assembly computes an estimated band again on every run, from the title, the
+ * category, the canton and the workload, which the fingerprint covers. Alone it
+ * moves only when the estimator does, for almost every offer at once (#23171), and
+ * the full deploy then reprints every page.
+ */
+const ESTIMATED_PAY_FIELDS = ["salaryMin", "salaryMax", "baseSalary"];
+const NO_PAY_VOLATILE_FIELDS = new Set([...CONTENT_VOLATILE_FIELDS, ...ESTIMATED_PAY_FIELDS]);
 
 // Rewritten by crawls too: they must not reset the attempts of a defective offer.
 const HOLD_VOLATILE_FIELDS = new Set([
@@ -98,6 +106,25 @@ export function fastPublishJobFingerprint(job) {
 /** Same fingerprint without the fields that change no page of the fast lane. */
 export function fastPublishContentFingerprint(job) {
   return jobFingerprint(job, CONTENT_VOLATILE_FIELDS);
+}
+
+/**
+ * The content fingerprints an entry stores. `contentHashNoPay` leaves out the pay of
+ * an `estimated` offer; an offer with the figure of the employer has none. It is a
+ * field of its own because `contentHash` is also read by runs of the previous code
+ * (already queued, or after a rollback), which would queue any other definition.
+ */
+function contentHashes(job) {
+  return {
+    contentHash: fastPublishContentFingerprint(job),
+    ...(job?.salarySource === "estimated"
+      ? { contentHashNoPay: jobFingerprint(job, NO_PAY_VOLATILE_FIELDS) }
+      : {}),
+  };
+}
+
+function sameContentHashes(left, right) {
+  return left.contentHash === right.contentHash && left.contentHashNoPay === right.contentHashNoPay;
 }
 
 /** Identity of the content that failed, for the holds of defective offers. */
@@ -185,19 +212,22 @@ function deadlineRefreshDue(publishedDeadline, currentDeadline, now) {
  * already published is not queued again: the first `contentHash`, or the full
  * fingerprint when there is no `contentHash`.
  */
-function isPublishedContent(published, { job, hash, contentHash }) {
+function isPublishedContent(published, { job, hash, contentHash, contentHashNoPay }) {
   if (!published?.contentHash) return publishedHash(published) === hash;
   return (
     published.contentHash === contentHash ||
+    (contentHashNoPay !== undefined && published.contentHashNoPay === contentHashNoPay) ||
     published.contentHash === jobFingerprint(job, FIRST_CONTENT_VOLATILE_FIELDS)
   );
 }
 
-/** `published` with the current `contentHash`; the published deadline is kept. */
-function withContentHash(published, { job, contentHash }) {
+/** `published` with the current content fingerprints; the published deadline is kept. */
+function withContentHashes(published, { job, contentHash, contentHashNoPay }) {
+  const { contentHashNoPay: _previous, ...entry } = published;
   return {
-    ...published,
+    ...entry,
     contentHash,
+    ...(contentHashNoPay ? { contentHashNoPay } : {}),
     validThrough: published.contentHash
       ? published.validThrough
       : String(job?.validThrough ?? ""),
@@ -226,6 +256,7 @@ function queueEntryFor({ record, published, previous, currentPaths, cutoff, now 
     id: record.id,
     hash: record.hash,
     contentHash: record.contentHash,
+    ...(record.contentHashNoPay ? { contentHashNoPay: record.contentHashNoPay } : {}),
     validThrough: record.validThrough,
     observedAtMs: record.observedAtMs,
   };
@@ -240,7 +271,7 @@ function queueEntryFor({ record, published, previous, currentPaths, cutoff, now 
 function sameQueueEntry(left, right) {
   return (
     left !== undefined &&
-    ["hash", "contentHash", "validThrough", "observedAtMs", "deadlineRefresh", "ownershipChangePending"]
+    ["hash", "contentHash", "contentHashNoPay", "validThrough", "observedAtMs", "deadlineRefresh", "ownershipChangePending"]
       .every((key) => left[key] === right[key]) &&
     (!right.ownershipChangePending || samePaths(left.paths, right.paths))
   );
@@ -334,7 +365,7 @@ export async function discoverFastPublishJobs(
       id,
       job,
       hash,
-      contentHash: fastPublishContentFingerprint(job),
+      ...contentHashes(job),
       validThrough: String(job?.validThrough ?? ""),
       observedAtMs: listingDateMs(job) ?? now,
       crawlAtMs: crawlTimestampMs(job),
@@ -411,6 +442,7 @@ export async function discoverFastPublishJobs(
           published[key] = {
             hash: record.hash,
             contentHash: record.contentHash,
+            ...(record.contentHashNoPay ? { contentHashNoPay: record.contentHashNoPay } : {}),
             validThrough: record.validThrough,
             paths,
             publishedAtMs: now,
@@ -418,9 +450,9 @@ export async function discoverFastPublishJobs(
           changed = true;
         } else if (
           typeof published[key] === "object" &&
-          published[key].contentHash !== record.contentHash
+          !sameContentHashes(published[key], record)
         ) {
-          published[key] = withContentHash(published[key], record);
+          published[key] = withContentHashes(published[key], record);
           changed = true;
         }
       }
@@ -541,10 +573,11 @@ export async function markFastPublishJobsPublished(records, { db } = {}) {
         ) {
           continue;
         }
-        const { contentHash, validThrough = "" } = pending[row.key];
+        const { contentHash, contentHashNoPay, validThrough = "" } = pending[row.key];
         published[row.key] = {
           hash: row.hash,
           ...(contentHash ? { contentHash, validThrough } : {}),
+          ...(contentHashNoPay ? { contentHashNoPay } : {}),
           paths: row.paths,
           publishedAtMs: Date.now(),
         };
@@ -632,53 +665,77 @@ export async function settleRefreshedDeadlines(
 }
 
 /**
- * One-time migration of entries written by a previous version, whose offer has
- * changed since: discovery cannot tell which fields changed from a hash alone.
- * `versions` are assembled offers of past commits. A version that gives exactly
- * the stored fingerprint IS the published content, so its current `contentHash`
- * is recorded; the next discovery then compares contents and takes out of the
- * queue the offers that differ only in a deadline or in the slug history.
- * Entries without a matching version stay as they are.
+ * One-time migration of `published` entries to the content that the current lane
+ * computes for the same offer. Discovery cannot do it: from a stored
+ * hash alone it cannot tell which fields changed. Each version is an offer of a
+ * past dataset in two forms:
+ * - `published`: as the lane saw it then. The entry must have exactly this
+ *   fingerprint, which proves that the version IS the published content;
+ * - `prepared`: the same offer after the housekeeping step the lane now runs
+ *   (cleanup-jobs.mjs), as the full deploy has always published it.
+ * The next discovery then compares like with like and queues only real changes.
+ * The first matching version wins: pass the newest dataset first.
  *
- * @param {Iterable<Record<string, any>>} versions
- * @param {{ write?: boolean, db?: import('firebase-admin/firestore').Firestore }} [options]
+ * Skipped, so that discovery queues them if they differ:
+ * - entries without a matching version;
+ * - entries whose prepared paths are not the published ones: the new addresses are
+ *   not proven to be online, so the lane has to publish them;
+ * - entries published from `deployedBeforeMs` on, or without a publish time: no
+ *   full deploy is known to have published their prepared form.
+ *
+ * @param {Iterable<{ id: string, published: { job: Record<string, any> }, prepared: { job: Record<string, any>, paths: string[] } }>} versions
+ * @param {{ deployedBeforeMs: number, write?: boolean, db?: import('firebase-admin/firestore').Firestore }} options
  */
-export async function backfillPublishedContent(versions, { write = false, db } = {}) {
+export async function backfillPublishedContent(versions, { deployedBeforeMs, write = false, db } = {}) {
+  if (!Number.isFinite(deployedBeforeMs))
+    throw new Error("[jobs-fast-state] deployedBeforeMs is required");
   const firestore = db || (await getFirestoreDb());
   const state = new Map();
   for (let index = 0; index < BUCKET_COUNT; index++) {
     const snapshot = await bucketDoc(firestore, index).get();
-    const { published = {}, pending = {} } = snapshot.exists ? snapshot.data() : {};
-    for (const [key, entry] of Object.entries(published))
-      if (typeof entry === "object") state.set(key, { entry, queued: pending[key] });
+    for (const [key, entry] of Object.entries((snapshot.exists && snapshot.data().published) || {}))
+      if (typeof entry === "object") state.set(key, entry);
   }
+  const seen = new Set();
   const proofs = new Map();
-  let leavingQueue = 0;
-  for (const job of versions) {
-    const id = fastPublishJobId(job);
-    const { entry, queued } = state.get(stateKey(id)) || {};
-    if (!entry || proofs.has(id)) continue;
-    const version = {
-      job,
-      hash: fastPublishJobFingerprint(job),
-      contentHash: fastPublishContentFingerprint(job),
-    };
-    if (entry.contentHash === version.contentHash || !isPublishedContent(entry, version)) continue;
-    proofs.set(id, { entry, migrated: withContentHash(entry, version) });
-    // `queued.contentHash` is the current content, as the last discovery saw it.
-    if (queued?.contentHash === version.contentHash && !queued.ownershipChangePending)
-      leavingQueue += 1;
+  const counts = { published: state.size, proven: 0, pathsChanged: 0, withoutPublishTime: 0, afterDeploy: 0 };
+  for (const { id, published, prepared } of versions) {
+    const entry = state.get(stateKey(id));
+    if (!entry || seen.has(id)) continue;
+    const contentHash = fastPublishContentFingerprint(published.job);
+    if (!isPublishedContent(entry, { job: published.job, hash: fastPublishJobFingerprint(published.job), contentHash }))
+      continue;
+    seen.add(id);
+    counts.proven += 1;
+    if (!samePaths(entry.paths, prepared.paths)) {
+      counts.pathsChanged += 1;
+      continue;
+    }
+    if (!Number.isFinite(entry.publishedAtMs)) {
+      counts.withoutPublishTime += 1;
+      continue;
+    }
+    if (entry.publishedAtMs >= deployedBeforeMs) {
+      counts.afterDeploy += 1;
+      continue;
+    }
+    const migrated = withContentHashes(entry, { job: published.job, ...contentHashes(prepared.job) });
+    if (!sameContentHashes(entry, migrated)) proofs.set(id, { entry, migrated });
   }
   if (write)
     await updateBuckets([...proofs.keys()], (published, _pending, key, id) => {
       const { entry, migrated } = proofs.get(id);
       // Published again in the meantime: the newer entry wins.
-      if (published[key]?.hash !== entry.hash || published[key].contentHash !== entry.contentHash)
+      if (
+        published[key]?.hash !== entry.hash ||
+        published[key].contentHash !== entry.contentHash ||
+        published[key].publishedAtMs !== entry.publishedAtMs
+      )
         return false;
       published[key] = migrated;
       return true;
     }, { db: firestore });
-  return { published: state.size, proven: proofs.size, leavingQueue };
+  return { ...counts, migrated: proofs.size };
 }
 
 const HUB_RETRY_DOC = "pending-hubs";

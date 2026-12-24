@@ -7,6 +7,7 @@
 // The returned handle is also the one place where script-side Firestore reads
 // are counted before the job reports them to Cloud Monitoring.
 
+import './public-log-redaction.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PassThrough } from 'node:stream';

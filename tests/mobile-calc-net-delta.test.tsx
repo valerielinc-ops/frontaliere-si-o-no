@@ -80,6 +80,7 @@ function buildResult(chMonthly: number, itMonthly: number) {
     },
     savingsCHF: chMonthly - itMonthly,
     savingsEUR: (chMonthly - itMonthly) * 0.92 * 12,
+    ticinoWithholdingTaxYear: 2026,
     monthsBasis: 12,
     exchangeRate: 0.92,
   } as any;

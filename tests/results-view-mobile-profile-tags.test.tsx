@@ -99,6 +99,7 @@ describe('ResultsView mobile profile tags', () => {
           },
           savingsCHF: 1000,
           savingsEUR: 920,
+          ticinoWithholdingTaxYear: 2026,
           exchangeRate: 0.92,
           monthsBasis: 12,
         } as any}

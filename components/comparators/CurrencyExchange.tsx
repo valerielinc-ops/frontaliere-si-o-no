@@ -22,6 +22,7 @@ import {
  CREDIT_AGRICOLE_IT_REFERRAL_URL,
 } from '@/services/exchangePartners';
 import { resolveGoHref, partnerDisclosureKey, type AffiliateLinkAttribution } from '@/services/affiliateService';
+import { ToolTitle } from '@/components/shared/StaticPageFrame';
 
 // Lazy-load Recharts to avoid 386KB vendor-charts blocking main thread (TBT fix)
 const LazyExchangeChart = lazyRetry(() =>
@@ -256,7 +257,7 @@ const CurrencyExchange: React.FC = () => {
  <div className="flex items-center gap-3 sm:gap-4">
  <ArrowRightLeft size={28} className="sm:w-8 sm:h-8" />
  <div>
- <h1 className="text-xl sm:text-3xl font-extrabold font-display">{t('currency.title')}</h1>
+ <ToolTitle className="text-xl sm:text-3xl font-extrabold font-display">{t('currency.title')}</ToolTitle>
  <p className="text-on-accent/80 text-sm sm:text-base mt-1">{t('currency.subtitle')}</p>
  </div>
  </div>
@@ -549,25 +550,6 @@ const CurrencyExchange: React.FC = () => {
  </div>
 
  <PartnerRecommendations context="exchange" showOfferDetails={false} />
-
- {/*
-  Placement del Dynamic Ad Widget di Partnerize: il tag (caricato nel <head>,
-  vedi PARTNERIZE_TAG_SNIPPET in build-plugins/constants.ts) inietta qui i
-  creativi dei brand, se il widget e' acceso in dashboard sul selettore
-  `#pz-ad-landscape`.
-
-  L'id e' la prima raccomandazione della doc Partnerize per il targeting:
-  unico nel documento e stabile ai redesign, al contrario di un percorso
-  strutturale tipo `body > div:nth-child(2) > section.main-content`. NON
-  rinominarlo senza aggiornare il campo "Display element (CSS selector)"
-  nella dashboard: cambiato l'id, il widget smette di servire e nessun test
-  qui lo nota.
-
-  `min-h`/`overflow-hidden` riservano lo spazio prima che il creativo arrivi:
-  senza, l'iniezione sposta il contenuto sotto (CLS) esattamente come farebbe
-  uno slot pubblicitario non dimensionato. Vuoto non occupa nulla di visibile.
- */}
- <div id="pz-ad-landscape" className="mt-6 min-h-[90px] w-full overflow-hidden [contain:layout]" />
 
  <Suspense fallback={<div className="min-h-[180px] [contain:layout]" />}>
  <LeadMagnetCTA variant="generic" delay={0} />

@@ -3,9 +3,10 @@ import { ArrowRight, Calculator, MapPinned, Scale, Sparkles } from 'lucide-react
 import { useLocale } from '@/services/i18n';
 import { buildPath, type AppRoute } from '@/services/router';
 import { calculateSimulation } from '@/services/calculationService';
+import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
 import { DEFAULT_INPUTS } from '@/constants';
 import type { Locale } from '@/services/i18n';
-import type { SimulationInputs } from '@/types';
+import type { SimulationInputs, SimulationResult } from '@/types';
 
 type ScenarioCard = {
  income: number;
@@ -42,7 +43,7 @@ type Copy = {
 
 const COPY_BY_LOCALE: Record<Locale, Copy> = {
  it: {
- badge: 'Nuovo accordo 2026',
+ badge: 'Tariffa ticinese {year}',
  title: 'Nuovi frontalieri oltre 20 km',
  subtitle: 'Casi pratici, confronto con chi vive entro 20 km e simulazione immediata del tuo netto.',
  intro: 'Questa landing serve a capire in modo concreto cosa cambia se sei un nuovo frontaliere, lavori in Ticino e vivi in un comune italiano oltre 20 km dal confine. Sotto trovi tre casi già calcolati e un confronto diretto con lo scenario entro 20 km.',
@@ -68,7 +69,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  editorialParagraphs: [
  'Chi risiede oltre 20 km dal confine non è frontaliere ai sensi dell\'Accordo 2020 (in vigore dal 17 luglio 2023, applicabile dal 1° gennaio 2024): in Svizzera si applica la **ritenuta alla fonte ordinaria**, senza la riduzione all\'80%. In Italia il reddito va dichiarato e tassato con **credito per l\'imposta svizzera**, entro la quota di IRPEF proporzionale al reddito estero. I dati vengono scambiati automaticamente tra i due Paesi.',
  'La differenza con i **vecchi frontalieri** dell\'art. 9 è sostanziale: chi risiede nella fascia dei 20 km e ha lavorato come frontaliere tra il 31 dicembre 2018 e il 17 luglio 2023 resta tassato solo in Svizzera, mentre i nuovi frontalieri entro 20 km pagano in Svizzera l\'80% dell\'imposta ordinaria e dichiarano il reddito in Italia con credito d\'imposta. Oltre 20 km la ritenuta svizzera è piena e la dichiarazione italiana resta dovuta; la franchigia di 10.000 € non è esclusa solo dalla distanza, se ne ricorrono i requisiti.',
- 'Esempio pratico su uno stipendio lordo di CHF 60\'000 annui (5\'000 CHF/mese), single senza figli: i contributi sociali obbligatori (AVS/AI/IPG/AD ~6,25%, LPP ~7-8%, AINF ~1%, totale circa 14%) sottraggono ~700 CHF/mese, lasciando un imponibile di ~4\'300 CHF. L\'imposta alla fonte ticinese 2026 su questo scaglione (tariffa A0, single) si attesta attorno al 9-11%, ovvero ~420-480 CHF/mese. Il **netto mensile in tasca** risulta quindi di circa **CHF 3\'820-3\'880**, prima del saldo IRPEF in Italia. Per numeri esatti sul tuo caso, usa il calcolatore qui sopra inserendo comune di residenza e composizione familiare.',
+ 'Esempio su uno stipendio lordo di CHF 60\'000 l\'anno (5\'000 CHF al mese), persona sola di 35 anni senza figli. I contributi sociali tolgono circa {social} CHF al mese. L\'imposta alla fonte ticinese {year} (tabella {code}) è il {rate}% del lordo, circa {tax} CHF al mese. Restano **circa {net} CHF al mese**, prima del saldo IRPEF in Italia. Per il tuo caso usa il calcolatore qui sopra, con comune di residenza e composizione familiare.',
  ],
  faqTitle: 'FAQ essenziali',
  faq: [
@@ -94,7 +95,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  labelEffRate: 'Aliquota effettiva',
  },
  en: {
- badge: '2026 tax rules',
+ badge: 'Ticino tariff {year}',
  title: 'New cross-border workers over 20 km',
  subtitle: 'Practical cases, comparison with residents within 20 km, and a ready-to-use net salary simulation.',
  intro: 'This page helps you understand what changes when you are a new cross-border worker, work in Ticino, and live in an Italian municipality more than 20 km from the border. Below you can see three pre-calculated cases and a direct comparison with the within-20-km scenario.',
@@ -120,7 +121,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  editorialParagraphs: [
  'Anyone living more than 20 km from the border is not a cross-border worker under the 2020 Agreement (in force from 17 July 2023, applicable from 1 January 2024): Switzerland applies **ordinary withholding tax**, without the reduction to 80%. In Italy the income must be declared and is taxed with a **credit for the Swiss tax**, up to the IRPEF share proportional to foreign income. Data is exchanged automatically between the two countries.',
  'The contrast with **old cross-border workers** under art. 9 is significant: those living inside the 20 km band who worked as cross-border workers between 31 December 2018 and 17 July 2023 remain taxed only in Switzerland, while new workers inside 20 km pay 80% of the ordinary Swiss tax and declare the income in Italy with a tax credit. Beyond 20 km Swiss withholding is in full and the Italian return remains due; the €10,000 exemption is not excluded by distance alone, if its requirements are met.',
- 'Worked example on a gross salary of CHF 60\'000/year (CHF 5\'000/month), single, no children: mandatory social contributions (AHV/AI/EO/ALV ~6.25%, BVG ~7-8%, accident ~1%, total around 14%) remove ~CHF 700/month, leaving a taxable base of ~CHF 4\'300. Ticino 2026 withholding tax on this bracket (A0 single tariff) lands around 9-11%, i.e. ~CHF 420-480/month. The **monthly take-home net** therefore sits around **CHF 3\'820-3\'880**, before the Italian IRPEF balance. For exact figures on your own case, use the calculator above with your residence municipality and family composition.',
+ 'Example on a gross salary of CHF 60\'000 a year (CHF 5\'000 a month), single person aged 35 without children. Social contributions take about CHF {social} a month. The {year} Ticino tax at source (table {code}) is {rate}% of gross pay, about CHF {tax} a month. That leaves **about CHF {net} a month**, before the Italian IRPEF balance. For your own case use the calculator above, with your municipality and family situation.',
  ],
  faqTitle: 'Essential FAQ',
  faq: [
@@ -146,7 +147,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  labelEffRate: 'Effective rate',
  },
  de: {
- badge: 'Steuerregeln 2026',
+ badge: 'Tessiner Tarif {year}',
  title: 'Neue Grenzgaenger ueber 20 km',
  subtitle: 'Praxisfaelle, Vergleich mit Wohnsitz innerhalb von 20 km und direkter Netto-Rechner.',
  intro: 'Diese Seite zeigt konkret, was sich aendert, wenn du ein neuer Grenzgaenger bist, im Tessin arbeitest und in einer italienischen Gemeinde mehr als 20 km von der Grenze entfernt wohnst. Unten findest du drei bereits berechnete Faelle und einen direkten Vergleich mit dem Szenario innerhalb von 20 km.',
@@ -172,7 +173,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  editorialParagraphs: [
  'Wer mehr als 20 km von der Grenze entfernt wohnt, ist kein Grenzgaenger im Sinne des Abkommens 2020 (in Kraft seit 17. Juli 2023, anwendbar ab 1. Januar 2024): In der Schweiz gilt die **ordentliche Quellensteuer**, ohne Reduktion auf 80 %. In Italien muss das Einkommen deklariert werden und wird mit **Anrechnung der Schweizer Steuer** besteuert, begrenzt auf den zum Auslandseinkommen proportionalen IRPEF-Anteil. Die Daten werden automatisch zwischen beiden Staaten ausgetauscht.',
  'Der Unterschied zu den **alten Grenzgaengern** nach Art. 9 ist erheblich: Wer in der 20-km-Zone wohnt und zwischen dem 31. Dezember 2018 und dem 17. Juli 2023 Grenzgaenger war, bleibt nur in der Schweiz steuerpflichtig, waehrend neue Grenzgaenger innerhalb 20 km 80 % der ordentlichen Schweizer Steuer zahlen und das Einkommen in Italien mit Anrechnung deklarieren. Ueber 20 km ist die Schweizer Quellensteuer voll und die italienische Erklaerung bleibt geschuldet; der Freibetrag von 10\'000 € ist nicht allein wegen der Distanz ausgeschlossen, sofern seine Voraussetzungen erfuellt sind.',
- 'Rechenbeispiel bei einem Bruttolohn von CHF 60\'000/Jahr (CHF 5\'000/Monat), alleinstehend, kinderlos: die Pflichtsozialabgaben (AHV/IV/EO/ALV ~6,25 %, BVG ~7-8 %, UVG ~1 %, insgesamt rund 14 %) reduzieren den Betrag um ~CHF 700/Monat und lassen eine Bemessungsgrundlage von ~CHF 4\'300. Die Tessiner Quellensteuer 2026 liegt fuer diesen Bereich (Tarif A0, alleinstehend) bei rund 9-11 %, also ~CHF 420-480/Monat. Das **monatliche Netto auf dem Konto** betraegt damit rund **CHF 3\'820-3\'880**, vor dem italienischen IRPEF-Saldo. Fuer exakte Werte verwende den obigen Rechner mit Wohngemeinde und Familienstand.',
+ 'Beispiel bei einem Bruttolohn von CHF 60\'000 im Jahr (CHF 5\'000 im Monat), alleinstehend, 35 Jahre, ohne Kinder. Die Sozialabgaben betragen rund CHF {social} im Monat. Die Tessiner Quellensteuer {year} (Tarif {code}) macht {rate} % des Bruttolohns aus, rund CHF {tax} im Monat. Es bleiben **rund CHF {net} im Monat**, vor dem italienischen IRPEF-Saldo. Für Ihren Fall verwenden Sie den Rechner oben mit Wohngemeinde und Familienstand.',
  ],
  faqTitle: 'Wichtige FAQ',
  faq: [
@@ -198,7 +199,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  labelEffRate: 'Effektiver Steuersatz',
  },
  fr: {
- badge: 'Regles fiscales 2026',
+ badge: 'Barème tessinois {year}',
  title: 'Nouveaux frontaliers a plus de 20 km',
  subtitle: 'Cas pratiques, comparaison avec les residents a moins de 20 km et simulation immediate du net.',
  intro: 'Cette page explique concretement ce qui change si vous etes un nouveau frontalier, travaillez au Tessin et vivez dans une commune italienne a plus de 20 km de la frontiere. Vous trouverez ci-dessous trois cas deja calcules et une comparaison directe avec le scenario a moins de 20 km.',
@@ -224,7 +225,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  editorialParagraphs: [
  'Toute personne residant a plus de 20 km de la frontiere n\'est pas frontaliere au sens de l\'Accord 2020 (en vigueur depuis le 17 juillet 2023, applicable depuis le 1er janvier 2024) : la Suisse applique l\'**impot a la source ordinaire**, sans reduction a 80 %. En Italie, le revenu doit etre declare et il est impose avec un **credit pour l\'impot suisse**, dans la limite de la part d\'IRPEF proportionnelle au revenu etranger. Les donnees sont echangees automatiquement entre les deux pays.',
  'La difference avec les **anciens frontaliers** de l\'art. 9 est substantielle : ceux qui resident dans la bande des 20 km et ont travaille comme frontaliers entre le 31 decembre 2018 et le 17 juillet 2023 restent imposes uniquement en Suisse, tandis que les nouveaux frontaliers dans les 20 km paient 80 % de l\'impot suisse ordinaire et declarent le revenu en Italie avec credit d\'impot. Au-dela de 20 km la retenue suisse est pleine et la declaration italienne reste due ; la franchise de 10 000 € n\'est pas exclue par la seule distance, si ses conditions sont remplies.',
- 'Exemple chiffre sur un salaire brut de CHF 60\'000/an (CHF 5\'000/mois), celibataire sans enfant : les cotisations sociales obligatoires (AVS/AI/APG/AC ~6,25 %, LPP ~7-8 %, LAA ~1 %, soit environ 14 %) reduisent le salaire de ~CHF 700/mois, laissant une base imposable de ~CHF 4\'300. L\'impot a la source tessinois 2026 sur cette tranche (bareme A0, celibataire) est d\'environ 9-11 %, soit ~CHF 420-480/mois. Le **net mensuel en poche** se situe donc autour de **CHF 3\'820-3\'880**, avant le solde IRPEF en Italie. Pour des chiffres precis adaptes a votre cas, utilisez le calculateur ci-dessus avec votre commune et composition familiale.',
+ 'Exemple sur un salaire brut de CHF 60\'000 par an (CHF 5\'000 par mois), personne seule de 35 ans sans enfant. Les cotisations sociales retirent environ CHF {social} par mois. L\'impôt à la source tessinois {year} (barème {code}) représente {rate} % du brut, soit environ CHF {tax} par mois. Il reste **environ CHF {net} par mois**, avant le solde IRPEF en Italie. Pour votre cas, utilisez le calculateur ci-dessus avec votre commune et votre situation familiale.',
  ],
  faqTitle: 'FAQ essentielles',
  faq: [
@@ -268,7 +269,25 @@ const buildScenarioInputs = (annualIncomeCHF: number, distanceZone: SimulationIn
  children: 0,
  spouseWorks: false,
  age: annualIncomeCHF >= 100000 ? 40 : 35,
+ ticinoWithholdingTaxYear: defaultTicinoCalculatorTaxYear(),
 });
+
+/** L'esempio scritto nel testo usa le cifre del primo caso calcolato qui sopra. */
+const exampleFiller = (locale: Locale, result: SimulationResult) => {
+ const it = result.itResident;
+ const source = it.breakdown.find((row) => row.label.startsWith('calc.sourceCHPartial|'));
+ const tax = -(source?.amount ?? 0);
+ const tens = (annual: number) => String(Math.round(annual / 120) * 10).replace(/\B(?=(\d{3})+$)/g, "'");
+ const values: Record<string, string> = {
+ year: String(result.ticinoWithholdingTaxYear),
+ code: source?.label.split('|')[1] ?? '',
+ rate: ((tax / it.grossIncome) * 100).toFixed(1).replace('.', locale === 'en' ? '.' : ','),
+ social: tens(it.socialContributions),
+ tax: tens(tax),
+ net: tens(it.grossIncome - it.socialContributions - tax),
+ };
+ return (text: string) => text.replace(/\{(\w+)\}/g, (token, key: string) => values[key] ?? token);
+};
 
 const NewFrontierOver20KmHub: React.FC = () => {
  const [locale] = useLocale();
@@ -289,6 +308,9 @@ const NewFrontierOver20KmHub: React.FC = () => {
  });
  }, [copy.caseSummary]);
 
+ const fillExample = exampleFiller(locale, cases[0].result);
+ const tariffYear = cases[0].result.ticinoWithholdingTaxYear;
+
  const comparison = useMemo(() => {
  const over20 = calculateSimulation(buildScenarioInputs(80000, 'OVER_20KM'));
  const within20 = calculateSimulation(buildScenarioInputs(80000, 'WITHIN_20KM'));
@@ -304,7 +326,7 @@ const NewFrontierOver20KmHub: React.FC = () => {
  <div className="px-5 py-6 sm:px-7 sm:py-8 bg-hero-info">
  <div className="inline-flex items-center gap-2 rounded-full border border-info-border bg-info-subtle px-3 py-1 text-xs font-semibold text-info">
  <Sparkles className="w-3.5 h-3.5" />
- {copy.badge}
+ {copy.badge.replace('{year}', String(tariffYear))}
  </div>
  <h2 className="mt-3 text-2xl sm:text-3xl font-bold font-display tracking-tight text-heading">
  {copy.title}
@@ -430,7 +452,7 @@ const NewFrontierOver20KmHub: React.FC = () => {
  <div>
  <h3 className="text-base font-bold font-display text-heading">{copy.editorialTitle}</h3>
  <div className="mt-3 space-y-3 text-sm leading-7 text-body max-w-4xl">
- {copy.editorialParagraphs.map((paragraph, idx) => (
+ {copy.editorialParagraphs.map(fillExample).map((paragraph, idx) => (
  <p
  key={idx}
  dangerouslySetInnerHTML={{

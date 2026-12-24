@@ -30,6 +30,7 @@ vi.mock('@/components/community/AssistedApplicationLegalLinks', () => ({ Assiste
 vi.mock('@/components/community/AssistedApplicationCardPanel', () => ({ default: (props: any) => <div data-testid="card-panel" data-checkout={props.checkoutId || ''} data-amount={props.amountCents ?? ''} /> }));
 vi.mock('@/components/community/AssistedApplicationUpload', () => ({ default: () => <div data-testid="upload" /> }));
 
+import { getPublicConfigValue } from '@/services/firebase';
 import { PASTE_LINK_EXPLAINER_VIDEOS } from '@/services/pasteLinkExplainerVideo';
 import PasteLinkApplicationPage from '@/components/community/PasteLinkApplicationPage';
 import { clearPendingPasteLink, readPendingPasteLink, savePendingPasteLink } from '@/services/pasteLinkApplication';
@@ -58,6 +59,15 @@ afterEach(() => {
 });
 
 describe('PasteLinkApplicationPage: the link form and explainer', () => {
+  it('waits for its switch in the column of the page, one screen tall', async () => {
+    vi.mocked(getPublicConfigValue).mockImplementationOnce(() => new Promise<string>(() => {}));
+    render(<PasteLinkApplicationPage />);
+    const waiting = screen.getByRole('status');
+    expect(waiting.getAttribute('aria-busy')).toBe('true');
+    expect(waiting.classList).toContain('max-w-[1120px]');
+    expect(waiting.classList).toContain('min-h-dvh');
+  });
+
   it('omits the badge and video when there is no video in the current language', async () => {
     const italianVideo = PASTE_LINK_EXPLAINER_VIDEOS.it;
     delete PASTE_LINK_EXPLAINER_VIDEOS.it;

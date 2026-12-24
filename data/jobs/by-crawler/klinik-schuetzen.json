@@ -1,7 +1,7 @@
 {
   "crawlerKey": "klinik-schuetzen",
-  "assembledAt": "2026-12-22T11:01:53.736Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-23T23:01:41.252Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "klinik-schuetzen-a12cef6fc64c",
@@ -35,7 +35,7 @@
       "url": "https://www.klinikschuetzen.ch/ueber-uns/arbeiten-in-der-klinik#job-O08R04ND",
       "source": "Klinik Schützen Rheinfelden Dedicated Parser (HTML in-page anchors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:01:48.987Z",
+      "crawledAt": "2026-12-23T23:01:31.028Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -59,7 +59,17 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "oberarztin-oberarzt-80-100-facharztin-facharzt-fur-psychiatrie-und-psychotherapie-klinik"
+          "oberarztin-oberarzt-80-100-facharztin-facharzt-fur-psychiatrie-und-psychotherapie-klinik",
+          "medico-senior-80-100-specialista-specialista-in-psichiatria-e-psicoterapia-klinik-schutzen-rheinfelden-rheinfelden"
+        ],
+        "en": [
+          "medico-senior-80-100-specialista-specialista-in-psichiatria-e-psicoterapia-klinik-schutzen-rheinfelden-rheinfelden"
+        ],
+        "de": [
+          "medico-senior-80-100-specialista-specialista-in-psichiatria-e-psicoterapia-klinik-schutzen-rheinfelden-rheinfelden"
+        ],
+        "fr": [
+          "medico-senior-80-100-specialista-specialista-in-psichiatria-e-psicoterapia-klinik-schutzen-rheinfelden-rheinfelden"
         ]
       },
       "firstSeenAt": "2026-05-19T12:20:46.878Z",
@@ -78,7 +88,7 @@
       },
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:01:48.987Z",
+      "validThrough": "2027-01-22T23:01:31.028Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -112,7 +122,7 @@
       "url": "https://www.klinikschuetzen.ch/ueber-uns/arbeiten-in-der-klinik#job-XH88AO1H",
       "source": "Klinik Schützen Rheinfelden Dedicated Parser (HTML in-page anchors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:01:48.986Z",
+      "crawledAt": "2026-12-23T23:01:31.027Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -175,7 +185,7 @@
       },
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:01:48.986Z",
+      "validThrough": "2027-01-22T23:01:31.027Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -210,7 +220,7 @@
       "url": "https://www.klinikschuetzen.ch/ueber-uns/arbeiten-in-der-klinik#job-3FT3QW17",
       "source": "Klinik Schützen Rheinfelden Dedicated Parser (HTML in-page anchors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:01:48.985Z",
+      "crawledAt": "2026-12-23T23:01:31.026Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -261,7 +271,7 @@
       },
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T11:01:48.985Z",
+      "validThrough": "2027-01-25T23:01:31.026Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -295,7 +305,7 @@
       "url": "https://www.klinikschuetzen.ch/ueber-uns/arbeiten-in-der-klinik#job-2E34LVQ9",
       "source": "Klinik Schützen Rheinfelden Dedicated Parser (HTML in-page anchors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:01:48.984Z",
+      "crawledAt": "2026-12-23T23:01:31.025Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -326,10 +336,15 @@
           "assistenzarztinnen-assistenzarzte-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-2"
         ],
         "en": [
-          "assistenzarztinnen-assistenzarzte-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium"
+          "assistenzarztinnen-assistenzarzte-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium",
+          "assistenzarztinnen-assistenzarzte-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-2"
         ],
         "fr": [
-          "assistenzarztinnen-assistenzarzte-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium"
+          "assistenzarztinnen-assistenzarzte-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium",
+          "assistenzarztinnen-assistenzarzte-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-2"
+        ],
+        "de": [
+          "assistenzarztinnen-assistenzarzte-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-2"
         ]
       },
       "firstSeenAt": "2026-10-28T09:14:49.188Z",
@@ -348,7 +363,7 @@
       },
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T11:01:48.984Z",
+      "validThrough": "2027-01-26T23:01:31.025Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -382,7 +397,7 @@
       "url": "https://www.klinikschuetzen.ch/ueber-uns/arbeiten-in-der-klinik#job-79Z21YVW",
       "source": "Klinik Schützen Rheinfelden Dedicated Parser (HTML in-page anchors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:01:48.983Z",
+      "crawledAt": "2026-12-23T23:01:31.025Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -413,13 +428,15 @@
           "assistenzarztinnen-assistenzarzte-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium"
         ],
         "en": [
-          "assistenzarztinnen-assistenzarzte-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-2"
-        ],
-        "fr": [
-          "assistenzarztinnen-assistenzarzte-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-2"
+          "assistenzarztinnen-assistenzarzte-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-2",
+          "assistenzarztinnen-assistenzarzte-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium"
         ],
         "de": [
           "assistenzarztinnen-assistenzarzte-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-2"
+        ],
+        "fr": [
+          "assistenzarztinnen-assistenzarzte-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-2",
+          "assistenzarztinnen-assistenzarzte-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium"
         ]
       },
       "firstSeenAt": "2026-11-26T21:15:26.486Z",
@@ -438,7 +455,7 @@
       },
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T11:01:48.983Z",
+      "validThrough": "2027-02-24T23:01:31.025Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -473,7 +490,7 @@
       "url": "https://www.klinikschuetzen.ch/ueber-uns/arbeiten-in-der-klinik#job-ZD453799",
       "source": "Klinik Schützen Rheinfelden Dedicated Parser (HTML in-page anchors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:01:48.982Z",
+      "crawledAt": "2026-12-23T23:01:31.024Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -522,7 +539,93 @@
       },
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-26T11:01:48.982Z",
+      "validThrough": "2027-02-25T23:01:31.024Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "klinik-schuetzen-d5fa5c308985",
+      "slug": "medico-a-specialista-in-psichiatria-e-psicoterapia-60-100-ambulatorio-rheinfelden-klinik-schutzen-rheinfelden",
+      "slugByLocale": {
+        "it": "medico-a-specialista-in-psichiatria-e-psicoterapia-60-100-ambulatorio-rheinfelden-klinik-schutzen-rheinfelden",
+        "en": "specialist-in-psychiatry-and-psychotherapy-60-100-ambulatorium-rheinfelden-klinik-schutzen-rheinfelden-rheinfelden",
+        "de": "facharztin-facharzt-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-rheinfelden",
+        "fr": "specialiste-en-psychiatrie-et-psychotherapie-60-a-100-klinik-schutzen-rheinfelden-rheinfelden"
+      },
+      "company": "Klinik Schützen Rheinfelden",
+      "companyKey": "klinik-schuetzen",
+      "companyDomain": "klinikschuetzen.ch",
+      "title": "Fachärztin / Facharzt für Psychiatrie und Psychotherapie (60–100%) Ambulatorium Rheinfelden",
+      "titleByLocale": {
+        "it": "Medico/a specialista in psichiatria e psicoterapia (60–100%) Ambulatorio Rheinfelden",
+        "en": "Specialist in psychiatry and psychotherapy (60–100%) Ambulatorium Rheinfelden",
+        "de": "Fachärztin / Facharzt für Psychiatrie und Psychotherapie (60–100%) Ambulatorium Rheinfelden",
+        "fr": "Spécialiste en psychiatrie et psychothérapie (60 à 100%)"
+      },
+      "description": "Aufmerksam und kompetent. Wir sind eine Privatklinik für Psychosomatik, Psychiatrie und Psychotherapie mit 108 Betten an zentraler Lage in Rheinfelden sowie zwei Ambulatorien in Rheinfelden und Aarau. Die Klinik ist von der FMH als Weiterbildungsstätte für den Facharzt für Psychiatrie und Psychotherapie (2 Jahre stationär, 2 Jahre ambulant), sowie von der SAPPM (2 Jahre), anerkannt.\nUnser Ambulatorium Rheinfelden befindet in schönen Räumen nahe des Bahnhofs und verfügt über ein grosses Einzugsgebiet. \n• Wir bieten ambulante psychiatrische Behandlungen und ambulante Psychotherapie mit verschiedenen methodischen Ansätzen für Erwachsene an.\nWir suchen per sofort oder nach Vereinbarung eine/n\nFachärztin / Facharzt für Psychiatrie und Psychotherapie (60–100%) Ambulatorium Rheinfelden\nZu Ihren vielfältigen \n• Aufgaben gehören die psychotherapeutische Fallführung und ärztliche Betreuung unserer Patientinnen und Patienten, die Mitwirkung bei der Weiterentwicklung des Behandlungsangebotes und die Supervision der Assistenzärztinnen und Assistenzärzten sowie Psychologinnen und Psychologen. Sie gestalten die Zusammenarbeit in einem interprofessionellen Team wesentlich mit und verfügen über sehr gute Team- und Kommunikationsfähigkeiten.\nWir bieten Ihnen ein interessantes, multiprofessionelles Arbeitsumfeld, zentral gelegene, angenehme Räumlichkeiten, hervorragende Bedingungen für psychotherapeutische Behandlungen und sehr attraktive Anstellungsbedingungen auf der Basis einer 43-Stunden-Woche mit 6 Wochen Ferien, vielfältige Fortbildungen sowie eine lebendige, austauschfreudige Betriebskultur mit abwechslungsreichen Anlässen für Mitarbeitende.\nFür weitere Auskünfte steht Ihnen unsere Chefärztin und Klinikdirektorin, Frau Dr. med. Katharina Gessler katharina.gessler@klinikschuetzen.ch , 061 836 26 62, gerne zur Verfügung.",
+      "descriptionByLocale": {
+        "it": "Attentivo e competente. Siamo una clinica privata per psicosomatica, psichiatria e psicoterapia con 108 letti in una posizione centrale a Rheinfelden e due ambulatorie a Rheinfelden e Aarau. La clinica è riconosciuta dalla FMH come centro di formazione per lo specialista in psichiatria e psicoterapia (2 anni di pazienti, 2 anni di ambulatorio), così come dal SAPPM (2 anni).\nIl nostro Ambulatorium Rheinfelden si trova in belle camere vicino alla stazione ferroviaria e ha una grande zona di cattura.\n• Offriamo trattamenti psichiatrici epatici e psicoterapia ambulatoriale con vari approcci metodologici per gli adulti.\nStiamo cercando un immediato o d'accordo\nSpecialista in psichiatria e psicoterapia (60-100%) Ambulatorium Rheinfelden\ne le loro varie\n• Compiti includono la gestione dei casi psicoterapeutici e l'assistenza medica dei nostri pazienti, la partecipazione all'ulteriore sviluppo dell'offerta di trattamento e la supervisione degli assistenti medici e psicologi. Essi svolgono un ruolo chiave nella formazione della cooperazione in un team interprofessionale e hanno ottime abilità di squadra e di comunicazione.\nVi offriamo un ambiente di lavoro interessante e multi-professionale, situato in posizione centrale, spazi piacevoli, condizioni eccellenti per i trattamenti psicoterapeutici e condizioni di lavoro molto interessanti sulla base di una settimana di 43 ore con 6 settimane di vacanze, formazione diversificata e una vivace, scambio-friendly cultura aziendale con vari eventi per i dipendenti.\nPer ulteriori informazioni, il nostro capo medico e direttore della clinica, Dr. med. Katharina Gessler katharina.gessler@klinikschuetzen.ch, 061 836 26 62, è disponibile.",
+        "en": "Attentive and competent. We are a private clinic for psychosomatics, psychiatry and psychotherapy with 108 beds at a central location in Rheinfelden as well as two ambulatories in Rheinfelden and Aarau. The clinic is recognised by the FMH as a training centre for the specialist in psychiatry and psychotherapy (2 years inpatient, 2 years outpatient), as well as by the SAPPM (2 years).\nOur Ambulatorium Rheinfelden is located in beautiful rooms near the train station and has a large catchment area.\n• We offer outpatient psychiatric treatments and outpatient psychotherapy with various methodological approaches for adults.\nWe are looking for an immediately or by agreement\nSpecialist in psychiatry and psychotherapy (60–100%) Ambulatorium Rheinfelden\nand their various\n• Tasks include psychotherapeutic case management and medical care of our patients, participation in the further development of the treatment offer and supervision of the assistant doctors and psychologists. They play a key role in shaping cooperation in an interprofessional team and have very good team and communication skills.\nWe offer you an interesting, multi-professional working environment, centrally located, pleasant spaces, excellent conditions for psychotherapeutic treatments and very attractive employment conditions on the basis of a 43-hour week with 6 weeks holidays, diverse training as well as a lively, exchange-friendly company culture with varied events for employees.\nFor further information, our chief physician and clinic director, Dr. med. Katharina Gessler katharina.gessler@klinikschuetzen.ch, 061 836 26 62, is available.",
+        "de": "Aufmerksam und kompetent. Wir sind eine Privatklinik für Psychosomatik, Psychiatrie und Psychotherapie mit 108 Betten an zentraler Lage in Rheinfelden sowie zwei Ambulatorien in Rheinfelden und Aarau. Die Klinik ist von der FMH als Weiterbildungsstätte für den Facharzt für Psychiatrie und Psychotherapie (2 Jahre stationär, 2 Jahre ambulant), sowie von der SAPPM (2 Jahre), anerkannt.\nUnser Ambulatorium Rheinfelden befindet in schönen Räumen nahe des Bahnhofs und verfügt über ein grosses Einzugsgebiet. \n• Wir bieten ambulante psychiatrische Behandlungen und ambulante Psychotherapie mit verschiedenen methodischen Ansätzen für Erwachsene an.\nWir suchen per sofort oder nach Vereinbarung eine/n\nFachärztin / Facharzt für Psychiatrie und Psychotherapie (60–100%) Ambulatorium Rheinfelden\nZu Ihren vielfältigen \n• Aufgaben gehören die psychotherapeutische Fallführung und ärztliche Betreuung unserer Patientinnen und Patienten, die Mitwirkung bei der Weiterentwicklung des Behandlungsangebotes und die Supervision der Assistenzärztinnen und Assistenzärzten sowie Psychologinnen und Psychologen. Sie gestalten die Zusammenarbeit in einem interprofessionellen Team wesentlich mit und verfügen über sehr gute Team- und Kommunikationsfähigkeiten.\nWir bieten Ihnen ein interessantes, multiprofessionelles Arbeitsumfeld, zentral gelegene, angenehme Räumlichkeiten, hervorragende Bedingungen für psychotherapeutische Behandlungen und sehr attraktive Anstellungsbedingungen auf der Basis einer 43-Stunden-Woche mit 6 Wochen Ferien, vielfältige Fortbildungen sowie eine lebendige, austauschfreudige Betriebskultur mit abwechslungsreichen Anlässen für Mitarbeitende.\nFür weitere Auskünfte steht Ihnen unsere Chefärztin und Klinikdirektorin, Frau Dr. med. Katharina Gessler katharina.gessler@klinikschuetzen.ch , 061 836 26 62, gerne zur Verfügung.",
+        "fr": "Attentif et compétent. Nous sommes une clinique privée pour la psychosomatique, la psychiatrie et la psychothérapie avec 108 lits à un emplacement central à Rheinfelden ainsi que deux ambulatoires à Rheinfelden et Aarau. La clinique est reconnue par la FMH comme un centre de formation pour le spécialiste de la psychiatrie et de la psychothérapie (2 ans de hospitalisation, 2 ans de consultation externe), ainsi que par le SAPPM (2 ans).\nNotre Ambulatorium Rheinfelden est situé dans de belles chambres près de la gare et dispose d'un grand bassin versant.\n• Nous offrons des traitements psychiatriques ambulatoires et une psychothérapie ambulatoire avec différentes approches méthodologiques pour les adultes.\nNous cherchons immédiatement ou par accord\nSpécialiste en psychiatrie et psychothérapie (60 à 100%)\net leurs divers\n• Les tâches comprennent la gestion des cas psychothérapeutiques et les soins médicaux de nos patients, la participation à la poursuite du développement de l'offre de traitement et la supervision des médecins adjoints et des psychologues. Ils jouent un rôle clé dans la formation de la coopération au sein d'une équipe interprofessionnelle et possèdent de très bonnes compétences en matière d'équipe et de communication.\nNous vous offrons un environnement de travail intéressant et multiprofessionnel, situé au centre, des espaces agréables, d'excellentes conditions pour les traitements psychothérapeutiques et des conditions d'emploi très attrayantes sur la base d'une semaine de 43 heures avec 6 semaines de vacances, une formation variée ainsi qu'une culture d'entreprise animée et conviviale avec des événements variés pour les employés.\nPour de plus amples renseignements, notre médecin en chef et directeur de clinique, le Dr Med. Katharina Gessler katharina.gessler@klinikschuetzen.ch, 061 836 26 62, est disponible."
+      },
+      "needsRetranslation": false,
+      "location": "Rheinfelden",
+      "canton": "AG",
+      "url": "https://www.klinikschuetzen.ch/ueber-uns/arbeiten-in-der-klinik#job-6HFZK2A2",
+      "source": "Klinik Schützen Rheinfelden Dedicated Parser (HTML in-page anchors)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-23T23:01:31.023Z",
+      "addressLocality": "Rheinfelden",
+      "addressRegion": "AG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "4310",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.klinikschuetzen.ch/ueber-uns/arbeiten-in-der-klinik#job-6HFZK2A2",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "facharztin-facharzt-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-rheinfelden",
+        "facharztin-facharzt-per-psychiatrie-e-psychotherapie-60-100-ambulatorium-rheinfelden-klinik-schutzen-rheinfelden"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "facharztin-facharzt-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-rheinfelden",
+          "facharztin-facharzt-per-psychiatrie-e-psychotherapie-60-100-ambulatorium-rheinfelden-klinik-schutzen-rheinfelden"
+        ],
+        "en": [
+          "facharztin-facharzt-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-rheinfelden"
+        ],
+        "fr": [
+          "facharztin-facharzt-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-rheinfelden"
+        ]
+      },
+      "firstSeenAt": "2026-12-02T14:53:14.059Z",
+      "salaryMin": 88000,
+      "salaryMax": 123000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 88000,
+          "maxValue": 123000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Rheinfelden",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-02T23:01:31.023Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -557,7 +660,7 @@
       "url": "https://www.klinikschuetzen.ch/ueber-uns/arbeiten-in-der-klinik#job-M3C0TH7R",
       "source": "Klinik Schützen Rheinfelden Dedicated Parser (HTML in-page anchors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:01:48.981Z",
+      "crawledAt": "2026-12-23T23:01:31.022Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -613,42 +716,41 @@
       },
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T11:01:48.981Z",
+      "validThrough": "2027-03-02T23:01:31.022Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "klinik-schuetzen-d5fa5c308985",
-      "slug": "medico-a-specialista-in-psichiatria-e-psicoterapia-60-100-ambulatorio-rheinfelden-klinik-schutzen-rheinfelden",
+      "id": "klinik-schuetzen-5976b9ae60a9",
+      "slug": "dipl-infermiera-infermiera-specialista-hf-fh-klinik-schutzen-rheinfelden-rheinfelden",
       "slugByLocale": {
-        "it": "medico-a-specialista-in-psichiatria-e-psicoterapia-60-100-ambulatorio-rheinfelden-klinik-schutzen-rheinfelden",
-        "en": "specialist-in-psychiatry-and-psychotherapy-60-100-ambulatorium-rheinfelden-klinik-schutzen-rheinfelden-rheinfelden",
-        "de": "facharztin-facharzt-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-rheinfelden",
-        "fr": "specialiste-en-psychiatrie-et-psychotherapie-60-a-100-klinik-schutzen-rheinfelden-rheinfelden"
+        "it": "dipl-infermiera-infermiera-specialista-hf-fh-klinik-schutzen-rheinfelden-rheinfelden",
+        "en": "dipl-pflegefachfrau-pflegefachmann-hf-fh-klinik-schuetzen-rheinfelden",
+        "de": "dipl-pflegefachfrau-pflegefachmann-hf-fh-klinik-schuetzen-rheinfelden",
+        "fr": "dipl-pflegefachfrau-pflegefachmann-hf-fh-klinik-schuetzen-rheinfelden"
       },
       "company": "Klinik Schützen Rheinfelden",
       "companyKey": "klinik-schuetzen",
       "companyDomain": "klinikschuetzen.ch",
-      "title": "Fachärztin / Facharzt für Psychiatrie und Psychotherapie (60–100%) Ambulatorium Rheinfelden",
+      "title": "Dipl. Pflegefachfrau / Pflegefachmann HF/FH",
       "titleByLocale": {
-        "it": "Medico/a specialista in psichiatria e psicoterapia (60–100%) Ambulatorio Rheinfelden",
-        "en": "Specialist in psychiatry and psychotherapy (60–100%) Ambulatorium Rheinfelden",
-        "de": "Fachärztin / Facharzt für Psychiatrie und Psychotherapie (60–100%) Ambulatorium Rheinfelden",
-        "fr": "Spécialiste en psychiatrie et psychothérapie (60 à 100%)"
+        "de": "Dipl. Pflegefachfrau / Pflegefachmann HF/FH",
+        "it": "Dipl. Infermiera / Infermiera specialista HF/FH",
+        "en": "Dipl. Nurse / Nurse specialist HF/FH",
+        "fr": "Dipl. Infirmière / Infirmière spécialiste HF/FH"
       },
-      "description": "Aufmerksam und kompetent. Wir sind eine Privatklinik für Psychosomatik, Psychiatrie und Psychotherapie mit 108 Betten an zentraler Lage in Rheinfelden sowie zwei Ambulatorien in Rheinfelden und Aarau. Die Klinik ist von der FMH als Weiterbildungsstätte für den Facharzt für Psychiatrie und Psychotherapie (2 Jahre stationär, 2 Jahre ambulant), sowie von der SAPPM (2 Jahre), anerkannt.\nUnser Ambulatorium Rheinfelden befindet in schönen Räumen nahe des Bahnhofs und verfügt über ein grosses Einzugsgebiet. \n• Wir bieten ambulante psychiatrische Behandlungen und ambulante Psychotherapie mit verschiedenen methodischen Ansätzen für Erwachsene an.\nWir suchen per sofort oder nach Vereinbarung eine/n\nFachärztin / Facharzt für Psychiatrie und Psychotherapie (60–100%) Ambulatorium Rheinfelden\nZu Ihren vielfältigen \n• Aufgaben gehören die psychotherapeutische Fallführung und ärztliche Betreuung unserer Patientinnen und Patienten, die Mitwirkung bei der Weiterentwicklung des Behandlungsangebotes und die Supervision der Assistenzärztinnen und Assistenzärzten sowie Psychologinnen und Psychologen. Sie gestalten die Zusammenarbeit in einem interprofessionellen Team wesentlich mit und verfügen über sehr gute Team- und Kommunikationsfähigkeiten.\nWir bieten Ihnen ein interessantes, multiprofessionelles Arbeitsumfeld, zentral gelegene, angenehme Räumlichkeiten, hervorragende Bedingungen für psychotherapeutische Behandlungen und sehr attraktive Anstellungsbedingungen auf der Basis einer 43-Stunden-Woche mit 6 Wochen Ferien, vielfältige Fortbildungen sowie eine lebendige, austauschfreudige Betriebskultur mit abwechslungsreichen Anlässen für Mitarbeitende.\nFür weitere Auskünfte steht Ihnen unsere Chefärztin und Klinikdirektorin, Frau Dr. med. Katharina Gessler katharina.gessler@klinikschuetzen.ch , 061 836 26 62, gerne zur Verfügung.",
+      "description": "Aufmerksam und kompetent. Ihre Leidenschaft ist die Patientenbetreuung? In unserem einzigartigen «Klinik im Hotel»-Konzept arbeiten Sie in modernen Räumlichkeiten mit viel Ambiente an zentraler Lage. Die Klinik Schützen ist eine führende Privatklinik für Psychosomatik, Psychiatrie und Psychotherapie mit 108 Betten.\nZur Ergänzung unseres Pflegepools an unserem Standort in Rheinfelden suchen wir per sofort oder nach Vereinbarung eine dipl. Pflegefachperson HF für Einsätze auf allen Abteilungen unserer Klinik im Tag- und / oder Nachtdienst. Bestimmen Sie selbst, wann und wieviel Sie arbeiten!\nDipl. Pflegefachfrau / Pflegefachmann HF/FH\nIhre Aufgaben\n• Sie übernehmen die bedarfsgerechte Pflege und Betreuung von Patientinnen und Patienten mit psychischen Erkrankungen auf verschiedenen Abteilungen\n• Sie gewährleisten eine fachgerechte und situationsangepasste Umsetzung pflegerischer Massnahmen im jeweiligen Einsatzbereich\n• Sie arbeiten sich rasch in neue Teams und Settings ein und stellen eine kontinuierliche Pflegequalität trotz wechselnder Einsätze sicher\n• Sie dokumentieren pflegerische Leistungen nachvollziehbar und tragen zu einem sicheren und strukturierten Pflegeprozess bei\n• Sie unterstützen die Teams vor Ort und leisten einen Beitrag zu einem stabilen und therapeutisch unterstützenden Milieu\nDas bringen Sie mit\n• Ein vom SRK Anerkanntes Diplom als dipl. Pflegefachfrau / dipl. Pflegefachmann HF oder FH\n• Erfahrung im Fachbereich Psychiatrie von Vorteil\n• Hohe Flexibilität und Bereitschaft für wechselnde Einsätze auf unterschiedlichen Abteilungen\n• Selbstständig, strukturierte und verantwortungsbewusste Arbeitsweise\nUnseren über 400 Mitarbeitenden bieten wir\n• Ein attraktives Arbeitsumfeld in familiärer Atmosphäre mit Du-Kultur und vielen Mitarbeitendenanlässen\n• Regelmässige Supervision, interne Fortbildungen und eine bezahlte Weiterbildungswoche\n• Mitarbeiterfrühstück und vergünstigte Verpflegung in unseren Hotelrestaurants\n• 6 Wochen Ferien sowie die Möglichkeit auf unbezahlte Ferien\n• Ein vielseitiges Angebot zur Gesundheitsförderung\nBei Fragen steht Ihnen Frau Cornelia Garske, Abteilungsleiterin Pflege, T 061 836 24 26 60 gerne zur Verfügung.",
       "descriptionByLocale": {
-        "it": "Attentivo e competente. Siamo una clinica privata per psicosomatica, psichiatria e psicoterapia con 108 letti in una posizione centrale a Rheinfelden e due ambulatorie a Rheinfelden e Aarau. La clinica è riconosciuta dalla FMH come centro di formazione per lo specialista in psichiatria e psicoterapia (2 anni di pazienti, 2 anni di ambulatorio), così come dal SAPPM (2 anni).\nIl nostro Ambulatorium Rheinfelden si trova in belle camere vicino alla stazione ferroviaria e ha una grande zona di cattura.\n• Offriamo trattamenti psichiatrici epatici e psicoterapia ambulatoriale con vari approcci metodologici per gli adulti.\nStiamo cercando un immediato o d'accordo\nSpecialista in psichiatria e psicoterapia (60-100%) Ambulatorium Rheinfelden\ne le loro varie\n• Compiti includono la gestione dei casi psicoterapeutici e l'assistenza medica dei nostri pazienti, la partecipazione all'ulteriore sviluppo dell'offerta di trattamento e la supervisione degli assistenti medici e psicologi. Essi svolgono un ruolo chiave nella formazione della cooperazione in un team interprofessionale e hanno ottime abilità di squadra e di comunicazione.\nVi offriamo un ambiente di lavoro interessante e multi-professionale, situato in posizione centrale, spazi piacevoli, condizioni eccellenti per i trattamenti psicoterapeutici e condizioni di lavoro molto interessanti sulla base di una settimana di 43 ore con 6 settimane di vacanze, formazione diversificata e una vivace, scambio-friendly cultura aziendale con vari eventi per i dipendenti.\nPer ulteriori informazioni, il nostro capo medico e direttore della clinica, Dr. med. Katharina Gessler katharina.gessler@klinikschuetzen.ch, 061 836 26 62, è disponibile.",
-        "en": "Attentive and competent. We are a private clinic for psychosomatics, psychiatry and psychotherapy with 108 beds at a central location in Rheinfelden as well as two ambulatories in Rheinfelden and Aarau. The clinic is recognised by the FMH as a training centre for the specialist in psychiatry and psychotherapy (2 years inpatient, 2 years outpatient), as well as by the SAPPM (2 years).\nOur Ambulatorium Rheinfelden is located in beautiful rooms near the train station and has a large catchment area.\n• We offer outpatient psychiatric treatments and outpatient psychotherapy with various methodological approaches for adults.\nWe are looking for an immediately or by agreement\nSpecialist in psychiatry and psychotherapy (60–100%) Ambulatorium Rheinfelden\nand their various\n• Tasks include psychotherapeutic case management and medical care of our patients, participation in the further development of the treatment offer and supervision of the assistant doctors and psychologists. They play a key role in shaping cooperation in an interprofessional team and have very good team and communication skills.\nWe offer you an interesting, multi-professional working environment, centrally located, pleasant spaces, excellent conditions for psychotherapeutic treatments and very attractive employment conditions on the basis of a 43-hour week with 6 weeks holidays, diverse training as well as a lively, exchange-friendly company culture with varied events for employees.\nFor further information, our chief physician and clinic director, Dr. med. Katharina Gessler katharina.gessler@klinikschuetzen.ch, 061 836 26 62, is available.",
-        "de": "Aufmerksam und kompetent. Wir sind eine Privatklinik für Psychosomatik, Psychiatrie und Psychotherapie mit 108 Betten an zentraler Lage in Rheinfelden sowie zwei Ambulatorien in Rheinfelden und Aarau. Die Klinik ist von der FMH als Weiterbildungsstätte für den Facharzt für Psychiatrie und Psychotherapie (2 Jahre stationär, 2 Jahre ambulant), sowie von der SAPPM (2 Jahre), anerkannt.\nUnser Ambulatorium Rheinfelden befindet in schönen Räumen nahe des Bahnhofs und verfügt über ein grosses Einzugsgebiet. \n• Wir bieten ambulante psychiatrische Behandlungen und ambulante Psychotherapie mit verschiedenen methodischen Ansätzen für Erwachsene an.\nWir suchen per sofort oder nach Vereinbarung eine/n\nFachärztin / Facharzt für Psychiatrie und Psychotherapie (60–100%) Ambulatorium Rheinfelden\nZu Ihren vielfältigen \n• Aufgaben gehören die psychotherapeutische Fallführung und ärztliche Betreuung unserer Patientinnen und Patienten, die Mitwirkung bei der Weiterentwicklung des Behandlungsangebotes und die Supervision der Assistenzärztinnen und Assistenzärzten sowie Psychologinnen und Psychologen. Sie gestalten die Zusammenarbeit in einem interprofessionellen Team wesentlich mit und verfügen über sehr gute Team- und Kommunikationsfähigkeiten.\nWir bieten Ihnen ein interessantes, multiprofessionelles Arbeitsumfeld, zentral gelegene, angenehme Räumlichkeiten, hervorragende Bedingungen für psychotherapeutische Behandlungen und sehr attraktive Anstellungsbedingungen auf der Basis einer 43-Stunden-Woche mit 6 Wochen Ferien, vielfältige Fortbildungen sowie eine lebendige, austauschfreudige Betriebskultur mit abwechslungsreichen Anlässen für Mitarbeitende.\nFür weitere Auskünfte steht Ihnen unsere Chefärztin und Klinikdirektorin, Frau Dr. med. Katharina Gessler katharina.gessler@klinikschuetzen.ch , 061 836 26 62, gerne zur Verfügung.",
-        "fr": "Attentif et compétent. Nous sommes une clinique privée pour la psychosomatique, la psychiatrie et la psychothérapie avec 108 lits à un emplacement central à Rheinfelden ainsi que deux ambulatoires à Rheinfelden et Aarau. La clinique est reconnue par la FMH comme un centre de formation pour le spécialiste de la psychiatrie et de la psychothérapie (2 ans de hospitalisation, 2 ans de consultation externe), ainsi que par le SAPPM (2 ans).\nNotre Ambulatorium Rheinfelden est situé dans de belles chambres près de la gare et dispose d'un grand bassin versant.\n• Nous offrons des traitements psychiatriques ambulatoires et une psychothérapie ambulatoire avec différentes approches méthodologiques pour les adultes.\nNous cherchons immédiatement ou par accord\nSpécialiste en psychiatrie et psychothérapie (60 à 100%)\net leurs divers\n• Les tâches comprennent la gestion des cas psychothérapeutiques et les soins médicaux de nos patients, la participation à la poursuite du développement de l'offre de traitement et la supervision des médecins adjoints et des psychologues. Ils jouent un rôle clé dans la formation de la coopération au sein d'une équipe interprofessionnelle et possèdent de très bonnes compétences en matière d'équipe et de communication.\nNous vous offrons un environnement de travail intéressant et multiprofessionnel, situé au centre, des espaces agréables, d'excellentes conditions pour les traitements psychothérapeutiques et des conditions d'emploi très attrayantes sur la base d'une semaine de 43 heures avec 6 semaines de vacances, une formation variée ainsi qu'une culture d'entreprise animée et conviviale avec des événements variés pour les employés.\nPour de plus amples renseignements, notre médecin en chef et directeur de clinique, le Dr Med. Katharina Gessler katharina.gessler@klinikschuetzen.ch, 061 836 26 62, est disponible."
+        "de": "Aufmerksam und kompetent. Ihre Leidenschaft ist die Patientenbetreuung? In unserem einzigartigen «Klinik im Hotel»-Konzept arbeiten Sie in modernen Räumlichkeiten mit viel Ambiente an zentraler Lage. Die Klinik Schützen ist eine führende Privatklinik für Psychosomatik, Psychiatrie und Psychotherapie mit 108 Betten.\nZur Ergänzung unseres Pflegepools an unserem Standort in Rheinfelden suchen wir per sofort oder nach Vereinbarung eine dipl. Pflegefachperson HF für Einsätze auf allen Abteilungen unserer Klinik im Tag- und / oder Nachtdienst. Bestimmen Sie selbst, wann und wieviel Sie arbeiten!\nDipl. Pflegefachfrau / Pflegefachmann HF/FH\nIhre Aufgaben\n• Sie übernehmen die bedarfsgerechte Pflege und Betreuung von Patientinnen und Patienten mit psychischen Erkrankungen auf verschiedenen Abteilungen\n• Sie gewährleisten eine fachgerechte und situationsangepasste Umsetzung pflegerischer Massnahmen im jeweiligen Einsatzbereich\n• Sie arbeiten sich rasch in neue Teams und Settings ein und stellen eine kontinuierliche Pflegequalität trotz wechselnder Einsätze sicher\n• Sie dokumentieren pflegerische Leistungen nachvollziehbar und tragen zu einem sicheren und strukturierten Pflegeprozess bei\n• Sie unterstützen die Teams vor Ort und leisten einen Beitrag zu einem stabilen und therapeutisch unterstützenden Milieu\nDas bringen Sie mit\n• Ein vom SRK Anerkanntes Diplom als dipl. Pflegefachfrau / dipl. Pflegefachmann HF oder FH\n• Erfahrung im Fachbereich Psychiatrie von Vorteil\n• Hohe Flexibilität und Bereitschaft für wechselnde Einsätze auf unterschiedlichen Abteilungen\n• Selbstständig, strukturierte und verantwortungsbewusste Arbeitsweise\nUnseren über 400 Mitarbeitenden bieten wir\n• Ein attraktives Arbeitsumfeld in familiärer Atmosphäre mit Du-Kultur und vielen Mitarbeitendenanlässen\n• Regelmässige Supervision, interne Fortbildungen und eine bezahlte Weiterbildungswoche\n• Mitarbeiterfrühstück und vergünstigte Verpflegung in unseren Hotelrestaurants\n• 6 Wochen Ferien sowie die Möglichkeit auf unbezahlte Ferien\n• Ein vielseitiges Angebot zur Gesundheitsförderung\nBei Fragen steht Ihnen Frau Cornelia Garske, Abteilungsleiterin Pflege, T 061 836 24 26 60 gerne zur Verfügung.",
+        "it": "Attentivo e competente. La tua passione e' la cura dei pazienti? Nel nostro concetto unico “Clinic in Hotel”, si lavora in locali moderni con un sacco di ambiente in una posizione centrale. Klinik Schützen è una clinica privata leader per la psicosomatica, la psichiatria e la psicoterapia con 108 letti.\nPer integrare il nostro pool di assistenza nella nostra posizione a Rheinfelden, stiamo cercando un dipl immediatamente o di accordo. HF infermiera per incarichi in tutti i dipartimenti della nostra clinica il giorno e / o servizio notturno. Determina quando e quanto lavori!\nDipl. Infermiera / Infermiera specialista HF/FH\nI loro compiti\n• Si occupano della cura e della cura dei pazienti con malattie mentali in vari dipartimenti\n• Essi assicurano un'applicazione professionale e situzionalmente adattata delle misure di allattamento nel rispettivo campo di applicazione\n• Lavorano rapidamente in nuovi team e impostazioni e assicurano una qualità continua di cura nonostante le mutevoli missioni\n• Documentano i servizi di cura in modo comprensibile e contribuiscono ad un processo di cura sicuro e strutturato\n• Sostengono le squadre in loco e contribuiscono ad un ambiente stabile e terapeutico\nQuesto è ciò che portano con loro.\n• Un diploma riconosciuto dalla SRC come dipl. Infermieristica professionale / dipl. Infermieristica professionale HF o FH\n• L'esperienza nella psichiatria è benefica\n• Elevata flessibilità e prontezza per cambiare le assegnazioni in diversi reparti\n• Metodi di lavoro autonomi, strutturati e responsabili\nOffriamo i nostri più di 400 dipendenti\n• Un ambiente di lavoro attraente in un'atmosfera familiare con una du-culture e molti eventi dei dipendenti\n• Supervisione regolare, formazione interna e una settimana di formazione a pagamento\n• Colazione personale e cibo scontato nei nostri ristoranti di hotel\n• 6 settimane vacanze e la possibilità di vacanze non pagate\n• Un'offerta versatile per la promozione della salute\nSe avete domande, la signora Cornelia Garske, responsabile della cura del Dipartimento, T 061 836 24 26 60 è a vostra disposizione.",
+        "en": "Attentive and competent. Your passion is patient care? In our unique “Clinic in the Hotel” concept, you work in modern premises with a lot of ambience at a central location. Klinik Schützen is a leading private clinic for psychosomatics, psychiatry and psychotherapy with 108 beds.\nTo supplement our care pool at our location in Rheinfelden, we are looking for a dipl immediately or by agreement. HF nurse for assignments in all departments of our clinic on day and / or night duty. Determine when and how much you work!\nDipl. Nurse / Nurse specialist HF/FH\nTheir tasks\n• They take over the needs-based care and care of patients with mental illnesses in various departments\n• They ensure a professional and situationally adapted implementation of nursing measures in the respective application area\n• They work quickly into new teams and settings and ensure a continuous quality of care despite changing missions\n• They document nursing services in a comprehensible way and contribute to a safe and structured care process\n• They support the teams on site and contribute to a stable and therapeutically supportive environment\nThis is what they bring with them.\n• A diploma recognized by the SRC as a dipl. Nursing professional / dipl. Nursing professional HF or FH\n• Experience in psychiatry is beneficial\n• High flexibility and readiness for changing assignments in different departments\n• Self-employed, structured and responsible working methods\nWe offer our more than 400 employees\n• An attractive working environment in a family atmosphere with a du-culture and many employee events\n• Regular supervision, internal training and a paid training week\n• Staff breakfast and discounted food in our hotel restaurants\n• 6 weeks holidays as well as the possibility of unpaid holidays\n• A versatile offer for health promotion\nIf you have any questions, Mrs. Cornelia Garske, Head of Department Care, T 061 836 24 26 60 is at your disposal.",
+        "fr": "Attentifs et compétents. Votre passion, c'est les soins aux patients ? Dans notre concept unique de clinique dans l'hôtel, vous travaillez dans des locaux modernes avec beaucoup d'ambiance à un emplacement central. Klinik Schützen est une clinique privée de pointe pour la psychosomatique, la psychiatrie et la psychothérapie avec 108 lits.\nPour compléter notre piscine de soins à notre emplacement à Rheinfelden, nous cherchons un dipl immédiatement ou par accord. Infirmière HF pour les affectations dans tous les départements de notre clinique en service de jour et / ou de nuit. Déterminez quand et combien vous travaillez!\nDipl. Infirmière / Infirmière spécialiste HF/FH\nLeurs tâches\n• Ils prennent en charge les soins axés sur les besoins des patients atteints de maladies mentales dans divers départements\n• Ils assurent une mise en œuvre professionnelle et adaptée à la situation des mesures de soins infirmiers dans le domaine d'application respectif\n• Ils travaillent rapidement dans de nouvelles équipes et de nouveaux cadres et assurent une qualité continue des soins malgré l'évolution des missions.\n• Ils documentent les services infirmiers de manière compréhensible et contribuent à un processus de soins sécuritaire et structuré.\n• Ils soutiennent les équipes sur place et contribuent à un environnement stable et thérapeutique\nC'est ce qu'ils apportent avec eux.\n• Diplôme reconnu par le SRC comme dipl. Soins infirmiers professionnels / dipl. Soins infirmiers professionnels HF ou FH\n• L'expérience en psychiatrie est bénéfique\n• Une grande souplesse et une grande disponibilité pour changer les affectations dans différents ministères\n• Méthodes de travail indépendantes, structurées et responsables\nNous offrons plus de 400 employés\n• Un environnement de travail attrayant dans une ambiance familiale avec une du-culture et de nombreux événements d'employés\n• Supervision régulière, formation interne et semaine de formation rémunérée\n• Petit déjeuner du personnel et nourriture à prix réduit dans nos restaurants de l'hôtel\n• 6 semaines de vacances ainsi que la possibilité de congés non payés\n• Une offre polyvalente pour la promotion de la santé\nSi vous avez des questions, Mme Cornelia Garske, Chef de service, T 061 836 24 26 60 est à votre disposition."
       },
-      "needsRetranslation": false,
       "location": "Rheinfelden",
       "canton": "AG",
-      "url": "https://www.klinikschuetzen.ch/ueber-uns/arbeiten-in-der-klinik#job-6HFZK2A2",
+      "url": "https://www.klinikschuetzen.ch/ueber-uns/arbeiten-in-der-klinik#job-QT3WL84C",
       "source": "Klinik Schützen Rheinfelden Dedicated Parser (HTML in-page anchors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:01:48.979Z",
+      "crawledAt": "2026-12-23T23:01:31.020Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -656,7 +758,7 @@
       "postalCode": "4310",
       "category": "Sanità / Ospedali",
       "contract": "full-time",
-      "employmentType": "FULL_TIME",
+      "employmentType": "OTHER",
       "experienceLevel": "mid",
       "sector": "Sanità / Ospedali",
       "currency": "CHF",
@@ -664,26 +766,9 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "applyUrl": "https://www.klinikschuetzen.ch/ueber-uns/arbeiten-in-der-klinik#job-6HFZK2A2",
+      "applyUrl": "https://www.klinikschuetzen.ch/ueber-uns/arbeiten-in-der-klinik#job-QT3WL84C",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "facharztin-facharzt-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-rheinfelden",
-        "facharztin-facharzt-per-psychiatrie-e-psychotherapie-60-100-ambulatorium-rheinfelden-klinik-schutzen-rheinfelden"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "facharztin-facharzt-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-rheinfelden",
-          "facharztin-facharzt-per-psychiatrie-e-psychotherapie-60-100-ambulatorium-rheinfelden-klinik-schutzen-rheinfelden"
-        ],
-        "en": [
-          "facharztin-facharzt-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-rheinfelden"
-        ],
-        "fr": [
-          "facharztin-facharzt-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-rheinfelden"
-        ]
-      },
-      "firstSeenAt": "2026-12-02T14:53:14.059Z",
       "salaryMin": 88000,
       "salaryMax": 123000,
       "salarySource": "estimated",
@@ -699,8 +784,18 @@
       },
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T11:01:48.979Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-03-23T23:01:31.020Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-23T14:40:38.185Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-pflegefachmann-hf-fh-klinik-schuetzen-rheinfelden"
+        ]
+      },
+      "needsRetranslation": false,
+      "previousSlugs": [
+        "dipl-pflegefachfrau-pflegefachmann-hf-fh-klinik-schuetzen-rheinfelden"
+      ]
     }
   ]
 }

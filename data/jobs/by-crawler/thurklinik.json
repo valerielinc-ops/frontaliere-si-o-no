@@ -1,7 +1,7 @@
 {
   "crawlerKey": "thurklinik",
-  "assembledAt": "2026-12-22T09:59:37.080Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-23T21:09:48.643Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "thurklinik-ee3cedcefcbf",
@@ -36,7 +36,7 @@
       "url": "https://thurklinik.ch/stellen/lehrstelle-fachfrau-fachmann-gesundheit-efz-fage/",
       "source": "Thurklinik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:59:33.261Z",
+      "crawledAt": "2026-12-23T21:09:45.206Z",
       "addressLocality": "Niederuzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -72,16 +72,16 @@
         ]
       },
       "firstSeenAt": "2026-12-04T21:22:24.834Z",
-      "salaryMin": 73000,
-      "salaryMax": 102000,
+      "salaryMin": 8900,
+      "salaryMax": 15100,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
-          "maxValue": 102000,
+          "minValue": 8900,
+          "maxValue": 15100,
           "unitText": "YEAR"
         }
       },
@@ -101,7 +101,7 @@
       },
       "streetAddress": "Bahnhofstrasse 123a",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-05T09:59:33.261Z",
+      "validThrough": "2027-03-05T21:09:45.206Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -137,7 +137,7 @@
       "url": "https://thurklinik.ch/stellen/medizinische-praxisassistentin-mpa-praxisgemeinschaft/",
       "source": "Thurklinik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:59:32.365Z",
+      "crawledAt": "2026-12-23T21:09:44.326Z",
       "addressLocality": "Niederuzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -200,7 +200,7 @@
       },
       "streetAddress": "Bahnhofstrasse 123a",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-27T09:59:32.365Z",
+      "validThrough": "2027-02-27T21:09:44.326Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -236,7 +236,7 @@
       "url": "https://thurklinik.ch/stellen/dipl-pflegefachperson-hf/",
       "source": "Thurklinik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:59:31.179Z",
+      "crawledAt": "2026-12-23T21:09:43.474Z",
       "addressLocality": "Niederuzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -299,7 +299,7 @@
       },
       "streetAddress": "Bahnhofstrasse 123a",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T09:59:31.179Z",
+      "validThrough": "2027-01-22T21:09:43.474Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -335,7 +335,7 @@
       "url": "https://thurklinik.ch/stellen/leitung-pflege-hf-fh/",
       "source": "Thurklinik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:59:30.694Z",
+      "crawledAt": "2026-12-23T21:09:42.609Z",
       "addressLocality": "Niederuzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -398,7 +398,7 @@
       },
       "streetAddress": "Bahnhofstrasse 123a",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-16T09:59:30.694Z",
+      "validThrough": "2027-02-16T21:09:42.609Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -434,7 +434,7 @@
       "url": "https://thurklinik.ch/stellen/dipl-anaesthesiepflege/",
       "source": "Thurklinik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:59:30.177Z",
+      "crawledAt": "2026-12-23T21:09:41.738Z",
       "addressLocality": "Niederuzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -501,7 +501,7 @@
       },
       "streetAddress": "Bahnhofstrasse 123a",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T09:59:30.177Z",
+      "validThrough": "2027-01-22T21:09:41.738Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -537,7 +537,7 @@
       "url": "https://thurklinik.ch/stellen/lagerungspflege-springer-op/",
       "source": "Thurklinik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:59:29.618Z",
+      "crawledAt": "2026-12-23T21:09:40.841Z",
       "addressLocality": "Niederuzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -602,7 +602,7 @@
       },
       "streetAddress": "Bahnhofstrasse 123a",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-27T09:59:29.618Z",
+      "validThrough": "2027-02-27T21:09:40.841Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -638,7 +638,7 @@
       "url": "https://thurklinik.ch/stellen/fachperson-operationstechnik-hf-toa/",
       "source": "Thurklinik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:59:28.770Z",
+      "crawledAt": "2026-12-23T21:09:39.928Z",
       "addressLocality": "Niederuzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -703,7 +703,7 @@
       },
       "streetAddress": "Bahnhofstrasse 123a",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-27T09:59:28.770Z",
+      "validThrough": "2027-02-27T21:09:39.928Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -739,7 +739,7 @@
       "url": "https://thurklinik.ch/stellen/leitung-op-fachperson-operationstechnik/",
       "source": "Thurklinik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:59:27.781Z",
+      "crawledAt": "2026-12-23T21:09:38.998Z",
       "addressLocality": "Niederuzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -802,7 +802,7 @@
       },
       "streetAddress": "Bahnhofstrasse 123a",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T09:59:27.781Z",
+      "validThrough": "2027-01-22T21:09:38.998Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -838,7 +838,7 @@
       "url": "https://thurklinik.ch/stellen/schmerzspezialist-ssipm/",
       "source": "Thurklinik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:59:26.804Z",
+      "crawledAt": "2026-12-23T21:09:38.000Z",
       "addressLocality": "Niederuzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -903,7 +903,7 @@
       },
       "streetAddress": "Bahnhofstrasse 123a",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-27T09:59:26.804Z",
+      "validThrough": "2027-02-27T21:09:38.000Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -939,7 +939,7 @@
       "url": "https://thurklinik.ch/stellen/hausaerztinnen-hausaerzte/",
       "source": "Thurklinik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:59:26.302Z",
+      "crawledAt": "2026-12-23T21:09:37.165Z",
       "addressLocality": "Niederuzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1004,7 +1004,7 @@
       },
       "streetAddress": "Bahnhofstrasse 123a",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-27T09:59:26.302Z",
+      "validThrough": "2027-02-27T21:09:37.165Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1040,7 +1040,7 @@
       "url": "https://thurklinik.ch/stellen/facharzt-gynaekologie/",
       "source": "Thurklinik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:59:25.400Z",
+      "crawledAt": "2026-12-23T21:09:36.256Z",
       "addressLocality": "Niederuzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1103,7 +1103,7 @@
       },
       "streetAddress": "Bahnhofstrasse 123a",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-27T09:59:25.400Z",
+      "validThrough": "2027-02-27T21:09:36.256Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1139,7 +1139,7 @@
       "url": "https://thurklinik.ch/stellen/fachaerzte-praxisgemeinschaft/",
       "source": "Thurklinik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:59:24.876Z",
+      "crawledAt": "2026-12-23T21:09:35.397Z",
       "addressLocality": "Niederuzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1204,7 +1204,7 @@
       },
       "streetAddress": "Bahnhofstrasse 123a",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-27T09:59:24.876Z",
+      "validThrough": "2027-02-27T21:09:35.397Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1239,7 +1239,7 @@
       "url": "https://thurklinik.ch/stellen/belegaerztinnen-belegaerzte/",
       "source": "Thurklinik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:59:23.933Z",
+      "crawledAt": "2026-12-23T21:09:34.514Z",
       "addressLocality": "Niederuzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1304,7 +1304,7 @@
       },
       "streetAddress": "Bahnhofstrasse 123a",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-27T09:59:23.933Z",
+      "validThrough": "2027-02-27T21:09:34.514Z",
       "validThroughSource": "last-observed-window"
     }
   ]

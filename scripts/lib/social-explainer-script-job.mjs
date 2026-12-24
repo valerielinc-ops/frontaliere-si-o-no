@@ -106,7 +106,7 @@ function plainPeriodYear(job) {
  * that marks a monthly pay as yearly would otherwise become «fino a 5 mila
  * franchi l'anno» (measured 2026-12-22 on a concierge job in Lugano).
  */
-export const MIN_SPOKEN_YEARLY_CHF = 41080;
+export const MIN_SPOKEN_YEARLY_CHF = 41600;
 
 /**
  * The salary of a job as it may be spoken, or null. A figure is spoken only
@@ -220,6 +220,8 @@ function winnerSentence(item, day) {
   ], day, 'job-winner');
 }
 
+const SITE_INVITATION = /(?:[Tt]rovi[^.]*|complete sono) sul sito/u;
+
 // Phrases the video can do without, cheapest loss first: the card or another scene already says each of them.
 // The roles, the figures, the podium names and the invitations to act stay.
 const JOB_CUTS = Object.freeze([
@@ -227,6 +229,8 @@ const JOB_CUTS = Object.freeze([
   ['document', / Lo trovi sul sito\./u, ''],
   ['follow', / Domani una nuova classifica\./u, ''],
   ['outro', / Le offerte complete sono sul sito, link in bio\./u, ''],
+  ['document', / Guarda bene i requisiti prima di candidarti\./u, ''],
+  ['outro', / Il link è in bio\./u, ''],
   ['outro', / Trovi le offerte sul sito\./u, ''],
   ['recap', /^In breve, ecco il podio da ricordare\.$/u, 'Ecco il podio.'],
   ['recap', /^In breve, il podio:/u, 'Il podio:'],
@@ -257,7 +261,9 @@ export function shortenJobScenes(scenes, { max, min }) {
  *   `items` are describeJob() results, best first (rank 1). 3 to 5 items.
  * @returns {{ script: object, factsSheet: string, allowedNumbers: number[] }}
  */
-export function buildJobScript({ items, day, viewsSource = VIEWS_SOURCES.GA4_YESTERDAY, discovery = false }) {
+export function buildJobScript({
+  items, day, viewsSource = VIEWS_SOURCES.GA4_YESTERDAY, discovery = false, maxSpokenWords = VIDEO_LIMITS.jobMaxSpokenWords,
+}) {
   if (!Array.isArray(items) || items.length < 3) throw new Error('un video di classifica ha bisogno di almeno 3 offerte');
   const n = Math.min(5, items.length);
   const ranked = items.slice(0, n);
@@ -351,13 +357,16 @@ export function buildJobScript({ items, day, viewsSource = VIEWS_SOURCES.GA4_YES
   // The base script is short on purpose (every video must fit in a story). When the picks have very short roles it can
   // fall under the minimum: give back, one at a time, what the base left out, and stop as soon as it is long enough.
   const total = () => scenes.reduce((sum, scene) => sum + countWords(scene.say), 0);
-  const enough = SCRIPT_WORDS.min + 12;
+  // Only just past the minimum: filling further made videos too long for a story (126 words, 60.7 s, on 2026-12-23).
+  const enough = SCRIPT_WORDS.min + 2;
+  // One invitation to the site is enough: never add a second one. («Le più viste sul sito» is a fact, not an invitation.)
+  const saysSite = () => scenes.some((scene) => SITE_INVITATION.test(scene.say));
   const sceneOf = (type) => scenes.find((scene) => scene.type === type);
   const giveBack = [
     () => { const r = sceneOf('ranking'); r.say = [intro, ...[...ranked.keys()].reverse().map((i) => countdownLine(i + 1, ranked[i], true))].join(' '); },
     () => { const d = sceneOf('document'); d.say = `In cima c'è questo annuncio. ${d.say}`; },
-    () => { const o = sceneOf('outro'); o.say = `${o.say} Le offerte complete sono sul sito, link in bio.`; },
-    () => { const d = sceneOf('document'); d.say = `${d.say} Lo trovi sul sito.`; },
+    () => { const o = sceneOf('outro'); o.say = `${o.say} ${saysSite() ? 'Il link è in bio.' : 'Le offerte complete sono sul sito, link in bio.'}`; },
+    () => { const d = sceneOf('document'); d.say = `${d.say} ${saysSite() ? 'Guarda bene i requisiti prima di candidarti.' : 'Lo trovi sul sito.'}`; },
     () => { const f = sceneOf('follow'); f.say = `${f.say} Domani una nuova classifica.`; },
     () => { const r = sceneOf('recap'); r.say = `In breve, il podio: ${podium.map((item) => item.role).join(', ')}.`.replace(/, ([^,]+)\.$/u, ' e $1.'); },
   ];
@@ -368,7 +377,7 @@ export function buildJobScript({ items, day, viewsSource = VIEWS_SOURCES.GA4_YES
     if (total() > SCRIPT_WORDS.max || scenes.some((scene) => countWords(scene.say) > MAX_SAY_WORDS)) scenes.forEach((scene, i) => { scene.say = snapshot[i]; });
   }
 
-  shortenJobScenes(scenes, { max: VIDEO_LIMITS.jobMaxSpokenWords, min: SCRIPT_WORDS.min });
+  shortenJobScenes(scenes, { max: maxSpokenWords, min: SCRIPT_WORDS.min });
 
   for (const scene of scenes) {
     const count = scene.say.trim().split(/\s+/u).length;

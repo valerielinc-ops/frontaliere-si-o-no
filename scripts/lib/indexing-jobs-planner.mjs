@@ -80,9 +80,22 @@ const SITE_ORIGIN = 'https://frontaliereticino.ch';
 const JOB_DETAIL_PATH_RX = new RegExp(
   `^(?:/(?:en|de|fr))?/(?:${JOB_BOARD_SECTION_PREFIX_SOURCE})-[a-z][a-z-]*/([a-z0-9][a-z0-9-]*)/$`,
 );
-const PREFERRED_CANTON_PATH_RX = new RegExp(
-  `^(?:/(?:en|de|fr))?/(?:${JOB_BOARD_SECTION_PREFIX_SOURCE})-(?:ticino|tessin|grigioni|graubunden|grisons)/`,
+/**
+ * Value groups of a new job, by the search demand of its canton: Ticino and
+ * Grisons first, then the French-speaking border cantons. Measured in December
+ * 2026 as clicks per new job; groups 1 and 2 take about 120 new jobs a day, so
+ * they fit the quota.
+ */
+const cantonSectionRx = (slugs) => new RegExp(
+  // `der-`: the German section of Vaud is `jobs-in-der-waadt`.
+  `^(?:/(?:en|de|fr))?/(?:${JOB_BOARD_SECTION_PREFIX_SOURCE})-(?:der-)?(?:${slugs})/`,
 );
+const PREFERRED_CANTON_PATH_RX = cantonSectionRx('ticino|tessin|grigioni|graubunden|grisons');
+const DEMANDED_CANTON_PATH_RX = cantonSectionRx(
+  'vallese|valais|wallis|vaud|waadt|ginevra|geneva|genf|geneve|friburgo|fribourg|freiburg',
+);
+const inCantons = (urls, rx) => urls.some((url) => rx.test(url.slice(SITE_ORIGIN.length)));
+const inPreferredCanton = (urls) => inCantons(urls, PREFERRED_CANTON_PATH_RX);
 const PAGINATION_SLUG_RX = /^(?:pagina|page|seite)-\d+$/;
 
 /**
@@ -200,6 +213,26 @@ export function buildJobGroups(entries, datasetOnly = null) {
     });
   }
   return groups;
+}
+
+/**
+ * Give a source language to the entries the dataset does not know yet.
+ * `sourceUrls` (indexing-priority-file.mjs) are the pages a fast publish put
+ * live in the language of their job; the ledger keeps the mark (`l: 1`) for the
+ * later runs, until a full publish brings the job into the dataset.
+ * @param {object} ledger mutated in place
+ * @param {Array<{loc: string, sourceLang?: string|null}>} entries mutated in place
+ * @param {string[]} [sourceUrls]
+ */
+export function applySourceUrls(ledger, entries, sourceUrls = []) {
+  const published = new Set(sourceUrls);
+  for (const entry of entries) {
+    const e = ledger.urls[entry.loc];
+    if (!e) continue;
+    if (entry.sourceLang) { delete e.l; continue; }
+    if (published.has(entry.loc)) e.l = 1;
+    if (e.l) entry.sourceLang = urlLocale(entry.loc);
+  }
 }
 
 /** Sub-sitemap URLs of the job family listed in a sitemap index. */
@@ -365,8 +398,9 @@ export function observeSitemap(ledger, entries, today, { datasetOnly = null } = 
  * One URL per job: `groups` (buildJobGroups) says which locale URLs are the
  * same job. A job is notified through a single URL — the one in its source
  * language when listed in a sitemap, else the Italian one, else the first locale still a
- * candidate; Google finds the other locales through hreflang and the
- * sitemaps. Once any URL of the job was notified the job is covered: its
+ * candidate. In Ticino and Grisons the listed Italian page comes before the
+ * source language: that is the page people search there. Google finds the other
+ * locales through hreflang and the sitemaps. Once any URL of the job was notified the job is covered: its
  * other locales leave the new tier and wait at the end of the backlog.
  * Never planned: an URL+type already notified whose lastmod has not moved,
  * unless it is due in the rich-result recovery queue, or a priority URL that
@@ -419,10 +453,14 @@ export function planSubmissions(ledger, { today, max, priority = [], groups = nu
   const isEligible = (job, url) => !job.anyListed || isListed(url);
   const jobOfUrl = new Map();
   for (const job of jobs.values()) for (const u of job.urls) jobOfUrl.set(u, job);
+  const preferredOf = (job, candidates) => {
+    const listedIn = (lang) => candidates.find((u) => isListed(u) && urlLocale(u) === lang);
+    return (inPreferredCanton(job.urls) && listedIn('it')) || (job.sourceLang && listedIn(job.sourceLang));
+  };
   const representativeOf = (job) => {
     const candidates = job.urls.filter((u) => fresh(ledger.urls[u]) && isEligible(job, u));
-    const source = job.sourceLang && candidates.find((u) => isListed(u) && urlLocale(u) === job.sourceLang);
-    if (source) return source;
+    const preferred = preferredOf(job, candidates);
+    if (preferred) return preferred;
     for (const lang of LOCALE_ORDER) {
       const hit = candidates.find((u) => urlLocale(u) === lang);
       if (hit) return hit;
@@ -445,24 +483,26 @@ export function planSubmissions(ledger, { today, max, priority = [], groups = nu
   for (const job of jobs.values()) {
     if (!job.rep || !job.urls.some((url) => isNew(ledger.urls[url]))) continue;
     const activeUrls = job.urls.filter((url) => !ledger.urls[url].gone);
-    const group = activeUrls.some((url) => isPreferredNewJobUrl(url, !ledger.urls[url].o)) ? 1
-      : activeUrls.some(hasDemand) ? 2 : 3;
+    const group = newJobValueGroup(activeUrls, hasDemand);
     valueGroups.set(job.rep, group);
     if (newValueCounts) newValueCounts[group - 1] += 1;
     newUrls.push(job.rep);
   }
   newUrls.sort((a, b) => valueGroups.get(a) - valueGroups.get(b)
-    || (ledger.urls[b].m || '').localeCompare(ledger.urls[a].m || ''));
+    || (ledger.urls[b].m || '').localeCompare(ledger.urls[a].m || '')
+    || Number(urlLocale(b) === 'it') - Number(urlLocale(a) === 'it'));
 
-  const priorityJobs = new Set();
-  const priorityUrls = [...new Set(priority)].filter((url) => {
+  // One URL per job here too: the fast lane lists every locale of an offer,
+  // Italian first, so among several the preferred page wins, not the first.
+  const priorityJobs = new Map();
+  for (const url of new Set(priority)) {
     const e = ledger.urls[url];
-    if (!e || !fresh(e) || !isPriorityDue(e, today)) return false;
+    if (!e || !fresh(e) || !isPriorityDue(e, today)) continue;
     const key = jobKeyOf(url);
-    if (priorityJobs.has(key)) return false;
-    priorityJobs.add(key);
-    return true;
-  });
+    if (priorityJobs.has(key)) priorityJobs.get(key).push(url);
+    else priorityJobs.set(key, [url]);
+  }
+  const priorityUrls = [...priorityJobs.values()].map((urls) => preferredOf(jobOfUrl.get(urls[0]), urls) || urls[0]);
   const reserved = Math.min(priorityUrls.length, Math.floor(max * PRIORITY_RESERVE_SHARE));
   const newHead = Math.max(0, max - reserved);
   newUrls.slice(0, newHead).forEach((url) => push(url, 'URL_UPDATED', 'new'));
@@ -503,9 +543,18 @@ export function countDedupSkipped(ledger, { today = null, priority = [] } = {}) 
   return n;
 }
 
-/** Preferred canton, or an Italian URL actually listed in the sitemaps. */
-export function isPreferredNewJobUrl(url, listed) {
-  return PREFERRED_CANTON_PATH_RX.test(url.slice(SITE_ORIGIN.length)) || (listed && urlLocale(url) === 'it');
+/**
+ * 1: Ticino or Grisons. 2: a French-speaking border canton, or a title people
+ * search. 3: the rest. "Has a listed Italian page" is no criterion: nearly
+ * every job has one, so on 2026-12-23 group 1 held 3,679 of 3,876 new jobs and
+ * the 200 requests followed the date alone.
+ * @param {string[]} urls locale URLs of one job
+ * @param {(url: string) => boolean} hasDemand
+ * @returns {1|2|3}
+ */
+export function newJobValueGroup(urls, hasDemand) {
+  if (inPreferredCanton(urls)) return 1;
+  return inCantons(urls, DEMANDED_CANTON_PATH_RX) || urls.some(hasDemand) ? 2 : 3;
 }
 
 /**

@@ -1,3 +1,4 @@
+import { cantonAtPhrase, cantonPlacePhrase } from '../../services/cantonList';
 import {
   JOB_CARD_ICON_SYMBOLS,
   renderJobCardHtml,
@@ -21,10 +22,10 @@ export interface CantonListingItem {
 }
 
 const HEADING: Record<JobCardLocale, (display: string) => string> = {
-  it: (display) => `Ultime offerte di lavoro in ${display}`,
+  it: (display) => `Ultime offerte di lavoro ${cantonPlacePhrase(display, 'it')}`,
   en: (display) => `Latest job openings in ${display}`,
-  de: (display) => `Aktuelle Stellenangebote in ${display}`,
-  fr: (display) => `Dernières offres d'emploi à ${display}`,
+  de: (display) => `Aktuelle Stellenangebote ${cantonPlacePhrase(display, 'de')}`,
+  fr: (display) => `Dernières offres d'emploi ${cantonAtPhrase(display, 'fr')}`,
 };
 
 /** Shared renderer for the canton hub's first-page active job list. */

@@ -10,97 +10,215 @@
  *
  * Kept separate from employerProfilePagesLinksPlugin: that plugin owns only
  * the HTML-sitemap block that makes employer hubs crawlable. This plugin owns
- * the independent active-detail consistency pass.
+ * the independent active-detail consistency pass, and the links between each
+ * profile and the canton job pages of the same employer: both sides exist on
+ * disk only once the two producers have finished.
  */
 import fs from 'node:fs';
 import np from 'node:path';
 import type { Plugin } from 'vite';
 import { BASE_URL } from './constants';
+import { cantonLocative } from './shared/cantonLocative';
+import { escHtml as esc } from './shared/htmlEscape';
 import { readAttr, scanMarkupTags } from '../scripts/lib/html-attr.mjs';
 import { hasSelfCanonical } from './shared/sitemapCanonicalContract';
 import { EOC_COMPANY_KEY, MAX_JOBS_LISTED } from './employerProfilePagesPlugin';
 import { filterEmployerProfileJobLinks } from './shared/employerProfileJobLinks';
 import {
   employerProfilesFlushed,
-  getEmittedEocTicinoHubs,
+  getEmittedEmployerJobHubs,
   getJobSitemapAllowlist,
   jobsSeoPagesFlushed,
   shouldAwaitJobsSeoPagesFlushed,
+  type EmittedEmployerJobHub,
   type EmittedEmployerProfile,
 } from './shared/buildSignals';
-
-const EOC_LINK_LABELS = {
-  it: { jobs: 'Offerte di lavoro EOC in Ticino', profile: 'Profilo dell’Ente Ospedaliero Cantonale (EOC)' },
-  en: { jobs: 'EOC job openings in Ticino', profile: 'Ente Ospedaliero Cantonale (EOC) profile' },
-  de: { jobs: 'Offene Stellen beim EOC im Tessin', profile: 'Profil des Ente Ospedaliero Cantonale (EOC)' },
-  fr: { jobs: 'Offres d’emploi de l’EOC au Tessin', profile: 'Profil de l’Ente Ospedaliero Cantonale (EOC)' },
-} as const;
 
 function canonicalFiles(distDir: string, urlPath: string): string[] {
   const stem = urlPath.replace(/^\/+|\/+$/gu, '');
   return [np.join(distDir, stem, 'index.html'), np.join(distDir, stem + '.html')];
 }
 
-function readReciprocalLinkTarget(file: string, canonicalPath: string) {
+/** The block this plugin writes, so a second pass replaces it instead of adding one. */
+const RECIPROCAL_BLOCK_RE = /<nav data-employer-reciprocal-links="1"[\s\S]*?<\/nav>/u;
+
+const RECIPROCAL_LABELS = {
+  it: {
+    nav: 'Offerte e profilo dell’azienda',
+    jobs: (name: string, where: string) => `Offerte di lavoro ${name} ${where}`,
+    profile: (name: string) => `Profilo di ${name}`,
+  },
+  en: {
+    nav: 'Employer jobs and profile',
+    jobs: (name: string, where: string) => `${name} job openings ${where}`,
+    profile: (name: string) => `${name} employer profile`,
+  },
+  de: {
+    nav: 'Stellen und Profil des Arbeitgebers',
+    jobs: (name: string, where: string) => `Offene Stellen bei ${name} ${where}`,
+    profile: (name: string) => `Arbeitgeberprofil: ${name}`,
+  },
+  fr: {
+    nav: 'Offres et profil de l’employeur',
+    jobs: (name: string, where: string) => `Offres d’emploi chez ${name} ${where}`,
+    profile: (name: string) => `Profil employeur : ${name}`,
+  },
+} as const;
+
+type ReciprocalLink = { readonly path: string; readonly label: string };
+
+/** Why a hub got no link: each excluded pair counts under exactly one reason. */
+export interface ReciprocalLinkStats {
+  linkedPairs: number;
+  updatedFiles: number;
+  excluded: {
+    /** No indexable `/aziende/{slug}/` in this locale. */
+    profileNotIndexable: number;
+    companyKeyMissing: number;
+    /** The job page itself lists ads of two employer keys under one name. */
+    companyKeyMixed: number;
+    companyKeyMismatch: number;
+    eocNotAttested: number;
+    /** File missing, noindex, foreign canonical or without the static main. */
+    pageNotLinkable: number;
+  };
+}
+
+interface LinkablePage {
+  readonly file: string;
+  readonly onDisk: string;
+  /** The page without a block left by an earlier pass. */
+  readonly html: string;
+  readonly insertAt: number;
+}
+
+function readLinkablePage(file: string, canonicalPath: string, sibling?: LinkablePage): LinkablePage | null {
   if (!fs.existsSync(file)) return null;
-  const html = fs.readFileSync(file, 'utf-8');
-  const canonicalUrl = new URL(canonicalPath, BASE_URL).href;
-  if (!hasSelfCanonical(html, canonicalUrl)) return null;
-  const headEnd = scanMarkupTags(html, 'head').find(({ closing }) => closing)?.index;
-  if (scanMarkupTags(html, 'meta').some(({ raw, index, closing }) =>
-    !closing && headEnd !== undefined && index < headEnd
+  const onDisk = fs.readFileSync(file, 'utf-8');
+  // A profile flat is a copy of its index: the checks already passed there.
+  if (sibling && onDisk === sibling.onDisk) return { ...sibling, file };
+  const html = onDisk.replace(RECIPROCAL_BLOCK_RE, '');
+  // One scan per page: this runs on thousands of files.
+  const tags = scanMarkupTags(html);
+  const headClose = tags.find(({ name, closing }) => closing && name === 'head');
+  if (!headClose) return null;
+  if (!hasSelfCanonical(html.slice(0, headClose.end), new URL(canonicalPath, BASE_URL).href)) return null;
+  if (tags.some(({ name, raw, index, closing }) =>
+    !closing && name === 'meta' && index < headClose.index
     && readAttr(raw, 'name').toLowerCase() === 'robots'
     && /\bnoindex\b/iu.test(readAttr(raw, 'content')))) return null;
 
-  const mainTags = scanMarkupTags(html, 'main');
-  const opening = mainTags.find(({ raw, closing }) =>
-    !closing && readAttr(raw, 'class').split(/\s+/u).includes('seo-static-content'));
-  const mainEnd = opening && mainTags.find(({ closing, index }) => closing && index > opening.index);
-  return mainEnd ? { file, html, insertAt: mainEnd.index } : null;
+  const opening = tags.find(({ name, raw, closing }) =>
+    !closing && name === 'main' && readAttr(raw, 'class').split(/\s+/u).includes('seo-static-content'));
+  const mainEnd = opening && tags.find(({ name, closing, index }) =>
+    closing && name === 'main' && index > opening.index);
+  return mainEnd ? { file, onDisk, html, insertAt: mainEnd.index } : null;
 }
 
-function linkEocProfileAndHub(distDir: string, profiles: readonly EmittedEmployerProfile[]): number {
-  let updated = 0;
-  const hubs = getEmittedEocTicinoHubs();
-  for (const [locale, labels] of Object.entries(EOC_LINK_LABELS)) {
-    const localizedProfiles = profiles.filter((profile) =>
-      profile.locale === locale && profile.indexable && profile.attestedEocIdentity
-      && profile.companyKey === EOC_COMPANY_KEY);
-    const localizedHubs = hubs.filter((hub) => hub.locale === locale);
-    if (localizedProfiles.length !== 1 || localizedHubs.length !== 1) continue;
-    const profile = localizedProfiles[0];
-    const hub = localizedHubs[0];
-    const pair = [
-      { path: profile.path, destination: hub.path, label: labels.jobs },
-      { path: hub.path, destination: profile.path, label: labels.profile },
-    ];
-    const targets = pair.map(({ path, destination, label }) => {
-      const [indexFile, flatFile] = canonicalFiles(distDir, path);
-      return {
-        index: readReciprocalLinkTarget(indexFile, path),
-        flat: readReciprocalLinkTarget(flatFile, path),
-        href: new URL(destination, BASE_URL).pathname,
-        label,
-      };
-    });
-    if (targets.some(({ index }) => index === null)) continue;
+function writeReciprocalLinks(
+  page: LinkablePage,
+  locale: EmittedEmployerProfile['locale'],
+  links: readonly ReciprocalLink[],
+): boolean {
+  const items = links
+    .map(({ path, label }) => `<li><a href="${esc(new URL(path, BASE_URL).pathname)}" class="text-sm font-semibold text-link">${esc(label)} →</a></li>`)
+    .join('');
+  const block = `<nav data-employer-reciprocal-links="1" class="mt-8" aria-label="${esc(RECIPROCAL_LABELS[locale].nav)}"><ul class="space-y-2 list-none p-0 m-0">${items}</ul></nav>`;
+  const updated = page.html.slice(0, page.insertAt) + block + page.html.slice(page.insertAt);
+  if (updated === page.onDisk) return false;
+  fs.writeFileSync(page.file, updated, 'utf-8');
+  return true;
+}
 
-    // Profile flats contain the complete page. The TI writer can omit a flat
-    // or emit a redirect bridge instead. Neither should be rewritten here.
-    for (const { index, flat, href, label } of targets) {
-      for (const target of [index, flat]) {
-        if (!target || target.html.includes('data-eoc-reciprocal-link')) continue;
-        const link = `<p data-eoc-reciprocal-link="1"><a href="${href}">${label}</a></p>`;
-        fs.writeFileSync(
-          target.file,
-          target.html.slice(0, target.insertAt) + link + target.html.slice(target.insertAt),
-          'utf-8',
-        );
-        updated++;
-      }
+const pairKey = (locale: string, slug: string): string => `${locale}|${slug}`;
+
+/** `/en/aziende/acme/` → `acme`. */
+function profileSlug(path: string): string | null {
+  return /(?:^|\/)aziende\/([^/]+)\/?$/u.exec(path)?.[1] ?? null;
+}
+
+/**
+ * Link every employer profile to its own canton job pages, and each of those
+ * pages back to the profile. The pairs come from what this build wrote: same
+ * locale, same canonical slug, same crawler key on both sides. A shared slug
+ * alone is not enough, because two employers can have the same name; when they
+ * share a canton too, their ads share one job page and that page gets no link.
+ */
+export function linkEmployerProfilesAndHubs(
+  distDir: string,
+  profiles: readonly EmittedEmployerProfile[],
+  hubs: readonly EmittedEmployerJobHub[],
+): ReciprocalLinkStats {
+  const stats: ReciprocalLinkStats = {
+    linkedPairs: 0,
+    updatedFiles: 0,
+    excluded: {
+      profileNotIndexable: 0,
+      companyKeyMissing: 0,
+      companyKeyMixed: 0,
+      companyKeyMismatch: 0,
+      eocNotAttested: 0,
+      pageNotLinkable: 0,
+    },
+  };
+  const profilesByKey = new Map<string, EmittedEmployerProfile>();
+  for (const profile of profiles) {
+    const slug = profileSlug(profile.path);
+    if (slug && profile.indexable) profilesByKey.set(pairKey(profile.locale, slug), profile);
+  }
+
+  const hubsByProfile = new Map<EmittedEmployerProfile, EmittedEmployerJobHub[]>();
+  for (const hub of hubs) {
+    const profile = profilesByKey.get(pairKey(hub.locale, hub.slug));
+    if (!profile) stats.excluded.profileNotIndexable++;
+    else if (!hub.companyKey || !profile.companyKey) stats.excluded.companyKeyMissing++;
+    else if (hub.companyKeyMixed) stats.excluded.companyKeyMixed++;
+    else if (hub.companyKey !== profile.companyKey) stats.excluded.companyKeyMismatch++;
+    // The EOC key is an attribution boundary: only the employer's domain proves it.
+    else if ([hub.slug, hub.companyKey].includes(EOC_COMPANY_KEY) && !(hub.attestedEocIdentity && profile.attestedEocIdentity)) {
+      stats.excluded.eocNotAttested++;
+    } else {
+      const own = hubsByProfile.get(profile);
+      if (own) own.push(hub);
+      else hubsByProfile.set(profile, [hub]);
     }
   }
-  return updated;
+
+  // One profile and one hub in memory at a time. A hub is written only after
+  // its profile proved linkable, and the profile lists only the written hubs.
+  for (const [profile, ownHubs] of hubsByProfile) {
+    const { locale } = profile;
+    const labels = RECIPROCAL_LABELS[locale];
+    const [profileIndex, profileFlat] = canonicalFiles(distDir, profile.path);
+    const profilePage = readLinkablePage(profileIndex, profile.path);
+    if (!profilePage) {
+      stats.excluded.pageNotLinkable += ownHubs.length;
+      continue;
+    }
+    const jobLinks: ReciprocalLink[] = [];
+    for (const hub of ownHubs) {
+      const [hubIndex, hubFlat] = canonicalFiles(distDir, hub.path);
+      const hubPage = readLinkablePage(hubIndex, hub.path);
+      if (!hubPage) {
+        stats.excluded.pageNotLinkable++;
+        continue;
+      }
+      // A hub flat is usually absent or a redirect bridge: neither is a page.
+      for (const page of [hubPage, readLinkablePage(hubFlat, hub.path, hubPage)]) {
+        if (page && writeReciprocalLinks(page, locale, [{ path: profile.path, label: labels.profile(profile.label) }])) {
+          stats.updatedFiles++;
+        }
+      }
+      jobLinks.push({ path: hub.path, label: labels.jobs(profile.label, cantonLocative(locale, hub.canton)) });
+      stats.linkedPairs++;
+    }
+    if (jobLinks.length === 0) continue;
+    jobLinks.sort((a, b) => a.label.localeCompare(b.label, locale));
+    for (const page of [profilePage, readLinkablePage(profileFlat, profile.path, profilePage)]) {
+      if (page && writeReciprocalLinks(page, locale, jobLinks)) stats.updatedFiles++;
+    }
+  }
+  return stats;
 }
 
 function filterProfileFiles(
@@ -151,9 +269,17 @@ export function employerProfileJobLinksPlugin(rootDir: string): Plugin {
       }
 
       const filteredFiles = filterProfileFiles(distDir, profiles, allowlist);
-      const reciprocalFiles = linkEocProfileAndHub(distDir, profiles);
+      const linksStartedAt = Date.now();
+      const links = linkEmployerProfilesAndHubs(distDir, profiles, getEmittedEmployerJobHubs());
+      const excluded = Object.entries(links.excluded);
       console.log(
-        `\x1b[36m[employer-profile-job-links]\x1b[0m Filtered active-detail links in ${filteredFiles} profile file(s). Added reciprocal EOC links in ${reciprocalFiles} file(s).`,
+        `\x1b[36m[employer-profile-job-links]\x1b[0m Filtered active-detail links in ${filteredFiles} profile file(s).`,
+      );
+      console.log(
+        `\x1b[36m[employer-profile-job-links]\x1b[0m Profile and job page pairs: ${links.linkedPairs} linked, `
+        + `${excluded.reduce((total, [, count]) => total + count, 0)} excluded `
+        + `(${excluded.map(([reason, count]) => `${reason} ${count}`).join(', ')}); `
+        + `${links.updatedFiles} file(s) written in ${Date.now() - linksStartedAt} ms.`,
       );
     },
   };

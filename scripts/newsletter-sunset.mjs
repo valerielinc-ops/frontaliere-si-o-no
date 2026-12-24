@@ -53,13 +53,13 @@ async function initFirebase() {
 
 /**
  * Build + send win-back emails via the provider cascade.
- * @param {Array<{email:string, locale:string}>} items
+ * @param {Array<{email:string, locale:string, autologin?:boolean}>} items
  * @returns {Promise<Set<string>>} lowercased emails that FAILED to send
  */
 export async function sendWinbacks(items) {
   const { sendEmailCascade, logProviderSummary } = await import('./lib/email-cascade.mjs');
   const cascade = items.map((w) => {
-    const { subject, html, text, unsubscribeUrl } = buildWinbackEmail({ email: w.email, locale: w.locale });
+    const { subject, html, text, unsubscribeUrl } = buildWinbackEmail({ email: w.email, locale: w.locale, autologin: w.autologin });
     return {
       payload: {
         from: FROM_EMAIL,
@@ -99,7 +99,8 @@ async function main() {
   // One-off test send — no Firestore, just deliver a single win-back to inspect it.
   if (TEST_EMAIL) {
     console.log(`✉️  Test win-back → ${TEST_EMAIL} (locale=${TEST_LOCALE})`);
-    const failed = await sendWinbacks([{ email: TEST_EMAIL, locale: TEST_LOCALE }]);
+    // The address is whatever the operator typed: no sign-in code for it.
+    const failed = await sendWinbacks([{ email: TEST_EMAIL, locale: TEST_LOCALE, autologin: false }]);
     if (failed.has(TEST_EMAIL.toLowerCase())) {
       console.error('❌ send failed');
       process.exit(1);
@@ -122,7 +123,7 @@ async function main() {
     if (doc.id === '_meta_') return;
     const data = doc.data() || {};
     const { action } = classifySunset(data, now);
-    if (action === 'winback') winback.push({ ref: doc.ref, email: data.email || doc.id, locale: localeOf(data) });
+    if (action === 'winback') winback.push({ ref: doc.ref, email: data.email || doc.id, locale: localeOf(data), autologin: data.autologin_enabled !== false });
     else if (action === 'sunset') sunset.push({ ref: doc.ref, email: data.email || doc.id });
     else if (action === 'reactivate') reactivate.push({ ref: doc.ref, email: data.email || doc.id });
     else if (action === 'reprobe') reprobe.push({ ref: doc.ref, email: data.email || doc.id });

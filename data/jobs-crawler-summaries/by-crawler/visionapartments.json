@@ -1,7 +1,7 @@
 {
   "key": "visionapartments",
   "label": "VISIONAPARTMENTS",
-  "generatedAt": "2026-12-22T23:48:35.304Z",
+  "generatedAt": "2026-12-23T23:25:40.718Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 20175,
-  "avgDurationMs": 20175,
+  "unchangedCount": 0,
+  "durationMs": 3868,
+  "avgDurationMs": 3868,
   "durationHistory": [
-    20175
+    3868
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "visionapartments-0f19e6b85eb7",
       "slug": "risorse-umane-payroll-specialista-schweiz-100-vision-management-services-gmbh-zurich",
@@ -39,7 +37,7 @@
       "url": "https://www.jobs.ch/de/stellenangebote/detail/199d0138-9f34-4bdc-b003-758d4a180feb/",
       "source": "VISIONAPARTMENTS Dedicated Parser (jobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:48:30.219Z",
+      "crawledAt": "2026-12-23T23:25:37.899Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -62,7 +60,7 @@
       "salaryMax": 111500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T23:48:30.219Z",
+      "validThrough": "2027-02-25T23:25:37.899Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -73,5 +71,7 @@
       }
     }
   ],
-  "codeCommit": "cbf52739f56e314d3205c68d0f47f268591952cd"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
 }

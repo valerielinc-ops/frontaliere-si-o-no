@@ -1,7 +1,7 @@
 {
   "crawlerKey": "anybotics",
-  "assembledAt": "2026-12-22T09:30:42.885Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-23T21:52:57.904Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "anybotics-702b013708b6",
@@ -34,7 +34,7 @@
       "url": "https://jobs.lever.co/anybotics/dfae4234-0ca9-4ea9-85ff-7d1ec557540b",
       "source": "ANYbotics Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T09:30:37.575Z",
+      "crawledAt": "2026-12-23T21:52:53.417Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -83,7 +83,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:30:37.575Z",
+      "validThrough": "2027-01-22T21:52:53.417Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://jobs.lever.co/anybotics/63f0c6db-0a1f-4a4a-87dd-9a43c9c2bdd2",
       "source": "ANYbotics Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T09:30:36.722Z",
+      "crawledAt": "2026-12-23T21:52:52.585Z",
       "addressLocality": "Zurich, Switzerland",
       "addressCountry": "CH",
       "country": "CH",
@@ -166,7 +166,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:30:36.722Z",
+      "validThrough": "2027-01-22T21:52:52.585Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -200,7 +200,7 @@
       "url": "https://jobs.lever.co/anybotics/8ba02712-b54a-4447-a73e-6384563feda1",
       "source": "ANYbotics Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T09:30:35.910Z",
+      "crawledAt": "2026-12-23T21:52:52.000Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -249,7 +249,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:30:35.910Z",
+      "validThrough": "2027-01-22T21:52:52.000Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -283,7 +283,7 @@
       "url": "https://jobs.lever.co/anybotics/e893a06a-66ad-4068-a95b-3d26fa2e52a1",
       "source": "ANYbotics Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T09:30:35.330Z",
+      "crawledAt": "2026-12-23T21:52:51.472Z",
       "addressLocality": "Zurich, Switzerland",
       "addressCountry": "CH",
       "country": "CH",
@@ -332,7 +332,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:30:35.330Z",
+      "validThrough": "2027-01-22T21:52:51.472Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -366,7 +366,7 @@
       "url": "https://jobs.lever.co/anybotics/430256dc-e9b8-4673-8ec4-b48b16cee5eb",
       "source": "ANYbotics Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T09:30:34.606Z",
+      "crawledAt": "2026-12-23T21:52:50.894Z",
       "addressLocality": "Zurich, Switzerland",
       "addressCountry": "CH",
       "country": "CH",
@@ -415,8 +415,94 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T09:30:34.606Z",
+      "validThrough": "2027-02-14T21:52:50.894Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "anybotics-c9a3ed6ee0f2",
+      "slug": "tecnologia-di-produzione-ii-robotics-anybotics-zurich-switzerland",
+      "slugByLocale": {
+        "en": "production-technician-ii-robotics-anybotics-ch",
+        "it": "tecnologia-di-produzione-ii-robotics-anybotics-zurich-switzerland",
+        "de": "production-techniker-ii-robotics-anybotics-zurich-switzerland",
+        "fr": "production-technicien-ii-robotics-anybotics-zurich-switzerland"
+      },
+      "company": "ANYbotics",
+      "companyKey": "anybotics",
+      "companyDomain": "anybotics.com",
+      "title": "Production Technician II (Robotics)",
+      "titleByLocale": {
+        "en": "Production Technician II (Robotics)",
+        "it": "Production Technician II (Robotics)",
+        "de": "Production Techniker II (Robotics)",
+        "fr": "Production Technicien II (Robotics)"
+      },
+      "description": "ANYbotics is a fast-growing tech company dedicated to shaping the future of mobile robotics across multiple industries. Join our highly talented and motivated team of more than 200 people and work on cutting-edge robot technology.\n\nThe Opportunity\n\nEnsuring the operational readiness of our robots by performing in-house maintenance and repairs in time is the core of this technical role. You will have a direct impact on customer success by performing diagnostics and hardware repairs on ANYmal robots and their components. You will take on full responsibilities ranging from electrical and mechanical assemblies to testing complete robots. You will collaborate with various teams and contribute to the improvement of our maintenance and manufacturing processes. We are looking for an independent and motivated Robotics Technician (Polymechanic / Electronics or Automation Technician) to join our team, which focuses on maintaining customer robots as well as our internal fleet, and supporting the prototype and series production of new robots at our production site in the city of Zurich.\n\nThe Market & Our Technology\n\nANYbotics transforms the industrial sector by introducing robotics to a wide range of novel applications that so far were beyond reach (see our case studies in Chemicals , Oil & Gas , Railways , Wind Energy , Mining , Construction ). Our customers are large asset operators and service providers of industrial plants pioneering robotics technology for inspection and maintenance. Our solution enables autonomous routine inspections and monitoring of large-scale industrial facilities for increased safety and productivity. We develop numerous customized hardware systems, including the entire robotic platform, actuators, sensors, inspection payloads, charging systems, and software to achieve world-class mobility, autonomy, and inspection capabilities, often based on AI. We have proven the technology and the business impact on our customers in long-term pilot projects. We are now scaling the commercialization of our solution(s) and deploying directly into operation at customer facilities worldwide.\n\nYour Contributions\n\n• Manufacturing and assembly of modules and robots for prototypes and 0-Series production\n\n• Maintenance, diagnostic and repair of customer robots and our internal fleet\n\n• Troubleshooting electromechanical products and prototypes to identify and fix technical issues\n\n• Conducting tests and quality control of components and robots, including commissioning\n\n• Documenting non-conformances and contributing to corrective and preventive actions\n\n• Contributing to the further development of our manufacturing, assembly, and test procedures\n\n• Supporting the continuous improvement of the technical equipment and infrastructure\n\nYour Profile\n\n• Apprenticeship as a Polymechanic or Automation Technician EFZ\n\n• 3 years + work experience in the field of mechatronics or equipment manufacturing\n\n• Good practical knowledge in the assembly of electromechanical components\n\n• Understanding of technical drawings and work instructions\n\n• Experience with measuring tools, testing equipment and ESD standards\n\n• Ability to work independently in a fast-paced, multicultural environment\n\n• Good general computer skills (preferably Google Workspace)\n\n• Very good German and English skills (Level B2)\n\nBonus Points\n\n• Experience in production, repair and troubleshooting of electronic assemblies\n\n• Driving license CH-Cat. B\n\nWe offer a fast-growing, Series B-funded company with ANYmal robots already working at industrial sites worldwide, and an ambitious team on a mission to change industrial inspection. You'll have room to bring in your own ideas and shape how we grow in your market. In return we offer a competitive salary for your local market and an ESOP plan.\n\nAgency Policy: We are not currently partnering with external search firms or recruitment agencies. Any profiles or resumes submitted to ANYbotics employees without a prior written agreement will be considered public disclosure and the property of ANYbotics, involving no liability or fee for subsequent hiring.",
+      "descriptionByLocale": {
+        "en": "ANYbotics is a fast-growing tech company dedicated to shaping the future of mobile robotics across multiple industries. Join our highly talented and motivated team of more than 200 people and work on cutting-edge robot technology.\n\nThe Opportunity\n\nEnsuring the operational readiness of our robots by performing in-house maintenance and repairs in time is the core of this technical role. You will have a direct impact on customer success by performing diagnostics and hardware repairs on ANYmal robots and their components. You will take on full responsibilities ranging from electrical and mechanical assemblies to testing complete robots. You will collaborate with various teams and contribute to the improvement of our maintenance and manufacturing processes. We are looking for an independent and motivated Robotics Technician (Polymechanic / Electronics or Automation Technician) to join our team, which focuses on maintaining customer robots as well as our internal fleet, and supporting the prototype and series production of new robots at our production site in the city of Zurich.\n\nThe Market & Our Technology\n\nANYbotics transforms the industrial sector by introducing robotics to a wide range of novel applications that so far were beyond reach (see our case studies in Chemicals , Oil & Gas , Railways , Wind Energy , Mining , Construction ). Our customers are large asset operators and service providers of industrial plants pioneering robotics technology for inspection and maintenance. Our solution enables autonomous routine inspections and monitoring of large-scale industrial facilities for increased safety and productivity. We develop numerous customized hardware systems, including the entire robotic platform, actuators, sensors, inspection payloads, charging systems, and software to achieve world-class mobility, autonomy, and inspection capabilities, often based on AI. We have proven the technology and the business impact on our customers in long-term pilot projects. We are now scaling the commercialization of our solution(s) and deploying directly into operation at customer facilities worldwide.\n\nYour Contributions\n\n• Manufacturing and assembly of modules and robots for prototypes and 0-Series production\n\n• Maintenance, diagnostic and repair of customer robots and our internal fleet\n\n• Troubleshooting electromechanical products and prototypes to identify and fix technical issues\n\n• Conducting tests and quality control of components and robots, including commissioning\n\n• Documenting non-conformances and contributing to corrective and preventive actions\n\n• Contributing to the further development of our manufacturing, assembly, and test procedures\n\n• Supporting the continuous improvement of the technical equipment and infrastructure\n\nYour Profile\n\n• Apprenticeship as a Polymechanic or Automation Technician EFZ\n\n• 3 years + work experience in the field of mechatronics or equipment manufacturing\n\n• Good practical knowledge in the assembly of electromechanical components\n\n• Understanding of technical drawings and work instructions\n\n• Experience with measuring tools, testing equipment and ESD standards\n\n• Ability to work independently in a fast-paced, multicultural environment\n\n• Good general computer skills (preferably Google Workspace)\n\n• Very good German and English skills (Level B2)\n\nBonus Points\n\n• Experience in production, repair and troubleshooting of electronic assemblies\n\n• Driving license CH-Cat. B\n\nWe offer a fast-growing, Series B-funded company with ANYmal robots already working at industrial sites worldwide, and an ambitious team on a mission to change industrial inspection. You'll have room to bring in your own ideas and shape how we grow in your market. In return we offer a competitive salary for your local market and an ESOP plan.\n\nAgency Policy: We are not currently partnering with external search firms or recruitment agencies. Any profiles or resumes submitted to ANYbotics employees without a prior written agreement will be considered public disclosure and the property of ANYbotics, involving no liability or fee for subsequent hiring.",
+        "it": "ANYbotics is a fast-growing tech company dedicated to shaping the future of mobile robotics across multiple industries. Join our highly talented and motivated team of more than 200 people and work on cutting-edge robot technology.\n\nThe Opportunity\n\nEnsuring the operational readiness of our robots by performing in-house maintenance and repairs in time is the core of this technical role. You will have a direct impact on customer success by performing diagnostics and hardware repairs on ANYmal robots and their components. You will take on full responsibilities ranging from electrical and mechanical assemblies to testing complete robots. You will collaborate with various teams and contribute to the improvement of our maintenance and manufacturing processes. We are looking for an independent and motivated Robotics Technician (Polymechanic / Electronics or Automation Technician) to join our team, which focuses on maintaining customer robots as well as our internal fleet, and supporting the prototype and series production of new robots at our production site in the city of Zurich.\n\nThe Market & Our Technology\n\nANYbotics transforms the industrial sector by introducing robotics to a wide range of novel applications that so far were beyond reach (see our case studies in Chemicals , Oil & Gas , Railways , Wind Energy , Mining , Construction ). Our customers are large asset operators and service providers of industrial plants pioneering robotics technology for inspection and maintenance. Our solution enables autonomous routine inspections and monitoring of large-scale industrial facilities for increased safety and productivity. We develop numerous customized hardware systems, including the entire robotic platform, actuators, sensors, inspection payloads, charging systems, and software to achieve world-class mobility, autonomy, and inspection capabilities, often based on AI. We have proven the technology and the business impact on our customers in long-term pilot projects. We are now scaling the commercialization of our solution(s) and deploying directly into operation at customer facilities worldwide.\n\nYour Contributions\n\n• Manufacturing and assembly of modules and robots for prototypes and 0-Series production\n\n• Maintenance, diagnostic and repair of customer robots and our internal fleet\n\n• Troubleshooting electromechanical products and prototypes to identify and fix technical issues\n\n• Conducting tests and quality control of components and robots, including commissioning\n\n• Documenting non-conformances and contributing to corrective and preventive actions\n\n• Contributing to the further development of our manufacturing, assembly, and test procedures\n\n• Supporting the continuous improvement of the technical equipment and infrastructure\n\nYour Profile\n\n• Apprenticeship as a Polymechanic or Automation Technician EFZ\n\n• 3 years + work experience in the field of mechatronics or equipment manufacturing\n\n• Good practical knowledge in the assembly of electromechanical components\n\n• Understanding of technical drawings and work instructions\n\n• Experience with measuring tools, testing equipment and ESD standards\n\n• Ability to work independently in a fast-paced, multicultural environment\n\n• Good general computer skills (preferably Google Workspace)\n\n• Very good German and English skills (Level B2)\n\nBonus Points\n\n• Experience in production, repair and troubleshooting of electronic assemblies\n\n• Driving license CH-Cat. B\n\nWe offer a fast-growing, Series B-funded company with ANYmal robots already working at industrial sites worldwide, and an ambitious team on a mission to change industrial inspection. You'll have room to bring in your own ideas and shape how we grow in your market. In return we offer a competitive salary for your local market and an ESOP plan.\n\nAgency Policy: We are not currently partnering with external search firms or recruitment agencies. Any profiles or resumes submitted to ANYbotics employees without a prior written agreement will be considered public disclosure and the property of ANYbotics, involving no liability or fee for subsequent hiring.",
+        "de": "ANYbotics is a fast-growing tech company dedicated to shaping the future of mobile robotics across multiple industries. Join our highly talented and motivated team of more than 200 people and work on cutting-edge robot technology.\n\nThe Opportunity\n\nEnsuring the operational readiness of our robots by performing in-house maintenance and repairs in time is the core of this technical role. You will have a direct impact on customer success by performing diagnostics and hardware repairs on ANYmal robots and their components. You will take on full responsibilities ranging from electrical and mechanical assemblies to testing complete robots. You will collaborate with various teams and contribute to the improvement of our maintenance and manufacturing processes. We are looking for an independent and motivated Robotics Technician (Polymechanic / Electronics or Automation Technician) to join our team, which focuses on maintaining customer robots as well as our internal fleet, and supporting the prototype and series production of new robots at our production site in the city of Zurich.\n\nThe Market & Our Technology\n\nANYbotics transforms the industrial sector by introducing robotics to a wide range of novel applications that so far were beyond reach (see our case studies in Chemicals , Oil & Gas , Railways , Wind Energy , Mining , Construction ). Our customers are large asset operators and service providers of industrial plants pioneering robotics technology for inspection and maintenance. Our solution enables autonomous routine inspections and monitoring of large-scale industrial facilities for increased safety and productivity. We develop numerous customized hardware systems, including the entire robotic platform, actuators, sensors, inspection payloads, charging systems, and software to achieve world-class mobility, autonomy, and inspection capabilities, often based on AI. We have proven the technology and the business impact on our customers in long-term pilot projects. We are now scaling the commercialization of our solution(s) and deploying directly into operation at customer facilities worldwide.\n\nYour Contributions\n\n• Manufacturing and assembly of modules and robots for prototypes and 0-Series production\n\n• Maintenance, diagnostic and repair of customer robots and our internal fleet\n\n• Troubleshooting electromechanical products and prototypes to identify and fix technical issues\n\n• Conducting tests and quality control of components and robots, including commissioning\n\n• Documenting non-conformances and contributing to corrective and preventive actions\n\n• Contributing to the further development of our manufacturing, assembly, and test procedures\n\n• Supporting the continuous improvement of the technical equipment and infrastructure\n\nYour Profile\n\n• Apprenticeship as a Polymechanic or Automation Technician EFZ\n\n• 3 years + work experience in the field of mechatronics or equipment manufacturing\n\n• Good practical knowledge in the assembly of electromechanical components\n\n• Understanding of technical drawings and work instructions\n\n• Experience with measuring tools, testing equipment and ESD standards\n\n• Ability to work independently in a fast-paced, multicultural environment\n\n• Good general computer skills (preferably Google Workspace)\n\n• Very good German and English skills (Level B2)\n\nBonus Points\n\n• Experience in production, repair and troubleshooting of electronic assemblies\n\n• Driving license CH-Cat. B\n\nWe offer a fast-growing, Series B-funded company with ANYmal robots already working at industrial sites worldwide, and an ambitious team on a mission to change industrial inspection. You'll have room to bring in your own ideas and shape how we grow in your market. In return we offer a competitive salary for your local market and an ESOP plan.\n\nAgency Policy: We are not currently partnering with external search firms or recruitment agencies. Any profiles or resumes submitted to ANYbotics employees without a prior written agreement will be considered public disclosure and the property of ANYbotics, involving no liability or fee for subsequent hiring.",
+        "fr": "ANYbotics is a fast-growing tech company dedicated to shaping the future of mobile robotics across multiple industries. Join our highly talented and motivated team of more than 200 people and work on cutting-edge robot technology.\n\nThe Opportunity\n\nEnsuring the operational readiness of our robots by performing in-house maintenance and repairs in time is the core of this technical role. You will have a direct impact on customer success by performing diagnostics and hardware repairs on ANYmal robots and their components. You will take on full responsibilities ranging from electrical and mechanical assemblies to testing complete robots. You will collaborate with various teams and contribute to the improvement of our maintenance and manufacturing processes. We are looking for an independent and motivated Robotics Technician (Polymechanic / Electronics or Automation Technician) to join our team, which focuses on maintaining customer robots as well as our internal fleet, and supporting the prototype and series production of new robots at our production site in the city of Zurich.\n\nThe Market & Our Technology\n\nANYbotics transforms the industrial sector by introducing robotics to a wide range of novel applications that so far were beyond reach (see our case studies in Chemicals , Oil & Gas , Railways , Wind Energy , Mining , Construction ). Our customers are large asset operators and service providers of industrial plants pioneering robotics technology for inspection and maintenance. Our solution enables autonomous routine inspections and monitoring of large-scale industrial facilities for increased safety and productivity. We develop numerous customized hardware systems, including the entire robotic platform, actuators, sensors, inspection payloads, charging systems, and software to achieve world-class mobility, autonomy, and inspection capabilities, often based on AI. We have proven the technology and the business impact on our customers in long-term pilot projects. We are now scaling the commercialization of our solution(s) and deploying directly into operation at customer facilities worldwide.\n\nYour Contributions\n\n• Manufacturing and assembly of modules and robots for prototypes and 0-Series production\n\n• Maintenance, diagnostic and repair of customer robots and our internal fleet\n\n• Troubleshooting electromechanical products and prototypes to identify and fix technical issues\n\n• Conducting tests and quality control of components and robots, including commissioning\n\n• Documenting non-conformances and contributing to corrective and preventive actions\n\n• Contributing to the further development of our manufacturing, assembly, and test procedures\n\n• Supporting the continuous improvement of the technical equipment and infrastructure\n\nYour Profile\n\n• Apprenticeship as a Polymechanic or Automation Technician EFZ\n\n• 3 years + work experience in the field of mechatronics or equipment manufacturing\n\n• Good practical knowledge in the assembly of electromechanical components\n\n• Understanding of technical drawings and work instructions\n\n• Experience with measuring tools, testing equipment and ESD standards\n\n• Ability to work independently in a fast-paced, multicultural environment\n\n• Good general computer skills (preferably Google Workspace)\n\n• Very good German and English skills (Level B2)\n\nBonus Points\n\n• Experience in production, repair and troubleshooting of electronic assemblies\n\n• Driving license CH-Cat. B\n\nWe offer a fast-growing, Series B-funded company with ANYmal robots already working at industrial sites worldwide, and an ambitious team on a mission to change industrial inspection. You'll have room to bring in your own ideas and shape how we grow in your market. In return we offer a competitive salary for your local market and an ESOP plan.\n\nAgency Policy: We are not currently partnering with external search firms or recruitment agencies. Any profiles or resumes submitted to ANYbotics employees without a prior written agreement will be considered public disclosure and the property of ANYbotics, involving no liability or fee for subsequent hiring."
+      },
+      "location": "Zurich, Switzerland",
+      "canton": "ZH",
+      "url": "https://jobs.lever.co/anybotics/f13a84f8-23ff-489f-ad1a-aa56a8c7eb6d",
+      "source": "ANYbotics Dedicated Parser",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-23T21:52:50.350Z",
+      "addressLocality": "Zurich, Switzerland",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Tecnica",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Robotica / Automazione",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-07-08",
+      "postedDate": "2026-07-08",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.lever.co/anybotics/f13a84f8-23ff-489f-ad1a-aa56a8c7eb6d",
+      "requirements": [],
+      "requirementsByLocale": {
+        "en": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "production-technician-ii-robotics-anybotics-ch"
+        ],
+        "de": [
+          "production-technician-ii-robotics-anybotics-ch"
+        ],
+        "fr": [
+          "production-technician-ii-robotics-anybotics-ch"
+        ]
+      },
+      "previousSlugs": [
+        "production-technician-ii-robotics-anybotics-ch"
+      ],
+      "salaryMin": 83000,
+      "salaryMax": 126000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 126000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "8001",
+      "addressRegion": "ZH",
+      "streetAddress": "Zurich, Switzerland",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-22T21:52:50.350Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-07-08T11:20:16.925Z"
     },
     {
       "id": "anybotics-9f3fd35c998c",
@@ -449,7 +535,7 @@
       "url": "https://jobs.lever.co/anybotics/9498fa1c-791c-472f-9a01-6d144713d498",
       "source": "ANYbotics Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T09:30:31.162Z",
+      "crawledAt": "2026-12-23T21:52:49.800Z",
       "addressLocality": "Zurich, Switzerland",
       "addressCountry": "CH",
       "country": "CH",
@@ -498,7 +584,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T09:30:31.162Z",
+      "validThrough": "2027-02-01T21:52:49.800Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -532,7 +618,7 @@
       "url": "https://jobs.lever.co/anybotics/41220f43-53f8-4336-94a1-eaed97c34784",
       "source": "ANYbotics Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T09:30:29.779Z",
+      "crawledAt": "2026-12-23T21:52:48.308Z",
       "addressLocality": "Zurich, Switzerland",
       "addressCountry": "CH",
       "country": "CH",
@@ -585,7 +671,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:30:29.779Z",
+      "validThrough": "2027-01-22T21:52:48.308Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -619,7 +705,7 @@
       "url": "https://jobs.lever.co/anybotics/c4bf4a03-34ff-47d0-9ef0-e01d0dadd92d",
       "source": "ANYbotics Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T09:30:29.064Z",
+      "crawledAt": "2026-12-23T21:52:47.782Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -668,7 +754,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T09:30:29.064Z",
+      "validThrough": "2027-03-18T21:52:47.782Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -702,7 +788,7 @@
       "url": "https://jobs.lever.co/anybotics/b8d4bf79-20ea-44b0-84e2-cd644dc8e58a",
       "source": "ANYbotics Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T09:30:28.492Z",
+      "crawledAt": "2026-12-23T21:52:47.243Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -751,7 +837,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:30:28.492Z",
+      "validThrough": "2027-01-22T21:52:47.243Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -785,7 +871,7 @@
       "url": "https://jobs.lever.co/anybotics/a4531e9b-c912-4a65-bab0-12304771eb77",
       "source": "ANYbotics Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T09:30:27.820Z",
+      "crawledAt": "2026-12-23T21:52:46.625Z",
       "addressLocality": "Zurich, Switzerland",
       "addressCountry": "CH",
       "country": "CH",
@@ -834,7 +920,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:30:27.820Z",
+      "validThrough": "2027-01-22T21:52:46.625Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -868,7 +954,7 @@
       "url": "https://jobs.lever.co/anybotics/971da75c-46e5-40a1-b5d9-d49f17996027",
       "source": "ANYbotics Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T09:30:27.077Z",
+      "crawledAt": "2026-12-23T21:52:46.035Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -917,7 +1003,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:30:27.077Z",
+      "validThrough": "2027-01-22T21:52:46.035Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -951,7 +1037,7 @@
       "url": "https://jobs.lever.co/anybotics/9236afb8-8439-4dee-98e9-9a2fe7e5dbcd",
       "source": "ANYbotics Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T09:30:26.473Z",
+      "crawledAt": "2026-12-23T21:52:45.375Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1000,7 +1086,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T09:30:26.473Z",
+      "validThrough": "2027-02-23T21:52:45.375Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1034,7 +1120,7 @@
       "url": "https://jobs.lever.co/anybotics/9755cc3a-55a6-40eb-9532-61b46221c296",
       "source": "ANYbotics Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T09:30:25.796Z",
+      "crawledAt": "2026-12-23T21:52:44.471Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1051,6 +1137,9 @@
       "applyUrl": "https://jobs.lever.co/anybotics/9755cc3a-55a6-40eb-9532-61b46221c296",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "customer-success-manager-anybotics-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "customer-success-manager-anybotics-ch"
@@ -1062,9 +1151,6 @@
           "customer-success-manager-anybotics-ch"
         ]
       },
-      "previousSlugs": [
-        "customer-success-manager-anybotics-ch"
-      ],
       "firstSeenAt": "2026-12-21T21:50:36.556Z",
       "salaryMin": 101500,
       "salaryMax": 154000,
@@ -1083,7 +1169,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T09:30:25.796Z",
+      "validThrough": "2027-03-21T21:52:44.471Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1117,7 +1203,7 @@
       "url": "https://jobs.lever.co/anybotics/a9b799c5-61d9-41a2-a093-9529edcd9bd4",
       "source": "ANYbotics Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T09:30:24.935Z",
+      "crawledAt": "2026-12-23T21:52:43.941Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1166,7 +1252,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T09:30:24.935Z",
+      "validThrough": "2027-02-10T21:52:43.941Z",
       "validThroughSource": "last-observed-window"
     }
   ]

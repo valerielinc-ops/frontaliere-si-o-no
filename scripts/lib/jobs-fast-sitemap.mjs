@@ -18,47 +18,6 @@ function assertLocSet(value, label) {
   }
 }
 
-/**
- * Return every current active job-detail URL that the full build no longer
- * admits to the sitemap. The active-detail inventory is intentionally a
- * separate input from the sitemap allowlist: it identifies the URL family,
- * while the allowlist owns the current indexability decision. That keeps
- * hubs and previous-slug bridges out of the subtraction by construction.
- */
-export function staleActiveJobDetailLocs(
-  activeJobDetailLocs,
-  currentReceiptLocs,
-  fullBuildSitemapLocs,
-) {
-  assertLocSet(activeJobDetailLocs, "active job-detail inventory");
-  assertLocSet(currentReceiptLocs, "current receipt locations");
-  assertLocSet(fullBuildSitemapLocs, "full-build sitemap allowlist");
-
-  const stale = [];
-  for (const rawLoc of activeJobDetailLocs) {
-    if (typeof rawLoc !== "string") {
-      throw new Error("[jobs-fast-sitemap] active job-detail inventory contains a non-string URL");
-    }
-    let parsed;
-    try {
-      parsed = new URL(rawLoc);
-    } catch {
-      throw new Error(`[jobs-fast-sitemap] invalid active job-detail URL ${rawLoc}`);
-    }
-    if (
-      parsed.origin !== "https://frontaliereticino.ch" ||
-      parsed.search ||
-      parsed.hash ||
-      !parsed.pathname.endsWith("/")
-    ) {
-      throw new Error(`[jobs-fast-sitemap] invalid active job-detail URL ${rawLoc}`);
-    }
-    const loc = parsed.href;
-    if (!currentReceiptLocs.has(loc) && !fullBuildSitemapLocs.has(loc)) stale.push(loc);
-  }
-  return [...new Set(stale)].sort();
-}
-
 function isActiveJobDetailSitemapPath(pathname) {
   if (pathname === "/sitemap-jobs.xml") return true;
   const filename = String(pathname || "").replace(/^\//u, "");
@@ -81,15 +40,19 @@ export function listActiveJobSitemapFilenames(indexXml) {
 
 /**
  * Find detail URLs left in a live job sitemap after their full-build owner
- * disappeared. Firestore previous-path state cannot see a stable ID that was
- * retired entirely, so the live sitemap is the authoritative cleanup input.
+ * disappeared. This is a count for the log, never a removal list: the fast lane
+ * and the last full deploy read different data, so a URL missing here can still
+ * be the live page of an active job. The next full deploy rewrites the sitemaps.
  * Only the shared positive detail matcher is eligible; hubs and other URLs
- * remain untouched by construction.
+ * remain untouched by construction. The editorial landings (nurses, clinics,
+ * jobs today...) share the shape of a detail and their registry is TypeScript,
+ * so the publisher passes it in as `isEditorialLandingSlug`.
  */
 export function stalePublishedActiveJobDetailLocs(
   sitemapXmlByPath,
   fullBuildSitemapLocs,
   emittedCategoryHubLocs = null,
+  { isEditorialLandingSlug = () => false } = {},
 ) {
   if (!(sitemapXmlByPath instanceof Map)) {
     throw new Error("[jobs-fast-sitemap] sitemap sources must be a Map");
@@ -124,11 +87,13 @@ export function stalePublishedActiveJobDetailLocs(
         continue;
       }
       const loc = parsed.href;
+      // First of all: a "Category Manager" job has the slug prefix of a hub.
+      if (fullBuildSitemapLocs.has(loc)) continue;
       if (isJobBoardCategoryHubPath(parsed.pathname)) {
         if (emittedCategoryHubLocs === null || emittedCategoryHubLocs.has(loc)) continue;
       } else if (
         !isJobBoardSitemapDetailPath(parsed.pathname) ||
-        fullBuildSitemapLocs.has(loc)
+        isEditorialLandingSlug(parsed.pathname.split("/").filter(Boolean).at(-1))
       ) {
         continue;
       }
@@ -238,11 +203,30 @@ function mergeUrlset(
   const addition = rows.map(renderEntry).join("\n");
   output = `${output.slice(0, closeIndex).trimEnd()}\n${addition}\n${output.slice(closeIndex)}`;
   const count = [...output.matchAll(URL_BLOCK_RX)].length;
-  if (count > maxUrls)
+  // A live file already over the cap may still be updated, never grown.
+  if (count > maxUrls && count > [...source.matchAll(URL_BLOCK_RX)].length)
     throw new Error(
       `[jobs-fast-sitemap] ${label} would exceed ${maxUrls} URLs (${count})`,
     );
   return output;
+}
+
+/**
+ * Split the entries of a run by the room left in one live sitemap: an address
+ * the file already lists needs no slot, a new one needs one below the cap.
+ */
+export function fitSitemapEntries(xml, entries, maxUrls = SITEMAP_SHARD_CAP) {
+  const live = [...String(xml || "").matchAll(URL_BLOCK_RX)]
+    .map(([block]) => block.match(LOC_RX)?.[1]?.trim());
+  const liveLocs = new Set(live);
+  let room = maxUrls - live.length;
+  const fitting = [];
+  const waiting = [];
+  for (const entry of entries) {
+    if (liveLocs.has(entry.loc) || room-- > 0) fitting.push(entry);
+    else waiting.push(entry);
+  }
+  return { fitting, waiting, liveCount: live.length };
 }
 
 /** Add/update job detail entries while retaining every unrelated live URL. */

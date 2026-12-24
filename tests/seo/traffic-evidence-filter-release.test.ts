@@ -85,6 +85,8 @@ describe('traffic evidence filter release', () => {
       // by its plain closeBundle (the plugin is `enforce: 'post'`, which orders
       // the plugin, not the hook, so it still finishes before the barrier).
       'build-plugins/professionCantonLandings.ts',
+      // Canton «public administration» pages: isPublished() before the first await.
+      'build-plugins/publicAdminCantonPages.ts',
     ];
     // Readers run as plain (parallel) closeBundle hooks: none may release the
     // singleton itself, or a sibling still reading it would see emptied data.
@@ -112,6 +114,7 @@ describe('traffic evidence filter release', () => {
       'salaryHubPlugin',
       'fuelDailyPagesPlugin',
       'professionCantonLandings',
+      'publicAdminCantonPages',
     ]) {
       const at = config.indexOf(`${name}(__dirname`);
       expect(at, name).toBeGreaterThan(0);

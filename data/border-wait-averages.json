@@ -1,66 +1,569 @@
 {
+  "anieres": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
   "au-lustenau": {
-    "evening": "0-4 min",
-    "eveningSamples": 2
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "bad-sackingen-stein-ag": {
+    "morningSamples": 3,
+    "eveningSamples": 3
   },
   "bardonnex": {
-    "evening": "1-2 min",
-    "eveningSamples": 2
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "bargen-sh-tengen": {
+    "morningSamples": 3,
+    "eveningSamples": 3
   },
   "basel-weil-am-rhein-autostrada-a2-a5": {
-    "evening": "0-2 min",
-    "eveningSamples": 2
+    "morningSamples": 3,
+    "eveningSamples": 3
   },
   "basel-weil-am-rhein-freiburgerstrasse": {
-    "evening": "0-2 min",
-    "eveningSamples": 2
+    "morningSamples": 3,
+    "eveningSamples": 3
   },
   "basel-weil-am-rhein-hiltalingerstrasse": {
-    "evening": "9-11 min",
-    "eveningSamples": 2
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "biaufond": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "biegno-indemini": {
+    "morningSamples": 5,
+    "eveningSamples": 4
+  },
+  "bizzarone-novazzano": {
+    "morning": "0 min",
+    "morningSamples": 8,
+    "eveningSamples": 6
+  },
+  "blumberg-bargen-sh-alte-bargener-strasse": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "blumberg-bargen-sh-autostrasse-h4": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "blumberg-beggingen": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "boncourt-delle": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "buchs-schaan": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "busingen-am-hochrhein-dorflingen-busingerstrasse": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "busingen-am-hochrhein-dorflingen-l202": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "busingen-am-hochrhein-dorflingen-siedlerstrasse": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "busingen-am-hochrhein-schaffhausen-felsgasse": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "busingen-am-hochrhein-schaffhausen-gennersbrunnerstrasse": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "busingen-am-hochrhein-schaffhausen-rheinhaldenstrasse": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "busingen-am-hochrhein-schaffhausen-stemmer": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "busingen-am-hochrhein-schaffhausen-vogelingasschen": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "camedo": {
+    "morningSamples": 7,
+    "eveningSamples": 4
+  },
+  "campione-d-italia-bissone": {
+    "morningSamples": 6,
+    "eveningSamples": 5
+  },
+  "campocologno-tirano": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "castasegna-villa-di-chiavenna": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "chavannes-de-bogis-divonne": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "chiasso-brogeda": {
+    "morning": "0 min",
+    "morningSamples": 8,
+    "eveningSamples": 6
   },
   "chiasso-centro": {
-    "evening": "1-5 min",
-    "eveningSamples": 2
+    "morning": "0 min",
+    "morningSamples": 8,
+    "eveningSamples": 6
+  },
+  "chiasso-strada": {
+    "morning": "0 min",
+    "morningSamples": 8,
+    "eveningSamples": 6
+  },
+  "clivio-ligornetto": {
+    "morningSamples": 6,
+    "eveningSamples": 5
+  },
+  "col-des-roches": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "crassier-divonne": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "cremenaga-ponte-cremenaga": {
+    "morningSamples": 5,
+    "eveningSamples": 5
+  },
+  "crociale-dei-mulini": {
+    "morningSamples": 6,
+    "eveningSamples": 5
+  },
+  "dettighofen-rafz": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "dettighofen-wil-zh": {
+    "morningSamples": 3,
+    "eveningSamples": 3
   },
   "diepoldsau-hohenems": {
-    "evening": "0-2 min",
-    "eveningSamples": 2
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "diessenhofen-gailingen-am-hochrhein": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "dorflingen-gailingen-am-hochrhein-hinterdorf": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "dorflingen-gottmadingen-randegg": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "drezzo-pedrinate": {
+    "morningSamples": 6,
+    "eveningSamples": 5
+  },
+  "dumenza-cassinone": {
+    "morningSamples": 5,
+    "eveningSamples": 4
+  },
+  "eggingen-hallau": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "fahy-abbevillers": {
+    "morningSamples": 3,
+    "eveningSamples": 3
   },
   "ferney-voltaire-grand-saconnex": {
-    "evening": "0-2 min",
-    "eveningSamples": 2
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "forcola-di-livigno": {
+    "morningSamples": 3,
+    "eveningSamples": 3
   },
   "gaggiolo": {
-    "evening": "0-5 min",
-    "eveningSamples": 2
+    "morning": "0-1 min",
+    "morningSamples": 8,
+    "eveningSamples": 6
+  },
+  "gailingen-am-hochrhein-dorflingen": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "gailingen-am-hochrhein-ramsen-sh": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "giogo-di-santa-maria": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "gottmadingen-buch-blindenhausen-sh": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "gottmadingen-buch-sh": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "gottmadingen-ramsen-hofenacker": {
+    "morningSamples": 3,
+    "eveningSamples": 3
   },
   "gottmadingen-thayngen-autostrada-a81-a4": {
-    "evening": "2-3 min",
-    "eveningSamples": 2
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "gottmadingen-thayngen-ebringerstrasse": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "goumois": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "grenzach-wyhlen-riehen": {
+    "morningSamples": 3,
+    "eveningSamples": 3
   },
   "haag-bendern": {
-    "evening": "0-2 min",
-    "eveningSamples": 2
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "hermance": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "hilzingen-thayngen-barzheimer-strasse": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "hilzingen-thayngen-schlattergasse": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "hohentengen-am-hochrhein-kaiserstuhl-ag": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "hohentengen-am-hochrhein-wasterkingen": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "inzlingen-riehen": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "jestetten-laufen-uhwiesen-dorfstrasse": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "jestetten-laufen-uhwiesen-grenzstrasse": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "jestetten-neuhausen-am-rheinfall-buchweg": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "jestetten-neuhausen-am-rheinfall-zollstrasse": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "jestetten-rheinau": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "jestetten-wilchingen": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "klettgau-trasadingen": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "klettgau-wil-zh": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "klettgau-wilchingen": {
+    "morningSamples": 3,
+    "eveningSamples": 3
   },
   "konstanz-kreuzlingen": {
-    "evening": "8-10 min",
-    "eveningSamples": 2
+    "morningSamples": 3,
+    "eveningSamples": 3
   },
   "konstanz-tagerwilen-autostrada-b33n-a7": {
-    "evening": "3-7 min",
-    "eveningSamples": 2
+    "morningSamples": 3,
+    "eveningSamples": 3
   },
   "konstanz-tagerwilen-gottlieber-strasse": {
-    "evening": "0-2 min",
-    "eveningSamples": 2
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "kriessern-mader": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "kussaberg-bad-zurzach-ag": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "l-auberson-les-fourgs": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "la-cure-les-rousses": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "landecy": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "lanzo-d-intelvi-arogno": {
+    "morningSamples": 6,
+    "eveningSamples": 5
+  },
+  "laufenburg-laufenburg-ag": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "le-brassus-bois-d-amont": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "le-chatelard-vallorcine": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "les-verrieres": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "lottstetten-nack": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "lottstetten-rafz-landstrasse": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "lottstetten-rafz-schaffhausener-strasse": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "lottstetten-rudlingen": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "luino-fornasette": {
+    "morning": "0 min",
+    "morningSamples": 8,
+    "eveningSamples": 6
+  },
+  "martina-nauders": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "maslianico-pizzamiglio": {
+    "morningSamples": 7,
+    "eveningSamples": 4
+  },
+  "merishausen-tengen": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "meyrin-cern": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "moillesulaz": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "montlingen-koblach": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "morgins-chatel": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "ohningen-stein-am-rhein": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "opfertshofen-tengen": {
+    "morningSamples": 3,
+    "eveningSamples": 3
   },
   "oria-gandria": {
-    "evening": "0-3 min",
-    "eveningSamples": 2
+    "morningSamples": 6,
+    "eveningSamples": 5
+  },
+  "perly": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "piaggio-valmara": {
+    "morningSamples": 6,
+    "eveningSamples": 4
   },
   "ponte-tresa": {
-    "evening": "3 min",
-    "eveningSamples": 2
+    "morning": "0-6 min",
+    "morningSamples": 8,
+    "eveningSamples": 6
+  },
+  "porto-ceresio-brusino": {
+    "morningSamples": 5,
+    "eveningSamples": 5
+  },
+  "ramsen-moskau-rielasingen-worblingen": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "rheineck-gai-au": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "rheinfelden-rheinfelden-ag-alte-rheinbrucke": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "rheinfelden-rheinfelden-ag-autostrada-a861-a3": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "riehen-lorrach-stetten": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "riehen-weil-am-rhein": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "rielasingen-worblingen-ramsen-hofenacker": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "ronago-novazzano": {
+    "morningSamples": 6,
+    "eveningSamples": 5
+  },
+  "ruthi-meiningen": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "saint-gingolph": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "salez-ruggell": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "saltrio-arzo": {
+    "morningSamples": 5,
+    "eveningSamples": 5
+  },
+  "samnaun-spiss": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "san-pietro": {
+    "morningSamples": 6,
+    "eveningSamples": 5
+  },
+  "sauverny": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "sempione": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "sevelen-vaduz": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "st-luzisteig": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "st-margrethen-hochst": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "stuhlingen-hallau": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "stuhlingen-schleitheim": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "tengen-thayngen-l188": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "tengen-thayngen-wiechserstrasse": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "thonex-vallard": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "traforo-del-gran-san-bernardo": {
+    "eveningSamples": 3
+  },
+  "trubbach-balzers": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "tunnel-munt-la-schera": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "vallorbe-jougne": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "waldshut-tiengen-koblenz-ag": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "widnau-lustenau": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "widnau-lustenau-schmitterbrucke": {
+    "morningSamples": 3,
+    "eveningSamples": 3
+  },
+  "zenna-dirinella": {
+    "morning": "0 min",
+    "morningSamples": 8,
+    "eveningSamples": 6
   }
 }

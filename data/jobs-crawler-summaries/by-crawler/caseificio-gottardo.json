@@ -1,21 +1,19 @@
 {
   "key": "caseificio-gottardo",
   "label": "Caseificio del Gottardo",
-  "generatedAt": "2026-12-22T22:49:09.017Z",
+  "generatedAt": "2026-12-23T23:03:24.489Z",
   "total": 1,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 12571,
-  "avgDurationMs": 12571,
+  "unchangedCount": 0,
+  "durationMs": 3222,
+  "avgDurationMs": 3222,
   "durationHistory": [
-    12571
+    3222
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "title": "Apprendisti per la formazione di Tecnologo/a del latte (AFC)",
       "company": "Caseificio dimostrativo del Gottardo SA",
@@ -35,11 +33,11 @@
         "canton": "TI",
         "location": "Airolo"
       },
-      "crawledAt": "2026-12-22T22:49:08.168Z",
+      "crawledAt": "2026-12-23T23:03:24.305Z",
       "slug": "apprendisti-per-la-formazione-di-tecnologo-a-del-latte-afc-caseificio-gottardo",
       "sourceLang": "it",
-      "salaryMin": 46500,
-      "salaryMax": 62500,
+      "salaryMin": 9600,
+      "salaryMax": 16900,
       "currency": "CHF",
       "streetAddress": "Zona Industriale",
       "postalCode": "6780",
@@ -48,12 +46,12 @@
       "addressCountry": "CH",
       "id": "caseificio-gottardo-ba119909ff37",
       "firstSeenAt": "2026-04-13T21:20:19.712Z",
-      "salarySource": "reported",
+      "salarySource": "estimated",
       "sourceIdentity": "url:https://www.caseificiodelgottardo.ch/ita/apprendisti-per-la-formazione-di-tecnologoa-del-latte-afc-50359200",
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:49:08.168Z",
+      "validThrough": "2027-01-22T23:03:24.305Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 88,
       "_qualityBreakdown": {
@@ -64,5 +62,7 @@
       }
     }
   ],
-  "codeCommit": "cbf52739f56e314d3205c68d0f47f268591952cd"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
 }

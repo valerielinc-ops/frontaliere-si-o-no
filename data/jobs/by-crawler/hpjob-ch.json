@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hpjob-ch",
-  "assembledAt": "2026-12-22T11:37:03.205Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-23T22:02:00.062Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "hpjob-ch-ffb42b803bd0",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "attrezzista-dell-impianto-di-profilatura-nel-turno-diurno-hp-job-gmbh-oberriet-sg-st-gallen",
         "en": "machine-setter-for-profiling-system-in-day-shift-operation-hp-job-gmbh-oberriet-sg-st-gallen",
-        "de": "maschineneinrichter-profilieranlage-im-tagesbetrieb-oberriet-sg-st-gallen-hpjob-ch-ch",
+        "de": "maschineneinrichter-profilieranlage-im-tagesbetrieb-hp-job-gmbh-oberriet-sg",
         "fr": "regleur-de-machines-pour-l-installation-de-profilage-en-fonctionnement-de-jour-hp-job-gmbh-oberriet-sg-st-gallen"
       },
       "company": "HP Job GmbH",
@@ -34,7 +34,7 @@
       "url": "https://hpjob.ch/jobs/maschineneinrichter-profilieranlage-im-tagesbetrieb-oberriet-sg-47d9f",
       "source": "HP Job GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:36:59.853Z",
+      "crawledAt": "2026-12-23T22:01:57.245Z",
       "addressLocality": "Oberriet SG",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -56,7 +56,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "maschineneinrichter-profilieranlage-im-tagesbetrieb-hp-job-gmbh-oberriet-sg"
+          "maschineneinrichter-profilieranlage-im-tagesbetrieb-oberriet-sg-st-gallen-hpjob-ch-ch"
         ],
         "it": [
           "maschineneinrichter-profilieranlage-im-tagesbetrieb-oberriet-sg-st-gallen-hpjob-ch-ch",
@@ -90,7 +90,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T11:36:59.853Z",
+      "validThrough": "2027-03-18T22:01:57.245Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -99,7 +99,7 @@
       "slugByLocale": {
         "it": "operatore-di-macchina-inliner-per-imballaggi-in-cartone-ondulato-hp-job-gmbh-weinfelden-thurgau",
         "en": "inliner-machine-operator-for-corrugated-cardboard-packaging-hp-job-gmbh-weinfelden-thurgau",
-        "de": "maschinenfuhrer-inliner-fur-wellkartonverpackungen-weinfelden-thurgau-hpjob-ch-ch",
+        "de": "maschinenfuhrer-inliner-fur-wellkartonverpackungen-hp-job-gmbh-weinfelden",
         "fr": "conducteur-de-machine-d-enduction-pour-emballages-en-carton-ondule-hp-job-gmbh-weinfelden-thurgau"
       },
       "company": "HP Job GmbH",
@@ -124,7 +124,7 @@
       "url": "https://hpjob.ch/jobs/maschinenfuehrer-inliner-fuer-wellkartonverpackungen-weinfelden-e2b94",
       "source": "HP Job GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:36:59.852Z",
+      "crawledAt": "2026-12-23T22:01:57.244Z",
       "addressLocality": "Weinfelden",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -146,7 +146,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "maschinenfuhrer-inliner-fur-wellkartonverpackungen-hp-job-gmbh-weinfelden"
+          "maschinenfuhrer-inliner-fur-wellkartonverpackungen-weinfelden-thurgau-hpjob-ch-ch"
         ],
         "it": [
           "maschinenfuhrer-inliner-fur-wellkartonverpackungen-weinfelden-thurgau-hpjob-ch-ch",
@@ -181,7 +181,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T11:36:59.852Z",
+      "validThrough": "2027-03-18T22:01:57.244Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -190,7 +190,7 @@
       "slugByLocale": {
         "it": "affilatrice-per-utensili-per-l-industria-del-legno-hp-job-gmbh-gossau-sg-st-gallen",
         "en": "tool-sharpener-for-the-timber-industry-hp-job-gmbh-gossau-sg-st-gallen",
-        "de": "werkzeugscharfer-holzindustrie-gossau-sg-st-gallen-hpjob-ch-ch",
+        "de": "werkzeugscharfer-holzindustrie-hp-job-gmbh-gossau-sg",
         "fr": "affuteur-d-outils-pour-l-industrie-du-bois-hp-job-gmbh-gossau-sg-st-gallen"
       },
       "company": "HP Job GmbH",
@@ -215,7 +215,7 @@
       "url": "https://hpjob.ch/jobs/werkzeugschaerfer-holzindustrie-gossau-sg-b4cd5",
       "source": "HP Job GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:36:59.850Z",
+      "crawledAt": "2026-12-23T22:01:57.242Z",
       "addressLocality": "Gossau SG",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -237,7 +237,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "werkzeugscharfer-holzindustrie-hp-job-gmbh-gossau-sg"
+          "werkzeugscharfer-holzindustrie-gossau-sg-st-gallen-hpjob-ch-ch"
         ],
         "it": [
           "werkzeugscharfer-holzindustrie-gossau-sg-st-gallen-hpjob-ch-ch",
@@ -271,7 +271,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T11:36:59.850Z",
+      "validThrough": "2027-03-18T22:01:57.242Z",
       "validThroughSource": "last-observed-window"
     }
   ]

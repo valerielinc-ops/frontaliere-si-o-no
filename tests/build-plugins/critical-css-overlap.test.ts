@@ -126,6 +126,12 @@ describe('render-blocking critical CSS first-paint contract', () => {
       expect(CRITICAL_CSS).toContain(reserve);
     }
 
+    // Same space above a page served inside #root as above one served next to it.
+    for (const height of ['56px', '80px']) {
+      expect(ROOT_HEADER_RESERVE_CSS).toContain(`.ft-hdr-reserve{height:${height}}`);
+      expect(ROOT_HEADER_RESERVE_CSS).toContain(`#root:has(>main#main-content:first-child){padding-top:${height}}`);
+    }
+
     expect(CRITICAL_CSS).toContain('@font-face{font-family:Inter');
     expect(CRITICAL_CSS).toContain('ascent-override:90%');
     expect(CRITICAL_CSS).toContain('descent-override:22%');

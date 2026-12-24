@@ -488,12 +488,7 @@ describe('eventLd source attribution (#3125)', () => {
     // points to OpenAgenda's terms, never to a fictitious site-owned licence.
     expect(ld.image.license).toBe('https://doc.openagenda.com/fr/article/conditions-generales-dutilisation-xq325m/');
     expect(ld.image.acquireLicensePage).toBe('https://doc.openagenda.com/fr/article/conditions-generales-dutilisation-xq325m/');
-    expect(ld.image.creator).toEqual({
-      '@type': 'Organization',
-      '@id': 'https://frontaliereticino.ch/#organization',
-      name: 'Frontaliere Ticino',
-      url: 'https://frontaliereticino.ch/',
-    });
+    expect(ld.image.creator).toEqual({ '@type': 'Organization', name: 'OpenAgenda' });
     expect(ld.image.copyrightNotice).toBeTruthy();
   });
 
@@ -1099,9 +1094,37 @@ describe('renderEventDetailPage', () => {
     expect(eventSchema.eventStatus).toBe('https://schema.org/EventScheduled');
     expect(pastPage.html).toContain('"@type":"BreadcrumbList"');
     expect(pastPage.html).toContain('data-events-lifecycle=past');
+    expect(pastPage.html).toContain('<strong>Evento concluso.</strong>');
     expect(pastPage.html).toMatch(new RegExp(`data-ad-slot=["']?${AD_SLOTS.ARTICLE_INLINE_MOBILE.slot}`));
     expect(pastPage.html).toMatch(new RegExp(`data-ad-slot=["']?${AD_SLOTS.SSG_END_MULTIPLEX.slot}`));
   });
+  it('shows the ended notice in all four locales, linking to events still to come', () => {
+    const pastEvent = { ...EVENT, startDate: '2026-05-04', endDate: '2026-05-04' };
+    const render = (locale: 'it' | 'en' | 'de' | 'fr', sameComuneEvents: unknown[]) => renderEventDetailPage({
+      locale,
+      event: pastEvent as never,
+      comune: 'Lugano',
+      eventSlug: slugifyEvent(pastEvent),
+      sameComuneEvents: sameComuneEvents as never,
+      dateStamp: '2026-06-30',
+      distDir,
+      detailHref: (() => null) as never,
+      isPast: true,
+    }).html;
+    const labels = { it: 'Evento concluso.', en: 'Event ended.', de: 'Veranstaltung beendet.', fr: 'Événement terminé.' };
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+      const html = render(locale, []);
+      expect(html).toContain(`<strong>${labels[locale]}</strong>`);
+      // No upcoming event in the comune: the link goes to the national index.
+      const notice = html.slice(html.indexOf('<strong>' + labels[locale]));
+      expect(notice.slice(0, notice.indexOf('</p>'))).toMatch(new RegExp(`href="?${EVENTS_INDEX_PATH[locale].replace(/\/$/, '')}/["> ]`));
+      expect(html).not.toContain('noindex');
+    }
+    const withLive = render('it', [{ ...EVENT, id: 'tio-agenda:next' }]);
+    const notice = withLive.slice(withLive.indexOf('<strong>Evento concluso.'));
+    expect(notice.slice(0, notice.indexOf('</p>'))).toMatch(/href="?\/eventi\/ticino\/lugano\/["> ]/);
+  });
+
   it('links the verified event source as a follow official-site CTA and lists other events in the comune', () => {
     expect(page.html).toContain(EVENT.url);
     expect(page.html).toMatch(/rel=(?:"noopener"|noopener)/);

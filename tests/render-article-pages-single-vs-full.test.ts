@@ -76,6 +76,11 @@ function jsonLdBlocks(html: string): JsonLdBlock[] {
     .map((match) => JSON.parse(match[1]) as JsonLdBlock);
 }
 
+/** The section link at the foot of an article speaks the language of the page. */
+const ARTICLES_LINK_LABEL: Record<(typeof LOCALES)[number], string> = {
+  it: 'Articoli', en: 'Articles', de: 'Artikel', fr: 'Articles',
+};
+
 describe.each(Object.entries(HISTORICAL_SECTION_URLS))('%s article localized metadata paths', (section, config) => {
   it('localizes the section breadcrumb, RSS alternate, and visible section link without changing canonical or og:url', async () => {
     const outDir = fs.mkdtempSync(path.join(os.tmpdir(), `ogpages-${section}-paths-`));
@@ -101,7 +106,7 @@ describe.each(Object.entries(HISTORICAL_SECTION_URLS))('%s article localized met
         expect(html).toContain(`<link rel="canonical" href="${entry.urls[locale]}">`);
         expect(html).toContain(`<meta property="og:url" content="${entry.urls[locale]}">`);
         expect(html).toContain(`<link rel="alternate" type="application/rss+xml" title="Frontaliere Ticino" href="${BASE_URL}${config.rss[locale]}">`);
-        expect(html).toContain(`<a href="${sectionPath}">Articoli</a>`);
+        expect(html).toContain(`<a href="${sectionPath}">${ARTICLES_LINK_LABEL[locale]}</a>`);
       }
     } finally {
       fs.rmSync(outDir, { recursive: true, force: true });

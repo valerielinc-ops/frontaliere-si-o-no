@@ -89,9 +89,10 @@ describe('jobsSeoPagesPlugin wiring', () => {
     'utf8',
   );
 
-  it('the robots verdict and the expired sitemap read the same per-job variable', () => {
+  it('the robots verdict and the incremental input read the same per-job variable', () => {
     expect(src).toMatch(/\} else if \(!expiredDemandIndexable\) \{\s*\n[^\n]*\n[^\n]*\n\s*expiredRobotsTag = ROBOTS_NOINDEX_FOLLOW;/);
-    expect(src).toMatch(/if \(itPath && expiredDemandIndexable && itBodyWordCount >= MIN_INDEXABLE_WORDS/);
+    // The sitemap side is checked on the output, page by page, in
+    // tests/build-plugins/expired-sitemap-current-address-render.test.ts.
     expect(src).toMatch(/demandIndexable: expiredDemandIndexable,/);
   });
 });

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "brack-alltron",
-  "assembledAt": "2026-12-23T10:05:57.608Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T22:51:56.396Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "brack-alltron-recruitee-2828586",
@@ -48,7 +48,7 @@
       "sector": "E-commerce / Distribuzione elettronica",
       "currency": "CHF",
       "featured": false,
-      "crawledAt": "2026-12-23T10:04:29.678Z",
+      "crawledAt": "2026-12-23T22:51:46.124Z",
       "datePosted": "2026-11-16T12:35:52Z",
       "postedDate": "2026-11-16T12:35:52Z",
       "postingDateSource": "reported",
@@ -79,7 +79,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-15T10:04:29.678Z",
+      "validThrough": "2027-02-14T22:51:46.124Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -127,7 +127,7 @@
       "sector": "E-commerce / Distribuzione elettronica",
       "currency": "CHF",
       "featured": false,
-      "crawledAt": "2026-12-23T10:04:29.677Z",
+      "crawledAt": "2026-12-23T22:51:46.124Z",
       "datePosted": "2026-12-01T13:50:12Z",
       "postedDate": "2026-12-01T13:50:12Z",
       "postingDateSource": "reported",
@@ -155,7 +155,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T10:04:29.677Z",
+      "validThrough": "2027-03-01T22:51:46.124Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -203,7 +203,7 @@
       "sector": "E-commerce / Distribuzione elettronica",
       "currency": "CHF",
       "featured": false,
-      "crawledAt": "2026-12-23T10:04:29.677Z",
+      "crawledAt": "2026-12-23T22:51:46.124Z",
       "datePosted": "2026-11-30T16:36:08Z",
       "postedDate": "2026-11-30T16:36:08Z",
       "postingDateSource": "reported",
@@ -238,7 +238,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T10:04:29.677Z",
+      "validThrough": "2027-02-28T22:51:46.124Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -286,7 +286,7 @@
       "sector": "E-commerce / Distribuzione elettronica",
       "currency": "CHF",
       "featured": false,
-      "crawledAt": "2026-12-23T10:04:29.677Z",
+      "crawledAt": "2026-12-23T22:51:46.124Z",
       "datePosted": "2026-11-19T09:21:30Z",
       "postedDate": "2026-11-19T09:21:30Z",
       "postingDateSource": "reported",
@@ -317,7 +317,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-17T10:04:29.677Z",
+      "validThrough": "2027-02-17T22:51:46.124Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -365,7 +365,7 @@
       "sector": "E-commerce / Distribuzione elettronica",
       "currency": "CHF",
       "featured": false,
-      "crawledAt": "2026-12-23T10:04:29.675Z",
+      "crawledAt": "2026-12-23T22:51:46.123Z",
       "datePosted": "2026-11-30T16:41:31Z",
       "postedDate": "2026-11-30T16:41:31Z",
       "postingDateSource": "reported",
@@ -397,7 +397,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T10:04:29.675Z",
+      "validThrough": "2027-02-28T22:51:46.123Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -445,7 +445,7 @@
       "sector": "E-commerce / Distribuzione elettronica",
       "currency": "CHF",
       "featured": false,
-      "crawledAt": "2026-12-23T10:04:29.674Z",
+      "crawledAt": "2026-12-23T22:51:46.122Z",
       "datePosted": "2026-11-30T16:47:43Z",
       "postedDate": "2026-11-30T16:47:43Z",
       "postingDateSource": "reported",
@@ -480,7 +480,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T10:04:29.674Z",
+      "validThrough": "2027-02-28T22:51:46.122Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -528,7 +528,7 @@
       "sector": "E-commerce / Distribuzione elettronica",
       "currency": "CHF",
       "featured": false,
-      "crawledAt": "2026-12-23T10:04:29.673Z",
+      "crawledAt": "2026-12-23T22:51:46.121Z",
       "datePosted": "2026-11-30T20:15:03Z",
       "postedDate": "2026-11-30T20:15:03Z",
       "postingDateSource": "reported",
@@ -548,21 +548,21 @@
       },
       "firstSeenAt": "2026-12-06T21:32:12.269Z",
       "experienceLevel": "intern",
-      "salaryMin": 58500,
-      "salaryMax": 89000,
+      "salaryMin": 9600,
+      "salaryMax": 17400,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58500,
-          "maxValue": 89000,
+          "minValue": 9600,
+          "maxValue": 17400,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T10:04:29.673Z",
+      "validThrough": "2027-02-28T22:51:46.121Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -610,7 +610,7 @@
       "sector": "E-commerce / Distribuzione elettronica",
       "currency": "CHF",
       "featured": false,
-      "crawledAt": "2026-12-23T10:04:29.673Z",
+      "crawledAt": "2026-12-23T22:51:46.122Z",
       "datePosted": "2026-11-30T19:52:16Z",
       "postedDate": "2026-11-30T19:52:16Z",
       "postingDateSource": "reported",
@@ -641,7 +641,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T10:04:29.673Z",
+      "validThrough": "2027-02-28T22:51:46.122Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -688,7 +688,7 @@
       "sector": "E-commerce / Distribuzione elettronica",
       "currency": "CHF",
       "featured": false,
-      "crawledAt": "2026-12-23T10:04:29.670Z",
+      "crawledAt": "2026-12-23T22:51:46.120Z",
       "datePosted": "2026-11-30T20:21:19Z",
       "postedDate": "2026-11-30T20:21:19Z",
       "postingDateSource": "reported",
@@ -716,7 +716,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T10:04:29.670Z",
+      "validThrough": "2027-02-28T22:51:46.120Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -764,7 +764,7 @@
       "sector": "E-commerce / Distribuzione elettronica",
       "currency": "CHF",
       "featured": false,
-      "crawledAt": "2026-12-23T10:04:29.671Z",
+      "crawledAt": "2026-12-23T22:51:46.120Z",
       "datePosted": "2026-11-30T20:16:48Z",
       "postedDate": "2026-11-30T20:16:48Z",
       "postingDateSource": "reported",
@@ -784,7 +784,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T10:04:29.671Z",
+      "validThrough": "2027-02-28T22:51:46.120Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -832,7 +832,7 @@
       "sector": "E-commerce / Distribuzione elettronica",
       "currency": "CHF",
       "featured": false,
-      "crawledAt": "2026-12-23T10:04:29.671Z",
+      "crawledAt": "2026-12-23T22:51:46.121Z",
       "datePosted": "2026-11-30T20:11:48Z",
       "postedDate": "2026-11-30T20:11:48Z",
       "postingDateSource": "reported",
@@ -852,7 +852,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T10:04:29.671Z",
+      "validThrough": "2027-02-28T22:51:46.121Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -900,7 +900,7 @@
       "sector": "E-commerce / Distribuzione elettronica",
       "currency": "CHF",
       "featured": false,
-      "crawledAt": "2026-12-23T10:04:29.671Z",
+      "crawledAt": "2026-12-23T22:51:46.121Z",
       "datePosted": "2026-11-30T20:06:54Z",
       "postedDate": "2026-11-30T20:06:54Z",
       "postingDateSource": "reported",
@@ -931,7 +931,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T10:04:29.671Z",
+      "validThrough": "2027-02-28T22:51:46.121Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -979,7 +979,7 @@
       "sector": "E-commerce / Distribuzione elettronica",
       "currency": "CHF",
       "featured": false,
-      "crawledAt": "2026-12-23T10:04:29.669Z",
+      "crawledAt": "2026-12-23T22:51:46.119Z",
       "datePosted": "2026-12-02T14:07:54Z",
       "postedDate": "2026-12-02T14:07:54Z",
       "postingDateSource": "reported",
@@ -1012,7 +1012,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T10:04:29.669Z",
+      "validThrough": "2027-03-02T22:51:46.119Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1060,7 +1060,7 @@
       "sector": "E-commerce / Distribuzione elettronica",
       "currency": "CHF",
       "featured": false,
-      "crawledAt": "2026-12-23T10:04:29.670Z",
+      "crawledAt": "2026-12-23T22:51:46.119Z",
       "datePosted": "2026-12-01T08:55:08Z",
       "postedDate": "2026-12-01T08:55:08Z",
       "postingDateSource": "reported",
@@ -1096,7 +1096,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T10:04:29.670Z",
+      "validThrough": "2027-03-01T22:51:46.119Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1144,7 +1144,7 @@
       "sector": "E-commerce / Distribuzione elettronica",
       "currency": "CHF",
       "featured": false,
-      "crawledAt": "2026-12-23T10:04:29.670Z",
+      "crawledAt": "2026-12-23T22:51:46.120Z",
       "datePosted": "2026-11-30T20:59:16Z",
       "postedDate": "2026-11-30T20:59:16Z",
       "postingDateSource": "reported",
@@ -1164,21 +1164,21 @@
       },
       "firstSeenAt": "2026-12-06T21:32:12.262Z",
       "experienceLevel": "intern",
-      "salaryMin": 52000,
-      "salaryMax": 78500,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 52000,
-          "maxValue": 78500,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T10:04:29.670Z",
+      "validThrough": "2027-01-22T22:51:46.120Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1226,7 +1226,7 @@
       "sector": "E-commerce / Distribuzione elettronica",
       "currency": "CHF",
       "featured": false,
-      "crawledAt": "2026-12-23T10:04:29.670Z",
+      "crawledAt": "2026-12-23T22:51:46.120Z",
       "datePosted": "2026-11-30T20:40:31Z",
       "postedDate": "2026-11-30T20:40:31Z",
       "postingDateSource": "reported",
@@ -1260,7 +1260,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T10:04:29.670Z",
+      "validThrough": "2027-02-28T22:51:46.120Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1307,7 +1307,7 @@
       "sector": "E-commerce / Distribuzione elettronica",
       "currency": "CHF",
       "featured": false,
-      "crawledAt": "2026-12-23T10:04:29.667Z",
+      "crawledAt": "2026-12-23T22:51:46.118Z",
       "datePosted": "2026-12-04T15:35:20Z",
       "postedDate": "2026-12-04T15:35:20Z",
       "postingDateSource": "reported",
@@ -1335,7 +1335,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-05T10:04:29.667Z",
+      "validThrough": "2027-03-04T22:51:46.118Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1383,7 +1383,7 @@
       "sector": "E-commerce / Distribuzione elettronica",
       "currency": "CHF",
       "featured": false,
-      "crawledAt": "2026-12-23T10:04:29.668Z",
+      "crawledAt": "2026-12-23T22:51:46.119Z",
       "datePosted": "2026-12-04T14:41:06Z",
       "postedDate": "2026-12-04T14:41:06Z",
       "postingDateSource": "reported",
@@ -1403,7 +1403,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-05T10:04:29.668Z",
+      "validThrough": "2027-03-04T22:51:46.119Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1451,7 +1451,7 @@
       "sector": "E-commerce / Distribuzione elettronica",
       "currency": "CHF",
       "featured": false,
-      "crawledAt": "2026-12-23T10:04:29.666Z",
+      "crawledAt": "2026-12-23T22:51:46.118Z",
       "datePosted": "2026-12-15T09:57:56Z",
       "postedDate": "2026-12-15T09:57:56Z",
       "postingDateSource": "reported",
@@ -1479,7 +1479,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T10:04:29.666Z",
+      "validThrough": "2027-03-15T22:51:46.118Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1556,7 +1556,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-12T10:04:29.666Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-23T22:51:46.129Z"
     },
     {
       "id": "brack-alltron-recruitee-2871792",
@@ -1603,7 +1605,7 @@
       "sector": "E-commerce / Distribuzione elettronica",
       "currency": "CHF",
       "featured": false,
-      "crawledAt": "2026-12-23T10:04:29.664Z",
+      "crawledAt": "2026-12-23T22:51:46.117Z",
       "datePosted": "2026-12-15T15:45:05Z",
       "postedDate": "2026-12-15T15:45:05Z",
       "postingDateSource": "reported",
@@ -1630,7 +1632,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:04:29.664Z",
+      "validThrough": "2027-03-15T22:51:46.117Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1678,7 +1680,7 @@
       "sector": "E-commerce / Distribuzione elettronica",
       "currency": "CHF",
       "featured": false,
-      "crawledAt": "2026-12-23T10:04:29.665Z",
+      "crawledAt": "2026-12-23T22:51:46.117Z",
       "datePosted": "2026-12-15T13:09:30Z",
       "postedDate": "2026-12-15T13:09:30Z",
       "postingDateSource": "reported",
@@ -1712,7 +1714,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:04:29.665Z",
+      "validThrough": "2027-03-15T22:51:46.117Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1788,7 +1790,9 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T10:04:29.665Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-23T22:51:46.129Z"
     },
     {
       "id": "brack-alltron-recruitee-2872267",
@@ -1834,7 +1838,7 @@
       "sector": "E-commerce / Distribuzione elettronica",
       "currency": "CHF",
       "featured": false,
-      "crawledAt": "2026-12-23T10:04:29.664Z",
+      "crawledAt": "2026-12-23T22:51:46.117Z",
       "datePosted": "2026-12-15T14:05:01Z",
       "postedDate": "2026-12-15T14:05:01Z",
       "postingDateSource": "reported",
@@ -1854,7 +1858,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T10:04:29.664Z",
+      "validThrough": "2027-03-15T22:51:46.117Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1902,7 +1906,7 @@
       "sector": "E-commerce / Distribuzione elettronica",
       "currency": "CHF",
       "featured": false,
-      "crawledAt": "2026-12-23T10:04:29.662Z",
+      "crawledAt": "2026-12-23T22:51:46.116Z",
       "datePosted": "2026-12-21T09:08:20Z",
       "postedDate": "2026-12-21T09:08:20Z",
       "postingDateSource": "reported",
@@ -1933,7 +1937,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T10:04:29.662Z",
+      "validThrough": "2027-03-21T22:51:46.116Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1981,7 +1985,7 @@
       "sector": "E-commerce / Distribuzione elettronica",
       "currency": "CHF",
       "featured": false,
-      "crawledAt": "2026-12-23T10:04:29.660Z",
+      "crawledAt": "2026-12-23T22:51:46.114Z",
       "datePosted": "2026-12-21T09:06:56Z",
       "postedDate": "2026-12-21T09:06:56Z",
       "postingDateSource": "reported",
@@ -2012,17 +2016,17 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T10:04:29.660Z",
+      "validThrough": "2027-03-21T22:51:46.114Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "brack-alltron-recruitee-2887625",
-      "slug": "business-owner-shop-brack-alltron-magenwil",
+      "slug": "negozio-di-immobili-brack-alltron-ag-magenwil",
       "slugByLocale": {
         "de": "business-owner-shop-brack-alltron-magenwil",
-        "it": "business-owner-shop-brack-alltron-magenwil",
+        "it": "negozio-di-immobili-brack-alltron-ag-magenwil",
         "en": "business-owner-shop-brack-alltron-magenwil",
-        "fr": "business-owner-shop-brack-alltron-magenwil"
+        "fr": "magasin-de-proprietaire-d-entreprise-brack-alltron-ag-magenwil"
       },
       "company": "Brack.Alltron AG",
       "companyKey": "brack-alltron",
@@ -2060,10 +2064,18 @@
       "sector": "E-commerce / Distribuzione elettronica",
       "currency": "CHF",
       "featured": false,
-      "crawledAt": "2026-12-23T10:04:29.643Z",
+      "crawledAt": "2026-12-23T22:51:46.104Z",
       "datePosted": "2026-12-22T15:33:39Z",
       "postedDate": "2026-12-22T15:33:39Z",
       "postingDateSource": "reported",
+      "previousSlugsByLocale": {
+        "it": [
+          "business-owner-shop-brack-alltron-magenwil"
+        ],
+        "fr": [
+          "business-owner-shop-brack-alltron-magenwil"
+        ]
+      },
       "firstSeenAt": "2026-12-22T23:03:05.332Z",
       "experienceLevel": "mid",
       "salaryMin": 62000,
@@ -2080,7 +2092,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T10:04:29.643Z",
+      "validThrough": "2027-03-22T22:51:46.104Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2128,7 +2140,7 @@
       "sector": "E-commerce / Distribuzione elettronica",
       "currency": "CHF",
       "featured": false,
-      "crawledAt": "2026-12-23T10:04:29.643Z",
+      "crawledAt": "2026-12-23T22:51:46.105Z",
       "datePosted": "2026-12-18T15:45:46Z",
       "postedDate": "2026-12-18T15:45:46Z",
       "postingDateSource": "reported",
@@ -2161,17 +2173,17 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T10:04:29.643Z",
+      "validThrough": "2027-03-18T22:51:46.105Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "brack-alltron-recruitee-2886701",
-      "slug": "deputy-teamlead-outbound-parcels-brack-alltron-willisau",
+      "slug": "vice-teamlead-parcheggi-in-uscita-brack-alltron-ag-willisau",
       "slugByLocale": {
         "de": "deputy-teamlead-outbound-parcels-brack-alltron-willisau",
-        "it": "deputy-teamlead-outbound-parcels-brack-alltron-willisau",
-        "en": "deputy-teamlead-outbound-parcels-brack-alltron-willisau",
-        "fr": "deputy-teamlead-outbound-parcels-brack-alltron-willisau"
+        "it": "vice-teamlead-parcheggi-in-uscita-brack-alltron-ag-willisau",
+        "en": "deputy-team-lead-outbound-parcels-brack-alltron-ag-willisau",
+        "fr": "chef-d-equipe-adjoint-brack-alltron-ag-willisau"
       },
       "company": "Brack.Alltron AG",
       "companyKey": "brack-alltron",
@@ -2209,7 +2221,7 @@
       "sector": "E-commerce / Distribuzione elettronica",
       "currency": "CHF",
       "featured": false,
-      "crawledAt": "2026-12-23T10:04:29.643Z",
+      "crawledAt": "2026-12-23T22:51:46.104Z",
       "datePosted": "2026-12-22T10:04:23Z",
       "postedDate": "2026-12-22T10:04:23Z",
       "postingDateSource": "reported",
@@ -2227,34 +2239,45 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T10:04:29.643Z",
+      "validThrough": "2027-03-22T22:51:46.104Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T23:03:05.331Z"
+      "firstSeenAt": "2026-12-22T23:03:05.331Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "deputy-teamlead-outbound-parcels-brack-alltron-willisau"
+        ],
+        "fr": [
+          "deputy-teamlead-outbound-parcels-brack-alltron-willisau"
+        ],
+        "en": [
+          "deputy-teamlead-outbound-parcels-brack-alltron-willisau"
+        ]
+      }
     },
     {
       "id": "brack-alltron-recruitee-2887653",
-      "slug": "commercial-analyst-in-brack-alltron-magenwil",
+      "slug": "analista-commerciale-brack-alltron-ag-magenwil",
       "slugByLocale": {
         "de": "commercial-analyst-in-brack-alltron-magenwil",
-        "it": "commercial-analyst-in-brack-alltron-magenwil",
+        "it": "analista-commerciale-brack-alltron-ag-magenwil",
         "en": "commercial-analyst-in-brack-alltron-magenwil",
-        "fr": "commercial-analyst-in-brack-alltron-magenwil"
+        "fr": "analyste-commercial-commerciale-brack-alltron-ag-magenwil"
       },
       "company": "Brack.Alltron AG",
       "companyKey": "brack-alltron",
       "companyDomain": "brack.ch",
       "title": "Commercial Analyst:in",
       "titleByLocale": {
-        "de": "Commercial Analyst:in",
         "it": "Analista commerciale",
         "en": "Commercial Analyst",
+        "de": "Commercial Analyst:in",
         "fr": "Analyste commercial/commerciale"
       },
       "description": "Du denkst über Zahlen hinaus, erkennst wirtschaftliche Zusammenhänge und leitest aus komplexen Daten konkrete Handlungsempfehlungen ab? Du möchtest die Weiterentwicklung unseres Commercial-Bereichs aktiv mitgestalten und mit deinen Analysen einen messbaren Mehrwert schaffen? Dann werde Teil unseres Commercial Growth Teams und unterstütze unser Commercial Leadership Team als analytische:r Sparringpartner:in entlang der gesamten Commercial-Wertschöpfungskette.\n\nDas erwartet dich\n\n• Als analytische:r Sparringpartner:in unterstützt du das Commercial Leadership Team bei strategischen und operativen Entscheidungen mit fundierten Analysen und konkreten Handlungsempfehlungen\n\n• Proaktiv identifizierst du Wachstumspotenziale in den Bereichen Sortiment, Pricing, Warenverfügbarkeit und Deals\n\n• Mit Business Cases und Simulationen bewertest du die Wirtschaftlichkeit von Initiativen und misst deren Wirkung\n\n• Die Entwicklung skalierbarer Analysen sowie die Automatisierung wiederkehrender analytischer Aufgaben gehören ebenfalls zu deinem Verantwortungsbereich\n\n• Durch gezielte Deep Dives analysierst du geschäftsrelevante Themen, beispielsweise die Performance während der Black Week\n\n• In enger Zusammenarbeit mit Finance & Marketing definierst du relevante KPIs und schaffst die Grundlage für datenbasierte Entscheidungen\n\n• Der bereichsübergreifende Austausch mit verschiedenen Plattformen, Business Units und Stakeholdern rundet dein vielseitiges Aufgabengebiet ab\n\nDas bringst du mit\n\n• Abgeschlossenes Studium (Bachelor oder Master) in Wirtschaft, Wirtschaftsinformatik oder einer vergleichbaren quantitativen Fachrichtung\n\n• 4–7 Jahre Berufserfahrung als Analyst:in oder Berater:in, idealerweise im Handel oder E-Commerce\n\n• Fundierte Kenntnisse im Umgang mit BI-Tools sowie Erfahrung in der Erstellung komplexer Excel-Modelle; Python-Kenntnisse sind ein Plus\n\n• Erfahrung im gezielten Einsatz von KI-Tools zur Datenanalyse und zur Steigerung der Arbeitseffizienz\n\n• Ausgeprägtes analytisches und betriebswirtschaftliches Verständnis sowie ein Gespür für die relevanten Erfolgshebel im Handel\n\n• Die Fähigkeit, komplexe und unstrukturierte Fragestellungen in klare Hypothesen, belastbare Modelle und konkrete Handlungsempfehlungen zu übersetzen\n\n• Eine proaktive, lösungsorientierte und eigenverantwortliche Arbeitsweise sowie den Mut, auch kritische Erkenntnisse klar zu kommunizieren\n\n• Sehr gute Deutsch- und gute Englischkenntnisse in Wort und Schrift",
       "descriptionByLocale": {
-        "de": "Du denkst über Zahlen hinaus, erkennst wirtschaftliche Zusammenhänge und leitest aus komplexen Daten konkrete Handlungsempfehlungen ab? Du möchtest die Weiterentwicklung unseres Commercial-Bereichs aktiv mitgestalten und mit deinen Analysen einen messbaren Mehrwert schaffen? Dann werde Teil unseres Commercial Growth Teams und unterstütze unser Commercial Leadership Team als analytische:r Sparringpartner:in entlang der gesamten Commercial-Wertschöpfungskette.\n\nDas erwartet dich\n\n• Als analytische:r Sparringpartner:in unterstützt du das Commercial Leadership Team bei strategischen und operativen Entscheidungen mit fundierten Analysen und konkreten Handlungsempfehlungen\n\n• Proaktiv identifizierst du Wachstumspotenziale in den Bereichen Sortiment, Pricing, Warenverfügbarkeit und Deals\n\n• Mit Business Cases und Simulationen bewertest du die Wirtschaftlichkeit von Initiativen und misst deren Wirkung\n\n• Die Entwicklung skalierbarer Analysen sowie die Automatisierung wiederkehrender analytischer Aufgaben gehören ebenfalls zu deinem Verantwortungsbereich\n\n• Durch gezielte Deep Dives analysierst du geschäftsrelevante Themen, beispielsweise die Performance während der Black Week\n\n• In enger Zusammenarbeit mit Finance & Marketing definierst du relevante KPIs und schaffst die Grundlage für datenbasierte Entscheidungen\n\n• Der bereichsübergreifende Austausch mit verschiedenen Plattformen, Business Units und Stakeholdern rundet dein vielseitiges Aufgabengebiet ab\n\nDas bringst du mit\n\n• Abgeschlossenes Studium (Bachelor oder Master) in Wirtschaft, Wirtschaftsinformatik oder einer vergleichbaren quantitativen Fachrichtung\n\n• 4–7 Jahre Berufserfahrung als Analyst:in oder Berater:in, idealerweise im Handel oder E-Commerce\n\n• Fundierte Kenntnisse im Umgang mit BI-Tools sowie Erfahrung in der Erstellung komplexer Excel-Modelle; Python-Kenntnisse sind ein Plus\n\n• Erfahrung im gezielten Einsatz von KI-Tools zur Datenanalyse und zur Steigerung der Arbeitseffizienz\n\n• Ausgeprägtes analytisches und betriebswirtschaftliches Verständnis sowie ein Gespür für die relevanten Erfolgshebel im Handel\n\n• Die Fähigkeit, komplexe und unstrukturierte Fragestellungen in klare Hypothesen, belastbare Modelle und konkrete Handlungsempfehlungen zu übersetzen\n\n• Eine proaktive, lösungsorientierte und eigenverantwortliche Arbeitsweise sowie den Mut, auch kritische Erkenntnisse klar zu kommunizieren\n\n• Sehr gute Deutsch- und gute Englischkenntnisse in Wort und Schrift",
         "it": "Pensi al di là dei numeri, riconosce le connessioni economiche e deriva raccomandazioni concrete per l'azione da dati complessi? Vuoi plasmare attivamente l'ulteriore sviluppo della nostra area commerciale e creare un valore aggiunto misurabile con le tue analisi? Quindi diventare parte del nostro gruppo di crescita commerciale e sostenere il nostro team di leadership commerciale come partner analitico:r risparmiando:in lungo l'intera catena di valore commerciale.\n\nQuesto è ciò che vi aspetta\n\n• Come partner di sparring analitico, supporti il Team Commercial Leadership nelle decisioni strategiche e operative con analisi ben fondate e raccomandazioni concrete per l'azione.\n\n• Identificare attivamente il potenziale di crescita nelle aree di gamma, prezzi, disponibilità di beni e offerte\n\n• Con casi di business e simulazioni, si valuta la redditività delle iniziative e misura il loro impatto\n\n• Sviluppare analisi scalabili e automatizzare le attività analitiche ricorrenti sono anche le vostre responsabilità.\n\n• Attraverso immersioni mirate si analizzano argomenti rilevanti per il business, come le prestazioni durante la Settimana Nera\n\n• In stretta collaborazione con Finance & Marketing, definisci i KPI rilevanti e crei la base per le decisioni basate sui dati\n\n• Lo scambio cross-divisionale con varie piattaforme, business unit e stakeholders completa la vostra versatile area di responsabilità\n\nLo porti con te.\n\n• Studi completi (Bachelor o Master) in Economia, Informatica aziendale o una disciplina quantitativa comparabile\n\n• 4-7 anni di esperienza professionale come analista:in o consulente:in, idealmente nel commercio o nell'e-commerce\n\n• Conoscenza approfondita dell'utilizzo degli strumenti BI e dell'esperienza nella creazione di modelli Excel complessi; Python competenze sono un plus\n\n• Esperienza nell'uso mirato degli strumenti AI per l'analisi dei dati e l'aumento dell'efficienza del lavoro\n\n• Forte comprensione analitica e aziendale, nonché un senso delle pertinenti leve di successo nel commercio\n\n• La capacità di tradurre domande complesse e non strutturate in ipotesi chiare, modelli robusti e raccomandazioni concrete per l'azione\n\n• Un metodo di lavoro proattivo, orientato alla soluzione e auto-responsabile, nonché il coraggio di comunicare intuizioni critiche con chiarezza\n\n• Molto buone competenze in tedesco e buona inglese in parola e scrittura",
         "en": "Do you think beyond numbers, recognize economic connections and derive concrete recommendations for action from complex data? You want to actively shape the further development of our commercial area and create measurable added value with your analyses? Then become part of our Commercial Growth Team and support our Commercial Leadership Team as an analytical:r sparring partner:in along the entire commercial value chain.\n\nThis is what awaits you\n\n• As an analytical sparring partner, you support the Commercial Leadership Team in strategic and operational decisions with well-founded analyses and concrete recommendations for action.\n\n• Proactively identify growth potential in the areas of range, pricing, availability of goods and deals\n\n• With business cases and simulations, you evaluate the profitability of initiatives and measure their impact\n\n• Developing scalable analytics and automating recurring analytical tasks are also your responsibilities.\n\n• Through targeted deep dives you analyze business-relevant topics, such as performance during the Black Week\n\n• In close cooperation with Finance & Marketing, you define relevant KPIs and create the basis for data-based decisions\n\n• The cross-divisional exchange with various platforms, business units and stakeholders rounds off your versatile area of responsibility\n\nYou bring that with you\n\n• Completed studies (Bachelor or Master) in Economics, Business Informatics or a comparable quantitative discipline\n\n• 4–7 years of professional experience as an analyst:in or consultant:in, ideally in trade or e-commerce\n\n• In-depth knowledge of using BI tools and experience in creating complex Excel models; Python skills are a plus\n\n• Experience in the targeted use of AI tools for data analysis and increasing work efficiency\n\n• Strong analytical and business understanding as well as a sense of the relevant success levers in trade\n\n• The ability to translate complex and unstructured questions into clear hypotheses, robust models and concrete recommendations for action\n\n• A proactive, solution-oriented and self-responsible working method as well as the courage to communicate critical insights clearly\n\n• Very good German and good English skills in word and writing",
+        "de": "Du denkst über Zahlen hinaus, erkennst wirtschaftliche Zusammenhänge und leitest aus komplexen Daten konkrete Handlungsempfehlungen ab? Du möchtest die Weiterentwicklung unseres Commercial-Bereichs aktiv mitgestalten und mit deinen Analysen einen messbaren Mehrwert schaffen? Dann werde Teil unseres Commercial Growth Teams und unterstütze unser Commercial Leadership Team als analytische:r Sparringpartner:in entlang der gesamten Commercial-Wertschöpfungskette.\n\nDas erwartet dich\n\n• Als analytische:r Sparringpartner:in unterstützt du das Commercial Leadership Team bei strategischen und operativen Entscheidungen mit fundierten Analysen und konkreten Handlungsempfehlungen\n\n• Proaktiv identifizierst du Wachstumspotenziale in den Bereichen Sortiment, Pricing, Warenverfügbarkeit und Deals\n\n• Mit Business Cases und Simulationen bewertest du die Wirtschaftlichkeit von Initiativen und misst deren Wirkung\n\n• Die Entwicklung skalierbarer Analysen sowie die Automatisierung wiederkehrender analytischer Aufgaben gehören ebenfalls zu deinem Verantwortungsbereich\n\n• Durch gezielte Deep Dives analysierst du geschäftsrelevante Themen, beispielsweise die Performance während der Black Week\n\n• In enger Zusammenarbeit mit Finance & Marketing definierst du relevante KPIs und schaffst die Grundlage für datenbasierte Entscheidungen\n\n• Der bereichsübergreifende Austausch mit verschiedenen Plattformen, Business Units und Stakeholdern rundet dein vielseitiges Aufgabengebiet ab\n\nDas bringst du mit\n\n• Abgeschlossenes Studium (Bachelor oder Master) in Wirtschaft, Wirtschaftsinformatik oder einer vergleichbaren quantitativen Fachrichtung\n\n• 4–7 Jahre Berufserfahrung als Analyst:in oder Berater:in, idealerweise im Handel oder E-Commerce\n\n• Fundierte Kenntnisse im Umgang mit BI-Tools sowie Erfahrung in der Erstellung komplexer Excel-Modelle; Python-Kenntnisse sind ein Plus\n\n• Erfahrung im gezielten Einsatz von KI-Tools zur Datenanalyse und zur Steigerung der Arbeitseffizienz\n\n• Ausgeprägtes analytisches und betriebswirtschaftliches Verständnis sowie ein Gespür für die relevanten Erfolgshebel im Handel\n\n• Die Fähigkeit, komplexe und unstrukturierte Fragestellungen in klare Hypothesen, belastbare Modelle und konkrete Handlungsempfehlungen zu übersetzen\n\n• Eine proaktive, lösungsorientierte und eigenverantwortliche Arbeitsweise sowie den Mut, auch kritische Erkenntnisse klar zu kommunizieren\n\n• Sehr gute Deutsch- und gute Englischkenntnisse in Wort und Schrift",
         "fr": "Pensez-vous au-delà des chiffres, reconnaître les liens économiques et formuler des recommandations concrètes à partir de données complexes? Vous voulez façonner activement le développement de notre espace commercial et créer une valeur ajoutée mesurable avec vos analyses? Ensuite, faites partie de notre équipe de croissance commerciale et soutenez notre équipe de leadership commercial en tant que partenaire analytique:r sparring:in tout au long de la chaîne de valeur commerciale.\n\nC'est ce qui vous attend\n\n• En tant que partenaire d'analyse, vous aidez l'équipe du leadership commercial à prendre des décisions stratégiques et opérationnelles en faisant des analyses fondées et en formulant des recommandations concrètes.\n\n• Identifier de manière proactive le potentiel de croissance dans les domaines de la gamme, des prix, de la disponibilité des biens et des transactions\n\n• Avec des analyses de rentabilisation et des simulations, vous évaluez la rentabilité des initiatives et mesurez leur impact\n\n• Développer des analyses évolutives et automatiser les tâches analytiques récurrentes sont également vos responsabilités.\n\n• Grâce à des plongées ciblées, vous analysez des sujets d'affaires, comme la performance pendant la Semaine Noire\n\n• En étroite collaboration avec Finance & Marketing, vous définissez les KPI pertinents et créez la base de décisions basées sur des données\n\n• L'échange interdivisions avec diverses plateformes, unités d'affaires et parties prenantes complète votre zone de responsabilité polyvalente\n\nApporte ça avec toi.\n\n• Études terminées (Bachelor ou Master) en économie, en informatique des affaires ou dans une discipline quantitative comparable\n\n• 4-7 ans d'expérience professionnelle en tant qu'analyste:in ou consultant:in, idéalement dans le commerce ou le commerce électronique\n\n• Connaissance approfondie de l'utilisation des outils BI et de l'expérience dans la création de modèles Excel complexes; Python compétences sont un plus\n\n• Expérience de l'utilisation ciblée des outils d'IA pour l'analyse des données et l'amélioration de l'efficacité du travail\n\n• Forte compréhension analytique et commerciale ainsi qu'un sentiment des leviers de succès pertinents dans le commerce\n\n• La capacité de traduire des questions complexes et non structurées en hypothèses claires, modèles robustes et recommandations d'action concrètes\n\n• Une méthode de travail proactive, orientée vers la solution et auto-responsable ainsi que le courage de communiquer clairement les idées critiques\n\n• Très bonnes compétences en allemand et en anglais en paroles et en écriture"
       },
       "source": "Brack.Alltron AG Dedicated Parser (Recruitee)",
@@ -2276,10 +2299,19 @@
       "sector": "E-commerce / Distribuzione elettronica",
       "currency": "CHF",
       "featured": false,
-      "crawledAt": "2026-12-23T10:04:29.617Z",
+      "crawledAt": "2026-12-23T22:51:46.090Z",
       "datePosted": "2026-12-22T15:30:36Z",
       "postedDate": "2026-12-22T15:30:36Z",
       "postingDateSource": "reported",
+      "previousSlugsByLocale": {
+        "it": [
+          "commercial-analyst-in-brack-alltron-magenwil"
+        ],
+        "fr": [
+          "commercial-analyst-in-brack-alltron-magenwil"
+        ]
+      },
+      "firstSeenAt": "2026-12-22T23:03:05.305Z",
       "experienceLevel": "mid",
       "salaryMin": 107000,
       "salaryMax": 187500,
@@ -2295,18 +2327,17 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T10:04:29.617Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T23:03:05.305Z"
+      "validThrough": "2027-03-22T22:51:46.090Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "brack-alltron-recruitee-2888129",
-      "slug": "senior-software-engineer-logistics-brack-alltron-magenwil",
+      "slug": "senior-software-ingegnere-logistica-brack-alltron-ag-magenwil",
       "slugByLocale": {
         "de": "senior-software-engineer-logistics-brack-alltron-magenwil",
-        "it": "senior-software-engineer-logistics-brack-alltron-magenwil",
+        "it": "senior-software-ingegnere-logistica-brack-alltron-ag-magenwil",
         "en": "senior-software-engineer-logistics-brack-alltron-magenwil",
-        "fr": "senior-software-engineer-logistics-brack-alltron-magenwil"
+        "fr": "senior-software-ingenieur-logistique-brack-alltron-ag-magenwil"
       },
       "company": "Brack.Alltron AG",
       "companyKey": "brack-alltron",
@@ -2344,10 +2375,18 @@
       "sector": "E-commerce / Distribuzione elettronica",
       "currency": "CHF",
       "featured": false,
-      "crawledAt": "2026-12-23T10:04:29.613Z",
+      "crawledAt": "2026-12-23T22:51:46.087Z",
       "datePosted": "2026-12-22T21:30:06Z",
       "postedDate": "2026-12-22T21:30:06Z",
       "postingDateSource": "reported",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-software-engineer-logistics-brack-alltron-magenwil"
+        ],
+        "fr": [
+          "senior-software-engineer-logistics-brack-alltron-magenwil"
+        ]
+      },
       "firstSeenAt": "2026-12-22T23:03:05.301Z",
       "experienceLevel": "senior",
       "salaryMin": 99500,
@@ -2364,7 +2403,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T10:04:29.613Z",
+      "validThrough": "2027-03-22T22:51:46.087Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2411,7 +2450,7 @@
       "sector": "E-commerce / Distribuzione elettronica",
       "currency": "CHF",
       "featured": false,
-      "crawledAt": "2026-12-22T09:48:37.571Z",
+      "crawledAt": "2026-12-23T22:51:46.120Z",
       "datePosted": "2026-11-30T20:34:59Z",
       "postedDate": "2026-11-30T20:34:59Z",
       "postingDateSource": "reported",
@@ -2441,10 +2480,143 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T09:48:37.571Z",
+      "validThrough": "2027-02-28T22:51:46.120Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "brack-alltron-recruitee-2888118",
+      "slug": "specialized-sales-datacenter-brack-alltron-magenwil",
+      "slugByLocale": {
+        "de": "specialized-sales-datacenter-brack-alltron-magenwil",
+        "it": "specialized-sales-datacenter-brack-alltron-magenwil",
+        "en": "specialized-sales-datacenter-brack-alltron-magenwil",
+        "fr": "specialized-sales-datacenter-brack-alltron-magenwil"
+      },
+      "company": "Brack.Alltron AG",
+      "companyKey": "brack-alltron",
+      "companyDomain": "brack.ch",
+      "title": "Specialized Sales Datacenter",
+      "titleByLocale": {
+        "de": "Specialized Sales Datacenter",
+        "it": "Specialized Sales Datacenter",
+        "en": "Specialized Sales Datacenter",
+        "fr": "Specialized Sales Datacenter"
+      },
+      "description": "Datacenter, Infrastruktur und Hersteller-Know-how sind dein Spielfeld und du bringst komplexe Kundenprojekte mit Beratung und Verkauf ins Ziel? Als Specialized Sales Datacenter begleitest du unsere Key Account und Account Manager bei anspruchsvollen IT-Lösungen und übersetzt Kundenanforderungen in wirtschaftlich und technologisch nachhaltige Lösungen. Du berätst Partner, Integratoren und Endkunden auf Augenhöhe, sowohl remote als auch vor Ort. Dabei pflegst du enge Beziehungen zu den Vertriebsteams unserer Hersteller und Technologiepartner und erkennst früh, welche Trends und Projekte morgen relevant werden. Dich erwartet viel Eigenverantwortung, ein starkes Netzwerk und ein Umfeld, in dem Fachwissen und Weiterentwicklung grossgeschrieben werden.\n\nDas erwartet dich\n\n• Strategische und technische Beratung von Partnern, Integratoren und Endkunden rund um Datacenter und weitere ICT-Technologien, remote und vor Ort\n\n• Begleitung der Key Account und Account Manager in Verkaufsgesprächen mit deinem Fachwissen\n\n• Kundenanforderungen in wirtschaftlich und technologisch nachhaltige Lösungen übersetzen\n\n• Machbarkeitsprüfungen sowie Erstellung und Qualitätssicherung komplexerer Angebote\n\n• Mitverantwortung für den Umsatz, die Conversion Rate und die technische Qualität der Lösungen im Projektgeschäft\n\n• Aktive Pflege der Beziehungen zu Vertriebsteams von Herstellern und Technologiepartnern, um Neuerungen, Markttrends und Endkundenprojekte früh zu erkennen und daraus Geschäftsmöglichkeiten zu entwickeln\n\n• Onboarding von Partner-Programmen und fundiertes Verständnis der Herstellertools aufbauen\n\n• Sicherstellung der Datenqualität deiner Projekte in den Business-Tools (CRM, ERP etc.)\n\n• Unterstützung bei Kundenmarketingaktionen, Kundenevents und Partnertrainings sowie Wissensvermittlung in internen Schulungen\n\n• Regelmässige Weiterbildung und relevante Zertifizierungen, damit dein Fachwissen immer auf dem neusten Stand bleibt\n\nDas bringst du mit\n\n• Abgeschlossene kaufmännische Grundausbildung mit technischer Weiterbildung oder technische Grundausbildung mit kaufmännischer Weiterbildung, idealerweise ergänzt durch eine Weiterbildung in Verkauf, Marketing oder im ICT-Bereich\n\n• Mehrjährige Erfahrung im Account- oder Key Account Management, in der Kundenbeziehungspflege und/oder in der Erstellung komplexer Offerten und Verträge\n\n• Nachweisbare Berufserfahrung in der Beratung und Umsetzung von End-to-End-Lösungen im Bereich Datacenter/Infrastruktur\n\n• Gutes Beziehungsnetz im Datacenter-/Infrastruktur-Umfeld sowie Kenntnisse relevanter Hersteller\n\n• Sicherer und effizienter Umgang mit IT-Infrastrukturen und Business-Tools wie CRM und ERP\n\n• Verhandlungssichere Deutschkenntnisse in Wort und Schrift sowie verhandlungssicheres Englisch in Wort; Französischkenntnisse sind von Vorteil\n\n• Analytisches Denkvermögen sowie eine strukturierte, lösungsorientierte Arbeitsweise, auch in dynamischen Projektsituationen\n\n• Leidenschaft für Technologie und Innovation, hohe Eigenverantwortung und Selbstmotivation, eigenständig wie im Team\n\n• Bereitschaft für Reisetätigkeit von bis zu 60 %",
+      "descriptionByLocale": {
+        "de": "Datacenter, Infrastruktur und Hersteller-Know-how sind dein Spielfeld und du bringst komplexe Kundenprojekte mit Beratung und Verkauf ins Ziel? Als Specialized Sales Datacenter begleitest du unsere Key Account und Account Manager bei anspruchsvollen IT-Lösungen und übersetzt Kundenanforderungen in wirtschaftlich und technologisch nachhaltige Lösungen. Du berätst Partner, Integratoren und Endkunden auf Augenhöhe, sowohl remote als auch vor Ort. Dabei pflegst du enge Beziehungen zu den Vertriebsteams unserer Hersteller und Technologiepartner und erkennst früh, welche Trends und Projekte morgen relevant werden. Dich erwartet viel Eigenverantwortung, ein starkes Netzwerk und ein Umfeld, in dem Fachwissen und Weiterentwicklung grossgeschrieben werden.\n\nDas erwartet dich\n\n• Strategische und technische Beratung von Partnern, Integratoren und Endkunden rund um Datacenter und weitere ICT-Technologien, remote und vor Ort\n\n• Begleitung der Key Account und Account Manager in Verkaufsgesprächen mit deinem Fachwissen\n\n• Kundenanforderungen in wirtschaftlich und technologisch nachhaltige Lösungen übersetzen\n\n• Machbarkeitsprüfungen sowie Erstellung und Qualitätssicherung komplexerer Angebote\n\n• Mitverantwortung für den Umsatz, die Conversion Rate und die technische Qualität der Lösungen im Projektgeschäft\n\n• Aktive Pflege der Beziehungen zu Vertriebsteams von Herstellern und Technologiepartnern, um Neuerungen, Markttrends und Endkundenprojekte früh zu erkennen und daraus Geschäftsmöglichkeiten zu entwickeln\n\n• Onboarding von Partner-Programmen und fundiertes Verständnis der Herstellertools aufbauen\n\n• Sicherstellung der Datenqualität deiner Projekte in den Business-Tools (CRM, ERP etc.)\n\n• Unterstützung bei Kundenmarketingaktionen, Kundenevents und Partnertrainings sowie Wissensvermittlung in internen Schulungen\n\n• Regelmässige Weiterbildung und relevante Zertifizierungen, damit dein Fachwissen immer auf dem neusten Stand bleibt\n\nDas bringst du mit\n\n• Abgeschlossene kaufmännische Grundausbildung mit technischer Weiterbildung oder technische Grundausbildung mit kaufmännischer Weiterbildung, idealerweise ergänzt durch eine Weiterbildung in Verkauf, Marketing oder im ICT-Bereich\n\n• Mehrjährige Erfahrung im Account- oder Key Account Management, in der Kundenbeziehungspflege und/oder in der Erstellung komplexer Offerten und Verträge\n\n• Nachweisbare Berufserfahrung in der Beratung und Umsetzung von End-to-End-Lösungen im Bereich Datacenter/Infrastruktur\n\n• Gutes Beziehungsnetz im Datacenter-/Infrastruktur-Umfeld sowie Kenntnisse relevanter Hersteller\n\n• Sicherer und effizienter Umgang mit IT-Infrastrukturen und Business-Tools wie CRM und ERP\n\n• Verhandlungssichere Deutschkenntnisse in Wort und Schrift sowie verhandlungssicheres Englisch in Wort; Französischkenntnisse sind von Vorteil\n\n• Analytisches Denkvermögen sowie eine strukturierte, lösungsorientierte Arbeitsweise, auch in dynamischen Projektsituationen\n\n• Leidenschaft für Technologie und Innovation, hohe Eigenverantwortung und Selbstmotivation, eigenständig wie im Team\n\n• Bereitschaft für Reisetätigkeit von bis zu 60 %",
+        "it": "Datacenter, Infrastruktur und Hersteller-Know-how sind dein Spielfeld und du bringst komplexe Kundenprojekte mit Beratung und Verkauf ins Ziel? Als Specialized Sales Datacenter begleitest du unsere Key Account und Account Manager bei anspruchsvollen IT-Lösungen und übersetzt Kundenanforderungen in wirtschaftlich und technologisch nachhaltige Lösungen. Du berätst Partner, Integratoren und Endkunden auf Augenhöhe, sowohl remote als auch vor Ort. Dabei pflegst du enge Beziehungen zu den Vertriebsteams unserer Hersteller und Technologiepartner und erkennst früh, welche Trends und Projekte morgen relevant werden. Dich erwartet viel Eigenverantwortung, ein starkes Netzwerk und ein Umfeld, in dem Fachwissen und Weiterentwicklung grossgeschrieben werden.\n\nDas erwartet dich\n\n• Strategische und technische Beratung von Partnern, Integratoren und Endkunden rund um Datacenter und weitere ICT-Technologien, remote und vor Ort\n\n• Begleitung der Key Account und Account Manager in Verkaufsgesprächen mit deinem Fachwissen\n\n• Kundenanforderungen in wirtschaftlich und technologisch nachhaltige Lösungen übersetzen\n\n• Machbarkeitsprüfungen sowie Erstellung und Qualitätssicherung komplexerer Angebote\n\n• Mitverantwortung für den Umsatz, die Conversion Rate und die technische Qualität der Lösungen im Projektgeschäft\n\n• Aktive Pflege der Beziehungen zu Vertriebsteams von Herstellern und Technologiepartnern, um Neuerungen, Markttrends und Endkundenprojekte früh zu erkennen und daraus Geschäftsmöglichkeiten zu entwickeln\n\n• Onboarding von Partner-Programmen und fundiertes Verständnis der Herstellertools aufbauen\n\n• Sicherstellung der Datenqualität deiner Projekte in den Business-Tools (CRM, ERP etc.)\n\n• Unterstützung bei Kundenmarketingaktionen, Kundenevents und Partnertrainings sowie Wissensvermittlung in internen Schulungen\n\n• Regelmässige Weiterbildung und relevante Zertifizierungen, damit dein Fachwissen immer auf dem neusten Stand bleibt\n\nDas bringst du mit\n\n• Abgeschlossene kaufmännische Grundausbildung mit technischer Weiterbildung oder technische Grundausbildung mit kaufmännischer Weiterbildung, idealerweise ergänzt durch eine Weiterbildung in Verkauf, Marketing oder im ICT-Bereich\n\n• Mehrjährige Erfahrung im Account- oder Key Account Management, in der Kundenbeziehungspflege und/oder in der Erstellung komplexer Offerten und Verträge\n\n• Nachweisbare Berufserfahrung in der Beratung und Umsetzung von End-to-End-Lösungen im Bereich Datacenter/Infrastruktur\n\n• Gutes Beziehungsnetz im Datacenter-/Infrastruktur-Umfeld sowie Kenntnisse relevanter Hersteller\n\n• Sicherer und effizienter Umgang mit IT-Infrastrukturen und Business-Tools wie CRM und ERP\n\n• Verhandlungssichere Deutschkenntnisse in Wort und Schrift sowie verhandlungssicheres Englisch in Wort; Französischkenntnisse sind von Vorteil\n\n• Analytisches Denkvermögen sowie eine strukturierte, lösungsorientierte Arbeitsweise, auch in dynamischen Projektsituationen\n\n• Leidenschaft für Technologie und Innovation, hohe Eigenverantwortung und Selbstmotivation, eigenständig wie im Team\n\n• Bereitschaft für Reisetätigkeit von bis zu 60 %",
+        "en": "Datacenter, Infrastruktur und Hersteller-Know-how sind dein Spielfeld und du bringst komplexe Kundenprojekte mit Beratung und Verkauf ins Ziel? Als Specialized Sales Datacenter begleitest du unsere Key Account und Account Manager bei anspruchsvollen IT-Lösungen und übersetzt Kundenanforderungen in wirtschaftlich und technologisch nachhaltige Lösungen. Du berätst Partner, Integratoren und Endkunden auf Augenhöhe, sowohl remote als auch vor Ort. Dabei pflegst du enge Beziehungen zu den Vertriebsteams unserer Hersteller und Technologiepartner und erkennst früh, welche Trends und Projekte morgen relevant werden. Dich erwartet viel Eigenverantwortung, ein starkes Netzwerk und ein Umfeld, in dem Fachwissen und Weiterentwicklung grossgeschrieben werden.\n\nDas erwartet dich\n\n• Strategische und technische Beratung von Partnern, Integratoren und Endkunden rund um Datacenter und weitere ICT-Technologien, remote und vor Ort\n\n• Begleitung der Key Account und Account Manager in Verkaufsgesprächen mit deinem Fachwissen\n\n• Kundenanforderungen in wirtschaftlich und technologisch nachhaltige Lösungen übersetzen\n\n• Machbarkeitsprüfungen sowie Erstellung und Qualitätssicherung komplexerer Angebote\n\n• Mitverantwortung für den Umsatz, die Conversion Rate und die technische Qualität der Lösungen im Projektgeschäft\n\n• Aktive Pflege der Beziehungen zu Vertriebsteams von Herstellern und Technologiepartnern, um Neuerungen, Markttrends und Endkundenprojekte früh zu erkennen und daraus Geschäftsmöglichkeiten zu entwickeln\n\n• Onboarding von Partner-Programmen und fundiertes Verständnis der Herstellertools aufbauen\n\n• Sicherstellung der Datenqualität deiner Projekte in den Business-Tools (CRM, ERP etc.)\n\n• Unterstützung bei Kundenmarketingaktionen, Kundenevents und Partnertrainings sowie Wissensvermittlung in internen Schulungen\n\n• Regelmässige Weiterbildung und relevante Zertifizierungen, damit dein Fachwissen immer auf dem neusten Stand bleibt\n\nDas bringst du mit\n\n• Abgeschlossene kaufmännische Grundausbildung mit technischer Weiterbildung oder technische Grundausbildung mit kaufmännischer Weiterbildung, idealerweise ergänzt durch eine Weiterbildung in Verkauf, Marketing oder im ICT-Bereich\n\n• Mehrjährige Erfahrung im Account- oder Key Account Management, in der Kundenbeziehungspflege und/oder in der Erstellung komplexer Offerten und Verträge\n\n• Nachweisbare Berufserfahrung in der Beratung und Umsetzung von End-to-End-Lösungen im Bereich Datacenter/Infrastruktur\n\n• Gutes Beziehungsnetz im Datacenter-/Infrastruktur-Umfeld sowie Kenntnisse relevanter Hersteller\n\n• Sicherer und effizienter Umgang mit IT-Infrastrukturen und Business-Tools wie CRM und ERP\n\n• Verhandlungssichere Deutschkenntnisse in Wort und Schrift sowie verhandlungssicheres Englisch in Wort; Französischkenntnisse sind von Vorteil\n\n• Analytisches Denkvermögen sowie eine strukturierte, lösungsorientierte Arbeitsweise, auch in dynamischen Projektsituationen\n\n• Leidenschaft für Technologie und Innovation, hohe Eigenverantwortung und Selbstmotivation, eigenständig wie im Team\n\n• Bereitschaft für Reisetätigkeit von bis zu 60 %",
+        "fr": "Datacenter, Infrastruktur und Hersteller-Know-how sind dein Spielfeld und du bringst komplexe Kundenprojekte mit Beratung und Verkauf ins Ziel? Als Specialized Sales Datacenter begleitest du unsere Key Account und Account Manager bei anspruchsvollen IT-Lösungen und übersetzt Kundenanforderungen in wirtschaftlich und technologisch nachhaltige Lösungen. Du berätst Partner, Integratoren und Endkunden auf Augenhöhe, sowohl remote als auch vor Ort. Dabei pflegst du enge Beziehungen zu den Vertriebsteams unserer Hersteller und Technologiepartner und erkennst früh, welche Trends und Projekte morgen relevant werden. Dich erwartet viel Eigenverantwortung, ein starkes Netzwerk und ein Umfeld, in dem Fachwissen und Weiterentwicklung grossgeschrieben werden.\n\nDas erwartet dich\n\n• Strategische und technische Beratung von Partnern, Integratoren und Endkunden rund um Datacenter und weitere ICT-Technologien, remote und vor Ort\n\n• Begleitung der Key Account und Account Manager in Verkaufsgesprächen mit deinem Fachwissen\n\n• Kundenanforderungen in wirtschaftlich und technologisch nachhaltige Lösungen übersetzen\n\n• Machbarkeitsprüfungen sowie Erstellung und Qualitätssicherung komplexerer Angebote\n\n• Mitverantwortung für den Umsatz, die Conversion Rate und die technische Qualität der Lösungen im Projektgeschäft\n\n• Aktive Pflege der Beziehungen zu Vertriebsteams von Herstellern und Technologiepartnern, um Neuerungen, Markttrends und Endkundenprojekte früh zu erkennen und daraus Geschäftsmöglichkeiten zu entwickeln\n\n• Onboarding von Partner-Programmen und fundiertes Verständnis der Herstellertools aufbauen\n\n• Sicherstellung der Datenqualität deiner Projekte in den Business-Tools (CRM, ERP etc.)\n\n• Unterstützung bei Kundenmarketingaktionen, Kundenevents und Partnertrainings sowie Wissensvermittlung in internen Schulungen\n\n• Regelmässige Weiterbildung und relevante Zertifizierungen, damit dein Fachwissen immer auf dem neusten Stand bleibt\n\nDas bringst du mit\n\n• Abgeschlossene kaufmännische Grundausbildung mit technischer Weiterbildung oder technische Grundausbildung mit kaufmännischer Weiterbildung, idealerweise ergänzt durch eine Weiterbildung in Verkauf, Marketing oder im ICT-Bereich\n\n• Mehrjährige Erfahrung im Account- oder Key Account Management, in der Kundenbeziehungspflege und/oder in der Erstellung komplexer Offerten und Verträge\n\n• Nachweisbare Berufserfahrung in der Beratung und Umsetzung von End-to-End-Lösungen im Bereich Datacenter/Infrastruktur\n\n• Gutes Beziehungsnetz im Datacenter-/Infrastruktur-Umfeld sowie Kenntnisse relevanter Hersteller\n\n• Sicherer und effizienter Umgang mit IT-Infrastrukturen und Business-Tools wie CRM und ERP\n\n• Verhandlungssichere Deutschkenntnisse in Wort und Schrift sowie verhandlungssicheres Englisch in Wort; Französischkenntnisse sind von Vorteil\n\n• Analytisches Denkvermögen sowie eine strukturierte, lösungsorientierte Arbeitsweise, auch in dynamischen Projektsituationen\n\n• Leidenschaft für Technologie und Innovation, hohe Eigenverantwortung und Selbstmotivation, eigenständig wie im Team\n\n• Bereitschaft für Reisetätigkeit von bis zu 60 %"
+      },
+      "source": "Brack.Alltron AG Dedicated Parser (Recruitee)",
+      "sourceLang": "de",
+      "needsRetranslation": true,
+      "url": "https://brackalltronag.recruitee.com/o/specialized-sales-datacenter",
+      "applyUrl": "https://brackalltronag.recruitee.com/o/specialized-sales-datacenter/c/new",
+      "location": "Mägenwil",
+      "canton": "AG",
+      "postalCode": "5506",
+      "streetAddress": "Hintermättlistrasse 3",
+      "addressLocality": "Mägenwil",
+      "addressRegion": "AG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "finance",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "sector": "E-commerce / Distribuzione elettronica",
+      "currency": "CHF",
+      "featured": false,
+      "crawledAt": "2026-12-23T22:51:46.090Z",
+      "datePosted": "2026-12-23T09:09:53Z",
+      "postedDate": "2026-12-23T09:09:53Z",
+      "postingDateSource": "reported",
+      "experienceLevel": "mid",
+      "salaryMin": 107000,
+      "salaryMax": 187500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 107000,
+          "maxValue": 187500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-23T22:51:46.090Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T23:03:05.378Z"
+      "firstSeenAt": "2026-12-23T22:51:46.090Z"
+    },
+    {
+      "id": "brack-alltron-recruitee-2888127",
+      "slug": "sales-support-brack-alltron-magenwil",
+      "slugByLocale": {
+        "de": "sales-support-brack-alltron-magenwil",
+        "it": "sales-support-brack-alltron-magenwil",
+        "en": "sales-support-brack-alltron-magenwil",
+        "fr": "sales-support-brack-alltron-magenwil"
+      },
+      "company": "Brack.Alltron AG",
+      "companyKey": "brack-alltron",
+      "companyDomain": "brack.ch",
+      "title": "Sales Support",
+      "titleByLocale": {
+        "de": "Sales Support",
+        "it": "Sales Support",
+        "en": "Sales Support",
+        "fr": "Sales Support"
+      },
+      "description": "Kundenanfragen, die du mit Fachwissen und einem Lächeln in der Stimme löst: Das ist dein Alltag im Sales Support. Als Drehscheibe zwischen Kundschaft, Key Account Management und internen Fachbereichen sorgst du dafür, dass Offerten, Aufträge und Lieferungen reibungslos laufen. Du bist die erste Anlaufstelle für unsere Kundinnen und Kunden per Telefon und E-Mail und unterstützt unser Sales-Team im Tagesgeschäft. Dabei arbeitest du selbständig, behältst auch in hektischen Momenten den kühlen Kopf und bringst mit einer Prise Humor Leichtigkeit in den Alltag. Dich erwartet ein engagiertes Team, kurze Wege und viel Raum, dich weiterzuentwickeln.\n\nDas erwartet dich\n\n• Administrative Unterstützung des Key Account Managements und der Vertriebsleitung in sämtlichen Belangen\n\n• Kompetente und lösungsorientierte Betreuung von Kundenanfragen per Telefon und E-Mail\n\n• Verantwortung für das gesamte Offert- und Auftragswesen, von der Erfassung bis zur Auslieferung\n\n• Eröffnung von Neukunden und Pflege der Stammdaten im CRM, damit alle Informationen aktuell und zuverlässig bleiben\n\n• Koordination von Lieferterminen, Verfügbarkeiten, Retouren und Gutschriften mit Logistik, Einkauf und Kundendienst\n\n• Betreuung zentraler Mailboxen sowie Übernahme allgemeiner administrativer Aufgaben im Sales Support\n\n• Erstellung von Verkaufsunterlagen, Reportings und Auswertungen für das Sales-Team\n\n• Aufbereitung von Informationen für interne und externe Ansprechpersonen\n\n• Mitwirkung bei Projekten und Unterstützung bei Messeauftritten\n\n• Enge Zusammenarbeit mit verschiedenen Abteilungen für einen reibungslosen Ablauf\n\nDas bringst du mit\n\n• Abgeschlossene kaufmännische Grundausbildung (EFZ); ein Quereinstieg mit passendem Hintergrund ist ebenfalls möglich\n\n• Erfahrung im Verkaufsinnendienst oder im direkten Kundenkontakt, idealerweise im B2B-Umfeld\n\n• Sehr gutes, stilsicheres Deutsch in Wort und Schrift\n\n• Englisch-, Italienisch- und/oder Französischkenntnisse sind von Vorteil\n\n• Sicherer Umgang mit MS Office, insbesondere mit Excel\n\n• Freude am Kundenkontakt und eine ausgeprägte Dienstleistungsorientierung\n\n• Selbständige, strukturierte und genaue Arbeitsweise, auch bei mehreren parallelen Anfragen behältst du den Überblick\n\n• Teamorientierte, belastbare Persönlichkeit mit guter Selbstorganisation\n\n• Kühler Kopf in hektischen Situationen, idealerweise mit einer Prise Humor\n\n• Eine Weiterbildung im Verkauf oder in BWL ist ein Plus, aber kein Muss",
+      "descriptionByLocale": {
+        "de": "Kundenanfragen, die du mit Fachwissen und einem Lächeln in der Stimme löst: Das ist dein Alltag im Sales Support. Als Drehscheibe zwischen Kundschaft, Key Account Management und internen Fachbereichen sorgst du dafür, dass Offerten, Aufträge und Lieferungen reibungslos laufen. Du bist die erste Anlaufstelle für unsere Kundinnen und Kunden per Telefon und E-Mail und unterstützt unser Sales-Team im Tagesgeschäft. Dabei arbeitest du selbständig, behältst auch in hektischen Momenten den kühlen Kopf und bringst mit einer Prise Humor Leichtigkeit in den Alltag. Dich erwartet ein engagiertes Team, kurze Wege und viel Raum, dich weiterzuentwickeln.\n\nDas erwartet dich\n\n• Administrative Unterstützung des Key Account Managements und der Vertriebsleitung in sämtlichen Belangen\n\n• Kompetente und lösungsorientierte Betreuung von Kundenanfragen per Telefon und E-Mail\n\n• Verantwortung für das gesamte Offert- und Auftragswesen, von der Erfassung bis zur Auslieferung\n\n• Eröffnung von Neukunden und Pflege der Stammdaten im CRM, damit alle Informationen aktuell und zuverlässig bleiben\n\n• Koordination von Lieferterminen, Verfügbarkeiten, Retouren und Gutschriften mit Logistik, Einkauf und Kundendienst\n\n• Betreuung zentraler Mailboxen sowie Übernahme allgemeiner administrativer Aufgaben im Sales Support\n\n• Erstellung von Verkaufsunterlagen, Reportings und Auswertungen für das Sales-Team\n\n• Aufbereitung von Informationen für interne und externe Ansprechpersonen\n\n• Mitwirkung bei Projekten und Unterstützung bei Messeauftritten\n\n• Enge Zusammenarbeit mit verschiedenen Abteilungen für einen reibungslosen Ablauf\n\nDas bringst du mit\n\n• Abgeschlossene kaufmännische Grundausbildung (EFZ); ein Quereinstieg mit passendem Hintergrund ist ebenfalls möglich\n\n• Erfahrung im Verkaufsinnendienst oder im direkten Kundenkontakt, idealerweise im B2B-Umfeld\n\n• Sehr gutes, stilsicheres Deutsch in Wort und Schrift\n\n• Englisch-, Italienisch- und/oder Französischkenntnisse sind von Vorteil\n\n• Sicherer Umgang mit MS Office, insbesondere mit Excel\n\n• Freude am Kundenkontakt und eine ausgeprägte Dienstleistungsorientierung\n\n• Selbständige, strukturierte und genaue Arbeitsweise, auch bei mehreren parallelen Anfragen behältst du den Überblick\n\n• Teamorientierte, belastbare Persönlichkeit mit guter Selbstorganisation\n\n• Kühler Kopf in hektischen Situationen, idealerweise mit einer Prise Humor\n\n• Eine Weiterbildung im Verkauf oder in BWL ist ein Plus, aber kein Muss",
+        "it": "Kundenanfragen, die du mit Fachwissen und einem Lächeln in der Stimme löst: Das ist dein Alltag im Sales Support. Als Drehscheibe zwischen Kundschaft, Key Account Management und internen Fachbereichen sorgst du dafür, dass Offerten, Aufträge und Lieferungen reibungslos laufen. Du bist die erste Anlaufstelle für unsere Kundinnen und Kunden per Telefon und E-Mail und unterstützt unser Sales-Team im Tagesgeschäft. Dabei arbeitest du selbständig, behältst auch in hektischen Momenten den kühlen Kopf und bringst mit einer Prise Humor Leichtigkeit in den Alltag. Dich erwartet ein engagiertes Team, kurze Wege und viel Raum, dich weiterzuentwickeln.\n\nDas erwartet dich\n\n• Administrative Unterstützung des Key Account Managements und der Vertriebsleitung in sämtlichen Belangen\n\n• Kompetente und lösungsorientierte Betreuung von Kundenanfragen per Telefon und E-Mail\n\n• Verantwortung für das gesamte Offert- und Auftragswesen, von der Erfassung bis zur Auslieferung\n\n• Eröffnung von Neukunden und Pflege der Stammdaten im CRM, damit alle Informationen aktuell und zuverlässig bleiben\n\n• Koordination von Lieferterminen, Verfügbarkeiten, Retouren und Gutschriften mit Logistik, Einkauf und Kundendienst\n\n• Betreuung zentraler Mailboxen sowie Übernahme allgemeiner administrativer Aufgaben im Sales Support\n\n• Erstellung von Verkaufsunterlagen, Reportings und Auswertungen für das Sales-Team\n\n• Aufbereitung von Informationen für interne und externe Ansprechpersonen\n\n• Mitwirkung bei Projekten und Unterstützung bei Messeauftritten\n\n• Enge Zusammenarbeit mit verschiedenen Abteilungen für einen reibungslosen Ablauf\n\nDas bringst du mit\n\n• Abgeschlossene kaufmännische Grundausbildung (EFZ); ein Quereinstieg mit passendem Hintergrund ist ebenfalls möglich\n\n• Erfahrung im Verkaufsinnendienst oder im direkten Kundenkontakt, idealerweise im B2B-Umfeld\n\n• Sehr gutes, stilsicheres Deutsch in Wort und Schrift\n\n• Englisch-, Italienisch- und/oder Französischkenntnisse sind von Vorteil\n\n• Sicherer Umgang mit MS Office, insbesondere mit Excel\n\n• Freude am Kundenkontakt und eine ausgeprägte Dienstleistungsorientierung\n\n• Selbständige, strukturierte und genaue Arbeitsweise, auch bei mehreren parallelen Anfragen behältst du den Überblick\n\n• Teamorientierte, belastbare Persönlichkeit mit guter Selbstorganisation\n\n• Kühler Kopf in hektischen Situationen, idealerweise mit einer Prise Humor\n\n• Eine Weiterbildung im Verkauf oder in BWL ist ein Plus, aber kein Muss",
+        "en": "Kundenanfragen, die du mit Fachwissen und einem Lächeln in der Stimme löst: Das ist dein Alltag im Sales Support. Als Drehscheibe zwischen Kundschaft, Key Account Management und internen Fachbereichen sorgst du dafür, dass Offerten, Aufträge und Lieferungen reibungslos laufen. Du bist die erste Anlaufstelle für unsere Kundinnen und Kunden per Telefon und E-Mail und unterstützt unser Sales-Team im Tagesgeschäft. Dabei arbeitest du selbständig, behältst auch in hektischen Momenten den kühlen Kopf und bringst mit einer Prise Humor Leichtigkeit in den Alltag. Dich erwartet ein engagiertes Team, kurze Wege und viel Raum, dich weiterzuentwickeln.\n\nDas erwartet dich\n\n• Administrative Unterstützung des Key Account Managements und der Vertriebsleitung in sämtlichen Belangen\n\n• Kompetente und lösungsorientierte Betreuung von Kundenanfragen per Telefon und E-Mail\n\n• Verantwortung für das gesamte Offert- und Auftragswesen, von der Erfassung bis zur Auslieferung\n\n• Eröffnung von Neukunden und Pflege der Stammdaten im CRM, damit alle Informationen aktuell und zuverlässig bleiben\n\n• Koordination von Lieferterminen, Verfügbarkeiten, Retouren und Gutschriften mit Logistik, Einkauf und Kundendienst\n\n• Betreuung zentraler Mailboxen sowie Übernahme allgemeiner administrativer Aufgaben im Sales Support\n\n• Erstellung von Verkaufsunterlagen, Reportings und Auswertungen für das Sales-Team\n\n• Aufbereitung von Informationen für interne und externe Ansprechpersonen\n\n• Mitwirkung bei Projekten und Unterstützung bei Messeauftritten\n\n• Enge Zusammenarbeit mit verschiedenen Abteilungen für einen reibungslosen Ablauf\n\nDas bringst du mit\n\n• Abgeschlossene kaufmännische Grundausbildung (EFZ); ein Quereinstieg mit passendem Hintergrund ist ebenfalls möglich\n\n• Erfahrung im Verkaufsinnendienst oder im direkten Kundenkontakt, idealerweise im B2B-Umfeld\n\n• Sehr gutes, stilsicheres Deutsch in Wort und Schrift\n\n• Englisch-, Italienisch- und/oder Französischkenntnisse sind von Vorteil\n\n• Sicherer Umgang mit MS Office, insbesondere mit Excel\n\n• Freude am Kundenkontakt und eine ausgeprägte Dienstleistungsorientierung\n\n• Selbständige, strukturierte und genaue Arbeitsweise, auch bei mehreren parallelen Anfragen behältst du den Überblick\n\n• Teamorientierte, belastbare Persönlichkeit mit guter Selbstorganisation\n\n• Kühler Kopf in hektischen Situationen, idealerweise mit einer Prise Humor\n\n• Eine Weiterbildung im Verkauf oder in BWL ist ein Plus, aber kein Muss",
+        "fr": "Kundenanfragen, die du mit Fachwissen und einem Lächeln in der Stimme löst: Das ist dein Alltag im Sales Support. Als Drehscheibe zwischen Kundschaft, Key Account Management und internen Fachbereichen sorgst du dafür, dass Offerten, Aufträge und Lieferungen reibungslos laufen. Du bist die erste Anlaufstelle für unsere Kundinnen und Kunden per Telefon und E-Mail und unterstützt unser Sales-Team im Tagesgeschäft. Dabei arbeitest du selbständig, behältst auch in hektischen Momenten den kühlen Kopf und bringst mit einer Prise Humor Leichtigkeit in den Alltag. Dich erwartet ein engagiertes Team, kurze Wege und viel Raum, dich weiterzuentwickeln.\n\nDas erwartet dich\n\n• Administrative Unterstützung des Key Account Managements und der Vertriebsleitung in sämtlichen Belangen\n\n• Kompetente und lösungsorientierte Betreuung von Kundenanfragen per Telefon und E-Mail\n\n• Verantwortung für das gesamte Offert- und Auftragswesen, von der Erfassung bis zur Auslieferung\n\n• Eröffnung von Neukunden und Pflege der Stammdaten im CRM, damit alle Informationen aktuell und zuverlässig bleiben\n\n• Koordination von Lieferterminen, Verfügbarkeiten, Retouren und Gutschriften mit Logistik, Einkauf und Kundendienst\n\n• Betreuung zentraler Mailboxen sowie Übernahme allgemeiner administrativer Aufgaben im Sales Support\n\n• Erstellung von Verkaufsunterlagen, Reportings und Auswertungen für das Sales-Team\n\n• Aufbereitung von Informationen für interne und externe Ansprechpersonen\n\n• Mitwirkung bei Projekten und Unterstützung bei Messeauftritten\n\n• Enge Zusammenarbeit mit verschiedenen Abteilungen für einen reibungslosen Ablauf\n\nDas bringst du mit\n\n• Abgeschlossene kaufmännische Grundausbildung (EFZ); ein Quereinstieg mit passendem Hintergrund ist ebenfalls möglich\n\n• Erfahrung im Verkaufsinnendienst oder im direkten Kundenkontakt, idealerweise im B2B-Umfeld\n\n• Sehr gutes, stilsicheres Deutsch in Wort und Schrift\n\n• Englisch-, Italienisch- und/oder Französischkenntnisse sind von Vorteil\n\n• Sicherer Umgang mit MS Office, insbesondere mit Excel\n\n• Freude am Kundenkontakt und eine ausgeprägte Dienstleistungsorientierung\n\n• Selbständige, strukturierte und genaue Arbeitsweise, auch bei mehreren parallelen Anfragen behältst du den Überblick\n\n• Teamorientierte, belastbare Persönlichkeit mit guter Selbstorganisation\n\n• Kühler Kopf in hektischen Situationen, idealerweise mit einer Prise Humor\n\n• Eine Weiterbildung im Verkauf oder in BWL ist ein Plus, aber kein Muss"
+      },
+      "source": "Brack.Alltron AG Dedicated Parser (Recruitee)",
+      "sourceLang": "de",
+      "needsRetranslation": true,
+      "url": "https://brackalltronag.recruitee.com/o/sales-support",
+      "applyUrl": "https://brackalltronag.recruitee.com/o/sales-support/c/new",
+      "location": "Mägenwil",
+      "canton": "AG",
+      "postalCode": "5506",
+      "streetAddress": "Hintermättlistrasse 3",
+      "addressLocality": "Mägenwil",
+      "addressRegion": "AG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "finance",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "sector": "E-commerce / Distribuzione elettronica",
+      "currency": "CHF",
+      "featured": false,
+      "crawledAt": "2026-12-23T22:51:46.090Z",
+      "datePosted": "2026-12-23T09:09:38Z",
+      "postedDate": "2026-12-23T09:09:38Z",
+      "postingDateSource": "reported",
+      "salaryMin": 107000,
+      "salaryMax": 187500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 107000,
+          "maxValue": 187500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-23T22:51:46.090Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-23T22:51:46.090Z"
     }
   ]
 }

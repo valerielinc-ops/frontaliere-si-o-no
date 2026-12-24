@@ -49,7 +49,7 @@ import { authorizedAmountCents } from './assistedApplicationSubmissionCharge.js'
 import { assistedEmailTracking, conciergeEmailTracking, hasTerminalDeliveryEvidence } from './assistedApplicationEmailEvents.js';
 import { makeMailerooRefOnSent } from './lib/mailerooRef.js';
 import { mintAutologinCode, resolveAutologinPolicy } from './lib/autologinCode.js';
-import { makeAuthenticatedUrl } from './lib/newsletterUrls.js';
+import { autologinDestination, isOwnRewritableHref, makeAuthenticatedUrl } from './lib/newsletterUrls.js';
 import { enrichAssistedApplicationOrders } from './assistedApplicationJobCard.js';
 import { flowRefFor, isAutomationEnabledFor } from './assistedApplicationAutomation.js';
 import { REVIEW_TOKEN_TTL_MS, getReviewTokenSecret, mintReviewToken } from './assistedApplicationReviewToken.js';
@@ -250,14 +250,36 @@ export function buildAuthenticatedOrderPageUrl(order, orderId, locale, autologin
   });
 }
 
+/**
+ * The order's ad, signed for its candidate. `jobUrl` was sent by the browser, so
+ * only our own job pages are signed (the boards by destination, publisher ad
+ * pages by declaration): an external ad, or any other path of ours that could
+ * redirect elsewhere, stays unsigned.
+ */
+export function buildAuthenticatedJobUrl(jobUrl, autologin = null) {
+  if (!autologin?.email || !autologin?.autologinCode) return jobUrl;
+  let url;
+  try { url = new URL(jobUrl); } catch { return jobUrl; }
+  if (url.protocol !== 'https:' || !isOwnRewritableHref(url.href)) return jobUrl;
+  const publisherAd = /^\/(?:(?:en|de|fr)\/)?lavoro\/[^/]+\/?$/.test(url.pathname);
+  if (!publisherAd && autologinDestination(url)?.id !== 'job-board') return jobUrl;
+  return makeAuthenticatedUrl(url.href, autologin.email, {
+    autologinCode: autologin.autologinCode,
+    ...(publisherAd ? { sessionGated: 'publisher ad page: its apply button opens the job detail, gated by sign-in' } : {}),
+    utmSource: 'assisted_application',
+    utmMedium: 'email',
+    preserveExistingUtmMedium: true,
+  });
+}
+
 /** Mint one recipient-scoped code for all internal links in one email. */
-async function resolveCustomerAutologin(email) {
+export async function resolveCustomerAutologin(email) {
   const normalizedEmail = String(email || '').trim().toLowerCase();
   if (!normalizedEmail) return null;
   // Keep older test/runtime doubles and staged rollbacks on the historical
   // unsigned-link behavior until both Remote Config helpers are deployed.
-  if (typeof getNewsletterSecrets !== 'function' || typeof getAutologinPolicyConfig !== 'function') return null;
   try {
+    if (typeof getNewsletterSecrets !== 'function' || typeof getAutologinPolicyConfig !== 'function') return null;
     const [{ newsletterSecret }, policyConfig] = await Promise.all([
       getNewsletterSecrets(),
       getAutologinPolicyConfig(),
@@ -335,6 +357,16 @@ export function customerEmailFor(order) {
     if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) && value.length <= 320) return value;
   }
   return '';
+}
+
+/**
+ * Autologin for a mail to the candidate of this order. Pay-later orders carry an
+ * address typed in a form: only the address of the account that owns the order
+ * gets a code. Whoever switched autologin off is refused by the exchange endpoint.
+ */
+export async function resolveOrderAutologin(order, to) {
+  if (isPayLater(order) && (await orderAccountEmail(order)) !== to) return null;
+  return resolveCustomerAutologin(to);
 }
 
 async function orderAccountEmail(order) {
@@ -934,8 +966,8 @@ function orderVars(order, orderId, locale, nowMs) {
   };
 }
 
-function jobBlock(order, copy, vars) {
-  const jobUrl = safeHttpsUrl(order?.jobUrl);
+function jobBlock(order, copy, vars, autologin = null) {
+  const jobUrl = buildAuthenticatedJobUrl(safeHttpsUrl(order?.jobUrl), autologin);
   const html = brandJobCard({
     title: vars.job,
     company: vars.company,
@@ -1013,7 +1045,7 @@ export function buildCustomerEmail(kind, order, orderId, {
   const vars = orderVars(order, orderId, locale, nowMs);
   const greeting = copy.greeting(clean(order?.applicantName, 80).split(' ')[0] || '');
   const pageUrl = buildAuthenticatedOrderPageUrl(order, orderId, locale, autologin);
-  const job = jobBlock(order, copy, vars);
+  const job = jobBlock(order, copy, vars, autologin);
   // The data is kept «from the sending or the refund» for a payment at checkout; a registered card has no refund.
   const foot = footer(payLater ? { ...copy, privacy: pl.privacy } : copy, vars);
   const htmlParts = [paragraph(esc(greeting))];
@@ -1217,6 +1249,7 @@ export function buildPendingPaymentDigestEmail(orders, {
   nowMs = Date.now(),
   reminderStage = 1,
   orderPageUrlFor = buildOrderPageUrl,
+  autologin = null,
 } = {}) {
   const list = (Array.isArray(orders) ? orders : [])
     .filter((order) => order && (order.orderId || order.id))
@@ -1242,7 +1275,7 @@ export function buildPendingPaymentDigestEmail(orders, {
 
   for (const order of list) {
     const vars = orderVars(order, order.orderId, locale, nowMs);
-    const job = jobBlock(order, baseCopy, vars);
+    const job = jobBlock(order, baseCopy, vars, autologin);
     const pageUrl = orderPageUrlFor(order, order.orderId, locale);
     const paymentLabel = fill(copy.paymentLabel, vars);
     htmlParts.push(
@@ -1644,6 +1677,7 @@ export async function sendPendingPaymentDigest({
     nowMs,
     reminderStage,
     orderPageUrlFor: (order, orderId, locale) => buildAuthenticatedOrderPageUrl(order, orderId, locale, autologin),
+    autologin,
   });
   const digestRef = db.collection(ASSISTED_APPLICATION_PAYMENT_RECOVERY_COLLECTION).doc(String(digestId));
   await digestRef.set({

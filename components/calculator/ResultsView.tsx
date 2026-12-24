@@ -27,6 +27,7 @@ import { buildShareURL } from '../../services/urlStateService';
 import { useNavigationOptional } from '@/services/NavigationContext';
 import InlineNetDeltaBadge from './InlineNetDeltaBadge';
 import { formatBreakdownKey } from './breakdownLabel';
+import { PENSION_PARAMETERS_YEAR } from '@/services/pensionParameters';
 import { isNewsletterCtaEligible } from '@/services/newsletterCtaState';
 
 interface Props {
@@ -320,7 +321,9 @@ const ResultsViewBase: React.FC<Props> = ({ result, inputs, focusArea = null, on
  }
  }, [inputs]);
 
- const { chResident, itResident, savingsCHF, savingsEUR, exchangeRate, monthsBasis } = result;
+ const { chResident, itResident, savingsCHF, savingsEUR, exchangeRate, monthsBasis, ticinoWithholdingTaxYear } = result;
+ // L'anno scritto accanto alle cifre e' quello della tariffa usata per calcolarle.
+ const yearParams = { year: ticinoWithholdingTaxYear, parametersYear: PENSION_PARAMETERS_YEAR };
  const isBetterFrontaliere = savingsCHF > 0;
 
  // Stock-ticker delta tracking (FRO-107) — only tracks CHF net, currency toggle doesn't trigger
@@ -356,11 +359,11 @@ const ResultsViewBase: React.FC<Props> = ({ result, inputs, focusArea = null, on
  }
 
  // Tag 4: Work Type
- const workLabel = `${t(inputs.frontierWorkerType === 'NEW' ? 'input.newFrontShort' : 'input.oldFrontShort')} (${inputs.distanceZone === 'WITHIN_20KM' ? '<20km' : '>20km'})`;
+ const workLabel = `${t(inputs.frontierWorkerType === 'NEW' ? 'input.newFrontShort' : 'input.oldFrontShort')} · ${t(inputs.distanceZone === 'WITHIN_20KM' ? 'input.within20km' : 'input.over20km')}`;
  tags.push({ label: workLabel, icon: TrainFront, color: 'text-success', bg: 'bg-success-subtle' });
 
  // Tag 5: Income
- tags.push({ label: `RAL: CHF ${formatCurrency(inputs.annualIncomeCHF)}`, icon: Coins, color: 'text-warning', bg: 'bg-warning-subtle' });
+ tags.push({ label: `${t('input.ral')}: CHF ${formatCurrency(inputs.annualIncomeCHF)}`, icon: Coins, color: 'text-warning', bg: 'bg-warning-subtle' });
 
  return tags;
  };
@@ -391,7 +394,7 @@ const ResultsViewBase: React.FC<Props> = ({ result, inputs, focusArea = null, on
  doc.setFontSize(10);
  doc.setFont('helvetica', 'normal');
  doc.setTextColor(148, 163, 184); // Slate 400
- doc.text(t('results.pdf.subtitle'), 14, 24);
+ doc.text(t('results.pdf.subtitle', yearParams), 14, 24);
 
  doc.setFontSize(10);
  doc.setTextColor(255, 255, 255);
@@ -499,6 +502,7 @@ const ResultsViewBase: React.FC<Props> = ({ result, inputs, focusArea = null, on
  const notes = [
  `${t('results.pdf.exchangeApplied')}: 1 CHF = ${inputs.customExchangeRate} EUR`,
  `${t('results.pdf.italyRegime')}: ${t(itResident.details.regime)}`,
+ t('calc.notes.standardRates', yearParams),
  ...itResident.details.notes.map(n => t(n.split('|')[0]))
  ];
 
@@ -515,7 +519,7 @@ const ResultsViewBase: React.FC<Props> = ({ result, inputs, focusArea = null, on
  doc.setTextColor(148, 163, 184);
  doc.text(t('results.pdf.disclaimer'), 105, disclaimerY, { align: 'center' });
 
- doc.save(t('results.pdf.filename'));
+ doc.save(t('results.pdf.filename', yearParams));
  } catch (error) {
  reportCaughtError(error, 'results.pdfExport');
  }
@@ -563,7 +567,7 @@ const ResultsViewBase: React.FC<Props> = ({ result, inputs, focusArea = null, on
  aria-label={t('results.downloadPDF')}
  >
  <ScrollText size={14} />
- <span className="hidden sm:inline">Scarica PDF</span>
+ <span className="hidden sm:inline">{t('results.downloadPDF')}</span>
  </button>
  <button
  onClick={handleShare}
@@ -734,7 +738,7 @@ const ResultsViewBase: React.FC<Props> = ({ result, inputs, focusArea = null, on
  <div className="mt-4 p-3 bg-surface-alt/50 rounded-xl border border-dashed border-edge">
  <p className="text-xs font-bold uppercase text-muted mb-1">{t('results.notes')}</p>
  <ul className="text-xs text-muted list-disc list-inside">
- {chResident.details.notes.map((note, i) => <li key={i}>{t(note.split('|')[0])}</li>)}
+ {chResident.details.notes.map((note, i) => <li key={i}>{t(note.split('|')[0], yearParams)}</li>)}
  </ul>
  </div>
  )}
@@ -751,7 +755,7 @@ const ResultsViewBase: React.FC<Props> = ({ result, inputs, focusArea = null, on
  focusArea === 'IT'
  ? 'border-success-border ring-2 ring-success-border'
  : 'border-edge'
- }`} > <div className="absolute top-0 left-0 w-1 h-full bg-danger-strong"></div> <div className="flex justify-between items-start mb-6"> <div> <div className="text-xs font-bold text-danger uppercase tracking-widest mb-1 bg-danger-subtle px-2 py-0.5 rounded-full inline-block">{t('results.liveInItaly')}</div> <div className="text-xl font-bold font-display text-heading">{t('results.italy')}</div> </div> <img src="https://flagcdn.com/w80/it.png" className="w-8 rounded opacity-90" alt="IT" width={32} height={21} loading="lazy" /> </div> <div className="space-y-4"> <div className="bg-danger-subtle/50 p-4 rounded-2xl border border-danger-border/50"> <div className="text-xs text-danger font-bold uppercase mb-1">{t('results.netMonthlyResidual')}</div> <div className="flex items-center gap-2 flex-wrap"> {showEUR ? ( <div className="text-2xl font-bold text-danger"> <CurrencyValue value={Math.round(itResident.netIncomeMonthly * exchangeRate)} currency="EUR" /> </div> ) : ( <div className="text-2xl font-bold text-danger"> <CurrencyValue value={itResident.netIncomeMonthly} currency="CHF" /> </div> )} {itDelta.key > 0 && <InlineNetDeltaBadge key={itDelta.key} delta={itDelta.delta} />} </div> {showEUR && ( <div className="text-sm font-mono text-danger/70 mt-0.5 tabular-nums"> ≈ CHF {formatCurrency(itResident.netIncomeMonthly)} </div> )} </div> {!isFocusMode && ( <> <BreakdownTable data={itResident.breakdown} currency="CHF" showEUR exchangeRate={exchangeRate} /> {/* MOVED BLOCK: Swiss Net Salary (Pre-Italian Tax) */} {itResident.swissNetIncomeMonthlyCHF && ( <div className="bg-surface-alt/50 p-4 rounded-2xl border border-edge mt-2 relative overflow-hidden"> <div className="text-xs text-muted font-bold uppercase mb-1 relative z-10"> {t('results.swissPayslipNet')} </div> <div className="text-xl font-bold text-body relative z-10"> <CurrencyValue value={itResident.swissNetIncomeMonthlyCHF} currency="CHF" /> </div> <ul className="mt-3 space-y-1.5 relative z-10"> {itResident.details.regime ==="calc.regime.newFrontier" ? ( <> <li className="text-xs text-muted font-medium flex items-center gap-1.5"><div className="w-1.5 h-1.5 rounded-full bg-accent-strong"></div> {t('results.concurrentTax')}</li> {itResident.details.franchigiaEUR ? ( <li className="text-xs text-muted font-medium flex items-center gap-1.5"><div className="w-1.5 h-1.5 rounded-full bg-success-strong"></div> {t('results.franchiseApplied', { amount: formatCurrency(itResident.details.franchigiaEUR) })}</li> ) : null} </> ) : ( <li className="text-xs text-muted font-medium flex items-center gap-1.5"><div className="w-1.5 h-1.5 rounded-full bg-success-strong"></div> {t('results.exclusiveSwissTax')}</li> )} </ul> </div> )} {itResident.details.notes.length > 0 && ( <div className="mt-4 p-3 bg-surface-alt/50 rounded-xl border border-dashed border-edge"> <p className="text-xs font-bold uppercase text-muted mb-1">{t('results.notes')}</p> <ul className="text-xs text-muted list-disc list-inside"> {itResident.details.notes.map((note, i) => <li key={i}>{t(note.split('|')[0])}</li>)} </ul> </div> )} </> )} </div> </div> </div> {!isFocusMode && ( <> {/* WHY CHOOSE ONE OR THE OTHER? */} <div className="mb-8"> <h3 className="text-xs font-bold text-muted uppercase tracking-widest mb-6 flex items-center gap-2"> <Heart size={14} className="text-danger" /> {t('results.whyConvenient')} </h3> <div className="grid grid-cols-1 lg:grid-cols-2 gap-8"> {/* Pros Svizzera */} <div className="bg-gradient-to-br from-accent-subtle to-surface p-4 sm:p-6 rounded-3xl border border-accent-border shadow-sm"> <h4 className="flex items-center gap-2 text-accent font-bold mb-4"> <ShieldCheck size={18} className="text-accent" /> {t('results.chooseSwissIf')} </h4> <ul className="space-y-3 text-sm text-subtle font-medium"> <li className="flex gap-3"><ChevronRight size={14} className="text-accent shrink-0" /> <span><b>{t('results.ch.quality.title')}</b> {t('results.ch.quality')}</span></li> <li className="flex gap-3"><ChevronRight size={14} className="text-accent shrink-0" /> <span><b>{t('results.ch.career.title')}</b> {t('results.ch.career')}</span></li> <li className="flex gap-3"><ChevronRight size={14} className="text-accent shrink-0" /> <span><b>{t('results.ch.time.title')}</b> {t('results.ch.time')}</span></li> <li className="flex gap-3"><ChevronRight size={14} className="text-accent shrink-0" /> <span><b>{t('results.ch.purchasing.title')}</b> {t('results.ch.purchasing')}</span></li> </ul> </div> {/* Pros Italia */} <div className="bg-gradient-to-br from-success-subtle to-surface p-4 sm:p-6 rounded-3xl border border-success-border shadow-sm"> <h4 className="flex items-center gap-2 text-success font-bold mb-4"> <ShoppingBag size={18} className="text-success" /> {t('results.chooseItalyIf')} </h4> <ul className="space-y-3 text-sm text-subtle font-medium"> <li className="flex gap-3"><ChevronRight size={14} className="text-success shrink-0" /> <span><b>{t('results.it.cost.title')}</b> {t('results.it.cost')}</span></li> <li className="flex gap-3"><ChevronRight size={14} className="text-success shrink-0" /> <span><b>{t('results.it.property.title')}</b> {t('results.it.property')}</span></li> <li className="flex gap-3"><ChevronRight size={14} className="text-success shrink-0" /> <span><b>{t('results.it.social.title')}</b> {t('results.it.social')}</span></li> <li className="flex gap-3"><ChevronRight size={14} className="text-success shrink-0" /> <span><b>{t('results.it.tax.title')}</b> {t('results.it.tax')}</span></li> </ul> </div> </div> {/* Critical Warning */} <div className="mt-6 p-4 bg-warning-subtle border border-warning-border rounded-2xl flex gap-3"> <AlertCircle size={20} className="text-warning shrink-0" /> <div className="text-sm text-warning leading-relaxed font-medium"> <b>{t('results.notaBene')}</b> {t('results.disclaimer.housing')} </div> </div> </div> </> )} <div className="mb-8"> <h3 className="text-xs font-bold text-muted uppercase tracking-widest mb-4 flex items-center gap-2"> <Calculator size={14} className="text-accent" /> {t('results.monthlyReservesChart')} </h3> <Suspense fallback={<div className="h-64 bg-surface-raised rounded-xl animate-pulse" />}> <ComparisonChart result={result} inputs={inputs} isDarkMode={isDarkMode} isFocusMode={isFocusMode} /> </Suspense> </div> {/* Shareable result card */} <Suspense fallback={null}> <ShareableResultCard title={t('results.shareTitle') || 'Simulazione Stipendio Netto'} subtitle={`${inputs.annualIncomeCHF?.toLocaleString('it-IT') || '0'} CHF/anno`}
+ }`} > <div className="absolute top-0 left-0 w-1 h-full bg-danger-strong"></div> <div className="flex justify-between items-start mb-6"> <div> <div className="text-xs font-bold text-danger uppercase tracking-widest mb-1 bg-danger-subtle px-2 py-0.5 rounded-full inline-block">{t('results.liveInItaly')}</div> <div className="text-xl font-bold font-display text-heading">{t('results.italy')}</div> </div> <img src="https://flagcdn.com/w80/it.png" className="w-8 rounded opacity-90" alt="IT" width={32} height={21} loading="lazy" /> </div> <div className="space-y-4"> <div className="bg-danger-subtle/50 p-4 rounded-2xl border border-danger-border/50"> <div className="text-xs text-danger font-bold uppercase mb-1">{t('results.netMonthlyResidual')}</div> <div className="flex items-center gap-2 flex-wrap"> {showEUR ? ( <div className="text-2xl font-bold text-danger"> <CurrencyValue value={Math.round(itResident.netIncomeMonthly * exchangeRate)} currency="EUR" /> </div> ) : ( <div className="text-2xl font-bold text-danger"> <CurrencyValue value={itResident.netIncomeMonthly} currency="CHF" /> </div> )} {itDelta.key > 0 && <InlineNetDeltaBadge key={itDelta.key} delta={itDelta.delta} />} </div> {showEUR && ( <div className="text-sm font-mono text-danger/70 mt-0.5 tabular-nums"> ≈ CHF {formatCurrency(itResident.netIncomeMonthly)} </div> )} </div> {!isFocusMode && ( <> <BreakdownTable data={itResident.breakdown} currency="CHF" showEUR exchangeRate={exchangeRate} /> {/* MOVED BLOCK: Swiss Net Salary (Pre-Italian Tax) */} {itResident.swissNetIncomeMonthlyCHF && ( <div className="bg-surface-alt/50 p-4 rounded-2xl border border-edge mt-2 relative overflow-hidden"> <div className="text-xs text-muted font-bold uppercase mb-1 relative z-10"> {t('results.swissPayslipNet')} </div> <div className="text-xl font-bold text-body relative z-10"> <CurrencyValue value={itResident.swissNetIncomeMonthlyCHF} currency="CHF" /> </div> <ul className="mt-3 space-y-1.5 relative z-10"> {itResident.details.regime ==="calc.regime.newFrontier" ? ( <> <li className="text-xs text-muted font-medium flex items-center gap-1.5"><div className="w-1.5 h-1.5 rounded-full bg-accent-strong"></div> {t('results.concurrentTax')}</li> {itResident.details.franchigiaEUR ? ( <li className="text-xs text-muted font-medium flex items-center gap-1.5"><div className="w-1.5 h-1.5 rounded-full bg-success-strong"></div> {t('results.franchiseApplied', { amount: formatCurrency(itResident.details.franchigiaEUR) })}</li> ) : null} </> ) : ( <li className="text-xs text-muted font-medium flex items-center gap-1.5"><div className="w-1.5 h-1.5 rounded-full bg-success-strong"></div> {t('results.exclusiveSwissTax')}</li> )} </ul> </div> )} {itResident.details.notes.length > 0 && ( <div className="mt-4 p-3 bg-surface-alt/50 rounded-xl border border-dashed border-edge"> <p className="text-xs font-bold uppercase text-muted mb-1">{t('results.notes')}</p> <ul className="text-xs text-muted list-disc list-inside"> {itResident.details.notes.map((note, i) => <li key={i}>{t(note.split('|')[0], yearParams)}</li>)} </ul> </div> )} </> )} </div> </div> </div> {!isFocusMode && ( <> {/* WHY CHOOSE ONE OR THE OTHER? */} <div className="mb-8"> <h3 className="text-xs font-bold text-muted uppercase tracking-widest mb-6 flex items-center gap-2"> <Heart size={14} className="text-danger" /> {t('results.whyConvenient')} </h3> <div className="grid grid-cols-1 lg:grid-cols-2 gap-8"> {/* Pros Svizzera */} <div className="bg-gradient-to-br from-accent-subtle to-surface p-4 sm:p-6 rounded-3xl border border-accent-border shadow-sm"> <h4 className="flex items-center gap-2 text-accent font-bold mb-4"> <ShieldCheck size={18} className="text-accent" /> {t('results.chooseSwissIf')} </h4> <ul className="space-y-3 text-sm text-subtle font-medium"> <li className="flex gap-3"><ChevronRight size={14} className="text-accent shrink-0" /> <span><b>{t('results.ch.quality.title')}</b> {t('results.ch.quality')}</span></li> <li className="flex gap-3"><ChevronRight size={14} className="text-accent shrink-0" /> <span><b>{t('results.ch.career.title')}</b> {t('results.ch.career')}</span></li> <li className="flex gap-3"><ChevronRight size={14} className="text-accent shrink-0" /> <span><b>{t('results.ch.time.title')}</b> {t('results.ch.time')}</span></li> <li className="flex gap-3"><ChevronRight size={14} className="text-accent shrink-0" /> <span><b>{t('results.ch.purchasing.title')}</b> {t('results.ch.purchasing')}</span></li> </ul> </div> {/* Pros Italia */} <div className="bg-gradient-to-br from-success-subtle to-surface p-4 sm:p-6 rounded-3xl border border-success-border shadow-sm"> <h4 className="flex items-center gap-2 text-success font-bold mb-4"> <ShoppingBag size={18} className="text-success" /> {t('results.chooseItalyIf')} </h4> <ul className="space-y-3 text-sm text-subtle font-medium"> <li className="flex gap-3"><ChevronRight size={14} className="text-success shrink-0" /> <span><b>{t('results.it.cost.title')}</b> {t('results.it.cost')}</span></li> <li className="flex gap-3"><ChevronRight size={14} className="text-success shrink-0" /> <span><b>{t('results.it.property.title')}</b> {t('results.it.property')}</span></li> <li className="flex gap-3"><ChevronRight size={14} className="text-success shrink-0" /> <span><b>{t('results.it.social.title')}</b> {t('results.it.social')}</span></li> <li className="flex gap-3"><ChevronRight size={14} className="text-success shrink-0" /> <span><b>{t('results.it.tax.title')}</b> {t('results.it.tax')}</span></li> </ul> </div> </div> {/* Critical Warning */} <div className="mt-6 p-4 bg-warning-subtle border border-warning-border rounded-2xl flex gap-3"> <AlertCircle size={20} className="text-warning shrink-0" /> <div className="text-sm text-warning leading-relaxed font-medium"> <b>{t('results.notaBene')}</b> {t('results.disclaimer.housing')} </div> </div> </div> </> )} <div className="mb-8"> <h3 className="text-xs font-bold text-muted uppercase tracking-widest mb-4 flex items-center gap-2"> <Calculator size={14} className="text-accent" /> {t('results.monthlyReservesChart')} </h3> <Suspense fallback={<div className="h-64 bg-surface-raised rounded-xl animate-pulse" />}> <ComparisonChart result={result} inputs={inputs} isDarkMode={isDarkMode} isFocusMode={isFocusMode} /> </Suspense> </div> {/* Shareable result card */} <Suspense fallback={null}> <ShareableResultCard title={t('results.shareTitle') || 'Simulazione Stipendio Netto'} subtitle={`${inputs.annualIncomeCHF?.toLocaleString('it-IT') || '0'} CHF/anno`}
  rows={[
  { label: t('results.net.chf') || 'Netto CH (CHF)', value: `CHF ${formatCurrency(chResident.netIncomeAnnual)}`, highlight: true, color: 'blue' },
  { label: t('results.net.eur') || 'Netto IT (EUR)', value: `€ ${formatCurrency(Math.round(itResident.netIncomeAnnual * exchangeRate))}`, highlight: true, color: 'emerald' },
@@ -847,7 +851,7 @@ const ResultsViewBase: React.FC<Props> = ({ result, inputs, focusArea = null, on
  <div className="mt-6 p-4 bg-surface-alt/50 rounded-xl border border-edge">
  <p className="text-sm text-muted leading-relaxed">
  <strong>{t('results.methodology.title')}</strong>{' '}
- {t('results.methodology.description')}
+ {t('results.methodology.description', yearParams)}
  </p>
  </div>
 

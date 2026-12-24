@@ -14,7 +14,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { calculateSimulation, calculateTicinoWithholdingEstimate, defaultTicinoCalculatorTaxYear, getTicinoTaxRate, type TicinoWithholdingEstimateInput } from '@/services/calculationService';
+import { calculateSimulation, calculateTicinoWithholdingEstimate, getTicinoTaxRate, type TicinoWithholdingEstimateInput } from '@/services/calculationService';
 import { ticinoTariffCode, ticinoTariffCodes, ticinoTariffRate, ticinoWithholdingTaxCHF } from '@/services/withholdingTariffTi';
 import { calculateTicinoFrontierWithholding2027, type TicinoFrontierProfile2027 } from '@/services/frontierWithholdingTi2027';
 import { DEFAULT_INPUTS, SWISS_CHILD_ALLOWANCE_ANNUAL } from '@/constants';
@@ -315,6 +315,16 @@ describe('stima esplicita della sola fonte ticinese', () => {
     }
   });
 
+  it('accetta W-Z a chi sceglie il 25% in Italia, solo dal 2027 e solo per i nuovi frontalieri', () => {
+    const daily = { ...foreignProfile, domicileInList1: true, returnFrequency: 'DAILY', eligibleCrossBorderStatus: true } as const;
+    const estimate = (year: 2026 | 2027, verifiedTransitionalRight: boolean, confirmedPayrollCode: string) =>
+      calculateTicinoWithholdingEstimate({ ...input, year, family: undefined, confirmedPayrollCode, profile: { ...daily, verifiedTransitionalRight } });
+    expect(estimate(2027, false, 'X2N')).toMatchObject({ status: 'estimated', regime: 'FOREIGN_NON_AGREEMENT', code: 'X2' });
+    expect(estimate(2027, false, 'S2')).toMatchObject({ status: 'estimated', regime: 'NEW_FRONTIER', code: 'S2' });
+    expect(estimate(2026, false, 'X2')).toEqual({ status: 'invalid-code', year: 2026 });
+    expect(estimate(2027, true, 'X2')).toEqual({ status: 'invalid-code', year: 2027 });
+  });
+
   it('segnala imponibile o numero di figli fuori perimetro', () => {
     expect(calculateTicinoWithholdingEstimate({ ...input, annualTaxableIncomeCHF: 1200001 }))
       .toEqual({ status: 'invalid-income', year: 2027 });
@@ -322,10 +332,6 @@ describe('stima esplicita della sola fonte ticinese', () => {
       .toEqual({ status: 'unsupported-family', year: 2027 });
   });
 
-  it('propone il 2027 dalla mezzanotte di Zurigo', () => {
-    expect(defaultTicinoCalculatorTaxYear(new Date('2026-12-31T22:59:59.999Z'))).toBe(2026);
-    expect(defaultTicinoCalculatorTaxYear(new Date('2026-12-31T23:00:00Z'))).toBe(2027);
-  });
 });
 
 

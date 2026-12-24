@@ -1,7 +1,7 @@
 {
   "crawlerKey": "omega",
-  "assembledAt": "2026-12-22T23:32:17.484Z",
-  "runId": "179797323929966220",
+  "assembledAt": "2026-12-23T23:07:56.574Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "omega-34846",
@@ -34,7 +34,7 @@
       "url": "https://www.swatchgroup.com/fr/job/34846",
       "source": "OMEGA SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T23:32:09.902Z",
+      "crawledAt": "2026-12-23T23:07:52.920Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -106,7 +106,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T23:32:09.902Z",
+      "validThrough": "2027-02-24T23:07:52.920Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -140,7 +140,7 @@
       "url": "https://www.swatchgroup.com/de/job/34856",
       "source": "OMEGA SA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:30:39.344Z",
+      "crawledAt": "2026-12-23T23:06:23.262Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -228,7 +228,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T23:30:39.344Z",
+      "validThrough": "2027-02-24T23:06:23.262Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -262,7 +262,7 @@
       "url": "https://www.swatchgroup.com/fr/job/35481",
       "source": "OMEGA SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T23:29:09.446Z",
+      "crawledAt": "2026-12-23T23:04:52.718Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -345,21 +345,21 @@
         ]
       },
       "firstSeenAt": "2026-07-28T11:52:27.421Z",
-      "salaryMin": 53000,
-      "salaryMax": 80500,
+      "salaryMin": 7200,
+      "salaryMax": 14300,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 53000,
-          "maxValue": 80500,
+          "minValue": 7200,
+          "maxValue": 14300,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T23:29:09.446Z",
+      "validThrough": "2027-03-09T23:04:52.718Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -393,7 +393,7 @@
       "url": "https://www.swatchgroup.com/de/job/35936",
       "source": "OMEGA SA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:27:39.250Z",
+      "crawledAt": "2026-12-23T23:03:21.312Z",
       "addressLocality": "Berne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -461,7 +461,6 @@
           "sales-representative-m-w-80-omega-boutique-bern-omega-berne"
         ]
       },
-      "needsRetranslation": true,
       "firstSeenAt": "2026-09-19T23:17:22.823Z",
       "salaryMin": 62000,
       "salaryMax": 94800,
@@ -477,9 +476,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T23:27:39.250Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThrough": "2027-03-18T23:03:21.312Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

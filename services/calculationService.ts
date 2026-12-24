@@ -3,7 +3,8 @@ import { SimulationInputs, SimulationResult, TaxResult, TaxBreakdownItem, Expens
 import { AC_SALARY_CAP_CHF, FRANCHIGIA_NUOVI_FRONTALIERI, SWISS_CHILD_ALLOWANCE_ANNUAL, LINKS, LOMBARDIA_ADDIZIONALE_REGIONALE, DEFAULT_TECH_PARAMS } from '../constants';
 import { NASPI_AMOUNTS_BY_YEAR } from './naspiParameters';
 import { lppEmployeeContributionCHF, lppEmployeeRateForAge } from './pensionParameters';
-import { hasTicinoTariffCode, TI_TARIFF_MAX_CHILDREN, ticinoTariffCode, ticinoTariffRate, ticinoSourceTaxableIncomeCHF, type TicinoWithholdingTaxYear } from './withholdingTariffTi';
+import { hasTicinoTariffCode, TI_TARIFF_MAX_CHILDREN, TI_WITHHOLDING_TARIFF_YEAR, ticinoTariffCode, ticinoTariffRate, ticinoSourceTaxableIncomeCHF, type TicinoWithholdingTaxYear } from './withholdingTariffTi';
+export { defaultTicinoCalculatorTaxYear } from './ticinoTariffYear';
 
 // --- Imposta alla fonte svizzera: tariffe ufficiali AFC (Ticino) ---
 // Le aliquote NON si calcolano piu' da punti interpolati: stanno nella tariffa
@@ -18,19 +19,14 @@ import { hasTicinoTariffCode, TI_TARIFF_MAX_CHILDREN, ticinoTariffCode, ticinoTa
  * Aliquota di imposta alla fonte (frazione) e codice tariffa per un reddito
  * ANNUO soggetto (salario lordo + assegni familiari: l'aliquota si legge sul
  * mese medio, annuo / 12). `newFrontierWithin20km` seleziona R/S/T/U al posto di
- * A/B/C/H. `year` seleziona la tariffa annuale, con il 2026 come default.
+ * A/B/C/H; `abroadOutsideAgreement` seleziona W/X/Y/Z dal 2027. Senza `year` vale il
+ * 2026: i calcolatori passano `defaultTicinoCalculatorTaxYear()`.
  */
-export const getTicinoTaxRate = (income: number, marital: string, children: number, spouseWorks: boolean, newFrontierWithin20km: boolean = false, year?: TicinoWithholdingTaxYear): { rate: number, table: string, tableCode: string, code: string } => {
- const code = ticinoTariffCode({ maritalStatus: marital, children, spouseWorks, newFrontierWithin20km });
+export const getTicinoTaxRate = (income: number, marital: string, children: number, spouseWorks: boolean, newFrontierWithin20km: boolean = false, year: TicinoWithholdingTaxYear = TI_WITHHOLDING_TARIFF_YEAR, abroadOutsideAgreement: boolean = false): { rate: number, table: string, tableCode: string, code: string } => {
+ const code = ticinoTariffCode({ maritalStatus: marital, children, spouseWorks, newFrontierWithin20km, abroadOutsideAgreement }, year);
  const letter = code.charAt(0);
  return { rate: ticinoTariffRate(code, income, year), table: `calc.table${letter}`, tableCode: letter, code };
 };
-
-/** Anno proposto dal calcolatore esplicito; il default dei chiamanti storici resta 2026. */
-export function defaultTicinoCalculatorTaxYear(now: Date = new Date()): TicinoWithholdingTaxYear {
- const yearInTicino = new Intl.DateTimeFormat('en', { timeZone: 'Europe/Zurich', year: 'numeric' }).format(now);
- return Number(yearInTicino) >= 2027 ? 2027 : 2026;
-}
 
 type TicinoWithholdingProfile = {
  subjectToSourceTax?: boolean;
@@ -135,7 +131,12 @@ export function calculateTicinoWithholdingEstimate(input: TicinoWithholdingEstim
  const { year, profile, family, confirmedPayrollCode, annualTaxableIncomeCHF } = input;
  if (profile?.subjectToSourceTax === false) return { status: 'outside-scope', year };
  if (!profile?.subjectToSourceTax) return { status: 'incomplete', year };
- const regime = ticinoWithholdingRegime(profile);
+ const profileRegime = ticinoWithholdingRegime(profile);
+ // Dal 2027 chi sceglie in Italia l'imposta sostitutiva del 25% ha un codice W, X, Y o Z
+ // pur rientrando ogni giorno da un comune dell'elenco (direttiva DFE 2027, n. 2.3.3).
+ const optsForSubstituteTax = profileRegime === 'NEW_FRONTIER' && year === 2027
+  && /^[WXYZ]/i.test(confirmedPayrollCode?.trim() ?? '');
+ const regime = optsForSubstituteTax ? 'FOREIGN_NON_AGREEMENT' : profileRegime;
  if (!regime || annualTaxableIncomeCHF === undefined) return { status: 'incomplete', year };
  if (!Number.isFinite(annualTaxableIncomeCHF) || annualTaxableIncomeCHF < 0 || annualTaxableIncomeCHF > 1_200_000) {
   return { status: 'invalid-income', year };
@@ -223,14 +224,14 @@ export function calculateTransitionalFrontierNet(
  if (annualTaxableIncomeCHF === undefined ||
      Math.round((modeledTaxableCHF / 12) * 100) !== Math.round((annualTaxableIncomeCHF / 12) * 100) ||
      withholding.annualWithholdingCHF !== annualTaxableIncomeCHF * withholding.rate ||
-     ticinoTariffCode(inputs) !== withholding.code) return;
+     ticinoTariffCode(inputs, withholding.year) !== withholding.code) return;
 
- const comparison = calculateSalaryComparison({ ...inputs, monthsBasis: 12, ticinoWithholdingTaxYear: undefined }, withholding.annualWithholdingCHF);
+ const comparison = calculateSalaryComparison({ ...inputs, monthsBasis: 12, ticinoWithholdingTaxYear: withholding.year }, withholding.annualWithholdingCHF);
  return { year: withholding.year, comparison };
 }
 
 function calculateSalaryComparison(inputs: SimulationTaxInputs, transitionalWithholdingCHF?: number): SimulationResult {
- const { annualIncomeCHF, children, healthInsuranceCHF, frontierWorkerType, customExchangeRate, monthsBasis, distanceZone, age, maritalStatus, spouseWorks, avsRate, acRate, laaRate, ijmRate, lppRate25_34, lppRate35_44, lppRate45_54, lppRate55_plus, itAddizionaleRate, itWorkDeduction, expensesCH, expensesIT, enableOldFrontierHealthTax, ssnHealthTaxPercentage, netWealthCHF, childrenAges, spouseAnnualIncomeEUR, ticinoWithholdingTaxYear } = inputs;
+ const { annualIncomeCHF, children, healthInsuranceCHF, frontierWorkerType, customExchangeRate, monthsBasis, distanceZone, age, maritalStatus, spouseWorks, avsRate, acRate, laaRate, ijmRate, lppRate25_34, lppRate35_44, lppRate45_54, lppRate55_plus, itAddizionaleRate, itWorkDeduction, expensesCH, expensesIT, enableOldFrontierHealthTax, ssnHealthTaxPercentage, netWealthCHF, childrenAges, spouseAnnualIncomeEUR, ticinoWithholdingTaxYear = TI_WITHHOLDING_TARIFF_YEAR } = inputs;
  const EXCHANGE_RATE = customExchangeRate;
 
  const avsAmount = annualIncomeCHF * avsRate;
@@ -252,8 +253,8 @@ function calculateSalaryComparison(inputs: SimulationTaxInputs, transitionalWith
  const sourceTaxableIncomeCHF = ticinoSourceTaxableIncomeCHF(annualIncomeCHF, children);
  const annualFamilyAllowanceCHF = sourceTaxableIncomeCHF - annualIncomeCHF;
 
- // Tariffa ordinaria A/B/C/H (residente in Svizzera, vecchio frontaliere, nuovo frontaliere oltre 20 km).
- const { table: appliedTable, tableCode, rate: effectiveTaxRateCH, code: ordinaryTariffCode } = getTicinoTaxRate(sourceTaxableIncomeCHF, maritalStatus, children, spouseWorks, false, ticinoWithholdingTaxYear);
+ // Tariffa ordinaria A/B/C/H del residente in Svizzera.
+ const { table: appliedTable, tableCode, rate: effectiveTaxRateCH } = getTicinoTaxRate(sourceTaxableIncomeCHF, maritalStatus, children, spouseWorks, false, ticinoWithholdingTaxYear);
  const totalTaxCH = sourceTaxableIncomeCHF * effectiveTaxRateCH;
  const healthAnnualCH = healthInsuranceCHF * inputs.familyMembers * 12;
  const expensesTotalCH = calcExpensesTotal(expensesCH);
@@ -275,15 +276,15 @@ function calculateSalaryComparison(inputs: SimulationTaxInputs, transitionalWith
  { label: 'calc.personalExpenses', amount: -expensesTotalCH, percentage: (expensesTotalCH/grossTotalCH)*100, description: 'calc.personalExpensesDesc' },
  { label: 'calc.netAnnualIncome', amount: netIncomeAnnualCH, percentage: (netIncomeAnnualCH/grossTotalCH)*100, description: `calc.netIncomeDescCH|${(effectiveTaxRateCH*100).toFixed(1)}|${tableCode}` },
  ],
- details: { regime: "calc.regime.chResident", effectiveRate: (totalTaxCH / grossTotalCH) * 100, source: appliedTable, notes: [`calc.notes.standardRates`, `calc.notes.taxTable|${tableCode}`] }
+ details: { regime: "calc.regime.chResident", effectiveRate: (totalTaxCH / grossTotalCH) * 100, source: appliedTable, notes: [`calc.notes.standardRates|${ticinoWithholdingTaxYear}`, `calc.notes.taxTable|${tableCode}`] }
  };
 
  // Nuovo frontaliere entro 20 km: tariffe R/S/T/U (gia' all'80%, Accordo 2020
- // art. 3); tutti gli altri casi: tariffa ordinaria A/B/C/H al 100%.
- const newFrontierWithin20km = frontierWorkerType === 'NEW' && distanceZone === 'WITHIN_20KM';
- const withheldTariff = newFrontierWithin20km
- ? getTicinoTaxRate(sourceTaxableIncomeCHF, maritalStatus, children, spouseWorks, true, ticinoWithholdingTaxYear)
- : { rate: effectiveTaxRateCH, code: ordinaryTariffCode };
+ // art. 3). Vecchio frontaliere entro 20 km: A/B/C/H al 100%. Oltre 20 km il comune
+ // e' fuori dall'Accordo, per vecchi e nuovi: A/B/C/H nel 2026, W/X/Y/Z dal 2027.
+ const outsideAgreement = distanceZone === 'OVER_20KM';
+ const newFrontierWithin20km = frontierWorkerType === 'NEW' && !outsideAgreement;
+ const withheldTariff = getTicinoTaxRate(sourceTaxableIncomeCHF, maritalStatus, children, spouseWorks, newFrontierWithin20km, ticinoWithholdingTaxYear, outsideAgreement);
  const taxWithheldInCH_CHF = transitionalWithholdingCHF ?? sourceTaxableIncomeCHF * withheldTariff.rate;
  const expensesTotalIT = calcExpensesTotal(expensesIT);
  const expensesTotalIT_CHF = expensesTotalIT / EXCHANGE_RATE; // Convert EUR to CHF
@@ -384,7 +385,8 @@ function calculateSalaryComparison(inputs: SimulationTaxInputs, transitionalWith
  savingsCHF: netAnnualIT_CHF_OLD - netIncomeAnnualCH,
  savingsEUR: (netAnnualIT_CHF_OLD - netIncomeAnnualCH) * EXCHANGE_RATE,
  exchangeRate: EXCHANGE_RATE,
- monthsBasis: monthsBasis
+ monthsBasis: monthsBasis,
+ ticinoWithholdingTaxYear
  };
  } else {
  franchigiaUsed = FRANCHIGIA_NUOVI_FRONTALIERI;
@@ -467,7 +469,8 @@ function calculateSalaryComparison(inputs: SimulationTaxInputs, transitionalWith
  savingsCHF: netAnnualIT_CHF - netIncomeAnnualCH,
  savingsEUR: (netAnnualIT_CHF - netIncomeAnnualCH) * EXCHANGE_RATE,
  exchangeRate: EXCHANGE_RATE,
- monthsBasis: monthsBasis
+ monthsBasis: monthsBasis,
+ ticinoWithholdingTaxYear
  };
 }
 
@@ -747,9 +750,9 @@ export function applyTicinoMunicipalMultiplier(
  *
  * THRESHOLD/MAX_MONTHLY per Circolare INPS n.4 del 28/1/2026 (rivalutati
  * annualmente — verificare i valori correnti al momento dell'implementazione).
- * MIN_WEEKS_REQUIRED innalzato da 13 a 18 settimane dalla Legge di Bilancio
- * 2026 (requisito minimo di contribuzione nel quadriennio per aver diritto
- * alla NASpI).
+ * MIN_WEEKS_REQUIRED: 13 settimane nei quattro anni precedenti (D.Lgs. 22/2015
+ * art. 3 e scheda INPS sulla NASpI aggiornata al 2.2.2026). Il valore 18 usato
+ * qui in precedenza non ha riscontro in quella scheda.
  */
 export const NASPI_2026 = {
   THRESHOLD: NASPI_AMOUNTS_BY_YEAR[2026].referenceWageEUR, // € — soglia retribuzione mensile
@@ -761,7 +764,7 @@ export const NASPI_2026 = {
   DECALAGE_START_SENIOR: 8, // dall'8° mese (≥ 55 anni)
   MAX_DURATION_MONTHS: 24,
   WEEKS_PER_MONTH: 4.33,
-  MIN_WEEKS_REQUIRED: 18, // requisito minimo di contribuzione nel quadriennio (Legge di Bilancio 2026)
+  MIN_WEEKS_REQUIRED: 13, // requisito minimo di contribuzione nel quadriennio
 };
 
 export interface NaspiMonthRow {
@@ -776,7 +779,7 @@ export interface NaspiResult {
   duration: number;
   rows: NaspiMonthRow[];
   totalGross: number;
-  /** False when net contributed weeks fall below the 18-week minimum requirement (Legge di Bilancio 2026) — no NASpI entitlement at all, distinct from a short-but-nonzero duration. */
+  /** False when net contributed weeks fall below the 13-week minimum requirement — no NASpI entitlement at all, distinct from a short-but-nonzero duration. */
   eligible: boolean;
 }
 
@@ -809,7 +812,7 @@ export function calculateNaspi(
 
   // Duration: half the weeks contributed in last 4 years (net of weeks already
   // indemnified by a prior NASpI in the same quadriennio), capped at 24 months.
-  // Below the 18-week minimum requirement there is no entitlement at all.
+  // Below the 13-week minimum requirement there is no entitlement at all.
   const weeksContributed = Math.round(monthsWorked * WEEKS_PER_MONTH);
   const weeksAlreadyIndemnified = Math.round(monthsAlreadyIndemnifiedInQuadriennio * WEEKS_PER_MONTH);
   const netWeeksContributed = Math.max(0, weeksContributed - weeksAlreadyIndemnified);
@@ -892,6 +895,7 @@ export function calculateMunicipalityTaxImpact(
  addizionaleComunalePercent: number, // e.g. 0.8 means 0.8%
  fascia: '1' | '1A' | '2',
  age: number = 35,
+ ticinoWithholdingTaxYear: TicinoWithholdingTaxYear = TI_WITHHOLDING_TARIFF_YEAR,
 ): MunicipalityTaxResult {
  const { avsRate, acRate, laaRate, ijmRate, lppRate25_34, lppRate35_44, lppRate45_54, lppRate55_plus } = DEFAULT_TECH_PARAMS;
 
@@ -915,8 +919,8 @@ export function calculateMunicipalityTaxImpact(
 
  // Swiss withholding tax (official tariff): entro 20 km la tariffa R (gia' all'80%
  // dell'ordinaria, Accordo 2020 art. 3); oltre i 20 km si e' fuori dall'Accordo e
- // vale l'ordinaria A al 100%.
- const ticinoRate = getTicinoTaxRate(annualIncomeCHF, 'SINGLE', 0, false, withinTwenty);
+ // vale l'ordinaria al 100%, A nel 2026 e W dal 2027.
+ const ticinoRate = getTicinoTaxRate(annualIncomeCHF, 'SINGLE', 0, false, withinTwenty, ticinoWithholdingTaxYear, !withinTwenty);
  const swissTaxCHF = annualIncomeCHF * ticinoRate.rate;
  const paidSourceTaxEUR = swissTaxCHF * exchangeRate;
 
@@ -975,6 +979,8 @@ export interface SeasonalScenarioInput {
   spouseAnnualIncomeEUR?: number;
   /** Scoped to the post-2024-Accordo "nuovo frontaliere" concurrent-taxation regime only. */
   distanceZone: 'WITHIN_20KM' | 'OVER_20KM';
+  /** Anno della tariffa ticinese. Se omesso, usa il 2026. */
+  ticinoWithholdingTaxYear?: TicinoWithholdingTaxYear;
   /** e.g. 0.55 for a 0.55% addizionale comunale IRPEF. */
   addizionaleComunalePercent: number;
   exchangeRate: number;
@@ -1036,6 +1042,7 @@ export function calculateSeasonalScenario(input: SeasonalScenarioInput): Seasona
     monthsAlreadyIndemnifiedInQuadriennio, age, maritalStatus, spouseWorks, children,
     distanceZone, addizionaleComunalePercent, exchangeRate,
     pensionContributionEUR = 0,
+    ticinoWithholdingTaxYear = TI_WITHHOLDING_TARIFF_YEAR,
   } = input;
 
   const { avsRate, acRate, laaRate, ijmRate, lppRate25_34, lppRate35_44, lppRate45_54, lppRate55_plus } = DEFAULT_TECH_PARAMS;
@@ -1062,7 +1069,7 @@ export function calculateSeasonalScenario(input: SeasonalScenarioInput): Seasona
   // (soggetti all'imposta alla fonte). Entro 20 km vale la tariffa R/S/T/U,
   // gia' all'80% dell'ordinaria (Accordo 2020 art. 3): nessun fattore ulteriore.
   const annualizedSourceBaseCHF = ticinoSourceTaxableIncomeCHF(annualizedGrossCHF, children);
-  const { rate: effectiveTaxRateCH } = getTicinoTaxRate(annualizedSourceBaseCHF, maritalStatus, children, spouseWorks, distanceZone === 'WITHIN_20KM');
+  const { rate: effectiveTaxRateCH } = getTicinoTaxRate(annualizedSourceBaseCHF, maritalStatus, children, spouseWorks, distanceZone === 'WITHIN_20KM', ticinoWithholdingTaxYear, distanceZone === 'OVER_20KM');
   const swissSourceTaxCHF = (grossWorkedCHF + familyAllowanceCHF) * effectiveTaxRateCH;
   const netSwissSalaryCHF = grossWorkedCHF + familyAllowanceCHF - swissSocialContributionsCHF - swissSourceTaxCHF;
 

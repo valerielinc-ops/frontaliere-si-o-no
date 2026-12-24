@@ -94,6 +94,25 @@ describe('deriveSitemapLastmods', () => {
     expect(out.size).toBe(0);
   });
 
+  it('dates a language version this build did not emit from its Italian listing', () => {
+    const italian = `${BASE}/cerca-lavoro-ticino/lugano/`;
+    const variant = (path: string, itHref: string) =>
+      `  <url>\n    <loc>${BASE}${path}</loc>\n    <xhtml:link rel="alternate" hreflang="it" href="${itHref}" />\n  </url>`;
+    const main = urlset(variant('/en/find-jobs-ticino/lugano/', italian), url('/cerca-lavoro-ticino/operaio-a/', '2026-10-20'), url('/cerca-lavoro-ticino/lugano/'));
+    const shard = urlset(
+      variant('/de/jobs-im-tessin/lugano/', italian),
+      // Italian version undated: nothing to follow.
+      variant('/de/jobs-im-tessin/chiasso/', `${BASE}/cerca-lavoro-ticino/chiasso/`),
+    );
+    const out = deriveSitemapLastmods(
+      [{ file: 'sitemap-jobs.xml', xml: main }, { file: 'sitemap-jobs-ticino-de.xml', xml: shard }],
+      (loc) => (loc === italian ? '<a href="/cerca-lavoro-ticino/operaio-a/">a</a>' : null),
+      NOW,
+    );
+    expect(out.get('sitemap-jobs.xml')!.match(/<lastmod>2026-10-20<\/lastmod>/g)).toHaveLength(3);
+    expect(out.get('sitemap-jobs-ticino-de.xml')!.match(/<lastmod>/g)).toHaveLength(1);
+  });
+
   it('does not touch families outside the allowlist, and never reads their HTML', () => {
     const events = urlset(url('/eventi/ticino/lugano/concerto-2026-11-02/'));
     const reads: string[] = [];

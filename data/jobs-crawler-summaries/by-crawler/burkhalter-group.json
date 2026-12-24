@@ -1,22 +1,22 @@
 {
   "key": "burkhalter-group",
   "label": "burkhalter",
-  "generatedAt": "2026-12-23T09:12:37.844Z",
+  "generatedAt": "2026-12-23T21:09:27.629Z",
   "total": 240,
   "newCount": 0,
   "updatedCount": 2,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 238,
-  "durationMs": 604827,
-  "avgDurationMs": 604827,
+  "durationMs": 490654,
+  "avgDurationMs": 490654,
   "durationHistory": [
-    604827
+    490654
   ],
   "newJobs": [],
   "updatedJobs": [
     {
       "title": "Teamleiter/in Fotovoltaik (100%)",
-      "slug": "installatore-trice-elettrico-a-in-con-predisposizione-per-it-e-telematica-100-triulzi-ag-st-moritz",
+      "slug": "responsabile-del-team-fotovoltaico-100-elektro-hunziker-ag-gwatt",
       "url": "https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/montage-elektriker-in-efz-1335-9",
       "applyUrl": "https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/montage-elektriker-in-efz-1335-9",
       "company": "Elektro Hunziker AG",
@@ -39,7 +39,7 @@
       "postingDateSource": "reported",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-23T09:10:30.662Z",
+      "crawledAt": "2026-12-23T21:09:14.097Z",
       "coordinates": [
         46.7255703,
         7.6144883
@@ -51,7 +51,7 @@
       "salarySource": "reported",
       "firstSeenAt": "2026-09-28T03:38:03.399Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T09:10:30.662Z",
+      "validThrough": "2027-01-22T21:09:14.097Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/montage-elektriker-in-efz-1335-9",
       "_qualityScore": 97,
@@ -63,94 +63,44 @@
       }
     },
     {
-      "title": "Elektroinstallateur/in mit Flair für IT und Telematik (100%)",
-      "slug": "installatore-trice-elettrico-a-in-con-predisposizione-per-it-e-telematica-100-triulzi-ag-st-moritz",
-      "url": "https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/montage-elektriker-in-efz-1335-9-2",
-      "applyUrl": "https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/montage-elektriker-in-efz-1335-9-2",
-      "company": "Triulzi AG",
+      "title": "Elektroplaner oder Elektroinstallateur in Zusatzlehre als Elektroplaner / Elektroinstallateur EFZ mit planerischer Erfahrung (100%)",
+      "slug": "progettista-elettrico-o-elettricista-installatore-in-apprendistato-complementare-come-progettista-elettrico-elettricista",
+      "url": "https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/elektroplaner-oder-elektroinstallateur-in-zusatzlehre-als-elektroplaner-elektroinstallateur-efz-mit-planerischer-erfahrung-350",
+      "applyUrl": "https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/elektroplaner-oder-elektroinstallateur-in-zusatzlehre-als-elektroplaner-elektroinstallateur-efz-mit-planerischer-erfahrung-350",
+      "company": "TZ Stromag",
       "companyKey": "burkhalter-group",
       "companyDomain": "burkhalter.ch",
-      "location": "St. Moritz",
-      "addressLocality": "St. Moritz",
-      "addressRegion": "GR",
+      "location": "Brig-Glis",
+      "addressLocality": "Brig-Glis",
+      "addressRegion": "VS",
       "addressCountry": "CH",
-      "canton": "GR",
+      "canton": "VS",
       "country": "CH",
       "category": "Ingegneria & Tecnica",
       "sector": "Impiantistica & Tecnologia Edilizia",
       "source": "burkhalter-dedicated-crawler",
       "sourceLang": "de",
-      "postedDate": "2026-06-05",
+      "postedDate": "2021-04-23",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-23T09:10:30.675Z",
+      "crawledAt": "2026-12-23T21:09:14.208Z",
       "coordinates": [
-        46.489223,
-        9.845449
+        46.3079753,
+        7.9669478
       ],
-      "id": "burkhalter-group-af08d8b5cb1e",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 9000,
+      "salaryMax": 16500,
       "currency": "CHF",
-      "firstSeenAt": "2026-07-17T22:38:12.643Z",
-      "salarySource": "reported",
-      "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/montage-elektriker-in-efz-1335-9-2",
-      "postalCode": "7500",
-      "streetAddress": "Via Surpunt 62",
-      "datePosted": "2026-06-05",
-      "postingDateSource": "reported",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T09:10:30.675Z",
-      "validThroughSource": "last-observed-window",
-      "_qualityScore": 97,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 25
-      }
-    }
-  ],
-  "removedJobs": [
-    {
-      "title": "Techniker/in Gebäudeautomation/MSRL (100%)",
-      "slug": "tecnico-a-building-automation-msrl-100-az-systems-ag-landquart",
-      "url": "https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/techniker-in-gebaeudeautomation-msrl-1664",
-      "applyUrl": "https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/techniker-in-gebaeudeautomation-msrl-1664",
-      "company": "AZ systems AG",
-      "companyKey": "burkhalter-group",
-      "companyDomain": "burkhalter.ch",
-      "location": "Landquart",
-      "addressLocality": "Landquart",
-      "addressRegion": "GR",
-      "addressCountry": "CH",
-      "canton": "GR",
-      "country": "CH",
-      "category": "Ingegneria & Tecnica",
-      "sector": "Impiantistica & Tecnologia Edilizia",
-      "source": "burkhalter-dedicated-crawler",
-      "sourceLang": "de",
-      "postedDate": "2026-07-01",
-      "employmentType": "full-time",
-      "contractType": "full-time",
-      "crawledAt": "2026-12-22T21:09:53.810Z",
-      "coordinates": [
-        46.9669411,
-        9.5551841
-      ],
-      "id": "burkhalter-group-10ad737ccb06",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
-      "currency": "CHF",
+      "streetAddress": "Kantonsstrasse 132",
+      "postalCode": "3902",
+      "id": "burkhalter-group-0713cd50382d",
+      "firstSeenAt": "2026-04-13T10:09:28.540Z",
       "salarySource": "estimated",
-      "firstSeenAt": "2026-09-02T23:20:41.508Z",
-      "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/techniker-in-gebaeudeautomation-msrl-1664",
-      "postalCode": "7302",
-      "streetAddress": "Bahnhofplatz 3b",
-      "datePosted": "2026-07-01",
+      "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/elektroplaner-oder-elektroinstallateur-in-zusatzlehre-als-elektroplaner-elektroinstallateur-efz-mit-planerischer-erfahrung-350",
+      "datePosted": "2021-04-23",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:53.810Z",
+      "validThrough": "2027-01-22T21:09:14.208Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -161,6 +111,7 @@
       }
     }
   ],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "title": "Elektroinstallateur im Service (80 - 100%)",
@@ -187,7 +138,7 @@
       "postingDateSource": "reported",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-23T09:10:30.605Z",
+      "crawledAt": "2026-12-23T21:09:14.080Z",
       "coordinates": [
         47.6427089,
         9.1843834
@@ -198,7 +149,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T09:10:30.605Z",
+      "validThrough": "2027-03-18T21:09:14.080Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-05-11T21:39:47.373Z",
       "_qualityScore": 97,
@@ -234,7 +185,7 @@
       "postingDateSource": "reported",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-23T09:10:30.611Z",
+      "crawledAt": "2026-12-23T21:09:14.082Z",
       "coordinates": [
         47.5458233,
         7.5846756
@@ -245,7 +196,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T09:10:30.611Z",
+      "validThrough": "2027-03-15T21:09:14.082Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-16T23:00:05.390Z",
       "needsRetranslation": true,
@@ -282,7 +233,7 @@
       "postingDateSource": "reported",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-23T09:10:30.613Z",
+      "crawledAt": "2026-12-23T21:09:14.083Z",
       "coordinates": [
         46.8312781,
         9.2849776
@@ -293,7 +244,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T09:10:30.613Z",
+      "validThrough": "2027-03-08T21:09:14.083Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-08T21:24:18.130Z",
       "_qualityScore": 93,
@@ -329,7 +280,7 @@
       "postingDateSource": "reported",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-23T09:10:30.617Z",
+      "crawledAt": "2026-12-23T21:09:14.084Z",
       "coordinates": [
         47.4475084,
         8.2958604
@@ -340,7 +291,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T09:10:30.617Z",
+      "validThrough": "2027-03-01T21:09:14.084Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-07-02T21:33:53.569Z",
       "_qualityScore": 97,
@@ -376,7 +327,7 @@
       "postingDateSource": "reported",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-23T09:10:30.619Z",
+      "crawledAt": "2026-12-23T21:09:14.085Z",
       "coordinates": [
         47.5517966,
         9.2740066
@@ -387,7 +338,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T09:10:30.619Z",
+      "validThrough": "2027-02-24T21:09:14.085Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-26T09:33:12.632Z",
       "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/bauspengler-in-efz-1266",
@@ -424,7 +375,7 @@
       "postingDateSource": "reported",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-23T09:10:30.626Z",
+      "crawledAt": "2026-12-23T21:09:14.087Z",
       "coordinates": [
         47.6920089,
         8.6238034
@@ -435,7 +386,7 @@
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-16T09:10:30.626Z",
+      "validThrough": "2027-02-16T21:09:14.087Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-18T21:40:31.605Z",
       "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/servicetechniker-in-sanitaer-895",
@@ -472,7 +423,7 @@
       "postingDateSource": "reported",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-23T09:10:30.628Z",
+      "crawledAt": "2026-12-23T21:09:14.088Z",
       "coordinates": [
         46.3939445,
         6.2296183
@@ -484,7 +435,7 @@
       "salarySource": "reported",
       "firstSeenAt": "2026-10-30T21:29:05.984Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T09:10:30.628Z",
+      "validThrough": "2027-01-28T21:09:14.088Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/chef-fe-de-projets-en-installations-electriques-1755",
       "_qualityScore": 99,
@@ -520,7 +471,7 @@
       "postingDateSource": "reported",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-23T09:10:30.631Z",
+      "crawledAt": "2026-12-23T21:09:14.089Z",
       "coordinates": [
         46.8823512,
         9.8788827
@@ -532,7 +483,7 @@
       "salarySource": "estimated",
       "firstSeenAt": "2026-10-30T09:24:34.482Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T09:10:30.631Z",
+      "validThrough": "2027-01-28T21:09:14.089Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/monteur-lueftung-quereinsteiger-1748",
       "_qualityScore": 97,
@@ -568,7 +519,7 @@
       "postingDateSource": "reported",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-23T09:10:30.633Z",
+      "crawledAt": "2026-12-23T21:09:14.090Z",
       "coordinates": [
         47.3182296,
         8.5215463
@@ -580,7 +531,7 @@
       "salarySource": "estimated",
       "firstSeenAt": "2026-10-29T21:50:46.437Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T09:10:30.633Z",
+      "validThrough": "2027-01-27T21:09:14.090Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/lueftungsreiniger-in-1754",
       "_qualityScore": 97,
@@ -616,7 +567,7 @@
       "postingDateSource": "reported",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-23T09:10:30.636Z",
+      "crawledAt": "2026-12-23T21:09:14.090Z",
       "coordinates": [
         47.3182296,
         8.5215463
@@ -628,7 +579,7 @@
       "salarySource": "estimated",
       "firstSeenAt": "2026-10-29T21:50:46.438Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T09:10:30.636Z",
+      "validThrough": "2027-01-27T21:09:14.090Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/kaeltetechniker-in-klima-lueftung-1753",
       "_qualityScore": 97,
@@ -664,7 +615,7 @@
       "postingDateSource": "reported",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-23T09:10:30.638Z",
+      "crawledAt": "2026-12-23T21:09:14.091Z",
       "coordinates": [
         47.5646191,
         9.150227
@@ -676,7 +627,7 @@
       "salarySource": "estimated",
       "firstSeenAt": "2026-10-19T09:24:25.606Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T09:10:30.638Z",
+      "validThrough": "2027-01-22T21:09:14.091Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/servicetechniker-in-heizung-sanitaer-1747",
       "_qualityScore": 97,
@@ -712,7 +663,7 @@
       "postingDateSource": "reported",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-23T09:10:30.640Z",
+      "crawledAt": "2026-12-23T21:09:14.092Z",
       "coordinates": [
         47.0884912,
         8.3439045
@@ -724,7 +675,7 @@
       "salarySource": "estimated",
       "firstSeenAt": "2026-10-07T21:26:55.297Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T09:10:30.640Z",
+      "validThrough": "2027-01-22T21:09:14.092Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/spengler-in-1744",
       "_qualityScore": 97,
@@ -760,7 +711,7 @@
       "postingDateSource": "reported",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-23T09:10:30.641Z",
+      "crawledAt": "2026-12-23T21:09:14.092Z",
       "coordinates": [
         47.0884912,
         8.3439045
@@ -772,7 +723,7 @@
       "salarySource": "estimated",
       "firstSeenAt": "2026-10-07T21:26:55.298Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T09:10:30.641Z",
+      "validThrough": "2027-01-22T21:09:14.092Z",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/abdichter-in-1743",
       "_qualityScore": 97,
@@ -804,7 +755,7 @@
       "postedDate": "2026-09-15",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-23T09:10:30.643Z",
+      "crawledAt": "2026-12-23T21:09:14.093Z",
       "coordinates": [
         46.1080222,
         7.9256477
@@ -821,7 +772,7 @@
       "datePosted": "2026-09-15",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T09:10:30.643Z",
+      "validThrough": "2027-01-22T21:09:14.093Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -852,7 +803,7 @@
       "postedDate": "2026-09-15",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-23T09:10:30.645Z",
+      "crawledAt": "2026-12-23T21:09:14.093Z",
       "coordinates": [
         47.0884912,
         8.3439045
@@ -869,7 +820,7 @@
       "datePosted": "2026-09-15",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T09:10:30.645Z",
+      "validThrough": "2027-01-22T21:09:14.093Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -900,7 +851,7 @@
       "postedDate": "2026-08-24",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-23T09:10:30.647Z",
+      "crawledAt": "2026-12-23T21:09:14.094Z",
       "coordinates": [
         47.5567228,
         7.5424767
@@ -917,7 +868,7 @@
       "datePosted": "2026-08-24",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T09:10:30.647Z",
+      "validThrough": "2027-01-22T21:09:14.094Z",
       "validThroughSource": "last-observed-window",
       "needsRetranslation": true,
       "_qualityScore": 97,
@@ -949,7 +900,7 @@
       "postedDate": "2026-08-21",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-23T09:10:30.649Z",
+      "crawledAt": "2026-12-23T21:09:14.094Z",
       "coordinates": [
         47.3885458,
         8.495987
@@ -966,7 +917,7 @@
       "datePosted": "2026-08-21",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T09:10:30.649Z",
+      "validThrough": "2027-01-22T21:09:14.094Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -997,7 +948,7 @@
       "postedDate": "2026-08-21",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-23T09:10:30.654Z",
+      "crawledAt": "2026-12-23T21:09:14.095Z",
       "coordinates": [
         47.5517966,
         9.2740066
@@ -1014,7 +965,7 @@
       "datePosted": "2026-08-21",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T09:10:30.654Z",
+      "validThrough": "2027-01-22T21:09:14.095Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -1045,7 +996,7 @@
       "postedDate": "2026-08-21",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-23T09:10:30.656Z",
+      "crawledAt": "2026-12-23T21:09:14.095Z",
       "coordinates": [
         47.5517966,
         9.2740066
@@ -1062,7 +1013,7 @@
       "datePosted": "2026-08-21",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T09:10:30.656Z",
+      "validThrough": "2027-01-22T21:09:14.095Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -1093,7 +1044,7 @@
       "postedDate": "2026-08-05",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-23T09:10:30.658Z",
+      "crawledAt": "2026-12-23T21:09:14.096Z",
       "coordinates": [
         47.1896268,
         8.8482094
@@ -1110,7 +1061,7 @@
       "datePosted": "2026-08-05",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T09:10:30.658Z",
+      "validThrough": "2027-01-22T21:09:14.096Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -1141,7 +1092,7 @@
       "postedDate": "2026-07-31",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-23T09:10:30.660Z",
+      "crawledAt": "2026-12-23T21:09:14.097Z",
       "coordinates": [
         47.5567228,
         7.5424767
@@ -1158,7 +1109,7 @@
       "datePosted": "2026-07-31",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T09:10:30.660Z",
+      "validThrough": "2027-01-22T21:09:14.097Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -1189,7 +1140,7 @@
       "postedDate": "2026-07-16",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-23T09:10:30.664Z",
+      "crawledAt": "2026-12-23T21:09:14.098Z",
       "coordinates": [
         46.1078651,
         7.0997695
@@ -1206,7 +1157,7 @@
       "datePosted": "2026-07-16",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T09:10:30.664Z",
+      "validThrough": "2027-01-22T21:09:14.098Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -1237,7 +1188,7 @@
       "postedDate": "2026-07-10",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-23T09:10:30.666Z",
+      "crawledAt": "2026-12-23T21:09:14.098Z",
       "coordinates": [
         47.3885458,
         8.495987
@@ -1254,7 +1205,7 @@
       "datePosted": "2026-07-10",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T09:10:30.666Z",
+      "validThrough": "2027-01-22T21:09:14.098Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -1285,7 +1236,7 @@
       "postedDate": "2026-06-15",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-23T09:10:30.673Z",
+      "crawledAt": "2026-12-23T21:09:14.101Z",
       "coordinates": [
         47.4691438,
         9.0315766
@@ -1302,7 +1253,55 @@
       "datePosted": "2026-06-15",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T09:10:30.673Z",
+      "validThrough": "2027-01-22T21:09:14.101Z",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 97,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 25,
+        "completeness": 25
+      }
+    },
+    {
+      "title": "Elektroinstallateur/in mit Flair für IT und Telematik (100%)",
+      "slug": "installatore-trice-elettrico-a-in-con-predisposizione-per-it-e-telematica-100-triulzi-ag-st-moritz",
+      "url": "https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/montage-elektriker-in-efz-1335-9-2",
+      "applyUrl": "https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/montage-elektriker-in-efz-1335-9-2",
+      "company": "Triulzi AG",
+      "companyKey": "burkhalter-group",
+      "companyDomain": "burkhalter.ch",
+      "location": "St. Moritz",
+      "addressLocality": "St. Moritz",
+      "addressRegion": "GR",
+      "addressCountry": "CH",
+      "canton": "GR",
+      "country": "CH",
+      "category": "Ingegneria & Tecnica",
+      "sector": "Impiantistica & Tecnologia Edilizia",
+      "source": "burkhalter-dedicated-crawler",
+      "sourceLang": "de",
+      "postedDate": "2026-06-05",
+      "employmentType": "full-time",
+      "contractType": "full-time",
+      "crawledAt": "2026-12-23T21:09:14.102Z",
+      "coordinates": [
+        46.489223,
+        9.845449
+      ],
+      "id": "burkhalter-group-af08d8b5cb1e",
+      "salaryMin": 57500,
+      "salaryMax": 87000,
+      "currency": "CHF",
+      "firstSeenAt": "2026-07-17T22:38:12.643Z",
+      "salarySource": "reported",
+      "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/montage-elektriker-in-efz-1335-9-2",
+      "postalCode": "7500",
+      "streetAddress": "Via Surpunt 62",
+      "datePosted": "2026-06-05",
+      "postingDateSource": "reported",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-22T21:09:14.102Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -1333,7 +1332,7 @@
       "postedDate": "2026-06-01",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-23T09:10:30.677Z",
+      "crawledAt": "2026-12-23T21:09:14.102Z",
       "coordinates": [
         46.9530906,
         9.5696389
@@ -1350,7 +1349,7 @@
       "datePosted": "2026-06-01",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T09:10:30.677Z",
+      "validThrough": "2027-01-22T21:09:14.102Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -1381,7 +1380,7 @@
       "postedDate": "2026-06-01",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-23T09:10:30.679Z",
+      "crawledAt": "2026-12-23T21:09:14.103Z",
       "coordinates": [
         46.9530906,
         9.5696389
@@ -1398,7 +1397,7 @@
       "datePosted": "2026-06-01",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T09:10:30.679Z",
+      "validThrough": "2027-01-22T21:09:14.103Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -1433,7 +1432,7 @@
       "postingDateSource": "reported",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-23T09:10:30.687Z",
+      "crawledAt": "2026-12-23T21:09:14.105Z",
       "coordinates": [
         47.410293,
         9.3385108
@@ -1444,7 +1443,7 @@
       "currency": "CHF",
       "salarySource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T09:10:30.687Z",
+      "validThrough": "2027-01-22T21:09:14.105Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-05-19T21:43:30.715Z",
       "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/projektleiter-sanitaer-1684",
@@ -1477,7 +1476,7 @@
       "postedDate": "2026-05-08",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-23T09:10:30.689Z",
+      "crawledAt": "2026-12-23T21:09:14.106Z",
       "coordinates": [
         47.3935972,
         8.1643977
@@ -1494,7 +1493,7 @@
       "datePosted": "2026-05-08",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T09:10:30.689Z",
+      "validThrough": "2027-01-22T21:09:14.106Z",
       "validThroughSource": "last-observed-window",
       "needsRetranslation": true,
       "_qualityScore": 97,
@@ -1526,7 +1525,7 @@
       "postedDate": "2026-05-08",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "crawledAt": "2026-12-23T09:10:30.691Z",
+      "crawledAt": "2026-12-23T21:09:14.106Z",
       "coordinates": [
         47.3096077,
         7.8926763
@@ -1543,7 +1542,7 @@
       "datePosted": "2026-05-08",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T09:10:30.691Z",
+      "validThrough": "2027-01-22T21:09:14.106Z",
       "validThroughSource": "last-observed-window",
       "needsRetranslation": true,
       "_qualityScore": 97,
@@ -1553,55 +1552,7 @@
         "translation": 25,
         "completeness": 25
       }
-    },
-    {
-      "title": "Chef de chantier / Cheffe de chantier – Installations électriques (100%)",
-      "slug": "construction-manager-construction-manager-impianti-elettrici-100-sedelec-yverdon-succursale-de-sedelec-sa-lausanne-yverd",
-      "url": "https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/chef-de-chantier-cheffe-de-chantier-installations-electriques-1663",
-      "applyUrl": "https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/chef-de-chantier-cheffe-de-chantier-installations-electriques-1663",
-      "company": "Sedelec Yverdon, succursale de Sedelec SA Lausanne",
-      "companyKey": "burkhalter-group",
-      "companyDomain": "burkhalter.ch",
-      "location": "Yverdon-Les-Bains",
-      "addressLocality": "Yverdon-Les-Bains",
-      "addressRegion": "NE",
-      "addressCountry": "CH",
-      "canton": "NE",
-      "country": "CH",
-      "category": "Ingegneria & Tecnica",
-      "sector": "Impiantistica & Tecnologia Edilizia",
-      "source": "burkhalter-dedicated-crawler",
-      "sourceLang": "fr",
-      "postedDate": "2026-05-01",
-      "employmentType": "full-time",
-      "contractType": "full-time",
-      "crawledAt": "2026-12-23T09:10:30.693Z",
-      "coordinates": [
-        46.7838193,
-        6.6264028
-      ],
-      "id": "burkhalter-group-95b7122a1cc3",
-      "salaryMin": 49500,
-      "salaryMax": 75000,
-      "currency": "CHF",
-      "streetAddress": "Rue de la Blancherie 2",
-      "postalCode": "1400",
-      "firstSeenAt": "2026-05-11T21:39:47.287Z",
-      "salarySource": "reported",
-      "sourceIdentity": "url:https://www.burkhalter.ch/en/jobs-and-careers/moechten-sie-bei-uns-arbeiten/detail/chef-de-chantier-cheffe-de-chantier-installations-electriques-1663",
-      "datePosted": "2026-05-01",
-      "postingDateSource": "reported",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T09:10:30.693Z",
-      "validThroughSource": "last-observed-window",
-      "_qualityScore": 93,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 18,
-        "translation": 25,
-        "completeness": 25
-      }
     }
   ],
-  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
+  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
 }

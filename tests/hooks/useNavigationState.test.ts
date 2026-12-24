@@ -59,6 +59,12 @@ vi.mock('@/services/analyticsProxy', () => ({
   unlockAchievement: vi.fn(),
 }));
 
+const navExperiment = vi.hoisted(() => ({
+  followsPublishedPage: vi.fn(() => false),
+  loadNavArm: vi.fn(async () => null),
+}));
+vi.mock('@/services/navExperiment', () => navExperiment);
+
 import { useNavigationState } from '@/hooks/useNavigationState';
 import { buildPath, preservedSearch, pushRoute, parseHashToPath, parsePath, preloadBlogData, resolveBlogSlug, learnRuntimeBlogSlugs, getSeoSection } from '@/services/router';
 import { adoptRuntimeArticle } from '@/services/runtimeArticleResolution';
@@ -72,6 +78,29 @@ describe('useNavigationState', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     window.history.replaceState({}, '', '/');
+  });
+
+  it('scrolls to the top when the section changes, not over a page just opened', () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    const { result } = renderHook(() => useNavigationState());
+    expect(scrollTo).not.toHaveBeenCalled();
+    act(() => result.current.setActiveTab('guida'));
+    expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'instant' });
+    scrollTo.mockRestore();
+  });
+
+  it('still opens an offer from its top', () => {
+    const parse = vi.mocked(parsePath);
+    const original = parse.getMockImplementation()!;
+    parse.mockImplementation(() => ({ route: { activeTab: 'job-board', jobSlug: 'custode' }, locale: 'it' }));
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    try {
+      renderHook(() => useNavigationState());
+      expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'instant' });
+    } finally {
+      parse.mockImplementation(original);
+      scrollTo.mockRestore();
+    }
   });
 
   it.each(['trusted', 'programmatic', 'query', 'different-section', 'different-entry'] as const)(
@@ -222,6 +251,47 @@ describe('useNavigationState', () => {
     expect(result.current.borderCrossing).toBeNull();
     expect(result.current.jobSlug).toBeNull();
     expect(result.current.showApiStatus).toBe(false);
+  });
+
+  describe('nav-v1: job links of a phone', () => {
+    const clickLink = () => {
+      const link = document.createElement('a');
+      link.href = '/cerca-lavoro-ticino/magazziniere-esempio-chiasso/';
+      document.body.appendChild(link);
+      const event = new MouseEvent('click', { bubbles: true, cancelable: true });
+      // Observed after the hook's own document listener, then stops jsdom navigating.
+      let takenByApp = false;
+      const seen = (e: Event) => { takenByApp = e.defaultPrevented; e.preventDefault(); };
+      window.addEventListener('click', seen);
+      act(() => { link.dispatchEvent(event); });
+      window.removeEventListener('click', seen);
+      link.remove();
+      return takenByApp;
+    };
+
+    it('leaves a link the test hands to the browser', () => {
+      navExperiment.followsPublishedPage.mockReturnValueOnce(true);
+      renderHook(() => useNavigationState());
+      expect(clickLink()).toBe(false);
+      expect(pushRoute).not.toHaveBeenCalled();
+    });
+
+    it('takes the same link into the app otherwise', () => {
+      renderHook(() => useNavigationState());
+      expect(clickLink()).toBe(true);
+      expect(pushRoute).toHaveBeenCalledTimes(1);
+    });
+
+    it('enrols only where the prerendered job list is on screen', () => {
+      renderHook(() => useNavigationState()).unmount();
+      expect(navExperiment.loadNavArm).not.toHaveBeenCalled();
+      const main = document.createElement('main');
+      main.className = 'seo-static-content job-board-static-content';
+      document.body.appendChild(main);
+      renderHook(() => useNavigationState()).unmount();
+      main.remove();
+      expect(navExperiment.loadNavArm).toHaveBeenCalledTimes(1);
+    });
   });
 
   describe('clicks to a calculator index page', () => {

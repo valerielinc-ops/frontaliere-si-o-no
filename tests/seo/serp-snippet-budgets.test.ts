@@ -405,22 +405,33 @@ describe('fuel daily pages — Italian copy regressions', () => {
 
   it('emits price-bearing titles within the budget for every locale, fuel and zone', () => {
     const today = new Date('2026-04-20T06:00:00.000Z');
-    const dataset = {
+    const datasetOf = (dates: { updatedAt?: string; dieselUpdatedAt?: string }) => ({
       generatedAt: today.toISOString(),
       municipalities: [{ swiss: { nearbyStations: [
         '6830 Chiasso', '6850 Mendrisio', '6900 Lugano', '6500 Bellinzona', '6600 Locarno',
       ].map((address, id) => ({
         id: String(id), address, name: `Station ${id}`, brand: 'TEST',
-        sp95PriceChf: 1.899, dieselPriceChf: 2.019,
+        sp95PriceChf: 1.899, dieselPriceChf: 2.019, ...dates,
       })) } }],
-    };
-    const pages = generateFuelDailyPages({ rootDir: '/tmp/frontaliere-fuel-title-budget', dataset, history: [], today });
-    expect(Object.keys(pages)).toHaveLength(48);
-    for (const [path, html] of Object.entries(pages)) {
+    });
+    const render = (dataset: ReturnType<typeof datasetOf>) =>
+      generateFuelDailyPages({ rootDir: '/tmp/frontaliere-fuel-title-budget', dataset, history: [], today });
+    const reported = render(datasetOf({ updatedAt: today.toISOString(), dieselUpdatedAt: today.toISOString() }));
+    const undated = render(datasetOf({}));
+    expect(Object.keys(reported)).toHaveLength(48);
+    expect(Object.keys(undated)).toHaveLength(48);
+    for (const [path, html, dated] of [
+      ...Object.entries(reported).map(([path, html]) => [path, html, true] as const),
+      ...Object.entries(undated).map(([path, html]) => [path, html, false] as const),
+    ]) {
       const title = html.match(/<title>([^<]+)<\/title>/)?.[1];
       expect(title, path).toBeDefined();
       expect(title, path).toContain('CHF/l');
-      expect(title, path).toContain('TCS 20.04.2026');
+      // The date answers "today" in the title; the source is named in the snippet.
+      // Without a day from TCS the price stays, the reading day never poses as its date.
+      if (dated) expect(title, path).toContain('(20.04.2026)');
+      else expect(title, path).not.toMatch(/\(20\.04|oggi|today|heute|aujourd/);
+      expect(html.match(/<meta name="?description"? content="([^"]+)"/)?.[1], path).toContain('TCS');
       expect(title?.length, path).toBeLessThanOrEqual(TITLE_MAX_CHARS);
       expect(title, path).not.toContain('…');
       const webPage = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]

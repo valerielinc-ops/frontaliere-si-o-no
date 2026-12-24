@@ -130,7 +130,8 @@ const CALCULATOR_URL: Record<NursingLocale, string> = {
 const NURSING_ALERT_QUERY: Record<NursingLandingId, Record<NursingLocale, string>> = {
   nurses: { it: 'infermiere', en: 'nurse', de: 'Pflegefachfrau', fr: 'infirmier' },
   oss: { it: 'OSS', en: 'healthcare assistant', de: 'Pflegehelfer', fr: 'aide-soignant' },
-  'healthcare-ticino': { it: 'sanitario', en: 'healthcare', de: 'Gesundheit', fr: 'santé' },
+  // Not "sanitario": to the alert matcher that is the plumber.
+  'healthcare-ticino': { it: 'sanità', en: 'healthcare', de: 'Gesundheit', fr: 'santé' },
 };
 
 const NURSING_ROLE_LABEL: Record<NursingLandingId, Record<NursingLocale, string>> = {

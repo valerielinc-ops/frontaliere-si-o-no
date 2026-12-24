@@ -657,6 +657,17 @@ describe('recupero conservativo dei dry K', () => {
     expect(fetchImpl).toHaveBeenCalledTimes(1);
   });
 
+  it('accetta le forme di percorso di upload LinkedIn viste, solo su www.linkedin.com', () => {
+    const part = (url: string) => linkedinUploadParts([{ firstByte: 0, lastByte: 9, uploadUrl: url }], 10);
+    expect(part('https://www.linkedin.com/dms-uploads/mp/v2/D4E05AQHabc/uploadedVideo/B56Zabc123?sau=x')).toHaveLength(1);
+    for (const refused of [
+      'https://example.test/dms-uploads/mp/v2/D4E05AQHabc/uploadedVideo/B56Zabc123',
+      'https://www.linkedin.com/dms-uploads/uploadedVideo',
+      'https://www.linkedin.com/dms-uploads/mp/v2/D4E05AQHabc/altro',
+      'https://www.linkedin.com/dms-uploads/mp/uploadedVideo/../../../oauth/v2/token',
+    ]) expect(() => part(refused), refused).toThrow('Endpoint');
+  });
+
   it('scrive il commentary LinkedIn nel little text format, lasciando gli hashtag', () => {
     expect(linkedinLittleText('Operaio (m/f/d) [50%] #frontalieri_ticino https://x.test/a?utm_source=li'))
       .toBe('Operaio \\(m/f/d\\) \\[50%\\] #frontalieri_ticino https://x.test/a?utm\\_source=li');

@@ -1,7 +1,7 @@
 {
   "key": "daler-hopital",
   "label": "Hôpital Daler",
-  "generatedAt": "2026-12-22T22:47:50.124Z",
+  "generatedAt": "2026-12-23T23:16:37.527Z",
   "total": 6,
   "discovered": null,
   "parsed": 6,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 3,
   "removedCount": 0,
-  "unchangedCount": 6,
-  "durationMs": 13107,
-  "avgDurationMs": 13107,
+  "unchangedCount": 3,
+  "durationMs": 6953,
+  "avgDurationMs": 6953,
   "durationHistory": [
-    13107
+    6953
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "daler-hopital-f47975cfc241",
       "slug": "imparare-la-cucina-swc-hopital-daler-fribourg",
@@ -39,7 +37,7 @@
       "url": "https://daler.ch/emplois#offer/4529/apprentissage-cuisinierere-cfc",
       "source": "Hôpital Daler Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:47:38.948Z",
+      "crawledAt": "2026-12-23T23:16:33.052Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -58,12 +56,12 @@
       "applyUrl": "https://daler.ch/emplois#offer/4529/apprentissage-cuisinierere-cfc",
       "externalId": "4529",
       "firstSeenAt": "2026-09-09T13:55:25.746Z",
-      "salaryMin": 59000,
-      "salaryMax": 108500,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:47:38.948Z",
+      "validThrough": "2027-01-22T23:16:33.052Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -86,7 +84,7 @@
       "url": "https://daler.ch/emplois#offer/4528/apprentissage-gestionnaire-en-hotellerie-intendance-cfc",
       "source": "Hôpital Daler Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:47:38.475Z",
+      "crawledAt": "2026-12-23T23:16:32.597Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -105,12 +103,12 @@
       "applyUrl": "https://daler.ch/emplois#offer/4528/apprentissage-gestionnaire-en-hotellerie-intendance-cfc",
       "externalId": "4528",
       "firstSeenAt": "2026-09-09T13:55:25.175Z",
-      "salaryMin": 88000,
-      "salaryMax": 162500,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:47:38.475Z",
+      "validThrough": "2027-01-22T23:16:32.597Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -132,7 +130,7 @@
       "url": "https://daler.ch/emplois#offer/4526/apprentissage-agente-dexploitation-cfc",
       "source": "Hôpital Daler Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:47:38.016Z",
+      "crawledAt": "2026-12-23T23:16:32.133Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -151,12 +149,12 @@
       "applyUrl": "https://daler.ch/emplois#offer/4526/apprentissage-agente-dexploitation-cfc",
       "externalId": "4526",
       "firstSeenAt": "2026-09-09T13:55:24.595Z",
-      "salaryMin": 59000,
-      "salaryMax": 108500,
+      "salaryMin": 7800,
+      "salaryMax": 15600,
       "salarySource": "estimated",
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:47:38.016Z",
+      "validThrough": "2027-01-22T23:16:32.133Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -165,7 +163,10 @@
         "translation": 25,
         "completeness": 25
       }
-    },
+    }
+  ],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "daler-hopital-c8b12aad760f",
       "slug": "tecnico-della-sala-operatoria-tso-hopital-daler-fribourg",
@@ -179,7 +180,7 @@
       "url": "https://daler.ch/emplois#offer/4990/technicienne-en-salle-doperation-tso",
       "source": "Hôpital Daler Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:47:37.561Z",
+      "crawledAt": "2026-12-23T23:16:31.674Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -203,7 +204,7 @@
       "salarySource": "estimated",
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T22:47:37.561Z",
+      "validThrough": "2027-03-03T23:16:31.674Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -226,7 +227,7 @@
       "url": "https://daler.ch/emplois#offer/4999/logisticien-dhopital-bloc-operatoire-et-magasin-central",
       "source": "Hôpital Daler Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:47:37.103Z",
+      "crawledAt": "2026-12-23T23:16:31.214Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -250,7 +251,7 @@
       "salarySource": "estimated",
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T22:47:37.103Z",
+      "validThrough": "2027-03-04T23:16:31.214Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -272,7 +273,7 @@
       "url": "https://daler.ch/emplois#offer/4231/gestionnaire-en-intendance",
       "source": "Hôpital Daler Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:47:36.636Z",
+      "crawledAt": "2026-12-23T23:16:30.762Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -296,7 +297,7 @@
       "salarySource": "estimated",
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:47:36.636Z",
+      "validThrough": "2027-01-22T23:16:30.762Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -307,5 +308,5 @@
       }
     }
   ],
-  "codeCommit": "cbf52739f56e314d3205c68d0f47f268591952cd"
+  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
 }

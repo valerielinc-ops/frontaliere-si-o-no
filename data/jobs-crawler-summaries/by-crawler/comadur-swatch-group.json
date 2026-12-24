@@ -1,17 +1,17 @@
 {
   "key": "comadur-swatch-group",
   "label": "comadur-swatch-group",
-  "generatedAt": "2026-12-23T10:02:29.076Z",
+  "generatedAt": "2026-12-23T21:56:02.503Z",
   "total": 1,
-  "authoritativeEmptySnapshot": true,
+  "authoritativeEmptySnapshot": false,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 480050,
-  "avgDurationMs": 480050,
+  "durationMs": 262793,
+  "avgDurationMs": 262793,
   "durationHistory": [
-    480050
+    262793
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -36,7 +36,7 @@
       "source": "Company Careers Crawler",
       "companyKey": "comadur-swatch-group",
       "companyDomain": "swatchgroup.com",
-      "crawledAt": "2026-12-22T22:04:40.390Z",
+      "crawledAt": "2026-12-23T21:55:47.794Z",
       "firstSeenAt": "2026-12-18T02:09:53.308Z",
       "sourceLang": "fr",
       "salaryMin": 104000,
@@ -48,11 +48,9 @@
       "addressRegion": "NE",
       "streetAddress": "Le Locle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:04:40.390Z",
+      "validThrough": "2027-03-18T21:55:47.794Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "mid",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T10:00:52.458Z",
       "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -62,5 +60,5 @@
       }
     }
   ],
-  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
+  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
 }

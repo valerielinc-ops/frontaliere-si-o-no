@@ -40,21 +40,21 @@ export type ArticleLocaleMap = Record<
  */
 export const ARTICLE_TRANSLATIONS: ArticleLocaleMap = {
  // ── 1. calendar (scadenze fiscali) ──
- 'Calendario Scadenze Fiscali 2026 per Frontalieri CH-IT': {
+ 'Calendario Scadenze Fiscali 2026 e 2027 per Frontalieri CH-IT': {
  en: {
- headline: '2026 Tax Deadline Calendar for CH-IT Cross-Border Workers',
+ headline: '2026 and 2027 Tax Deadline Calendar for CH-IT Cross-Border Workers',
  description:
- 'All 2026 tax deadlines for cross-border workers: IRPEF, 730, withholding tax, AVS, with countdown and required documents.',
+ '2026 and 2027 tax deadlines for cross-border workers: IRPEF, 730, tax at source and AVS, with the documents you need.',
  },
  de: {
- headline: 'Steuerfristen-Kalender 2026 fuer CH-IT Grenzgaenger',
+ headline: 'Steuerterminkalender 2026 und 2027 für CH-IT-Grenzgänger',
  description:
- 'Alle Steuerfristen 2026 fuer Grenzgaenger: IRPEF, 730, Quellensteuer, AHV, mit Countdown und erforderlichen Unterlagen.',
+ 'Steuertermine 2026 und 2027 für Grenzgänger: IRPEF, 730, Quellensteuer und AHV, mit den nötigen Unterlagen.',
  },
  fr: {
- headline: 'Calendrier des echeances fiscales 2026 pour frontaliers CH-IT',
+ headline: 'Calendrier des échéances fiscales 2026 et 2027 pour frontaliers CH-IT',
  description:
- "Toutes les echeances fiscales 2026 pour frontaliers : IRPEF, 730, impot a la source, AVS, avec compte a rebours et documents requis.",
+ "Échéances fiscales 2026 et 2027 pour frontaliers : IRPEF, 730, impôt à la source et AVS, avec les documents requis.",
  },
  },
 

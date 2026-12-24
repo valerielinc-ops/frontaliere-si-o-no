@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-23T14:27:33.270Z",
+  "updatedAt": "2026-12-23T14:28:07.088Z",
   "candidates": {
     "2225": {
       "key": "2225",
@@ -411366,12 +411366,12 @@
     },
     "coople": {
       "key": "coople",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T08:25:27.645Z",
-      "updatedAt": "2026-12-23T13:45:01.407Z",
+      "updatedAt": "2026-12-23T14:28:07.042Z",
       "name": "Coople AG",
       "city": "",
       "zip": "",
@@ -411974,7 +411974,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "23090",
+      "promotionBranch": "prospector/promote-2026-12-23"
     },
     "coora-architektur@langenthal": {
       "key": "coora-architektur@langenthal",
@@ -2528956,12 +2528958,12 @@
     },
     "chrampfcheibe-dommen-nadig@stans": {
       "key": "chrampfcheibe-dommen-nadig@stans",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-12-05T12:09:10.650Z",
-      "updatedAt": "2026-12-23T13:44:10.485Z",
+      "updatedAt": "2026-12-23T14:28:07.041Z",
       "name": "Chrampfcheibe Dommen Nadig AG",
       "secoEmployerName": "Chrampfcheibe Dommen Nadig AG",
       "secoEmployerClassification": "direct",
@@ -2529736,7 +2529738,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "23090",
+      "promotionBranch": "prospector/promote-2026-12-23"
     },
     "muntener-thomas-personal-und-unternehmensberatung@rapperswil-sg": {
       "key": "muntener-thomas-personal-und-unternehmensberatung@rapperswil-sg",

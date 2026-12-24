@@ -1,7 +1,7 @@
 {
   "crawlerKey": "buersten-technik",
-  "assembledAt": "2026-12-22T11:50:13.701Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-23T23:16:33.065Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "buersten-technik-df7d9ce5b245",
@@ -34,7 +34,7 @@
       "url": "https://www.yousty.ch/de-CH/lehrstellen/profile/12473240-kaufmann-frau-kv-efz-dienstleistung-und-administration-da-wattwil-sg-a-b-buersten-technik-ag",
       "source": "buersten-technik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:50:07.581Z",
+      "crawledAt": "2026-12-23T23:16:29.809Z",
       "addressLocality": "Wattwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -46,8 +46,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 48000,
-          "maxValue": 73000,
+          "minValue": 10000,
+          "maxValue": 18200,
           "unitText": "YEAR"
         }
       },
@@ -64,8 +64,8 @@
       "applyUrl": "https://www.yousty.ch/de-CH/lehrstellen/profile/12473240-kaufmann-frau-kv-efz-dienstleistung-und-administration-da-wattwil-sg-a-b-buersten-technik-ag",
       "requirements": [],
       "requirementsByLocale": {},
-      "salaryMin": 48000,
-      "salaryMax": 73000,
+      "salaryMin": 10000,
+      "salaryMax": 18200,
       "salarySource": "estimated",
       "previousSlugs": [
         "lehrstelle-bei-a-b-bursten-technik-ag-in-wattwil-als-kaufmann-frau-kv-efz-dienstleistung"
@@ -78,7 +78,7 @@
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-20T22:18:16.295Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T11:50:07.581Z",
+      "validThrough": "2027-03-20T23:16:29.809Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -112,7 +112,7 @@
       "url": "https://www.yousty.ch/de-CH/lehrstellen/profile/12779894-anlagenfuehrer-in-efz-wattwil-sg-a-b-buersten-technik-ag",
       "source": "buersten-technik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:50:07.578Z",
+      "crawledAt": "2026-12-23T23:16:29.807Z",
       "addressLocality": "Wattwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -124,8 +124,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 46500,
-          "maxValue": 63000,
+          "minValue": 6000,
+          "maxValue": 13200,
           "unitText": "YEAR"
         }
       },
@@ -142,8 +142,8 @@
       "applyUrl": "https://www.yousty.ch/de-CH/lehrstellen/profile/12779894-anlagenfuehrer-in-efz-wattwil-sg-a-b-buersten-technik-ag",
       "requirements": [],
       "requirementsByLocale": {},
-      "salaryMin": 46500,
-      "salaryMax": 63000,
+      "salaryMin": 6000,
+      "salaryMax": 13200,
       "salarySource": "estimated",
       "previousSlugs": [
         "lehrstelle-bei-a-b-bursten-technik-ag-in-wattwil-als-anlagenfuhrer-in-efz-9630-wattwil"
@@ -156,7 +156,7 @@
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-20T22:18:16.291Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T11:50:07.578Z",
+      "validThrough": "2027-03-20T23:16:29.807Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -190,7 +190,7 @@
       "url": "https://www.yousty.ch/de-CH/lehrstellen/profile/12473242-produktionsmechaniker-in-efz-wattwil-sg-a-b-buersten-technik-ag",
       "source": "buersten-technik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:50:07.573Z",
+      "crawledAt": "2026-12-23T23:16:29.805Z",
       "addressLocality": "Wattwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -202,8 +202,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 46500,
-          "maxValue": 70500,
+          "minValue": 6800,
+          "maxValue": 12800,
           "unitText": "YEAR"
         }
       },
@@ -220,8 +220,8 @@
       "applyUrl": "https://www.yousty.ch/de-CH/lehrstellen/profile/12473242-produktionsmechaniker-in-efz-wattwil-sg-a-b-buersten-technik-ag",
       "requirements": [],
       "requirementsByLocale": {},
-      "salaryMin": 46500,
-      "salaryMax": 70500,
+      "salaryMin": 6800,
+      "salaryMax": 12800,
       "salarySource": "estimated",
       "previousSlugs": [
         "apprendistato-come-produktionsmechaniker-in-cfc-buersten-technik-wattwil",
@@ -234,11 +234,11 @@
           "lehrstelle-als-produktionsmechaniker-in-efz-wattwil-sg-buersten-technik-ch",
           "lehrstelle-bei-a-b-bursten-technik-ag-in-wattwil-als-produktionsmechaniker-in-efz-9630"
         ],
-        "de": [
-          "lehrstelle-als-produktionsmechaniker-in-efz-wattwil-sg-buersten-technik-ch"
-        ],
         "en": [
           "lehrstelle-bei-a-b-bursten-technik-ag-in-wattwil-als-produktionsmechaniker-in-efz-9630"
+        ],
+        "de": [
+          "lehrstelle-als-produktionsmechaniker-in-efz-wattwil-sg-buersten-technik-ch"
         ],
         "fr": [
           "lehrstelle-bei-a-b-bursten-technik-ag-in-wattwil-als-produktionsmechaniker-in-efz-9630"
@@ -246,7 +246,7 @@
       },
       "firstSeenAt": "2026-09-19T23:08:27.837Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T11:50:07.573Z",
+      "validThrough": "2027-01-22T23:16:29.805Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -280,7 +280,7 @@
       "url": "https://www.yousty.ch/de-CH/lehrstellen/profile/12473241-logistiker-in-efz-wattwil-sg-a-b-buersten-technik-ag",
       "source": "buersten-technik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:50:07.543Z",
+      "crawledAt": "2026-12-23T23:16:29.787Z",
       "addressLocality": "Wattwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -292,8 +292,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 48000,
-          "maxValue": 73000,
+          "minValue": 9600,
+          "maxValue": 17400,
           "unitText": "YEAR"
         }
       },
@@ -310,8 +310,8 @@
       "applyUrl": "https://www.yousty.ch/de-CH/lehrstellen/profile/12473241-logistiker-in-efz-wattwil-sg-a-b-buersten-technik-ag",
       "requirements": [],
       "requirementsByLocale": {},
-      "salaryMin": 48000,
-      "salaryMax": 73000,
+      "salaryMin": 9600,
+      "salaryMax": 17400,
       "salarySource": "estimated",
       "previousSlugs": [
         "lehrstelle-bei-a-b-bursten-technik-ag-in-wattwil-als-logistiker-in-efz-9630-wattwil"
@@ -324,7 +324,7 @@
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-20T22:18:16.260Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T11:50:07.543Z",
+      "validThrough": "2027-03-20T23:16:29.787Z",
       "validThroughSource": "last-observed-window"
     }
   ]

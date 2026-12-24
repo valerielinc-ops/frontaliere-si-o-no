@@ -264,18 +264,27 @@ describe('every runtime job surface hands the reader to the hub (mossa 1)', () =
     expect(codeLines, `${rel} builds an /aziende/ URL of its own`).toEqual([]);
   });
 
-  it.each(surfaces.slice(0, 2))('%s keeps the company FILTER on a <button>, not an <a href>', (rel) => {
+  it.each(surfaces.slice(0, 1))('%s keeps the company FILTER on a <button>, not an <a href>', (rel) => {
     // The `<a href>` is bought by the existence proof and applies ONLY to the
     // hub. `handleCompanyClick` targets the job-board company filter, which has
     // no such proof: making it an anchor re-opens the burkhalter-group blank
     // page through middle-click / cmd-click / "open in new tab".
     //
+    // JobOrphanView has no such control: it links an employer only through the
+    // hub and the alert, and only when an open vacancy names it (next case).
     // JobBoard is excluded on purpose: its company control is an `<a>` whose
     // click handler navigates through `openCompanyFilter`, a pre-existing shape
     // this change neither introduced nor touched.
     const src = readRepoFile(rel);
     expect(src).toContain('onClick={handleCompanyClick}');
     expect(src).not.toContain('href={companyHref}');
+  });
+
+  it('the orphan view links no employer read from the address alone', () => {
+    // Behaviour, before and after access: tests/job-inactive-canton-links.test.tsx.
+    const src = readRepoFile('components/community/JobOrphanView.tsx');
+    expect(src).toContain('<EmployerHubCta company={employer?.company} companyKey={employer?.companyKey}');
+    expect(src).not.toMatch(/company=\{slugParts/);
   });
 
   it('links both active-ad layouts and the company listing to the canonical hub', () => {
@@ -305,9 +314,9 @@ describe('every runtime job surface hands the reader to the hub (mossa 1)', () =
     expect(plugin).toContain('const cappedJobs = sortedJobs.slice(0, COMPANY_JOB_PAYLOAD_CAP);');
     expect(plugin).toContain('const itemListItems = mapCantonJobsToListItems(cappedJobs, locale);');
     expect(plugin).toContain('numberOfItems: itemListItems.length,');
-    expect(plugin).toContain('const jobListHtml = jobCardListBody(listedCompanyJobs, locale);');
+    expect(plugin).toContain('const jobListHtml = jobCardListBody(listedCompanyJobs, locale, !!publicEmployer);');
     expect(plugin).toContain('const openRolesListHtml = jobCardListBody(listedCompanyJobs, locale);');
-    expect(plugin).toContain('const listHtml = jobCardListBody(cappedJobs, locale);');
+    expect(plugin).toContain('const listHtml = jobCardListBody(cappedJobs, locale, !!publicEmployer);');
     // Open-offer totals belong to ItemList/page copy, not Organization's
     // employee-count property (which would publish a false, volatile fact).
     expect(plugin).not.toContain('numberOfEmployees');

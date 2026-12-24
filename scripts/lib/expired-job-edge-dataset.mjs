@@ -25,6 +25,7 @@ const EDGE_TEMPLATE_TOKENS = [
   '__FT_EDGE_BODY__',
   '__FT_EDGE_AD_SNIPPET__',
 ];
+const EDGE_TEMPLATE_TOKEN_SPLIT_RE = new RegExp(`(${EDGE_TEMPLATE_TOKENS.join('|')})`);
 
 /** Normalize a page URL or pathname to the site's trailing-slash path form. */
 export function normalizeExpiredJobEdgePath(value) {
@@ -224,11 +225,17 @@ export function renderExpiredJobEdgeHtml(template, page, locale, adSnippetHtml =
     ['__FT_EDGE_AD_SNIPPET__', page.hasTrafficAdSnippet === true ? String(adSnippetHtml ?? '') : ''],
   ]);
 
-  let html = template;
-  // A replacer function: `$&` or `$$` inside a job description stay literal.
-  for (const [token, value] of replacements) html = html.replaceAll(token, () => value);
-  if (html.includes('__FT_EDGE_')
-    || !/<meta\s+name=["']robots["']\s+content=["']noindex\s*,\s*follow["']/i.test(html)
+  // One pass over the template only: an inserted value is never scanned again,
+  // so a token name (or `$&`) inside a job description stays literal. The
+  // capture group puts the tokens at the odd positions.
+  const parts = template.split(EDGE_TEMPLATE_TOKEN_SPLIT_RE);
+  for (let i = 0; i < parts.length; i += 1) {
+    if (i % 2 === 1) parts[i] = replacements.get(parts[i]);
+    // A token this renderer does not know: the template is from another version.
+    else if (parts[i].includes('__FT_EDGE_')) return null;
+  }
+  const html = parts.join('');
+  if (!/<meta\s+name=["']robots["']\s+content=["']noindex\s*,\s*follow["']/i.test(html)
     || /"@type"\s*:\s*"JobPosting"/i.test(html)) return null;
   return html;
 }

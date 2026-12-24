@@ -19,7 +19,7 @@ const translations: Record<string, string> = {
   'jobMarket.cityBreakdown': 'Distribuzione per città',
   'jobMarket.trend': 'Andamento ultime 12 settimane',
   'jobMarket.trendEmpty':
-    'Lo storico a 12 settimane è in costruzione: il grafico si popola man mano che accumuliamo nuovi snapshot settimanali.',
+    'Lo storico a 12 settimane è in costruzione: il grafico si popola man mano che accumuliamo nuove rilevazioni settimanali.',
   'jobMarket.degraded':
     'Stiamo iniziando a raccogliere lo storico settimanale del mercato ticinese.',
   'jobMarket.methodology': 'Metodologia',

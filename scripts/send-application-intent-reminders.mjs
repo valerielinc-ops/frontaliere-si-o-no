@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { jobDisplayTitle } from './lib/job-title-identity.mjs';
+import { jobDisplayTitle, localizedJobDisplayTitle } from './lib/job-title-identity.mjs';
 import { readJsonFile } from './lib/read-large-json.mjs';
 import { pathToFileURL } from 'node:url';
 import { realpathSync } from 'node:fs';
@@ -11,6 +11,8 @@ import { realpathSync } from 'node:fs';
  * separate from the recurring saved-jobs digest: one delivery is claimed per
  * intent, with a 48-hour delay and a separate unsubscribe preference. Its
  * HTML/text template also includes the shared dataControllerFooterLine.
+ * APPLICATION_INTENT_FINISH_EMAIL_ENABLED=true turns it into the «your
+ * application is half done» email (lib/applicationIntentFinishEmail.mjs).
  */
 
 import fs from 'node:fs';
@@ -19,6 +21,7 @@ import { createHmac } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { createCantonResolvers } from '../build-plugins/shared/cantonResolvers.mjs';
 import { isCrossChannelStop } from '../services/emailSuppression.mjs';
+import { signAutologinHrefs } from '../services/newsletterUrls.mjs';
 import { SLUG_TABLES } from '../services/routeSlugs.data.ts';
 import { localePathPrefix } from './lib/articleContent.mjs';
 import { verifiedEmailForUid } from './lib/verifiedAccountEmail.mjs';
@@ -45,8 +48,19 @@ import { loadApplicationIntentReminderCandidates } from './lib/application-inten
 import {
   buildApplicationIntentReminderEmailHtml,
   buildApplicationIntentReminderEmailText,
+  finishEmailSubject,
   getApplicationIntentReminderStrings,
 } from './lib/applicationIntentReminderEmail.mjs';
+import {
+  APPLICATION_INTENT_FINISH_DELAY_MS,
+  APPLICATION_INTENT_FINISH_FLAG,
+  finishChoicesForJob,
+  finishEmailArm,
+  finishEmailOffers,
+  finishEmailRecipientBlock,
+  isFinishEmailEnabled,
+  loadFinishEmailHistory,
+} from './lib/applicationIntentFinishEmail.mjs';
 import {
   createPublishedJobPageChecker,
   inspectLiveJobs,
@@ -181,6 +195,7 @@ export async function claimApplicationIntentReminderDeliveries(db, {
   expiryByIntentId = {},
   campaignId,
   now = new Date(),
+  arm = null,
 } = {}) {
   const ids = [...new Set((intentIds || []).map((value) => String(value || '').trim()).filter(Boolean))];
   if (!uid || !campaignId || ids.length === 0) return [];
@@ -200,9 +215,11 @@ export async function claimApplicationIntentReminderDeliveries(db, {
         uid,
         intent_id: intentId,
         campaign_id: campaignId,
-        state: 'sending',
+        // A withheld person's row is terminal from the start: nothing is sent.
+        state: arm === 'holdout' ? 'holdout' : 'sending',
         claimed_at: now,
       };
+      if (arm) data.arm = arm;
       const expiresAt = expiryByIntentId[intentId];
       if (expiresAt) data.expiresAt = expiresAt;
       const existing = snapshots[ids.indexOf(intentId)];
@@ -346,20 +363,26 @@ async function getFirestoreAdmin() {
   return _db;
 }
 
-async function sendReminder({ db, uid, email, locale, entries, recommendations, campaignId }) {
+async function sendReminder({ db, uid, email, locale, entries, recommendations, campaignId, autologin = true, finish = false }) {
   const manageUrl = profileUrl(locale);
   const unsubUrl = makeUnsubscribeUrl(uid, email, locale);
   const strings = getApplicationIntentReminderStrings(locale);
-  const html = buildApplicationIntentReminderEmailHtml({
+  // Job cards, «manage» button and concierge banner: signed and attributed. The
+  // unsubscribe link is outside the perimeter and stays as built.
+  const html = signAutologinHrefs(buildApplicationIntentReminderEmailHtml({
     locale,
     applicationIntentEntries: entries,
     recommendations,
     manageUrl,
     unsubUrl,
     email,
-  });
+    finish,
+  }), email, { autologin, utmSource: 'application_intent_reminder', utmCampaign: campaignId });
   const text = buildApplicationIntentReminderEmailText({ html });
-  const subject = strings.subject(entries.length);
+  // Entries are oldest first: the finish subject names the latest click.
+  const subject = finish
+    ? finishEmailSubject(locale, entries.at(-1).title)
+    : strings.subject(entries.length);
   if (DRY_RUN) {
     console.log(`   📝 [dry-run] would send to ${email} (${locale}) — subject: ${subject}`);
     return { sent: true, dryRun: true };
@@ -430,6 +453,14 @@ export function assertUnsubscribeSecret(dryRun = DRY_RUN, env = process.env) {
 }
 
 export async function main() {
+  const finish = isFinishEmailEnabled();
+  // The second daily run belongs to the finish email: off, only the morning run sends.
+  if (!finish && process.env.APPLICATION_INTENT_EXTRA_RUN === 'true') {
+    console.log(`📊 Done — ${APPLICATION_INTENT_FINISH_FLAG} is off: nothing to do in the extra run`);
+    return;
+  }
+  const offers = finish ? finishEmailOffers() : null;
+  const eligibility = finish ? { minAgeMs: APPLICATION_INTENT_FINISH_DELAY_MS } : undefined;
   assertUnsubscribeSecret();
   const db = await getFirestoreAdmin();
   const jobsById = loadJobsById();
@@ -437,12 +468,12 @@ export async function main() {
   const recommendationFeatureCache = createApplicationIntentReminderFeatureCache();
   const now = new Date();
   const nowMs = now.getTime();
-  const campaignId = `application-intent-reminder-${now.toISOString().slice(0, 10)}`;
+  const campaignId = `application-intent-${finish ? 'finish' : 'reminder'}-${now.toISOString().slice(0, 10)}`;
   const liveLink = await loadLiveLinkChecker(allJobs, nowMs);
   const jobLiveCheckCache = new Map();
 
   console.log('📝 Application-intent reminders — querying intents…');
-  const intentCandidates = await loadApplicationIntentReminderCandidates(db, { now });
+  const intentCandidates = await loadApplicationIntentReminderCandidates(db, { now, ...eligibility });
   console.log(`📝 Reminder candidates: ${intentCandidates.docs.length} docs from ${intentCandidates.queryCount} bounded queries (${intentCandidates.reads} estimated reads)`);
   const byUid = new Map();
   for (const snapshot of intentCandidates.docs) {
@@ -497,6 +528,13 @@ export async function main() {
       skip('cross_channel_stop');
       continue;
     }
+    if (finish) {
+      const blocked = finishEmailRecipientBlock(subscriberData);
+      if (blocked) {
+        skip(blocked);
+        continue;
+      }
+    }
 
     const eligible = [];
     const snapshotByIntentId = new Map();
@@ -512,11 +550,15 @@ export async function main() {
         now: nowMs,
       })) continue;
       allowedIntents++;
-      if (!isApplicationIntentReminderEligible(rawData, nowMs)) continue;
+      if (!isApplicationIntentReminderEligible(rawData, nowMs, eligibility)) continue;
       dueIntents++;
-      const entry = buildApplicationIntentEntry(snapshot, jobsById, locale, jobPageUrl, nowMs);
+      const entry = buildApplicationIntentEntry(snapshot, jobsById, locale, jobPageUrl, nowMs, eligibility);
       if (!entry) continue;
       entry.applicationMode = applicationMode(entry, rawData);
+      if (finish) {
+        entry.title = localizedJobDisplayTitle(entry.sourceJob, locale);
+        entry.choices = finishChoicesForJob(entry.sourceJob, offers);
+      }
       eligible.push(entry);
       snapshotByIntentId.set(entry.intentId, snapshot);
     }
@@ -584,6 +626,25 @@ export async function main() {
       continue;
     }
 
+    if (finish) {
+      let history;
+      try {
+        history = await loadFinishEmailHistory(db, uid, nowMs);
+      } catch {
+        skip('history_read_failed');
+        continue;
+      }
+      if (history.recentlyEmailed) {
+        skip('emailed_within_7_days');
+        continue;
+      }
+      undelivered = undelivered.filter((entry) => !history.isSettled(entry));
+      if (undelivered.length === 0) {
+        skip('order_or_payment_reminder');
+        continue;
+      }
+    }
+
     undelivered.sort((a, b) => (a.intentAt || 0) - (b.intentAt || 0));
     const selectedEntries = undelivered.slice(0, MAX_APPLICATION_INTENTS_PER_EMAIL);
     const sourceJobs = selectedEntries.map((entry) => entry.sourceJob).filter(Boolean);
@@ -620,6 +681,9 @@ export async function main() {
       }
     }
 
+    // A targeted test run is outside the experiment.
+    let arm = null;
+    if (finish) arm = TARGET_EMAIL_RAW ? 'test' : finishEmailArm(uid);
     let claimedIds = selectedEntries.map((entry) => entry.intentId).filter(Boolean);
     if (!DRY_RUN) {
       claimedIds = await claimApplicationIntentReminderDeliveries(db, {
@@ -628,6 +692,7 @@ export async function main() {
         expiryByIntentId: Object.fromEntries(selectedEntries.map((entry) => [entry.intentId, entry.expiresAt]).filter(([intentId]) => intentId)),
         campaignId,
         now,
+        arm,
       });
       if (claimedIds.length === 0) {
         skip('claim_lost');
@@ -635,6 +700,11 @@ export async function main() {
       }
       const claimedSet = new Set(claimedIds);
       selectedEntries.splice(0, selectedEntries.length, ...selectedEntries.filter((entry) => claimedSet.has(entry.intentId)));
+    }
+
+    if (arm === 'holdout') {
+      skip('holdout');
+      continue;
     }
 
     console.log(`   ✉️  ${email} (${locale}) — ${selectedEntries.length} intent(s), ${recommendations.length} recommended`);
@@ -646,6 +716,8 @@ export async function main() {
       entries: selectedEntries,
       recommendations,
       campaignId,
+      autologin: subscriberData?.autologin_enabled !== false,
+      finish,
     });
     if (result.sent) sentCount++;
     else skip('provider_not_accepted');

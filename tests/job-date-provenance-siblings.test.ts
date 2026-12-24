@@ -311,7 +311,8 @@ describe('publication provenance through remaining listing consumers', () => {
     try {
       const now = Date.now();
       expect(aggregateProfessionJobs(root, now).infermiere.liveCount).toBe(0);
-      expect(aggregateProfessionJobsByCity(root, now).lugano.infermiere.liveCount).toBe(0);
+      // A pair with no listing is absent.
+      expect(aggregateProfessionJobsByCity(root, now).lugano).toBeUndefined();
       expect(aggregateNursingJobs(root, now).nurses.liveCount).toBe(0);
       expect(aggregateCityJobs(root, 'lugano', now).liveCount).toBe(0);
       expect(aggregateCareerLandings(root, now)['stage-lugano'].liveCount).toBe(0);

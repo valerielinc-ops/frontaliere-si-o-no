@@ -56,8 +56,8 @@
  *
  * Exit codes — a green run must mean the notifications could be attempted:
  *   0  done, including "nothing to send", the daily quota already spent, and
- *      a 429 "Quota exceeded" from Google (expected at 200/day, the day is
- *      closed in the ledger and the next day resumes);
+ *      a 429 "Quota exceeded" from Google (expected near 200/day: the run
+ *      stops, a later run of the day tries what the counter still leaves);
  *   1  configuration/auth error: invalid ledger, no credentials, no identity
  *      Google accepts as Search Console owner, 403 on publish, or an
  *      unexpected exception (the 2026-10-28 → 2026-11-10 runs exited 0 on all
@@ -77,6 +77,7 @@ import {
   loadLedger,
   observeSitemap,
   planSubmissions,
+  applySourceUrls,
   buildJobGroups,
   countDedupSkipped,
   recordOutcome,
@@ -87,6 +88,7 @@ import {
 import { loadDatasetJobEntries, mergeJobSources, judgeDatasetLive, inspectPublishedJob } from './lib/indexing-jobs-dataset.mjs';
 
 import { loadJobDemand } from './lib/indexing-jobs-demand.mjs';
+import { readPriorityFile } from './lib/indexing-priority-file.mjs';
 
 const SITE_URL = 'https://frontaliereticino.ch';
 const DEFAULT_MAX = 15;
@@ -317,15 +319,6 @@ export function selectLiveChecks(plan, datasetOnly, { maxChecks, maxDatasetCheck
   return out;
 }
 
-function readPriority(file) {
-  if (!file || !existsSync(file)) return [];
-  try {
-    const data = JSON.parse(readFileSync(file, 'utf-8'));
-    const list = Array.isArray(data) ? data : data.urls;
-    return Array.isArray(list) ? list.filter((u) => typeof u === 'string') : [];
-  } catch { return []; }
-}
-
 /**
  * Network/CDN text (status lines, exception messages) shown in the report:
  * one line, no raw `|` that would split a summary table cell.
@@ -394,8 +387,8 @@ export function formatRunReport({
 
 // ── Main ────────────────────────────────────────────────────
 
-async function main() {
-  const args = parseArgs(process.argv.slice(2));
+export async function main(argv = process.argv.slice(2)) {
+  const args = parseArgs(argv);
   const today = quotaDayKey();
   log('📨', `Google Indexing API — JobPosting notifications (quota day ${today} PT, daily quota ${DAILY_BUDGET}${args.dryRun ? ', DRY RUN' : ''})`);
 
@@ -438,7 +431,7 @@ async function main() {
   const spent = spentOn(ledger, today);
   const runBudget = runBudgetFor(args, spent);
   log('📊', `Budget: ${spent}/${DAILY_BUDGET} used today, this run may send ${Math.max(0, runBudget)}`);
-  const priority = readPriority(args.priorityFile);
+  const { urls: priority, sourceUrls } = readPriorityFile(args.priorityFile);
 
   let sitemapEntries;
   try { sitemapEntries = await loadLiveJobUrls(); } catch (err) {
@@ -461,6 +454,7 @@ async function main() {
   sources = { ...merged.counts, datasetError: dataset.error, datasetWarning: dataset.warning || null };
   log('🔀', `${merged.entries.length} URLs after merge: ${merged.counts.sitemap} from sitemaps, ${merged.counts.datasetOnly} only in the dataset (${merged.counts.both} in both)`);
   observeSitemap(ledger, merged.entries, today, { datasetOnly: merged.datasetOnly });
+  applySourceUrls(ledger, merged.entries, sourceUrls);
   dedupSkipped = countDedupSkipped(ledger, { today, priority });
   const save = () => { if (!args.dryRun) writeLedgerFile(args.ledger, ledger); };
   const reserveRequest = () => {
@@ -537,9 +531,10 @@ async function main() {
           break;
         }
         if (res.status === 429 && ++consecutive429 >= 2) {
-          // Google's own counter is the truth: close the day so later callers skip.
-          ledger.days[today] = DAILY_BUDGET;
-          verdict = 'Google quota exceeded (429) — day closed, resumes after the PT reset';
+          // Only real requests are counted. Google's limit is approximate: it
+          // refused after 189 to 197 accepted requests, and accepted two more
+          // right after a 429 (2026-12-22). Writing 200 here lost up to 9 a day.
+          verdict = 'Google quota exceeded (429) — run stopped, a later run tries what is left';
           stop = true;
           break;
         }

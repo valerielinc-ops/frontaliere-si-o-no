@@ -47,7 +47,7 @@ const GUIDE_LOCALE_SEO: Record<GuideSeoLocale, Record<GuideSeoSection, GuideLoca
     },
     border: {
       title: 'Chiasso Border Traffic & Wait Times',
-      description: 'Live Chiasso border traffic: waits at Brogeda A2, Chiasso Strada and Ponte Chiasso, BAZG webcams and other Ticino crossings.',
+      description: 'Chiasso border traffic: latest waits at Brogeda A2, Chiasso Strada and Ponte Chiasso, BAZG webcams and other Ticino crossings.',
     },
     unemployment: {
       title: 'Unemployment: Switzerland and Italy',
@@ -67,7 +67,7 @@ const GUIDE_LOCALE_SEO: Record<GuideSeoLocale, Record<GuideSeoSection, GuideLoca
     },
     'border-map': {
       title: 'Italy-Switzerland Border Map',
-      description: 'Interactive Italy-Switzerland border map: 9 Ticino crossings (Chiasso, Brogeda, Gaggiolo, Ponte Tresa) with live waits and webcams.',
+      description: 'Interactive Italy-Switzerland border map: 9 Ticino crossings (Chiasso, Brogeda, Gaggiolo, Ponte Tresa) with latest waits and webcams.',
     },
   },
   de: {
@@ -89,7 +89,7 @@ const GUIDE_LOCALE_SEO: Record<GuideSeoLocale, Record<GuideSeoSection, GuideLoca
     },
     border: {
       title: 'Grenzverkehr Chiasso & Wartezeiten',
-      description: 'Echtzeitverkehr am Zoll Chiasso: Wartezeiten an Brogeda A2, Chiasso Strada und Ponte Chiasso, BAZG-Webcams und alternative Grenzübergänge im Tessin.',
+      description: 'Verkehr am Zoll Chiasso: letzte Wartezeiten an Brogeda A2, Chiasso Strada und Ponte Chiasso, BAZG-Webcams und alternative Grenzübergänge im Tessin.',
     },
     unemployment: {
       title: 'Arbeitslosigkeit: Schweiz und Italien',
@@ -109,7 +109,7 @@ const GUIDE_LOCALE_SEO: Record<GuideSeoLocale, Record<GuideSeoSection, GuideLoca
     },
     'border-map': {
       title: 'Grenzkarte Italien-Schweiz',
-      description: 'Grenzkarte Italien-Schweiz mit 9 Tessiner Übergängen, Live-Wartezeiten und Webcams: Chiasso, Brogeda, Gaggiolo und Ponte Tresa.',
+      description: 'Grenzkarte Italien-Schweiz mit 9 Tessiner Übergängen, letzten Wartezeiten und Webcams: Chiasso, Brogeda, Gaggiolo und Ponte Tresa.',
     },
   },
   fr: {
@@ -131,7 +131,7 @@ const GUIDE_LOCALE_SEO: Record<GuideSeoLocale, Record<GuideSeoSection, GuideLoca
     },
     border: {
       title: 'Trafic frontière Chiasso & temps d’attente',
-      description: 'Trafic en direct à Chiasso : attentes à Brogeda A2, Chiasso Strada et Ponte Chiasso, webcams BAZG et autres passages du Tessin.',
+      description: 'Trafic à Chiasso : dernières attentes à Brogeda A2, Chiasso Strada et Ponte Chiasso, webcams BAZG et autres passages du Tessin.',
     },
     unemployment: {
       title: 'Chômage : Suisse et Italie',
@@ -151,7 +151,7 @@ const GUIDE_LOCALE_SEO: Record<GuideSeoLocale, Record<GuideSeoSection, GuideLoca
     },
     'border-map': {
       title: 'Carte frontière Italie-Suisse',
-      description: 'Carte de la frontière Italie-Suisse : 9 passages tessinois, attentes en direct et webcams à Chiasso, Brogeda, Gaggiolo et Ponte Tresa.',
+      description: 'Carte de la frontière Italie-Suisse : 9 passages tessinois, dernières attentes et webcams à Chiasso, Brogeda, Gaggiolo et Ponte Tresa.',
     },
   },
 };

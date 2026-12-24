@@ -18,8 +18,7 @@ import {
  ADSENSE_LOADER_CONTENT, ADSENSE_LOADER_FILENAME, ADSENSE_LOADER_VERSIONED_FILENAME, ADSENSE_LAZY_LOADER,
  GTAG_INIT_CONTENT, GTAG_INIT_FILENAME, GTAG_INIT_VERSIONED_FILENAME, GTAG_SNIPPET,
  META_PIXEL_LOADER_CONTENT, META_PIXEL_LOADER_FILENAME, META_PIXEL_LOADER_VERSIONED_FILENAME, META_PIXEL_BASE_CODE,
- PARTNERIZE_TAG_CONTENT, PARTNERIZE_TAG_FILENAME, PARTNERIZE_TAG_VERSIONED_FILENAME, PARTNERIZE_TAG_SNIPPET,
- THIRD_PARTY_DOCUMENT_INITIAL_GUARD,
+ THIRD_PARTY_DOCUMENT_GUARD_SNIPPET, THIRD_PARTY_DOCUMENT_INITIAL_GUARD,
 } from '../build-plugins/constants';
 import { thirdPartyShellAssetSnapshot } from '../scripts/ci/export-third-party-shell-assets';
 import { listStaticScriptFiles, staticScriptsPlugin } from '../build-plugins/staticScriptsPlugin';
@@ -75,7 +74,7 @@ describe('signed-origin autonomous SDK startup', () => {
    expect(isSensitiveThirdPartyDocument(sanitizeTelemetryProperties, win, dom.window.document)).toBe(false);
   } finally { dom.window.close(); }
  });
- it.each([['Ads', ADSENSE_LOADER_CONTENT], ['Partnerize', PARTNERIZE_TAG_CONTENT], ['Meta Pixel', META_PIXEL_LOADER_CONTENT]])('%s bootstrap stays idle for clean-origin HTML containing a sensitive iframe', (_name, source) => {
+ it.each([['Ads', ADSENSE_LOADER_CONTENT], ['Meta Pixel', META_PIXEL_LOADER_CONTENT]])('%s bootstrap stays idle for clean-origin HTML containing a sensitive iframe', (_name, source) => {
   const dom = new JSDOM('<!doctype html><head></head><body><iframe></iframe></body>', { url: 'https://frontaliereticino.ch/', runScripts: 'outside-only' });
   try {
    dom.window.localStorage.setItem('frontaliere_ads_consent', 'granted');
@@ -84,6 +83,46 @@ describe('signed-origin autonomous SDK startup', () => {
    expect(dom.window.document.querySelectorAll('script')).toHaveLength(0);
    expect((dom.window as unknown as PrivacyWindow).__FT_SENSITIVE_DOCUMENT__).toBe(true);
    expect(dom.window.location.href).toBe('https://frontaliereticino.ch/');
+  } finally { dom.window.close(); }
+ });
+ it('spends the sanitizer only on URLs it could change, and still finds the one that matters', () => {
+  // The page is walked at every DOM change: a thousand plain links went through
+  // the full URL sanitizer each time, 60-75 ms per walk on a slowed phone.
+  const links = Array.from({ length: 1000 }, (_, i) => `<li class="card"><a href="/cerca-lavoro-ticino/annuncio-${i}/">Annuncio</a><img src="https://cdn.frontaliereticino.ch/images/logo-${i}.webp"></li>`).join('');
+  const dom = new JSDOM(`<!doctype html><body><ul>${links}</ul><a id="last" href="/a/">x</a></body>`, { url: 'https://frontaliereticino.ch/' });
+  try {
+   const win = dom.window as unknown as PrivacyWindow;
+   let calls = 0;
+   const sanitize = (properties: Record<string, unknown>) => { calls++; return sanitizeTelemetryProperties(properties); };
+   const check = () => isSensitiveThirdPartyDocument(sanitize, win, dom.window.document);
+   expect(check()).toBe(false);
+   expect(calls).toBeLessThan(5);
+   const last = dom.window.document.getElementById('last')!;
+   for (const name of ['href', 'data-url', 'data-apply-href', 'xlink:href', 'formaction', 'poster', 'srcset']) {
+    last.setAttribute(name, signed);
+    expect(check(), name).toBe(true);
+    last.setAttribute(name, '/a/');
+    expect(check(), name).toBe(false);
+   }
+   // getAttribute() cannot read this one back from an HTML element.
+   last.setAttributeNS(null, 'HREF', signed);
+   expect(check()).toBe(true);
+  } finally { dom.window.close(); }
+ });
+ it('takes no shortcut for a path the sanitizer would change', () => {
+  const dom = new JSDOM('<!doctype html><body><a>x</a></body>', { url: 'https://frontaliereticino.ch/' });
+  try {
+   const link = dom.window.document.querySelector('a')!;
+   const win = dom.window as unknown as PrivacyWindow;
+   const changed = (value: string) => sanitizeTelemetryProperties({ page_location: value }).page_location !== value;
+   for (const value of [
+    '/a/', '/a/b.html', 'https://frontaliereticino.ch/a/', 'https://cdn.frontaliereticino.ch/x.js',
+    '//user:pw@example.test/', '/a/?ac=1', '/a/#ac=1', '/a/\n?token=1', 'https://frontaliereticino.ch@example.test/a/',
+    'https://frontaliereticino.ch.example.test/?email=a%40b.test', 'https://u:p@frontaliereticino.ch/a/', '/a/%E0%A4%A?ne=1', '/a/#%E0%A4%A',
+   ]) {
+    link.setAttribute('href', value);
+    expect(isSensitiveThirdPartyDocument(sanitizeTelemetryProperties, win, dom.window.document), value).toBe(changed(value));
+   }
   } finally { dom.window.close(); }
  });
  it.each(['srcset', 'imagesrcset'])('attests each %s URL candidate without splitting SVG data or descriptors', (attribute) => {
@@ -194,7 +233,7 @@ describe('signed-origin autonomous SDK startup', () => {
    }
    const constants = await server.ssrLoadModule('/build-plugins/constants.ts');
    expect(constants.ADSENSE_LOADER_CONTENT).toBe(ADSENSE_LOADER_CONTENT);
-   expect(constants.PARTNERIZE_TAG_CONTENT).toBe(PARTNERIZE_TAG_CONTENT);
+   expect(constants.META_PIXEL_LOADER_CONTENT).toBe(META_PIXEL_LOADER_CONTENT);
   } finally { await server.close(); }
  });
  it('imports and compiles in a mixed DOM/Node realm without loading esbuild JS', () => {
@@ -274,7 +313,7 @@ describe('signed-origin autonomous SDK startup', () => {
    expect(dom.window.document.querySelector('script[src*="adsbygoogle.js"]')).toBe(null);
   } finally { dom.window.close(); }
  });
- it.each([['Ads', ADSENSE_LOADER_CONTENT], ['Partnerize', PARTNERIZE_TAG_CONTENT]])('%s real bootstrap performs no work on a signed document, including retries', (_name, source) => {
+ it.each([['Ads', ADSENSE_LOADER_CONTENT]])('%s real bootstrap performs no work on a signed document, including retries', (_name, source) => {
   const win = browser();
   let touched = 0;
   const doc = new Proxy({ referrer: '' }, { get(target, key) {
@@ -351,68 +390,12 @@ describe('signed-origin autonomous SDK startup', () => {
    expect(isSensitiveThirdPartyDocument(sanitizeTelemetryProperties, win, { referrer: '' }, true)).toBe(true);
   } finally { dom.window.close(); }
  });
- it('keeps Partnerize vendor initialization on ordinary documents', async () => {
-  const win = browser(clean) as PrivacyWindow & Record<string, unknown>;
-  const appended: Array<Record<string, unknown>> = [];
-  const listeners: Record<string, () => void> = {};
-  const requests: Array<{ url: string; body: string }> = [];
-  Object.assign(win, { crypto: { subtle: { digest: async () => new ArrayBuffer(20) } } });
-  const doc = {
-   referrer: '', querySelectorAll: () => [], readyState: 'loading', createElement: () => ({}),
-   body: { appendChild: (script: Record<string, unknown>) => appended.push(script) },
-   addEventListener: (event: string, cb: () => void) => { listeners[event] = cb; },
-  };
-  const context = vm.createContext({ window: win, document: doc, URL, URLSearchParams, TextEncoder,
-   fetch: async (url: string, options: { body: string }) => { requests.push({ url, body: options.body }); },
-  });
-  vm.runInContext(PARTNERIZE_TAG_CONTENT, context);
-  expect(appended).toHaveLength(0);
-  listeners.DOMContentLoaded();
-  for (let i = 0; i < 8; i++) await Promise.resolve();
-  expect(appended).toHaveLength(1);
-  (appended[0].onload as () => void)();
-  expect(JSON.parse(requests[0].body).url).toBe(clean);
- });
- it('starts deferred Partnerize once after DOMContentLoaded and a clean mutation, then disconnects', async () => {
-  const dom = new JSDOM('<!doctype html><body><iframe></iframe></body>', { url: signed, runScripts: 'outside-only' });
-  try {
-   let disconnected = 0;
-   const requests: Array<{ body: string }> = [];
-   const NativeObserver = dom.window.MutationObserver;
-   Object.defineProperty(dom.window, 'MutationObserver', { value: class extends NativeObserver {
-    disconnect() { disconnected++; super.disconnect(); }
-   } });
-   Object.defineProperty(dom.window, 'crypto', { value: { subtle: { digest: async () => new ArrayBuffer(20) } } });
-   Object.assign(dom.window, { TextEncoder, fetch: async (_url: string, options: { body: string }) => { requests.push(options); } });
-   const frame = dom.window.document.querySelector('iframe')!;
-   frame.src = `https://ads.example.test/frame?url=${encodeURIComponent(signed)}`;
-   const context = dom.getInternalVMContext();
-   vm.runInContext(THIRD_PARTY_DOCUMENT_INITIAL_GUARD, context);
-   vm.runInContext(PARTNERIZE_TAG_CONTENT, context);
-   await Promise.resolve(); await Promise.resolve();
-   expect(dom.window.document.readyState).toBe('complete');
-   dom.reconfigure({ url: clean });
-   dom.window.document.body.setAttribute('data-retry', 'still-unsafe');
-   await Promise.resolve();
-   expect(dom.window.document.querySelectorAll('script')).toHaveLength(0);
-   frame.remove();
-   for (let i = 0; i < 8; i++) await Promise.resolve();
-   vm.runInContext(PARTNERIZE_TAG_CONTENT, context);
-   dom.window.dispatchEvent(new dom.window.Event('popstate'));
-   expect(dom.window.document.querySelectorAll('script')).toHaveLength(1);
-   expect(disconnected).toBe(1);
-   dom.window.document.querySelector('script')!.dispatchEvent(new dom.window.Event('load'));
-   expect(requests).toHaveLength(1);
-   expect(JSON.parse(requests[0].body).url).toBe(clean);
-  } finally { dom.window.close(); }
- });
  it('publishes hash-bound protected assets plus stable aliases', () => {
   const files = new Map(listStaticScriptFiles());
   for (const [name, source, stable] of [
    [GTAG_INIT_VERSIONED_FILENAME, GTAG_INIT_CONTENT, GTAG_INIT_FILENAME],
    [AD_RECOVERY_VERSIONED_FILENAME, AD_RECOVERY_CONTENT, AD_RECOVERY_FILENAME],
    [ADSENSE_LOADER_VERSIONED_FILENAME, ADSENSE_LOADER_CONTENT, ADSENSE_LOADER_FILENAME],
-   [PARTNERIZE_TAG_VERSIONED_FILENAME, PARTNERIZE_TAG_CONTENT, PARTNERIZE_TAG_FILENAME],
    [META_PIXEL_LOADER_VERSIONED_FILENAME, META_PIXEL_LOADER_CONTENT, META_PIXEL_LOADER_FILENAME],
   ] as const) {
    expect(name).toContain(createHash('sha256').update(source).digest('hex').slice(0, 12));
@@ -422,9 +405,9 @@ describe('signed-origin autonomous SDK startup', () => {
   expect(GTAG_SNIPPET).toContain(`<script defer src="/assets/${GTAG_INIT_FILENAME}"></script>`);
   expect(AD_RECOVERY_SNIPPET).toBe(`<script defer data-cfasync="false" src="/assets/${AD_RECOVERY_FILENAME}"></script>`);
   expect(ADSENSE_LAZY_LOADER).toBe(`<script defer src="/assets/${ADSENSE_LOADER_FILENAME}"></script>`);
-  expect(PARTNERIZE_TAG_SNIPPET).toBe(`<script>${THIRD_PARTY_DOCUMENT_INITIAL_GUARD}</script><script defer src="/assets/${PARTNERIZE_TAG_FILENAME}"></script>`);
+  expect(THIRD_PARTY_DOCUMENT_GUARD_SNIPPET).toBe(`<script>${THIRD_PARTY_DOCUMENT_INITIAL_GUARD}</script>`);
   expect(META_PIXEL_BASE_CODE).toContain(`<script defer src="/assets/${META_PIXEL_LOADER_FILENAME}"></script>`);
-  expect([GTAG_SNIPPET, AD_RECOVERY_SNIPPET, ADSENSE_LAZY_LOADER, PARTNERIZE_TAG_SNIPPET, META_PIXEL_BASE_CODE].join('\n'))
+  expect([GTAG_SNIPPET, AD_RECOVERY_SNIPPET, ADSENSE_LAZY_LOADER, THIRD_PARTY_DOCUMENT_GUARD_SNIPPET, META_PIXEL_BASE_CODE].join('\n'))
    .not.toMatch(/(?:gtag-init|site-support|adsense-loader|partnerize-tag|meta-pixel-base-code)-[a-f0-9]{12}\.js/);
   expect(THIRD_PARTY_DOCUMENT_INITIAL_GUARD).not.toContain('</script');
   expect(THIRD_PARTY_DOCUMENT_INITIAL_GUARD).not.toContain('**');
@@ -446,16 +429,16 @@ describe('signed-origin autonomous SDK startup', () => {
   vm.runInContext(THIRD_PARTY_DOCUMENT_INITIAL_GUARD, context);
   win.location.href = clean;
   // The deferred producer arrives after React has redeemed and cleaned the URL.
-  vm.runInContext(PARTNERIZE_TAG_CONTENT, context);
+  vm.runInContext(ADSENSE_LOADER_CONTENT, context);
   expect(win.__FT_SENSITIVE_DOCUMENT__).toBe(true);
   expect(win.location.href).toBe(clean);
  });
- it('transforms root HTML to the same inline guard and deferred producer before React', () => {
+ it('transforms root HTML to the same inline guard before React', () => {
   const source = readFileSync(new NodeURL('../index.html', import.meta.url), 'utf8');
   const hook = staticScriptsPlugin('.').transformIndexHtml as { handler: (html: string) => string };
   const html = hook.handler(source);
-  expect(html).toContain(PARTNERIZE_TAG_SNIPPET);
-  expect(html).not.toContain('<script src="/assets/partnerize-tag.js"></script>');
-  expect(html.indexOf(PARTNERIZE_TAG_SNIPPET)).toBeLessThan(html.indexOf('type="module"'));
+  expect(html).toContain(THIRD_PARTY_DOCUMENT_GUARD_SNIPPET);
+  expect(html).not.toContain('<!-- third-party-document-guard -->');
+  expect(html.indexOf(THIRD_PARTY_DOCUMENT_GUARD_SNIPPET)).toBeLessThan(html.indexOf('type="module"'));
  });
 });

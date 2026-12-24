@@ -25,7 +25,8 @@ describe('paths served from the edge dataset', () => {
     expect(read('jobOrphanBridgePlugin.ts')).toMatch(/if \(isEdgeServedPath\(orphanPath\)/);
     const jobs = read('jobsSeoPagesPlugin.ts');
     expect(jobs).toContain('resetEdgeServedPaths(expiredJobEdgeStaticSkipPaths)');
-    const selfHeal = jobs.indexOf('const html = buildHistoricalArchiveHtml(slug, relPath, locale, archive, hreflangLinks);');
+    const selfHeal = jobs.indexOf('buildHistoricalArchiveHtml(slug, relPath, locale, archive, hreflangLinks)');
+    expect(selfHeal).toBeGreaterThan(0);
     expect(jobs.lastIndexOf('if (expiredJobEdgeStaticSkipPaths.has(withSlash(relPath))) continue;', selfHeal)).toBeGreaterThan(0);
   });
 

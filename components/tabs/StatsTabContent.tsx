@@ -4,6 +4,7 @@ import { lazyRetry } from '@/services/lazyRetry';
 import { useTranslation } from '@/services/i18n';
 import { useNavigation } from '@/services/NavigationContext';
 import DataFreshness from '@/components/shared/DataFreshness';
+import { TitledSection } from '@/components/shared/StaticPageFrame';
 import { buildFuelTodayPath } from '@/build-plugins/fuelDailyData';
 import { buildHealthPremiumsCantonPath } from '@/build-plugins/shared/healthPremiumsPaths';
 import { buildHubPath as buildJobMarketHubPath } from '@/build-plugins/jobMarketSnapshotData';
@@ -62,9 +63,11 @@ export default function StatsTabContent() {
 
  return (
  <div className="max-w-7xl mx-auto">
+ <TitledSection title={(
  <div data-speakable>
  <h1 className="text-base sm:text-2xl font-bold font-display text-heading mb-2 sm:mb-4">{t('seoContent.stats.title')}</h1>
  </div>
+ )}>
  <DataFreshness lastUpdated="2026-04" source={t('freshness.source.bfs')} sourceUrl={`https://www.bfs.admin.ch/${locale}/`} variant="badge" />
  <Suspense fallback={<div className="min-h-[44px]" />}>
  <SeoContentBlock context="stats" />
@@ -127,6 +130,7 @@ export default function StatsTabContent() {
  <Suspense fallback={null}>
  <AdSenseBanner adSlot={AD_SLOTS.ARTICLE_END_MULTIPLEX.slot} adFormat={AD_SLOTS.ARTICLE_END_MULTIPLEX.format} className="mt-8 mb-4" />
  </Suspense>
+ </TitledSection>
  </div>
  );
 }

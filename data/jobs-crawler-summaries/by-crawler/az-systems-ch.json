@@ -1,12 +1,12 @@
 {
-  "detailCandidates": 1,
-  "detailGone": 1,
+  "detailCandidates": 0,
+  "detailGone": 0,
   "detailRejected": 0,
   "key": "az-systems-ch",
   "label": "AZ systems AG",
-  "generatedAt": "2026-12-22T23:56:04.102Z",
+  "generatedAt": "2026-12-23T23:44:59.292Z",
   "total": 0,
-  "discovered": 1,
+  "discovered": 0,
   "parsed": 0,
   "lastFetchOutcome": null,
   "fetchReceipt": {
@@ -14,32 +14,16 @@
     "seedUrls": [
       "https://www.az-systems.ch/jobs-karriere/offene-stellen"
     ],
-    "phase": "detail",
-    "pages": 6,
+    "phase": "listing",
+    "pages": 1,
     "httpStatuses": [
       {
         "status": 200,
         "url": "https://www.az-systems.ch/jobs-karriere/offene-stellen"
-      },
-      {
-        "status": 200,
-        "url": "https://www.az-systems.ch/"
-      },
-      {
-        "status": 200,
-        "url": "https://www.az-systems.ch/ueber-uns/kontakt-standort"
-      },
-      {
-        "status": 429,
-        "url": "https://www.az-systems.ch/impressum"
-      },
-      {
-        "status": 429,
-        "url": "https://www.az-systems.ch/jobs-karriere/offene-stellen/detail/techniker-in-gebaeudeautomation-msrl-1664"
       }
     ],
     "listingTerminalStatus": 200,
-    "listingCompletion": "complete",
+    "listingCompletion": "incomplete",
     "proxiedBy": [],
     "fetchOutcome": null,
     "fetchDetail": null
@@ -58,5 +42,5 @@
   "unchangedJobs": [],
   "earlyExit": true,
   "exitCode": 0,
-  "codeCommit": "cbf52739f56e314d3205c68d0f47f268591952cd"
+  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
 }

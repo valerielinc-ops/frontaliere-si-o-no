@@ -1,7 +1,7 @@
 {
   "crawlerKey": "spital-affoltern",
-  "assembledAt": "2026-12-22T21:03:41.736Z",
-  "runId": "179797323929966220",
+  "assembledAt": "2026-12-23T21:02:01.521Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "spital-affoltern-e37eeab3e64b",
@@ -34,7 +34,7 @@
       "url": "https://jobs.dualoo.com/portal/vnt8c9rs/1bda14aa-42d9-45d4-9ff6-f32d38294fe3/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:02:25.359Z",
+      "crawledAt": "2026-12-23T21:01:49.773Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -70,16 +70,16 @@
         ]
       },
       "firstSeenAt": "2026-05-19T12:20:55.386Z",
-      "salaryMin": 91500,
-      "salaryMax": 128000,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
-          "maxValue": 128000,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
@@ -99,7 +99,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T21:02:25.359Z",
+      "validThrough": "2027-01-22T21:01:49.773Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -134,7 +134,7 @@
       "url": "https://jobs.dualoo.com/portal/vnt8c9rs/136a014d-f8f4-4ecb-b089-97b2378f4299/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:02:25.009Z",
+      "crawledAt": "2026-12-23T21:01:49.430Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -168,16 +168,16 @@
         ]
       },
       "firstSeenAt": "2026-05-19T12:20:54.961Z",
-      "salaryMin": 82000,
-      "salaryMax": 114500,
+      "salaryMin": 25100,
+      "salaryMax": 30100,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 82000,
-          "maxValue": 114500,
+          "minValue": 25100,
+          "maxValue": 30100,
           "unitText": "YEAR"
         }
       },
@@ -197,7 +197,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T21:02:25.009Z",
+      "validThrough": "2027-01-22T21:01:49.430Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -231,7 +231,7 @@
       "url": "https://jobs.dualoo.com/portal/gjjv3bg7/f2d5386e-9fd2-49a7-9fbe-b2f97dbb9f7d/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:02:24.657Z",
+      "crawledAt": "2026-12-23T21:01:49.099Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -294,7 +294,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-04T21:02:24.657Z",
+      "validThrough": "2027-03-04T21:01:49.099Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -328,7 +328,7 @@
       "url": "https://jobs.dualoo.com/portal/gjjv3bg7/941b14fa-94c6-4b62-8f55-8f2df550fa44/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:02:23.970Z",
+      "crawledAt": "2026-12-23T21:01:48.423Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -377,7 +377,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-28T21:02:23.970Z",
+      "validThrough": "2027-01-28T21:01:48.423Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -412,7 +412,7 @@
       "url": "https://jobs.dualoo.com/portal/f1il0n9x/3dbcec80-f6bc-42b9-81f5-31b6fc1e91a4/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:02:23.633Z",
+      "crawledAt": "2026-12-23T21:01:48.095Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -486,7 +486,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T21:02:23.633Z",
+      "validThrough": "2027-03-15T21:01:48.095Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -521,7 +521,7 @@
       "url": "https://jobs.dualoo.com/portal/f1il0n9x/69c7875b-2530-455d-afd7-f0a1088eec7b/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:02:22.972Z",
+      "crawledAt": "2026-12-23T21:01:47.409Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -590,7 +590,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-23T21:02:22.972Z",
+      "validThrough": "2027-02-23T21:01:47.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -625,7 +625,7 @@
       "url": "https://jobs.dualoo.com/portal/f1il0n9x/2dea1b35-f416-4ba9-a51b-33c1de2da84a/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:02:22.634Z",
+      "crawledAt": "2026-12-23T21:01:47.083Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -701,7 +701,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T21:02:22.634Z",
+      "validThrough": "2027-01-22T21:01:47.083Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -736,7 +736,7 @@
       "url": "https://jobs.dualoo.com/portal/f1il0n9x/07631314-cb5e-460a-8118-566af3c540a4/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:02:22.301Z",
+      "crawledAt": "2026-12-23T21:01:46.741Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -810,7 +810,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-09T21:02:22.301Z",
+      "validThrough": "2027-03-09T21:01:46.741Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -845,7 +845,7 @@
       "url": "https://jobs.dualoo.com/portal/f1il0n9x/c03cdaaf-bcfe-46a9-8853-83077d3b6790/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:02:21.960Z",
+      "crawledAt": "2026-12-23T21:01:46.414Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -908,8 +908,114 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T21:02:21.960Z",
+      "validThrough": "2027-01-22T21:01:46.414Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "spital-affoltern-b7256a4bd0a9",
+      "slug": "specialista-diplomato-sss-in-radiologia-medico-tecnica-con-funzione-aggiuntiva-di-vicedirettore-della-radiologia-spital",
+      "slugByLocale": {
+        "de": "dipl-fachperson-hf-fur-medizinisch-technische-radiologie-mit-zusatzfunktion-als-stv",
+        "it": "specialista-diplomato-sss-in-radiologia-medico-tecnica-con-funzione-aggiuntiva-di-vicedirettore-della-radiologia-spital",
+        "en": "graduate-specialist-in-medical-technical-radiology-hf-with-additional-role-as-deputy-head-of-radiology-spital-affoltern",
+        "fr": "specialiste-diplome-e-es-en-radiologie-medico-technique-avec-fonction-supplementaire-d-adjoint-e-au-chef-du-service-de"
+      },
+      "company": "Spital Affoltern AG",
+      "companyKey": "spital-affoltern",
+      "companyDomain": "spitalaffoltern.ch",
+      "title": "Dipl. Fachperson HF für medizinisch-technische Radiologie mit Zusatzfunktion als Stv. Leitung Radiologie",
+      "titleByLocale": {
+        "de": "Dipl. Fachperson HF für medizinisch-technische Radiologie mit Zusatzfunktion als Stv. Leitung Radiologie",
+        "it": "Specialista diplomato SSS in radiologia medico-tecnica con funzione aggiuntiva di vicedirettore della radiologia",
+        "en": "Graduate Specialist in Medical-Technical Radiology (HF) with additional role as Deputy Head of Radiology",
+        "fr": "Spécialiste diplômé(e) ES en radiologie médico-technique avec fonction supplémentaire d’adjoint(e) au chef du service de radiologie"
+      },
+      "description": "Sie möchten Ihr Fachwissen in der Radiologie mit Führungsverantwortung verbinden und die Weiterentwicklung einer Abteilung aktiv mitgestalten? Bei uns erwarten Sie ein überschaubares Team, kurze Entscheidungswege und Raum für eigene Ideen. Unsere Radiologie bietet ein vielseitiges diagnostisches Spektrum für ambulante und stationäre Patientinnen und Patienten und stellt zudem die radiologische Versorgung unseres Notfallzentrums 24/7 sicher. Gemeinsam mit den Radiologinnen und Radiologen der Adus Radiologie AG (Unilabs RIMED) gewährleisten unsere Radiologie-Fachpersonen eine professionelle und qualitativ hochwertige radiologische Diagnostik. Ihre Aufgaben\n• Stellvertretende fachliche und personelle Führung der rund 7 Mitarbeitenden\n• Planung und Organisation der Arbeitsabläufe sowie bedarfsgerechte Personaleinsatzplanung\n• Mitwirkung bei der Personalrekrutierung, Einführung und Entwicklung von Mitarbeitenden\n• Selbstständige Vorbereitung und Durchführung von:\n• MR-Untersuchungen am 1.5-Tesla-MR (Philips)\n• Multislice-CT-Untersuchungen (Philips)\n• konventionellen Röntgenuntersuchungen\n• Assistenz bei radiologischen Interventionen\n• Mitgestaltung der fachlichen und organisatorischen Weiterentwicklung der Radiologie\n• Sicherstellung einer hohen diagnostischen Qualität und eines wirtschaftlichen Ressourceneinsatzes\n• Datenverwaltung und Dokumentation in RIS/PACS/Medavis\n• Mitwirkung im Schichtdienst sowie Übernahme von Pikettdiensten während der Nacht Ihr Profil\n• Abschluss als Dipl. Fachperson für medizinisch-technische Radiologie HF (FMTRA) oder eine gleichwertige, in der Schweiz anerkannte Ausbildung\n• Erste Führungserfahrung oder Motivation, sich in einer Führungsfunktion weiterzuentwickeln\n• Fundierte Erfahrung in der Computertomographie und Magnetresonanztomografie\n• Organisationstalent, vorausschauendes Handeln und betriebswirtschaftliches Denken\n• Selbstständige, zuverlässige und verantwortungsbewusste Arbeitsweise\n• Ausgeprägte Sozial-, Kommunikations- und Teamkompetenz\n• Freude an der interprofessionellen Zusammenarbeit, der Prozessoptimierung und der aktiven Mitgestaltung von Veränderungen Unsere Kultur – Ihre Benefits «Bi öis kännt mer sich no»: Bei uns ist es familiär und persönlich. Als Teil des Teams des Spitals Affoltern profitieren Sie ausserdem von attraktiven Anstellungsbedingungen und zahlreichen Fringe Benefits: Jokertag, Einkaufsvorteile und zwei Abos für Gratis-Eintritte in die FORTYSEVEN Wellness-Therme sind nur ein paar Beispiele unserer Fringe Benefits . Über uns Das Spital Affoltern ist der grösste Arbeitgeber und Ausbildungsbetrieb im Knonauer Amt. Rund 550 Mitarbeitende setzen sich bei uns täglich für das Wohl der Patientinnen und Patienten ein. Erfahren Sie mehr über uns in unserem Portrait . Fragen zum Jobinhalt? Spital Affoltern AG Julia Annoscia-Rischkov, Leiterin MTRA Radiologie E-Mail julia.annoscia-rischkov@spitalaffoltern.ch Telefonnummer +41 44 714 26 39 Kontakt Personalabteilung Anahí Bandinu Sachbearbeiterin Personal Spital Affoltern AG Telefon: +41 44 714 26 54",
+      "descriptionByLocale": {
+        "de": "Sie möchten Ihr Fachwissen in der Radiologie mit Führungsverantwortung verbinden und die Weiterentwicklung einer Abteilung aktiv mitgestalten? Bei uns erwarten Sie ein überschaubares Team, kurze Entscheidungswege und Raum für eigene Ideen. Unsere Radiologie bietet ein vielseitiges diagnostisches Spektrum für ambulante und stationäre Patientinnen und Patienten und stellt zudem die radiologische Versorgung unseres Notfallzentrums 24/7 sicher. Gemeinsam mit den Radiologinnen und Radiologen der Adus Radiologie AG (Unilabs RIMED) gewährleisten unsere Radiologie-Fachpersonen eine professionelle und qualitativ hochwertige radiologische Diagnostik. Ihre Aufgaben\n• Stellvertretende fachliche und personelle Führung der rund 7 Mitarbeitenden\n• Planung und Organisation der Arbeitsabläufe sowie bedarfsgerechte Personaleinsatzplanung\n• Mitwirkung bei der Personalrekrutierung, Einführung und Entwicklung von Mitarbeitenden\n• Selbstständige Vorbereitung und Durchführung von:\n• MR-Untersuchungen am 1.5-Tesla-MR (Philips)\n• Multislice-CT-Untersuchungen (Philips)\n• konventionellen Röntgenuntersuchungen\n• Assistenz bei radiologischen Interventionen\n• Mitgestaltung der fachlichen und organisatorischen Weiterentwicklung der Radiologie\n• Sicherstellung einer hohen diagnostischen Qualität und eines wirtschaftlichen Ressourceneinsatzes\n• Datenverwaltung und Dokumentation in RIS/PACS/Medavis\n• Mitwirkung im Schichtdienst sowie Übernahme von Pikettdiensten während der Nacht Ihr Profil\n• Abschluss als Dipl. Fachperson für medizinisch-technische Radiologie HF (FMTRA) oder eine gleichwertige, in der Schweiz anerkannte Ausbildung\n• Erste Führungserfahrung oder Motivation, sich in einer Führungsfunktion weiterzuentwickeln\n• Fundierte Erfahrung in der Computertomographie und Magnetresonanztomografie\n• Organisationstalent, vorausschauendes Handeln und betriebswirtschaftliches Denken\n• Selbstständige, zuverlässige und verantwortungsbewusste Arbeitsweise\n• Ausgeprägte Sozial-, Kommunikations- und Teamkompetenz\n• Freude an der interprofessionellen Zusammenarbeit, der Prozessoptimierung und der aktiven Mitgestaltung von Veränderungen Unsere Kultur – Ihre Benefits «Bi öis kännt mer sich no»: Bei uns ist es familiär und persönlich. Als Teil des Teams des Spitals Affoltern profitieren Sie ausserdem von attraktiven Anstellungsbedingungen und zahlreichen Fringe Benefits: Jokertag, Einkaufsvorteile und zwei Abos für Gratis-Eintritte in die FORTYSEVEN Wellness-Therme sind nur ein paar Beispiele unserer Fringe Benefits . Über uns Das Spital Affoltern ist der grösste Arbeitgeber und Ausbildungsbetrieb im Knonauer Amt. Rund 550 Mitarbeitende setzen sich bei uns täglich für das Wohl der Patientinnen und Patienten ein. Erfahren Sie mehr über uns in unserem Portrait . Fragen zum Jobinhalt? Spital Affoltern AG Julia Annoscia-Rischkov, Leiterin MTRA Radiologie E-Mail julia.annoscia-rischkov@spitalaffoltern.ch Telefonnummer +41 44 714 26 39 Kontakt Personalabteilung Anahí Bandinu Sachbearbeiterin Personal Spital Affoltern AG Telefon: +41 44 714 26 54",
+        "it": "Vorresti combinare la tua esperienza in radiologia con la responsabilità della leadership e plasmare attivamente l'ulteriore sviluppo di un dipartimento? Con noi ci si aspetta un team gestibile, brevi percorsi decisionali e spazio per le proprie idee. La nostra radiologia offre uno spettro diagnostico versatile per i pazienti ambulatoriali e malati e garantisce anche la cura radiologica del nostro centro di emergenza 24/7. Insieme ai radiologi di Adus Radiologie AG (Unilabs RIMED), i nostri specialisti di radiologia garantiscono una diagnostica radiologica professionale e di alta qualità. I loro compiti\n• Gestione tecnica e personale aggiunto dei circa 7 dipendenti\n• Pianificazione e organizzazione dei processi di lavoro e pianificazione del personale basata sulle esigenze\n• Partecipazione al reclutamento, introduzione e sviluppo dei dipendenti\n• Preparazione e realizzazione indipendenti di:\n• MR esami su 1.5 Tesla MR (Filipani)\n• Multislice CT esami (Filipani)\n• Esami convenzionali a raggi X\n• Assistenza in Interventi Radiologici\n• Partecipazione allo sviluppo professionale e organizzativo della radiologia\n• Garantire un'alta qualità diagnostica e un uso economico delle risorse\n• Gestione e documentazione dei dati in RIS/PACS/Medavis\n• Partecipazione al lavoro a turni oltre a prendere i servizi pikett durante la notte\n• Laurea come Dipl. Specialista di radiologia medico-tecnica HF (FMTRA) o formazione equivalente riconosciuta in Svizzera\n• Prima esperienza di leadership o motivazione per sviluppare una funzione di leadership\n• Esperienza sonora nella tomografia computerizzata e nella risonanza magnetica\n• Talenti organizzativi, azione previsionale e pensiero imprenditoriale\n• Lavoro autonomo, affidabile e responsabile\n• Forte capacità sociali, di comunicazione e di squadra\n• Gioia di cooperazione interprofessionale, ottimizzazione dei processi e partecipazione attiva al cambiamento La nostra cultura – I vostri benefici «Bi öis can mer no»: Con noi è famiglia e personale. Nell'ambito del team ospedaliero di Affoltern, potrete anche beneficiare di condizioni di lavoro interessanti e numerosi vantaggi di Fringe: Jokertag, vantaggi per lo shopping e due abbonamenti gratuiti di ammissione alla FORTYSEVEN Wellness Spa sono solo alcuni esempi dei nostri vantaggi Fringe. L'Ospedale Affoltern è il più grande datore di lavoro e società di formazione nell'Ufficio Knonau. Circa 550 dipendenti lavorano per il benessere dei pazienti ogni giorno. Scopri di più su di noi nel nostro ritratto. Domande sul contenuto del lavoro? Spital Affoltern AG Julia Annoscia-Rischkov, Responsabile Radiologia MTRA Email julia.annoscia-rischkov@spitalaffoltern.ch Numero di telefono +41 44 714 26 39 Contatto Dipartimento Risorse Umane Anahí Bandinu Personal Spital Affoltern AG Telefono: +41 44 714 26 54",
+        "en": "Would you like to combine your expertise in radiology with leadership responsibility and actively shape the further development of a department? With us you expect a manageable team, short decision paths and space for your own ideas. Our radiology offers a versatile diagnostic spectrum for outpatient and inpatient patients and also ensures the radiological care of our emergency center 24/7. Together with the radiologists of Adus Radiologie AG (Unilabs RIMED), our radiology specialists ensure professional and high-quality radiological diagnostics. Their tasks\n• Deputy technical and personnel management of the approximately 7 employees\n• Planning and organisation of work processes and needs-based personnel planning\n• Participation in recruitment, introduction and development of employees\n• Independent preparation and implementation of:\n• MR examinations on 1.5 Tesla MR (Philips)\n• Multislice CT examinations (Philips)\n• Conventional X-ray examinations\n• Assistance in Radiological Interventions\n• Participation in the professional and organizational development of radiology\n• Ensuring a high diagnostic quality and economical use of resources\n• Data management and documentation in RIS/PACS/Medavis\n• Participation in shift work as well as taking over pikett services during the night Your profile\n• Degree as a Dipl. Medical-technical radiology specialist HF (FMTRA) or equivalent training recognised in Switzerland\n• First leadership experience or motivation to develop in a leadership function\n• Sound experience in computed tomography and magnetic resonance imaging\n• Organizational talent, forward-looking action and business thinking\n• Self-employed, reliable and responsible work\n• Strong social, communication and team skills\n• Joy of interprofessional cooperation, process optimization and active participation in change Our culture – Your benefits «Bi öis can mer no»: With us it is family and personal. As part of the Affoltern hospital team, you will also benefit from attractive employment conditions and numerous Fringe Benefits: Jokertag, shopping benefits and two free admission subscriptions to the FORTYSEVEN Wellness Spa are just a few examples of our Fringe Benefits. The Hospital Affoltern is the largest employer and training company in the Knonau Office. Around 550 employees work for the well-being of patients every day. Find out more about us in our portrait. Questions about job content? Spital Affoltern AG Julia Annoscia-Rischkov, Head of MTRA Radiology Email julia.annoscia-rischkov@spitalaffoltern.ch Telephone number +41 44 714 26 39 Contact Human Resources Department Anahí Bandinu Personnel Manager Personal Spital Affoltern AG Telephone: +41 44 714 26 54",
+        "fr": "Aimeriez-vous combiner votre expertise en radiologie avec la responsabilité de leadership et façonner activement le développement d'un département? Avec nous vous attendez une équipe gérable, des chemins de décision courts et de l'espace pour vos propres idées. Notre radiologie offre un spectre de diagnostic polyvalent pour les patients externes et hospitalisés et assure également les soins radiologiques de notre centre d'urgence 24/7. Avec les radiologistes d'Adus Radiologie AG (Unilabs RImed), nos spécialistes en radiologie assurent un diagnostic radiologique professionnel et de haute qualité. Leurs tâches\n• Gestion technique et du personnel des quelque 7 employés\n• Planification et organisation des processus de travail et planification du personnel axée sur les besoins\n• Participation au recrutement, à l'introduction et au perfectionnement des employés\n• Préparation et mise en œuvre indépendantes :\n• Examens MR sur 1,5 Tesla MR (Philips)\n• Examens multislices (Philips)\n• Examens radiographiques conventionnels\n• Assistance aux interventions radiologiques\n• Participation au développement professionnel et organisationnel de la radiologie\n• Assurer une qualité diagnostique élevée et une utilisation économique des ressources\n• Gestion des données et documentation dans RIS/PACS/Medavis\n• Participation au travail posté et prise en charge des services de pikett pendant la nuit Votre profil\n• Diplôme de diplômé. Spécialiste en radiologie médicale-technique HF (FMTRA) ou formation équivalente reconnue en Suisse\n• Première expérience de leadership ou motivation à se développer dans une fonction de leadership\n• Expérience sonore en tomographie calculée et en imagerie par résonance magnétique\n• Les talents organisationnels, l'action prospective et la pensée d'entreprise\n• Travail indépendant, travail fiable et responsable\n• Fortes compétences sociales, en communication et en équipe\n• La joie de la coopération interprofessionnelle, de l'optimisation des processus et de la participation active au changement Notre culture – Vos avantages «Bi öis can mer no»: avec nous c'est familial et personnel. Dans le cadre de l'équipe hospitalière Affoltern, vous bénéficierez également de conditions d'emploi attrayantes et de nombreux avantages Fringe : Jokertag, avantages shopping et deux abonnements gratuits au FORTYSEVEN Wellness Spa ne sont que quelques exemples de nos avantages Fringe. L'hôpital Affoltern est le plus grand employeur et entreprise de formation du bureau de Knonau. Environ 550 employés travaillent chaque jour pour le bien-être des patients. En savoir plus sur nous dans notre portrait. Des questions sur le contenu du travail ? Spital Affoltern AG Julia Annoscia-Rischkov, responsable de la radiologie MTRA Email julia.annoscia-rischkov@spitalaffoltern.ch Numéro de téléphone +41 44 714 26 39 Contacter le service des ressources humaines Anahí Bandinu Responsable personnel Personal Spital Affoltern AG Téléphone: +41 44 714 26 54"
+      },
+      "location": "Affoltern am Albis",
+      "canton": "ZH",
+      "url": "https://jobs.dualoo.com/portal/ais9urem/ddd60597-7209-4014-8917-72da2c5fb262/detail?lang=DE",
+      "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-23T21:01:46.089Z",
+      "addressLocality": "Affoltern am Albis",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8910",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.dualoo.com/portal/ais9urem/ddd60597-7209-4014-8917-72da2c5fb262/detail?lang=DE",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-fachperson-hf-fur-medizinisch-technische-radiologie-mit-zusatzfunktion-als-stv",
+          "dipl-fachperson-hf-per-medizinisch-technische-radiologie-con-zusatzfunktion-come-stv-leitung-radiologie-spital-affoltern-ag-affoltern-am-albis"
+        ],
+        "en": [
+          "dipl-fachperson-hf-per-medizinisch-technische-radiologie-con-zusatzfunktion-come-stv-leitung-radiologie-spital-affoltern-ag-affoltern-am-albis",
+          "dipl-fachperson-hf-fur-medizinisch-technische-radiologie-mit-zusatzfunktion-als-stv"
+        ],
+        "fr": [
+          "dipl-fachperson-hf-per-medizinisch-technische-radiologie-con-zusatzfunktion-come-stv-leitung-radiologie-spital-affoltern-ag-affoltern-am-albis",
+          "dipl-fachperson-hf-fur-medizinisch-technische-radiologie-mit-zusatzfunktion-als-stv"
+        ],
+        "de": [
+          "dipl-fachperson-hf-per-medizinisch-technische-radiologie-con-zusatzfunktion-come-stv-leitung-radiologie-spital-affoltern-ag-affoltern-am-albis"
+        ]
+      },
+      "previousSlugs": [
+        "dipl-fachperson-hf-per-medizinisch-technische-radiologie-con-zusatzfunktion-come-stv-leitung-radiologie-spital-affoltern-ag-affoltern-am-albis",
+        "dipl-fachperson-hf-fur-medizinisch-technische-radiologie-mit-zusatzfunktion-als-stv"
+      ],
+      "salaryMin": 91500,
+      "salaryMax": 128000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 91500,
+          "maxValue": 128000,
+          "unitText": "YEAR"
+        }
+      },
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Spital Affoltern AG",
+        "streetAddress": "Sonnenbergstrasse 27",
+        "postalCode": "8910",
+        "registeredName": "Spital Affoltern AG",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "8910",
+        "addressLocality": "Affoltern am Albis",
+        "addressRegion": "ZH",
+        "checkedAt": "2026-11-09T15:43:28.819Z"
+      },
+      "streetAddress": "Sonnenbergstrasse 27",
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-03-23T21:01:46.089Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-23T21:01:46.089Z"
     },
     {
       "id": "spital-affoltern-89af686c9cc4",
@@ -943,7 +1049,7 @@
       "url": "https://jobs.dualoo.com/portal/9dfy7ms4/1ad84c57-9538-4def-902f-bd50e20beaae/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:02:21.630Z",
+      "crawledAt": "2026-12-23T21:01:45.752Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1008,7 +1114,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-01T21:02:21.630Z",
+      "validThrough": "2027-02-01T21:01:45.752Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1043,7 +1149,7 @@
       "url": "https://jobs.dualoo.com/portal/9dfy7ms4/f75b141e-bb7f-4f1f-be7b-86f436b9408e/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:02:21.298Z",
+      "crawledAt": "2026-12-23T21:01:45.411Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1108,7 +1214,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-04T21:02:21.298Z",
+      "validThrough": "2027-03-04T21:01:45.411Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1142,7 +1248,7 @@
       "url": "https://jobs.dualoo.com/portal/9dfy7ms4/1421f34e-3082-4abb-8f29-b5aa2652599d/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:02:20.960Z",
+      "crawledAt": "2026-12-23T21:01:45.070Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1205,7 +1311,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T21:02:20.960Z",
+      "validThrough": "2027-01-22T21:01:45.070Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1240,7 +1346,7 @@
       "url": "https://jobs.dualoo.com/portal/9dfy7ms4/260bbdf2-1a51-410e-a834-e8cc308bc259/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:02:20.635Z",
+      "crawledAt": "2026-12-23T21:01:44.746Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1310,7 +1416,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-17T21:02:20.635Z",
+      "validThrough": "2027-02-17T21:01:44.746Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1344,7 +1450,7 @@
       "url": "https://jobs.dualoo.com/portal/9dfy7ms4/250e4ede-4521-45c0-b16a-022687a04e34/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:02:19.962Z",
+      "crawledAt": "2026-12-23T21:01:44.031Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1409,7 +1515,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T21:02:19.962Z",
+      "validThrough": "2027-01-22T21:01:44.031Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1444,7 +1550,7 @@
       "url": "https://jobs.dualoo.com/portal/9dfy7ms4/0f42d627-4e48-4f26-b667-acac96d1a7cc/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:02:19.623Z",
+      "crawledAt": "2026-12-23T21:01:43.696Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1505,7 +1611,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-05T21:02:19.623Z",
+      "validThrough": "2027-02-05T21:01:43.696Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1539,7 +1645,7 @@
       "url": "https://jobs.dualoo.com/portal/9dfy7ms4/6427188a-22f4-4a57-b0d6-e0d4b488dcbb/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:02:19.296Z",
+      "crawledAt": "2026-12-23T21:01:43.345Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1604,7 +1710,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T21:02:19.296Z",
+      "validThrough": "2027-01-22T21:01:43.345Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1639,7 +1745,7 @@
       "url": "https://jobs.dualoo.com/portal/9dfy7ms4/8ac82ac9-4980-4323-96dd-adde8b4ba528/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:02:18.953Z",
+      "crawledAt": "2026-12-23T21:01:43.002Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1704,7 +1810,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T21:02:18.953Z",
+      "validThrough": "2027-01-22T21:01:43.002Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1739,7 +1845,7 @@
       "url": "https://jobs.dualoo.com/portal/9dfy7ms4/0c7dfa99-4204-49ca-a55f-a72fba9fa20e/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:02:18.620Z",
+      "crawledAt": "2026-12-23T21:01:42.670Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1813,7 +1919,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T21:02:18.620Z",
+      "validThrough": "2027-03-15T21:01:42.670Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1847,7 +1953,7 @@
       "url": "https://jobs.dualoo.com/portal/9dfy7ms4/5b8f0e31-bde0-4c38-a230-83815cbd5e7f/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:02:18.291Z",
+      "crawledAt": "2026-12-23T21:01:42.335Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1910,7 +2016,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T21:02:18.291Z",
+      "validThrough": "2027-01-22T21:01:42.335Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1945,7 +2051,7 @@
       "url": "https://jobs.dualoo.com/portal/9dfy7ms4/3872f6fc-56e2-4b2a-87b1-51b3de8a4c67/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:02:17.968Z",
+      "crawledAt": "2026-12-23T21:01:41.662Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2010,7 +2116,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-25T21:02:17.968Z",
+      "validThrough": "2027-02-25T21:01:41.662Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2045,7 +2151,7 @@
       "url": "https://jobs.dualoo.com/portal/9dfy7ms4/341211e5-4127-445d-8c60-94ee76bfa630/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:02:17.630Z",
+      "crawledAt": "2026-12-23T21:01:41.330Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2110,7 +2216,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-09T21:02:17.630Z",
+      "validThrough": "2027-02-09T21:01:41.330Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2145,7 +2251,7 @@
       "url": "https://jobs.dualoo.com/portal/9dfy7ms4/91de123b-3e5e-48e5-ac97-839fe294374a/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:02:16.963Z",
+      "crawledAt": "2026-12-23T21:01:40.631Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2225,7 +2331,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T21:02:16.963Z",
+      "validThrough": "2027-01-22T21:01:40.631Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2260,7 +2366,7 @@
       "url": "https://jobs.dualoo.com/portal/9dfy7ms4/b1d231e6-528b-478a-a874-ec6f8c796497/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:02:16.636Z",
+      "crawledAt": "2026-12-23T21:01:40.288Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2347,7 +2453,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T21:02:16.636Z",
+      "validThrough": "2027-01-22T21:01:40.288Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2382,7 +2488,7 @@
       "url": "https://jobs.dualoo.com/portal/9dfy7ms4/5e9f7eb0-f613-4905-a4ea-46af4ad3f117/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:02:16.314Z",
+      "crawledAt": "2026-12-23T21:01:39.949Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2445,7 +2551,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T21:02:16.314Z",
+      "validThrough": "2027-01-22T21:01:39.949Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2480,7 +2586,7 @@
       "url": "https://jobs.dualoo.com/portal/9dfy7ms4/cf41bdea-5876-497e-944f-ca4e378b9024/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:02:15.971Z",
+      "crawledAt": "2026-12-23T21:01:39.598Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2545,7 +2651,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T21:02:15.971Z",
+      "validThrough": "2027-03-18T21:01:39.598Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2579,7 +2685,7 @@
       "url": "https://jobs.dualoo.com/portal/8n6b8ihk/53073577-fa19-4d79-a116-f7599f2a53ea/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:02:15.645Z",
+      "crawledAt": "2026-12-23T21:01:39.251Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2661,7 +2767,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T21:02:15.645Z",
+      "validThrough": "2027-01-22T21:01:39.251Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2696,7 +2802,7 @@
       "url": "https://jobs.dualoo.com/portal/8n6b8ihk/bacff699-1a39-4ff6-9972-5f353f05cd9a/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:02:14.986Z",
+      "crawledAt": "2026-12-23T21:01:38.574Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2759,7 +2865,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T21:02:14.986Z",
+      "validThrough": "2027-01-22T21:01:38.574Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2793,7 +2899,7 @@
       "url": "https://jobs.dualoo.com/portal/8n6b8ihk/37adcc5b-6d64-4e96-bea0-053cce3bf824/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:02:14.321Z",
+      "crawledAt": "2026-12-23T21:01:37.858Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2856,7 +2962,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T21:02:14.321Z",
+      "validThrough": "2027-01-22T21:01:37.858Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2890,7 +2996,7 @@
       "url": "https://jobs.dualoo.com/portal/8n6b8ihk/7ce09f9e-ccb1-4b84-bd5c-45b51265f44d/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:02:13.984Z",
+      "crawledAt": "2026-12-23T21:01:37.514Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2960,7 +3066,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T21:02:13.984Z",
+      "validThrough": "2027-01-22T21:01:37.514Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2995,7 +3101,7 @@
       "url": "https://jobs.dualoo.com/portal/8n6b8ihk/d91e3355-7776-432e-a1a2-2cbc0ada6a82/detail?lang=DE",
       "source": "Spital Affoltern AG Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:02:13.308Z",
+      "crawledAt": "2026-12-23T21:01:36.823Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3065,7 +3171,7 @@
       },
       "streetAddress": "Sonnenbergstrasse 27",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T21:02:13.308Z",
+      "validThrough": "2027-03-15T21:01:36.823Z",
       "validThroughSource": "last-observed-window"
     }
   ]

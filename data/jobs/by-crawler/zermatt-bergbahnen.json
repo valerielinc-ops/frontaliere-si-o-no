@@ -1,7 +1,7 @@
 {
   "crawlerKey": "zermatt-bergbahnen",
-  "assembledAt": "2026-12-23T13:11:43.255Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T22:30:36.193Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "zermatt-bergbahnen-8e7bf31f6cd3",
@@ -49,7 +49,7 @@
       "applyUrl": "https://www.matterhornparadise.ch/de/ueber-uns/job-und-karriere/sales-project-manager_job_5323696",
       "source": "Zermatt Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:11:30.091Z",
+      "crawledAt": "2026-12-23T22:30:33.275Z",
       "requirementsByLocale": {
         "it": [
           "Formazione completata in Marketing/Vendite, economia aziendale o turismo",
@@ -119,7 +119,7 @@
       },
       "streetAddress": "Schluhmattstrasse 123",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T13:11:30.091Z",
+      "validThrough": "2027-03-15T22:30:33.275Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -168,7 +168,7 @@
       "applyUrl": "https://www.matterhornparadise.ch/de/ueber-uns/job-und-karriere/kuechenchef-kuechenchefin-im-tagesbetrieb_job_5225639",
       "source": "Zermatt Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:11:29.515Z",
+      "crawledAt": "2026-12-23T22:30:32.962Z",
       "previousSlugs": [
         "kuchenchef-kuchenchefin-im-tagesbetrieb-zermatt-zermatt-bergbahnen"
       ],
@@ -214,7 +214,7 @@
       },
       "streetAddress": "Schluhmattstrasse 123",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T13:11:29.515Z",
+      "validThrough": "2027-01-22T22:30:32.962Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -263,7 +263,7 @@
       "applyUrl": "https://www.matterhornparadise.ch/de/ueber-uns/job-und-karriere/lehrstelle-metallbauer-in-efz_job_4602024",
       "source": "Zermatt Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:11:28.856Z",
+      "crawledAt": "2026-12-23T22:30:32.650Z",
       "previousSlugs": [
         "lehrstelle-metallbauer-in-efz-zermatt-zermatt-bergbahnen"
       ],
@@ -279,8 +279,8 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:31:18.507Z",
-      "salaryMin": 49000,
-      "salaryMax": 74500,
+      "salaryMin": 9000,
+      "salaryMax": 18000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -288,8 +288,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 49000,
-          "maxValue": 74500,
+          "minValue": 9000,
+          "maxValue": 18000,
           "unitText": "YEAR"
         }
       },
@@ -309,7 +309,7 @@
       },
       "streetAddress": "Schluhmattstrasse 123",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-20T13:11:28.856Z",
+      "validThrough": "2027-02-19T22:30:32.650Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -358,7 +358,7 @@
       "applyUrl": "https://www.matterhornparadise.ch/de/ueber-uns/job-und-karriere/lehrstelle-seilbahnmechatroniker-in-efz_job_3704876",
       "source": "Zermatt Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:11:27.981Z",
+      "crawledAt": "2026-12-23T22:30:32.242Z",
       "previousSlugs": [
         "lehrstelle-seilbahnmechatroniker-in-efz-zermatt-zermatt-bergbahnen",
         "apprendistato-seilbahnmechatroniker-in-cfc-zermatt-bergbahnen-zermatt"
@@ -376,8 +376,8 @@
         ]
       },
       "firstSeenAt": "2026-11-18T21:45:52.335Z",
-      "salaryMin": 49000,
-      "salaryMax": 74500,
+      "salaryMin": 8400,
+      "salaryMax": 15600,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -385,8 +385,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 49000,
-          "maxValue": 74500,
+          "minValue": 8400,
+          "maxValue": 15600,
           "unitText": "YEAR"
         }
       },
@@ -406,7 +406,7 @@
       },
       "streetAddress": "Schluhmattstrasse 123",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-17T13:11:27.981Z",
+      "validThrough": "2027-02-16T22:30:32.242Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -455,7 +455,7 @@
       "applyUrl": "https://www.matterhornparadise.ch/de/ueber-uns/job-und-karriere/lehrstelle-polymechaniker-in-produktionsmechaniker-in_job_3700464",
       "source": "Zermatt Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:11:27.145Z",
+      "crawledAt": "2026-12-23T22:30:31.898Z",
       "previousSlugs": [
         "lehrstelle-polymechaniker-in-produktionsmechaniker-in-zermatt-bergbahnen-zermatt",
         "lehrstelle-polymechaniker-in-produktionsmechaniker-in-zermatt-zermatt-bergbahnen"
@@ -474,8 +474,8 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:31:16.771Z",
-      "salaryMin": 49000,
-      "salaryMax": 74500,
+      "salaryMin": 6800,
+      "salaryMax": 15200,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -483,8 +483,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 49000,
-          "maxValue": 74500,
+          "minValue": 6800,
+          "maxValue": 15200,
           "unitText": "YEAR"
         }
       },
@@ -504,7 +504,7 @@
       },
       "streetAddress": "Schluhmattstrasse 123",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-20T13:11:27.145Z",
+      "validThrough": "2027-02-19T22:30:31.898Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -553,7 +553,7 @@
       "applyUrl": "https://www.matterhornparadise.ch/de/ueber-uns/job-und-karriere/mitarbeitende-r-unterhalt-revision-gletscherlifte_job_3001261",
       "source": "Zermatt Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:11:26.306Z",
+      "crawledAt": "2026-12-23T22:30:31.562Z",
       "requirementsByLocale": {
         "it": [
           "Costituisce titolo preferenziale l'esperienza nella costruzione di funivie o impianti",
@@ -629,7 +629,7 @@
       },
       "streetAddress": "Schluhmattstrasse 123",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T13:11:26.306Z",
+      "validThrough": "2027-01-22T22:30:31.562Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -678,7 +678,7 @@
       "applyUrl": "https://www.matterhornparadise.ch/de/ueber-uns/job-und-karriere/elektroinstallateur-in-efz_job_3001247",
       "source": "Zermatt Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:11:25.271Z",
+      "crawledAt": "2026-12-23T22:30:31.196Z",
       "previousSlugs": [
         "elektroinstallateur-in-efz-zermatt-zermatt-bergbahnen"
       ],
@@ -724,7 +724,7 @@
       },
       "streetAddress": "Schluhmattstrasse 123",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T13:11:25.271Z",
+      "validThrough": "2027-01-22T22:30:31.196Z",
       "validThroughSource": "last-observed-window"
     }
   ]

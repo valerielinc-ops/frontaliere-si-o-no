@@ -1,7 +1,7 @@
 {
   "crawlerKey": "faulhaber",
-  "assembledAt": "2026-12-22T11:04:42.005Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-23T23:02:49.021Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "faulhaber-028f09a2a95b",
@@ -50,7 +50,7 @@
       "applyUrl": "https://jobs.faulhaber.com/HPv3.Jobs/faulhaber/stellenangebot/59216/Stage",
       "source": "Faulhaber Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-22T11:03:46.791Z",
+      "crawledAt": "2026-12-23T23:02:40.058Z",
       "previousSlugsByLocale": {
         "it": [
           "stage-faulhaber-croglio"
@@ -75,8 +75,8 @@
         "stage-faulhaber-croglio"
       ],
       "firstSeenAt": "2026-11-25T09:19:38.566Z",
-      "salaryMin": 41600,
-      "salaryMax": 63000,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -84,13 +84,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 41600,
-          "maxValue": 63000,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T11:03:46.791Z",
+      "validThrough": "2027-02-22T23:02:40.058Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -140,7 +140,7 @@
       "applyUrl": "https://jobs.faulhaber.com/HPv3.Jobs/faulhaber/stellenangebot/59562/Sachbearbeiter-in-operativer-Einkauf-80-100",
       "source": "Faulhaber Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:03:36.144Z",
+      "crawledAt": "2026-12-23T23:02:29.689Z",
       "previousSlugs": [
         "sachbearbeiter-in-operativer-einkauf-80-100-grenchen-faulhaber"
       ],
@@ -171,7 +171,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T11:03:36.144Z",
+      "validThrough": "2027-03-08T23:02:29.689Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -221,7 +221,7 @@
       "applyUrl": "https://jobs.faulhaber.com/HPv3.Jobs/faulhaber/stellenangebot/58860/Technical-Buyer-Category-Buyer-m-f-d",
       "source": "Faulhaber Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T11:03:26.186Z",
+      "crawledAt": "2026-12-23T23:02:19.929Z",
       "requirementsByLocale": {
         "it": [
           "Laurea in Ingegneria Elettrica, Elettronica, Meccatronica, Meccanica o Industriale",
@@ -284,7 +284,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T11:03:26.186Z",
+      "validThrough": "2027-03-14T23:02:19.929Z",
       "validThroughSource": "last-observed-window"
     }
   ]

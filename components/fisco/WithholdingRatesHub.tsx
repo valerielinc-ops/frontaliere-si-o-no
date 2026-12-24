@@ -21,6 +21,7 @@ import {
 } from '@/services/fisco/officialWithholdingTaxTables';
 import { buildPath } from '@/services/router';
 import { useLocale, type Locale } from '@/services/i18n';
+import { ToolTitle } from '@/components/shared/StaticPageFrame';
 
 type TableCode = 'A' | 'B' | 'C' | 'H';
 
@@ -519,10 +520,10 @@ function formatPercent(locale: Locale, value: number): string {
  }).format(value);
 }
 
-function computeRate(code: TableCode, income: number): number {
+function computeRate(code: TableCode, income: number, year: WithholdingTableYear): number {
  const scenario = SCENARIOS.find((item) => item.code === code)!;
  // Tariffa ufficiale AFC: il numero di figli e' gia' nel codice tariffa, nessuna riduzione a mano.
- return getTicinoTaxRate(income, scenario.state, scenario.children, scenario.spouseWorks).rate;
+ return getTicinoTaxRate(income, scenario.state, scenario.children, scenario.spouseWorks, false, year).rate;
 }
 
 export default function WithholdingRatesHub({ year = 2026 }: { year?: WithholdingTableYear }) {
@@ -538,7 +539,7 @@ export default function WithholdingRatesHub({ year = 2026 }: { year?: Withholdin
  <div className="space-y-6">
  {year === 2027 ? (
  <header>
- <h1 className="text-3xl font-bold font-display text-heading">{annualCopy.title}</h1>
+ <ToolTitle className="text-3xl font-bold font-display text-heading">{annualCopy.title}</ToolTitle>
  <p className="mt-3 max-w-4xl text-sm leading-7 text-body">{annualCopy.intro}</p>
  </header>
  ) : (
@@ -547,7 +548,7 @@ export default function WithholdingRatesHub({ year = 2026 }: { year?: Withholdin
  <Coins className="h-4 w-4" />
  {copy.badge}
  </div>
- <h1 className="mt-4 max-w-4xl text-3xl font-bold font-display leading-tight sm:text-4xl">{copy.title}</h1>
+ <ToolTitle className="mt-4 max-w-4xl text-3xl font-bold font-display leading-tight sm:text-4xl">{copy.title}</ToolTitle>
  <p className="mt-4 max-w-4xl text-sm leading-7 text-on-accent sm:text-base">{copy.intro}</p>
  <div className="mt-6 rounded-2xl border border-on-accent/20 bg-on-accent/10 p-4 text-sm leading-7 text-on-accent">
  {copy.disclaimer}
@@ -667,7 +668,7 @@ export default function WithholdingRatesHub({ year = 2026 }: { year?: Withholdin
  <td className="border-t border-edge px-4 py-4 text-sm text-subtle">{copy.cards[scenario.code].who}</td>
  {INCOME_STEPS.map((income) => (
  <td key={income} className="border-t border-edge px-4 py-4 text-sm font-semibold text-strong">
- {formatPercent(locale, computeRate(scenario.code, income))}
+ {formatPercent(locale, computeRate(scenario.code, income, year))}
  </td>
  ))}
  </tr>

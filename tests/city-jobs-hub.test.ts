@@ -9,6 +9,8 @@
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { parsePath, buildPath } from '@/services/router';
+import { getCantonCities, normalizeCitySlug } from '../build-plugins/shared/cantonCities';
+import { getCantonDisplayName } from '../build-plugins/shared/cantonDisplay';
 import {
   CITY_HUB_KEYS,
   CITY_HUB_SLUG,
@@ -62,17 +64,16 @@ describe('cityJobsHub — paths', () => {
   });
 });
 
-describe('cityJobsHub — SEO copy (F3a — CTR-optimized short titles)', () => {
+describe('cityJobsHub — SEO copy', () => {
   it('Italian title includes live count and city name', () => {
     const seo = buildCityHubSeo('it', 'lugano', 123, YEAR);
     expect(seo.title).toContain('Lugano');
     expect(seo.title).toContain('123');
     expect(seo.title).toContain(String(YEAR));
-    // F3a: short <title> uses "Lavoro {City}" to save chars.
-    expect(seo.title).toContain('Lavoro Lugano');
-    // OG title and H1 retain the verbose legacy "Offerte di Lavoro" phrasing.
+    // The words people search for, in their order: «offerte di lavoro a Lugano».
+    expect(seo.title).toContain('Offerte di lavoro a Lugano');
     expect(seo.ogT).toContain('Offerte di Lavoro');
-    expect(seo.h1).toBe('123 Offerte di Lavoro a Lugano');
+    expect(seo.h1).toBe('Offerte di lavoro a Lugano: 123 annunci attivi');
   });
 
   it('keeps title and og title free of decorative emoji at any count', () => {
@@ -86,7 +87,7 @@ describe('cityJobsHub — SEO copy (F3a — CTR-optimized short titles)', () => 
     const seo = buildCityHubSeo('it', 'mendrisio', 0, YEAR);
     expect(seo.title).not.toContain('🔥');
     expect(seo.title).not.toMatch(/— \d/);
-    expect(seo.h1).toBe('Offerte di Lavoro a Mendrisio');
+    expect(seo.h1).toBe('Offerte di lavoro a Mendrisio');
   });
 
   it('produces locale-appropriate copy for EN/DE/FR', () => {
@@ -261,19 +262,47 @@ describe('router — city hub URLs', () => {
 // /cerca-lavoro-basilea/pratteln/ must not say "in Ticino" / "Tessin".
 // ──────────────────────────────────────────────────────────────────────
 describe('buildCityHubSeo — non-TI cantonDisplay forwarded to title and meta', () => {
-  it('IT non-TI: title omits "in Ticino" pad when cantonDisplay is set', () => {
-    const tiPratteln = buildCityHubSeo('it', 'pratteln' as never, 3, YEAR);
-    const bsPratteln = buildCityHubSeo('it', 'pratteln' as never, 3, YEAR, 'Basilea Città');
-    // With no cantonDisplay, short titles fall back to "in Ticino" pad
-    // (preserves legacy TI behaviour). With cantonDisplay, the pad swaps to
-    // the actual canton — so the BS variant must not say "Ticino" anywhere.
+  it('IT: title names the canton of the town', () => {
+    const bsPratteln = buildCityHubSeo('it', 'pratteln' as never, 3, YEAR, { cantonDisplay: 'Basilea Città' });
     expect(bsPratteln.title).not.toContain('Ticino');
-    expect(bsPratteln.title).not.toContain('Tessin');
-    // If the IT title was short enough to trigger pad-to-min, verify the
-    // substitution actually happened.
-    if (tiPratteln.title.includes('in Ticino')) {
-      expect(bsPratteln.title).toContain('Basilea Città');
+    expect(bsPratteln.title).toContain('Pratteln (Basilea Città)');
+  });
+
+  it('says «città» where town and canton share the name, in every language', () => {
+    const titles = ([['it', 'Zurigo'], ['en', 'Zurich'], ['de', 'Zürich'], ['fr', 'Zurich']] as const).map(([locale, name]) => {
+      const seo = buildCityHubSeo(locale, 'zurich' as never, 3675, YEAR, { cantonDisplay: name, cityDisplay: name });
+      expect(seo.title.length).toBeLessThanOrEqual(60);
+      expect(seo.title).not.toContain(`(${name})`);
+      return seo.h1;
+    });
+    expect(titles[0]).toMatch(/^Offerte di lavoro a Zurigo città: 3.675 annunci attivi$/);
+    expect(titles[1]).toMatch(/^Jobs in Zurich city: /);
+    expect(titles[2]).toMatch(/^Stellenangebote in der Stadt Zürich: /);
+    expect(titles[3]).toMatch(/^Offres d’emploi à Zurich ville : /);
+  });
+
+  it('names in the description only the fields it is given, whole', () => {
+    const describeWith = (fields?: string[]) => buildCityHubSeo('it', 'lugano', 296, YEAR, { fields }).desc;
+    expect(describeWith(['infermieri', 'logistica'])).toContain('oggi: infermieri, logistica.');
+    expect(describeWith(['operatori socio-sanitari', 'sviluppatori software', 'apprendistato', 'impiegati di commercio']))
+      .toMatch(/oggi: operatori socio-sanitari[^.]*\. /);
+    expect(describeWith([])).toMatch(/aggiornate oggi, con [^.:]*sede[^.:]*\. /);
+    expect(describeWith()).toBe(describeWith([]));
+  });
+
+  it.each(['it', 'en', 'de', 'fr'] as const)('names no field and no update on the page of a town without jobs (%s)', (locale) => {
+    const usual = /sanità|banche|uffici|commercio|healthcare|banking|offices|retail|hospitality|Pflege|Banken|Büros|Handel|santé|banques|bureaux|commerce|infermieri|aggiornat|Oggi\.|updated|Today|Explore open|aktualisiert|Heute|Stellen entdecken|mises à jour|actualisées|À jour/i;
+    for (const canton of ['TI', 'GR', 'BE', 'BASILEA', 'NE']) for (const name of getCantonCities(canton)) {
+      const { desc } = buildCityHubSeo(locale, normalizeCitySlug(name) as never, 0, YEAR, {
+        cantonDisplay: getCantonDisplayName(canton, locale), cityDisplay: name, fields: ['infermieri'],
+      });
+      expect(desc.replace(name, '')).not.toMatch(usual);
+      expect(desc.length, desc).toBeGreaterThanOrEqual(120);
+      expect(desc.length, desc).toBeLessThanOrEqual(150);
     }
+    const pratteln = buildCityHubSeo(locale, 'pratteln' as never, 0, YEAR, { cantonDisplay: getCantonDisplayName('BASILEA', locale) }).desc;
+    expect(pratteln).toMatch({ it: /^Lavoro a Pratteln.*gli annunci più recenti del cantone/, en: /^Jobs in Pratteln.*newest openings in the canton/,
+      de: /^Jobs in Pratteln.*neuesten Stellen im Kanton/, fr: /^Emploi à Pratteln.*les plus récentes du canton/ }[locale]);
   });
 
   it('EN/DE/FR non-TI: title + meta substitute the actual canton', () => {
@@ -283,7 +312,7 @@ describe('buildCityHubSeo — non-TI cantonDisplay forwarded to title and meta',
       fr: 'Bâle-Ville',
     } as const;
     for (const locale of ['en', 'de', 'fr'] as const) {
-      const seo = buildCityHubSeo(locale, 'pratteln' as never, 3, YEAR, cantonByLocale[locale]);
+      const seo = buildCityHubSeo(locale, 'pratteln' as never, 3, YEAR, { cantonDisplay: cantonByLocale[locale] });
       expect(seo.title, `${locale} title`).not.toContain('Ticino');
       expect(seo.title, `${locale} title`).not.toContain('Tessin');
       expect(seo.title, `${locale} title`).toContain(cantonByLocale[locale]);
@@ -293,9 +322,9 @@ describe('buildCityHubSeo — non-TI cantonDisplay forwarded to title and meta',
     }
   });
 
-  it('TI callers (no 5th arg) keep legacy Ticino/Tessin copy — byte-identical guarantee', () => {
+  it('TI callers (no 5th arg) keep the Ticino/Tessin copy', () => {
     const legacyLugano = buildCityHubSeo('en', 'lugano', 50, YEAR);
-    const explicitNoCanton = buildCityHubSeo('en', 'lugano', 50, YEAR, undefined);
+    const explicitNoCanton = buildCityHubSeo('en', 'lugano', 50, YEAR, {});
     expect(legacyLugano.title).toBe(explicitNoCanton.title);
     expect(legacyLugano.desc).toBe(explicitNoCanton.desc);
     expect(legacyLugano.h1).toBe(explicitNoCanton.h1);

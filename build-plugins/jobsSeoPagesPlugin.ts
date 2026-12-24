@@ -2,7 +2,7 @@ import { CULINARY_ROLE_TITLE } from '../scripts/lib/culinary-role.mjs';
 import { JOB_CATEGORY_LABELS, JOB_META_LABELS, jobMetaLocale } from '../services/jobMetaLabels';
 import { readJsonFile } from '../scripts/lib/read-large-json.mjs';
 import { iterateJsonArrayFile } from '../scripts/lib/read-large-json.mjs';
-import { SITEMAP_SHARD_CAP, padShardIndex } from '../scripts/lib/sitemap-limits.mjs';
+import { JOBS_ROOT_SITEMAP_DEPLOY_CAP, SITEMAP_SHARD_CAP, padShardIndex } from '../scripts/lib/sitemap-limits.mjs';
 import { createStreamingSitemapWriter } from '../scripts/lib/streaming-sitemap-writer.mjs';
 import {
   isAuthoritativeJobSitemapShardFilename,
@@ -10,7 +10,7 @@ import {
   syncAuthoritativeJobSitemapIndex,
 } from '../scripts/lib/sitemap-shard.mjs';
 import { buildArchivedJobPosting, resolveArchivedEmployer, type ArchivedEmployer } from './shared/archivedJobPosting';
-import { renderExpiredRelatedJobsHtml } from './shared/expiredRelatedJobsHtml';
+import { renderExpiredRelatedJobsHtml, type ExpiredRelatedJobsHtml } from './shared/expiredRelatedJobsHtml';
 import { buildTwitterCardMetaTags } from './shared/twitterCardMeta';
 import { resolveReportedPostingDate, type JobPostingDateProvenance } from '../scripts/lib/job-posting-date.mjs';
 import { hasSameJobSourcePosting } from '../scripts/lib/job-identity.mjs';
@@ -48,7 +48,12 @@ import { CompactStringHashSet } from './shared/compactStringHashSet';
 // staticPagesPlugin): le hero card venivano drenate prima di essere registrate.
 import fs from 'node:fs';
 import { renderSitemapLastmod } from './shared/sitemapLastmod';
-import { EXPIRED_JOB_SITEMAP_GRACE_DAYS, expiredJobSitemapLocales } from './shared/expiredJobSitemapPolicy';
+import {
+  EXPIRED_JOB_SITEMAP_GRACE_DAYS,
+  expiredJobCurrentLocales,
+  expiredJobListableLocales,
+  expiredJobSitemapLocales,
+} from './shared/expiredJobSitemapPolicy';
 import {
   EXPIRED_ARCHIVE_LOCALES,
   expiredArchiveCantonKey,
@@ -92,10 +97,11 @@ import path from 'path';
 import os from 'node:os';
 import { Worker } from 'node:worker_threads';
 import type { Plugin } from 'vite';
-import { BASE_URL, STATIC_PAGE_BUILD_ID, buildCanonicalBridgePage, SPA_ACTION_REDIRECT_SCRIPT, robotsMetaForContent, ROBOTS_INDEX_ENHANCED, ROBOTS_NOINDEX_FOLLOW, robotsMetaEnhancedForContent, countHtmlBodyWords, MIN_INDEXABLE_WORDS, GTAG_SNIPPET, META_PIXEL_BASE_CODE, ADSENSE_SNIPPET, PARTNERIZE_TAG_SNIPPET, FAVICON_LINKS, EARLY_BOOT_SCRIPT, CDN_PRECONNECT_HINT } from './constants';
+import { BASE_URL, STATIC_PAGE_BUILD_ID, buildCanonicalBridgePage, SPA_ACTION_REDIRECT_SCRIPT, robotsMetaForContent, ROBOTS_INDEX_ENHANCED, ROBOTS_NOINDEX_FOLLOW, robotsMetaEnhancedForContent, countHtmlBodyWords, MIN_INDEXABLE_WORDS, GTAG_SNIPPET, META_PIXEL_BASE_CODE, ADSENSE_SNIPPET, THIRD_PARTY_DOCUMENT_GUARD_SNIPPET, FAVICON_LINKS, EARLY_BOOT_SCRIPT, CDN_PRECONNECT_HINT } from './constants';
 import { buildSimplePage, asyncCssHeadBlock, rootShell, esc as escHtml } from './htmlTemplate';
 import { railGutters } from './shared/railGutters';
 import { buildSeoPageHtml as buildSeoPageHtmlBase } from './shared/seoPageShell';
+import { localeHomeUrl } from './shared/breadcrumbHome';
 import { JOB_BOARD_HEAD_TAGS } from './jobBoardGpt';
 import { firstParsableMs } from './shared/firstParsableDate';
 import {
@@ -103,6 +109,7 @@ import {
  CATEGORY_LISTING_PAGE_SIZE,
  sortCategoryListingJobs,
 } from './shared/categoryListingInventory';
+import { sortNewestJobs } from './shared/newestJobOrder';
 import { buildSlimSeed } from './shared/slimJobIndex';
 import { normalizeListingIdentity, selectJobBoardInventory } from '../services/jobBoardInventory';
 import { dedupeListingInventoryById } from '../scripts/lib/listing-inventory-identity.mjs';
@@ -110,8 +117,11 @@ import { iterateCompatPaths } from '../scripts/lib/compat-paths-store.mjs';
 import { readAllKnownJobSlugs, writeAllKnownJobSlugs } from '../scripts/lib/all-known-job-slugs-store.mjs';
 import { activeJobEmittedRouteSlugsForLocale } from '../scripts/lib/active-job-route-slug.mjs';
 import { getSafeDistPageTargets, isDistPathOverFilesystemLimits, isSafeDistPath } from './shared/distPathSafety';
+import { releaseLocationFilterRoutes, renderLocationFilterPage } from './shared/locationFilterRoutes';
 import { readOrphanEnriched } from '../scripts/lib/orphan-enriched-store.mjs';
 import { keywordPageMatcher } from '../scripts/lib/keyword-page-match.mjs';
+import { withCurrentTrainingEstimate } from '../scripts/lib/structured-salary.mjs';
+import { isTrainingJob, withoutTrainingRoles } from '../scripts/lib/training-role.mjs';
 import { inlineScriptJson } from './shared/inlineJsonScript';
 import { buildJobPostingFaqPairs, type BuildJobPostingFaqOptions } from './shared/jobPostingFaq';
 import { hostFromUrl } from './shared/hostFromUrl';
@@ -141,7 +151,9 @@ import {
  type ExpiredArchiveRecordWithIdentity,
 } from './shared/expiredArchiveOwner';
 import { hasOffensiveTerm, introducesOffensiveTerm, jobOffensiveSourceTitle, safeJobDisplayTitle } from '../scripts/lib/offensive-term-guard.mjs';
-import { hasRecordedJobIdentity, unverifiedJobCopy } from './shared/jobArchiveEvidence';
+import { hasRecordedJobIdentity } from './shared/jobArchiveEvidence';
+import { assertNoRetiredJobTitle } from './shared/retiredJobTitleGate';
+import { landingRoute, UnresolvedJobLandings, type UnresolvedJobLanding } from './shared/unresolvedJobLanding';
 import { withInferredCanton } from './shared/archivedRecordCanton';
 import { ExpiredArchiveOwnerIndex, ExpiredSliceOverflow, ExpiredSweepRouteClaims, HistoricalArchivePayloads } from './shared/expiredSliceOverflow';
 import { createExpiredArchivePublicationEvidence } from './shared/expiredArchivePublicationEvidence.mjs';
@@ -289,13 +301,20 @@ export { writeExpiredCrossLocaleBridgeHtml };
 // primitives (AGENTS.md §6); see build-plugins/shared/jobEventsCrosslink.ts.
 import { nearbyEventsBlockForJobPage } from './shared/jobEventsCrosslink';
 import { EJP_STRIPPED_MARKER } from './shared/ejpMarker';
+import { cantonLocative } from './shared/cantonLocative';
+import { localizedCityName } from './shared/cityDisplayName';
+import { cityAtPhrase, cityNamesItsCanton, townAtPhrase } from './shared/cityPhrases';
+import { type HubJobFacts, hubListHeading, renderHubJobAnswer, renderSisterHubLinks, summarizeHubJobs } from './shared/hubJobAnswer';
+import { cityHubLinkText, cityHubPath, renderJobExploreLinks, resolveJobCityHub, type JobCityHub } from './shared/jobExploreLinks';
+import { resolveJobLinkCanton } from './shared/jobLinkCanton';
 import { createRelatedJobSelector } from './shared/relatedJobSelection';
 import { getEnsuredDirsSize, WriteCollector } from './batchWrite';
 import { buildFlatBridgeFromSibling } from './flatHtmlRedirectPlugin';
-import { buildTitleWithBrand, composeSerpJobTitle, JOB_TITLE_CITY_CONNECTOR, TITLE_MAX_CHARS, clampMetaDescription, finalizeJobBoardTitle, truncateHeadline, peelDanglingClauseTail, truncateTitleAtClauseBoundary, MIN_PEELED_TITLE_CHARS, truncateClauseAware } from './shared/titleSuffix';
-import { JOB_TITLE_LOCALE_LABELS, jobTitleLocaleKeys, jobTitleLocaleQualifiers } from './shared/jobTitleLocaleCollision';
+import { buildTitleWithBrand, composeSerpJobTitle, titleNamingRole, JOB_TITLE_CITY_CONNECTOR, TITLE_MAX_CHARS, META_DESCRIPTION_MAX_CHARS, clampMetaDescription, finalizeJobBoardTitle, peelDanglingClauseTail, truncateTitleAtClauseBoundary, MIN_PEELED_TITLE_CHARS, truncateClauseAware } from './shared/titleSuffix';
+import { distinctJobTitle, jobTitleTokens, type JobTitleFacts } from './shared/jobTitleTokens';
+import { JOB_TITLE_LOCALE_LABELS, jobTitleLocaleKey, jobTitleLocaleQualifiers } from './shared/jobTitleLocaleCollision';
 import { stripLeadingSectionLabel } from './shared/jobDescription/parser';
-import { resolveCompanyLogoUrlForRenderedOutput } from '../services/jobDataNormalization';
+import { normalizeJobCategory, resolveCompanyLogoUrlForRenderedOutput } from '../services/jobDataNormalization';
 import { companyLogoKeyForJob } from '../scripts/lib/company-logo-key.mjs';
 import {
  renderJobCardHtml,
@@ -321,6 +340,12 @@ import {
 } from './shared/jobBoardCommuterContext';
 import { renderLatestPostingKicker, renderLatestPostingTime } from './shared/latestPostingDate';
 import { renderCompanyHubFrontalierContext } from './shared/companyHubFrontalierContext';
+import { publicEmployerHubCopy } from './shared/publicEmployerCopy';
+import { publicEmployerOfJobs } from './shared/publicEmployers';
+import { planPublicAdminCantons } from './shared/publicAdminCantons';
+import { publicAdminCantonLink, publicAdminEmployerLink } from './shared/publicAdminLinks';
+import { PUBLIC_ADMIN_SEGMENT, takesPublicAdminSlug } from './shared/publicAdminPaths';
+import { openListingDeadline } from './shared/publicSectorListings';
 import { companyFollowMountPlaceholder } from './shared/companyFollowMountPlaceholder';
 import { resolveHubCompanyKey } from './shared/companyFollowIdentity';
 import {
@@ -331,7 +356,7 @@ import {
 import { renderEmployerCtaJobPage } from './shared/employerCtaBlock';
 import { deriveJobPostalCode } from '../services/jobLocationSnapshot';
 import { isFullyRemoteListing, isSourceStreetAddress } from '../scripts/lib/jobposting-field-provenance.mjs';
-import { formatJobEmploymentTypes, JOB_EMPLOYMENT_LABELS_BY_LOCALE, resolveJobEmploymentTypes } from '../scripts/lib/job-employment-type.mjs';
+import { formatJobEmploymentTypes, resolveJobEmploymentTypes } from '../scripts/lib/job-employment-type.mjs';
 import { salaryProvenanceSuffix } from './shared/salaryEstimateSuffix';
 import { resolveJobApplicationUrl } from '../services/jobApplicationDestination';
 import { buildFallbackCanonicalContent, canonicalizeFallbackCleaned, localizeFallbackCanonical, type CleanedFallbackContent } from '../services/jobs/canonicalFallback';
@@ -367,7 +392,8 @@ import {
 import { hasExactCanonicalHref } from './shared/headLinkPatterns';
 import { EMPLOYER_BRANDS, type EmployerBrand } from '../services/employerBrands';
 import { isLocationMatch } from '../services/textUtils';
-import { frenchCantonOfPhrase } from '../services/cantonList';
+import { cantonAtPhrase, cantonPlacePhrase, capitalizeFirst, frenchCantonNoun, frenchCantonOfPhrase, frenchTheCanton } from '../services/cantonList';
+import { normalizeNationalCantonPhrases } from './shared/nationalCantonPhrase';
 import {
  BRAND_CANONICAL_MAP,
  isBrandAlias,
@@ -427,13 +453,14 @@ import {
  buildCityHubPath,
  buildCityHubSeo,
  countCityJobsByLocale,
- jobMatchesCity,
  type CityHubKey,
 } from './cityJobsHub';
+import { jobCityCrumb } from './shared/jobBreadcrumbCity';
 import {
  SECTOR_HUB_KEYS,
  SECTOR_HUB_DISPLAY,
  SECTOR_HUB_SLUG,
+ buildCantonSectorHubPath,
  buildSectorHubPath,
  buildSectorHubSeo,
  jobMatchesSector as jobMatchesSectorUncached,
@@ -487,6 +514,7 @@ import { COMPANY_HQ_ADDRESSES, CANTON_CAPITAL_ADDRESSES, localityMatchesHq } fro
 import { normalizePostalCityKey } from './shared/postalCodes';
 import {
   buildCompanyOrganization,
+  employerWebsite,
   buildJobPostingFacts,
   buildJobPostingSchema,
   hasKnownEmployerProfile,
@@ -500,11 +528,11 @@ import { loadKnownEmployerProfileSlugs } from './shared/employerLinks';
 import { normalizeCantonCode, inferAnyCanton } from '../scripts/lib/target-swiss-locations.mjs';
 import { formatJobLocation, splitJobLocation } from '../scripts/lib/job-location-display.mjs';
 import { buildJobListEntry } from './shared/jobListEntry';
-import { startTimer, recordEmit, phaseTimer, recordPhase, printSummary as printJobsSeoProfile } from './shared/jobsSeoProfiler.ts';
+import { EXPIRED_SWEEP_PHASE, ExpiredSweepClock, startTimer, recordEmit, phaseTimer, recordPhase, printSummary as printJobsSeoProfile } from './shared/jobsSeoProfiler.ts';
 import {
  employerProfilesFlushed,
  localeJobsSplitFlushed,
- recordEmittedEocTicinoHub,
+ recordEmittedEmployerJobHub,
  resolveJobsSeoPagesFlushed,
  shouldAwaitLocaleJobsSplitFlushed,
 } from './shared/buildSignals';
@@ -518,6 +546,7 @@ import { listJobsSeoAdapterFiles, listJobsSeoExpiredSliceFiles } from './shared/
 import type { EmittedEmployerProfile } from './shared/buildSignals';
 import { MIN_JOBS_FOR_CANTON_PAGE } from './weeklyEmployersData';
 import { EOC_COMPANY_KEY, hasConflictingEocJobIdentity, isAttestedEocJob } from './employerProfilePagesPlugin';
+import { dominant, hasMixedEmployerKeys } from './shared/employerProfileRecords.mjs';
 import { forceGc } from './shared/forceGc';
 import {
   resolveCantonSection as sharedResolveCantonSection,
@@ -556,7 +585,7 @@ import {
  getJobAliasRedirectDirs,
 } from './sharedWriteRegistry';
 import { canonicalCleanedKey } from './shared/canonicalCleanedKey';
-import { buildJobMetaDescription } from './shared/jobMetaDescription';
+import { buildJobMetaDescription, jobMetaIntro } from './shared/jobMetaDescription';
 import { buildJobSlugShards, type SlugMapJobEntry } from '../services/jobSlugShards';
 import { intFromEnv } from '../scripts/lib/int-from-env.mjs';
 import { AGGREGATE_KEY as CANTON_AGGREGATE_KEY, SECTION_LEGACY_TI, resolveCantonFromSection, resolveKnownJobCanton } from './shared/cantonSection';
@@ -1202,6 +1231,7 @@ export function buildReservedHubSlugs(): Set<string> {
   for (const slug of Object.values(HUB_SLUG_BY_LOCALE[locale])) reserved.add(slug);
  }
  for (const slug of SEO_HUB_RESERVED_SLUGS) reserved.add(slug);
+ for (const slug of Object.values(PUBLIC_ADMIN_SEGMENT)) reserved.add(slug);
  return reserved;
 }
 
@@ -1444,16 +1474,8 @@ export function safeIsoDate(raw: unknown): string | null {
 /**
  * Compose the job-page <title>. Thin wrapper over the shared
  * {@link composeSerpJobTitle} (build-plugins/shared/titleSuffix.ts) so the
- * SSG plugin and the SPA runtime share ONE cascade. Token priority:
- * role > city > company > brand — the company is dropped before the role is
- * ever truncated (it still lives in the H1/meta/JSON-LD), the city is never
- * dropped while it fits (local query intent + multi-sede title uniqueness).
- *
- * Replaces the previous composer that reserved the 21-char brand suffix
- * inside the core budget and then dropped the brand anyway for 92 % of the
- * corpus — chopping ~17 chars of keyword content per title and leaving a
- * mid-headline `…` on 91 % of job pages (the pattern measured collapsing
- * CTR 4.8 % → 0.99 % on /calcola-stipendio/, see titleSuffix.ts).
+ * SSG plugin and the SPA runtime share ONE cascade; the order in which role,
+ * employer, city and brand give way is documented there.
  *
  * The optional `disambiguator` is appended as ` · {token}` INSIDE the
  * 66-char cap (audit:title-length) for collision-prone titles.
@@ -1473,26 +1495,9 @@ export function composeJobPageTitle(
  city: string,
  locale: string,
  disambiguator?: string,
- cityOptional?: boolean,
  measureLength?: (s: string) => number,
 ): string {
- return composeSerpJobTitle(jobTitle, company, city, locale, { disambiguator, cityOptional, measureLength });
-}
-
-/**
- * FNV-1a 32-bit hash rendered as 8 hex chars. Last-resort title uniqueness
- * token: hashes the FULL slug so it differs whenever the slug differs
- * (slug TAILS collide constantly — `…-zell`, `…-chur` city suffixes).
- * Rendered as `rif. a1b2c3d4` (locale ref label), NOT as ` (#a1b2c3d4)` —
- * the parenthesized-hash form is banned by audit-title-no-disambig-hash.
- */
-export function fnv8(input: string): string {
- let h = 0x811c9dc5;
- for (let i = 0; i < input.length; i++) {
-  h ^= input.charCodeAt(i);
-  h = Math.imul(h, 0x01000193) >>> 0;
- }
- return h.toString(16).padStart(8, '0');
+ return composeSerpJobTitle(jobTitle, company, city, locale, { disambiguator, measureLength });
 }
 
 /** Case-insensitive, whitespace-normalized comparison key — mirrors the
@@ -1517,162 +1522,6 @@ export function composeJobPageH1(jobTitle: string, company: string): string {
 // implementation, which adds the orphan-`**` nuke (mid-string `**` survivors)
 // the old local copy lacked.
 export { stripLiteralMarkdownFromTitle };
-
-// ─── Human-readable disambiguator cascade ─────────────────────────────────
-//
-// When two job postings share the same `<title>` base (job-title + company
-// + city + locale), we append a compact, parlante token to disambiguate.
-// Goals: (a) parlante (carries info, never an opaque hash), (b) unique
-// enough across the colliding-title cohort, (c) short to keep the title
-// inside TITLE_MAX_CHARS (66). Cascade order, most-specific first:
-//
-//   1. workHours / employmentType-as-percentage   "80%", "60-100%"
-//   2. employmentType label (non-default)         "Part-time", "Stagionale"
-//   3. salary range (compact)                     "CHF 60-75k"
-//   4. posted month                               "apr 2027"
-//   5. job-id reference (always-unique fallback)  "rif. abc123"
-//
-// At each step we SKIP the token if it would duplicate text already in the
-// base title (case-insensitive substring match). Token is human-readable,
-// so the audit-title-no-disambig-hash gate (which scans only `(#abcdef12)`
-// patterns) never flags it.
-
-const EMPLOYMENT_TYPE_LABEL: Record<string, Record<string, string>> = {
- it: {
-  PART_TIME: 'Part-time',
-  TEMPORARY: JOB_EMPLOYMENT_LABELS_BY_LOCALE.it.TEMPORARY,
-  CONTRACTOR: JOB_EMPLOYMENT_LABELS_BY_LOCALE.it.CONTRACTOR,
-  APPRENTICESHIP: JOB_EMPLOYMENT_LABELS_BY_LOCALE.it.APPRENTICESHIP,
-  INTERN: JOB_EMPLOYMENT_LABELS_BY_LOCALE.it.INTERN,
-  INTERNSHIP: JOB_EMPLOYMENT_LABELS_BY_LOCALE.it.INTERNSHIP,
-  OTHER: '',
- },
- en: {
-  PART_TIME: 'Part-time',
-  TEMPORARY: 'Temporary',
-  CONTRACTOR: 'Contract',
-  APPRENTICESHIP: 'Apprenticeship',
-  INTERN: 'Internship',
-  INTERNSHIP: 'Internship',
-  OTHER: '',
- },
- de: {
-  PART_TIME: 'Teilzeit',
-  TEMPORARY: 'Befristet',
-  CONTRACTOR: 'Auftrag',
-  APPRENTICESHIP: 'Lehre',
-  INTERN: 'Praktikum',
-  INTERNSHIP: 'Praktikum',
-  OTHER: '',
- },
- fr: {
-  PART_TIME: 'Temps partiel',
-  TEMPORARY: 'Temporaire',
-  CONTRACTOR: 'Contrat',
-  APPRENTICESHIP: 'Apprentissage',
-  INTERN: 'Stage',
-  INTERNSHIP: 'Stage',
-  OTHER: '',
- },
-};
-
-const MONTH_LABEL: Record<string, readonly string[]> = {
- it: ['gen', 'feb', 'mar', 'apr', 'mag', 'giu', 'lug', 'ago', 'set', 'ott', 'nov', 'dic'],
- en: ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'],
- de: ['jan', 'feb', 'mär', 'apr', 'mai', 'jun', 'jul', 'aug', 'sep', 'okt', 'nov', 'dez'],
- fr: ['janv', 'févr', 'mars', 'avr', 'mai', 'juin', 'juil', 'août', 'sept', 'oct', 'nov', 'déc'],
-};
-
-const REF_LABEL: Record<string, string> = {
- it: 'rif.',
- en: 'ref.',
- de: 'Ref.',
- fr: 'réf.',
-};
-
-/**
- * Pick a human-readable disambiguator string for a job whose <title>
- * collides with another job in the same locale. The empty string is
- * returned when no usable token exists (caller can fall back to a
- * `rif. {fnv8(slug)}` token via claimUniqueTitle).
- *
- * @param job        The raw job object from data/jobs.json
- * @param locale     'it' | 'en' | 'de' | 'fr'
- * @param baseTitle  The collision-prone base title (without disambig).
- *                   Used to skip tokens that would duplicate text
- *                   already in the title (case-insensitive substring).
- */
-export function pickJobDisambiguator(
- job: Record<string, unknown>,
- locale: string,
- baseTitle: string,
-): string {
- const titleLc = String(baseTitle || '').toLowerCase();
- const empLabels = EMPLOYMENT_TYPE_LABEL[locale] || EMPLOYMENT_TYPE_LABEL.it;
- const months = MONTH_LABEL[locale] || MONTH_LABEL.it;
- const refLabel = REF_LABEL[locale] || REF_LABEL.it;
-
- const empRaw = String(job.employmentType ?? '').trim();
-
- // (1) employmentType-as-percentage. Many crawlers stuff workHours into
- // employmentType: "80%", "80 _ 100%", "60 _ 100%". Detect and format.
- // Skip "100%", "100 _ 100%", "VOLLZEIT, ..." (effectively full-time).
- const pctMatch = empRaw.match(/^(\d{2,3})(?:\s*[_\-–—]\s*(\d{2,3}))?\s*%/i);
- if (pctMatch) {
-  const lo = Number(pctMatch[1]);
-  const hi = pctMatch[2] ? Number(pctMatch[2]) : null;
-  const isFullTime = lo >= 100 && (hi === null || hi >= 100);
-  if (!isFullTime && lo > 0) {
-   const formatted = hi && hi !== lo ? `${lo}-${hi}%` : `${lo}%`;
-   if (!titleLc.includes(formatted)) return formatted;
-  }
- }
-
- // (2) employmentType label (non-default; FULL_TIME is the default and
- // ~73 % of the corpus, so it's a useless disambig).
- const empNorm = empRaw.toUpperCase().replace(/-/g, '_');
- if (empNorm && empNorm !== 'FULL_TIME' && empLabels[empNorm]) {
-  const label = empLabels[empNorm];
-  if (label && !titleLc.includes(label.toLowerCase())) return label;
- }
-
- // (3) salary range — compact "CHF 60-75k". 100 % coverage in current
- // dataset, so almost always usable. Skip when min === max (no range).
- const sMin = Number(job.salaryMin);
- const sMax = Number(job.salaryMax);
- if (Number.isFinite(sMin) && sMin >= 20000 && Number.isFinite(sMax) && sMax > sMin) {
-  const lok = Math.round(sMin / 1000);
-  const hik = Math.round(sMax / 1000);
-  const ccy = String(job.currency || 'CHF');
-  const compact = `${ccy} ${lok}-${hik}k`;
-  if (!titleLc.includes(`${ccy.toLowerCase()} `) && !/\d{2,3}\s*[-–]\s*\d{2,3}\s*k\b/i.test(titleLc)) {
-   return compact;
-  }
- }
-
- // (4) posted month — "apr 2027". Always available, very compact.
- const dateStr = resolveRolloutPostingDate(job, () => String(job.postedDate ?? '')) || '';
- const dateMatch = dateStr.match(/^(\d{4})-(\d{2})/);
- if (dateMatch) {
-  const year = dateMatch[1];
-  const monthIdx = Number(dateMatch[2]) - 1;
-  if (monthIdx >= 0 && monthIdx < 12) {
-   const monthLabel = months[monthIdx];
-   const monthYear = `${monthLabel} ${year}`;
-   if (!titleLc.includes(monthLabel) && !titleLc.includes(year)) return monthYear;
-  }
- }
-
- // (5) job-id reference — last fallback, always unique by construction.
- // Uses the trailing slug fragment (after the last hyphen) which is
- // typically a short hex identifier the crawler emitted: stable, no
- // PII, distinguishable. e.g. "tally-weijl-5010e3f8aec3" → "5010e3f8".
- const id = String(job.id ?? '');
- const tail = (id.split('-').pop() || id).slice(0, 8);
- if (tail) return `${refLabel} ${tail}`;
-
- return '';
-}
 
 // Change DEFAULT_CANTON to expand the primary target region — see
 // scripts/lib/crawler-location-config.mjs for the central switch. Module
@@ -2422,24 +2271,6 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   * collapse AI/AR/BL/BS onto APPENZELLO/BASILEA via {@link resolveCantonGroup}.
   */
  type CantonLocale = 'it' | 'en' | 'de' | 'fr';
- const UNVERIFIED_JOB_SOCIAL_PREVIEW: Record<CantonLocale, { title: string; description: string }> = {
-  it: {
-   title: 'Annuncio archiviato | Cerca offerte attive',
-   description: 'Questo annuncio storico non è verificabile e potrebbe non essere più disponibile. Consulta le offerte attive su Frontaliere Ticino.',
-  },
-  en: {
-   title: 'Archived listing | Browse active jobs',
-   description: 'This historical listing could not be verified and may no longer be available. Browse current jobs on Frontaliere Ticino.',
-  },
-  de: {
-   title: 'Archiviertes Inserat | Aktuelle Stellen ansehen',
-   description: 'Dieses historische Inserat konnte nicht bestätigt werden und ist möglicherweise nicht mehr verfügbar. Entdecken Sie aktuelle Stellen bei Frontaliere Ticino.',
-  },
-  fr: {
-   title: 'Annonce archivée | Voir les offres actives',
-   description: 'Cette annonce historique n’a pas pu être confirmée et n’est peut-être plus disponible. Consultez les offres actuelles sur Frontaliere Ticino.',
-  },
- };
  type CantonSlugRecord = Record<CantonLocale, string> & { dePrefix?: string };
  type CantonSlugFile = {
    cantons: Record<string, CantonSlugRecord>;
@@ -2460,13 +2291,6 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  /** Canton URL groups eligible for the legacy sourced real-data section.
   * Regional guidance replaces that section for GR/GE/VD/NE. */
  const REAL_DATA_ENRICHED_CANTONS = ALL_CANTON_CODES;
-
- /** Cantons shown as "stessa professione in altri cantoni" cross-links on TI
-  * job detail pages (Issue #4303 item 2). Kept as its own small, curated list
-  * — decoupled from REAL_DATA_ENRICHED_CANTONS — so widening real-data
-  * coverage to all cantons doesn't balloon this pill-link row from 3 to 23
-  * entries. */
- const CROSS_CANTON_PROMO_CANTONS = ['ZH', 'BE', 'BASILEA'] as const;
 
  /**
   * Member BFS code → URL group key (e.g. 'AI' → 'APPENZELLO'). Built once
@@ -2640,9 +2464,11 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const pathIsClaimedOrReserved = (filePath: string): boolean => hasClaimedOrReservedPath(filePath);
  const pathWasEmitted = (filePath: string): boolean => pathWasClaimed(filePath) || fs.existsSync(filePath);
  function _qw(filePath: string, content: string) {
+ if (filePath.endsWith('.html')) assertNoRetiredJobTitle(content, filePath);
  collector.add(filePath, filePath.endsWith('.html') && !__SKIP_MINIFY ? minifyHtml(content) : content);
  }
  function _qwRetainedJobBridge(filePath: string, content: string) {
+ if (filePath.endsWith('.html')) assertNoRetiredJobTitle(content, filePath);
  collector.addRetainedJobBridgeOutput(
   filePath,
   filePath.endsWith('.html') && !__SKIP_MINIFY ? minifyHtml(content) : content,
@@ -2664,9 +2490,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   orphanGscData?: ReadonlyMap<unknown, unknown>;
   relatedJobsByCategory?: ReadonlyMap<unknown, unknown>;
   relatedJobsByLocation?: ReadonlyMap<unknown, unknown>;
-  relatedJobSelector?: { readonly cacheSize: number };
   titleCollisionByLocale?: JobsSeoLocaleSized;
-  noCityTitleCollisionByLocale?: JobsSeoLocaleSized;
   claimedTitlesByLocale?: JobsSeoLocaleSized;
   canonicalCleanedCache?: ReadonlyMap<unknown, unknown>;
   previousSlugClaimants?: ReadonlyMap<unknown, unknown>;
@@ -2737,9 +2561,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
    orphanGscData: jobsSeoMemContext.orphanGscData?.size ?? 0,
    relatedJobsByCategory: jobsSeoMemContext.relatedJobsByCategory?.size ?? 0,
    relatedJobsByLocation: jobsSeoMemContext.relatedJobsByLocation?.size ?? 0,
-   relatedSelectionEntries: jobsSeoMemContext.relatedJobSelector?.cacheSize ?? 0,
    titleCollisionEntries: sumLocaleSizes(jobsSeoMemContext.titleCollisionByLocale),
-   noCityTitleCollisionEntries: sumLocaleSizes(jobsSeoMemContext.noCityTitleCollisionByLocale),
    claimedTitleEntries: sumLocaleSizes(jobsSeoMemContext.claimedTitlesByLocale),
    canonicalTuples: jobsSeoMemContext.canonical.tuples,
    canonicalInputs: jobsSeoMemContext.canonical.inputs,
@@ -2870,11 +2692,10 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // loader (ADSENSE_LOADER_CONTENT) and AdSenseBanner guard on an existing
  // `script[src*=".../adsbygoogle.js"]` before injecting, and both only push
  // `<ins>` elements lacking `data-adsbygoogle-status`.
- // Partnerize: fuori dal ternario perche' la doc chiede il tag su OGNI pagina,
- // anche su quelle che caricano il bundle SPA e saltano gtag. Tutti gli
- // emitter di questo plugin sono job-board paths: keep GPT and Funding
- // Choices together or live consent reports fc_not_requested.
- const staticAnalyticsHtml = `\n ${META_PIXEL_BASE_CODE}\n ${hasSpaBundle ? '' : `${GTAG_SNIPPET}\n `}${ADSENSE_SNIPPET}\n ${PARTNERIZE_TAG_SNIPPET}${JOB_BOARD_HEAD_TAGS}`;
+ // The document guard stays outside the ternary: every page needs it. All the
+ // emitters in this plugin are job-board paths: keep GPT and Funding Choices
+ // together or live consent reports fc_not_requested.
+ const staticAnalyticsHtml = `\n ${META_PIXEL_BASE_CODE}\n ${hasSpaBundle ? '' : `${GTAG_SNIPPET}\n `}${ADSENSE_SNIPPET}\n ${THIRD_PARTY_DOCUMENT_GUARD_SNIPPET}${JOB_BOARD_HEAD_TAGS}`;
 
  /* ── Per-closeBundle memoization caches ──────────────────────────────
   * Scoped to a single closeBundle invocation so watch-mode rebuilds do not
@@ -3271,46 +3092,14 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // ── Canton-aware text helpers ────────────────────────────────
  // These produce locale-correct text for any Swiss canton,
  // used wherever SEO copy references the job's region.
- const frenchCantonPrep = (dc: string): string => {
- if (dc === 'Suisse') return 'en Suisse';
- if (['Tessin', 'Jura'].includes(dc)) return `au ${dc}`;
- if (dc === 'Grisons') return `aux ${dc}`;
- if (dc === 'Valais') return `en ${dc}`;
- return frenchCantonOfPhrase(dc);
- };
- const germanCantonPrep = (dc: string): string => {
- if (['Tessin', 'Wallis', 'Jura'].includes(dc)) return `im ${dc}`;
- // 'Schweiz' (the AGGREGATE_KEY / national-hub display label, see
- // getCantonDisplayLabel) needs the feminine article — "in Schweiz" is
- // ungrammatical. Every caller of this shared helper benefits (title/lede
- // generators, breadcrumbs, editorial headers), not just the item-3 canton
- // hub title fixed alongside this. jobEditorialLanding.ts has its own
- // independent copy of this helper but never receives 'Schweiz' (that
- // plugin has no AGGREGATE_KEY branch — verified, not a sibling to fix).
- if (dc === 'Schweiz') return 'in der Schweiz';
- return `in ${dc}`;
- };
+ const frenchCantonPrep = (dc: string): string => cantonPlacePhrase(dc, 'fr');
+ const germanCantonPrep = (dc: string): string => cantonPlacePhrase(dc, 'de');
  const cantonSectionName = (locale: 'it' | 'en' | 'de' | 'fr', cantonDisplay: string): string => {
  const map: Record<string, string> = {
- it: `Cerca lavoro in ${cantonDisplay}`,
- en: `Find jobs in ${cantonDisplay}`,
+ it: `Cerca lavoro ${cantonPlacePhrase(cantonDisplay, locale)}`,
+ en: `Find jobs ${cantonPlacePhrase(cantonDisplay, locale)}`,
  de: `Jobs ${germanCantonPrep(cantonDisplay)}`,
  fr: `Trouver un emploi ${frenchCantonPrep(cantonDisplay)}`,
- };
- return map[locale] || map.it;
- };
- // Canton-aware breadcrumb label. Reflects the JOB'S canton, not the URL
- // canton segment — required for bridge pages where a job moved across
- // cantons and the old URL slug still lives on. Without this, a page
- // served at /cerca-lavoro-ticino/<bridge> for a job now in Appenzell
- // displayed "Tutte le offerte di lavoro in Ticino" while linking to
- // /cerca-lavoro-appenzello/ — a visible inconsistency for the user.
- const allJobsLinkLabel = (locale: 'it' | 'en' | 'de' | 'fr', cantonDisplay: string): string => {
- const map: Record<string, string> = {
- it: `Tutte le offerte di lavoro in ${cantonDisplay}`,
- en: `All job offers in ${cantonDisplay}`,
- de: `Alle Stellenangebote ${germanCantonPrep(cantonDisplay)}`,
- fr: `Toutes les offres d'emploi ${frenchCantonPrep(cantonDisplay)}`,
  };
  return map[locale] || map.it;
  };
@@ -3318,7 +3107,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const dePrep = germanCantonPrep(cantonDisplay);
  const frPrep = frenchCantonPrep(cantonDisplay);
  const map: Record<string, string> = {
- it: `Questa scheda aggrega i dettagli principali dell'annuncio e li struttura in modo leggibile per frontalieri che cercano lavoro in ${cantonDisplay}.`,
+ it: `Questa scheda aggrega i dettagli principali dell'annuncio e li struttura in modo leggibile per frontalieri che cercano lavoro ${cantonPlacePhrase(cantonDisplay, locale)}.`,
  en: `This page consolidates the key details of the listing and presents them in a structured format for cross-border candidates targeting ${cantonDisplay}.`,
  de: `Diese Seite bündelt die wichtigsten Informationen der Stelle in einer klaren Struktur für Grenzgängerinnen und Grenzgänger ${dePrep}.`,
  fr: `Cette fiche regroupe les informations essentielles de l'offre et les présente de manière structurée pour les frontaliers visant ${frPrep === frenchCantonPrep(cantonDisplay) ? frPrep : `le ${cantonDisplay}`}.`,
@@ -3379,7 +3168,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   }
   if (exclusionReason !== null) continue;
   const normalized = normalizeListingIdentity(rawJob);
-  if (normalized.slug) activeCandidates.push(normalized);
+  if (normalized.slug && !takesPublicAdminSlug(normalized)) activeCandidates.push(normalized);
  }
  let validJobs: NormalizedListingRecord[] = dedupeListingInventoryById(
   activeCandidates.sort(compareActiveJobsByStableOrder),
@@ -4014,21 +3803,23 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  jobsSeoMemContext.jobHtmlCache = jobHtmlCache;
  const activeHtmlPaths = new Map<string, string>();
 
- const PROFILE_RELATED_COMPARE = process.env.JOBS_SEO_PROFILE_COMPARE_RELATED === '1';
- let relatedCompareMismatches = 0;
-
- // Pre-index related-job candidates once. The active detail renderer uses
- // related jobs from the same category OR location; doing that with a full
- // validJobs.filter(...) inside every job × locale page made this block scale
- // with O(jobs² × locales). Candidate pools are transient: only the six jobs
- // rendered on each page are retained in the stable-ID/seed cache.
+ // Pre-index related-job candidates once: a full validJobs.filter(...) inside
+ // every job page would scale with O(jobs²). The sector is the hub the page
+ // itself links (first match, Italian signals: the pick must not change from one
+ // locale shard to another), then the board's own category.
  const __tRelatedIndexBuild = startTimer();
- const relatedJobSelector = createRelatedJobSelector(validJobs);
+ const relatedJobSelector = createRelatedJobSelector(validJobs, (job: any) => {
+  const category = normalizeJobCategory(job.category, String(job.title || ''));
+  return {
+   canton: resolveJobLinkCanton(job as { canton?: string; location?: string }),
+   sector: SECTOR_HUB_KEYS.find((sector) => jobMatchesSector(job as never, sector, 'it' as never))
+    ?? (category === 'other' ? null : `category:${category}`),
+  };
+ });
  const relatedJobsByCategory = relatedJobSelector.byCategory;
  const relatedJobsByLocation = relatedJobSelector.byLocation;
  jobsSeoMemContext.relatedJobsByCategory = relatedJobsByCategory;
  jobsSeoMemContext.relatedJobsByLocation = relatedJobsByLocation;
- jobsSeoMemContext.relatedJobSelector = relatedJobSelector;
  recordEmit('active-related-index-build', __tRelatedIndexBuild);
 
  // `companyRoutePrefix` / `isCompanyHubNamespaceSlug` now live in
@@ -4059,6 +3850,39 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  return canonicalCompanyProfileSlug(company, companyKey);
  };
 
+ /** Indexable employer pages by `locale|slug`; filled once their producer has reported (below). */
+ const emittedEmployerHubs = new Map<string, EmittedEmployerProfile>();
+
+ // The short answer at the top of a job hub: numbers counted on the jobs of that
+ // hub, fields and employers linked to the pages this build emits for them.
+ type HubLocale = 'it' | 'en' | 'de' | 'fr';
+ const hubJobFacts = (jobs: readonly any[], locale: HubLocale): HubJobFacts => summarizeHubJobs(jobs, {
+  fieldsOf: (job) => SECTOR_HUB_KEYS.filter((sector) => jobMatchesSector(job as never, sector, locale as never)),
+  employerIdOf: (job) => companyHubSlugBuild(String(job.company || ''), job.companyKey || undefined),
+ });
+ const hubFieldLabel = (locale: HubLocale, key: string): string => SECTOR_HUB_DISPLAY[locale][key as SectorHubKey];
+ /** The same names inside a sentence: «infermieri, IT», but «Pflegefachpersonen». */
+ const hubFieldNames = (locale: HubLocale, facts: HubJobFacts): string[] => facts.sectors.map(({ key }) => {
+  const label = hubFieldLabel(locale, key);
+  return locale === 'de' ? label : label.replace(/\S+/g, (word) => (word === word.toUpperCase() ? word : word.toLowerCase()));
+ });
+ const hubJobAnswerHtml = (locale: HubLocale, canton: string, where: string, facts: HubJobFacts): string => renderHubJobAnswer({
+  locale,
+  where,
+  facts,
+  sectors: facts.sectors.map(({ key, count }) => ({
+   label: hubFieldLabel(locale, key), count, href: buildCantonSectorHubPath(locale, canton, key as SectorHubKey),
+  })),
+  employers: facts.employers.map(({ id, name, count }) => ({
+   label: name, count, href: emittedEmployerHubs.get(`${locale}|${id}`)?.path,
+  })),
+ });
+ /** Links from one town hub to the others of its canton. */
+ const sisterHubLinks = (locale: HubLocale, cities: readonly JobCityHub[]): string => renderSisterHubLinks(
+  locale,
+  cities.map((city) => ({ href: cityHubPath(locale, city), label: cityHubLinkText(locale, city) })),
+ );
+
  // ── Pre-compute title-collision map per locale ──
  // The base <title> formula (role + company + city) collapses to identical
  // strings whenever two jobs differ only by slug suffix (AFC vs CFP variants),
@@ -4087,15 +3911,16 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const localeTitleBits = new Map<(typeof JOB_SEO_LOCALES)[number], number>(
   localeList.map((locale, index) => [locale, 1 << index] as const),
  );
+ /** The role the <title> is composed from: the page's own title, or another that names the role when it only invites. */
+ const titleRoleOf = (job: any, locale: string): string => titleNamingRole(
+  stripLiteralMarkdownFromTitle(localizedJobDisplayTitle(job, locale)), [job.title, ...Object.values(job.titleByLocale ?? {})]);
  const crossLocaleTitleMasks = new Map<string, number>();
  for (const job of validJobs) {
   const location = String(job.location || '').trim();
   for (const locale of localeList) {
    // Each locale composes its own translated title (owner decision 2026-11-10).
-   const title = localizedJobDisplayTitle(job, locale);
-   for (const key of jobTitleLocaleKeys(stripLiteralMarkdownFromTitle(title), String(job.company || ''), location, locale, (s) => esc(s).length)) {
-    crossLocaleTitleMasks.set(key, (crossLocaleTitleMasks.get(key) || 0) | (localeTitleBits.get(locale) || 0));
-   }
+   const key = jobTitleLocaleKey(titleRoleOf(job, locale), String(job.company || ''), location, locale, (s) => esc(s).length);
+   crossLocaleTitleMasks.set(key, (crossLocaleTitleMasks.get(key) || 0) | (localeTitleBits.get(locale) || 0));
   }
  }
  const titleLocaleQualifiersByJob = new WeakMap<object, Partial<Record<(typeof JOB_SEO_LOCALES)[number], string>>>();
@@ -4105,19 +3930,6 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   const combined = tokens.map((token) => String(token || '').trim()).filter(Boolean).join(' · ');
   return combined || undefined;
  };
- // ── No-city title-collision map (#1932) ──
- // Parallel map keyed on the CITY-LESS composed title ("role — company", no
- // city tail). Used to decide whether the city is safe to DROP on a
- // non-colliding page: the city may only be omitted when the role+company
- // headline is ALSO unique within the locale, otherwise dropping it would
- // collapse two multi-sede pages (same role+company × different cities) into
- // one <title> and trip the hard audit:title-uniqueness gate. Keyed on the
- // no-disambiguator probe (cityOptional=true) so the count reflects exactly
- // the string that would be emitted once the city is gone.
- const noCityTitleCollisionByLocale: Record<'it' | 'en' | 'de' | 'fr', Map<string, number>> = {
- it: new Map(), en: new Map(), de: new Map(), fr: new Map(),
- };
- jobsSeoMemContext.noCityTitleCollisionByLocale = noCityTitleCollisionByLocale;
  // How many active job pages show the original title because their locale
  // has no usable translation (owner decision 2026-11-10: translated title,
  // original only as fallback). Printed every build so the fallback rate is
@@ -4131,13 +3943,14 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  if (titleResolution.reason === 'truncated') titleTally.truncated += 1;
  else if (titleResolution.reason === 'translated') titleTally.translated += 1;
  else titleTally.missing += 1;
- const lt = titleResolution.title;
+ const lt = titleRoleOf(job, locale);
  const loc = String(job.location || '').trim();
- const unqualifiedTitle = composeJobPageTitle(lt, String(job.company || ''), loc, locale, undefined, undefined, (s) => esc(s).length);
- // City omission and final normalization can create a collision even when
- // the original city-bearing titles had different locale connectors.
- const mask = jobTitleLocaleKeys(stripLiteralMarkdownFromTitle(lt), String(job.company || ''), loc, locale, (s) => esc(s).length)
-  .reduce((bits, key) => bits | (crossLocaleTitleMasks.get(key) || 0), 0);
+ const unqualifiedTitle = composeJobPageTitle(lt, String(job.company || ''), loc, locale, undefined, (s) => esc(s).length);
+ // Final normalization can create a collision even when the original titles
+ // had different locale connectors.
+ const mask = crossLocaleTitleMasks.get(
+  jobTitleLocaleKey(lt, String(job.company || ''), loc, locale, (s) => esc(s).length),
+ ) || 0;
  let localeQualifier = '';
  if ((mask & (mask - 1)) !== 0) {
   const primaryLocale = localeList.find((candidate) => (mask & (localeTitleBits.get(candidate) || 0)) !== 0);
@@ -4149,13 +3962,10 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   }
  }
  const baseTitle = localeQualifier
-  ? composeJobPageTitle(lt, String(job.company || ''), loc, locale, localeQualifier, undefined, (s) => esc(s).length)
+  ? composeJobPageTitle(lt, String(job.company || ''), loc, locale, localeQualifier, (s) => esc(s).length)
   : unqualifiedTitle;
  const bucket = titleCollisionByLocale[locale];
  bucket.set(baseTitle, (bucket.get(baseTitle) || 0) + 1);
- const noCityTitle = composeJobPageTitle(lt, String(job.company || ''), loc, locale, localeQualifier || undefined, true, (s) => esc(s).length);
- const noCityBucket = noCityTitleCollisionByLocale[locale];
- noCityBucket.set(noCityTitle, (noCityBucket.get(noCityTitle) || 0) + 1);
  }
  }
  for (const [locale, tally] of Object.entries(titleFallbackByLocale)) {
@@ -4175,39 +3985,52 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // must not compose the same <title>. Previously this was masked by the
  // unconditional ` · rif. {slug-tail}` suffix on every expired page; with
  // that suffix now collision-only, this registry is the explicit guarantee.
- // `claimUniqueTitle` registers every emitted title per locale; the compact
+ // `claimDistinctTitle` registers every emitted title per locale; the compact
  // registry keeps only occupancy hashes instead of retaining one normalized
  // string per page. A hash collision is safe here: it can only add an
  // unnecessary disambiguator, never allow an exact duplicate through. On a
- // real clash it recomposes with the caller-supplied disambiguator chain,
- // ending in a deterministic `rif. {fnv8(slug)}` + numeric bump.
+ // real clash the title takes the first fact of the job that sets it apart
+ // (jobTitleTokens), never a code.
  const claimedTitlesByLocale: Record<'it' | 'en' | 'de' | 'fr', CompactStringHashSet> = {
  it: new CompactStringHashSet(), en: new CompactStringHashSet(), de: new CompactStringHashSet(), fr: new CompactStringHashSet(),
  };
  jobsSeoMemContext.claimedTitlesByLocale = claimedTitlesByLocale;
- const claimUniqueTitle = (
- locale: 'it' | 'en' | 'de' | 'fr',
- title: string,
- uniqueKey: string,
- recompose: (disambiguator: string) => string,
- ): string => {
- const seen = claimedTitlesByLocale[locale];
- const emittedTitleKey = (candidate: string): string =>
-  titleCompareKey(finalizeJobBoardTitle(candidate, TITLE_MAX_CHARS, (s) => esc(s).length));
- let candidate = title;
- let candidateKey = emittedTitleKey(candidate);
- if (seen.has(candidateKey)) {
-  const refLabel = REF_LABEL[locale] || REF_LABEL.it;
-  candidate = recompose(`${refLabel} ${fnv8(uniqueKey)}`);
-  candidateKey = emittedTitleKey(candidate);
-  let bump = 2;
-  while (seen.has(candidateKey)) {
-   candidate = recompose(`${refLabel} ${fnv8(uniqueKey)}-${bump++}`);
-   candidateKey = emittedTitleKey(candidate);
+ const titleNumbers = new Map<string, number>();
+ const claimDistinctTitle = ({ locale, title, facts, mustChange, compose }: {
+  locale: 'it' | 'en' | 'de' | 'fr';
+  title: string;
+  facts: JobTitleFacts;
+  /** 'shared': another job composes this title too. 'heading': it repeats the page's H1. */
+  mustChange?: 'shared' | 'heading';
+  compose: (token: string, replaces: ReadonlySet<'company' | 'city'>) => string;
+ }): { title: string; distinction: string } => {
+  const seen = claimedTitlesByLocale[locale];
+  const emittedTitleKey = (candidate: string): string =>
+   titleCompareKey(finalizeJobBoardTitle(candidate, TITLE_MAX_CHARS, (s) => esc(s).length));
+  const isTaken = (candidate: string): boolean => seen.has(emittedTitleKey(candidate));
+  let claimed = title;
+  // What the claimed title adds: the last token composed is the one that was free.
+  let distinction = '';
+  if (mustChange || isTaken(title)) {
+   const tokens = jobTitleTokens(facts, locale, title);
+   if (tokens.length > 0 || mustChange === 'heading' || isTaken(title)) {
+    const numberKey = `${locale}|${emittedTitleKey(title)}`;
+    claimed = distinctJobTitle({
+     locale, tokens, isTaken,
+     compose: (token, replaces) => {
+      distinction = token;
+      return compose(token, replaces);
+     },
+     nextNumber: () => {
+      const next = (titleNumbers.get(numberKey) ?? 1) + 1;
+      titleNumbers.set(numberKey, next);
+      return next;
+     },
+    });
+   }
   }
- }
- seen.add(candidateKey);
- return candidate;
+  seen.add(emittedTitleKey(claimed));
+  return { title: claimed, distinction };
  };
 
  // Per-(canton, locale, slug) active-job path dedup. cleanup-jobs.mjs
@@ -4403,13 +4226,16 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
     if (href) linkable.push({ job, href });
    }
    const tiSectionPath = withSlash(`${localePrefix[locale]}/${buildCantonAwareSection(locale, 'TI')}`.replace(/\/+/g, '/'));
+   const tiFacts = hubJobFacts(tiPool, locale);
    tiBlocks[locale] = renderTiHubLatestJobsBlock({
     locale,
     jobs: linkable,
-    stats: tiStats,
+    // The tile names the same employer, with the same count, as the answer above it.
+    stats: { ...tiStats, topEmployer: tiFacts.employers[0] ?? tiStats.topEmployer },
     todayHref: `${tiSectionPath}${getJobTodayLandingSlug(locale, 'TI')}/`,
     allHref: hubSlugFor('TI', locale, 'tutti'),
     recencyHref: recencyHubPath(locale),
+    answerHtml: hubJobAnswerHtml(locale, 'TI', cantonLocative(locale, 'TI'), tiFacts),
    });
   }
   setTiHubLatestJobsBlocks(tiBlocks);
@@ -4670,7 +4496,6 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // employerProfilePagesPlugin is now registered immediately before this
  // plugin, and tests/build-plugin-order.test.ts derives that constraint from
  // these very imports so the next cross-plugin `await` is covered on sight.
- const emittedEmployerHubs = new Map<string, EmittedEmployerProfile>();
  const emittedEmployerProfilesBySlug = new Map<string, EmittedEmployerProfile>();
  for (const emitted of await employerProfilesFlushed) {
  const m = /^(?:\/(en|de|fr))?\/aziende\/([^/]+)\/$/.exec(emitted.path);
@@ -4772,7 +4597,8 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   job,
   stripLiteralMarkdownFromTitle(String(job?.titleByLocale?.[loc] || job.title || '')),
  );
- const perJob_matchedCity = CITY_HUB_KEYS.find((c) => jobMatchesCity(job as never, c));
+ const perJob_linkCanton = resolveJobLinkCanton(job as { canton?: string; location?: string });
+ const perJob_cityHub = resolveJobCityHub(perJob_linkCanton, job as { location?: string; addressLocality?: string });
  const perJob_logoUrl = companyLogo(job);
  // Read the time here, not once per build: a build lasts hours, and a deadline
  // can pass between its start and the render of this job.
@@ -4787,26 +4613,8 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  return h;
  })();
  const __tRelatedIndexed = startTimer();
- const perJob_relatedPool = PROFILE_RELATED_COMPARE
-  ? relatedJobSelector.candidatePoolFor(job)
-  : undefined;
- const perJob_related = relatedJobSelector.select(job, perJob_relatedSeed, perJob_relatedPool);
+ const perJob_related = relatedJobSelector.select(job, perJob_relatedSeed);
  recordEmit('active-related-pool-indexed', __tRelatedIndexed);
- if (PROFILE_RELATED_COMPARE) {
-  const __tRelatedLegacy = startTimer();
-  const legacyPool = validJobs
-   .filter((r: any) => r.slug !== job.slug && (r.category === job.category || r.location === job.location));
-  recordEmit('active-related-pool-legacy', __tRelatedLegacy);
-  if (
-   legacyPool.length !== perJob_relatedPool!.length
-   || legacyPool.some((legacyJob: any, idx: number) => legacyJob.slug !== perJob_relatedPool![idx]?.slug)
-  ) {
-   relatedCompareMismatches++;
-   if (relatedCompareMismatches <= 3) {
-    console.warn(`\x1b[33m[jobs-seo-pages]\x1b[0m Related pool mismatch for ${job.slug}`);
-   }
-  }
- }
  const perJob_salaryMin = Number.isFinite(Number(job.salaryMin))
  ? Number(job.salaryMin)
  : Number(job?.baseSalary?.value?.minValue);
@@ -4919,14 +4727,17 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const jobLocation = perJob_jobLocation;
  const dc = getCantonDisplayLabel(perJob_cantonCode, locale);
  const titleLocaleQualifier = titleLocaleQualifierForJob(job, locale);
- const composeLocalizedJobTitle = (disambiguator?: string, cityOptional?: boolean): string =>
+ const titleRole = titleRoleOf(job, locale);
+ const composeLocalizedJobTitle = (
+  disambiguator?: string,
+  replaces?: ReadonlySet<'company' | 'city'>,
+ ): string =>
   composeJobPageTitle(
-   localizedTitle,
-   String(job.company || ''),
-   jobLocation,
+   titleRole,
+   replaces?.has('company') ? '' : String(job.company || ''),
+   replaces?.has('city') ? '' : jobLocation,
    locale,
    combineTitleDisambiguators(titleLocaleQualifier, disambiguator),
-   cityOptional,
    (s) => esc(s).length,
   );
  // City-aware title: always includes location when available, then truncates
@@ -4934,10 +4745,8 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // titles on multi-sede jobs (same role × N cities) — the city differentiates
  // the SERP title — and keeps total length within Google's ~60-char limit.
  //
- // Disambiguator (slug-tail or job-id-tail) is injected ONLY when the base
- // title would collide with another job's base title in the same locale —
- // closes the Semrush title-uniqueness audit gate while leaving unique
- // titles untouched.
+ // A token (jobTitleTokens) is added ONLY when the title would collide with
+ // another job's in the same locale, or repeat the H1.
  const __tPh_title = phaseTimer();
  // composeJobPageTitle is invariant in (jobTitle, company, city, locale)
  // — call it once for the probe (no disambiguator), then only re-call
@@ -4947,48 +4756,18 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // 1 call per page always, 2 when no collision (the common case).
  const baseTitleProbe = composeLocalizedJobTitle();
  const collidesInLocale = (titleCollisionByLocale[locale].get(baseTitleProbe) || 0) > 1;
- // City-drop decision (#1932): drop the city ONLY when this page does not
- // collide on the full (with-city) title AND its city-less "role — company"
- // headline is itself unique in the locale — so removing the city cannot
- // collapse two multi-sede pages into a duplicate <title> (audit:title-
- // uniqueness). On the residual mid-`…` pages (role+city > 66 char) this lets
- // the bare role fill the budget verbatim instead of truncating mid-word.
- const noCityProbe = composeLocalizedJobTitle(undefined, true);
- const cityIsDroppable = !collidesInLocale
-  && (noCityTitleCollisionByLocale[locale].get(noCityProbe) || 0) <= 1;
- // Build a HUMAN-READABLE disambiguator from the job's metadata (cascade:
- // workHours/percentage → employmentType label → salary range → posted
- // month → job-id reference). Replaces the previous opaque
- // ` (#abcd1234)` FNV hash, which Semrush flagged as a low-CTR
- // auto-disambiguator pattern. See `pickJobDisambiguator` above for the
- // full selection logic.
- const disambiguatorToken = collidesInLocale
- ? pickJobDisambiguator(job as Record<string, unknown>, locale, baseTitleProbe)
- : '';
- // `cityIsDroppable` only ever holds when the page does NOT collide, so
- // `disambiguatorToken` is empty here and the droppable branch is `noCityProbe`.
- let title = disambiguatorToken
- ? composeLocalizedJobTitle(disambiguatorToken)
- : (cityIsDroppable ? noCityProbe : baseTitleProbe);
- // <title> must differ from the <h1> (audit:h1-title-duplicates). With the
- // role>city>company cascade the title normally carries the city or brand
- // and differs structurally; the residual case is a city-less job whose
- // "role — company" headline is too long for the brand but exactly equals
- // the H1 — disambiguate it with the job metadata token.
- const __h1Key = titleCompareKey(composeJobPageH1(localizedTitle, String(job.company || '')));
- if (titleCompareKey(title) === __h1Key) {
- const h1AvoidToken = pickJobDisambiguator(job as Record<string, unknown>, locale, title);
- title = composeLocalizedJobTitle(
-  h1AvoidToken || `${REF_LABEL[locale] || REF_LABEL.it} ${fnv8(String(job.slug || job.id || localizedTitle))}`,
-  cityIsDroppable,
- );
- }
- // Cross-corpus uniqueness net (see claimUniqueTitle above): guarantees no
- // two emitted pages in this locale — active OR expired — share a <title>.
- // The recompose preserves the city-drop decision so a clash falls back to a
- // disambiguator on the SAME (city-less or city-bearing) headline shape.
- title = claimUniqueTitle(locale, title, `${String(job.slug || job.id || '')}::${locale}`,
- (d) => composeLocalizedJobTitle(d, cityIsDroppable));
+ const company = String(job.company || '');
+ // <title> must differ from the <h1> (audit:h1-title-duplicates). The composer
+ // never returns the "role — company" heading; what is left is a job without an
+ // employer and a town whose role alone leaves no room for the brand.
+ const repeatsHeading = titleCompareKey(baseTitleProbe) === titleCompareKey(composeJobPageH1(localizedTitle, company));
+ const { title, distinction: titleDistinction } = claimDistinctTitle({
+  locale,
+  title: baseTitleProbe,
+  facts: { role: localizedTitle, company, city: jobLocation, job: job as Record<string, unknown> },
+  mustChange: repeatsHeading ? 'heading' : collidesInLocale ? 'shared' : undefined,
+  compose: composeLocalizedJobTitle,
+ });
  recordPhase('title', __tPh_title);
  // Same seed for the fresh page and for the refresh of a cached one.
  const buildActiveJobSeed = () => {
@@ -5123,8 +4902,9 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  let html: string;
  // Related jobs cross-link block — densifies BFS reachability so the
  // ~2400 job-detail pages are reachable from the city/sector hubs even
- // when those hubs only embed top-30 cards. Selection: same category
- // OR same location, sorted with a deterministic salt of the slug to
+ // when those hubs only embed top-30 cards. Selection: same canton and
+ // sector first, then same canton (createRelatedJobSelector), picked with
+ // a deterministic salt of the slug to
  // distribute outbound links across the whole job graph rather than
  // always picking the same freshest jobs (which would leave deeper
  // listings orphaned). Cap held at 6 (1.5× the original 4) — high
@@ -5135,17 +4915,9 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   return href ? [{ job: relatedJob, href }] : [];
  });
  if (!activeReuse?.hit || jobsSeoReuse?.shouldRender(activeReuse)) {
- // Clean variant for og:title — the city-bearing probe minus any trailing
- // " · {disambiguator}". The disambig is needed in the HTML <title> for SEO
- // uniqueness, but social cards look better without the trailing metadata.
- // og:title deliberately KEEPS the city even when the <title> drops it
- // (#1932): social cards have no SERP width cap, so the richer location-
- // bearing headline is preferred there. Still, an untruncated headline can
- // exceed FB's own card-render width, which FB then hard-cuts mid-word
- // (issue #3382) — apply the same word-boundary truncateHeadline used for
- // meta descriptions, at a generous budget so #1932's city-keeping intent
- // is preserved for the vast majority of titles and only the genuine tail
- // outliers get an ellipsis instead of a mid-word FB cut.
+ // og:title: same composer as the <title>, with the room a social card has and
+ // without the token that only tells twins apart. Past 100 characters Facebook
+ // cuts mid-word (issue #3382); the composer ends on a whole phrase instead.
  const OG_TITLE_MAX_CHARS = 100;
  // The Italian Facebook job card has its own verified title translation.
  // Keep the employer's original title in the page's <title>/H1, but do not
@@ -5155,18 +4927,10 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  const socialTitle = locale === 'it'
   ? stripLiteralMarkdownFromTitle(getItalianJobTitle(job)) || 'Offerta di lavoro'
   : localizedTitle;
- const socialTitleProbe = locale === 'it'
-  ? composeJobPageTitle(
-   socialTitle,
-   String(job.company || ''),
-   jobLocation,
-   locale,
-   undefined,
-   undefined,
-   (s) => esc(s).length,
-  )
-  : baseTitleProbe;
- const ogTitle = truncateHeadline(socialTitleProbe, OG_TITLE_MAX_CHARS);
+ const ogTitle = composeSerpJobTitle(socialTitle, String(job.company || ''), jobLocation, locale, {
+  brand: '',
+  maxChars: OG_TITLE_MAX_CHARS,
+ });
  // stripLeadingSectionLabel: crawlers flatten the source page's
  // "Descrizione/Description/Beschreibung" heading into the first sentence
  // ("Descrizione Presso la sede di Zell, …") — Google then leads the SERP
@@ -5186,10 +4950,12 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   title: localizedTitle,
   company: String(job.company || ''),
   location: String(job.location || getCantonDisplayLabel(perJob_cantonCode, locale)),
+  distinction: titleDistinction,
   decodedDescription: cleanDesc,
   salaryMin: job.salaryMin,
   salaryMax: job.salaryMax,
   currency: job.currency,
+  salarySource: job.salarySource,
  });
  const descriptionParagraphs = splitIntoParagraphs(localizedDescriptionRaw).slice(0, 10);
  const rawRequirements = job?.requirementsByLocale?.[locale] || job?.requirements;
@@ -5406,6 +5172,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  id: job.id,
  slug: job.slug,
  title: localizedTitle,
+ sourceTitle: job.title,
  description: capJsonLdDescription(localizedDescriptionRaw.trim() || fullRequirements.length ? jobPostingSourceDescriptionHtml : finalJobPostingDescription),
  company: job.company,
  companyKey: job.companyKey,
@@ -5493,13 +5260,20 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  ...(canonicalKeywords.length > 0 ? { skills: canonicalKeywords.join(', ') } : {}),
  ...(canonicalRequirements.length > 0 ? { qualifications: canonicalRequirements.join('\n') } : {}),
  });
+  // One trail for the JSON-LD and the visible breadcrumb.
+ const jobSectionPath = withSlash(`${localePrefix[locale]}/${buildCantonAwareSection(locale, jobCanton)}`.replace(/\/+/g, '/'));
+ const jobCity = jobCityCrumb(locale, jobCanton, String(job.location || ''), jobSectionPath);
+ const jobTrail = [
+ { name: homeLabel[locale], path: locale === 'it' ? '/' : `/${locale}/` },
+ { name: cantonSectionName(locale, dc), path: jobSectionPath },
+ ...(jobCity ? [jobCity] : []),
+ ];
  const breadcrumbLd = inlineScriptJson({
  '@context': 'https://schema.org',
  '@type': 'BreadcrumbList',
  itemListElement: [
- { '@type': 'ListItem', position: 1, name: homeLabel[locale], item: `${BASE_URL}${locale === 'it' ? '/' : `/${locale}/`}` },
- { '@type': 'ListItem', position: 2, name: cantonSectionName(locale, dc), item: `${BASE_URL}${withSlash(`${localePrefix[locale]}/${buildCantonAwareSection(locale, jobCanton)}`.replace(/\/+/g, '/'))}` },
- { '@type': 'ListItem', position: 3, name: localizedTitle, item: canonicalUrl },
+ ...jobTrail.map((crumb, i) => ({ '@type': 'ListItem', position: i + 1, name: crumb.name, item: `${BASE_URL}${crumb.path}` })),
+ { '@type': 'ListItem', position: jobTrail.length + 1, name: localizedTitle, item: canonicalUrl },
  ],
  });
  // Single FAQPage block for this page (audit-faqpage-validity gate rejects
@@ -5604,7 +5378,7 @@ ${staticAnalyticsHtml}
  </head>`;
  const staticJobMainHtml = `<main class="seo-static-content static-job-page">
  <div class="job-detail-top-row">
- <nav class="bn"><a href="${withSlash(`${localePrefix[locale]}/${buildCantonAwareSection(locale, jobCanton)}`.replace(/\/+/g, '/'))}">&larr; ${esc(allJobsLinkLabel(locale, getCantonDisplayLabel(String(job.canton || DEFAULT_CANTON), locale)))}</a></nav>
+ <nav class="bn s-bcr" aria-label="breadcrumb">${jobTrail.map((crumb) => `<a href="${crumb.path}" class="s-bcl">${esc(crumb.name)}</a><span> / </span>`).join('')}<span aria-current="page">${esc(localizedTitle)}</span></nav>
  <div class="job-detail-top-banner-reserve" aria-hidden="true"></div>
  </div>
  <div class="ft-rail-grid ft-rail-grid-x xl:grid xl:max-xlw:grid-cols-[var(--ft-rail-w-m-l,180px)_minmax(0,1fr)_var(--ft-rail-w-m-r,180px)] xl:gap-4 xlw:grid-cols-[var(--ft-rail-w-l,300px)_minmax(0,1fr)_var(--ft-rail-w-r,300px)] static-job-rail-shell">
@@ -5722,7 +5496,7 @@ ${staticAnalyticsHtml}
  `<p>Diese Seite untersucht die Chance <strong>${safeTitle}</strong>${co ? ` bei ${co}` : ''} in ${loc}${sectorName ? ` (Branche ${sectorName})` : ''}, mit Fokus auf den steuerlichen Aspekten für Grenzgänger ${esc(deCantonPrep)}.</p>`,
  ],
  fr: [
- `<p>Le poste <strong>${safeTitle}</strong>${co ? ` proposé par ${co}` : ''} se situe à ${loc}, dans le Canton du ${esc(dc)}${sectorName ? ` (secteur ${sectorName})` : ''}.</p>`,
+ `<p>Le poste <strong>${safeTitle}</strong>${co ? ` proposé par ${co}` : ''} se situe à ${loc}, ${esc(cantonPlacePhrase(dc, 'fr'))}${sectorName ? ` (secteur ${sectorName})` : ''}.</p>`,
  `<p>Vous envisagez le rôle <strong>${safeTitle}</strong>${co ? ` chez ${co}` : ''} à ${loc} (${esc(dc)})${contractLabelLocal ? ` en ${contractLabelLocal.toLowerCase()}` : ''} ?</p>`,
  `<p>Cette page examine l'opportunité <strong>${safeTitle}</strong>${co ? ` chez ${co}` : ''} à ${loc}${sectorName ? ` (secteur ${sectorName})` : ''}, avec un focus sur la fiscalité des frontaliers ${esc(frCantonPrep)}.</p>`,
  ],
@@ -5745,7 +5519,7 @@ ${staticAnalyticsHtml}
  it: [
  `Qual è lo stipendio netto per un frontaliere in Canton ${esc(dc)}?`,
  `Quanto guadagna netto un <strong>${safeTitle}</strong>${co ? ` in ${co}` : ''} a ${loc}?`,
- `Che stipendio netto aspettarsi per il ruolo <strong>${safeTitle}</strong>${sectorName ? ` (${sectorName})` : ''} in ${esc(dc)}?`,
+ `Che stipendio netto aspettarsi per il ruolo <strong>${safeTitle}</strong>${sectorName ? ` (${sectorName})` : ''} ${esc(cantonPlacePhrase(dc, 'it'))}?`,
  ],
  en: [
  `What is the net salary for a cross-border worker in the Canton of ${esc(dc)}?`,
@@ -5765,7 +5539,7 @@ ${staticAnalyticsHtml}
  };
  const faqA1Templates: Record<string, string[]> = {
  it: [
- `Lo stipendio netto dipende dal reddito lordo, dallo stato civile e dal numero di figli. In Canton ${esc(dc)} l'imposta alla fonte varia dal 2% al 15% circa.${sectorName ? ` Nel settore ${sectorName} in ${esc(dc)},` : ''} usa il nostro simulatore per un calcolo personalizzato.`,
+ `Lo stipendio netto dipende dal reddito lordo, dallo stato civile e dal numero di figli. In Canton ${esc(dc)} l'imposta alla fonte varia dal 2% al 15% circa.${sectorName ? ` Nel settore ${sectorName} ${esc(cantonPlacePhrase(dc, 'it'))},` : ''} usa il nostro simulatore per un calcolo personalizzato.`,
  `Per <strong>${safeTitle}</strong>${co ? ` in ${co}` : ''} il netto dipende da lordo, imposta alla fonte ${esc(dc)} (2-15%), AVS/AD/LPP e deduzioni familiari.${contractLabelLocal ? ` Contratto: ${contractLabelLocal.toLowerCase()}.` : ''} Il nostro simulatore stima il netto personalizzato.`,
  `Il ruolo <strong>${safeTitle}</strong>${sectorName ? ` (settore ${sectorName})` : ''} a ${loc} è soggetto a imposta alla fonte del Canton ${esc(dc)} più contributi AVS/LPP. Simula il tuo netto con i dati reali di ${co ? co : 'questo annuncio'}.`,
  ],
@@ -5782,7 +5556,7 @@ ${staticAnalyticsHtml}
  fr: [
  `Le salaire net dépend du revenu brut, de l'état civil et du nombre d'enfants. ${esc(frCantonPrep)}, l'impôt à la source varie d'environ 2% à 15%.${sectorName ? ` Dans le secteur ${sectorName},` : ''} utilisez notre simulateur pour un calcul personnalisé.`,
  `Pour <strong>${safeTitle}</strong>${co ? ` chez ${co}` : ''} le net dépend du brut, de la retenue ${esc(frCantonPrep)} (2-15%), AVS/LPP et déductions familiales.${contractLabelLocal ? ` Contrat : ${contractLabelLocal.toLowerCase()}.` : ''} Notre simulateur donne une estimation personnalisée.`,
- `Le poste <strong>${safeTitle}</strong>${sectorName ? ` (${sectorName})` : ''} à ${loc} est imposé à la source par le Canton du ${esc(dc)} plus cotisations AVS/LPP. Simulez le net avec les chiffres réels de ${co ? co : 'cette annonce'}.`,
+ `Le poste <strong>${safeTitle}</strong>${sectorName ? ` (${sectorName})` : ''} à ${loc} est imposé à la source par ${esc(frenchTheCanton(dc))} plus cotisations AVS/LPP. Simulez le net avec les chiffres réels de ${co ? co : 'cette annonce'}.`,
  ],
  };
  // Second FAQ — mixes LAMal (stable factual content) with per-role flavoring.
@@ -5818,7 +5592,7 @@ ${staticAnalyticsHtml}
  const faqA2Templates: Record<string, string[]> = {
  it: [
  `I nuovi frontalieri dal 2024 devono iscriversi alla LAMal svizzera entro 3 mesi dall'inizio del lavoro. I premi variano per cantone, modello e franchigia. Confronta con il nostro ${lamalLink.it}.`,
- `Prima di firmare${co ? ` con ${co}` : ''}, sappi che dal 2024 la LAMal è obbligatoria entro 3 mesi. Il premio medio in ${esc(dc)} dipende dal modello. Vedi il nostro ${lamalLink.it}.`,
+ `Prima di firmare${co ? ` con ${co}` : ''}, sappi che dal 2024 la LAMal è obbligatoria entro 3 mesi. Il premio medio ${esc(cantonPlacePhrase(dc, 'it'))} dipende dal modello. Vedi il nostro ${lamalLink.it}.`,
  `Il ruolo <strong>${safeTitle}</strong> a ${loc} richiede la scelta tra LAMal (obbligatoria per nuovi frontalieri dal 2024) e diritto di opzione. Confronta i premi con il ${lamalLink.it}.`,
  ],
  en: [
@@ -5846,51 +5620,12 @@ ${staticAnalyticsHtml}
  const faqSectionHtml = `<section class="section"><h4>${esc(faqHeading[locale] || faqHeading.it)}</h4><dl><dt><strong>${q1}</strong></dt><dd>${a1}</dd><dt><strong>${q2}</strong></dt><dd>${a2}</dd></dl></section>`;
  const frontalierInfo: Record<string, string> = { it: frontalierInfoHtml, en: frontalierInfoHtml, de: frontalierInfoHtml, fr: frontalierInfoHtml };
  const faqSection: Record<string, string> = { it: faqSectionHtml, en: faqSectionHtml, de: faqSectionHtml, fr: faqSectionHtml };
- const hubLinks = (() => {
- const matchedCity = perJob_matchedCity;
- const matchedSector = SECTOR_HUB_KEYS.find((s) => jobMatchesSector(job as never, s, locale as never));
- if (!matchedCity && !matchedSector) return '';
- const heading: Record<string, string> = { it: 'Esplora annunci simili', en: 'Explore similar jobs', de: 'Ähnliche Stellen entdecken', fr: 'Explorer des offres similaires' };
- const cityCopy: Record<string, string> = { it: 'Tutti i lavori a', en: 'All jobs in', de: 'Alle Jobs in', fr: 'Tous les emplois à' };
- const sectorCopy: Record<string, string> = { it: 'Tutti gli annunci', en: 'All jobs in', de: 'Alle Jobs in', fr: 'Toutes les offres' };
- const links: string[] = [];
- // Relative hrefs — internal navigation resolves against canonical (absolute).
- if (matchedCity) {
- const href = buildCityHubPath(locale as never, matchedCity);
- links.push(`<a href="${href}" class="pill pill-a">${esc(cityCopy[locale] || cityCopy.it)} ${esc(CITY_HUB_DISPLAY_NAME[matchedCity])} &rarr;</a>`);
- }
- if (matchedSector) {
- const href = buildSectorHubPath(locale as never, matchedSector);
- const label = SECTOR_HUB_DISPLAY[locale as never]?.[matchedSector] || matchedSector;
- const prefix = locale === 'it' || locale === 'fr' ? `${sectorCopy[locale]} ${label}` : `${sectorCopy[locale]} ${label}`;
- links.push(`<a href="${href}" class="pill pill-w">${esc(prefix)} &rarr;</a>`);
- }
- // Issue #4303 item 2: from a Ticino job detail, link the same profession's
- // combo page in a curated set of cantons (CROSS_CANTON_PROMO_CANTONS —
- // deliberately smaller than REAL_DATA_ENRICHED_CANTONS/item 1, else this
- // pill row balloons from 3 to 23 entries). Every non-TI-canton ×
- // SECTOR_HUB_KEYS combo page is emitted unconditionally (no floor, PR
- // #4254) later in this same closeBundle run (~line 7400), so the target
- // always exists by build end even though the cantonSectorPageRegistry
- // isn't populated yet at this earlier point in execution — checking the
- // registry here would be a false negative, not a real "does it exist"
- // answer.
- if (matchedSector && jobCanton === 'TI') {
- const crossCantonCopy: Record<string, string> = { it: 'stessa professione a', en: 'same role in', de: 'gleiche Stelle in', fr: 'même métier à' };
- const sectorLabel = SECTOR_HUB_DISPLAY[locale as never]?.[matchedSector] || matchedSector;
- const sectorSlug = SECTOR_HUB_SLUG[locale as never]?.[matchedSector];
- if (sectorSlug) {
- for (const otherCanton of CROSS_CANTON_PROMO_CANTONS) {
- const section = sharedResolveCantonSection(locale as never, otherCanton);
- if (!section) continue;
- const href = withSlash(`${localePrefix[locale]}/${section}/${sectorSlug}`.replace(/\/+/g, '/'));
- const cantonLabel = getCantonDisplayLabel(otherCanton, locale as never);
- links.push(`<a href="${href}" class="pill pill-a">${esc(sectorLabel)} — ${esc(crossCantonCopy[locale] || crossCantonCopy.it)} ${esc(cantonLabel)} &rarr;</a>`);
- }
- }
- }
- return `<section class="section"><h4>${esc(heading[locale] || heading.it)}</h4><div class="pillrow">${links.join('')}</div></section>`;
- })();
+ const hubLinks = renderJobExploreLinks({
+  locale,
+  linkCanton: perJob_linkCanton,
+  city: perJob_cityHub,
+  sector: SECTOR_HUB_KEYS.find((s) => jobMatchesSector(job as never, s, locale as never)),
+ });
  // STRIP_ACTIVE_JOB_PROSE: when on, drop the two prose sections and emit the
  // audit-skip marker so text-html-ratio (and other content gates) ignore the
  // page. hubLinks (internal-linking chips) stays — it's UI, not filler prose.
@@ -6206,7 +5941,6 @@ ${staticAnalyticsHtml}
  // Keeping their per-job arrays alive through company/editorial emission
  // retains another copy of the corpus graph after the active pages are done.
  // Release them at their last reader, before the next SSG family starts.
- const releasedRelatedSelectionEntries = relatedJobSelector.cacheSize;
  const releasedRelatedCategoryBuckets = relatedJobsByCategory.size;
  const releasedRelatedLocationBuckets = relatedJobsByLocation.size;
  relatedJobSelector.clear();
@@ -6233,7 +5967,6 @@ ${staticAnalyticsHtml}
   activeHtmlFallbackEntries: jobHtmlCache.size,
   activeHtmlCachePeakEntries,
   activeHtmlCacheChunks,
-  releasedRelatedSelectionEntries,
   releasedRelatedCategoryBuckets,
   releasedRelatedLocationBuckets,
   releasedCanonicalCacheEntries,
@@ -6273,11 +6006,11 @@ ${staticAnalyticsHtml}
  it: {
  title: ctrTitle('it'),
  description: ctrDesc('it'),
- heading: (companyName: string) => `${companyName} — posizioni aperte in ${itDisplay}`,
+ heading: (companyName: string) => `${companyName} — posizioni aperte ${cantonPlacePhrase(itDisplay, 'it')}`,
  viewAll: 'Vedi tutte le offerte',
- allJobsLink: `Tutte le offerte di lavoro in ${itDisplay}`,
- sectionName: `Cerca lavoro in ${itDisplay}`,
- editorial: `Questa pagina raccoglie le posizioni aperte pubblicate direttamente sul sito aziendale. Gli annunci vengono aggiornati quotidianamente dal nostro crawler automatico e collegano alla pagina di candidatura ufficiale. Se non trovi posizioni attive, l'azienda potrebbe non avere ruoli aperti in ${itDisplay} al momento — salva la pagina per ricevere aggiornamenti.`,
+ allJobsLink: `Tutte le offerte di lavoro ${cantonPlacePhrase(itDisplay, 'it')}`,
+ sectionName: `Cerca lavoro ${cantonPlacePhrase(itDisplay, 'it')}`,
+ editorial: `Questa pagina raccoglie le posizioni aperte pubblicate direttamente sul sito aziendale. Gli annunci vengono aggiornati quotidianamente dal nostro crawler automatico e collegano alla pagina di candidatura ufficiale. Se non trovi posizioni attive, l'azienda potrebbe non avere ruoli aperti ${cantonPlacePhrase(itDisplay, 'it')} al momento — salva la pagina per ricevere aggiornamenti.`,
  },
  en: {
  title: ctrTitle('en'),
@@ -6374,6 +6107,21 @@ ${staticAnalyticsHtml}
  return [...set];
  };
 
+ const publicEmployerNow = Date.now();
+ // Which cantons have the «public administration» page: the same decision as
+ // the plugin that writes it. A ledger that cannot answer stops that plugin,
+ // so here it only costs the link.
+ const publicAdminPlan = planPublicAdminCantons(validJobs, {
+  now: publicEmployerNow,
+  isPublished: (paths) => {
+   try {
+    return trafficFilter.isPublished(paths);
+   } catch (err) {
+    console.warn('[jobs-seo-pages] public administration links: publication ledger unreadable', err);
+    return false;
+   }
+  },
+ });
  /**
   * Render a single open-role `<li>` card. Delegates to the SPA-matching
   * shared renderer (`build-plugins/shared/jobCardHtml.ts`) and injects the
@@ -6385,6 +6133,7 @@ ${staticAnalyticsHtml}
  job: any,
  locale: 'it' | 'en' | 'de' | 'fr',
  canonicalHref: string | null = activeCanonicalJobHref(job, locale),
+ withDeadline = false,
  ): string => {
  if (!canonicalHref) return '';
  const jHref = canonicalHref;
@@ -6400,6 +6149,7 @@ ${staticAnalyticsHtml}
  href: jHref,
  locale,
  linkifyLocation: linkifyCityInLocation,
+ applicationDeadline: withDeadline ? openListingDeadline(job, publicEmployerNow) : '',
  });
  return `<li class="s-hjzncp">${cardHtml}</li>`;
  };
@@ -6421,7 +6171,7 @@ ${staticAnalyticsHtml}
  // The wrapping `<ul class="s-0WjlyL">` is a plain block list (not a grid) →
  // no `spanFull` needed; the ad `<li>` is full-width.
  // eslint-disable-next-line @typescript-eslint/no-explicit-any
- const jobCardListBody = (jobs: ReadonlyArray<any>, locale: 'it' | 'en' | 'de' | 'fr'): string => {
+ const jobCardListBody = (jobs: ReadonlyArray<any>, locale: 'it' | 'en' | 'de' | 'fr', withDeadline = false): string => {
  const linkableJobs = jobs
   .map((job) => ({ job, href: activeCanonicalJobHref(job, locale) }))
   .filter((entry): entry is { job: any; href: string } => entry.href !== null);
@@ -6429,7 +6179,7 @@ ${staticAnalyticsHtml}
  return LOGO_FALLBACK_SCRIPT +
  linkableJobs
  .map(({ job, href }, i) => {
- const li = renderJobCardLi(job, locale, href);
+ const li = renderJobCardLi(job, locale, href, withDeadline);
  const ad =
  i + 1 < linkableJobs.length && shouldPlaceInfeedAd(i + 1)
  ? infeedAdListItemHtml()
@@ -6571,6 +6321,8 @@ ${staticAnalyticsHtml}
  // duplicating umbrella content (brand-dedup main-red #1247 / PR #1274).
  if (isBrandAlias(cSlug)) continue;
  const canAttestEocIdentity = cSlug === EOC_COMPANY_KEY && !companyJobs.some(hasConflictingEocJobIdentity);
+ const hubJobsCompanyKey = dominant(companyJobs, 'companyKey');
+ const companyKeyMixed = hasMixedEmployerKeys(companyJobs);
  for (const locale of localeList) {
   const prefix = companyRoutePrefix[locale];
   const section = sectionByLocale[locale];
@@ -6603,16 +6355,26 @@ ${staticAnalyticsHtml}
  const companyPrimaryCanton = [...new Set(companyJobs.map((j: any) => String(j.canton || DEFAULT_CANTON)).filter(Boolean))][0] || DEFAULT_CANTON;
  const companyDisplayCanton = getCantonDisplayLabel(companyPrimaryCanton, locale);
  const copy = getCompanyCopy(companyPrimaryCanton)[locale];
+ const publicEmployer = publicEmployerOfJobs(companyJobs);
+ const publicCopy = publicEmployer && publicEmployerHubCopy(publicEmployer, {
+ locale,
+ hubCanton: 'TI',
+ cantonDisplay: getCantonDisplayLabel('TI', locale),
+ jobs: companyJobs,
+ now: publicEmployerNow,
+ });
  // Tentative defaults — overridden below if a curated brand is registered.
  // F3a: title + description come from the shared CTR-optimized helpers so
  // the live job count is baked into both.
- let title = buildEmployerHubTitle({
+ let title = publicCopy?.headline ?? buildEmployerHubTitle({
  locale,
  companyDisplay: companyName,
  count: companyJobs.length,
  year: new Date().getFullYear(),
+ // This hub lists Ticino jobs only (`companyMap` is filtered on 'TI').
+ region: cantonPlacePhrase(getCantonDisplayLabel('TI', locale), locale),
  });
- let description = copy.description(companyName, companyJobs.length);
+ let description = publicCopy?.description ?? copy.description(companyName, companyJobs.length);
 
  const alternates = localeList.map((l) => {
  const lSlug = `${companyRoutePrefix[l]}-${cSlug}`;
@@ -6634,7 +6396,7 @@ ${staticAnalyticsHtml}
   const href = activeCanonicalJobHref(job, locale);
   return href !== null && jobSitemapLocOwner.get(href) === job;
  }) ? EOC_TICINO_JOBS_COPY[locale] : undefined;
- const jobListHtml = jobCardListBody(listedCompanyJobs, locale);
+ const jobListHtml = jobCardListBody(listedCompanyJobs, locale, !!publicEmployer);
 
  const breadcrumbLd = inlineScriptJson({
  '@context': 'https://schema.org',
@@ -6642,7 +6404,7 @@ ${staticAnalyticsHtml}
  itemListElement: [
  { '@type': 'ListItem', position: 1, name: homeLabel[locale], item: `${BASE_URL}${locale === 'it' ? '/' : `/${locale}/`}` },
  { '@type': 'ListItem', position: 2, name: copy.sectionName, item: `${BASE_URL}${withSlash(`${localePrefix[locale]}/${sectionSlug}`.replace(/\/+/g, '/'))}` },
- { '@type': 'ListItem', position: 3, name: companyName, item: canonicalUrl },
+ { '@type': 'ListItem', position: 3, name: publicCopy?.name ?? companyName, item: canonicalUrl },
  ],
  });
 
@@ -6899,7 +6661,7 @@ ${staticAnalyticsHtml}
  });
  const companyBodyHtml = `<div class="s-it71Rt">
  <nav class="s-ZVaIKh"><a class="s-uHD3iY" href="${withSlash(`${localePrefix[locale]}/${sectionSlug}`.replace(/\/+/g, '/'))}">&larr; ${esc(copy.allJobsLink)}</a></nav>
-${curatedBodyHtml ? curatedBodyHtml + '\n' : `<h1>${esc(eocJobsCopy?.heading ?? copy.heading(companyName))}</h1>\n<p>${esc(description)}</p>\n${companyProfileHtml}\n`}${curatedBodyHtml ? '' : (() => {
+${curatedBodyHtml ? curatedBodyHtml + '\n' : `<h1>${esc(eocJobsCopy?.heading ?? publicCopy?.headline ?? copy.heading(companyName))}</h1>\n<p>${esc(description)}</p>\n${companyProfileHtml}\n`}${curatedBodyHtml ? '' : (() => {
  // Collect location info from company jobs
  const companyLocations = [...new Set(companyJobs.map((j: any) => String(j.location || '')).filter(Boolean))];
  const companySectors = [...new Set(companyJobs.map((j: any) => String(j.category || j.sector || '')).filter(Boolean))];
@@ -6935,7 +6697,7 @@ ${curatedBodyHtml ? curatedBodyHtml + '\n' : `<h1>${esc(eocJobsCopy?.heading ?? 
  parts[parts.length - 1] += '</p>';
  if (companyContracts.length > 0) parts.push(`<p>Tipologie di contratto disponibili: ${esc(companyContracts.join(', '))}.</p>`);
  if (noLocOrSectors) {
- parts.push(`<p>Quando il nostro crawler non rileva ancora una sede di lavoro o un settore esplicito per ${esc(companyName)}, significa di solito che l'azienda è di dimensioni contenute o che pubblica le offerte tramite un ATS che non espone esplicitamente la classificazione: in questi casi apri il singolo annuncio per leggere mansionario, requisiti, sede di lavoro e tipologia contrattuale dichiarata. Per i frontalieri, i datori di lavoro nel Canton ${esc(displayCanton)} si suddividono tipicamente in tre categorie — multinazionali (sanitario, farmaceutico, finanziario) con processi HR strutturati e benefit estesi (LPP gold, formazione continua, mensa); PMI ticinesi (commercio, edilizia, servizi professionali) con flessibilità contrattuale e un percorso di carriera più rapido; e enti pubblici/parapubblici (cantone, scuole, sanità) con stabilità del posto e regole di residenza più stringenti. Se ${esc(companyName)} non ha ancora una scheda dettagliata sul nostro sito, leggi le sezioni qui sotto sui meccanismi del Permesso G e sull'imposta alla fonte cantonale: si applicano a qualunque rapporto di lavoro frontaliero in ${esc(displayCanton)}.</p>`);
+ parts.push(`<p>Quando il nostro crawler non rileva ancora una sede di lavoro o un settore esplicito per ${esc(companyName)}, significa di solito che l'azienda è di dimensioni contenute o che pubblica le offerte tramite un ATS che non espone esplicitamente la classificazione: in questi casi apri il singolo annuncio per leggere mansionario, requisiti, sede di lavoro e tipologia contrattuale dichiarata. Per i frontalieri, i datori di lavoro nel Canton ${esc(displayCanton)} si suddividono tipicamente in tre categorie — multinazionali (sanitario, farmaceutico, finanziario) con processi HR strutturati e benefit estesi (LPP gold, formazione continua, mensa); PMI ticinesi (commercio, edilizia, servizi professionali) con flessibilità contrattuale e un percorso di carriera più rapido; e enti pubblici/parapubblici (cantone, scuole, sanità) con stabilità del posto e regole di residenza più stringenti. Se ${esc(companyName)} non ha ancora una scheda dettagliata sul nostro sito, leggi le sezioni qui sotto sui meccanismi del Permesso G e sull'imposta alla fonte cantonale: si applicano a qualunque rapporto di lavoro frontaliero ${esc(cantonPlacePhrase(displayCanton, 'it'))}.</p>`);
  }
  parts.push('</section>');
  } else if (locale === 'en') {
@@ -6957,18 +6719,18 @@ ${curatedBodyHtml ? curatedBodyHtml + '\n' : `<h1>${esc(eocJobsCopy?.heading ?? 
  parts[parts.length - 1] += '</p>';
  if (companyContracts.length > 0) parts.push(`<p>Verf\u00fcgbare Vertragsarten: ${esc(companyContracts.join(', '))}.</p>`);
  if (noLocOrSectors) {
- parts.push(`<p>Wenn unser Crawler noch keinen Arbeitsort oder keine explizite Branche f\u00fcr ${esc(companyName)} erfasst hat, ist das Unternehmen meist kleiner oder ver\u00f6ffentlicht \u00fcber ein ATS, das die Klassifikation nicht offenlegt: In solchen F\u00e4llen \u00f6ffnen Sie die einzelne Ausschreibung f\u00fcr Stellenbeschreibung, Anforderungen, Arbeitsort und Vertragsart. F\u00fcr Grenzg\u00e4nger lassen sich die Arbeitgeber im Kanton ${esc(displayCanton)} typischerweise in drei Gruppen einteilen — Multinationals (Gesundheit, Pharma, Finanzen) mit strukturierten HR-Prozessen und umfangreichen Benefits (Gold-BVG, Weiterbildungsbudget, Personalrestaurant); Tessiner KMU (Detailhandel, Bau, Dienstleistungen) mit vertraglicher Flexibilit\u00e4t und schnelleren Karrierepfaden; und \u00f6ffentliche/parastaatliche Stellen (Kanton, Schulen, Gesundheit) mit hoher Anstellungssicherheit und strengeren Wohnsitzregeln. Falls ${esc(companyName)} noch kein detailliertes Profil auf unserer Seite hat, gelten die unten stehenden Abschnitte zu G-Bewilligung und kantonaler Quellensteuer dennoch f\u00fcr jedes Grenzg\u00e4ngerverh\u00e4ltnis im ${esc(displayCanton)}.</p>`);
+ parts.push(`<p>Wenn unser Crawler noch keinen Arbeitsort oder keine explizite Branche f\u00fcr ${esc(companyName)} erfasst hat, ist das Unternehmen meist kleiner oder ver\u00f6ffentlicht \u00fcber ein ATS, das die Klassifikation nicht offenlegt: In solchen F\u00e4llen \u00f6ffnen Sie die einzelne Ausschreibung f\u00fcr Stellenbeschreibung, Anforderungen, Arbeitsort und Vertragsart. F\u00fcr Grenzg\u00e4nger lassen sich die Arbeitgeber im Kanton ${esc(displayCanton)} typischerweise in drei Gruppen einteilen — Multinationals (Gesundheit, Pharma, Finanzen) mit strukturierten HR-Prozessen und umfangreichen Benefits (Gold-BVG, Weiterbildungsbudget, Personalrestaurant); Tessiner KMU (Detailhandel, Bau, Dienstleistungen) mit vertraglicher Flexibilit\u00e4t und schnelleren Karrierepfaden; und \u00f6ffentliche/parastaatliche Stellen (Kanton, Schulen, Gesundheit) mit hoher Anstellungssicherheit und strengeren Wohnsitzregeln. Falls ${esc(companyName)} noch kein detailliertes Profil auf unserer Seite hat, gelten die unten stehenden Abschnitte zu G-Bewilligung und kantonaler Quellensteuer dennoch f\u00fcr jedes Grenzg\u00e4ngerverh\u00e4ltnis ${esc(cantonPlacePhrase(displayCanton, 'de'))}.</p>`);
  }
  parts.push('</section>');
  } else {
  parts.push(`<section class="s-7uP4UM"><h2>\u00c0 propos de ${esc(companyName)}</h2>`);
- parts.push(`<p>${esc(companyName)} propose actuellement <strong>${companyJobs.length} postes ouverts</strong> dans le Canton du ${esc(displayCanton)}.`);
+ parts.push(`<p>${esc(companyName)} propose actuellement <strong>${companyJobs.length} postes ouverts</strong> ${esc(cantonPlacePhrase(displayCanton, 'fr'))}.`);
  if (locationListStr) parts[parts.length - 1] += ` Les lieux de travail incluent : ${locationListLinkedHtml}.`;
  if (companySectors.length > 0) parts[parts.length - 1] += ` L'entreprise op\u00e8re dans le secteur ${esc(companySectors.slice(0, 3).join(', '))}.`;
  parts[parts.length - 1] += '</p>';
  if (companyContracts.length > 0) parts.push(`<p>Types de contrat disponibles : ${esc(companyContracts.join(', '))}.</p>`);
  if (noLocOrSectors) {
- parts.push(`<p>Quand notre crawler n'a pas encore identifi\u00e9 de lieu de travail ou de secteur explicite pour ${esc(companyName)}, l'entreprise est en g\u00e9n\u00e9ral de petite taille ou publie via un ATS qui n'expose pas la classification : dans ce cas, ouvrez l'annonce individuelle pour le descriptif, les exigences, le lieu et le type de contrat. Pour les frontaliers, les employeurs du Canton du ${esc(displayCanton)} se r\u00e9partissent typiquement en trois cat\u00e9gories — multinationales (sant\u00e9, pharma, finance) aux processus RH structur\u00e9s et aux benefits \u00e9tendus (LPP de premier ordre, budget formation, cantine d'entreprise) ; PME tessinoises (commerce, construction, services professionnels) offrant flexibilit\u00e9 contractuelle et carri\u00e8re plus rapide ; et entit\u00e9s publiques/parapubliques (canton, \u00e9coles, sant\u00e9) avec une grande s\u00e9curit\u00e9 d'emploi et des r\u00e8gles de r\u00e9sidence plus strictes. Si ${esc(companyName)} n'a pas encore de fiche d\u00e9taill\u00e9e sur notre site, les sections ci-dessous sur le permis G et l'imp\u00f4t \u00e0 la source cantonal s'appliquent \u00e0 tout emploi frontalier dans le ${esc(displayCanton)}.</p>`);
+ parts.push(`<p>Quand notre crawler n'a pas encore identifi\u00e9 de lieu de travail ou de secteur explicite pour ${esc(companyName)}, l'entreprise est en g\u00e9n\u00e9ral de petite taille ou publie via un ATS qui n'expose pas la classification : dans ce cas, ouvrez l'annonce individuelle pour le descriptif, les exigences, le lieu et le type de contrat. Pour les frontaliers, les employeurs du ${esc(frenchCantonNoun(displayCanton))} se r\u00e9partissent typiquement en trois cat\u00e9gories — multinationales (sant\u00e9, pharma, finance) aux processus RH structur\u00e9s et aux benefits \u00e9tendus (LPP de premier ordre, budget formation, cantine d'entreprise) ; PME tessinoises (commerce, construction, services professionnels) offrant flexibilit\u00e9 contractuelle et carri\u00e8re plus rapide ; et entit\u00e9s publiques/parapubliques (canton, \u00e9coles, sant\u00e9) avec une grande s\u00e9curit\u00e9 d'emploi et des r\u00e8gles de r\u00e9sidence plus strictes. Si ${esc(companyName)} n'a pas encore de fiche d\u00e9taill\u00e9e sur notre site, les sections ci-dessous sur le permis G et l'imp\u00f4t \u00e0 la source cantonal s'appliquent \u00e0 tout emploi frontalier ${esc(cantonPlacePhrase(displayCanton, 'fr'))}.</p>`);
  }
  parts.push('</section>');
  }
@@ -7008,7 +6770,7 @@ ${curatedBodyHtml ? curatedBodyHtml + '\n' : `<h1>${esc(eocJobsCopy?.heading ?? 
  parts.push('</section>');
  } else {
  parts.push(`<section class="s-7uP4UM"><h2>Informations pour les frontaliers</h2>`);
- parts.push(`<p>${esc(companyName)} a son si\u00e8ge${primaryLocation ? ` \u00e0 ${esc(primaryLocation)}` : ''} dans le Canton du ${esc(displayCanton)}, en Suisse. Les travailleurs frontaliers ont besoin d'un permis G pour travailler dans cette entreprise. Le Canton du ${esc(displayCanton)} applique un imp\u00f4t \u00e0 la source \u00e0 taux variable sur le revenu brut des frontaliers. Utilisez notre <a href="/fr/">simulateur fiscal gratuit</a> pour calculer votre salaire net et comparer le co\u00fbt de la vie entre la Suisse et l'Italie.</p>`);
+ parts.push(`<p>${esc(companyName)} a son si\u00e8ge${primaryLocation ? ` \u00e0 ${esc(primaryLocation)}` : ''} ${esc(cantonPlacePhrase(displayCanton, 'fr'))}, en Suisse. Les travailleurs frontaliers ont besoin d'un permis G pour travailler dans cette entreprise. ${esc(capitalizeFirst(frenchTheCanton(displayCanton)))} applique un imp\u00f4t \u00e0 la source \u00e0 taux variable sur le revenu brut des frontaliers. Utilisez notre <a href="/fr/">simulateur fiscal gratuit</a> pour calculer votre salaire net et comparer le co\u00fbt de la vie entre la Suisse et l'Italie.</p>`);
  parts.push(`<p>${esc(G_PERMIT_FACTS[locale as EmploymentFactsLocale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></p>`);
  parts.push(`<p>${esc(CROSS_BORDER_TAX_FACTS[locale as EmploymentFactsLocale])} <a href="${CROSS_BORDER_TAX_SOURCE}">ESTV</a></p>`);
  parts.push(`<p><strong>Charges sociales suisses.</strong> Le salaire brut annonc\u00e9 dans les offres ${esc(companyName)} est soumis \u00e0 l'AVS-AI-APG (5,3 % salari\u00e9, 5,3 % employeur), \u00e0 l'assurance ch\u00f4mage (1,1 % jusqu'\u00e0 CHF 148'200/an) et \u00e0 la LPP — la pr\u00e9voyance professionnelle obligatoire — avec des taux qui passent de 7 % \u00e0 25 ans \u00e0 18 % au-del\u00e0 de 55 ans. Imp\u00f4t \u00e0 la source et charges sociales additionn\u00e9s, l'\u00e9cart brut-net typique est de 18 \u00e0 28 %. Pour un calcul exact sur la ville de travail de l'offre et vos param\u00e8tres personnels utilisez le <a href="/fr/calculer-salaire/">calculateur de salaire</a>.</p>`);
@@ -7023,9 +6785,9 @@ ${curatedBodyHtml ? curatedBodyHtml + '\n' : `<h1>${esc(eocJobsCopy?.heading ?? 
  // companyName / displayCanton so Google sees page-specific copy.
  if (locale === 'it') {
  parts.push(`<section class="s-7uP4UM"><h2>Contesto economico per chi valuta ${esc(companyName)}</h2>`);
- parts.push(`<p><strong>Range salariali tipici nel Canton ${esc(displayCanton)}.</strong> Le buste paga lorde in ${esc(displayCanton)} per i frontalieri si distribuiscono tipicamente in tre fasce: profili junior e mansioni operative tra CHF 4'200 e CHF 5'400 al mese (13ª inclusa); ruoli intermedi e tecnici qualificati tra CHF 5'500 e CHF 8'200; ruoli specialistici, manageriali e regolamentati tra CHF 8'500 e CHF 14'000. Per ${esc(companyName)} la collocazione concreta dipende dal CCL applicato (CCNL nazionale, CCL ramo, contratto aziendale), dall'anzianità e dalla certificazione richiesta. Confronta sempre il lordo svizzero con il netto italiano equivalente: a parità di mansione, in Ticino il netto resta superiore del 25-45 % grazie alla pressione fiscale e contributiva ridotta.</p>`);
+ parts.push(`<p><strong>Range salariali tipici nel Canton ${esc(displayCanton)}.</strong> Le buste paga lorde ${esc(cantonPlacePhrase(displayCanton, 'it'))} per i frontalieri si distribuiscono tipicamente in tre fasce: profili junior e mansioni operative tra CHF 4'200 e CHF 5'400 al mese (13ª inclusa); ruoli intermedi e tecnici qualificati tra CHF 5'500 e CHF 8'200; ruoli specialistici, manageriali e regolamentati tra CHF 8'500 e CHF 14'000. Per ${esc(companyName)} la collocazione concreta dipende dal CCL applicato (CCNL nazionale, CCL ramo, contratto aziendale), dall'anzianità e dalla certificazione richiesta. Confronta sempre il lordo svizzero con il netto italiano equivalente: a parità di mansione, in Ticino il netto resta superiore del 25-45 % grazie alla pressione fiscale e contributiva ridotta.</p>`);
  parts.push(`<p><strong>Impatto del cambio CHF/EUR sul potere d'acquisto.</strong> Lo stipendio in franchi va riconvertito in euro per le spese italiane (mutuo, scuola, spesa, utenze): un CHF/EUR a 1,06 vs 0,95 cambia il netto in euro fino al 12 % a parità di lordo svizzero. I frontalieri che lavorano per aziende come ${esc(companyName)} possono ridurre questo rischio cambio aprendo un conto multivaluta in Italia, mantenendo una riserva CHF per le spese svizzere (parking, mensa, eventuale spesa nei valichi) e cambiando in EUR solo la quota destinata alle uscite italiane. Le commissioni di cambio bancarie tradizionali (1,5-3 %) erodono il vantaggio: usa fornitori specializzati (Wise, Revolut Premium) o accordi di cambio negoziato con la propria banca italiana per massimizzare il netto effettivo.</p>`);
- parts.push(`<p><strong>Benefit accessori da chiedere in colloquio.</strong> Oltre allo stipendio lordo, valuta sempre i benefit non monetari quando ricevi un'offerta da ${esc(companyName)}: contributo LPP sopra il minimo legale (8-12 % del lordo è il benchmark per ruoli qualificati nel ${esc(displayCanton)}), 13ª e 14ª mensilità, bonus annuale legato a obiettivi (tipicamente 5-15 % del lordo), giorni di vacanza oltre i 4 settimane minime di legge (le aziende competitive offrono 5-6 settimane), formazione continua (budget di CHF 1'500-3'500/anno per ruoli senior), copertura assicurativa malattia LCA integrativa e flessibilità di telelavoro. Quest'ultimo punto è critico: dal 1° gennaio 2024 i frontalieri possono telelavorare fino al 25 % del tempo senza perdere lo status fiscale, ma il datore di lavoro deve esplicitarlo nel contratto.</p>`);
+ parts.push(`<p><strong>Benefit accessori da chiedere in colloquio.</strong> Oltre allo stipendio lordo, valuta sempre i benefit non monetari quando ricevi un'offerta da ${esc(companyName)}: contributo LPP sopra il minimo legale (8-12 % del lordo è il benchmark per ruoli qualificati ${esc(cantonPlacePhrase(displayCanton, 'it'))}), 13ª e 14ª mensilità, bonus annuale legato a obiettivi (tipicamente 5-15 % del lordo), giorni di vacanza oltre i 4 settimane minime di legge (le aziende competitive offrono 5-6 settimane), formazione continua (budget di CHF 1'500-3'500/anno per ruoli senior), copertura assicurativa malattia LCA integrativa e flessibilità di telelavoro. Quest'ultimo punto è critico: dal 1° gennaio 2024 i frontalieri possono telelavorare fino al 25 % del tempo senza perdere lo status fiscale, ma il datore di lavoro deve esplicitarlo nel contratto.</p>`);
  parts.push('</section>');
  } else if (locale === 'en') {
  parts.push(`<section class="s-7uP4UM"><h2>Economic context for evaluating ${esc(companyName)}</h2>`);
@@ -7035,15 +6797,15 @@ ${curatedBodyHtml ? curatedBodyHtml + '\n' : `<h1>${esc(eocJobsCopy?.heading ?? 
  parts.push('</section>');
  } else if (locale === 'de') {
  parts.push(`<section class="s-7uP4UM"><h2>Wirtschaftlicher Kontext zur Bewertung von ${esc(companyName)}</h2>`);
- parts.push(`<p><strong>Typische Lohnbandbreiten im Kanton ${esc(displayCanton)}.</strong> Bruttogeh\u00e4lter f\u00fcr Grenzg\u00e4nger im ${esc(displayCanton)} verteilen sich typischerweise auf drei Bereiche: Junior- und operative Rollen zwischen CHF 4'200 und CHF 5'400 pro Monat (13. inbegriffen); mittlere und qualifiziert-technische Rollen zwischen CHF 5'500 und CHF 8'200; Spezialisten, Kader und regulierte Rollen zwischen CHF 8'500 und CHF 14'000. F\u00fcr ${esc(companyName)} h\u00e4ngt die konkrete Eingruppierung vom anwendbaren GAV (Branchen-GAV, Firmenvertrag), der Anstellungsdauer und den geforderten Zertifizierungen ab. Vergleichen Sie immer das Schweizer Brutto mit dem italienischen Netto-\u00c4quivalent: f\u00fcr dieselbe Stelle ist das Tessiner Netto typischerweise 25-45 % h\u00f6her als die italienische Alternative, dank tieferer Steuer- und Soziallast.</p>`);
+ parts.push(`<p><strong>Typische Lohnbandbreiten im Kanton ${esc(displayCanton)}.</strong> Bruttogeh\u00e4lter f\u00fcr Grenzg\u00e4nger ${esc(cantonPlacePhrase(displayCanton, 'de'))} verteilen sich typischerweise auf drei Bereiche: Junior- und operative Rollen zwischen CHF 4'200 und CHF 5'400 pro Monat (13. inbegriffen); mittlere und qualifiziert-technische Rollen zwischen CHF 5'500 und CHF 8'200; Spezialisten, Kader und regulierte Rollen zwischen CHF 8'500 und CHF 14'000. F\u00fcr ${esc(companyName)} h\u00e4ngt die konkrete Eingruppierung vom anwendbaren GAV (Branchen-GAV, Firmenvertrag), der Anstellungsdauer und den geforderten Zertifizierungen ab. Vergleichen Sie immer das Schweizer Brutto mit dem italienischen Netto-\u00c4quivalent: f\u00fcr dieselbe Stelle ist das Tessiner Netto typischerweise 25-45 % h\u00f6her als die italienische Alternative, dank tieferer Steuer- und Soziallast.</p>`);
  parts.push(`<p><strong>Auswirkungen des CHF/EUR-Kurses auf die Kaufkraft.</strong> Ihr CHF-Lohn muss f\u00fcr italienische Ausgaben (Hypothek, Schule, Eink\u00e4ufe, Nebenkosten) in EUR umgerechnet werden: ein CHF/EUR-Kurs von 1,06 vs 0,95 \u00e4ndert den Nettobetrag in EUR bei gleichem Schweizer Brutto um bis zu 12 %. Grenzg\u00e4nger bei Unternehmen wie ${esc(companyName)} k\u00f6nnen dieses Wechselkursrisiko absichern, indem sie ein Multiw\u00e4hrungskonto in Italien er\u00f6ffnen, eine CHF-Reserve f\u00fcr Schweizer Ausgaben halten (Parking, Personalrestaurant, gelegentliche Eink\u00e4ufe nahe der Grenze) und nur den Anteil f\u00fcr italienische Ausgaben in EUR konvertieren. Traditionelle Bankgeb\u00fchren (1,5-3 %) zehren am Vorteil: spezialisierte Anbieter (Wise, Revolut Premium) oder ein verhandelter FX-Deal mit Ihrer italienischen Bank maximieren das effektive Netto.</p>`);
- parts.push(`<p><strong>Verhandelbare Zusatzleistungen.</strong> \u00dcber das Bruttogehalt hinaus pr\u00fcfen Sie bei einem Angebot von ${esc(companyName)} stets die nicht monet\u00e4ren Leistungen: BVG-Beitrag \u00fcber dem gesetzlichen Minimum (8-12 % des Brutto sind der Benchmark f\u00fcr qualifizierte Rollen im ${esc(displayCanton)}), 13. und 14. Monatslohn, Bonus an Zielvereinbarungen gekoppelt (typischerweise 5-15 % des Brutto), Ferienanspruch \u00fcber dem gesetzlichen Minimum von 4 Wochen (kompetitive Arbeitgeber bieten 5-6 Wochen), Weiterbildung (CHF 1'500-3'500/Jahr f\u00fcr Senior-Rollen), erg\u00e4nzende LCA-Krankenversicherung und Telearbeit-Flexibilit\u00e4t. Letzteres ist entscheidend: seit dem 1. Januar 2024 d\u00fcrfen Grenzg\u00e4nger bis zu 25 % der Zeit im Homeoffice arbeiten, ohne den Steuerstatus zu verlieren — der Arbeitgeber muss dies aber im Vertrag explizit regeln.</p>`);
+ parts.push(`<p><strong>Verhandelbare Zusatzleistungen.</strong> \u00dcber das Bruttogehalt hinaus pr\u00fcfen Sie bei einem Angebot von ${esc(companyName)} stets die nicht monet\u00e4ren Leistungen: BVG-Beitrag \u00fcber dem gesetzlichen Minimum (8-12 % des Brutto sind der Benchmark f\u00fcr qualifizierte Rollen ${esc(cantonPlacePhrase(displayCanton, 'de'))}), 13. und 14. Monatslohn, Bonus an Zielvereinbarungen gekoppelt (typischerweise 5-15 % des Brutto), Ferienanspruch \u00fcber dem gesetzlichen Minimum von 4 Wochen (kompetitive Arbeitgeber bieten 5-6 Wochen), Weiterbildung (CHF 1'500-3'500/Jahr f\u00fcr Senior-Rollen), erg\u00e4nzende LCA-Krankenversicherung und Telearbeit-Flexibilit\u00e4t. Letzteres ist entscheidend: seit dem 1. Januar 2024 d\u00fcrfen Grenzg\u00e4nger bis zu 25 % der Zeit im Homeoffice arbeiten, ohne den Steuerstatus zu verlieren — der Arbeitgeber muss dies aber im Vertrag explizit regeln.</p>`);
  parts.push('</section>');
  } else {
  parts.push(`<section class="s-7uP4UM"><h2>Contexte \u00e9conomique pour \u00e9valuer ${esc(companyName)}</h2>`);
- parts.push(`<p><strong>Fourchettes salariales typiques dans le Canton du ${esc(displayCanton)}.</strong> Les salaires bruts mensuels pour les frontaliers dans le ${esc(displayCanton)} se r\u00e9partissent g\u00e9n\u00e9ralement en trois fourchettes : postes juniors et op\u00e9rationnels entre CHF 4'200 et CHF 5'400 par mois (13e inclus) ; postes interm\u00e9diaires et techniques qualifi\u00e9s entre CHF 5'500 et CHF 8'200 ; postes sp\u00e9cialis\u00e9s, cadres et r\u00e9glement\u00e9s entre CHF 8'500 et CHF 14'000. Pour ${esc(companyName)} le positionnement concret d\u00e9pend de la convention collective applicable (CCL national, CCL de branche, contrat d'entreprise), de l'anciennet\u00e9 et des certifications requises. Comparez toujours le brut suisse avec le net italien \u00e9quivalent : pour le m\u00eame poste au Tessin, le net est g\u00e9n\u00e9ralement 25-45 % sup\u00e9rieur \u00e0 l'\u00e9quivalent italien gr\u00e2ce \u00e0 une charge fiscale et sociale plus faible.</p>`);
+ parts.push(`<p><strong>Fourchettes salariales typiques ${esc(cantonPlacePhrase(displayCanton, 'fr'))}.</strong> Les salaires bruts mensuels pour les frontaliers ${esc(cantonPlacePhrase(displayCanton, 'fr'))} se r\u00e9partissent g\u00e9n\u00e9ralement en trois fourchettes : postes juniors et op\u00e9rationnels entre CHF 4'200 et CHF 5'400 par mois (13e inclus) ; postes interm\u00e9diaires et techniques qualifi\u00e9s entre CHF 5'500 et CHF 8'200 ; postes sp\u00e9cialis\u00e9s, cadres et r\u00e9glement\u00e9s entre CHF 8'500 et CHF 14'000. Pour ${esc(companyName)} le positionnement concret d\u00e9pend de la convention collective applicable (CCL national, CCL de branche, contrat d'entreprise), de l'anciennet\u00e9 et des certifications requises. Comparez toujours le brut suisse avec le net italien \u00e9quivalent : pour le m\u00eame poste au Tessin, le net est g\u00e9n\u00e9ralement 25-45 % sup\u00e9rieur \u00e0 l'\u00e9quivalent italien gr\u00e2ce \u00e0 une charge fiscale et sociale plus faible.</p>`);
  parts.push(`<p><strong>Impact du taux de change CHF/EUR sur le pouvoir d'achat.</strong> Votre salaire en CHF doit \u00eatre converti en EUR pour les d\u00e9penses italiennes (hypoth\u00e8que, \u00e9cole, courses, charges) : un taux CHF/EUR \u00e0 1,06 vs 0,95 modifie le net en EUR jusqu'\u00e0 12 % \u00e0 brut suisse \u00e9gal. Les frontaliers chez des entreprises comme ${esc(companyName)} peuvent couvrir ce risque de change en ouvrant un compte multi-devises en Italie, en gardant une r\u00e9serve CHF pour les d\u00e9penses suisses (parking, cantine, achats occasionnels pr\u00e8s de la fronti\u00e8re) et en convertissant en EUR seulement la part destin\u00e9e aux d\u00e9penses italiennes. Les frais de change bancaires traditionnels (1,5-3 %) r\u00e9duisent l'avantage : utilisez des prestataires sp\u00e9cialis\u00e9s (Wise, Revolut Premium) ou un accord de change n\u00e9goci\u00e9 avec votre banque italienne pour maximiser le net effectif.</p>`);
- parts.push(`<p><strong>Avantages \u00e0 n\u00e9gocier au moment de l'offre.</strong> Au-del\u00e0 du salaire brut, \u00e9valuez toujours les avantages non mon\u00e9taires lorsque ${esc(companyName)} fait une offre : cotisation LPP au-del\u00e0 du minimum l\u00e9gal (8-12 % du brut est le benchmark pour les postes qualifi\u00e9s dans le ${esc(displayCanton)}), 13e et 14e mois, bonus annuel index\u00e9 sur des objectifs (typiquement 5-15 % du brut), cong\u00e9s au-del\u00e0 du minimum l\u00e9gal de 4 semaines (les employeurs comp\u00e9titifs offrent 5-6 semaines), formation continue (budget CHF 1'500-3'500/an pour les postes seniors), assurance maladie compl\u00e9mentaire LCA et flexibilit\u00e9 du t\u00e9l\u00e9travail. Ce dernier point est critique : depuis le 1er janvier 2024, les frontaliers peuvent t\u00e9l\u00e9travailler jusqu'\u00e0 25 % du temps sans perdre leur statut fiscal, mais l'employeur doit l'inscrire explicitement dans le contrat.</p>`);
+ parts.push(`<p><strong>Avantages \u00e0 n\u00e9gocier au moment de l'offre.</strong> Au-del\u00e0 du salaire brut, \u00e9valuez toujours les avantages non mon\u00e9taires lorsque ${esc(companyName)} fait une offre : cotisation LPP au-del\u00e0 du minimum l\u00e9gal (8-12 % du brut est le benchmark pour les postes qualifi\u00e9s ${esc(cantonPlacePhrase(displayCanton, 'fr'))}), 13e et 14e mois, bonus annuel index\u00e9 sur des objectifs (typiquement 5-15 % du brut), cong\u00e9s au-del\u00e0 du minimum l\u00e9gal de 4 semaines (les employeurs comp\u00e9titifs offrent 5-6 semaines), formation continue (budget CHF 1'500-3'500/an pour les postes seniors), assurance maladie compl\u00e9mentaire LCA et flexibilit\u00e9 du t\u00e9l\u00e9travail. Ce dernier point est critique : depuis le 1er janvier 2024, les frontaliers peuvent t\u00e9l\u00e9travailler jusqu'\u00e0 25 % du temps sans perdre leur statut fiscal, mais l'employeur doit l'inscrire explicitement dans le contrat.</p>`);
  parts.push('</section>');
  }
 
@@ -7099,7 +6861,17 @@ ${companyFollowHtml}
  _md(np.dirname(flatFile));
  _qwFlat(flatFile, companyHtml);
  }
- if (eocJobsCopy && !isStubCompany) recordEmittedEocTicinoHub({ locale, path: canonicalPath });
+ if (!isStubCompany) {
+ recordEmittedEmployerJobHub({
+ locale,
+ canton: 'TI',
+ slug: cSlug,
+ path: canonicalPath,
+ companyKey: hubJobsCompanyKey,
+ ...(companyKeyMixed ? { companyKeyMixed: true } : {}),
+ ...(eocJobsCopy ? { attestedEocIdentity: true } : {}),
+ });
+ }
  // Redirect pages for raw slugs that differ from canonical (e.g. lidl-svizzera → lidl).
  // These are non-canonical alternate URLs that exist only so older inbound links
  // and crawler discoveries don't 404. We serve the SAME full canonical HTML at
@@ -7952,7 +7724,7 @@ ${staticAnalyticsHtml}
  </header>
  <section class="s-S6PRaY">
  <div class="s-CGuDZg"><div class="s-JFi4vt">${esc(model.countsLabel)}</div><div class="s-9UotdJ">${model.totalJobs}</div></div>
- <div class="s-3kP_AL"><div class="s-z4q8yI">${esc(model.latestLabel)}</div><div class="s-9UotdJ">${model.latestJobs.length}</div></div>
+ <div class="s-3kP_AL"><div class="s-z4q8yI">${esc(model.latestLabel)}</div><div class="s-9UotdJ">${model.latestCount}</div></div>
  <div class="s-Fy0wEh"><div class="s-aoTYtA">${esc(model.officialSourceLabel)}</div><div class="s-ahW6q9"><a class="s-U9K6Vf" href="${model.officialSourceUrl}">concorsi.ti.ch</a></div></div>
  </section>
  <nav class="s-BqBw0X">${internalLinks}</nav>
@@ -7967,10 +7739,10 @@ ${staticAnalyticsHtml}
  </div>
  ${renderJobList(model.feed.jobs)}
  </section>
- <section class="s-4FxAs0">
+ ${model.latestJobs.length > 0 ? `<section class="s-4FxAs0">
  <h2 class="s-iEVPhz">${esc(model.latestLabel)}</h2>
  ${renderJobList(model.latestJobs)}
- </section>
+ </section>` : ''}
  <section class="s-KZc0LQ">
  <h2 class="s-iEVPhz">${locale === 'it' ? 'Domande frequenti' : locale === 'en' ? 'Frequently asked questions' : locale === 'de' ? 'Haufige Fragen' : 'Questions frequentes'}</h2>
  <div class="s-bRaq8r">${faqHtml}</div>
@@ -8116,7 +7888,7 @@ ${staticAnalyticsHtml}
  </header>
  <section class="s-S6PRaY">
  <div class="s-CGuDZg"><div class="s-JFi4vt">${esc(model.countsLabel)}</div><div class="s-9UotdJ">${model.totalJobs}</div></div>
- <div class="s-3kP_AL"><div class="s-z4q8yI">${esc(model.latestLabel)}</div><div class="s-9UotdJ">${model.latestJobs.length}</div></div>
+ <div class="s-3kP_AL"><div class="s-z4q8yI">${esc(model.latestLabel)}</div><div class="s-9UotdJ">${model.latestCount}</div></div>
  <div class="s-3kP_AL"><div class="s-z4q8yI">${esc(model.variantTitle)}</div><div class="s-9UotdJ">${model.variants.length}</div></div>
  </section>
  <section class="s-KZc0LQ">
@@ -8133,10 +7905,10 @@ ${staticAnalyticsHtml}
  </div>
  ${renderJobList(model.feed.jobs)}
  </section>
- <section class="s-4FxAs0">
+ ${model.latestJobs.length > 0 ? `<section class="s-4FxAs0">
  <h2 class="s-iEVPhz">${esc(model.latestLabel)}</h2>
  ${renderJobList(model.latestJobs)}
- </section>
+ </section>` : ''}
  <section class="s-KZc0LQ">
  <h2 class="s-iEVPhz">${locale === 'it' ? 'Domande frequenti' : locale === 'en' ? 'Frequently asked questions' : locale === 'de' ? 'Haufige Fragen' : 'Questions frequentes'}</h2>
  <div class="s-bRaq8r">${faqHtml}</div>
@@ -8291,7 +8063,7 @@ ${staticAnalyticsHtml}
  </header>
  <section class="s-S6PRaY">
  <div class="s-CGuDZg"><div class="s-JFi4vt">${esc(model.countsLabel)}</div><div class="s-9UotdJ">${model.totalJobs}</div></div>
- <div class="s-3kP_AL"><div class="s-z4q8yI">${esc(model.latestLabel)}</div><div class="s-9UotdJ">${model.latestJobs.length}</div></div>
+ <div class="s-3kP_AL"><div class="s-z4q8yI">${esc(model.latestLabel)}</div><div class="s-9UotdJ">${model.latestCount}</div></div>
  </section>
  <section class="s-KZc0LQ">
  <h2 class="s-iEVPhz">${esc(model.cityHubLabel)}</h2>
@@ -8304,10 +8076,10 @@ ${staticAnalyticsHtml}
  </div>
  ${renderJobList(model.feed.jobs)}
  </section>
- <section class="s-4FxAs0">
+ ${model.latestJobs.length > 0 ? `<section class="s-4FxAs0">
  <h2 class="s-iEVPhz">${esc(model.latestLabel)}</h2>
  ${renderJobList(model.latestJobs)}
- </section>
+ </section>` : ''}
  <section class="s-KZc0LQ">
  <h2 class="s-iEVPhz">${locale === 'it' ? 'Domande frequenti' : locale === 'en' ? 'Frequently asked questions' : locale === 'de' ? 'Haufige Fragen' : 'Questions frequentes'}</h2>
  <div class="s-bRaq8r">${faqHtml}</div>
@@ -8446,8 +8218,8 @@ ${staticAnalyticsHtml}
  <p class="s-rDKEKn">${esc(model.intro)}</p>
  </header>
  <section class="s-S6PRaY">
- <div class="s-CGuDZg"><div class="s-JFi4vt">${esc(model.countsLabel)}</div><div class="s-9UotdJ">${model.totalJobs}</div></div>${model.latestJobs.length > 0 ? `
- <div class="s-3kP_AL"><div class="s-z4q8yI">${esc(model.latestLabel)}</div><div class="s-9UotdJ">${model.latestJobs.length}</div></div>` : ''}
+ <div class="s-CGuDZg"><div class="s-JFi4vt">${esc(model.countsLabel)}</div><div class="s-9UotdJ">${model.totalJobs}</div></div>${model.latestCount > 0 ? `
+ <div class="s-3kP_AL"><div class="s-z4q8yI">${esc(model.latestLabel)}</div><div class="s-9UotdJ">${model.latestCount}</div></div>` : ''}
  </section>
  <section class="s-KZc0LQ">
  <div class="s-r2QmTP">
@@ -8561,7 +8333,7 @@ ${staticAnalyticsHtml}
  breadcrumbs: [
  { name: homeLabel[locale], item: `${BASE_URL}${locale === 'it' ? '/' : `/${locale}/`}` },
  { name: cantonSectionName(locale, getCantonDisplayLabel(editorialCanton, locale)), item: sectionRootUrl },
- { name: locale === 'it' ? `Sanità in ${getCantonDisplayLabel(editorialCanton, locale)}` : locale === 'en' ? `Healthcare jobs in ${getCantonDisplayLabel(editorialCanton, locale)}` : locale === 'de' ? `Gesundheits-Jobs ${germanCantonPrep(getCantonDisplayLabel(editorialCanton, locale))}` : `Santé ${frenchCantonPrep(getCantonDisplayLabel(editorialCanton, locale))}`, item: model.parentHubHref },
+ { name: locale === 'it' ? `Sanità ${cantonPlacePhrase(getCantonDisplayLabel(editorialCanton, locale), 'it')}` : locale === 'en' ? `Healthcare jobs in ${getCantonDisplayLabel(editorialCanton, locale)}` : locale === 'de' ? `Gesundheits-Jobs ${germanCantonPrep(getCantonDisplayLabel(editorialCanton, locale))}` : `Santé ${frenchCantonPrep(getCantonDisplayLabel(editorialCanton, locale))}`, item: model.parentHubHref },
  { name: model.heading, item: canonicalUrl },
  ],
  items: [...model.feed.jobs, ...model.latestJobs],
@@ -8570,7 +8342,7 @@ ${staticAnalyticsHtml}
  // The parent hub covers the whole care cluster (nurses, OSS, educators,
  // clinics, care homes), so the back-link must say "healthcare hub", not
  // "nurses" - on the educators page "Torna all'hub infermieri" was wrong.
- const backLabel = locale === 'it' ? `Torna all\u2019hub sanit\u00E0 in ${edc}` : locale === 'en' ? `Back to healthcare jobs in ${edc}` : locale === 'de' ? `Zur\u00FCck zum Gesundheits-Hub ${germanCantonPrep(edc)}` : `Retour au hub sant\u00E9 ${frenchCantonPrep(edc)}`;
+ const backLabel = locale === 'it' ? `Torna all\u2019hub sanit\u00E0 ${cantonPlacePhrase(edc, 'it')}` : locale === 'en' ? `Back to healthcare jobs in ${edc}` : locale === 'de' ? `Zur\u00FCck zum Gesundheits-Hub ${germanCantonPrep(edc)}` : `Retour au hub sant\u00E9 ${frenchCantonPrep(edc)}`;
  const html = `<!doctype html>
 <html lang="${locale}">
  <head>
@@ -8616,8 +8388,8 @@ ${staticAnalyticsHtml}
  <p class="s-drFGhf"><a class="s-YszcPD" href="${model.parentHubHref}">${esc(backLabel)}</a></p>
  </header>
  <section class="s-S6PRaY">
- <div class="s-CGuDZg"><div class="s-JFi4vt">${esc(model.countsLabel)}</div><div class="s-9UotdJ">${model.totalJobs}</div></div>${model.latestJobs.length > 0 ? `
- <div class="s-3kP_AL"><div class="s-z4q8yI">${esc(model.latestLabel)}</div><div class="s-9UotdJ">${model.latestJobs.length}</div></div>` : ''}
+ <div class="s-CGuDZg"><div class="s-JFi4vt">${esc(model.countsLabel)}</div><div class="s-9UotdJ">${model.totalJobs}</div></div>${model.latestCount > 0 ? `
+ <div class="s-3kP_AL"><div class="s-z4q8yI">${esc(model.latestLabel)}</div><div class="s-9UotdJ">${model.latestCount}</div></div>` : ''}
  </section>
  <p class="s-O3JTly"><a href="${CALC_HREF[locale]}" class="s-cta">${esc(careCtaLabel[locale])} →</a></p>
  <section class="s-KZc0LQ">
@@ -8730,6 +8502,10 @@ ${staticAnalyticsHtml}
  continue;
  }
 
+ const locationSisterHubs: JobCityHub[] = CITY_HUB_KEYS
+  .filter((key) => key.toLowerCase() !== location.toLowerCase()
+   && (locationPartition.byLocation.get(CITY_HUB_DISPLAY_NAME[key])?.length ?? 0) > 0)
+  .map((key) => ({ canton: 'TI', slug: normalizeCitySlug(key), display: CITY_HUB_DISPLAY_NAME[key] }));
  for (const locale of localeList) {
  if (!isIndexableLocalePage(locale, locationIndexableLocales) || !shouldEmitLocale(locale)) continue; // locale-shard render-skip (BUILD_LOCALE) — Fase 1b
  const __tEdLocation = startTimer();
@@ -8784,8 +8560,10 @@ ${staticAnalyticsHtml}
  : '<p class="s-heE-6f">—</p>';
  // For geo-hub cities, override title/description with boosted count+fire
  // copy to target high-intent queries like "lavoro lugano".
+ const locationFacts = hubJobFacts(locationPartition.byLocation.get(location) ?? [], locale);
+ const locationAnswer = hubJobAnswerHtml(locale, 'TI', cityAtPhrase(location, locale), locationFacts);
  const cityHubSeo = cityHubKey
- ? buildCityHubSeo(locale, cityHubKey, model.totalJobs, new Date().getFullYear())
+ ? buildCityHubSeo(locale, cityHubKey, model.totalJobs, new Date().getFullYear(), { fields: hubFieldNames(locale, locationFacts) })
  : null;
  const pageTitle = cityHubSeo ? cityHubSeo.title : model.title;
  const pageDesc = cityHubSeo ? cityHubSeo.desc : model.description;
@@ -8839,32 +8617,33 @@ ${staticAnalyticsHtml}
  <header class="s-S_0cal sx-hero">
  ${renderLatestPostingKicker([...model.feed.jobs, ...model.latestJobs], locale, 'class="s-zNiFzy sx-kick"')}
  <h1 class="s-P0Hs0W">${esc(pageH1)}</h1>
- <p class="s-wU5Nrr">${esc(pageDesc)}</p>
- <p class="s-rDKEKn">${esc(model.intro)}</p>
+ <p class="s-wU5Nrr" data-hub-lede>${esc(pageDesc)}</p>
+ ${locationAnswer || `<p class="s-rDKEKn">${esc(model.intro)}</p>`}
  </header>
  <section class="s-S6PRaY">
  <div class="s-CGuDZg"><div class="s-JFi4vt">${esc(model.countsLabel)}</div><div class="s-9UotdJ">${model.totalJobs}</div></div>
- <div class="s-3kP_AL"><div class="s-z4q8yI">${esc(model.latestLabel)}</div><div class="s-9UotdJ">${model.latestJobs.length}</div></div>
+ <div class="s-3kP_AL"><div class="s-z4q8yI">${esc(model.latestLabel)}</div><div class="s-9UotdJ">${model.latestCount}</div></div>
  </section>
  <section class="s-KZc0LQ">
  <div class="s-r2QmTP">
- <h2 class="s-CqexyJ">${esc(model.feed.label)}</h2>
+ <h2 class="s-CqexyJ">${esc(hubListHeading(locale, cityAtPhrase(location, locale)))}</h2>
  <a class="s-YszcPD" href="${withSlash(`${localePrefix[locale]}/${sectionByLocale[locale]}`.replace(/\/+/g, '/'))}">${esc(model.openAllLabel)}</a>
  </div>
  ${renderJobList(model.feed.jobs)}
  </section>
- <section class="s-4FxAs0">
+ ${model.latestJobs.length > 0 ? `<section class="s-4FxAs0">
  <h2 class="s-iEVPhz">${esc(model.latestLabel)}</h2>
  ${renderJobList(model.latestJobs)}
- </section>
+ </section>` : ''}
  <section class="s-KZc0LQ">
- <h2 class="s-iEVPhz">${esc(locale === 'it' ? `Tipi di lavoro a ${location}` : locale === 'en' ? `Job types in ${location}` : locale === 'de' ? `Jobtypen in ${location}` : `Types d'emploi a ${location}`)}</h2>
+ <h2 class="s-iEVPhz">${esc(locale === 'it' ? `Tipi di lavoro a ${location}` : locale === 'en' ? `Job types in ${location}` : locale === 'de' ? `Jobtypen in ${location}` : `Types d'emploi à ${location}`)}</h2>
  <div class="s-J2fKgL">${typeLinks}</div>
  </section>
  <section class="s-KZc0LQ">
- <h2 class="s-iEVPhz">${esc(locale === 'it' ? `Settori a ${location}` : locale === 'en' ? `Sectors in ${location}` : locale === 'de' ? `Branchen in ${location}` : `Secteurs a ${location}`)}</h2>
+ <h2 class="s-iEVPhz">${esc(locale === 'it' ? `Settori a ${location}` : locale === 'en' ? `Sectors in ${location}` : locale === 'de' ? `Branchen in ${location}` : `Secteurs à ${location}`)}</h2>
  <div class="s-J2fKgL">${sectorLinks}</div>
  </section>
+ ${sisterHubLinks(locale, locationSisterHubs)}
  ${nearbyEventsBlockForJobPage(locale, 'TI', location, getCantonDisplayLabel('TI', locale))}
  ${wrapHubSeoContext(locale as 'it' | 'en' | 'de' | 'fr', renderJobBoardCommuterContext({ locale, location }))}
  </main>${railGutters(true).close}
@@ -9046,7 +8825,7 @@ ${staticAnalyticsHtml}
  </header>
  <section class="s-S6PRaY">
  <div class="s-CGuDZg"><div class="s-JFi4vt">${esc(model.countsLabel)}</div><div class="s-9UotdJ">${model.totalJobs}</div></div>
- <div class="s-3kP_AL"><div class="s-z4q8yI">${esc(model.latestLabel)}</div><div class="s-9UotdJ">${model.latestJobs.length}</div></div>
+ <div class="s-3kP_AL"><div class="s-z4q8yI">${esc(model.latestLabel)}</div><div class="s-9UotdJ">${model.latestCount}</div></div>
  </section>
  <section class="s-KZc0LQ">
  <div class="s-r2QmTP">
@@ -9055,10 +8834,10 @@ ${staticAnalyticsHtml}
  </div>
  ${renderJobList(model.feed.jobs)}
  </section>
- <section class="s-4FxAs0">
+ ${model.latestJobs.length > 0 ? `<section class="s-4FxAs0">
  <h2 class="s-iEVPhz">${esc(model.latestLabel)}</h2>
  ${renderJobList(model.latestJobs)}
- </section>
+ </section>` : ''}
  ${renderLocationTypeFrontalierContext({ locale, typeKey, typeLabel: model.typeLabel, location, jobsCount: model.totalJobs })}
  <section class="s-KZc0LQ">
  <h2 class="s-iEVPhz">${esc(locale === 'it' ? `Altri tipi di lavoro a ${location}` : locale === 'en' ? `Other job types in ${location}` : locale === 'de' ? `Weitere Jobtypen in ${location}` : `Autres types d'emploi a ${location}`)}</h2>
@@ -9184,7 +8963,7 @@ ${staticAnalyticsHtml}
  </header>
  <section class="s-S6PRaY">
  <div class="s-CGuDZg"><div class="s-JFi4vt">${esc(model.countsLabel)}</div><div class="s-9UotdJ">${model.totalJobs}</div></div>
- <div class="s-3kP_AL"><div class="s-z4q8yI">${esc(model.latestLabel)}</div><div class="s-9UotdJ">${model.latestJobs.length}</div></div>
+ <div class="s-3kP_AL"><div class="s-z4q8yI">${esc(model.latestLabel)}</div><div class="s-9UotdJ">${model.latestCount}</div></div>
  </section>
  <section class="s-KZc0LQ">
  <div class="s-r2QmTP">
@@ -9193,10 +8972,10 @@ ${staticAnalyticsHtml}
  </div>
  ${renderJobList(model.feed.jobs)}
  </section>
- <section class="s-4FxAs0">
+ ${model.latestJobs.length > 0 ? `<section class="s-4FxAs0">
  <h2 class="s-iEVPhz">${esc(model.latestLabel)}</h2>
  ${renderJobList(model.latestJobs)}
- </section>
+ </section>` : ''}
  ${renderLocationSectorFrontalierContext({ locale, sectorLabel: model.sectorLabel, location, jobsCount: model.totalJobs })}
  <section class="s-KZc0LQ">
  <h2 class="s-iEVPhz">${esc(locale === 'it' ? `Altri settori a ${location}` : locale === 'en' ? `Other sectors in ${location}` : locale === 'de' ? `Weitere Branchen in ${location}` : `Autres secteurs a ${location}`)}</h2>
@@ -9315,13 +9094,7 @@ ${staticAnalyticsHtml}
  for (const arr of byCity.values()) {
    for (const j of arr) flat.push(j);
  }
- flat.sort((a: any, b: any) => {
-   const da = firstParsableMs(b.crawledAt, b.datePosted);
-   const db = firstParsableMs(a.crawledAt, a.datePosted);
-   if (da !== db) return da - db;
-   return (b.qualityScore ?? 0) - (a.qualityScore ?? 0);
- });
- cantonLatestJobs.set(canton, flat);
+ cantonLatestJobs.set(canton, sortNewestJobs(flat));
  }
  const cantonDisplayLocalCity = (canton: string, locale: typeof localeList[number]): string => {
  return getCantonDisplayLabel(canton, locale);
@@ -9330,6 +9103,7 @@ ${staticAnalyticsHtml}
  const cityHubIndexableLocales = indexableLocalePageSet(localeList, () => true);
  let cityHubCantonPagesCount = 0;
  const CITY_HUB_JOB_LIST_CAP = 30;
+ const SISTER_HUB_LINKS = 8;
  const legacyTiCityHubSlugs = new Set(CITY_HUB_KEYS.map((city) => normalizeCitySlug(city)));
  for (const canton of SHARED_ALL_CANTON_CODES) {
  const byCity = jobsByCantonCity.get(canton) ?? new Map<string, typeof validJobs>();
@@ -9366,9 +9140,15 @@ ${staticAnalyticsHtml}
  // Record the exact emitted city-hub set (job-desc + alpha order) so the
  // canton-hub navigator links every one of them (BFS-depth closure above).
  emittedCantonCityHubs.set(canton, cantonCityList.map((c) => ({ slug: c.citySlug, label: c.cityDisplay })));
+ // Towns of the canton with the most jobs, one more than linked: a page skips itself.
+ const busiestCityHubs: JobCityHub[] = [...byCity]
+  .sort((a, b) => b[1].length - a[1].length || a[0].localeCompare(b[0]))
+  .slice(0, SISTER_HUB_LINKS + 1)
+  .map(([slug]) => ({ canton, slug, display: cityDisplayByCantonCity.get(canton)?.get(slug) ?? slug }));
  for (const { citySlug, cityDisplay: canonCityDisplay } of cantonCityList) {
  const cityJobs = byCity.get(citySlug) ?? ([] as typeof validJobs);
- const cityDisplay = cityDisplayByCantonCity.get(canton)?.get(citySlug) ?? canonCityDisplay;
+ /** Name in the municipality list: what events and commuter data are keyed by. */
+ const cityListName = cityDisplayByCantonCity.get(canton)?.get(citySlug) ?? canonCityDisplay;
  // Every emitted company × city hub of this city, from ALL its jobs (not
  // the capped card list), so none of them is left without a parent link.
  const cityCompanyCityLinks = companyCityLinksForJobs(companyCityPlan, cityJobs, companyCityDeps);
@@ -9376,12 +9156,7 @@ ${staticAnalyticsHtml}
  // expand the search to canton scope: show the latest canton-wide jobs
  // as a "0 results" fallback so the page is never a dead end.
  const sortedCityJobs = cityJobs.length > 0
-   ? [...cityJobs].sort((a: any, b: any) => {
-     const da = firstParsableMs(b.crawledAt, b.datePosted);
-     const db = firstParsableMs(a.crawledAt, a.datePosted);
-     if (da !== db) return da - db;
-     return (b.qualityScore ?? 0) - (a.qualityScore ?? 0);
-   })
+   ? sortNewestJobs(cityJobs)
    : allCantonLatest;
  const cappedJobs = sortedCityJobs.slice(0, CITY_HUB_JOB_LIST_CAP);
  const isCityEmpty = cityJobs.length === 0;
@@ -9393,7 +9168,13 @@ ${staticAnalyticsHtml}
  const canonicalUrl = `${BASE_URL}${canonicalPath}`;
  const cDisplay = cantonDisplayLocalCity(canton, locale);
  const year = new Date().getFullYear();
- const cityHubSeo = buildCityHubSeo(locale as never, citySlug, cityJobs.length, year, cDisplay);
+ const cityDisplay = localizedCityName(citySlug, canton, locale, cityListName);
+ const cityFacts = hubJobFacts(cityJobs, locale);
+ const cityHubSeo = buildCityHubSeo(locale as never, citySlug, cityJobs.length, year, {
+  cantonDisplay: cDisplay,
+  cityDisplay,
+  fields: isCityEmpty ? undefined : hubFieldNames(locale, cityFacts),
+ });
  const pageTitle = cityHubSeo.title;
  const pageDesc = cityHubSeo.desc;
  // Build hreflang including x-default
@@ -9408,7 +9189,7 @@ ${staticAnalyticsHtml}
  ` <link rel="alternate" hreflang="x-default" href="${xDefaultHref}">`,
  ].join('\n');
  const sectionRootUrl = `${BASE_URL}${withSlash(`${localePrefix[locale]}/${sectionSlug}`.replace(/\/+/g, '/'))}`;
- const sectionLabel = locale === 'it' ? `Cerca lavoro in ${cDisplay}` : locale === 'en' ? `Find jobs in ${cDisplay}` : locale === 'de' ? `Stellen ${cDisplay}` : `Trouver un emploi à ${cDisplay}`;
+ const sectionLabel = locale === 'it' ? `Cerca lavoro ${cantonAtPhrase(cDisplay, locale)}` : locale === 'en' ? `Find jobs ${cantonAtPhrase(cDisplay, locale)}` : locale === 'de' ? `Stellen ${cantonAtPhrase(cDisplay, locale)}` : `Trouver un emploi ${cantonAtPhrase(cDisplay, locale)}`;
  const breadcrumbLd = inlineScriptJson({
  '@context': 'https://schema.org',
  '@type': 'BreadcrumbList',
@@ -9437,7 +9218,9 @@ ${staticAnalyticsHtml}
  itemListElement: itemListItems,
  });
  const listHtml = jobCardListBody(cappedJobs, locale);
- const backLabel = locale === 'it' ? `Apri tutte le offerte in ${cDisplay}` : locale === 'en' ? `View all jobs in ${cDisplay}` : locale === 'de' ? `Alle Stellen ${cDisplay}` : `Voir toutes les offres à ${cDisplay}`;
+ const backLabel = locale === 'it' ? `Apri tutte le offerte ${cantonAtPhrase(cDisplay, locale)}` : locale === 'en' ? `View all jobs ${cantonAtPhrase(cDisplay, locale)}` : locale === 'de' ? `Alle Stellen ${cantonAtPhrase(cDisplay, locale)}` : `Voir toutes les offres ${cantonAtPhrase(cDisplay, locale)}`;
+ // A town named like its canton says it is the town: the canton hub has another number.
+ const where = cityNamesItsCanton(cityDisplay, cDisplay) ? townAtPhrase(cityDisplay, locale) : cityAtPhrase(cityDisplay, locale);
  const intro = (() => {
  if (isCityEmpty) {
  // 0-jobs city: explain the expansion to canton scope so the visible
@@ -9445,12 +9228,9 @@ ${staticAnalyticsHtml}
  if (locale === 'it') return `<p>Al momento <strong>nessuna offerta attiva a ${esc(cityDisplay)}</strong>. Abbiamo esteso la ricerca all'intero Canton ${esc(cDisplay)}: qui sotto trovi le ultime <strong>${fallbackCount} offerte di lavoro</strong> nel cantone, aggiornate quotidianamente. Per i lavoratori frontalieri con Permesso G, il canton ${esc(cDisplay)} applica l'imposta alla fonte sul reddito lordo: usa il nostro <a href="/">simulatore fiscale gratuito</a> per calcolare il tuo stipendio netto.</p>`;
  if (locale === 'en') return `<p>Currently <strong>no active openings in ${esc(cityDisplay)}</strong>. We expanded the search to the whole Canton of ${esc(cDisplay)} — the latest <strong>${fallbackCount} jobs</strong> in the canton are listed below, refreshed daily. For cross-border workers with a G Permit, the Canton of ${esc(cDisplay)} applies withholding tax on gross income: use our <a href="/en/">free tax simulator</a> to calculate your net salary.</p>`;
  if (locale === 'de') return `<p>Derzeit <strong>keine offenen Stellen in ${esc(cityDisplay)}</strong>. Wir haben die Suche auf den gesamten Kanton ${esc(cDisplay)} erweitert: unten finden Sie die neuesten <strong>${fallbackCount} Stellenangebote</strong> im Kanton, täglich aktualisiert. Für Grenzgänger mit G-Bewilligung erhebt der Kanton ${esc(cDisplay)} eine Quellensteuer auf das Bruttoeinkommen: nutzen Sie unseren <a href="/de/">kostenlosen Steuersimulator</a>.</p>`;
- return `<p>Actuellement <strong>aucune offre active à ${esc(cityDisplay)}</strong>. Nous avons étendu la recherche à tout le Canton de ${esc(cDisplay)} : voici les dernières <strong>${fallbackCount} offres d'emploi</strong> dans le canton, mises à jour quotidiennement. Pour les frontaliers avec un permis G, le Canton de ${esc(cDisplay)} applique un impôt à la source sur le revenu brut : utilisez notre <a href="/fr/">simulateur fiscal gratuit</a>.</p>`;
+ return `<p>Actuellement <strong>aucune offre active à ${esc(cityDisplay)}</strong>. Nous avons étendu la recherche à tout ${esc(frenchTheCanton(cDisplay))} : voici les dernières <strong>${fallbackCount} offres d'emploi</strong> dans le canton, mises à jour quotidiennement. Pour les frontaliers avec un permis G, ${esc(frenchTheCanton(cDisplay))} applique un impôt à la source sur le revenu brut : utilisez notre <a href="/fr/">simulateur fiscal gratuit</a>.</p>`;
  }
- if (locale === 'it') return `<p>Sono attualmente disponibili <strong>${cityJobs.length} offerte di lavoro</strong> a ${esc(cityDisplay)} (Canton ${esc(cDisplay)}). Le offerte vengono aggiornate quotidianamente dal nostro crawler automatico. Per i lavoratori frontalieri con Permesso G, il canton ${esc(cDisplay)} applica l'imposta alla fonte sul reddito lordo: usa il nostro <a href="/">simulatore fiscale gratuito</a> per calcolare il tuo stipendio netto.</p>`;
- if (locale === 'en') return `<p>There are currently <strong>${cityJobs.length} job openings</strong> in ${esc(cityDisplay)} (Canton of ${esc(cDisplay)}). Listings are refreshed daily by our automated crawler. For cross-border workers with a G Permit, the Canton of ${esc(cDisplay)} applies withholding tax on gross income: use our <a href="/en/">free tax simulator</a> to calculate your net salary.</p>`;
- if (locale === 'de') return `<p>Derzeit sind <strong>${cityJobs.length} Stellenangebote</strong> in ${esc(cityDisplay)} (Kanton ${esc(cDisplay)}) verfügbar. Die Anzeigen werden täglich von unserem automatischen Crawler aktualisiert. Für Grenzgänger mit G-Bewilligung erhebt der Kanton ${esc(cDisplay)} eine Quellensteuer auf das Bruttoeinkommen: nutzen Sie unseren <a href="/de/">kostenlosen Steuersimulator</a>.</p>`;
- return `<p>${cityJobs.length} <strong>offres d'emploi</strong> sont actuellement disponibles à ${esc(cityDisplay)} (Canton de ${esc(cDisplay)}). Les annonces sont mises à jour quotidiennement. Pour les frontaliers avec un permis G, le Canton de ${esc(cDisplay)} applique un impôt à la source sur le revenu brut : utilisez notre <a href="/fr/">simulateur fiscal gratuit</a>.</p>`;
+ return hubJobAnswerHtml(locale, canton, where, cityFacts);
  })();
  // SEO-landing template (CLAUDE.md rule #17) shared with TI city hubs:
  // <header> eyebrow + H1 + lede → <section> stat tiles → <section> data
@@ -9472,12 +9252,10 @@ ${staticAnalyticsHtml}
    : locale === 'en' ? 'Permit'
    : locale === 'de' ? 'Bewilligung'
    : 'Permis';
- const listHeading = locale === 'it' ? `Offerte di lavoro a ${cityDisplay}`
-   : locale === 'en' ? `Job openings in ${cityDisplay}`
-   : locale === 'de' ? `Stellenangebote in ${cityDisplay}`
-   : `Offres d'emploi à ${cityDisplay}`;
+ // Without jobs in town the list shows the canton's.
+ const listHeading = hubListHeading(locale, isCityEmpty ? cantonLocative(locale, canton) : where);
  const tilesHtml = `<section class="s-S6PRaY"><div class="s-CGuDZg"><div class="s-JFi4vt">${esc(jobCountLabel)}</div><div class="s-9UotdJ">${cityJobs.length}</div></div><div class="s-3kP_AL"><div class="s-z4q8yI">${esc(cantonTileLabel)}</div><div class="s-9UotdJ">${esc(canton)}</div></div><div class="s-3kP_AL"><div class="s-z4q8yI">${esc(permitTileLabel)}</div><div class="s-9UotdJ">G</div></div></section>`;
- const bodyHtml = `<header class="s-S_0cal sx-hero">${renderLatestPostingKicker(cityJobs, locale, 'class="s-zNiFzy sx-kick"')}<h1 class="s-P0Hs0W">${esc(cityHubSeo.h1)}</h1><p class="s-wU5Nrr">${esc(pageDesc)}</p>${intro}</header>${tilesHtml}<section class="s-KZc0LQ"><div class="s-r2QmTP"><h2 class="s-CqexyJ">${esc(listHeading)}</h2><a class="s-YszcPD" href="${sectionRootUrl}">${esc(backLabel)}</a></div><ul class="s-0WjlyL">${listHtml}</ul></section>${renderCompanyCityLinks(cityCompanyCityLinks, locale, companyCityCityHubHeading(locale, cityDisplay), (l) => companyCityLinkLabel(locale, l.companyName, l.cityDisplay), (l) => `${BASE_URL}${companyCityHubPath(locale, canton, l.companySlug, l.citySlug)}`)}${nearbyEventsBlockForJobPage(locale, canton, cityDisplay, cDisplay)}${wrapHubSeoContext(locale as 'it' | 'en' | 'de' | 'fr', renderJobBoardCommuterContext({ locale, location: cityDisplay, cantonDisplay: cDisplay, cantonSlot: 'city-landing', cantonEntityName: cityDisplay }))}`;
+ const bodyHtml = `<header class="s-S_0cal sx-hero">${renderLatestPostingKicker(cityJobs, locale, 'class="s-zNiFzy sx-kick"')}<h1 class="s-P0Hs0W">${esc(cityHubSeo.h1)}</h1><p class="s-wU5Nrr">${esc(pageDesc)}</p>${intro}</header>${tilesHtml}<section class="s-KZc0LQ"><div class="s-r2QmTP"><h2 class="s-CqexyJ">${esc(listHeading)}</h2><a class="s-YszcPD" href="${sectionRootUrl}">${esc(backLabel)}</a></div><ul class="s-0WjlyL">${listHtml}</ul></section>${renderCompanyCityLinks(cityCompanyCityLinks, locale, companyCityCityHubHeading(locale, cityDisplay), (l) => companyCityLinkLabel(locale, l.companyName, l.cityDisplay), (l) => `${BASE_URL}${companyCityHubPath(locale, canton, l.companySlug, l.citySlug)}`)}${sisterHubLinks(locale, busiestCityHubs.filter(({ slug }) => slug !== citySlug).slice(0, SISTER_HUB_LINKS))}${nearbyEventsBlockForJobPage(locale, canton, cityListName, cDisplay)}${wrapHubSeoContext(locale as 'it' | 'en' | 'de' | 'fr', renderJobBoardCommuterContext({ locale, location: cityListName, cantonDisplay: cDisplay, cantonSlot: 'city-landing', cantonEntityName: cityListName }))}`;
  const cityHubIndexable = isIndexableLocalePage(locale, cityHubIndexableLocales);
  // Use buildSeoPageHtml (NOT buildSimplePage) so the page emits
  // `<main class="seo-static-content">` OUTSIDE `<div id="root">` +
@@ -9715,12 +9493,7 @@ ${staticAnalyticsHtml}
  if (canton === 'TI') continue; // TI handled by legacy block above
  const cJobs = selectJobBoardInventory(validJobs, canton);
  if (cJobs.length < 2 * JOBS_PER_LISTING_PAGE) continue;
- const cSorted = [...cJobs].sort((a: any, b: any) => {
- const da = firstParsableMs(b.crawledAt, b.datePosted);
- const db = firstParsableMs(a.crawledAt, a.datePosted);
- if (da !== db) return da - db;
- return (b.qualityScore ?? 0) - (a.qualityScore ?? 0);
- });
+ const cSorted = sortNewestJobs(cJobs);
  const cTotalPages = Math.min(MAX_LISTING_PAGES, Math.ceil(cSorted.length / JOBS_PER_LISTING_PAGE));
  for (let pageNum = 2; pageNum <= cTotalPages; pageNum++) {
  const paginationIndexableLocales = indexableLocalePageSet(
@@ -9743,19 +9516,19 @@ ${staticAnalyticsHtml}
  const cDisplay = cantonDisplayLocal(canton, locale);
  const pgFrom = startIdx + 1;
  const pgTo = Math.min(startIdx + JOBS_PER_LISTING_PAGE, cSorted.length);
- const pgTitleBase = locale === 'it' ? `Lavoro in ${cDisplay} - Pagina ${pageNum}`
- : locale === 'en' ? `Jobs in ${cDisplay} - Page ${pageNum}`
- : locale === 'de' ? `Stellen ${cDisplay} - Seite ${pageNum}`
- : `Emploi \u00e0 ${cDisplay} - Page ${pageNum}`;
+ const pgTitleBase = locale === 'it' ? `Lavoro ${cantonAtPhrase(cDisplay, locale)} - Pagina ${pageNum}`
+ : locale === 'en' ? `Jobs ${cantonAtPhrase(cDisplay, locale)} - Page ${pageNum}`
+ : locale === 'de' ? `Stellen ${cantonAtPhrase(cDisplay, locale)} - Seite ${pageNum}`
+ : `Emploi ${cantonAtPhrase(cDisplay, locale)} - Page ${pageNum}`;
  const pgTitle = buildTitleWithBrand(pgTitleBase);
- const pgDesc = locale === 'it' ? `Pagina ${pageNum}: annunci di lavoro dal ${pgFrom} al ${pgTo} in ${cDisplay}. Offerte aggiornate quotidianamente.`
- : locale === 'en' ? `Page ${pageNum}: job listings ${pgFrom}\u2013${pgTo} in ${cDisplay}. Updated daily from Swiss career portals.`
- : locale === 'de' ? `Seite ${pageNum}: Stellenangebote ${pgFrom}\u2013${pgTo} in ${cDisplay}. T\u00e4glich aktualisiert.`
- : `Page ${pageNum}: offres d'emploi ${pgFrom}\u2013${pgTo} \u00e0 ${cDisplay}. Mises \u00e0 jour quotidiennement.`;
- const pgHeading = locale === 'it' ? `Offerte di lavoro in ${cDisplay} \u2014 Pagina ${pageNum}`
- : locale === 'en' ? `Job openings in ${cDisplay} \u2014 Page ${pageNum}`
- : locale === 'de' ? `Stellenangebote ${cDisplay} \u2014 Seite ${pageNum}`
- : `Offres d'emploi \u00e0 ${cDisplay} \u2014 Page ${pageNum}`;
+ const pgDesc = locale === 'it' ? `Pagina ${pageNum}: annunci di lavoro dal ${pgFrom} al ${pgTo} ${cantonAtPhrase(cDisplay, locale)}. Offerte aggiornate quotidianamente.`
+ : locale === 'en' ? `Page ${pageNum}: job listings ${pgFrom}\u2013${pgTo} ${cantonAtPhrase(cDisplay, locale)}. Updated daily from Swiss career portals.`
+ : locale === 'de' ? `Seite ${pageNum}: Stellenangebote ${pgFrom}\u2013${pgTo} ${cantonAtPhrase(cDisplay, locale)}. T\u00e4glich aktualisiert.`
+ : `Page ${pageNum}: offres d'emploi ${pgFrom}\u2013${pgTo} ${cantonAtPhrase(cDisplay, locale)}. Mises \u00e0 jour quotidiennement.`;
+ const pgHeading = locale === 'it' ? `Offerte di lavoro ${cantonAtPhrase(cDisplay, locale)} \u2014 Pagina ${pageNum}`
+ : locale === 'en' ? `Job openings ${cantonAtPhrase(cDisplay, locale)} \u2014 Page ${pageNum}`
+ : locale === 'de' ? `Stellenangebote ${cantonAtPhrase(cDisplay, locale)} \u2014 Seite ${pageNum}`
+ : `Offres d'emploi ${cantonAtPhrase(cDisplay, locale)} \u2014 Page ${pageNum}`;
  const pgAlternates = localeList.map((al) => {
  const alSection = sharedResolveCantonSection(al, canton);
  const alSlug = `${paginationSlugs[al]}-${pageNum}`;
@@ -9781,7 +9554,7 @@ ${staticAnalyticsHtml}
  const pgItemLd = inlineScriptJson({ '@context': 'https://schema.org', '@type': 'ItemList', name: pgTitle, numberOfItems: pgItemListItems.length, itemListElement: pgItemListItems });
  const pgMainUrl = `${BASE_URL}${withSlash(pgSectionPath)}`;
  const pgHomeUrl = `${BASE_URL}${locale === 'it' ? '/' : `/${locale}/`}`;
- const pgListName = locale === 'it' ? `Lavoro in ${cDisplay}` : locale === 'en' ? `Jobs in ${cDisplay}` : locale === 'de' ? `Stellen ${cDisplay}` : `Emploi \u00e0 ${cDisplay}`;
+ const pgListName = locale === 'it' ? `Lavoro ${cantonAtPhrase(cDisplay, locale)}` : locale === 'en' ? `Jobs ${cantonAtPhrase(cDisplay, locale)}` : locale === 'de' ? `Stellen ${cantonAtPhrase(cDisplay, locale)}` : `Emploi ${cantonAtPhrase(cDisplay, locale)}`;
  const pgBreadcrumbLd = inlineScriptJson({
  '@context': 'https://schema.org',
  '@type': 'BreadcrumbList',
@@ -10071,7 +9844,7 @@ ${staticAnalyticsHtml}
   .map((k) => `<a class="s-gcEaMI" href="${buildJobCategoryPath(locale, sectionSlug, k)}">${catLabels[k][locale]}</a>`);
  const catCollLd = inlineScriptJson({ '@context': 'https://schema.org', '@type': 'CollectionPage', name: catTitle, url: catCanonicalUrl, description: catDescription, inLanguage: locale, isPartOf: { '@type': 'WebSite', name: 'Frontaliere Ticino', url: `${BASE_URL}/` } });
  const catSectionUrl = `${BASE_URL}${withSlash(`${localePrefix[locale]}/${sectionSlug}`.replace(/\/+/g, '/'))}`;
- const sectionLabel = locale === 'it' ? `Cerca lavoro in ${cDisplay}` : locale === 'en' ? `Find jobs in ${cDisplay}` : locale === 'de' ? `Stellen ${cDisplay}` : `Trouver un emploi à ${cDisplay}`;
+ const sectionLabel = locale === 'it' ? `Cerca lavoro ${cantonAtPhrase(cDisplay, locale)}` : locale === 'en' ? `Find jobs ${cantonAtPhrase(cDisplay, locale)}` : locale === 'de' ? `Stellen ${cantonAtPhrase(cDisplay, locale)}` : `Trouver un emploi ${cantonAtPhrase(cDisplay, locale)}`;
  const catBreadcrumbLd = inlineScriptJson({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
  { '@type': 'ListItem', position: 1, name: homeLabel[locale], item: `${BASE_URL}${locale === 'it' ? '/' : `/${locale}/`}` },
  { '@type': 'ListItem', position: 2, name: sectionLabel, item: catSectionUrl },
@@ -10079,16 +9852,16 @@ ${staticAnalyticsHtml}
  ] });
  const catTopCompanies = catUniqueCompanies.slice(0, 5).map((c) => esc(c)).join(', ');
  const catIntro = (() => {
- if (locale === 'it') return `<p>Sono attualmente disponibili <strong>${catJobs.length} offerte di lavoro</strong> nel settore ${catLabel.toLowerCase()} in ${cDisplay}, pubblicate da ${catUniqueCompanies.length} aziende in ${catUniqueLocations.length} località. Tra le aziende che assumono: ${catTopCompanies}. Gli annunci vengono aggiornati quotidianamente dal nostro crawler automatico.</p>`;
- if (locale === 'en') return `<p>There are currently <strong>${catJobs.length} job openings</strong> in the ${catLabel.toLowerCase()} sector in ${cDisplay}, published by ${catUniqueCompanies.length} companies across ${catUniqueLocations.length} locations. Hiring companies include: ${catTopCompanies}. Listings are refreshed daily.</p>`;
- if (locale === 'de') return `<p>Derzeit sind <strong>${catJobs.length} Stellenangebote</strong> im Bereich ${catLabel} in ${cDisplay} verfügbar, veröffentlicht von ${catUniqueCompanies.length} Unternehmen an ${catUniqueLocations.length} Standorten. Einstellende Unternehmen: ${catTopCompanies}.</p>`;
- return `<p>${catJobs.length} <strong>offres d'emploi</strong> sont actuellement disponibles dans le secteur ${catLabel.toLowerCase()} à ${cDisplay}, publiées par ${catUniqueCompanies.length} entreprises dans ${catUniqueLocations.length} localités. Entreprises qui recrutent : ${catTopCompanies}.</p>`;
+ if (locale === 'it') return `<p>Sono attualmente disponibili <strong>${catJobs.length} offerte di lavoro</strong> nel settore ${catLabel.toLowerCase()} ${cantonAtPhrase(cDisplay, locale)}, pubblicate da ${catUniqueCompanies.length} aziende in ${catUniqueLocations.length} località. Tra le aziende che assumono: ${catTopCompanies}. Gli annunci vengono aggiornati quotidianamente dal nostro crawler automatico.</p>`;
+ if (locale === 'en') return `<p>There are currently <strong>${catJobs.length} job openings</strong> in the ${catLabel.toLowerCase()} sector ${cantonAtPhrase(cDisplay, locale)}, published by ${catUniqueCompanies.length} companies across ${catUniqueLocations.length} locations. Hiring companies include: ${catTopCompanies}. Listings are refreshed daily.</p>`;
+ if (locale === 'de') return `<p>Derzeit sind <strong>${catJobs.length} Stellenangebote</strong> im Bereich ${catLabel} ${cantonAtPhrase(cDisplay, locale)} verfügbar, veröffentlicht von ${catUniqueCompanies.length} Unternehmen an ${catUniqueLocations.length} Standorten. Einstellende Unternehmen: ${catTopCompanies}.</p>`;
+ return `<p>${catJobs.length} <strong>offres d'emploi</strong> sont actuellement disponibles dans le secteur ${catLabel.toLowerCase()} ${cantonAtPhrase(cDisplay, locale)}, publiées par ${catUniqueCompanies.length} entreprises dans ${catUniqueLocations.length} localités. Entreprises qui recrutent : ${catTopCompanies}.</p>`;
  })();
  const catMarketSection = (() => {
- if (locale === 'it') return `<section class="s-7uP4UM"><h2>Lavorare nel settore ${catLabel.toLowerCase()} in ${cDisplay}</h2><p>Il Canton ${cDisplay} fa parte del mercato svizzero del lavoro. Il settore ${catLabel.toLowerCase()} è una delle aree presenti del mercato cantonale. Per i lavoratori frontalieri con Permesso G, la Svizzera applica l'imposta alla fonte sul reddito lordo. Usa il nostro <a href="/">simulatore fiscale gratuito</a> per calcolare il tuo stipendio netto come frontaliere.</p></section>`;
- if (locale === 'en') return `<section class="s-7uP4UM"><h2>Working in ${catLabel.toLowerCase()} in ${cDisplay}</h2><p>The Canton of ${cDisplay} is part of the Swiss labour market. The ${catLabel.toLowerCase()} sector is one of the active areas in the cantonal job market. For cross-border workers with a G Permit, Switzerland applies withholding tax on gross income. Use our <a href="/en/">free tax simulator</a> to calculate your net salary.</p></section>`;
- if (locale === 'de') return `<section class="s-7uP4UM"><h2>Arbeiten im Bereich ${catLabel} in ${cDisplay}</h2><p>Der Kanton ${cDisplay} ist Teil des schweizerischen Arbeitsmarkts. Der Bereich ${catLabel} gehört zu den aktiven Sektoren des kantonalen Arbeitsmarkts. Für Grenzgänger mit G-Bewilligung erhebt die Schweiz eine Quellensteuer auf das Bruttoeinkommen. Nutzen Sie unseren <a href="/de/">kostenlosen Steuersimulator</a>.</p></section>`;
- return `<section class="s-7uP4UM"><h2>Travailler dans le secteur ${catLabel.toLowerCase()} à ${cDisplay}</h2><p>Le Canton de ${cDisplay} fait partie du marché du travail suisse. Le secteur ${catLabel.toLowerCase()} est l'un des domaines actifs du marché cantonal. Pour les frontaliers avec un permis G, la Suisse applique un impôt à la source sur le revenu brut. Utilisez notre <a href="/fr/">simulateur fiscal gratuit</a>.</p></section>`;
+ if (locale === 'it') return `<section class="s-7uP4UM"><h2>Lavorare nel settore ${catLabel.toLowerCase()} ${cantonAtPhrase(cDisplay, locale)}</h2><p>Il Canton ${cDisplay} fa parte del mercato svizzero del lavoro. Il settore ${catLabel.toLowerCase()} è una delle aree presenti del mercato cantonale. Per i lavoratori frontalieri con Permesso G, la Svizzera applica l'imposta alla fonte sul reddito lordo. Usa il nostro <a href="/">simulatore fiscale gratuito</a> per calcolare il tuo stipendio netto come frontaliere.</p></section>`;
+ if (locale === 'en') return `<section class="s-7uP4UM"><h2>Working in ${catLabel.toLowerCase()} ${cantonAtPhrase(cDisplay, locale)}</h2><p>The Canton of ${cDisplay} is part of the Swiss labour market. The ${catLabel.toLowerCase()} sector is one of the active areas in the cantonal job market. For cross-border workers with a G Permit, Switzerland applies withholding tax on gross income. Use our <a href="/en/">free tax simulator</a> to calculate your net salary.</p></section>`;
+ if (locale === 'de') return `<section class="s-7uP4UM"><h2>Arbeiten im Bereich ${catLabel} ${cantonAtPhrase(cDisplay, locale)}</h2><p>Der Kanton ${cDisplay} ist Teil des schweizerischen Arbeitsmarkts. Der Bereich ${catLabel} gehört zu den aktiven Sektoren des kantonalen Arbeitsmarkts. Für Grenzgänger mit G-Bewilligung erhebt die Schweiz eine Quellensteuer auf das Bruttoeinkommen. Nutzen Sie unseren <a href="/de/">kostenlosen Steuersimulator</a>.</p></section>`;
+ return `<section class="s-7uP4UM"><h2>Travailler dans le secteur ${catLabel.toLowerCase()} ${cantonAtPhrase(cDisplay, locale)}</h2><p>Le ${frenchCantonNoun(cDisplay)} fait partie du marché du travail suisse. Le secteur ${catLabel.toLowerCase()} est l'un des domaines actifs du marché cantonal. Pour les frontaliers avec un permis G, la Suisse applique un impôt à la source sur le revenu brut. Utilisez notre <a href="/fr/">simulateur fiscal gratuit</a>.</p></section>`;
  })();
  const catOpenAllLabel = locale === 'it' ? 'Apri il job board completo' : locale === 'en' ? 'Open the full job board' : locale === 'de' ? 'Komplettes Job Board öffnen' : 'Ouvrir le job board complet';
  const catNavLabel = locale === 'it' ? 'Altre categorie' : locale === 'en' ? 'Other categories' : locale === 'de' ? 'Weitere Kategorien' : 'Autres catégories';
@@ -10177,8 +9950,10 @@ ${staticAnalyticsHtml}
  const knownCantonJobs = new Map<string, typeof validJobs>();
  for (const job of validJobs) {
   await collector.awaitDrainSlot(6); // bound flush backlog (#1290)
- const c = sharedResolveJobCanton(job as { canton?: string; location?: string });
- const knownCanton = resolveKnownJobCanton({ canton: job.canton ?? undefined, location: job.location ?? undefined });
+ // Same resolver as the job page's sector link: the page it links to lists the job.
+ const linkCanton = resolveJobLinkCanton({ canton: job.canton ?? undefined, location: job.location ?? undefined });
+ const knownCanton = linkCanton === AGGREGATE_KEY ? null : linkCanton;
+ const c = knownCanton ?? sharedResolveJobCanton(job as { canton?: string; location?: string });
  if (knownCanton) {
    if (!knownCantonJobs.has(knownCanton)) knownCantonJobs.set(knownCanton, []);
    knownCantonJobs.get(knownCanton)!.push(job);
@@ -10242,16 +10017,11 @@ ${staticAnalyticsHtml}
  for (const locale of localeList) {
  if (!shouldEmitLocale(locale) || !isIndexableLocalePage(locale, allIndexablePageLocales)) continue; // locale-shard render-skip (BUILD_LOCALE) — Fase 1b
  const sJobs = isAggregate ? sJobsByLocale?.get(locale) ?? [] : ownCantonSectorJobs(canton, sector, locale);
- const similar = !isAggregate && !sJobs.length
+ const similar = !isAggregate && sJobs.length < JOB_INTENT_MIN_INDEXABLE_JOBS
    ? findSimilarSectorJobs(canton, sector, (candidate, key) => ownCantonSectorJobs(candidate, key, locale)
-       .filter((job) => activeCanonicalJobHref(job, locale) !== null))
+       .filter((job) => activeCanonicalJobHref(job, locale) !== null), sJobs)
    : undefined;
- const sortSectorJobs = (jobs: typeof validJobs) => [...jobs].sort((a, b) => {
- const da = firstParsableMs(b.crawledAt, b.datePosted);
- const db = firstParsableMs(a.crawledAt, a.datePosted);
- if (da !== db) return da - db;
- return Number(b.qualityScore ?? 0) - Number(a.qualityScore ?? 0);
- });
+ const sortSectorJobs = (jobs: typeof validJobs) => sortNewestJobs(jobs);
  const cappedJobs = sortSectorJobs(sJobs).slice(0, SECTOR_JOB_LIST_CAP);
  const __tSectorCanton = startTimer();
  const sectionSlug = sharedResolveCantonSection(locale, canton);
@@ -10277,26 +10047,26 @@ ${staticAnalyticsHtml}
  // so the old templates collapsed two alternate URLs to the same `<title>`.
  // The preposition/role marker is natural copy and is also the stable
  // discriminator required by the duplicate-title audit.
- : locale === 'de' ? `${sectorDisplay} Jobs in ${cDisplay} (${sJobs.length}) ${year} | Frontaliere Ticino`
- : `Emploi ${sectorDisplay} à ${cDisplay} (${sJobs.length}) ${year} | Frontaliere Ticino`;
+ : locale === 'de' ? `${sectorDisplay} Jobs ${cantonAtPhrase(cDisplay, locale)} (${sJobs.length}) ${year} | Frontaliere Ticino`
+ : `Emploi ${sectorDisplay} ${cantonAtPhrase(cDisplay, locale)} (${sJobs.length}) ${year} | Frontaliere Ticino`;
  const pageDesc = isAggregate
  ? locale === 'it' ? `${sJobs.length} offerte di lavoro ${sectorDisplay.toLowerCase()} in Svizzera. Annunci aggiornati quotidianamente. Cerca il tuo prossimo lavoro come frontaliere.`
  : locale === 'en' ? `${sJobs.length} ${sectorDisplay.toLowerCase()} job openings across Switzerland. Listings updated daily. Find your next cross-border job.`
  : locale === 'de' ? `${sJobs.length} ${sectorDisplay} Stellenangebote in der Schweiz. Täglich aktualisiert. Finden Sie Ihren nächsten Grenzgänger-Job.`
  : `${sJobs.length} offres d'emploi ${sectorDisplay.toLowerCase()} en Suisse. Annonces mises à jour quotidiennement. Trouvez votre prochain emploi frontalier.`
- : locale === 'it' ? `${sJobs.length} offerte di lavoro ${sectorDisplay.toLowerCase()} in ${cDisplay}. Annunci aggiornati quotidianamente. Cerca il tuo prossimo lavoro come frontaliere.`
- : locale === 'en' ? `${sJobs.length} ${sectorDisplay.toLowerCase()} job openings in ${cDisplay}. Listings updated daily. Find your next cross-border job in Switzerland.`
- : locale === 'de' ? `${sJobs.length} ${sectorDisplay} Stellenangebote in ${cDisplay}. Täglich aktualisiert. Finden Sie Ihren nächsten Grenzgänger-Job.`
- : `${sJobs.length} offres d'emploi ${sectorDisplay.toLowerCase()} à ${cDisplay}. Annonces mises à jour quotidiennement. Trouvez votre prochain emploi frontalier.`;
+ : locale === 'it' ? `${sJobs.length} offerte di lavoro ${sectorDisplay.toLowerCase()} ${cantonAtPhrase(cDisplay, locale)}. Annunci aggiornati quotidianamente. Cerca il tuo prossimo lavoro come frontaliere.`
+ : locale === 'en' ? `${sJobs.length} ${sectorDisplay.toLowerCase()} job openings ${cantonAtPhrase(cDisplay, locale)}. Listings updated daily. Find your next cross-border job in Switzerland.`
+ : locale === 'de' ? `${sJobs.length} ${sectorDisplay} Stellenangebote ${cantonAtPhrase(cDisplay, locale)}. Täglich aktualisiert. Finden Sie Ihren nächsten Grenzgänger-Job.`
+ : `${sJobs.length} offres d'emploi ${sectorDisplay.toLowerCase()} ${cantonAtPhrase(cDisplay, locale)}. Annonces mises à jour quotidiennement. Trouvez votre prochain emploi frontalier.`;
  const pageHeading = isAggregate
  ? locale === 'it' ? `Offerte ${sectorDisplay.toLowerCase()} in Svizzera`
  : locale === 'en' ? `${sectorDisplay} jobs in Switzerland`
  : locale === 'de' ? `${sectorDisplay} Stellen in der Schweiz`
  : `Offres ${sectorDisplay.toLowerCase()} en Suisse`
- : locale === 'it' ? `Offerte ${sectorDisplay.toLowerCase()} in ${cDisplay}`
- : locale === 'en' ? `${sectorDisplay} jobs in ${cDisplay}`
- : locale === 'de' ? `${sectorDisplay} Stellen ${cDisplay}`
- : `Offres ${sectorDisplay.toLowerCase()} à ${cDisplay}`;
+ : locale === 'it' ? `Offerte ${sectorDisplay.toLowerCase()} ${cantonAtPhrase(cDisplay, locale)}`
+ : locale === 'en' ? `${sectorDisplay} jobs ${cantonAtPhrase(cDisplay, locale)}`
+ : locale === 'de' ? `${sectorDisplay} Stellen ${cantonAtPhrase(cDisplay, locale)}`
+ : `Offres ${sectorDisplay.toLowerCase()} ${cantonAtPhrase(cDisplay, locale)}`;
  const altPairs = localeList.map((al) => {
  const alSection = sharedResolveCantonSection(al, canton);
  const alSlug = SECTOR_HUB_SLUG[al][sector];
@@ -10311,7 +10081,7 @@ ${staticAnalyticsHtml}
  const sectionRootUrl = `${BASE_URL}${withSlash(`${localePrefix[locale]}/${sectionSlug}`.replace(/\/+/g, '/'))}`;
  const sectionLabel = isAggregate
  ? locale === 'it' ? 'Cerca lavoro in Svizzera' : locale === 'en' ? 'Find jobs in Switzerland' : locale === 'de' ? 'Stellen in der Schweiz' : 'Trouver un emploi en Suisse'
- : locale === 'it' ? `Cerca lavoro in ${cDisplay}` : locale === 'en' ? `Find jobs in ${cDisplay}` : locale === 'de' ? `Stellen ${cDisplay}` : `Trouver un emploi à ${cDisplay}`;
+ : locale === 'it' ? `Cerca lavoro ${cantonAtPhrase(cDisplay, locale)}` : locale === 'en' ? `Find jobs ${cantonAtPhrase(cDisplay, locale)}` : locale === 'de' ? `Stellen ${cantonAtPhrase(cDisplay, locale)}` : `Trouver un emploi ${cantonAtPhrase(cDisplay, locale)}`;
  const breadcrumbLd = inlineScriptJson({
  '@context': 'https://schema.org',
  '@type': 'BreadcrumbList',
@@ -10366,10 +10136,10 @@ ${staticAnalyticsHtml}
  if (locale === 'de') return `<p>Derzeit sind <strong>${sJobs.length} Stellenangebote</strong> für ${sectorDisplay} in der ganzen Schweiz verfügbar, veröffentlicht von ${sUniqueCompanies.length} Unternehmen an ${sUniqueLocations.length} Standorten. Einstellende Unternehmen: ${sTopCompanies || '—'}. Täglich aktualisiert.</p>`;
  return `<p>${sJobs.length} <strong>offres d'emploi</strong> sont actuellement disponibles dans le secteur ${sectorDisplay.toLowerCase()} dans toute la Suisse, publiées par ${sUniqueCompanies.length} entreprises dans ${sUniqueLocations.length} localités. Entreprises qui recrutent : ${sTopCompanies || '—'}. Annonces mises à jour quotidiennement.</p>`;
  }
- if (locale === 'it') return `<p>Sono attualmente disponibili <strong>${sJobs.length} offerte di lavoro</strong> per ${sectorDisplay.toLowerCase()} in ${esc(cDisplay)}, pubblicate da ${sUniqueCompanies.length} aziende in ${sUniqueLocations.length} località. Tra le aziende che assumono: ${sTopCompanies || '—'}. Gli annunci vengono aggiornati quotidianamente dal nostro crawler.</p>`;
+ if (locale === 'it') return `<p>Sono attualmente disponibili <strong>${sJobs.length} offerte di lavoro</strong> per ${sectorDisplay.toLowerCase()} ${esc(cantonPlacePhrase(cDisplay, 'it'))}, pubblicate da ${sUniqueCompanies.length} aziende in ${sUniqueLocations.length} località. Tra le aziende che assumono: ${sTopCompanies || '—'}. Gli annunci vengono aggiornati quotidianamente dal nostro crawler.</p>`;
  if (locale === 'en') return `<p>There are currently <strong>${sJobs.length} job openings</strong> for ${sectorDisplay.toLowerCase()} in ${esc(cDisplay)}, published by ${sUniqueCompanies.length} companies across ${sUniqueLocations.length} locations. Hiring companies include: ${sTopCompanies || '—'}. Listings are refreshed daily.</p>`;
- if (locale === 'de') return `<p>Derzeit sind <strong>${sJobs.length} Stellenangebote</strong> für ${sectorDisplay} in ${esc(cDisplay)} verfügbar, veröffentlicht von ${sUniqueCompanies.length} Unternehmen an ${sUniqueLocations.length} Standorten. Einstellende Unternehmen: ${sTopCompanies || '—'}. Täglich aktualisiert.</p>`;
- return `<p>${sJobs.length} <strong>offres d'emploi</strong> sont actuellement disponibles dans le secteur ${sectorDisplay.toLowerCase()} à ${esc(cDisplay)}, publiées par ${sUniqueCompanies.length} entreprises dans ${sUniqueLocations.length} localités. Entreprises qui recrutent : ${sTopCompanies || '—'}. Annonces mises à jour quotidiennement.</p>`;
+ if (locale === 'de') return `<p>Derzeit sind <strong>${sJobs.length} Stellenangebote</strong> für ${sectorDisplay} ${esc(cantonPlacePhrase(cDisplay, 'de'))} verfügbar, veröffentlicht von ${sUniqueCompanies.length} Unternehmen an ${sUniqueLocations.length} Standorten. Einstellende Unternehmen: ${sTopCompanies || '—'}. Täglich aktualisiert.</p>`;
+ return `<p>${sJobs.length} <strong>offres d'emploi</strong> sont actuellement disponibles dans le secteur ${sectorDisplay.toLowerCase()} ${esc(cantonPlacePhrase(cDisplay, 'fr'))}, publiées par ${sUniqueCompanies.length} entreprises dans ${sUniqueLocations.length} localités. Entreprises qui recrutent : ${sTopCompanies || '—'}. Annonces mises à jour quotidiennement.</p>`;
  })();
  const marketSection = (() => {
  if (isAggregate) {
@@ -10378,14 +10148,14 @@ ${staticAnalyticsHtml}
  if (locale === 'de') return `<section class="s-7uP4UM"><h2>Arbeiten als ${sectorDisplay} in der Schweiz</h2><p>Die Schweiz bietet in dieser Branche Chancen in Kantonen mit unterschiedlichen Arbeitsmärkten. Für Grenzgänger mit G-Bewilligung hängen Steuer- und Sozialversicherungsregeln vom Arbeitskanton ab. Nutzen Sie unseren <a href="/de/">kostenlosen Steuersimulator</a>.</p></section>`;
  return `<section class="s-7uP4UM"><h2>Travailler comme ${sectorDisplay.toLowerCase()} en Suisse</h2><p>La Suisse offre des opportunités dans ce secteur au sein de cantons aux marchés du travail différents. Pour les frontaliers avec un permis G, les règles fiscales et sociales dépendent du canton de travail. Utilisez notre <a href="/fr/">simulateur fiscal gratuit</a>.</p></section>`;
  }
- if (locale === 'it') return `<section class="s-7uP4UM"><h2>Lavorare come ${sectorDisplay.toLowerCase()} in ${esc(cDisplay)}</h2><p>Il Canton ${esc(cDisplay)} è parte del mercato svizzero del lavoro. Per i lavoratori frontalieri con Permesso G, la Svizzera applica l'imposta alla fonte sul reddito lordo. Usa il nostro <a href="/">simulatore fiscale gratuito</a> per calcolare il tuo stipendio netto.</p></section>`;
+ if (locale === 'it') return `<section class="s-7uP4UM"><h2>Lavorare come ${sectorDisplay.toLowerCase()} ${esc(cantonPlacePhrase(cDisplay, 'it'))}</h2><p>Il Canton ${esc(cDisplay)} è parte del mercato svizzero del lavoro. Per i lavoratori frontalieri con Permesso G, la Svizzera applica l'imposta alla fonte sul reddito lordo. Usa il nostro <a href="/">simulatore fiscale gratuito</a> per calcolare il tuo stipendio netto.</p></section>`;
  if (locale === 'en') return `<section class="s-7uP4UM"><h2>Working as ${sectorDisplay.toLowerCase()} in ${esc(cDisplay)}</h2><p>The Canton of ${esc(cDisplay)} is part of the Swiss labour market. For cross-border workers with a G Permit, Switzerland applies withholding tax on gross income. Use our <a href="/en/">free tax simulator</a> to calculate your net salary.</p></section>`;
- if (locale === 'de') return `<section class="s-7uP4UM"><h2>Arbeiten als ${sectorDisplay} in ${esc(cDisplay)}</h2><p>Der Kanton ${esc(cDisplay)} ist Teil des schweizerischen Arbeitsmarkts. Für Grenzgänger mit G-Bewilligung erhebt die Schweiz eine Quellensteuer. Nutzen Sie unseren <a href="/de/">kostenlosen Steuersimulator</a>.</p></section>`;
- return `<section class="s-7uP4UM"><h2>Travailler comme ${sectorDisplay.toLowerCase()} à ${esc(cDisplay)}</h2><p>Le Canton de ${esc(cDisplay)} fait partie du marché du travail suisse. Pour les frontaliers avec un permis G, la Suisse applique un impôt à la source. Utilisez notre <a href="/fr/">simulateur fiscal gratuit</a>.</p></section>`;
+ if (locale === 'de') return `<section class="s-7uP4UM"><h2>Arbeiten als ${sectorDisplay} ${esc(cantonPlacePhrase(cDisplay, 'de'))}</h2><p>Der Kanton ${esc(cDisplay)} ist Teil des schweizerischen Arbeitsmarkts. Für Grenzgänger mit G-Bewilligung erhebt die Schweiz eine Quellensteuer. Nutzen Sie unseren <a href="/de/">kostenlosen Steuersimulator</a>.</p></section>`;
+ return `<section class="s-7uP4UM"><h2>Travailler comme ${sectorDisplay.toLowerCase()} ${esc(cantonPlacePhrase(cDisplay, 'fr'))}</h2><p>${esc(capitalizeFirst(frenchTheCanton(cDisplay)))} fait partie du marché du travail suisse. Pour les frontaliers avec un permis G, la Suisse applique un impôt à la source. Utilisez notre <a href="/fr/">simulateur fiscal gratuit</a>.</p></section>`;
  })();
  const openAllLabel = isAggregate
  ? locale === 'it' ? 'Apri tutte le offerte in Svizzera' : locale === 'en' ? 'View all jobs in Switzerland' : locale === 'de' ? 'Alle Stellen in der Schweiz' : 'Voir toutes les offres en Suisse'
- : locale === 'it' ? `Apri tutte le offerte in ${cDisplay}` : locale === 'en' ? `View all jobs in ${cDisplay}` : locale === 'de' ? `Alle Stellen ${cDisplay}` : `Voir toutes les offres à ${cDisplay}`;
+ : locale === 'it' ? `Apri tutte le offerte ${cantonAtPhrase(cDisplay, locale)}` : locale === 'en' ? `View all jobs ${cantonAtPhrase(cDisplay, locale)}` : locale === 'de' ? `Alle Stellen ${cantonAtPhrase(cDisplay, locale)}` : `Voir toutes les offres ${cantonAtPhrase(cDisplay, locale)}`;
  const listHtml = jobCardListBody(cappedJobs, locale);
  const similarHtml = similar?.jobs.length
    ? renderSimilarSectorJobs(locale, similar.source, jobCardListBody(
@@ -10393,7 +10163,7 @@ ${staticAnalyticsHtml}
        locale,
      ))
    : '';
- const sectorListingsHtml = listHtml ? '<ul class="s-0WjlyL">' + listHtml + '</ul>' : similarHtml;
+ const sectorListingsHtml = (listHtml ? '<ul class="s-0WjlyL">' + listHtml + '</ul>' : '') + similarHtml;
  // Content-first hero: emoji eyebrow + lively colored stat grid + primary CTA,
  // propagated from the TI sector hubs (PR #1118). The H1/headline keyword stays
  // clean (emoji is aria-hidden, only in the eyebrow). Secondary tiles drop out
@@ -10538,7 +10308,7 @@ ${staticAnalyticsHtml}
  jobs: ReadonlyArray<any>,
  locale: 'it' | 'en' | 'de' | 'fr',
  ): string => {
- const values = jobs
+ const values = withoutTrainingRoles(jobs)
  .map((j: any) => ({ min: Number(j.salaryMin), max: Number(j.salaryMax), currency: String(j.currency || 'CHF') }))
  .filter((v) => Number.isFinite(v.min) && v.min > 0);
  if (values.length === 0) return '';
@@ -10553,10 +10323,12 @@ ${staticAnalyticsHtml}
  : locale === 'en' ? 'Estimated salary range'
  : locale === 'de' ? 'Geschätzte Gehaltsspanne'
  : 'Fourchette salariale indicative';
- const note = locale === 'it' ? `Stima basata su ${values.length} annunci con dato salariale, lordo/mese.`
- : locale === 'en' ? `Estimate based on ${values.length} listings with salary data, gross/month.`
- : locale === 'de' ? `Schätzung basierend auf ${values.length} Anzeigen mit Gehaltsangabe, brutto/Monat.`
- : `Estimation basée sur ${values.length} annonces avec données salariales, brut/mois.`;
+ // salaryMin/salaryMax are annual amounts.
+ const single = values.length === 1;
+ const note = locale === 'it' ? `Stima lorda annua, basata su ${values.length} ${single ? 'annuncio' : 'annunci'} con dato salariale.`
+ : locale === 'en' ? `Gross annual estimate, based on ${values.length} ${single ? 'listing' : 'listings'} with salary data.`
+ : locale === 'de' ? `Geschätzter Bruttojahreslohn, basierend auf ${values.length} ${single ? 'Anzeige' : 'Anzeigen'} mit Gehaltsangabe.`
+ : `Estimation brute annuelle, basée sur ${values.length} ${single ? 'annonce' : 'annonces'} avec données salariales.`;
  return `<section class="s-7uP4UM"><h2>${esc(heading)}</h2><p><strong>${esc(rangeText)}</strong></p><p>${esc(note)}</p></section>`;
  };
  type CompanyHubFaqItem = { q: string; a: string };
@@ -10585,7 +10357,7 @@ ${staticAnalyticsHtml}
  // renderCompanyHubSalaryRangeHtml above (which reads j.currency), this
  // aggregate must exclude EUR-denominated postings itself, or an EUR salary
  // figure gets silently labeled/mixed in as CHF (review PR #4338, bug I sibling).
- const chfJobsForSalaryFaq = jobs.filter((j: any) => String(j.currency || 'CHF') !== 'EUR');
+ const chfJobsForSalaryFaq = withoutTrainingRoles(jobs).filter((j: any) => String(j.currency || 'CHF') !== 'EUR');
  const salaryMins = chfJobsForSalaryFaq.map((j: any) => Number(j.salaryMin)).filter((n) => Number.isFinite(n) && n > 0);
  if (salaryMins.length > 0) {
  const minV = Math.min(...salaryMins);
@@ -10595,10 +10367,10 @@ ${staticAnalyticsHtml}
  : locale === 'en' ? `What salary does ${companyName} pay?`
  : locale === 'de' ? `Wie viel zahlt ${companyName}?`
  : `Combien paie ${companyName} ?`;
- const a = locale === 'it' ? `In base agli annunci pubblicati, la fascia stipendiale indicativa presso ${companyName} va da circa CHF ${(minV / 1000).toFixed(0)}k a CHF ${(maxV / 1000).toFixed(0)}k lordi al mese, in base al ruolo. Si tratta di una stima automatica, non di una comunicazione ufficiale dell'azienda.`
- : locale === 'en' ? `Based on published listings, the indicative salary range at ${companyName} runs from about CHF ${(minV / 1000).toFixed(0)}k to CHF ${(maxV / 1000).toFixed(0)}k gross per month, depending on role. This is an automated estimate, not an official company disclosure.`
- : locale === 'de' ? `Basierend auf veröffentlichten Anzeigen liegt die geschätzte Gehaltsspanne bei ${companyName} zwischen etwa CHF ${(minV / 1000).toFixed(0)}k und CHF ${(maxV / 1000).toFixed(0)}k brutto pro Monat, je nach Rolle. Dies ist eine automatische Schätzung, keine offizielle Angabe des Unternehmens.`
- : `Sur la base des annonces publiées, la fourchette salariale indicative chez ${companyName} va d'environ CHF ${(minV / 1000).toFixed(0)}k à CHF ${(maxV / 1000).toFixed(0)}k brut par mois, selon le poste. Il s'agit d'une estimation automatique, non d'une communication officielle de l'entreprise.`;
+ const a = locale === 'it' ? `In base agli annunci pubblicati, la fascia stipendiale indicativa presso ${companyName} va da circa CHF ${(minV / 1000).toFixed(0)}k a CHF ${(maxV / 1000).toFixed(0)}k lordi all'anno, in base al ruolo. Si tratta di una stima automatica, non di una comunicazione ufficiale dell'azienda.`
+ : locale === 'en' ? `Based on published listings, the indicative salary range at ${companyName} runs from about CHF ${(minV / 1000).toFixed(0)}k to CHF ${(maxV / 1000).toFixed(0)}k gross per year, depending on role. This is an automated estimate, not an official company disclosure.`
+ : locale === 'de' ? `Basierend auf veröffentlichten Anzeigen liegt die geschätzte Gehaltsspanne bei ${companyName} zwischen etwa CHF ${(minV / 1000).toFixed(0)}k und CHF ${(maxV / 1000).toFixed(0)}k brutto pro Jahr, je nach Rolle. Dies ist eine automatische Schätzung, keine offizielle Angabe des Unternehmens.`
+ : `Sur la base des annonces publiées, la fourchette salariale indicative chez ${companyName} va d'environ CHF ${(minV / 1000).toFixed(0)}k à CHF ${(maxV / 1000).toFixed(0)}k brut par an, selon le poste. Il s'agit d'une estimation automatique, non d'une communication officielle de l'entreprise.`;
  items.push({ q, a });
  }
  const qFr = locale === 'it' ? `${companyName} assume anche frontalieri?`
@@ -10632,8 +10404,7 @@ ${staticAnalyticsHtml}
  const resolveCompanyHubOrgExtras = (
  jobs: ReadonlyArray<any>,
  ): { sameAs?: string; logo?: string } => {
- const withDomain = jobs.find((j: any) => String(j?.companyDomain || '').trim().length > 0);
- const sameAs = withDomain ? `https://${String((withDomain as any).companyDomain).replace(/^https?:\/\//, '').trim()}` : undefined;
+ const sameAs = jobs.map((j: any) => employerWebsite(j?.companyDomain)).find(Boolean);
  const sampleJob = jobs[0];
  const rawLogo = sampleJob ? companyLogo(sampleJob) : COMPANY_LOGO_JSONLD_FALLBACK;
  const logo = rawLogo && rawLogo !== COMPANY_LOGO_JSONLD_FALLBACK
@@ -10724,21 +10495,30 @@ ${staticAnalyticsHtml}
  const canonicalPath = withSlash(`${localePrefix[locale]}/${sectionSlug}/${fullSlug}`.replace(/\/+/g, '/'));
  const canonicalUrl = `${BASE_URL}${canonicalPath}`;
  const cDisplay = cantonDisplayLocalComp(canton, locale);
- const pageTitle = buildEmployerHubTitle({
+ const publicEmployer = publicEmployerOfJobs(companyJobs);
+ const publicCopy = publicEmployer && publicEmployerHubCopy(publicEmployer, {
+ locale,
+ hubCanton: canton,
+ cantonDisplay: cDisplay,
+ jobs: companyJobs,
+ now: publicEmployerNow,
+ });
+ const pageTitle = publicCopy?.headline ?? buildEmployerHubTitle({
  locale,
  companyDisplay: companyName,
  location: cDisplay,
+ locationIsCanton: true,
  count: companyJobs.length,
  year: new Date().getFullYear(),
  });
- const pageDesc = locale === 'it' ? `${companyJobs.length} offerte di lavoro presso ${companyName} in ${cDisplay}. Annunci aggiornati quotidianamente.`
- : locale === 'en' ? `${companyJobs.length} job openings at ${companyName} in ${cDisplay}. Listings updated daily.`
- : locale === 'de' ? `${companyJobs.length} Stellenangebote bei ${companyName} in ${cDisplay}. Täglich aktualisiert.`
- : `${companyJobs.length} offres d'emploi chez ${companyName} à ${cDisplay}. Annonces mises à jour quotidiennement.`;
- const pageHeading = locale === 'it' ? `Offerte di lavoro presso ${companyName} in ${cDisplay}`
- : locale === 'en' ? `Job openings at ${companyName} in ${cDisplay}`
- : locale === 'de' ? `Stellenangebote bei ${companyName} in ${cDisplay}`
- : `Offres d'emploi chez ${companyName} à ${cDisplay}`;
+ const pageDesc = publicCopy?.description ?? (locale === 'it' ? `${companyJobs.length} offerte di lavoro presso ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Annunci aggiornati quotidianamente.`
+ : locale === 'en' ? `${companyJobs.length} job openings at ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Listings updated daily.`
+ : locale === 'de' ? `${companyJobs.length} Stellenangebote bei ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Täglich aktualisiert.`
+ : `${companyJobs.length} offres d'emploi chez ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Annonces mises à jour quotidiennement.`);
+ const pageHeading = publicCopy?.headline ?? (locale === 'it' ? `Offerte di lavoro presso ${companyName} ${cantonAtPhrase(cDisplay, locale)}`
+ : locale === 'en' ? `Job openings at ${companyName} ${cantonAtPhrase(cDisplay, locale)}`
+ : locale === 'de' ? `Stellenangebote bei ${companyName} ${cantonAtPhrase(cDisplay, locale)}`
+ : `Offres d'emploi chez ${companyName} ${cantonAtPhrase(cDisplay, locale)}`);
  const sectionRootUrl = `${BASE_URL}${withSlash(`${localePrefix[locale]}/${sectionSlug}`.replace(/\/+/g, '/'))}`;
  const itemListItems = mapCantonJobsToListItems(companyJobs, locale);
  const itemListLd = inlineScriptJson({
@@ -10748,11 +10528,11 @@ ${staticAnalyticsHtml}
  numberOfItems: itemListItems.length,
  itemListElement: itemListItems,
  });
- const allJobsLabel = locale === 'it' ? `Vedi tutte le offerte in ${cDisplay}`
- : locale === 'en' ? `View all jobs in ${cDisplay}`
- : locale === 'de' ? `Alle Stellen in ${cDisplay} ansehen`
- : `Voir toutes les offres à ${cDisplay}`;
- const bodyHtml = `${COMPANY_CANTON_NOINDEX_BRIDGE_MARKER}<h1>${esc(pageHeading)}</h1>\n<p>${esc(pageDesc)}</p>\n<ul class="s-0WjlyL">${jobCardListBody(companyJobs, locale)}</ul>\n<p><a href="${sectionRootUrl}">${esc(allJobsLabel)}</a></p>`;
+ const allJobsLabel = locale === 'it' ? `Vedi tutte le offerte ${cantonAtPhrase(cDisplay, locale)}`
+ : locale === 'en' ? `View all jobs ${cantonAtPhrase(cDisplay, locale)}`
+ : locale === 'de' ? `Alle Stellen ${cantonAtPhrase(cDisplay, locale)} ansehen`
+ : `Voir toutes les offres ${cantonAtPhrase(cDisplay, locale)}`;
+ const bodyHtml = `${COMPANY_CANTON_NOINDEX_BRIDGE_MARKER}<h1>${esc(pageHeading)}</h1>\n<p>${esc(pageDesc)}</p>\n<ul class="s-0WjlyL">${jobCardListBody(companyJobs, locale, !!publicEmployer)}</ul>\n<p><a href="${sectionRootUrl}">${esc(allJobsLabel)}</a></p>${publicAdminEmployerLink(publicAdminPlan, locale, canton, fullSlug.slice(companyRoutePrefix[locale].length + 1))}`;
  const html = buildSeoPageHtml({
  locale,
  title: pageTitle,
@@ -10785,12 +10565,7 @@ ${staticAnalyticsHtml}
  const byCompany = cantonCompanyBuckets.get(canton);
  if (!byCompany) continue;
  for (const [cSlug, { name: companyName, jobs: companyJobs }] of byCompany) {
- const sortedJobs = [...companyJobs].sort((a: any, b: any) => {
- const da = firstParsableMs(b.crawledAt, b.datePosted);
- const db = firstParsableMs(a.crawledAt, a.datePosted);
- if (da !== db) return da - db;
- return (b.qualityScore ?? 0) - (a.qualityScore ?? 0);
- });
+ const sortedJobs = sortNewestJobs(companyJobs);
  const companyCantonPageLocales = indexableLocalePageSet(
   localeList,
   () => companyJobs.length >= MIN_JOBS_PER_CANTON_COMPANY,
@@ -10818,6 +10593,10 @@ ${staticAnalyticsHtml}
  // Keep the live total in the intro, but use one shared payload boundary for
  // cards and ItemList so structured data describes every visible card.
  const cappedJobs = sortedJobs.slice(0, COMPANY_JOB_PAYLOAD_CAP);
+ const hubJobsCompanyKey = dominant(companyJobs, 'companyKey');
+ const companyKeyMixed = hasMixedEmployerKeys(companyJobs);
+ const attestedEocIdentity = cSlug === EOC_COMPANY_KEY
+  && cappedJobs.some(isAttestedEocJob) && !companyJobs.some(hasConflictingEocJobIdentity);
  for (const locale of localeList) {
  if (!isIndexableLocalePage(locale, companyCantonPageLocales) || !shouldEmitLocale(locale)) continue; // locale-shard render-skip (BUILD_LOCALE) — Fase 1b
  const __tCompanyCanton = startTimer();
@@ -10828,21 +10607,30 @@ ${staticAnalyticsHtml}
  const canonicalUrl = `${BASE_URL}${canonicalPath}`;
  const cDisplay = cantonDisplayLocalComp(canton, locale);
  const year = new Date().getFullYear();
- const pageTitle = buildEmployerHubTitle({
+ const publicEmployer = publicEmployerOfJobs(companyJobs);
+ const publicCopy = publicEmployer && publicEmployerHubCopy(publicEmployer, {
+ locale,
+ hubCanton: canton,
+ cantonDisplay: cDisplay,
+ jobs: companyJobs,
+ now: publicEmployerNow,
+ });
+ const pageTitle = publicCopy?.headline ?? buildEmployerHubTitle({
  locale,
  companyDisplay: companyName,
  location: cDisplay,
+ locationIsCanton: true,
  count: companyJobs.length,
  year,
  });
- const pageDesc = locale === 'it' ? `${companyJobs.length} offerte di lavoro presso ${companyName} in ${cDisplay}. Annunci aggiornati quotidianamente. Candidati come frontaliere o residente.`
- : locale === 'en' ? `${companyJobs.length} job openings at ${companyName} in ${cDisplay}. Updated daily. Apply as cross-border worker or resident.`
- : locale === 'de' ? `${companyJobs.length} Stellenangebote bei ${companyName} in ${cDisplay}. Täglich aktualisiert. Bewerben Sie sich als Grenzgänger oder Einwohner.`
- : `${companyJobs.length} offres d'emploi chez ${companyName} à ${cDisplay}. Mises à jour quotidiennement. Candidatez comme frontalier ou résident.`;
- const pageHeading = locale === 'it' ? `Offerte di lavoro presso ${companyName} in ${cDisplay}`
- : locale === 'en' ? `Job openings at ${companyName} in ${cDisplay}`
- : locale === 'de' ? `Stellenangebote bei ${companyName} in ${cDisplay}`
- : `Offres d'emploi chez ${companyName} à ${cDisplay}`;
+ const pageDesc = publicCopy?.description ?? (locale === 'it' ? `${companyJobs.length} offerte di lavoro presso ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Annunci aggiornati quotidianamente. Candidati come frontaliere o residente.`
+ : locale === 'en' ? `${companyJobs.length} job openings at ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Updated daily. Apply as cross-border worker or resident.`
+ : locale === 'de' ? `${companyJobs.length} Stellenangebote bei ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Täglich aktualisiert. Bewerben Sie sich als Grenzgänger oder Einwohner.`
+ : `${companyJobs.length} offres d'emploi chez ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Mises à jour quotidiennement. Candidatez comme frontalier ou résident.`);
+ const pageHeading = publicCopy?.headline ?? (locale === 'it' ? `Offerte di lavoro presso ${companyName} ${cantonAtPhrase(cDisplay, locale)}`
+ : locale === 'en' ? `Job openings at ${companyName} ${cantonAtPhrase(cDisplay, locale)}`
+ : locale === 'de' ? `Stellenangebote bei ${companyName} ${cantonAtPhrase(cDisplay, locale)}`
+ : `Offres d'emploi chez ${companyName} ${cantonAtPhrase(cDisplay, locale)}`);
  const altPairs = localeList.map((al) => {
  const alSection = sharedResolveCantonSection(al, canton);
  const alPrefix = companyRoutePrefix[al];
@@ -10856,14 +10644,14 @@ ${staticAnalyticsHtml}
  ` <link rel="alternate" hreflang="x-default" href="${xDefaultHref}">`,
  ].join('\n');
  const sectionRootUrl = `${BASE_URL}${withSlash(`${localePrefix[locale]}/${sectionSlug}`.replace(/\/+/g, '/'))}`;
- const sectionLabel = locale === 'it' ? `Cerca lavoro in ${cDisplay}` : locale === 'en' ? `Find jobs in ${cDisplay}` : locale === 'de' ? `Stellen ${cDisplay}` : `Trouver un emploi à ${cDisplay}`;
+ const sectionLabel = locale === 'it' ? `Cerca lavoro ${cantonAtPhrase(cDisplay, locale)}` : locale === 'en' ? `Find jobs ${cantonAtPhrase(cDisplay, locale)}` : locale === 'de' ? `Stellen ${cantonAtPhrase(cDisplay, locale)}` : `Trouver un emploi ${cantonAtPhrase(cDisplay, locale)}`;
  const breadcrumbLd = inlineScriptJson({
  '@context': 'https://schema.org',
  '@type': 'BreadcrumbList',
  itemListElement: [
  { '@type': 'ListItem', position: 1, name: homeLabel[locale], item: `${BASE_URL}${locale === 'it' ? '/' : `/${locale}/`}` },
  { '@type': 'ListItem', position: 2, name: sectionLabel, item: sectionRootUrl },
- { '@type': 'ListItem', position: 3, name: pageHeading, item: canonicalUrl },
+ { '@type': 'ListItem', position: 3, name: publicCopy?.name ?? pageHeading, item: canonicalUrl },
  ],
  });
  const collectionLd = inlineScriptJson({
@@ -10917,14 +10705,14 @@ ${staticAnalyticsHtml}
  ...(companyHubLogo ? { logo: companyHubLogo } : {}),
  };
  const organizationLd = inlineScriptJson(orgLdObj);
- const listHtml = jobCardListBody(cappedJobs, locale);
+ const listHtml = jobCardListBody(cappedJobs, locale, !!publicEmployer);
  const marketSection = (() => {
- if (locale === 'it') return `<section class="s-7uP4UM"><h2>Lavorare presso ${esc(companyName)} in ${esc(cDisplay)}</h2><p>${esc(companyName)} è una delle aziende che assumono in ${esc(cDisplay)}. Per i lavoratori frontalieri con Permesso G, la Svizzera applica l'imposta alla fonte sul reddito lordo. Usa il nostro <a href="/">simulatore fiscale gratuito</a> per calcolare il tuo stipendio netto.</p></section>`;
+ if (locale === 'it') return `<section class="s-7uP4UM"><h2>Lavorare presso ${esc(companyName)} ${esc(cantonPlacePhrase(cDisplay, 'it'))}</h2><p>${esc(companyName)} è una delle aziende che assumono ${esc(cantonPlacePhrase(cDisplay, 'it'))}. Per i lavoratori frontalieri con Permesso G, la Svizzera applica l'imposta alla fonte sul reddito lordo. Usa il nostro <a href="/">simulatore fiscale gratuito</a> per calcolare il tuo stipendio netto.</p></section>`;
  if (locale === 'en') return `<section class="s-7uP4UM"><h2>Working at ${esc(companyName)} in ${esc(cDisplay)}</h2><p>${esc(companyName)} is among the hiring companies in ${esc(cDisplay)}. For cross-border workers with a G Permit, Switzerland applies withholding tax on gross income. Use our <a href="/en/">free tax simulator</a> to calculate your net salary.</p></section>`;
- if (locale === 'de') return `<section class="s-7uP4UM"><h2>Arbeiten bei ${esc(companyName)} in ${esc(cDisplay)}</h2><p>${esc(companyName)} gehört zu den einstellenden Unternehmen in ${esc(cDisplay)}. Für Grenzgänger mit G-Bewilligung erhebt die Schweiz eine Quellensteuer. Nutzen Sie unseren <a href="/de/">kostenlosen Steuersimulator</a>.</p></section>`;
- return `<section class="s-7uP4UM"><h2>Travailler chez ${esc(companyName)} à ${esc(cDisplay)}</h2><p>${esc(companyName)} fait partie des entreprises qui recrutent à ${esc(cDisplay)}. Pour les frontaliers avec un permis G, la Suisse applique un impôt à la source. Utilisez notre <a href="/fr/">simulateur fiscal gratuit</a>.</p></section>`;
+ if (locale === 'de') return `<section class="s-7uP4UM"><h2>Arbeiten bei ${esc(companyName)} ${esc(cantonPlacePhrase(cDisplay, 'de'))}</h2><p>${esc(companyName)} gehört zu den einstellenden Unternehmen ${esc(cantonPlacePhrase(cDisplay, 'de'))}. Für Grenzgänger mit G-Bewilligung erhebt die Schweiz eine Quellensteuer. Nutzen Sie unseren <a href="/de/">kostenlosen Steuersimulator</a>.</p></section>`;
+ return `<section class="s-7uP4UM"><h2>Travailler chez ${esc(companyName)} ${esc(cantonPlacePhrase(cDisplay, 'fr'))}</h2><p>${esc(companyName)} fait partie des entreprises qui recrutent ${esc(cantonPlacePhrase(cDisplay, 'fr'))}. Pour les frontaliers avec un permis G, la Suisse applique un impôt à la source. Utilisez notre <a href="/fr/">simulateur fiscal gratuit</a>.</p></section>`;
  })();
- const openAllLabel = locale === 'it' ? `Apri tutte le offerte in ${cDisplay}` : locale === 'en' ? `View all jobs in ${cDisplay}` : locale === 'de' ? `Alle Stellen ${cDisplay}` : `Voir toutes les offres à ${cDisplay}`;
+ const openAllLabel = locale === 'it' ? `Apri tutte le offerte ${cantonAtPhrase(cDisplay, locale)}` : locale === 'en' ? `View all jobs ${cantonAtPhrase(cDisplay, locale)}` : locale === 'de' ? `Alle Stellen ${cantonAtPhrase(cDisplay, locale)}` : `Voir toutes les offres ${cantonAtPhrase(cDisplay, locale)}`;
  // Company hub v2 data blocks (issue #4306): salary range + cross-canton
  // "also hiring" + FAQ, all real-data-derived — placed after the primary
  // open-positions list (already above the fold) and before the longer
@@ -10954,10 +10742,10 @@ ${staticAnalyticsHtml}
  companyCityCompanyHubIntro(locale, companyName),
  );
  const homeHref = locale === 'it' ? '/' : `/${locale}/`;
- const openingsHeading = locale === 'it' ? `Offerte aperte presso ${companyName}`
+ const openingsHeading = publicCopy?.openingsHeading ?? (locale === 'it' ? `Offerte aperte presso ${companyName}`
  : locale === 'en' ? `Open roles at ${companyName}`
  : locale === 'de' ? `Offene Stellen bei ${companyName}`
- : `Postes ouverts chez ${companyName}`;
+ : `Postes ouverts chez ${companyName}`);
  const openingsLede = locale === 'it' ? 'Apri un annuncio per leggere requisiti, sede, contratto e candidatura ufficiale.'
  : locale === 'en' ? 'Open a listing for requirements, location, contract details and the official application link.'
  : locale === 'de' ? 'Öffnen Sie eine Anzeige für Anforderungen, Arbeitsort, Vertrag und den offiziellen Bewerbungslink.'
@@ -10966,9 +10754,9 @@ ${staticAnalyticsHtml}
  const locationsLabel = locale === 'it' ? 'località' : locale === 'en' ? 'locations' : locale === 'de' ? 'Standorte' : 'localités';
  const refreshedLabel = locale === 'it' ? 'Aggiornate ogni giorno' : locale === 'en' ? 'Updated daily' : locale === 'de' ? 'Täglich aktualisiert' : 'Mises à jour quotidiennes';
  const heroCtaLabel = locale === 'it' ? 'Vedi le offerte' : locale === 'en' ? 'View open roles' : locale === 'de' ? 'Offene Stellen ansehen' : 'Voir les postes ouverts';
- const breadcrumbHtml = `<nav class="company-hub-breadcrumb" aria-label="breadcrumb"><a href="${homeHref}">${escHtml(homeLabel[locale])}</a><span aria-hidden="true">/</span><a href="${sectionRootUrl}">${escHtml(sectionLabel)}</a><span aria-hidden="true">/</span><span aria-current="page">${escHtml(companyName)}</span></nav>`;
+ const breadcrumbHtml = `<nav class="company-hub-breadcrumb" aria-label="breadcrumb"><a href="${homeHref}">${escHtml(homeLabel[locale])}</a><span aria-hidden="true">/</span><a href="${sectionRootUrl}">${escHtml(sectionLabel)}</a><span aria-hidden="true">/</span><span aria-current="page">${escHtml(publicCopy?.name ?? companyName)}</span></nav>`;
  const heroHtml = `<header class="company-hub-hero" aria-labelledby="company-hub-title"><div class="company-hub-hero-grid"><div class="company-hub-identity">${companyHubLogoHtml(companyName, companyHubLogoKey, cappedJobs)}<div class="company-hub-identity-copy"><h1 id="company-hub-title" class="company-hub-title">${esc(pageHeading)}</h1><p class="company-hub-lede">${esc(pageDesc)}</p><div class="company-hub-facts" role="list"><span class="company-hub-fact" role="listitem"><strong>${companyJobs.length}</strong> ${esc(activeLabel)}</span><span class="company-hub-fact" role="listitem"><strong>${companyLocations.length}</strong> ${esc(locationsLabel)} · ${esc(cDisplay)}</span><span class="company-hub-fact company-hub-fact-muted" role="listitem">${esc(refreshedLabel)}</span></div></div></div><div class="company-hub-hero-actions"><a class="company-hub-primary-action" href="#company-openings">${esc(heroCtaLabel)}</a>${companyFollowHtml}</div></div></header>`;
- const openingsHtml = `<section id="company-openings" class="company-hub-openings" aria-labelledby="company-openings-title"><div class="company-hub-openings-head"><div><h2 id="company-openings-title" class="company-hub-openings-title">${esc(openingsHeading)}</h2><p class="company-hub-openings-lede">${esc(openingsLede)}</p></div><span class="company-hub-results" aria-label="${escHtml(`${companyJobs.length} ${activeLabel}`)}">${companyJobs.length}</span></div><ul class="s-0WjlyL">${listHtml}</ul><p class="company-hub-more"><a class="company-hub-secondary-action" href="${sectionRootUrl}">${esc(openAllLabel)}</a></p></section>`;
+ const openingsHtml = `<section id="company-openings" class="company-hub-openings" aria-labelledby="company-openings-title"><div class="company-hub-openings-head"><div><h2 id="company-openings-title" class="company-hub-openings-title">${esc(openingsHeading)}</h2><p class="company-hub-openings-lede">${esc(openingsLede)}</p></div><span class="company-hub-results" aria-label="${escHtml(`${companyJobs.length} ${activeLabel}`)}">${companyJobs.length}</span></div><ul class="s-0WjlyL">${listHtml}</ul><p class="company-hub-more"><a class="company-hub-secondary-action" href="${sectionRootUrl}">${esc(openAllLabel)}</a></p>${publicAdminEmployerLink(publicAdminPlan, locale, canton, cSlug)}</section>`;
  const bodyHtml = `${breadcrumbHtml}\n${heroHtml}\n${openingsHtml}\n${companyLocationsHtml}\n${salaryBlockHtml}\n${alsoHiringHtml}\n${faqHtml}\n${marketSection}\n${wrapHubSeoContext(locale as 'it' | 'en' | 'de' | 'fr', renderJobBoardCommuterContext({ locale, location: cDisplay, omitCommute: true, cantonDisplay: cDisplay, cantonSlot: 'company-landing', cantonEntityName: companyName }))}`;
  // Use buildSeoPageHtml (NOT buildSimplePage) so the page emits
  // `<main class="seo-static-content">` OUTSIDE `<div id="root">` +
@@ -10998,6 +10786,15 @@ ${staticAnalyticsHtml}
  _qw(np.join(outDir, 'index.html'), html);
  const flatPath = canonicalPath.replace(/\/+$/, '');
  if (flatPath) { const flatFile = np.join(distDir, flatPath.slice(1) + '.html'); _md(np.dirname(flatFile)); _qwFlat(flatFile, html); }
+ recordEmittedEmployerJobHub({
+ locale,
+ canton,
+ slug: cSlug,
+ path: canonicalPath,
+ companyKey: hubJobsCompanyKey,
+ ...(companyKeyMixed ? { companyKeyMixed: true } : {}),
+ ...(attestedEocIdentity ? { attestedEocIdentity: true } : {}),
+ });
  companyCantonPagesCount++;
  recordEmit('company-canton-hub', __tCompanyCanton);
  await flushHubPageWritesIfNeeded();
@@ -11124,12 +10921,7 @@ ${staticAnalyticsHtml}
  }
  continue;
  }
- const sortedJobs = [...ccJobs].sort((a: any, b: any) => {
- const da = firstParsableMs(b.crawledAt, b.datePosted);
- const db = firstParsableMs(a.crawledAt, a.datePosted);
- if (da !== db) return da - db;
- return (b.qualityScore ?? 0) - (a.qualityScore ?? 0);
- });
+ const sortedJobs = sortNewestJobs(ccJobs);
  const cappedJobs = sortedJobs.slice(0, COMPANY_CITY_JOB_CAP);
  for (const locale of localeList) {
  if (!isIndexableLocalePage(locale, companyCityPageLocales) || !shouldEmitLocale(locale)) continue; // locale-shard render-skip (BUILD_LOCALE) — Fase 1b
@@ -11172,7 +10964,7 @@ ${staticAnalyticsHtml}
  // Pointer back to the per-canton company hub (Phase 3.3) for navigation
  const companyHubPath = `${localePrefix[locale]}/${sectionSlug}/${prefix}-${cSlug}`.replace(/\/+/g, '/');
  const companyHubUrl = `${BASE_URL}${withSlash(companyHubPath)}`;
- const sectionLabel = locale === 'it' ? `Cerca lavoro in ${cDisplay}` : locale === 'en' ? `Find jobs in ${cDisplay}` : locale === 'de' ? `Stellen ${cDisplay}` : `Trouver un emploi à ${cDisplay}`;
+ const sectionLabel = locale === 'it' ? `Cerca lavoro ${cantonAtPhrase(cDisplay, locale)}` : locale === 'en' ? `Find jobs ${cantonAtPhrase(cDisplay, locale)}` : locale === 'de' ? `Stellen ${cantonAtPhrase(cDisplay, locale)}` : `Trouver un emploi ${cantonAtPhrase(cDisplay, locale)}`;
  const breadcrumbLd = inlineScriptJson({
  '@context': 'https://schema.org',
  '@type': 'BreadcrumbList',
@@ -11230,12 +11022,12 @@ ${staticAnalyticsHtml}
  ...(companyCityLogo ? { logo: companyCityLogo } : {}),
  };
  const organizationLd = inlineScriptJson(orgLdObj);
- const listHtml = jobCardListBody(cappedJobs, locale);
+ const listHtml = jobCardListBody(cappedJobs, locale, publicEmployerOfJobs(ccJobs) !== null);
  const intro = (() => {
  if (locale === 'it') return `<p>Sono attualmente disponibili <strong>${ccJobs.length} offerte di lavoro</strong> presso ${esc(companyName)} a ${esc(cityDisplay)} (Canton ${esc(cDisplay)}). Le offerte sono aggiornate quotidianamente dal nostro crawler automatico.</p>`;
  if (locale === 'en') return `<p>There are currently <strong>${ccJobs.length} job openings</strong> at ${esc(companyName)} in ${esc(cityDisplay)} (Canton of ${esc(cDisplay)}). Listings are refreshed daily by our automated crawler.</p>`;
  if (locale === 'de') return `<p>Derzeit sind <strong>${ccJobs.length} Stellenangebote</strong> bei ${esc(companyName)} in ${esc(cityDisplay)} (Kanton ${esc(cDisplay)}) verfügbar. Täglich aktualisiert.</p>`;
- return `<p>${ccJobs.length} <strong>offres d'emploi</strong> sont actuellement disponibles chez ${esc(companyName)} à ${esc(cityDisplay)} (Canton de ${esc(cDisplay)}). Mises à jour quotidiennement.</p>`;
+ return `<p>${ccJobs.length} <strong>offres d'emploi</strong> sont actuellement disponibles chez ${esc(companyName)} à ${esc(cityDisplay)} (${esc(frenchCantonNoun(cDisplay))}). Mises à jour quotidiennement.</p>`;
  })();
  const openAllLabel = locale === 'it' ? `Vedi tutte le offerte presso ${companyName}` : locale === 'en' ? `View all jobs at ${companyName}` : locale === 'de' ? `Alle Stellen bei ${companyName}` : `Voir toutes les offres chez ${companyName}`;
  // Company hub v2 data blocks (issue #4306) — same shared helpers as
@@ -12748,13 +12540,14 @@ ${staticAnalyticsHtml}
   if (loc) legacyJobSitemapLocs.add(loc);
  }
 
- // Keep the primary legacy file below the shared 39k protocol cap. The
+ // Keep the primary legacy file below the shared 39k protocol cap, with room
+ // for the addresses the fast lane adds before the next deploy. The
  // continuation files are part of the same authoritative legacy family, so
  // no URL is dropped and cache-hit reconciliation can recover the complete
  // producer allowlist from all of them.
  const { primary: primarySitemapBlocks, overflow: continuationSitemapBlocks } = partitionSitemapUrlBlocks(
   sitemapUrlBlocks,
-  { capPerShard: SITEMAP_SHARD_CAP },
+  { capPerShard: JOBS_ROOT_SITEMAP_DEPLOY_CAP },
  );
  const sitemapJobs = `${sitemapUrlsetHeader}${primarySitemapBlocks.join('\n')}${primarySitemapBlocks.length > 0 ? '\n' : ''}</urlset>\n`;
  const sitemapJobsPath = np.join(distDir, 'sitemap-jobs.xml');
@@ -12983,7 +12776,7 @@ ${staticAnalyticsHtml}
        case 'it':
          return [
            `<section class="s-0P4kC8" data-canton-context-prose>`,
-           `<h2 class="s-iZTOT1">Valutare un’offerta in ${name}</h2>`,
+           `<h2 class="s-iZTOT1">Valutare un’offerta ${esc(cantonPlacePhrase(display, 'it'))}</h2>`,
            `<p>Usa gli annunci raccolti come punto di partenza e verifica sulla pagina originale disponibilità, sede, orari, mansioni e requisiti. Le informazioni possono variare da un’offerta all’altra.</p>`,
            `<p>La lingua di questa pagina o della traduzione non indica quali lingue richieda il ruolo. Controlla i requisiti espliciti nell’annuncio originale o chiedi conferma al datore di lavoro.</p>`,
            `</section>`,
@@ -12999,7 +12792,7 @@ ${staticAnalyticsHtml}
        case 'de':
          return [
            `<section class="s-0P4kC8" data-canton-context-prose>`,
-           `<h2 class="s-iZTOT1">Eine Stellenausschreibung in ${name} beurteilen</h2>`,
+           `<h2 class="s-iZTOT1">Eine Stellenausschreibung ${esc(cantonPlacePhrase(display, 'de'))} beurteilen</h2>`,
            `<p>Nutzen Sie die gesammelten Ausschreibungen als Ausgangspunkt und prüfen Sie Verfügbarkeit, Arbeitsort, Arbeitszeiten, Aufgaben und Anforderungen auf der Originalseite. Die Angaben können sich je nach Stelle unterscheiden.</p>`,
            `<p>Die Sprache dieser Seite oder ihrer Übersetzung zeigt nicht, welche Sprachen für die Stelle verlangt werden. Prüfen Sie die ausdrücklichen Anforderungen in der ursprünglichen Ausschreibung oder fragen Sie beim Arbeitgeber nach.</p>`,
            `</section>`,
@@ -13008,7 +12801,7 @@ ${staticAnalyticsHtml}
        default:
          return [
            `<section class="s-0P4kC8" data-canton-context-prose>`,
-           `<h2 class="s-iZTOT1">Évaluer une annonce dans le canton de ${name}</h2>`,
+           `<h2 class="s-iZTOT1">Évaluer une annonce ${esc(cantonPlacePhrase(display, 'fr'))}</h2>`,
            `<p>Utilisez les annonces recueillies comme point de départ et vérifiez la disponibilité, le lieu, les horaires, les tâches et les exigences sur la page d’origine. Les informations peuvent varier d’une offre à l’autre.</p>`,
            `<p>La langue de cette page ou de sa traduction n’indique pas quelles langues le poste exige. Consultez les exigences explicites dans l’annonce d’origine ou demandez confirmation à l’employeur.</p>`,
            `</section>`,
@@ -13144,18 +12937,18 @@ ${staticAnalyticsHtml}
 
      // Aggregate stats for the tile grid.
      const totalJobs = cantonCount;
-     const sectorCounts = new Map<string, number>();
      const cityCounts = new Map<string, number>();
      for (const j of cantonJobsAll) {
-       const sec = String((j as { sector?: string }).sector || '').trim() || '—';
-       sectorCounts.set(sec, (sectorCounts.get(sec) ?? 0) + 1);
        const city = String((j as { location?: string }).location || '').split(',')[0].trim();
        if (city) cityCounts.set(city, (cityCounts.get(city) ?? 0) + 1);
      }
-     const topSector = [...sectorCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? '—';
-     const topCity = [...cityCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? display;
+     const cantonFacts = hubJobFacts(cantonJobsAll, entry.locale);
+     const topSector = cantonFacts.sectors.length > 0 ? hubFieldLabel(entry.locale, cantonFacts.sectors[0].key) : '';
+     const topCityName = [...cityCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? display;
+     const topCityHub = resolveJobCityHub(entry.key, { location: topCityName });
+     const topCity = topCityHub ? localizedCityName(topCityHub.slug, entry.key, entry.locale, topCityName) : topCityName;
      const avgSalary: number | null = (() => {
-       const sals = cantonJobsAll
+       const sals = withoutTrainingRoles(cantonJobsAll)
          .map((j) => Number((j as { salaryMin?: number }).salaryMin))
          .filter((n) => Number.isFinite(n) && n > 0);
        if (sals.length === 0) return null;
@@ -13182,10 +12975,12 @@ ${staticAnalyticsHtml}
        `<div class="s-hr1jx1">${esc(tileLabels.open)}</div>` +
        `<div class="s-I_TRkF">${totalJobs.toLocaleString('de-CH')}</div>` +
        `</div>` +
-       `<div class="s-ZeLwIZ" data-stat-tile="success">` +
-       `<div class="s-hr1jx1">${esc(tileLabels.topSector)}</div>` +
-       `<div class="s-9is_7q">${esc(topSector)}</div>` +
-       `</div>` +
+       (topSector
+         ? `<div class="s-ZeLwIZ" data-stat-tile="success">` +
+           `<div class="s-hr1jx1">${esc(tileLabels.topSector)}</div>` +
+           `<div class="s-9is_7q">${esc(topSector)}</div>` +
+           `</div>`
+         : '') +
        `<div class="s-RWhR1p" data-stat-tile="warning">` +
        `<div class="s-hr1jx1">${esc(tileLabels.topCity)}</div>` +
        `<div class="s-9is_7q">${esc(topCity)}</div>` +
@@ -13252,6 +13047,7 @@ ${staticAnalyticsHtml}
        // Every canton hub links the 72-hour recency hub (same anchor text and
        // href as the Ticino hub block, one definition in recencyHubLink).
        `<a class="s-_B_R2g" data-recency-hub-link href="${recencyHubPath(entry.locale)}">${esc(RECENCY_HUB_LINK_LABEL[entry.locale])}</a>` +
+       publicAdminCantonLink(publicAdminPlan, entry.locale, entry.key, 's-_B_R2g') +
        `</nav>`;
      // P6 — aggregator landing (`/cerca-lavoro-svizzera/`) lists every
      // canton section so the link graph fans out from one root URL.
@@ -13490,18 +13286,19 @@ ${staticAnalyticsHtml}
          }
        }
 
+       const inPlace = cantonAtPhrase(display, entry.locale);
        const exploreTitle = (() => {
          switch (entry.locale) {
-           case 'en': return `Explore more jobs in ${display}`;
-           case 'de': return `Mehr Stellen in ${display}`;
-           case 'fr': return `Plus d'offres en ${display}`;
-           default: return `Esplora più offerte in ${display}`;
+           case 'en': return `Explore more jobs ${inPlace}`;
+           case 'de': return `Mehr Stellen ${inPlace}`;
+           case 'fr': return `Plus d'offres ${inPlace}`;
+           default: return `Esplora più offerte ${inPlace}`;
          }
        })();
-       const colAllCitiesLabel = entry.locale === 'en' ? `All municipalities in ${display}`
-         : entry.locale === 'de' ? `Alle Gemeinden in ${display}`
-         : entry.locale === 'fr' ? `Toutes les communes en ${display}`
-         : `Tutti i comuni in ${display}`;
+       const colAllCitiesLabel = entry.locale === 'en' ? `All municipalities ${inPlace}`
+         : entry.locale === 'de' ? `Alle Gemeinden ${inPlace}`
+         : entry.locale === 'fr' ? `Toutes les communes ${inPlace}`
+         : `Tutti i comuni ${inPlace}`;
        const colByCategoryLabel = entry.locale === 'en' ? 'Top sectors'
          : entry.locale === 'de' ? 'Top-Branchen'
          : entry.locale === 'fr' ? 'Secteurs principaux'
@@ -13526,7 +13323,7 @@ ${staticAnalyticsHtml}
        const blocks: string[] = [];
        if (allCityHubs.length > 0) {
          const cityIndexLinks = allCityHubs
-           .map((it) => `<a href="${exploreSectionBase}${it.slug}/">${esc(it.label)}</a>`)
+           .map((it) => `<a href="${exploreSectionBase}${it.slug}/">${esc(localizedCityName(it.slug, entry.key, entry.locale, it.label))}</a>`)
            .join(' · ');
          blocks.push(
            `<div class="s-h0CoDf" data-explore-cities>` +
@@ -13593,6 +13390,7 @@ ${staticAnalyticsHtml}
          for (const j of realDataJobPool) {
            if (!jobMatchesSector(j as never, sector, entry.locale as never)) continue;
            matchCount++;
+           if (isTrainingJob(j)) continue;
            const jt = j as { salaryMin?: number | string | null; salaryMax?: number | string | null };
            const min = Number(jt.salaryMin);
            const max = Number(jt.salaryMax);
@@ -13639,7 +13437,9 @@ ${staticAnalyticsHtml}
        const employerCounts = new Map<string, { name: string; count: number }>();
        for (const j of realDataJobPool) {
          const jt = j as { company?: string; companyKey?: string };
-         const key = String(jt.companyKey || jt.company || '').trim().toLowerCase();
+         // Not the raw companyKey: a portal's key joins every employer it lists
+         // («Securitas AG Region 5», 2037 jobs nationwide, on 2026-12-23).
+         const key = companyHubSlugBuild(String(jt.company || ''), jt.companyKey);
          if (!key) continue;
          const cur = employerCounts.get(key);
          if (cur) cur.count++;
@@ -13692,7 +13492,7 @@ ${staticAnalyticsHtml}
        // staticOverlay handoff preserved).
        `<div class="s-LFxJYv">`,
        `<nav class="s-ZVaIKh"><a class="s-t_pXue" href="/">${esc(homeLabel[entry.locale])}</a> &rarr; <span aria-current="page">${esc(display)}</span></nav>`,
-       `<header class="s-TYF4UK"><h1 class="s-Wb8ho2">${esc(labels.h1)}</h1><p class="s-b7cYUf">${esc(labels.lede)}</p></header>`,
+       `<header class="s-TYF4UK"><h1 class="s-Wb8ho2">${esc(labels.h1)}</h1><p class="s-b7cYUf">${esc(labels.lede)}</p>${hubJobAnswerHtml(entry.locale, entry.key, cantonLocative(entry.locale, entry.key), { ...cantonFacts, active: cantonCount })}</header>`,
        tileGrid,
        `<p class="s-ziawP1"><a class="s-yy370N" data-primary-cta href="${legacyJobBoardHref}">${esc(labels.ctaLabel)}</a></p>`,
        subPageNav,
@@ -14073,6 +13873,34 @@ ${staticAnalyticsHtml}
  }
  }
  } catch { /* file missing — skip */ }
+ // `localita-lugano`, `location-…`, `standort-…`, `localite-…` are the board's city
+ // filter, not postings: the registry and the orphan file both carry them. Take
+ // them out of the archive and give every URL its city hub or canton board.
+ {
+ const previousJobSlugs = collectActivePreviousJobSlugLeaves(validJobs);
+ const locationRoutes = releaseLocationFilterRoutes(tracking, RESERVED_HUB_SLUGS, (slug) => isCurrentSlug(slug) || previousJobSlugs.has(slug));
+ const listedHubs = new Map<string, any[]>();
+ for (const route of locationRoutes) if (route.ownSection && route.citySlug) listedHubs.set(`${route.canton}/${route.citySlug}`, []);
+ for (const job of validJobs) {
+ const canton = sharedResolveJobCanton(job as { canton?: string; location?: string });
+ listedHubs.get(`${canton}/${resolveCantonCityHub(canton, String((job as any).location || ''))?.slug}`)?.push(job);
+ }
+ for (const jobs of listedHubs.values()) jobs.sort((x, y) => firstParsableMs(y.crawledAt, y.datePosted) - firstParsableMs(x.crawledAt, x.datePosted));
+ let locationPages = 0;
+ for (const route of locationRoutes) {
+ if (!shouldEmitLocale(route.locale)) continue;
+ const targets = getSafeDistPageTargets(distDir, canonicalGermanRoutePath(route.locale, normalizedRoutePath(route.path)));
+ if (!targets || pathIsClaimedOrReserved(targets.indexPath)) continue;
+ // Linkable first: ten thin postings on top must not empty the list of a city that has others.
+ const jobs = (listedHubs.get(`${route.canton}/${route.citySlug}`) ?? []).filter((job) => activeCanonicalJobHref(job, route.locale) !== null);
+ const html = renderLocationFilterPage(route, { distDir, jobListHtml: route.ownSection ? jobCardListBody(jobs.slice(0, 10), route.locale) : '' });
+ _qw(targets.indexPath, html);
+ if (targets.flatPath) _qwFlat(targets.flatPath, html);
+ locationPages++;
+ await collector.awaitDrainSlot(6);
+ }
+ console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Location filters: ${locationRoutes.length} URLs out of the job archive, ${locationPages} pages to their city or canton`);
+ }
 
  // 1b2. Merge GSC 404 compat paths into tracking so they get soft-landing pages
  // instead of thin "Pagina archiviata" pages from legacyRedirectsPlugin.
@@ -14344,12 +14172,45 @@ ${staticAnalyticsHtml}
   const path = tracking[slug]?.[locale];
   return path ? canonicalGermanRoutePath(locale, normalizedRoutePath(path)) : undefined;
  };
+ // Same safety predicate the sitemap candidate set applies: a route the
+ // writer would refuse is never handed to the job-canon map.
+ const expiredRouteWritable = (relPath: string): boolean => {
+  const fullPath = withSlash(relPath);
+  return !isDistPathOverFilesystemLimits(fullPath)
+   && isSafeDistPath(fullPath)
+   && getSafeDistPageTargets(distDir, fullPath) !== null;
+ };
  // Most archive rows record a place and no canton: they may fill the slugs that
  // no explicit row names, once every row has been read (adoptInferred below).
  const expiredArchiveOwners = new ExpiredArchiveOwnerIndex(expiredBySlug, archiveOverflow, isTrackedSlug, {
   infer: withInferredCanton,
   isPublishedRoute: (locale, slug, path) => registryRoute(locale, slug)
    === (path && canonicalGermanRoutePath(locale, normalizedRoutePath(path))),
+  // Most slugs are registered in one language and carry the translated address
+  // in the others: without this they all kept a page without their posting.
+  keepsOtherSlug: (locale, slug) => {
+   const route = registryRoute(locale, slug);
+   return route !== undefined && demandRouteSlug(route) !== slug;
+  },
+  // The conditions under which the sweep records the page in expiredRouteLedger.
+  redirectsTo: (job, locale, slug, path, routeClaims) => expiredArchiveRouteReplacesRegistry(
+   locale, slug, path, tracking, nativeJobPrefixByLocaleAndSlug,
+   archiveOwnedRoutePath({ locale, slug, path, archive: job, identityRecorded: hasRecordedJobIdentity(job), routeClaims }),
+  ) && expiredRouteWritable(path),
+  // The job-canon map has one entry per slug and language, and the self-healing
+  // pass keeps the page of every other key: one more key there, no redirect.
+  contestedSlugs: (slugs) => {
+   const contested = new Set<string>();
+   for (const key in tracking) {
+    if (!Object.prototype.hasOwnProperty.call(tracking, key)) continue;
+    for (const locale of localeList) {
+     const path = tracking[key]?.[locale];
+     const leaf = path ? demandRouteSlug(path) : key;
+     if (leaf !== key && slugs.has(leaf)) contested.add(leaf);
+    }
+   }
+   return contested;
+  },
  });
  const previousAliasLeaves = collectActivePreviousJobSlugLeaves(validJobs);
  const currentAliasLeaves = collectActiveCurrentJobSlugLeaves(validJobs);
@@ -14413,6 +14274,8 @@ ${staticAnalyticsHtml}
  console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Augmented expiredBySlug with ${sliceAugmented} in-memory per-crawler aliases and ${expiredSliceOverflow.size} disk-backed aliases for complete requested archive coverage`);
  }
  }
+ const ownSlugs = expiredArchiveOwners.adoptOwnSlugs();
+ console.log(`[jobs-seo-pages] archive slugs kept by the posting that carries them: ${ownSlugs.adopted}, of which ${ownSlugs.moved} redirected to the section of the posting`);
  const inferredCantonSlugs = expiredArchiveOwners.adoptInferred();
  console.log(`[jobs-seo-pages] archive slugs filled by an inferred canton: ${inferredCantonSlugs}`);
  previousAliasLeaves.clear();
@@ -14735,7 +14598,6 @@ ${staticAnalyticsHtml}
  type HistoricalArchiveFallback = JobInput & ArchivedEmployer & {
   displayTitle?: string;
   requirements?: string[];
-  recordedIdentity?: boolean;
   title?: string;
   company?: string;
   location?: string;
@@ -15426,7 +15288,7 @@ ${staticAnalyticsHtml}
 
  // A previous slug is bridged only in the locale whose list names it, while the
  // registry tracks it in all four under the job's canton section, so the other
- // locales serve an "unverified job reference" stub there. Add the locales whose
+ // locales serve an open-vacancies page there. Add the locales whose
  // canton path had Search Console impressions in 90 days to the same lists the
  // plan, the Worker map reconciliation below and the emitter read. Dormant
  // evidence adds nothing (today's behaviour); P1 is not consulted or changed.
@@ -15759,6 +15621,31 @@ ${staticAnalyticsHtml}
   }
   return cache;
  };
+ // A job URL whose posting no record proves lists open vacancies instead. Built
+ // here because the active rows are released before the self-healing pass reads
+ // it: it keeps rendered links, never a row.
+ const jobLandingsStartedAt = performance.now();
+ const jobLandings = new UnresolvedJobLandings<any>({
+  locales: localeList.filter((locale) => shouldEmitLocale(locale)),
+  jobs: activeBridgeJobs,
+  titleFor: (job, locale) => stripLiteralMarkdownFromTitle(localizedJobDisplayTitle(job, locale)),
+  hrefFor: (job, locale) => activeCanonicalJobHref(job, locale),
+  linkAttrsFor: jobSaveLinkAttrs,
+  cantonFor: (job) => resolveKnownJobCanton(job),
+  boardPathFor: (locale, canton) => `/${localePrefix[locale]}/${buildCantonAwareSection(locale, canton ?? AGGREGATE_KEY)}/`.replace(/\/+/g, '/'),
+  esc,
+ });
+ console.log(`[jobs-seo-pages] open-vacancy pages for unproven job URLs: index ready in ${Math.round(performance.now() - jobLandingsStartedAt)} ms`);
+ const landingForRoute = (locale: JobSeoLocale, relPath: string, employer?: string): UnresolvedJobLanding => {
+  const { slug, routeCanton } = landingRoute(locale, relPath);
+  return jobLandings.page(locale, slug, {
+   routeCanton,
+   employer,
+   hasDemand: trafficFilter.hasTrafficEvidence([relPath]),
+  });
+ };
+ const landingBodyHtml = (landing: UnresolvedJobLanding): string =>
+  `<div class="ft-expired-shell"><header class="ft-expired-intro"><h1 data-job-landing="${landing.canton ?? ''}">${esc(landing.heading)}</h1></header>\n${landing.sectionsHtml}</div>`;
  // No late archive reader needs the full active records after this projection.
  // Clearing the shared array also severs the reference held by the memory
  // context; the compact bridge records remain bounded to route/title fields.
@@ -15821,6 +15708,9 @@ ${staticAnalyticsHtml}
   startedAt: performance.now(),
   overflowMissesAtStart: archiveOverflow.cacheMissCount,
   overflowReadsAtStart: archiveOverflow.diskReadCount,
+  overflowReadMsAtStart: archiveOverflow.readMs,
+  overflowParseMsAtStart: archiveOverflow.parseMs,
+  overflowBytesAtStart: archiveOverflow.bytesRead,
   overflowMs: 0, overflowCount: 0,
   claimsMs: 0, claimsCount: 0,
   renderMs: 0, renderCount: 0, renderBodyCount: 0,
@@ -15831,12 +15721,17 @@ ${staticAnalyticsHtml}
  });
  // Start at the sweep, after archive restoration and demand owner indexing.
  let expiredSweepTiming: ReturnType<typeof newExpiredSweepTiming>;
+ // The whole sweep in exclusive phases, for the one `[profile]` line at its end.
+ let expiredSweepClock: ExpiredSweepClock;
  const expiredSweepTimingDetails = () => ({
   sweepWindowMs: Math.round(performance.now() - expiredSweepTiming.startedAt),
   overflowMs: Math.round(expiredSweepTiming.overflowMs),
   overflowCount: expiredSweepTiming.overflowCount,
   overflowCacheMissCount: archiveOverflow.cacheMissCount - expiredSweepTiming.overflowMissesAtStart,
   overflowDiskReadCount: archiveOverflow.diskReadCount - expiredSweepTiming.overflowReadsAtStart,
+  overflowReadMs: Math.round(archiveOverflow.readMs - expiredSweepTiming.overflowReadMsAtStart),
+  overflowParseMs: Math.round(archiveOverflow.parseMs - expiredSweepTiming.overflowParseMsAtStart),
+  overflowBytes: archiveOverflow.bytesRead - expiredSweepTiming.overflowBytesAtStart,
   claimsMs: Math.round(expiredSweepTiming.claimsMs),
   claimsCount: expiredSweepTiming.claimsCount,
   renderMs: Math.round(expiredSweepTiming.renderMs),
@@ -15855,6 +15750,7 @@ ${staticAnalyticsHtml}
  });
  const logExpiredSweepProgress = (scanned: number, sampleOnly = false): void => {
   if (scanned % (EXPIRED_HTML_CACHE_CHUNK_SIZE * EXPIRED_MEM_MILESTONE_EVERY_CHUNKS) !== 0) return;
+  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.progressLog);
   const details = {
    expiredSlugIndex: scanned,
    expiredSlugs: expiredSweepTasks.length,
@@ -15880,6 +15776,7 @@ ${staticAnalyticsHtml}
   expiredSweepTiming = newExpiredSweepTiming();
  };
  const drainExpiredSweepSlot = async (expiredSlugIndex: number): Promise<void> => {
+  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.writerDrain);
   const writerStartedAt = performance.now();
   expiredSweepTiming.writerBufferedEntriesPeak = Math.max(expiredSweepTiming.writerBufferedEntriesPeak, collector.count);
   expiredSweepTiming.writerPendingFlushPeak = Math.max(expiredSweepTiming.writerPendingFlushPeak, collector.pendingFlushCount);
@@ -15887,10 +15784,12 @@ ${staticAnalyticsHtml}
   await collector.awaitDrainSlot(2);
   const scanned = expiredSlugIndex + 1;
   const chunkComplete = scanned % EXPIRED_HTML_CACHE_CHUNK_SIZE === 0;
+  if (chunkComplete) expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.chunkRelease);
   if (chunkComplete) await releaseExpiredHtmlCacheChunk();
   expiredSweepTiming.writerMs += performance.now() - writerStartedAt;
   expiredSweepTiming.writerCount++;
   if (chunkComplete) {
+   expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.forcedGc);
    const gcRunsBefore = jobsSeoHtmlGcRuns;
    const gcStartedAt = performance.now();
    maybeForceJobsSeoHtmlGc();
@@ -15953,13 +15852,13 @@ ${staticAnalyticsHtml}
  if (cached !== undefined) return cached;
  let html: string;
  if (locale === 'it') {
- html = `<section><h2>Domande frequenti</h2><dl><dt><strong>Qual \u00e8 lo stipendio netto per un frontaliere in ${escDisplayCantonArg}?</strong></dt><dd>Lo stipendio netto dipende dal reddito lordo, dallo stato civile e dal numero di figli. In Canton ${escDisplayCantonArg} l'imposta alla fonte varia dal 2% al 15% circa. Sommando AVS-AI-IPG (5,3%), assicurazione disoccupazione (1,1% fino a CHF 148.200/anno) e LPP (7-18% in base all'et\u00e0), la differenza fra lordo e netto \u00e8 tipicamente del 18-28%. Usa il nostro simulatore per un calcolo personalizzato sui dati di questa offerta.</dd><dt><strong>Serve la cassa malati svizzera LAMal come frontaliere?</strong></dt><dd>I nuovi frontalieri dal 2024 devono iscriversi alla LAMal svizzera entro 3 mesi dall'inizio del lavoro, salvo esercizio del diritto d'opzione per restare nel SSN italiano. I premi variano per cantone, modello assicurativo (standard, medico di famiglia, telmed, HMO) e franchigia (CHF 300 minima fino a 2.500 massima): <a href="${lamalHrefArg}">confronta i premi LAMal</a>.</dd><dt><strong>Come si ottiene il Permesso G per lavorare in Canton ${escDisplayCantonArg}?</strong></dt><dd>${esc(G_PERMIT_FACTS[locale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></dd><dt><strong>Tredicesima, ferie e straordinari: cosa prevede la legge svizzera?</strong></dt><dd>La tredicesima non \u00e8 obbligatoria per legge ma \u00e8 prassi consolidata in Ticino e quasi sempre menzionata nel contratto: viene pagata in dicembre o ripartita in due tranche (giugno + novembre). Le ferie minime di legge sono 4 settimane (5 sotto i 20 anni o sopra i 50 con anzianit\u00e0). Gli straordinari oltre le 40-45 ore settimanali, secondo la Legge sul lavoro (LL), sono compensati con un supplemento del 25% o con tempo libero equivalente entro 14 settimane.</dd><dt><strong>Quali documenti servono per candidarsi a un'offerta in Svizzera?</strong></dt><dd>Per la candidatura iniziale bastano CV (formato europeo o svizzero, una lingua del cantone), lettera di motivazione e un certificato di lavoro recente. Dopo la firma del contratto servono carta d'identit\u00e0 valida (passaporto consigliato), certificato di residenza italiano, atto di nascita per la richiesta di Permesso G e — per i settori regolamentati (sanit\u00e0, scuole, sicurezza) — il riconoscimento del titolo italiano da parte di SBFI/SEFRI o dell'autorit\u00e0 cantonale competente, processo che richiede 3-6 mesi.</dd></dl></section>`;
+ html = `<section><h2>Domande frequenti</h2><dl><dt><strong>Qual \u00e8 lo stipendio netto per un frontaliere ${cantonPlacePhrase(escDisplayCantonArg, 'it')}?</strong></dt><dd>Lo stipendio netto dipende dal reddito lordo, dallo stato civile e dal numero di figli. In Canton ${escDisplayCantonArg} l'imposta alla fonte varia dal 2% al 15% circa. Sommando AVS-AI-IPG (5,3%), assicurazione disoccupazione (1,1% fino a CHF 148.200/anno) e LPP (7-18% in base all'et\u00e0), la differenza fra lordo e netto \u00e8 tipicamente del 18-28%. Usa il nostro simulatore per un calcolo personalizzato sui dati di questa offerta.</dd><dt><strong>Serve la cassa malati svizzera LAMal come frontaliere?</strong></dt><dd>Chi abita in Italia e lavora in Svizzera deve assicurarsi con la LAMal entro 3 mesi dall'inizio del lavoro, salvo esercizio del diritto d'opzione per restare nel SSN italiano. Il premio \u00e8 quello che ogni cassa fissa per chi abita in Italia, uguale in tutti i cantoni di lavoro, con modello standard e franchigia ordinaria (CHF 300 per gli adulti): <a href="${lamalHrefArg}">confronta i premi LAMal</a>.</dd><dt><strong>Come si ottiene il Permesso G per lavorare in Canton ${escDisplayCantonArg}?</strong></dt><dd>${esc(G_PERMIT_FACTS[locale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></dd><dt><strong>Tredicesima, ferie e straordinari: cosa prevede la legge svizzera?</strong></dt><dd>La tredicesima non \u00e8 obbligatoria per legge ma \u00e8 prassi consolidata in Ticino e quasi sempre menzionata nel contratto: viene pagata in dicembre o ripartita in due tranche (giugno + novembre). Le ferie minime di legge sono 4 settimane (5 sotto i 20 anni o sopra i 50 con anzianit\u00e0). Gli straordinari oltre le 40-45 ore settimanali, secondo la Legge sul lavoro (LL), sono compensati con un supplemento del 25% o con tempo libero equivalente entro 14 settimane.</dd><dt><strong>Quali documenti servono per candidarsi a un'offerta in Svizzera?</strong></dt><dd>Per la candidatura iniziale bastano CV (formato europeo o svizzero, una lingua del cantone), lettera di motivazione e un certificato di lavoro recente. Dopo la firma del contratto servono carta d'identit\u00e0 valida (passaporto consigliato), certificato di residenza italiano, atto di nascita per la richiesta di Permesso G e — per i settori regolamentati (sanit\u00e0, scuole, sicurezza) — il riconoscimento del titolo italiano da parte di SBFI/SEFRI o dell'autorit\u00e0 cantonale competente, processo che richiede 3-6 mesi.</dd></dl></section>`;
  } else if (locale === 'en') {
- html = `<section><h2>Frequently asked questions</h2><dl><dt><strong>What is the net salary for a cross-border worker in ${escDisplayCantonArg}?</strong></dt><dd>Net salary depends on gross income, marital status and number of children. In the Canton of ${escDisplayCantonArg}, withholding tax ranges from about 2% to 15%. Together with AVS-AI-IPG (5.3%), unemployment insurance (1.1% up to CHF 148,200/year) and LPP (7-18% by age), the typical gross-to-net gap is 18-28%. Use our simulator for a personalised calculation against this listing.</dd><dt><strong>Do cross-border workers need Swiss LAMal health insurance?</strong></dt><dd>New cross-border workers since 2024 must enrol in Swiss LAMal within 3 months of starting work, unless they exercise the right of option to stay in the Italian SSN. Premiums vary by canton, insurance model (standard, family doctor, telmed, HMO) and deductible (CHF 300 minimum up to 2,500 maximum): <a href="${lamalHrefArg}">compare LAMal premiums</a>.</dd><dt><strong>How do I get a G permit to work in the Canton of ${escDisplayCantonArg}?</strong></dt><dd>${esc(G_PERMIT_FACTS[locale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></dd><dt><strong>13th-month salary, vacation and overtime: what does Swiss law say?</strong></dt><dd>The 13th salary is not statutory but is standard practice in Ticino and almost always specified in the contract: paid in December or split into two tranches (June + November). Minimum statutory holiday is 4 weeks (5 weeks for under-20s and over-50s with seniority). Overtime above 40-45 weekly hours, under the Labour Act (LL), is compensated with a 25% premium or equivalent time off within 14 weeks.</dd><dt><strong>What documents do I need to apply for a Swiss job?</strong></dt><dd>For the initial application: CV (European or Swiss format, in a cantonal language), cover letter, and a recent work certificate. After the contract is signed: valid ID card (passport recommended), Italian residence certificate, birth certificate for the G-permit filing, and — for regulated sectors (healthcare, schools, security) — recognition of the Italian degree by SBFI/SEFRI or the relevant cantonal authority, a process that takes 3-6 months.</dd></dl></section>`;
+ html = `<section><h2>Frequently asked questions</h2><dl><dt><strong>What is the net salary for a cross-border worker in ${escDisplayCantonArg}?</strong></dt><dd>Net salary depends on gross income, marital status and number of children. In the Canton of ${escDisplayCantonArg}, withholding tax ranges from about 2% to 15%. Together with AVS-AI-IPG (5.3%), unemployment insurance (1.1% up to CHF 148,200/year) and LPP (7-18% by age), the typical gross-to-net gap is 18-28%. Use our simulator for a personalised calculation against this listing.</dd><dt><strong>Do cross-border workers need Swiss LAMal health insurance?</strong></dt><dd>People who live in Italy and work in Switzerland must take out Swiss LAMal cover within 3 months of starting work, unless they exercise the right of option to stay in the Italian SSN. The premium is the one each insurer sets for residents of Italy, the same in every canton of work, with the standard model and the ordinary deductible (CHF 300 for adults): <a href="${lamalHrefArg}">compare LAMal premiums</a>.</dd><dt><strong>How do I get a G permit to work in the Canton of ${escDisplayCantonArg}?</strong></dt><dd>${esc(G_PERMIT_FACTS[locale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></dd><dt><strong>13th-month salary, vacation and overtime: what does Swiss law say?</strong></dt><dd>The 13th salary is not statutory but is standard practice in Ticino and almost always specified in the contract: paid in December or split into two tranches (June + November). Minimum statutory holiday is 4 weeks (5 weeks for under-20s and over-50s with seniority). Overtime above 40-45 weekly hours, under the Labour Act (LL), is compensated with a 25% premium or equivalent time off within 14 weeks.</dd><dt><strong>What documents do I need to apply for a Swiss job?</strong></dt><dd>For the initial application: CV (European or Swiss format, in a cantonal language), cover letter, and a recent work certificate. After the contract is signed: valid ID card (passport recommended), Italian residence certificate, birth certificate for the G-permit filing, and — for regulated sectors (healthcare, schools, security) — recognition of the Italian degree by SBFI/SEFRI or the relevant cantonal authority, a process that takes 3-6 months.</dd></dl></section>`;
  } else if (locale === 'de') {
- html = `<section><h2>H\u00e4ufig gestellte Fragen</h2><dl><dt><strong>Wie hoch ist das Nettogehalt f\u00fcr Grenzg\u00e4nger im ${escDisplayCantonArg}?</strong></dt><dd>Das Nettogehalt h\u00e4ngt vom Bruttoeinkommen, Familienstand und der Kinderzahl ab. Im Kanton ${escDisplayCantonArg} liegt die Quellensteuer zwischen ca. 2% und 15%. Zusammen mit AHV-IV-EO (5,3%), Arbeitslosenversicherung (1,1% bis CHF 148'200/Jahr) und BVG (7-18% je nach Alter) betr\u00e4gt der typische Brutto-Netto-Abstand 18-28%. Nutzen Sie unseren Simulator f\u00fcr eine personalisierte Berechnung zu diesem Inserat.</dd><dt><strong>Brauchen Grenzg\u00e4nger eine Schweizer KVG-Versicherung?</strong></dt><dd>Neue Grenzg\u00e4nger seit 2024 m\u00fcssen sich innerhalb von 3 Monaten nach Arbeitsbeginn bei der KVG anmelden, ausser sie nutzen das Optionsrecht zugunsten des italienischen SSN. Die Pr\u00e4mien variieren je nach Kanton, Versicherungsmodell (Standard, Hausarzt, Telmed, HMO) und Franchise (CHF 300 Minimum bis 2.500 Maximum): <a href="${lamalHrefArg}">KVG-Pr\u00e4mien vergleichen</a>.</dd><dt><strong>Wie erhalte ich die G-Bewilligung f\u00fcr eine Anstellung im Kanton ${escDisplayCantonArg}?</strong></dt><dd>${esc(G_PERMIT_FACTS[locale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></dd><dt><strong>13. Monatslohn, Ferien und \u00dcberzeit: was schreibt das Schweizer Recht vor?</strong></dt><dd>Der 13. Monatslohn ist nicht gesetzlich vorgeschrieben, aber im Tessin Standardpraxis und fast immer im Vertrag spezifiziert: ausgezahlt im Dezember oder in zwei Tranchen (Juni + November) aufgeteilt. Der gesetzliche Ferienanspruch betr\u00e4gt mindestens 4 Wochen (5 Wochen f\u00fcr Unter-20-J\u00e4hrige und \u00dcber-50-J\u00e4hrige mit Anstellungsdauer). \u00dcberzeit \u00fcber die 40-45 Wochenstunden hinaus wird gem\u00e4ss Arbeitsgesetz (ArG) mit 25% Zuschlag oder Freizeitausgleich innerhalb von 14 Wochen kompensiert.</dd><dt><strong>Welche Unterlagen brauche ich f\u00fcr eine Bewerbung in der Schweiz?</strong></dt><dd>F\u00fcr die Erstbewerbung: Lebenslauf (europ\u00e4isches oder Schweizer Format, in einer Kantonssprache), Motivationsschreiben und ein aktuelles Arbeitszeugnis. Nach Vertragsunterzeichnung: g\u00fcltige Identit\u00e4tskarte (Pass empfohlen), italienische Wohnsitzbescheinigung, Geburtsurkunde f\u00fcr die G-Bewilligung und — bei regulierten Branchen (Gesundheit, Schulen, Sicherheit) — die Anerkennung des italienischen Titels durch SBFI/SEFRI oder die zust\u00e4ndige kantonale Beh\u00f6rde, ein Verfahren von 3-6 Monaten.</dd></dl></section>`;
+ html = `<section><h2>H\u00e4ufig gestellte Fragen</h2><dl><dt><strong>Wie hoch ist das Nettogehalt f\u00fcr Grenzg\u00e4nger ${cantonPlacePhrase(escDisplayCantonArg, 'de')}?</strong></dt><dd>Das Nettogehalt h\u00e4ngt vom Bruttoeinkommen, Familienstand und der Kinderzahl ab. Im Kanton ${escDisplayCantonArg} liegt die Quellensteuer zwischen ca. 2% und 15%. Zusammen mit AHV-IV-EO (5,3%), Arbeitslosenversicherung (1,1% bis CHF 148'200/Jahr) und BVG (7-18% je nach Alter) betr\u00e4gt der typische Brutto-Netto-Abstand 18-28%. Nutzen Sie unseren Simulator f\u00fcr eine personalisierte Berechnung zu diesem Inserat.</dd><dt><strong>Brauchen Grenzg\u00e4nger eine Schweizer KVG-Versicherung?</strong></dt><dd>Wer in Italien wohnt und in der Schweiz arbeitet, muss sich innerhalb von 3 Monaten nach Arbeitsbeginn nach KVG versichern, ausser er nutzt das Optionsrecht zugunsten des italienischen SSN. Es gilt die Pr\u00e4mie, die jede Kasse f\u00fcr Personen mit Wohnsitz in Italien festlegt, in jedem Arbeitskanton gleich, mit Standardmodell und ordentlicher Franchise (CHF 300 f\u00fcr Erwachsene): <a href="${lamalHrefArg}">KVG-Pr\u00e4mien vergleichen</a>.</dd><dt><strong>Wie erhalte ich die G-Bewilligung f\u00fcr eine Anstellung im Kanton ${escDisplayCantonArg}?</strong></dt><dd>${esc(G_PERMIT_FACTS[locale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></dd><dt><strong>13. Monatslohn, Ferien und \u00dcberzeit: was schreibt das Schweizer Recht vor?</strong></dt><dd>Der 13. Monatslohn ist nicht gesetzlich vorgeschrieben, aber im Tessin Standardpraxis und fast immer im Vertrag spezifiziert: ausgezahlt im Dezember oder in zwei Tranchen (Juni + November) aufgeteilt. Der gesetzliche Ferienanspruch betr\u00e4gt mindestens 4 Wochen (5 Wochen f\u00fcr Unter-20-J\u00e4hrige und \u00dcber-50-J\u00e4hrige mit Anstellungsdauer). \u00dcberzeit \u00fcber die 40-45 Wochenstunden hinaus wird gem\u00e4ss Arbeitsgesetz (ArG) mit 25% Zuschlag oder Freizeitausgleich innerhalb von 14 Wochen kompensiert.</dd><dt><strong>Welche Unterlagen brauche ich f\u00fcr eine Bewerbung in der Schweiz?</strong></dt><dd>F\u00fcr die Erstbewerbung: Lebenslauf (europ\u00e4isches oder Schweizer Format, in einer Kantonssprache), Motivationsschreiben und ein aktuelles Arbeitszeugnis. Nach Vertragsunterzeichnung: g\u00fcltige Identit\u00e4tskarte (Pass empfohlen), italienische Wohnsitzbescheinigung, Geburtsurkunde f\u00fcr die G-Bewilligung und — bei regulierten Branchen (Gesundheit, Schulen, Sicherheit) — die Anerkennung des italienischen Titels durch SBFI/SEFRI oder die zust\u00e4ndige kantonale Beh\u00f6rde, ein Verfahren von 3-6 Monaten.</dd></dl></section>`;
  } else {
- html = `<section><h2>Questions fr\u00e9quentes</h2><dl><dt><strong>Quel est le salaire net pour un frontalier au ${escDisplayCantonArg} ?</strong></dt><dd>Le salaire net d\u00e9pend du revenu brut, de l'\u00e9tat civil et du nombre d'enfants. Dans le Canton du ${escDisplayCantonArg}, l'imp\u00f4t \u00e0 la source varie d'environ 2% \u00e0 15%. En ajoutant l'AVS-AI-APG (5,3%), l'assurance ch\u00f4mage (1,1% jusqu'\u00e0 CHF 148'200/an) et la LPP (7-18% selon l'\u00e2ge), l'\u00e9cart brut-net typique est de 18-28%. Utilisez notre simulateur pour un calcul personnalis\u00e9 sur cette offre.</dd><dt><strong>Les frontaliers doivent-ils souscrire \u00e0 la LAMal suisse ?</strong></dt><dd>Les nouveaux frontaliers depuis 2024 doivent s'inscrire \u00e0 la LAMal dans les 3 mois suivant le d\u00e9but du travail, sauf s'ils exercent le droit d'option pour rester au SSN italien. Les primes varient selon le canton, le mod\u00e8le d'assurance (standard, m\u00e9decin de famille, telmed, HMO) et la franchise (CHF 300 minimum jusqu'\u00e0 2'500 maximum) : <a href="${lamalHrefArg}">comparer les primes LAMal</a>.</dd><dt><strong>Comment obtenir le permis G pour travailler au Canton du ${escDisplayCantonArg} ?</strong></dt><dd>${esc(G_PERMIT_FACTS[locale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></dd><dt><strong>13e mois, vacances et heures suppl\u00e9mentaires : que pr\u00e9voit le droit suisse ?</strong></dt><dd>Le 13e mois n'est pas obligatoire mais c'est une pratique courante au Tessin et presque toujours mentionn\u00e9e dans le contrat : il est pay\u00e9 en d\u00e9cembre ou r\u00e9parti en deux tranches (juin + novembre). Les vacances l\u00e9gales minimales sont de 4 semaines (5 pour les moins de 20 ans et plus de 50 ans avec anciennet\u00e9). Les heures suppl\u00e9mentaires au-del\u00e0 de 40-45 heures hebdomadaires, selon la loi sur le travail (LTr), sont compens\u00e9es par une majoration de 25% ou par du temps libre \u00e9quivalent dans les 14 semaines.</dd><dt><strong>Quels documents pour postuler \u00e0 un emploi en Suisse ?</strong></dt><dd>Pour la candidature initiale : CV (format europ\u00e9en ou suisse, dans une langue cantonale), lettre de motivation et un certificat de travail r\u00e9cent. Apr\u00e8s la signature du contrat : carte d'identit\u00e9 valable (passeport recommand\u00e9), certificat de r\u00e9sidence italien, acte de naissance pour le d\u00e9p\u00f4t du permis G, et — pour les secteurs r\u00e9glement\u00e9s (sant\u00e9, \u00e9coles, s\u00e9curit\u00e9) — la reconnaissance du titre italien par le SBFI/SEFRI ou l'autorit\u00e9 cantonale comp\u00e9tente, une proc\u00e9dure de 3-6 mois.</dd></dl></section>`;
+ html = `<section><h2>Questions fr\u00e9quentes</h2><dl><dt><strong>Quel est le salaire net pour un frontalier ${cantonPlacePhrase(escDisplayCantonArg, 'fr')} ?</strong></dt><dd>Le salaire net d\u00e9pend du revenu brut, de l'\u00e9tat civil et du nombre d'enfants. ${capitalizeFirst(cantonPlacePhrase(escDisplayCantonArg, 'fr'))}, l'imp\u00f4t \u00e0 la source varie d'environ 2% \u00e0 15%. En ajoutant l'AVS-AI-APG (5,3%), l'assurance ch\u00f4mage (1,1% jusqu'\u00e0 CHF 148'200/an) et la LPP (7-18% selon l'\u00e2ge), l'\u00e9cart brut-net typique est de 18-28%. Utilisez notre simulateur pour un calcul personnalis\u00e9 sur cette offre.</dd><dt><strong>Les frontaliers doivent-ils souscrire \u00e0 la LAMal suisse ?</strong></dt><dd>Les personnes qui habitent en Italie et travaillent en Suisse doivent s'assurer selon la LAMal dans les 3 mois suivant le d\u00e9but du travail, sauf si elles exercent le droit d'option pour rester au SSN italien. La prime est celle que chaque caisse fixe pour les personnes domicili\u00e9es en Italie, identique dans tous les cantons de travail, avec le mod\u00e8le standard et la franchise ordinaire (CHF 300 pour les adultes) : <a href="${lamalHrefArg}">comparer les primes LAMal</a>.</dd><dt><strong>Comment obtenir le permis G pour travailler ${cantonPlacePhrase(escDisplayCantonArg, 'fr')} ?</strong></dt><dd>${esc(G_PERMIT_FACTS[locale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></dd><dt><strong>13e mois, vacances et heures suppl\u00e9mentaires : que pr\u00e9voit le droit suisse ?</strong></dt><dd>Le 13e mois n'est pas obligatoire mais c'est une pratique courante au Tessin et presque toujours mentionn\u00e9e dans le contrat : il est pay\u00e9 en d\u00e9cembre ou r\u00e9parti en deux tranches (juin + novembre). Les vacances l\u00e9gales minimales sont de 4 semaines (5 pour les moins de 20 ans et plus de 50 ans avec anciennet\u00e9). Les heures suppl\u00e9mentaires au-del\u00e0 de 40-45 heures hebdomadaires, selon la loi sur le travail (LTr), sont compens\u00e9es par une majoration de 25% ou par du temps libre \u00e9quivalent dans les 14 semaines.</dd><dt><strong>Quels documents pour postuler \u00e0 un emploi en Suisse ?</strong></dt><dd>Pour la candidature initiale : CV (format europ\u00e9en ou suisse, dans une langue cantonale), lettre de motivation et un certificat de travail r\u00e9cent. Apr\u00e8s la signature du contrat : carte d'identit\u00e9 valable (passeport recommand\u00e9), certificat de r\u00e9sidence italien, acte de naissance pour le d\u00e9p\u00f4t du permis G, et — pour les secteurs r\u00e9glement\u00e9s (sant\u00e9, \u00e9coles, s\u00e9curit\u00e9) — la reconnaissance du titre italien par le SBFI/SEFRI ou l'autorit\u00e9 cantonale comp\u00e9tente, une proc\u00e9dure de 3-6 mois.</dd></dl></section>`;
  }
  expiredFaqCache.set(key, html);
  return html;
@@ -16172,15 +16071,6 @@ ${staticAnalyticsHtml}
   expiredSweepTasks[expiredSlugIndex].slug = '';
  };
 
- // Same safety predicate the sitemap candidate set applies: a route the
- // writer would refuse is never handed to the job-canon map.
- const expiredRouteWritable = (relPath: string): boolean => {
-  const fullPath = withSlash(relPath);
-  return !isDistPathOverFilesystemLimits(fullPath)
-   && isSafeDistPath(fullPath)
-   && getSafeDistPageTargets(distDir, fullPath) !== null;
- };
-
  // One path-claim set covers active job pages and the recency-ordered
  // soft-landing sweep. Multiple distinct slugs can map to the same
  // `tracking[slug][locale]` value (1349 IT / 2999 EN / 3072 DE / 3224 FR
@@ -16247,7 +16137,10 @@ ${staticAnalyticsHtml}
   return canton !== null && canton !== AGGREGATE_KEY;
  };
  expiredSweepTiming = newExpiredSweepTiming();
+ expiredSweepClock = new ExpiredSweepClock();
+ const sweepStartCounters = expiredSweepTiming;
  for (let expiredSlugIndex = 0; expiredSlugIndex < expiredSweepTasks.length; expiredSlugIndex++) {
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.rest);
  const sweepTask = expiredSweepTasks[expiredSlugIndex];
  const slug = sweepTask.slug;
  if (!slug) {
@@ -16261,6 +16154,7 @@ ${staticAnalyticsHtml}
  }
  const expiredRouteClaimKey = expiredSweepClaimKeyOf(sweepTask);
  const looksUpOverflow = sweepTask.owner == null && !sweepTask.pathScoped;
+ if (looksUpOverflow) expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.archiveRead);
  const overflowStartedAt = looksUpOverflow ? performance.now() : 0;
  const expiredRouteOwner = sweepTask.owner ?? (sweepTask.pathScoped ? undefined : archiveOverflow.get(slug));
  if (looksUpOverflow) {
@@ -16268,6 +16162,7 @@ ${staticAnalyticsHtml}
   expiredSweepTiming.overflowCount++;
  }
  // Resolve the task's candidate routes, even if every locale is rejected.
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.routes);
  const claimsStartedAt = performance.now();
  // The task queue has no further readers of this payload after dispatch.
  sweepTask.owner = undefined;
@@ -16347,10 +16242,12 @@ ${staticAnalyticsHtml}
  expiredSweepTiming.claimsMs += performance.now() - claimsStartedAt;
  expiredSweepTiming.claimsCount++;
  if (!hasCandidateRoute) {
+  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.release);
   releaseExpiredSweepSlug(slug, expiredSlugIndex, expiredRouteOwner, sweepTask);
   await drainExpiredSweepSlot(expiredSlugIndex);
   continue;
  }
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.jobPolicy);
  const expiredArchiveOverflowOwned = sweepTask.pathScoped
   ? !progressiveExpiredArchiveIndexByRow?.has(expiredRouteOwner)
   : !expiredBySlug.has(slug) && expiredSliceOverflow.has(slug);
@@ -16486,28 +16383,31 @@ ${staticAnalyticsHtml}
  const recordedEmployer = employerAttribution === 'verified' || employerAttribution === 'unverified';
  const unverifiedEmployer = employerAttribution === 'unverified';
  const { company: jobCompany, companyKey: expiredCompanyKey } = resolveArchivedEmployer(ejData, {
-  company: hasRealTitle ? ejData?.company || gscInfo?.company || slugInfo?.company : slugInfo?.company,
-  companyKey: hasRealTitle ? ejData?.companyKey || gscInfo?.companyKey || slugInfo?.companyKey : slugInfo?.companyKey,
+  company: hasRealTitle ? ejData?.company || gscInfo?.company || slugInfo?.company : undefined,
+  companyKey: hasRealTitle ? ejData?.companyKey || gscInfo?.companyKey || slugInfo?.companyKey : undefined,
  });
- const jobLocation = String(hasRealTitle ? ejData?.location || ejData?.addressLocality || gscInfo?.location || slugInfo?.location || '' : slugInfo?.location || '');
+ const jobLocation = String(hasRealTitle ? ejData?.location || ejData?.addressLocality || gscInfo?.location || slugInfo?.location || '' : '');
  // A partial record (or URL-derived place) cannot establish a job's canton.
  const jobCanton = hasRealTitle ? sharedResolveJobCanton({ canton: ejData?.canton, location: jobLocation }) : AGGREGATE_KEY;
  const jobSector = String(ejData?.sector || '');
  const jobContract = String(ejData?.contract || '');
  const jobDatePosted = resolveRolloutPostingDate(ejData || {}, () => String(ejData?.datePosted || '')) || '';
  const jobExpiredAt = String(ejData?.expiredAt || '');
- const jobSalaryMin = typeof ejData?.salaryMin === 'number' && Number.isFinite(ejData.salaryMin) && ejData.salaryMin > 0
-  ? ejData.salaryMin
-  : typeof ejData?.baseSalary?.value?.minValue === 'number' && Number.isFinite(ejData.baseSalary.value.minValue) && ejData.baseSalary.value.minValue > 0
-   ? ejData.baseSalary.value.minValue
+ // The archive keeps the estimate of the day the listing closed; an
+ // apprenticeship may still carry the pay of an employee there.
+ const pay = withCurrentTrainingEstimate(ejData);
+ const jobSalaryMin = typeof pay?.salaryMin === 'number' && Number.isFinite(pay.salaryMin) && pay.salaryMin > 0
+  ? pay.salaryMin
+  : typeof pay?.baseSalary?.value?.minValue === 'number' && Number.isFinite(pay.baseSalary.value.minValue) && pay.baseSalary.value.minValue > 0
+   ? pay.baseSalary.value.minValue
    : undefined;
- const jobSalaryMax = typeof ejData?.salaryMax === 'number' && Number.isFinite(ejData.salaryMax) && ejData.salaryMax > 0
-  ? ejData.salaryMax
-  : typeof ejData?.baseSalary?.value?.maxValue === 'number' && Number.isFinite(ejData.baseSalary.value.maxValue) && ejData.baseSalary.value.maxValue > 0
-   ? ejData.baseSalary.value.maxValue
+ const jobSalaryMax = typeof pay?.salaryMax === 'number' && Number.isFinite(pay.salaryMax) && pay.salaryMax > 0
+  ? pay.salaryMax
+  : typeof pay?.baseSalary?.value?.maxValue === 'number' && Number.isFinite(pay.baseSalary.value.maxValue) && pay.baseSalary.value.maxValue > 0
+   ? pay.baseSalary.value.maxValue
    : undefined;
- const jobSalaryCurrency = String(ejData?.salaryCurrency || ejData?.currency || ejData?.baseSalary?.currency || ejData?.baseSalary?.value?.currency || 'CHF');
- const jobSalarySource = String(ejData?.salarySource || '');
+ const jobSalaryCurrency = String(pay?.salaryCurrency || pay?.currency || pay?.baseSalary?.currency || pay?.baseSalary?.value?.currency || 'CHF');
+ const jobSalarySource = String(pay?.salarySource || '');
  // Archived pages name the job in the page's language too (owner decision
  // 2026-11-10); the original title stays the identity (`owner.title` below).
  const recordedTitleForLocale = (loc: string): string =>
@@ -16558,10 +16458,12 @@ ${staticAnalyticsHtml}
     gscDemand,
     p1TodayMs,
    ).has(archiveLocale));
+ const expiredCurrentLocales = expiredJobCurrentLocales(ejData, paths);
 
  for (const locale of localeList) {
  const relPath = paths[locale];
  if (!relPath) continue;
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.localeGate);
  const leaf = demandRouteSlug(relPath);
  if (hasOffensiveTerm(leaf, locale)) {
   const sourceTitle = jobOffensiveSourceTitle(ejData);
@@ -16600,8 +16502,9 @@ ${staticAnalyticsHtml}
  // Per-locale shard build (BUILD_LOCALE): sibling pages are not written here.
  // The IT sitemap still needs each sibling's exact content-floor/noindex
  // verdict, so an IT build renders only the sibling's static body for that
- // decision after the IT page qualifies the group. It skips shell, JSON-LD,
- // reuse, and all writes below.
+ // decision after the IT page qualifies the group, or when the path is the
+ // job's current address there and the sitemap rule keeps the language. It
+ // skips shell, JSON-LD, reuse, and all writes below.
  const localeOwned = shouldEmitLocale(locale);
  const canRecordOffensiveAliasTarget = offensiveAliasesAwaitingTarget.has(withSlash(relPath))
   && expiredOffensiveAliasTargetStaysStatic(
@@ -16618,10 +16521,19 @@ ${staticAnalyticsHtml}
   && expiredSitemapCandidateLocales.has(locale)
   && hasRealTitle
   && expiredDemandIndexable
-  && itBodyWordCount >= MIN_INDEXABLE_WORDS;
+  && (itBodyWordCount >= MIN_INDEXABLE_WORDS
+   || (expiredCurrentLocales.has(locale)
+    && expiredJobSitemapLocales(
+     { expiredAt: __slExpiredAt },
+     new Set([locale]),
+     __slSitemapDemandPathsFor,
+     gscDemand,
+     p1TodayMs,
+    ).has(locale)));
  // The IT verdict a language shard needs for its archive (see archiveItAnchorNeeded).
  const decideItAnchorForArchive = !localeOwned && locale === 'it' && archiveItAnchorNeeded;
  if (!localeOwned && !decideSiblingIndexability && !decideItAnchorForArchive) continue;
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.pageHead);
  const renderStartedAt = performance.now();
  expiredSweepTiming.renderCount++;
  const __tExpiredSoftLanding = startTimer();
@@ -16630,69 +16542,64 @@ ${staticAnalyticsHtml}
  // Canton-aware: was hardcoded to the TI hub (sectionByLocale[locale]) for
  // every job, so a non-TI job's "Lavoro in <canton>" links and breadcrumb
  // targeted the Ticino hub instead of the job's own canton hub (#6418).
- const listingPath = `${localePrefix[locale]}/${buildCantonAwareSection(locale, jobCanton)}/`.replace(/\/+/g, '/');
- const unknownCopy = unverifiedJobCopy[locale as keyof typeof unverifiedJobCopy] || unverifiedJobCopy.it;
- const copy = hasRealTitle ? (expiredBannerCopy[locale] ?? expiredBannerCopy.it) : unknownCopy;
+ // Null for every recorded posting: only a URL without one becomes a list of
+ // open vacancies for the role and the place it names.
+ const landing = hasRealTitle ? null : landingForRoute(locale, relPath, slugInfo?.company);
+ const pageCanton = landing ? landing.canton ?? AGGREGATE_KEY : jobCanton;
+ const listingPath = `${localePrefix[locale]}/${buildCantonAwareSection(locale, pageCanton)}/`.replace(/\/+/g, '/');
+ const copy = expiredBannerCopy[locale] ?? expiredBannerCopy.it;
  // Canton display name resolved per-locale (see hoisting note above).
- const displayCanton = getCantonDisplayLabel(jobCanton, locale);
+ const displayCanton = getCantonDisplayLabel(pageCanton, locale);
  const escDisplayCanton = esc(displayCanton);
 
- // Rich content fallback chain: expired-jobs.json → orphan enriched data → slug extraction
+ // Rich content fallback chain: expired-jobs.json → orphan enriched data
  // jobCompany/jobLocation/jobCanton/etc. are hoisted above the for-locale
  // loop (per-slug invariants); displayCanton/escDisplayCanton
  // are NOT (they vary by locale — see note above the loop).
- const candidateTitle = hasRealTitle ? recordedTitleForLocale(locale) : slugInfo?.title;
- const jobTitle = stripLiteralMarkdownFromTitle(safeJobDisplayTitle(candidateTitle, locale, hasRealTitle ? ejData ?? gscInfo : undefined, copy.title));
+ const jobTitle = landing
+  ? landing.heading
+  : stripLiteralMarkdownFromTitle(safeJobDisplayTitle(recordedTitleForLocale(locale), locale, ejData ?? gscInfo, copy.title));
  const jobDescription = hasRealTitle ? stripLeadingSectionLabel(String(ejData?.descriptionByLocale?.[locale] || ejData?.descriptionByLocale?.it || ejData?.description || gscInfo?.descriptionByLocale?.[locale] || gscInfo?.descriptionByLocale?.it || '')) : '';
- // SERP title via the shared role>city>company>brand cascade — same
- // composer as ACTIVE job pages, so an expired listing reads like a job
- // result ("Role — Company a Zell"), not like an archive record. The old
- // path appended ` · rif. {slug-tail}` UNCONDITIONALLY (99.8 % of 18.5k
- // expired titles carried it; the tail is a CITY word, not an id, for 61 %
- // of slugs — live offender: "…Produzione PPS —… · rif. zell") and
- // word-truncated the headline to make room for it. Uniqueness is now
- // guaranteed by claimUniqueTitle (cross-corpus registry, see above)
- // which only suffixes a `rif.` token on an ACTUAL collision.
- // Note: candidate/headline SELECTION works on the RAW strings (no
- // HTML-escape) so `&` / `<` are not expanded into multi-char entities that
- // fool the cascade's length-based budget; the concatenated headline itself
- // stays unescaped here. The FINAL brand-append decision, though, is
- // budgeted on the escaped length (`measureLength: (s) => esc(s).length`,
- // #3402) because esc() is applied ONCE at the <title> call site downstream
- // and a raw `&`/`<`/`>`/`"` expands on that escape — checking pre-escape
- // length there could let a title exceed the cap post-escape. Must match
- // the measureLength used to populate `noCityTitleCollisionByLocale`
- // (composeJobPageTitle call sites above) so the probe keys line up.
- // City-drop on expired soft-landings (#1932): the city is droppable when the
- // city-less "role — company" headline is unique among ACTIVE pages in this
- // locale (noCityTitleCollisionByLocale). The shared claimUniqueTitle registry
- // is the backstop — if the city-less title still clashes with another emitted
- // page it recomposes with a `rif.` disambiguator, so dropping the city can
- // never break audit:title-uniqueness, it only avoids the mid-`…` truncation
- // on the non-colliding majority (22.8 % of expired titles overflowed at
- // role+city > 66 char).
- const __expiredNoCityProbe = hasRealTitle
-  ? composeSerpJobTitle(jobTitle, jobCompany, jobLocation, locale, { cityOptional: true, measureLength: (s) => esc(s).length })
-  : composeSerpJobTitle(copy.title, '', jobLocation, locale, { cityOptional: true, measureLength: (s) => esc(s).length });
- const __expiredCityDroppable = hasRealTitle
-  && (noCityTitleCollisionByLocale[locale].get(__expiredNoCityProbe) || 0) <= 1;
- const __expiredCompose = (disambiguator?: string): string =>
-  hasRealTitle
-   ? composeSerpJobTitle(jobTitle, jobCompany, jobLocation, locale, { disambiguator: combineTitleDisambiguators(expiredTitleLocaleQualifiers[locale], disambiguator), cityOptional: __expiredCityDroppable, measureLength: (s) => esc(s).length })
-   : composeSerpJobTitle(copy.title, '', jobLocation, locale, { disambiguator, measureLength: (s) => esc(s).length });
- let pageTitleRaw = __expiredCompose();
- // <h1> equality guard (audit:h1-title-duplicates): the static H1 below is
- // "role — company"; when the cascade lands on that exact string and the
- // brand didn't fit, force a metadata token to keep title ≠ h1.
- const __expiredH1Key = titleCompareKey(jobCompany ? `${jobTitle} — ${jobCompany}` : jobTitle);
- const __expiredRefLabel = REF_LABEL[locale] || REF_LABEL.it;
- if (titleCompareKey(pageTitleRaw) === __expiredH1Key) {
-  pageTitleRaw = __expiredCompose(`${__expiredRefLabel} ${fnv8(slug)}`);
- }
- // Cross-corpus uniqueness net — shares the registry with ACTIVE job pages
- // so a re-posted twin (active page + expired soft-landing, same role +
- // company + city) can never emit a duplicate <title> within the locale.
- pageTitleRaw = claimUniqueTitle(locale, pageTitleRaw, `${slug}::${locale}`, __expiredCompose);
+ // SERP title via the same composer as ACTIVE job pages, so an expired listing
+ // reads like a job result ("Role — Company a Zell"), not like an archive
+ // record. Candidate selection works on the RAW strings; only lengths are
+ // measured escaped, because esc() is applied ONCE at the <title> call site.
+ const __expiredMeasure = (s: string): number => esc(s).length;
+ const __expiredRole = titleNamingRole(jobTitle, [recordedJobTitle, ...Object.values(recordedJobTitleByLocale)]);
+ const __expiredCompose = (disambiguator?: string, replaces?: ReadonlySet<'company' | 'city'>): string => composeSerpJobTitle(
+  __expiredRole,
+  replaces?.has('company') ? '' : jobCompany,
+  replaces?.has('city') ? '' : jobLocation,
+  locale,
+  {
+   disambiguator: combineTitleDisambiguators(expiredTitleLocaleQualifiers[locale], disambiguator),
+   measureLength: __expiredMeasure,
+  },
+ );
+ // A list of vacancies is noindex and shared by many URLs: its heading is the
+ // title, without a token that would only pretend to tell them apart.
+ const __expiredPlainTitle = landing ? landing.heading : __expiredCompose();
+ const __expiredRepeatsHeading = !landing
+  && titleCompareKey(__expiredPlainTitle) === titleCompareKey(composeJobPageH1(jobTitle, jobCompany));
+ // One registry with the ACTIVE job pages: a re-posted twin (active page +
+ // expired soft-landing, same role + company + city) never shares its <title>.
+ // Pages that are always noindex, lists of vacancies or postings without
+ // search demand, take no place in it: they would only force a token on the
+ // others.
+ const pageTitleRaw = !landing && expiredDemandIndexable
+  ? claimDistinctTitle({
+   locale,
+   title: __expiredPlainTitle,
+   facts: {
+    role: jobTitle,
+    company: jobCompany,
+    city: jobLocation,
+    job: { ...ejData, salaryMin: jobSalaryMin, salaryMax: jobSalaryMax, currency: jobSalaryCurrency },
+   },
+   mustChange: __expiredRepeatsHeading ? 'heading' : undefined,
+   compose: __expiredCompose,
+  }).title
+  : __expiredPlainTitle;
  const pageTitle = esc(finalizeJobBoardTitle(pageTitleRaw));
 
  // Meta description: lead with role + company + place (city when known,
@@ -16709,7 +16616,15 @@ ${staticAnalyticsHtml}
  const __descPlace = __descCity
   ? ` ${__descConnector} ${__descCity}${displayCanton && !__descSplit.conflict && displayCanton !== __descCity ? ` (${displayCanton})` : ''}`
   : '';
- const pageDesc = `${jobTitle}${jobCompany ? ` — ${jobCompany}` : ''}${__descPlace}. ${archiveRelatedLabel[locale] || archiveRelatedLabel.it}.`;
+ const __descRelated = `. ${archiveRelatedLabel[locale] || archiveRelatedLabel.it}.`;
+ const pageDesc = landing ? landing.description : `${jobMetaIntro({
+  locale,
+  title: jobTitle,
+  company: jobCompany,
+  place: __descPlace,
+  joiner: ' — ',
+  maxChars: META_DESCRIPTION_MAX_CHARS - __descRelated.length,
+ })}${__descRelated}`;
 
  // Seed expired job data as window global so the SPA can render
  // rich content (title, company, description) without depending on
@@ -16750,6 +16665,7 @@ ${staticAnalyticsHtml}
  const rawJobRequirements = hasRealTitle ? ejData?.requirementsByLocale?.[locale] || ejData?.requirements || gscInfo?.requirementsByLocale?.[locale] || gscInfo?.requirements : [];
  const jobRequirements: string[] = Array.isArray(rawJobRequirements) ? rawJobRequirements.map((item: unknown) => String(item ?? '').trim()).filter(Boolean) : [];
  const expiredDataObj: Record<string, unknown> = { slug: hasRealTitle ? slug : routeSlug };
+ if (landing) expiredDataObj.landing = true;
  if (jobRequirements.length) expiredDataObj.requirements = jobRequirements;
  if (hasRealTitle && ejData?.description) expiredDataObj.description = ejData.description;
  if (expiredTitle) expiredDataObj.title = expiredTitle;
@@ -16817,10 +16733,10 @@ ${staticAnalyticsHtml}
  : [...__slCandidatePaths, __slItLegacyMirror];
  const __slKeepProse = trafficFilter.hasTrafficEvidence(__slProsePaths);
  // Description and facts of this job, the same for the static page and the edge record.
- const composeExpiredCore = (): string[] => composeExpiredJobCoreParts({
-  locale, esc, hasRealTitle, unknownDetailsHeading: unknownCopy.details,
+ const composeExpiredCore = (): string[] => landing ? [landing.sectionsHtml] : composeExpiredJobCoreParts({
+  locale, esc,
   jobTitle, jobCompany, jobLocation, displayCanton, jobDescription, jobRequirements,
-  salaryText: hasRealTitle && jobSalaryMin !== undefined
+  salaryText: jobSalaryMin !== undefined
    ? formatActiveJobSalaryText(locale, jobSalaryMin, jobSalaryMax ?? Number.NaN, jobSalaryCurrency, jobSalarySource)
    : '',
   jobContract, jobSector, jobDatePosted, jobExpiredAt,
@@ -16832,6 +16748,7 @@ ${staticAnalyticsHtml}
  // goes live before the shard push and must still answer for it meanwhile.
  // Add the edge copy before considering static suppression. The exact same
  // successful writer call is required by `shouldSkipExpiredJobStaticPage`.
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.edgeRecord);
  if (expiredJobEdgeSelected || expiredJobEdgeRequestedSections.length > 0) {
   const pathSection = expiredJobEdgeSectionForPath(relPath, locale);
   const section = expiredJobEdgeSelected || (pathSection && expiredJobEdgeRequestedSections.includes(pathSection))
@@ -16845,9 +16762,12 @@ ${staticAnalyticsHtml}
   if (section && writer && !writeSoftLandingPage(relPath.slice(1), '', false, locale, true)) {
    expiredJobEdgeOccupiedPathCount++;
   } else if (section && writer) {
-   const similarSource = sameCompanyActiveJobs.length > 0
-    ? sameCompanyActiveJobs
-    : selectRecentJobs(slug, slug, jobCanton);
+   // The landing carries its own lists in `contentHtml`.
+   const similarSource = landing && expiredJobEdgeRequestedSections.includes(section)
+    ? []
+    : sameCompanyActiveJobs.length > 0
+     ? sameCompanyActiveJobs
+     : selectRecentJobs(slug, slug, pageCanton);
    const similarActiveJobs = similarSource.flatMap((job: any) => {
     const href = activeCanonicalJobHref(job, locale, !localeOwned);
     const title = stripLiteralMarkdownFromTitle(localizedJobDisplayTitle(job, locale));
@@ -16875,31 +16795,28 @@ ${staticAnalyticsHtml}
     }).map((entry) => ({ locale: entry.hreflang, href: entry.href }))
     : [];
    const selfUrl = `${BASE_URL}${withSlash(relPath)}`;
+   assertNoRetiredJobTitle(`<title>${pageTitleRaw}</title><h1>${jobTitle}</h1>`, relPath);
    const added = writer.addPage(relPath, section, {
     canonicalPath: relPath,
     section,
     slug,
     title: jobTitle,
     pageTitle: finalizeJobBoardTitle(pageTitleRaw),
-    socialTitle: hasRealTitle
-     ? finalizeJobBoardTitle(pageTitleRaw)
-     : UNVERIFIED_JOB_SOCIAL_PREVIEW[locale].title,
+    socialTitle: finalizeJobBoardTitle(pageTitleRaw),
     metaDescription: softLandingMetaDescription(locale, pageDesc),
-    socialDescription: hasRealTitle
-     ? softLandingMetaDescription(locale, pageDesc)
-     : UNVERIFIED_JOB_SOCIAL_PREVIEW[locale].description,
+    socialDescription: softLandingMetaDescription(locale, pageDesc),
     employer: jobCompany,
     place: jobLocation,
-    canton: jobCanton,
+    canton: pageCanton,
     expiredAt: jobExpiredAt,
-    expiredMessage: copy.banner,
+    expiredMessage: landing ? '' : copy.banner,
     boardUrl: `${BASE_URL}${listingPath}`,
     similarHeading,
     similarActiveJobs,
     hasTrafficAdSnippet: __slKeepProse,
     alternates,
     breadcrumbs: [
-     { name: 'Frontaliere Ticino', href: `${BASE_URL}/` },
+     { name: 'Frontaliere Ticino', href: localeHomeUrl(locale, BASE_URL) },
      { name: cantonSectionName(locale, displayCanton), href: `${BASE_URL}${listingPath}` },
      { name: jobTitle, href: selfUrl },
     ],
@@ -16949,6 +16866,7 @@ ${staticAnalyticsHtml}
   retainUnclaimedArchiveRoutes(slug, expiredRouteOwner);
   continue;
  }
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.relatedJobs);
  const __tEjpDecide = phaseTimer();
  // Every statically emitted expired URL keeps the complete generated body.
  // `action` is part of the reuse input so older cached thin shells are invalidated.
@@ -16958,7 +16876,8 @@ ${staticAnalyticsHtml}
  // Up to 5 jobs of the same employer, else 5 recent ones of the canton
  // (deterministic by slug hash, O(1) via pre-computed pool), so every archived
  // page keeps links to live listings.
- const expiredRelatedJobs = renderExpiredRelatedJobsHtml<any>({
+ // A landing prints its own lists: the same field carries them into the digest.
+ const expiredRelatedJobs: ExpiredRelatedJobsHtml = landing ? { source: 'recent', linkCount: 0, html: landing.sectionsHtml } : renderExpiredRelatedJobsHtml<any>({
   locale,
   company: jobCompany,
   displayCanton,
@@ -16970,6 +16889,7 @@ ${staticAnalyticsHtml}
   esc,
   itemCache: expiredRelatedItemCacheFor(locale, !localeOwned),
  });
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.manifestInput);
  // `expiredPayloadJson` is the SAME string the template below interpolates into
  // `<script>window.__EXPIRED_JOB_DATA__=…</script>`, and `postalCode` the same
  // value the JSON-LD builder receives: the input digests exactly the bytes the
@@ -16988,7 +16908,7 @@ ${staticAnalyticsHtml}
    trackingPaths: paths,
    company: jobCompany,
    location: jobLocation,
-   canton: jobCanton,
+   canton: pageCanton,
    sector: jobSector,
    contract: jobContract,
    datePosted: jobDatePosted,
@@ -17027,7 +16947,8 @@ ${staticAnalyticsHtml}
   // a past validThrough, and a noindex page cannot use it in Search anyway;
   // the WebPage + BreadcrumbList blocks stay. The verdict is per job and part
   // of the reuse manifest (`demandIndexable`), so a reused page flips with it.
-  if (!expiredDemandIndexable || unverifiedEmployer) {
+  // A list of open vacancies is not a posting either.
+  if (landing || !expiredDemandIndexable || unverifiedEmployer) {
    currentJobPostingLd = '';
    return currentJobPostingLd;
   }
@@ -17042,6 +16963,7 @@ ${staticAnalyticsHtml}
    id: hasRealTitle ? ejData?.id : undefined,
    slug: hasRealTitle ? slug : undefined,
    title: hasRealTitle ? realTitle : undefined,
+   sourceTitle: hasRealTitle ? ejData?.title : undefined,
    description: hasRealTitle
     ? renderJobPostingDescription(jobDescription, locale, jobRequirements)
     : undefined,
@@ -17068,10 +16990,10 @@ ${staticAnalyticsHtml}
    employmentType: hasRealTitle ? ejData?.employmentType : undefined,
    contract: hasRealTitle ? ejData?.contract : undefined,
    contractType: hasRealTitle ? ejData?.contractType : undefined,
-   salaryMin: hasRealTitle && typeof ejData?.salaryMin === 'number' ? ejData.salaryMin : undefined,
-   salaryMax: hasRealTitle && typeof ejData?.salaryMax === 'number' ? ejData.salaryMax : undefined,
-   salaryCurrency: hasRealTitle ? ejData?.salaryCurrency || ejData?.currency : undefined,
-   salarySource: hasRealTitle ? ejData?.salarySource : undefined,
+   salaryMin: hasRealTitle && typeof pay?.salaryMin === 'number' ? pay.salaryMin : undefined,
+   salaryMax: hasRealTitle && typeof pay?.salaryMax === 'number' ? pay.salaryMax : undefined,
+   salaryCurrency: hasRealTitle ? pay?.salaryCurrency || pay?.currency : undefined,
+   salarySource: hasRealTitle ? pay?.salarySource : undefined,
    category: hasRealTitle ? ejData?.category : undefined,
    sector: hasRealTitle ? ejData?.sector || ejData?.category : undefined,
    url: undefined,
@@ -17087,6 +17009,7 @@ ${staticAnalyticsHtml}
    : '';
   return currentJobPostingLd;
  };
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.reuseLookup);
  const reuseLookupStartedAt = performance.now();
  const softLandingReuse = localeOwned ? jobsSeoReuse?.lookup(
   locale,
@@ -17116,6 +17039,7 @@ ${staticAnalyticsHtml}
  let softLandingHtml: string;
  let expiredRobotsTag: string;
  if (!softLandingReuse?.hit || jobsSeoReuse?.shouldRender(softLandingReuse)) {
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.body);
  expiredSweepTiming.renderBodyCount++;
  const __tEjpBody = phaseTimer();
  // FRO-320: Generate static body content so Google sees real text, not an empty SPA shell.
@@ -17127,6 +17051,9 @@ ${staticAnalyticsHtml}
  // JobExpiredView: one readable column, a clear identity block, then the
  // full description and the supporting facts. The class names are intentionally
  // stable hooks for seo-static.css; the text contract stays unchanged.
+ if (landing) {
+ staticBodyParts.push(landingBodyHtml(landing));
+ } else {
  staticBodyParts.push('<div class="ft-expired-shell">');
  staticBodyParts.push('<header class="ft-expired-intro">');
 
@@ -17149,15 +17076,15 @@ ${staticAnalyticsHtml}
  if (locale === 'it') {
  const searchSugParts: string[] = [];
  if (jobCompany) searchSugParts.push(`<p>Scopri tutte le <a href="${listingPath}">posizioni aperte</a> sul nostro job board.</p>`);
- if (hasRealTitle && jobLocation) searchSugParts.push(`<p>Cerca altre offerte nella zona: <a href="${listingPath}">Lavoro in ${esc(displayCanton)}</a></p>`);
+ if (hasRealTitle && jobLocation) searchSugParts.push(`<p>Cerca altre offerte nella zona: <a href="${listingPath}">Lavoro ${esc(cantonPlacePhrase(displayCanton, 'it'))}</a></p>`);
  searchSugParts.push(`<p>Torna alla <a href="${listingPath}">Job Board completa</a> per trovare la tua prossima opportunit\u00e0 lavorativa come frontaliere in Svizzera.</p>`);
- staticBodyParts.push(`<section><h2>Cerca offerte in ${esc(displayCanton)}</h2>${searchSugParts.join('\n')}</section>`);
+ staticBodyParts.push(`<section><h2>Cerca offerte ${esc(cantonPlacePhrase(displayCanton, 'it'))}</h2>${searchSugParts.join('\n')}</section>`);
  } else if (locale === 'en') {
  staticBodyParts.push(`<section><h2>Find jobs in ${esc(displayCanton)}</h2><p>Browse our <a href="${listingPath}">complete job board</a>.</p>${hasRealTitle && jobLocation ? `<p>Search for more jobs near ${esc(jobLocation)}: <a href="${listingPath}">Jobs in ${esc(displayCanton)}</a></p>` : ''}<p>Find your next opportunity as a cross-border worker in Switzerland.</p></section>`);
  } else if (locale === 'de') {
- staticBodyParts.push(`<section><h2>${hasRealTitle ? `Stellen suchen im ${esc(displayCanton)}` : esc(cantonSectionName(locale, displayCanton))}</h2><p>Durchsuchen Sie unser <a href="${listingPath}">komplettes Job Board</a>.</p>${hasRealTitle && jobLocation ? `<p>Weitere Stellen in der N\u00e4he von ${esc(jobLocation)}: <a href="${listingPath}">Jobs im ${esc(displayCanton)}</a></p>` : ''}<p>Finden Sie Ihre n\u00e4chste Stelle als Grenzg\u00e4nger in der Schweiz.</p></section>`);
+ staticBodyParts.push(`<section><h2>${hasRealTitle ? `Stellen suchen ${esc(cantonPlacePhrase(displayCanton, 'de'))}` : esc(cantonSectionName(locale, displayCanton))}</h2><p>Durchsuchen Sie unser <a href="${listingPath}">komplettes Job Board</a>.</p>${hasRealTitle && jobLocation ? `<p>Weitere Stellen in der N\u00e4he von ${esc(jobLocation)}: <a href="${listingPath}">Jobs ${esc(cantonPlacePhrase(displayCanton, 'de'))}</a></p>` : ''}<p>Finden Sie Ihre n\u00e4chste Stelle als Grenzg\u00e4nger in der Schweiz.</p></section>`);
  } else {
- staticBodyParts.push(`<section><h2>${hasRealTitle ? `Chercher des offres au ${esc(displayCanton)}` : esc(cantonSectionName(locale, displayCanton))}</h2><p>Parcourez notre <a href="${listingPath}">job board complet</a>.</p>${hasRealTitle && jobLocation ? `<p>Recherchez d'autres offres pr\u00e8s de ${esc(jobLocation)}: <a href="${listingPath}">Emplois au ${esc(displayCanton)}</a></p>` : ''}<p>Trouvez votre prochaine opportunit\u00e9 en tant que frontalier en Suisse.</p></section>`);
+ staticBodyParts.push(`<section><h2>${hasRealTitle ? `Chercher des offres ${esc(cantonPlacePhrase(displayCanton, 'fr'))}` : esc(cantonSectionName(locale, displayCanton))}</h2><p>Parcourez notre <a href="${listingPath}">job board complet</a>.</p>${hasRealTitle && jobLocation ? `<p>Recherchez d'autres offres pr\u00e8s de ${esc(jobLocation)}: <a href="${listingPath}">Emplois ${esc(cantonPlacePhrase(displayCanton, 'fr'))}</a></p>` : ''}<p>Trouvez votre prochaine opportunit\u00e9 en tant que frontalier en Suisse.</p></section>`);
  }
 
  // --- Frontalier info section: extended with permit-mechanics, gross-to-net
@@ -17171,13 +17098,13 @@ ${staticAnalyticsHtml}
  if (hasRealTitle && (!STRIP_EXPIRED_JOB_PROSE || __slKeepProse)) {
  const taxUrl = locale === 'it' ? `${BASE_URL}/` : `${BASE_URL}/${locale}/`;
  if (locale === 'it') {
- staticBodyParts.push(`<section><h2>Informazioni per frontalieri</h2><p>${jobCompany ? `${esc(jobCompany)} si trova` : 'Questa posizione si trovava'}${jobLocation ? ` a ${esc(jobLocation)}` : ''} in Canton ${esc(displayCanton)}. Per lavorare come frontaliere in Svizzera serve il <strong>Permesso G</strong>, da rinnovare alla scadenza prevista. Il Canton ${esc(displayCanton)} applica l'<strong>imposta alla fonte</strong> con aliquote variabili sul reddito lordo, mentre i frontalieri dal 2024 sono soggetti al <strong>Nuovo Accordo fiscale</strong> che prevede una tassazione concorrente Italia-Svizzera.</p><p>I contributi sociali svizzeri includono AVS (5,3%), assicurazione disoccupazione (1,1%) e LPP (previdenza professionale). Usa il nostro <a href="${taxUrl}">simulatore fiscale gratuito</a> per calcolare il tuo stipendio netto e confrontare i costi della vita tra Svizzera e Italia.</p><p>${esc(G_PERMIT_FACTS[locale as EmploymentFactsLocale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></p><p>${esc(CROSS_BORDER_TAX_FACTS[locale as EmploymentFactsLocale])} <a href="${CROSS_BORDER_TAX_SOURCE}">ESTV</a></p><p><strong>Pendolarismo e qualità della vita.</strong> ${jobLocation ? `Lavorare a ${esc(jobLocation)} significa ` : `Lavorare nel Canton ${esc(displayCanton)} significa `}un tragitto giornaliero che dipende dal valico scelto: Brogeda (autostrada A2) e Chiasso-strada coprono le destinazioni del Mendrisiotto e del Luganese; Stabio e Gaggiolo servono chi parte dal Varesotto; Ponte Tresa è l'opzione storica per Luino e il Verbano. In ora di punta un tragitto Como-Lugano si esaurisce in 25-50 minuti; da Varese verso Lugano servono tipicamente 35-60 minuti. Per chi valuta il trasferimento in Ticino, l'affitto medio per un 3.5 locali a Lugano è 1.500-2.200 CHF/mese, contro 600-900 EUR per un appartamento equivalente in provincia di Como. La rete sanitaria svizzera (LAMal) offre tempi di accesso più brevi del SSN italiano ma con un premio mensile di 350-500 CHF/adulto, voce che pesa nel confronto netto-netto.</p></section>`);
+ staticBodyParts.push(`<section><h2>Informazioni per frontalieri</h2><p>${jobCompany ? `${esc(jobCompany)} si trova` : 'Questa posizione si trovava'}${jobLocation ? ` a ${esc(jobLocation)}` : ''} in Canton ${esc(displayCanton)}. Per lavorare come frontaliere in Svizzera serve il <strong>Permesso G</strong>, da rinnovare alla scadenza prevista. Il Canton ${esc(displayCanton)} applica l'<strong>imposta alla fonte</strong> con aliquote variabili sul reddito lordo, mentre i frontalieri dal 2024 sono soggetti al <strong>Nuovo Accordo fiscale</strong> che prevede una tassazione concorrente Italia-Svizzera.</p><p>I contributi sociali svizzeri includono AVS (5,3%), assicurazione disoccupazione (1,1%) e LPP (previdenza professionale). Usa il nostro <a href="${taxUrl}">simulatore fiscale gratuito</a> per calcolare il tuo stipendio netto e confrontare i costi della vita tra Svizzera e Italia.</p><p>${esc(G_PERMIT_FACTS[locale as EmploymentFactsLocale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></p><p>${esc(CROSS_BORDER_TAX_FACTS[locale as EmploymentFactsLocale])} <a href="${CROSS_BORDER_TAX_SOURCE}">ESTV</a></p><p><strong>Pendolarismo e qualità della vita.</strong> ${jobLocation ? `Lavorare a ${esc(jobLocation)} significa ` : `Lavorare nel Canton ${esc(displayCanton)} significa `}un tragitto giornaliero che dipende dal valico scelto: Brogeda (autostrada A2) e Chiasso-strada coprono le destinazioni del Mendrisiotto e del Luganese; Stabio e Gaggiolo servono chi parte dal Varesotto; Ponte Tresa è l'opzione storica per Luino e il Verbano. In ora di punta un tragitto Como-Lugano si esaurisce in 25-50 minuti; da Varese verso Lugano servono tipicamente 35-60 minuti. Per chi valuta il trasferimento in Ticino, l'affitto medio per un 3.5 locali a Lugano è 1.500-2.200 CHF/mese, contro 600-900 EUR per un appartamento equivalente in provincia di Como. La rete sanitaria svizzera (LAMal) offre tempi di accesso più brevi del SSN italiano ma con un premio che in Ticino, nel 2026, ha una mediana di 681 CHF al mese per adulto con franchigia di 300 CHF, voce che pesa nel confronto netto-netto.</p></section>`);
  } else if (locale === 'en') {
- staticBodyParts.push(`<section><h2>Information for cross-border workers</h2><p>${jobCompany ? `${esc(jobCompany)} is located` : 'This position was located'}${jobLocation ? ` in ${esc(jobLocation)}` : ''} in the Canton of ${esc(displayCanton)}. Cross-border workers need a <strong>G Permit</strong>, renewable according to the permit validity, to work in Switzerland. The Canton of ${esc(displayCanton)} applies <strong>withholding tax</strong> at variable rates on gross income. Since 2024, the <strong>New Tax Agreement</strong> introduces concurrent taxation between Italy and Switzerland.</p><p>Swiss social contributions include AVS (5.3%), unemployment insurance (1.1%) and LPP (occupational pension). Use our <a href="${taxUrl}">free tax simulator</a> to calculate your net salary and compare the cost of living between Switzerland and Italy.</p><p>${esc(G_PERMIT_FACTS[locale as EmploymentFactsLocale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></p><p>${esc(CROSS_BORDER_TAX_FACTS[locale as EmploymentFactsLocale])} <a href="${CROSS_BORDER_TAX_SOURCE}">ESTV</a></p><p><strong>Commute and quality of life.</strong> ${jobLocation ? `Working in ${esc(jobLocation)} means ` : `Working in the Canton of ${esc(displayCanton)} means `}a daily commute that depends on which crossing you use: Brogeda (A2 motorway) and Chiasso-strada cover the Mendrisiotto and Luganese areas; Stabio and Gaggiolo serve commuters from the Varese province; Ponte Tresa is the historic gateway for Luino and the Verbano lake region. At peak times a Como-Lugano leg runs 25-50 minutes; Varese-Lugano typically takes 35-60. For those considering relocation to Ticino, average rent for a 3.5-room flat in Lugano is CHF 1,500-2,200/month, against EUR 600-900 for an equivalent unit in the province of Como. The Swiss healthcare network (LAMal) offers shorter access times than the Italian SSN but at a monthly premium of CHF 350-500 per adult — a substantial line item in any net-vs-net comparison.</p></section>`);
+ staticBodyParts.push(`<section><h2>Information for cross-border workers</h2><p>${jobCompany ? `${esc(jobCompany)} is located` : 'This position was located'}${jobLocation ? ` in ${esc(jobLocation)}` : ''} in the Canton of ${esc(displayCanton)}. Cross-border workers need a <strong>G Permit</strong>, renewable according to the permit validity, to work in Switzerland. The Canton of ${esc(displayCanton)} applies <strong>withholding tax</strong> at variable rates on gross income. Since 2024, the <strong>New Tax Agreement</strong> introduces concurrent taxation between Italy and Switzerland.</p><p>Swiss social contributions include AVS (5.3%), unemployment insurance (1.1%) and LPP (occupational pension). Use our <a href="${taxUrl}">free tax simulator</a> to calculate your net salary and compare the cost of living between Switzerland and Italy.</p><p>${esc(G_PERMIT_FACTS[locale as EmploymentFactsLocale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></p><p>${esc(CROSS_BORDER_TAX_FACTS[locale as EmploymentFactsLocale])} <a href="${CROSS_BORDER_TAX_SOURCE}">ESTV</a></p><p><strong>Commute and quality of life.</strong> ${jobLocation ? `Working in ${esc(jobLocation)} means ` : `Working in the Canton of ${esc(displayCanton)} means `}a daily commute that depends on which crossing you use: Brogeda (A2 motorway) and Chiasso-strada cover the Mendrisiotto and Luganese areas; Stabio and Gaggiolo serve commuters from the Varese province; Ponte Tresa is the historic gateway for Luino and the Verbano lake region. At peak times a Como-Lugano leg runs 25-50 minutes; Varese-Lugano typically takes 35-60. For those considering relocation to Ticino, average rent for a 3.5-room flat in Lugano is CHF 1,500-2,200/month, against EUR 600-900 for an equivalent unit in the province of Como. The Swiss healthcare network (LAMal) offers shorter access times than the Italian SSN but at a premium whose 2026 median in Ticino is CHF 681 a month per adult with a CHF 300 deductible — a substantial line item in any net-vs-net comparison.</p></section>`);
  } else if (locale === 'de') {
- staticBodyParts.push(`<section><h2>Informationen f\u00fcr Grenzg\u00e4nger</h2><p>${jobCompany ? `${esc(jobCompany)} befindet sich` : 'Diese Stelle befand sich'}${jobLocation ? ` in ${esc(jobLocation)}` : ''} im Kanton ${esc(displayCanton)}. Grenzg\u00e4nger ben\u00f6tigen eine <strong>G-Bewilligung</strong> (j\u00e4hrlich erneuerbar), um in der Schweiz zu arbeiten. Der Kanton ${esc(displayCanton)} erhebt eine <strong>Quellensteuer</strong> mit variablen S\u00e4tzen auf das Bruttoeinkommen. Seit 2024 gilt das <strong>Neue Steuerabkommen</strong> mit konkurrierender Besteuerung zwischen Italien und der Schweiz.</p><p>Die Schweizer Sozialabgaben umfassen AHV (5,3%), Arbeitslosenversicherung (1,1%) und BVG (berufliche Vorsorge). Nutzen Sie unseren <a href="${taxUrl}">kostenlosen Steuersimulator</a>, um Ihr Nettogehalt zu berechnen und die Lebenshaltungskosten zwischen der Schweiz und Italien zu vergleichen.</p><p>${esc(G_PERMIT_FACTS[locale as EmploymentFactsLocale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></p><p>${esc(CROSS_BORDER_TAX_FACTS[locale as EmploymentFactsLocale])} <a href="${CROSS_BORDER_TAX_SOURCE}">ESTV</a></p><p><strong>Pendelweg und Lebensqualit\u00e4t.</strong> ${jobLocation ? `Arbeiten in ${esc(jobLocation)} bedeutet ` : `Arbeiten im Kanton ${esc(displayCanton)} bedeutet `}einen t\u00e4glichen Pendelweg, der von der Wahl des Grenz\u00fcbergangs abh\u00e4ngt: Brogeda (Autobahn A2) und Chiasso-Strasse decken das Mendrisiotto und das Luganese ab; Stabio und Gaggiolo bedienen Pendler aus der Provinz Varese; Ponte Tresa ist der historische Zugang f\u00fcr Luino und die Region Verbano. In Stosszeiten dauert eine Strecke Como-Lugano 25-50 Minuten; Varese-Lugano typischerweise 35-60 Minuten. F\u00fcr alle, die einen Umzug ins Tessin erw\u00e4gen, betr\u00e4gt die durchschnittliche Miete f\u00fcr eine 3,5-Zimmer-Wohnung in Lugano CHF 1'500-2'200/Monat, gegen\u00fcber EUR 600-900 f\u00fcr eine vergleichbare Wohnung in der Provinz Como. Das schweizerische Gesundheitsnetz (KVG) bietet k\u00fcrzere Zugangszeiten als der italienische SSN, kostet aber CHF 350-500 pro Erwachsenem und Monat — ein erheblicher Posten in jedem Netto-zu-Netto-Vergleich.</p></section>`);
+ staticBodyParts.push(`<section><h2>Informationen f\u00fcr Grenzg\u00e4nger</h2><p>${jobCompany ? `${esc(jobCompany)} befindet sich` : 'Diese Stelle befand sich'}${jobLocation ? ` in ${esc(jobLocation)}` : ''} im Kanton ${esc(displayCanton)}. Grenzg\u00e4nger ben\u00f6tigen eine <strong>G-Bewilligung</strong> (j\u00e4hrlich erneuerbar), um in der Schweiz zu arbeiten. Der Kanton ${esc(displayCanton)} erhebt eine <strong>Quellensteuer</strong> mit variablen S\u00e4tzen auf das Bruttoeinkommen. Seit 2024 gilt das <strong>Neue Steuerabkommen</strong> mit konkurrierender Besteuerung zwischen Italien und der Schweiz.</p><p>Die Schweizer Sozialabgaben umfassen AHV (5,3%), Arbeitslosenversicherung (1,1%) und BVG (berufliche Vorsorge). Nutzen Sie unseren <a href="${taxUrl}">kostenlosen Steuersimulator</a>, um Ihr Nettogehalt zu berechnen und die Lebenshaltungskosten zwischen der Schweiz und Italien zu vergleichen.</p><p>${esc(G_PERMIT_FACTS[locale as EmploymentFactsLocale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></p><p>${esc(CROSS_BORDER_TAX_FACTS[locale as EmploymentFactsLocale])} <a href="${CROSS_BORDER_TAX_SOURCE}">ESTV</a></p><p><strong>Pendelweg und Lebensqualit\u00e4t.</strong> ${jobLocation ? `Arbeiten in ${esc(jobLocation)} bedeutet ` : `Arbeiten im Kanton ${esc(displayCanton)} bedeutet `}einen t\u00e4glichen Pendelweg, der von der Wahl des Grenz\u00fcbergangs abh\u00e4ngt: Brogeda (Autobahn A2) und Chiasso-Strasse decken das Mendrisiotto und das Luganese ab; Stabio und Gaggiolo bedienen Pendler aus der Provinz Varese; Ponte Tresa ist der historische Zugang f\u00fcr Luino und die Region Verbano. In Stosszeiten dauert eine Strecke Como-Lugano 25-50 Minuten; Varese-Lugano typischerweise 35-60 Minuten. F\u00fcr alle, die einen Umzug ins Tessin erw\u00e4gen, betr\u00e4gt die durchschnittliche Miete f\u00fcr eine 3,5-Zimmer-Wohnung in Lugano CHF 1'500-2'200/Monat, gegen\u00fcber EUR 600-900 f\u00fcr eine vergleichbare Wohnung in der Provinz Como. Das schweizerische Gesundheitsnetz (KVG) bietet k\u00fcrzere Zugangszeiten als der italienische SSN, kostet aber: 2026 liegt die mittlere Pr\u00e4mie im Tessin bei CHF 681 pro Monat f\u00fcr Erwachsene mit Franchise CHF 300 — ein erheblicher Posten in jedem Netto-zu-Netto-Vergleich.</p></section>`);
  } else {
- staticBodyParts.push(`<section><h2>Informations pour les frontaliers</h2><p>${jobCompany ? `${esc(jobCompany)} se trouve` : 'Ce poste se trouvait'}${jobLocation ? ` \u00e0 ${esc(jobLocation)}` : ''} dans le Canton du ${esc(displayCanton)}. Les travailleurs frontaliers ont besoin d'un <strong>permis G</strong> (renouvelable annuellement) pour travailler en Suisse. Le Canton du ${esc(displayCanton)} applique un <strong>imp\u00f4t \u00e0 la source</strong> \u00e0 taux variable sur le revenu brut. Depuis 2024, le <strong>Nouvel Accord fiscal</strong> introduit une imposition concurrente entre l'Italie et la Suisse.</p><p>Les cotisations sociales suisses comprennent l'AVS (5,3%), l'assurance ch\u00f4mage (1,1%) et la LPP (pr\u00e9voyance professionnelle). Utilisez notre <a href="${taxUrl}">simulateur fiscal gratuit</a> pour calculer votre salaire net et comparer le co\u00fbt de la vie entre la Suisse et l'Italie.</p><p>${esc(G_PERMIT_FACTS[locale as EmploymentFactsLocale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></p><p>${esc(CROSS_BORDER_TAX_FACTS[locale as EmploymentFactsLocale])} <a href="${CROSS_BORDER_TAX_SOURCE}">ESTV</a></p><p><strong>Trajet et qualit\u00e9 de vie.</strong> ${jobLocation ? `Travailler \u00e0 ${esc(jobLocation)} signifie ` : `Travailler dans le Canton du ${esc(displayCanton)} signifie `}un trajet quotidien qui d\u00e9pend du poste-fronti\u00e8re choisi : Brogeda (autoroute A2) et Chiasso-route couvrent le Mendrisiotto et le Luganese ; Stabio et Gaggiolo desservent les pendulaires partant de la province de Var\u00e8se ; Ponte Tresa est l'acc\u00e8s historique pour Luino et la r\u00e9gion du Verbano. En heure de pointe, un trajet C\u00f4me-Lugano dure 25-50 minutes ; Var\u00e8se-Lugano typiquement 35-60. Pour qui envisage un d\u00e9m\u00e9nagement au Tessin, le loyer moyen d'un 3,5 pi\u00e8ces \u00e0 Lugano est de CHF 1'500-2'200/mois, contre EUR 600-900 pour un appartement \u00e9quivalent en province de C\u00f4me. Le r\u00e9seau de soins suisse (LAMal) offre des temps d'acc\u00e8s plus courts que le SSN italien, mais avec une prime mensuelle de CHF 350-500 par adulte — un poste de d\u00e9pense significatif \u00e0 int\u00e9grer dans toute comparaison net-net.</p></section>`);
+ staticBodyParts.push(`<section><h2>Informations pour les frontaliers</h2><p>${jobCompany ? `${esc(jobCompany)} se trouve` : 'Ce poste se trouvait'}${jobLocation ? ` \u00e0 ${esc(jobLocation)}` : ''} ${esc(cantonPlacePhrase(displayCanton, 'fr'))}. Les travailleurs frontaliers ont besoin d'un <strong>permis G</strong> (renouvelable annuellement) pour travailler en Suisse. ${esc(capitalizeFirst(frenchTheCanton(displayCanton)))} applique un <strong>imp\u00f4t \u00e0 la source</strong> \u00e0 taux variable sur le revenu brut. Depuis 2024, le <strong>Nouvel Accord fiscal</strong> introduit une imposition concurrente entre l'Italie et la Suisse.</p><p>Les cotisations sociales suisses comprennent l'AVS (5,3%), l'assurance ch\u00f4mage (1,1%) et la LPP (pr\u00e9voyance professionnelle). Utilisez notre <a href="${taxUrl}">simulateur fiscal gratuit</a> pour calculer votre salaire net et comparer le co\u00fbt de la vie entre la Suisse et l'Italie.</p><p>${esc(G_PERMIT_FACTS[locale as EmploymentFactsLocale])} <a href="${G_PERMIT_SOURCE}">SPOP</a></p><p>${esc(CROSS_BORDER_TAX_FACTS[locale as EmploymentFactsLocale])} <a href="${CROSS_BORDER_TAX_SOURCE}">ESTV</a></p><p><strong>Trajet et qualit\u00e9 de vie.</strong> ${jobLocation ? `Travailler \u00e0 ${esc(jobLocation)} signifie ` : `Travailler ${esc(cantonPlacePhrase(displayCanton, 'fr'))} signifie `}un trajet quotidien qui d\u00e9pend du poste-fronti\u00e8re choisi : Brogeda (autoroute A2) et Chiasso-route couvrent le Mendrisiotto et le Luganese ; Stabio et Gaggiolo desservent les pendulaires partant de la province de Var\u00e8se ; Ponte Tresa est l'acc\u00e8s historique pour Luino et la r\u00e9gion du Verbano. En heure de pointe, un trajet C\u00f4me-Lugano dure 25-50 minutes ; Var\u00e8se-Lugano typiquement 35-60. Pour qui envisage un d\u00e9m\u00e9nagement au Tessin, le loyer moyen d'un 3,5 pi\u00e8ces \u00e0 Lugano est de CHF 1'500-2'200/mois, contre EUR 600-900 pour un appartement \u00e9quivalent en province de C\u00f4me. Le r\u00e9seau de soins suisse (LAMal) offre des temps d'acc\u00e8s plus courts que le SSN italien, mais avec une prime dont la m\u00e9diane 2026 au Tessin est de CHF 681 par mois pour un adulte avec une franchise de CHF 300 — un poste de d\u00e9pense significatif \u00e0 int\u00e9grer dans toute comparaison net-net.</p></section>`);
  }
 
  } // end STRIP_EXPIRED_JOB_PROSE guard (Informazioni per frontalieri)
@@ -17238,12 +17165,14 @@ ${staticAnalyticsHtml}
 
  staticBodyParts.push(`<p class="ft-expired-cta"><a href="${listingPath}">${esc(archiveRelatedLabel[locale] || archiveRelatedLabel.it)} \u2192</a></p>`);
  staticBodyParts.push('</div>');
+ }
  // Audit opt-out marker: text-html-ratio (and other content-quality gates)
  // skip pages carrying this marker, since prose has been deliberately stripped.
  if (STRIP_EXPIRED_JOB_PROSE) staticBodyParts.push(EJP_STRIPPED_MARKER);
- const staticBody = staticBodyParts.join('\n');
+ const staticBody = normalizeNationalCantonPhrases(staticBodyParts.join('\n'), locale as 'it' | 'en' | 'de' | 'fr', displayCanton);
  recordPhase('ejp:body', __tEjpBody);
 
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.robots);
  const __tEjpWcRobots = phaseTimer();
  // Make robots directive conditional on actual content quality.
  // Pages with >= MIN_INDEXABLE_WORDS of real text get index,follow (SEO value
@@ -17277,13 +17206,14 @@ ${staticAnalyticsHtml}
   continue;
  }
 
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.jsonLd);
  const __tEjpJsonld = phaseTimer();
  // Build JSON-LD scripts for the archived page and its breadcrumbs.
  const breadcrumbLd = `<script type="application/ld+json">${inlineScriptJson({
  '@context': 'https://schema.org',
  '@type': 'BreadcrumbList',
  itemListElement: [
- { '@type': 'ListItem', position: 1, name: 'Frontaliere Ticino', item: BASE_URL + '/' },
+ { '@type': 'ListItem', position: 1, name: 'Frontaliere Ticino', item: localeHomeUrl(locale, BASE_URL) },
  { '@type': 'ListItem', position: 2, name: cantonSectionName(locale, displayCanton), item: `${BASE_URL}${listingPath}` },
  { '@type': 'ListItem', position: 3, name: jobTitle },
  ],
@@ -17315,6 +17245,7 @@ ${staticAnalyticsHtml}
  //      pages out of six. Having the decision before the build is the
  //      precondition for skipping that work, which is the next step once these
  //      timers say what it is worth.
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.shell);
  const __tEjpShell = phaseTimer();
  // Bot-gated Auto Ads loader (meta + adsense-loader) ONLY on real-traffic
  // expired pages (__slKeepProse): immediate Auto Ads (anchor/vignette/in-page)
@@ -17324,11 +17255,10 @@ ${staticAnalyticsHtml}
  // bot-gated, so it coexists with the SPA banner and never inflates AD_REQUESTS.
  // Gated to has-traffic so the ~250 B snippet only lands on pages with users.
  const __slAdSnippet = __slKeepProse ? ADSENSE_SNIPPET : '';
- const __slSocialPreview = hasRealTitle ? undefined : UNVERIFIED_JOB_SOCIAL_PREVIEW[locale];
  const __slFullHtml = buildSoftLandingHtml(
  locale, pageTitle, pageDesc, expiredRobotsTag,
  selfUrl, hreflangLinks, jsonLdScripts, expiredWindowData,
- staticBody, __slAdSnippet, __slSocialPreview
+ staticBody, __slAdSnippet
  );
  recordPhase('ejp:shell', __tEjpShell);
 
@@ -17337,6 +17267,7 @@ ${staticAnalyticsHtml}
  softLandingHtml = __slFullHtml;
  softLandingFullCount++;
  } else {
+  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.reusedHtml);
   softLandingHtml = jobsSeoReuse.reusedHtml(softLandingReuse, STATIC_PAGE_BUILD_ID) || softLandingReuse.html;
   // A cache hit already carries the robots directive computed for identical manifest inputs.
   expiredRobotsTag = htmlHasIndexableRobots(softLandingHtml) ? ROBOTS_INDEX_ENHANCED : ROBOTS_NOINDEX_FOLLOW;
@@ -17345,15 +17276,18 @@ ${staticAnalyticsHtml}
   }
   softLandingFullCount++;
  }
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.reuseFinish);
  jobsSeoReuse?.finish(softLandingReuse, softLandingHtml);
  expiredSweepTiming.renderMs += performance.now() - renderStartedAt;
 
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.write);
  const __tEjpWrite = phaseTimer();
  const canonicalEdgePath = normalizeExpiredJobEdgePath(relPath);
  const skipForExpiredJobEdge = Boolean(
   canonicalEdgePath && expiredJobEdgeStaticSkipPathsByLocale.get(locale)?.has(canonicalEdgePath),
  );
  const wroteSoftLanding = writeSoftLandingPage(relPath.slice(1), softLandingHtml, skipForExpiredJobEdge, locale);
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.pageRecords);
  if (wroteSoftLanding) {
   if (canRecordOffensiveAliasTarget) recordOffensiveAliasTarget(relPath, slug, ejData);
   if (!expiredRobotsTag.includes('noindex')) expiredIndexableLocales.add(locale);
@@ -17417,22 +17351,30 @@ ${staticAnalyticsHtml}
  // Only add expired slugs to sitemap when:
  // 1. The IT page has enough content (>= MIN_INDEXABLE_WORDS) -- thin content wastes crawl budget
  // 2. The IT page was actually written (not overwritten by an active page)
- // Group inclusion stays IT-anchored. Each locale must also pass the exact
+ // Group inclusion stays IT-anchored, except for the job's current address in
+ // another language (expiredJobListableLocales). Each locale must also pass the exact
  // robots/content-floor decision used by its page emitter; in a split IT build
  // `expiredIndexableLocales` is filled by decision-only sibling body renders.
  // Each eligible locale then gets its OWN <url> entry (#3499), so reciprocal
  // hreflang survives sanitizeSitemapHreflangReciprocity().
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.sitemap);
  const itPath = paths.it ? withSlash(paths.it) : '';
- if (itPath && expiredDemandIndexable && itBodyWordCount >= MIN_INDEXABLE_WORDS
-     && expiredIndexableLocales.has('it') && !bridgeClaimedPaths.has(paths.it)) {
+ const expiredListableLocales = expiredJobListableLocales({
+  itAnchored: Boolean(itPath) && itBodyWordCount >= MIN_INDEXABLE_WORDS
+   && expiredIndexableLocales.has('it') && !bridgeClaimedPaths.has(paths.it),
+  indexable: expiredIndexableLocales,
+  candidates: expiredSitemapCandidateLocales,
+  current: expiredCurrentLocales,
+ });
+ const expiredIndexableSitemapLocales = indexableLocalePageSet(
+  localeList,
+  (locale) => expiredListableLocales.has(locale),
+ );
+ if (expiredDemandIndexable && expiredIndexableSitemapLocales.size > 0) {
  // The same cluster decision that governs HTML also governs sitemap
  // alternates. `unclaimedLocales` is captured BEFORE this cluster claims its
  // own paths, so an active path (or an earlier expired winner) can never leak
  // back into an expired `<loc>` after the render loop mutates claimedJobPaths.
- const expiredIndexableSitemapLocales = indexableLocalePageSet(
-  localeList,
-  (locale) => expiredIndexableLocales.has(locale),
- );
  // Sitemap membership only (HTML, robots, hreflang and publication stay as
  // P1 decided): a language is listed while the job is inside the 7-day sitemap
  // window (P1 keeps its own 30-day indexability window) or that language's own
@@ -17480,6 +17422,7 @@ ${staticAnalyticsHtml}
   );
  }
  }
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.release);
  releaseExpiredSweepSlug(slug, expiredSlugIndex, expiredRouteOwner, sweepTask);
  // Bound the WriteCollector background-flush backlog INSIDE this
  // ~150k-page expired-soft-landing loop. Previously the only
@@ -17509,7 +17452,9 @@ ${staticAnalyticsHtml}
  const finalExpiredSweepTiming = expiredSweepTasks.length % (EXPIRED_HTML_CACHE_CHUNK_SIZE * EXPIRED_MEM_MILESTONE_EVERY_CHUNKS) !== 0
   ? expiredSweepTimingDetails()
   : {};
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.chunkRelease);
  await releaseExpiredHtmlCacheChunk();
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.forcedGc);
  maybeForceJobsSeoHtmlGc();
  if (expiredArchiveOverflowPopulation > 0) {
   // The no-cache chunk path drains in-flight writes but deliberately leaves
@@ -17517,14 +17462,22 @@ ${staticAnalyticsHtml}
   // canary files from dist, so flush that final buffer first; otherwise it
   // can validate an older file at the same route instead of the page emitted
   // by this archive sweep.
+  expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.writerDrain);
   await collector.flush();
  }
+ expiredSweepClock.enter(EXPIRED_SWEEP_PHASE.publicationEvidence);
  expiredArchivePublicationEvidence.write({
   distDir,
   indexedOverflowAliases: expiredArchiveOverflowPopulation,
   sourceRunId: process.env.GITHUB_RUN_ID || '',
   sourceSha: process.env.GITHUB_SHA || '',
  });
+ // Entries add up to `total`; the `archiveRead:` figures are a detail of that phase.
+ console.log(`[profile] expired-sweep ${expiredSweepClock.summary()}`
+  + ` | archiveRead: diskRead=${((archiveOverflow.readMs - sweepStartCounters.overflowReadMsAtStart) / 1000).toFixed(3)}s`
+  + ` parse=${((archiveOverflow.parseMs - sweepStartCounters.overflowParseMsAtStart) / 1000).toFixed(3)}s`
+  + ` bytes=${archiveOverflow.bytesRead - sweepStartCounters.overflowBytesAtStart}`
+  + ` records=${archiveOverflow.cacheMissCount - sweepStartCounters.overflowMissesAtStart}`);
 
  jobsSeoMemContext.sitemap.expiredEntries = expiredSitemapEntryCount;
  logJobsSeoMem('after-expired-cache-population', {
@@ -17580,7 +17533,7 @@ ${staticAnalyticsHtml}
  // renderer has finished reading these indexes and the cross-locale pass only
  // needs expiredJobsData, tracking and the disk-backed HTML paths.
  // - titleCollisionByLocale: active-page title probe (before after-active-pages)
- // - noCityTitleCollisionByLocale / claimedTitlesByLocale: expired renderer
+ // - claimedTitlesByLocale: expired renderer
  // - expiredFaqCache: getExpiredFaqHtml in the expired locale loop
  // - expiredBySlug / orphanGscData: expired renderer's per-slug lookup.
  //   Verified self-heal paths have their own offset keys in archiveOverflow.
@@ -17589,7 +17542,6 @@ ${staticAnalyticsHtml}
  //   emit and sitemap loops, all included in the checkpoint above.
  for (const locale of localeList) {
   titleCollisionByLocale[locale].clear();
-  noCityTitleCollisionByLocale[locale].clear();
   claimedTitlesByLocale[locale].clear();
  }
  expiredFaqCache.clear();
@@ -18678,79 +18630,107 @@ ${staticAnalyticsHtml}
    ].join('\n');
   };
 
+  // No record proves which posting stood at this URL: list open vacancies for
+  // the role and the place the URL names, and claim nothing about the posting.
+  const buildOpenVacanciesHtml = (
+   slugKey: string,
+   relPath: string,
+   locale: CantonLocale,
+   hreflangLinks = '',
+  ): string => {
+   const employer = hasOffensiveTerm(slugKey) ? undefined : extractInfoFromSlug(slugKey)?.company;
+   const landing = landingForRoute(locale, relPath, employer);
+   const url = `${BASE_URL}${withSlash(relPath)}`;
+   const breadcrumb = inlineScriptJson({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+     { '@type': 'ListItem', position: 1, name: 'Frontaliere Ticino', item: localeHomeUrl(locale, BASE_URL) },
+     { '@type': 'ListItem', position: 2, name: cantonSectionName(locale, getCantonDisplayLabel(landing.canton ?? AGGREGATE_KEY, locale)), item: `${BASE_URL}${withSlash(landing.boardPath)}` },
+     { '@type': 'ListItem', position: 3, name: landing.heading },
+    ],
+   });
+   const pageLd = inlineScriptJson({
+    '@context': 'https://schema.org', '@type': 'WebPage',
+    name: landing.heading, description: landing.description, url, inLanguage: locale,
+   });
+   return buildSoftLandingHtml(
+    locale,
+    esc(finalizeJobBoardTitle(landing.heading)),
+    landing.description,
+    ROBOTS_NOINDEX_FOLLOW,
+    url,
+    hreflangLinks,
+    `<script type="application/ld+json">${breadcrumb}</script><script type="application/ld+json">${pageLd}</script>`,
+    inlineScriptJson({ slug: demandRouteSlug(relPath), landing: true }),
+    landingBodyHtml(landing),
+    '',
+   );
+  };
+
   const buildHistoricalArchiveHtml = (
   slugKey: string,
   relPath: string,
   locale: CantonLocale,
-  archive?: HistoricalArchiveFallback,
+  archive: HistoricalArchiveFallback,
   hreflangLinks = '',
  ): string => {
   const copy = historicalArchiveCopy[locale] || historicalArchiveCopy.it;
-  const unknownCopy = unverifiedJobCopy[locale] || unverifiedJobCopy.it;
-  const recordedIdentity = archive?.recordedIdentity === true;
-  const notice = recordedIdentity ? copy.notice : unknownCopy.banner;
+  const notice = copy.notice;
   const slugInfo = hasOffensiveTerm(slugKey) ? null : extractInfoFromSlug(slugKey);
-  const titleRaw = recordedIdentity
-   ? stripLiteralMarkdownFromTitle(safeJobDisplayTitle(archive?.displayTitle || archive?.title, locale, archive, copy.original))
-   : unknownCopy.title;
-  const employerAttribution = archive?.employerAttribution;
-  const { company } = resolveArchivedEmployer(archive, {
-   company: recordedIdentity ? archive?.company || slugInfo?.company : slugInfo?.company,
-  });
-  const location = String(recordedIdentity ? archive?.location || slugInfo?.location || '' : slugInfo?.location || '');
-  const canton = recordedIdentity ? String(archive?.canton || sharedResolveJobCanton({ location }) || DEFAULT_CANTON) : AGGREGATE_KEY;
+  const titleRaw = stripLiteralMarkdownFromTitle(safeJobDisplayTitle(archive.displayTitle || archive.title, locale, archive, copy.original));
+  const employerAttribution = archive.employerAttribution;
+  const { company } = resolveArchivedEmployer(archive, { company: archive.company || slugInfo?.company });
+  const location = String(archive.location || slugInfo?.location || '');
+  const canton = String(archive.canton || sharedResolveJobCanton({ location }) || DEFAULT_CANTON);
   const section = buildCantonAwareSection(locale, canton);
   const listingPath = `${localePrefix[locale]}/${section}`.replace(/\/+/g, '/');
   const historicalUrl = `${BASE_URL}${withSlash(relPath)}`;
-  const archiveTitleQualifier = recordedIdentity
-   ? jobTitleLocaleQualifiers(titleRaw, company, location, (s) => esc(s).length)[locale]
-   : undefined;
+  const archiveTitleQualifier = jobTitleLocaleQualifiers(titleRaw, company, location, (s) => esc(s).length)[locale];
   const pageTitleRaw = composeSerpJobTitle(titleRaw, company, location, locale, {
    disambiguator: archiveTitleQualifier,
    measureLength: (s) => esc(s).length,
   });
   const pageTitle = esc(finalizeJobBoardTitle(pageTitleRaw));
-  const unverifiedSocialPreview = recordedIdentity ? undefined : UNVERIFIED_JOB_SOCIAL_PREVIEW[locale];
-  const description = stripLeadingSectionLabel(String(archive?.description || ''));
-  const descriptionHtml = description.trim() || archive?.requirements?.length ? renderJobDescriptionContent(description, locale, archive?.requirements || []) : '';
+  const description = stripLeadingSectionLabel(String(archive.description || ''));
+  const descriptionHtml = description.trim() || archive.requirements?.length ? renderJobDescriptionContent(description, locale, archive.requirements || []) : '';
   const detailItems = [
    company ? `<li><strong>${locale === 'it' ? 'Azienda' : locale === 'en' ? 'Company' : locale === 'de' ? 'Arbeitgeber' : 'Employeur'}:</strong> ${esc(company)}</li>` : '',
    `<li><strong>${locale === 'it' ? 'Posizione' : locale === 'en' ? 'Position' : locale === 'de' ? 'Position' : 'Poste'}:</strong> ${esc(titleRaw)}</li>`,
    location ? `<li><strong>${locale === 'it' ? 'Sede' : locale === 'en' ? 'Location' : locale === 'de' ? 'Standort' : 'Lieu'}:</strong> ${esc(location)}</li>` : '',
-   recordedIdentity && archive?.sector ? `<li><strong>${locale === 'it' ? 'Settore' : locale === 'en' ? 'Sector' : locale === 'de' ? 'Branche' : 'Secteur'}:</strong> ${esc(archive.sector)}</li>` : '',
-   recordedIdentity && archive?.contract ? `<li><strong>${locale === 'it' ? 'Contratto' : locale === 'en' ? 'Contract' : locale === 'de' ? 'Vertrag' : 'Contrat'}:</strong> ${esc(archive.contract)}</li>` : '',
-   recordedIdentity && archive?.datePosted ? `<li><strong>${locale === 'it' ? 'Pubblicata' : locale === 'en' ? 'Posted' : locale === 'de' ? 'Veröffentlicht' : 'Publiée'}:</strong> ${esc(archive.datePosted.slice(0, 10))}</li>` : '',
-   recordedIdentity && archive?.expiredAt ? `<li><strong>${locale === 'it' ? 'Archiviata' : locale === 'en' ? 'Archived' : locale === 'de' ? 'Archiviert' : 'Archivée'}:</strong> ${esc(archive.expiredAt.slice(0, 10))}</li>` : '',
+   archive.sector ? `<li><strong>${locale === 'it' ? 'Settore' : locale === 'en' ? 'Sector' : locale === 'de' ? 'Branche' : 'Secteur'}:</strong> ${esc(archive.sector)}</li>` : '',
+   archive.contract ? `<li><strong>${locale === 'it' ? 'Contratto' : locale === 'en' ? 'Contract' : locale === 'de' ? 'Vertrag' : 'Contrat'}:</strong> ${esc(archive.contract)}</li>` : '',
+   archive.datePosted ? `<li><strong>${locale === 'it' ? 'Pubblicata' : locale === 'en' ? 'Posted' : locale === 'de' ? 'Veröffentlicht' : 'Publiée'}:</strong> ${esc(archive.datePosted.slice(0, 10))}</li>` : '',
+   archive.expiredAt ? `<li><strong>${locale === 'it' ? 'Archiviata' : locale === 'en' ? 'Archived' : locale === 'de' ? 'Archiviert' : 'Archivée'}:</strong> ${esc(archive.expiredAt.slice(0, 10))}</li>` : '',
   ].filter(Boolean).join('');
   const staticBody = [
-   // Keep the location in the heading when known. For slug-only historical
-   // records, the truthful translated qualifier prevents the fallback H1
+   // Keep the location in the heading when known; the qualifier keeps the H1
    // from becoming byte-identical to the SERP title.
-   `<h1>${esc(historicalArchiveHeading(titleRaw, company, location, recordedIdentity ? copy.headingQualifier : ''))}</h1>`,
+   `<h1>${esc(historicalArchiveHeading(titleRaw, company, location, copy.headingQualifier))}</h1>`,
    `<p><strong>${esc(notice)}</strong></p>`,
-   !recordedIdentity ? '' : descriptionHtml
+   descriptionHtml
     ? `<section><h2>${copy.original}</h2>${descriptionHtml}</section>`
     : `<section><h2>${copy.original}</h2><p>${copy.noDescription}</p></section>`,
-   `<section><h2>${recordedIdentity ? copy.details : unknownCopy.details}</h2><ul>${detailItems}</ul></section>`,
-   `<section><h2>${copy.next}</h2><p>${recordedIdentity ? `${copy.nextBody} ` : ''}<a href="${withSlash(listingPath)}">${copy.cta}</a>.</p></section>`,
+   `<section><h2>${copy.details}</h2><ul>${detailItems}</ul></section>`,
+   `<section><h2>${copy.next}</h2><p>${copy.nextBody} <a href="${withSlash(listingPath)}">${copy.cta}</a>.</p></section>`,
    introducesOffensiveTerm(slugKey, locale, jobOffensiveSourceTitle(archive)) ? '' : `<p><small>Historical slug: <code>${esc(slugKey)}</code></small></p>`,
   ].join('\n');
   const pageDescription = `${titleRaw}${company ? ` — ${company}` : ''}${location ? `, ${location}` : ''}. ${notice}`;
   const expiredPayload = inlineScriptJson({
-   slug: recordedIdentity ? slugKey : relPath.replace(/\/+$/, '').split('/').pop() || slugKey,
-   title: recordedIdentity ? titleRaw : undefined,
+   slug: slugKey,
+   title: titleRaw,
    company,
    employerAttribution,
    location,
-   descriptionByLocale: recordedIdentity && description ? { [locale]: description } : undefined,
-   requirements: recordedIdentity ? archive?.requirements : undefined,
-   expiredAt: recordedIdentity ? archive?.expiredAt : undefined,
+   descriptionByLocale: description ? { [locale]: description } : undefined,
+   requirements: archive.requirements,
+   expiredAt: archive.expiredAt,
   });
   const breadcrumb = inlineScriptJson({
    '@context': 'https://schema.org',
    '@type': 'BreadcrumbList',
    itemListElement: [
-    { '@type': 'ListItem', position: 1, name: 'Frontaliere Ticino', item: `${BASE_URL}/` },
+    { '@type': 'ListItem', position: 1, name: 'Frontaliere Ticino', item: localeHomeUrl(locale, BASE_URL) },
     { '@type': 'ListItem', position: 2, name: cantonSectionName(locale, getCantonDisplayLabel(canton, locale)), item: `${BASE_URL}${withSlash(listingPath)}` },
     { '@type': 'ListItem', position: 3, name: titleRaw },
    ],
@@ -18760,23 +18740,22 @@ ${staticAnalyticsHtml}
    name: pageTitleRaw, description: `${titleRaw}${company ? ` — ${company}` : ''}. ${notice}`,
    url: historicalUrl, inLanguage: locale,
   });
-  const archivedPosting = recordedIdentity ? buildArchivedJobPosting({
-   ...archive, slug: slugKey, title: titleRaw, company, description: renderJobPostingDescription(description, locale, archive?.requirements || []),
+  const archivedPosting = buildArchivedJobPosting({
+   ...archive, slug: slugKey, title: titleRaw, company, description: renderJobPostingDescription(description, locale, archive.requirements || []),
    addressLocality: location || undefined, addressRegion: canton,
-  }, notice, { locale, url: historicalUrl, baseUrl: BASE_URL, knownSlugs: knownEmployerProfileSlugs }) : null;
+  }, notice, { locale, url: historicalUrl, baseUrl: BASE_URL, knownSlugs: knownEmployerProfileSlugs });
   const archivePostingLd = archivedPosting ? `<script type="application/ld+json">${inlineScriptJson(archivedPosting)}</script>` : '';
   return buildSoftLandingHtml(
    locale,
    pageTitle,
    pageDescription,
-   recordedIdentity && countHtmlBodyWords(staticBody) >= MIN_INDEXABLE_WORDS ? ROBOTS_INDEX_ENHANCED : ROBOTS_NOINDEX_FOLLOW,
+   countHtmlBodyWords(staticBody) >= MIN_INDEXABLE_WORDS ? ROBOTS_INDEX_ENHANCED : ROBOTS_NOINDEX_FOLLOW,
    historicalUrl,
    hreflangLinks,
    `<script type="application/ld+json">${breadcrumb}</script><script type="application/ld+json">${archivePageLd}</script>${archivePostingLd}`,
    expiredPayload,
    staticBody,
    '',
-   unverifiedSocialPreview,
   );
  };
  // Iterate the large registry directly instead of materializing one tuple
@@ -18884,7 +18863,6 @@ ${staticAnalyticsHtml}
  const job = historicalArchivePayloads.take(localePathClaimKey(trackedPath));
  const archive: HistoricalArchiveFallback | undefined = job && {
   ...job,
-  recordedIdentity: true,
   displayTitle: localizedJobDisplayTitle(job, locale) || jobDisplayTitle(job),
   location: job.location || job.addressLocality,
   canton: sharedResolveJobCanton(job),
@@ -18900,7 +18878,9 @@ ${staticAnalyticsHtml}
   verifiedExpiredTermPaths.add(withSlash(relPath));
  }
  const hreflangLinks = buildTrackedHreflangLinks(slug, emissionPaths);
- const html = buildHistoricalArchiveHtml(slug, relPath, locale, archive, hreflangLinks);
+ const html = archive
+  ? buildHistoricalArchiveHtml(slug, relPath, locale, archive, hreflangLinks)
+  : buildOpenVacanciesHtml(slug, relPath, locale, hreflangLinks);
  const wroteHistorical = writeSoftLandingPage(relPath.replace(/^\//, ''), html);
  if (!wroteHistorical) continue;
  if (archive) historicalArchiveCount++;
@@ -18913,7 +18893,7 @@ ${staticAnalyticsHtml}
  console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Relocated ${relocatedActiveCount} active cross-canton drift URLs to their live canonical page (no orphan tombstone)`);
  }
  if (healedCount > 0) {
- console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Preserved ${historicalFallbackCount} historical tracking paths with full archive pages (${historicalArchiveCount} reused archived payloads)`);
+ console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Preserved ${historicalFallbackCount} historical tracking paths (${historicalArchiveCount} archived postings, ${historicalFallbackCount - historicalArchiveCount} open-vacancy pages; by scope, both passes: ${JSON.stringify(jobLandings.pagesByScope)})`);
  }
  console.log(
   `\x1b[36m[jobs-seo-pages]\x1b[0m expired emit policy: ` +
@@ -19111,12 +19091,6 @@ ${staticAnalyticsHtml}
  console.log(
  `[jobs-seo-profile] canonical-cleaned-cache    hits=${_canonicalCleanedHits} misses=${_canonicalCleanedMisses} hit_rate=${hitPct}% size=${_canonicalCleanedCacheSizeAtEnd} evictions=${_canonicalCleanedEvictions}`,
  );
- }
- if (PROFILE_RELATED_COMPARE) {
- console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Related pool compare mismatches: ${relatedCompareMismatches}`);
- if (relatedCompareMismatches > 0) {
- throw new Error(`Related pool preindex mismatch count: ${relatedCompareMismatches}`);
- }
  }
 
  // ── Patch sitemap.xml index lastmods ───────────────────────────────

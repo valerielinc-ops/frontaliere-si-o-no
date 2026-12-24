@@ -367,7 +367,7 @@ const MobileCalcLayout: React.FC<Props> = ({
  <span className={`font-bold text-sm ${inputs.frontierWorkerType === 'NEW' ? 'text-accent' : 'text-subtle'}`}>
  {t('input.newFrontier')}
  </span>
- <span className="text-sm text-muted font-medium">{t('input.postDate')}</span>
+ <span className="text-sm text-center text-muted font-medium">{t('input.postDate')}</span>
  </button>
  <button
  onClick={() => handleChange('frontierWorkerType', 'OLD')}
@@ -383,7 +383,7 @@ const MobileCalcLayout: React.FC<Props> = ({
  <span className={`font-bold text-sm ${inputs.frontierWorkerType === 'OLD' ? 'text-success' : 'text-subtle'}`}>
  {t('input.oldFrontier')}
  </span>
- <span className="text-sm text-muted font-medium">{t('input.preDate')}</span>
+ <span className="text-sm text-center text-muted font-medium">{t('input.preDate')}</span>
  </button>
  </div>
  {/* Distance zone: also for OLD, beyond 20 km the regime changes */}
@@ -395,13 +395,13 @@ const MobileCalcLayout: React.FC<Props> = ({
  <button
  key={opt.value}
  onClick={() => handleChange('distanceZone', opt.value)}
- className={`flex-1 flex items-center justify-center gap-1.5 text-sm font-bold min-h-[44px] py-2 rounded-lg transition-[color,background-color,box-shadow] ${
+ className={`flex-1 flex items-center justify-center gap-1.5 px-1 text-center text-sm font-bold min-h-[44px] py-2 rounded-lg transition-[color,background-color,box-shadow] ${
  inputs.distanceZone === opt.value
  ? 'text-accent bg-surface shadow-sm'
  : 'text-subtle'
  }`}
  >
- <Ruler size={14} />
+ <Ruler size={14} className="shrink-0" />
  {opt.label}
  </button>
  ))}

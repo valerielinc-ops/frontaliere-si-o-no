@@ -1,7 +1,7 @@
 {
   "crawlerKey": "cordenpharma",
-  "assembledAt": "2026-12-22T21:32:13.434Z",
-  "runId": "179797323929966220",
+  "assembledAt": "2026-12-23T21:05:44.419Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "cordenpharma-0e7425db2cb0",
@@ -34,7 +34,7 @@
       "url": "https://career.cordenpharma.com/de/p/ettingen/jobs/21043/reinigungsfachkraft-90-mwd",
       "source": "CordenPharma Dedicated Parser (d.vinci)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:32:07.564Z",
+      "crawledAt": "2026-12-23T21:05:40.272Z",
       "addressLocality": "Ettingen",
       "addressRegion": "BL",
       "streetAddress": "Brühlstrasse 50",
@@ -83,7 +83,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T21:32:07.564Z",
+      "validThrough": "2027-02-24T21:05:40.272Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://career.cordenpharma.com/de/p/ettingen/jobs/21062/hr-generalist-50-60-befristet-mutterschaftsvertretung-befristet-auf-7-monate-befristung-0102202731082027",
       "source": "CordenPharma Dedicated Parser (d.vinci)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:32:07.177Z",
+      "crawledAt": "2026-12-23T21:05:39.915Z",
       "addressLocality": "Ettingen",
       "addressRegion": "BL",
       "streetAddress": "Brühlstrasse 50",
@@ -197,7 +197,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T21:32:07.177Z",
+      "validThrough": "2027-03-15T21:05:39.915Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -231,7 +231,7 @@
       "url": "https://career.cordenpharma.com/de/p/ettingen/jobs/21024/anlagenfuhrer-mwd-3-schicht-ettingen-schweiz",
       "source": "CordenPharma Dedicated Parser (d.vinci)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:32:06.819Z",
+      "crawledAt": "2026-12-23T21:05:39.559Z",
       "addressLocality": "Ettingen",
       "addressRegion": "BL",
       "streetAddress": "Brühlstrasse 50",
@@ -280,7 +280,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-08T21:32:06.819Z",
+      "validThrough": "2027-02-08T21:05:39.559Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -314,7 +314,7 @@
       "url": "https://career.cordenpharma.com/de/p/liestal/jobs/21050/senior-expert-analytical-development-team-leader-analytical-support-process-development-100-mwd",
       "source": "CordenPharma Dedicated Parser (d.vinci)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:32:06.438Z",
+      "crawledAt": "2026-12-23T21:05:39.190Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "streetAddress": "Eichenweg 1 A",
@@ -391,7 +391,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T21:32:06.438Z",
+      "validThrough": "2027-02-25T21:05:39.190Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -425,7 +425,7 @@
       "url": "https://career.cordenpharma.com/de/p/liestal/jobs/20999/lernender-chemie-und-pharmatechnologe-efz-mwd",
       "source": "CordenPharma Dedicated Parser (d.vinci)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:32:05.979Z",
+      "crawledAt": "2026-12-23T21:05:38.750Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "streetAddress": "Eichenweg 1 A",
@@ -460,21 +460,21 @@
         ]
       },
       "firstSeenAt": "2026-10-13T09:13:03.668Z",
-      "salaryMin": 50500,
-      "salaryMax": 68000,
+      "salaryMin": 9000,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 50500,
-          "maxValue": 68000,
+          "minValue": 9000,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:32:05.979Z",
+      "validThrough": "2027-01-22T21:05:38.750Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -508,7 +508,7 @@
       "url": "https://career.cordenpharma.com/de/p/liestal/jobs/20922/analytical-project-leader-apl-100-mwd",
       "source": "CordenPharma Dedicated Parser (d.vinci)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:32:05.532Z",
+      "crawledAt": "2026-12-23T21:05:38.350Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "streetAddress": "Eichenweg 1 A",
@@ -554,7 +554,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:32:05.532Z",
+      "validThrough": "2027-01-22T21:05:38.350Z",
       "validThroughSource": "last-observed-window"
     }
   ]

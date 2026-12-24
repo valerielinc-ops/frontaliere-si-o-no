@@ -23,6 +23,8 @@ import {
  learnRuntimeBlogSlugs, learnRuntimeSwissSlugs, learnRuntimeCantonSlugs, buildPath, preservedSearch,
 } from '@/services/router';
 import { isCalculatorIndexPath } from '@/services/calculatorIndexPath';
+import { JOB_BOARD_STATIC_CONTENT_SELECTOR } from '@/services/initialPaintBootstrap';
+import { followsPublishedPage, loadNavArm } from '@/services/navExperiment';
 import type {
  ActiveTab, CalcolatoreSubTab, ConfrontiSubTab, FiscoSubTab,
  GuidaSubTab, VitaSubTab, StatsSubTab, BlogArticleId, SeoLandingId,
@@ -266,6 +268,7 @@ export function useNavigationState(): NavigationState {
 
  // Refs
  const isInitialMount = useRef(true);
+ const tabOnScreen = useRef(activeTab);
  const suppressNextRouteSyncForTabRef = useRef<ActiveTab | null>(null);
  const articleResolutionVersionRef = useRef(0);
  const staticArchiveClickRef = useRef<{ key: string; href: string; entry: unknown } | null>(null);
@@ -804,6 +807,8 @@ export function useNavigationState(): NavigationState {
  // This prevents the 404 flash on GitHub Pages where a full page navigation would trigger
  // 404.html → sessionStorage redirect → index.html → React re-init before showing the page.
  useEffect(() => {
+ // nav-v1: a phone reads the prerendered job list before JobBoard mounts.
+ if (document.querySelector(JOB_BOARD_STATIC_CONTENT_SELECTOR)) void loadNavArm();
  const onClick = (e: MouseEvent) => {
  // Skip if modifier keys are held (user wants new tab/window)
  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -823,6 +828,9 @@ export function useNavigationState(): NavigationState {
 
  // Skip new-tab links, download links, hash-only links, and non-http links
  if (a.target === '_blank' || a.hasAttribute('download')) return;
+
+ // nav-v1 `document` arm: a job ad link stays a plain link.
+ if (followsPublishedPage(a)) return;
 
  const rawHref = a.getAttribute('href');
  if (!rawHref) return;
@@ -1363,7 +1371,14 @@ export function useNavigationState(): NavigationState {
 
  // activeTab SEO (for tabs without sub-tab effects)
  useEffect(() => {
- if (!window.location.hash) {
+ // A page just opened is already at its top, or where the reader took it while
+ // the app was loading. Scrolling there again threw the reader back up, and
+ // forced a synchronous layout of the whole page inside the first render
+ // (180-280ms on the job board, CPU 6x). An offer keeps its opening position:
+ // its view is shorter than the served text it replaces.
+ const opening = tabOnScreen.current === activeTab;
+ tabOnScreen.current = activeTab;
+ if (!window.location.hash && (!opening || parsePath(window.location.pathname).route.jobSlug)) {
  window.scrollTo({ top: 0, behavior: 'instant' });
  }
  const tabsWithSubEffects = ['confronti', 'fisco', 'guida', 'vita', 'calculator', 'stats', 'blog'];

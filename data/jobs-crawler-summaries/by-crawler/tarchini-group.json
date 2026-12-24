@@ -1,16 +1,16 @@
 {
   "key": "tarchini-group",
   "label": "Tarchini Group",
-  "generatedAt": "2026-12-22T23:02:39.274Z",
+  "generatedAt": "2026-12-23T21:45:48.843Z",
   "total": 2,
   "newCount": 0,
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 2,
-  "durationMs": 2799,
-  "avgDurationMs": 2799,
+  "durationMs": 2360,
+  "avgDurationMs": 2360,
   "durationHistory": [
-    2799
+    2360
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -37,7 +37,7 @@
       "postedDate": "",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-21T23:02:37.139Z",
+      "validThrough": "2027-01-22T21:45:47.531Z",
       "salaryMin": 72000,
       "salaryMax": 97000,
       "currency": "CHF",
@@ -49,7 +49,7 @@
       "applicationEmail": "info@tarchinigroup.com",
       "datePosted": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-22T23:02:37.139Z",
+      "crawledAt": "2026-12-23T21:45:47.531Z",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
       "sourceIdentity": "url:https://www.tarchinigroup.com/it/work/1497/sales-manager",
@@ -83,10 +83,10 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-22T23:02:37.175Z",
+      "crawledAt": "2026-12-23T21:45:47.547Z",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-02-17T23:02:37.175Z",
+      "validThrough": "2027-02-17T21:45:47.547Z",
       "id": "tarchini-group-d9bfe5720dec",
       "salaryMin": 49500,
       "salaryMax": 75000,
@@ -107,5 +107,5 @@
       }
     }
   ],
-  "codeCommit": "cbf52739f56e314d3205c68d0f47f268591952cd"
+  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
 }

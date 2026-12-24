@@ -1,7 +1,7 @@
 {
   "crawlerKey": "reha-bellikon",
-  "assembledAt": "2026-12-23T09:23:55.144Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T21:47:12.631Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "reha-bellikon-2c8e28aaabc9",
@@ -35,7 +35,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Freiwillige-Mitarbeitende-im-Bereich-Interne-Patientenbegleitung-ehrenamtlich/ccae8bed-5e5a-4a28-84ad-c52eaf13a6e6",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:23:48.042Z",
+      "crawledAt": "2026-12-23T21:47:08.559Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -124,7 +124,7 @@
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:23:48.042Z",
+      "validThrough": "2027-01-22T21:47:08.559Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -159,7 +159,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Freiwillige-Mitarbeitende-im-Bereich-Begleitung-extern-ehrenamtlich/31674ecb-d45a-4c69-b03e-8c28c7cce989",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:23:47.666Z",
+      "crawledAt": "2026-12-23T21:47:08.174Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -244,7 +244,7 @@
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:23:47.666Z",
+      "validThrough": "2027-01-22T21:47:08.174Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -278,7 +278,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Lernende-r-Restaurantfachfrau-Restaurantfachmann-EFZ/97ad3665-0743-4419-be7b-3fece8eaaaa8",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:23:47.283Z",
+      "crawledAt": "2026-12-23T21:47:07.745Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -319,22 +319,22 @@
         ]
       },
       "firstSeenAt": "2026-05-26T23:59:02.666Z",
-      "salaryMin": 79000,
-      "salaryMax": 110500,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 110500,
+          "minValue": 12200,
+          "maxValue": 18600,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:23:47.283Z",
+      "validThrough": "2027-01-22T21:47:07.745Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -368,7 +368,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Lernende-r-Fachfrau-Fachmann-Reinigungstechnik-EFZ/38e8a7e3-5946-43ff-b0f6-a5d9684068e1",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:23:46.906Z",
+      "crawledAt": "2026-12-23T21:47:07.319Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -420,22 +420,22 @@
         "lernende-r-fachfrau-fachmann-reinigungstechnik-efz-reha-bellikon-bellikon"
       ],
       "firstSeenAt": "2026-05-26T23:59:03.147Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 10800,
+      "salaryMax": 19900,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 10800,
+          "maxValue": 19900,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:23:46.906Z",
+      "validThrough": "2027-01-22T21:47:07.319Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -469,7 +469,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Lernende-r-Koechin-Koch-EFZ/54b47a80-0321-45f1-a574-a31dcf587236",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:23:46.520Z",
+      "crawledAt": "2026-12-23T21:47:06.935Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -510,22 +510,22 @@
         ]
       },
       "firstSeenAt": "2026-05-26T23:59:03.615Z",
-      "salaryMin": 58000,
-      "salaryMax": 99000,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 99000,
+          "minValue": 12200,
+          "maxValue": 18600,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:23:46.520Z",
+      "validThrough": "2027-01-22T21:47:06.935Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -560,7 +560,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Studierender-HF-fuer-die-2-3-jaehrige-Ausbildung-zur-diplomierten-Pflegefachfrau-mann-HF-wmd/3f7ef44d-4123-4d5b-b91a-14838e6f2e6f",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:23:46.136Z",
+      "crawledAt": "2026-12-23T21:47:06.551Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -616,7 +616,7 @@
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:23:46.136Z",
+      "validThrough": "2027-01-22T21:47:06.551Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -650,7 +650,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Praktikantin-Praktikant-Leistungsdiagnostik/e87f8644-a99c-4cf1-92f5-d8cf2ed3b65c",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:23:45.743Z",
+      "crawledAt": "2026-12-23T21:47:06.164Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -696,22 +696,22 @@
         ]
       },
       "firstSeenAt": "2026-11-27T00:03:27.574Z",
-      "salaryMin": 79000,
-      "salaryMax": 110500,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 110500,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:23:45.743Z",
+      "validThrough": "2027-01-22T21:47:06.164Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -746,7 +746,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Fachfrau-Fachmann-Berufliche-Eingliederung/0769970e-99ac-45ad-a7b3-b5f5c41b3886",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:23:45.349Z",
+      "crawledAt": "2026-12-23T21:47:05.779Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -800,7 +800,7 @@
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T09:23:45.349Z",
+      "validThrough": "2027-02-24T21:47:05.779Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -835,7 +835,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Mitarbeiterin-Mitarbeiter-Reinigung/07f7370d-3719-4778-9012-6caa9ebbc31d",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:23:44.944Z",
+      "crawledAt": "2026-12-23T21:47:05.387Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -897,7 +897,7 @@
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T09:23:44.944Z",
+      "validThrough": "2027-03-01T21:47:05.387Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -931,7 +931,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/HR-Business-Analyst-Co-Projektleiter-in-HR-IT/b43edf89-de9f-430f-a76a-9a25288555b0",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:23:44.551Z",
+      "crawledAt": "2026-12-23T21:47:05.005Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1017,7 +1017,7 @@
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T09:23:44.551Z",
+      "validThrough": "2027-03-15T21:47:05.005Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1052,7 +1052,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/ICT-Support-Engineer/37609b2a-7862-4417-b55e-d65acaa1a747",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:23:44.164Z",
+      "crawledAt": "2026-12-23T21:47:04.617Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1132,15 +1132,15 @@
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T09:23:44.164Z",
+      "validThrough": "2027-03-15T21:47:04.617Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "reha-bellikon-a51a5a5689e7",
-      "slug": "kunsttherapeutin-kunsttherapeut-rehaklinik-bellikon-bellikon",
+      "slug": "terapista-d-arte-terapista-d-arte-rehaklinik-bellikon-bellikon",
       "slugByLocale": {
-        "it": "kunsttherapeutin-kunsttherapeut-rehaklinik-bellikon-bellikon",
-        "en": "kunsttherapeutin-kunsttherapeut-rehaklinik-bellikon-bellikon",
+        "it": "terapista-d-arte-terapista-d-arte-rehaklinik-bellikon-bellikon",
+        "en": "art-therapist-art-therapist-rehaklinik-bellikon-bellikon",
         "de": "kunsttherapeutin-kunsttherapeut-reha-bellikon-bellikon",
         "fr": "kunsttherapeutin-kunsttherapeut-rehaklinik-bellikon-bellikon"
       },
@@ -1167,7 +1167,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Kunsttherapeutin-Kunsttherapeut/40888589-38a0-4e9a-b713-af750db74ec0",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:23:43.779Z",
+      "crawledAt": "2026-12-23T21:47:04.173Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1192,14 +1192,20 @@
       "pensum": "40 - 80%",
       "contractDuration": "permanent",
       "previousSlugs": [
+        "kunsttherapeutin-kunsttherapeut-rehaklinik-bellikon-bellikon",
         "kunsttherapeutin-kunsttherapeut-reha-bellikon-bellikon"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "kunsttherapeutin-kunsttherapeut-reha-bellikon-bellikon"
+          "kunsttherapeutin-kunsttherapeut-reha-bellikon-bellikon",
+          "kunsttherapeutin-kunsttherapeut-rehaklinik-bellikon-bellikon"
         ],
         "en": [
-          "kunsttherapeutin-kunsttherapeut-reha-bellikon-bellikon"
+          "kunsttherapeutin-kunsttherapeut-reha-bellikon-bellikon",
+          "kunsttherapeutin-kunsttherapeut-rehaklinik-bellikon-bellikon"
+        ],
+        "de": [
+          "kunsttherapeutin-kunsttherapeut-rehaklinik-bellikon-bellikon"
         ],
         "fr": [
           "kunsttherapeutin-kunsttherapeut-reha-bellikon-bellikon"
@@ -1221,7 +1227,7 @@
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T09:23:43.779Z",
+      "validThrough": "2027-03-22T21:47:04.173Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1256,7 +1262,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Physiotherapeutin-Physiotherapeut-muskuloskelettale-arbeitsorientierte-Rehabilitation/74f0c601-7eda-452a-a4ea-4be2ac2a0173",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:23:43.384Z",
+      "crawledAt": "2026-12-23T21:47:03.732Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1317,7 +1323,7 @@
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T09:23:43.384Z",
+      "validThrough": "2027-03-22T21:47:03.732Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1352,7 +1358,7 @@
       "url": "https://job.rehabellikon.ch/job/Rehaklinik-Bellikon/Stv-Stationsleitung-Pflege-4-Stock/3a5c3053-2305-4796-bf3d-34b39829ac80",
       "source": "Rehaklinik Bellikon Dedicated Parser (JobPublish.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:23:42.967Z",
+      "crawledAt": "2026-12-23T21:47:03.329Z",
       "addressLocality": "Bellikon",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1413,7 +1419,7 @@
       },
       "streetAddress": "Bellikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T09:23:42.967Z",
+      "validThrough": "2027-03-22T21:47:03.329Z",
       "validThroughSource": "last-observed-window"
     }
   ]

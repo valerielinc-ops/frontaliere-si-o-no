@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -223,6 +223,77 @@ describe('Ticino shard tree fan-out', () => {
       );
       expect(readFileSync(join(root, 'index.html'), 'utf8')).toBe('section');
       expect(readFileSync(join(root, '_tree', sectionTreeBucket('entry'), 'entry', 'index.html'), 'utf8')).toBe('page');
+    } finally {
+      rmSync(temp, { recursive: true, force: true });
+    }
+  });
+
+  // In-place edits shift the whole index once per moved entry: three minutes per
+  // locale on the 400k pages of Zurich, on every jobs-fast publish (2026-12-23).
+  it('rewrites a section index by appending sorted entries, never by editing it in place', () => {
+    const temp = mkdtempSync(join(tmpdir(), 'section-index-rewrite-'));
+    const stage = join(temp, 'stage');
+    const bin = join(temp, 'bin');
+    const log = join(temp, 'index-info.z');
+    const sub = 'de/jobs-in-zurich';
+    const git = (args: string[], input?: string) =>
+      execFileSync('git', ['-C', stage, ...args], { encoding: 'utf8', input }).trim();
+    try {
+      mkdirSync(stage);
+      mkdirSync(bin);
+      git(['init', '-q']);
+      const oids = ['a', 'b', 'c'].map((body) => git(['hash-object', '-w', '--stdin'], body));
+      // Names around '/', '-' and '.' and outside ASCII: Git sorts them by byte.
+      const names = [
+        'job', 'job-a', 'job.a', 'job0', 'Job', 'zürich-koch', 'été',
+        ...Array.from({ length: 200 }, (_, index) => `offerta-${index}`),
+      ];
+      const canonical = [
+        `.nojekyll`, `index.html`, `zz-after/index.html`,
+        `${sub}/index.html`, `${sub}-other/job/index.html`,
+        ...names.map((name) => `${sub}/${name}/index.html`),
+        `${sub}/flat.html`,
+      ];
+      const physical = canonical.map((path) => path.startsWith(`${sub}/`)
+        ? `${sub}/${sectionTreePhysicalPath('zurigo', path.slice(sub.length + 1))}`
+        : path);
+      const treeOf = (paths: string[]) => {
+        git(['read-tree', '--empty']);
+        git(['update-index', '-z', '--index-info'], paths
+          .map((path, index) => `100644 ${oids[index % oids.length]} 0\t${path}\0`).join(''));
+        return git(['write-tree']);
+      };
+      const canonicalTree = treeOf(canonical);
+      const physicalTree = treeOf(physical);
+
+      const realGit = execFileSync('bash', ['-c', 'command -v git'], { encoding: 'utf8' }).trim();
+      writeFileSync(join(bin, 'git'), [
+        '#!/usr/bin/env bash',
+        `case " $* " in *" --index-info "*) tee -a "${log}" | "${realGit}" "$@" ;; *) exec "${realGit}" "$@" ;; esac`,
+        '',
+      ].join('\n'), { mode: 0o755 });
+      const rewrite = (layout: string) => {
+        rmSync(log, { force: true });
+        const { moved } = JSON.parse(execFileSync('node', [TOOL, 'index-layout', stage, 'zurigo', sub, layout], {
+          encoding: 'utf8',
+          env: { ...process.env, PATH: `${bin}:${process.env.PATH}` },
+        }));
+        const records = existsSync(log)
+          ? readFileSync(log, 'utf8').split('\0').filter(Boolean).map((record) => record.split('\t'))
+          : [];
+        return { moved, records, tree: git(['write-tree']) };
+      };
+
+      for (const [layout, tree] of [['canonical', canonicalTree], ['hash-v1', physicalTree]]) {
+        const result = rewrite(layout);
+        expect(result.tree).toBe(tree);
+        expect(result.moved).toBe(names.length + 1);
+        expect(result.records.filter(([metadata]) => metadata.startsWith('0 '))).toEqual([]);
+        const written = result.records.map(([, path]) => path);
+        expect(written).toHaveLength(canonical.length);
+        expect(written).toEqual([...written].sort((a, b) => Buffer.compare(Buffer.from(a), Buffer.from(b))));
+      }
+      expect(rewrite('hash-v1')).toEqual({ moved: 0, records: [], tree: physicalTree });
     } finally {
       rmSync(temp, { recursive: true, force: true });
     }

@@ -1,3 +1,5 @@
+import { useTranslation } from '@/services/i18n';
+
 interface TableColumn {
  header: string;
  accessor: string;
@@ -12,6 +14,7 @@ interface AiExtractableTableProps {
 }
 
 export default function AiExtractableTable({ caption, columns, rows, source, className = '' }: AiExtractableTableProps) {
+ const { t } = useTranslation();
  return (
  <div className={`overflow-x-auto ${className}`} data-speakable>
  <table className="w-full border-collapse text-sm">
@@ -38,7 +41,7 @@ export default function AiExtractableTable({ caption, columns, rows, source, cla
  </tbody>
  </table>
  {source && (
- <p className="mt-2 text-xs text-muted">Fonte: {source}</p>
+ <p className="mt-2 text-xs text-muted">{t('dataFreshness.source')}: {source}</p>
  )}
  </div>
  );

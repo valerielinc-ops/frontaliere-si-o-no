@@ -1,7 +1,7 @@
 {
   "crawlerKey": "h-ju-hopital-du-jura",
-  "assembledAt": "2026-12-22T22:47:15.513Z",
-  "runId": "179797323929966220",
+  "assembledAt": "2026-12-23T14:47:19.537Z",
+  "runId": "179801642829966940",
   "jobs": [
     {
       "id": "h-ju-hopital-du-jura-1790b5832a75",
@@ -35,7 +35,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/4202/chef-ou-cheffe-de-clinique-service-des-urgences-delemont",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:47:05.992Z",
+      "crawledAt": "2026-12-23T14:44:48.285Z",
       "addressLocality": "Delémont",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -116,7 +116,7 @@
       },
       "streetAddress": "Delémont",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:47:05.992Z",
+      "validThrough": "2027-01-22T14:44:48.285Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -151,7 +151,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/4613/medecin-pediatre",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:47:05.528Z",
+      "crawledAt": "2026-12-23T14:44:47.836Z",
       "addressLocality": "Porrentruy",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -201,7 +201,7 @@
       },
       "streetAddress": "Porrentruy",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:47:05.528Z",
+      "validThrough": "2027-01-22T14:44:47.836Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -236,7 +236,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/4726/medecin-cadre-en-mpr-avec-expertise-en-neuro-reeducation-hf",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:47:05.070Z",
+      "crawledAt": "2026-12-23T14:44:47.367Z",
       "addressLocality": "Porrentruy",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -286,7 +286,7 @@
       },
       "streetAddress": "Porrentruy",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:47:05.070Z",
+      "validThrough": "2027-01-22T14:44:47.367Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -321,7 +321,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/4725/chef-de-clinique-en-medecine-physique-et-reeducation-musculosquelettique-hf",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:47:04.608Z",
+      "crawledAt": "2026-12-23T14:44:46.915Z",
       "addressLocality": "Porrentruy",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -371,7 +371,7 @@
       },
       "streetAddress": "Porrentruy",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T22:47:04.608Z",
+      "validThrough": "2027-01-22T14:44:46.915Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -406,7 +406,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/4835/instrumentiste-de-bloc-operatoire",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:47:04.152Z",
+      "crawledAt": "2026-12-23T14:44:46.467Z",
       "addressLocality": "Delémont",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -431,13 +431,27 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "instrumentiste-de-bloc-operatoire-h-ju-hopital-du-jura-delemont"
+          "instrumentiste-de-bloc-operatoire-h-ju-hopital-du-jura-delemont",
+          "operatore-hopital-du-jura-h-ju-delemont-84303a",
+          "operator-hopital-du-jura-h-ju-delemont-84303a",
+          "betreiber-hopital-du-jura-h-ju-delemont-84303a"
         ],
         "en": [
-          "instrumentiste-de-bloc-operatoire-h-ju-hopital-du-jura-delemont"
+          "instrumentiste-de-bloc-operatoire-h-ju-hopital-du-jura-delemont",
+          "operatore-hopital-du-jura-h-ju-delemont-84303a",
+          "operator-hopital-du-jura-h-ju-delemont-84303a",
+          "betreiber-hopital-du-jura-h-ju-delemont-84303a"
         ],
         "de": [
-          "instrumentiste-de-bloc-operatoire-h-ju-hopital-du-jura-delemont"
+          "instrumentiste-de-bloc-operatoire-h-ju-hopital-du-jura-delemont",
+          "operatore-hopital-du-jura-h-ju-delemont-84303a",
+          "operator-hopital-du-jura-h-ju-delemont-84303a",
+          "betreiber-hopital-du-jura-h-ju-delemont-84303a"
+        ],
+        "fr": [
+          "operatore-hopital-du-jura-h-ju-delemont-84303a",
+          "operator-hopital-du-jura-h-ju-delemont-84303a",
+          "betreiber-hopital-du-jura-h-ju-delemont-84303a"
         ]
       },
       "firstSeenAt": "2026-09-09T23:03:34.932Z",
@@ -456,7 +470,7 @@
       },
       "streetAddress": "Delémont",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:47:04.152Z",
+      "validThrough": "2027-01-31T14:44:46.467Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -490,7 +504,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/4966/assistante-socio-educatifve-ase",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:47:03.681Z",
+      "crawledAt": "2026-12-23T14:44:46.009Z",
       "addressLocality": "Saignelégier",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -537,7 +551,7 @@
       },
       "streetAddress": "Saignelégier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T22:47:03.681Z",
+      "validThrough": "2027-03-04T14:44:46.009Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -572,7 +586,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/5020/responsable-administratiftive",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:47:03.211Z",
+      "crawledAt": "2026-12-23T14:44:45.537Z",
       "addressLocality": "Delémont",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -652,7 +666,7 @@
       },
       "streetAddress": "Delémont",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T22:47:03.211Z",
+      "validThrough": "2027-03-10T14:44:45.537Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -687,7 +701,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/5022/dieteticienne",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:47:02.707Z",
+      "crawledAt": "2026-12-23T14:44:45.075Z",
       "addressLocality": "Delémont",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -768,7 +782,7 @@
       },
       "streetAddress": "Delémont",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:47:02.707Z",
+      "validThrough": "2027-03-11T14:44:45.075Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -803,7 +817,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/5053/medecin-cheffe-du-service-du-centre-de-medecine-physique-et-readaptation",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:47:02.138Z",
+      "crawledAt": "2026-12-23T14:44:44.612Z",
       "addressLocality": "Porrentruy",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -853,7 +867,7 @@
       },
       "streetAddress": "Porrentruy",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:47:02.138Z",
+      "validThrough": "2027-03-17T14:44:44.612Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -888,7 +902,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/5047/medecin-cheffe-en-chirurgie-chirurgie-generale-viscerale-et-traumatologie-delemont",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:47:01.558Z",
+      "crawledAt": "2026-12-23T14:44:44.127Z",
       "addressLocality": "Delémont",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -938,7 +952,7 @@
       },
       "streetAddress": "Delémont",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:47:01.558Z",
+      "validThrough": "2027-03-17T14:44:44.127Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -973,7 +987,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/5044/medecin-cheffe-du-service-de-chirurgie-chirurgie-generale-viscerae-et-traumatologie",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:47:01.042Z",
+      "crawledAt": "2026-12-23T14:44:43.631Z",
       "addressLocality": "Delémont",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -1023,7 +1037,7 @@
       },
       "streetAddress": "Delémont",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:47:01.042Z",
+      "validThrough": "2027-03-17T14:44:43.631Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1058,7 +1072,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/5060/medecin-pediatre-mediped-le-noirmont",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:47:00.576Z",
+      "crawledAt": "2026-12-23T14:44:43.125Z",
       "addressLocality": "Le Noirmont",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -1108,41 +1122,41 @@
       },
       "streetAddress": "Le Noirmont",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:47:00.576Z",
+      "validThrough": "2027-03-18T14:44:43.125Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "h-ju-hopital-du-jura-822894d50440",
-      "slug": "responsable-management-bloc-operatoire-delemont-h-ju-hopital-du-jura-delemont",
+      "slug": "manager-unita-operativa-delemont-hopital-du-jura-h-ju-delemont",
       "slugByLocale": {
         "fr": "responsable-management-bloc-operatoire-delemont-h-ju-hopital-du-jura-delemont",
-        "it": "responsable-management-bloc-operatoire-delemont-h-ju-hopital-du-jura-delemont",
-        "en": "responsable-management-bloc-operatoire-delemont-h-ju-hopital-du-jura-delemont",
-        "de": "responsable-management-bloc-operatoire-delemont-h-ju-hopital-du-jura-delemont"
+        "it": "manager-unita-operativa-delemont-hopital-du-jura-h-ju-delemont",
+        "en": "manager-operating-unit-delemont-hopital-du-jura-h-ju-delemont",
+        "de": "manager-operating-unit-delemont-hopital-du-jura-h-ju-delemont"
       },
       "company": "Hôpital du Jura (H-JU)",
       "companyKey": "h-ju-hopital-du-jura",
       "companyDomain": "h-ju.ch",
       "title": "Responsable management - Bloc opératoire - Delémont",
       "titleByLocale": {
-        "fr": "Responsable management - Bloc opératoire - Delémont",
         "it": "Manager - Unità operativa - Delemont",
         "en": "Manager - Operating unit - Delemont",
-        "de": "Manager - Operating Unit - Delemont"
+        "de": "Manager - Operating Unit - Delemont",
+        "fr": "Responsable management - Bloc opératoire - Delémont"
       },
       "description": "Le bloc opératoire (4+1 salles d’opération) de l’Hôpital du Jura , situé sur notre site de Delémont, réunit une équipe pluridisciplinaire de chirurgiens, d’anesthésistes et de personnel soignant, en lien avec l’unité de retraitement des dispositifs médicaux (URDM). Plus de 5’000 interventions y sont réalisées chaque année en chirurgie viscérale, orthopédie, urologie, gynécologie, obstétrique, ORL, ophtalmologie et neurochirurgie.\n\nAfin d’assurer le pilotage et l’optimisation de l’activité opératoire, nous mettons au concours un nouveau poste de :\n\nResponsabilités\n\n• Garantir une organisation sûre, efficiente et centrée sur le patient, en coordonnant et optimisant l’utilisation les différentes ressources du bloc opératoire (humaines, salles, matériel).\n\n• Animer le colloque pluridisciplinaire hebdomadaire et piloter la performance du bloc par le suivi d’indicateurs ainsi que l’amélioration continue.\n\n• Être le garant du respect des directives du bloc et conduire les arbitrages nécessaires.\n\n• Analyser les besoins en instruments et les flux logistiques avec l’URDM.\n\n• Piloter les projets d’amélioration et accompagner l’évolution des organisations et des outils en collaborant étroitement avec les ICUS du bloc et de l’anesthésie.\n\n• Contribuer activement à la conception et aux flux en lien avec les activités du bloc opératoire des futures infrastructures de notre nouvel hôpital.\n\nQualifications\n\n• Formation supérieure dans le domaine de la santé, du bloc opératoire ou du management hospitalier ; formation en gestion de projet ou amélioration des processus appréciée.\n\n• Expérience confirmée (min. 5 ans) en environnement opératoire et en coordination de processus complexes ; expérience de projet d’infrastructure souhaitée.\n\n• Maîtrise des enjeux de qualité, sécurité et efficience et de la conduite du changement.\n\n• Leadership transversal, aptitude à la décision et à l’analyse de situations complexes.\n\n• Négociation, gestion des conflits et communication interprofessionnelle.\n\nAvantages\n\n• Des voies décisionnelles courtes et une communication ouverte et respectueuse.\n\n• Environnement de travail stimulant au sein d’une équipe dynamique et engagée.\n\n• Un accès facilité de logement (chambres et studios meublés).\n\nCONTACT ET ADRESSAGE DES CANDIDATURES\n\nDr Claudio Ruzza, Médecin chef de pôle opératoire\n Tél. : +41 32 421 28 02\n\nMme Sandrine Ehmann, Directrice des Ressources Humaines\n Tél. : +41 32 421 26 04\n\nDélai de postulation : 31 janvier 2027",
       "descriptionByLocale": {
-        "fr": "Le bloc opératoire (4+1 salles d’opération) de l’Hôpital du Jura , situé sur notre site de Delémont, réunit une équipe pluridisciplinaire de chirurgiens, d’anesthésistes et de personnel soignant, en lien avec l’unité de retraitement des dispositifs médicaux (URDM). Plus de 5’000 interventions y sont réalisées chaque année en chirurgie viscérale, orthopédie, urologie, gynécologie, obstétrique, ORL, ophtalmologie et neurochirurgie.\n\nAfin d’assurer le pilotage et l’optimisation de l’activité opératoire, nous mettons au concours un nouveau poste de :\n\nResponsabilités\n\n• Garantir une organisation sûre, efficiente et centrée sur le patient, en coordonnant et optimisant l’utilisation les différentes ressources du bloc opératoire (humaines, salles, matériel).\n\n• Animer le colloque pluridisciplinaire hebdomadaire et piloter la performance du bloc par le suivi d’indicateurs ainsi que l’amélioration continue.\n\n• Être le garant du respect des directives du bloc et conduire les arbitrages nécessaires.\n\n• Analyser les besoins en instruments et les flux logistiques avec l’URDM.\n\n• Piloter les projets d’amélioration et accompagner l’évolution des organisations et des outils en collaborant étroitement avec les ICUS du bloc et de l’anesthésie.\n\n• Contribuer activement à la conception et aux flux en lien avec les activités du bloc opératoire des futures infrastructures de notre nouvel hôpital.\n\nQualifications\n\n• Formation supérieure dans le domaine de la santé, du bloc opératoire ou du management hospitalier ; formation en gestion de projet ou amélioration des processus appréciée.\n\n• Expérience confirmée (min. 5 ans) en environnement opératoire et en coordination de processus complexes ; expérience de projet d’infrastructure souhaitée.\n\n• Maîtrise des enjeux de qualité, sécurité et efficience et de la conduite du changement.\n\n• Leadership transversal, aptitude à la décision et à l’analyse de situations complexes.\n\n• Négociation, gestion des conflits et communication interprofessionnelle.\n\nAvantages\n\n• Des voies décisionnelles courtes et une communication ouverte et respectueuse.\n\n• Environnement de travail stimulant au sein d’une équipe dynamique et engagée.\n\n• Un accès facilité de logement (chambres et studios meublés).\n\nCONTACT ET ADRESSAGE DES CANDIDATURES\n\nDr Claudio Ruzza, Médecin chef de pôle opératoire\n Tél. : +41 32 421 28 02\n\nMme Sandrine Ehmann, Directrice des Ressources Humaines\n Tél. : +41 32 421 26 04\n\nDélai de postulation : 31 janvier 2027",
-        "it": "L'unità operativa (4+1 sale operatorie) dell'ospedale Jura, situato sul nostro sito Delémont, riunisce un team multidisciplinare di chirurghi, anestetisti e personale sanitario, in connessione con l'unità di rielaborazione dei dispositivi medici (URDM). Più di 5.000 procedure vengono eseguite ogni anno in chirurgia viscerale, ortopedia, urologia, ginecologia, ostetricia, ENT, oftalmologia e neurochirurgia.\n\nAl fine di garantire il pilotaggio e l'ottimizzazione dell'attività operativa, mettiamo in concorso una nuova posizione di:\n\nresponsabilità\n\n• Assicurare un'organizzazione sicura, efficiente e concentrata sul paziente, coordinando e ottimizzando l'uso delle varie risorse dell'unità operativa (umano, camere, attrezzature).\n\n• Condurre il colloquio multidisciplinare settimanale e pilotare le prestazioni del blocco monitorando gli indicatori e il miglioramento continuo.\n\n• Sii il garante del rispetto delle direttive di blocco e condurre gli arbitrati necessari.\n\n• Analizzare i requisiti degli strumenti e i flussi logistici con URDM.\n\n• Progetti di miglioramento di piombo e sostenere l'evoluzione di organizzazioni e strumenti lavorando a stretto contatto con il Block e Anaesthesia ICSUs.\n\n• Contribuire attivamente alla progettazione e al flusso relativi alle operazioni della futura infrastruttura del nostro nuovo ospedale.\n\nQualifiche\n\n• Formazione avanzata in salute, sala operatoria o gestione ospedaliera; formazione di project management o processi migliorati.\n\n• Esperienza confermata (min. 5 anni) in ambiente operativo e coordinamento di processi complessi; esperienza di progetto infrastruttura desiderata.\n\n• Controllo di qualità, sicurezza e problemi di efficienza e cambiamento leader.\n\n• leadership trasversale, capacità di decidere e analizzare situazioni complesse.\n\n• Negoziazione, gestione dei conflitti e comunicazione interprofessionale.\n\nVantaggi\n\n• Brevi canali decisionali e comunicazione aperta e rispettosa.\n\n• Un ambiente di lavoro stimolante all'interno di un team dinamico e impegnato.\n\n• Facile accesso all'alloggio (camere e monolocali arredati).\n\nCONTATTI E INDIRIZZI DELLE PUBBLICAZIONI\n\nDr. Claudio Ruzza, Responsabile medico\n Tel.: +41 32 421 28 02\n\nSignora Sandrine Ehmann, Direttore delle Risorse Umane\n Tel.: +41 32 421 26 04\n\nTermine ultimo per l'applicazione: 31 gennaio 2027",
-        "en": "The operating unit (4+1 operating rooms) at the Jura Hospital, located on our Delémont site, brings together a multidisciplinary team of surgeons, anaesthetists and health care personnel, in connection with the Medical Device Reprocessing Unit (URDM). More than 5,000 procedures are performed each year in visceral surgery, orthopaedics, urology, gynaecology, obstetrics, ENT, ophthalmology and neurosurgery.\n\nIn order to ensure the piloting and optimization of the operating activity, we put in the competition a new position of:\n\nResponsibilities\n\n• Ensure a safe, efficient and patient-centred organization, coordinating and optimizing the use of the various resources of the operating unit (human, rooms, equipment).\n\n• Conduct the weekly multidisciplinary colloquium and pilot the performance of the block by monitoring indicators and continuous improvement.\n\n• Be the guarantor of compliance with the block directives and conduct the necessary arbitrations.\n\n• Analyze instrument requirements and logistics flows with URDM.\n\n• Lead improvement projects and support the evolution of organizations and tools by working closely with the Block and Anaesthesia ICSUs.\n\n• Actively contribute to the design and flow related to the operations of our new hospital's future infrastructure.\n\nQualifications\n\n• Advanced training in health, operating room or hospital management; project management training or improved processes.\n\n• Confirmed experience (min. 5 years) in operating environment and coordination of complex processes; desired infrastructure project experience.\n\n• Controlling quality, security and efficiency issues and leading change.\n\n• Transversal leadership, ability to decide and analyze complex situations.\n\n• Negotiation, conflict management and interprofessional communication.\n\nBenefits\n\n• Short decision-making channels and open and respectful communication.\n\n• A stimulating working environment within a dynamic and committed team.\n\n• Easy access to accommodation (furnished rooms and studios).\n\nCONTACT AND ADDRESSING OF CANDIDATURES\n\nDr. Claudio Ruzza, Medical Officer Chief Operating Officer\n Tel. : +41 32 421 28 02\n\nMs. Sandrine Ehmann, Director of Human Resources\n Tel. : +41 32 421 26 04\n\nDeadline for application: 31 January 2027",
-        "de": "Die Operationseinheit (4+1 Operationssäle) des Krankenhauses Jura an unserem Standort in Delémont vereint ein multidisziplinäres Team von Chirurgen, Anästhesisten und Gesundheitspersonal in Verbindung mit der Medical Device Reprocessing Unit (URDM). Mehr als 5.000 Verfahren werden jedes Jahr in der viszeralen Chirurgie, Orthopädie, Urologie, Gynäkologie, Geburtshilfe, HNO, Augenheilkunde und Neurochirurgie durchgeführt.\n\nUm die Pilotierung und Optimierung der operativen Tätigkeit sicherzustellen, haben wir im Wettbewerb eine neue Position von:\n\nZuständigkeiten\n\n• Gewährleistung einer sicheren, effizienten und patientenzentrierten Organisation, Koordinierung und Optimierung der Nutzung der verschiedenen Ressourcen der Bedieneinheit (Mensch, Räume, Ausrüstung).\n\n• Führen Sie das wöchentliche multidisziplinäre Kolloquium durch und steuern Sie die Leistung des Blocks durch Überwachung von Indikatoren und kontinuierliche Verbesserung.\n\n• Seien Sie Garant für die Einhaltung der Gruppenrichtlinien und führen Sie die erforderlichen Schiedsverfahren durch.\n\n• Analysieren Sie Geräteanforderungen und Logistikflüsse mit URDM.\n\n• Leiten Sie Verbesserungsprojekte und unterstützen Sie die Entwicklung von Organisationen und Tools durch enge Zusammenarbeit mit den Block- und Anästhesie-ICSUs.\n\n• Tragen Sie aktiv zur Gestaltung und zum Ablauf der zukünftigen Infrastruktur unseres neuen Krankenhauses bei.\n\nQualifikationen\n\n• Fortgeschrittene Ausbildung in Gesundheits-, Operations- oder Krankenhausmanagement; Projektmanagementtraining oder verbesserte Prozesse.\n\n• Bestätigte Erfahrung (min. 5 Jahre) im Betriebsumfeld und Koordination komplexer Prozesse; gewünschte Infrastrukturprojekterfahrung.\n\n• Kontrolle von Qualitäts-, Sicherheits- und Effizienzproblemen und führende Veränderungen.\n\n• Transversale Führung, Fähigkeit, komplexe Situationen zu entscheiden und zu analysieren.\n\n• Verhandlung, Konfliktmanagement und interprofessionelle Kommunikation.\n\nVorteile\n\n• Kurze Entscheidungswege und offene und respektvolle Kommunikation.\n\n• Ein anregendes Arbeitsumfeld in einem dynamischen und engagierten Team.\n\n• Einfacher Zugang zur Unterkunft (möblierte Zimmer und Studios).\n\nKONTAKT UND ANSCHRIFTEN VON KANDIDATUREN\n\nDr. Claudio Ruzza, Medical Officer Chief Operating Officer\n Tel.: +41 32 421 28 02\n\nFrau Sandrine Ehmann, Direktorin Human Resources\n Tel.: +41 32 421 26 04\n\nAntragsfrist: 31. Januar 2027"
+        "it": "L'unità operativa (4+1 sale operatorie) dell'ospedale Jura, situato sul nostro sito Delémont, riunisce un team multidisciplinare di chirurghi, anestetisti e personale sanitario, in connessione con l'unità di rielaborazione dei dispositivi medici (URDM). Più di 5.000 procedure vengono eseguite ogni anno in chirurgia viscerale, ortopedia, urologia, ginecologia, ostetricia, ENT, oftalmologia e neurochirurgia.\n\nAl fine di garantire il pilotaggio e l'ottimizzazione dell'attività operativa, mettiamo in concorso una nuova posizione di:\n\nresponsabilità\n\n• Assicurare un'organizzazione sicura, efficiente e concentrata sul paziente, coordinando e ottimizzando l'uso delle varie risorse dell'unità operativa (umano, camere, attrezzature).\n\n• Condurre il colloquio multidisciplinare settimanale e pilotare le prestazioni del blocco monitorando gli indicatori e il miglioramento continuo.\n\n• Sii il garante del rispetto delle direttive di blocco e condurre gli arbitrati necessari.\n\n• Analizzare i requisiti degli strumenti e i flussi logistici con URDM.\n\n• Progetti di miglioramento di piombo e sostenere l'evoluzione di organizzazioni e strumenti lavorando a stretto contatto con il Block e Anaesthesia ICSUs.\n\n• Contribuire attivamente alla progettazione e al flusso relativi alle operazioni della futura infrastruttura del nostro nuovo ospedale.\n\nQualifiche\n\n• Formazione avanzata in salute, sala operatoria o gestione ospedaliera; formazione di project management o processi migliorati.\n\n• Esperienza confermata (min. 5 anni) in ambiente operativo e coordinamento di processi complessi; esperienza di progetto infrastruttura desiderata.\n\n• Controllo di qualità, sicurezza e problemi di efficienza e cambiamento leader.\n\n• leadership trasversale, capacità di decidere e analizzare situazioni complesse.\n\n• Negoziazione, gestione dei conflitti e comunicazione interprofessionale.\n\nVantaggi\n\n• Brevi canali decisionali e comunicazione aperta e rispettosa.\n\n• Un ambiente di lavoro stimolante all'interno di un team dinamico e impegnato.\n\n• Facile accesso all'alloggio (camere e monolocali arredati).\n\nCONTATTI E INDIRIZZI DELLE PUBBLICAZIONI\n\nDr. Claudio Ruzza, Responsabile medico\nTel.: +41 32 421 28 02\n\nSignora Sandrine Ehmann, Direttore delle Risorse Umane\nTel.: +41 32 421 26 04\n\nTermine ultimo per l'applicazione: 31 gennaio 2027",
+        "en": "The operating unit (4+1 operating rooms) at the Jura Hospital, located on our Delémont site, brings together a multidisciplinary team of surgeons, anaesthetists and health care personnel, in connection with the Medical Device Reprocessing Unit (URDM). More than 5,000 procedures are performed each year in visceral surgery, orthopaedics, urology, gynaecology, obstetrics, ENT, ophthalmology and neurosurgery.\n\nIn order to ensure the piloting and optimization of the operating activity, we put in the competition a new position of:\n\nResponsibilities\n\n• Ensure a safe, efficient and patient-centred organization, coordinating and optimizing the use of the various resources of the operating unit (human, rooms, equipment).\n\n• Conduct the weekly multidisciplinary colloquium and pilot the performance of the block by monitoring indicators and continuous improvement.\n\n• Be the guarantor of compliance with the block directives and conduct the necessary arbitrations.\n\n• Analyze instrument requirements and logistics flows with URDM.\n\n• Lead improvement projects and support the evolution of organizations and tools by working closely with the Block and Anaesthesia ICSUs.\n\n• Actively contribute to the design and flow related to the operations of our new hospital's future infrastructure.\n\nQualifications\n\n• Advanced training in health, operating room or hospital management; project management training or improved processes.\n\n• Confirmed experience (min. 5 years) in operating environment and coordination of complex processes; desired infrastructure project experience.\n\n• Controlling quality, security and efficiency issues and leading change.\n\n• Transversal leadership, ability to decide and analyze complex situations.\n\n• Negotiation, conflict management and interprofessional communication.\n\nBenefits\n\n• Short decision-making channels and open and respectful communication.\n\n• A stimulating working environment within a dynamic and committed team.\n\n• Easy access to accommodation (furnished rooms and studios).\n\nCONTACT AND ADDRESSING OF CANDIDATURES\n\nDr. Claudio Ruzza, Medical Officer Chief Operating Officer\nTel. : +41 32 421 28 02\n\nMs. Sandrine Ehmann, Director of Human Resources\nTel. : +41 32 421 26 04\n\nDeadline for application: 31 January 2027",
+        "de": "Die Operationseinheit (4+1 Operationssäle) des Krankenhauses Jura an unserem Standort in Delémont vereint ein multidisziplinäres Team von Chirurgen, Anästhesisten und Gesundheitspersonal in Verbindung mit der Medical Device Reprocessing Unit (URDM). Mehr als 5.000 Verfahren werden jedes Jahr in der viszeralen Chirurgie, Orthopädie, Urologie, Gynäkologie, Geburtshilfe, HNO, Augenheilkunde und Neurochirurgie durchgeführt.\n\nUm die Pilotierung und Optimierung der operativen Tätigkeit sicherzustellen, haben wir im Wettbewerb eine neue Position von:\n\nZuständigkeiten\n\n• Gewährleistung einer sicheren, effizienten und patientenzentrierten Organisation, Koordinierung und Optimierung der Nutzung der verschiedenen Ressourcen der Bedieneinheit (Mensch, Räume, Ausrüstung).\n\n• Führen Sie das wöchentliche multidisziplinäre Kolloquium durch und steuern Sie die Leistung des Blocks durch Überwachung von Indikatoren und kontinuierliche Verbesserung.\n\n• Seien Sie Garant für die Einhaltung der Gruppenrichtlinien und führen Sie die erforderlichen Schiedsverfahren durch.\n\n• Analysieren Sie Geräteanforderungen und Logistikflüsse mit URDM.\n\n• Leiten Sie Verbesserungsprojekte und unterstützen Sie die Entwicklung von Organisationen und Tools durch enge Zusammenarbeit mit den Block- und Anästhesie-ICSUs.\n\n• Tragen Sie aktiv zur Gestaltung und zum Ablauf der zukünftigen Infrastruktur unseres neuen Krankenhauses bei.\n\nQualifikationen\n\n• Fortgeschrittene Ausbildung in Gesundheits-, Operations- oder Krankenhausmanagement; Projektmanagementtraining oder verbesserte Prozesse.\n\n• Bestätigte Erfahrung (min. 5 Jahre) im Betriebsumfeld und Koordination komplexer Prozesse; gewünschte Infrastrukturprojekterfahrung.\n\n• Kontrolle von Qualitäts-, Sicherheits- und Effizienzproblemen und führende Veränderungen.\n\n• Transversale Führung, Fähigkeit, komplexe Situationen zu entscheiden und zu analysieren.\n\n• Verhandlung, Konfliktmanagement und interprofessionelle Kommunikation.\n\nVorteile\n\n• Kurze Entscheidungswege und offene und respektvolle Kommunikation.\n\n• Ein anregendes Arbeitsumfeld in einem dynamischen und engagierten Team.\n\n• Einfacher Zugang zur Unterkunft (möblierte Zimmer und Studios).\n\nKONTAKT UND ANSCHRIFTEN VON KANDIDATUREN\n\nDr. Claudio Ruzza, Medical Officer Chief Operating Officer\nTel.: +41 32 421 28 02\n\nFrau Sandrine Ehmann, Direktorin Human Resources\nTel.: +41 32 421 26 04\n\nAntragsfrist: 31. Januar 2027",
+        "fr": "Le bloc opératoire (4+1 salles d’opération) de l’Hôpital du Jura , situé sur notre site de Delémont, réunit une équipe pluridisciplinaire de chirurgiens, d’anesthésistes et de personnel soignant, en lien avec l’unité de retraitement des dispositifs médicaux (URDM). Plus de 5’000 interventions y sont réalisées chaque année en chirurgie viscérale, orthopédie, urologie, gynécologie, obstétrique, ORL, ophtalmologie et neurochirurgie.\n\nAfin d’assurer le pilotage et l’optimisation de l’activité opératoire, nous mettons au concours un nouveau poste de :\n\nResponsabilités\n\n• Garantir une organisation sûre, efficiente et centrée sur le patient, en coordonnant et optimisant l’utilisation les différentes ressources du bloc opératoire (humaines, salles, matériel).\n\n• Animer le colloque pluridisciplinaire hebdomadaire et piloter la performance du bloc par le suivi d’indicateurs ainsi que l’amélioration continue.\n\n• Être le garant du respect des directives du bloc et conduire les arbitrages nécessaires.\n\n• Analyser les besoins en instruments et les flux logistiques avec l’URDM.\n\n• Piloter les projets d’amélioration et accompagner l’évolution des organisations et des outils en collaborant étroitement avec les ICUS du bloc et de l’anesthésie.\n\n• Contribuer activement à la conception et aux flux en lien avec les activités du bloc opératoire des futures infrastructures de notre nouvel hôpital.\n\nQualifications\n\n• Formation supérieure dans le domaine de la santé, du bloc opératoire ou du management hospitalier ; formation en gestion de projet ou amélioration des processus appréciée.\n\n• Expérience confirmée (min. 5 ans) en environnement opératoire et en coordination de processus complexes ; expérience de projet d’infrastructure souhaitée.\n\n• Maîtrise des enjeux de qualité, sécurité et efficience et de la conduite du changement.\n\n• Leadership transversal, aptitude à la décision et à l’analyse de situations complexes.\n\n• Négociation, gestion des conflits et communication interprofessionnelle.\n\nAvantages\n\n• Des voies décisionnelles courtes et une communication ouverte et respectueuse.\n\n• Environnement de travail stimulant au sein d’une équipe dynamique et engagée.\n\n• Un accès facilité de logement (chambres et studios meublés).\n\nCONTACT ET ADRESSAGE DES CANDIDATURES\n\nDr Claudio Ruzza, Médecin chef de pôle opératoire\nTél. : +41 32 421 28 02\n\nMme Sandrine Ehmann, Directrice des Ressources Humaines\nTél. : +41 32 421 26 04\n\nDélai de postulation : 31 janvier 2027"
       },
       "location": "Delémont",
       "canton": "JU",
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/5082/responsable-management-bloc-operatoire-delemont",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:47:00.077Z",
+      "crawledAt": "2026-12-23T14:44:42.659Z",
       "addressLocality": "Delémont",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -1160,28 +1174,40 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/5082/responsable-management-bloc-operatoire-delemont",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
       "externalId": "5082",
-      "salaryMin": 86000,
-      "salaryMax": 120000,
+      "salaryMin": 116000,
+      "salaryMax": 162000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86000,
-          "maxValue": 120000,
+          "minValue": 116000,
+          "maxValue": 162000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Delémont",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:47:00.077Z",
+      "validThrough": "2027-03-22T14:44:42.659Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T22:47:00.077Z"
+      "firstSeenAt": "2026-12-22T22:47:00.077Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-management-bloc-operatoire-delemont-h-ju-hopital-du-jura-delemont"
+        ],
+        "en": [
+          "responsable-management-bloc-operatoire-delemont-h-ju-hopital-du-jura-delemont"
+        ],
+        "de": [
+          "responsable-management-bloc-operatoire-delemont-h-ju-hopital-du-jura-delemont"
+        ]
+      },
+      "previousSlugs": [
+        "responsable-management-bloc-operatoire-delemont-h-ju-hopital-du-jura-delemont"
+      ]
     }
   ]
 }

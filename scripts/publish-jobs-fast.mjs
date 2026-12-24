@@ -36,13 +36,13 @@ import {
 } from "./lib/jobs-fast-offer-defects.mjs";
 import {
   mergeFastJobVariantShard,
+  fitSitemapEntries,
   mergeFastJobsSitemap,
   listActiveJobSitemapFilenames,
   listJobVariantShardFilenames,
   routeActiveJobSitemapRemovals,
   selectJobVariantShardFilename,
   stalePublishedActiveJobDetailLocs,
-  staleActiveJobDetailLocs,
 } from "./lib/jobs-fast-sitemap.mjs";
 import { SITEMAP_SHARD_CAP } from "./lib/sitemap-limits.mjs";
 import {
@@ -51,8 +51,10 @@ import {
   mergeNewJobsSitemap,
 } from "./lib/new-jobs-sitemap.mjs";
 import { notifyFastNewJobs } from "./lib/new-jobs-search-notify.mjs";
+import { fastPublishPriority } from "./lib/indexing-priority-file.mjs";
 import {
   acquireShardWriterLeases,
+  readHeldShardWriterScopes,
   releaseShardWriterLeases,
   renewShardWriterLeases,
   SHARD_WRITER_LOCK_DEFAULTS,
@@ -71,11 +73,13 @@ import {
   getEmittedJobCategoryHubLocs,
   getJobSitemapAllowlist,
 } from "../build-plugins/shared/buildSignals.ts";
+import { resolveEditorialJobLandingDescriptor } from "../build-plugins/jobEditorialLanding.ts";
 import {
   isListingInventoryJob,
   normalizeListingIdentity,
 } from "../services/jobBoardInventory.ts";
 import { SPA_ENTRY_JS_FILENAME } from "../build-plugins/shared/spaEntryFilenames.ts";
+import { takesPublicAdminSlug } from "../build-plugins/shared/publicAdminPaths.ts";
 import { validateMandatoryJobPostingFields } from "./lib/jobposting-mandatory-fields.mjs";
 import { APEX_HOST } from "./lib/cf-worker-routes.mjs";
 import { MAX_TARGETED_FILES } from "./lib/cf-purge-limits.mjs";
@@ -97,6 +101,13 @@ const MAX_OFFERS_PER_RUN = 50;
 const BACKLOG_SHARE_DIVISOR = 5;
 const REQUEST_TIMEOUT_MS = 15_000;
 const RENDER_RECEIPT_SCHEMA = "jobs-fast-render/v1";
+// The full publish runs the same shard script on one runner with this many slots.
+export const SHARD_PUSH_CONCURRENCY = 4;
+// Commits a shard may hold before this lane stops writing to it. The full
+// publish flattens at 50 (push-section-shard.sh): with the same number here, a
+// shard that reached it took no fast offer until the next full publish, hours
+// later. Never below 50, or a stopped shard would never be flattened.
+export const FAST_LANE_HISTORY_CAP = 100;
 const FAST_LANE_USER_AGENT =
   "FrontaliereJobsFastPublisher/1.0 (+https://frontaliereticino.ch)";
 
@@ -1071,6 +1082,10 @@ async function verifyDryRunParity(receipt, batchIds, liveEligibleSample, offload
   );
 }
 
+// A run swaps at most the old addresses of its own batch, a few hundred URLs.
+// Above the cap nothing is removed: the next full deploy rewrites the sitemaps.
+export const MAX_SITEMAP_REMOVALS_PER_RUN = 1000;
+
 export function assertFastJobSitemapTargets(paths) {
   for (const pathname of paths) {
     if (resolveEdgePushedFileEntry(pathname)?.producer !== "jobs-fast") {
@@ -1079,12 +1094,18 @@ export function assertFastJobSitemapTargets(paths) {
   }
 }
 
+/**
+ * Sitemap changes of one batch. The only URL this lane takes out is the previous
+ * address of an offer whose new address, in the same language, enters a sitemap
+ * in this very run. Everything else that looks stale is counted and left to the
+ * full deploy, which rewrites every job sitemap from its own data.
+ *
+ * @param {Array<{ id: string, previousPaths?: string[] }>} offers the batch
+ */
 export async function prepareSitemapUpdates(
   receipt,
   tempDir,
-  previousPaths,
-  slugToSection,
-  sectionSlugs,
+  offers,
   fullBuildSitemapLocs,
   fullBuildActiveJobDetailLocs,
   liveJobsSitemapXml,
@@ -1093,11 +1114,6 @@ export async function prepareSitemapUpdates(
   const sitemapDir = path.join(tempDir, "sitemap-payload");
   fs.mkdirSync(sitemapDir, { recursive: true });
   const updates = new Map();
-  const removalsByPath = new Map();
-  const recordRemoval = (pathname, loc) => {
-    if (!removalsByPath.has(pathname)) removalsByPath.set(pathname, new Set());
-    removalsByPath.get(pathname).add(loc);
-  };
   const entries = Array.isArray(receipt.sitemapEntries)
     ? receipt.sitemapEntries
     : [];
@@ -1107,50 +1123,13 @@ export async function prepareSitemapUpdates(
       ...(entry.variants || []).map((variant) => variant.loc),
     ]),
   );
-  const oldLocs = previousJobSitemapEntriesToRemove(
-    previousPaths,
-    currentLocs,
-    fullBuildSitemapLocs,
-  );
-  const sourceBackedRemovals = staleActiveJobDetailLocs(
-    fullBuildActiveJobDetailLocs,
-    currentLocs,
-    fullBuildSitemapLocs,
-  ).map((loc) => {
-    const route = new URL(loc).pathname;
-    return { route, loc, locale: localeForRoute(route) };
-  });
-  const allRemovals = [
-    ...new Map(
-      [...oldLocs, ...sourceBackedRemovals].map((item) => [item.loc, item]),
-    ).values(),
-  ];
-  if (sourceBackedRemovals.length > 0) {
-    console.log(
-      `[jobs-fast] source-backed stale sitemap details=${sourceBackedRemovals.length}`,
-    );
-  }
-  const itRemovals = allRemovals
-    .filter((item) => item.locale === "it")
-    .map((item) => item.loc);
   const variants = new Map();
   for (const entry of entries) {
     for (const variant of entry.variants || []) {
       const key = `${variant.cantonSlug}:${variant.locale}`;
-      if (!variants.has(key)) variants.set(key, { entries: [], removals: [] });
-      variants.get(key).entries.push(variant);
+      if (!variants.has(key)) variants.set(key, []);
+      variants.get(key).push({ id: entry.id, variant });
     }
-  }
-  for (const old of allRemovals.filter((item) => item.locale !== "it")) {
-    const section = sectionForRoute(old.route, slugToSection);
-    const cantonSlug = sectionSlugs[section]?.it;
-    if (!cantonSlug)
-      throw new Error(
-        `[jobs-fast] cannot resolve previous sitemap shard for ${old.route}`,
-      );
-    const key = `${cantonSlug}:${old.locale}`;
-    if (!variants.has(key)) variants.set(key, { entries: [], removals: [] });
-    variants.get(key).removals.push(old.loc);
   }
 
   const indexXml = await fetchText(`${BASE_URL}/sitemap-index.xml`);
@@ -1168,12 +1147,6 @@ export async function prepareSitemapUpdates(
     liveFiles.set(filename, xml);
     return xml;
   };
-  const mutations = new Map();
-  const mutation = (filename) => {
-    if (!mutations.has(filename))
-      mutations.set(filename, { entries: [], removals: new Set() });
-    return mutations.get(filename);
-  };
 
   const activeSitemapSources = new Map([["/sitemap-jobs.xml", jobsXml]]);
   const legacyPagesFiles = [];
@@ -1189,38 +1162,9 @@ export async function prepareSitemapUpdates(
   if (legacyPagesFiles.length > 0) {
     console.log(`[jobs-fast] full Pages deploy owns sitemap files=${legacyPagesFiles.join(",")}`);
   }
-  const stalePublishedRemovals = stalePublishedActiveJobDetailLocs(
-    activeSitemapSources,
-    fullBuildSitemapLocs,
-    getEmittedJobCategoryHubLocs(),
-  );
-  const stalePublishedCount = [...stalePublishedRemovals.values()].reduce(
-    (count, locs) => count + locs.size,
-    0,
-  );
-  if (stalePublishedCount > 0) {
-    console.log(
-      `[jobs-fast] live-sitemap stale detail cleanup=${stalePublishedCount}`,
-    );
-  }
-  for (const [pathname, locs] of stalePublishedRemovals) {
-    if (pathname === "/sitemap-jobs.xml") continue;
-    const filename = pathname.slice(1);
-    for (const loc of locs) {
-      mutation(filename).removals.add(loc);
-      recordRemoval(pathname, loc);
-    }
-  }
 
-  const rootRemovalPlan = routeActiveJobSitemapRemovals(
-    itRemovals,
-    new Map([["/sitemap-jobs.xml", jobsXml]]),
-  );
-  const rootRemovals = new Set(
-    rootRemovalPlan.get("/sitemap-jobs.xml") || [],
-  );
-  for (const loc of stalePublishedRemovals.get("/sitemap-jobs.xml") || [])
-    rootRemovals.add(loc);
+  // Offer ID + language whose new address is in a sitemap once this run ends.
+  const listed = new Set();
   const italianCandidates = entries.filter(
     (entry) =>
       typeof entry?.loc === "string" &&
@@ -1233,72 +1177,103 @@ export async function prepareSitemapUpdates(
       for (const loc of extractXmlLocs(await loadFile(filename))) legacyLocs.add(loc);
     }
   }
-  const italianEntries = italianCandidates.filter((entry) => !legacyLocs.has(entry.loc));
+  // A full file never stops the batch: its pages go live, the addresses over the
+  // cap wait for the full deploy, and sitemap-new-jobs.xml lists the new jobs.
+  const fitInFile = (filename, xml, rows) => {
+    const { fitting, waiting, liveCount } = fitSitemapEntries(xml, rows);
+    if (waiting.length > 0) {
+      console.log(
+        `::warning title=Job sitemap full::[jobs-fast] ${filename} has ${liveCount} of ${SITEMAP_SHARD_CAP} URLs: added=${fitting.length} waiting for the full deploy=${waiting.length}`,
+      );
+    }
+    return fitting;
+  };
+  const italianEntries = fitInFile(
+    "sitemap-jobs.xml",
+    jobsXml,
+    italianCandidates.filter((entry) => !legacyLocs.has(entry.loc)),
+  );
+  for (const { id, loc } of italianCandidates)
+    if (legacyLocs.has(loc)) listed.add(`${id}:it`);
+  for (const { id } of italianEntries) listed.add(`${id}:it`);
+
+  const additions = new Map();
+  for (const [key, rows] of variants) {
+    const [cantonSlug, locale] = key.split(":");
+    const filename = selectJobVariantShardFilename(indexXml, cantonSlug, locale);
+    if (!listJobVariantShardFilenames(indexXml, cantonSlug, locale).includes(filename)) {
+      console.log(`[jobs-fast] full Pages deploy must index sitemap shard=${filename}`);
+      continue;
+    }
+    assertFastJobSitemapTargets([`/${filename}`]);
+    const added = new Set(
+      fitInFile(filename, await loadFile(filename), rows.map(({ variant }) => variant)),
+    );
+    if (added.size === 0) continue;
+    additions.set(filename, [...added]);
+    for (const { id, variant } of rows)
+      if (added.has(variant)) listed.add(`${id}:${locale}`);
+  }
+
+  const replacedLocs = (offers || []).flatMap(({ id, previousPaths }) =>
+    previousJobSitemapEntriesToRemove(previousPaths, currentLocs, fullBuildSitemapLocs)
+      // An address another active offer has now is that offer's page.
+      .filter(({ loc, locale }) => listed.has(`${id}:${locale}`) && !fullBuildActiveJobDetailLocs.has(loc))
+      .map(({ loc }) => loc),
+  );
+  let removalsByPath = routeActiveJobSitemapRemovals(replacedLocs, activeSitemapSources);
+  const removalCount = [...removalsByPath.values()].reduce((count, locs) => count + locs.size, 0);
+  let refusedRemovals = new Map();
+  if (removalCount > MAX_SITEMAP_REMOVALS_PER_RUN) {
+    refusedRemovals = removalsByPath;
+    removalsByPath = new Map();
+    const sample = [...refusedRemovals.values()].flatMap((locs) => [...locs]).slice(0, 5);
+    console.log(
+      `::error title=Job sitemap removals blocked::[jobs-fast] ${removalCount} removals are over the cap of ${MAX_SITEMAP_REMOVALS_PER_RUN}: none was made. Compare the lane addresses with the full deploy. Examples: ${sample.join(" ")}`,
+    );
+  }
+
+  const leftForDeploy = [...stalePublishedActiveJobDetailLocs(
+    activeSitemapSources,
+    fullBuildSitemapLocs,
+    getEmittedJobCategoryHubLocs(),
+    { isEditorialLandingSlug: (slug) => resolveEditorialJobLandingDescriptor(slug) !== null },
+  )].reduce(
+    (count, [pathname, locs]) =>
+      count + [...locs].filter((loc) => !removalsByPath.get(pathname)?.has(loc)).length,
+    0,
+  );
+  console.log(
+    `[jobs-fast] sitemap addresses replaced by this run=${removalCount} da togliere al prossimo deploy=${leftForDeploy}`,
+  );
+
+  const rootRemovals = removalsByPath.get("/sitemap-jobs.xml") || new Set();
   if (italianEntries.length > 0 || rootRemovals.size > 0) {
     updates.set(
       "/sitemap-jobs.xml",
-      mergeFastJobsSitemap(jobsXml, italianEntries, {
-        removeLocs: [...rootRemovals],
+      mergeFastJobsSitemap(jobsXml, italianEntries, { removeLocs: [...rootRemovals] }),
+    );
+  }
+  const shardFilenames = new Set([
+    ...additions.keys(),
+    ...[...removalsByPath.keys()].map((pathname) => pathname.slice(1)),
+  ]);
+  shardFilenames.delete("sitemap-jobs.xml");
+  for (const filename of shardFilenames) {
+    updates.set(
+      `/${filename}`,
+      mergeFastJobVariantShard(await loadFile(filename), additions.get(filename) || [], {
+        removeLocs: [...(removalsByPath.get(`/${filename}`) || [])],
       }),
     );
   }
-  for (const loc of rootRemovals) recordRemoval("/sitemap-jobs.xml", loc);
-
-  for (const [key, shardChanges] of variants) {
-    const [cantonSlug, locale] = key.split(":");
-    const filenames = listJobVariantShardFilenames(
-      indexXml,
-      cantonSlug,
-      locale,
-    );
-    const variantSources = new Map();
-    for (const filename of filenames) {
-      variantSources.set(`/${filename}`, await loadFile(filename));
-    }
-    const variantRemovalPlan = routeActiveJobSitemapRemovals(
-      shardChanges.removals,
-      variantSources,
-    );
-    for (const [pathname, locs] of variantRemovalPlan) {
-      const filename = pathname.slice(1);
-      for (const loc of locs) {
-        mutation(filename).removals.add(loc);
-        recordRemoval(pathname, loc);
-      }
-    }
-
-    if (shardChanges.entries.length > 0) {
-      const filename = selectJobVariantShardFilename(indexXml, cantonSlug, locale);
-      if (!filenames.includes(filename)) {
-        console.log(`[jobs-fast] full Pages deploy must index sitemap shard=${filename}`);
-        continue;
-      }
-      assertFastJobSitemapTargets([`/${filename}`]);
-      const existing = await loadFile(filename);
-      try {
-        mergeFastJobVariantShard(existing, shardChanges.entries, {
-          removeLocs: [...mutation(filename).removals],
-        });
-      } catch (error) {
-        if (!String(error?.message || error).includes(`would exceed ${SITEMAP_SHARD_CAP} URLs`))
-          throw error;
-        console.log(`[jobs-fast] full Pages deploy must expand sitemap shard=${filename}`);
-        continue;
-      }
-      mutation(filename).entries.push(...shardChanges.entries);
-    }
-  }
-
-  for (const [filename, changes] of mutations) {
-    const liveXml = await loadFile(filename);
-    if (!changes.entries.length && !changes.removals.size) continue;
-    const xml = mergeFastJobVariantShard(liveXml, changes.entries, {
-      removeLocs: [...changes.removals],
-    });
-    updates.set(`/${filename}`, xml);
-  }
   assertFastJobSitemapTargets(updates.keys());
-  return { ...writeSitemapPayloads(updates, sitemapDir), removalsByPath };
+  return {
+    ...writeSitemapPayloads(updates, sitemapDir),
+    removalsByPath,
+    blockedRemovals: refusedRemovals.size > 0 ? removalCount : 0,
+    refusedRemovals,
+  };
 }
 
 function writeSitemapPayloads(updates, sitemapDir) {
@@ -1376,6 +1351,21 @@ function extractSitemapUrls(xml) {
   for (const match of String(xml).matchAll(/\bhref\s*=\s*["']([^"']+)['"]/gu))
     urls.add(match[1].trim());
   return urls;
+}
+
+/**
+ * Live sitemaps that list job pages with their languages. sitemap-jobs.xml alone
+ * misses the jobs in its continuations and the new ones it had no room for: the
+ * hub cards would drop them.
+ */
+export async function loadLiveListedJobsXml(jobsXml, fetchText = fetchLiveText) {
+  const indexXml = await fetchText(`${BASE_URL}/sitemap-index.xml`);
+  const parts = [jobsXml];
+  for (const filename of listActiveJobSitemapFilenames(indexXml))
+    if (isAuthoritativeJobSitemapShardFilename(filename))
+      parts.push(await fetchText(`${BASE_URL}/${filename}`));
+  parts.push((await fetchText(`${BASE_URL}${NEW_JOBS_SITEMAP_PATH}`, { allowMissing: true })) ?? "");
+  return parts.join("\n");
 }
 
 export function buildFastLaneHubVisibleJobIdsByLocale(
@@ -1752,7 +1742,9 @@ export function fastBatchSplit(offers) {
 export async function selectBatch(candidates, pageCountForId, planHubUpdates, history = null) {
   const selected = [];
   const skippedShards = new Set();
+  const heldShards = new Set();
   let skippedOffers = 0;
+  let heldOffers = 0;
   let dailyRetries = 0;
   for (const candidate of fastBatchQueue(candidates, selected)) {
     if (selected.length >= MAX_OFFERS_PER_RUN) break;
@@ -1763,14 +1755,19 @@ export async function selectBatch(candidates, pageCountForId, planHubUpdates, hi
       candidate.ownershipChangePending === true &&
       Array.isArray(candidate.previousPaths) &&
       candidate.previousPaths.length > 0;
-    // A zero-page ownership loss still needs a batch slot: the renderer can
-    // update its affected hubs and the publisher can reconcile old sitemap
-    // paths, while the full-build allowlist protects routes another job owns.
+    // A zero-page ownership loss still needs a batch slot: the renderer updates
+    // its affected hubs. Its old sitemap entries wait for the full deploy.
     if (candidatePageCount < 1 && !sitemapOnlyOwnershipChange) continue;
     if (history) {
-      const blocked = await findFastShardsAtHistoryCap(
-        history.routesForCandidate(candidate), history.scopeForRoute, history,
-      );
+      const routes = history.routesForCandidate(candidate);
+      const held = routes.map((route) => scopeKey(history.scopeForRoute(route)))
+        .filter((key) => history.heldScopes?.has(key));
+      if (held.length > 0) {
+        heldOffers++;
+        for (const shard of held) heldShards.add(shard);
+        continue;
+      }
+      const blocked = await findFastShardsAtHistoryCap(routes, history.scopeForRoute, history);
       if (blocked.size > 0) {
         skippedOffers++;
         for (const shard of blocked) skippedShards.add(shard);
@@ -1793,6 +1790,10 @@ export async function selectBatch(candidates, pageCountForId, planHubUpdates, hi
   if (history) {
     const shards = [...skippedShards].sort().map((key) => key.replace(":", "-"));
     console.log(`[jobs-fast] skipped-at-selection offers=${skippedOffers} reason=shard-history-cap shards=${shards.join(",")}`);
+    if (heldOffers > 0) {
+      const writers = [...heldShards].sort().map((key) => key.replace(":", "-"));
+      console.log(`[jobs-fast] skipped-at-selection offers=${heldOffers} reason=shard-writer-busy shards=${writers.join(",")}`);
+    }
   }
   const queued = fastBatchSplit(candidates);
   const split = fastBatchSplit(selected);
@@ -1940,7 +1941,7 @@ export async function findUnpublishedRouteChanges(receipt, candidates, { fetchLi
     if (JSON.stringify([...previousPaths].sort()) === JSON.stringify(currentPaths)) continue;
     if (pages.length === 0) {
       console.log(
-        `[jobs-fast] sitemap-only ownership cleanup id=${id} previous_paths=${previousPaths.length}; full-build sitemap entries remain protected`,
+        `[jobs-fast] ownership change without pages id=${id} previous_paths=${previousPaths.length}; its sitemap entries wait for the full deploy`,
       );
       continue;
     }
@@ -2009,7 +2010,7 @@ async function findFastShardsAtHistoryCap(routes, scopeForRoute, { readHistory, 
   }
   const blocked = new Set();
   for (const [key, scope] of scopes) {
-    // Same threshold as the full deploy's flatten: a shard deferred below the cap
+    // Never below the full deploy's flatten threshold: a shard deferred earlier
     // would take one more full push before it is flattened.
     if (await readHistory(scope) >= cap) blocked.add(key);
   }
@@ -2018,7 +2019,7 @@ async function findFastShardsAtHistoryCap(routes, scopeForRoute, { readHistory, 
 
 export async function deferFastShardHistoryCap(receipt, scopeForRoute, {
   readHistory = readFastShardHistory,
-  cap = positiveIntFromEnv("SHARD_HISTORY_CAP", 50),
+  cap = positiveIntFromEnv("SHARD_HISTORY_CAP", FAST_LANE_HISTORY_CAP),
 } = {}) {
   const routes = [...receipt.pages, ...(receipt.hubUpdates || [])].map(({ path }) => path);
   const blocked = await findFastShardsAtHistoryCap(routes, scopeForRoute, { readHistory, cap });
@@ -2123,25 +2124,30 @@ function runChild(command, args, onSpawn = () => {}, env = process.env) {
   });
 }
 
-function startLeaseHeartbeat(leaseSet) {
+export function startLeaseHeartbeat(leaseSet, {
+  renew = renewShardWriterLeases, intervalMs = SHARD_WRITER_LOCK_DEFAULTS.heartbeatMs,
+} = {}) {
   let renewalError = null;
   let renewing = false;
   let activeChild = null;
+  const shardPushes = new Set();
   const interval = setInterval(async () => {
     if (renewing || renewalError) return;
     renewing = true;
     try {
-      await renewShardWriterLeases(leaseSet);
+      await renew(leaseSet);
     } catch (error) {
       renewalError = error;
       console.error(
         `[jobs-fast] writer lease renewal failed: ${error?.message || error}`,
       );
-      if (activeChild?.exitCode === null) activeChild.kill("SIGTERM");
+      for (const child of [activeChild, ...shardPushes]) {
+        if (child?.exitCode === null) child.kill("SIGTERM");
+      }
     } finally {
       renewing = false;
     }
-  }, SHARD_WRITER_LOCK_DEFAULTS.heartbeatMs);
+  }, intervalMs);
   interval.unref?.();
   return {
     assertHealthy() {
@@ -2150,6 +2156,12 @@ function startLeaseHeartbeat(leaseSet) {
     setChild(child) {
       activeChild = child;
       if (renewalError && child?.exitCode === null) child.kill("SIGTERM");
+    },
+    // Shard pushes run together: a lost lease must stop every one of them.
+    addShardPush(child) {
+      shardPushes.add(child);
+      child.once("exit", () => shardPushes.delete(child));
+      if (renewalError && child.exitCode === null) child.kill("SIGTERM");
     },
     async close() {
       clearInterval(interval);
@@ -2170,9 +2182,32 @@ export function fastShardOriginUrl(section, locale, route, layout) {
   return `https://${SECTION_ORIGIN[section][locale]}${sectionRoute}${physical.slice(0, -"index.html".length)}`;
 }
 
+/**
+ * Push the shards a few at a time and return the results in input order. The
+ * first failure starts no other push, but the ones already running are awaited:
+ * the caller releases the writer leases as soon as this returns or throws.
+ */
+export async function runShardPushes(shards, push, concurrency = SHARD_PUSH_CONCURRENCY) {
+  const queue = [...shards].entries();
+  const results = [];
+  const errors = [];
+  const slot = async () => {
+    for (const [index, shard] of queue) {
+      try {
+        results[index] = await push(shard);
+      } catch (error) {
+        errors.push(error);
+      }
+      if (errors.length > 0) return;
+    }
+  };
+  await Promise.all(Array.from({ length: concurrency }, slot));
+  if (errors.length > 0) throw errors[0];
+  return results;
+}
+
 async function publishSectionPayloads(sections, markers, heartbeat, runnerTemp, fallbackFile, historyCap) {
-  const pushes = [];
-  for (const [key, { section, locale, distDir, routes }] of sections) {
+  return runShardPushes(sections, async ([key, { section, locale, distDir, routes }]) => {
     heartbeat.assertHealthy();
     const env = {
       ...process.env,
@@ -2185,13 +2220,9 @@ async function publishSectionPayloads(sections, markers, heartbeat, runnerTemp, 
     const result = await runChild(
       "bash",
       ["scripts/lib/push-section-shard.sh", section, locale, distDir],
-      (running) => {
-        heartbeat.setChild(running);
-        heartbeat.assertHealthy();
-      },
+      (running) => heartbeat.addShardPush(running),
       env,
     );
-    heartbeat.setChild(null);
     heartbeat.assertHealthy();
     if (result.error) throw result.error;
     if (result.code !== 0)
@@ -2210,13 +2241,20 @@ async function publishSectionPayloads(sections, markers, heartbeat, runnerTemp, 
       url: originUrls.get(route),
       marker: markers.get(route),
     }));
-    pushes.push({ key, pushedAt, originUrls, sentinels });
-  }
-  return pushes;
+    return { key, pushedAt, originUrls, sentinels };
+  });
 }
 
 function parseJobInput(data) {
   return Array.isArray(data) ? data : [];
+}
+
+/** One "sitemap<TAB>URL" line per removal, made or refused by the cap. */
+export function formatSitemapRemovals(removalsByPath) {
+  return [...removalsByPath]
+    .flatMap(([pathname, locs]) => [...locs].map((loc) => `${pathname}\t${loc}\n`))
+    .sort()
+    .join("");
 }
 
 export async function runJobsFastPublish({
@@ -2275,7 +2313,7 @@ export async function runJobsFastPublish({
     .filter((job) => !isFixtureJob(job))
     .filter((job) => isListingInventoryJob(job))
     .map((job) => normalizeListingIdentity(job))
-    .filter((job) => Boolean(job.slug));
+    .filter((job) => Boolean(job.slug) && !takesPublicAdminSlug(job));
   const validJobs = dedupeListingInventoryById(
     eligibleJobs.sort(compareActiveJobsByStableOrder),
   );
@@ -2341,7 +2379,7 @@ export async function runJobsFastPublish({
     console.log(
       "[jobs-fast] offers with no full-build-owned pages=" +
         noPageCandidates.length +
-        " sitemap_only_cleanup=" +
+        " ownership_changes=" +
         sitemapOnlyCount +
         ": " +
         examples.join(" ") +
@@ -2377,7 +2415,7 @@ export async function runJobsFastPublish({
     section: sectionForRoute(route, slugToSection),
     locale: localeForRoute(route),
   });
-  const historyCap = positiveIntFromEnv("SHARD_HISTORY_CAP", 50);
+  const historyCap = positiveIntFromEnv("SHARD_HISTORY_CAP", FAST_LANE_HISTORY_CAP);
   const readHistory = cacheFastShardHistory();
   const offerHolds = await readFastPublishOfferHolds();
   const held = splitHeldOffers(
@@ -2395,7 +2433,14 @@ export async function runJobsFastPublish({
       extractJobPosting(await fetchLiveText(`${BASE_URL}${route}`))?.validThrough,
   });
   const ready = held.ready.filter(({ id }) => !settledDeadlines.has(id));
+  // An offer on a shard the full publish is writing would be rendered and then
+  // dropped when the leases are taken, leaving its place in the batch empty.
+  const heldScopes = dryRun ? new Set() : await readHeldShardWriterScopes().catch((error) => {
+    console.warn(`[jobs-fast] writer leases unreadable at selection: ${error?.message || error}`);
+    return new Set();
+  });
   let candidates = await selectBatch(ready, detailPagesForId, plannedHubs, {
+    heldScopes,
     cap: historyCap,
     readHistory,
     scopeForRoute,
@@ -2487,7 +2532,7 @@ export async function runJobsFastPublish({
     `${BASE_URL}/sitemap-jobs.xml`,
   );
   const liveVisibleIds = buildFastLaneHubVisibleJobIdsByLocale(
-    validJobs, [], liveJobsSitemapBeforeRender, pagePlanHelpers,
+    validJobs, [], await loadLiveListedJobsXml(liveJobsSitemapBeforeRender), pagePlanHelpers,
   );
   validJobs.length = 0;
   const employerSlugs = [
@@ -2618,10 +2663,18 @@ export async function runJobsFastPublish({
       return { outcome: "assets-deferred", offers: 0, pages: 0 };
 
     let scopePlan;
-    const prepareSitemaps = (liveXml) => prepareSitemapUpdates(
-      receipt, tempDir, candidates.flatMap((candidate) => candidate.previousPaths || []),
-      slugToSection, sectionSlugs, sitemapLocsForPublish, fullBuildActiveJobDetailLocs, liveXml,
-    );
+    const prepareSitemaps = async (liveXml) => {
+      const payload = await prepareSitemapUpdates(
+        receipt, tempDir, candidates, sitemapLocsForPublish, fullBuildActiveJobDetailLocs, liveXml,
+      );
+      if (process.env.JOBS_FAST_REMOVALS_FILE) {
+        fs.writeFileSync(
+          process.env.JOBS_FAST_REMOVALS_FILE,
+          formatSitemapRemovals(payload.blockedRemovals > 0 ? payload.refusedRemovals : payload.removalsByPath),
+        );
+      }
+      return payload;
+    };
     const prepareHubUpdates = async (heartbeat = null) => {
       for (const update of receipt.hubUpdates || []) {
         heartbeat?.assertHealthy();
@@ -2676,7 +2729,7 @@ export async function runJobsFastPublish({
     };
 
     if (dryRun) {
-      await prepareSitemaps(liveJobsSitemapBeforeRender);
+      const { blockedRemovals } = await prepareSitemaps(liveJobsSitemapBeforeRender);
       scopePlan = buildScopePlan(receipt, slugToSection, distDir, tempDir);
       await prepareHubUpdates();
       stampScopePages();
@@ -2686,6 +2739,7 @@ export async function runJobsFastPublish({
       );
       return {
         outcome: "dry-run-clean",
+        blockedRemovals,
         offers: candidates.length,
         pages: outputPageCount,
       };
@@ -2821,18 +2875,12 @@ export async function runJobsFastPublish({
       });
       const verifiedAtMs = Date.now();
       if (process.env.JOBS_FAST_PRIORITY_FILE) {
-        const priorityUrls = (receipt.sitemapEntries || [])
-          .flatMap((entry) => [
-            entry.loc,
-            ...(entry.variants || []).map((variant) => variant.loc),
-          ])
-          .filter((url) => typeof url === "string");
         fs.mkdirSync(path.dirname(process.env.JOBS_FAST_PRIORITY_FILE), {
           recursive: true,
         });
         fs.writeFileSync(
           process.env.JOBS_FAST_PRIORITY_FILE,
-          `${JSON.stringify({ urls: [...new Set(priorityUrls)] })}\n`,
+          `${JSON.stringify(fastPublishPriority(receipt.sitemapEntries || [], candidates))}\n`,
         );
       }
       await publishNewJobsSitemap({
@@ -2867,6 +2915,7 @@ export async function runJobsFastPublish({
       );
       return {
         outcome: "published",
+        blockedRemovals: sitemapPayload.blockedRemovals,
         liveVerifiedOffers: stateRecords.filter(({ paths }) => paths.length > 0).length,
         offers: stateRecords.length,
         pages: outputPageCount,
@@ -2900,7 +2949,7 @@ if (
       if (process.env.GITHUB_OUTPUT)
         fs.appendFileSync(
           process.env.GITHUB_OUTPUT,
-          `outcome=${result.outcome}\nlive_verified_offers=${result.liveVerifiedOffers || 0}\n`,
+          `outcome=${result.outcome}\nlive_verified_offers=${result.liveVerifiedOffers || 0}\nblocked_sitemap_removals=${result.blockedRemovals ?? ''}\n`,
         );
       process.stdout.write(`[jobs-fast] result=${JSON.stringify(result)}\n`);
     })

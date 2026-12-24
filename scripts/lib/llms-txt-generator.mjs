@@ -32,6 +32,14 @@ import {
   formatArticleCountEvidence,
   formatExchangeRateEvidence,
 } from '../../build-plugins/shared/publishedMeasurements.mjs';
+import {
+  linkedPages,
+  publishedPages,
+  replaceUnemploymentEvidence,
+  resolvePageLinks,
+  WITHHOLDING_TABLE_MARKER,
+  withholdingRateTable,
+} from './llms-evidence.mjs';
 
 export const BASE_URL = 'https://frontaliereticino.ch';
 
@@ -303,6 +311,23 @@ function readExchangeRateSnapshot(rootDir, fs) {
   }
 }
 
+function readUnemploymentSnapshot(publicDir, fs) {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(publicDir, 'data', 'switzerland-unemployment-rate.json'), 'utf8'));
+  } catch {
+    return null;
+  }
+}
+
+/** The final sitemap in `distDir` when there is one, else the committed seed. */
+function* sitemapContents(publicDir, fs, distDir, sitemapFiles) {
+  for (const file of sitemapFiles) {
+    for (const dir of [publicDir, distDir]) {
+      try { yield fs.readFileSync(path.join(dir, file), 'utf-8'); } catch { /* not in this directory */ }
+    }
+  }
+}
+
 function replaceArticleCountEvidence(content, measurement, locale) {
   const evidence = formatArticleCountEvidence(measurement.count, measurement.date, locale);
   const detailLabel = `**${evidence}**`;
@@ -360,6 +385,21 @@ export async function generateLlmsTxtFamily({ rootDir, publicDir, distDir }) {
   const articleMeasurement = articleCountMeasurement(allUrls, now);
   const articleCount = articleMeasurement.count;
   const exchangeRateSnapshot = readExchangeRateSnapshot(rootDir, fs);
+  const unemploymentSnapshot = readUnemploymentSnapshot(publicDir, fs);
+  const seeds = ['', 'en', 'de', 'fr']
+    .flatMap((dir) => ['llms.txt', 'llms-full.txt'].map((file) => path.join(publicDir, dir, file)))
+    .filter((file) => fs.existsSync(file))
+    .map((file) => fs.readFileSync(file, 'utf8'));
+  const pages = publishedPages(sitemapContents(publicDir, fs, distDir, sitemapFiles), linkedPages(seeds));
+  /** Links and figures every file of the family takes from the page sources. */
+  function fillEvidence(content, locale, prose = locale) {
+    const linked = resolvePageLinks(content, locale, pages);
+    if (linked.missing.length > 0) {
+      console.warn(`[llms-txt] ${locale}: left out ${linked.missing.length} link(s) not in the sitemaps: ${linked.missing.join(', ')}`);
+    }
+    return replaceUnemploymentEvidence(linked.content, unemploymentSnapshot, prose)
+      .replaceAll(WITHHOLDING_TABLE_MARKER, withholdingRateTable(now.getFullYear()));
+  }
   const { totalUrls, newestDay } = summarizeSitemaps(publicDir, fs, distDir, sitemapFiles);
   const indexDateNote = newestDay ? ` Newest indexed change: ${newestDay}. The reference text carries its own Last Updated date.` : '';
 
@@ -478,6 +518,7 @@ export async function generateLlmsTxtFamily({ rootDir, publicDir, distDir }) {
     let content = fs.readFileSync(llmsPath, 'utf-8');
       content = replaceArticleCountEvidence(content, articleMeasurement, 'it');
       content = replaceExchangeRateEvidence(content, exchangeRateSnapshot, 'en');
+      content = fillEvidence(content, 'it', 'en');
     // Inject dynamic job board statistics from actual data
     content = injectJobBoardStats(content, distDir);
     // Append auto-generated page-index SUMMARY (#3527) — replace an existing
@@ -506,6 +547,7 @@ export async function generateLlmsTxtFamily({ rootDir, publicDir, distDir }) {
     content = injectJobBoardStats(content, distDir);
     content = replaceArticleCountEvidence(content, articleMeasurement, 'it');
     content = replaceExchangeRateEvidence(content, exchangeRateSnapshot, 'en');
+    content = fillEvidence(content, 'it', 'en');
     // The index moved to llms-index.txt: replace a pointer or a legacy index.
     const markerIdx = [content.indexOf('## Page Index'), content.indexOf('## Complete Page Index (Auto-Generated)')]
       .filter((i) => i !== -1)
@@ -555,7 +597,7 @@ export async function generateLlmsTxtFamily({ rootDir, publicDir, distDir }) {
     const localeFullPath = path.join(localeDir, 'llms-full.txt');
     if (fs.existsSync(localeFullPath)) {
       const localeFull = fs.readFileSync(localeFullPath, 'utf8');
-      fs.writeFileSync(localeFullPath, replaceExchangeRateEvidence(replaceArticleCountEvidence(localeFull, articleMeasurement, locale), exchangeRateSnapshot, locale));
+      fs.writeFileSync(localeFullPath, fillEvidence(replaceExchangeRateEvidence(replaceArticleCountEvidence(localeFull, articleMeasurement, locale), exchangeRateSnapshot, locale), locale));
     }
     if (localeUrls.length === 0) continue;
 
@@ -571,7 +613,7 @@ export async function generateLlmsTxtFamily({ rootDir, publicDir, distDir }) {
     // conservato. L'elenco per URL ne faceva un file da 7 MB senza Key Facts.
     const localeSeedPath = path.join(publicDir, locale, 'llms.txt');
     const localeSeed = fs.existsSync(localeSeedPath)
-      ? replaceExchangeRateEvidence(replaceArticleCountEvidence(fs.readFileSync(localeSeedPath, 'utf8').trimEnd(), articleMeasurement, locale), exchangeRateSnapshot, locale)
+      ? fillEvidence(replaceExchangeRateEvidence(replaceArticleCountEvidence(fs.readFileSync(localeSeedPath, 'utf8').trimEnd(), articleMeasurement, locale), exchangeRateSnapshot, locale), locale)
       : '';
     const content = localeSeed ? `${localeSeed}\n${localeIndex}` : `# Frontaliere Ticino (${header.lang})
 

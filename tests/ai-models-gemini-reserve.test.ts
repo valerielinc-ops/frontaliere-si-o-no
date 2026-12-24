@@ -3,7 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import {
-  AI_MODELS, getPreferredModel, isModelAvailable, resetState, __installScoreStoreForTests,
+  AI_MODELS, callLLM, getPreferredModel, isModelAvailable, resetState, __installScoreStoreForTests,
 } from '../scripts/lib/ai-models.mjs';
 import { RC_TO_ENV, SOCIAL_SCOPED_RC_KEYS, SOCIAL_SERVER_RC_KEYS } from '../scripts/load-rc-env.mjs';
 
@@ -70,5 +70,44 @@ describe('Gemini reserve', () => {
       .split('\0')
       .filter((file) => file && codeLines(file).some((line) => line.includes('GEMINI_FALLBACK_ENABLED')));
     expect(named.sort()).toEqual(['.github/workflows/social-explainer-video.yml', 'scripts/lib/ai-models.mjs']);
+  });
+
+  // The article script asks for one attempt per model; an overloaded reserve must still get another try.
+  describe('when Google is only momentarily busy', () => {
+    const ok = () => new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: 'ciao' }] } }] }), { status: 200 });
+    const busy = () => new Response('{"error":{"code":503,"message":"The model is overloaded."}}', { status: 503 });
+    const perMinute = () => new Response(JSON.stringify({ error: { code: 429, message: 'You exceeded your current quota', details: [
+      { violations: [{ quotaId: 'GenerateRequestsPerMinutePerProjectPerModel-FreeTier' }] }, { retryDelay: '0s' },
+    ] } }), { status: 429 });
+    const ask = () => callLLM([{ role: 'user', content: 'ciao' }], {
+      model: AI_MODELS.GEMINI_35_FLASH_LITE, chain: [AI_MODELS.GEMINI_35_FLASH_LITE],
+      maxRetriesPerModel: 1, backoffMs: 1, recordScore: false,
+    });
+    beforeEach(() => {
+      vi.stubEnv('GEMINI_FALLBACK_ENABLED', '1');
+      vi.stubEnv('GEMINI_BUSY_WAIT_MS', '1');
+    });
+    afterEach(() => { vi.unstubAllGlobals(); });
+
+    it('tries the same model again after a 503', async () => {
+      const fetchMock = vi.fn().mockResolvedValueOnce(busy()).mockResolvedValueOnce(busy()).mockResolvedValueOnce(ok());
+      vi.stubGlobal('fetch', fetchMock);
+      await expect(ask()).resolves.toBe('ciao');
+      expect(fetchMock).toHaveBeenCalledTimes(3);
+    });
+
+    it('gives up after four answers', async () => {
+      const fetchMock = vi.fn().mockImplementation(async () => busy());
+      vi.stubGlobal('fetch', fetchMock);
+      await expect(ask()).rejects.toThrow();
+      expect(fetchMock).toHaveBeenCalledTimes(4);
+    });
+
+    it('does not read a per-minute limit as the end of the daily quota', async () => {
+      const fetchMock = vi.fn().mockResolvedValueOnce(perMinute()).mockResolvedValueOnce(ok());
+      vi.stubGlobal('fetch', fetchMock);
+      await expect(ask()).resolves.toBe('ciao');
+      expect(fetchMock).toHaveBeenCalledTimes(2);
+    });
   });
 });

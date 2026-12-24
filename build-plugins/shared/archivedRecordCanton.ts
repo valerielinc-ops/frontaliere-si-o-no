@@ -48,6 +48,8 @@ const QUALIFIED_NAME = /^(.+?)[\s-](?:bei|b|am|an|im|in|ob|auf|unter|zu|sur|sous
 type PlaceIndex = {
   /** Short form of a compound official name -> cantons that have it. */
   shortForms: Map<string, Set<string>>;
+  /** Either half of a double official name («Biel/Bienne») -> the double names that have it. */
+  doubleNames: Map<string, Set<string>>;
   /** Official locality -> canton -> postal code. */
   postalCodes: Map<string, Map<string, string>>;
   /** Postal code -> cantons it serves. */
@@ -58,11 +60,16 @@ let placeIndex: PlaceIndex | undefined;
 function places(): PlaceIndex {
   if (placeIndex) return placeIndex;
   const shortForms: PlaceIndex['shortForms'] = new Map();
+  const doubleNames: PlaceIndex['doubleNames'] = new Map();
   const postalCodes: PlaceIndex['postalCodes'] = new Map();
   const cantonsByPostalCode: PlaceIndex['cantonsByPostalCode'] = new Map();
   const addName = (name: string, canton: string): void => {
     const bare = name.replace(/\s*\([A-Z]{2}\)$/, '');
     const forms = bare.includes('/') ? bare.split('/') : [];
+    for (const half of forms) {
+      const key = normalizeCityKey(half);
+      doubleNames.set(key, (doubleNames.get(key) ?? new Set<string>()).add(normalizeCityKey(bare)));
+    }
     const qualified = QUALIFIED_NAME.exec(bare);
     if (qualified) forms.push(qualified[1]);
     for (const form of forms) {
@@ -87,12 +94,12 @@ function places(): PlaceIndex {
     const cantons = cantonsByPostalCode.get(postalCode) ?? new Set<string>();
     cantonsByPostalCode.set(postalCode, cantons.add(String(canton)));
   }
-  placeIndex = { shortForms, postalCodes, cantonsByPostalCode };
+  placeIndex = { shortForms, doubleNames, postalCodes, cantonsByPostalCode };
   return placeIndex;
 }
 
 /** Every canton the bare name can mean. */
-function cantonsOfName(city: string): Set<string> {
+export function cantonsOfName(city: string): Set<string> {
   const key = normalizeCityKey(city);
   let owners = swissMunicipalityCantons(city, { includeOfficialLocalities: true });
   const municipalities = swissMunicipalityCantons(city);
@@ -105,6 +112,13 @@ function cantonsOfName(city: string): Set<string> {
   }
   // "Biel" alone is an official locality of VS only, yet it means Biel/Bienne.
   return new Set([...owners, ...(places().shortForms.get(key) ?? [])]);
+}
+
+const NO_NAMES: ReadonlySet<string> = new Set();
+
+/** The double official names one half of which is `name`: «Biel» and «Bienne» -> «biel/bienne». */
+export function doubleNamesWith(name: string): ReadonlySet<string> {
+  return places().doubleNames.get(normalizeCityKey(name)) ?? NO_NAMES;
 }
 
 /** `written`: the location itself carries the canton or a Swiss postal code. */

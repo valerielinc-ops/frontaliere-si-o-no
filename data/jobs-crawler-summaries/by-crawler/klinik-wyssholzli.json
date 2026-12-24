@@ -1,26 +1,25 @@
 {
   "key": "klinik-wyssholzli",
   "label": "Klinik Wysshölzli",
-  "generatedAt": "2026-12-22T23:49:23.444Z",
+  "generatedAt": "2026-12-23T23:25:57.265Z",
   "total": 4,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
   "newCount": 0,
-  "updatedCount": 0,
-  "removedCount": 1,
-  "unchangedCount": 4,
-  "durationMs": 3036,
-  "avgDurationMs": 3036,
+  "updatedCount": 1,
+  "removedCount": 0,
+  "unchangedCount": 3,
+  "durationMs": 1294,
+  "avgDurationMs": 1294,
   "durationHistory": [
-    3036
+    1294
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [
+  "updatedJobs": [
     {
-      "title": "Pflegefachfrau Hf Ca. 80 02/2027",
-      "slug": "infermiera-hf-circa-80-02-2027-klinik-wyssholzli-herzogenbuchsee",
-      "url": "https://www.wysshoelzli.ch/uploads/Stelleninserate/Pflegefachfrau-HF_ca.-80-_02_2027.pdf",
+      "title": "Praktikantin Pflege",
+      "slug": "infermieristica-klinik-wyssholzli-herzogenbuchsee",
+      "url": "https://www.wysshoelzli.ch/uploads/Stelleninserate/Praktikantin-Pflege.pdf",
       "applyUrl": "https://www.wysshoelzli.ch/jobs-karriere",
       "company": "Klinik Wysshölzli",
       "companyKey": "klinik-wyssholzli",
@@ -41,23 +40,21 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-02-03T23:02:15.062Z",
+      "validThrough": "2027-01-27T23:25:56.966Z",
       "_meta": {
-        "sourceFilename": "Pflegefachfrau-HF_ca.-80-_02_2027.pdf"
+        "sourceFilename": "Praktikantin-Pflege.pdf"
       },
-      "id": "klinik-wyssholzli-43402ca80015",
-      "firstSeenAt": "2026-11-05T21:50:09.090Z",
-      "salaryMin": 85000,
-      "salaryMax": 119000,
+      "id": "klinik-wyssholzli-3224daa05fe9",
+      "firstSeenAt": "2026-10-29T21:33:44.901Z",
+      "salaryMin": 25100,
+      "salaryMax": 30100,
       "currency": "CHF",
       "salarySource": "estimated",
-      "crawledAt": "2026-12-20T23:02:15.062Z",
+      "crawledAt": "2026-12-23T23:25:56.966Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Herzogenbuchsee",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-21T22:28:50.884Z",
       "_qualityScore": 95,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -67,6 +64,7 @@
       }
     }
   ],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "title": "Psychiater In Ambulatorium Bern 2026 Ab 10",
@@ -92,7 +90,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-21T23:49:22.882Z",
+      "validThrough": "2027-01-22T23:25:56.966Z",
       "_meta": {
         "sourceFilename": "Inserat-Psychiater_in-Ambulatorium-Bern_2026_ab-10.pdf"
       },
@@ -102,7 +100,7 @@
       "salaryMax": 119000,
       "currency": "CHF",
       "salarySource": "estimated",
-      "crawledAt": "2026-12-22T23:49:22.882Z",
+      "crawledAt": "2026-12-23T23:25:56.966Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Herzogenbuchsee",
       "streetAddressSource": "to-enrich",
@@ -139,7 +137,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-15T23:49:22.882Z",
+      "validThrough": "2027-03-15T23:25:56.966Z",
       "_meta": {
         "sourceFilename": "Inserat-Bewegungstherapeutin_01.01.2027_stundenweise.pdf"
       },
@@ -149,7 +147,7 @@
       "salaryMax": 119000,
       "currency": "CHF",
       "salarySource": "estimated",
-      "crawledAt": "2026-12-22T23:49:22.882Z",
+      "crawledAt": "2026-12-23T23:25:56.966Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Herzogenbuchsee",
       "streetAddressSource": "to-enrich",
@@ -186,7 +184,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-21T23:49:22.882Z",
+      "validThrough": "2027-03-21T23:25:56.966Z",
       "_meta": {
         "sourceFilename": "Pflegefachfrau-HF_ca.-80-_04_2027.pdf"
       },
@@ -196,54 +194,7 @@
       "salaryMax": 119000,
       "currency": "CHF",
       "salarySource": "estimated",
-      "crawledAt": "2026-12-22T23:49:22.882Z",
-      "crawledAtSource": "slice-writer",
-      "streetAddress": "Herzogenbuchsee",
-      "streetAddressSource": "to-enrich",
-      "validThroughSource": "last-observed-window",
-      "_qualityScore": 95,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 22,
-        "translation": 25,
-        "completeness": 23
-      }
-    },
-    {
-      "title": "Praktikantin Pflege",
-      "slug": "infermieristica-klinik-wyssholzli-herzogenbuchsee",
-      "url": "https://www.wysshoelzli.ch/uploads/Stelleninserate/Praktikantin-Pflege.pdf",
-      "applyUrl": "https://www.wysshoelzli.ch/jobs-karriere",
-      "company": "Klinik Wysshölzli",
-      "companyKey": "klinik-wyssholzli",
-      "companyDomain": "wysshoelzli.ch",
-      "location": "Herzogenbuchsee",
-      "addressLocality": "Herzogenbuchsee",
-      "addressRegion": "BE",
-      "postalCode": "3360",
-      "addressCountry": "CH",
-      "canton": "BE",
-      "country": "CH",
-      "category": "health",
-      "sector": "Psychiatrie und Psychotherapie",
-      "employmentType": "full-time",
-      "contractType": "full-time",
-      "source": "klinik-wyssholzli-dedicated-crawler",
-      "sourceLang": "de",
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "validThrough": "2027-01-27T23:49:22.882Z",
-      "_meta": {
-        "sourceFilename": "Praktikantin-Pflege.pdf"
-      },
-      "id": "klinik-wyssholzli-3224daa05fe9",
-      "firstSeenAt": "2026-10-29T21:33:44.901Z",
-      "salaryMin": 85000,
-      "salaryMax": 119000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "crawledAt": "2026-12-22T23:49:22.882Z",
+      "crawledAt": "2026-12-23T23:25:56.966Z",
       "crawledAtSource": "slice-writer",
       "streetAddress": "Herzogenbuchsee",
       "streetAddressSource": "to-enrich",
@@ -257,5 +208,5 @@
       }
     }
   ],
-  "codeCommit": "cbf52739f56e314d3205c68d0f47f268591952cd"
+  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
 }

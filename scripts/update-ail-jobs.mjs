@@ -262,8 +262,32 @@ function titleOverlap(expected = '', actual = '') {
   return matches / expWords.length;
 }
 
+/** Links of one listing block to PDFs, with their text; AIL's old download route counts as one. */
+function pdfLinksOf(block) {
+  return [...block.matchAll(/<a\b[^>]*\bhref\s*=\s*(["'])([^"']+)\1[^>]*>([\s\S]*?)<\/a>/gi)].flatMap((match) => {
+    try {
+      const url = new URL(decodeHtmlEntities(match[2]), BASE_URL);
+      const isPdf = /\.pdf$/i.test(url.pathname)
+        || (/\/downloadJobPosition$/i.test(url.pathname) && url.searchParams.has('uuid'));
+      return isPdf && isTrustedDomain(url.href)
+        ? [{ url, label: normalizeSpace(decodeHtmlEntities(match[3].replace(/<[^>]*>/g, ' '))) }]
+        : [];
+    } catch {
+      return [];
+    }
+  });
+}
+
 export function parseListingPage(html) {
   const jobs = [];
+  // How many postings link each PDF: a document common to several of them (terms
+  // of employment, privacy notice) names none of them.
+  const postingsByPdf = new Map();
+  for (const [, block] of html.matchAll(/<article\s+class="job-position">([\s\S]*?)<\/article>/gi)) {
+    for (const href of new Set(pdfLinksOf(block).map(({ url }) => url.href))) {
+      postingsByPdf.set(href, (postingsByPdf.get(href) ?? 0) + 1);
+    }
+  }
 
   // Each job is in <article class="job-position">...</article>
   const articleRegex = /<article\s+class="job-position">([\s\S]*?)<\/article>/gi;
@@ -310,10 +334,11 @@ export function parseListingPage(html) {
         return null;
       }
     }).filter(Boolean);
-    const pdfUrlObject = links.find((url) =>
-      /\.pdf$/i.test(url.pathname) ||
-      (/\/downloadJobPosition$/i.test(url.pathname) && url.searchParams.has('uuid')),
-    );
+    const pdfs = pdfLinksOf(block);
+    const ownPdfs = pdfs.filter(({ url }) => postingsByPdf.get(url.href) === 1);
+    const isCall = ({ label }) => /\bbando\b/i.test(label);
+    // One call for two positions still gives both their text, but no address.
+    const pdfUrlObject = (ownPdfs.find(isCall) ?? ownPdfs[0] ?? pdfs.find(isCall))?.url;
     const pdfUrl = pdfUrlObject?.href || '';
 
     const applyUrlObject = links.find((url) =>
@@ -331,6 +356,7 @@ export function parseListingPage(html) {
       ...publication,
       validThrough,
       pdfUrl,
+      pdfShared: Boolean(pdfUrl) && ownPdfs.length === 0,
       uuid,
       applyUrl,
     });
@@ -497,10 +523,7 @@ export async function fetchAilJobs() {
       location: 'Lugano',
       canton: HQ.canton,
       country: 'CH',
-      // Use the careers page URL (HTML) as the job URL for audit compatibility.
-      // The PDF URL is preserved as applyUrl and in the description footer.
-      url: CAREERS_URL,
-      applyUrl: listing.applyUrl,
+      ...ailPostingUrls(listing),
       description,
       category: detectCategory(title),
       sector: 'Energia / Servizi pubblici',
@@ -525,6 +548,23 @@ export async function fetchAilJobs() {
 
   SUMMARY_COUNTS.parsed = jobs.length;
   return jobs;
+}
+
+/**
+ * Addresses of one AIL posting. Its own page is the application page, which
+ * carries the application id: the shared writer keys slugs, history and dates
+ * on `url`, so with the careers page there every new vacancy took over the
+ * address of the one before it. From June to November 2026 one address,
+ * `project-manager-delle-comunicazione-ail-lugano`, showed in turn nine
+ * different vacancies, none of them a project manager in communication
+ * (issue 22758). A posting without an application id is identified by the PDF
+ * of its call, when no other posting links the same one; only one with neither
+ * is left on the careers page.
+ *
+ * @param {{ applyUrl: string, pdfUrl?: string, pdfShared?: boolean }} listing
+ */
+export function ailPostingUrls({ applyUrl, pdfUrl, pdfShared }) {
+  return { url: applyUrl === CAREERS_URL && pdfUrl && !pdfShared ? pdfUrl : applyUrl, applyUrl };
 }
 
 /**
@@ -577,11 +617,18 @@ function canonicalizeUrl(url = '') {
   }
 }
 
-function jobMatchKey(job) {
-  // Match by UUID from PDF URL or by slug
-  const url = String(job?.url || '');
-  const uuidMatch = url.match(/uuid=([a-f0-9-]+)/i);
-  if (uuidMatch) return `uuid:${uuidMatch[1].toLowerCase()}`;
+/**
+ * Identity of one AIL posting: the application id of its page. Rows stored
+ * before the posting had an address of its own carry it on `applyUrl`. The slug
+ * is the last resort only: two postings without an id and one title are one.
+ *
+ * @param {{ url?: string, applyUrl?: string, slug?: string }} job
+ */
+export function ailJobMatchKey(job) {
+  for (const value of [job?.url, job?.applyUrl]) {
+    const id = String(value || '').match(/[?&](?:applicationId|uuid)=([a-f0-9-]{8,})/i);
+    if (id) return `uuid:${id[1].toLowerCase()}`;
+  }
   return `slug:${normalize(job?.slug || '')}`;
 }
 
@@ -596,12 +643,12 @@ async function mergeJobs(discoveredJobs) {
 
   const existingByKey = new Map();
   for (const job of existingTargetJobs) {
-    existingByKey.set(jobMatchKey(job), job);
+    existingByKey.set(ailJobMatchKey(job), job);
   }
 
   const discoveredByKey = new Map();
   for (const job of discoveredJobs) {
-    discoveredByKey.set(jobMatchKey(job), job);
+    discoveredByKey.set(ailJobMatchKey(job), job);
   }
 
   // Intra-run dedup (same class as banca-cler, PR #4056): a source that
@@ -619,7 +666,7 @@ async function mergeJobs(discoveredJobs) {
   const merged = [];
 
   for (const discovered of dedupedDiscovered) {
-    const key = jobMatchKey(discovered);
+    const key = ailJobMatchKey(discovered);
     const ex = existingByKey.get(key);
 
     if (ex) {
@@ -633,6 +680,7 @@ async function mergeJobs(discoveredJobs) {
         location: discovered.location || ex.location,
         canton: HQ.canton,
         country: 'CH',
+        url: discovered.url || ex.url,
         applyUrl: discovered.applyUrl || ex.applyUrl,
         category: discovered.category || ex.category,
         sector: discovered.sector || ex.sector,

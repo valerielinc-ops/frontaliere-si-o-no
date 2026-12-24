@@ -21,8 +21,10 @@ import {
 } from '../services/fisco/officialWithholdingTaxTables';
 import { adSlotHtml } from './lib/adSlotHtml';
 import { BASE_URL } from './constants';
-import { SWISS_CHILD_ALLOWANCE_ANNUAL } from '../constants';
+import { DEFAULT_EXCHANGE_RATE, SWISS_CHILD_ALLOWANCE_ANNUAL } from '../constants';
 import { buildFullPath, LOCALE_CALC_PREFIX, type SalaryHubScenario } from './salaryHubScenarios';
+import { withholdingRates } from './salaryHubContent';
+import { italianPercent } from './shared/italianPercent';
 import { buildSeoPageHtml } from './shared/seoPageShell';
 import { renderHreflangTags } from './shared/hreflang';
 import { differentiateH1FromTitle } from './shared/seoContentTokens';
@@ -483,6 +485,154 @@ function getNetForScenario(data: ScenarioDataMap, salary: number, type: 'NEW' | 
   return fmtCHF(r.itResident.netIncomeAnnual);
 }
 
+interface ProgressionStep {
+  salary: number;
+  net: number;
+  withholdingPct: number;
+  /** Contributi, imposta svizzera e saldo IRPEF insieme, in percento del lordo. */
+  totalPct: number;
+}
+
+interface ProgressionFigures {
+  steps: ProgressionStep[];
+  /** Passo fra due fasce in cui resta la quota minore del lordo aggiunto. */
+  hardestStep: { from: number; to: number; extraGross: number; extraNet: number };
+  regimeGaps: Array<{ salary: number; gap: number }>;
+}
+
+/** Cifre dell'articolo sulla progressione, tutte dal motore: single senza figli entro 20 km. */
+export function progressionFigures(data: ScenarioDataMap): ProgressionFigures {
+  const pick = (salary: number, type: 'NEW' | 'OLD') => {
+    const scenario = data.scenarios.find((s) => s.salary === salary && s.frontierType === type
+      && s.maritalStatus === 'SINGLE' && s.children === 0 && s.distanceZone === 'WITHIN_20KM');
+    const result = scenario && data.results.get(scenario);
+    if (!scenario || !result) throw new Error(`[salary-articles] scenario mancante: ${type} ${salary}`);
+    return { scenario, result, net: result.itResident.netIncomeAnnual };
+  };
+  const steps = [50_000, 60_000, 70_000, 80_000, 90_000, 100_000, 120_000, 150_000].map((salary) => {
+    const { scenario, result, net } = pick(salary, 'NEW');
+    return {
+      salary,
+      net,
+      withholdingPct: withholdingRates(scenario, result).actualPct,
+      totalPct: (1 - net / salary) * 100,
+    };
+  });
+  const jumps = steps.slice(1).map((step, i) => ({
+    from: steps[i].salary,
+    to: step.salary,
+    extraGross: step.salary - steps[i].salary,
+    extraNet: step.net - steps[i].net,
+  }));
+  return {
+    steps,
+    hardestStep: jumps.reduce((min, j) => (j.extraNet / j.extraGross < min.extraNet / min.extraGross ? j : min)),
+    regimeGaps: [50_000, 100_000, 150_000].map((salary) => ({
+      salary,
+      gap: pick(salary, 'OLD').net - pick(salary, 'NEW').net,
+    })),
+  };
+}
+
+const RATE_LOCALE: Record<Locale, string> = { it: 'it-IT', en: 'en-GB', de: 'de-DE', fr: 'fr-FR' };
+const fmtRate = (value: number, locale: Locale): string =>
+  `${value.toLocaleString(RATE_LOCALE[locale], { minimumFractionDigits: 1, maximumFractionDigits: 1 })}${locale === 'en' ? '%' : ' %'}`;
+
+interface ProgressionCopy {
+  intro: string;
+  listHeading: string;
+  listIntro: string;
+  gross: string;
+  netYear: string;
+  withheld: string;
+  stepHeading: string;
+  step: (s: ProgressionFigures['hardestStep'], locale: Locale) => string;
+  gapHeading: string;
+  gap: (gaps: ProgressionFigures['regimeGaps']) => string;
+  faq: (p: ProgressionFigures, locale: Locale) => Array<{ q: string; a: string }>;
+}
+
+const edgeSteps = (p: ProgressionFigures) => ({ low: p.steps[0], high: p.steps[p.steps.length - 1] });
+
+const PROGRESSION_COPY: Record<Locale, ProgressionCopy> = {
+  it: {
+    intro: 'La tassazione dei frontalieri in Ticino è progressiva: se il lordo aumenta, cresce anche la percentuale trattenuta alla fonte. Per i nuovi frontalieri si aggiunge il saldo IRPEF in Italia, che segue scaglioni propri.',
+    listHeading: 'Netto e imposta alla fonte per fascia di reddito',
+    listIntro: 'Caso calcolato: nuovo frontaliere single, senza figli, 35 anni, residente entro 20 km. Il netto tiene conto di contributi sociali, imposta alla fonte svizzera e saldo IRPEF.',
+    gross: 'lordi',
+    netYear: 'netti all’anno',
+    withheld: 'imposta alla fonte',
+    stepHeading: 'Dove la progressione pesa di più',
+    step: (s) => `Fra le fasce della lista, il passaggio che rende meno è quello da CHF ${fmtCHF(s.from)} a CHF ${fmtCHF(s.to)}: su CHF ${fmtCHF(s.extraGross)} lordi in più ne restano CHF ${fmtCHF(s.extraNet)}, cioè ${italianPercent((s.extraNet / s.extraGross) * 100, 'il')}. Il netto però cresce a ogni passaggio.`,
+    gapHeading: 'Vecchio e nuovo regime a confronto',
+    gap: (gaps) => `Non c’è un reddito della lista in cui i due regimi si equivalgono. A parità di lordo il vecchio regime lascia ogni anno ${gaps.map((g) => `CHF ${fmtCHF(g.gap)} in più a CHF ${fmtCHF(g.salary)}`).join(', ')}. La franchigia italiana di EUR 10’000 riduce lo scarto, non lo annulla.`,
+    faq: (p) => {
+      const { low, high } = edgeSteps(p);
+      return [
+        { q: 'Qual è l’aliquota dell’imposta alla fonte per un frontaliere?', a: `Dipende dal reddito e dalla famiglia. Per un nuovo frontaliere single senza figli entro 20 km va ${italianPercent(low.withholdingPct, 'dal')} a CHF ${fmtCHF(low.salary)} lordi ${italianPercent(high.withholdingPct, 'al')} a CHF ${fmtCHF(high.salary)}. Con contributi sociali e saldo IRPEF le trattenute totali passano ${italianPercent(low.totalPct, 'dal')} ${italianPercent(high.totalPct, 'al')} del lordo.` },
+        { q: 'Conviene guadagnare di più come frontaliere?', a: 'Sì: in tutte le fasce calcolate qui il netto cresce insieme al lordo. Cresce però meno del lordo, perché aumentano sia l’imposta alla fonte sia il saldo IRPEF.' },
+      ];
+    },
+  },
+  en: {
+    intro: 'Taxation of cross-border workers in Ticino is progressive: as gross pay rises, so does the share withheld at source. New cross-border workers also pay the remaining Italian IRPEF, which has its own brackets.',
+    listHeading: 'Net pay and withholding tax by income level',
+    listIntro: 'Calculated case: new cross-border worker, single, no children, aged 35, living within 20 km. Net pay is after social contributions, Swiss withholding tax and the IRPEF balance.',
+    gross: 'gross',
+    netYear: 'net a year',
+    withheld: 'withholding tax',
+    stepHeading: 'Where progression bites most',
+    step: (s, locale) => `Of the steps listed, the least rewarding is from CHF ${fmtCHF(s.from)} to CHF ${fmtCHF(s.to)}: out of CHF ${fmtCHF(s.extraGross)} of extra gross pay you keep CHF ${fmtCHF(s.extraNet)}, or ${fmtRate((s.extraNet / s.extraGross) * 100, locale)}. Net pay still rises at every step.`,
+    gapHeading: 'Old and new regime compared',
+    gap: (gaps) => `At none of these income levels do the two regimes break even. For the same gross pay, the old regime leaves ${gaps.map((g) => `CHF ${fmtCHF(g.gap)} more a year at CHF ${fmtCHF(g.salary)}`).join(', ')}. The Italian EUR 10,000 allowance narrows the gap but does not close it.`,
+    faq: (p, locale) => {
+      const { low, high } = edgeSteps(p);
+      return [
+        { q: 'What is the withholding tax rate for a cross-border worker?', a: `It depends on income and family situation. For a new cross-border worker who is single, without children and living within 20 km, it ranges from ${fmtRate(low.withholdingPct, locale)} at CHF ${fmtCHF(low.salary)} gross to ${fmtRate(high.withholdingPct, locale)} at CHF ${fmtCHF(high.salary)}. Including social contributions and the IRPEF balance, total deductions go from ${fmtRate(low.totalPct, locale)} to ${fmtRate(high.totalPct, locale)} of gross pay.` },
+        { q: 'Is it worth earning more as a cross-border worker?', a: 'Yes: at every income level calculated here, net pay rises with gross pay. It rises more slowly, because both the withholding tax and the IRPEF balance increase.' },
+      ];
+    },
+  },
+  de: {
+    intro: 'Die Besteuerung von Grenzgängern im Tessin ist progressiv: Mit dem Bruttolohn steigt auch der Prozentsatz der Quellensteuer. Neue Grenzgänger zahlen zusätzlich den Restbetrag der italienischen IRPEF, die eigene Stufen hat.',
+    listHeading: 'Nettolohn und Quellensteuer nach Einkommen',
+    listIntro: 'Berechneter Fall: neuer Grenzgänger, ledig, ohne Kinder, 35 Jahre alt, Wohnsitz innerhalb von 20 km. Vom Nettolohn sind Sozialabgaben, Schweizer Quellensteuer und IRPEF-Restbetrag bereits abgezogen.',
+    gross: 'brutto',
+    netYear: 'netto pro Jahr',
+    withheld: 'Quellensteuer',
+    stepHeading: 'Wo die Progression am stärksten wirkt',
+    step: (s, locale) => `Von den aufgeführten Stufen lohnt sich der Schritt von CHF ${fmtCHF(s.from)} auf CHF ${fmtCHF(s.to)} am wenigsten: Von CHF ${fmtCHF(s.extraGross)} mehr Bruttolohn bleiben CHF ${fmtCHF(s.extraNet)}, also ${fmtRate((s.extraNet / s.extraGross) * 100, locale)}. Der Nettolohn steigt trotzdem bei jedem Schritt.`,
+    gapHeading: 'Alte und neue Regelung im Vergleich',
+    gap: (gaps) => `Bei keinem dieser Einkommen sind beide Regelungen gleichwertig. Bei gleichem Bruttolohn bleiben nach der alten Regelung pro Jahr ${gaps.map((g) => `CHF ${fmtCHF(g.gap)} mehr bei CHF ${fmtCHF(g.salary)}`).join(', ')}. Der italienische Freibetrag von EUR 10’000 verringert den Abstand, hebt ihn aber nicht auf.`,
+    faq: (p, locale) => {
+      const { low, high } = edgeSteps(p);
+      return [
+        { q: 'Wie hoch ist die Quellensteuer für Grenzgänger?', a: `Das hängt von Einkommen und Familiensituation ab. Für neue Grenzgänger, die ledig und kinderlos sind und innerhalb von 20 km wohnen, reicht sie von ${fmtRate(low.withholdingPct, locale)} bei CHF ${fmtCHF(low.salary)} brutto bis ${fmtRate(high.withholdingPct, locale)} bei CHF ${fmtCHF(high.salary)}. Mit Sozialabgaben und IRPEF-Restbetrag steigen die gesamten Abzüge von ${fmtRate(low.totalPct, locale)} auf ${fmtRate(high.totalPct, locale)} des Bruttolohns.` },
+        { q: 'Lohnt es sich als Grenzgänger, mehr zu verdienen?', a: 'Ja: Bei allen hier berechneten Einkommen steigt der Nettolohn mit dem Bruttolohn. Er steigt aber langsamer, weil sowohl die Quellensteuer als auch der IRPEF-Restbetrag zunehmen.' },
+      ];
+    },
+  },
+  fr: {
+    intro: 'L’imposition des frontaliers au Tessin est progressive : quand le salaire brut augmente, le pourcentage retenu à la source augmente aussi. Les nouveaux frontaliers paient en plus le solde de l’IRPEF en Italie, qui a ses propres tranches.',
+    listHeading: 'Salaire net et impôt à la source par niveau de revenu',
+    listIntro: 'Cas calculé : nouveau frontalier célibataire, sans enfant, 35 ans, domicilié à moins de 20 km. Le net tient compte des cotisations sociales, de l’impôt à la source suisse et du solde de l’IRPEF.',
+    gross: 'bruts',
+    netYear: 'nets par an',
+    withheld: 'impôt à la source',
+    stepHeading: 'Où la progression pèse le plus',
+    step: (s, locale) => `Parmi les paliers de la liste, le moins avantageux est le passage de CHF ${fmtCHF(s.from)} à CHF ${fmtCHF(s.to)} : sur CHF ${fmtCHF(s.extraGross)} bruts de plus, il reste CHF ${fmtCHF(s.extraNet)}, soit ${fmtRate((s.extraNet / s.extraGross) * 100, locale)}. Le net augmente pourtant à chaque palier.`,
+    gapHeading: 'Ancien et nouveau régime comparés',
+    gap: (gaps) => `À aucun de ces revenus les deux régimes ne se valent. À salaire brut égal, l’ancien régime laisse chaque année ${gaps.map((g) => `CHF ${fmtCHF(g.gap)} de plus à CHF ${fmtCHF(g.salary)}`).join(', ')}. La franchise italienne de EUR 10’000 réduit l’écart sans le supprimer.`,
+    faq: (p, locale) => {
+      const { low, high } = edgeSteps(p);
+      return [
+        { q: 'Quel est le taux de l’impôt à la source pour un frontalier ?', a: `Il dépend du revenu et de la famille. Pour un nouveau frontalier célibataire, sans enfant et domicilié à moins de 20 km, il va de ${fmtRate(low.withholdingPct, locale)} à CHF ${fmtCHF(low.salary)} bruts jusqu’à ${fmtRate(high.withholdingPct, locale)} à CHF ${fmtCHF(high.salary)}. Avec les cotisations sociales et le solde de l’IRPEF, les retenues totales passent de ${fmtRate(low.totalPct, locale)} à ${fmtRate(high.totalPct, locale)} du brut.` },
+        { q: 'Est-il intéressant de gagner plus comme frontalier ?', a: 'Oui : à tous les niveaux calculés ici, le net augmente avec le brut. Il augmente toutefois moins vite, car l’impôt à la source et le solde de l’IRPEF progressent tous les deux.' },
+      ];
+    },
+  },
+};
+
 const WITHHOLDING_REGIMES: Record<Locale, string> = {
   it: 'Il Cantone assegna A/B/C/H al gruppo ordinario e R/S/T/U ai nuovi frontalieri fiscali secondo l’accordo Svizzera–Italia. All’interno di ciascun gruppo, il codice dipende dalla situazione familiare.',
   en: 'Canton Ticino uses A/B/C/H for the ordinary group and R/S/T/U for new cross-border workers under the Switzerland–Italy tax agreement. The applicable code within each group depends on household circumstances.',
@@ -522,7 +672,7 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
         <p>${WITHHOLDING_REGIMES[locale]}</p>
         <p>Per il 2026, un frontaliere single con CHF 60'000 lordi percepisce circa CHF ${net60} netti. Con CHF 80'000 il netto sale a circa CHF ${net80}, mentre con CHF 100'000 raggiunge circa CHF ${net100}.</p>
         <h2>Contributi sociali obbligatori</h2>
-        <p>Prima dell'imposta alla fonte, il datore di lavoro trattiene i contributi sociali obbligatori: AVS/AI/IPG (5,3%), assicurazione disoccupazione AD (1,1%), infortuni LAINF (0,7%), indennità giornaliera malattia IJM (0,8%) e previdenza professionale LPP (dal 3,5% al 9% in base all'età). Questi contributi riducono il reddito imponibile.</p>
+        <p>Prima dell'imposta alla fonte, il datore di lavoro trattiene i contributi sociali obbligatori: AVS/AI/IPG (5,3%), assicurazione disoccupazione AD (1,1%), infortuni LAINF (0,7%), indennità giornaliera malattia IJM (0,8%) e previdenza professionale LPP (dal 3,5% al 9% in base all'età). L'imposta alla fonte si calcola comunque sul lordo, non sul lordo meno i contributi.</p>
         <h2>Il regime dei nuovi frontalieri (post-2024)</h2>
         <p>Dal 2024 i nuovi frontalieri sono soggetti a tassazione concorrente: pagano l'imposta alla fonte in Svizzera (ridotta all'80%) più l'IRPEF in Italia sul reddito eccedente la franchigia di EUR 10'000. Questo regime si applica automaticamente a chi ha iniziato a lavorare come frontaliere dopo il 17 luglio 2023.</p>
         <h2>Tabelle di esempio per fasce di reddito</h2>
@@ -592,19 +742,19 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
     body: (locale) => {
       const copy = {
         it: {
-          intro: 'Dal 1° gennaio 2027 verifica prima il gruppo fiscale e poi la lettera sulla busta paga. Il Cantone usa W/X/Y/Z per i residenti all’estero fuori dai regimi dei vecchi e dei nuovi frontalieri fiscali. In Italia, ad esempio, il gruppo include chi abita fuori dall’elenco 1 dei comuni, oppure vi abita e rientra settimanalmente.',
+          intro: 'Dal 1° gennaio 2027 verifica prima il gruppo fiscale e poi la lettera sulla busta paga. Il Cantone usa W/X/Y/Z per i residenti all’estero fuori dai regimi dei vecchi e dei nuovi frontalieri fiscali. In Italia, ad esempio, il gruppo include chi abita fuori dall’elenco 1 dei comuni, oppure vi abita e rientra settimanalmente. Le tabelle W, X, Y e Z valgono anche per chi sceglie in Italia l\'imposta sostitutiva del 25%.',
           source: 'Indice ufficiale delle tabelle del Cantone Ticino',
         },
         en: {
-          intro: 'From 1 January 2027, check your tax group first and then the letter on your payslip. Ticino uses W/X/Y/Z for residents abroad outside the old and new cross-border tax regimes. In Italy, examples include people who live outside the List 1 municipalities or live in one of them and return home weekly.',
+          intro: 'From 1 January 2027, check your tax group first and then the letter on your payslip. Ticino uses W/X/Y/Z for residents abroad outside the old and new cross-border tax regimes. In Italy, examples include people who live outside the List 1 municipalities or live in one of them and return home weekly. Tables W, X, Y and Z also apply to people who choose the 25% substitute tax in Italy.',
           source: 'Canton Ticino’s official index of withholding tax tables',
         },
         de: {
-          intro: 'Prüfen Sie ab 1. Januar 2027 zuerst Ihre Tarifgruppe und dann den Buchstaben auf der Lohnabrechnung. Der Kanton Tessin verwendet W/X/Y/Z für im Ausland Ansässige ausserhalb der alten und neuen Grenzgänger-Steuerregelung. Dazu zählen in Italien etwa Personen ausserhalb der Gemeinden der Liste 1 und Personen in diesen Gemeinden, die wöchentlich heimkehren.',
+          intro: 'Prüfen Sie ab 1. Januar 2027 zuerst Ihre Tarifgruppe und dann den Buchstaben auf der Lohnabrechnung. Der Kanton Tessin verwendet W/X/Y/Z für im Ausland Ansässige ausserhalb der alten und neuen Grenzgänger-Steuerregelung. Dazu zählen in Italien etwa Personen ausserhalb der Gemeinden der Liste 1 und Personen in diesen Gemeinden, die wöchentlich heimkehren. Die Tarife W, X, Y und Z gelten auch für alle, die in Italien die Ersatzsteuer von 25 % wählen.',
           source: 'Amtliches Verzeichnis der Quellensteuertabellen des Kantons Tessin',
         },
         fr: {
-          intro: 'Dès le 1er janvier 2027, vérifiez d’abord votre groupe fiscal, puis la lettre sur votre fiche de salaire. Le Tessin applique W/X/Y/Z aux résidents à l’étranger hors des régimes des anciens et nouveaux frontaliers fiscaux. En Italie, ce groupe comprend notamment les personnes hors des communes de la liste 1 et celles qui y résident mais rentrent chaque semaine.',
+          intro: 'Dès le 1er janvier 2027, vérifiez d’abord votre groupe fiscal, puis la lettre sur votre fiche de salaire. Le Tessin applique W/X/Y/Z aux résidents à l’étranger hors des régimes des anciens et nouveaux frontaliers fiscaux. En Italie, ce groupe comprend notamment les personnes hors des communes de la liste 1 et celles qui y résident mais rentrent chaque semaine. Les barèmes W, X, Y et Z valent aussi pour qui choisit en Italie l\'impôt substitutif de 25 %.',
           source: 'Index officiel des barèmes du canton du Tessin',
         },
       }[locale];
@@ -667,39 +817,43 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
       const net2 = getNetForScenario(data, 80_000, 'NEW', 'MARRIED', 2);
       const net3 = getNetForScenario(data, 80_000, 'NEW', 'MARRIED', 3);
       if (locale === 'it') return `
-        <p>Per un frontaliere sposato, il numero di figli a carico influisce sullo stipendio netto in tre modi: cambia la tariffa dell'imposta alla fonte (il numero di figli è già nel codice della tariffa ufficiale, per esempio S2 o T2 per i nuovi frontalieri), determina il diritto agli assegni familiari svizzeri (CHF ${CHILD_ALLOWANCE_MONTHLY}/mese per figlio) e in Italia dà la detrazione per figli solo da 21 a 29 anni.</p>
+        <p>Per un frontaliere sposato, il numero di figli a carico influisce sullo stipendio netto in tre modi: cambia la tabella dell'imposta alla fonte (il numero di figli è già nel codice della tabella ufficiale, per esempio S2 o T2 per i nuovi frontalieri), determina il diritto agli assegni familiari svizzeri (CHF ${CHILD_ALLOWANCE_MONTHLY}/mese per figlio) e in Italia dà la detrazione per figli solo da 21 a 29 anni.</p>
         <h2>Assegni familiari in Ticino</h2>
         <p>In Canton Ticino, ogni figlio a carico dà diritto a un assegno familiare di CHF ${CHILD_ALLOWANCE_MONTHLY} al mese (CHF ${fmtCHF(SWISS_CHILD_ALLOWANCE_ANNUAL)} all'anno; 268 al mese in formazione). L'assegno è soggetto all'imposta alla fonte svizzera ed entra nella base della tariffa, ma non è reddito IRPEF in Italia. Per 2 figli l'assegno annuo è di CHF ${fmtCHF(2 * SWISS_CHILD_ALLOWANCE_ANNUAL)}, per 3 figli CHF ${fmtCHF(3 * SWISS_CHILD_ALLOWANCE_ANNUAL)}.</p>
         <h2>Confronto netto con CHF 80'000 lordi (sposato)</h2>
-        <p>Ecco come cambia il netto annuo per un frontaliere sposato con CHF 80'000 lordi in base al numero di figli:</p>
+        <p>Ecco come cambia il netto annuo, con la tariffa 2026, per un nuovo frontaliere sposato con CHF 80'000 lordi in base al numero di figli:</p>
         <ul>
           <li><strong>0 figli:</strong> CHF ${net0} netti/anno</li>
           <li><strong>1 figlio:</strong> CHF ${net1} netti/anno</li>
           <li><strong>2 figli:</strong> CHF ${net2} netti/anno</li>
           <li><strong>3 figli:</strong> CHF ${net3} netti/anno</li>
         </ul>
+        <h2>Che cosa cambia dal 2027</h2>
+        <p>Dal 1° gennaio 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale e comunale per i figli. La perdono anche chi vive all'estero fuori dall'accordo e chi sceglie in Italia il 25%. I vecchi frontalieri la mantengono, con aliquote quasi uguali, e la deduzione federale resta per tutti. Con 65'000 franchi lordi, assegni familiari compresi (59'840 di stipendio, da inserire nel simulatore, più 5'160 di assegni), un coniuge senza reddito e due figli, un nuovo frontaliere passa dallo 0,8% al 3,3%: da 520 a 2'145 franchi l'anno. Di solito una parte dell'aumento si recupera con il credito nella dichiarazione italiana, ma lo stipendio mensile è più basso già da gennaio.</p>
         <h2>L'effetto combinato su tutti i redditi</h2>
         <p>L'impatto dei figli è relativamente costante in valore assoluto (gli assegni sono fissi), ma diventa percentualmente più significativo per redditi bassi. Per un frontaliere con CHF 40'000 lordi, 2 figli rappresentano un incremento netto molto più rilevante in percentuale rispetto a chi guadagna CHF 150'000.</p>`;
       return `
         <p>For a married cross-border worker, the number of dependent children affects net salary in three ways: it changes the withholding tariff (the number of children is already part of the official tariff code, for example S2 or T2 for new cross-border workers), determines eligibility for Swiss family allowances (CHF ${CHILD_ALLOWANCE_MONTHLY}/month per child), and in Italy the child deduction applies only from age 21 to 29.</p>
         <h2>Family allowances in Ticino</h2>
         <p>In Canton Ticino, each dependent child entitles the worker to a family allowance of CHF ${CHILD_ALLOWANCE_MONTHLY} per month (CHF ${fmtCHF(SWISS_CHILD_ALLOWANCE_ANNUAL)} per year; CHF 268 per month in training). The allowance is subject to Swiss withholding tax and enters the tariff base, but it is not Italian IRPEF income.</p>
-        <h2>Net comparison with CHF 80,000 gross (married)</h2>
+        <h2>Net comparison with CHF 80,000 gross (married, 2026 tariff)</h2>
         <ul>
           <li><strong>0 children:</strong> CHF ${net0} net/year</li>
           <li><strong>1 child:</strong> CHF ${net1} net/year</li>
           <li><strong>2 children:</strong> CHF ${net2} net/year</li>
           <li><strong>3 children:</strong> CHF ${net3} net/year</li>
-        </ul>`;
+        </ul>
+        <h2>What changes in 2027</h2>
+        <p>From 1 January 2027, new cross-border workers in Ticino lose the cantonal and municipal child deduction. So do people living abroad outside the agreement and those who choose the 25% option in Italy. Old cross-border workers keep it, at almost the same rates, and the federal deduction stays for everyone. On CHF 65,000 gross including family allowances (CHF 59,840 of salary, the figure to enter in the simulator, plus 5,160 of allowances), with a spouse with no income and two children, a new cross-border worker goes from 0.8% to 3.3%: from CHF 520 to CHF 2,145 a year. Part of the increase usually comes back as a credit in the Italian tax return, but monthly take-home pay is lower from January.</p>`;
     },
     faqItems: (locale, _data) => {
       if (locale === 'it') return [
         { q: 'Quanto valgono gli assegni familiari in Ticino?', a: `In Canton Ticino gli assegni familiari sono di CHF ${CHILD_ALLOWANCE_MONTHLY} al mese per figlio (CHF ${fmtCHF(SWISS_CHILD_ALLOWANCE_ANNUAL)} all'anno). Sono soggetti all'imposta alla fonte svizzera e non sono reddito IRPEF.` },
-        { q: 'I figli influiscono sulla tabella fiscale?', a: 'Sì, ma attraverso la tariffa: il numero di figli è già nel codice della tariffa ufficiale (per esempio S2 o T2 per i nuovi frontalieri, B2 o C2 per gli altri), non c\'è una riduzione fissa per figlio da sottrarre.' },
+        { q: 'I figli influiscono sulla tabella fiscale?', a: 'Sì, ma attraverso la tariffa: il numero di figli è già nel codice della tariffa ufficiale (per esempio S2 o T2 per i nuovi frontalieri, B2 o C2 per i vecchi; dal 2027 X2 o Y2 fuori dall\'accordo), non c\'è una riduzione fissa per figlio da sottrarre.' },
       ];
       return [
         { q: 'How much are family allowances in Ticino?', a: `In Canton Ticino, family allowances are CHF ${CHILD_ALLOWANCE_MONTHLY} per month per child (CHF ${fmtCHF(SWISS_CHILD_ALLOWANCE_ANNUAL)} per year). They are subject to Swiss withholding tax and are not Italian IRPEF income.` },
-        { q: 'Do children affect the tax table?', a: 'Yes, but through the tariff: the number of children is already part of the official tariff code (for example S2 or T2 for new cross-border workers, B2 or C2 for the others); there is no fixed reduction per child to subtract.' },
+        { q: 'Do children affect the tax table?', a: 'Yes, but through the tariff: the number of children is already part of the official tariff code (for example S2 or T2 for new cross-border workers, B2 or C2 for old ones; from 2027 X2 or Y2 outside the agreement); there is no fixed reduction per child to subtract.' },
       ];
     },
     relatedScenarioFilter: (s) => s.salary === 80_000 && s.maritalStatus === 'MARRIED' && s.frontierType === 'NEW',
@@ -780,37 +934,20 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
       fr: 'Analyse de la progression fiscale pour frontaliers de CHF 50.000 à CHF 150.000 bruts.',
     },
     body: (locale, data) => {
-      const salaries = [50_000, 60_000, 70_000, 80_000, 90_000, 100_000, 120_000, 150_000];
-      const rows = salaries.map(s => {
-        const net = getNetForScenario(data, s, 'NEW', 'SINGLE', 0);
-        return `<li><strong>CHF ${fmtCHF(s)} lordi:</strong> CHF ${net} netti/anno</li>`;
-      }).join('\n');
-      if (locale === 'it') return `
-        <p>La pressione fiscale sui frontalieri in Ticino è progressiva: all'aumentare del reddito lordo, l'aliquota effettiva dell'imposta alla fonte cresce. Ma non cresce in modo lineare — ci sono fasce dove l'incremento è più marcato e altre dove è più graduale.</p>
-        <h2>Progressione netta per un nuovo frontaliere single</h2>
-        <p>Ecco il netto annuo per le fasce di reddito più comuni (frontaliere single, nuovo regime, entro 20 km):</p>
-        <ul>${rows}</ul>
-        <h2>Dove "morde" di più la progressione</h2>
-        <p>Il salto fiscale più significativo si verifica tra CHF 80'000 e CHF 100'000, dove l'aliquota marginale dell'imposta alla fonte cresce rapidamente. Per i nuovi frontalieri, a questo si aggiunge l'effetto della tassazione IRPEF italiana che amplifica la progressione.</p>
-        <h2>Il "punto di equilibrio" tra regimi</h2>
-        <p>Per redditi sotto CHF 50'000, la differenza tra vecchio e nuovo regime è minima grazie alla franchigia. Sopra CHF 100'000, il vecchio regime diventa progressivamente più vantaggioso. Il "punto di equilibrio" dove i due regimi si equivalgono si aggira intorno ai CHF 60'000-70'000.</p>`;
+      const c = PROGRESSION_COPY[locale];
+      const p = progressionFigures(data);
+      const rows = p.steps.map((s) => `<li><strong>CHF ${fmtCHF(s.salary)} ${c.gross}:</strong> CHF ${fmtCHF(s.net)} ${c.netYear}, ${c.withheld} ${fmtRate(s.withholdingPct, locale)}</li>`).join('\n');
       return `
-        <p>Tax pressure on cross-border workers in Ticino is progressive: as gross income increases, the effective withholding tax rate grows.</p>
-        <h2>Net progression for a new single cross-border worker</h2>
+        <p>${c.intro}</p>
+        <h2>${c.listHeading}</h2>
+        <p>${c.listIntro}</p>
         <ul>${rows}</ul>
-        <h2>Where progression bites most</h2>
-        <p>The most significant tax jump occurs between CHF 80,000 and CHF 100,000, where the marginal withholding tax rate increases rapidly.</p>`;
+        <h2>${c.stepHeading}</h2>
+        <p>${c.step(p.hardestStep, locale)}</p>
+        <h2>${c.gapHeading}</h2>
+        <p>${c.gap(p.regimeGaps)}</p>`;
     },
-    faqItems: (locale, _data) => {
-      if (locale === 'it') return [
-        { q: 'Qual è l\'aliquota fiscale media per un frontaliere?', a: 'L\'aliquota effettiva varia dal 5-7% per redditi intorno a CHF 50\'000 fino al 15-20% per redditi sopra CHF 120\'000, inclusi contributi sociali.' },
-        { q: 'Conviene guadagnare di più come frontaliere?', a: 'Sì, sempre. Anche se l\'aliquota marginale aumenta, il netto in valore assoluto cresce sempre con il reddito. Non esistono "trappole fiscali" dove guadagnare di più riduce il netto.' },
-      ];
-      return [
-        { q: 'What is the average tax rate for a cross-border worker?', a: 'The effective rate varies from 5-7% for income around CHF 50,000 to 15-20% for income above CHF 120,000, including social contributions.' },
-        { q: 'Is it worth earning more as a cross-border worker?', a: 'Yes, always. Even though the marginal rate increases, the absolute net always grows with income. There are no "tax traps" where earning more reduces net income.' },
-      ];
-    },
+    faqItems: (locale, data) => PROGRESSION_COPY[locale].faq(progressionFigures(data), locale),
     relatedScenarioFilter: (s) => s.maritalStatus === 'SINGLE' && s.children === 0 && s.frontierType === 'NEW' && s.distanceZone === 'WITHIN_20KM',
   },
 
@@ -887,7 +1024,7 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
     },
     body: (locale, _data) => {
       if (locale === 'it') return `
-        <p>Ogni frontaliere che vive in Italia e guadagna in franchi svizzeri affronta un costo spesso sottovalutato: la conversione dello stipendio da CHF a EUR. Con un tasso di cambio intorno a 1,10 (1 CHF = circa 0,91 EUR), le commissioni bancarie e lo spread possono erodere silenziosamente dal 1% al 3% dello stipendio netto.</p>
+        <p>Ogni frontaliere che vive in Italia e guadagna in franchi svizzeri affronta un costo spesso sottovalutato: la conversione dello stipendio da CHF a EUR. Con un cambio di circa ${DEFAULT_EXCHANGE_RATE.toFixed(2).replace('.', ',')} EUR per franco, le commissioni bancarie e lo spread possono erodere silenziosamente dal 1% al 3% dello stipendio netto.</p>
         <h2>Il costo reale del cambio con le banche tradizionali</h2>
         <p>Le banche italiane applicano tipicamente uno spread del 1,5-2,5% sul tasso interbancario. Su uno stipendio di CHF 5'000 al mese, questo significa una perdita di CHF 75-125 mensili (CHF 900-1'500 annui). Le banche svizzere non sono necessariamente migliori per i bonifici verso l'Italia.</p>
         <h2>Alternative più economiche</h2>
@@ -896,7 +1033,7 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
         <h2>Strategie intelligenti</h2>
         <p>La strategia più efficace è non cambiare tutto subito: mantenere una riserva in CHF per le spese svizzere (benzina, spesa al confine, pedaggi) e convertire solo la parte necessaria per le spese italiane. Molti frontalieri esperti mantengono il 30-40% dello stipendio in franchi.</p>`;
       return `
-        <p>Every cross-border worker living in Italy and earning in Swiss francs faces an often underestimated cost: converting salary from CHF to EUR. With exchange rates around 1.10, bank fees and spreads can silently erode 1-3% of net salary.</p>
+        <p>Every cross-border worker living in Italy and earning in Swiss francs faces an often underestimated cost: converting salary from CHF to EUR. At about EUR ${DEFAULT_EXCHANGE_RATE.toFixed(2)} per franc, bank fees and spreads can silently erode 1-3% of net salary.</p>
         <h2>The real cost of exchange with traditional banks</h2>
         <p>Italian banks typically apply a 1.5-2.5% spread on the interbank rate. On a salary of CHF 5,000/month, this means a loss of CHF 75-125 monthly (CHF 900-1,500 annually).</p>
         <h2>Cheaper alternatives</h2>
@@ -965,9 +1102,9 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
         <h2>Nuovo Accordo Italia-Svizzera: vecchi e nuovi frontalieri</h2>
         <p>Lo status di vecchio frontaliere richiede attività come frontaliere fiscale in Ticino, Grigioni o Vallese tra il 31 dicembre 2018 e il 17 luglio 2023, residenza in un Comune della fascia di 20 km e rientro in linea di principio quotidiano. Il reddito di lavoro svizzero resta tassato esclusivamente in Svizzera. Il 2033 riguarda la fine della compensazione del 40% versata dalla Svizzera all’Italia, non la fine della tassazione esclusiva. Per i nuovi frontalieri che soddisfano i requisiti territoriali e di rientro dell’accordo, la Svizzera applica l’80% dell’ordinaria imposta alla fonte e l’Italia tassa il reddito riconoscendo il credito per le imposte svizzere. L’80% non è una ripartizione del reddito tra Stati. Chi vive fuori dalla fascia dei Comuni ammessi non beneficia automaticamente di questa aliquota ridotta. <a href="https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf">Fonte: AFC, accordo e FAQ</a>.</p>
         <h2>Doppia imposizione: come viene evitata</h2>
-        <p>La Convenzione Italia-Svizzera contro le doppie imposizioni, firmata il 9 marzo 1976, stabilisce che il reddito da lavoro frontaliere non venga tassato due volte: l'Italia riconosce un credito d'imposta per le imposte già pagate in Svizzera, da indicare nel quadro CE del modello 730 o Redditi PF.</p>
+        <p>La Convenzione Italia-Svizzera contro le doppie imposizioni, firmata il 9 marzo 1976, stabilisce che il reddito da lavoro frontaliere non venga tassato due volte: l'Italia riconosce un credito d'imposta per le imposte già pagate in Svizzera. Nel modello 730 si chiede nel quadro G, rigo G4; il quadro CE serve solo a chi usa il modello Redditi Persone fisiche.</p>
         <h2>Detrazioni fiscali deducibili</h2>
-        <p>Sia in Svizzera sia in Italia esistono voci deducibili che riducono l'imponibile: contributi previdenziali (LPP, terzo pilastro), spese mediche e, sul lato italiano, oneri riconosciuti dall'Agenzia delle Entrate e dal MEF in dichiarazione dei redditi. L'elenco completo delle detrazioni applicabili ai frontalieri è nell'articolo <a href="${deductionsHref.it}">Detrazioni fiscali per frontalieri in Italia</a>.</p>
+        <p>In Svizzera versare nel pilastro 3a non riduce da solo l'imposta alla fonte. In Ticino si può però chiedere online, entro il 31 marzo dell'anno dopo, il ricalcolo per i versamenti al 3a e i riscatti del secondo pilastro, se almeno il 90% dei redditi è imponibile in Svizzera. In Italia chi dichiara lo stipendio può usare gli oneri riconosciuti dall'Agenzia delle Entrate. L'elenco completo delle detrazioni applicabili ai frontalieri è nell'articolo <a href="${deductionsHref.it}">Detrazioni fiscali per frontalieri in Italia</a>.</p>
         <h2>Per approfondire</h2>
         <p>Per una guida ancora più dettagliata su tabelle, aliquote e simulazioni, consulta la <a href="${pillarHref.it}">guida completa alla tassazione dei frontalieri 2026</a> oppure calcola il tuo netto con il <a href="${calcUrl}">calcolatore stipendio netto</a>.</p>`;
       if (locale === 'en') return `
@@ -977,9 +1114,9 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
         <h2>New Italy-Switzerland Agreement: old vs new cross-border workers</h2>
         <p>Old-worker status requires work as a tax cross-border worker in Ticino, Graubünden or Valais between 31 December 2018 and 17 July 2023, residence in a municipality in the 20 km border zone and, in principle, daily return home. Swiss employment income remains taxable exclusively in Switzerland. The 2033 deadline ends the 40% compensation paid by Switzerland to Italy, not exclusive Swiss taxation. For new workers meeting the agreement’s residence and return requirements, Switzerland levies 80% of the ordinary withholding tax and Italy taxes the income with credit for Swiss tax. The 80% is not an allocation of income between countries. Residence outside the qualifying municipality zone does not automatically qualify for the reduced Swiss rate. <a href="https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf">Source: FTA agreement and FAQ</a>.</p>
         <h2>Double taxation: how it's avoided</h2>
-        <p>The 1976 Italy-Switzerland double-taxation treaty ensures cross-border employment income isn't taxed twice: Italy grants a tax credit for taxes already paid in Switzerland, reported in the CE section of the 730/Redditi PF tax return.</p>
+        <p>The 1976 Italy-Switzerland double-taxation treaty ensures cross-border employment income isn't taxed twice: Italy grants a tax credit for taxes already paid in Switzerland, claimed in section G, line G4, of the 730 form; section CE is only for people who use the Redditi Persone fisiche form.</p>
         <h2>Deductible tax items</h2>
-        <p>Both Switzerland and Italy allow deductions that reduce taxable income: pension contributions (LPP, third pillar), medical expenses and, on the Italian side, expenses recognized by the Agenzia delle Entrate and the MEF in the tax return. See the full list in <a href="${deductionsHref.en}">Tax deductions for cross-border workers in Italy</a>.</p>
+        <p>In Switzerland, paying into pillar 3a does not reduce tax at source by itself. In Ticino, however, you can ask online, by 31 March of the following year, for a recalculation that takes account of 3a payments and second-pillar buy-ins, if at least 90% of your income is taxable in Switzerland. In Italy, people who declare their salary can claim the expenses recognized by the Agenzia delle Entrate. See the full list in <a href="${deductionsHref.en}">Tax deductions for cross-border workers in Italy</a>.</p>
         <h2>Go deeper</h2>
         <p>For a more detailed guide on tables, rates and simulations, see the <a href="${pillarHref.en}">complete 2026 cross-border taxation guide</a> or calculate your net salary with the <a href="${calcUrl}">net salary calculator</a>.</p>`;
       if (locale === 'de') return `
@@ -989,9 +1126,9 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
         <h2>Neues Abkommen Italien-Schweiz: alte und neue Grenzgänger</h2>
         <p>Der Status als alter Grenzgänger setzt eine Tätigkeit als steuerlicher Grenzgänger in Tessin, Graubünden oder Wallis zwischen dem 31. Dezember 2018 und dem 17. Juli 2023, Wohnsitz in einer Gemeinde der 20-km-Grenzzone und grundsätzlich tägliche Rückkehr voraus. Der Schweizer Arbeitslohn bleibt ausschliesslich in der Schweiz steuerpflichtig. 2033 endet die Ausgleichszahlung von 40% an Italien, nicht die ausschliessliche Schweizer Besteuerung. Bei neuen Grenzgängern, die Wohnsitz- und Rückkehrvoraussetzungen des Abkommens erfüllen, erhebt die Schweiz 80% der ordentlichen Quellensteuer; Italien besteuert das Einkommen unter Anrechnung der Schweizer Steuer. Die 80% sind keine Aufteilung des Einkommens zwischen den Staaten. Ein Wohnsitz ausserhalb der zugelassenen Gemeinden berechtigt nicht automatisch zum reduzierten Schweizer Satz. <a href="https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf">Quelle: ESTV, Abkommen und FAQ</a>.</p>
         <h2>Doppelbesteuerung: wie sie vermieden wird</h2>
-        <p>Das Doppelbesteuerungsabkommen Italien-Schweiz von 1976 stellt sicher, dass das Erwerbseinkommen von Grenzgängern nicht doppelt besteuert wird: Italien gewährt eine Steuergutschrift für bereits in der Schweiz bezahlte Steuern, einzutragen im Abschnitt CE der Steuererklärung 730/Redditi PF.</p>
+        <p>Das Doppelbesteuerungsabkommen Italien-Schweiz von 1976 stellt sicher, dass das Erwerbseinkommen von Grenzgängern nicht doppelt besteuert wird: Italien gewährt eine Steuergutschrift für bereits in der Schweiz bezahlte Steuern. Im Formular 730 kommt sie in Abschnitt G, Zeile G4; der Abschnitt CE gilt nur für das Formular Redditi Persone fisiche.</p>
         <h2>Abzugsfähige Steuerposten</h2>
-        <p>Sowohl in der Schweiz als auch in Italien gibt es abzugsfähige Posten, die das steuerbare Einkommen reduzieren: Vorsorgebeiträge (BVG, dritte Säule), Arztkosten und, auf italienischer Seite, von der Agenzia delle Entrate und dem MEF in der Steuererklärung anerkannte Aufwendungen. Die vollständige Liste finden Sie im Artikel <a href="${deductionsHref.de}">Steuerabzüge für Grenzgänger in Italien</a>.</p>
+        <p>In der Schweiz senken Einzahlungen in die Säule 3a die Quellensteuer nicht automatisch. Im Tessin kann man aber bis zum 31. März des Folgejahres online eine Neuberechnung für 3a-Einzahlungen und Einkäufe in die zweite Säule verlangen, wenn mindestens 90 % der Einkünfte in der Schweiz steuerbar sind. In Italien können Personen, die ihren Lohn deklarieren, die von der Agenzia delle Entrate anerkannten Aufwendungen geltend machen. Die vollständige Liste finden Sie im Artikel <a href="${deductionsHref.de}">Steuerabzüge für Grenzgänger in Italien</a>.</p>
         <h2>Mehr erfahren</h2>
         <p>Für einen noch detaillierteren Ratgeber zu Tabellen, Sätzen und Simulationen siehe den <a href="${pillarHref.de}">vollständigen Ratgeber Grenzgänger-Besteuerung 2026</a> oder berechnen Sie Ihr Nettogehalt mit dem <a href="${calcUrl}">Nettogehalts-Rechner</a>.</p>`;
       return `
@@ -1001,33 +1138,33 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
         <h2>Nouvel accord Italie-Suisse : anciens et nouveaux frontaliers</h2>
         <p>Le statut d’ancien frontalier suppose une activité de frontalier fiscal au Tessin, dans les Grisons ou en Valais entre le 31 décembre 2018 et le 17 juillet 2023, une résidence dans une commune de la zone des 20 km et un retour en principe quotidien. Le salaire suisse reste imposable exclusivement en Suisse. En 2033 prend fin la compensation de 40% versée à l’Italie, et non l’imposition exclusive en Suisse. Pour les nouveaux frontaliers remplissant les conditions de résidence et de retour de l’accord, la Suisse prélève 80% de l’impôt à la source ordinaire et l’Italie impose le revenu avec un crédit pour l’impôt suisse. Les 80% ne sont pas une répartition du revenu entre États. Une résidence hors des communes admises ne donne pas automatiquement droit au taux suisse réduit. <a href="https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf">Source : AFC, accord et FAQ</a>.</p>
         <h2>Double imposition : comment elle est évitée</h2>
-        <p>La convention italo-suisse contre les doubles impositions, signée le 9 mars 1976, garantit que le revenu du travail frontalier n'est pas taxé deux fois : l'Italie accorde un crédit d'impôt pour les impôts déjà payés en Suisse, à reporter dans le cadre CE de la déclaration 730/Redditi PF.</p>
+        <p>La convention italo-suisse contre les doubles impositions, signée le 9 mars 1976, garantit que le revenu du travail frontalier n'est pas taxé deux fois : l'Italie accorde un crédit d'impôt pour les impôts déjà payés en Suisse. Dans le formulaire 730, il va dans le cadre G, ligne G4 ; le cadre CE ne concerne que le formulaire Redditi Persone fisiche.</p>
         <h2>Déductions fiscales</h2>
-        <p>La Suisse comme l'Italie prévoient des postes déductibles qui réduisent le revenu imposable : cotisations de prévoyance (LPP, 3e pilier), frais médicaux et, côté italien, charges reconnues par l'Agenzia delle Entrate et le MEF dans la déclaration de revenus. La liste complète figure dans l'article <a href="${deductionsHref.fr}">Déductions fiscales pour frontaliers en Italie</a>.</p>
+        <p>En Suisse, verser dans le pilier 3a ne réduit pas à lui seul l'impôt à la source. Au Tessin, on peut toutefois demander en ligne, jusqu'au 31 mars de l'année suivante, un nouveau calcul pour les versements 3a et les rachats dans le deuxième pilier, si au moins 90 % des revenus sont imposables en Suisse. En Italie, ceux qui déclarent leur salaire peuvent faire valoir les charges reconnues par l'Agenzia delle Entrate. La liste complète figure dans l'article <a href="${deductionsHref.fr}">Déductions fiscales pour frontaliers en Italie</a>.</p>
         <h2>Pour aller plus loin</h2>
         <p>Pour un guide encore plus détaillé sur les barèmes, taux et simulations, consultez le <a href="${pillarHref.fr}">guide complet de la fiscalité des frontaliers 2026</a> ou calculez votre salaire net avec le <a href="${calcUrl}">calculateur de salaire net</a>.</p>`;
     },
     faqItems: (locale, _data) => {
       if (locale === 'it') return [
-        { q: 'Chi tassa lo stipendio di un frontaliere, Italia o Svizzera?', a: 'L\'imposta sul reddito da lavoro viene trattenuta alla fonte solo in Svizzera. L\'Italia evita la doppia imposizione riconoscendo un credito d\'imposta nel quadro CE del modello 730.' },
+        { q: 'Chi tassa lo stipendio di un frontaliere, Italia o Svizzera?', a: 'Per un vecchio frontaliere soltanto la Svizzera. Per un nuovo frontaliere tutte e due: la Svizzera trattiene l\'imposta alla fonte, l\'Italia calcola l\'IRPEF e scala il credito per l\'imposta svizzera (nel modello 730, quadro G, rigo G4).' },
         { q: 'Cosa cambia tra vecchi e nuovi frontalieri?', a: 'Lo status di vecchio frontaliere richiede attività come frontaliere fiscale in Ticino, Grigioni o Vallese tra il 31 dicembre 2018 e il 17 luglio 2023, residenza in un Comune della fascia di 20 km e rientro in linea di principio quotidiano. Il reddito di lavoro svizzero resta tassato esclusivamente in Svizzera. Il 2033 riguarda la fine della compensazione del 40% versata dalla Svizzera all’Italia, non la fine della tassazione esclusiva. I nuovi frontalieri ammessi dall’accordo pagano in Svizzera l’80% dell’ordinaria imposta alla fonte e in Italia l’IRPEF con credito per le imposte svizzere; non si tratta di una divisione del gettito 80/20.' },
         { q: 'Quando è entrato in vigore il Nuovo Accordo fiscale?', a: 'Il Nuovo Accordo è stato firmato il 23 dicembre 2020 ed è in vigore dal 17 luglio 2023 e si applica dal 1° gennaio 2024, ratificato in Italia con la Legge 83/2023.' },
         { q: 'Come si evita la doppia imposizione?', a: 'Grazie alla Convenzione Italia-Svizzera del 9 marzo 1976: l\'Italia riconosce un credito d\'imposta per le imposte già pagate in Svizzera.' },
       ];
       if (locale === 'en') return [
-        { q: 'Who taxes a cross-border worker\'s salary, Italy or Switzerland?', a: 'Employment income tax is withheld at source only in Switzerland. Italy avoids double taxation by granting a tax credit in the CE section of the 730 return.' },
+        { q: 'Who taxes a cross-border worker\'s salary, Italy or Switzerland?', a: 'For old cross-border workers, only Switzerland. For new ones, both: Switzerland withholds tax at source, Italy calculates income tax and deducts the credit for Swiss tax (section G, line G4, of the 730 form).' },
         { q: 'What changes between old and new cross-border workers?', a: 'Old-worker status requires work as a tax cross-border worker in Ticino, Graubünden or Valais between 31 December 2018 and 17 July 2023, residence in a municipality in the 20 km border zone and, in principle, daily return home. Swiss employment income remains taxable exclusively in Switzerland. The 2033 deadline ends the 40% compensation paid by Switzerland to Italy, not exclusive Swiss taxation. New workers qualifying under the agreement pay 80% of ordinary Swiss withholding tax and Italian IRPEF with credit for Swiss taxes; this is not an 80/20 split of tax revenue.' },
         { q: 'When did the New Tax Agreement come into force?', a: 'The New Agreement was signed on 23 December 2020 and has been in force since 17 July 2023 and applies from 1 January 2024, ratified in Italy by Law 83/2023.' },
         { q: 'How is double taxation avoided?', a: 'Through the 9 March 1976 Italy-Switzerland treaty: Italy grants a tax credit for taxes already paid in Switzerland.' },
       ];
       if (locale === 'de') return [
-        { q: 'Wer besteuert das Gehalt eines Grenzgängers, Italien oder die Schweiz?', a: 'Die Erwerbseinkommensteuer wird nur in der Schweiz an der Quelle einbehalten. Italien vermeidet Doppelbesteuerung durch eine Steuergutschrift im Abschnitt CE der Steuererklärung 730.' },
+        { q: 'Wer besteuert das Gehalt eines Grenzgängers, Italien oder die Schweiz?', a: 'Bei alten Grenzgängern nur die Schweiz. Bei neuen Grenzgängern beide: Die Schweiz zieht die Quellensteuer ab, Italien berechnet die IRPEF und rechnet die Schweizer Steuer an (im Formular 730 Abschnitt G, Zeile G4).' },
         { q: 'Was ändert sich zwischen alten und neuen Grenzgängern?', a: 'Der Status als alter Grenzgänger setzt eine Tätigkeit als steuerlicher Grenzgänger in Tessin, Graubünden oder Wallis zwischen dem 31. Dezember 2018 und dem 17. Juli 2023, Wohnsitz in einer Gemeinde der 20-km-Grenzzone und grundsätzlich tägliche Rückkehr voraus. Der Schweizer Arbeitslohn bleibt ausschliesslich in der Schweiz steuerpflichtig. 2033 endet die Ausgleichszahlung von 40% an Italien, nicht die ausschliessliche Schweizer Besteuerung. Neue Grenzgänger im Sinne des Abkommens zahlen 80% der ordentlichen Schweizer Quellensteuer sowie italienische IRPEF unter Anrechnung der Schweizer Steuer; dies ist keine Aufteilung des Steueraufkommens im Verhältnis 80/20.' },
         { q: 'Wann trat das neue Steuerabkommen in Kraft?', a: 'Das neue Abkommen wurde am 23. Dezember 2020 unterzeichnet , ist seit dem 17. Juli 2023 in Kraft und gilt seit dem 1. Januar 2024, ratifiziert in Italien mit Gesetz 83/2023.' },
         { q: 'Wie wird Doppelbesteuerung vermieden?', a: 'Durch das Abkommen Italien-Schweiz vom 9. März 1976: Italien gewährt eine Steuergutschrift für bereits in der Schweiz bezahlte Steuern.' },
       ];
       return [
-        { q: 'Qui taxe le salaire d\'un frontalier, l\'Italie ou la Suisse ?', a: 'L\'impôt sur le revenu du travail est retenu à la source uniquement en Suisse. L\'Italie évite la double imposition en accordant un crédit d\'impôt dans le cadre CE de la déclaration 730.' },
+        { q: 'Qui taxe le salaire d\'un frontalier, l\'Italie ou la Suisse ?', a: 'Pour un ancien frontalier, uniquement la Suisse. Pour un nouveau frontalier, les deux : la Suisse prélève l\'impôt à la source, l\'Italie calcule l\'IRPEF et impute le crédit pour l\'impôt suisse (dans le formulaire 730, cadre G, ligne G4).' },
         { q: 'Que change-t-il entre anciens et nouveaux frontaliers ?', a: 'Le statut d’ancien frontalier suppose une activité de frontalier fiscal au Tessin, dans les Grisons ou en Valais entre le 31 décembre 2018 et le 17 juillet 2023, une résidence dans une commune de la zone des 20 km et un retour en principe quotidien. Le salaire suisse reste imposable exclusivement en Suisse. En 2033 prend fin la compensation de 40% versée à l’Italie, et non l’imposition exclusive en Suisse. Les nouveaux frontaliers admis par l’accord paient 80% de l’impôt suisse à la source ordinaire et l’IRPEF italien avec crédit pour l’impôt suisse ; il ne s’agit pas d’un partage des recettes fiscales 80/20.' },
         { q: 'Quand le nouvel accord fiscal est-il entré en vigueur ?', a: 'Le nouvel accord a été signé le 23 décembre 2020 , est en vigueur depuis le 17 juillet 2023 et s\'applique depuis le 1er janvier 2024, ratifié en Italie par la loi 83/2023.' },
         { q: 'Comment la double imposition est-elle évitée ?', a: 'Grâce à la convention italo-suisse du 9 mars 1976 : l\'Italie accorde un crédit d\'impôt pour les impôts déjà payés en Suisse.' },
@@ -1245,7 +1382,7 @@ export function generateArticleHtml(
         <h2>Come usare questo articolo</h2>
         <p>Tre passaggi pratici per applicare i contenuti al tuo caso: (1) leggi la sezione introduttiva per capire la regola fiscale alla base, (2) confronta gli scenari numerici qui sotto con la tua situazione personale, (3) apri il <a href="${calcUrl}">calcolatore</a> e inserisci i tuoi dati reali — età, stato civile, figli, comune di residenza, lordo annuale — per ottenere la cifra netta esatta. Il calcolatore chiama lo stesso motore di questo articolo, quindi i risultati sono coerenti.</p>
         <h2>Limiti e variabili di contesto</h2>
-        <p>I valori in questo articolo sono indicativi e basati su un mese standard. Variabili che possono spostare significativamente il netto includono: tredicesima e quattordicesima, premi di produzione tassati separatamente, deducibilità dei contributi LPP volontari (3a colonna), agevolazioni per nuclei mono-reddito, pensionamento parziale, indennità ATU per disoccupazione frontaliera. Per il calcolo definitivo prima della firma di un contratto svizzero ti consigliamo di simulare anche con il <a href="${calcUrl}">calcolatore</a> di Frontaliere Ticino e di confrontare con il tuo commercialista italiano.</p>
+        <p>I valori in questo articolo sono indicativi e basati su un mese standard. Variabili che possono spostare significativamente il netto includono: tredicesima e quattordicesima, premi di produzione tassati separatamente, riscatti del secondo pilastro, agevolazioni per nuclei mono-reddito, pensionamento parziale. Per il calcolo definitivo prima della firma di un contratto svizzero ti consigliamo di simulare anche con il <a href="${calcUrl}">calcolatore</a> di Frontaliere Ticino e di confrontare con il tuo commercialista italiano.</p>
       </section>`;
     }
     if (locale === 'en') {
@@ -1255,7 +1392,7 @@ export function generateArticleHtml(
         <h2>How to use this article</h2>
         <p>Three practical steps: (1) read the opening section to understand the tax rule at play, (2) compare the numeric scenarios below with your personal situation, (3) open the <a href="${calcUrl}">calculator</a> and enter your real data — age, marital status, dependents, municipality of residence, gross annual salary — for an exact net figure. The calculator runs the same engine as this article, so the results stay consistent.</p>
         <h2>Limits and contextual variables</h2>
-        <p>The numbers in this article are indicative and based on a standard month. Variables that can meaningfully shift the net include: 13th- and 14th-month payments, productivity bonuses taxed separately, deductibility of voluntary LPP contributions (3rd pillar), single-earner household reliefs, phased retirement, ATU unemployment benefits for cross-border workers. Before signing a Swiss contract simulate with Frontaliere Ticino's <a href="${calcUrl}">calculator</a> and cross-check with your Italian tax advisor.</p>
+        <p>The numbers in this article are indicative and based on a standard month. Variables that can meaningfully shift the net include: 13th- and 14th-month payments, productivity bonuses taxed separately, second-pillar buy-ins, single-earner household reliefs, phased retirement. Before signing a Swiss contract simulate with Frontaliere Ticino's <a href="${calcUrl}">calculator</a> and cross-check with your Italian tax advisor.</p>
       </section>`;
     }
     if (locale === 'de') {
@@ -1265,7 +1402,7 @@ export function generateArticleHtml(
         <h2>So nutzen Sie diesen Artikel</h2>
         <p>Drei praktische Schritte: (1) lesen Sie den Einleitungsabschnitt, um die zugrunde liegende Steuerregel zu verstehen, (2) vergleichen Sie die Zahlenszenarien unten mit Ihrer persönlichen Situation, (3) öffnen Sie den <a href="${calcUrl}">Rechner</a> und geben Sie Ihre echten Daten ein — Alter, Zivilstand, Kinder, Wohngemeinde, Bruttojahreslohn — für die exakte Nettozahl. Der Rechner verwendet dieselbe Engine wie dieser Artikel, die Ergebnisse bleiben konsistent.</p>
         <h2>Grenzen und Kontextvariablen</h2>
-        <p>Die Zahlen sind indikativ und beruhen auf einem Standardmonat. Variablen, die das Netto merklich verschieben können: 13. und 14. Monatslohn, separat besteuerte Produktivitätsboni, Abzugsfähigkeit freiwilliger BVG-Beiträge (3. Säule), Vergünstigungen für Einverdienerhaushalte, Teilpensionierung, ATU-Arbeitslosenleistungen für Grenzgänger. Vor Unterzeichnung eines Schweizer Vertrags empfehlen wir die Simulation mit dem <a href="${calcUrl}">Rechner</a> von Frontaliere Ticino plus Abgleich mit Ihrem italienischen Steuerberater.</p>
+        <p>Die Zahlen sind indikativ und beruhen auf einem Standardmonat. Variablen, die das Netto merklich verschieben können: 13. und 14. Monatslohn, separat besteuerte Produktivitätsboni, Einkäufe in die zweite Säule, Vergünstigungen für Einverdienerhaushalte, Teilpensionierung. Vor Unterzeichnung eines Schweizer Vertrags empfehlen wir die Simulation mit dem <a href="${calcUrl}">Rechner</a> von Frontaliere Ticino plus Abgleich mit Ihrem italienischen Steuerberater.</p>
       </section>`;
     }
     return `<section class="methodology-block">
@@ -1274,7 +1411,7 @@ export function generateArticleHtml(
         <h2>Comment utiliser cet article</h2>
         <p>Trois étapes pratiques : (1) lire la section d'introduction pour comprendre la règle fiscale, (2) comparer les scénarios chiffrés avec votre situation personnelle, (3) ouvrir le <a href="${calcUrl}">calculateur</a> et saisir vos données réelles — âge, état civil, personnes à charge, commune de résidence, salaire brut annuel — pour le net exact. Le calculateur utilise le même moteur que cet article, les résultats restent cohérents.</p>
         <h2>Limites et variables contextuelles</h2>
-        <p>Les chiffres sont indicatifs et basés sur un mois standard. Variables susceptibles de modifier sensiblement le net : 13e et 14e mois, primes de productivité imposées séparément, déductibilité des cotisations LPP volontaires (3e pilier), réductions pour foyers mono-revenu, retraite partielle, allocations ATU pour les frontaliers. Avant la signature d'un contrat suisse, simulez avec le <a href="${calcUrl}">calculateur</a> de Frontaliere Ticino puis comparez avec votre fiscaliste italien.</p>
+        <p>Les chiffres sont indicatifs et basés sur un mois standard. Variables susceptibles de modifier sensiblement le net : 13e et 14e mois, primes de productivité imposées séparément, rachats dans le deuxième pilier, réductions pour foyers mono-revenu, retraite partielle. Avant la signature d'un contrat suisse, simulez avec le <a href="${calcUrl}">calculateur</a> de Frontaliere Ticino puis comparez avec votre fiscaliste italien.</p>
       </section>`;
   })();
 

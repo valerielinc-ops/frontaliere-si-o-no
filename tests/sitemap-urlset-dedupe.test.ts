@@ -21,7 +21,7 @@ import {
   syncAuthoritativeJobSitemapIndex,
   writeShardsToDist,
 } from '../scripts/lib/sitemap-shard.mjs';
-import { SITEMAP_SHARD_CAP } from '../scripts/lib/sitemap-limits.mjs';
+import { JOBS_ROOT_SITEMAP_DEPLOY_CAP, SITEMAP_SHARD_CAP } from '../scripts/lib/sitemap-limits.mjs';
 import { dedupeUrlsetXmlByLoc } from '../build-plugins/shared/sitemapUrlsetDedupe';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -43,6 +43,13 @@ describe('emitSitemapXml — per-file <loc> dedup (#3516)', () => {
       primary: ['a', 'b'],
       overflow: ['c'],
     });
+  });
+
+  it('leaves the fast lane room in the root file for the batches between two deploys', () => {
+    // 100 batches of 47 offers, one Italian address each: about two days.
+    expect(SITEMAP_SHARD_CAP - JOBS_ROOT_SITEMAP_DEPLOY_CAP).toBeGreaterThanOrEqual(100 * 47);
+    const plugin = fs.readFileSync(new URL('../build-plugins/jobsSeoPagesPlugin.ts', import.meta.url), 'utf8');
+    expect(plugin).toMatch(/partitionSitemapUrlBlocks\(\s*sitemapUrlBlocks,\s*\{ capPerShard: JOBS_ROOT_SITEMAP_DEPLOY_CAP \}/u);
   });
 
   it('preserves two-decimal priorities when routing entries into canton shards', () => {

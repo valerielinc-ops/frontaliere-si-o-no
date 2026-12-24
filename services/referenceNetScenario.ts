@@ -1,4 +1,5 @@
 import { calculateSimulation } from './calculationService';
+import { TI_WITHHOLDING_TARIFF_YEAR, type TicinoWithholdingTaxYear } from './ticinoTariffYear';
 import { DEFAULT_EXCHANGE_RATE, DEFAULT_EXCHANGE_RATE_DATE, DEFAULT_INPUTS } from '../constants';
 
 /** Lordo dello scenario di riferimento citato nelle pagine del sito. */
@@ -19,6 +20,8 @@ export type ReferenceNetScenario = {
  oldNetMonthlyCHF: number;
  rate: number;
  rateDate: string;
+ /** Anno della tariffa ticinese usata: chi cita le cifre scrive questo. */
+ tariffYear: TicinoWithholdingTaxYear;
 };
 
 /**
@@ -29,12 +32,14 @@ export type ReferenceNetScenario = {
 export function buildReferenceNetScenario(
  rate: number = DEFAULT_EXCHANGE_RATE,
  rateDate: string = DEFAULT_EXCHANGE_RATE_DATE,
+ tariffYear: TicinoWithholdingTaxYear = TI_WITHHOLDING_TARIFF_YEAR,
 ): ReferenceNetScenario {
  const base = {
   ...DEFAULT_INPUTS,
   annualIncomeCHF: REFERENCE_GROSS_CHF,
   healthInsuranceCHF: 0,
   customExchangeRate: rate,
+  ticinoWithholdingTaxYear: tariffYear,
  };
  const next = calculateSimulation({ ...base, frontierWorkerType: 'NEW' }).itResident;
  const old = calculateSimulation({ ...base, frontierWorkerType: 'OLD' }).itResident;
@@ -55,5 +60,6 @@ export function buildReferenceNetScenario(
   oldNetMonthlyCHF: old.netIncomeMonthly,
   rate,
   rateDate,
+  tariffYear,
  };
 }

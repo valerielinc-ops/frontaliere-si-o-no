@@ -9,8 +9,17 @@ import {
   _internal,
   type SalaryLocale,
 } from '../../build-plugins/shared/salaryLandingShell';
+import {
+  annualPremiumCHF,
+  PERMIT_BREAK_EVEN,
+  permitBreakEvenCopy,
+  permitNets,
+} from '../../build-plugins/shared/permitBreakEven';
 import { DEFAULT_INPUTS } from '../../constants';
 import { calculateSimulation } from '../../services/calculationService';
+
+// Cifre attese scritte per la tariffa 2026: la build dei test resta su quell'anno.
+vi.mock('@/build-plugins/shared/buildTariffYear', () => ({ BUILD_TARIFF_YEAR: 2026 }));
 
 describe('salaryLandingShell · resolver', () => {
   it('matches every IT hub path emitted under /calcola-stipendio/* (per sitemap-pages.xml)', () => {
@@ -56,8 +65,8 @@ describe('salaryLandingShell · resolver', () => {
     const cases: Array<{ path: string; eyebrowSubstr: string; columns: number; tiles: number }> = [
       { path: '/calcola-stipendio/confronto-netto-2025-2026-entro-20km', eyebrowSubstr: 'Entro 20 km', columns: 3, tiles: 3 },
       { path: '/calcola-stipendio/confronto-netto-2025-2026-oltre-20km', eyebrowSubstr: 'Oltre 20 km', columns: 2, tiles: 3 },
-      { path: '/calcola-stipendio/confronto-permesso-g-vs-b-entro-20km', eyebrowSubstr: 'Permesso G vs B', columns: 4, tiles: 4 },
-      { path: '/calcola-stipendio/confronto-permesso-g-vs-b-oltre-20km', eyebrowSubstr: 'Permesso G vs B', columns: 4, tiles: 4 },
+      { path: '/calcola-stipendio/confronto-permesso-g-vs-b-entro-20km', eyebrowSubstr: 'Permesso G vs B', columns: 5, tiles: 4 },
+      { path: '/calcola-stipendio/confronto-permesso-g-vs-b-oltre-20km', eyebrowSubstr: 'Permesso G vs B', columns: 5, tiles: 4 },
     ];
     for (const c of cases) {
       const r = _internal.resolveScenarioData(c.path);
@@ -87,19 +96,19 @@ describe('salaryLandingShell · resolver', () => {
       { path: '/de/gehalt-berechnen/nettovergleich-2025-2026-ueber-20km', locale: 'de', columns: 2, tiles: 3 },
       { path: '/fr/calculer-salaire/comparaison-net-2025-2026-plus-20km', locale: 'fr', columns: 2, tiles: 3 },
       // confronto-permesso-g-vs-b-entro-20km
-      { path: '/en/calculate-salary/permit-g-vs-b-comparison-within-20km', locale: 'en', columns: 4, tiles: 4 },
-      { path: '/de/gehalt-berechnen/vergleich-bewilligung-g-vs-b-bis-20km', locale: 'de', columns: 4, tiles: 4 },
-      { path: '/fr/calculer-salaire/comparaison-permis-g-vs-b-moins-20km', locale: 'fr', columns: 4, tiles: 4 },
+      { path: '/en/calculate-salary/permit-g-vs-b-comparison-within-20km', locale: 'en', columns: 5, tiles: 4 },
+      { path: '/de/gehalt-berechnen/vergleich-bewilligung-g-vs-b-bis-20km', locale: 'de', columns: 5, tiles: 4 },
+      { path: '/fr/calculer-salaire/comparaison-permis-g-vs-b-moins-20km', locale: 'fr', columns: 5, tiles: 4 },
       // confronto-permesso-g-vs-b-oltre-20km
-      { path: '/en/calculate-salary/permit-g-vs-b-comparison-over-20km', locale: 'en', columns: 4, tiles: 4 },
-      { path: '/de/gehalt-berechnen/vergleich-bewilligung-g-vs-b-ueber-20km', locale: 'de', columns: 4, tiles: 4 },
-      { path: '/fr/calculer-salaire/comparaison-permis-g-vs-b-plus-20km', locale: 'fr', columns: 4, tiles: 4 },
+      { path: '/en/calculate-salary/permit-g-vs-b-comparison-over-20km', locale: 'en', columns: 5, tiles: 4 },
+      { path: '/de/gehalt-berechnen/vergleich-bewilligung-g-vs-b-ueber-20km', locale: 'de', columns: 5, tiles: 4 },
+      { path: '/fr/calculer-salaire/comparaison-permis-g-vs-b-plus-20km', locale: 'fr', columns: 5, tiles: 4 },
     ];
     for (const c of cases) {
       const r = _internal.resolveScenarioData(c.path);
       expect(r.locale, `wrong locale for ${c.path}`).toBe(c.locale);
       // Rule comparisons use 3 columns within the zone and 2 outside it;
-      // G/B comparisons retain 4 numeric columns. Never use the generic default, which would
+      // G/B comparisons use 5 numeric columns: SSN and LAMal for G, LAMal for B. Never use the generic default, which would
       // catch unknown paths under /{locale}/{salary-hub}/anything.
       expect(r.data.table?.headers.length, `missing comparison table for ${c.path}`).toBe(c.columns);
       expect(r.data.tiles.length, `wrong tile count for ${c.path}`).toBe(c.tiles);
@@ -376,6 +385,98 @@ describe('salaryLandingShell · salary-tier variants derive from calculateSimula
   it('over-20km hub table delta equals the difference of the two rounded cells (no visible arithmetic contradiction)', () => {
     for (const row of _internal.OVER20_ROWS) {
       expect(row.delta).toBe(row.over - row.within);
+    }
+  });
+});
+
+describe('salaryLandingShell · permesso G vs B dal motore', () => {
+  const PAGES = [
+    { zone: 'WITHIN_20KM', locale: 'it', path: '/calcola-stipendio/confronto-permesso-g-vs-b-entro-20km' },
+    { zone: 'WITHIN_20KM', locale: 'en', path: '/en/calculate-salary/permit-g-vs-b-comparison-within-20km' },
+    { zone: 'WITHIN_20KM', locale: 'de', path: '/de/gehalt-berechnen/vergleich-bewilligung-g-vs-b-bis-20km' },
+    { zone: 'WITHIN_20KM', locale: 'fr', path: '/fr/calculer-salaire/comparaison-permis-g-vs-b-moins-20km' },
+    { zone: 'OVER_20KM', locale: 'it', path: '/calcola-stipendio/confronto-permesso-g-vs-b-oltre-20km' },
+    { zone: 'OVER_20KM', locale: 'en', path: '/en/calculate-salary/permit-g-vs-b-comparison-over-20km' },
+    { zone: 'OVER_20KM', locale: 'de', path: '/de/gehalt-berechnen/vergleich-bewilligung-g-vs-b-ueber-20km' },
+    { zone: 'OVER_20KM', locale: 'fr', path: '/fr/calculer-salaire/comparaison-permis-g-vs-b-plus-20km' },
+    { zone: 'WITHIN_20KM', locale: 'it', path: '/calcola-stipendio/simula-cambio-residenza' },
+  ] as const;
+
+  it('al pareggio i due netti coincidono, pagata la cassa malati', () => {
+    for (const zone of ['WITHIN_20KM', 'OVER_20KM'] as const) {
+      const { single, family } = PERMIT_BREAK_EVEN[zone];
+      for (const [household, bound, gross] of [
+        ['single', 'low', single.low],
+        ['single', 'high', single.high],
+        ['family-one-income', 'low', family.low],
+        ['family-two-incomes', 'high', family.high],
+      ] as const) {
+        const { g, b } = permitNets(gross, zone, household);
+        // L'arrotondamento a 500 CHF di lordo sposta la differenza di poche decine di franchi.
+        expect(Math.abs(b - annualPremiumCHF(household, bound) - g), `${zone} ${household} ${bound}`).toBeLessThan(120);
+      }
+      expect(single.low).toBeLessThan(single.high);
+      expect(family.low).toBeGreaterThan(single.high);
+    }
+  });
+
+  it('per il vecchio frontaliere entro 20 km il netto G resta sopra il B dopo la cassa malati', () => {
+    for (const annualIncomeCHF of [50000, 80000, 120000]) {
+      const old = calculateSimulation({
+        ...DEFAULT_INPUTS, annualIncomeCHF, healthInsuranceCHF: 0, expensesIT: [], expensesCH: [],
+        frontierWorkerType: 'OLD', distanceZone: 'WITHIN_20KM',
+      });
+      expect(old.itResident.netIncomeAnnual).toBeGreaterThan(old.chResident.netIncomeAnnual - annualPremiumCHF('single', 'low'));
+    }
+  });
+
+  it.each(PAGES)('$path mostra pareggio e casi calcolati, nessuna soglia', ({ zone, locale, path }) => {
+    const { data } = _internal.resolveScenarioData(path);
+    const copy = permitBreakEvenCopy(locale, zone);
+    expect(data.table).toEqual(copy.table);
+    expect(data.table!.rows.some((row) => row.emphasized)).toBe(false);
+    expect(data.tiles.map((tile) => tile.value)).toContain(copy.singleTile);
+    expect(data.advice).toContain(copy.advice);
+    const visible = JSON.stringify(data);
+    expect(visible).not.toMatch(/80k|60k|3-7k|80[.,  ]000\+|3[.,  ]000\/(?:anno|year|Jahr|an)|quasi sempre|almost always|fast immer|presque toujours|undefined|NaN/);
+  });
+
+  it('le pagine G / B non legano il permesso a una distanza e il 730 usa il rigo G4 (S6, D2 e D22)', () => {
+    for (const { path } of PAGES.filter(({ path }) => !path.includes('cambio-residenza'))) {
+      const { data } = _internal.resolveScenarioData(path);
+      const visible = JSON.stringify({ ...data, ctaPrimary: data.ctaPrimary.label, ctaSecondary: data.ctaSecondary?.label });
+      expect(visible, path).not.toMatch(/20\s?km/i);
+    }
+    for (const path of [
+      '/calcola-stipendio/confronto-netto-2025-2026-entro-20km',
+      '/en/calculate-salary/net-comparison-2025-2026-within-20km',
+      '/de/gehalt-berechnen/nettovergleich-2025-2026-bis-20km',
+      '/fr/calculer-salaire/comparaison-net-2025-2026-moins-20km',
+    ]) {
+      const answer = _internal.resolveScenarioData(path).data.faqs!.map((faq) => faq.a).find((a) => a.includes('730'));
+      expect(answer, path).toMatch(/G4/);
+      expect(answer, path).toMatch(/Redditi Persone fisiche/);
+    }
+  });
+
+  it('la differenza di ogni riga torna con le cifre mostrate', () => {
+    for (const { cases } of Object.values(PERMIT_BREAK_EVEN)) {
+      for (const row of cases) {
+        expect(row.gapLow).toBe(row.bLow - row.g);
+        expect(row.gapHigh).toBe(row.bHigh - row.g);
+      }
+    }
+  });
+
+  it("l'offerta oltre 20 km non cita più una soglia di CHF 90.000", () => {
+    for (const [locale, path] of [
+      ['it', '/calcola-stipendio/confronto-netto-2025-2026-oltre-20km'],
+      ['en', '/en/calculate-salary/net-comparison-2025-2026-over-20km'],
+      ['de', '/de/gehalt-berechnen/nettovergleich-2025-2026-ueber-20km'],
+      ['fr', '/fr/calculer-salaire/comparaison-net-2025-2026-plus-20km'],
+    ] as const) {
+      const { data } = _internal.resolveScenarioData(path);
+      expect(data.faqs!.map((faq) => faq.a), path).toContain(permitBreakEvenCopy(locale, 'OVER_20KM').offerAnswer);
     }
   });
 });

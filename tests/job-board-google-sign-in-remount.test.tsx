@@ -121,6 +121,8 @@ beforeEach(() => {
   localStorage.clear();
   sessionStorage.clear();
   vi.mocked(getConfigValue).mockResolvedValue('google-client-id');
+  // The second, unmocked import described below fetches the public config itself.
+  vi.stubGlobal('fetch', vi.fn(async () => new Response(JSON.stringify({ GOOGLE_OAUTH_CLIENT_ID: 'google-client-id' }))));
   window.history.replaceState({}, '', `/cerca-lavoro-ticino/${slug}/`);
   const script = document.createElement('script');
   script.src = 'https://accounts.google.com/gsi/client';

@@ -5,6 +5,7 @@ import { useNavigation } from '@/services/NavigationContext';
 import { useTabContent } from '@/services/TabContentContext';
 import { SkeletonComparator } from '@/components/shared/Skeletons';
 import DataFreshness from '@/components/shared/DataFreshness';
+import { TitledSection, ToolSuspense } from '@/components/shared/StaticPageFrame';
 
 const AdSenseBanner = lazyRetry(() => import('@/components/shared/AdSenseBanner'));
 import { AD_SLOTS } from '@/services/adsenseSlots';
@@ -21,9 +22,11 @@ export default function VitaTabContent() {
 
  return (
  <div className="max-w-7xl mx-auto">
+ <TitledSection title={(
  <div data-speakable>
  <h1 className="text-base sm:text-2xl font-bold font-display text-heading mb-2 sm:mb-4">{t(vitaSubTab === 'municipalities' ? 'guide.tabs.municipalities' : 'seoContent.vita.title')}</h1>
  </div>
+ )}>
  <DataFreshness dateKind="reviewed" source={t('freshness.source.bfs')} sourceUrl={`https://www.bfs.admin.ch/${locale}/`} variant="badge" />
  <Suspense fallback={<div className="min-h-[44px]" />}>
  <SeoContentBlock context="vita" />
@@ -33,7 +36,7 @@ export default function VitaTabContent() {
  ) : vitaSubTab === 'living-it' ? (
  <FrontierGuide activeSection="living-it" />
  ) : vitaSubTab === 'companies' ? (
- <Suspense fallback={<SkeletonComparator />}><TicinoCompanies /></Suspense>
+ <ToolSuspense fallback={<SkeletonComparator />}><TicinoCompanies /></ToolSuspense>
  ) : vitaSubTab === 'schools' ? (
  <FrontierGuide activeSection="schools" />
  ) : vitaSubTab === 'nursery' ? (
@@ -50,6 +53,7 @@ export default function VitaTabContent() {
  <Suspense fallback={null}>
  <AdSenseBanner adSlot={AD_SLOTS.ARTICLE_END_MULTIPLEX.slot} adFormat={AD_SLOTS.ARTICLE_END_MULTIPLEX.format} className="mt-8 mb-4" />
  </Suspense>
+ </TitledSection>
  </div>
  );
 }

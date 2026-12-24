@@ -38,6 +38,8 @@ export interface ComparisonsHubCopy {
   tSalaryColIt: string;
   tSalaryColRatio: string;
   tSalaryFooter: string;
+  /** Description of the CSV of /report/frontalieri-2026/ linked as Dataset. */
+  salaryDatasetDescription: string;
 
   tTaxCaption: string;
   tTaxColScenario: string;
@@ -125,7 +127,8 @@ const IT: ComparisonsHubCopy = {
   tSalaryColCh: 'Mediana CH (CHF)',
   tSalaryColIt: `Mediana IT (non disponibile)`,
   tSalaryColRatio: 'Ratio IT/CH',
-  tSalaryFooter: `Fonte: panel degli annunci ticinesi del 2026, condiviso con il CSV del report annuale. Solo range dichiarati, CHF e periodo annuale espliciti; almeno dieci osservazioni per settore. Le colonne italiane e il rapporto restano indisponibili senza un panel comparabile. Nessun cambio o rapporto di settore viene presunto.`,
+  tSalaryFooter: `Fonte: annunci ticinesi del 2026. Solo range dichiarati, CHF e periodo annuale espliciti; almeno dieci osservazioni per settore. Le colonne italiane e il rapporto restano indisponibili senza un panel comparabile. Nessun cambio o rapporto di settore viene presunto.`,
+  salaryDatasetDescription: `Salari in Ticino per settore: mediana ufficiale UST/RSS per divisione economica e stima del sito sugli annunci.`,
 
   tTaxCaption: `Tabella 2 — Scenari da simulare: prelievo fiscale non calcolato in questa tabella`,
   tTaxColScenario: 'Scenario',
@@ -159,7 +162,7 @@ const IT: ComparisonsHubCopy = {
     { area: 'Pensione 2° pilastro', ch: 'LPP obbligatorio per salari >CHF 22.680. Aliquote 7-18% ripartite a metà datore/dipendente.', it: 'TFR obbligatorio ~6,91%; fondi pensione (es. Cometa, Fondapi) facoltativi con contributo datoriale variabile.' },
     { area: 'Disoccupazione', ch: 'AD 2,2% stipendio <CHF 148.200 (metà datore, metà dipendente). Indennità 70-80%, 260-520 giorni.', it: 'NASpI calcolata 75%+25% della retribuzione media, max 24 mesi per soggetti sopra 55 anni. Finanziata via contributo datoriale.' },
     { area: 'Infortunio sul lavoro', ch: 'LAINF 0,75-3,5% (datore). Copertura 80% salario.', it: 'INAIL 0,4-13% (datore) a seconda del rischio. Indennità giornaliera 60-75%.' },
-    { area: 'Assegni familiari', ch: 'Assegni cantonali TI: CHF 200-250/figlio fino a 16 anni, CHF 250-300 durante formazione.', it: 'Assegno unico universale €57-189 per figlio (ISEE-dipendente), fino a 21 anni per studenti.' },
+    { area: 'Assegni familiari', ch: 'Assegni cantonali TI: CHF 215 al mese per figlio fino a 16 anni, CHF 268 durante la formazione.', it: 'Assegno unico universale €57-189 per figlio (ISEE-dipendente), fino a 21 anni per studenti.' },
     { area: 'Maternità', ch: '14 settimane pagate all\'80% (max CHF 196/giorno) tramite IPG. +2 settimane paternità.', it: '5 mesi obbligatori all\'80% INPS. +10 giorni congedo paternità obbligatorio 2026.' },
   ],
 
@@ -249,7 +252,8 @@ const EN: ComparisonsHubCopy = {
   tSalaryColCh: 'Median CH (CHF)',
   tSalaryColIt: `IT median (unavailable)`,
   tSalaryColRatio: 'Ratio IT/CH',
-  tSalaryFooter: `Source: 2026 Ticino listings, shared with the annual report CSV. Only reported ranges with explicit CHF currency and annual period; at least ten observations per sector. Italian values and ratios remain unavailable without a comparable panel. No exchange rate or sector ratio is assumed.`,
+  tSalaryFooter: `Source: 2026 Ticino listings. Only reported ranges with explicit CHF currency and annual period; at least ten observations per sector. Italian values and ratios remain unavailable without a comparable panel. No exchange rate or sector ratio is assumed.`,
+  salaryDatasetDescription: `Wages in Ticino by sector: official FSO/RSS median by economic division and the site estimate from job ads.`,
 
   tTaxCaption: `Table 2 — Scenarios to simulate: tax burden not calculated in this table`,
   tTaxColScenario: 'Scenario',
@@ -283,7 +287,7 @@ const EN: ComparisonsHubCopy = {
     { area: '2nd pillar pension', ch: 'LPP mandatory for salaries >CHF 22,680. Rates 7-18% split 50/50.', it: 'TFR mandatory ~6.91%; private pension funds optional with employer match.' },
     { area: 'Unemployment', ch: 'AD 2.2% for salaries <CHF 148,200 (50/50). Benefits 70-80%, 260-520 days.', it: 'NASpI 75%+25% of average salary, up to 24 months for workers over 55. Employer-funded.' },
     { area: 'Workplace accident', ch: 'LAINF 0.75-3.5% (employer). 80% salary coverage.', it: 'INAIL 0.4-13% (employer) risk-dependent. Daily indemnity 60-75%.' },
-    { area: 'Family allowance', ch: 'Cantonal TI: CHF 200-250/child to age 16, CHF 250-300 during formation.', it: 'Universal allowance €57-189/child (ISEE-dependent), up to age 21 for students.' },
+    { area: 'Family allowance', ch: 'Cantonal TI: CHF 215 a month per child to age 16, CHF 268 during training.', it: 'Universal allowance €57-189/child (ISEE-dependent), up to age 21 for students.' },
     { area: 'Maternity', ch: '14 weeks at 80% (max CHF 196/day) via IPG. +2 weeks paternity.', it: '5 months mandatory at 80% INPS. +10 days mandatory paternity leave 2026.' },
   ],
 
@@ -373,7 +377,8 @@ const DE: ComparisonsHubCopy = {
   tSalaryColCh: 'Median CH (CHF)',
   tSalaryColIt: `IT-Median (nicht verfügbar)`,
   tSalaryColRatio: 'Verhältnis IT/CH',
-  tSalaryFooter: `Quelle: Tessiner Anzeigen aus 2026, entsprechend dem CSV des Jahresberichts. Nur deklarierte Spannen mit ausdrücklicher CHF-Währung und Jahresperiode; mindestens zehn Beobachtungen je Branche. Italienische Werte und Verhältnisse fehlen ohne vergleichbares Panel. Kein Wechselkurs oder Branchenverhältnis wird unterstellt.`,
+  tSalaryFooter: `Quelle: Tessiner Anzeigen aus 2026. Nur deklarierte Spannen mit ausdrücklicher CHF-Währung und Jahresperiode; mindestens zehn Beobachtungen je Branche. Italienische Werte und Verhältnisse fehlen ohne vergleichbares Panel. Kein Wechselkurs oder Branchenverhältnis wird unterstellt.`,
+  salaryDatasetDescription: `Löhne im Tessin nach Branche: amtlicher Median BFS/LSE nach Wirtschaftsabteilung und Schätzung der Website aus Anzeigen.`,
 
   tTaxCaption: `Tabelle 2 — Zu simulierende Szenarien: Steuerlast hier nicht berechnet`,
   tTaxColScenario: 'Szenario',
@@ -407,7 +412,7 @@ const DE: ComparisonsHubCopy = {
     { area: '2. Säule Rente', ch: 'BVG ab CHF 22.680. Sätze 7-18% hälftig AG/AN.', it: 'TFR ~6,91%; Pensionsfonds freiwillig.' },
     { area: 'Arbeitslosigkeit', ch: 'ALV 2,2% (<CHF 148.200). Leistung 70-80%, 260-520 Tage.', it: 'NASpI 75%+25%, bis 24 Monate für Ü55.' },
     { area: 'Arbeitsunfall', ch: 'UVG 0,75-3,5% (AG). 80% Lohndeckung.', it: 'INAIL 0,4-13% (AG). Tagegeld 60-75%.' },
-    { area: 'Familienzulagen', ch: 'TI-kantonal: CHF 200-250/Kind bis 16, CHF 250-300 bei Ausbildung.', it: 'Einheitliche Zulage €57-189/Kind (ISEE-abhängig).' },
+    { area: 'Familienzulagen', ch: 'TI-kantonal: CHF 215 pro Kind und Monat bis 16, CHF 268 bei Ausbildung.', it: 'Einheitliche Zulage €57-189/Kind (ISEE-abhängig).' },
     { area: 'Mutterschaft', ch: '14 Wochen zu 80% (max CHF 196/Tag) via EO. +2 Wochen Vaterschaft.', it: '5 Monate obligatorisch 80% INPS. +10 Tage Vaterschaft 2026.' },
   ],
 
@@ -497,7 +502,8 @@ const FR: ComparisonsHubCopy = {
   tSalaryColCh: 'Médiane CH (CHF)',
   tSalaryColIt: `Médiane IT (indisponible)`,
   tSalaryColRatio: 'Ratio IT/CH',
-  tSalaryFooter: `Source : annonces tessinoises de 2026, identiques au panel du CSV annuel. Uniquement des fourchettes déclarées en CHF et à période annuelle explicites ; au moins dix observations par secteur. Valeurs italiennes et ratios restent indisponibles sans panel comparable. Aucun change ou ratio sectoriel n’est supposé.`,
+  tSalaryFooter: `Source : annonces tessinoises de 2026. Uniquement des fourchettes déclarées en CHF et à période annuelle explicites ; au moins dix observations par secteur. Valeurs italiennes et ratios restent indisponibles sans panel comparable. Aucun change ou ratio sectoriel n’est supposé.`,
+  salaryDatasetDescription: `Salaires au Tessin par secteur : médiane officielle OFS/ESS par division économique et estimation du site sur les annonces.`,
 
   tTaxCaption: `Tableau 2 — Scénarios à simuler : fiscalité non calculée dans ce tableau`,
   tTaxColScenario: 'Scénario',
@@ -531,7 +537,7 @@ const FR: ComparisonsHubCopy = {
     { area: 'Retraite 2e pilier', ch: 'LPP obligatoire >CHF 22.680. Taux 7-18% moitié/moitié.', it: 'TFR ~6,91% ; fonds privés facultatifs.' },
     { area: 'Chômage', ch: 'AC 2,2% (<CHF 148.200). Prestation 70-80%, 260-520 jours.', it: 'NASpI 75%+25%, jusqu\'à 24 mois pour 55+.' },
     { area: 'Accident du travail', ch: 'LAA 0,75-3,5% (employeur). Couverture 80%.', it: 'INAIL 0,4-13% (employeur). Indemnité 60-75%.' },
-    { area: 'Allocations familiales', ch: 'Cantonal TI : CHF 200-250/enfant jusqu\'à 16 ans.', it: 'Allocation unique €57-189/enfant (ISEE).' },
+    { area: 'Allocations familiales', ch: 'Cantonal TI : CHF 215 par enfant et par mois jusqu\'à 16 ans, CHF 268 en formation.', it: 'Allocation unique €57-189/enfant (ISEE).' },
     { area: 'Maternité', ch: '14 semaines 80% (max CHF 196/jour) via APG. +2 semaines paternité.', it: '5 mois obligatoires 80% INPS. +10 jours paternité 2026.' },
   ],
 

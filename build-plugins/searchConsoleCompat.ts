@@ -20,8 +20,9 @@ import {
 import { resolveFuelStation } from '../scripts/lib/fuel-station-aliases.mjs';
 import { isProfessionCantonPath } from './professionCantonData';
 import { isSalaryProfessionCantonPath } from './salaryProfessionCantonData';
-import { isProfessionCityPath } from './professionCityData';
+import { isWrittenProfessionCityPath } from './professionCityData';
 import { isHealthFacilityPath, isHealthFacilitySectionPath } from './healthFacilitiesData';
+import { isPublicAdminPath } from './shared/publicAdminPaths';
 import { WEEKLY_EMPLOYERS_SECTION } from './weeklyEmployersData';
 import { parseChCantonEmployersPath } from './weeklyEmployersChCantonPathsData';
 import { WEEKLY_EMPLOYERS_LEGACY_SECTION } from './shared/weeklyEmployersRoutes.mjs';
@@ -710,11 +711,20 @@ export function resolveSearchConsoleCompatTarget(
  }
 
  // Same self-map rationale as isProfessionCantonPath above, for the
- // (TI city × profession) family (professionCityLandings.ts, issue #4301):
- // professionCityData.ts's isProfessionCityPath already checks a
- // module-load-precomputed Map (PATH_INDEX), so this stays O(1) per call —
- // no per-call Set/Map construction inside the 150k+-path compat loop.
- if (isProfessionCityPath(path)) {
+ // (municipality × profession) family (professionCityLandings.ts). Only the
+ // addresses with a file: the published baseline plus what this build wrote.
+ // A Set lookup, so this stays O(1) per call inside the 150k+-path loop.
+ if (isWrittenProfessionCityPath(path)) {
+ return {
+ canonicalPath: ensureTrailingSlash(path),
+ kind: 'legacy',
+ locale,
+ };
+ }
+
+ // Public administration page of each canton (publicAdminCantonPages.ts):
+ // every build writes a page or a noindex,follow bridge at each address.
+ if (isPublicAdminPath(path)) {
  return {
  canonicalPath: ensureTrailingSlash(path),
  kind: 'legacy',

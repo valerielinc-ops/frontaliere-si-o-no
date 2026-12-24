@@ -61,20 +61,34 @@ function normalizeSourceText(value) {
     .toLowerCase();
 }
 
+/** The clean-up is stable after two passes on every stored description. */
+const MAX_CLEAN_UP_PASSES = 5;
+
 /**
- * The description as writeJobsCrawlerSlice stores it: the same two idempotent
- * clean-up steps it applies before writing. The baseline is a stored slice,
- * already cleaned; the records judged against it are this run's crawl, not
- * yet cleaned. Hashing them raw made every description the clean-up rewrites
+ * The description as writeJobsCrawlerSlice stores it: the same two clean-up
+ * steps it applies before writing. The baseline is a stored slice, already
+ * cleaned; the records judged against it are this run's crawl, not yet
+ * cleaned. Hashing them raw made every description the clean-up rewrites
  * — inline bullets split onto their own lines, section headers moved to a line
  * start, a duplicated paragraph dropped — look like a changed source
  * (2026-10-14, Decathlon: 45 of 45 live descriptions hashed differently raw,
  * 0 of 45 after the clean-up; the crawler flagged them and the slice writer
  * kept the flags as "source changed").
+ *
+ * Repeated until the text stops changing: one pass is not idempotent. On
+ * 2026-12-23 a second pass rewrote 583 of 35.035 stored descriptions, so the
+ * stored text (cleaned twice here) never hashed like the crawl of the same ad
+ * (cleaned once) and its flag came back on every crawl, 235 times in three
+ * days on records identical but for their timestamps.
  */
 function writtenDescription(value) {
-  const text = String(value ?? '');
-  return normalizeDescriptionBullets(cleanCrawlerArtifacts(text)) || '';
+  let text = String(value ?? '');
+  for (let pass = 0; pass < MAX_CLEAN_UP_PASSES; pass += 1) {
+    const cleaned = normalizeDescriptionBullets(cleanCrawlerArtifacts(text)) || '';
+    if (cleaned === text) break;
+    text = cleaned;
+  }
+  return text;
 }
 
 /**

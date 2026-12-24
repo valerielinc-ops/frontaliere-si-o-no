@@ -1,7 +1,7 @@
 {
   "key": "nefrocure",
   "label": "Centro Dialisi Nefrocure",
-  "generatedAt": "2026-12-22T22:51:02.825Z",
+  "generatedAt": "2026-12-23T23:04:03.185Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 9607,
-  "avgDurationMs": 9607,
+  "durationMs": 3556,
+  "avgDurationMs": 3556,
   "durationHistory": [
-    9607
+    3556
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -42,11 +42,11 @@
       "applyUrl": "https://nefrocure.ch/it/LAVORA%20CON%20NOI?jobid=46bbe33918cdb100#:~:text=Medico%20specializzato%20in%20Nefrologia%20(con%20numero%20RCC)",
       "source": "nefrocure-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-22T22:50:54.671Z",
+      "crawledAt": "2026-12-23T23:04:00.798Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T22:50:54.671Z",
+      "validThrough": "2027-03-20T23:04:00.798Z",
       "firstSeenAt": "2026-12-20T09:31:25.389Z",
       "category": "health",
       "experienceLevel": "mid",
@@ -69,5 +69,5 @@
       }
     }
   ],
-  "codeCommit": "cbf52739f56e314d3205c68d0f47f268591952cd"
+  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
 }

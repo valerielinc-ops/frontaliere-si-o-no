@@ -12,7 +12,8 @@ import { Euro, ChevronDown, ChevronUp, Info, TrendingUp, TrendingDown, Minus, Ar
 import { Analytics } from '@/services/analytics';
 import { AC_SALARY_CAP_CHF, DEFAULT_TECH_PARAMS } from '@/constants';
 import { calculateEmployeeDeduction, calculateSpouseDeduction, calculateChildrenDeduction, calculateIrpefGross, getTicinoTaxRate } from '@/services/calculationService';
-import { lppCoordinatedSalaryCHF } from '@/services/pensionParameters';
+import { lppCoordinatedSalaryCHF, PENSION_PARAMETERS_YEAR } from '@/services/pensionParameters';
+import { defaultTicinoCalculatorTaxYear, type TicinoWithholdingTaxYear } from '@/services/ticinoTariffYear';
 
 // ─── Italian INPS Contribution Rates 2026 ────────────────────────────────
 
@@ -36,14 +37,14 @@ const LPP_RATES: Record<string, number> = {
 };
 
 // Ticino withholding tax — single source of truth: `getTicinoTaxRate` in
-// `services/calculationService.ts`, che legge la tariffa ufficiale AFC 2026
+// `services/calculationService.ts`, che legge la tariffa ufficiale AFC in vigore
 // (`services/withholdingTariffTi.ts`). This file used to carry its own barème
 // A/B tables (issue #5374, same defect fixed for `PermitCompare` in #5375/#5895).
 // `spouseWorks`/`children` are not modeled on the Swiss side of
 // this comparator (pre-existing behavior, unchanged): SINGLE maps to barème A,
 // MARRIED to barème B, same as before.
-export const getRalComparatorSwissTaxRate = (grossCHF: number, maritalStatus: string): number =>
- getTicinoTaxRate(grossCHF, maritalStatus, 0, false).rate;
+export const getRalComparatorSwissTaxRate = (grossCHF: number, maritalStatus: string, year: TicinoWithholdingTaxYear = defaultTicinoCalculatorTaxYear()): number =>
+ getTicinoTaxRate(grossCHF, maritalStatus, 0, false, false, year).rate;
 
 // ─── Calculate Italian Net from RAL ──────────────────────────────────────
 
@@ -493,7 +494,7 @@ const RalComparator: React.FC<{ userProfile?: UserProfileData | null }> = ({ use
  <div className="mt-4 p-3 bg-warning-subtle rounded-xl border border-warning-border">
  <p className="text-sm text-warning">
  <Info className="inline w-3 h-3 mr-1" />
- {t('ral.disclaimer')}
+ {t('ral.disclaimer', { year: defaultTicinoCalculatorTaxYear(), parametersYear: PENSION_PARAMETERS_YEAR })}
  </p>
  </div>
  </div>

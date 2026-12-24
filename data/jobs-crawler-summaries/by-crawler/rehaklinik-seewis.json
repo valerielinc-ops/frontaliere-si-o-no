@@ -1,10 +1,10 @@
 {
   "key": "rehaklinik-seewis",
   "label": "Kurhaus",
-  "generatedAt": "2026-12-23T13:22:18.477Z",
-  "total": 3,
-  "discovered": 3,
-  "parsed": 3,
+  "generatedAt": "2026-12-23T21:10:42.362Z",
+  "total": 4,
+  "discovered": 4,
+  "parsed": 4,
   "lastFetchOutcome": null,
   "fetchReceipt": {
     "specKey": "rehaklinik-seewis",
@@ -12,11 +12,15 @@
       "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/"
     ],
     "phase": "detail",
-    "pages": 4,
+    "pages": 5,
     "httpStatuses": [
       {
         "status": 200,
         "url": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/"
+      },
+      {
+        "status": 200,
+        "url": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2592500-medizinische-r-praxisassistentin-80-100-jobsharing-moglich?name=%C3%84rzteschaft"
       },
       {
         "status": 200,
@@ -39,26 +43,71 @@
   },
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "written": 3,
-  "detailCandidates": 3,
+  "written": 4,
+  "detailCandidates": 4,
   "detailGone": 0,
   "detailRejected": 0,
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 0,
-  "updatedCount": 0,
+  "newCount": 1,
+  "updatedCount": 3,
   "removedCount": 0,
-  "unchangedCount": 3,
-  "durationMs": 11135,
-  "avgDurationMs": 11135,
+  "unchangedCount": 0,
+  "durationMs": 15467,
+  "avgDurationMs": 15467,
   "durationHistory": [
-    11135
+    15467
   ],
-  "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "newJobs": [
+    {
+      "id": "rehaklinik-seewis-4b1f955dbf69",
+      "slug": "medizinische-r-praxisassistentin-80-100-jobsharing-moglich-kurhaus-fischingen",
+      "company": "Kurhaus",
+      "companyKey": "rehaklinik-seewis",
+      "companyDomain": "vitrea-gesundheit.ch",
+      "title": "Medizinische/r PraxisassistentIn 80-100% (Jobsharing möglich)",
+      "location": "Fischingen",
+      "canton": "TG",
+      "url": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2592500-medizinische-r-praxisassistentin-80-100-jobsharing-moglich?name=%C3%84rzteschaft",
+      "source": "Kurhaus Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-23T21:10:31.091Z",
+      "addressLocality": "Fischingen",
+      "addressRegion": "TG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8376",
+      "streetAddress": "Fischingen",
+      "category": "health",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-23",
+      "postedDate": "2026-12-23",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2592500-medizinische-r-praxisassistentin-80-100-jobsharing-moglich?name=%C3%84rzteschaft",
+      "needsRetranslation": true,
+      "salaryMin": 81500,
+      "salaryMax": 114000,
+      "salarySource": "estimated",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-23T21:10:31.091Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-23T21:10:31.091Z",
+      "_qualityScore": 88,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
+        "translation": 16,
+        "completeness": 25
+      }
+    }
+  ],
+  "updatedJobs": [
     {
       "id": "rehaklinik-seewis-3893d44b24a8",
       "slug": "psichiatria-psicosomatica-del-medico-senior-a-60-100-kurhaus-seewis-im-prattigau",
@@ -71,7 +120,7 @@
       "url": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2087506-oberarzt-oberarztin-psychiatrie-psychosomatik-a-60-100?name=%C3%84rzteschaft",
       "source": "Kurhaus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:22:09.201Z",
+      "crawledAt": "2026-12-23T21:10:31.097Z",
       "addressLocality": "Seewis im Prättigau",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -94,7 +143,7 @@
       "salaryMax": 154000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:22:09.201Z",
+      "validThrough": "2027-01-22T21:10:31.097Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -116,7 +165,7 @@
       "url": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2586325-psychologe-psychologin-a-60-100?name=%C3%84rzteschaft",
       "source": "Kurhaus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:22:09.198Z",
+      "crawledAt": "2026-12-23T21:10:31.095Z",
       "addressLocality": "Seewis im Prättigau",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -139,7 +188,7 @@
       "salaryMax": 114000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T13:22:09.198Z",
+      "validThrough": "2027-02-10T21:10:31.095Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -161,7 +210,7 @@
       "url": "https://www.vitrea-gesundheit.ch/de/karriere/aerztinnenaerzte/2592033-psychotherapeutin-a-50?name=%C3%84rzteschaft",
       "source": "Kurhaus Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:22:09.172Z",
+      "crawledAt": "2026-12-23T21:10:31.094Z",
       "addressLocality": "Dussnang",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -184,7 +233,7 @@
       "salaryMax": 57000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T13:22:09.172Z",
+      "validThrough": "2027-03-18T21:10:31.094Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -195,5 +244,7 @@
       }
     }
   ],
-  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
 }

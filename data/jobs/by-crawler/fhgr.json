@@ -1,7 +1,7 @@
 {
   "crawlerKey": "fhgr",
-  "assembledAt": "2026-12-22T11:48:09.879Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-23T23:15:12.839Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "fhgr-b96495651fa4",
@@ -34,7 +34,7 @@
       "url": "https://jobs.fhgr.ch/Vacancies/749/Description/1",
       "source": "Fachhochschule Graubünden Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:48:00.294Z",
+      "crawledAt": "2026-12-23T23:15:07.714Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -130,7 +130,7 @@
       },
       "streetAddress": "Pulvermühlestrasse 57",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T11:48:00.294Z",
+      "validThrough": "2027-01-22T23:15:07.714Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -164,7 +164,7 @@
       "url": "https://jobs.fhgr.ch/Vacancies/805/Description/1",
       "source": "Fachhochschule Graubünden Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:47:59.476Z",
+      "crawledAt": "2026-12-23T23:15:06.958Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -234,7 +234,7 @@
       },
       "streetAddress": "Pulvermühlestrasse 57",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-01T11:47:59.476Z",
+      "validThrough": "2027-02-01T23:15:06.958Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -268,7 +268,7 @@
       "url": "https://jobs.fhgr.ch/Vacancies/831/Description/1",
       "source": "Fachhochschule Graubünden Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:47:58.754Z",
+      "crawledAt": "2026-12-23T23:15:06.180Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressCountry": "CH",
@@ -327,7 +327,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T11:47:58.754Z",
+      "validThrough": "2027-03-23T23:15:06.180Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -361,7 +361,7 @@
       "url": "https://jobs.fhgr.ch/Vacancies/823/Description/1",
       "source": "Fachhochschule Graubünden Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:47:57.958Z",
+      "crawledAt": "2026-12-23T23:15:05.369Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -431,7 +431,7 @@
       },
       "streetAddress": "Pulvermühlestrasse 57",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-09T11:47:57.958Z",
+      "validThrough": "2027-03-08T23:15:05.369Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -465,7 +465,7 @@
       "url": "https://jobs.fhgr.ch/Vacancies/824/Description/1",
       "source": "Fachhochschule Graubünden Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:47:57.429Z",
+      "crawledAt": "2026-12-23T23:15:04.537Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -553,7 +553,7 @@
       },
       "streetAddress": "Pulvermühlestrasse 57",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T11:47:57.429Z",
+      "validThrough": "2027-03-15T23:15:04.537Z",
       "validThroughSource": "last-observed-window"
     }
   ]

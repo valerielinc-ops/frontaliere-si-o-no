@@ -13,6 +13,7 @@
  * it only reads salary figures already present on the job record.
  */
 import { calculateSimulation } from '@/services/calculationService';
+import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
 import { DEFAULT_INPUTS } from '@/constants';
 import type { SimulationResult } from '@/types';
 
@@ -28,7 +29,7 @@ export interface JobNetEstimate {
 
 function runSimulation(annualIncomeCHF: number): SimulationResult | null {
   try {
-    return calculateSimulation({ ...DEFAULT_INPUTS, annualIncomeCHF });
+    return calculateSimulation({ ...DEFAULT_INPUTS, annualIncomeCHF, ticinoWithholdingTaxYear: defaultTicinoCalculatorTaxYear() });
   } catch {
     return null;
   }

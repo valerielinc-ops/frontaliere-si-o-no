@@ -141,6 +141,21 @@ function freshBridgeJob(i: number) {
   };
 }
 
+/** An employer that never says which canton: `count` jobs located in «Svizzera». */
+function nationwideJobs(company: string, count: number) {
+  const companyKey = company.toLowerCase().replaceAll(' ', '-');
+  return Array.from({ length: count }, (_, i) => ({
+    ...job(i + 1),
+    id: `${companyKey}-${i}`,
+    slug: `consulente-${i}-${companyKey}`,
+    company,
+    companyKey,
+    location: 'Svizzera',
+    canton: undefined,
+    title: `Consulente ${company} ${i}`,
+  }));
+}
+
 function englishOnlyJob(i: number) {
   return {
     ...job(i),
@@ -254,6 +269,8 @@ beforeAll(async () => {
       ...Array.from({ length: 3 }, (_, i) => minusioJob(i + 1)),
       ...Array.from({ length: 3 }, (_, i) => risingCompanyJob(i + 1)),
       ...Array.from({ length: 2 }, (_, i) => freshBridgeJob(i + 1)),
+      ...nationwideJobs('Ovunque Co', 3),
+      ...nationwideJobs('Ovunque Piccola Co', 2),
       ...Array.from({ length: 3 }, (_, i) => englishOnlyJob(i + 1)),
       {
         ...job(109),
@@ -853,6 +870,24 @@ describe('employerProfilePagesPlugin', () => {
     expect(html).not.toMatch(/prima paghi|pay first|paga prima/i);
   });
 
+  it('links the national pages, never Ticino, for an employer without a stated canton', () => {
+    const profile = read('aziende/ovunque-co/index.html');
+    expect(profile).toMatch(/href=["']?\/cerca-lavoro-svizzera\/informatica\/["'\s>]/);
+    expect(profile).toContain('Tutte le offerte in Svizzera');
+    expect(profile).not.toMatch(/cerca-lavoro-ticino\/informatica/);
+    const bridge = read('aziende/ovunque-piccola-co/index.html');
+    expect(bridge).toMatch(/href=["']?\/cerca-lavoro-svizzera\/["'\s>]/);
+    expect(bridge).toContain('Esplora tutte le offerte in Svizzera');
+  });
+
+  it('names the canton in words, not by its code', () => {
+    expect(read('aziende/small-co/index.html')).toContain('Tutte le offerte in Ticino');
+    expect(read('de/aziende/tiny-co/index.html')).toContain('Alle Stellen im Tessin');
+    for (const page of ['aziende/small-co', 'aziende/tiny-co', 'fr/aziende/small-co']) {
+      expect(read(`${page}/index.html`)).not.toMatch(/(?:offerte in|offres à) TI\b/);
+    }
+  });
+
   it('emits a noindex,follow bridge (not a 404) for the below-floor company', () => {
     const html = read('aziende/tiny-co/index.html');
     expect(html).toContain('name=robots content=noindex,follow');
@@ -876,8 +911,22 @@ describe('employerProfilePagesPlugin', () => {
     expect(title).not.toContain('| Frontaliere Ticino');
   });
 
-  it('writes a sitemap listing the indexable IT canonical only', () => {
+  it('lists every indexable locale as its own url, with a reciprocal hreflang group', () => {
     const xml = read('sitemap-employer-profiles.xml');
+    const blocks = [...xml.matchAll(/<url>[\s\S]*?<\/url>/g)].map((m) => ({
+      loc: m[0].match(/<loc>([^<]+)<\/loc>/)![1],
+      alternates: [...m[0].matchAll(/hreflang="([^"]+)" href="([^"]+)"/g)].map((a) => ({ lang: a[1], href: a[2] })),
+    }));
+    const locs = new Set(blocks.map((block) => block.loc));
+    expect(locs.size).toBe(blocks.length);
+    for (const prefix of ['', '/en', '/de', '/fr']) {
+      expect(locs).toContain(`https://frontaliereticino.ch${prefix}/aziende/acme-corp/`);
+    }
+    for (const block of blocks) {
+      expect(block.alternates.some((alternate) => alternate.href === block.loc), block.loc).toBe(true);
+      for (const alternate of block.alternates) expect(locs, `${block.loc} -> ${alternate.href}`).toContain(alternate.href);
+    }
+    expect(xml).not.toContain('/aziende/tiny-co/');
     expect(xml).toContain('https://frontaliereticino.ch/aziende/acme-corp/');
     expect(xml).toContain('/aziende/small-co/');
     expect(xml).toContain('/aziende/comune-di-minusio/');

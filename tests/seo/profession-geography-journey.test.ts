@@ -2,7 +2,12 @@ import { describe, expect, it } from 'vitest';
 
 import { renderProfessionCantonPage } from '../../build-plugins/professionCantonLandings';
 import { renderProfessionCityPage } from '../../build-plugins/professionCityLandings';
-import { buildProfessionCityPath, getProfessionCityDef } from '../../build-plugins/professionCityData';
+import {
+  buildProfessionCityPath,
+  PROFESSION_CITY_BASELINE_KEYS,
+  PROFESSION_CITY_DEFS,
+} from '../../build-plugins/professionCityData';
+import { professionCitySearchRole } from '../../build-plugins/professionCityNames';
 import {
   PROFESSION_JOURNEY_ANCHORS,
   buildProfessionJourneyAlertHref,
@@ -200,13 +205,32 @@ describe('profession canton journey', () => {
 
 describe('profession city journey', () => {
   const CITY_CASES = [
-    { city: 'lugano', canton: 'TI', locationPrefix: { it: 'localita', en: 'location', de: 'standort', fr: 'localite' } },
-    { city: 'zurich', canton: 'ZH', locationPrefix: { it: 'localita', en: 'location', de: 'standort', fr: 'localite' } },
-    { city: 'basel', canton: 'BASILEA', locationPrefix: { it: 'localita', en: 'location', de: 'standort', fr: 'localite' } },
+    {
+      city: 'lugano', canton: 'TI', names: { it: 'Lugano', en: 'Lugano', de: 'Lugano', fr: 'Lugano' },
+      search: { it: 'infermiere lugano', en: 'nurse lugano', de: 'krankenpfleger lugano', fr: 'infirmier lugano' },
+    },
+    {
+      city: 'zurich', canton: 'ZH', names: { it: 'Zurigo', en: 'Zurich', de: 'Zürich', fr: 'Zurich' },
+      search: { it: 'infermiere zürich', en: 'nurse zürich', de: 'krankenpfleger zürich', fr: 'infirmier zürich' },
+    },
+    {
+      city: 'basel', canton: 'BASILEA', names: { it: 'Basilea', en: 'Basel', de: 'Basel', fr: 'Bâle' },
+      search: { it: 'infermiere basel', en: 'nurse basel', de: 'krankenpfleger basel', fr: 'infirmier basel' },
+    },
+    {
+      city: 'geneve', canton: 'GE', names: { it: 'Ginevra', en: 'Geneva', de: 'Genf', fr: 'Genève' },
+      search: { it: 'infermiere genève', en: 'nurse genève', de: 'krankenpfleger genève', fr: 'infirmier genève' },
+    },
   ] as const;
+  const MORE_OFFERS: Record<ProfessionLocale, (city: string) => string> = {
+    it: (city) => `Cerca altre offerte da infermiere a ${city}`,
+    en: (city) => `Search more nurse jobs in ${city}`,
+    de: (city) => `Weitere Stellen als Krankenpfleger in ${city} suchen`,
+    fr: (city) => `Chercher d’autres offres d’infirmier à ${city}`,
+  };
 
   it.each(CITY_CASES.flatMap((city) => LOCALES.map((locale) => [city, locale] as const)))(
-    'uses the interactive city-filter route and keeps role/city in search and alert (%s/%s)',
+    'searches the canton list and alerts for role and city (%s/%s)',
     (city, locale) => {
       const { html } = renderProfessionCityPage({
         locale,
@@ -216,39 +240,67 @@ describe('profession city journey', () => {
         distDir: '',
       });
       const role = 'infermiere';
-      const keyword = professionRoleKeyword(locale, 'infermiere');
-      const locationSlug = `${city.locationPrefix[locale]}-${city.city}`;
-      const boardPath = `${locale === 'it' ? '' : `/${locale}`}/${getJobBoardSlugForCanton(city.canton, locale)}/${locationSlug}/`;
-      const searchHref = buildProfessionJourneySearchHref(boardPath, keyword);
+      const boardPath = `${locale === 'it' ? '' : `/${locale}`}/${getJobBoardSlugForCanton(city.canton, locale)}/`;
+      const search = city.search[locale];
+      const alertKeyword = search;
+      const searchHref = buildProfessionJourneySearchHref(boardPath, search);
       const offersHref = hrefForJourneyStep(html, role, 'offers');
       const alertHref = hrefForJourneyStep(html, role, 'alert');
 
       expect(buildProfessionCityPath(locale, city.city, 'infermiere')).toMatch(/\/$/);
       expect(offersHref).toBe(searchHref);
-      expectInteractiveJobBoardHref(offersHref, locale, city.canton, keyword, locationSlug);
-      expect(alertHref).toBe(buildProfessionJourneyAlertHref(boardPath, keyword));
-      expectInteractiveJobBoardHref(alertHref, locale, city.canton, keyword, locationSlug);
+      expectInteractiveJobBoardHref(offersHref, locale, city.canton, search);
+      expect(alertHref).toBe(buildProfessionJourneyAlertHref(boardPath, alertKeyword));
+      expectInteractiveJobBoardHref(alertHref, locale, city.canton, alertKeyword);
       expect(new URL(alertHref, 'https://frontaliereticino.ch').searchParams.get('alert')).toBe('1');
       expect(new URL(alertHref, 'https://frontaliereticino.ch').hash).toBe('#job-alert-form');
+
+      const listLink = openingTags(html, 'a').filter((tag) => (attribute(tag, 'class') ?? '').includes('py-3 font-semibold'));
+      expect(listLink.map((tag) => attribute(tag, 'href'))).toEqual([searchHref]);
+      expect(html).toContain(`>${MORE_OFFERS[locale](city.names[locale])} →</a>`);
 
       expect(sectionCount(html, PROFESSION_JOURNEY_ANCHORS.requirements)).toBe(0);
       expect(sectionCount(html, PROFESSION_JOURNEY_ANCHORS.companies)).toBe(1);
       const requirementsHref = hrefForJourneyStep(html, role, 'requirements');
       expect(requirementsHref).toBe(searchHref);
-      expectInteractiveJobBoardHref(requirementsHref, locale, city.canton, keyword, locationSlug);
+      expectInteractiveJobBoardHref(requirementsHref, locale, city.canton, search);
       expect(html).toContain(REQUIREMENTS_LISTING_COPY[locale]);
       expect(hrefForJourneyStep(html, role, 'companies')).toBe(`#${PROFESSION_JOURNEY_ANCHORS.companies}`);
-      expect(html).not.toContain(`href="${boardPath}"`);
       expect(html).toContain(NET_TICINO_SCOPE_COPY[locale]);
       expect(html).toContain(NET_TICINO_VISIBLE_COPY[locale]);
-      const cityDef = getProfessionCityDef(city.city);
       const cityRole = professionRoleKeyword(locale, 'infermiere').replace(/-/g, ' ');
       const localizedCityRole = cityRole.charAt(0).toUpperCase() + cityRole.slice(1);
       expect(professionJourneyAriaLabel(html)).toBe(
-        `${JOURNEY_ARIA_INTRO[locale]}: ${localizedCityRole} · ${cityDef?.display}`,
+        `${JOURNEY_ARIA_INTRO[locale]}: ${localizedCityRole} · ${city.names[locale]}`,
       );
     },
   );
+
+  // The `location-*` routes are served as archived job ads, not as lists.
+  // The family is every municipality: the first cities, names shared between
+  // cantons and the longest names.
+  const sample = [...new Set([
+    ...PROFESSION_CITY_DEFS.slice(0, PROFESSION_CITY_BASELINE_KEYS.length),
+    ...PROFESSION_CITY_DEFS.filter((def) => def.display !== def.plainName).slice(0, 8),
+    ...[...PROFESSION_CITY_DEFS].sort((x, y) => y.plainName.length - x.plainName.length).slice(0, 8),
+  ])];
+
+  it.each(LOCALES)('links no city-filter route anywhere, empty states included (%s)', (locale) => {
+    for (const def of sample) {
+      for (const snapshot of [JOBS, { ...JOBS, liveCount: 1, topEmployers: [] }]) {
+        const { html } = renderProfessionCityPage({ locale, cityKey: def.key, id: 'infermiere', snapshot, distDir: '' });
+        const hrefs = openingTags(html, 'a').map((tag) => attribute(tag, 'href') ?? '');
+        expect(hrefs.length).toBeGreaterThan(5);
+        expect(hrefs.filter((href) => /\/(?:localita|location|standort|localite)-/.test(href)), def.key).toEqual([]);
+        const searches = hrefs.filter((href) => href.includes('?q=') && !href.includes('alert=1'));
+        expect(searches.length, def.key).toBeGreaterThan(1);
+        for (const href of searches) {
+          const q = new URL(href, 'https://frontaliereticino.ch').searchParams.get('q');
+          expect(q, def.key).toBe(`${professionCitySearchRole(locale, 'infermiere')} ${def.plainName.toLowerCase()}`);
+        }
+      }
+    }
+  });
 
   it('does not prefill a city benchmark as an observed profession salary', () => {
     const { html } = renderProfessionCityPage({

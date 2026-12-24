@@ -18,10 +18,27 @@ export const PUBLIC_TRAFFIC_HISTORY_TARGETS = Object.freeze([
 export const PUBLIC_TRAFFIC_HISTORY_PAGE_SIZE = 500;
 export const PUBLIC_TRAFFIC_HISTORY_MIN_SNAPSHOTS = 20;
 
+const ZURICH_SLOT = new Intl.DateTimeFormat('en-GB', {
+  timeZone: 'Europe/Zurich', weekday: 'short', hour: '2-digit', hourCycle: 'h23',
+});
+const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
 /**
- * Aggregate the same bounded sample previously read by the browser. Invalid
- * rows are ignored, while a sample below the existing minimum remains absent
- * so the UI keeps its statistical fallback rather than inventing a trend.
+ * Swiss weekday (0 = Sunday) and hour of a snapshot. The collector also stores
+ * `dayOfWeek` and `hour`, but in the runner's clock, which is UTC: shown as they
+ * are, every reading looked one or two hours earlier than it was.
+ */
+function zurichSlot(lastUpdate) {
+  const date = typeof lastUpdate?.toDate === 'function' ? lastUpdate.toDate() : new Date(lastUpdate ?? NaN);
+  if (Number.isNaN(date.getTime())) return null;
+  const parts = Object.fromEntries(ZURICH_SLOT.formatToParts(date).map(({ type, value }) => [type, value]));
+  return { day: WEEKDAYS.indexOf(parts.weekday), hour: Number(parts.hour) };
+}
+
+/**
+ * Aggregate the same bounded sample previously read by the browser, by Swiss
+ * weekday and hour. Invalid rows are ignored, while a sample below the existing
+ * minimum remains absent so the UI says so rather than inventing a trend.
  */
 export function aggregateTrafficHistoryDocuments(
   documents,
@@ -34,14 +51,10 @@ export function aggregateTrafficHistoryDocuments(
   let valid = 0;
   for (const document of documents) {
     const data = typeof document?.data === 'function' ? document.data() : document;
-    const day = Number(data?.dayOfWeek);
-    const hour = Number(data?.hour);
+    const slot = zurichSlot(data?.lastUpdate);
     const minutes = borderWaitSample(data)?.total ?? null;
-    if (
-      !Number.isInteger(day) || day < 0 || day > 6
-      || !Number.isInteger(hour) || hour < 0 || hour > 23
-      || minutes === null
-    ) continue;
+    if (slot === null || minutes === null) continue;
+    const { day, hour } = slot;
 
     accumulator[day] ||= {};
     accumulator[day][hour] ||= { sum: 0, count: 0 };

@@ -5,7 +5,7 @@
  * a publisher ad becomes ONE record PER LOCATION in
  * `data/jobs/by-crawler/publisher-submitted.json`, then it is emitted as a static
  * SEO page exactly like a crawled job. Per the locked decision, the ad goes live
- * at the next deploy ("disponibile tra 1-2 ore" = deploy/SSG latency); there is
+ * at the next deploy (the UI says "within 24 hours": deploy/SSG latency); there is
  * no instant runtime overlay in Phase 1.
  *
  * Pure + self-contained (no heavy imports) so it is trivially unit-testable and

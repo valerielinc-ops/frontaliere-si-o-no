@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "be-232014",
+      "sourceKey": "BE",
+      "sourceRecordId": "232014",
+      "canton": "Berna",
+      "platePrefix": "BE",
+      "plateNumber": "3882",
+      "normalizedPlate": "BE3882",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 6000,
+      "bidCount": 27,
+      "endsAt": "2026-12-23T20:00:00.000Z",
+      "closedAt": "2026-12-23T20:00:00.000Z",
+      "officialAuctionUrl": "https://auktion-be.ch/de/",
+      "officialDetailUrl": "https://auktion-be.ch/de/auction/232014",
+      "sourceFetchedAt": "2026-12-23T19:16:32.523Z",
+      "lastVerifiedAt": "2026-12-23T19:16:32.523Z",
+      "firstSeenAt": "2026-12-17T13:06:34.579Z",
+      "lastSeenAt": "2026-12-23T19:16:32.523Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "eead1d3c7622"
+    }
+  ]
+}

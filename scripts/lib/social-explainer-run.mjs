@@ -24,7 +24,7 @@ import { buildArticleScript } from './social-explainer-script-article.mjs';
 import { buildJobScript, describeJob } from './social-explainer-script-job.mjs';
 import { buildBorderScript } from './social-explainer-script-border.mjs';
 import { validateScriptFacts } from './social-explainer-facts.mjs';
-import { VIDEO_LIMITS, validateScriptStructure } from './social-explainer-script.mjs';
+import { VIDEO_LIMITS, scriptWordCount, validateScriptStructure } from './social-explainer-script.mjs';
 import { videoProblems, voiceProviderProblem } from './social-explainer-voice-guard.mjs';
 import {
   EXPLAINER_VARIANT,
@@ -32,6 +32,7 @@ import {
   buildExplainerLedgerEntries,
   buildExplainerQueueEntry,
   explainerTrace,
+  alreadyPosted,
   recentSourceIds,
   slotStatus,
 } from './social-explainer-publish.mjs';
@@ -140,11 +141,13 @@ async function scriptForJob({ deps, day, now, log }) {
     const described = describeJob(pick, deps.job.record(pick.slug));
     if (described) items.push(described);
   }
-  if (skipped) log(`↪️  job: saltate ${skipped} offerte già usate negli ultimi 30 giorni`);
+  if (skipped) log(`↪️  job: saltate ${skipped} offerte già usate`);
   if (items.length < 3) throw new Error(`servono almeno 3 offerte non ancora usate (trovate ${items.length})`);
-  const built = buildJobScript({ items, day, viewsSource: deps.job.viewsSource, discovery: deps.discovery === true });
+  const input = { items, day, viewsSource: deps.job.viewsSource, discovery: deps.discovery === true };
+  const built = buildJobScript(input);
   return {
     script: built.script,
+    shorten: (maxSpokenWords) => buildJobScript({ ...input, maxSpokenWords }).script,
     sourceText: built.factsSheet,
     allowedNumbers: built.allowedNumbers,
     ledgerItems: items.map((i) => ({ id: i.slug, url: `${SITE_URL}${i.path}/`, views: i.views })),
@@ -183,6 +186,25 @@ function checkScript(kind, built) {
 // runExplainer overlaps them: the article's script is written while the video of another content is built, one kit
 // build at a time, and the contents are delivered in the planned order. runKind chains the three for one content.
 
+/** The measured seconds, when the length is the ONLY blocking check that failed. */
+function onlyDurationFailed(error) {
+  const blocking = error?.qa?.checks?.filter((check) => !check.ok && !check.advisory) ?? [];
+  return blocking.length === 1 && blocking[0].name === 'durata' ? blocking[0].value : null;
+}
+
+/**
+ * The word cap only estimates the spoken length: long role names and acronyms are read slower, so the measured
+ * duration says how many words fit. Null when there is nothing to retry.
+ */
+function shorterScript(built, seconds) {
+  if (!built.shorten) return null;
+  const limit = VIDEO_LIMITS.storyMaxSeconds;
+  if (!(seconds > limit)) return null;
+  const words = scriptWordCount(built.script);
+  const shorter = built.shorten(Math.floor((words * (limit - 1)) / seconds));
+  return scriptWordCount(shorter) < words ? shorter : null;
+}
+
 /** A stage that stops the content: the result the caller reports. */
 const stop = (result) => ({ stop: result });
 
@@ -204,7 +226,23 @@ async function prepareKind({ kind, day, todayIso, live, deps, now, log }) {
   const manifest = live ? deps.manifest?.load?.(kind, slotDay) : null;
   const reusable = manifest ? Object.values(manifest.urls ?? {}).find((u) => u?.video && u?.cover) : null;
   if (live && manifest && reusable) {
-    return { reuse: { base, kind, slotDay, manifest, reusable, missing, deps, now, log } };
+    // The robot refuses a channel whose ledger already holds one of these rows. A new video is built only when NO
+    // channel has the slot: next to a video that is out or queued elsewhere it would be a second, different one.
+    const rows = (manifest.ledgerItems ?? []).map((item) => ({ kind, id: item.id }));
+    const open = missing.filter((channel) => !alreadyPosted(deps.ledger(channel), rows));
+    if (open.length) return { reuse: { base, kind, slotDay, manifest, reusable, missing: open, deps, now, log } };
+    if (missing.length < CHANNELS.length) {
+      const why = `${missing.join(' e ')}: il video dello slot contiene contenuti già pubblicati lì`;
+      log(`ℹ️  ${kind}-${slotDay}: niente da fare (${why})`);
+      return stop({ ...base, status: 'skipped', reason: why });
+    }
+  }
+  // The same rule without a saved video: a refused entry still queued on an open channel, beside a covered one.
+  const stuck = missing.some((channel) => (deps.queue(channel)?.pending ?? []).some((entry) => entry.id === `${kind}-${slotDay}`));
+  if (live && stuck && missing.length < CHANNELS.length) {
+    const why = `${missing.join(' e ')}: voce in coda con contenuti già pubblicati lì, slot coperto sull'altro canale`;
+    log(`ℹ️  ${kind}-${slotDay}: niente da fare (${why})`);
+    return stop({ ...base, status: 'skipped', reason: why });
   }
 
   // Level 1 of the voice guard: no real voice provider, nothing is built (not even the script: no model call is spent)
@@ -253,7 +291,21 @@ async function buildKindVideo({ ctx, outRoot }) {
       return stop({ ...base, status: 'failed', reason, errors: kitCheck.errors });
     }
     // the kit reads the voice provider (SOCIAL_EXPLAINER_VOICE_PROVIDER) from the SAME environment the guard checked
-    video = await kit.buildExplainer(built.script, { outDir, synthesize: kit.synthesizeExplainerVoice, log, ...(deps.env ? { env: deps.env } : {}) });
+    const build = () => kit.buildExplainer(built.script, { outDir, synthesize: kit.synthesizeExplainerVoice, log, ...(deps.env ? { env: deps.env } : {}) });
+    let shorter;
+    try {
+      video = await build();
+      // the kit allows a second more than a story does
+      shorter = (deps.storyMode ?? 'off') === 'off' ? null : shorterScript(built, video.durationMs / 1000);
+    } catch (error) {
+      shorter = shorterScript(built, onlyDurationFailed(error));
+      if (!shorter) throw error;
+    }
+    if (shorter) {
+      log(`✂️  ${kind}-${slotDay}: troppo lungo, rimonto con ${scriptWordCount(shorter)} parole invece di ${scriptWordCount(built.script)}`);
+      built.script = shorter;
+      video = await build();
+    }
   } catch (error) {
     log(`✖ ${kind}-${slotDay}: video non costruito: ${error.message}`);
     return stop({ ...base, status: 'failed', reason: `video: ${error.message}`, errors: [error.message] });

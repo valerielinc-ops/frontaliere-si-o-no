@@ -1,7 +1,7 @@
 {
   "crawlerKey": "six-group",
-  "assembledAt": "2026-12-23T13:15:59.941Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T22:46:12.414Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "six-group-22b8ade2ff4b",
@@ -35,7 +35,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Senior-Architect-%28100%29/1460165633/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:15:30.345Z",
+      "crawledAt": "2026-12-23T22:45:53.257Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -93,7 +93,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T13:15:30.345Z",
+      "validThrough": "2027-02-22T22:45:53.257Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -128,7 +128,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-DevOps-Engineer/1451213733/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:15:31.043Z",
+      "crawledAt": "2026-12-23T22:45:53.832Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -177,7 +177,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T13:15:31.043Z",
+      "validThrough": "2027-01-24T22:45:53.832Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -212,7 +212,7 @@
       "url": "https://jobs.six-group.com/job/Olten-Specialist-Settlement-%2880%29/1391925233/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:15:46.852Z",
+      "crawledAt": "2026-12-23T22:46:07.925Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -270,7 +270,7 @@
       },
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:15:46.852Z",
+      "validThrough": "2027-01-22T22:46:07.925Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -305,7 +305,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Senior-PAM-&-Secrets-Management-Engineer-%2880-100%29/1445127533/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:15:45.065Z",
+      "crawledAt": "2026-12-23T22:46:06.630Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -340,7 +340,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:15:45.065Z",
+      "validThrough": "2027-01-22T22:46:06.630Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -374,7 +374,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Senior-Product-Manager-International-Custody-%2880-100%29/1455165933/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:15:44.688Z",
+      "crawledAt": "2026-12-23T22:46:06.283Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -423,7 +423,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T13:15:44.688Z",
+      "validThrough": "2027-02-04T22:46:06.283Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -457,7 +457,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Working-Student-Employee-&-Leadership-Communications-60/1463844133/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:15:44.061Z",
+      "crawledAt": "2026-12-23T22:46:05.614Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -491,22 +491,22 @@
         ]
       },
       "firstSeenAt": "2026-12-07T21:47:31.149Z",
-      "salaryMin": 46200,
-      "salaryMax": 81600,
+      "salaryMin": 20700,
+      "salaryMax": 28900,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 46200,
-          "maxValue": 81600,
+          "minValue": 20700,
+          "maxValue": 28900,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T13:15:44.061Z",
+      "validThrough": "2027-03-07T22:46:05.614Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -541,7 +541,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-System-Engineer-Backup-%2880-100%29/1463787133/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:15:43.656Z",
+      "crawledAt": "2026-12-23T22:46:05.269Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -576,7 +576,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T13:15:43.656Z",
+      "validThrough": "2027-03-07T22:46:05.269Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -611,7 +611,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-%28Senior%29-IAM-Business-Analyst-%2880-100%29/1436066033/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:15:43.276Z",
+      "crawledAt": "2026-12-23T22:46:04.925Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -664,7 +664,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:15:43.276Z",
+      "validThrough": "2027-01-22T22:46:04.925Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -698,7 +698,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Customer-Operations-Specialist-100/1464282333/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:15:42.854Z",
+      "crawledAt": "2026-12-23T22:46:04.536Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -733,7 +733,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T13:15:42.854Z",
+      "validThrough": "2027-03-08T22:46:04.536Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -767,7 +767,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Working-Student-Social-Marketing-60/1465568833/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:15:41.998Z",
+      "crawledAt": "2026-12-23T22:46:03.736Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -801,22 +801,22 @@
         ]
       },
       "firstSeenAt": "2026-12-17T22:46:05.106Z",
-      "salaryMin": 46200,
-      "salaryMax": 81600,
+      "salaryMin": 20700,
+      "salaryMax": 28900,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 46200,
-          "maxValue": 81600,
+          "minValue": 20700,
+          "maxValue": 28900,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T13:15:41.998Z",
+      "validThrough": "2027-03-11T22:46:03.736Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -851,7 +851,7 @@
       "url": "https://jobs.six-group.com/job/Olten-Application-Manager-%2880-100%29/1456755333/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:15:40.832Z",
+      "crawledAt": "2026-12-23T22:46:02.655Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -897,7 +897,7 @@
       },
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T13:15:40.832Z",
+      "validThrough": "2027-02-10T22:46:02.655Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -932,7 +932,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Head-Cyber-Controls/1456951433/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:15:41.630Z",
+      "crawledAt": "2026-12-23T22:46:03.385Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -978,7 +978,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T13:15:41.630Z",
+      "validThrough": "2027-02-10T22:46:03.385Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1013,7 +1013,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Head-Cyber-Security-%2880-100%29/1456953033/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:15:41.225Z",
+      "crawledAt": "2026-12-23T22:46:03.024Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1068,7 +1068,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T13:15:41.225Z",
+      "validThrough": "2027-02-10T22:46:03.024Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1093,7 +1093,7 @@
       "description": "SIX treibt die Transformation der Finanzmärkte voran.\n\nWas uns unterscheidet, treibt uns voran: Zwischen lokalen Wurzeln und globaler Relevanz sind wir eine einzigartige Mischung aus Tradition und Zukunft, aus Fundament und Wachstum. Wir schätzen kluge Köpfe und inspirieren sie, mit ihren Ideen zu wachsen. Komm und gestalte die Zukunft der Finanzmärkte mit uns.\n\nSenior Software Engineer (80-100%)\n\nZurich |  40% Home-Office ist möglich | Referenz 8282\n\nInnerhalb des Bereichs Banking Services entwickeln und betreiben wir die schweizweit eingesetzten Dienstleistungen eBill und Lastschrift. Für die Weiterentwicklung der eBill-Plattform verstärken wir unser agiles Entwicklungsteam und suchen eine Person mit Erfahrung in der Applikationsarchitektur sowie Freude an der Full-Stack-Entwicklung mit Angular- und Java-Technologien. Gemeinsam gestaltest du eine robuste, zuverlässige und leistungsfähige Plattform für den Schweizer Rechnungs- und Zahlungsverkehr.\n\nDas sind deine Aufgaben\n\n• Du gestaltest die evolutionäre Transformation der eBill-Plattform aktiv mit und entwickelst innovative Business-Funktionalitäten für eines der führenden digitalen Rechnungsnetzwerke der Schweiz.\n\n• Du treibst die Integration von AI-Funktionen in unser Produkt voran und nutzt moderne AI-gestützte Entwicklungswerkzeuge, um Qualität, Effizienz und Liefergeschwindigkeit nachhaltig zu steigern.\n\n• Du übernimmst Verantwortung für Architekturentscheidungen und die Weiterentwicklung einer skalierbaren, sicheren und hochverfügbaren Plattform.\n\n• Du entwickelst und betreibst geschäftskritische Anwendungen mit modernen Java- und Web-Technologien und förderst technische Exzellenz durch DevOps-Prinzipien und Best Practices.\n\n• Du arbeitest eng mit Product Management, Architecture und Engineering zusammen, bringst deine Erfahrung aktiv ins Team ein und unterstützt den stabilen Betrieb der Plattform inklusive Pikett-Bereitschaft.\n\nDas bringst du mit\n\n• Fundierte Erfahrung in der Entwicklung und Architektur moderner Java-basierter Webapplikationen sowie ein ausgeprägtes konzeptionelles Denkvermögen.\n\n• Mehrjährige praktische Erfahrung mit Technologien wie Java, Spring Boot, REST APIs, SQL sowie modernen Entwicklungs-, CI/CD- und Versionsverwaltungswerkzeugen.\n\n• Erfahrung mit agilen Arbeitsweisen, DevOps-Prinzipien sowie dem Betrieb geschäftskritischer Anwendungen.\n\n• Interesse an AI-gestützter Softwareentwicklung und Freude daran, neue Technologien und innovative Lösungsansätze in die Praxis zu bringen.\n\n• Sehr gute Deutsch- und Englischkenntnisse sowie die Fähigkeit, technische Themen verständlich mit unterschiedlichen Stakeholdern zu diskutieren.\n\nBei Fragen besuche unsere FAQ-Seite oder kontaktiere Beata Czyzewska  unter der Nummer +48 22 104 6571 / +41 58 399 9800 / +34 91 330 51 49.\n\nFür diese Vakanz berücksichtigen wir ausschliesslich Direktbewerbungen.\n\nDiversität ist uns wichtig, daher freuen wir uns über Bewerbungen unabhängig vom persönlichen Hintergrund.",
       "descriptionByLocale": {
         "it": "Descrizione\n\nSIX guida la trasformazione dei mercati finanziari.\n\nCiò che ci distingue ci fa progredire: tra radici locali e rilevanza globale, siamo un mix unico di tradizione e futuro, di solide fondamenta e crescita. Apprezziamo le menti brillanti e le ispiriamo a crescere con le loro idee. Vieni a plasmare con noi il futuro dei mercati finanziari.\n\nIngegnere Software Senior (80-100%)\n\nZurich | È possibile lavorare da casa al 40% | Riferimento 8282\n\nNel settore Banking Services sviluppiamo e gestiamo i servizi eBill e di addebito diretto utilizzati in tutta la Svizzera. Per l'ulteriore sviluppo della piattaforma eBill, rafforziamo il nostro team di sviluppo agile e cerchiamo una persona con esperienza nell'architettura applicativa e passione per lo sviluppo full-stack con tecnologie Angular e Java. Insieme contribuirai a creare una piattaforma robusta, affidabile e performante per il sistema svizzero di fatturazione e pagamenti.\n\nQueste sono le tue mansioni\n\n- Contribuirai attivamente alla trasformazione evolutiva della piattaforma eBill e svilupperai funzionalità di business innovative per una delle principali reti digitali di fatturazione della Svizzera.\n- Promuoverai l'integrazione di funzionalità di AI nel nostro prodotto e utilizzerai moderni strumenti di sviluppo supportati dall'AI per aumentare in modo sostenibile la qualità, l'efficienza e la velocità di rilascio.\n- Ti assumerai la responsabilità delle decisioni architetturali e dell'ulteriore sviluppo di una piattaforma scalabile, sicura e ad alta disponibilità.\n- Svilupperai e gestirai applicazioni critiche per il business con moderne tecnologie Java e web e promuoverai l'eccellenza tecnica attraverso i principi DevOps e le best practice.\n- Collaborerai a stretto contatto con Product Management, Architecture ed Engineering, condividerai attivamente la tua esperienza con il team e contribuirai a garantire il funzionamento stabile della piattaforma, inclusa la disponibilità per il servizio di reperibilità.\n\nCosa porti con te\n\n- Solida esperienza nello sviluppo e nell'architettura di moderne applicazioni web basate su Java, nonché spiccate capacità di pensiero concettuale.\n- Pluriennale esperienza pratica con tecnologie come Java, Spring Boot, REST APIs e SQL, nonché con moderni strumenti di sviluppo, CI/CD e gestione delle versioni.\n- Esperienza con metodologie agili, principi DevOps e gestione di applicazioni critiche per il business.\n- Interesse per lo sviluppo software assistito dall'AI e passione per l'applicazione pratica di nuove tecnologie e approcci innovativi.\n- Ottima conoscenza del tedesco e dell'inglese, nonché capacità di discutere di temi tecnici in modo comprensibile con diversi stakeholder.\n\nContatti\n\nPer qualsiasi domanda, visita la nostra pagina FAQ oppure contatta Beata Czyzewska ai numeri +48 22 104 6571 / +41 58 399 9800 / +34 91 330 51 49.\n\nPer questa posizione prendiamo in considerazione esclusivamente candidature dirette.\n\nLa diversità è importante per noi, pertanto saremo lieti di ricevere candidature indipendentemente dal percorso personale.",
-        "en": "SIX is driving the transformation of financial markets.\n\nWhat distinguishes us is driving us forward: between local roots and global relevance, we are a unique blend of tradition and future, of foundation and growth. We value smart minds and inspire them to grow with their ideas. Come and shape the future of the financial markets with us.\n\nSenior Software Engineer (80-100%)\n\nZurich, 40% Home Office possible, Reference 8282\n\nWithin the Banking Services division, we develop and operate the services eBill and Direct Debit used throughout Switzerland. For the further development of the eBill platform, we strengthen our development team and are looking for a person with experience in application architecture and a joy in full stack development with Angular and Java technologies. Together, you will create a robust, reliable and powerful platform for Swiss billing and payment transactions.\n\nThese are your tasks\n\n• You are actively involved in shaping the 18th generation of the eBill platform and developing innovative business functionalities for one of Switzerland's leading digital billing networks.\n\n• You drive the integration of AI functions into our product and use modern AI-supported development tools to sustainably increase quality, efficiency and delivery speed.\n\n• You take responsibility for architectural decisions and the further development of a scalable, secure and highly available platform.\n\n• You develop and operate business-critical applications with modern Java and web technologies and promote technical excellence through DevOps principles and best-practices.\n\n• You work closely with Product Management, Architecture and Engineering, actively bring your experience into the team and support the stable operation of the platform including piket readiness.\n\nYou bring this with you\n\n• Well-founded experience in the development and architecture of modern Java-based web applications as well as a strong conceptual thinking ability.\n\n• Several years of practical experience with technologies such as Java, Spring Boot, REST APIs, SQL as well as modern development, CI/CD and version management tools.\n\n• Experience with the working methods of the company, DevOps principles and the operation of mission-critical applications.\n\n• Interest in AI-supported software development and the pleasure of putting new technologies and innovative solutions into practice.\n\n• Very good knowledge of German and English as well as the ability to discuss technical topics intelligibly with different stakeholders.\n\nIf you have any questions, please visit our FAQ page or contact Beata Czyzewska at +48 22 104 6571 / +41 58 399 9800 / +3 91 333 51 49.\n\nFor this vacancy we take into account only direct applications.\n\nDiversity is important to us, so we are happy about applications regardless of the personal background.",
+        "en": "SIX is driving the transformation of financial markets.\n\nWhat distinguishes us is driving us forward: between local roots and global relevance, we are a unique mix of tradition and future, of foundation and growth. We value smart minds and inspire them to grow with their ideas. Come and shape the future of the financial markets with us.\n\nSenior Software Engineer (80-100%)\n\nZurich, 40% Home Office possible, Reference 8282\n\nWithin the Banking Services division, we develop and operate the services eBill and Direct Debit used throughout Switzerland. For the further development of the eBill platform, we strengthen our development team and are looking for a person with experience in application architecture and a joy in full stack development with Angular and Java technologies. Together, you will create a robust, reliable and powerful platform for Swiss billing and payment transactions.\n\nThese are your tasks\n\n• You are actively involved in shaping the 18th generation of the eBill platform and developing innovative business functionalities for one of Switzerland's leading digital billing networks.\n\n• You drive the integration of AI functions into our product and use modern AI-supported development tools to sustainably increase quality, efficiency and delivery speed.\n\n• You take responsibility for architectural decisions and the further development of a scalable, secure and highly available platform.\n\n• You develop and operate business-critical applications with modern Java and web technologies and promote technical excellence through DevOps principles and best-practices.\n\n• You work closely with Product Management, Architecture and Engineering, actively integrate your experience into the team and support the stable operation of the platform including piket readiness.\n\nYou bring this with you\n\n• Well-founded experience in the development and architecture of modern Java-based web applications as well as a strong conceptual thinking ability.\n\n• Several years of practical experience with technologies such as Java, Spring Boot, REST APIs, SQL as well as modern development, CI/CD and version management tools.\n\n• Experience with the working methods of the company, DevOps principles and the operation of mission-critical applications.\n\n• Interest in AI-supported software development and the pleasure of putting new technologies and innovative solutions into practice.\n\n• Very good knowledge of German and English as well as the ability to discuss technical topics intelligibly with different stakeholders.\n\nIf you have any questions, please visit our FAQ page or contact Beata Czyzewska at +48 22 104 6571 / +41 58 399 9800 / +3 91 333 51 49.\n\nFor this vacancy we take into account only direct applications.\n\nDiversity is important to us, so we are happy about applications regardless of the personal background.",
         "de": "SIX treibt die Transformation der Finanzmärkte voran.\n\nWas uns unterscheidet, treibt uns voran: Zwischen lokalen Wurzeln und globaler Relevanz sind wir eine einzigartige Mischung aus Tradition und Zukunft, aus Fundament und Wachstum. Wir schätzen kluge Köpfe und inspirieren sie, mit ihren Ideen zu wachsen. Komm und gestalte die Zukunft der Finanzmärkte mit uns.\n\nSenior Software Engineer (80-100%)\n\nZurich | 40% Home-Office ist möglich | Referenz 8282\n\nInnerhalb des Bereichs Banking Services entwickeln und betreiben wir die schweizweit eingesetzten Dienstleistungen eBill und Lastschrift. Für die Weiterentwicklung der eBill-Plattform verstärken wir unser agiles Entwicklungsteam und suchen eine Person mit Erfahrung in der Applikationsarchitektur sowie Freude an der Full-Stack-Entwicklung mit Angular- und Java-Technologien. Gemeinsam gestaltest du eine robuste, zuverlässige und leistungsfähige Plattform für den Schweizer Rechnungs- und Zahlungsverkehr.\n\nDas sind deine Aufgaben\n\n• Du gestaltest die evolutionäre Transformation der eBill-Plattform aktiv mit und entwickelst innovative Business-Funktionalitäten für eines der führenden digitalen Rechnungsnetzwerke der Schweiz.\n\n• Du treibst die Integration von AI-Funktionen in unser Produkt voran und nutzt moderne AI-gestützte Entwicklungswerkzeuge, um Qualität, Effizienz und Liefergeschwindigkeit nachhaltig zu steigern.\n\n• Du übernimmst Verantwortung für Architekturentscheidungen und die Weiterentwicklung einer skalierbaren, sicheren und hochverfügbaren Plattform.\n\n• Du entwickelst und betreibst geschäftskritische Anwendungen mit modernen Java- und Web-Technologien und förderst technische Exzellenz durch DevOps-Prinzipien und Best Practices.\n\n• Du arbeitest eng mit Product Management, Architecture und Engineering zusammen, bringst deine Erfahrung aktiv ins Team ein und unterstützt den stabilen Betrieb der Plattform inklusive Pikett-Bereitschaft.\n\nDas bringst du mit\n\n• Fundierte Erfahrung in der Entwicklung und Architektur moderner Java-basierter Webapplikationen sowie ein ausgeprägtes konzeptionelles Denkvermögen.\n\n• Mehrjährige praktische Erfahrung mit Technologien wie Java, Spring Boot, REST APIs, SQL sowie modernen Entwicklungs-, CI/CD- und Versionsverwaltungswerkzeugen.\n\n• Erfahrung mit agilen Arbeitsweisen, DevOps-Prinzipien sowie dem Betrieb geschäftskritischer Anwendungen.\n\n• Interesse an AI-gestützter Softwareentwicklung und Freude daran, neue Technologien und innovative Lösungsansätze in die Praxis zu bringen.\n\n• Sehr gute Deutsch- und Englischkenntnisse sowie die Fähigkeit, technische Themen verständlich mit unterschiedlichen Stakeholdern zu diskutieren.\n\nBei Fragen besuche unsere FAQ-Seite oder kontaktiere Beata Czyzewska unter der Nummer +48 22 104 6571 / +41 58 399 9800 / +34 91 330 51 49.\n\nFür diese Vakanz berücksichtigen wir ausschliesslich Direktbewerbungen.\n\nDiversität ist uns wichtig, daher freuen wir uns über Bewerbungen unabhängig vom persönlichen Hintergrund.",
         "fr": "Description\n\nSIX fait progresser la transformation des marchés financiers.\n\nCe qui nous distingue nous fait avancer : Entre nos racines locales et notre rayonnement mondial, nous sommes un mélange unique de tradition et d'avenir, de fondements et de croissance. Nous apprécions les esprits brillants et les inspirons à grandir avec leurs idées. Venez façonner avec nous l'avenir des marchés financiers.\n\nIngénieur logiciel senior (80-100%)\n\nZurich | Le télétravail à 40 % est possible | Référence 8282\n\nAu sein du domaine Banking Services, nous développons et exploitons les services eBill et de prélèvement utilisés dans toute la Suisse. Pour poursuivre le développement de la plateforme eBill, nous renforçons notre équipe de développement agile et recherchons une personne ayant de l’expérience en architecture applicative ainsi qu’un intérêt pour le développement full stack avec les technologies Angular et Java. Ensemble, vous concevrez une plateforme robuste, fiable et performante pour la facturation et les paiements en Suisse.\n\nVoici vos tâches\n\n- Vous contribuez activement à la transformation évolutive de la plateforme eBill et développez des fonctionnalités métier innovantes pour l’un des principaux réseaux numériques de facturation de Suisse.\n- Vous faites progresser l’intégration de fonctionnalités d’IA dans notre produit et utilisez des outils modernes de développement assistés par l’IA afin d’améliorer durablement la qualité, l’efficacité et la vitesse de livraison.\n- Vous assumez la responsabilité des décisions d’architecture et de l’évolution d’une plateforme évolutive, sécurisée et hautement disponible.\n- Vous développez et exploitez des applications critiques pour l’entreprise avec des technologies modernes Java et web, et favorisez l’excellence technique grâce aux principes DevOps et aux bonnes pratiques.\n- Vous travaillez en étroite collaboration avec Product Management, Architecture et Engineering, mettez activement votre expérience au service de l’équipe et contribuez à l’exploitation stable de la plateforme, y compris en assurant une astreinte.\n\nCe que vous apportez\n\n- Une expérience approfondie dans le développement et l’architecture d’applications web modernes basées sur Java, ainsi qu’une capacité de réflexion conceptuelle particulièrement développée.\n- Plusieurs années d’expérience pratique avec des technologies telles que Java, Spring Boot, les API REST, SQL ainsi qu’avec des outils modernes de développement, de CI/CD et de gestion des versions.\n- Expérience des méthodes de travail agiles, des principes DevOps ainsi que de l’exploitation d’applications critiques pour l’entreprise.\n- Intérêt pour le développement logiciel assisté par l’IA et plaisir à mettre en pratique de nouvelles technologies et des approches innovantes pour résoudre les problèmes.\n- Très bonnes connaissances en allemand et en anglais, ainsi que la capacité à discuter de sujets techniques de manière compréhensible avec différentes parties prenantes.\n\nContact\n\nPour toute question, consultez notre page FAQ ou contactez Beata Czyzewska aux numéros +48 22 104 6571 / +41 58 399 9800 / +34 91 330 51 49.\n\nPour ce poste vacant, nous ne prendrons en considération que les candidatures directes.\n\nLa diversité nous tient à cœur ; c’est pourquoi nous nous réjouissons de recevoir des candidatures, quel que soit le parcours personnel."
       },
@@ -1103,7 +1103,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Senior-Software-Engineer-%2880-100%29/1437516233/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:15:40.450Z",
+      "crawledAt": "2026-12-23T22:46:02.324Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1162,9 +1162,10 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:15:40.450Z",
+      "validThrough": "2027-01-22T22:46:02.324Z",
       "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "localeMismatchSuppressed": true,
+      "localeMismatchSuppressedLen": 2975
     },
     {
       "id": "six-group-93b4333cdb4a",
@@ -1198,7 +1199,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Legal-Counsel-%28100%29/1465846733/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:15:39.502Z",
+      "crawledAt": "2026-12-23T22:46:01.456Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1244,7 +1245,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T13:15:39.502Z",
+      "validThrough": "2027-03-14T22:46:01.456Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1279,7 +1280,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Senior-Pricing-Analyst-%2880-100%29/1466430933/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:15:39.154Z",
+      "crawledAt": "2026-12-23T22:46:01.070Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1314,7 +1315,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T13:15:39.154Z",
+      "validThrough": "2027-03-15T22:46:01.070Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1349,7 +1350,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Pricing-Data-Analyst-%2880-100%29/1466430433/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:15:38.755Z",
+      "crawledAt": "2026-12-23T22:46:00.700Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1392,7 +1393,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T13:15:38.755Z",
+      "validThrough": "2027-03-15T22:46:00.700Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1421,12 +1422,13 @@
         "de": "Was uns auszeichnet, treibt uns voran: zwischen lokalen Wurzeln und globaler Relevanz sind wir eine einzigartige Mischung aus Tradition und Zukunft, von Fundament und Wachstum. Wir schätzen kluge Köpfe und inspirieren sie, mit ihren Ideen zu wachsen. Kommen Sie und gestalten Sie mit uns die Zukunft der Finanzen.\n\nSenior Solution Designer\n\nZürich | Home Office bis zu 40% möglich | Referenz 8436\n\nMöchten Sie definieren, wohin Identitäts- und Zugriffsmanagement als nächstes geht und trotzdem die Konfiguration selbst schreiben? Wir suchen nach einem IAM Solution Designer, der die Sicherheitsstrategie in eine IAM Roadmap und Zielarchitektur umwandelt, dann die dahinter stehenden Lösungen entwirft und baut, einschließlich Identität für KI-Agenten, Cloud-Workloads und andere nicht-menschliche Identitäten. Unser Team besitzt seine Lösungen vom ersten Design bis zur Produktion. Wir arbeiten eng mit anderen Teams zusammen, bevorzugen pragmatische Entscheidungen und lernen weiter über KI und Cloud.\n\nWas Sie tun werden\n\n• Gestalten Sie die IAM-Roadmap und Zielarchitektur und definieren Sie Standards und Muster für IGA, PAM, CIAM und Access Management.\n\n• IAM-Lösungen entwerfen und selbst bauen, vom Prototyp bis zur Produktion, mit Konfiguration als Code, CI/CD und kritischen Integrationen.\n\n• Design-Identität und -Zugriff für KI-Agenten, Cloud-Workloads und nicht-menschliche Identitäten: Delegieren, Anmeldeinformationen mit Umfang und einen klaren Audit-Trail.\n\n• Verbinden Sie IAM mit AI-SPM und Cloud-Sicherheitstools und finden Sie Möglichkeiten, KI innerhalb von IAM zu verwenden.\n\n• Arbeiten Sie mit Sicherheits-, Cloud-, Engineering- und Business-Teams zusammen, um ihre Anforderungen in praktische und konforme Architekturentscheidungen umzusetzen.\n\nWas du mitbringst\n\n• 8+ Jahre IT-Sicherheit, von denen 5+ IAM-Lösungen entwerfen und entwickeln, idealerweise in regulierten Finanzdienstleistungen.\n\n• Tiefe Expertise in verschiedenen Bereichen: Access Management, IGA, PAM, CIAM, Secrets Management. Starkes Kommando über OAuth 2.x/OIDC, SAML und SCIM.\n\n• Starke praktische KI- und Cloud-Fähigkeiten (Azure, AWS oder GCP), einschließlich AI-SPM, Cloud-IAM und Sicherung von KI-Agenten und nicht-menschlichen Identitäten.\n\n• Praktische Erfahrung mit High- und Low-Level-Designs, Konfiguration als Code, CI/CD, APIs und komplexen IAM-Plattformmigrationen.\n\n• fließend Englisch, gesprochen und geschrieben. Deutsch ist ein Plus\n\nWenn Sie Fragen haben, besuchen Sie unsere FAQ-Seite oder rufen Sie Julia Schmidt unter +41583998670 an.\n\nFür diese Vakanz akzeptieren wir nur Direktbewerbungen.\n\nVielfalt ist uns wichtig. Daher suchen wir nach Bewerbungen unabhängig vom persönlichen Hintergrund.",
         "fr": "Ce qui nous distingue nous pousse vers l'avenir : entre racines locales et pertinence mondiale, nous sommes un mélange unique de tradition et d'avenir, de fondement et de croissance. Nous apprécions les esprits brillants et les inspirons à grandir avec leurs idées. Venez façonner l'avenir de la finance avec nous.\n\nCréateur de solutions senior\n\nZurich à domicile possible jusqu'à 40 % Référence 8436\n\nVoulez-vous définir où l'identité et la gestion d'accès va ensuite et toujours écrire la configuration vous-même ? Nous recherchons un concepteur de solutions IAM qui transforme la stratégie de sécurité en une feuille de route et une architecture cible IAM, puis conçoit et construit les solutions derrière elle, y compris l'identité des agents d'IA, les charges de travail en nuage et d'autres identités non humaines. Notre équipe possède ses solutions de la première conception à la production. Nous travaillons en étroite collaboration avec d'autres équipes, préférons les décisions pragmatiques et continuons à apprendre sur l'IA et le cloud.\n\nCe que vous ferez\n\n• Former la feuille de route et l'architecture cible de l'IAM, définir des normes et des modèles à travers l'IGA, PAM, CIAM et la gestion d'accès.\n\n• Concevoir des solutions IAM et les construire vous-même, du prototype à la production, avec configuration comme code, CI/CD et intégrations critiques.\n\n• Concevoir l'identité et l'accès des agents de l'IA, des charges de travail dans les clouds et des identités non humaines : délégation, vérification de la portée et piste d'audit claire.\n\n• Connectez IAM aux outils de sécurité AI-SPM et Cloud, et trouvez des moyens d'utiliser l'IA au sein de l'IAM.\n\n• Travailler avec des équipes de sécurité, de cloud, d'ingénierie et d'affaires pour transformer leurs exigences en décisions d'architecture pratiques et conformes.\n\nCe que vous apportez\n\n• 8+ ans en sécurité informatique, avec 5+ d'entre eux concevant et construisant des solutions IAM, idéalement dans les services financiers réglementés.\n\n• Une expertise approfondie dans plusieurs de: gestion d'accès, IGA, PAM, CIAM, gestion de secrets. Commande forte de OAuth 2.x/OIDC, SAML et SCIM.\n\n• Forte maîtrise pratique de l'IA et du cloud (Azure, AWS ou GCP), y compris l'IA-SPM, le cloud IAM et la sécurisation des agents d'IA et des identités non humaines.\n\n• Expérience pratique avec des conceptions de haut et de bas niveau, configuration comme code, CI/CD, APIs et migrations complexes de plate-forme IAM.\n\n• Anglais, parlé et écrit. L'allemand est un plus\n\nSi vous avez des questions, consultez notre page FAQ ou appelez Julia Schmidt au +41583998670 .\n\nPour cette vacance, nous n'acceptons que les candidatures directes.\n\nLa diversité est importante pour nous. Par conséquent, nous cherchons à recevoir des demandes indépendamment de tout contexte personnel."
       },
+      "needsRetranslation": false,
       "location": "Zürich",
       "canton": "ZH",
       "url": "https://jobs.six-group.com/job/Zurich-Senior-Solution-Designer/1466845633/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:15:38.141Z",
+      "crawledAt": "2026-12-23T22:46:00.098Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1475,7 +1477,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T13:15:38.141Z",
+      "validThrough": "2027-03-16T22:46:00.098Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1510,7 +1512,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-System-Engineer-%2880-100%29/1466878133/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:15:37.771Z",
+      "crawledAt": "2026-12-23T22:45:59.718Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1545,7 +1547,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T13:15:37.771Z",
+      "validThrough": "2027-03-16T22:45:59.718Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1579,7 +1581,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Internship-Quant-Research-&-Data-Products/1467096733/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:15:36.837Z",
+      "crawledAt": "2026-12-23T22:45:58.882Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1599,22 +1601,22 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-12-17T22:45:58.021Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T13:15:36.837Z",
+      "validThrough": "2027-03-17T22:45:58.882Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1649,7 +1651,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-DevOps-Engineer-Cryptographic-Services-%2880-100%29/1467098233/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:15:36.434Z",
+      "crawledAt": "2026-12-23T22:45:58.511Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1684,7 +1686,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T13:15:36.434Z",
+      "validThrough": "2027-03-17T22:45:58.511Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1719,7 +1721,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Senior-Market-Data-Sales-Manager-%2880-100%29/1458546933/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:15:35.421Z",
+      "crawledAt": "2026-12-23T22:45:57.576Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1775,7 +1777,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T13:15:35.421Z",
+      "validThrough": "2027-02-16T22:45:57.576Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1800,7 +1802,7 @@
       "description": "SIX treibt die Transformation der Finanzmärkte voran.\n\nWas uns unterscheidet, treibt uns voran: Zwischen lokalen Wurzeln und globaler Relevanz sind wir eine einzigartige Mischung aus Tradition und Zukunft, aus Fundament und Wachstum. Wir schätzen kluge Köpfe und inspirieren sie, mit ihren Ideen zu wachsen. Komm und gestalte die Zukunft der Finanzmärkte mit uns.\n\nCustomer Service Agent (80-100%)\n\nZurich, Olten |  bis zu 40% Homeoffice möglich | Referenz 8428\n\nInnerhalb eines aufgestellten, hilfsbereiten und eingespielten Teams berätst du Bankkunden telefonisch (Inbound) zu unterschiedlichen Themen rund um den Einsatz von elektronischen Zahlungsmitteln wie Debitkarten, TWINT, Apple Pay, Samsung Pay und Google Pay. Im Rahmen unseres Supports erwarten dich flexible Arbeitszeiten von Montag bis Sonntag im Schichtbetrieb sowie attraktive Fringe Benefits. Du arbeitest entweder in unserem SIX Büro in Olten oder Zürich und hast zudem die Möglichkeit, bis zu 40 % im Homeoffice tätig zu sein.\n\nWhat You Will Do\n\n• Analyse von potentiellen Kartenmissbräuchen und Unterstützung bei deren Beanstandung.\n\n• Technischer Support für Web- und App Lösungen (Registrierung und Bedienung).\n\n• Ausführung von Debit Mastercard, Visa Debit, Maestro-, VPay- und Bankkartensperrungen für Schweizer Banken im Auftrag von Privatkunden, Banken und Drittanbietern (Sperrservices).\n\n• Erteilung von Auskünften zu Zahltransaktionen, Produkten, Dienstleistungen und Kampagnen.\n\n• 1st Level Support für die Mobile Bezahl-App TWINT.\n\nWhat You Bring\n\n• Abgeschlossene Ausbildung (vorzugsweise Fachmann/-frau Kundendialog oder kaufm. Grundausbildung) oder Matura.\n\n• Erfahrung im Bereich Call Center oder Kundendienst in einer ähnlichen Funktion .\n\n• Verhandlungssicher in den Sprachen Deutsch, Französisch, Italienisch und Englisch.\n\n• Selbständige, teamfähige, zeitlich flexible und belastbare Persönlichkeit mit ausgeprägter Kunden- und Dienstleistungsorientierung.\n\n• Sehr gute PC-Anwenderkenntnisse.\n\nBei Fragen besuche unsere FAQ-Seite oder kontaktiere Julia Schmidt  unter der Nummer +41583998670.\n\nFür diese Vakanz berücksichtigen wir ausschliesslich Direktbewerbungen.\n\nDiversität ist uns wichtig, daher freuen wir uns über Bewerbungen unabhängig vom persönlichen Hintergrund.",
       "descriptionByLocale": {
         "it": "Descrizione\n\nSIX promuove la trasformazione dei mercati finanziari.\n\nCiò che ci distingue ci spinge avanti: tra radici locali e rilevanza globale, siamo una combinazione unica di tradizione e futuro, di fondamenta e crescita. Apprezziamo le menti brillanti e le ispiriamo a crescere con le loro idee. Vieni a plasmare con noi il futuro dei mercati finanziari.\n\nAddetto/a al servizio clienti (80-100%)\n\nZurigo, Olten | possibilità di lavorare da casa fino al 40% | Riferimento 8428\n\nAll'interno di un team dinamico, disponibile e ben affiatato, fornisci consulenza telefonica (inbound) ai clienti delle banche su diversi temi relativi all'utilizzo di strumenti di pagamento elettronici come carte di debito, TWINT, Apple Pay, Samsung Pay e Google Pay. Nell'ambito del nostro supporto ti aspettano orari di lavoro flessibili dal lunedì alla domenica su turni, nonché interessanti fringe benefit. Lavori nel nostro ufficio SIX di Olten o Zurigo e hai inoltre la possibilità di lavorare da casa fino al 40 %.\n\nCosa farai\n\n- Analisi di potenziali abusi delle carte e supporto nella loro contestazione.\n- Supporto tecnico per soluzioni web e app (registrazione e utilizzo).\n- Esecuzione di blocchi di carte Debit Mastercard, Visa Debit, Maestro, VPay e carte bancarie per banche svizzere su incarico di clienti privati, banche e fornitori terzi (servizi di blocco).\n- Fornitura di informazioni su transazioni di pagamento, prodotti, servizi e campagne.\n- Supporto di 1st livello per l'app di pagamento mobile TWINT.\n\nCosa porti con te\n\n- Formazione completata (preferibilmente come specialista del dialogo con la clientela o formazione commerciale di base) oppure maturità.\n- Esperienza nel settore dei call center o del servizio clienti in un ruolo analogo.\n- Ottima padronanza del tedesco, del francese, dell'italiano e dell'inglese.\n- Persona autonoma, predisposta al lavoro di squadra, flessibile negli orari e resistente allo stress, con spiccato orientamento al cliente e al servizio.\n- Ottima dimestichezza con il PC.\n\nContatti\n\nPer qualsiasi domanda, consulta la nostra pagina delle FAQ oppure contatta Julia Schmidt al numero +41583998670.\n\nPer questa posizione prendiamo in considerazione esclusivamente candidature dirette.\n\nLa diversità è importante per noi, pertanto siamo lieti di ricevere candidature indipendentemente dal proprio background personale.",
-        "en": "SIX is driving the transformation of financial markets.\n\nWhat distinguishes us is driving us forward: between local roots and global relevance, we are a unique blend of tradition and future, of foundation and growth. We value smart minds and inspire them to grow with their ideas. Come and shape the future of the financial markets with us.\n\nCustomer Service Agent (80-100%)\n\nZurich, Olten, up to 40% HomeOffice possible, Reference 8428\n\nWithin an established, helpful and well-established team, you can advise bank customers by phone (Inbound) on various topics relating to the use of electronic means of payment such as debit cards, TWINT, Apple Pay, Samsung Pay and Google Pay. As part of our support, flexible working hours from Monday to Sunday are waiting for you in shift operations as well as attractive Fringe Bernards. You work either in our SIX office in Olten or Zurich and you also have the opportunity to work up to 40% in the Home Office.\n\nWhat You Will Do\n\n• Analysis of potential cards and support in complaints.\n\n• Technical support for web and app solutions (registration and operation).\n\n• Execution of debit mastercard, Visa debit, macaroni, V-Pay and bank card lockouts for Swiss banks on behalf of private customers, banks and third parties (storage services).\n\n• Provide information on payment transactions, products, services and campaigns.\n\n• 1st Level Support for the mobile payment app TWINT.\n\nWhat You Bring\n\n• Completed training (preferably professional customer dialogue or basic commercial training) or matura.\n\n• Experience in call center or customer service in a similar function.\n\n• Negotiable in German, French, Italian and English.\n\n• Self-employed, capable of action, flexible and resilient personality with a strong customer and service orientation.\n\n• Very good PC user knowledge.\n\nIf you have any questions, please visit our FAQ page or contact Julia Schmidt at +41583998670.\n\nFor this vacancy we take into account only direct applications.\n\nDiversity is important to us, so we are happy about applications regardless of the personal background.",
+        "en": "SIX is driving the transformation of financial markets.\n\nWhat distinguishes us is driving us forward: between local roots and global relevance, we are a unique mix of tradition and future, of foundation and growth. We value smart minds and inspire them to grow with their ideas. Come and shape the future of the financial markets with us.\n\nCustomer Service Agent (80-100%)\n\nZurich, Olten, up to 40% HomeOffice possible, Reference 8428\n\nWithin an established, helpful and well-established team, you can advise bank customers by phone (Inbound) on various topics relating to the use of electronic means of payment such as debit cards, TWINT, Apple Pay, Samsung Pay and Google Pay. As part of our support, flexible working hours from Monday to Sunday in shift operations as well as attractive Fringe Bernards are waiting for you. You work either in our SIX office in Olten or Zurich and you have the opportunity to work up to 40% in the Home Office.\n\nWhat You Will Do\n\n• Analysis of potential cards and support in complaints.\n\n• Technical support for web and app solutions (registration and operation).\n\n• Execution of debit mastercard, Visa debit, macaroni, V-Pay and bank card lockouts for Swiss banks on behalf of private customers, banks and third parties (storage services).\n\n• Provide information on payment transactions, products, services and campaigns.\n\n• 1st Level Support for the mobile payment app TWINT.\n\nWhat You Bring\n\n• Completed training (preferably professional customer dialogue or basic commercial training) or matura.\n\n• Experience in call center or customer service in a similar function.\n\n• Negotiable in German, French, Italian and English.\n\n• Self-employed, capable of action, flexible and resilient personality with a strong customer and service orientation.\n\n• Very good PC user knowledge.\n\nIf you have any questions, please visit our FAQ page or contact Julia Schmidt at +41583998670.\n\nFor this vacancy we take into account only direct applications.\n\nDiversity is important to us, so we are happy about applications regardless of the personal background.",
         "de": "SIX treibt die Transformation der Finanzmärkte voran.\n\nWas uns unterscheidet, treibt uns voran: Zwischen lokalen Wurzeln und globaler Relevanz sind wir eine einzigartige Mischung aus Tradition und Zukunft, aus Fundament und Wachstum. Wir schätzen kluge Köpfe und inspirieren sie, mit ihren Ideen zu wachsen. Komm und gestalte die Zukunft der Finanzmärkte mit uns.\n\nCustomer Service Agent (80-100%)\n\nZurich, Olten | bis zu 40% Homeoffice möglich | Referenz 8428\n\nInnerhalb eines aufgestellten, hilfsbereiten und eingespielten Teams berätst du Bankkunden telefonisch (Inbound) zu unterschiedlichen Themen rund um den Einsatz von elektronischen Zahlungsmitteln wie Debitkarten, TWINT, Apple Pay, Samsung Pay und Google Pay. Im Rahmen unseres Supports erwarten dich flexible Arbeitszeiten von Montag bis Sonntag im Schichtbetrieb sowie attraktive Fringe Benefits. Du arbeitest entweder in unserem SIX Büro in Olten oder Zürich und hast zudem die Möglichkeit, bis zu 40 % im Homeoffice tätig zu sein.\n\nWhat You Will Do\n\n• Analyse von potentiellen Kartenmissbräuchen und Unterstützung bei deren Beanstandung.\n\n• Technischer Support für Web- und App Lösungen (Registrierung und Bedienung).\n\n• Ausführung von Debit Mastercard, Visa Debit, Maestro-, VPay- und Bankkartensperrungen für Schweizer Banken im Auftrag von Privatkunden, Banken und Drittanbietern (Sperrservices).\n\n• Erteilung von Auskünften zu Zahltransaktionen, Produkten, Dienstleistungen und Kampagnen.\n\n• 1st Level Support für die Mobile Bezahl-App TWINT.\n\nWhat You Bring\n\n• Abgeschlossene Ausbildung (vorzugsweise Fachmann/-frau Kundendialog oder kaufm. Grundausbildung) oder Matura.\n\n• Erfahrung im Bereich Call Center oder Kundendienst in einer ähnlichen Funktion .\n\n• Verhandlungssicher in den Sprachen Deutsch, Französisch, Italienisch und Englisch.\n\n• Selbständige, teamfähige, zeitlich flexible und belastbare Persönlichkeit mit ausgeprägter Kunden- und Dienstleistungsorientierung.\n\n• Sehr gute PC-Anwenderkenntnisse.\n\nBei Fragen besuche unsere FAQ-Seite oder kontaktiere Julia Schmidt unter der Nummer +41583998670.\n\nFür diese Vakanz berücksichtigen wir ausschliesslich Direktbewerbungen.\n\nDiversität ist uns wichtig, daher freuen wir uns über Bewerbungen unabhängig vom persönlichen Hintergrund.",
         "fr": "Description\n\nSIX fait avancer la transformation des marchés financiers.\n\nCe qui nous distingue nous fait avancer : entre racines locales et portée mondiale, nous sommes un mélange unique de tradition et d’avenir, de fondations et de croissance. Nous apprécions les esprits brillants et les inspirons à grandir avec leurs idées. Venez façonner avec nous l’avenir des marchés financiers.\n\nAgent du service client (80-100 %)\n\nZurich, Olten | jusqu’à 40 % de télétravail possible | Référence 8428\n\nAu sein d’une équipe dynamique, serviable et bien rodée, vous conseillez des clients bancaires par téléphone (appels entrants) sur différents sujets liés à l’utilisation de moyens de paiement électroniques tels que les cartes de débit, TWINT, Apple Pay, Samsung Pay et Google Pay. Dans le cadre de notre support, des horaires de travail flexibles du lundi au dimanche en travail posté ainsi que des avantages extra-salariaux attractifs vous attendent. Vous travaillez soit dans notre bureau SIX à Olten, soit à Zurich, et avez également la possibilité de travailler jusqu’à 40 % en télétravail.\n\nCe que vous ferez\n\n- Analyse des éventuels abus liés aux cartes et assistance pour les contester.\n- Support technique pour les solutions web et les applications (inscription et utilisation).\n- Gestion des blocages de cartes Debit Mastercard, Visa Debit, Maestro, VPay et bancaires pour des banques suisses, pour le compte de clients privés, de banques et de prestataires tiers (services de blocage).\n- Fourniture de renseignements sur les transactions de paiement, les produits, les services et les campagnes.\n- Support de premier niveau pour l’application mobile de paiement TWINT.\n\nCe que vous apportez\n\n- Formation achevée (de préférence spécialiste du dialogue avec la clientèle ou formation commerciale de base) ou maturité.\n- Expérience dans le domaine des centres d’appels ou du service clientèle dans une fonction similaire .\n- Maîtrise de l’allemand, du français, de l’italien et de l’anglais dans le cadre de négociations.\n- Personne autonome, capable de travailler en équipe, flexible au niveau des horaires et résistante au stress, avec une forte orientation client et service.\n- Très bonnes connaissances des outils informatiques.\n\nContact\n\nPour toute question, consultez notre page FAQ ou contactez Julia Schmidt au +41583998670.\n\nPour ce poste, nous prenons exclusivement en considération les candidatures directes.\n\nLa diversité est importante pour nous, c’est pourquoi nous nous réjouissons de recevoir des candidatures, indépendamment du parcours personnel."
       },
@@ -1810,7 +1812,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Customer-Service-Agent-%2880-100%29/1458807633/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:15:33.984Z",
+      "crawledAt": "2026-12-23T22:45:56.234Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1853,9 +1855,8 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T13:15:33.984Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThrough": "2027-02-17T22:45:56.234Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "six-group-de01821def22",
@@ -1889,7 +1890,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-DevOps-Software-Engineer-%28Gitlab%29/1411694233/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:15:34.501Z",
+      "crawledAt": "2026-12-23T22:45:56.762Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1923,7 +1924,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:15:34.501Z",
+      "validThrough": "2027-01-22T22:45:56.762Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1958,7 +1959,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Kubernetes-Platform-Engineer-%2880-100%29/1450290133/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:15:32.903Z",
+      "crawledAt": "2026-12-23T22:45:55.338Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1993,7 +1994,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:15:32.903Z",
+      "validThrough": "2027-01-22T22:45:55.338Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2028,7 +2029,7 @@
       "url": "https://jobs.six-group.com/job/Zurich-Senior-Application-Engineer/1440812533/",
       "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:15:31.900Z",
+      "crawledAt": "2026-12-23T22:45:54.486Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2074,223 +2075,8 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:15:31.900Z",
+      "validThrough": "2027-01-22T22:45:54.486Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "six-group-d24226fb4a14",
-      "slug": "senior-hr-business-partner-80-100-six-group-zurich",
-      "slugByLocale": {
-        "it": "senior-hr-business-partner-80-100-six-group-zurich",
-        "en": "senior-hr-business-partner-80-100-six-group-zurich",
-        "de": "senior-hr-business-partner-80-100-six-group-zurich",
-        "fr": "senior-hr-business-partner-80-100-six-group-zurich"
-      },
-      "company": "SIX Group",
-      "companyKey": "six-group",
-      "companyDomain": "six-group.com",
-      "title": "Senior HR Business Partner (80-100%)",
-      "titleByLocale": {
-        "it": "Senior Risorse Umane Business Partner (80-100%)",
-        "en": "Senior HR Business Partner (80-100%)",
-        "de": "Senior Personalwesen Business Partner (80-100%)",
-        "fr": "Senior Ressources Humaines Business Partner (80-100%)"
-      },
-      "description": "SIX drives the transformation of financial markets.\n\nWhat sets us apart drives us ahead: between local roots and global relevance, we are a unique blend of tradition and future, of foundation and growth. We value bright minds and inspire them to grow with their ideas. Come and shape the future of finance with us.\n\nSenior HR Business Partner (80-100%)\n\nZurich |  Working from home up to 40% | Reference 8490\n\nReady to partner with business leaders and help shape how SIX evolves? Are you commercially minded, curious about the business and able to build trusted relationships with senior leaders across countries and cultures? Then our HR Business Partner team would like to hear from you. We work with Executive Board members and their leadership teams to connect business priorities with organisation, leadership, workforce and talent decisions. In this role, you will bring a broad international perspective, challenge constructively and work across the global HR community to shape solutions that support business priorities and meet employees’ needs. You will join a collaborative team that values customer focus, collaboration, ownership and trust, and is committed to building an inclusive environment where different perspectives are heard and used to make better decisions.\n\nWhat You Will Do\n\n• Build strong, trusted relationships with Executive Board members, senior leaders and their leadership teams; understand their strategy, commercial drivers and operational challenges, and translate these into a focused people agenda.\n\n• Advise and challenge leaders on organisation design, workforce planning, leadership effectiveness and transformation, balancing business outcomes, employee experience, risk and local realities.\n\n• Proactively shape and drive the strategic people agenda, anticipating future business needs and challenging existing approaches to enable sustainable organisational performance.\n\n• Strengthen talent and succession pipelines by identifying critical roles and future capabilities, enabling broader career experiences and supporting leaders to develop high-performing, inclusive teams.\n\n• Work across countries, cultures and organisational boundaries, bringing a global mindset while recognising different legal, cultural and market contexts; actively seek diverse perspectives and help create an environment where people can contribute and belong.\n\n• Partner across the global HR function, including Centres of Expertise, HR Advisory, Employee Lifecycle and fellow HR Business Partners, to deliver joined-up solutions and continuously improve how HR creates value, including through data, digital tools and AI.\n\nWhat You Bring\n\n• At least 5-8 years’ experience as a senior HR Business Partner in a complex, international organisation, with a strong track record of shaping the people agenda, influencing strategic decisions and constructively challenging senior and Executive-level stakeholders.\n\n• Strong business and commercial understanding, combined with practical expertise in organisation design, transformation, workforce planning, talent, succession, leadership development and complex employee matters.\n\n• A humble, inclusive approach: building trust by listening to different views, asking for feedback, helping colleagues and sharing credit. International experience and cultural awareness, with the flexibility to adapt to local needs and working styles while keeping practices consistent where it helps.\n\n• Sound judgement, pragmatism and curiosity, with excellent communication and facilitation skills\n\n• Strong analytical capabilities, with the ability to use workforce data, people analytics and digital tools to generate insights\n\n• Fluent in German and English. Other European languages are an advantage.\n\nIf you have any questions, check out our FAQ page or call Beata Czyzewska  at +48 22 104 6571 / +41 58 399 9800 / +34 91 330 51 49 .\n\nFor this vacancy we only accept direct applications.\n\nDiversity is important to us. Therefore, we are looking to receiving applications regardless of any personal background.",
-      "descriptionByLocale": {
-        "it": "SIX guida la trasformazione dei mercati finanziari.\n\nCiò che ci distingue ci spinge avanti: tra radici locali e rilevanza globale, siamo un mix unico di tradizione e futuro, di fondazione e crescita. Apprezziamo le menti luminose e le ispiramo a crescere con le loro idee. Vieni a plasmare il futuro della finanza con noi.\n\nSenior HR Business Partner (80-100%)\n\nZurigo | Lavorare da casa fino al 40% | Riferimento 8490\n\nPronto a collaborare con i leader aziendali e contribuire a modellare come SIX evolve? Siete commercialmente consapevoli, curiosi circa il business e in grado di costruire relazioni di fiducia con i leader senior in paesi e culture? Allora il nostro team HR Business Partner vorrebbe sentire da voi. Lavoriamo con i membri del comitato esecutivo e i loro team di leadership per collegare le priorità aziendali con le decisioni di organizzazione, leadership, forza lavoro e talento. In questo ruolo, si porterà una vasta prospettiva internazionale, sfidare costruttivamente e lavorare in tutta la comunità HR globale per modellare soluzioni che supportano le priorità aziendali e soddisfare le esigenze dei dipendenti. Ti unirai a un team collaborativo che valorizza l'attenzione del cliente, la collaborazione, la proprietà e la fiducia, e si impegna a costruire un ambiente inclusivo dove vengono ascoltate e utilizzate diverse prospettive per prendere decisioni migliori.\n\nCosa farai\n\n• Costruire relazioni forti e affidabili con i membri del Consiglio Esecutivo, i leader senior e i loro team di leadership; comprendere la loro strategia, i driver commerciali e le sfide operative, e tradurre questi in un programma di persone focalizzate.\n\n• Consigliare e sfidare i leader sulla progettazione organizzativa, la pianificazione della forza lavoro, l'efficacia della leadership e la trasformazione, bilanciare i risultati aziendali, l'esperienza dei dipendenti, il rischio e le realtà locali.\n\n• Proattivamente modellare e guidare l'agenda delle persone strategiche, anticipando le future esigenze aziendali e sfidando gli approcci esistenti per consentire prestazioni organizzative sostenibili.\n\n• Rafforzare il talento e le condutture di successione individuando ruoli critici e capacità future, consentendo esperienze di carriera più ampie e sostenendo i leader per sviluppare team altamente performanti e inclusivi.\n\n• Lavorare attraverso paesi, culture e confini organizzativi, portando una mentalità globale, riconoscendo diversi contesti legali, culturali e di mercato; cercare attivamente diverse prospettive e contribuire a creare un ambiente in cui le persone possono contribuire e appartenere.\n\n• Partner in tutto il mondo della funzione HR, tra cui Centri di competenza, Consulente HR, Employee Lifecycle e altri partner aziendali HR, per fornire soluzioni integrate e migliorare continuamente come HR crea valore, anche attraverso dati, strumenti digitali e AI.\n\nChe cosa porta\n\n• Almeno 5-8 anni di esperienza come senior HR Business Partner in un'organizzazione complessa e internazionale, con un forte record di tracciamento dell'agenda del popolo, influenzando le decisioni strategiche e sfidando costruttivamente gli stakeholder senior e di livello esecutivo.\n\n• Forte comprensione aziendale e commerciale, combinato con competenze pratiche nella progettazione di organizzazione, trasformazione, pianificazione della forza lavoro, talento, successione, sviluppo di leadership e questioni complesse dei dipendenti.\n\n• Un approccio umile e inclusivo: costruire fiducia ascoltando opinioni diverse, chiedere feedback, aiutare i colleghi e condividere il credito. Esperienza internazionale e consapevolezza culturale, con la flessibilità di adattarsi alle esigenze locali e agli stili di lavoro mantenendo pratiche coerenti dove aiuta.\n\n• Giudizio sonoro, pragmatismo e curiosità, con eccellenti capacità di comunicazione e facilitazione\n\n• Forte capacità analitiche, con la capacità di utilizzare i dati della forza lavoro, le persone di analisi e strumenti digitali per generare insight\n\n• Fluente in tedesco e inglese. Altre lingue europee sono un vantaggio.\n\nSe hai domande, controlla la nostra pagina FAQ o chiama Beata Czyzewska al numero +48 22 104 6571 / +41 58 399 9800 / +34 91 330 51 49 .\n\nPer questa vacanza accettiamo solo applicazioni dirette.\n\nLa diversità è importante per noi. Pertanto, stiamo cercando di ricevere applicazioni indipendentemente da qualsiasi background personale.",
-        "en": "SIX drives the transformation of financial markets.\n\nWhat sets us apart drives us ahead: between local roots and global relevance, we are a unique blend of tradition and future, of foundation and growth. We value bright minds and inspire them to grow with their ideas. Come and shape the future of finance with us.\n\nSenior HR Business Partner (80-100%)\n\nZurich | Working from home up to 40% | Reference 8490\n\nReady to partner with business leaders and help shape how SIX evolves? Are you commercially minded, curious about the business and able to build trusted relationships with senior leaders across countries and cultures? Then our HR Business Partner team would like to hear from you. We work with Executive Board members and their leadership teams to connect business priorities with organisation, leadership, workforce and talent decisions. In this role, you will bring a broad international perspective, challenge constructively and work across the global HR community to shape solutions that support business priorities and meet employees’ needs. You will join a collaborative team that values customer focus, collaboration, ownership and trust, and is committed to building an inclusive environment where different perspectives are heard and used to make better decisions.\n\nWhat You Will Do\n\n• Build strong, trusted relationships with Executive Board members, senior leaders and their leadership teams; understand their strategy, commercial drivers and operational challenges, and translate these into a focused people agenda.\n\n• Advise and challenge leaders on organisation design, workforce planning, leadership effectiveness and transformation, balancing business outcomes, employee experience, risk and local realities.\n\n• Proactively shape and drive the strategic people agenda, anticipating future business needs and challenging existing approaches to enable sustainable organisational performance.\n\n• Strengthen talent and succession pipelines by identifying critical roles and future capabilities, enabling broader career experiences and supporting leaders to develop high-performing, inclusive teams.\n\n• Work across countries, cultures and organisational boundaries, bringing a global mindset while recognising different legal, cultural and market contexts; actively seek diverse perspectives and help create an environment where people can contribute and belong.\n\n• Partner across the global HR function, including Centres of Expertise, HR Advisory, Employee Lifecycle and fellow HR Business Partners, to deliver joined-up solutions and continuously improve how HR creates value, including through data, digital tools and AI.\n\nWhat You Bring\n\n• At least 5-8 years’ experience as a senior HR Business Partner in a complex, international organisation, with a strong track record of shaping the people agenda, influencing strategic decisions and constructively challenging senior and Executive-level stakeholders.\n\n• Strong business and commercial understanding, combined with practical expertise in organisation design, transformation, workforce planning, talent, succession, leadership development and complex employee matters.\n\n• A humble, inclusive approach: building trust by listening to different views, asking for feedback, helping colleagues and sharing credit. International experience and cultural awareness, with the flexibility to adapt to local needs and working styles while keeping practices consistent where it helps.\n\n• Sound judgement, pragmatism and curiosity, with excellent communication and facilitation skills\n\n• Strong analytical capabilities, with the ability to use workforce data, people analytics and digital tools to generate insights\n\n• Fluent in German and English. Other European languages are an advantage.\n\nIf you have any questions, check out our FAQ page or call Beata Czyzewska at +48 22 104 6571 / +41 58 399 9800 / +34 91 330 51 49 .\n\nFor this vacancy we only accept direct applications.\n\nDiversity is important to us. Therefore, we are looking to receiving applications regardless of any personal background.",
-        "de": "SIX treibt die Transformation der Finanzmärkte voran.\n\nWas uns auszeichnet, treibt uns voran: zwischen lokalen Wurzeln und globaler Relevanz sind wir eine einzigartige Mischung aus Tradition und Zukunft, von Fundament und Wachstum. Wir schätzen kluge Köpfe und inspirieren sie, mit ihren Ideen zu wachsen. Kommen Sie und gestalten Sie mit uns die Zukunft der Finanzen.\n\nSenior HR Business Partner (80-100%)\n\nZürich | Arbeiten von zu Hause bis zu 40% | Referenz 8490\n\nBereit, mit Führungskräften zusammenzuarbeiten und mitzugestalten, wie sich SIX entwickelt? Sind Sie gewerblich interessiert, neugierig auf das Geschäft und in der Lage, vertrauenswürdige Beziehungen zu Führungskräften in allen Ländern und Kulturen aufzubauen? Dann möchte unser HR Business Partner Team von Ihnen hören. Wir arbeiten mit Vorstandsmitgliedern und ihren Führungsteams zusammen, um Geschäftsprioritäten mit Organisations-, Führungs-, Personal- und Talententscheidungen zu verbinden. In dieser Rolle bringen Sie eine breite internationale Perspektive ein, fordern konstruktiv heraus und arbeiten in der globalen HR-Community daran, Lösungen zu entwickeln, die die Geschäftsprioritäten unterstützen und die Bedürfnisse der Mitarbeiter erfüllen. Sie werden einem Team beitreten, das Wert auf Kundenorientierung, Zusammenarbeit, Eigenverantwortung und Vertrauen legt und sich dem Aufbau einer integrativen Umgebung verschrieben hat, in der verschiedene Perspektiven gehört und genutzt werden, um bessere Entscheidungen zu treffen.\n\nWas Sie tun werden\n\n• Bauen Sie starke, vertrauensvolle Beziehungen zu Vorstandsmitgliedern, leitenden Führungskräften und ihren Führungsteams auf; verstehen Sie ihre Strategie, kommerziellen Treiber und operativen Herausforderungen und übersetzen Sie diese in eine fokussierte Mitarbeiteragenda.\n\n• Beratung und Herausforderung von Führungskräften in Bezug auf Organisationsdesign, Personalplanung, Effektivität und Transformation von Führungskräften, Abwägung von Geschäftsergebnissen, Mitarbeitererfahrung, Risiko und lokale Realitäten.\n\n• Proaktiv die strategische Personalagenda gestalten und vorantreiben, zukünftige Geschäftsanforderungen antizipieren und bestehende Ansätze herausfordern, um eine nachhaltige organisatorische Leistung zu ermöglichen.\n\n• Stärken Sie Talent- und Nachfolge-Pipelines, indem Sie kritische Rollen und zukünftige Fähigkeiten identifizieren, breitere Karriereerfahrungen ermöglichen und Führungskräfte dabei unterstützen, leistungsstarke, integrative Teams zu entwickeln.\n\n• Arbeite über Länder, Kulturen und organisatorische Grenzen hinweg, bringe eine globale Denkweise und erkenne unterschiedliche rechtliche, kulturelle und marktbezogene Kontexte; suche aktiv nach unterschiedlichen Perspektiven und helfe dabei, ein Umfeld zu schaffen, in dem Menschen beitragen und dazugehören können.\n\n• Partner in der globalen HR-Funktion, einschließlich Kompetenzzentren, HR-Beratung, Employee Lifecycle und anderen HR-Geschäftspartnern, um gemeinsame Lösungen zu liefern und kontinuierlich zu verbessern, wie HR Wert schafft, auch durch Daten, digitale Tools und KI.\n\nWas du mitbringst\n\n• Mindestens 5-8 Jahre Erfahrung als Senior HR Business Partner in einer komplexen, internationalen Organisation mit einer starken Erfolgsbilanz bei der Gestaltung der Mitarbeiteragenda, der Beeinflussung strategischer Entscheidungen und der konstruktiven Herausforderung von Senior- und Führungskräften.\n\n• Starkes Geschäfts- und Geschäftsverständnis, kombiniert mit praktischer Expertise in Organisationsdesign, Transformation, Personalplanung, Talent, Nachfolge, Führungskräfteentwicklung und komplexen Mitarbeiterangelegenheiten.\n\n• Ein bescheidener, inklusiver Ansatz: Vertrauen aufbauen, indem man verschiedenen Ansichten zuhört, um Feedback bittet, Kollegen hilft und Kredite teilt. Internationale Erfahrung und kulturelles Bewusstsein, mit der Flexibilität, sich an lokale Bedürfnisse und Arbeitsstile anzupassen und gleichzeitig die Praktiken dort konsistent zu halten, wo es hilft.\n\n• Gesundes Urteilsvermögen, Pragmatismus und Neugierde mit hervorragenden Kommunikations- und Erleichterungsfähigkeiten\n\n• Starke analytische Fähigkeiten mit der Fähigkeit, Personaldaten, Personalanalysen und digitale Tools zu verwenden, um Erkenntnisse zu generieren\n\n• fließend Deutsch und Englisch. Andere europäische Sprachen sind von Vorteil.\n\nWenn Sie Fragen haben, besuchen Sie unsere FAQ-Seite oder rufen Sie Beata Czyzewska unter +48 22 104 6571 / +41 58 399 9800 / +34 91 330 51 49 an.\n\nFür diese Vakanz akzeptieren wir nur Direktbewerbungen.\n\nVielfalt ist uns wichtig. Daher suchen wir nach Bewerbungen unabhängig vom persönlichen Hintergrund.",
-        "fr": "SIX stimule la transformation des marchés financiers.\n\nCe qui nous distingue nous pousse vers l'avenir : entre racines locales et pertinence mondiale, nous sommes un mélange unique de tradition et d'avenir, de fondement et de croissance. Nous apprécions les esprits brillants et les inspirons à grandir avec leurs idées. Venez façonner l'avenir de la finance avec nous.\n\nPartenaire principal des RH (80-100%)\n\nZurich: travail à domicile jusqu'à 40 % Référence 8490\n\nPrêt à s'associer avec des chefs d'entreprise et à aider à façonner l'évolution de SIX? Êtes-vous commercialement préoccupé, curieux de l'entreprise et capable d'établir des relations de confiance avec des dirigeants de haut niveau à travers les pays et les cultures? Ensuite, notre équipe de partenaires d'affaires RH aimerait avoir des nouvelles de vous. Nous collaborons avec les membres du Directoire et leurs équipes de direction pour établir un lien entre les priorités des entreprises et les décisions concernant l'organisation, le leadership, les effectifs et les talents. Dans ce rôle, vous apporterez une perspective internationale large, défierez de façon constructive et travaillerez à l'échelle de la communauté mondiale des RH pour élaborer des solutions qui soutiennent les priorités opérationnelles et répondent aux besoins des employés. Vous vous joindrez à une équipe de collaboration qui valorise l'orientation client, la collaboration, la propriété et la confiance, et qui s'engage à créer un environnement inclusif où différentes perspectives sont entendues et utilisées pour prendre de meilleures décisions.\n\nCe que vous ferez\n\n• Établir des relations solides et fiables avec les membres du Conseil d'administration, les dirigeants supérieurs et leurs équipes de direction; comprendre leur stratégie, les moteurs commerciaux et les défis opérationnels, et les traduire en un programme axé sur les personnes.\n\n• Conseiller et défier les dirigeants sur la conception organisationnelle, la planification des effectifs, l'efficacité et la transformation du leadership, l'équilibre entre les résultats opérationnels, l'expérience des employés, les risques et les réalités locales.\n\n• Former et piloter de manière proactive le programme des personnes stratégiques, anticiper les besoins futurs des entreprises et remettre en question les approches existantes pour permettre des performances organisationnelles durables.\n\n• Renforcer les compétences et les filières de relève en identifiant les rôles essentiels et les capacités futures, en permettant à des expériences de carrière plus vastes et en aidant les dirigeants à créer des équipes inclusives et performantes.\n\n• Travailler à travers les pays, les cultures et les frontières organisationnelles, en apportant un état d'esprit global tout en reconnaissant différents contextes juridiques, culturels et de marché; rechercher activement diverses perspectives et contribuer à créer un environnement où les gens peuvent contribuer et appartenir.\n\n• Partenaire dans l'ensemble de la fonction des RH à l'échelle mondiale, y compris les centres d'expertise, les conseils en RH, le cycle de vie des employés et d'autres partenaires opérationnels des RH, afin d'offrir des solutions conjointes et d'améliorer continuellement la façon dont les RH créent de la valeur, notamment au moyen de données, d'outils numériques et d'IA.\n\nCe que vous apportez\n\n• Au moins 5-8 ans d'expérience en tant que senior HR Business Partner dans une organisation internationale complexe, avec une solide expérience de façonner l'agenda des personnes, d'influencer les décisions stratégiques et de défier constructivement les acteurs seniors et exécutifs.\n\n• Une solide compréhension des affaires et du commerce, combinée à une expertise pratique dans la conception organisationnelle, la transformation, la planification de la main-d'oeuvre, le talent, la relève, le développement du leadership et les questions complexes des employés.\n\n• Une approche humble et inclusive : bâtir la confiance en écoutant différents points de vue, en demandant des commentaires, en aidant les collègues et en partageant le mérite. Expérience internationale et sensibilisation culturelle, avec la flexibilité nécessaire pour s'adapter aux besoins locaux et aux styles de travail tout en maintenant des pratiques cohérentes là où elles l'aident.\n\n• Le jugement, le pragmatisme et la curiosité, avec d'excellentes compétences en communication et en facilitation\n\n• Fortes capacités d'analyse, avec la capacité d'utiliser les données de la main-d'oeuvre, l'analyse des personnes et les outils numériques pour générer des idées\n\n• Fluent en allemand et en anglais. D'autres langues européennes sont un avantage.\n\nSi vous avez des questions, consultez notre page FAQ ou appelez Beata Czyzewska au +48 22 104 6571 / +41 58 399 9800 / +34 91 330 51 49 .\n\nPour cette vacance, nous n'acceptons que les candidatures directes.\n\nLa diversité est importante pour nous. Par conséquent, nous cherchons à recevoir des demandes indépendamment de tout contexte personnel."
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://jobs.six-group.com/job/Zurich-Senior-HR-Business-Partner-%2880-100%29/1464698233/",
-      "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-22T09:09:08.587Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "category": "Risorse Umane",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "Finanza",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-09T00:00:00Z",
-      "postedDate": "2026-12-09T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.six-group.com/talentcommunity/apply/1464698233/?locale=en_US",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-17T22:46:05.942Z",
-      "salaryMin": 101500,
-      "salaryMax": 154000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 101500,
-          "maxValue": 154000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T09:09:08.587Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T23:17:27.544Z"
-    },
-    {
-      "id": "six-group-2c21446d23ac",
-      "slug": "head-of-ai-products-80-100-six-group-zurich",
-      "slugByLocale": {
-        "it": "head-of-ai-products-80-100-six-group-zurich",
-        "en": "head-of-ai-products-80-100-six-group-zurich",
-        "de": "head-of-ai-products-80-100-six-group-zurich",
-        "fr": "head-of-ai-products-80-100-six-group-zurich"
-      },
-      "company": "SIX Group",
-      "companyKey": "six-group",
-      "companyDomain": "six-group.com",
-      "title": "Head of AI Products (80-100%)",
-      "titleByLocale": {
-        "it": "Responsabile AI Products (80-100%)",
-        "en": "Head of AI Products (80-100%)",
-        "de": "Leiter AI Products (80-100%)",
-        "fr": "Responsable AI Products (80-100%)"
-      },
-      "description": "SIX drives the transformation of financial markets.\n\nWhat sets us apart drives us ahead: between local roots and global relevance, we are a unique blend of tradition and future, of foundation and growth. We value bright minds and inspire them to grow with their ideas. Come and shape the future of finance with us.\n\nHead of AI Products (80-100%)\n\nZurich |  Working from home up to 40% | Reference 8508\n\nSIX is establishing a group-wide AI Center to accelerate the adoption of artificial intelligence and translate AI opportunities into measurable business, customer and market outcomes. The Head of AI Products is a passionate builder who works directly with engineers to identify, build and scale AI products that meet validated business and customer needs and deliver measurable value for SIX.\n\nWhat You Will Do\n\n• Identify and prioritise high-value AI use cases. Partner with business units to validate user and customer needs, assess strategic fit and technical feasibility, and focus investment on opportunities with measurable value.\n\n• Build and scale AI products end to end. Own the product vision, roadmap and delivery from discovery and prototyping through to a secure, reliable launch in production and subsequent scaling.\n\n• Agree with business leaders on product ownership and adoption responsibilities, and use performance data and user feedback to improve outcomes.\n\n• Establish agentic product development.\n\n• Build and lead the AI Products team, set standards for using AI agents throughout the development lifecycle, and put evaluation and human oversight in place. Lead early delivery directly while building the team.\n\nWhat You Bring\n\n• 10+ years of experience in product software engineering with a strong background in machine learning (ML), generative AI and a passion for building products.\n\n• Proven ability to understand user needs, validate opportunities and define clear product requirements, roadmaps and success measures.\n\n• Hands-on experience building and running production AI products with Python and cloud AI services (e.g. Microsoft Foundry or Azure OpenAI), including implementing retrieval-augmented generation (RAG) and engineering agent harnesses for workflow orchestration, context and state management, and tool execution.\n\n• Experience managing the lifecycle of production agents, including versioning, CI/CD with automated regression evaluations, runtime tracing and monitoring, and rollback.\n\n• Strong commercial judgement, including the ability to evaluate product value, cost, adoption and performance.\n\n• Hands-on experience conducting user interviews, shaping prototypes with engineers, translating user needs into buildable requirements and making technical delivery decisions.\n\nIf you have any questions, check out our FAQ page or call Beata Czyzewska  at +48 22 104 6571 / +41 58 399 9800 / +34 91 330 51 49 .\n\nFor this vacancy we only accept direct applications.\n\nDiversity is important to us. Therefore, we are looking to receiving applications regardless of any personal background.",
-      "descriptionByLocale": {
-        "it": "SIX guida la trasformazione dei mercati finanziari.\n\nCiò che ci distingue ci spinge avanti: tra radici locali e rilevanza globale, siamo un mix unico di tradizione e futuro, di fondazione e crescita. Apprezziamo le menti luminose e le ispiramo a crescere con le loro idee. Vieni a plasmare il futuro della finanza con noi.\n\nResponsabile Prodotti AI (80-100%)\n\nZurigo | Lavorare da casa fino al 40% | Riferimento 8508\n\nSIX sta creando un AI Center a livello di gruppo per accelerare l'adozione di intelligenza artificiale e tradurre opportunità AI in risultati aziendali, clienti e di mercato misurabili. Il Head of AI Products è un appassionato costruttore che lavora direttamente con gli ingegneri per identificare, costruire e scalare i prodotti AI che soddisfano le esigenze di business e cliente convalidati e forniscono un valore misurabile per SIX.\n\nCosa farai\n\n• Identificare e prioritizzare casi di utilizzo AI ad alto valore. Partner con business unit per convalidare le esigenze degli utenti e dei clienti, valutare la vestibilità strategica e la fattibilità tecnica, e focalizzare gli investimenti sulle opportunità con un valore misurabile.\n\n• Costruire e scalare i prodotti AI finiscono per finire. Proprio la visione del prodotto, roadmap e consegna dalla scoperta e prototipazione fino ad un lancio sicuro e affidabile nella produzione e successiva scaling.\n\n• Accordi con i leader aziendali sulla proprietà del prodotto e sulle responsabilità di adozione, e utilizzare i dati delle prestazioni e feedback degli utenti per migliorare i risultati.\n\n• Stabilire lo sviluppo di prodotti agentic.\n\n• Costruire e guidare il team AI Products, impostare gli standard per l'utilizzo di agenti AI durante il ciclo di vita di sviluppo, e mettere la valutazione e la supervisione umana in atto. Consegna anticipata direttamente durante la costruzione del team.\n\nChe cosa porta\n\n• 10+ anni di esperienza nell'ingegneria del software di prodotto con un forte background nell'apprendimento delle macchine (ML), nell'intelligenza artificiale generativa e nella passione per la costruzione di prodotti.\n\n• Capacità comprovata di comprendere le esigenze degli utenti, convalidare le opportunità e definire requisiti di prodotto chiari, roadmap e misure di successo.\n\n• Hands-on esperienza costruzione ed esecuzione di prodotti AI di produzione con Python e servizi AI cloud (ad esempio Microsoft Foundry o Azure OpenAI), tra cui l'attuazione di retrieval-augmented generazione (RAG) e l'agente di ingegneria imbracature per l'orchestrazione del flusso di lavoro, il contesto e la gestione dello stato, e l'esecuzione degli strumenti.\n\n• Esperienza di gestione del ciclo di vita degli agenti di produzione, tra cui la versione, CI/CD con valutazioni automatizzate di regressione, tracciamento di runtime e monitoraggio, e rollback.\n\n• Forte giudizio commerciale, compresa la capacità di valutare il valore del prodotto, il costo, l'adozione e le prestazioni.\n\n• Hands-on esperienza condurre interviste utente, modellare prototipi con gli ingegneri, tradurre le esigenze degli utenti in requisiti costruibili e prendere decisioni di consegna tecnica.\n\nSe hai domande, controlla la nostra pagina FAQ o chiama Beata Czyzewska al numero +48 22 104 6571 / +41 58 399 9800 / +34 91 330 51 49 .\n\nPer questa vacanza accettiamo solo applicazioni dirette.\n\nLa diversità è importante per noi. Pertanto, stiamo cercando di ricevere applicazioni indipendentemente da qualsiasi background personale.",
-        "en": "SIX drives the transformation of financial markets.\n\nWhat sets us apart drives us ahead: between local roots and global relevance, we are a unique blend of tradition and future, of foundation and growth. We value bright minds and inspire them to grow with their ideas. Come and shape the future of finance with us.\n\nHead of AI Products (80-100%)\n\nZurich | Working from home up to 40% | Reference 8508\n\nSIX is establishing a group-wide AI Center to accelerate the adoption of artificial intelligence and translate AI opportunities into measurable business, customer and market outcomes. The Head of AI Products is a passionate builder who works directly with engineers to identify, build and scale AI products that meet validated business and customer needs and deliver measurable value for SIX.\n\nWhat You Will Do\n\n• Identify and prioritise high-value AI use cases. Partner with business units to validate user and customer needs, assess strategic fit and technical feasibility, and focus investment on opportunities with measurable value.\n\n• Build and scale AI products end to end. Own the product vision, roadmap and delivery from discovery and prototyping through to a secure, reliable launch in production and subsequent scaling.\n\n• Agree with business leaders on product ownership and adoption responsibilities, and use performance data and user feedback to improve outcomes.\n\n• Establish agentic product development.\n\n• Build and lead the AI Products team, set standards for using AI agents throughout the development lifecycle, and put evaluation and human oversight in place. Lead early delivery directly while building the team.\n\nWhat You Bring\n\n• 10+ years of experience in product software engineering with a strong background in machine learning (ML), generative AI and a passion for building products.\n\n• Proven ability to understand user needs, validate opportunities and define clear product requirements, roadmaps and success measures.\n\n• Hands-on experience building and running production AI products with Python and cloud AI services (e.g. Microsoft Foundry or Azure OpenAI), including implementing retrieval-augmented generation (RAG) and engineering agent harnesses for workflow orchestration, context and state management, and tool execution.\n\n• Experience managing the lifecycle of production agents, including versioning, CI/CD with automated regression evaluations, runtime tracing and monitoring, and rollback.\n\n• Strong commercial judgement, including the ability to evaluate product value, cost, adoption and performance.\n\n• Hands-on experience conducting user interviews, shaping prototypes with engineers, translating user needs into buildable requirements and making technical delivery decisions.\n\nIf you have any questions, check out our FAQ page or call Beata Czyzewska at +48 22 104 6571 / +41 58 399 9800 / +34 91 330 51 49 .\n\nFor this vacancy we only accept direct applications.\n\nDiversity is important to us. Therefore, we are looking to receiving applications regardless of any personal background.",
-        "de": "SIX treibt die Transformation der Finanzmärkte voran.\n\nWas uns auszeichnet, treibt uns voran: zwischen lokalen Wurzeln und globaler Relevanz sind wir eine einzigartige Mischung aus Tradition und Zukunft, von Fundament und Wachstum. Wir schätzen kluge Köpfe und inspirieren sie, mit ihren Ideen zu wachsen. Kommen Sie und gestalten Sie mit uns die Zukunft der Finanzen.\n\nLeiter von AI Products (80-100%)\n\nZürich | Arbeiten von zu Hause bis zu 40% | Referenz 8508\n\nSIX richtet ein konzernweites KI-Center ein, um die Einführung künstlicher Intelligenz zu beschleunigen und KI-Möglichkeiten in messbare Geschäfts-, Kunden- und Marktergebnisse umzusetzen. Der Head of AI Products ist ein leidenschaftlicher Builder, der direkt mit Ingenieuren zusammenarbeitet, um KI-Produkte zu identifizieren, zu bauen und zu skalieren, die validierte Geschäfts- und Kundenbedürfnisse erfüllen und einen messbaren Mehrwert für SIX liefern.\n\nWas Sie tun werden\n\n• Identifizieren und priorisieren Sie hochwertige KI-Anwendungsfälle. Zusammenarbeit mit Geschäftseinheiten, um die Bedürfnisse von Benutzern und Kunden zu validieren, die strategische Anpassung und technische Machbarkeit zu bewerten und Investitionen auf Chancen mit messbarem Wert zu konzentrieren.\n\n• Erstellen und Skalieren von KI-Produkten Ende zu Ende. Eigene Produktvision, Roadmap und Lieferung von Entdeckung und Prototyping bis hin zu einer sicheren, zuverlässigen Einführung in die Produktion und anschließender Skalierung.\n\n• Stimmen Sie mit Führungskräften in Bezug auf Produkteigentum und Übernahmeverantwortung überein und verwenden Sie Leistungsdaten und Benutzerfeedback, um die Ergebnisse zu verbessern.\n\n• Etablieren Sie agentische Produktentwicklung.\n\n• Aufbau und Leitung des KI-Produktteams, Festlegung von Standards für den Einsatz von KI-Agenten während des gesamten Entwicklungslebenszyklus und Einführung von Evaluierung und menschlicher Aufsicht. Führen Sie die frühzeitige Lieferung direkt beim Aufbau des Teams.\n\nWas du mitbringst\n\n• 10+ Jahre Erfahrung im Bereich Product Software Engineering mit einem starken Hintergrund in Machine Learning (ML), generativer KI und einer Leidenschaft für Bauprodukte.\n\n• Nachgewiesene Fähigkeit, die Bedürfnisse der Nutzer zu verstehen, Chancen zu validieren und klare Produktanforderungen, Roadmaps und Erfolgsmaßnahmen zu definieren.\n\n• Praktische Erfahrung beim Erstellen und Ausführen von Produktions-KI-Produkten mit Python- und Cloud-KI-Diensten (z. B. Microsoft Foundry oder Azure OpenAI), einschließlich der Implementierung von RAG- (Retrieval-Augmented Generation) und Engineering-Agent-Tools für Workflow-Orchestrierung, Kontext- und Zustandsverwaltung und Werkzeugausführung.\n\n• Erfahrung in der Verwaltung des Lebenszyklus von Produktionsagenten, einschließlich Versionierung, CI / CD mit automatisierten Regressionsauswertungen, Laufzeitverfolgung und -überwachung sowie Rollback.\n\n• Starkes kaufmännisches Urteilsvermögen, einschließlich der Fähigkeit, Produktwert, Kosten, Akzeptanz und Leistung zu bewerten.\n\n• Praktische Erfahrung bei der Durchführung von Benutzerinterviews, der Gestaltung von Prototypen mit Ingenieuren, der Übersetzung der Benutzeranforderungen in baubare Anforderungen und der Entscheidung über die technische Lieferung.\n\nWenn Sie Fragen haben, besuchen Sie unsere FAQ-Seite oder rufen Sie Beata Czyzewska unter +48 22 104 6571 / +41 58 399 9800 / +34 91 330 51 49 an.\n\nFür diese Vakanz akzeptieren wir nur Direktbewerbungen.\n\nVielfalt ist uns wichtig. Daher suchen wir nach Bewerbungen unabhängig vom persönlichen Hintergrund.",
-        "fr": "SIX stimule la transformation des marchés financiers.\n\nCe qui nous distingue nous pousse vers l'avenir : entre racines locales et pertinence mondiale, nous sommes un mélange unique de tradition et d'avenir, de fondement et de croissance. Nous apprécions les esprits brillants et les inspirons à grandir avec leurs idées. Venez façonner l'avenir de la finance avec nous.\n\nResponsable des produits d'IA (80-100%)\n\nZurich: travail à domicile jusqu'à 40 % Référence 8508\n\nSIX met en place un centre d'IA à l'échelle du groupe afin d'accélérer l'adoption de l'intelligence artificielle et de traduire les opportunités d'IA en résultats mesurables pour les entreprises, les clients et les marchés. Le responsable des produits AI est un constructeur passionné qui travaille directement avec les ingénieurs pour identifier, construire et mettre à l'échelle des produits AI qui répondent aux besoins validés des entreprises et des clients et fournissent une valeur mesurable pour SIX.\n\nCe que vous ferez\n\n• Identifier et hiérarchiser les cas d'utilisation d'IA de grande valeur. Établir des partenariats avec des unités d'affaires pour valider les besoins des utilisateurs et des clients, évaluer l'adéquation stratégique et la faisabilité technique et concentrer les investissements sur les possibilités à valeur mesurable.\n\n• Construire et évaluer les produits d'IA fin à fin. Posséder la vision du produit, la feuille de route et la livraison de la découverte et du prototypage à un lancement sûr et fiable dans la production et l'échelle subséquente.\n\n• Convenir avec les chefs d'entreprise des responsabilités en matière de propriété des produits et d'adoption, et utiliser les données sur le rendement et la rétroaction des utilisateurs pour améliorer les résultats.\n\n• Établir le développement de produits agents.\n\n• Créer et diriger l'équipe des produits d'IA, établir des normes pour l'utilisation des agents d'IA tout au long du cycle de développement et mettre en place l'évaluation et la surveillance humaine. Diriger la livraison précoce directement pendant la construction de l'équipe.\n\nCe que vous apportez\n\n• 10+ ans d'expérience en ingénierie de logiciels de produits avec une solide formation en apprentissage automatique (ML), l'IA générative et une passion pour les produits de construction.\n\n• Capacité éprouvée de comprendre les besoins des utilisateurs, de valider les possibilités et de définir des exigences claires en matière de produits, des feuilles de route et des mesures de réussite.\n\n• Expérience pratique de la construction et de l'exécution de produits de production AI avec les services Python et Cloud AI (p. ex. Microsoft Foundry ou Azure OpenAI), y compris la mise en œuvre de la génération augmentée de récupération (RAG) et des harnais d'agent d'ingénierie pour l'orchestration de workflow, la gestion de contexte et d'état, et l'exécution d'outils.\n\n• Expérience de la gestion du cycle de vie des agents de production, y compris la version, l'IC/CD avec des évaluations de régression automatisées, le traçage et la surveillance du temps d'exécution, et le retour en arrière.\n\n• Fort jugement commercial, y compris la capacité d'évaluer la valeur du produit, le coût, l'adoption et le rendement.\n\n• Expérience pratique de la conduite d'entrevues avec les utilisateurs, de l'élaboration de prototypes avec les ingénieurs, de la traduction des besoins des utilisateurs en exigences réalisables et de la prise de décisions techniques en matière de prestation.\n\nSi vous avez des questions, consultez notre page FAQ ou appelez Beata Czyzewska au +48 22 104 6571 / +41 58 399 9800 / +34 91 330 51 49 .\n\nPour cette vacance, nous n'acceptons que les candidatures directes.\n\nLa diversité est importante pour nous. Par conséquent, nous cherchons à recevoir des demandes indépendamment de tout contexte personnel."
-      },
-      "needsRetranslation": false,
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://jobs.six-group.com/job/Zurich-Head-of-AI-Products-%2880-100%29/1466757533/",
-      "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-22T09:09:01.874Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "Finanza",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-16T00:00:00Z",
-      "postedDate": "2026-12-16T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.six-group.com/talentcommunity/apply/1466757533/?locale=en_US",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-17T22:46:00.345Z",
-      "salaryMin": 101500,
-      "salaryMax": 154000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 101500,
-          "maxValue": 154000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T09:09:01.874Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T23:17:27.544Z"
-    },
-    {
-      "id": "six-group-f59426c0f12d",
-      "slug": "specialist-security-surveillance-100-six-group-zurich",
-      "slugByLocale": {
-        "it": "specialist-security-surveillance-100-six-group-zurich",
-        "en": "specialist-security-surveillance-100-six-group-zurich",
-        "de": "specialist-security-surveillance-100-six-group-zurich",
-        "fr": "specialist-security-surveillance-100-six-group-zurich"
-      },
-      "company": "SIX Group",
-      "companyKey": "six-group",
-      "companyDomain": "six-group.com",
-      "title": "Specialist Security & Surveillance (100%)",
-      "titleByLocale": {
-        "it": "Specialista Security & Surveillance (100%)",
-        "en": "Security & Surveillance Specialist (100%)",
-        "de": "Specialist Security & Surveillance (100%)",
-        "fr": "Spécialiste Security & Surveillance (100%)"
-      },
-      "description": "SIX treibt die Transformation der Finanzmärkte voran.\n\nWas uns unterscheidet, treibt uns voran: Zwischen lokalen Wurzeln und globaler Relevanz sind wir eine einzigartige Mischung aus Tradition und Zukunft, aus Fundament und Wachstum. Wir schätzen kluge Köpfe und inspirieren sie, mit ihren Ideen zu wachsen. Komm und gestalte die Zukunft der Finanzmärkte mit uns.\n\nSpecialist Security & Surveillance (100%)\n\nZurich, Olten |  vor Ort | Referenz 8399\n\nDer Bereich Physische Sicherheit & Überwachung leistet einen wichtigen Beitrag zur Erreichung der Ziele des Immobilienmanagements sowie von Finanzen & Dienstleistungen. Er stellt sicher, dass die Anforderungen an die physische Sicherheit an allen Schweizer Standorten gemäss den Vorgaben der Unternehmenssicherheit umgesetzt werden. Dadurch gewährleistet er ein angemessenes Schutzniveau für Personen, Sachwerte, Gebäude und Infrastruktur.\nDie Fachspezialistin bzw. der Fachspezialist Sicherheit & Überwachung ist für die ordnungsgemässe Ausführung der zugewiesenen Aufgaben im operativen Sicherheitsbereich verantwortlich. Die Funktion unterstützt die diensthabende Schichtleitung bei der Sicherstellung eines reibungslosen und wirksamen Sicherheitsbetriebs, setzt die zugewiesenen Sicherheitsmassnahmen um und gewährleistet die Einhaltung aller relevanten Prozesse, Weisungen und Sicherheitsanforderungen im zugewiesenen Verantwortungsbereich. Die Position ist ab dem 1. April 2027 zu besetzen und hat ihren Hauptarbeitsort in Zürich. Für rund 15 Wochen pro Jahr ist ein Arbeitseinsatz am Standort Olten erforderlich.\n\nDas sind deine Aufgaben\n\n• Abdeckung der Fachaufgaben als Specialist Security & Surveillance im Schichtbetrieb (Früh-, Spät- und Nachtschichten, rund um die Uhr, 365 Tage im Jahr) an den Standorten Zürich und Olten\n\n• Einhaltung und Umsetzung der Sicherheitsvorschriften und Richtlinien zum physischen Objektschutz\n\n• Entgegennahme und Weiterbearbeitung sämtlicher Alarm- und Störungsmeldungen einschliesslich des Aufgebots des technischen Pikettdienstes\n\n• Durchführung definierter Sicherheitsrundgänge einschliesslich Rapportierung und Ereignismeldung\n\n• Erstintervention bei medizinischen Notfällen im Rahmen der betrieblichen Sanitätsorganisation\n\nDas bringst du mit\n\n• Fundierte Berufserfahrung im Bereich Sicherheit und Bewachung\n\n• Ausgeprägte Sozialkompetenz im Umgang mit internen und externen Kunden\n\n• Teamorientierte Arbeitsweise und Bereitschaft, Kolleginnen und Kollegen aktiv zu unterstützen\n\n• Hohe Zuverlässigkeit und Pünktlichkeit\n\n• Englischkenntnisse sind von Vorteil\n\n• Bereitschaft zur Arbeit im 24/7-Schichtbetrieb an 365 Tagen im Jahr\n\nBei Fragen besuche unsere FAQ-Seite oder kontaktiere Julia Schmidt  unter der Nummer +41583998670.\n\nFür diese Vakanz berücksichtigen wir ausschliesslich Direktbewerbungen.\n\nDiversität ist uns wichtig, daher freuen wir uns über Bewerbungen unabhängig vom persönlichen Hintergrund.",
-      "descriptionByLocale": {
-        "it": "SIX sta guidando la trasformazione dei mercati finanziari.\n\nCiò che ci rende diversi ci spinge avanti: tra radici locali e rilevanza globale, siamo una miscela unica di tradizione e futuro, di fondazione e crescita. Apprezziamo le menti intelligenti e le ispiramo a crescere con le loro idee. Vieni a plasmare il futuro dei mercati finanziari con noi.\n\nSicurezza e sorveglianza specialistica (100%)\n\nZurigo, Olten | on site | Riferimento 8399\n\nPhysical Security & Supervision offre un importante contributo al raggiungimento degli obiettivi di gestione e finanza e servizi. Assicura che i requisiti di sicurezza fisica in tutte le sedi svizzere siano implementati in conformità alle esigenze della sicurezza aziendale. In tal modo garantisce un adeguato livello di protezione per persone, proprietà, edifici e infrastrutture.\nLa sicurezza e il monitoraggio specialistici o specialistici sono responsabili della corretta esecuzione dei compiti assegnati nell'area di sicurezza operativa. La funzione supporta la gestione dei turni on-duty per garantire operazioni di sicurezza fluide ed efficaci, implementando le misure di sicurezza assegnate e garantendo il rispetto di tutti i processi, le istruzioni e i requisiti di sicurezza pertinenti nell'area di responsabilità assegnata. La posizione è da riempire dal 1o aprile 2027 e ha il suo posto principale di lavoro a Zurigo. Per circa 15 settimane all'anno è richiesto un incarico di lavoro presso il sito Olten.\n\nQuesti sono i tuoi compiti\n\n• Copertura dei compiti specialistici come Specialist Security & Surveillance nelle operazioni a turni (cambiamenti prima, tardivi e notturni, intorno all'orologio, 365 giorni all'anno) nelle sedi di Zurigo e Olten\n\n• Conformità e implementazione delle norme e delle linee guida per la protezione della proprietà fisica\n\n• Ricezione e elaborazione di tutti i messaggi di allarme e malfunzionamento, compreso il servizio di piketting tecnico\n\n• Condurre tour di sicurezza definiti, inclusi report e report degli eventi\n\n• Intervento iniziale nelle emergenze mediche nell'ambito dell'organizzazione sanitaria professionale\n\nLo porti con te.\n\n• Esperienza professionale sonora in sicurezza e sicurezza\n\n• Forte capacità sociali nel trattare con clienti interni ed esterni\n\n• Metodi di lavoro orientati al team e disponibilità a sostenere attivamente i colleghi\n\n• Alta affidabilità e puntualità\n\n• Le competenze in inglese sono vantaggiose\n\n• Prontezza al lavoro in funzionamento a turni 24/7 365 giorni all'anno\n\nSe hai domande, visita la nostra pagina FAQ o contatta Julia Schmidt al numero +41583998670.\n\nPer questa vacanza, consideriamo solo applicazioni dirette.\n\nLa diversità è importante per noi, quindi accogliamo le applicazioni indipendentemente dal background personale.",
-        "en": "SIX is driving the transformation of financial markets.\n\nWhat makes us different drives us forward: between local roots and global relevance, we are a unique mixture of tradition and future, of foundation and growth. We value smart minds and inspire them to grow with their ideas. Come and shape the future of financial markets with us.\n\nSpecialist Security & Surveillance (100%)\n\nZurich, Olten | on site | Reference 8399\n\nPhysical Security & Supervision makes an important contribution to achieving the objectives of property management and finance & services. It ensures that the physical security requirements at all Swiss locations are implemented in accordance with the requirements of corporate security. In doing so, it ensures an adequate level of protection for persons, property, buildings and infrastructure.\nThe specialist or specialist security & monitoring is responsible for the proper execution of the assigned tasks in the operational security area. The function supports the on-duty shift management in ensuring smooth and effective safety operations, implementing the assigned safety measures and ensuring compliance with all relevant processes, instructions and safety requirements in the assigned area of responsibility. The position is to be filled from 1 April 2027 and has its main place of work in Zurich. A work assignment at the Olten site is required for around 15 weeks per year.\n\nThese are your tasks\n\n• Coverage of specialist tasks as Specialist Security & Surveillance in shift operations (early, late and night shifts, around the clock, 365 days a year) at the locations in Zurich and Olten\n\n• Compliance with and implementation of physical property protection safety regulations and guidelines\n\n• Receiving and processing all alarm and malfunction messages including the technical piketting service\n\n• Conducting defined safety tours including reporting and event reporting\n\n• Initial intervention in medical emergencies within the framework of the occupational health organisation\n\nYou bring that with you\n\n• Sound professional experience in security and security\n\n• Strong social skills in dealing with internal and external customers\n\n• Team-oriented working methods and willingness to actively support colleagues\n\n• High reliability and punctuality\n\n• English skills are beneficial\n\n• Readiness to work in 24/7 shift operation 365 days a year\n\nIf you have any questions, visit our FAQ page or contact Julia Schmidt on +41583998670.\n\nFor this vacancy, we only consider direct applications.\n\nDiversity is important to us, so we welcome applications regardless of personal background.",
-        "de": "SIX treibt die Transformation der Finanzmärkte voran.\n\nWas uns unterscheidet, treibt uns voran: Zwischen lokalen Wurzeln und globaler Relevanz sind wir eine einzigartige Mischung aus Tradition und Zukunft, aus Fundament und Wachstum. Wir schätzen kluge Köpfe und inspirieren sie, mit ihren Ideen zu wachsen. Komm und gestalte die Zukunft der Finanzmärkte mit uns.\n\nSpecialist Security & Surveillance (100%)\n\nZurich, Olten | vor Ort | Referenz 8399\n\nDer Bereich Physische Sicherheit & Überwachung leistet einen wichtigen Beitrag zur Erreichung der Ziele des Immobilienmanagements sowie von Finanzen & Dienstleistungen. Er stellt sicher, dass die Anforderungen an die physische Sicherheit an allen Schweizer Standorten gemäss den Vorgaben der Unternehmenssicherheit umgesetzt werden. Dadurch gewährleistet er ein angemessenes Schutzniveau für Personen, Sachwerte, Gebäude und Infrastruktur.\nDie Fachspezialistin bzw. der Fachspezialist Sicherheit & Überwachung ist für die ordnungsgemässe Ausführung der zugewiesenen Aufgaben im operativen Sicherheitsbereich verantwortlich. Die Funktion unterstützt die diensthabende Schichtleitung bei der Sicherstellung eines reibungslosen und wirksamen Sicherheitsbetriebs, setzt die zugewiesenen Sicherheitsmassnahmen um und gewährleistet die Einhaltung aller relevanten Prozesse, Weisungen und Sicherheitsanforderungen im zugewiesenen Verantwortungsbereich. Die Position ist ab dem 1. April 2027 zu besetzen und hat ihren Hauptarbeitsort in Zürich. Für rund 15 Wochen pro Jahr ist ein Arbeitseinsatz am Standort Olten erforderlich.\n\nDas sind deine Aufgaben\n\n• Abdeckung der Fachaufgaben als Specialist Security & Surveillance im Schichtbetrieb (Früh-, Spät- und Nachtschichten, rund um die Uhr, 365 Tage im Jahr) an den Standorten Zürich und Olten\n\n• Einhaltung und Umsetzung der Sicherheitsvorschriften und Richtlinien zum physischen Objektschutz\n\n• Entgegennahme und Weiterbearbeitung sämtlicher Alarm- und Störungsmeldungen einschliesslich des Aufgebots des technischen Pikettdienstes\n\n• Durchführung definierter Sicherheitsrundgänge einschliesslich Rapportierung und Ereignismeldung\n\n• Erstintervention bei medizinischen Notfällen im Rahmen der betrieblichen Sanitätsorganisation\n\nDas bringst du mit\n\n• Fundierte Berufserfahrung im Bereich Sicherheit und Bewachung\n\n• Ausgeprägte Sozialkompetenz im Umgang mit internen und externen Kunden\n\n• Teamorientierte Arbeitsweise und Bereitschaft, Kolleginnen und Kollegen aktiv zu unterstützen\n\n• Hohe Zuverlässigkeit und Pünktlichkeit\n\n• Englischkenntnisse sind von Vorteil\n\n• Bereitschaft zur Arbeit im 24/7-Schichtbetrieb an 365 Tagen im Jahr\n\nBei Fragen besuche unsere FAQ-Seite oder kontaktiere Julia Schmidt unter der Nummer +41583998670.\n\nFür diese Vakanz berücksichtigen wir ausschliesslich Direktbewerbungen.\n\nDiversität ist uns wichtig, daher freuen wir uns über Bewerbungen unabhängig vom persönlichen Hintergrund.",
-        "fr": "SIX dirige la transformation des marchés financiers.\n\nCe qui nous rend différents nous fait avancer : entre les racines locales et la pertinence mondiale, nous sommes un mélange unique de tradition et d'avenir, de fondement et de croissance. Nous apprécions les esprits intelligents et les inspirons à grandir avec leurs idées. Venez façonner l'avenir des marchés financiers avec nous.\n\nSécurité et surveillance spécialisées (100 %)\n\nZurich, Olten.. sur place. Référence 8399\n\nLa sécurité physique et la supervision contribuent grandement à la réalisation des objectifs de la gestion immobilière et des finances et des services. Il veille à ce que les exigences de sécurité physique dans tous les sites suisses soient mises en œuvre conformément aux exigences de la sécurité d'entreprise. Ce faisant, il assure un niveau de protection adéquat aux personnes, aux biens, aux bâtiments et aux infrastructures.\nLe spécialiste ou le spécialiste de la sécurité et de la surveillance est responsable de la bonne exécution des tâches assignées dans la zone de sécurité opérationnelle. La fonction appuie la gestion des quarts de travail en assurant des opérations de sécurité sans heurt et efficaces, en mettant en œuvre les mesures de sécurité assignées et en veillant au respect de tous les processus, instructions et exigences de sécurité pertinents dans la zone de responsabilité assignée. Le poste doit être pourvu à partir du 1er avril 2027 et a son principal lieu de travail à Zurich. Une affectation de travail sur le site d'Olten est requise pour environ 15 semaines par année.\n\nCe sont vos tâches\n\n• Couverture des tâches de spécialistes en tant que spécialiste de la sécurité et de la surveillance dans les opérations de quart (début, tard et nuit, 24 heures sur 24, 365 jours par an) aux sites de Zurich et d'Olten\n\n• Respect et application des règlements et directives relatifs à la protection des biens matériels\n\n• Réception et traitement de tous les messages d'alarme et de dysfonctionnement, y compris le service technique de piquage\n\n• Effectuer des visites de sécurité définies, y compris des rapports et des rapports d'événements\n\n• Intervention initiale dans les urgences médicales dans le cadre de l'organisation de santé au travail\n\nApporte ça avec toi.\n\n• Une solide expérience professionnelle en matière de sécurité\n\n• Fortes compétences sociales dans le traitement des clients internes et externes\n\n• Méthodes de travail axées sur l ' équipe et volonté d ' appuyer activement les collègues\n\n• Haute fiabilité et ponctualité\n\n• Les compétences en anglais sont bénéfiques\n\n• Préparation au travail en équipe 24/7 365 jours par an\n\nSi vous avez des questions, visitez notre page FAQ ou contactez Julia Schmidt au +41583998670.\n\nPour cette vacance, nous ne considérons que les candidatures directes.\n\nLa diversité est importante pour nous, et nous accueillons donc favorablement les applications sans égard à leurs antécédents personnels."
-      },
-      "needsRetranslation": false,
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://jobs.six-group.com/job/Zurich-Specialist-Security-&-Surveillance-%28100%29/1459763633/",
-      "source": "SIX Group Dedicated Parser (SuccessFactors CSB)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:08:54.493Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Finanza",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-23T00:00:00Z",
-      "postedDate": "2026-11-23T00:00:00Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.six-group.com/talentcommunity/apply/1459763633/?locale=de_DE",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "firstSeenAt": "2026-11-24T09:50:25.080Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T09:08:54.493Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T23:17:27.544Z"
     }
   ]
 }

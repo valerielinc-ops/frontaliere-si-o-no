@@ -5,9 +5,8 @@ import { attestedWaitMinutes, BORDER_READING_MAX_AGE_MS, borderWaitSample } from
  * Reads a pre-snapshotted JSON state written by `scripts/snapshot-border-wait-
  * history.mjs` (via the traffic-scheduler collector) so the plugin stays deterministic and
  * doesn't hit Firestore at build time. If the snapshot files are missing, the
- * plugin degrades gracefully and emits pages with the static `avgWait*` fallback
- * from data/borderCrossings.ts plus a banner explaining that live data is
- * temporarily unavailable.
+ * plugin degrades gracefully and emits pages without minutes plus a banner
+ * explaining that there is no recent reading.
  *
  * Page set (per build) — counts are DERIVED from the registries in
  * borderWaitData.ts, never hand-maintained here; the figures below are an
@@ -43,6 +42,9 @@ import { BORDER_WAIT_SOURCE_URLS } from './borderWaitSourceUrls';
 import fs from 'node:fs';
 import np from 'node:path';
 import { readBorderWaitArchive } from '../scripts/lib/border-wait-monthly-archive.mjs';
+import { BORDER_WAIT_CADENCE } from '../scripts/lib/border-wait-cadence.mjs';
+import { zurichDate, zurichHour } from '../scripts/lib/border-wait-local-hour.mjs';
+import { MIN_CELL_DAYS, MIN_CELL_SAMPLES } from '../scripts/lib/social-explainer-border-hours.mjs';
 import { htmlHasIndexableRobots } from './shared/incrementalHtmlReuse.mjs';
 import {
   BASE_URL,
@@ -88,6 +90,7 @@ import {
 import { BORDER_WAIT_TONE_COLORS, borderWaitTone, type BorderWaitTone } from './borderWaitTone';
 import { borderCrossings, type BorderCrossing, type WebcamRef } from '../data/borderCrossings';
 import { slugifyCrossingName } from '../services/borderCrossingSlug';
+import { typicalWaitLabel } from '../services/borderWaitBand';
 import {
   getBorderComparisonCandidates,
   renderBorderWaitComparison,
@@ -103,6 +106,7 @@ import {
   buildTitleWithBrand,
   TITLE_MAX_CHARS,
   truncateToClauseNonEmpty,
+  META_DESCRIPTION_MAX_CHARS,
 } from './shared/titleSuffix';
 import {
   DECISION_MOMENT_NEXT_ACTION_ATTRIBUTE,
@@ -143,6 +147,9 @@ import {
 // weeklyEmployersData) so that drift between producer and consumer slugs is
 // structurally impossible — change a slug in the data module and every link
 // updates automatically.
+
+/** Days behind «ultimi 30 giorni» in the weekly pattern and in its hours. */
+const WEEKLY_PATTERN_DAYS = 30;
 
 type DiscoverMoreCta = { title: string; href: string };
 
@@ -506,19 +513,19 @@ export function renderTrafficFluidBanner(
   const copy = {
     it: {
       title: 'Traffico fluido su tutti i valichi',
-      body: 'Nessuna coda significativa rilevata in questo momento. I tempi si aggiornano ogni 15 minuti.',
+      body: `Nessuna coda significativa rilevata in questo momento. ${BORDER_WAIT_CADENCE.it}`,
     },
     en: {
       title: 'Traffic flowing at every crossing',
-      body: 'No significant queues right now. Wait times refresh every 15 minutes.',
+      body: `No significant queues right now. ${BORDER_WAIT_CADENCE.en}`,
     },
     de: {
       title: 'Flüssiger Verkehr an allen Übergängen',
-      body: 'Derzeit keine nennenswerten Staus. Wartezeiten werden alle 15 Minuten aktualisiert.',
+      body: `Derzeit keine nennenswerten Staus. ${BORDER_WAIT_CADENCE.de}`,
     },
     fr: {
       title: 'Circulation fluide à tous les passages',
-      body: "Aucune file d'attente significative actuellement. Mise à jour toutes les 15 minutes.",
+      body: `Aucune file d’attente significative actuellement. ${BORDER_WAIT_CADENCE.fr}`,
     },
   }[locale];
   return `<div class="s-7IQhM5">
@@ -543,19 +550,19 @@ export function renderTrafficFluidMeasuredBanner(
   const copy = {
     it: {
       title: 'Traffico fluido sui valichi misurati',
-      body: 'Nessuna coda rilevata sui valichi misurati ({n} su {total}). Per gli altri manca la lettura, che non equivale a zero minuti. I tempi si aggiornano ogni 15 minuti.',
+      body: `Nessuna coda rilevata sui valichi misurati ({n} su {total}). Per gli altri manca la lettura, che non equivale a zero minuti. ${BORDER_WAIT_CADENCE.it}`,
     },
     en: {
       title: 'Traffic flowing at the measured crossings',
-      body: 'No queues detected at the measured crossings ({n} of {total}). The others have no reading, which is not the same as zero minutes. Wait times refresh every 15 minutes.',
+      body: `No queues detected at the measured crossings ({n} of {total}). The others have no reading, which is not the same as zero minutes. ${BORDER_WAIT_CADENCE.en}`,
     },
     de: {
       title: 'Flüssiger Verkehr an den gemessenen Übergängen',
-      body: 'Keine Staus an den gemessenen Übergängen ({n} von {total}). Für die übrigen fehlt die Messung, das sind nicht null Minuten. Wartezeiten werden alle 15 Minuten aktualisiert.',
+      body: `Keine Staus an den gemessenen Übergängen ({n} von {total}). Für die übrigen fehlt die Messung, das sind nicht null Minuten. ${BORDER_WAIT_CADENCE.de}`,
     },
     fr: {
       title: 'Circulation fluide aux passages mesurés',
-      body: "Aucune file aux passages mesurés ({n} sur {total}). Pour les autres, la mesure manque, ce qui n'équivaut pas à zéro minute. Mise à jour toutes les 15 minutes.",
+      body: `Aucune file aux passages mesurés ({n} sur {total}). Pour les autres, la mesure manque, ce qui n’équivaut pas à zéro minute. ${BORDER_WAIT_CADENCE.fr}`,
     },
   }[locale];
   const body = esc(copy.body)
@@ -632,19 +639,19 @@ export function renderBorderWaitUnavailableBanner(
   const copy = {
     it: {
       title: 'Tempi di attesa non disponibili',
-      body: 'In questo momento non abbiamo una lettura per i valichi di questa zona. Non e\u0027 una coda pari a zero: e\u0027 un dato mancante. I tempi si aggiornano ogni 15 minuti.',
+      body: `In questo momento non abbiamo una lettura recente. Non è una coda pari a zero: è un dato mancante. ${BORDER_WAIT_CADENCE.it}`,
     },
     en: {
       title: 'Wait times unavailable',
-      body: 'We have no reading for the crossings in this area right now. This is not a zero-minute queue: the data is missing. Wait times refresh every 15 minutes.',
+      body: `We have no recent reading right now. This is not a zero-minute queue: the data is missing. ${BORDER_WAIT_CADENCE.en}`,
     },
     de: {
-      title: 'Wartezeiten nicht verfuegbar',
-      body: 'Fuer die Uebergaenge in diesem Gebiet liegt derzeit keine Messung vor. Das ist keine Wartezeit von null Minuten, sondern ein fehlender Wert. Aktualisierung alle 15 Minuten.',
+      title: 'Wartezeiten nicht verfügbar',
+      body: `Derzeit liegt keine aktuelle Messung vor. Das ist keine Wartezeit von null Minuten, sondern ein fehlender Wert. ${BORDER_WAIT_CADENCE.de}`,
     },
     fr: {
       title: "Temps d'attente indisponibles",
-      body: "Nous n'avons aucune mesure pour les passages de cette zone actuellement. Il ne s'agit pas d'une file de zero minute : la donnee est manquante. Mise a jour toutes les 15 minutes.",
+      body: `Nous n’avons pas de mesure récente pour le moment. Il ne s’agit pas d’une file de zéro minute : la donnée manque. ${BORDER_WAIT_CADENCE.fr}`,
     },
   }[locale];
   return `<div class="s-7IQhM5">
@@ -673,10 +680,10 @@ function renderHubWebcamLink(slug: BorderCrossingSlug, copy: Copy): string {
 }
 
 const BORDER_FRESHNESS_COPY = {
-  it: { observed: 'Ultima osservazione', generated: 'Pagina generata', snapshot: 'Snapshot osservato', stale: 'Dato scaduto: non descrive il traffico attuale', missing: 'Data osservazione non disponibile', status: 'Ultima lettura disponibile' },
-  en: { observed: 'Last observation', generated: 'Page generated', snapshot: 'Observed snapshot', stale: 'Outdated reading: not current traffic', missing: 'Observation date unavailable', status: 'Last available reading' },
+  it: { observed: 'Ultima osservazione', generated: 'Pagina generata', snapshot: 'Rilevazione', stale: 'Dato scaduto: non descrive il traffico attuale', missing: 'Data osservazione non disponibile', status: 'Ultima lettura disponibile' },
+  en: { observed: 'Last observation', generated: 'Page generated', snapshot: 'Reading taken', stale: 'Outdated reading: not current traffic', missing: 'Observation date unavailable', status: 'Last available reading' },
   de: { observed: 'Letzte Beobachtung', generated: 'Seite erstellt', snapshot: 'Beobachteter Stand', stale: 'Veraltete Messung: kein aktueller Verkehr', missing: 'Beobachtungsdatum nicht verfügbar', status: 'Letzte verfügbare Messung' },
-  fr: { observed: 'Dernière observation', generated: 'Page générée', snapshot: 'Instantané observé', stale: 'Mesure périmée : trafic actuel inconnu', missing: 'Date d’observation indisponible', status: 'Dernière mesure disponible' },
+  fr: { observed: 'Dernière observation', generated: 'Page générée', snapshot: 'Relevé', stale: 'Mesure périmée : trafic actuel inconnu', missing: 'Date d’observation indisponible', status: 'Dernière mesure disponible' },
 };
 
 function observationBadge(value: string | null | undefined, locale: BorderWaitLocale, today: Date): string {
@@ -686,9 +693,40 @@ function observationBadge(value: string | null | undefined, locale: BorderWaitLo
   return `${copy.snapshot}: ${formatted}${borderReadingState(value, today) === 'stale' ? ` · ${copy.stale}` : ''}`;
 }
 
+/**
+ * What a crossing page gives whoever opens it: the search result and the lede.
+ *
+ * Never the reading of the build. The browser refreshes it on the page, a search
+ * result cannot: Google showed 640 pages as «Dato scaduto», with the date of the
+ * last build. Names only the sections this page has, and promises no minutes:
+ * most crossings go without a reading when the monthly quota runs out.
+ */
+export function buildBorderWaitLeafDescription(
+  locale: BorderWaitLocale,
+  crossingLabel: string,
+  has: { webcam: boolean; hourly: boolean; nearby: boolean },
+): string {
+  const copy: Record<BorderWaitLocale, { lead: string; webcam: string; hourly: string; nearby: string; faq: string; and: string }> = {
+    it: { lead: `Tempi di attesa alla dogana ${crossingLabel}: ultima misura con l’ora, se disponibile`, webcam: 'webcam', hourly: 'orari più scorrevoli', nearby: 'valichi vicini a confronto', faq: 'domande frequenti', and: 'e' },
+    en: { lead: `Wait times at the ${crossingLabel} border crossing: latest timed reading, if available`, webcam: 'webcam', hourly: 'quietest hours', nearby: 'nearby crossings compared', faq: 'common questions', and: 'and' },
+    de: { lead: `Wartezeiten am Grenzübergang ${crossingLabel}: letzte Messung mit Uhrzeit, sofern vorhanden`, webcam: 'Webcam', hourly: 'ruhigste Zeiten', nearby: 'nahe Übergänge im Vergleich', faq: 'häufige Fragen', and: 'und' },
+    fr: { lead: `Temps d’attente à la douane ${crossingLabel} : dernière mesure avec l’heure, si disponible`, webcam: 'webcam', hourly: 'heures les plus calmes', nearby: 'postes voisins comparés', faq: 'questions fréquentes', and: 'et' },
+  };
+  const { lead, and, ...sections } = copy[locale];
+  const named = (['webcam', 'hourly', 'nearby', 'faq'] as const).filter((key) => key === 'faq' || has[key]).map((key) => sections[key]);
+  // A long crossing name leaves less room: drop a section, never cut the sentence.
+  for (; named.length > 0; named.pop()) {
+    const text = named.length > 1
+      ? `${lead}, ${named.slice(0, -1).join(', ')} ${and} ${named.at(-1)}.`
+      : `${lead} ${and} ${named[0]}.`;
+    if (text.length <= META_DESCRIPTION_MAX_CHARS) return text;
+  }
+  return `${lead}.`;
+}
+
 function sourceLink(source: WaitSource, label: string): string {
   const url = BORDER_WAIT_SOURCE_URLS[source];
-  return `<a data-bw-field="source"${url ? ` href="${esc(url)}"` : ''} class="underline">${esc(label)} (${esc(source)})</a>`;
+  return `<a data-bw-field="source"${url ? ` href="${esc(url)}"` : ''} class="underline">${esc(label)}${source === 'static' ? '' : ` (${esc(source)})`}</a>`;
 }
 
 // Color tokens and thresholds live in `borderWaitTone.ts`, shared with the
@@ -705,19 +743,34 @@ function statusColor(waitMinutes: number | null): {
 
 // ── Localised copy ─────────────────────────────────────────────
 
+/**
+ * The quietest and the busiest weekday hour of a crossing («07:00», Swiss
+ * time). `null` when the readings do not support them: every text that takes
+ * it has a variant without hours.
+ */
+interface WeekdayHours {
+  best: string;
+  worst: string;
+}
+
 interface Copy {
-  leafH1: (crossing: string, date: string) => string;
+  /**
+   * A search result cannot refresh itself, and many crossings have no reading
+   * at all: no heading promises «live» or «today», and it is the same whatever
+   * the reading of the build.
+   */
+  leafH1: (crossing: string) => string;
   rootH1: string;
   regionalH1: (region: string) => string;
-  intro: (crossing: string, status: string, date: string) => string;
+  /** What the estimate covers, whatever the reading says. */
+  scopeNote: string;
   advice: {
     eyebrow: string;
-    ok: (bestHour: string) => string;
-    warn: (worstHour: string) => string;
-    bad: (bestHour: string) => string;
-    unknown: string;
+    ok: (hours: WeekdayHours | null) => string;
+    warn: (hours: WeekdayHours | null) => string;
+    bad: (hours: WeekdayHours | null) => string;
   };
-  paragraph: (crossing: string, country: ParagraphCountryTokens, bestHour: string, worstHour: string) => string;
+  paragraph: (crossing: string, country: ParagraphCountryTokens, hours: WeekdayHours | null) => string;
   updatedLabel: string;
   currentStatusLabel: string;
   waitMinutesLabel: string;
@@ -737,6 +790,10 @@ interface Copy {
   weeklyPatternLabel: string;
   bestHoursLabel: string;
   worstHoursLabel: string;
+  /** Enough readings, and no weekday hour slower than the others. */
+  noSlowHour: string;
+  typicalMorningLabel: string;
+  typicalEveningLabel: string;
   infoValicoLabel: string;
   webcamLabel: string;
   webcamNote: string;
@@ -785,7 +842,7 @@ interface Copy {
    */
   faq: Array<{
     q: (crossing: string) => string;
-    a: (crossing: string, country: ParagraphCountryTokens, isTicinoCorridor: boolean) => string;
+    a: (crossing: string, country: ParagraphCountryTokens, isTicinoCorridor: boolean, hours: WeekdayHours | null) => string;
   }>;
   rootIntro: (count: number) => string;
   regionalIntro: (region: string, count: number) => string;
@@ -793,24 +850,24 @@ interface Copy {
 
 export const COPY: Record<BorderWaitLocale, Copy> = {
   it: {
-    leafH1: (c, _d) => `Tempi di attesa dogana ${c}: coda live oggi`,
-    rootH1: 'Tempi di attesa alle dogane svizzere — live oggi',
+    leafH1: (c) => `Tempi di attesa dogana ${c}: ultimo valore rilevato`,
+    rootH1: 'Tempi di attesa alle dogane svizzere — ultimo valore rilevato',
     regionalH1: (r) => `Tempi attesa ai valichi ${r}`,
-    intro: (c, s, d) =>
-      `Aggiornamento del ${d}: alla dogana ${c} l'attesa è ${s}. Il tempo di coda al valico di frontiera si aggiorna ogni 15 minuti nelle ore di punta. La stima descrive il traffico stradale, non i controlli doganali né gli orari di apertura.`,
+    scopeNote: 'La stima descrive il traffico stradale, non i controlli doganali né gli orari di apertura.',
     advice: {
       eyebrow: 'Consiglio',
-      ok: (bestHour) =>
-        `Passa ora — finestra ottimale. La fascia con attesa minima negli ultimi 30 giorni è ${bestHour}.`,
-      warn: (worstHour) =>
-        `Attesa moderata — pianifica con margine. Picco previsto attorno alle ${worstHour}: se puoi, anticipa o posticipa.`,
-      bad: (bestHour) =>
-        `Coda lunga — meglio rinviare. Prossima finestra storicamente ottimale: ${bestHour}. Valuta un valico alternativo.`,
-      unknown:
-        'Dato live non disponibile in questo momento. I numeri sotto sono medie storiche del valico — usali come riferimento.',
+      ok: (hours) => hours
+        ? `Passa ora: il traffico è scorrevole. Negli ultimi 30 giorni, nelle ore rilevate dal lunedì al venerdì, l’attesa media più bassa è stata alle ${hours.best}.`
+        : 'Passa ora: secondo l’ultima misura il traffico è scorrevole.',
+      warn: (hours) => hours
+        ? `Attesa moderata: parti con un margine. Negli ultimi 30 giorni, nelle ore rilevate dal lunedì al venerdì, l’attesa media più alta è stata alle ${hours.worst}: se puoi, anticipa o posticipa.`
+        : 'Attesa moderata: parti con un margine e confronta i valichi vicini.',
+      bad: (hours) => hours
+        ? `Coda lunga: se puoi, rimanda o valuta un altro valico. Negli ultimi 30 giorni, nelle ore rilevate dal lunedì al venerdì, l’attesa media più bassa è stata alle ${hours.best}.`
+        : 'Coda lunga: se puoi, rimanda o valuta un altro valico.',
     },
-    paragraph: (c, country, bestHour, worstHour) =>
-      `Pianifica il passaggio da ${c} consultando prima il dato corrente ed eventualmente la webcam live quando disponibile. Negli ultimi 30 giorni l'ora migliore per transitare è stata ${bestHour}, mentre l'ora peggiore è ${worstHour}. La fonte e l’ora di osservazione accompagnano le stime: controllale prima di partire e confrontale con la mappa interattiva. Se stai tornando in ${country.name} dopo il lavoro, ricorda che i picchi pendolari possono cambiare rapidamente: tra le 17 e le 19 anche ${c} può registrare code. Per i frontalieri abituali, conviene sempre tenere il documento d'identità a portata di mano: anche con l'area Schengen, il valico di ${c} può essere oggetto di controlli a campione su veicoli, merci e dichiarazioni doganali (importazioni di alimentari oltre la franchigia, valuta in contanti sopra 10.000 CHF, sostanze regolamentate). I controlli più mirati avvengono solitamente nelle fasce 6:00–8:00 e 17:00–19:30, sovrapposti ai picchi pendolari. Per chi guida un'auto aziendale registrata in Svizzera, ricorda di portare la lettera di autorizzazione del datore di lavoro e l'estratto del libretto di circolazione: in caso di controllo doganale ${country.customsAdjective} evita lunghi accertamenti.`,
+    paragraph: (c, country, hours) =>
+      `Pianifica il passaggio da ${c} consultando prima il dato corrente ed eventualmente la webcam live quando disponibile.${hours ? ` Negli ultimi 30 giorni, nelle ore rilevate dal lunedì al venerdì, l’attesa media è stata più bassa alle ${hours.best} e più alta alle ${hours.worst}.` : ''} La fonte e l’ora di osservazione accompagnano le stime: controllale prima di partire e confrontale con la mappa interattiva. Se stai tornando in ${country.name} dopo il lavoro, ricontrolla la misura prima di metterti in strada: il traffico serale dei pendolari cambia rapidamente. Per i frontalieri abituali, conviene sempre tenere il documento d'identità a portata di mano: anche con l'area Schengen, il valico di ${c} può essere oggetto di controlli a campione su veicoli, merci e dichiarazioni doganali (importazioni di alimentari oltre la franchigia, valuta in contanti sopra 10.000 CHF, sostanze regolamentate). I controlli possono avvenire a qualsiasi ora. Per chi guida un'auto aziendale registrata in Svizzera, ricorda di portare la lettera di autorizzazione del datore di lavoro e l'estratto del libretto di circolazione: in caso di controllo doganale ${country.customsAdjective} evita lunghi accertamenti.`,
     updatedLabel: 'Aggiornamento',
     currentStatusLabel: 'Stato attuale',
     waitMinutesLabel: 'Minuti di attesa',
@@ -821,15 +878,18 @@ export const COPY: Record<BorderWaitLocale, Copy> = {
     sourceHere: 'Stima percorso live (HERE)',
     sourceTomtom: 'Stima TomTom (flusso veicolare)',
     sourceGoogle: 'Stima Google Maps',
-    sourceRouting: 'Stima percorso live (provider a rotazione)',
+    sourceRouting: 'Stima del percorso in diretta (servizi di navigazione a turno)',
     sourceOfficial: 'Segnale ufficiale viabilità',
     sourceOfficialWebcam: 'Segnale ufficiale + webcam live',
     sourceWebcam: 'Stima da webcam (analisi immagine live)',
-    sourceStatic: 'Dati statistici — tempo reale non disponibile',
+    sourceStatic: 'Nessuna misura disponibile',
     hourlyTodayLabel: 'Andamento orario di oggi',
     weeklyPatternLabel: 'Pattern settimanale (ultimi 30 giorni)',
-    bestHoursLabel: 'Orari migliori',
-    worstHoursLabel: 'Orari peggiori',
+    bestHoursLabel: 'Ora più scorrevole (lun–ven)',
+    worstHoursLabel: 'Ora più carica (lun–ven)',
+    noSlowHour: 'Negli ultimi 30 giorni, dal lunedì al venerdì, nessuna ora rilevata ha avuto un’attesa media più lunga delle altre di almeno un minuto.',
+    typicalMorningLabel: 'Attesa tipica al mattino (6–9)',
+    typicalEveningLabel: 'Attesa tipica la sera (16–19)',
     infoValicoLabel: 'Informazioni valico',
     webcamLabel: 'Webcam live',
     webcamNote:
@@ -866,9 +926,9 @@ export const COPY: Record<BorderWaitLocale, Copy> = {
     noHistory:
       'Storico in accumulo: gli archivi mensili e i pattern di 30 giorni appariranno non appena ci saranno dati sufficienti.',
     chartDataAccruing:
-      'Dati in accumulo — il grafico si popolerà man mano che vengono rilevati nuovi passaggi.',
+      'Misure ancora poche: il grafico mostra solo le ore rilevate.',
     staticFallbackBanner:
-      'Dati statistici — il monitoraggio real-time per questo valico non è disponibile. I valori mostrati sono medie storiche basate su rilevazioni passate.',
+      'Per questo valico non c’è una misura recente: la situazione attuale non è nota e un trattino non vuol dire assenza di coda. Quando arriva una misura, compare qui con la sua ora.',
     crossingTypeLabel: { autostrada: 'Autostrada', statale: 'Strada statale', locale: 'Strada locale' },
     open24h: 'Aperto 24h',
     hoursLabel: 'Orari',
@@ -877,20 +937,21 @@ export const COPY: Record<BorderWaitLocale, Copy> = {
     faq: [
       {
         q: (c) => `A che ora passa meno coda a ${c}?`,
-        a: (c) =>
-          `In media a ${c} le code più brevi si registrano a metà mattina (10:00–12:00) e a metà pomeriggio (14:00–16:00). Fuori dalle fasce di punta pendolare (06:30–08:30 e 17:00–19:00), l'attesa scende spesso sotto i 5 minuti.`,
+        a: (c, _country, _isTicinoCorridor, hours) => hours
+          ? `Negli ultimi 30 giorni, nelle ore rilevate dal lunedì al venerdì, l’attesa media a ${c} è stata più bassa alle ${hours.best} e più alta alle ${hours.worst}. Fuori dalle ore rilevate non abbiamo misure.`
+          : `Per ${c} non indichiamo ancora un’ora: mancano misure in giorni diversi, oppure le ore rilevate si equivalgono. Quando c’è una differenza, la trovi qui e sotto il grafico degli ultimi 30 giorni.`,
       },
       {
         q: () => "Come vengono calcolati i minuti di attesa?",
         a: () =>
-          "I tempi di attesa derivano da due misure routing: il segmento di avvicinamento (≈500 m prima del valico) e il segmento di passaggio (valico → checkpoint svizzero). Il tempo aggiuntivo rispetto alla percorrenza senza traffico è la coda. I dati vengono raccolti ogni 15 minuti nelle ore di punta.",
+          `I tempi di attesa derivano da due misure routing: il segmento di avvicinamento (≈500 m prima del valico) e il segmento di passaggio (valico → checkpoint svizzero). Il tempo aggiuntivo rispetto alla percorrenza senza traffico è la coda. ${BORDER_WAIT_CADENCE.it}`,
       },
       {
-        q: () => 'Cosa fare se la coda supera i 40 minuti?',
+        q: () => 'Cosa fare se c’è molta coda?',
         a: (_c, _country, isTicinoCorridor) =>
           isTicinoCorridor
-            ? "Se il valico principale è congestionato, valuta un valico locale alternativo nella stessa zona (Maslianico-Pizzamiglio al posto di Chiasso Centro, Crociale dei Mulini al posto di Brogeda, Clivio-Ligornetto al posto di Gaggiolo). I valichi locali hanno capacità minore ma spesso restano fluidi quando quelli principali saturano."
-            : "Se il valico principale è congestionato, controlla se un valico locale della stessa zona mostra un'attesa inferiore nella mappa qui sopra: i valichi locali hanno di norma capacità minore ma spesso restano fluidi quando quelli principali saturano.",
+            ? "Se il valico principale è congestionato, valuta un valico locale alternativo nella stessa zona (Maslianico-Pizzamiglio al posto di Chiasso Centro, Crociale dei Mulini al posto di Brogeda, Clivio-Ligornetto al posto di Gaggiolo). I valichi locali hanno capacità minore: prima di cambiare strada confronta l’ultima misura di entrambi e aggiungi il tempo per arrivarci."
+            : "Se il valico principale è congestionato, controlla se un altro valico della stessa zona ha un’attesa più breve. I valichi locali hanno di norma capacità minore: confronta l’ora delle due misure e aggiungi il tempo per arrivarci.",
       },
       {
         q: () => 'Le webcam funzionano anche di notte?',
@@ -899,29 +960,29 @@ export const COPY: Record<BorderWaitLocale, Copy> = {
       },
     ],
     rootIntro: (count) =>
-      `Panoramica completa dei ${count} valichi di frontiera svizzeri monitorati in tempo reale dalla nostra pipeline, sui corridoi Ticino–Italia, Svizzera–Germania, Svizzera–Austria, Svizzera–Liechtenstein e Svizzera–Francia. Scegliere il valico giusto può farti risparmiare 20–30 minuti per ogni viaggio. Sul corridoio Ticino–Italia, nei giorni feriali Chiasso-Brogeda e Gaggiolo sono i più congestionati durante i picchi pendolari 06:30–08:30 (direzione IT→CH) e 17:00–19:00 (direzione CH→IT); i valichi minori come Crociale dei Mulini, Drezzo-Pedrinate o Clivio-Ligornetto hanno capacità inferiore ma code quasi sempre inferiori ai 5 minuti. Sul corridoio Svizzera–Germania i valichi coprono i cantoni di Basilea, Argovia, Zurigo, Sciaffusa e Turgovia. Il corridoio Svizzera–Austria copre i cantoni di San Gallo e Grigioni, quello Svizzera–Liechtenstein gli stessi due cantoni verso il Principato, e il corridoio Svizzera–Francia copre Ginevra, Vaud, Neuchâtel, Giura e Vallese: la disponibilità del dato live varia da valico a valico, consulta la pagina del singolo passaggio per lo stato aggiornato.`,
+      `Panoramica dei ${count} valichi di frontiera svizzeri, sui corridoi Ticino–Italia, Svizzera–Germania, Svizzera–Austria, Svizzera–Liechtenstein e Svizzera–Francia. Per ogni valico misurato trovi l’ultima attesa con la fonte e l’ora, così confronti quello che usi di solito con gli altri della stessa zona. Sul corridoio Ticino–Italia ci sono i grandi valichi come Chiasso-Brogeda e Gaggiolo e quelli locali come Crociale dei Mulini, Drezzo-Pedrinate e Clivio-Ligornetto, che hanno capacità inferiore. Sul corridoio Svizzera–Germania i valichi coprono i cantoni di Basilea, Argovia, Zurigo, Sciaffusa e Turgovia. Il corridoio Svizzera–Austria copre i cantoni di San Gallo e Grigioni, quello Svizzera–Liechtenstein gli stessi due cantoni verso il Principato, e il corridoio Svizzera–Francia copre Ginevra, Vaud, Neuchâtel, Giura e Vallese: la disponibilità del dato live varia da valico a valico, consulta la pagina del singolo passaggio per lo stato aggiornato.`,
     regionalIntro: (r, count) =>
-      `La regione ${r} raggruppa ${count} valichi di frontiera monitorati in tempo reale. Questo hub mostra lo stato live di ciascun passaggio e consiglia quello con attesa minore in questo momento. Ricorda che gli orari di punta pendolare concentrano solitamente i volumi sui valichi autostradali o principali, mentre i valichi locali restano più spesso fluidi anche nelle ore di traffico intenso.`,
+      `La regione ${r} raggruppa ${count} valichi di frontiera. Questa pagina mostra l’ultima misura di ciascuno e indica, tra quelli misurati, il valico con l’attesa più breve. Nelle ore di punta confronta il valico che usi di solito con gli altri della zona e controlla l’ora di ogni misura: quelli locali hanno capacità minore e possono riempirsi in fretta.`,
   },
   en: {
-    leafH1: (c, d) => `${c} border wait times — today ${d}`,
-    rootH1: 'Swiss border wait times — live today',
-    regionalH1: (r) => `${r} border crossings — live wait times`,
-    intro: (c, s, d) =>
-      `Updated ${d}: the ${c} crossing currently shows a ${s} wait. Data refreshes every 15 minutes during commuter peak hours (06:00–10:00 and 16:00–20:00 CET) from our monitoring pipeline. This estimates road traffic, not customs checks or crossing opening hours.`,
+    leafH1: (c) => `${c} border wait times: latest recorded reading`,
+    rootH1: 'Swiss border wait times — latest recorded readings',
+    regionalH1: (r) => `${r} border crossings — wait times`,
+    scopeNote: 'The estimate covers road traffic, not customs checks or crossing opening hours.',
     advice: {
       eyebrow: 'Recommendation',
-      ok: (bestHour) =>
-        `Cross now — optimal window. The lowest-wait band over the last 30 days is ${bestHour}.`,
-      warn: (worstHour) =>
-        `Moderate wait — plan with a buffer. Peak expected around ${worstHour}: if you can, shift earlier or later.`,
-      bad: (bestHour) =>
-        `Long queue — consider delaying. Next historically optimal window: ${bestHour}. An alternative crossing may be faster.`,
-      unknown:
-        'Live data is currently unavailable. The numbers below are historical averages for this crossing — use them as a reference.',
+      ok: (hours) => hours
+        ? `Cross now: traffic is flowing. Over the last 30 days, in the hours recorded Monday to Friday, the lowest average wait was at ${hours.best}.`
+        : 'Cross now: the latest reading shows traffic flowing.',
+      warn: (hours) => hours
+        ? `Moderate wait: allow some extra time. Over the last 30 days, in the hours recorded Monday to Friday, the highest average wait was at ${hours.worst}: leave earlier or later if you can.`
+        : 'Moderate wait: allow some extra time and compare the nearby crossings.',
+      bad: (hours) => hours
+        ? `Long queue: delay your trip if you can, or consider another crossing. Over the last 30 days, in the hours recorded Monday to Friday, the lowest average wait was at ${hours.best}.`
+        : 'Long queue: delay your trip if you can, or consider another crossing.',
     },
-    paragraph: (c, country, bestHour, worstHour) =>
-      `Plan your ${c} crossing by checking the current reading and, when available, the live webcam feed. Over the last 30 days the best hour to transit has been ${bestHour}; the worst hour is ${worstHour}. Check the source and observation time before leaving, and compare the readings with the interactive map. If you are returning to ${country.name} after work, remember that commuter peaks can change quickly: between 17:00 and 19:00 ${c} may also show queues. For regular cross-border commuters, always keep your ID document at hand: even within the Schengen area, the ${c} crossing can be subject to spot checks on vehicles, goods and customs declarations (food imports above the personal allowance, cash above CHF 10,000, regulated substances). The most targeted checks usually fall between 06:00–08:00 and 17:00–19:30, overlapping with commuter peaks. If you drive a Switzerland-registered company car, keep the employer authorisation letter and a copy of the vehicle registration in the glovebox: this avoids prolonged customs questioning at ${country.customsAdjective} border checkpoints.`,
+    paragraph: (c, country, hours) =>
+      `Plan your ${c} crossing by checking the current reading and, when available, the live webcam feed.${hours ? ` Over the last 30 days, in the hours recorded Monday to Friday, the average wait was lowest at ${hours.best} and highest at ${hours.worst}.` : ''} Check the source and observation time before leaving, and compare the readings with the interactive map. If you are returning to ${country.name} after work, check the reading again before you set off: evening commuter traffic changes quickly. For regular cross-border commuters, always keep your ID document at hand: even within the Schengen area, the ${c} crossing can be subject to spot checks on vehicles, goods and customs declarations (food imports above the personal allowance, cash above CHF 10,000, regulated substances). Checks can take place at any time. If you drive a Switzerland-registered company car, keep the employer authorisation letter and a copy of the vehicle registration in the glovebox: this avoids prolonged customs questioning at ${country.customsAdjective} border checkpoints.`,
     updatedLabel: 'Updated',
     currentStatusLabel: 'Current status',
     waitMinutesLabel: 'Wait minutes',
@@ -932,15 +993,18 @@ export const COPY: Record<BorderWaitLocale, Copy> = {
     sourceHere: 'Live route estimate (HERE)',
     sourceTomtom: 'TomTom estimate (traffic flow)',
     sourceGoogle: 'Google Maps estimate',
-    sourceRouting: 'Live route estimate (rotating provider)',
+    sourceRouting: 'Live route estimate (navigation services in rotation)',
     sourceOfficial: 'Official traffic signal',
     sourceOfficialWebcam: 'Official signal + live webcam',
     sourceWebcam: 'Webcam estimate (live image analysis)',
-    sourceStatic: 'Historical averages — live data unavailable',
+    sourceStatic: 'No measurement available',
     hourlyTodayLabel: "Today's hourly trend",
     weeklyPatternLabel: 'Weekly pattern (last 30 days)',
-    bestHoursLabel: 'Best hours',
-    worstHoursLabel: 'Worst hours',
+    bestHoursLabel: 'Quietest hour (Mon–Fri)',
+    worstHoursLabel: 'Busiest hour (Mon–Fri)',
+    noSlowHour: 'Over the last 30 days, Monday to Friday, no recorded hour had an average wait at least one minute longer than the others.',
+    typicalMorningLabel: 'Typical morning wait (06:00–09:00)',
+    typicalEveningLabel: 'Typical evening wait (16:00–19:00)',
     infoValicoLabel: 'Crossing info',
     webcamLabel: 'Live webcam',
     webcamNote:
@@ -977,9 +1041,9 @@ export const COPY: Record<BorderWaitLocale, Copy> = {
     noHistory:
       'History is being collected: monthly archives and 30-day weekly patterns will appear as soon as enough data is available.',
     chartDataAccruing:
-      'Data is being collected — the chart will fill in as new crossings are recorded.',
+      'Few measurements so far: the chart only shows the hours that were recorded.',
     staticFallbackBanner:
-      'Historical averages — real-time monitoring for this crossing is unavailable. Values shown are averages based on past observations.',
+      'There is no recent measurement for this crossing: the current situation is unknown, and a dash does not mean there is no queue. When a reading arrives, it appears here with its time.',
     crossingTypeLabel: { autostrada: 'Motorway', statale: 'Main road', locale: 'Local road' },
     open24h: 'Open 24/7',
     hoursLabel: 'Hours',
@@ -988,20 +1052,21 @@ export const COPY: Record<BorderWaitLocale, Copy> = {
     faq: [
       {
         q: (c) => `When is ${c} least congested?`,
-        a: (c) =>
-          `On average the ${c} crossing shows the shortest queues mid-morning (10:00–12:00) and mid-afternoon (14:00–16:00). Outside the commuter peaks (06:30–08:30 and 17:00–19:00), wait times often drop below 5 minutes.`,
+        a: (c, _country, _isTicinoCorridor, hours) => hours
+          ? `Over the last 30 days, in the hours recorded Monday to Friday, the average wait at ${c} was lowest at ${hours.best} and highest at ${hours.worst}. We have no readings outside the recorded hours.`
+          : `We do not name an hour for ${c} yet: either there are too few readings on different days, or the recorded hours are much the same. When there is a difference, it appears here and below the 30-day chart.`,
       },
       {
         q: () => 'How are wait minutes calculated?',
         a: () =>
-          'Wait times are derived from two routing measurements: an approach segment (~500 m before the crossing) and the crossing segment (crossing → Swiss checkpoint). The excess time over the traffic-free baseline is the queue. Data is collected every 15 minutes during peak hours.',
+          `Wait times are derived from two routing measurements: an approach segment (~500 m before the crossing) and the crossing segment (crossing → Swiss checkpoint). The excess time over the traffic-free baseline is the queue. ${BORDER_WAIT_CADENCE.en}`,
       },
       {
-        q: () => 'What should I do if the queue exceeds 40 minutes?',
+        q: () => 'What should I do if the queue is long?',
         a: (_c, _country, isTicinoCorridor) =>
           isTicinoCorridor
-            ? "If the main crossing is congested, consider a nearby local crossing: Maslianico-Pizzamiglio instead of Chiasso Centro, Crociale dei Mulini instead of Brogeda, Clivio-Ligornetto instead of Gaggiolo. Local crossings have lower capacity but often remain fluid when the main ones saturate."
-            : "If the main crossing is congested, check whether a local crossing in the same area shows a shorter wait in the map above. Local crossings typically have lower capacity but often remain fluid when the main ones saturate.",
+            ? "If the main crossing is congested, consider a nearby local crossing: Maslianico-Pizzamiglio instead of Chiasso Centro, Crociale dei Mulini instead of Brogeda, Clivio-Ligornetto instead of Gaggiolo. Local crossings have lower capacity: before you change route, compare the latest reading at both and add the time to get there."
+            : "If the main crossing is congested, check whether another crossing in the same area has a shorter wait. Local crossings typically have lower capacity: compare the time of the two readings and add the time to get there.",
       },
       {
         q: () => 'Do the webcams work at night?',
@@ -1010,29 +1075,29 @@ export const COPY: Record<BorderWaitLocale, Copy> = {
       },
     ],
     rootIntro: (count) =>
-      `Complete overview of the ${count} Swiss border crossings monitored in real time by our pipeline, across the Ticino–Italy, Switzerland–Germany, Switzerland–Austria, Switzerland–Liechtenstein and Switzerland–France corridors. Picking the right crossing can save you 20–30 minutes per trip. On the Ticino–Italy corridor, weekday Chiasso-Brogeda and Gaggiolo are the most congested during the commuter peaks 06:30–08:30 (IT→CH direction) and 17:00–19:00 (CH→IT direction); smaller crossings like Crociale dei Mulini, Drezzo-Pedrinate or Clivio-Ligornetto have lower capacity but queues almost always under 5 minutes. On the Switzerland–Germany corridor the crossings span the cantons of Basel, Aargau, Zurich, Schaffhausen and Thurgau. The Switzerland–Austria corridor covers the cantons of St. Gallen and Graubünden, the Switzerland–Liechtenstein corridor the same two cantons toward the Principality, and the Switzerland–France corridor covers Geneva, Vaud, Neuchâtel, Jura and Valais — live-data coverage varies crossing by crossing, so check each crossing's own page for the current status.`,
+      `Overview of the ${count} Swiss border crossings, across the Ticino–Italy, Switzerland–Germany, Switzerland–Austria, Switzerland–Liechtenstein and Switzerland–France corridors. For every measured crossing you see the latest wait with its source and time, so you can compare your usual crossing with the others nearby. The Ticino–Italy corridor has large crossings such as Chiasso-Brogeda and Gaggiolo and local ones such as Crociale dei Mulini, Drezzo-Pedrinate and Clivio-Ligornetto, which have lower capacity. On the Switzerland–Germany corridor the crossings span the cantons of Basel, Aargau, Zurich, Schaffhausen and Thurgau. The Switzerland–Austria corridor covers the cantons of St. Gallen and Graubünden, the Switzerland–Liechtenstein corridor the same two cantons toward the Principality, and the Switzerland–France corridor covers Geneva, Vaud, Neuchâtel, Jura and Valais — live-data coverage varies crossing by crossing, so check each crossing's own page for the current status.`,
     regionalIntro: (r, count) =>
-      `The ${r} region groups ${count} monitored border crossings. This hub shows the live status of each and recommends the one with the shortest wait right now. Keep in mind that commuter peaks usually concentrate traffic on the main motorway or trunk-road crossings, while local crossings more often stay fluid even during heavy commute hours.`,
+      `The ${r} region groups ${count} border crossings. This page shows the latest reading for each one and points out the shortest wait among those measured. At peak times, compare your usual crossing with the others in the area and check the time of each reading: local crossings have lower capacity and can fill up quickly.`,
   },
   de: {
-    leafH1: (c, d) => `Wartezeiten am Grenzübergang ${c} — heute ${d}`,
-    rootH1: 'Wartezeiten an den Schweizer Grenzübergängen — live heute',
-    regionalH1: (r) => `Grenzübergänge ${r} — Wartezeiten live`,
-    intro: (c, s, d) =>
-      `Aktualisiert am ${d}: Der Grenzübergang ${c} zeigt derzeit eine ${s} Wartezeit. Daten werden während der Pendler-Stosszeiten (06:00–10:00 und 16:00–20:00 MEZ) alle 15 Minuten aktualisiert. Die Schätzung beschreibt den Strassenverkehr, nicht Zollkontrollen oder Öffnungszeiten des Grenzübergangs.`,
+    leafH1: (c) => `Wartezeiten am Grenzübergang ${c}: letzter gemessener Wert`,
+    rootH1: 'Wartezeiten an den Schweizer Grenzübergängen — letzte Messwerte',
+    regionalH1: (r) => `Grenzübergänge ${r} — Wartezeiten`,
+    scopeNote: 'Die Schätzung beschreibt den Strassenverkehr, nicht Zollkontrollen oder Öffnungszeiten des Grenzübergangs.',
     advice: {
       eyebrow: 'Empfehlung',
-      ok: (bestHour) =>
-        `Jetzt passieren — optimales Zeitfenster. Das ruhigste Band der letzten 30 Tage ist ${bestHour}.`,
-      warn: (worstHour) =>
-        `Moderate Wartezeit — mit Puffer planen. Spitzenzeit voraussichtlich ${worstHour}: wenn möglich, früher oder später fahren.`,
-      bad: (bestHour) =>
-        `Lange Schlange — verschieben in Erwägung ziehen. Nächstes historisch günstiges Zeitfenster: ${bestHour}. Ein Ausweichübergang kann schneller sein.`,
-      unknown:
-        'Live-Daten sind derzeit nicht verfügbar. Die Werte unten sind historische Mittelwerte für diesen Übergang — als Orientierung nutzen.',
+      ok: (hours) => hours
+        ? `Jetzt passieren: Der Verkehr fliesst. In den letzten 30 Tagen war die mittlere Wartezeit in den von Montag bis Freitag erfassten Stunden um ${hours.best} Uhr am tiefsten.`
+        : 'Jetzt passieren: Laut der letzten Messung fliesst der Verkehr.',
+      warn: (hours) => hours
+        ? `Moderate Wartezeit: etwas mehr Zeit einplanen. In den letzten 30 Tagen war die mittlere Wartezeit in den von Montag bis Freitag erfassten Stunden um ${hours.worst} Uhr am höchsten: wenn möglich, früher oder später fahren.`
+        : 'Moderate Wartezeit: etwas mehr Zeit einplanen und die nahen Übergänge vergleichen.',
+      bad: (hours) => hours
+        ? `Lange Wartezeit: wenn möglich, später fahren oder einen anderen Übergang wählen. In den letzten 30 Tagen war die mittlere Wartezeit in den von Montag bis Freitag erfassten Stunden um ${hours.best} Uhr am tiefsten.`
+        : 'Lange Wartezeit: wenn möglich, später fahren oder einen anderen Übergang wählen.',
     },
-    paragraph: (c, country, bestHour, worstHour) =>
-      `Planen Sie die Überquerung bei ${c}, indem Sie zuerst den aktuellen Messwert und — falls verfügbar — die Live-Webcam prüfen. In den letzten 30 Tagen war die beste Transitzeit ${bestHour}, die schlechteste ${worstHour}. Prüfe vor der Abfahrt die Quelle und Beobachtungszeit und vergleiche die Werte mit der interaktiven Karte. Wer abends nach ${country.name} zurückkehrt, sollte beachten, dass sich Pendlerstaus schnell verändern können: Zwischen 17:00 und 19:00 Uhr kann auch ${c} Rückstau aufweisen. Für regelmässige Grenzgänger empfiehlt es sich, das Ausweisdokument griffbereit zu halten: Auch innerhalb des Schengen-Raums kann ${c} Stichprobenkontrollen für Fahrzeuge, Waren und Zollanmeldungen unterliegen (Lebensmittelimporte über der Personenfreimenge, Bargeld über CHF 10'000, regulierte Substanzen). Die gezieltesten Kontrollen finden in der Regel zwischen 06:00–08:00 und 17:00–19:30 Uhr statt — also genau in den Pendler-Stosszeiten. Wer einen in der Schweiz zugelassenen Firmenwagen fährt, sollte das Schreiben des Arbeitgebers und eine Kopie der Fahrzeugausweispapiere im Handschuhfach mitführen, um langwierige Befragungen am ${country.customsAdjective} Zoll zu vermeiden.`,
+    paragraph: (c, country, hours) =>
+      `Prüfe vor der Fahrt über ${c} zuerst den aktuellen Messwert und, falls verfügbar, die Live-Webcam.${hours ? ` In den letzten 30 Tagen war die mittlere Wartezeit in den von Montag bis Freitag erfassten Stunden um ${hours.best} Uhr am tiefsten und um ${hours.worst} Uhr am höchsten.` : ''} Prüfe vor der Abfahrt die Quelle und Beobachtungszeit und vergleiche die Werte mit der interaktiven Karte. Wer abends nach ${country.name} zurückkehrt, schaut am besten kurz vor der Abfahrt noch einmal nach: Der abendliche Pendlerverkehr ändert sich schnell. Für regelmässige Grenzgänger empfiehlt es sich, das Ausweisdokument griffbereit zu halten: Auch innerhalb des Schengen-Raums kann ${c} Stichprobenkontrollen für Fahrzeuge, Waren und Zollanmeldungen unterliegen (Lebensmittelimporte über der Personenfreimenge, Bargeld über CHF 10'000, regulierte Substanzen). Kontrollen sind zu jeder Uhrzeit möglich. Wer einen in der Schweiz zugelassenen Firmenwagen fährt, sollte das Schreiben des Arbeitgebers und eine Kopie der Fahrzeugausweispapiere im Handschuhfach mitführen, um langwierige Befragungen am ${country.customsAdjective} Zoll zu vermeiden.`,
     updatedLabel: 'Aktualisiert',
     currentStatusLabel: 'Aktueller Stand',
     waitMinutesLabel: 'Wartezeit (Min.)',
@@ -1043,15 +1108,18 @@ export const COPY: Record<BorderWaitLocale, Copy> = {
     sourceHere: 'Live-Routenschätzung (HERE)',
     sourceTomtom: 'TomTom-Schätzung (Verkehrsfluss)',
     sourceGoogle: 'Google-Maps-Schätzung',
-    sourceRouting: 'Live-Routenschätzung (rotierender Provider)',
+    sourceRouting: 'Live-Routenschätzung (abwechselnde Navigationsdienste)',
     sourceOfficial: 'Offizielles Verkehrssignal',
     sourceOfficialWebcam: 'Offizielles Signal + Live-Webcam',
     sourceWebcam: 'Webcam-Schätzung (Live-Bildanalyse)',
-    sourceStatic: 'Historischer Durchschnitt — keine Live-Daten',
+    sourceStatic: 'Keine Messung verfügbar',
     hourlyTodayLabel: 'Stundentrend heute',
     weeklyPatternLabel: 'Wochenmuster (letzte 30 Tage)',
-    bestHoursLabel: 'Beste Uhrzeiten',
-    worstHoursLabel: 'Schlechteste Uhrzeiten',
+    bestHoursLabel: 'Ruhigste Stunde (Mo–Fr)',
+    worstHoursLabel: 'Verkehrsreichste Stunde (Mo–Fr)',
+    noSlowHour: 'In den letzten 30 Tagen war von Montag bis Freitag keine erfasste Stunde im Mittel um mindestens eine Minute langsamer als die anderen.',
+    typicalMorningLabel: 'Übliche Wartezeit am Morgen (6–9 Uhr)',
+    typicalEveningLabel: 'Übliche Wartezeit am Abend (16–19 Uhr)',
     infoValicoLabel: 'Grenzübergang-Info',
     webcamLabel: 'Live-Webcam',
     webcamNote:
@@ -1088,9 +1156,9 @@ export const COPY: Record<BorderWaitLocale, Copy> = {
     noHistory:
       'Historie wird aufgebaut: Monatliche Archive und 30-Tage-Wochenmuster erscheinen, sobald genügend Daten vorhanden sind.',
     chartDataAccruing:
-      'Daten werden gesammelt — die Grafik füllt sich, sobald neue Grenzübertritte erfasst werden.',
+      'Noch wenige Messungen: Die Grafik zeigt nur die erfassten Stunden.',
     staticFallbackBanner:
-      'Historischer Durchschnitt — Echtzeit-Überwachung für diesen Übergang ist nicht verfügbar. Die angezeigten Werte sind Durchschnitte aus vergangenen Messungen.',
+      'Für diesen Übergang liegt keine aktuelle Messung vor: Die Lage ist nicht bekannt, und ein Strich bedeutet nicht, dass es keine Warteschlange gibt. Sobald eine Messung vorliegt, erscheint sie hier mit Uhrzeit.',
     crossingTypeLabel: { autostrada: 'Autobahn', statale: 'Hauptstrasse', locale: 'Lokale Strasse' },
     open24h: 'Rund um die Uhr geöffnet',
     hoursLabel: 'Öffnungszeiten',
@@ -1099,20 +1167,21 @@ export const COPY: Record<BorderWaitLocale, Copy> = {
     faq: [
       {
         q: (c) => `Wann ist die Wartezeit bei ${c} am kürzesten?`,
-        a: (c) =>
-          `Im Durchschnitt sind die Wartezeiten bei ${c} am späten Vormittag (10:00–12:00) und am Nachmittag (14:00–16:00) am kürzesten. Ausserhalb der Pendler-Stosszeiten (06:30–08:30 und 17:00–19:00) sinken die Werte häufig unter 5 Minuten.`,
+        a: (c, _country, _isTicinoCorridor, hours) => hours
+          ? `In den letzten 30 Tagen war die mittlere Wartezeit bei ${c} in den von Montag bis Freitag erfassten Stunden um ${hours.best} Uhr am tiefsten und um ${hours.worst} Uhr am höchsten. Ausserhalb der erfassten Stunden liegen keine Messungen vor.`
+          : `Für ${c} nennen wir noch keine Uhrzeit: Entweder fehlen Messungen an verschiedenen Tagen, oder die erfassten Stunden unterscheiden sich kaum. Sobald es einen Unterschied gibt, steht er hier und unter der Grafik der letzten 30 Tage.`,
       },
       {
         q: () => 'Wie werden die Wartezeiten berechnet?',
         a: () =>
-          'Die Wartezeiten stammen aus zwei Routing-Messungen: einem Annäherungssegment (~500 m vor dem Übergang) und dem Übergangssegment (Übergang → Schweizer Kontrollpunkt). Die Mehrzeit gegenüber dem verkehrsfreien Referenzwert ist die Wartezeit. Die Daten werden während der Stosszeiten alle 15 Minuten erfasst.',
+          `Die Wartezeiten stammen aus zwei Routing-Messungen: einem Annäherungssegment (~500 m vor dem Übergang) und dem Übergangssegment (Übergang → Schweizer Kontrollpunkt). Die Mehrzeit gegenüber dem verkehrsfreien Referenzwert ist die Wartezeit. ${BORDER_WAIT_CADENCE.de}`,
       },
       {
-        q: () => 'Was tun, wenn die Wartezeit 40 Minuten überschreitet?',
+        q: () => 'Was tun bei langer Wartezeit?',
         a: (_c, _country, isTicinoCorridor) =>
           isTicinoCorridor
-            ? 'Bei Staus am Hauptübergang lohnt ein nahegelegener lokaler Übergang: Maslianico-Pizzamiglio statt Chiasso Centro, Crociale dei Mulini statt Brogeda, Clivio-Ligornetto statt Gaggiolo. Lokale Übergänge haben geringere Kapazität, bleiben aber oft flüssig, wenn die Hauptübergänge überlastet sind.'
-            : 'Bei Stau am Hauptübergang lohnt sich ein Blick auf die Karte oben: Zeigt ein lokaler Übergang in derselben Zone eine kürzere Wartezeit, lohnt sich oft der Wechsel. Lokale Übergänge haben in der Regel geringere Kapazität, bleiben aber oft flüssig, wenn die Hauptübergänge überlastet sind.',
+            ? 'Bei Stau am Hauptübergang kommt ein lokaler Übergang in der Nähe infrage: Maslianico-Pizzamiglio statt Chiasso Centro, Crociale dei Mulini statt Brogeda, Clivio-Ligornetto statt Gaggiolo. Lokale Übergänge haben eine geringere Kapazität: Vergleiche vor dem Wechsel die letzte Messung an beiden Übergängen und rechne die Fahrt dorthin dazu.'
+            : 'Prüfe bei Stau am Hauptübergang, ob ein anderer Übergang derselben Zone eine kürzere Wartezeit hat. Lokale Übergänge haben in der Regel eine geringere Kapazität: Vergleiche die Uhrzeit der beiden Messungen und rechne die Fahrt dorthin dazu.',
       },
       {
         q: () => 'Funktionieren die Webcams auch nachts?',
@@ -1121,29 +1190,29 @@ export const COPY: Record<BorderWaitLocale, Copy> = {
       },
     ],
     rootIntro: (count) =>
-      `Vollständiger Überblick über die ${count} Schweizer Grenzübergänge, die unsere Pipeline in Echtzeit überwacht, auf den Korridoren Tessin–Italien, Schweiz–Deutschland, Schweiz–Österreich, Schweiz–Liechtenstein und Schweiz–Frankreich. Die richtige Wahl des Übergangs kann 20–30 Minuten pro Fahrt sparen. Auf dem Korridor Tessin–Italien sind an Werktagen Chiasso-Brogeda und Gaggiolo während der Pendler-Stosszeiten 06:30–08:30 (Richtung IT→CH) und 17:00–19:00 (Richtung CH→IT) am stärksten belastet; kleinere Übergänge wie Crociale dei Mulini, Drezzo-Pedrinate oder Clivio-Ligornetto haben geringere Kapazität, aber fast immer Wartezeiten unter 5 Minuten. Auf dem Korridor Schweiz–Deutschland verteilen sich die Übergänge auf die Kantone Basel, Aargau, Zürich, Schaffhausen und Thurgau. Der Korridor Schweiz–Österreich umfasst die Kantone St. Gallen und Graubünden, der Korridor Schweiz–Liechtenstein dieselben zwei Kantone Richtung Fürstentum, und der Korridor Schweiz–Frankreich umfasst Genf, Waadt, Neuenburg, Jura und Wallis — die Live-Datenabdeckung ist von Übergang zu Übergang unterschiedlich, den aktuellen Status findest du auf der jeweiligen Übergangsseite.`,
+      `Überblick über die ${count} Schweizer Grenzübergänge auf den Korridoren Tessin–Italien, Schweiz–Deutschland, Schweiz–Österreich, Schweiz–Liechtenstein und Schweiz–Frankreich. Zu jedem gemessenen Übergang findest du die letzte Wartezeit mit Quelle und Uhrzeit und kannst deinen üblichen Übergang mit den anderen in der Nähe vergleichen. Auf dem Korridor Tessin–Italien gibt es grosse Übergänge wie Chiasso-Brogeda und Gaggiolo sowie lokale wie Crociale dei Mulini, Drezzo-Pedrinate und Clivio-Ligornetto mit geringerer Kapazität. Auf dem Korridor Schweiz–Deutschland verteilen sich die Übergänge auf die Kantone Basel, Aargau, Zürich, Schaffhausen und Thurgau. Der Korridor Schweiz–Österreich umfasst die Kantone St. Gallen und Graubünden, der Korridor Schweiz–Liechtenstein dieselben zwei Kantone Richtung Fürstentum, und der Korridor Schweiz–Frankreich umfasst Genf, Waadt, Neuenburg, Jura und Wallis — die Live-Datenabdeckung ist von Übergang zu Übergang unterschiedlich, den aktuellen Status findest du auf der jeweiligen Übergangsseite.`,
     regionalIntro: (r, count) =>
-      `Die Region ${r} umfasst ${count} überwachte Grenzübergänge. Dieser Hub zeigt den Live-Status jedes einzelnen und empfiehlt denjenigen mit der kürzesten Wartezeit im Moment. Beachten Sie, dass Pendlerspitzen den Verkehr meist auf die grossen Autobahn- oder Hauptübergänge konzentrieren, während lokale Übergänge häufiger auch in Stosszeiten flüssig bleiben.`,
+      `Die Region ${r} umfasst ${count} Grenzübergänge. Diese Seite zeigt die letzte Messung an jedem Übergang und nennt unter den gemessenen denjenigen mit der kürzesten Wartezeit. Vergleiche in den Stosszeiten deinen üblichen Übergang mit den anderen in der Zone und achte auf die Uhrzeit jeder Messung: Lokale Übergänge haben eine geringere Kapazität und können sich rasch füllen.`,
   },
   fr: {
-    leafH1: (c, d) => `Temps d'attente à la douane ${c} — aujourd'hui ${d}`,
-    rootH1: "Temps d'attente aux douanes suisses — en direct aujourd'hui",
-    regionalH1: (r) => `Douanes ${r} — temps d'attente en direct`,
-    intro: (c, s, d) =>
-      `Mis à jour le ${d} : le poste de ${c} affiche actuellement une attente ${s}. Données rafraîchies toutes les 15 minutes pendant les heures de pointe pendulaire (06:00–10:00 et 16:00–20:00 CET). Cette estimation décrit le trafic routier, pas les contrôles douaniers ni les horaires d'ouverture du passage.`,
+    leafH1: (c) => `Temps d’attente à la douane ${c} : dernière valeur relevée`,
+    rootH1: "Temps d'attente aux douanes suisses — dernières valeurs relevées",
+    regionalH1: (r) => `Douanes ${r} — temps d'attente`,
+    scopeNote: "L'estimation décrit le trafic routier, pas les contrôles douaniers ni les horaires d'ouverture du passage.",
     advice: {
       eyebrow: 'Conseil',
-      ok: (bestHour) =>
-        `Passez maintenant — fenêtre optimale. La plage la plus calme des 30 derniers jours est ${bestHour}.`,
-      warn: (worstHour) =>
-        `Attente modérée — prévoyez une marge. Pic attendu vers ${worstHour} : si possible, anticipez ou décalez.`,
-      bad: (bestHour) =>
-        `File longue — envisagez de reporter. Prochaine fenêtre historiquement optimale : ${bestHour}. Un poste alternatif peut être plus rapide.`,
-      unknown:
-        "Données en direct indisponibles pour le moment. Les valeurs ci-dessous sont des moyennes historiques du poste — à utiliser comme référence.",
+      ok: (hours) => hours
+        ? `Passez maintenant : la circulation est fluide. Sur les 30 derniers jours, aux heures relevées du lundi au vendredi, l’attente moyenne la plus basse a été relevée à ${hours.best}.`
+        : 'Passez maintenant : selon la dernière mesure, la circulation est fluide.',
+      warn: (hours) => hours
+        ? `Attente modérée : prévoyez une marge. Sur les 30 derniers jours, aux heures relevées du lundi au vendredi, l’attente moyenne la plus élevée a été relevée à ${hours.worst} : si possible, partez plus tôt ou plus tard.`
+        : 'Attente modérée : prévoyez une marge et comparez les passages voisins.',
+      bad: (hours) => hours
+        ? `File longue : si possible, reportez le départ ou choisissez un autre passage. Sur les 30 derniers jours, aux heures relevées du lundi au vendredi, l’attente moyenne la plus basse a été relevée à ${hours.best}.`
+        : 'File longue : si possible, reportez le départ ou choisissez un autre passage.',
     },
-    paragraph: (c, country, bestHour, worstHour) =>
-      `Planifiez votre passage par ${c} en consultant d'abord la valeur actuelle et, lorsqu'elle est disponible, la webcam en direct. Sur les 30 derniers jours la meilleure heure de transit a été ${bestHour}, la pire ${worstHour}. Vérifiez la source et l’heure de la mesure avant de partir et comparez les valeurs avec la carte interactive. Si vous rentrez ${country.frDestinationPreposition ?? 'en'} ${country.name} après le travail, notez que les files pendulaires peuvent évoluer rapidement : entre 17h et 19h ${c} peut aussi afficher des files. Pour les frontaliers réguliers, gardez toujours votre pièce d'identité à portée de main : même dans l'espace Schengen, le passage de ${c} peut faire l'objet de contrôles aléatoires sur les véhicules, les marchandises et les déclarations douanières (importations alimentaires au-delà de la franchise personnelle, espèces au-delà de 10 000 CHF, substances réglementées). Les contrôles les plus ciblés se concentrent entre 06h00–08h00 et 17h00–19h30, soit pendant les pics pendulaires. Si vous conduisez un véhicule de société immatriculé en Suisse, gardez la lettre d'autorisation de l'employeur et une copie de la carte grise dans la boîte à gants : cela évite les interrogations prolongées aux postes douaniers ${country.customsAdjective}.`,
+    paragraph: (c, country, hours) =>
+      `Planifiez votre passage par ${c} en consultant d'abord la valeur actuelle et, lorsqu'elle est disponible, la webcam en direct.${hours ? ` Sur les 30 derniers jours, aux heures relevées du lundi au vendredi, l’attente moyenne a été la plus basse à ${hours.best} et la plus élevée à ${hours.worst}.` : ''} Vérifiez la source et l’heure de la mesure avant de partir et comparez les valeurs avec la carte interactive. Si vous rentrez ${country.frDestinationPreposition ?? 'en'} ${country.name} après le travail, vérifiez de nouveau la mesure avant de prendre la route : le trafic pendulaire du soir évolue rapidement. Pour les frontaliers réguliers, gardez toujours votre pièce d'identité à portée de main : même dans l'espace Schengen, le passage de ${c} peut faire l'objet de contrôles aléatoires sur les véhicules, les marchandises et les déclarations douanières (importations alimentaires au-delà de la franchise personnelle, espèces au-delà de 10 000 CHF, substances réglementées). Les contrôles peuvent avoir lieu à toute heure. Si vous conduisez un véhicule de société immatriculé en Suisse, gardez la lettre d'autorisation de l'employeur et une copie de la carte grise dans la boîte à gants : cela évite les interrogations prolongées aux postes douaniers ${country.customsAdjective}.`,
     updatedLabel: 'Mis à jour',
     currentStatusLabel: 'État actuel',
     waitMinutesLabel: "Minutes d'attente",
@@ -1154,15 +1223,18 @@ export const COPY: Record<BorderWaitLocale, Copy> = {
     sourceHere: 'Estimation d\'itinéraire en direct (HERE)',
     sourceTomtom: 'Estimation TomTom (flux de trafic)',
     sourceGoogle: 'Estimation Google Maps',
-    sourceRouting: 'Estimation d\'itinéraire en direct (provider rotatif)',
+    sourceRouting: 'Estimation d\'itinéraire en direct (services de navigation en alternance)',
     sourceOfficial: 'Signal officiel de trafic',
     sourceOfficialWebcam: 'Signal officiel + webcam en direct',
     sourceWebcam: 'Estimation par webcam (analyse d\'image en direct)',
-    sourceStatic: 'Moyennes historiques — données temps réel indisponibles',
+    sourceStatic: 'Aucune mesure disponible',
     hourlyTodayLabel: "Tendance horaire d'aujourd'hui",
     weeklyPatternLabel: 'Tendance hebdomadaire (30 derniers jours)',
-    bestHoursLabel: 'Meilleures heures',
-    worstHoursLabel: 'Pires heures',
+    bestHoursLabel: 'Heure la plus calme (lun–ven)',
+    worstHoursLabel: 'Heure la plus chargée (lun–ven)',
+    noSlowHour: 'Sur les 30 derniers jours, du lundi au vendredi, aucune heure relevée n’a eu une attente moyenne supérieure d’au moins une minute aux autres.',
+    typicalMorningLabel: 'Attente habituelle le matin (6 h–9 h)',
+    typicalEveningLabel: 'Attente habituelle le soir (16 h–19 h)',
     infoValicoLabel: 'Informations du poste',
     webcamLabel: 'Webcam en direct',
     webcamNote:
@@ -1199,9 +1271,9 @@ export const COPY: Record<BorderWaitLocale, Copy> = {
     noHistory:
       "Historique en construction : archives mensuelles et tendances 30 jours apparaîtront dès que suffisamment de données seront collectées.",
     chartDataAccruing:
-      'Données en cours de collecte — le graphique se remplira au fur et à mesure des nouveaux passages.',
+      'Encore peu de mesures : le graphique ne montre que les heures relevées.',
     staticFallbackBanner:
-      'Moyennes historiques — la surveillance en temps réel pour ce passage est indisponible. Les valeurs affichées sont des moyennes basées sur des observations passées.',
+      'Aucune mesure récente pour ce passage : la situation actuelle est inconnue, et un tiret ne signifie pas l’absence de file. Dès qu’une mesure arrive, elle s’affiche ici avec son heure.',
     crossingTypeLabel: { autostrada: 'Autoroute', statale: 'Route principale', locale: 'Route locale' },
     open24h: 'Ouvert 24h/24',
     hoursLabel: 'Horaires',
@@ -1210,20 +1282,21 @@ export const COPY: Record<BorderWaitLocale, Copy> = {
     faq: [
       {
         q: (c) => `Quelle est l'heure la moins chargée à ${c} ?`,
-        a: (c) =>
-          `En moyenne le poste de ${c} affiche les files les plus courtes en milieu de matinée (10:00–12:00) et en milieu d'après-midi (14:00–16:00). En dehors des heures de pointe pendulaire (06:30–08:30 et 17:00–19:00), l'attente tombe souvent sous les 5 minutes.`,
+        a: (c, _country, _isTicinoCorridor, hours) => hours
+          ? `Sur les 30 derniers jours, aux heures relevées du lundi au vendredi, l’attente moyenne à ${c} a été la plus basse à ${hours.best} et la plus élevée à ${hours.worst}. En dehors des heures relevées, nous n’avons pas de mesures.`
+          : `Pour ${c}, nous n’indiquons pas encore d’heure : il manque des mesures sur plusieurs jours, ou les heures relevées se valent. Dès qu’une différence apparaît, elle figure ici et sous le graphique des 30 derniers jours.`,
       },
       {
         q: () => "Comment les minutes d'attente sont-elles calculées ?",
         a: () =>
-          "Les temps d'attente dérivent de deux mesures de routage : un segment d'approche (≈500 m avant le poste) et le segment de passage (poste → point de contrôle suisse). Le temps supplémentaire par rapport à la référence sans trafic correspond à la file. Les données sont collectées toutes les 15 minutes en heures de pointe.",
+          `Les temps d'attente dérivent de deux mesures de routage : un segment d'approche (≈500 m avant le poste) et le segment de passage (poste → point de contrôle suisse). Le temps supplémentaire par rapport à la référence sans trafic correspond à la file. ${BORDER_WAIT_CADENCE.fr}`,
       },
       {
-        q: () => "Que faire si la file dépasse 40 minutes ?",
+        q: () => 'Que faire si la file est longue ?',
         a: (_c, _country, isTicinoCorridor) =>
           isTicinoCorridor
-            ? "Si le poste principal est congestionné, envisagez un passage local à proximité : Maslianico-Pizzamiglio au lieu de Chiasso Centro, Crociale dei Mulini au lieu de Brogeda, Clivio-Ligornetto au lieu de Gaggiolo. Les passages locaux ont une capacité moindre mais restent souvent fluides quand les grands saturent."
-            : "Si le poste principal est congestionné, vérifiez sur la carte ci-dessus si un passage local du même secteur affiche une file plus courte : les passages locaux ont généralement une capacité moindre mais restent souvent fluides quand les grands saturent.",
+            ? "Si le poste principal est congestionné, envisagez un passage local à proximité : Maslianico-Pizzamiglio au lieu de Chiasso Centro, Crociale dei Mulini au lieu de Brogeda, Clivio-Ligornetto au lieu de Gaggiolo. Les passages locaux ont une capacité moindre : avant de changer d’itinéraire, comparez la dernière mesure des deux et ajoutez le temps pour y arriver."
+            : "Si le poste principal est congestionné, vérifiez si un autre passage du même secteur a une attente plus courte. Les passages locaux ont généralement une capacité moindre : comparez l’heure des deux mesures et ajoutez le temps pour y arriver.",
       },
       {
         q: () => "Les webcams fonctionnent-elles la nuit ?",
@@ -1232,9 +1305,9 @@ export const COPY: Record<BorderWaitLocale, Copy> = {
       },
     ],
     rootIntro: (count) =>
-      `Vue d'ensemble complète des ${count} passages frontière suisses surveillés en temps réel par notre pipeline, sur les corridors Tessin–Italie, Suisse–Allemagne, Suisse–Autriche, Suisse–Liechtenstein et Suisse–France. Choisir le bon passage peut vous faire gagner 20–30 minutes par trajet. Sur le corridor Tessin–Italie, en semaine Chiasso-Brogeda et Gaggiolo sont les plus chargés pendant les pointes pendulaires 06:30–08:30 (direction IT→CH) et 17:00–19:00 (direction CH→IT) ; les passages mineurs comme Crociale dei Mulini, Drezzo-Pedrinate ou Clivio-Ligornetto ont une capacité plus faible mais des files presque toujours inférieures à 5 minutes. Sur le corridor Suisse–Allemagne les passages couvrent les cantons de Bâle, Argovie, Zurich, Schaffhouse et Thurgovie. Le corridor Suisse–Autriche couvre les cantons de Saint-Gall et des Grisons, le corridor Suisse–Liechtenstein les deux mêmes cantons vers la Principauté, et le corridor Suisse–France couvre Genève, Vaud, Neuchâtel, le Jura et le Valais — la disponibilité de la donnée live varie d'un passage à l'autre, consultez la page de chaque passage pour son état actuel.`,
+      `Vue d’ensemble des ${count} passages frontière suisses, sur les corridors Tessin–Italie, Suisse–Allemagne, Suisse–Autriche, Suisse–Liechtenstein et Suisse–France. Pour chaque passage mesuré, vous trouvez la dernière attente avec sa source et son heure, et vous comparez votre passage habituel avec ses voisins. Le corridor Tessin–Italie compte de grands passages comme Chiasso-Brogeda et Gaggiolo et des passages locaux comme Crociale dei Mulini, Drezzo-Pedrinate et Clivio-Ligornetto, à la capacité plus faible. Sur le corridor Suisse–Allemagne les passages couvrent les cantons de Bâle, Argovie, Zurich, Schaffhouse et Thurgovie. Le corridor Suisse–Autriche couvre les cantons de Saint-Gall et des Grisons, le corridor Suisse–Liechtenstein les deux mêmes cantons vers la Principauté, et le corridor Suisse–France couvre Genève, Vaud, Neuchâtel, le Jura et le Valais — la disponibilité de la donnée live varie d'un passage à l'autre, consultez la page de chaque passage pour son état actuel.`,
     regionalIntro: (r, count) =>
-      `La région ${r} regroupe ${count} passages frontière surveillés. Ce hub montre l'état en direct de chacun et recommande celui avec la file la plus courte en ce moment. Notez que les pointes pendulaires concentrent généralement le trafic sur les grands postes autoroutiers ou principaux, tandis que les passages locaux restent plus souvent fluides même en heures chargées.`,
+      `La région ${r} regroupe ${count} passages frontière. Cette page montre la dernière mesure de chacun et indique, parmi les passages mesurés, celui où l’attente est la plus courte. Aux heures de pointe, comparez votre passage habituel avec les autres du secteur et vérifiez l’heure de chaque mesure : les passages locaux ont une capacité moindre et peuvent se remplir vite.`,
   },
 };
 
@@ -1296,119 +1369,6 @@ function regionLabel(copy: Copy, region: BorderCrossingRegion): string {
   return byRegion[region];
 }
 
-function renderCommuterContextProse(
-  locale: BorderWaitLocale,
-  crossingLabel: string,
-  region: BorderCrossingRegion,
-  bestHour: string,
-  worstHour: string,
-): string {
-  const regionDisplay = regionLabel(COPY[locale], region);
-  // Paragraphs 4-5 (fiscal context) name TICINO-specific institutions — the
-  // TIS Ticino withholding tables, the TILO S40/S50 rail lines, employers in
-  // Lugano/Mendrisio/Bellinzona, roadworks on the A2, events in Como/Varese.
-  // They are wrong for a Switzerland–Germany crossing (different bilateral
-  // treaty) AND equally wrong for the Grigioni/Vallese–Italy alpine corridor
-  // added in #4545, which is Italy-facing but 200 km from Ticino. Branch on
-  // the CORRIDOR, never on the country — see `TICINO_REGIONS` in
-  // borderWaitData.ts for why those two questions are not the same.
-  const isTicinoCorridor = isTicinoRegion(region);
-  // `country` still drives genuinely country-level tokens (the name of the
-  // country traffic flows back into), which IS correct for GR/VS.
-  const country = REGION_TO_COUNTRY[region];
-  const countryTokens = PARAGRAPH_COUNTRY_TOKENS[locale][country];
-  // Italy-wide fiscal facts hold for EVERY Italian frontaliere corridor,
-  // Ticino or alpine. The non-Ticino Italian corridor correctly falls
-  // through to the corridor-agnostic copy above, but that copy drops the
-  // fiscal angle its readers search for and would leave these pages near
-  // duplicates of the German-corridor ones — so it gets one tailored
-  // paragraph, appended below.
-  const italianNonTicino = country === 'IT' && !isTicinoCorridor;
-  const headline =
-    locale === 'it' ? `Come usiamo i dati di traffico per pianificare il passaggio a ${crossingLabel}`
-    : locale === 'en' ? `How we use traffic data to plan the crossing at ${crossingLabel}`
-    : locale === 'de' ? `So nutzen wir Verkehrsdaten zur Planung des Übergangs ${crossingLabel}`
-    : `Comment nous utilisons les données de trafic pour planifier le passage à ${crossingLabel}`;
-  const paragraphs = locale === 'it' ? [
-    `Il tempo di attesa al valico di ${crossingLabel} dipende da tre fattori principali: il volume di traffico in ingresso (legato al pendolarismo frontaliere e al turismo del fine settimana), la quantità di personale doganale presente nel turno e la presenza di controlli mirati su veicoli pesanti, importazioni di valuta o sostanze. Nei mesi tra ottobre e febbraio l'orario di apertura standard del valico subisce variazioni in caso di chiusura notturna o festività locali — verifica sempre il calendario doganale ufficiale dell'AFD prima di partire.`,
-    `Per il pendolarismo abituale dalla zona ${regionDisplay}, l'orario di passaggio ottimizzato è ${bestHour}, mentre la fascia con maggiore congestione tipicamente è ${worstHour}. Queste finestre vengono ricalcolate ogni notte aggregando le ultime 4 settimane di rilevazioni TomTom: se sposti la partenza anche solo di 15-20 minuti rispetto al picco principale puoi tagliare l'attesa di 8-12 minuti in media. La stessa pipeline alimenta il widget interattivo nella mappa principale del sito, dove puoi confrontare ${crossingLabel} con i valichi alternativi della stessa direttrice e scegliere quello con il polling-time minore al momento della partenza.`,
-    `Tieni a mente che la fascia oraria del rientro serale (16:30–19:30 CET) inverte il senso di marcia: il flusso preponderante è dalla Svizzera verso ${countryTokens.name}, quindi le code si formano sul lato svizzero. ${
-      isTicinoCorridor
-        ? `Per questo motivo molti frontalieri esperti monitorano la webcam live (quando disponibile sopra) negli ultimi 5 minuti prima di lasciare l'ufficio: una rapida verifica visiva è spesso più affidabile di una stima previsionale, specialmente in giornate con eventi anomali (incidenti, lavori sull'autostrada A2, manifestazioni a Como o Varese). Se preferisci ricevere un alert automatico quando l'attesa scende sotto una soglia, usa la funzione "notifica frontaliere" sul calcolatore stipendio: gli alert si basano sugli stessi dati live che vedi in questa pagina.`
-        : `Per questo motivo molti pendolari esperti monitorano la webcam live (quando disponibile sopra) negli ultimi 5 minuti prima di lasciare l'ufficio: una rapida verifica visiva è spesso più affidabile di una stima previsionale, specialmente in giornate con eventi anomali (incidenti, lavori stradali, eventi locali). La mappa interattiva del sito mostra in tempo reale come si comportano i valichi vicini, utile per un confronto rapido prima di partire.`
-    }`,
-    isTicinoCorridor
-      ? `Considera anche il contesto fiscale del passaggio quotidiano da ${crossingLabel}: il tempo perso in coda fa parte delle spese di trasporto deducibili nel modello CU del frontaliere. Le tabelle dell'imposta alla fonte ticinese (TIS) calcolano una franchigia chilometrica sul tragitto casa-lavoro, ma il tempo aggiuntivo dovuto alla congestione transfrontaliera non è esplicitamente compensato. Per questo motivo, i pendolari abituali nella tratta ${regionDisplay} dovrebbero monitorare regolarmente l'evoluzione delle attese e valutare alternative come carpooling, treno (linea TILO S40 o S50 a seconda del valico) o un orario flessibile concordato con il datore di lavoro svizzero. La pagina include la mappa dei valichi alternativi vicini con i tempi attuali e la distanza chilometrica, in modo da aiutarti a quantificare la differenza in minuti e in costo carburante tra le diverse opzioni di passaggio nella stessa fascia oraria.`
-      : `Considera anche il costo complessivo del passaggio quotidiano da ${crossingLabel}: il tempo perso in coda si somma al costo del carburante e, per chi lavora a orario fisso, al tempo effettivo di lavoro perso. I pendolari abituali della tratta ${regionDisplay} traggono beneficio dal monitorare regolarmente l'evoluzione delle attese e dal valutare alternative come il car-pooling, il trasporto pubblico transfrontaliero dove disponibile, o un orario flessibile concordato con il datore di lavoro svizzero. La pagina include la mappa dei valichi alternativi vicini con i tempi attuali e la distanza chilometrica, così puoi confrontare le opzioni di passaggio nella stessa fascia oraria.`,
-    isTicinoCorridor
-      ? `Da gennaio 2024 il Nuovo Accordo Fiscale Italia–Svizzera modifica anche il regime di tassazione sui giorni di telelavoro: i frontalieri possono lavorare da casa fino al 25 % dei giorni lavorativi annui senza perdere lo status fiscale frontaliere. Per chi attraversa ${crossingLabel} ogni giorno, questo significa che ridurre i giorni di passaggio non costa più la perdita del regime IRPEF agevolato — un fattore concreto da considerare in caso di code croniche o lavori prolungati sull'asse autostradale. Le aziende ticinesi più strutturate (Lugano, Mendrisio, Bellinzona) hanno già aggiornato i contratti per integrare questa flessibilità; verifica con il tuo HR se la tua azienda offre l'opzione di lavoro ibrido. Per un confronto puntuale tra netto frontaliere e netto smart-working, usa il simulatore stipendi del sito: copre entrambi gli scenari con calcolo aggiornato per il 2026.`
-      : `Molti datori di lavoro svizzeri offrono oggi opzioni di lavoro flessibile o telelavoro parziale: per chi attraversa ${crossingLabel} regolarmente, anche solo uno o due giorni di home office alla settimana riduce direttamente l'esposizione alle code di punta. Le regole fiscali per il lavoro da remoto transfrontaliero variano da paese a paese — verifica sempre le condizioni applicabili al tuo caso specifico con il tuo datore di lavoro o con un consulente fiscale prima di modificare la tua routine di pendolarismo.`,
-  ] : locale === 'en' ? [
-    `Wait time at the ${crossingLabel} crossing depends on three main factors: inbound traffic volume (driven by cross-border commuter patterns and weekend tourism), the customs staffing on the active shift, and any targeted checks on heavy vehicles, currency declarations or controlled substances. Between October and February the crossing's standard opening hours can shift due to overnight closures or local public holidays — always confirm the official Swiss Customs (AFD) calendar before you leave.`,
-    `For regular commuters from the ${regionDisplay} catchment, the optimal departure window is ${bestHour}, while the heaviest congestion typically falls in the ${worstHour} slot. We recompute these windows every night from the most recent 4 weeks of TomTom polling: shifting your departure even 15–20 minutes off the main peak shaves 8–12 minutes off the average wait. The same pipeline powers the interactive map widget elsewhere on the site, where you can compare ${crossingLabel} side-by-side with alternative crossings on the same corridor and pick the one with the lowest current polling time.`,
-    `Remember that the evening return window (16:30–19:30 CET) flips the direction of flow: the dominant outbound traffic is Switzerland → ${countryTokens.name}, so queues build up on the Swiss side. ${
-      isTicinoCorridor
-        ? `Experienced cross-border workers therefore re-check the live webcam (when listed above) in the last five minutes before leaving the office: a quick visual confirmation is often more reliable than a forecast, especially on days with non-standard events (accidents, A2 motorway works, protests around Como or Varese). If you'd rather receive an automatic alert whenever the wait drops below a chosen threshold, the "frontaliere notification" feature on the salary calculator subscribes you to the same live feed shown on this page.`
-        : `Experienced commuters therefore re-check the live webcam (when listed above) in the last five minutes before leaving the office: a quick visual confirmation is often more reliable than a forecast, especially on days with non-standard events (accidents, roadworks, local events). The site's interactive map shows nearby crossings in real time, useful for a quick comparison before you leave.`
-    }`,
-    isTicinoCorridor
-      ? `Consider the fiscal context of crossing ${crossingLabel} daily as well: time lost in queues is part of the transport expenses you can declare in the cross-border CU model. Ticino's withholding-tax tables (TIS) include a per-kilometre allowance for the home-to-work route, but the extra time due to cross-border congestion is not explicitly compensated. For commuters along the ${regionDisplay} corridor, regularly monitoring wait-time trends and evaluating alternatives — carpooling, the TILO S40 or S50 train depending on the crossing, or a flexible schedule negotiated with the Swiss employer — is therefore worth the analysis. This page includes the map of nearby alternative crossings with their current wait times and kilometre distances, so you can quantify the trade-off in minutes and fuel cost across crossing options in the same time slot.`
-      : `Consider the overall cost of crossing ${crossingLabel} daily as well: time lost in queues adds to fuel cost and, for those on fixed working hours, to actual lost working time. Regular commuters along the ${regionDisplay} corridor benefit from regularly monitoring wait-time trends and evaluating alternatives such as carpooling, cross-border public transport where available, or a flexible schedule agreed with the Swiss employer. This page includes the map of nearby alternative crossings with their current wait times and kilometre distances, so you can compare crossing options in the same time slot.`,
-    isTicinoCorridor
-      ? `Since January 2024, the New Italy–Switzerland Tax Agreement also updates the taxation of remote-work days: cross-border workers can work from home up to 25 % of annual working days without losing the frontaliere fiscal status. For those who cross ${crossingLabel} every day, this means cutting the number of border crossings no longer costs the favourable IRPEF regime — a concrete factor when chronic queues or extended motorway works hit the corridor. Better-organised Ticino employers (Lugano, Mendrisio, Bellinzona) have already updated contracts to embed this flexibility; check with your HR whether your employer supports hybrid work. For a side-by-side comparison of frontaliere net pay vs. smart-working net pay, use the site's salary simulator: it covers both scenarios with 2026-current calculations.`
-      : `Many Swiss employers now offer flexible-work or partial remote-work options: for those crossing ${crossingLabel} regularly, even one or two home-office days per week directly cuts exposure to peak queues. Tax rules for cross-border remote work vary by country — always check the conditions that apply to your specific situation with your employer or a tax adviser before changing your commuting routine.`,
-  ] : locale === 'de' ? [
-    `Die Wartezeit am Grenzübergang ${crossingLabel} hängt von drei Hauptfaktoren ab: dem einfahrenden Verkehrsaufkommen (Pendlerströme der Grenzgänger und Wochenend-Tourismus), der Anzahl des Zollpersonals in der aktiven Schicht und gezielten Kontrollen bei Lastwagen, Bardevisen-Deklarationen oder kontrollierten Substanzen. Zwischen Oktober und Februar können sich die regulären Öffnungszeiten des Übergangs aufgrund nächtlicher Schliessungen oder lokaler Feiertage verschieben — überprüfe immer den offiziellen Kalender der Eidgenössischen Zollverwaltung (AFD), bevor du losfährst.`,
-    `Für regelmässige Pendler aus dem Einzugsgebiet ${regionDisplay} liegt das optimale Abfahrtsfenster bei ${bestHour}, die dichteste Stauzeit fällt typischerweise in die ${worstHour}-Phase. Wir berechnen diese Fenster jede Nacht neu aus den letzten vier Wochen der TomTom-Messungen: Wenn du deine Abfahrt nur um 15–20 Minuten ausserhalb der Hauptspitze verschiebst, sparst du im Durchschnitt 8–12 Minuten Wartezeit. Dieselbe Pipeline speist das interaktive Karten-Widget auf der Website, mit dem du ${crossingLabel} direkt mit Alternativübergängen im gleichen Korridor vergleichen und den Übergang mit der derzeit geringsten Wartezeit wählen kannst.`,
-    `Beachte, dass das abendliche Rückreisefenster (16:30–19:30 MEZ) die Verkehrsrichtung umkehrt: Die Hauptbewegung verläuft von der Schweiz nach ${countryTokens.name}, sodass sich die Staus auf der Schweizer Seite bilden. ${
-      isTicinoCorridor
-        ? `Erfahrene Grenzgänger prüfen daher die Live-Webcam (sofern oben aufgeführt) in den letzten fünf Minuten vor dem Verlassen des Büros — eine kurze visuelle Bestätigung ist oft zuverlässiger als eine Prognose, besonders an Tagen mit Sonderereignissen (Unfälle, A2-Bauarbeiten, Demonstrationen rund um Como oder Varese). Wer lieber eine automatische Benachrichtigung erhält, sobald die Wartezeit unter einen gewählten Schwellenwert sinkt, kann die "Grenzgänger-Benachrichtigung" im Lohnrechner aktivieren — sie nutzt denselben Live-Datenfeed wie diese Seite.`
-        : `Erfahrene Pendler prüfen daher die Live-Webcam (sofern oben aufgeführt) in den letzten fünf Minuten vor dem Verlassen des Büros — eine kurze visuelle Bestätigung ist oft zuverlässiger als eine Prognose, besonders an Tagen mit Sonderereignissen (Unfälle, Strassenarbeiten, lokale Ereignisse). Die interaktive Karte der Website zeigt in Echtzeit, wie sich die nahegelegenen Übergänge verhalten — nützlich für einen schnellen Vergleich vor der Abfahrt.`
-    }`,
-    isTicinoCorridor
-      ? `Berücksichtige auch den steuerlichen Kontext der täglichen Grenzfahrt durch ${crossingLabel}: Die in der Warteschlange verbrachte Zeit zählt zu den Fahrtkosten, die im CU-Modell des Grenzgängers absetzbar sind. Die Tessiner Quellensteuertabellen (TIS) enthalten eine Kilometerpauschale für den Arbeitsweg, doch die zusätzliche Zeit aufgrund der grenzüberschreitenden Verkehrsstauung wird nicht explizit ausgeglichen. Für Pendler auf der Strecke ${regionDisplay} lohnt es sich daher, die Entwicklung der Wartezeiten regelmässig zu beobachten und Alternativen wie Fahrgemeinschaften, den Zug (TILO-Linie S40 oder S50 je nach Übergang) oder flexible Arbeitszeiten mit dem Schweizer Arbeitgeber zu prüfen. Diese Seite zeigt die Karte der nahegelegenen Alternativübergänge mit aktuellen Wartezeiten und Kilometerdistanz, damit du den Unterschied in Minuten und Treibstoffkosten zwischen den Übergangsoptionen im selben Zeitfenster quantifizieren kannst.`
-      : `Berücksichtige auch die Gesamtkosten der täglichen Grenzfahrt durch ${crossingLabel}: Die in der Warteschlange verbrachte Zeit summiert sich zu Treibstoffkosten und, bei fester Arbeitszeit, zu tatsächlich verlorener Arbeitszeit. Pendler auf der Strecke ${regionDisplay} profitieren davon, die Entwicklung der Wartezeiten regelmässig zu beobachten und Alternativen wie Fahrgemeinschaften, grenzüberschreitenden öffentlichen Verkehr (wo verfügbar) oder flexible Arbeitszeiten mit dem Schweizer Arbeitgeber zu prüfen. Diese Seite zeigt die Karte der nahegelegenen Alternativübergänge mit aktuellen Wartezeiten und Kilometerdistanz, damit du die Übergangsoptionen im selben Zeitfenster vergleichen kannst.`,
-    isTicinoCorridor
-      ? `Seit Januar 2024 ändert das neue italienisch–schweizerische Steuerabkommen auch die Besteuerung der Homeoffice-Tage: Grenzgänger dürfen bis zu 25 % der jährlichen Arbeitstage von zu Hause arbeiten, ohne ihren Grenzgänger-Steuerstatus zu verlieren. Für alle, die täglich ${crossingLabel} überqueren, bedeutet das: Die Reduktion der Grenzübertritte führt nicht mehr zum Verlust des günstigen IRPEF-Regimes — ein konkreter Faktor, wenn chronische Staus oder grossflächige Autobahnarbeiten den Korridor lähmen. Grössere Tessiner Arbeitgeber (Lugano, Mendrisio, Bellinzona) haben ihre Verträge bereits angepasst; kläre mit deiner HR-Abteilung, ob dein Arbeitgeber hybrides Arbeiten unterstützt. Für einen Vergleich zwischen Grenzgänger-Nettolohn und Smart-Working-Nettolohn nutze den Lohnrechner der Website: Beide Szenarien werden mit aktualisierter Berechnung für 2026 abgedeckt.`
-      : `Viele Schweizer Arbeitgeber bieten heute flexible Arbeitszeiten oder anteiliges Homeoffice an: Für alle, die regelmässig ${crossingLabel} überqueren, reduziert bereits ein oder zwei Homeoffice-Tage pro Woche die Belastung durch Stosszeiten-Staus direkt. Die steuerlichen Regeln für grenzüberschreitendes Homeoffice unterscheiden sich von Land zu Land — kläre die für deine Situation geltenden Bedingungen immer mit deinem Arbeitgeber oder einem Steuerberater, bevor du deine Pendelroutine änderst.`,
-  ] : [
-    `Le temps d'attente au passage frontalier ${crossingLabel} dépend de trois facteurs principaux : le volume de trafic entrant (lié aux flux pendulaires des frontaliers et au tourisme du week-end), l'effectif douanier présent sur l'équipe en cours et la présence de contrôles ciblés sur les poids lourds, les déclarations de devises ou les substances contrôlées. Entre octobre et février, les horaires d'ouverture standard du passage peuvent évoluer en raison de fermetures nocturnes ou de jours fériés locaux — vérifiez toujours le calendrier officiel de l'AFD avant de partir.`,
-    `Pour les frontaliers réguliers de la zone ${regionDisplay}, la fenêtre de départ optimale est ${bestHour}, tandis que la période la plus congestionnée se situe typiquement autour de ${worstHour}. Ces fenêtres sont recalculées chaque nuit à partir des 4 dernières semaines de mesures TomTom : décaler votre départ de seulement 15 à 20 minutes par rapport au pic principal peut réduire l'attente de 8 à 12 minutes en moyenne. Le même pipeline alimente le widget cartographique interactif du site, où vous pouvez comparer ${crossingLabel} avec les passages alternatifs du même corridor et choisir celui dont le temps de polling est actuellement le plus bas.`,
-    `N'oubliez pas que la fenêtre de retour en soirée (16h30–19h30 CET) inverse le sens du flux : le trafic prédominant va de Suisse vers ${countryTokens.name}, donc les files se forment côté suisse. ${
-      isTicinoCorridor
-        ? `Les frontaliers expérimentés vérifient ainsi la webcam en direct (si listée plus haut) dans les cinq dernières minutes avant de quitter le bureau : une confirmation visuelle rapide est souvent plus fiable qu'une prévision, surtout les jours d'événements non standards (accidents, chantiers sur l'A2, manifestations autour de Côme ou Varèse). Pour recevoir une alerte automatique dès que l'attente passe sous un seuil choisi, activez la fonction "notification frontalier" du calculateur de salaire : elle utilise le même flux de données en direct que cette page.`
-        : `Les pendulaires expérimentés vérifient ainsi la webcam en direct (si listée plus haut) dans les cinq dernières minutes avant de quitter le bureau : une confirmation visuelle rapide est souvent plus fiable qu'une prévision, surtout les jours d'événements non standards (accidents, travaux routiers, événements locaux). La carte interactive du site montre en temps réel le comportement des passages voisins — utile pour une comparaison rapide avant de partir.`
-    }`,
-    isTicinoCorridor
-      ? `Tenez également compte du contexte fiscal du passage quotidien par ${crossingLabel} : le temps perdu dans la file fait partie des frais de transport déductibles dans le modèle CU du frontalier. Les tables d'imposition à la source du Tessin (TIS) intègrent une indemnité kilométrique pour le trajet domicile-travail, mais le temps supplémentaire dû à la congestion transfrontalière n'est pas explicitement compensé. Pour les pendulaires de l'axe ${regionDisplay}, il est donc judicieux de suivre régulièrement l'évolution des temps d'attente et d'évaluer des alternatives — covoiturage, train (ligne TILO S40 ou S50 selon le passage), ou horaire flexible négocié avec l'employeur suisse. Cette page inclut la carte des passages alternatifs voisins avec leurs temps d'attente actuels et la distance en kilomètres, pour quantifier l'écart en minutes et en coût carburant entre les différentes options dans le même créneau.`
-      : `Tenez également compte du coût global du passage quotidien par ${crossingLabel} : le temps perdu dans la file se traduit en coût carburant et, pour un horaire de travail fixe, en temps de travail réellement perdu. Pour les pendulaires de l'axe ${regionDisplay}, il est donc judicieux de suivre régulièrement l'évolution des temps d'attente et d'évaluer des alternatives — covoiturage, transports publics transfrontaliers (là où ils existent), ou horaire flexible négocié avec l'employeur suisse. Cette page inclut la carte des passages alternatifs voisins avec leurs temps d'attente actuels et la distance en kilomètres, pour comparer les différentes options dans le même créneau.`,
-    isTicinoCorridor
-      ? `Depuis janvier 2024, le nouvel Accord fiscal Italie–Suisse modifie également la fiscalité des jours de télétravail : les frontaliers peuvent travailler depuis chez eux jusqu'à 25 % des jours ouvrés annuels sans perdre le statut fiscal de frontalier. Pour ceux qui traversent ${crossingLabel} chaque jour, cela signifie que réduire les passages frontaliers ne coûte plus la perte du régime IRPEF avantageux — un facteur concret lorsqu'apparaissent des files chroniques ou des chantiers prolongés sur l'autoroute. Les employeurs tessinois mieux structurés (Lugano, Mendrisio, Bellinzone) ont déjà actualisé les contrats pour intégrer cette flexibilité ; vérifiez avec votre RH si votre employeur propose le travail hybride. Pour comparer net frontalier et net télétravail, utilisez le simulateur de salaires du site : il couvre les deux scénarios avec un calcul à jour pour 2026.`
-      : `De nombreux employeurs suisses proposent aujourd'hui des horaires flexibles ou du télétravail partiel : pour ceux qui traversent régulièrement ${crossingLabel}, ne serait-ce qu'un ou deux jours de télétravail par semaine réduit directement l'exposition aux files aux heures de pointe. Les règles fiscales applicables au télétravail transfrontalier varient selon les pays — vérifiez toujours les conditions applicables à votre situation avec votre employeur ou un conseiller fiscal avant de modifier votre routine de déplacement.`,
-  ];
-  // Grigioni/Vallese–Italy corridor: Italy-facing but not Ticino, so the
-  // block above correctly served it the corridor-agnostic copy. Everything
-  // asserted here is true for EVERY Italian frontaliere corridor — no Ticino
-  // institution (TIS, TILO, A2) and no per-canton rate is named — and it is
-  // what keeps these pages from reading as clones of the German-corridor
-  // ones. Enforced by tests/border-wait-italian-corridor-scope.test.ts.
-  if (italianNonTicino) {
-    paragraphs.push(
-      locale === 'it'
-        ? `Un'avvertenza specifica per i valichi alpini della direttrice ${regionDisplay}: qui il numero di minuti non ha lo stesso significato che ha sui valichi di pianura. Su ${crossingLabel} la variabile dominante non è la coda pendolare ma l'apertura stessa del valico — chiusure stagionali per neve, chiusure notturne e limitazioni al traffico pesante pesano molto più della congestione. Controlla sempre la sezione orari qui sopra e la webcam, quando disponibile, prima di metterti in viaggio: un dato di attesa basso non implica che il passo sia transitabile. Sul piano fiscale valgono le regole comuni a tutti i frontalieri italiani: dal 2024 il nuovo Accordo Italia–Svizzera consente di lavorare da casa fino al 25 % dei giorni lavorativi annui senza perdere lo status di frontaliere, e l'imposta alla fonte è quella del cantone svizzero in cui lavori, non del cantone confinante più noto. Verifica con il tuo datore di lavoro quale regime si applica al tuo contratto.`
-        : locale === 'en'
-          ? `A caveat specific to the alpine crossings on the ${regionDisplay} corridor: here the minute count does not mean what it means on a lowland crossing. At ${crossingLabel} the dominant variable is not the commuter queue but whether the crossing is open at all — seasonal snow closures, overnight closures and heavy-vehicle restrictions matter far more than congestion. Always check the opening-hours section above and the webcam, where available, before setting off: a low wait figure does not imply the pass is passable. On the tax side the rules common to all Italian cross-border workers apply: since 2024 the new Italy–Switzerland agreement allows up to 25 % of annual working days from home without losing frontaliere status, and withholding tax is that of the Swiss canton you actually work in, not of the better-known neighbouring one. Check with your employer which regime applies to your contract.`
-          : locale === 'de'
-            ? `Ein Hinweis speziell zu den alpinen Übergängen des Korridors ${regionDisplay}: Hier bedeutet die Minutenzahl nicht dasselbe wie an einem Flachlandübergang. Bei ${crossingLabel} ist die dominierende Grösse nicht die Pendlerschlange, sondern ob der Übergang überhaupt offen ist — saisonale Schneesperrungen, Nachtsperrungen und Beschränkungen für Schwerverkehr wiegen weit schwerer als Stau. Prüfe immer den Abschnitt Öffnungszeiten oben und, sofern vorhanden, die Webcam, bevor du losfährst: ein niedriger Wartewert bedeutet nicht, dass der Pass befahrbar ist. Steuerlich gelten die für alle italienischen Grenzgänger gemeinsamen Regeln: Seit 2024 erlaubt das neue Abkommen Italien–Schweiz bis zu 25 % der jährlichen Arbeitstage im Homeoffice, ohne den Grenzgängerstatus zu verlieren, und die Quellensteuer ist jene des Schweizer Kantons, in dem du tatsächlich arbeitest, nicht des bekannteren Nachbarkantons. Kläre mit deinem Arbeitgeber, welches Regime für deinen Vertrag gilt.`
-            : `Une mise en garde propre aux passages alpins du corridor ${regionDisplay} : ici, le nombre de minutes n'a pas le même sens que sur un passage de plaine. À ${crossingLabel}, la variable dominante n'est pas la file pendulaire mais l'ouverture même du passage — fermetures saisonnières pour neige, fermetures nocturnes et restrictions pour poids lourds pèsent bien plus que la congestion. Vérifiez toujours la section horaires ci-dessus et la webcam, lorsqu'elle existe, avant de partir : une valeur d'attente basse n'implique pas que le col soit praticable. Sur le plan fiscal s'appliquent les règles communes à tous les frontaliers italiens : depuis 2024, le nouvel accord Italie–Suisse autorise jusqu'à 25 % des jours ouvrés annuels en télétravail sans perte du statut de frontalier, et l'impôt à la source est celui du canton suisse où vous travaillez réellement, non du canton voisin le plus connu. Vérifiez avec votre employeur quel régime s'applique à votre contrat.`,
-    );
-  }
-  return `<section class="s-6B_yvh">
-    <h2 style="${H2_STYLE}">${esc(headline)}</h2>
-    ${paragraphs.map((p) => `<p class="s-KwuhOL">${esc(p)}</p>`).join('\n    ')}
-  </section>`;
-}
-
 /**
  * Compact replacement for the former multi-paragraph commuter essay. The
  * page already exposes the live card, charts, webcam and comparison table;
@@ -1419,8 +1379,7 @@ function renderCompactCommuterContextProse(
   locale: BorderWaitLocale,
   crossingLabel: string,
   region: BorderCrossingRegion,
-  bestHour: string,
-  worstHour: string,
+  hours: WeekdayHours | null,
 ): string {
   const regionDisplay = regionLabel(COPY[locale], region);
   const ticinoNote = isTicinoRegion(region)
@@ -1439,12 +1398,12 @@ function renderCompactCommuterContextProse(
     : `Planifier la file au passage ${crossingLabel}`;
   const paragraph =
     locale === 'it'
-      ? `Il tempo di attesa alla dogana ${crossingLabel} segue il traffico dei frontalieri, i controlli e gli eventi sulla strada. Nella zona ${regionDisplay}, lo storico degli ultimi 30 giorni indica ${bestHour} come fascia con meno coda e ${worstHour} come fascia più congestionata. Controlla il dato live e la webcam prima di partire: la situazione alla frontiera può cambiare rapidamente.${ticinoNote}`
+      ? `Il tempo di attesa alla dogana ${crossingLabel} segue il traffico dei frontalieri, i controlli e gli eventi sulla strada nella zona ${regionDisplay}.${hours ? ` Negli ultimi 30 giorni, nelle ore rilevate dal lunedì al venerdì, l’attesa media è stata più bassa alle ${hours.best} e più alta alle ${hours.worst}.` : ''} Controlla il dato live e la webcam prima di partire: la situazione alla frontiera può cambiare rapidamente.${ticinoNote}`
       : locale === 'en'
-        ? `Wait time at ${crossingLabel} follows commuter traffic, checks and road events. In the ${regionDisplay} area, the last 30 days show ${bestHour} as the quietest window and ${worstHour} as the busiest. Check the live reading and webcam before leaving: border traffic can change quickly.${ticinoNote}`
+        ? `Wait time at ${crossingLabel} follows commuter traffic, checks and road events in the ${regionDisplay} area.${hours ? ` Over the last 30 days, in the hours recorded Monday to Friday, the average wait was lowest at ${hours.best} and highest at ${hours.worst}.` : ''} Check the live reading and webcam before leaving: border traffic can change quickly.${ticinoNote}`
         : locale === 'de'
-          ? `Die Wartezeit bei ${crossingLabel} hängt von Pendlerverkehr, Kontrollen und Ereignissen auf der Strasse ab. Im Gebiet ${regionDisplay} waren ${bestHour} in den letzten 30 Tagen die ruhigste und ${worstHour} die stärkste Zeit. Prüfe Messwert und Webcam vor der Abfahrt: Der Grenzverkehr kann sich rasch ändern.${ticinoNote}`
-          : `Le temps d'attente à ${crossingLabel} dépend du trafic pendulaire, des contrôles et des événements routiers. Dans la zone ${regionDisplay}, les 30 derniers jours indiquent ${bestHour} comme créneau le plus calme et ${worstHour} comme le plus chargé. Vérifiez la mesure live et la webcam avant de partir : le trafic frontalier peut changer rapidement.${ticinoNote}`;
+          ? `Die Wartezeit bei ${crossingLabel} hängt von Pendlerverkehr, Kontrollen und Ereignissen auf der Strasse im Gebiet ${regionDisplay} ab.${hours ? ` In den letzten 30 Tagen war die mittlere Wartezeit in den von Montag bis Freitag erfassten Stunden um ${hours.best} Uhr am tiefsten und um ${hours.worst} Uhr am höchsten.` : ''} Prüfe Messwert und Webcam vor der Abfahrt: Der Grenzverkehr kann sich rasch ändern.${ticinoNote}`
+          : `Le temps d'attente à ${crossingLabel} dépend du trafic pendulaire, des contrôles et des événements routiers dans la zone ${regionDisplay}.${hours ? ` Sur les 30 derniers jours, aux heures relevées du lundi au vendredi, l’attente moyenne a été la plus basse à ${hours.best} et la plus élevée à ${hours.worst}.` : ''} Vérifiez la mesure live et la webcam avant de partir : le trafic frontalier peut changer rapidement.${ticinoNote}`;
   const comparisonNote =
     locale === 'it'
       ? ` Confronta rilevazioni raccolte a orari simili e aggiungi sempre il tempo necessario per raggiungere un valico alternativo: i minuti mostrati descrivono il tratto osservato, non l'intero viaggio.`
@@ -1463,58 +1422,33 @@ function renderCompactCommuterContextProse(
  * the inline hydration script. Without this block, 13 leaf pages dipped
  * below the 10 % Semrush text-to-HTML threshold (caught 2026-04-29).
  *
- * Content is parameterised on the crossing label, peak window, alternative
- * crossing list, and region so each page emits unique prose (no duplicate
- * content). Two FAQ entries — snapshot/live distinction and route-specific
+ * Content is parameterised on the crossing label and the alternative
+ * crossing list so each page emits unique prose (no duplicate content). Two FAQ entries — snapshot/live distinction and route-specific
  * routing — are appended as <details> blocks for crawler word-count.
  */
 function renderLeafLivePlanningProse(
   locale: BorderWaitLocale,
   crossingLabel: string,
-  region: BorderCrossingRegion,
-  peakWindow: string,
   altLabels: readonly string[],
 ): string {
-  const regionDisplay = regionLabel(COPY[locale], region);
   const altSentence = altLabels.length > 0 ? altLabels.join(' · ') : '';
-  // The Ticino–Italy corridor has verified illustrative travel-time facts
-  // (Lugano–Brogeda via A2, "Italian side" phrasing). They hold for neither
-  // the Switzerland–Germany corridor nor the Grigioni/Vallese–Italy alpine
-  // one, so this branches on the CORRIDOR, not the country (#4545).
-  const isTicinoCorridor = isTicinoRegion(region);
   const headline =
-    locale === 'it' ? `Pianificare il passaggio a ${crossingLabel}: snapshot, dato live e finestre di picco`
-    : locale === 'en' ? `Planning the ${crossingLabel} crossing: snapshot, live reading and peak windows`
-    : locale === 'de' ? `Den Übergang ${crossingLabel} planen: Snapshot, Live-Wert und Stosszeiten`
-    : `Planifier le passage de ${crossingLabel} : instantané, valeur live et heures de pointe`;
+    locale === 'it' ? `Pianificare il passaggio a ${crossingLabel}: ultima misura e valichi vicini`
+    : locale === 'en' ? `Planning the ${crossingLabel} crossing: latest reading and nearby crossings`
+    : locale === 'de' ? `Den Übergang ${crossingLabel} planen: letzte Messung und nahe Übergänge`
+    : `Planifier le passage de ${crossingLabel} : dernière mesure et passages voisins`;
   const paragraphs = locale === 'it' ? [
     `Il valore di ${crossingLabel} può aggiornarsi dopo l’apertura della pagina. Controlla sempre l’ora della rilevazione e la fonte accanto ai minuti di attesa: un dato recente è più utile per decidere quando partire. Se non arriva un aggiornamento, resta visibile l’ultima lettura disponibile, che può essere scaduta. Una stima del traffico descrive il ritardo sul tratto stradale osservato e non garantisce la durata dei controlli doganali. Per confrontare due valichi, verifica che le letture si riferiscano a orari vicini e considera anche il tempo necessario per raggiungere il percorso alternativo. I grafici disponibili riassumono le attese registrate per ora e per giorno della settimana: mostrano dati passati, non previsioni.`,
-    `Se il dato live mostra una coda significativa, valuta i valichi della stessa zona: ${altSentence || 'i valichi alternativi listati sopra'}. Le pagine corrispondenti hanno lo stesso aggiornamento delle letture, quindi puoi tenerne due aperte in tab separati e scegliere quella con il numero più basso al momento della partenza. ${
-      isTicinoCorridor
-        ? `Ricorda che il valore "min di attesa" misura solo il segmento di approccio + checkpoint: il tempo di percorrenza dell'autostrada A2 da Lugano a ${crossingLabel} non è incluso, e va sommato a parte (tipicamente 12–25 minuti a seconda del punto di origine in Ticino). Per chi rientra di sera dal lavoro a Lugano, Mendrisio o Bellinzona, la differenza tra valico autostradale e valico locale può variare di 8–15 minuti complessivi anche quando il dato di coda è simile, perché lo svincolo locale evita le riconfigurazioni di corsia tipiche del lato italiano dell'autostrada.`
-        : `Ricorda che il valore "min di attesa" misura solo il segmento di approccio + checkpoint: il tempo di percorrenza dal tuo punto di partenza fino a ${crossingLabel} non è incluso nel dato e va sommato a parte, in base alla distanza reale del tuo tragitto. Per chi rientra di sera dal lavoro, la differenza tra un valico principale e un valico locale della stessa zona può comunque valere alcuni minuti complessivi anche quando il dato di coda è simile, perché lo svincolo locale evita spesso le code improvvise tipiche dei valichi a maggior volume.`
-    }`,
+    `Se la misura mostra una coda lunga, valuta i valichi della stessa zona: ${altSentence || 'i valichi alternativi elencati sopra'}. Puoi tenere aperte due pagine in schede separate e scegliere, quando parti, quella con il numero più basso. I minuti di attesa coprono solo l’avvicinamento e il passaggio al valico: il viaggio fino a ${crossingLabel} non è compreso e va aggiunto a parte, in base al tuo percorso. Quando due valichi hanno un’attesa simile conta soprattutto la strada per arrivarci.`,
   ] : locale === 'en' ? [
     `The reading for ${crossingLabel} may update after opening the page. Always check the observation time and source beside the wait estimate: a recent reading is more useful when deciding when to leave. If no update arrives, the last available reading remains visible and may be expired. A traffic estimate describes delays on the observed road segment and does not guarantee the duration of customs checks. When comparing crossings, check that observations were taken at similar times and include the extra travel time needed to reach an alternative route. Available charts summarize recorded waits by hour and weekday; they show past data, not forecasts.`,
-    `If the live reading shows a significant queue, consider the crossings in the same cluster: ${altSentence || 'the alternative crossings listed above'}. The corresponding pages share the same reading updates, so you can keep two open in separate tabs and pick the one with the lowest number at departure time. ${
-      isTicinoCorridor
-        ? `Remember that the "wait minutes" value only measures the approach + checkpoint segment: the A2 motorway travel time from Lugano to ${crossingLabel} is not included and must be added separately (typically 12–25 minutes depending on the Ticino starting point). For those returning in the evening from work in Lugano, Mendrisio or Bellinzona, the difference between motorway and local crossing can vary by 8–15 total minutes even when the queue figure is similar, because the local exit avoids the lane-reconfiguration patterns typical of the Italian side of the motorway.`
-        : `Remember that the "wait minutes" value only measures the approach + checkpoint segment: the travel time from your own starting point to ${crossingLabel} is not included in the figure and must be added separately, depending on your actual route. For those returning in the evening, the difference between a main crossing and a local crossing in the same area can still be worth a few total minutes even when the queue figure is similar, because the local exit often avoids the sudden backups typical of higher-volume crossings.`
-    }`,
+    `If the reading shows a long queue, consider the crossings in the same area: ${altSentence || 'the alternative crossings listed above'}. You can keep two pages open in separate tabs and pick the one with the lowest number when you leave. The wait minutes only cover the approach and the crossing itself: the drive to ${crossingLabel} is not included and must be added separately, depending on your route. When two crossings have a similar wait, the road to get there matters most.`,
   ] : locale === 'de' ? [
     `Der Wert für ${crossingLabel} kann sich nach dem Öffnen der Seite aktualisieren. Prüfe die Beobachtungszeit und die Quelle neben der Wartezeit: Aktuelle Messwerte helfen bei der Wahl der Abfahrtszeit. Ohne Aktualisierung bleibt die letzte verfügbare Beobachtung sichtbar und kann veraltet sein. Die Verkehrsschätzung beschreibt die Verzögerung auf dem beobachteten Strassenabschnitt und garantiert keine Dauer der Zollkontrolle. Vergleiche Übergänge anhand zeitnaher Beobachtungen und berücksichtige die zusätzliche Fahrzeit zur Alternativroute. Die verfügbaren Diagramme fassen erfasste Wartezeiten nach Stunde und Wochentag zusammen; sie zeigen vergangene Werte, keine Prognosen.`,
-    `Wenn der Live-Wert eine deutliche Warteschlange anzeigt, prüfe die Übergänge derselben Zone: ${altSentence || 'die oben gelisteten Alternativübergänge'}. Die zugehörigen Seiten teilen dieselbe Aktualisierung der Messwerte, du kannst also zwei in getrennten Tabs offen lassen und beim Losfahren denjenigen mit dem kleinsten Wert wählen. ${
-      isTicinoCorridor
-        ? `Beachte, dass der Wert "Wartezeit (Min.)" nur das Annäherungs- + Kontrollsegment misst: Die Fahrzeit auf der A2 von Lugano nach ${crossingLabel} ist nicht enthalten und muss separat addiert werden (typischerweise 12–25 Minuten je nach Tessiner Ausgangspunkt). Für die Rückfahrer am Abend aus Lugano, Mendrisio oder Bellinzona kann der Unterschied zwischen Autobahn- und lokalem Übergang 8–15 Minuten Gesamtzeit ausmachen, auch wenn die Warteschlangenanzeige ähnlich ist — die lokale Ausfahrt umgeht die für die italienische Autobahnseite typischen Spurumbauten.`
-        : `Beachte, dass der Wert "Wartezeit (Min.)" nur das Annäherungs- + Kontrollsegment misst: Die Fahrzeit von deinem Ausgangspunkt bis ${crossingLabel} ist darin nicht enthalten und muss je nach tatsächlicher Strecke separat addiert werden. Für Rückfahrer am Abend kann der Unterschied zwischen einem Hauptübergang und einem lokalen Übergang derselben Zone auch bei ähnlicher Warteschlangenanzeige noch einige Minuten insgesamt ausmachen, weil die lokale Ausfahrt die für stark frequentierte Übergänge typischen plötzlichen Rückstaus oft vermeidet.`
-    }`,
+    `Zeigt die Messung eine lange Warteschlange, prüfe die Übergänge derselben Zone: ${altSentence || 'die oben aufgeführten Alternativübergänge'}. Du kannst zwei Seiten in getrennten Tabs offen lassen und beim Losfahren diejenige mit dem kleinsten Wert wählen. Die Warteminuten umfassen nur die Zufahrt und den Übergang selbst: Die Fahrt bis ${crossingLabel} ist nicht enthalten und kommt je nach Strecke dazu. Haben zwei Übergänge eine ähnliche Wartezeit, zählt vor allem der Weg dorthin.`,
   ] : [
     `La valeur pour ${crossingLabel} peut être actualisée après l’ouverture de la page. Vérifiez toujours l’heure de la mesure et la source près du temps d’attente : une mesure récente aide à choisir le moment du départ. Sans actualisation, la dernière valeur disponible reste visible et peut être périmée. Une estimation de trafic décrit le retard sur le tronçon observé et ne garantit pas la durée du contrôle douanier. Comparez des observations prises à des heures proches et ajoutez le trajet nécessaire pour rejoindre un autre passage. Les graphiques disponibles résument les temps d’attente enregistrés par heure et par jour de la semaine ; ils montrent des valeurs passées, pas des prévisions.`,
-    `Si la valeur live affiche une file importante, regardez les passages du même secteur : ${altSentence || 'les passages alternatifs listés plus haut'}. Les pages correspondantes partagent le même actualisation des mesures : vous pouvez en garder deux ouvertes dans des onglets séparés et choisir celle avec la valeur la plus basse au moment du départ. ${
-      isTicinoCorridor
-        ? `Rappelez-vous que la valeur « minutes d'attente » mesure uniquement le segment d'approche + contrôle : le temps de trajet sur l'A2 entre Lugano et ${crossingLabel} n'est pas inclus et doit être additionné séparément (généralement 12–25 minutes selon le point de départ au Tessin). Pour ceux qui rentrent le soir depuis Lugano, Mendrisio ou Bellinzona, l'écart entre passage autoroutier et passage local peut atteindre 8–15 minutes au total même quand la file affichée est similaire, car la sortie locale évite les reconfigurations de voies typiques du côté italien de l'autoroute.`
-        : `Rappelez-vous que la valeur « minutes d'attente » mesure uniquement le segment d'approche + contrôle : le temps de trajet depuis votre point de départ jusqu'à ${crossingLabel} n'est pas inclus et doit être additionné séparément selon votre itinéraire réel. Pour ceux qui rentrent le soir, l'écart entre un passage principal et un passage local du même secteur peut malgré tout représenter quelques minutes au total même quand la file affichée est similaire, car la sortie locale évite souvent les à-coups soudains typiques des passages à fort volume.`
-    }`,
+    `Si la mesure montre une longue file, regardez les passages du même secteur : ${altSentence || 'les passages alternatifs listés plus haut'}. Vous pouvez garder deux pages ouvertes dans des onglets séparés et choisir, au moment de partir, celle où le chiffre est le plus bas. Les minutes d’attente couvrent seulement l’approche et le passage : le trajet jusqu’à ${crossingLabel} n’est pas compris et s’ajoute selon votre itinéraire. Quand deux passages ont une attente proche, c’est surtout la route pour y arriver qui compte.`,
   ];
   const faqLabels = locale === 'it'
     ? {
@@ -1522,7 +1456,7 @@ function renderLeafLivePlanningProse(
         q1: `Ogni quanto si aggiorna il numero per ${crossingLabel}?`,
         a1: "Controlla la data e l’ora accanto alla lettura. La pagina prova a mostrare l’ultimo dato disponibile; se non arriva un aggiornamento, resta la lettura precedente. Non considerare attuale un dato segnalato come scaduto.",
         q2: `Perché vedo qualche minuto qui ma in autostrada non c'era coda?`,
-        a2: `Il valore misura il tempo aggiuntivo sul segmento di approccio (~500 m prima del valico) rispetto alla percorrenza senza traffico. Anche con autostrada scorrevole, una manovra di controllo doganale, un'inversione di corsia o un veicolo pesante in avvicinamento possono temporaneamente alzare il numero. È normale che lo stesso valico oscilli di 5–10 minuti tra due polling consecutivi nelle fasce di picco di ${crossingLabel}.`,
+        a2: `Il valore misura il tempo aggiuntivo sul segmento di approccio (~500 m prima del valico) rispetto alla percorrenza senza traffico. Anche con autostrada scorrevole, una manovra di controllo doganale, un'inversione di corsia o un veicolo pesante in avvicinamento possono temporaneamente alzare il numero. Tra una misura e la successiva la situazione può cambiare: guarda sempre l’ora accanto al numero.`,
       }
     : locale === 'en'
     ? {
@@ -1530,7 +1464,7 @@ function renderLeafLivePlanningProse(
         q1: `How often is the ${crossingLabel} number refreshed?`,
         a1: "Check the date and time beside the reading. The page attempts to show the latest available observation; if no update arrives, the previous reading remains. Do not treat an expired reading as current.",
         q2: `Why do I see a few minutes here but the motorway looked clear?`,
-        a2: `The value measures the extra time on the approach segment (~500 m before the crossing) vs the traffic-free baseline. Even with a smooth motorway, a customs check, a lane switch or an approaching heavy vehicle can briefly bump the number. It is normal for ${crossingLabel} to oscillate by 5–10 minutes between two consecutive polls during peak windows.`,
+        a2: `The value measures the extra time on the approach segment (~500 m before the crossing) vs the traffic-free baseline. Even with a smooth motorway, a customs check, a lane switch or an approaching heavy vehicle can briefly bump the number. Conditions can change between one reading and the next: always look at the time beside the number.`,
       }
     : locale === 'de'
     ? {
@@ -1538,14 +1472,14 @@ function renderLeafLivePlanningProse(
         q1: `Wie oft wird die Zahl für ${crossingLabel} aktualisiert?`,
         a1: "Prüfe Datum und Uhrzeit neben dem Messwert. Die Seite versucht, die neueste Beobachtung anzuzeigen. Ohne Aktualisierung bleibt der vorherige Wert sichtbar. Veraltete Werte beschreiben nicht die aktuelle Lage.",
         q2: `Warum sehe ich hier ein paar Minuten, obwohl die Autobahn frei wirkte?`,
-        a2: `Der Wert misst die zusätzliche Zeit auf dem Annäherungssegment (~500 m vor dem Übergang) gegenüber der Referenz ohne Verkehr. Auch bei freier Autobahn können eine Zollkontrolle, ein Spurwechsel oder ein nahender Lastwagen den Wert kurz anheben. Es ist normal, dass ${crossingLabel} in den Spitzenzeiten zwischen zwei aufeinanderfolgenden Pollings um 5–10 Minuten schwankt.`,
+        a2: `Der Wert misst die zusätzliche Zeit auf dem Annäherungssegment (~500 m vor dem Übergang) gegenüber der Referenz ohne Verkehr. Auch bei freier Autobahn können eine Zollkontrolle, ein Spurwechsel oder ein nahender Lastwagen den Wert kurz anheben. Zwischen zwei Messungen kann sich die Lage ändern: Achte immer auf die Uhrzeit neben der Zahl.`,
       }
     : {
         title: 'FAQ valeur live',
         q1: `À quelle fréquence le nombre pour ${crossingLabel} est-il actualisé ?`,
         a1: "Vérifiez la date et l’heure près de la mesure. La page essaie de montrer la dernière observation disponible. Sans actualisation, la valeur précédente reste visible. Une valeur périmée ne décrit pas la situation actuelle.",
         q2: `Pourquoi je vois quelques minutes ici alors que l'autoroute paraissait fluide ?`,
-        a2: `La valeur mesure le temps supplémentaire sur le segment d'approche (~500 m avant le passage) par rapport à la référence sans trafic. Même avec une autoroute fluide, un contrôle douanier, un changement de voie ou un poids lourd qui approche peut faire monter brièvement le nombre. Il est normal que ${crossingLabel} oscille de 5–10 minutes entre deux polls consécutifs en heure de pointe.`,
+        a2: `La valeur mesure le temps supplémentaire sur le segment d'approche (~500 m avant le passage) par rapport à la référence sans trafic. Même avec une autoroute fluide, un contrôle douanier, un changement de voie ou un poids lourd qui approche peut faire monter brièvement le nombre. Entre deux mesures, la situation peut changer : regardez toujours l’heure à côté du chiffre.`,
       };
   return `<section class="s-fwhUlc">
     <h2 style="${H2_STYLE}">${esc(headline)}</h2>
@@ -1609,9 +1543,9 @@ function renderHubPlanningProse(
   const regionDisplay = region ? regionLabel(COPY[locale], region) : '';
   // Root scope spans every corridor, so it is never the Ticino corridor
   // specifically; only a region scope can be. Keyed on the corridor rather
-  // than the country because the Ticino branch below names Lugano–Brogeda,
-  // Mendrisio–Stabio and local alternates that exist on neither the
-  // Germany corridor nor the Grigioni/Vallese–Italy one (#4545).
+  // than the country because the copy below names Ticino local crossings,
+  // which exist on neither the Germany corridor nor the Grigioni/Vallese–
+  // Italy one (#4545).
   const isTicinoCorridor = region ? isTicinoRegion(region) : false;
   const scopeLabel = region
     ? regionDisplay
@@ -1627,27 +1561,13 @@ function renderHubPlanningProse(
     : locale === 'en' ? `How to choose the right crossing ${region ? `in the ${regionDisplay} area` : 'for your trip'}`
     : locale === 'de' ? `Wie wählt man den richtigen Übergang ${region ? `in der Zone ${regionDisplay}` : 'für die Fahrt'}`
     : `Comment choisir le bon passage ${region ? `dans la zone ${regionDisplay}` : 'pour votre trajet'}`;
-  // The Ticino–Italy corridor has verified illustrative travel times
-  // (Lugano–Brogeda, Mendrisio–Stabio) and named local alternates
-  // (Bizzarone, Stabio, Crociale dei Mulini) from PR #4541. Root scope
-  // spans every corridor and the Germania regions have no equivalent
-  // verified numbers yet, so both get a corridor-agnostic version of the
-  // same decision framework instead of fabricated specifics.
   const howToChoose = locale === 'it'
-    ? isTicinoCorridor
-      ? `Per scegliere il valico, valuta tre fattori in ordine: (1) tempo di percorrenza dall'origine fino allo svincolo (Lugano–Brogeda è ~12 minuti via A2; Mendrisio–Stabio è ~6 minuti via E35); (2) tempo di coda live in tabella; (3) tipo di valico — autostrada, statale o locale. Un valico autostradale con 12 minuti di coda è quasi sempre più veloce di un locale con 4 minuti di coda, perché lo svincolo statale ha capacità minore e i tempi di percorrenza dei tratti urbani aggiungono ulteriori 5–10 minuti. La regola pratica per i pendolari: usa l'autostrada nei giorni feriali fra le 06:00 e le 09:30 e dopo le 16:00 solo se la coda live è sotto 8 minuti; sopra 15 minuti, conviene quasi sempre passare a un valico locale come Bizzarone, Stabio o Crociale dei Mulini.`
-      : `Per scegliere il valico, valuta tre fattori in ordine: (1) tempo di percorrenza dall'origine fino allo svincolo di frontiera; (2) tempo di coda live in tabella; (3) tipo di valico — autostrada, statale o locale. Un valico principale con più minuti di coda è spesso comunque più veloce di un valico locale con coda apparentemente più breve, perché lo svincolo secondario ha capacità minore e i tratti di accesso urbano aggiungono tempo. Regola pratica per i pendolari: nelle ore di punta (06:00–09:30 e 16:00–19:00) preferisci il valico con la coda live più bassa in tabella, non necessariamente quello più vicino in linea d'aria.`
+    ? `Per scegliere il valico, valuta tre fattori in ordine: (1) il tempo per arrivarci dal tuo punto di partenza; (2) l’attesa in tabella, con l’ora della misura; (3) il tipo di valico: autostrada, statale o locale. Un valico principale con qualche minuto di coda in più può restare il più rapido, perché quello locale ha capacità minore e spesso si raggiunge attraversando i centri abitati.${isTicinoCorridor ? ' Se la coda in autostrada cresce, confronta i valichi locali della zona, come Bizzarone-Novazzano, Clivio-Ligornetto o Crociale dei Mulini.' : ''} Regola pratica: conta la somma di strada e attesa, non solo la distanza.`
     : locale === 'en'
-    ? isTicinoCorridor
-      ? `To pick a crossing, weigh three factors in order: (1) travel time from your origin to the exit (Lugano–Brogeda is ~12 minutes via A2; Mendrisio–Stabio is ~6 minutes via E35); (2) live queue time in the table; (3) crossing type — motorway, main road or local. A motorway crossing with a 12-minute queue is almost always faster than a local one with a 4-minute queue, because the main-road exit has lower capacity and the urban segments add another 5–10 minutes. Commuter rule of thumb: use the motorway on weekdays between 06:00 and 09:30 and after 16:00 only if the live queue is below 8 minutes; above 15 minutes, switching to a local crossing like Bizzarone, Stabio or Crociale dei Mulini is almost always worth it.`
-      : `To pick a crossing, weigh three factors in order: (1) travel time from your origin to the border exit; (2) live queue time in the table; (3) crossing type — motorway, main road or local. A main crossing with a longer queue is often still faster than a local one with an apparently shorter queue, because the secondary exit has lower capacity and urban access roads add extra time. Commuter rule of thumb: during peak hours (06:00–09:30 and 16:00–19:00), prefer whichever crossing shows the lowest live queue in the table, not necessarily the one that is geographically closest.`
+    ? `To pick a crossing, weigh three factors in order: (1) the time to get there from your starting point; (2) the wait in the table, with the time of the reading; (3) the type of crossing: motorway, main road or local. A main crossing with a slightly longer queue can still be the fastest, because a local one has lower capacity and is often reached through built-up areas.${isTicinoCorridor ? ' If the motorway queue grows, compare the local crossings in the area, such as Bizzarone-Novazzano, Clivio-Ligornetto or Crociale dei Mulini.' : ''} Rule of thumb: count the drive plus the wait, not just the distance.`
     : locale === 'de'
-    ? isTicinoCorridor
-      ? `Um einen Übergang zu wählen, gewichte drei Faktoren in dieser Reihenfolge: (1) Fahrzeit vom Ausgangspunkt bis zur Ausfahrt (Lugano–Brogeda ca. 12 Minuten via A2; Mendrisio–Stabio ca. 6 Minuten via E35); (2) Live-Wartezeit in der Tabelle; (3) Übergangstyp — Autobahn, Hauptstrasse oder lokal. Ein Autobahnübergang mit 12 Minuten Wartezeit ist fast immer schneller als ein lokaler mit 4 Minuten Wartezeit, weil die Hauptstrassen-Ausfahrt weniger Kapazität hat und die Stadtabschnitte 5–10 zusätzliche Minuten kosten. Pendler-Faustregel: an Werktagen zwischen 06:00 und 09:30 und nach 16:00 nur dann die Autobahn nehmen, wenn die Live-Wartezeit unter 8 Minuten liegt; über 15 Minuten lohnt fast immer der Wechsel auf einen lokalen Übergang wie Bizzarone, Stabio oder Crociale dei Mulini.`
-      : `Um einen Übergang zu wählen, gewichte drei Faktoren in dieser Reihenfolge: (1) Fahrzeit vom Ausgangspunkt bis zur Grenzausfahrt; (2) Live-Wartezeit in der Tabelle; (3) Übergangstyp — Autobahn, Hauptstrasse oder lokal. Ein Hauptübergang mit längerer Wartezeit ist oft trotzdem schneller als ein lokaler mit scheinbar kürzerer Wartezeit, weil die Nebenausfahrt weniger Kapazität hat und die städtischen Zufahrten zusätzliche Zeit kosten. Pendler-Faustregel: Bevorzuge in Spitzenzeiten (06:00–09:30 und 16:00–19:00) den Übergang mit der niedrigsten Live-Wartezeit in der Tabelle, nicht zwangsläufig den geografisch nächstgelegenen.`
-    : isTicinoCorridor
-      ? `Pour choisir un passage, pondérez trois facteurs dans l'ordre : (1) temps de trajet depuis l'origine jusqu'à la sortie (Lugano–Brogeda ~12 minutes via l'A2 ; Mendrisio–Stabio ~6 minutes via l'E35) ; (2) file live affichée dans le tableau ; (3) type de passage — autoroute, route principale ou local. Un passage autoroutier avec 12 minutes de file est presque toujours plus rapide qu'un local avec 4 minutes, car la sortie de route principale a une capacité moindre et les tronçons urbains ajoutent 5 à 10 minutes. Règle empirique pour pendulaires : prendre l'autoroute en semaine entre 06h00 et 09h30 et après 16h00 uniquement si la file live est sous 8 minutes ; au-delà de 15 minutes, basculer sur un passage local comme Bizzarone, Stabio ou Crociale dei Mulini est presque toujours plus rapide.`
-      : `Pour choisir un passage, pondérez trois facteurs dans l'ordre : (1) temps de trajet depuis l'origine jusqu'à la sortie frontalière ; (2) file live affichée dans le tableau ; (3) type de passage — autoroute, route principale ou local. Un passage principal avec une file plus longue est souvent malgré tout plus rapide qu'un passage local à la file apparemment plus courte, car la sortie secondaire a une capacité moindre et les accès urbains ajoutent du temps. Règle empirique pour pendulaires : en heures de pointe (06h00–09h30 et 16h00–19h00), privilégiez le passage affichant la file live la plus basse dans le tableau, pas nécessairement le plus proche géographiquement.`;
+    ? `Für die Wahl des Übergangs zählen drei Faktoren in dieser Reihenfolge: (1) die Fahrzeit von deinem Ausgangspunkt; (2) die Wartezeit in der Tabelle mit der Uhrzeit der Messung; (3) die Art des Übergangs: Autobahn, Hauptstrasse oder lokal. Ein Hauptübergang mit etwas längerer Warteschlange kann trotzdem der schnellste sein, weil ein lokaler Übergang weniger Kapazität hat und oft nur durch Ortschaften erreichbar ist.${isTicinoCorridor ? ' Wächst der Stau auf der Autobahn, vergleiche die lokalen Übergänge der Zone wie Bizzarone-Novazzano, Clivio-Ligornetto oder Crociale dei Mulini.' : ''} Faustregel: Es zählt die Summe aus Fahrt und Wartezeit, nicht nur die Entfernung.`
+    : `Pour choisir un passage, pesez trois facteurs dans l’ordre : (1) le temps pour y arriver depuis votre point de départ ; (2) l’attente dans le tableau, avec l’heure de la mesure ; (3) le type de passage : autoroute, route principale ou local. Un passage principal avec une file un peu plus longue peut rester le plus rapide, car un passage local a une capacité moindre et on y arrive souvent en traversant des localités.${isTicinoCorridor ? ' Si la file sur l’autoroute s’allonge, comparez les passages locaux du secteur, comme Bizzarone-Novazzano, Clivio-Ligornetto ou Crociale dei Mulini.' : ''} Règle pratique : comptez la route plus l’attente, pas seulement la distance.`;
   const paragraphs = locale === 'it' ? [
     `La tabella di ${scopeLabel} comprende ${rowCount} valichi. Per ciascuna riga controlla la fonte e l’ora della rilevazione prima di confrontare i minuti di attesa. I valori possono aggiornarsi dopo l’apertura della pagina; se non è disponibile una lettura recente, considera il dato precedente come indicativo e consulta anche la webcam, quando presente. Il simbolo — non significa assenza di coda: indica che non è disponibile un valore utilizzabile. Verifica inoltre gli orari del valico e il tempo di viaggio necessario per raggiungerlo.`,
     howToChoose,
@@ -1664,33 +1584,33 @@ function renderHubPlanningProse(
   const faqLabels = locale === 'it'
     ? {
         title: 'Domande sulla tabella',
-        q1: 'Cosa significa "snapshot" rispetto a "live" nella pillola?',
+        q1: 'Nella pillola, che differenza c’è tra "rilevazione" e "live"?',
         a1: "Controlla la data e l’ora accanto alla lettura. La pagina prova a mostrare l’ultimo dato disponibile; se non arriva un aggiornamento, resta la lettura precedente. Non considerare attuale un dato segnalato come scaduto.",
         q2: 'Perché alcune righe restano a "—" dopo l’aggiornamento?',
-        a2: 'I valichi minori senza copertura TomTom o BAZG mostrano "—" finché non maturano abbastanza dati statistici. In quel caso il valore è una media storica calcolata sugli ultimi 30 giorni di osservazioni: la pagina di dettaglio del valico mostra il banner "Dati statistici" giallo per segnalare che si tratta di una stima, non di una misura live.',
+        a2: 'Un trattino indica che per quel valico non c’è una misura recente: non vuol dire che non ci sia coda. Alcuni valichi non sono coperti dalla rilevazione, altri restano senza misura quando le letture del mese sono esaurite. La pagina del valico riporta l’ultima osservazione con la sua ora, la webcam dove esiste e i valichi vicini.',
       }
     : locale === 'en'
     ? {
         title: 'Table FAQ',
-        q1: 'What does "snapshot" vs "live" mean in the pill?',
+        q1: 'In the pill, what is the difference between "reading taken" and "live"?',
         a1: "Check the date and time beside the reading. The page attempts to show the latest available observation; if no update arrives, the previous reading remains. Do not treat an expired reading as current.",
         q2: 'Why do some rows stay at "—" after updating?',
-        a2: 'Minor crossings without TomTom or BAZG coverage show "—" until enough statistical data accumulates. In that case the value is a historical average over the last 30 days of observations: the crossing detail page shows the yellow "Historical averages" banner to flag that it is an estimate, not a live measurement.',
+        a2: 'A dash means there is no recent measurement for that crossing, not that there is no queue. Some crossings are not covered, and others go without a reading when the month’s measurements run out. The crossing page shows the last observation with its time, the webcam where there is one and the nearby crossings.',
       }
     : locale === 'de'
     ? {
         title: 'FAQ zur Tabelle',
-        q1: 'Was bedeutet „Snapshot" vs „live" in der Pille?',
+        q1: 'Was ist in der Pille der Unterschied zwischen „Messung" und „live"?',
         a1: "Prüfe Datum und Uhrzeit neben dem Messwert. Die Seite versucht, die neueste Beobachtung anzuzeigen. Ohne Aktualisierung bleibt der vorherige Wert sichtbar. Veraltete Werte beschreiben nicht die aktuelle Lage.",
         q2: 'Warum bleiben manche Zeilen nach der Aktualisierung auf „—"?',
-        a2: 'Kleinere Übergänge ohne TomTom- oder BAZG-Abdeckung zeigen „—" so lange, bis genügend statistische Daten vorliegen. In diesem Fall ist der Wert ein historischer Durchschnitt der letzten 30 Beobachtungstage: Die Detailseite des Übergangs zeigt das gelbe Banner „Historischer Durchschnitt" als Hinweis darauf, dass es sich um eine Schätzung handelt.',
+        a2: 'Ein Strich bedeutet, dass für diesen Übergang keine aktuelle Messung vorliegt, nicht, dass es keine Warteschlange gibt. Einige Übergänge werden nicht erfasst, bei anderen fehlt die Messung, wenn das monatliche Kontingent aufgebraucht ist. Die Seite des Übergangs zeigt die letzte Beobachtung mit Uhrzeit, die Webcam, sofern vorhanden, und die nahen Übergänge.',
       }
     : {
         title: 'FAQ tableau',
-        q1: 'Que signifie « instantané » vs « live » dans la pastille ?',
+        q1: 'Dans la pastille, quelle différence entre « relevé » et « live » ?',
         a1: "Vérifiez la date et l’heure près de la mesure. La page essaie de montrer la dernière observation disponible. Sans actualisation, la valeur précédente reste visible. Une valeur périmée ne décrit pas la situation actuelle.",
         q2: 'Pourquoi certaines lignes restent à « — » après l’actualisation ?',
-        a2: 'Les passages mineurs sans couverture TomTom ou BAZG affichent « — » tant que suffisamment de données statistiques ne sont pas accumulées. Dans ce cas, la valeur est une moyenne historique sur les 30 derniers jours d\'observations : la page de détail du passage affiche le bandeau jaune « Moyennes historiques » pour signaler qu\'il s\'agit d\'une estimation et non d\'une mesure live.',
+        a2: 'Un tiret signifie qu’il n’y a pas de mesure récente pour ce passage, et non qu’il n’y a pas de file. Certains passages ne sont pas couverts, d’autres restent sans mesure quand le quota du mois est épuisé. La page du passage indique la dernière observation avec son heure, la webcam lorsqu’elle existe et les passages voisins.',
       };
   return `<section class="s-GlcYCp">
     <h2 style="${H2_STYLE}">${esc(headline)}</h2>
@@ -1806,7 +1726,7 @@ function sourceLabel(source: WaitSource, copy: Copy): string {
   }
 }
 
-function renderHourlySvg(buckets: Array<null | { avg: number }>, copy: Copy): string {
+function renderHourlySvg(buckets: Array<null | { avg: number }>, locale: BorderWaitLocale): string {
   // 24-bar SVG chart, width 600, height 140
   const width = 600;
   const height = 140;
@@ -1824,7 +1744,7 @@ function renderHourlySvg(buckets: Array<null | { avg: number }>, copy: Copy): st
           : b.avg < 15
             ? 'var(--color-warning-border)'
             : 'var(--color-danger-border)';
-      const label = b ? `${b.avg} min @ ${String(i).padStart(2, '0')}:00` : `${String(i).padStart(2, '0')}:00 — no data`;
+      const label = b ? `${b.avg} min @ ${String(i).padStart(2, '0')}:00` : `${String(i).padStart(2, '0')}:00 — ${typicalWaitLabel(undefined, locale)}`;
       return `<rect x="${x}" y="${y}" width="${barWidth}" height="${h}" rx="2" style="fill: ${fillVar};"><title>${esc(label)}</title></rect>`;
     })
     .join('');
@@ -1834,13 +1754,16 @@ function renderHourlySvg(buckets: Array<null | { avg: number }>, copy: Copy): st
         `<text class="s-i15lz-" x="${h * (width / 24) + barWidth / 2}" y="${height - 2}" font-size="10" text-anchor="middle">${String(h).padStart(2, '0')}</text>`,
     )
     .join('');
-  return `<svg role="img" aria-label="${esc(copy.hourlyTodayLabel)}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:${width}px;height:auto;display:block">
+  return `<svg role="img" aria-label="${esc(COPY[locale].hourlyTodayLabel)}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:${width}px;height:auto;display:block">
     ${bars}
     ${hourLabels}
   </svg>`;
 }
 
-function renderWeeklySvg(matrix: Array<Array<null | { avg: number }>>, copy: Copy): string {
+function renderWeeklySvg(matrix: Array<Array<null | { avg: number }>>, locale: BorderWaitLocale): string {
+  const weekday = new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone: 'UTC' });
+  // 2023-01-01 was a Sunday, the first row of the matrix.
+  const dayNames = Array.from({ length: 7 }, (_, day) => weekday.format(Date.UTC(2023, 0, 1 + day)));
   // 7×24 heatmap, width 600, height 200
   const width = 600;
   const height = 200;
@@ -1863,9 +1786,7 @@ function renderWeeklySvg(matrix: Array<Array<null | { avg: number }>>, copy: Cop
             else if (cell.avg < 15) fillVar = 'var(--color-warning-border)';
             else fillVar = 'var(--color-danger-border)';
           }
-          const label = cell
-            ? `${['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'][d]} ${String(h).padStart(2, '0')}:00 — ${cell.avg} min`
-            : `${['Dom', 'Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab'][d]} ${String(h).padStart(2, '0')}:00 — n/a`;
+          const label = `${dayNames[d]} ${String(h).padStart(2, '0')}:00 — ${typicalWaitLabel(cell ? `${cell.avg} min` : undefined, locale)}`;
           return `<rect x="${x}" y="${y}" width="${cellW - 1}" height="${cellH - 1}" style="fill: ${fillVar}; fill-opacity: ${fillOpacity};"><title>${esc(label)}</title></rect>`;
         })
         .join(''),
@@ -1877,7 +1798,7 @@ function renderWeeklySvg(matrix: Array<Array<null | { avg: number }>>, copy: Cop
         `<text class="s-i15lz-" x="${h * cellW + cellW / 2}" y="12" font-size="10" text-anchor="middle">${String(h).padStart(2, '0')}</text>`,
     )
     .join('');
-  return `<svg role="img" aria-label="${esc(copy.weeklyPatternLabel)}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:${width}px;height:auto;display:block">
+  return `<svg role="img" aria-label="${esc(COPY[locale].weeklyPatternLabel)}" viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:${width}px;height:auto;display:block">
     ${cells}
     ${hourLabels}
   </svg>`;
@@ -1885,78 +1806,85 @@ function renderWeeklySvg(matrix: Array<Array<null | { avg: number }>>, copy: Cop
 
 // ── Aggregators ───────────────────────────────────────────────
 
+type HistoryCell = NonNullable<NonNullable<BorderWaitHistoryDay['perCrossing'][BorderCrossingSlug]>[number]>;
+
+/**
+ * The certified readings of a crossing, each at its Swiss day and hour. The
+ * files are indexed by UTC hour: printed as they are, the busiest hour of a
+ * commuter came out one hour early in winter and two in summer.
+ */
+function swissReadings(
+  crossing: BorderCrossingSlug,
+  history: BorderWaitHistoryDay[],
+): Array<{ cell: HistoryCell; hour: number; weekday: number; date: string }> {
+  return history.flatMap((day) => {
+    const series = day.perCrossing[crossing];
+    if (!Array.isArray(series)) return [];
+    return series.flatMap((cell, utcHour) =>
+      cell && isAttestedArchiveCell(cell) ? [{ cell, ...zurichHour(day.date, utcHour) }] : [],
+    );
+  });
+}
+
 function aggregateToday(
   crossing: BorderCrossingSlug,
   history: BorderWaitHistoryDay[],
-  today?: Date,
-): Array<null | { avg: number; min: number; max: number; samples: number }> {
-  const todayIso = (today ?? new Date()).toISOString().slice(0, 10);
-  const todayFile = history.find((h) => h.date === todayIso);
-  const buckets: Array<null | { avg: number; min: number; max: number; samples: number }> =
-    Array(24).fill(null);
-  if (!todayFile) return buckets;
-  const series = todayFile.perCrossing[crossing];
-  if (!Array.isArray(series)) return buckets;
-  for (let i = 0; i < 24; i++) {
-    const cell = series[i];
-    if (cell?.waitQuality === 'live' && typeof cell.avg === 'number') buckets[i] = cell;
+  today: Date,
+): Array<null | HistoryCell> {
+  const buckets: Array<null | HistoryCell> = Array(24).fill(null);
+  const date = zurichDate(today);
+  for (const reading of swissReadings(crossing, history)) {
+    if (reading.date === date) buckets[reading.hour] = reading.cell;
   }
   return buckets;
 }
 
+interface WeeklyCell {
+  avg: number;
+  sum: number;
+  samples: number;
+  days: number;
+}
+
+/** 7 rows (Sun–Sat) × 24 Swiss hours, over the last 30 days the chart declares. */
 function aggregateWeekly(
   crossing: BorderCrossingSlug,
   history: BorderWaitHistoryDay[],
-): Array<Array<null | { avg: number }>> {
-  // 7 rows (day of week 0–6, Sun–Sat), 24 cols (hour)
-  const acc: Array<Array<number[]>> = Array.from({ length: 7 }, () =>
-    Array.from({ length: 24 }, () => []),
-  );
-  for (const day of history) {
-    const series = day.perCrossing[crossing];
-    if (!Array.isArray(series)) continue;
-    const dow = new Date(day.date).getUTCDay();
-    for (let h = 0; h < 24; h++) {
-      const cell = series[h];
-      if (cell?.waitQuality === 'live' && typeof cell.avg === 'number') acc[dow][h].push(cell.avg);
-    }
+  today: Date,
+): Array<Array<null | WeeklyCell>> {
+  const since = zurichDate(new Date(today.getTime() - WEEKLY_PATTERN_DAYS * 86_400_000));
+  const matrix: Array<Array<null | WeeklyCell>> = Array.from({ length: 7 }, () => Array(24).fill(null));
+  for (const { cell, hour, weekday, date } of swissReadings(crossing, history)) {
+    if (date < since) continue;
+    const row = matrix[weekday % 7];
+    const acc = (row[hour] ??= { avg: 0, sum: 0, samples: 0, days: 0 });
+    acc.sum += cell.avg * cell.samples;
+    acc.samples += cell.samples;
+    acc.days += 1;
+    acc.avg = Math.round(acc.sum / acc.samples);
   }
-  return acc.map((row) =>
-    row.map((samples) =>
-      samples.length === 0
-        ? null
-        : { avg: Math.round(samples.reduce((a, b) => a + b, 0) / samples.length) },
-    ),
-  );
+  return matrix;
 }
 
-function findBestWorstHour(
-  weekly: Array<Array<null | { avg: number }>>,
-): { best: string; worst: string } {
-  // Flatten weekdays (Mon-Fri) to find commuter-relevant best/worst
-  let bestHour = -1;
-  let worstHour = -1;
-  let bestVal = Infinity;
-  let worstVal = -Infinity;
-  for (let h = 0; h < 24; h++) {
-    const samples: number[] = [];
-    for (let d = 1; d <= 5; d++) {
-      const cell = weekly[d]?.[h];
-      if (cell) samples.push(cell.avg);
-    }
-    if (samples.length === 0) continue;
-    const avg = samples.reduce((a, b) => a + b, 0) / samples.length;
-    if (avg < bestVal) {
-      bestVal = avg;
-      bestHour = h;
-    }
-    if (avg > worstVal) {
-      worstVal = avg;
-      worstHour = h;
-    }
-  }
-  const fmt = (h: number) => (h < 0 ? '—' : `${String(h).padStart(2, '0')}:00`);
-  return { best: fmt(bestHour), worst: fmt(worstHour) };
+/**
+ * The quietest and the busiest hour of the working days. An hour counts only
+ * with the readings and the days the weekly video asks for, and the two are
+ * named only when they differ by the minute the page shows: below that, `flat`.
+ */
+function findBestWorstHour(weekly: ReturnType<typeof aggregateWeekly>): { hours: WeekdayHours | null; flat: boolean } {
+  const measured = Array.from({ length: 24 }, (_, hour) => {
+    const cells = weekly.slice(1, 6).map((row) => row[hour]).filter((cell): cell is WeeklyCell => cell !== null);
+    const samples = cells.reduce((total, cell) => total + cell.samples, 0);
+    const days = cells.reduce((total, cell) => total + cell.days, 0);
+    const avg = cells.reduce((total, cell) => total + cell.sum, 0) / samples;
+    return { hour, samples, days, avg };
+  }).filter(({ samples, days }) => samples >= MIN_CELL_SAMPLES && days >= MIN_CELL_DAYS);
+  if (measured.length < 2) return { hours: null, flat: false };
+  const best = measured.reduce((a, b) => (b.avg < a.avg ? b : a));
+  const worst = measured.reduce((a, b) => (b.avg > a.avg ? b : a));
+  if (worst.avg - best.avg < 1) return { hours: null, flat: true };
+  const clock = (hour: number) => `${String(hour).padStart(2, '0')}:00`;
+  return { hours: { best: clock(best.hour), worst: clock(worst.hour) }, flat: false };
 }
 
 // ── Page renderers ─────────────────────────────────────────────
@@ -2002,27 +1930,12 @@ interface LeafInputs {
  * visitors.
  */
 function renderAdviceBanner(
-  status: BorderWaitTone,
-  bestHour: string,
-  worstHour: string,
+  status: 'ok' | 'warn' | 'bad',
+  hours: WeekdayHours | null,
   copy: Copy,
 ): string {
-  const tile =
-    status === 'unknown'
-      ? STAT_TILE_WARNING
-      : status === 'ok'
-        ? STAT_TILE_SUCCESS
-        : status === 'warn'
-          ? STAT_TILE_WARNING
-          : STAT_TILE_DANGER;
-  const text =
-    status === 'unknown'
-      ? copy.advice.unknown
-      : status === 'ok'
-        ? copy.advice.ok(bestHour)
-        : status === 'warn'
-          ? copy.advice.warn(worstHour)
-          : copy.advice.bad(bestHour);
+  const tile = { ok: STAT_TILE_SUCCESS, warn: STAT_TILE_WARNING, bad: STAT_TILE_DANGER }[status];
+  const text = copy.advice[status](hours);
   const eyebrow = copy.advice.eyebrow;
   const dataStatus = status;
   return `<aside data-bw-advice data-bw-advice-status="${esc(dataStatus)}" aria-label="${esc(eyebrow)}" style="${tile};margin:0 0 18px">
@@ -2038,7 +1951,6 @@ function renderLeafPage(inp: LeafInputs): string {
   const region = CROSSING_TO_REGION[crossing];
   const regionDisplay = regionLabel(copy, region);
   const reg = crossingRegistry(crossing);
-  const dateStamp = today.toISOString().slice(0, 10);
   const canonicalPath = buildOggiPath(locale, crossing);
   const canonicalUrl = `${BASE_URL}${canonicalPath}`;
 
@@ -2054,38 +1966,6 @@ function renderLeafPage(inp: LeafInputs): string {
   const liveSource: WaitSource = snapshot?.source ?? 'static';
   const staticFallback = liveWait === null;
   const status = statusColor(readingState === 'live' ? liveWait : null);
-  const statusWord =
-    locale === 'it'
-      ? liveWait === null
-        ? 'non rilevata'
-        : status.label === 'ok'
-          ? 'breve'
-          : status.label === 'warn'
-            ? 'moderata'
-            : 'lunga'
-      : locale === 'en'
-        ? liveWait === null
-          ? 'unknown'
-          : status.label === 'ok'
-            ? 'short'
-            : status.label === 'warn'
-              ? 'moderate'
-              : 'long'
-        : locale === 'de'
-          ? liveWait === null
-            ? 'unbekannt'
-            : status.label === 'ok'
-              ? 'kurze'
-              : status.label === 'warn'
-                ? 'moderate'
-                : 'lange'
-          : liveWait === null
-            ? 'inconnue'
-            : status.label === 'ok'
-              ? 'brève'
-              : status.label === 'warn'
-                ? 'modérée'
-                : 'longue';
   const waitFmt = liveWait === null ? '—' : `${liveWait} min`;
   const countryCode = REGION_TO_COUNTRY[region];
   // Passed into the FAQ answers so they can name Ticino-only alternates
@@ -2094,9 +1974,9 @@ function renderLeafPage(inp: LeafInputs): string {
   const isTicinoCorridor = isTicinoRegion(region);
   const countryTokens = PARAGRAPH_COUNTRY_TOKENS[locale][countryCode];
 
-  const todayBuckets = aggregateToday(crossing, history, inp.today);
-  const weekly = aggregateWeekly(crossing, history);
-  const { best: bestHour, worst: worstHour } = findBestWorstHour(weekly);
+  const todayBuckets = aggregateToday(crossing, history, today);
+  const weekly = aggregateWeekly(crossing, history, today);
+  const { hours, flat } = findBestWorstHour(weekly);
   /** Hourly chart needs at least today's data (1 day); weekly pattern needs ≥7. */
   const hasToday = history.length >= 1 && todayBuckets.some((b) => b !== null);
   const hasWeekly = history.length >= 7;
@@ -2112,16 +1992,18 @@ function renderLeafPage(inp: LeafInputs): string {
   const weeklySparse = hasWeekly && weeklyDayPoints < 3;
 
   // Content pieces
-  let h1 = copy.leafH1(crossingDisplay, dateStamp);
-  const intro = readingState === 'live'
-    ? copy.intro(crossingDisplay, statusWord, formatSourceDate(snapshot?.lastUpdate, locale, today)!)
-    : `${crossingDisplay}: ${observationBadge(snapshot?.lastUpdate, locale, today)}.`;
+  let h1 = copy.leafH1(crossingDisplay);
+  const description = buildBorderWaitLeafDescription(locale, crossingDisplay, {
+    webcam: Boolean(reg?.webcams?.length),
+    hourly: hasWeekly && hours !== null,
+    nearby: getBorderComparisonCandidates(crossing).length > 0,
+  });
   // «Passa ora» is a present-tense claim: the hydration swaps it to the
   // variant of the live reading's tone (same thresholds as the status tile).
   const adviceTemplates: Record<string, string> = {
-    ok: renderAdviceBanner('ok', bestHour, worstHour, copy),
-    warn: renderAdviceBanner('warn', bestHour, worstHour, copy),
-    bad: renderAdviceBanner('bad', bestHour, worstHour, copy),
+    ok: renderAdviceBanner('ok', hours, copy),
+    warn: renderAdviceBanner('warn', hours, copy),
+    bad: renderAdviceBanner('bad', hours, copy),
     unavailable: renderBorderWaitUnavailableBanner(locale),
   };
   // statusColor(null) is 'unknown', which the leaf shows as «non disponibile».
@@ -2141,7 +2023,7 @@ function renderLeafPage(inp: LeafInputs): string {
         ? `Avant de partir, vérifiez le temps d'attente live à ${crossingDisplay}, la webcam et les files aux passages voisins.`
         : `Before leaving, check the live wait at ${crossingDisplay}, the webcam and queues at nearby crossings.`;
   const decisionNote = hasToday || hasWeekly
-    ? copy.paragraph(crossingDisplay, countryTokens, bestHour, worstHour)
+    ? copy.paragraph(crossingDisplay, countryTokens, hours)
     : compactDecisionNote;
 
   // Webcam: prefer reg.webcams (data/borderCrossings.ts)
@@ -2213,7 +2095,7 @@ function renderLeafPage(inp: LeafInputs): string {
   const hourlyHtml = hasToday
     ? `<section class="s-ziawP1" aria-labelledby="hourlyToday">
     <h2 id="hourlyToday" style="${H2_STYLE}">${esc(copy.hourlyTodayLabel)}</h2>
-    ${renderHourlySvg(todayBuckets, copy)}
+    ${renderHourlySvg(todayBuckets, locale)}
     ${hourlySparse ? accruingCaptionHtml : ''}
   </section>`
     : '';
@@ -2222,12 +2104,14 @@ function renderLeafPage(inp: LeafInputs): string {
   const weeklyHtml = hasWeekly
     ? `<section class="s-ziawP1" aria-labelledby="weeklyPattern">
     <h2 id="weeklyPattern" style="${H2_STYLE}">${esc(copy.weeklyPatternLabel)}</h2>
-    ${renderWeeklySvg(weekly, copy)}
-    <p class="s-jM-wmV">
-      <strong>${esc(copy.bestHoursLabel)}:</strong> ${esc(bestHour)} &nbsp;·&nbsp;
-      <strong>${esc(copy.worstHoursLabel)}:</strong> ${esc(worstHour)}
-    </p>
-    ${weeklySparse ? accruingCaptionHtml : ''}
+    ${renderWeeklySvg(weekly, locale)}
+    ${hours
+      ? `<p class="s-jM-wmV">
+      <strong>${esc(copy.bestHoursLabel)}:</strong> ${esc(hours.best)} &nbsp;·&nbsp;
+      <strong>${esc(copy.worstHoursLabel)}:</strong> ${esc(hours.worst)}
+    </p>`
+      : flat ? `<p class="s-jM-wmV">${esc(copy.noSlowHour)}</p>` : ''}
+    ${weeklySparse || (!hours && !flat) ? accruingCaptionHtml : ''}
   </section>`
     : `<p class="s-Wnl1Ux">${esc(copy.noHistory)}</p>`;
 
@@ -2250,8 +2134,6 @@ function renderLeafPage(inp: LeafInputs): string {
     ? renderLeafLivePlanningProse(
         locale,
         crossingDisplay,
-        region,
-        reg?.peak ?? '',
         comparisonLabels,
       )
     : renderCompactLeafLivePlanningProse(
@@ -2281,26 +2163,8 @@ function renderLeafPage(inp: LeafInputs): string {
       `<li class="s-IHVixW"><strong>${esc(copy.hoursLabel)}:</strong> ${esc(reg.open24h ? copy.open24h : reg.hours)}</li>`,
     );
     infoRows.push(
-      `<li class="s-IHVixW"><strong>${esc(
-        locale === 'it'
-          ? 'Media mattina'
-          : locale === 'de'
-            ? 'Morgen-Durchschnitt'
-            : locale === 'fr'
-              ? 'Moyenne matin'
-              : 'Morning average',
-      )}:</strong> ${esc(reg.avgWaitMorning ?? 'n.d.')}</li>`,
-    );
-    infoRows.push(
-      `<li class="s-IHVixW"><strong>${esc(
-        locale === 'it'
-          ? 'Media sera'
-          : locale === 'de'
-            ? 'Abend-Durchschnitt'
-            : locale === 'fr'
-              ? 'Moyenne soir'
-              : 'Evening average',
-      )}:</strong> ${esc(reg.avgWaitEvening ?? 'n.d.')}</li>`,
+      `<li class="s-IHVixW"><strong>${esc(copy.typicalMorningLabel)}:</strong> ${esc(typicalWaitLabel(reg.avgWaitMorning, locale))}</li>`,
+      `<li class="s-IHVixW"><strong>${esc(copy.typicalEveningLabel)}:</strong> ${esc(typicalWaitLabel(reg.avgWaitEvening, locale))}</li>`,
     );
   }
   const infoHtml = infoRows.length
@@ -2338,7 +2202,7 @@ function renderLeafPage(inp: LeafInputs): string {
         (f) =>
           `<details class="s-card" style="margin-bottom:8px">
         <summary class="s-HBR0NM">${esc(f.q(crossingDisplay))}</summary>
-        <p class="s-OCic8j">${esc(f.a(crossingDisplay, countryTokens, isTicinoCorridor))}</p>
+        <p class="s-OCic8j">${esc(f.a(crossingDisplay, countryTokens, isTicinoCorridor, hours))}</p>
       </details>`,
       )
       .join('')}
@@ -2371,7 +2235,7 @@ function renderLeafPage(inp: LeafInputs): string {
     mainEntity: faqItems.map((f) => ({
       '@type': 'Question',
       name: f.q(crossingDisplay),
-      acceptedAnswer: { '@type': 'Answer', text: f.a(crossingDisplay, countryTokens, isTicinoCorridor) },
+      acceptedAnswer: { '@type': 'Answer', text: f.a(crossingDisplay, countryTokens, isTicinoCorridor, hours) },
     })),
   });
 
@@ -2380,7 +2244,7 @@ function renderLeafPage(inp: LeafInputs): string {
     '@type': 'WebPage',
     name: h1,
     url: canonicalUrl,
-    description: intro,
+    description,
     inLanguage: locale,
     ...(observedAt ? { dateModified: observedAt } : {}),
   });
@@ -2392,7 +2256,7 @@ function renderLeafPage(inp: LeafInputs): string {
         '@type': 'Place',
         '@id': `${canonicalUrl}#place`,
         name: crossingDisplay,
-        description: intro,
+        description,
         url: canonicalUrl,
         address: {
           '@type': 'PostalAddress',
@@ -2455,20 +2319,18 @@ function renderLeafPage(inp: LeafInputs): string {
   // sourced from the webcam provider when available. Deferred frames are
   // intentionally omitted: their direct URL is kept in a runtime data
   // attribute for browsers, but must not become a crawler-facing ImageObject
-  // URL that reproduces the provider's egress 403.
-  const imageLd = structuredWebcams.length > 0
+  // URL that reproduces the provider's egress 403. A provider whose terms we do
+  // not know gets none either: the builder would fill in our own licence page.
+  const licensedWebcam = structuredWebcams.find((webcam) => webcam.license);
+  const imageLd = licensedWebcam
     ? inlineScriptJson(imageObjectLdDocument({
-        contentUrl: structuredWebcams[0].imageUrl,
+        contentUrl: licensedWebcam.imageUrl,
         caption: `${copy.webcamLabel} — ${crossingDisplay}`,
-        creditText: structuredWebcams[0].sourceName,
-        license: structuredWebcams[0].license,
-        acquireLicensePage: structuredWebcams[0].license,
-        creator: structuredWebcams[0].sourceName
-          ? { '@type': 'Organization', name: structuredWebcams[0].sourceName }
-          : undefined,
-        copyrightNotice: structuredWebcams[0].sourceName
-          ? `© ${structuredWebcams[0].sourceName}`
-          : undefined,
+        creditText: licensedWebcam.sourceName,
+        license: licensedWebcam.license,
+        acquireLicensePage: licensedWebcam.license,
+        creator: { '@type': 'Organization', name: licensedWebcam.sourceName },
+        copyrightNotice: `© ${licensedWebcam.sourceName}`,
         inLanguage: locale,
       }))
     : '';
@@ -2483,9 +2345,6 @@ function renderLeafPage(inp: LeafInputs): string {
   const title = buildTitleWithBrand(titleH1);
   // Differentiate H1 from <title> after brand-strip (audit:h1-title-duplicates).
   h1 = differentiateH1FromTitle(h1, title, locale);
-  // No 180-char pre-cut: clampMetaDescription (150) always won, so this only
-  // handed it a string already broken mid-word. Let it do the clause-aware cut.
-  const description = intro;
 
   // Related-links helper context
   const relatedCtx = {
@@ -2515,9 +2374,10 @@ function renderLeafPage(inp: LeafInputs): string {
   </nav>
   <header class="s-Nv0GaD">
     <h1 style="${H1_STYLE}">${esc(h1)}</h1>
-    <p style="${LEDE_STYLE}">${esc(intro)}</p>
+    <p style="${LEDE_STYLE}">${esc(description)}</p>
   </header>
   ${currentCardHtml}
+  <p class="mt-2 mb-4 text-sm text-body">${esc(copy.scopeNote)}</p>
   <p style="${HERO_EYEBROW_STYLE}">${esc(freshnessCopy.generated)} · <time datetime="${today.toISOString()}">${esc(formatSourceDate(today.toISOString(), locale, today))}</time></p>
   ${adviceBannerHtml}
   ${renderAboveFoldJobCta(locale)}
@@ -2529,7 +2389,7 @@ function renderLeafPage(inp: LeafInputs): string {
   ${alternativeRoutesHtml}
   ${DRIVEBY_AD_SNIPPET}
   ${faqHtml}
-  ${renderCompactCommuterContextProse(locale, crossingDisplay, region, bestHour, worstHour)}
+  ${renderCompactCommuterContextProse(locale, crossingDisplay, region, hours)}
   ${livePlanningHtml}
   <section class="s-GCEyQg" aria-label="${esc(leafFaqTitle)}">
     <p class="s-yOfiVn">${esc(decisionNote)}</p>
@@ -2665,10 +2525,10 @@ function renderHubPage(inp: HubInputs): string {
   // Above-the-fold tagline (≤120 chars) — keeps the lede information-dense
   // without burying the table that visitors actually came for.
   const taglineByLocale: Record<BorderWaitLocale, string> = {
-    it: `Stato live dei ${crossingsInScope.length} valichi ${region ? regionDisplay : 'svizzeri'}, aggiornato ogni 15 minuti nelle ore di punta.`,
-    en: `Live status of ${crossingsInScope.length} ${region ? regionDisplay : 'Swiss'} crossings, refreshed every 15 minutes during peak hours.`,
-    de: `Live-Status der ${crossingsInScope.length} ${region ? `${regionDisplay}-Übergänge` : 'Schweizer Grenzübergänge'}, alle 15 Minuten während der Spitzenzeiten aktualisiert.`,
-    fr: `État en direct des ${crossingsInScope.length} passages ${region ? regionDisplay : 'suisses'}, rafraîchi toutes les 15 minutes en heures de pointe.`,
+    it: `Stato dei ${crossingsInScope.length} valichi ${region ? regionDisplay : 'svizzeri'}, con la fonte e l’ora di ogni misura.`,
+    en: `Status of ${crossingsInScope.length} ${region ? regionDisplay : 'Swiss'} crossings, with the source and time of each reading.`,
+    de: `Status der ${crossingsInScope.length} ${region ? `${regionDisplay}-Übergänge` : 'Schweizer Grenzübergänge'}, mit Quelle und Uhrzeit jeder Messung.`,
+    fr: `État des ${crossingsInScope.length} passages ${region ? regionDisplay : 'suisses'}, avec la source et l’heure de chaque mesure.`,
   };
   const introTagline = taglineByLocale[locale];
 
@@ -2843,59 +2703,41 @@ function renderHubPage(inp: HubInputs): string {
   const description = introLong;
 
   // The Ticino–Italy corridor has named, verified webcam towns (Brogeda,
-  // Stabio, Mendrisio, Chiasso) and a Ticino-specific commuter cost model.
-  // Those names exist on neither the Switzerland–Germany corridor nor the
-  // Grigioni/Vallese–Italy one, so this branches on the corridor rather
-  // than the country (#4545). Root hub spans every corridor → false.
+  // Stabio, Mendrisio, Chiasso) and the salary simulator of its commuters.
+  // Neither fits the Switzerland–Germany corridor or the Grigioni/Vallese–
+  // Italy one, so this branches on the corridor rather than the country
+  // (#4545). Root hub spans every corridor → false.
   const isTicinoCorridor = region ? isTicinoRegion(region) : false;
+  const webcamTowns = isTicinoCorridor ? ' (Brogeda, Stabio, Mendrisio, Chiasso)' : '';
+  const secondary = {
+    it: `I numeri sono gli stessi della mappa interattiva e della sezione Guida → Traffico dogane. Per ogni valico trovi una pagina dedicata con l’ultima misura, l’andamento di oggi, quello degli ultimi 30 giorni quando le misure bastano, la webcam dove disponibile${webcamTowns} e le risposte alle domande più frequenti sul valico.`,
+    en: `The figures are the same as on the interactive map and in the Guide → Border traffic section. Each crossing has its own page with the latest reading, today’s trend, the last 30 days when there are enough readings, the webcam where available${webcamTowns} and answers to the most common questions about the crossing.`,
+    de: `Die Zahlen sind dieselben wie auf der interaktiven Karte und im Abschnitt Guida → Grenzverkehr. Jeder Übergang hat eine eigene Seite mit der letzten Messung, dem heutigen Verlauf, den letzten 30 Tagen, sofern genug Messungen vorliegen, der Webcam, wo verfügbar${webcamTowns}, und Antworten auf die häufigsten Fragen zum Übergang.`,
+    fr: `Les chiffres sont les mêmes que sur la carte interactive et dans la section Guide → Trafic douane. Chaque passage a sa propre page avec la dernière mesure, la tendance du jour, celle des 30 derniers jours quand les mesures suffisent, la webcam là où elle est disponible${webcamTowns} et les réponses aux questions les plus fréquentes sur le passage.`,
+  }[locale];
 
-  // Secondary editorial paragraph for word-count
-  const secondary =
-    locale === 'it'
-      ? isTicinoCorridor
-        ? `Questa pagina si aggiorna automaticamente ad ogni deploy del sito (tipicamente 4–8 volte al giorno). Le misure live provengono dalla stessa pipeline che alimenta la mappa interattiva del sito e la sezione Guida → Traffico dogane nel nostro SPA. Per ogni valico trovi una pagina dedicata con dato corrente, pattern orario oggi, pattern settimanale degli ultimi 30 giorni, webcam live quando disponibile (Brogeda, Stabio, Mendrisio, Chiasso) e FAQ mirate sul comportamento del traffico pendolare Ticino–Italia.`
-        : `Questa pagina si aggiorna automaticamente ad ogni deploy del sito (tipicamente 4–8 volte al giorno). Le misure live provengono dalla stessa pipeline che alimenta la mappa interattiva del sito e la sezione Guida → Traffico dogane nel nostro SPA. Per ogni valico trovi una pagina dedicata con dato corrente, pattern orario oggi, pattern settimanale degli ultimi 30 giorni, webcam live dove disponibile e FAQ mirate sul comportamento del traffico pendolare per quel valico.`
-      : locale === 'en'
-        ? isTicinoCorridor
-          ? `This page is regenerated automatically on every deploy (typically 4–8 per day). Live readings come from the same pipeline that powers the site's interactive map and the Guide → Border traffic section in our SPA. For each crossing you get a dedicated page with current data, hourly pattern for today, 30-day weekly pattern, live webcam when available (Brogeda, Stabio, Mendrisio, Chiasso) and FAQs focused on commuter traffic behaviour between Ticino and Italy.`
-          : `This page is regenerated automatically on every deploy (typically 4–8 per day). Live readings come from the same pipeline that powers the site's interactive map and the Guide → Border traffic section in our SPA. For each crossing you get a dedicated page with current data, hourly pattern for today, 30-day weekly pattern, live webcam where available and FAQs focused on that crossing's commuter traffic behaviour.`
-        : locale === 'de'
-          ? isTicinoCorridor
-            ? `Diese Seite wird bei jedem Deploy automatisch neu generiert (typischerweise 4–8 pro Tag). Live-Messwerte stammen aus derselben Pipeline, die die interaktive Karte der Seite und den Abschnitt Guida → Grenzverkehr in unserer SPA speist. Für jeden Übergang erhalten Sie eine eigene Seite mit aktuellen Daten, Stundenmuster von heute, Wochenmuster der letzten 30 Tage, Live-Webcam wo verfügbar (Brogeda, Stabio, Mendrisio, Chiasso) und FAQs zum Pendlerverkehr zwischen dem Tessin und Italien.`
-            : `Diese Seite wird bei jedem Deploy automatisch neu generiert (typischerweise 4–8 pro Tag). Live-Messwerte stammen aus derselben Pipeline, die die interaktive Karte der Seite und den Abschnitt Guida → Grenzverkehr in unserer SPA speist. Für jeden Übergang erhalten Sie eine eigene Seite mit aktuellen Daten, Stundenmuster von heute, Wochenmuster der letzten 30 Tage, Live-Webcam wo verfügbar und FAQs zum Pendlerverkehr an diesem Übergang.`
-          : isTicinoCorridor
-            ? `Cette page est régénérée automatiquement à chaque déploiement (généralement 4–8 par jour). Les mesures live proviennent de la même pipeline qui alimente la carte interactive du site et la section Guide → Trafic douane dans notre SPA. Pour chaque passage vous obtenez une page dédiée avec les données actuelles, la tendance horaire du jour, la tendance hebdomadaire sur 30 jours, la webcam en direct quand disponible (Brogeda, Stabio, Mendrisio, Chiasso) et des FAQs centrées sur le trafic pendulaire entre le Tessin et l'Italie.`
-            : `Cette page est régénérée automatiquement à chaque déploiement (généralement 4–8 par jour). Les mesures live proviennent de la même pipeline qui alimente la carte interactive du site et la section Guide → Trafic douane dans notre SPA. Pour chaque passage vous obtenez une page dédiée avec les données actuelles, la tendance horaire du jour, la tendance hebdomadaire sur 30 jours, la webcam en direct là où elle est disponible et des FAQs centrées sur le trafic pendulaire de ce passage.`;
+  // Where the numbers come from and what a queue means for a commuter: no
+  // minutes or hours here, because none of them would come from a measurement.
+  const methodologyPara = {
+    it: `Da dove arrivano i dati e come usarli. In tabella c’è l’ultima attesa misurata, in minuti, con la sua fonte e la sua ora. ${BORDER_WAIT_CADENCE.it} La misura confronta il tempo di percorrenza del momento con quello a strada libera, secondo i servizi di navigazione; dove esistono, si aggiungono i segnali ufficiali di viabilità. Ogni mese le misure disponibili sono limitate e vanno prima ai valichi più usati: se per un valico manca una lettura recente, la pagina lo dice.`,
+    en: `Where the numbers come from and how to use them. The table shows the latest measured wait, in minutes, with its source and time. ${BORDER_WAIT_CADENCE.en} The measurement compares the current travel time with the time on a clear road, according to navigation services; official traffic signals are added where they exist. The number of readings available each month is limited and the busiest crossings come first: if a crossing has no recent reading, the page says so.`,
+    de: `Woher die Zahlen kommen und wie man sie nutzt. Die Tabelle zeigt die letzte gemessene Wartezeit in Minuten mit Quelle und Uhrzeit. ${BORDER_WAIT_CADENCE.de} Die Messung vergleicht die aktuelle Fahrzeit mit der Fahrzeit bei freier Strasse, gemäss den Navigationsdiensten; wo vorhanden, kommen offizielle Verkehrsmeldungen dazu. Die Zahl der Messungen pro Monat ist begrenzt, die meistgenutzten Übergänge kommen zuerst: Fehlt für einen Übergang ein aktueller Wert, steht das auf der Seite.`,
+    fr: `D’où viennent les chiffres et comment les utiliser. Le tableau montre la dernière attente mesurée, en minutes, avec sa source et son heure. ${BORDER_WAIT_CADENCE.fr} La mesure compare le temps de parcours du moment avec celui d’une route dégagée, selon les services de navigation ; là où ils existent, les signaux officiels de trafic s’y ajoutent. Le nombre de mesures disponibles chaque mois est limité et les passages les plus fréquentés sont servis en premier : si un passage n’a pas de mesure récente, la page l’indique.`,
+  }[locale];
 
-  // Methodology + commuter-impact paragraphs (~1.2 KB visible text per locale).
-  // Substantive page-relevant prose explaining how to use this hub for trip
-  // planning and how the wait time translates into a real cost for cross-
-  // border commuters. Lifts the hub page above the 10 % text/HTML threshold.
-  const methodologyPara =
-    locale === 'it'
-      ? `Da dove arrivano i dati e come usarli. La rilevazione "live" che vedi nella tabella è il valore minuti di attesa più recente, in genere refresh ogni 15 minuti durante le fasce critiche (06:00–10:00 in direzione Svizzera e 16:00–20:00 nel senso opposto). La pipeline combina provider di routing a rotazione, segnali ufficiali di viabilità e webcam quando disponibili; se nessun segnale live è utilizzabile, mostra le medie storiche. La fonte effettiva è indicata su ogni pagina di valico, così una stima di fallback non viene confusa con una misura reale.`
-      : locale === 'en'
-        ? `Where the numbers come from and how to use them. The "live" reading in the table is the most recent wait-minutes figure, usually refreshed every 15 minutes during peak windows (06:00–10:00 inbound into Switzerland and 16:00–20:00 in the reverse direction). The pipeline combines rotating routing providers, official traffic signals and webcams where available; if no live signal can be used, it shows historical averages. The effective source is shown on every crossing page, so a fallback estimate is not confused with a real-time measurement.`
-        : locale === 'de'
-          ? `Woher die Zahlen kommen und wie man sie nutzt. Der "Live"-Wert in der Tabelle ist die jüngste Wartezeit in Minuten, im Allgemeinen alle 15 Minuten während der Spitzenzeiten aktualisiert (06:00–10:00 Richtung Schweiz und 16:00–20:00 in Gegenrichtung). Die Pipeline kombiniert rotierende Routing-Provider, offizielle Verkehrssignale und Webcams, sofern verfügbar; wenn kein Live-Signal verwendet werden kann, zeigt sie historische Durchschnittswerte. Die tatsächliche Quelle ist auf jeder Übergangsseite angegeben, damit ein Fallback-Schätzwert nicht mit einer Echtzeitmessung verwechselt wird.`
-          : `D'où viennent les chiffres et comment les utiliser. La valeur "live" affichée dans le tableau est le temps d'attente le plus récent en minutes, mis à jour en général toutes les 15 minutes pendant les pics (06:00–10:00 vers la Suisse et 16:00–20:00 dans le sens inverse). La pipeline combine des fournisseurs de routage en rotation, des signaux officiels de trafic et des webcams lorsqu'elles sont disponibles ; si aucun signal live ne peut être utilisé, elle affiche les moyennes historiques. La source effective est indiquée sur chaque page de passage, afin de ne pas confondre une estimation de repli avec une mesure en temps réel.`;
-
-  const commuterImpactPara =
-    locale === 'it'
-      ? isTicinoCorridor
-        ? `Quanto costa un'attesa al valico in termini concreti. Per un frontaliere che passa la dogana 5 giorni a settimana, ogni 10 minuti aggiuntivi di coda valgono mediamente 35–55 EUR/mese di costo opportunità (stipendio orario netto medio in Ticino di 28–34 CHF + carburante consumato a motore acceso). Una mattina con 30 minuti di coda invece dei 5 minuti tipici di Brogeda alle 06:30 costa quindi circa 1,80 EUR in più di carburante più ~12 EUR di tempo perso. La scelta del valico fa una differenza misurabile: chi vive a Como Sud guadagna circa 8 minuti scegliendo Bizzarone–Stabio rispetto a Chiasso-Brogeda dopo le 07:00 in direzione Lugano; chi rientra alla sera dal Mendrisiotto verso Varese trova spesso Gaggiolo più scorrevole di Stabio dopo le 17:30. Combina questi tempi con il prezzo del carburante della giornata e con il <a class="s-IjpSYt" href="/calcola-stipendio/">simulatore stipendio</a> per vedere il costo netto del pendolarismo della prossima settimana.`
-        : `Quanto costa un'attesa al valico in termini concreti. Ogni minuto in coda si traduce in carburante consumato a motore acceso e, per chi lavora a orario fisso, in tempo di lavoro effettivamente perso. La scelta del valico può fare una differenza misurabile in minuti: confronta il tempo di attesa live di questo valico con quello dei valichi alternativi nella stessa zona, elencati più sotto, prima di partire. Il prezzo del carburante della giornata sommato al tempo perso in coda dà una stima rapida del costo reale del pendolarismo transfrontaliero.`
-      : locale === 'en'
-        ? isTicinoCorridor
-          ? `What a wait at the crossing actually costs. For a cross-border worker who clears customs five days a week, every additional 10 minutes of queue is worth on average 35–55 EUR/month of opportunity cost (average net hourly wage in Ticino of CHF 28–34 plus fuel burned at idle). A morning with a 30-minute queue instead of the typical 5 minutes at Brogeda at 06:30 therefore costs about 1.80 EUR of extra fuel plus ~12 EUR of lost time. Choosing the right crossing makes a measurable difference: residents of southern Como gain about 8 minutes by picking Bizzarone–Stabio over Chiasso-Brogeda after 07:00 heading to Lugano; those returning in the evening from Mendrisiotto towards Varese often find Gaggiolo smoother than Stabio after 17:30. Combine these wait times with the day's fuel price and the <a class="s-IjpSYt" href="/en/calculate-salary/">salary simulator</a> to see next week's net commute cost.`
-          : `What a wait at the crossing actually costs. Every minute spent in a queue means fuel burned at idle and, for those on fixed working hours, working time genuinely lost. Choosing the right crossing can make a measurable difference in minutes: compare this crossing's live wait time with the alternative crossings in the same area, listed further down, before you leave. The day's fuel price combined with time lost in queues gives a quick estimate of the real cost of cross-border commuting.`
-        : locale === 'de'
-          ? isTicinoCorridor
-            ? `Was eine Grenzwartezeit konkret kostet. Für einen Grenzgänger, der fünf Tage pro Woche durch den Zoll fährt, sind jede zusätzlichen 10 Minuten Warteschlange im Schnitt 35–55 EUR/Monat Opportunitätskosten wert (Tessiner Nettostundenlohn von 28–34 CHF plus Treibstoffverbrauch im Standgas). Ein Morgen mit 30 Minuten Wartezeit statt der typischen 5 Minuten in Brogeda um 06:30 kostet also rund 1,80 EUR Treibstoff plus ~12 EUR Zeitverlust. Die Wahl des Übergangs macht einen messbaren Unterschied: Wer in Süd-Como wohnt, gewinnt etwa 8 Minuten mit Bizzarone–Stabio gegenüber Chiasso-Brogeda nach 07:00 Richtung Lugano; abends auf der Rückfahrt vom Mendrisiotto nach Varese ist Gaggiolo nach 17:30 oft flüssiger als Stabio. Kombinieren Sie diese Wartezeiten mit dem Tagespreis des Treibstoffs und dem <a class="s-IjpSYt" href="/de/gehalt-berechnen/">Lohnsimulator</a>, um die Nettokosten Ihres Pendlerwegs nächste Woche zu sehen.`
-            : `Was eine Grenzwartezeit konkret kostet. Jede Minute in der Warteschlange bedeutet Treibstoffverbrauch im Standgas und, bei fester Arbeitszeit, tatsächlich verlorene Arbeitszeit. Die Wahl des Übergangs kann einen messbaren Unterschied in Minuten machen: Vergleiche die Live-Wartezeit dieses Übergangs mit den weiter unten aufgeführten Alternativübergängen in derselben Zone, bevor du losfährst. Der Tagespreis des Treibstoffs zusammen mit der in der Warteschlange verlorenen Zeit ergibt eine schnelle Schätzung der tatsächlichen Kosten des grenzüberschreitenden Pendelns.`
-          : isTicinoCorridor
-            ? `Ce que coûte concrètement une attente au passage. Pour un frontalier qui franchit la douane cinq jours par semaine, chaque tranche supplémentaire de 10 minutes de file vaut en moyenne 35–55 EUR/mois de coût d'opportunité (salaire horaire net moyen au Tessin de 28–34 CHF plus le carburant consommé moteur tournant). Une matinée à 30 minutes de file au lieu des 5 minutes typiques à Brogeda à 06:30 coûte donc environ 1,80 EUR de carburant supplémentaire et ~12 EUR de temps perdu. Choisir le bon passage fait une différence mesurable : les résidents du sud de Côme gagnent environ 8 minutes en privilégiant Bizzarone–Stabio plutôt que Chiasso-Brogeda après 07:00 vers Lugano ; au retour le soir du Mendrisiotto vers Varèse, Gaggiolo est souvent plus fluide que Stabio après 17:30. Combinez ces temps d'attente avec le prix du carburant du jour et le <a class="s-IjpSYt" href="/fr/calculer-salaire/">simulateur de salaire</a> pour estimer le coût net de votre pendulaire la semaine prochaine.`
-            : `Ce que coûte concrètement une attente au passage. Chaque minute passée dans la file se traduit en carburant consommé moteur tournant et, pour un horaire de travail fixe, en temps de travail réellement perdu. Choisir le bon passage peut faire une différence mesurable en minutes : comparez le temps d'attente live de ce passage avec les passages alternatifs de la même zone, listés plus bas, avant de partir. Le prix du carburant du jour combiné au temps perdu en file donne une estimation rapide du coût réel du trajet transfrontalier.`;
+  // Raw HTML (the link): static copy only, nothing interpolated from data.
+  const salaryHint = !isTicinoCorridor ? '' : {
+    it: ' Per i conti del mese parti dal <a class="s-IjpSYt" href="/calcola-stipendio/">simulatore stipendio</a> e sottrai carburante e pedaggi.',
+    en: ' For the monthly sums, start from the <a class="s-IjpSYt" href="/en/calculate-salary/">salary simulator</a> and subtract fuel and tolls.',
+    de: ' Für die Monatsrechnung beginnst du mit dem <a class="s-IjpSYt" href="/de/gehalt-berechnen/">Lohnsimulator</a> und ziehst Treibstoff und Maut ab.',
+    fr: ' Pour le calcul du mois, partez du <a class="s-IjpSYt" href="/fr/calculer-salaire/">simulateur de salaire</a> et déduisez carburant et péages.',
+  }[locale];
+  const commuterImpactPara = {
+    it: `Quanto pesa l’attesa al valico. Ogni minuto in coda è carburante consumato a motore acceso e, per chi ha un orario fisso, tempo di lavoro o di riposo perso. Prima di partire confronta in tabella il tuo valico abituale con gli altri della zona e aggiungi la strada in più per raggiungerli.${salaryHint}`,
+    en: `What a wait at the crossing costs you. Every minute in the queue is fuel burned at idle and, if you work fixed hours, work or rest time lost. Before you leave, compare your usual crossing with the others in the area and add the extra drive to reach them.${salaryHint}`,
+    de: `Was eine Wartezeit an der Grenze kostet. Jede Minute in der Schlange bedeutet Treibstoffverbrauch im Leerlauf und bei fester Arbeitszeit verlorene Arbeits- oder Ruhezeit. Vergleiche vor der Abfahrt deinen üblichen Übergang mit den anderen in der Zone und rechne die zusätzliche Fahrt dorthin dazu.${salaryHint}`,
+    fr: `Ce que coûte une attente au passage. Chaque minute dans la file, c’est du carburant consommé moteur tournant et, avec un horaire fixe, du temps de travail ou de repos perdu. Avant de partir, comparez votre passage habituel avec les autres du secteur et ajoutez la route en plus pour les rejoindre.${salaryHint}`,
+  }[locale];
 
   // Related links context based on "primary" crossing for the region — the
   // first crossing in registry order within crossingsInScope (already
@@ -3147,8 +2989,9 @@ function renderArchivePage(inp: ArchiveInputs): string {
   for (const day of daysInMonth) {
     const raw = day.perCrossing[crossing] ?? [];
     if (raw.some(isAttestedArchiveCell)) observedDays += 1;
-    for (const [hour, cell] of raw.entries()) {
-      if (!isAttestedArchiveCell(cell) || hour >= perHour.length) continue;
+    for (const [utcHour, cell] of raw.entries()) {
+      if (!isAttestedArchiveCell(cell) || utcHour >= perHour.length) continue;
+      const { hour } = zurichHour(day.date, utcHour);
       perHour[hour].sum += cell.avg * cell.samples;
       perHour[hour].samples += cell.samples;
     }
@@ -3180,6 +3023,8 @@ function renderArchivePage(inp: ArchiveInputs): string {
   const bestHour = numericHours.length > 0
     ? numericHours.reduce((a, b) => (b.v < a.v ? b : a))
     : null;
+  // Two hours with the same average are neither best nor worst.
+  const hoursDiffer = peakHour !== null && bestHour !== null && peakHour.v > bestHour.v;
   const fmtHour = (h: number): string => `${String(h).padStart(2, '0')}:00`;
 
   const intro = {
@@ -3267,6 +3112,8 @@ function renderArchivePage(inp: ArchiveInputs): string {
     de: { avg: 'Monatsdurchschnitt', peak: 'Schlechteste Stunde', best: 'Beste Stunde', days: 'Datentage' },
     fr: { avg: 'Moyenne mensuelle', peak: 'Heure pire', best: 'Heure meilleure', days: 'Jours de données' },
   };
+  const hourTableLabel = { it: 'Media del mese per ora', en: 'Monthly average by hour', de: 'Monatsdurchschnitt nach Stunde', fr: 'Moyenne du mois par heure' }[locale];
+  const hourColumnLabel = { it: 'Ora svizzera', en: 'Swiss time', de: 'Schweizer Zeit', fr: 'Heure suisse' }[locale];
   const attestedSampleLabel = { it: 'Campioni verificati', en: 'Verified samples', de: 'Geprüfte Messungen', fr: 'Mesures vérifiées' }[locale];
   const archiveStatsHtml = `<section class="s-ctzQEF" aria-label="${esc(archiveTileLabels[locale].avg)}">
     <div class="s-SJxWYS">
@@ -3274,13 +3121,13 @@ function renderArchivePage(inp: ArchiveInputs): string {
       <div class="s-8HrW26">${overallAvg === null ? '—' : `${overallAvg} min`}</div>
       <small>${esc(attestedSampleLabel)} · ${sampleCount}</small>
     </div>
-    ${peakHour
+    ${peakHour && hoursDiffer
       ? `<div class="s-ZPeCE9">
       <div class="s-OYGznH">${esc(archiveTileLabels[locale].peak)}</div>
       <div class="s-l-Up0R">${esc(fmtHour(peakHour.h))} · ${peakHour.v} min</div>
     </div>`
       : ''}
-    ${bestHour
+    ${bestHour && hoursDiffer
       ? `<div class="s-65849O">
       <div class="s-OYGznH">${esc(archiveTileLabels[locale].best)}</div>
       <div class="s-AlAsY2">${esc(fmtHour(bestHour.h))} · ${bestHour.v} min</div>
@@ -3306,11 +3153,11 @@ function renderArchivePage(inp: ArchiveInputs): string {
         </header>
         ${archiveStatsHtml}
         <section>
-          <h2 style="${H2_STYLE}">${esc(copy.hourlyTodayLabel)}</h2>
+          <h2 style="${H2_STYLE}">${esc(hourTableLabel)}</h2>
           <table class="s-tbl" style="font-size:14px">
-            <caption class="sr-only">${esc(copy.hourlyTodayLabel)}</caption>
+            <caption class="sr-only">${esc(hourTableLabel)}</caption>
             <thead><tr>
-              <th scope="col" class="s-thd">Ora</th>
+              <th scope="col" class="s-thd">${esc(hourColumnLabel)}</th>
               <th scope="col" class="s-thd" style="text-align:right">${esc(copy.waitMinutesLabel)}</th>
             </tr></thead>
             <tbody>${rows}</tbody>

@@ -21,6 +21,7 @@
  * AFTER the existing flow in closeBundle.
  */
 
+import { cantonPlacePhrase, frenchCantonNoun, frenchTheCanton } from '../services/cantonList';
 import np from 'node:path';
 import fs from 'node:fs';
 import { BASE_URL, MIN_INDEXABLE_WORDS, countHtmlBodyWords } from './constants';
@@ -96,7 +97,7 @@ const COPY: Record<
     eyebrow: 'Aziende che assumono',
     titlePrefix: 'Aziende che assumono',
     descriptionPrefix: 'Aziende attive nel canton',
-    h1: (canton) => `Aziende che assumono in ${canton} questa settimana`,
+    h1: (canton) => `Aziende che assumono nel Canton ${canton} questa settimana`,
     lede: (canton, employers, jobs) =>
       `${employers} aziende stanno cercando personale nel canton ${canton} con ${jobs} offerte attive aggiornate al giorno corrente.`,
     activeEmployersLabel: 'Aziende attive',
@@ -110,7 +111,7 @@ const COPY: Record<
     breadcrumbSection: 'Aziende che assumono',
     methodologyHeading: 'Note di lettura',
     methodologyP1: (canton, employers, jobs) =>
-      `La pagina elenca le ${employers} aziende che pubblicano almeno un\'offerta attiva nel canton ${canton}, per un totale di ${jobs} posizioni aperte. I dati sono raccolti da oltre 80 crawler dedicati ai principali datori di lavoro svizzeri e aggiornati più volte al giorno.`,
+      `La pagina elenca le ${employers} aziende che pubblicano almeno un\'offerta attiva nel canton ${canton}, per un totale di ${jobs} posizioni aperte. I dati sono raccolti da oltre 80 crawler dedicati ai principali datori di lavoro svizzeri e aggiornati ogni giorno.`,
     methodologyP2:
       'Le aziende sono ordinate per numero di posizioni aperte. Per la lista completa delle offerte cantonali, segui il link alla pagina di ricerca; per i dettagli storici settimana per settimana, consulta gli archivi della pagina principale "aziende che assumono".',
   },
@@ -120,7 +121,7 @@ const COPY: Record<
     descriptionPrefix: 'Active employers in canton',
     h1: (canton) => `Companies hiring in ${canton} this week`,
     lede: (canton, employers, jobs) =>
-      `${employers} companies are recruiting in canton ${canton} with ${jobs} active openings refreshed throughout the day.`,
+      `${employers} companies are recruiting in canton ${canton} with ${jobs} active openings, updated every day.`,
     activeEmployersLabel: 'Active employers',
     activeJobsLabel: 'Active openings',
     employersHeading: 'Top employers by openings',
@@ -132,7 +133,7 @@ const COPY: Record<
     breadcrumbSection: 'Companies hiring',
     methodologyHeading: 'How to read this page',
     methodologyP1: (canton, employers, jobs) =>
-      `This page lists the ${employers} companies with at least one active opening in canton ${canton}, totalling ${jobs} positions. Data is collected by 80+ crawlers tracking the main Swiss employers and refreshed multiple times daily.`,
+      `This page lists the ${employers} companies with at least one active opening in canton ${canton}, totalling ${jobs} positions. Data is collected by 80+ crawlers tracking the main Swiss employers and updated every day.`,
     methodologyP2:
       'Companies are ordered by number of active openings. For the full cantonal openings list, follow the link to the search page; for week-by-week archives, see the main "companies hiring" landing.',
   },
@@ -142,7 +143,7 @@ const COPY: Record<
     descriptionPrefix: 'Aktive Arbeitgeber im Kanton',
     h1: (canton) => `Unternehmen, die diese Woche im Kanton ${canton} einstellen`,
     lede: (canton, employers, jobs) =>
-      `${employers} Unternehmen rekrutieren im Kanton ${canton} mit ${jobs} aktiven Stellen, mehrmals täglich aktualisiert.`,
+      `${employers} Unternehmen rekrutieren im Kanton ${canton} mit ${jobs} aktiven Stellen, täglich aktualisiert.`,
     activeEmployersLabel: 'Aktive Arbeitgeber',
     activeJobsLabel: 'Aktive Stellen',
     employersHeading: 'Top-Arbeitgeber nach Stellenzahl',
@@ -154,7 +155,7 @@ const COPY: Record<
     breadcrumbSection: 'Unternehmen, die einstellen',
     methodologyHeading: 'Lesehinweise',
     methodologyP1: (canton, employers, jobs) =>
-      `Diese Seite listet die ${employers} Unternehmen, die mindestens eine aktive Stelle im Kanton ${canton} ausschreiben — insgesamt ${jobs} Positionen. Die Daten werden von über 80 Crawlern bei den wichtigsten Schweizer Arbeitgebern erfasst und mehrmals täglich aktualisiert.`,
+      `Diese Seite listet die ${employers} Unternehmen, die mindestens eine aktive Stelle im Kanton ${canton} ausschreiben — insgesamt ${jobs} Positionen. Die Daten werden von über 80 Crawlern bei den wichtigsten Schweizer Arbeitgebern erfasst und täglich aktualisiert.`,
     methodologyP2:
       'Unternehmen sind nach Anzahl aktiver Stellen sortiert. Für die vollständige kantonale Stellenliste folgen Sie dem Link zur Suchseite; für wöchentliche Archive siehe die Hauptseite "Unternehmen, die einstellen".',
   },
@@ -162,9 +163,9 @@ const COPY: Record<
     eyebrow: 'Entreprises qui recrutent',
     titlePrefix: 'Entreprises qui recrutent',
     descriptionPrefix: 'Employeurs actifs dans le canton',
-    h1: (canton) => `Entreprises qui recrutent dans le canton ${canton} cette semaine`,
+    h1: (canton) => `Entreprises qui recrutent cette semaine – ${canton}`,
     lede: (canton, employers, jobs) =>
-      `${employers} entreprises recrutent dans le canton ${canton} avec ${jobs} offres actives mises à jour plusieurs fois par jour.`,
+      `${employers} entreprises recrutent ${cantonPlacePhrase(canton, 'fr')} avec ${jobs} offres actives, mises à jour chaque jour.`,
     activeEmployersLabel: 'Employeurs actifs',
     activeJobsLabel: 'Offres actives',
     employersHeading: 'Principaux employeurs par offres',
@@ -176,7 +177,7 @@ const COPY: Record<
     breadcrumbSection: 'Entreprises qui recrutent',
     methodologyHeading: 'Notes de lecture',
     methodologyP1: (canton, employers, jobs) =>
-      `Cette page recense les ${employers} entreprises ayant au moins une offre active dans le canton ${canton}, pour un total de ${jobs} postes ouverts. Les données sont collectées par plus de 80 crawlers dédiés aux principaux employeurs suisses et actualisées plusieurs fois par jour.`,
+      `Cette page recense les ${employers} entreprises ayant au moins une offre active ${cantonPlacePhrase(canton, 'fr')}, pour un total de ${jobs} postes ouverts. Les données sont collectées par plus de 80 crawlers dédiés aux principaux employeurs suisses et actualisées chaque jour.`,
     methodologyP2:
       'Les entreprises sont triées par nombre d\'offres actives. Pour la liste complète des offres cantonales, suivez le lien vers la page de recherche ; pour les archives semaine par semaine, consultez la page principale "entreprises qui recrutent".',
   },
@@ -392,7 +393,11 @@ function renderEmployersPage(inp: RenderInputs): string {
   });
 
   const title = `${c.titlePrefix} ${cantonName}`;
-  const description = `${c.descriptionPrefix} ${cantonName}: ${inp.totalEmployers} ${c.activeEmployersLabel.toLowerCase()}, ${inp.totalJobs} ${c.activeJobsLabel.toLowerCase()}.`;
+  // French needs the preposition of the canton: «dans le canton de Vaud».
+  const descriptionHead = inp.locale === 'fr'
+    ? `Employeurs actifs ${cantonPlacePhrase(cantonName, 'fr')}`
+    : `${c.descriptionPrefix} ${cantonName}`;
+  const description = `${descriptionHead}: ${inp.totalEmployers} ${c.activeEmployersLabel.toLowerCase()}, ${inp.totalJobs} ${c.activeJobsLabel.toLowerCase()}.`;
 
   // Phase 6 (Cathedral, P2.S1): flip to `index,follow` once the (canton,
   // week) bucket meets the MIN_JOBS_FOR_CANTON_PAGE gate. Below-threshold
@@ -457,8 +462,8 @@ const BRIDGE_COPY: Record<Locale, BridgeCopy> = {
   },
   fr: {
     title: (c) => `Entreprises qui recrutent — canton ${c}`,
-    body: (c) => `Il n'y a pas assez d'entreprises actives dans le canton ${c} pour une page dediee actuellement. Consultez les donnees salariales et du marche du travail du canton ${c}.`,
-    cta: (c) => `Voir les donnees du canton ${c}`,
+    body: (c) => `Il n'y a pas assez d'entreprises actives dans ${frenchTheCanton(c)} pour une page dediee actuellement. Consultez les donnees salariales et du marche du travail du ${frenchCantonNoun(c)}.`,
+    cta: (c) => `Voir les donnees du ${frenchCantonNoun(c)}`,
   },
 };
 

@@ -327,18 +327,18 @@ export const WEB_APPLICATION_TRANSLATIONS: Record<string, LocaleBundle<Localized
  description: "Calculez le 13e et le 14e mois pour frontaliers. Comparez le 13e salaire suisse vs la tredicesima italienne au prorata."
  }
  },
- "Confronto Asili Nido Ticino-Italia": {
+ "Confronto Asili Nido in Ticino": {
  en: {
- name: "Ticino-Italy Nursery Comparison",
- description: "Comparison of nursery costs and availability between Canton Ticino and Italy for cross-border worker families"
+ name: "Ticino Nursery Comparison",
+ description: "Comparison of a sample of nurseries in Canton Ticino for cross-border worker families"
  },
  de: {
- name: "Kita-Vergleich Tessin-Italien",
- description: "Vergleich von Kita-Kosten und Verfuegbarkeit zwischen Kanton Tessin und Italien fuer Grenzgaenger-Familien"
+ name: "Kita-Vergleich Tessin",
+ description: "Vergleich einer Auswahl von Kitas im Kanton Tessin fuer Grenzgaenger-Familien"
  },
  fr: {
- name: "Comparaison creches Tessin-Italie",
- description: "Comparaison des couts et de la disponibilite des creches entre le Canton du Tessin et l'Italie pour les familles de frontaliers"
+ name: "Comparaison des creches du Tessin",
+ description: "Comparaison d'une selection de creches du Canton du Tessin pour les familles de frontaliers"
  }
  },
  "Simulatore Confronto Mutui Italia vs Svizzera": {

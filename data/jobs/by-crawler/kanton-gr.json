@@ -1,7 +1,7 @@
 {
   "crawlerKey": "kanton-gr",
-  "assembledAt": "2026-12-22T09:10:27.457Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-23T21:06:22.783Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "kanton-gr-4a1127f4876d",
@@ -34,7 +34,7 @@
       "url": "https://apply.refline.ch/514915/2958/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:10:19.875Z",
+      "crawledAt": "2026-12-23T21:06:16.337Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -69,23 +69,23 @@
         ]
       },
       "firstSeenAt": "2026-12-15T05:44:06.563Z",
-      "salaryMin": 41600,
-      "salaryMax": 76000,
+      "salaryMin": 10000,
+      "salaryMax": 18200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 41600,
-          "maxValue": 76000,
+          "minValue": 10000,
+          "maxValue": 18200,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T09:10:19.875Z",
+      "validThrough": "2027-03-10T21:06:16.337Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -119,7 +119,7 @@
       "url": "https://apply.refline.ch/514915/2959/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:10:18.471Z",
+      "crawledAt": "2026-12-23T21:06:15.802Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -184,23 +184,23 @@
           "schnupperlehre-als-zeichner-in-efz-ingenieurbau-kanton-gr-ch"
         ]
       },
-      "salaryMin": 48500,
-      "salaryMax": 89500,
+      "salaryMin": 7600,
+      "salaryMax": 15800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 48500,
-          "maxValue": 89500,
+          "minValue": 7600,
+          "maxValue": 15800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T09:10:18.471Z",
+      "validThrough": "2027-03-10T21:06:15.802Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -234,7 +234,7 @@
       "url": "https://apply.refline.ch/514915/2914/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:10:17.929Z",
+      "crawledAt": "2026-12-23T21:06:15.273Z",
       "addressLocality": "Roveredo",
       "postalCode": "6535",
       "addressCountry": "CH",
@@ -262,34 +262,34 @@
         "it": [
           "lehrstelle-als-kauffrau-mann-im-moesano-kanton-gr-ch"
         ],
-        "de": [
-          "lehrstelle-als-kauffrau-mann-im-moesano-kantonale-verwaltung-graubunden-roveredo"
-        ],
         "en": [
           "lehrstelle-als-kauffrau-mann-im-moesano-kanton-gr-ch"
+        ],
+        "de": [
+          "lehrstelle-als-kauffrau-mann-im-moesano-kantonale-verwaltung-graubunden-roveredo"
         ],
         "fr": [
           "lehrstelle-als-kauffrau-mann-im-moesano-kanton-gr-ch"
         ]
       },
       "firstSeenAt": "2026-11-26T09:19:55.152Z",
-      "salaryMin": 41600,
-      "salaryMax": 76000,
+      "salaryMin": 10000,
+      "salaryMax": 18200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 41600,
-          "maxValue": 76000,
+          "minValue": 10000,
+          "maxValue": 18200,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "GR",
       "streetAddress": "Roveredo",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T09:10:17.929Z",
+      "validThrough": "2027-02-04T21:06:15.273Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -323,7 +323,7 @@
       "url": "https://apply.refline.ch/514915/2774/pub/10/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:10:17.380Z",
+      "crawledAt": "2026-12-23T21:06:14.736Z",
       "addressLocality": "Thusis",
       "postalCode": "7430",
       "addressCountry": "CH",
@@ -380,23 +380,23 @@
         ]
       },
       "firstSeenAt": "2026-08-07T01:12:36.444Z",
-      "salaryMin": 41600,
-      "salaryMax": 76000,
+      "salaryMin": 6600,
+      "salaryMax": 18000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 41600,
-          "maxValue": 76000,
+          "minValue": 6600,
+          "maxValue": 18000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "GR",
       "streetAddress": "Thusis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:10:17.380Z",
+      "validThrough": "2027-01-22T21:06:14.736Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -430,7 +430,7 @@
       "url": "https://apply.refline.ch/514915/2817/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:10:16.848Z",
+      "crawledAt": "2026-12-23T21:06:14.197Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -465,23 +465,23 @@
         ]
       },
       "firstSeenAt": "2026-08-20T09:49:01.807Z",
-      "salaryMin": 41600,
-      "salaryMax": 76000,
+      "salaryMin": 7800,
+      "salaryMax": 13200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 41600,
-          "maxValue": 76000,
+          "minValue": 7800,
+          "maxValue": 13200,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "GR",
       "streetAddress": "Scuol",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:10:16.848Z",
+      "validThrough": "2027-01-22T21:06:14.197Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -515,7 +515,7 @@
       "url": "https://apply.refline.ch/514915/2778/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:10:16.313Z",
+      "crawledAt": "2026-12-23T21:06:13.660Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -550,23 +550,23 @@
         ]
       },
       "firstSeenAt": "2026-08-07T01:12:41.382Z",
-      "salaryMin": 41600,
-      "salaryMax": 76000,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 41600,
-          "maxValue": 76000,
+          "minValue": 12200,
+          "maxValue": 18600,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:10:16.313Z",
+      "validThrough": "2027-01-22T21:06:13.660Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -600,7 +600,7 @@
       "url": "https://apply.refline.ch/514915/2763/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:10:15.247Z",
+      "crawledAt": "2026-12-23T21:06:12.586Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -638,23 +638,23 @@
         ]
       },
       "firstSeenAt": "2026-08-07T01:12:40.037Z",
-      "salaryMin": 41600,
-      "salaryMax": 76000,
+      "salaryMin": 10000,
+      "salaryMax": 18200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 41600,
-          "maxValue": 76000,
+          "minValue": 10000,
+          "maxValue": 18200,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:10:15.247Z",
+      "validThrough": "2027-01-22T21:06:12.586Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -688,7 +688,7 @@
       "url": "https://apply.refline.ch/514915/2768/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:10:14.713Z",
+      "crawledAt": "2026-12-23T21:06:12.051Z",
       "addressLocality": "Samedan",
       "postalCode": "7503",
       "addressCountry": "CH",
@@ -752,23 +752,23 @@
         ]
       },
       "firstSeenAt": "2026-08-07T01:12:33.442Z",
-      "salaryMin": 41600,
-      "salaryMax": 76000,
+      "salaryMin": 7800,
+      "salaryMax": 15600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 41600,
-          "maxValue": 76000,
+          "minValue": 7800,
+          "maxValue": 15600,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "GR",
       "streetAddress": "Samedan",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:10:14.713Z",
+      "validThrough": "2027-01-22T21:06:12.051Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -802,7 +802,7 @@
       "url": "https://apply.refline.ch/514915/2770/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:10:14.177Z",
+      "crawledAt": "2026-12-23T21:06:11.517Z",
       "addressLocality": "Ilanz",
       "postalCode": "7130",
       "addressCountry": "CH",
@@ -842,23 +842,23 @@
         ]
       },
       "firstSeenAt": "2026-08-07T01:12:32.623Z",
-      "salaryMin": 41600,
-      "salaryMax": 76000,
+      "salaryMin": 7800,
+      "salaryMax": 15600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 41600,
-          "maxValue": 76000,
+          "minValue": 7800,
+          "maxValue": 15600,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "GR",
       "streetAddress": "Ilanz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:10:14.177Z",
+      "validThrough": "2027-01-22T21:06:11.517Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -892,7 +892,7 @@
       "url": "https://apply.refline.ch/514915/2767/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:10:13.096Z",
+      "crawledAt": "2026-12-23T21:06:10.404Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -930,23 +930,23 @@
         ]
       },
       "firstSeenAt": "2026-08-06T11:34:53.263Z",
-      "salaryMin": 41600,
-      "salaryMax": 76000,
+      "salaryMin": 7800,
+      "salaryMax": 15600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 41600,
-          "maxValue": 76000,
+          "minValue": 7800,
+          "maxValue": 15600,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:10:13.096Z",
+      "validThrough": "2027-01-22T21:06:10.404Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -980,7 +980,7 @@
       "url": "https://apply.refline.ch/514915/2765/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:10:12.031Z",
+      "crawledAt": "2026-12-23T21:06:08.509Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -1019,23 +1019,23 @@
         ]
       },
       "firstSeenAt": "2026-08-06T11:34:52.021Z",
-      "salaryMin": 41600,
-      "salaryMax": 76000,
+      "salaryMin": 8400,
+      "salaryMax": 15600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 41600,
-          "maxValue": 76000,
+          "minValue": 8400,
+          "maxValue": 15600,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "GR",
       "streetAddress": "Scuol",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:10:12.031Z",
+      "validThrough": "2027-01-22T21:06:08.509Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1069,7 +1069,7 @@
       "url": "https://apply.refline.ch/514915/2972/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:10:11.492Z",
+      "crawledAt": "2026-12-23T21:06:07.971Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -1123,7 +1123,7 @@
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T09:10:11.492Z",
+      "validThrough": "2027-03-16T21:06:07.971Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1157,7 +1157,7 @@
       "url": "https://apply.refline.ch/514915/2973/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:10:10.953Z",
+      "crawledAt": "2026-12-23T21:06:07.437Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -1211,7 +1211,7 @@
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T09:10:10.953Z",
+      "validThrough": "2027-03-16T21:06:07.437Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1245,7 +1245,7 @@
       "url": "https://apply.refline.ch/514915/2971/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:10:10.417Z",
+      "crawledAt": "2026-12-23T21:06:06.910Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -1299,7 +1299,7 @@
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T09:10:10.417Z",
+      "validThrough": "2027-03-16T21:06:06.910Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1333,7 +1333,7 @@
       "url": "https://apply.refline.ch/514915/2960/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:10:09.883Z",
+      "crawledAt": "2026-12-23T21:06:06.375Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -1387,7 +1387,7 @@
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T09:10:09.883Z",
+      "validThrough": "2027-03-10T21:06:06.375Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1421,7 +1421,7 @@
       "url": "https://apply.refline.ch/514915/2963/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:10:08.196Z",
+      "crawledAt": "2026-12-23T21:06:05.841Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -1479,7 +1479,7 @@
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T09:10:08.196Z",
+      "validThrough": "2027-03-14T21:06:05.841Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1513,7 +1513,7 @@
       "url": "https://apply.refline.ch/514915/2968/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:10:07.672Z",
+      "crawledAt": "2026-12-23T21:06:05.304Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -1567,7 +1567,7 @@
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T09:10:07.672Z",
+      "validThrough": "2027-03-16T21:06:05.304Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1601,7 +1601,7 @@
       "url": "https://apply.refline.ch/514915/2966/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:10:07.136Z",
+      "crawledAt": "2026-12-23T21:06:04.769Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -1655,7 +1655,7 @@
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T09:10:07.136Z",
+      "validThrough": "2027-03-15T21:06:04.769Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1689,7 +1689,7 @@
       "url": "https://apply.refline.ch/514915/2965/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:10:06.598Z",
+      "crawledAt": "2026-12-23T21:06:04.235Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -1743,7 +1743,7 @@
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T09:10:06.598Z",
+      "validThrough": "2027-03-15T21:06:04.235Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1777,7 +1777,7 @@
       "url": "https://apply.refline.ch/514915/2954/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:10:06.062Z",
+      "crawledAt": "2026-12-23T21:06:03.699Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -1830,7 +1830,7 @@
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T09:10:06.062Z",
+      "validThrough": "2027-03-08T21:06:03.699Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1864,7 +1864,7 @@
       "url": "https://apply.refline.ch/514915/2967/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:10:05.511Z",
+      "crawledAt": "2026-12-23T21:06:03.164Z",
       "addressLocality": "Cazis",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -1918,7 +1918,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T09:10:05.511Z",
+      "validThrough": "2027-03-16T21:06:03.164Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1952,7 +1952,7 @@
       "url": "https://apply.refline.ch/514915/2856/pub/10/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:10:04.961Z",
+      "crawledAt": "2026-12-23T21:06:02.628Z",
       "addressLocality": "Cazis",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -2006,7 +2006,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:10:04.961Z",
+      "validThrough": "2027-01-22T21:06:02.628Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2040,7 +2040,7 @@
       "url": "https://apply.refline.ch/514915/2901/pub/11/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:10:04.409Z",
+      "crawledAt": "2026-12-23T21:06:02.094Z",
       "addressLocality": "Cazis",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -2094,7 +2094,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T09:10:04.409Z",
+      "validThrough": "2027-01-26T21:06:02.094Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2128,7 +2128,7 @@
       "url": "https://apply.refline.ch/514915/2974/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:10:03.847Z",
+      "crawledAt": "2026-12-23T21:06:01.560Z",
       "addressLocality": "Cazis",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -2159,11 +2159,11 @@
         "it": [
           "dipl-pflegefachperson-hf-kanton-gr-ch"
         ],
-        "fr": [
-          "dipl-pflegefachperson-hf-kantonale-verwaltung-graubunden-cazis",
+        "en": [
           "dipl-pflegefachperson-hf-kanton-gr-ch"
         ],
-        "en": [
+        "fr": [
+          "dipl-pflegefachperson-hf-kantonale-verwaltung-graubunden-cazis",
           "dipl-pflegefachperson-hf-kanton-gr-ch"
         ]
       },
@@ -2184,7 +2184,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T09:10:03.847Z",
+      "validThrough": "2027-03-17T21:06:01.560Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2218,7 +2218,7 @@
       "url": "https://apply.refline.ch/514915/2969/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:10:03.298Z",
+      "crawledAt": "2026-12-23T21:06:01.026Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -2272,7 +2272,7 @@
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T09:10:03.298Z",
+      "validThrough": "2027-03-16T21:06:01.026Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2306,7 +2306,7 @@
       "url": "https://apply.refline.ch/514915/2970/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:10:02.759Z",
+      "crawledAt": "2026-12-23T21:06:00.492Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -2360,7 +2360,7 @@
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T09:10:02.759Z",
+      "validThrough": "2027-03-16T21:06:00.492Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2394,7 +2394,7 @@
       "url": "https://apply.refline.ch/514915/2962/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:10:02.225Z",
+      "crawledAt": "2026-12-23T21:05:59.957Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -2448,7 +2448,7 @@
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-12T09:10:02.225Z",
+      "validThrough": "2027-03-11T21:05:59.957Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2482,7 +2482,7 @@
       "url": "https://apply.refline.ch/514915/2961/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:10:01.680Z",
+      "crawledAt": "2026-12-23T21:05:59.422Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -2536,7 +2536,7 @@
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-12T09:10:01.680Z",
+      "validThrough": "2027-03-11T21:05:59.422Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2570,7 +2570,7 @@
       "url": "https://apply.refline.ch/514915/2964/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:10:01.120Z",
+      "crawledAt": "2026-12-23T21:05:58.012Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -2628,7 +2628,7 @@
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T09:10:01.120Z",
+      "validThrough": "2027-03-15T21:05:58.012Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2662,7 +2662,7 @@
       "url": "https://apply.refline.ch/514915/2949/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:10:00.584Z",
+      "crawledAt": "2026-12-23T21:05:57.474Z",
       "addressLocality": "Ilanz",
       "postalCode": "7130",
       "addressCountry": "CH",
@@ -2738,7 +2738,7 @@
       "addressRegion": "GR",
       "streetAddress": "Ilanz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T09:10:00.584Z",
+      "validThrough": "2027-03-07T21:05:57.474Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2772,7 +2772,7 @@
       "url": "https://apply.refline.ch/514915/2953/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:09:59.959Z",
+      "crawledAt": "2026-12-23T21:05:56.910Z",
       "addressLocality": "Landquart",
       "postalCode": "7302",
       "addressCountry": "CH",
@@ -2855,7 +2855,7 @@
       "addressRegion": "GR",
       "streetAddress": "Landquart",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T09:09:59.959Z",
+      "validThrough": "2027-03-08T21:05:56.910Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2889,7 +2889,7 @@
       "url": "https://apply.refline.ch/514915/2955/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:09:59.425Z",
+      "crawledAt": "2026-12-23T21:05:56.374Z",
       "addressLocality": "Landquart",
       "postalCode": "7302",
       "addressCountry": "CH",
@@ -2972,7 +2972,7 @@
       "addressRegion": "GR",
       "streetAddress": "Landquart",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T09:09:59.425Z",
+      "validThrough": "2027-03-09T21:05:56.374Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3006,7 +3006,7 @@
       "url": "https://apply.refline.ch/514915/2939/pub/6/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:09:58.272Z",
+      "crawledAt": "2026-12-23T21:05:55.837Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -3082,7 +3082,7 @@
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T09:09:58.272Z",
+      "validThrough": "2027-02-24T21:05:55.837Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3116,7 +3116,7 @@
       "url": "https://apply.refline.ch/514915/2952/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:09:57.733Z",
+      "crawledAt": "2026-12-23T21:05:55.299Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -3192,7 +3192,7 @@
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T09:09:57.733Z",
+      "validThrough": "2027-03-07T21:05:55.299Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3226,7 +3226,7 @@
       "url": "https://apply.refline.ch/514915/2941/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:09:57.199Z",
+      "crawledAt": "2026-12-23T21:05:54.765Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -3302,7 +3302,7 @@
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-26T09:09:57.199Z",
+      "validThrough": "2027-02-25T21:05:54.765Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3336,7 +3336,7 @@
       "url": "https://apply.refline.ch/514915/2956/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:09:56.666Z",
+      "crawledAt": "2026-12-23T21:05:54.237Z",
       "addressLocality": "Cazis",
       "postalCode": "7408",
       "addressCountry": "CH",
@@ -3416,7 +3416,7 @@
       "addressRegion": "GR",
       "streetAddress": "Cazis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T09:09:56.666Z",
+      "validThrough": "2027-03-09T21:05:54.237Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3450,7 +3450,7 @@
       "url": "https://apply.refline.ch/514915/2945/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:09:56.101Z",
+      "crawledAt": "2026-12-23T21:05:53.701Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -3504,7 +3504,7 @@
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T09:09:56.101Z",
+      "validThrough": "2027-03-01T21:05:53.701Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3538,7 +3538,7 @@
       "url": "https://apply.refline.ch/514915/2947/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:09:55.569Z",
+      "crawledAt": "2026-12-23T21:05:53.165Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -3592,7 +3592,7 @@
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T09:09:55.569Z",
+      "validThrough": "2027-03-01T21:05:53.165Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3626,7 +3626,7 @@
       "url": "https://apply.refline.ch/514915/2946/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:09:55.037Z",
+      "crawledAt": "2026-12-23T21:05:52.629Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -3680,7 +3680,7 @@
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T09:09:55.037Z",
+      "validThrough": "2027-03-01T21:05:52.629Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3714,7 +3714,7 @@
       "url": "https://apply.refline.ch/514915/2934/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:09:54.504Z",
+      "crawledAt": "2026-12-23T21:05:52.094Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -3745,11 +3745,11 @@
         "it": [
           "sachbearbeiter-in-landerwerb-kanton-gr-ch"
         ],
-        "de": [
-          "sachbearbeiter-in-landerwerb-kantonale-verwaltung-graubunden-chur"
-        ],
         "en": [
           "sachbearbeiter-in-landerwerb-kanton-gr-ch"
+        ],
+        "de": [
+          "sachbearbeiter-in-landerwerb-kantonale-verwaltung-graubunden-chur"
         ],
         "fr": [
           "sachbearbeiter-in-landerwerb-kanton-gr-ch"
@@ -3772,7 +3772,7 @@
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T09:09:54.504Z",
+      "validThrough": "2027-02-22T21:05:52.094Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3806,7 +3806,7 @@
       "url": "https://apply.refline.ch/514915/2927/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:09:53.969Z",
+      "crawledAt": "2026-12-23T21:05:51.560Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -3860,7 +3860,7 @@
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T09:09:53.969Z",
+      "validThrough": "2027-02-11T21:05:51.560Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3894,7 +3894,7 @@
       "url": "https://apply.refline.ch/514915/2925/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:09:53.431Z",
+      "crawledAt": "2026-12-23T21:05:51.026Z",
       "addressLocality": "Samedan",
       "postalCode": "7503",
       "addressCountry": "CH",
@@ -3947,7 +3947,7 @@
       "addressRegion": "GR",
       "streetAddress": "Samedan",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T09:09:53.431Z",
+      "validThrough": "2027-02-11T21:05:51.026Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3981,7 +3981,7 @@
       "url": "https://apply.refline.ch/514915/2931/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:09:52.894Z",
+      "crawledAt": "2026-12-23T21:05:50.488Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -4032,7 +4032,7 @@
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T09:09:52.894Z",
+      "validThrough": "2027-02-18T21:05:50.488Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4066,7 +4066,7 @@
       "url": "https://apply.refline.ch/514915/2937/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:09:52.362Z",
+      "crawledAt": "2026-12-23T21:05:49.964Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -4122,7 +4122,7 @@
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T09:09:52.362Z",
+      "validThrough": "2027-02-23T21:05:49.964Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4156,7 +4156,7 @@
       "url": "https://apply.refline.ch/514915/2930/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:09:51.814Z",
+      "crawledAt": "2026-12-23T21:05:49.428Z",
       "addressLocality": "Haldenstein",
       "postalCode": "7023",
       "addressCountry": "CH",
@@ -4223,7 +4223,7 @@
       "addressRegion": "GR",
       "streetAddress": "Haldenstein",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T09:09:51.814Z",
+      "validThrough": "2027-02-17T21:05:49.428Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4257,7 +4257,7 @@
       "url": "https://apply.refline.ch/514915/2905/pub/1/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:09:51.274Z",
+      "crawledAt": "2026-12-23T21:05:48.119Z",
       "addressLocality": "Landquart",
       "postalCode": "7302",
       "addressCountry": "CH",
@@ -4313,23 +4313,23 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-11-12T21:20:36.262Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "GR",
       "streetAddress": "Landquart",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T09:09:51.274Z",
+      "validThrough": "2027-02-01T21:05:48.119Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4363,7 +4363,7 @@
       "url": "https://apply.refline.ch/514915/0912/pub/41/index.html",
       "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:09:50.707Z",
+      "crawledAt": "2026-12-23T21:05:47.569Z",
       "addressLocality": "Chur",
       "postalCode": "7000",
       "addressCountry": "CH",
@@ -4455,128 +4455,8 @@
       "addressRegion": "GR",
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:09:50.707Z",
+      "validThrough": "2027-01-22T21:05:47.569Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "kanton-gr-043fe82021d0",
-      "slug": "fachperson-grafik-e-szenografie-im-ratischen-museum-kantonale-verwaltung-graubunden-chur",
-      "slugByLocale": {
-        "it": "fachperson-grafik-e-szenografie-im-ratischen-museum-kantonale-verwaltung-graubunden-chur",
-        "en": "specialist-graphics-and-scenography-at-the-ratische-museum-kantonale-verwaltung-graubunden-chur",
-        "de": "fachperson-grafik-und-szenografie-im-ratischen-museum-kanton-gr-ch",
-        "fr": "specialiste-en-graphisme-et-scenographie-au-musee-rhetique-kantonale-verwaltung-graubunden-chur"
-      },
-      "company": "Kantonale Verwaltung Graubünden",
-      "companyKey": "kanton-gr",
-      "companyDomain": "gr.ch",
-      "title": "Fachperson Grafik und Szenografie im Rätischen Museum",
-      "titleByLocale": {
-        "it": "Specialista in grafica e scenografia al Museo retico",
-        "en": "Specialist in Graphics and Scenography at the Rhaetian Museum",
-        "de": "Fachperson Grafik und Szenografie im Rätischen Museum",
-        "fr": "Spécialiste en graphisme et scénographie au Musée rhétique"
-      },
-      "description": "Das Rätische Museum in Chur sucht per 1. März 2027 oder nach Vereinbarung eine Fachperson Grafik und Szenografie.\n\nAufgaben\nWir bieten ein interessantes und vielfältiges Arbeitsfeld mit Raum für Eigenverantwortung und Kreativität.\n\n• Szenografische Konzeption und Umsetzung von Ausstellungen\n\n• Gestaltung der Ausstellungsgrafik, Flyer, Plakate, Broschüren, Publikationen, Vermittlungsmaterialien\n\n• Verantwortung für Schnittstellen mit externen Partnern (beispielsweise Druckereien)\n\n• Fotografische Arbeiten für Inventarisierung, Dokumentationen und Anlässe\n\n• Bewirtschaftung des Fotoarchivs und Mitgestaltung der Website\n\nAnforderungen\n• Abgeschlossene Berufsausbildung im grafischen und/oder szenografischen Bereich\n\n• Mehrjährige Berufserfahrung in Szenografie und Grafik\n\n• Sehr gute Kenntnisse der gängigen Grafik- und Bildbearbeitungsprogramme (InDesign, Photoshop, Illustrator, 3D-Programme)\n\n• Kenntnisse in Illustration und digitalem Zeichnen\n\n• Erfahrung im Fotografieren (Objekt-, Studio- und Eventfotografie)\n\n• Gutes Sprachgefühl\n\n• Selbstständigkeit, Kreativität, Genauigkeit und Flexibilität\n\n• Kenntnisse des Kantons und einer zweiten Kantonssprache von Vorteil",
-      "descriptionByLocale": {
-        "it": "Il Museo Retico di Coura sta cercando uno specialista in grafica e scenografia a partire dal 1° marzo 2027, o su accordo.\n\nCompiti\n\nOffriamo un campo di lavoro interessante e variegato, con spazio per la responsabilità personale e la creatività.\n\n- Concezione scenografica e realizzazione delle mostre\n- Progettazione di grafiche per mostre, volantini, poster, brochure, pubblicazioni, materiali didattici\n- Responsabilità delle interfacce con partner esterni (ad esempio, imprese tipografiche)\n- Opere fotografiche per inventario, documentazione e occasioni\n- Gestione dell'archivio fotografico e co-progettazione del sito web\n\nRequisiti\n\n- Formazione professionale completata in grafica e/o scenografica\n- Diversi anni di esperienza professionale in scenografia e grafica\n- Ottima conoscenza dei programmi comuni di graphic e editing d'immagine (InDesign, Photoshop, Illustrator, programmi 3D)\n- Conoscenza dell'illustrazione e del disegno digitale\n- Esperienza nella fotografia (fotografia di oggetti, studio ed eventi)\n- Buona intuizione linguistica\n- Indipendenza, creatività, precisione e flessibilità\n- La conoscenza del cantone e di una seconda lingua cantonale è un vantaggio",
-        "en": "The Rhaetian Museum in Chur is seeking a specialist in graphics and scenography as of March 1, 2027, or by arrangement.\n\nTasks\n\nWe offer an interesting and diverse field of work with room for personal responsibility and creativity.\n\n- Scenographic conception and implementation of exhibitions\n- Design of exhibition graphics, flyers, posters, brochures, publications, educational materials\n- Responsibility for interfaces with external partners (for example, printing companies)\n- Photographic works for inventory, documentation, and occasions\n- Management of the photo archive and co-design of the website\n\nRequirements\n\n- Completed vocational training in graphic and/or scenographic\n- Several years of professional experience in scenography and graphics\n- Very good knowledge of common graphic and image editing programs (InDesign, Photoshop, Illustrator, 3D programs)\n- Knowledge of illustration and digital drawing\n- Experience in photography (object, studio, and event photography)\n- Good language intuition\n- Independence, creativity, accuracy, and flexibility\n- Knowledge of the canton and a second cantonal language is an advantage",
-        "de": "Das Rätische Museum in Chur sucht per 1. März 2027 oder nach Vereinbarung eine Fachperson Grafik und Szenografie.\n\nAufgaben\nWir bieten ein interessantes und vielfältiges Arbeitsfeld mit Raum für Eigenverantwortung und Kreativität.\n\n• Szenografische Konzeption und Umsetzung von Ausstellungen\n\n• Gestaltung der Ausstellungsgrafik, Flyer, Plakate, Broschüren, Publikationen, Vermittlungsmaterialien\n\n• Verantwortung für Schnittstellen mit externen Partnern (beispielsweise Druckereien)\n\n• Fotografische Arbeiten für Inventarisierung, Dokumentationen und Anlässe\n\n• Bewirtschaftung des Fotoarchivs und Mitgestaltung der Website\n\nAnforderungen\n• Abgeschlossene Berufsausbildung im grafischen und/oder szenografischen Bereich\n\n• Mehrjährige Berufserfahrung in Szenografie und Grafik\n\n• Sehr gute Kenntnisse der gängigen Grafik- und Bildbearbeitungsprogramme (InDesign, Photoshop, Illustrator, 3D-Programme)\n\n• Kenntnisse in Illustration und digitalem Zeichnen\n\n• Erfahrung im Fotografieren (Objekt-, Studio- und Eventfotografie)\n\n• Gutes Sprachgefühl\n\n• Selbstständigkeit, Kreativität, Genauigkeit und Flexibilität\n\n• Kenntnisse des Kantons und einer zweiten Kantonssprache von Vorteil",
-        "fr": "Le Musée Rhétique de Coire recherche un spécialiste en graphisme et scénographie à partir du 1er mars 2027, ou sur rendez-vous.\n\nTâches\n\nNous proposons un domaine de travail intéressant et diversifié, avec une place pour la responsabilité personnelle et la créativité.\n\n- Conception scénographique et mise en œuvre des expositions\n- Conception des graphiques d’exposition, des flyers, des affiches, des brochures, des publications, des supports pédagogiques\n- Responsabilité des interfaces avec des partenaires externes (par exemple, les entreprises d’impression)\n- Œuvres photographiques pour l’inventaire, la documentation et les occasions\n- Gestion de l’archive photo et co-conception du site web\n\nExigences\n\n- Formation professionnelle achevée en graphisme et/ou scénographie\n- Plusieurs années d’expérience professionnelle en scénographie et graphisme\n- Très bonne connaissance des programmes courants de retouche graphique et d’édition d’images (InDesign, Photoshop, Illustrator, programmes 3D)\n- Connaissances en illustration et en dessin numérique\n- Expérience en photographie (photographie d’objets, de studio et d’événements)\n- Bonne intuition linguistique\n- Indépendance, créativité, précision et flexibilité\n- La connaissance du canton et d’une seconde langue cantonale est un avantage"
-      },
-      "location": "Chur",
-      "canton": "GR",
-      "url": "https://apply.refline.ch/514915/2933/pub/1/index.html",
-      "source": "Kantonale Verwaltung Graubünden Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:56:54.823Z",
-      "addressLocality": "Chur",
-      "postalCode": "7000",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Amministrazione Pubblica",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Amministrazione Pubblica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-24T07:25:46.364612+00:00",
-      "postedDate": "2026-11-24T07:25:46.364612+00:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://apply.refline.ch/514915/2933/pub/1/index.html",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Formazione professionale completata in ambito grafico e/o scenografico",
-          "Pluriennale esperienza in scenografia e grafica",
-          "Molto buone conoscenze dei programmi di grafica e fotoritocco (InDesign, Photoshop, Illustrator, programmi 3D)",
-          "Conoscenze in illustrazione e disegno digitale",
-          "Esperienza in fotografia (oggetti, studio ed eventi)",
-          "Buon senso linguistico",
-          "Autonomia, creatività, precisione e flessibilità",
-          "Conoscenza del Cantone e di una seconda lingua cantonale: vantaggio"
-        ],
-        "en": [
-          "Completed vocational training in graphics and/or scenography",
-          "Several years of professional experience in scenography and graphics",
-          "Very good knowledge of common graphics and image editing programs (InDesign, Photoshop, Illustrator, 3D programs)",
-          "Knowledge of illustration and digital drawing",
-          "Experience in photography (object, studio and event photography)",
-          "Good feel for language",
-          "Independence, creativity, accuracy and flexibility",
-          "Knowledge of the canton and a second cantonal language are an advantage"
-        ],
-        "fr": [
-          "Formation professionnelle achevée dans le domaine graphique et/ou scénographique",
-          "Plurielles années d'expérience en scénographie et en graphisme",
-          "Connaissances en illustration et en dessin numérique",
-          "Expérience en photographie (objets, studio et événements)",
-          "Bon sens linguistique",
-          "Autonomie, créativité, rigueur et flexibilité",
-          "Connaissance du canton et d'une seconde langue cantonale: atout"
-        ]
-      },
-      "department": "Amt für Kultur, Rätisches Museum",
-      "applicationDeadline": "2026-12-21",
-      "pensumMin": 80,
-      "pensumMax": 100,
-      "pensum": "80-100%",
-      "previousSlugs": [
-        "fachperson-grafik-und-szenografie-im-ratischen-museum-kanton-gr-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "fachperson-grafik-und-szenografie-im-ratischen-museum-kanton-gr-ch"
-        ],
-        "en": [
-          "fachperson-grafik-und-szenografie-im-ratischen-museum-kanton-gr-ch"
-        ],
-        "fr": [
-          "fachperson-grafik-und-szenografie-im-ratischen-museum-kanton-gr-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-03T21:15:29.502Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "GR",
-      "streetAddress": "Chur",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T22:56:54.823Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T09:10:19.881Z"
     }
   ]
 }

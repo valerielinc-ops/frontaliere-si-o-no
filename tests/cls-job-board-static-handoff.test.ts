@@ -501,8 +501,10 @@ describe('static job-board root visibility — issue 13044', () => {
       /const keepJobBoardSnapshotOutsideRoot = parsedRoute\.activeTab === 'job-board'\s*\|\|\s*shouldWaitForJobBoardLcp\(window\.innerWidth\);/,
     );
     expect(app).toMatch(
-      /const keepJobBoardSnapshotOutsideRoot = typeof window === 'undefined'\s*\|\| activeTab === 'job-board'\s*\|\|\s*shouldWaitForJobBoardLcp\(window\.innerWidth\);/,
+      /const keepJobBoardSnapshotOutsideRoot = typeof window === 'undefined'\s*\|\| activeTab === 'job-board'\s*\|\|\s*openedNarrow;/,
     );
+    // Same rule as the entry, with the width read once instead of at every render.
+    expect(app).toMatch(/const \[openedNarrow\] = useState\(\(\) => typeof window === 'undefined' \|\| shouldWaitForJobBoardLcp\(window\.innerWidth\)\);/);
     expect(shouldKeepStaticFallbackOutsideRoot(
       route,
       'job-board',
@@ -563,7 +565,8 @@ describe('static → SPA job-board geometry — #9815', () => {
   });
 
   it('derives the static cap and centering from the hydrated job-board main contract', () => {
-    const mainClass = appSource.match(/activeTab === 'job-board'\s*\?\s*'([^']+)'/)?.[1];
+    // Read the class from the <main> itself: the menu entry branches on the same tab.
+    const mainClass = appSource.match(/<main id="main-content" tabIndex[\s\S]*?activeTab === 'job-board'\s*\?\s*'([^']+)'/)?.[1];
     const maxWidthPx = mainClass?.match(/!max-w-\[(\d+)px\]/)?.[1];
     expect(maxWidthPx, 'the job-board branch must declare a pixel max-width').toBeTruthy();
     expect(appSource).toMatch(/<main id="main-content"[^>]*mx-auto/);

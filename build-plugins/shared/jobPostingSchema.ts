@@ -63,6 +63,8 @@ import {
   regionLocalityCapital,
   resolveFallbackAddress,
 } from './companyHqAddresses';
+import { isAtsHost } from '../../services/atsHosts';
+import { isKnownAggregatorDomain } from '../../scripts/lib/known-aggregator-domains.mjs';
 import {
   isKnownSwissCity,
   inferAnyCanton,
@@ -89,6 +91,7 @@ import {
   resolveActiveJobPostingDeadline,
   resolveJobPostingStreetAddress,
 } from '../../scripts/lib/jobposting-field-enrichment.mjs';
+import { classifyTrainingRole, TRAINING_FALLBACK_BAND } from '../../scripts/lib/training-role.mjs';
 import { truncateCodeUnits } from './safeTruncate';
 import { sanitizeBrowserJobTitle } from './literalMarkdown';
 import {
@@ -110,6 +113,11 @@ export interface JobInput {
 
   readonly title?: string | null;
   readonly titleByLocale?: Partial<Record<string, string>> | null;
+  /**
+   * Title as the employer wrote it, when `title` is a translation. Decides
+   * whether the role is an apprenticeship or an internship; never emitted.
+   */
+  readonly sourceTitle?: string | null;
 
   readonly description?: string | null;
   readonly descriptionByLocale?: Partial<Record<string, string>> | null;
@@ -627,6 +635,22 @@ export function hasKnownEmployerProfile(job: CompanyProfileFields, knownSlugs: R
 }
 
 /**
+ * The employer's own website, or undefined. The `companyDomain` of an ad read
+ * on a job board or an application platform is the board's or the platform's,
+ * and callers without a domain pass this site: `sameAs` on any of them would
+ * say that the employer IS job-room.ch, Workday or Frontaliere Ticino.
+ */
+export function employerWebsite(raw: unknown): string | undefined {
+  const value = String(raw ?? '').trim();
+  if (!value) return undefined;
+  const url = (/^https?:\/\//i.test(value) ? value : `https://${value}`).replace(/^(https?:\/\/)(?:www\.){2,}/i, '$1www.');
+  let host: string;
+  try { host = new URL(url).hostname.toLowerCase().replace(/^www\./, ''); } catch { return undefined; }
+  if (host === new URL(CANONICAL_ORIGIN).hostname || isAtsHost(host) || isKnownAggregatorDomain(host)) return undefined;
+  return url;
+}
+
+/**
  * Build one stable Organization identity for every job/company emitter.
  *
  * Employer pages exist under `/aziende/<canonical-slug>/` for full profiles
@@ -653,10 +677,7 @@ export function buildCompanyOrganization(
   const fallbackUrl = String(opts.fallbackUrl || '').trim();
   const identityUrl = profileUrl || (fallbackUrl ? (fallbackUrl.endsWith('/') ? fallbackUrl : `${fallbackUrl}/`) : '');
 
-  const rawWebsite = String(job.companyWebsite || job.companyDomain || '').trim();
-  const sameAs = rawWebsite
-    ? (/^https?:\/\//i.test(rawWebsite) ? rawWebsite : `https://${rawWebsite}`)
-    : undefined;
+  const sameAs = employerWebsite(job.companyWebsite) ?? employerWebsite(job.companyDomain);
   const rawLogo = job.companyLogoUrl && String(job.companyLogoUrl).trim().length > 0
     ? String(job.companyLogoUrl).trim()
     : undefined;
@@ -825,9 +846,19 @@ export interface JobSalaryFact {
   /** Present only when the source states an upper bound above minValue. */
   readonly maxValue?: number;
   readonly isEstimate: boolean;
+  /** Set on apprenticeships and internships, whose estimate rests on other sources. */
+  readonly training?: TrainingKind;
 }
 
+export type TrainingKind = keyof typeof TRAINING_FALLBACK_BAND;
+
 export function resolveSalaryFact(job: JobInput): JobSalaryFact {
+  const training = classifyTrainingRole(job.sourceTitle || job.title) as TrainingKind | null;
+  const fact = resolveSalaryFigures(job, training);
+  return training ? { ...fact, training } : fact;
+}
+
+function resolveSalaryFigures(job: JobInput, training: TrainingKind | null): JobSalaryFact {
   const reported = isSalaryReportedBySource(job);
   if (job.salary && Number.isFinite(job.salary.minValue) && job.salary.minValue > 0) {
     const min = job.salary.minValue;
@@ -847,6 +878,10 @@ export function resolveSalaryFact(job: JobInput): JobSalaryFact {
       ...(Number.isFinite(max) && max > min ? { maxValue: max } : {}),
       isEstimate: !reported,
     };
+  }
+  if (training) {
+    const { min, max } = TRAINING_FALLBACK_BAND[training];
+    return { currency: 'CHF', minValue: min, maxValue: max, isEstimate: true };
   }
   const band = resolveSalaryBand(job.sector || job.category || '', resolveCanton(job));
   return { currency: band.currency, minValue: band.minValue, maxValue: band.maxValue, isEstimate: true };

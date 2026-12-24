@@ -23,7 +23,8 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render } from '@testing-library/react';
 import App from '@/App';
-import { hubSlugFor } from '@/build-plugins/seoHubsData';
+import { FOOTER_TOP_SECTORS, hubSlugFor } from '@/build-plugins/seoHubsData';
+import { SECTOR_HUB_SLUG, type SectorHubKey } from '@/build-plugins/shared/jobSectorPaths';
 
 vi.mock('@/hooks/seoHelpers', () => ({
   enableRuntimeSeo: vi.fn(),
@@ -123,6 +124,7 @@ vi.mock('@/services/calculationService', async (importOriginal) => {
       itResident: { ...mockTaxResult, currency: 'EUR' as const },
       savingsCHF: 500,
       savingsEUR: 460,
+      ticinoWithholdingTaxYear: 2026,
       exchangeRate: 0.92,
       monthsBasis: 12,
     })),
@@ -198,7 +200,7 @@ describe('Regression: canton-scoped footer SEO hubs (#959)', () => {
   it('c — emits NO `?q=` "disallowed outlink" chips on a non-TI canton route', () => {
     // robots.txt disallows `/*?q=*`, and rel="nofollow" is banned on internal
     // links (tests/no-internal-nofollow.test.tsx). So the footer sector chips
-    // must route through the canton `settori` hub, never a `?q=` search URL —
+    // must route to a crawlable sector page, never a `?q=` search URL —
     // otherwise SearchAtlas/GSC flag them as "disallowed outlinks".
     mockBasilea();
     render(<App />);
@@ -210,8 +212,33 @@ describe('Regression: canton-scoped footer SEO hubs (#959)', () => {
       qLinks,
       `Footer emitted robots-disallowed ?q= outlinks: ${qLinks.join(', ')}`,
     ).toHaveLength(0);
-    // The sector chips fall back to the canton `settori` hub instead.
-    expect(hrefs).toContain(hubSlugFor('BASILEA', 'it', 'settori'));
+    // «Tutti i settori» is the only link to the canton `settori` hub.
+    expect(hrefs.filter((h) => h === hubSlugFor('BASILEA', 'it', 'settori'))).toHaveLength(1);
+  });
+
+  it('d — sends every sector chip to that sector\'s page in the canton in view', () => {
+    mockBasilea();
+    render(<App />);
+    const hrefs = Array.from(getFooterHubsNav().querySelectorAll('a')).map(
+      (a) => a.getAttribute('href') ?? '',
+    );
+    for (const sector of FOOTER_TOP_SECTORS) {
+      expect(hrefs).toContain(`/cerca-lavoro-basilea/${SECTOR_HUB_SLUG.it[sector as SectorHubKey]}/`);
+    }
+  });
+
+  it('e — sends the sector chips of the national page to the national sectors', () => {
+    mockParsePath.mockImplementation(() => ({
+      route: { activeTab: 'job-board' as const, jobBoardCanton: '_AGGREGATE_' },
+      locale: 'it' as const,
+    }));
+    render(<App />);
+    const hrefs = Array.from(getFooterHubsNav().querySelectorAll('a')).map(
+      (a) => a.getAttribute('href') ?? '',
+    );
+    for (const sector of FOOTER_TOP_SECTORS) {
+      expect(hrefs).toContain(`/cerca-lavoro-svizzera/${SECTOR_HUB_SLUG.it[sector as SectorHubKey]}/`);
+    }
   });
 
   it('TI route keeps the legacy Ticino city chips (no over-suppression)', () => {

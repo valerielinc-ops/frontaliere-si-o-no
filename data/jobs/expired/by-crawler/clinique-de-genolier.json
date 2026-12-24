@@ -129,7 +129,8 @@
         "capo-della-festa-clinique-de-genolier-genolier-310d254c",
         "chef-fe-de-partie-clinique-de-genolier-34d87730",
         "head-of-party-clinique-de-genolier-genolier-0fcf3f68",
-        "parteichef-clinique-de-genolier-genolier-9e241733"
+        "parteichef-clinique-de-genolier-genolier-9e241733",
+        "controleur-euse-de-gestion-swiss-medical-network"
       ],
       "en": [
         "chef-fe-de-partie-clinique-de-genolier",
@@ -138,7 +139,8 @@
         "management-controller-swiss-medical-network-genolier",
         "chef-fe-de-partie-clinique-de-genolier-8f10b9c3",
         "head-of-party-clinique-de-genolier-genolier-0fcf3f68",
-        "chef-fe-de-partie-clinique-de-genolier-34d87730"
+        "chef-fe-de-partie-clinique-de-genolier-34d87730",
+        "controleur-euse-de-gestion-swiss-medical-network"
       ],
       "de": [
         "chef-fe-de-partie-clinique-de-genolier",
@@ -147,13 +149,15 @@
         "verwaltungskontrolle-swiss-medical-network-genolier",
         "chef-fe-de-partie-clinique-de-genolier-8f10b9c3",
         "parteichef-clinique-de-genolier-genolier-9e241733",
-        "chef-fe-de-partie-clinique-de-genolier-34d87730"
+        "chef-fe-de-partie-clinique-de-genolier-34d87730",
+        "controleur-euse-de-gestion-swiss-medical-network"
       ],
       "fr": [
         "chef-fe-de-partie-clinique-de-genolier-23e53f7d",
         "chef-fe-de-partie-clinique-de-genolier-cte8dg",
         "controllore-di-gestione-swiss-medical-network-genolier",
-        "controleur-euse-de-gestion-clinique-de-genolier"
+        "controleur-euse-de-gestion-clinique-de-genolier",
+        "controleur-euse-de-gestion-swiss-medical-network"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -487,19 +491,35 @@
         "carriera-carriera-clinique-de-genolier-genolier",
         "caregiver-carrier-clinique-de-genolier-genolier",
         "betreuer-beforderer-clinique-de-genolier-genolier",
-        "aide-soignant-transporteur-clinique-de-genolier"
+        "aide-soignant-transporteur-clinique-de-genolier",
+        "carriera-swiss-medical-network-genolier",
+        "caregiver-swiss-medical-network-genolier",
+        "betreuer-swiss-medical-network-genolier",
+        "aide-soignant-e-swiss-medical-network"
       ],
       "en": [
         "caregiver-carrier-clinique-de-genolier-genolier",
-        "aide-soignant-transporteur-clinique-de-genolier"
+        "aide-soignant-transporteur-clinique-de-genolier",
+        "carriera-swiss-medical-network-genolier",
+        "caregiver-swiss-medical-network-genolier",
+        "betreuer-swiss-medical-network-genolier",
+        "aide-soignant-e-swiss-medical-network"
       ],
       "de": [
         "betreuer-beforderer-clinique-de-genolier-genolier",
         "aide-soignant-transporteur-clinique-de-genolier",
-        "betreuer-clinique-de-genolier-genolier"
+        "betreuer-clinique-de-genolier-genolier",
+        "carriera-swiss-medical-network-genolier",
+        "caregiver-swiss-medical-network-genolier",
+        "betreuer-swiss-medical-network-genolier",
+        "aide-soignant-e-swiss-medical-network"
       ],
       "fr": [
-        "aide-soignant-transporteur-clinique-de-genolier"
+        "aide-soignant-transporteur-clinique-de-genolier",
+        "carriera-swiss-medical-network-genolier",
+        "caregiver-swiss-medical-network-genolier",
+        "betreuer-swiss-medical-network-genolier",
+        "aide-soignant-e-swiss-medical-network"
       ]
     },
     "postalCode": "1272",
@@ -671,13 +691,31 @@
     ],
     "previousSlugsByLocale": {
       "it": [
-        "assistenzarztin-arzt-oder-oberarztin-arzt-i-v-nuklearmedizin-80-100-siwf-kategorie-b-franzosisch-clinique-de-genolier"
+        "assistenzarztin-arzt-oder-oberarztin-arzt-i-v-nuklearmedizin-80-100-siwf-kategorie-b-franzosisch-clinique-de-genolier",
+        "assistente-medico-o-medico-senior-i-v-medicina-nucleare-80-100-siwf-categoria-b-francese-swiss-medical-network-genolier",
+        "assistant-physician-or-senior-physician-i-v-nuclear-medicine-80-100-siwf-category-b-french-swiss-medical-network",
+        "medecin-adjoint-ou-medecin-principal-i-v-medecine-nucleaire-80-a-100-categorie-b-du-siwf-swiss-medical-network-genolier",
+        "assistenzarztin-arzt-oder-oberarztin-arzt-i-v-nuklearmedizin-80-100-siwf-kategorie-b-franzosisch-swiss-medical-network"
       ],
       "en": [
-        "assistenzarztin-arzt-oder-oberarztin-arzt-i-v-nuklearmedizin-80-100-siwf-kategorie-b-franzosisch-clinique-de-genolier"
+        "assistenzarztin-arzt-oder-oberarztin-arzt-i-v-nuklearmedizin-80-100-siwf-kategorie-b-franzosisch-clinique-de-genolier",
+        "assistente-medico-o-medico-senior-i-v-medicina-nucleare-80-100-siwf-categoria-b-francese-swiss-medical-network-genolier",
+        "assistant-physician-or-senior-physician-i-v-nuclear-medicine-80-100-siwf-category-b-french-swiss-medical-network",
+        "medecin-adjoint-ou-medecin-principal-i-v-medecine-nucleaire-80-a-100-categorie-b-du-siwf-swiss-medical-network-genolier",
+        "assistenzarztin-arzt-oder-oberarztin-arzt-i-v-nuklearmedizin-80-100-siwf-kategorie-b-franzosisch-swiss-medical-network"
       ],
       "fr": [
-        "assistenzarztin-arzt-oder-oberarztin-arzt-i-v-nuklearmedizin-80-100-siwf-kategorie-b-franzosisch-clinique-de-genolier"
+        "assistenzarztin-arzt-oder-oberarztin-arzt-i-v-nuklearmedizin-80-100-siwf-kategorie-b-franzosisch-clinique-de-genolier",
+        "assistente-medico-o-medico-senior-i-v-medicina-nucleare-80-100-siwf-categoria-b-francese-swiss-medical-network-genolier",
+        "assistant-physician-or-senior-physician-i-v-nuclear-medicine-80-100-siwf-category-b-french-swiss-medical-network",
+        "medecin-adjoint-ou-medecin-principal-i-v-medecine-nucleaire-80-a-100-categorie-b-du-siwf-swiss-medical-network-genolier",
+        "assistenzarztin-arzt-oder-oberarztin-arzt-i-v-nuklearmedizin-80-100-siwf-kategorie-b-franzosisch-swiss-medical-network"
+      ],
+      "de": [
+        "assistente-medico-o-medico-senior-i-v-medicina-nucleare-80-100-siwf-categoria-b-francese-swiss-medical-network-genolier",
+        "assistant-physician-or-senior-physician-i-v-nuclear-medicine-80-100-siwf-category-b-french-swiss-medical-network",
+        "medecin-adjoint-ou-medecin-principal-i-v-medecine-nucleaire-80-a-100-categorie-b-du-siwf-swiss-medical-network-genolier",
+        "assistenzarztin-arzt-oder-oberarztin-arzt-i-v-nuklearmedizin-80-100-siwf-kategorie-b-franzosisch-swiss-medical-network"
       ]
     },
     "postalCode": "1272",
@@ -2912,13 +2950,19 @@
       "it": [
         "intern-receptionist-clinique-de-genolier-genolier",
         "interne-empfangsdame-clinique-de-genolier-genolier",
-        "receptionniste-stagiaire-clinique-de-genolier"
+        "receptionniste-stagiaire-clinique-de-genolier",
+        "internierte-empfangsdame-clinique-de-genolier-genolier"
       ],
       "en": [
-        "receptionniste-stagiaire-clinique-de-genolier"
+        "receptionniste-stagiaire-clinique-de-genolier",
+        "internierte-empfangsdame-clinique-de-genolier-genolier"
       ],
       "de": [
-        "receptionniste-stagiaire-clinique-de-genolier"
+        "receptionniste-stagiaire-clinique-de-genolier",
+        "internierte-empfangsdame-clinique-de-genolier-genolier"
+      ],
+      "fr": [
+        "internierte-empfangsdame-clinique-de-genolier-genolier"
       ]
     },
     "postalCode": "1272",
@@ -3080,7 +3124,8 @@
         "nurse-hpci-clinique-de-genolier-genolier-e7f27fce",
         "infirmier-ere-pool-clinique-de-genolier-dd414cb4",
         "infermiera-piscina-clinique-de-genolier-genolier-c6deb890",
-        "nurse-pool-clinique-de-genolier-genolier"
+        "nurse-pool-clinique-de-genolier-genolier",
+        "infermiera-piscina-swiss-medical-network-genolier"
       ],
       "en": [
         "infirmier-ere-medecine-oncologie-clinique-de-genolier-c06af084",
@@ -3105,7 +3150,8 @@
         "krankenschwester-hpci-clinique-de-genolier-genolier-f2c7460a",
         "infermiera-piscina-clinique-de-genolier-genolier",
         "nurse-pool-clinique-de-genolier-genolier-09193f31",
-        "infirmier-ere-pool-clinique-de-genolier"
+        "infirmier-ere-pool-clinique-de-genolier",
+        "infermiera-piscina-swiss-medical-network-genolier"
       ],
       "de": [
         "infirmier-ere-medecine-oncologie-clinique-de-genolier-c06af084",
@@ -3130,7 +3176,8 @@
         "nurse-hpci-clinique-de-genolier-genolier-e7f27fce",
         "infermiera-piscina-clinique-de-genolier-genolier",
         "nurse-pool-clinique-de-genolier-genolier-09193f31",
-        "infirmier-ere-pool-clinique-de-genolier"
+        "infirmier-ere-pool-clinique-de-genolier",
+        "infermiera-piscina-swiss-medical-network-genolier"
       ],
       "fr": [
         "infirmier-ere-medecine-oncologie-clinique-de-genolier-c06af084",
@@ -3156,7 +3203,8 @@
         "nurse-hpci-clinique-de-genolier-genolier-e7f27fce",
         "infirmier-ere-pool-clinique-de-genolier-dd414cb4",
         "infermiera-piscina-clinique-de-genolier-genolier",
-        "nurse-pool-clinique-de-genolier-genolier"
+        "nurse-pool-clinique-de-genolier-genolier",
+        "infermiera-piscina-swiss-medical-network-genolier"
       ]
     },
     "postalCode": "1272",
@@ -3286,13 +3334,19 @@
     ],
     "previousSlugsByLocale": {
       "it": [
-        "aide-de-cuisine-clinique-de-genolier"
+        "aide-de-cuisine-clinique-de-genolier",
+        "aiuto-alimentare-swiss-medical-network-genolier"
       ],
       "en": [
-        "aide-de-cuisine-clinique-de-genolier"
+        "aide-de-cuisine-clinique-de-genolier",
+        "aiuto-alimentare-swiss-medical-network-genolier"
       ],
       "de": [
-        "aide-de-cuisine-clinique-de-genolier"
+        "aide-de-cuisine-clinique-de-genolier",
+        "aiuto-alimentare-swiss-medical-network-genolier"
+      ],
+      "fr": [
+        "aiuto-alimentare-swiss-medical-network-genolier"
       ]
     },
     "postalCode": "1272",
@@ -3456,15 +3510,21 @@
       "it": [
         "stagiaire-controle-de-gestion-clinique-de-genolier",
         "stage-controllo-di-gestione-clinique-de-genolier-genolier",
-        "tirocinio-controllo-di-gestione-clinique-de-genolier-genolier"
+        "tirocinio-controllo-di-gestione-clinique-de-genolier-genolier",
+        "controllo-della-gestione-dei-treni-swiss-medical-network-genolier"
       ],
       "en": [
         "stagiaire-controle-de-gestion-clinique-de-genolier",
-        "financial-control-trainee-clinique-de-genolier-genolier"
+        "financial-control-trainee-clinique-de-genolier-genolier",
+        "controllo-della-gestione-dei-treni-swiss-medical-network-genolier"
       ],
       "de": [
         "stagiaire-controle-de-gestion-clinique-de-genolier",
-        "praktikant-finanzcontrolling-clinique-de-genolier-genolier"
+        "praktikant-finanzcontrolling-clinique-de-genolier-genolier",
+        "controllo-della-gestione-dei-treni-swiss-medical-network-genolier"
+      ],
+      "fr": [
+        "controllo-della-gestione-dei-treni-swiss-medical-network-genolier"
       ]
     },
     "postalCode": "1272",

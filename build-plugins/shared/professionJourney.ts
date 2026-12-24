@@ -24,6 +24,8 @@ export interface ProfessionJourneyOptions {
   /** Short localized label that makes role-specific or sector-wide scope explicit. */
   roleLabel?: string;
   hrefs: Record<ProfessionJourneyStep, string>;
+  /** Replaces the generic label of the alert step. */
+  alertLabel?: string;
   /** The requirements step points to real matching listings rather than a local requirements section. */
   requirementsInListings?: boolean;
   /** Render compact pill navigation and a concise net-salary label where repeated prose would be boilerplate. */
@@ -235,7 +237,7 @@ export function renderProfessionJourney(options: ProfessionJourneyOptions): stri
       ? copy.requirementsInListings
       : step === 'net'
         ? (compact ? copy.netEstimateCompact : options.netSalaryPrefilled ? copy.netWithReportedSalary : copy.netNeedsInput)
-        : copy.steps[step];
+        : (step === 'alert' && options.alertLabel) || copy.steps[step];
     const linkClass = compact
       ? 'inline-flex min-h-11 items-center gap-2 rounded-full border border-edge bg-surface-raised px-3 py-2 text-sm font-semibold leading-tight text-heading hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent'
       : 'flex min-h-11 items-center gap-2 rounded-md border border-edge bg-surface-raised px-3 py-2 text-sm font-semibold text-heading hover:border-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';

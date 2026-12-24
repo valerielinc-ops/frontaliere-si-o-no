@@ -64,6 +64,8 @@ export interface FuelNationalStation {
  observedAt?: string | null;
  source: string;
  sourceObservedAt?: string | null;
+ /** Prices TCS calls outdated: dated, and never averaged or ranked. */
+ lastKnownPrices?: Partial<Record<'sp95' | 'diesel', { priceChf: number; updatedAt: string | null }>>;
  sourceQuality?: string;
  sp95SourceQuality?: string | null;
  dieselSourceQuality?: string | null;
@@ -91,6 +93,8 @@ export interface FuelNationalDataset {
  inventoryCompleteness: 'not-verified';
  anchorFuel: 'SP95';
  stationCount: number;
+  /** Published `zone/slug` → station holding it. Static JSON only: the build reads it. */
+  stationRoutes?: Record<string, { id: string; identity: string }>;
   /** Firestore manifest fields; static JSON keeps the full `stations` array inline. */
   chunkCount?: number;
   chunkSize?: number;

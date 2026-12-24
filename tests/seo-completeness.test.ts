@@ -360,8 +360,9 @@ const VALID_SCHEMA_TYPES = new Set([
   // - Place: guida/border-map (geographic border crossings map)
   // - ProfilePage: author profile pages (A1/A2 Google News compliance)
   // - Person: embedded inside ProfilePage structuredData for author profiles
-  // All are first-class Schema.org types recognised by Google.
-  'ExchangeRateSpecification', 'Place', 'ProfilePage', 'Person',
+  // - CreativeWork: fisco/new-frontier-tax-sim (the estimate model behind the simulator)
+  // All are first-class Schema.org types.
+  'ExchangeRateSpecification', 'Place', 'ProfilePage', 'Person', 'CreativeWork',
 ]);
 
 // ── Tests ────────────────────────────────────────────────────────────────────
@@ -743,7 +744,8 @@ describe('IndexNow — submit-indexnow.js reads sitemap and submits to Bing', ()
 
 describe('llms.txt — content-rich pages are listed for AI crawlers', () => {
   // These are the content-rich pages that should be in llms.txt
-  // Utility/legal pages (privacy, data-deletion, api-status, gamification, profile) are excluded
+  // Utility/legal pages (privacy, data-deletion, api-status, gamification, profile) are excluded,
+  // and so is /servizi-partner: it answers with a redirect to the home page.
   const CONTENT_PAGES = [
     { path: '/calcola-stipendio', label: 'Calculator' },
     { path: '/compara-servizi', label: 'Confronti' },
@@ -757,7 +759,6 @@ describe('llms.txt — content-rich pages are listed for AI crawlers', () => {
     { path: '/community', label: 'Community Forum' },
     { path: '/consulenza', label: 'Consulting' },
     { path: '/contattaci', label: 'Contact' },
-    { path: '/servizi-partner', label: 'Partners' },
   ];
 
   for (const { path, label } of CONTENT_PAGES) {

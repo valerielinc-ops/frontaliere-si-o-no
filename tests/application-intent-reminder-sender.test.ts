@@ -46,6 +46,10 @@ import {
   jobPageUrl,
   loadJobsById,
 } from '../scripts/send-application-intent-reminders.mjs';
+import { finishChoicesForJob, finishEmailArm, finishEmailOffers } from '../scripts/lib/applicationIntentFinishEmail.mjs';
+import { finishEmailSubject } from '../scripts/lib/applicationIntentReminderEmail.mjs';
+import { ASSISTED_APPLICATION_PRICE_EUR_CENTS } from '../functions/src/assistedApplicationConstants.js';
+import { paymentRecoveryStateRefFor } from '../functions/src/assistedApplicationPaymentRecovery.js';
 
 const DAY = 86400000;
 const LEDGER = 'application_intent_reminder_deliveries';
@@ -158,7 +162,14 @@ function memoryDb() {
   const db = {
     collection: (name: string) => ({
       doc: (id: string) => ref(`${name}/${id}`),
-      where: () => ({ get: async () => ({ docs: [] }) }),
+      where: (field: string, _operator: string, value: unknown) => ({
+        get: async () => ({
+          docs: [...docs.keys()]
+            .filter((path) => path.split('/').length === 2 && path.startsWith(`${name}/`))
+            .filter((path) => docs.get(path)?.[field] === value)
+            .map((path) => snapshot(path)),
+        }),
+      }),
     }),
     collectionGroup: (name: string) => new CollectionGroupQuery(name),
     // Firestore serializes conflicting transactions; so does this fake.
@@ -307,6 +318,33 @@ describe('application-intent reminder sender — main()', () => {
     expect(second).toContain('sent 0, skipped 1');
     expect(second).toContain('already_delivered=1');
     expect(cascade.calls).toHaveLength(1);
+  });
+
+  it.each([[true], [false]])('signs the card, «manage» and concierge links and attributes them: autologin_enabled %s', async (enabled) => {
+    const listing = job(1);
+    __setJobsForTest([listing]);
+    const { db, docs } = memoryDb();
+    const intent = producerRecord('uid-1', listing, 3);
+    docs.set(`application_intents/${intent.intentId}`, intent.data);
+    docs.set('newsletter_subscribers/uid-1@example.invalid', { status: 'confirmed', autologin_enabled: enabled });
+
+    await runSender(db);
+
+    const { html, text } = cascade.calls[0][0].payload;
+    const urls = [...String(html).matchAll(/href="(https:[^"]+)"/g)].map((m) => new URL(m[1].replace(/&amp;/g, '&')));
+    const ours = urls.filter((url) => url.hostname === 'frontaliereticino.ch');
+    const card = ours.filter((url) => url.pathname.includes('software-engineer-1'));
+    const manage = ours.filter((url) => url.pathname === '/profilo/');
+    expect(card.length).toBeGreaterThan(0);
+    expect(manage.length).toBeGreaterThan(0);
+    for (const url of [...card, ...manage]) {
+      expect(url.searchParams.has('ac'), url.pathname).toBe(enabled);
+      expect(url.searchParams.get('utm_source')).toBe('application_intent_reminder');
+    }
+    const unsubscribe = ours.filter((url) => url.pathname === '/disiscrivi-promemoria-candidature/');
+    expect(unsubscribe.length).toBeGreaterThan(0);
+    for (const url of unsubscribe) expect(url.searchParams.has('ac')).toBe(false);
+    expect(String(text).includes('ac=')).toBe(enabled);
   });
 
   // Without a central row a complaint about the reminder had nowhere to land
@@ -477,5 +515,257 @@ describe('application-intent reminder sender — main()', () => {
     expect(output).toContain('sent 0, skipped 1');
     expect(output).toContain('Skip reasons: no_verified_email=1');
     expect(cascade.calls).toHaveLength(0);
+  });
+});
+
+const HOUR = 3600000;
+const SWITCHES = [
+  'APPLICATION_INTENT_FINISH_EMAIL_ENABLED',
+  'APPLICATION_INTENT_EXTRA_RUN',
+  'ASSISTED_APPLICATION_OFFERWALL_FALLBACK',
+  'KILL_ASSISTED_APPLICATION_REWARDED_AD',
+];
+const uidOfArm = (arm: string) => {
+  for (let n = 0; ; n++) if (finishEmailArm(`person-${n}`) === arm) return `person-${n}`;
+};
+const TREATED = uidOfArm('treatment');
+const HELD = uidOfArm('holdout');
+const CONSENTED = { status: 'confirmed', consent_act: 'registration_terms_acceptance' };
+
+/** One account that clicked «Candidati» `hoursAgo` hours ago; `subscriber: null` = no central row. */
+function seed({ uid = TREATED, listing = job(1), hoursAgo = 4, subscriber = CONSENTED as Record<string, unknown> | null, locale = 'it' } = {}) {
+  __setJobsForTest([listing]);
+  const { db, docs } = memoryDb();
+  const intent = producerRecord(uid, listing, hoursAgo / 24);
+  docs.set(`application_intents/${intent.intentId}`, intent.data);
+  docs.set(`users/${uid}`, { locale });
+  if (subscriber) docs.set(`newsletter_subscribers/${uid}@example.invalid`, { ...subscriber });
+  return { db, docs, intentId: intent.intentId, uid };
+}
+
+const payload = () => cascade.calls[0][0].payload;
+const links = (html: string) => [...String(html).matchAll(/href="(https:[^"]+)"/g)]
+  .map((match) => new URL(match[1].replace(/&amp;/g, '&')));
+const choiceLinks = () => links(payload().html).filter((url) => url.searchParams.get('utm_content')?.startsWith('finish_'));
+
+describe('application-intent reminder — «half done» email (APPLICATION_INTENT_FINISH_EMAIL_ENABLED)', () => {
+  const previous = new Map<string, string | undefined>();
+
+  beforeEach(() => {
+    cascade.calls.length = 0;
+    for (const key of [...SWITCHES, 'NEWSLETTER_SECRET']) previous.set(key, process.env[key]);
+    for (const key of SWITCHES) delete process.env[key];
+    process.env.NEWSLETTER_SECRET = 'test-newsletter-secret';
+    __setLiveLinkCheckerForTest({ source: 'test', failOpen: false, check: async () => ({ known: true, live: true }) });
+  });
+
+  afterEach(() => {
+    __setLiveLinkCheckerForTest(null);
+    for (const [key, value] of previous) {
+      if (value === undefined) delete process.env[key];
+      else process.env[key] = value;
+    }
+  });
+
+  const on = () => {
+    process.env.APPLICATION_INTENT_FINISH_EMAIL_ENABLED = 'true';
+    process.env.ASSISTED_APPLICATION_OFFERWALL_FALLBACK = 'true';
+  };
+
+  describe('switch off', () => {
+    it.each([[undefined], ['false'], ['1']])('keeps the 48-hour quiet period (%s)', async (value) => {
+      if (value !== undefined) process.env.APPLICATION_INTENT_FINISH_EMAIL_ENABLED = value;
+      const early = seed({ hoursAgo: 47 });
+      expect(await runSender(early.db)).toContain('sent 0');
+      expect(cascade.calls).toHaveLength(0);
+    });
+
+    it('sends the old email to the same people: no consent, paid order, held-out person', async () => {
+      process.env.ASSISTED_APPLICATION_OFFERWALL_FALLBACK = 'true';
+      const { db, docs, intentId, uid } = seed({ uid: HELD, hoursAgo: 49, subscriber: null });
+      docs.set('assisted_applications/order-1', { userId: uid, jobId: 'job-1', paymentStatus: 'paid' });
+
+      expect(await runSender(db)).toContain('sent 1, skipped 0');
+      expect(payload().subject).toBe('Hai cliccato «Candidati» su un annuncio');
+      expect(payload().html).toContain('Gli annunci su cui hai cliccato «Candidati»');
+      expect(payload().html).toContain('Da verificare');
+      expect(payload().html).not.toContain('finish_');
+      expect(payload().html).not.toContain('rimasta a metà');
+      const campaign = payload().tags.find((tag: { name: string }) => tag.name === 'campaign_id');
+      expect(campaign.value).toMatch(/^application-intent-reminder-\d{4}-\d{2}-\d{2}$/);
+      expect(docs.get(`${LEDGER}/${intentId}`)).toMatchObject({ state: 'sent' });
+      expect(docs.get(`${LEDGER}/${intentId}`)).not.toHaveProperty('arm');
+    });
+
+    it('does nothing in the extra afternoon run', async () => {
+      process.env.APPLICATION_INTENT_EXTRA_RUN = 'true';
+      const { db } = seed({ hoursAgo: 49 });
+      expect(await runSender(db)).toContain('is off');
+      expect(cascade.calls).toHaveLength(0);
+    });
+  });
+
+  describe('switch on', () => {
+    beforeEach(on);
+
+    it.each([[2, 0], [3.1, 1], [49, 1]])('a click of %s hours ago sends %s email', async (hoursAgo, sent) => {
+      const { db } = seed({ hoursAgo });
+      await runSender(db);
+      expect(cascade.calls).toHaveLength(sent);
+    });
+
+    it('records the treatment arm, once per listing, also in the extra run', async () => {
+      process.env.APPLICATION_INTENT_EXTRA_RUN = 'true';
+      const { db, docs, intentId } = seed();
+      await runSender(db);
+      await runSender(db);
+      expect(cascade.calls).toHaveLength(1);
+      expect(docs.get(`${LEDGER}/${intentId}`)).toMatchObject({ state: 'sent', arm: 'treatment' });
+    });
+
+    it('withholds the email from the holdout and records it', async () => {
+      const { db, docs, intentId } = seed({ uid: HELD });
+      expect(await runSender(db)).toContain('holdout=1');
+      expect(await runSender(db)).toContain('already_delivered=1');
+      expect(cascade.calls).toHaveLength(0);
+      expect(docs.get(`${LEDGER}/${intentId}`)).toMatchObject({ state: 'holdout', arm: 'holdout' });
+    });
+
+    it.each([
+      ['it', 'La tua candidatura per Sviluppatore software è rimasta a metà', 'Inviala per me', 'La invio io, gratis dopo un breve video', 'Disiscriviti da questi promemoria'],
+      ['en', 'Your application for Software developer is still unfinished', 'Send it for me', 'I’ll send it myself, free after a short video', 'Unsubscribe from these reminders'],
+      ['de', 'Ihre Bewerbung als Softwareentwickler ist auf halbem Weg stehen geblieben', 'Für mich senden', 'Ich sende selbst, gratis nach einem kurzen Video', 'Von diesen Erinnerungen abmelden'],
+      ['fr', 'Votre candidature pour Développeur logiciel est restée à mi-chemin', 'Envoyez-la pour moi', 'Je l’envoie moi-même, gratuitement après une courte vidéo', 'Se désabonner de ces rappels'],
+    ])('%s: subject with the localized title, two signed choices, unsubscribe in both parts', async (locale, subject, paid, video, unsubscribe) => {
+      const listing = {
+        ...job(1),
+        title: 'Sviluppatore software',
+        titleByLocale: { it: 'Sviluppatore software', en: 'Software developer', de: 'Softwareentwickler', fr: 'Développeur logiciel' },
+      };
+      const { db } = seed({ listing, locale });
+      await runSender(db);
+
+      const { html, text, headers } = payload();
+      expect(payload().subject).toBe(subject);
+      const price = new Intl.NumberFormat({ it: 'it-IT', en: 'en-IE', de: 'de-DE', fr: 'fr-FR' }[locale], {
+        style: 'currency', currency: 'EUR',
+      }).format(ASSISTED_APPLICATION_PRICE_EUR_CENTS / 100);
+      const choices = choiceLinks();
+      expect(choices.map((url) => url.searchParams.get('utm_content'))).toEqual(['finish_paid', 'finish_video']);
+      for (const url of choices) {
+        expect(url.pathname).toContain('software-engineer-1');
+        expect(url.searchParams.has('ac')).toBe(true);
+      }
+      for (const label of [`${paid}, ${price}`, video]) {
+        expect(html).toContain(label);
+        expect(String(text).replace(/\s+/g, ' ')).toContain(label.replace(/\s+/g, ' '));
+      }
+      expect(html).toContain(unsubscribe);
+      expect(text).toContain('/disiscrivi-promemoria-candidature/');
+      expect(headers['List-Unsubscribe']).toContain('/disiscrivi-promemoria-candidature/');
+      expect(`${html}${text}`).not.toMatch(/pagamento in sospeso|pending payment|7,99|7\.99/i);
+    });
+
+    it('offers only what the job page offers', async () => {
+      delete process.env.ASSISTED_APPLICATION_OFFERWALL_FALLBACK;
+      await runSender(seed().db);
+      expect(choiceLinks().map((url) => url.searchParams.get('utm_content'))).toEqual(['finish_video']);
+      expect(payload().html).not.toContain('Inviala per me');
+
+      cascade.calls.length = 0;
+      process.env.KILL_ASSISTED_APPLICATION_REWARDED_AD = 'true';
+      process.env.ASSISTED_APPLICATION_OFFERWALL_FALLBACK = 'true';
+      await runSender(seed().db);
+      expect(choiceLinks().map((url) => url.searchParams.get('utm_content'))).toEqual(['finish_apply']);
+      expect(payload().html).not.toContain('video');
+
+      expect(finishChoicesForJob({ applyMode: 'in_house' }, finishEmailOffers({}))).toEqual(['apply']);
+    });
+
+    it.each([
+      ['no central row', null, 'no_valid_consent'],
+      ['sign-in only', { status: 'confirmed', consent_act: 'authentication' }, 'no_valid_consent'],
+      ['typed address, notice not shown', { status: 'confirmed', consent_act: 'typed_email_submit' }, 'no_valid_consent'],
+      ['advertising opt-out', { ...CONSENTED, advertising_opt_out: true }, 'advertising_opt_out'],
+      ['unsubscribed', { ...CONSENTED, status: 'unsubscribed' }, 'cross_channel_stop'],
+    ])('writes nothing to %s', async (_name, subscriber, reason) => {
+      const { db } = seed({ subscriber });
+      expect(await runSender(db)).toContain(`${reason}=1`);
+      expect(cascade.calls).toHaveLength(0);
+    });
+
+    it.each([
+      ['the communications banner', { consent_act: 'communications_banner_confirm_click' }],
+      ['an address typed under the notice', { consent_act: 'typed_email_submit', consent_text_displayed: true }],
+    ])('accepts the consent given from %s', async (_name, consent) => {
+      await runSender(seed({ subscriber: { status: 'confirmed', ...consent } }).db);
+      expect(cascade.calls).toHaveLength(1);
+    });
+
+    it('honours the reminder switch in the profile', async () => {
+      const { db, docs, uid } = seed();
+      docs.set(`users/${uid}`, { applicationIntentReminder: { optedOut: true } });
+      await runSender(db);
+      expect(cascade.calls).toHaveLength(0);
+    });
+
+    it.each([
+      ['paid', { paymentStatus: 'paid', submissionStatus: 'awaiting_upload' }],
+      ['card registered', { paymentStatus: 'authorized' }],
+      ['already sent', { paymentStatus: 'pending', submissionStatus: 'submitted' }],
+      ['payment chosen', { paymentStatus: 'pending', submissionStatus: 'awaiting_payment', checkoutInitiation: 'explicit' }],
+      ['payment attempted', { paymentStatus: 'failed', paymentAttemptSeenAt: new Date() }],
+      ['refunded', { paymentStatus: 'refunded' }],
+    ])('writes nothing about a job with an order: %s', async (_name, order) => {
+      const { db, docs, uid } = seed();
+      docs.set('assisted_applications/order-1', { userId: uid, jobId: 'job-1', ...order });
+      expect(await runSender(db)).toContain('order_or_payment_reminder=1');
+      expect(cascade.calls).toHaveLength(0);
+    });
+
+    it('still writes when the offer only opened a checkout by itself, or the order is for another job', async () => {
+      const { db, docs, uid } = seed();
+      docs.set('assisted_applications/order-1', {
+        userId: uid, jobId: 'job-1', paymentStatus: 'pending', submissionStatus: 'awaiting_payment', checkoutInitiation: 'auto',
+      });
+      docs.set('assisted_applications/order-2', { userId: uid, jobId: 'job-9', paymentStatus: 'paid' });
+      await runSender(db);
+      expect(cascade.calls).toHaveLength(1);
+    });
+
+    it('writes nothing about a job already in a payment reminder', async () => {
+      const { db, docs, uid } = seed();
+      docs.set('assisted_applications/order-1', {
+        userId: uid, jobUrl: 'https://frontaliereticino.ch/cerca-lavoro-ticino/software-engineer-1/',
+        paymentStatus: 'pending', submissionStatus: 'awaiting_payment',
+      });
+      // The document the payment recovery itself writes.
+      const state = paymentRecoveryStateRefFor({ collection: (name: string) => ({ doc: (id: string) => `${name}/${id}` }) }, uid) as unknown as string;
+      docs.set(state, { userId: uid, orders: { 'order-1': { reminderCount: 1 } } });
+      expect(await runSender(db)).toContain('order_or_payment_reminder=1');
+      expect(cascade.calls).toHaveLength(0);
+    });
+
+    it.each([[3, 0], [8, 1]])('after an email %s days ago sends %s', async (daysAgo, sent) => {
+      const { db, docs, uid } = seed();
+      docs.set(`${LEDGER}/earlier`, { uid, state: 'sent', sent_at: new Date(Date.now() - daysAgo * DAY) });
+      await runSender(db);
+      expect(cascade.calls).toHaveLength(sent);
+    });
+
+    it('writes nothing about a closed job', async () => {
+      const { db } = seed();
+      __setJobsForTest([{ ...job(1), expiredAt: new Date(Date.now() - HOUR).toISOString() }]);
+      await runSender(db);
+      expect(cascade.calls).toHaveLength(0);
+    });
+
+    it('never cuts the job title inside a word', () => {
+      const role = 'Responsabile amministrativo e finanziario con esperienza pluriennale nella contabilità industriale internazionale';
+      const shown = finishEmailSubject('it', role).replace('La tua candidatura per ', '').replace(' è rimasta a metà', '');
+      expect(shown.length).toBeLessThanOrEqual(90);
+      expect(role.startsWith(`${shown} `)).toBe(true);
+      expect(finishEmailSubject('it', 'x'.repeat(120))).toContain('x'.repeat(120));
+    });
   });
 });
