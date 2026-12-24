@@ -99,7 +99,7 @@ import { EU_PREMIUM_SOURCE, EU_PREMIUM_YEAR_META, HEALTH_OPTION_SOURCE, euCompar
 import { renderTaxDeadlinesEditorial } from './shared/taxDeadlinesEditorial';
 import { LOCALE_EDITORIAL, SECTION_EDITORIAL, findSectionEditorialKey, renderBankComparisonEditorial } from './editorialContent';
 import { renderPermitComparison } from './comparisons/permitComparison';
-import { renderTransportComparison } from './comparisons/transportComparison';
+import { renderTransportComparison } from './comparisons/transportCarFuel';
 import { renderUnemploymentComparison } from './comparisons/unemploymentComparison';
 import { getBankComparisonMetadata, isBankComparisonSourcePath } from '../services/bankComparisonData';
 import { EXCHANGE_COMPARATOR_PATH, EXCHANGE_METADATA } from '../services/seo/exchangeMetadata.mjs';
