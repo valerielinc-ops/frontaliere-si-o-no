@@ -356,15 +356,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Come si calcola la pensione AVS per un frontaliere?": {
  en: {
  q: "How is the AVS pension calculated for a cross-border worker?",
- a: "The AVS pension is based on contribution years and average career income. A full pension (44 years of contributions) ranges from CHF 1,260 to CHF 2,520/month (2026). Missing years reduce the pension by 1/44 per gap year. Swiss and Italian contribution periods can be totalized under the bilateral agreement. Even a few years of AVS contributions generate pension rights thanks to totalization with INPS periods."
+ a: "The AVS pension is based on contribution years and average career income. A full pension (44 years of contributions) ranges from CHF 1,260 to CHF 2,520/month (2026; CHF 1,280 to 2,560 from 2027), plus a 13th monthly pension from December 2026. Missing years reduce the pension by 1/44 per gap year. Swiss and Italian contribution periods can be totalized under the bilateral agreement. Even a few years of AVS contributions generate pension rights thanks to totalization with INPS periods."
  },
  de: {
  q: "Wie wird die AHV-Rente für einen Grenzgänger berechnet?",
- a: "Die AHV-Rente basiert auf Beitragsjahren und dem durchschnittlichen Karriereeinkommen. Eine Vollrente (44 Beitragsjahre) liegt zwischen CHF 1.260 und CHF 2.520/Monat (2026). Fehlende Jahre reduzieren die Rente um 1/44 pro Lückenjahr. Schweizerische und italienische Beitragszeiten können gemäss dem bilateralen Abkommen zusammengerechnet werden. Selbst wenige Jahre AHV-Beiträge begründen dank der Zusammenrechnung mit INPS-Zeiten einen Rentenanspruch."
+ a: "Die AHV-Rente basiert auf Beitragsjahren und dem durchschnittlichen Karriereeinkommen. Eine Vollrente (44 Beitragsjahre) liegt zwischen CHF 1.260 und CHF 2.520/Monat (2026; ab 2027 CHF 1.280 bis 2.560), dazu ab Dezember 2026 eine 13. Monatsrente. Fehlende Jahre reduzieren die Rente um 1/44 pro Lückenjahr. Schweizerische und italienische Beitragszeiten können gemäss dem bilateralen Abkommen zusammengerechnet werden. Selbst wenige Jahre AHV-Beiträge begründen dank der Zusammenrechnung mit INPS-Zeiten einen Rentenanspruch."
  },
  fr: {
  q: "Comment la rente AVS est-elle calculée pour un frontalier ?",
- a: "La rente AVS est basée sur les années de cotisation et le revenu moyen de carrière. Une rente complète (44 ans de cotisations) varie de CHF 1 260 à CHF 2 520/mois (2026). Les années manquantes réduisent la rente de 1/44 par année lacunaire. Les périodes de cotisation suisses et italiennes peuvent être totalisées en vertu de l'accord bilatéral. Même quelques années de cotisations AVS génèrent un droit à la retraite grâce à la totalisation avec les périodes INPS."
+ a: "La rente AVS est basée sur les années de cotisation et le revenu moyen de carrière. Une rente complète (44 ans de cotisations) varie de CHF 1 260 à CHF 2 520/mois (2026 ; CHF 1 280 à 2 560 dès 2027), plus une 13e rente mensuelle dès décembre 2026. Les années manquantes réduisent la rente de 1/44 par année lacunaire. Les périodes de cotisation suisses et italiennes peuvent être totalisées en vertu de l'accord bilatéral. Même quelques années de cotisations AVS génèrent un droit à la retraite grâce à la totalisation avec les périodes INPS."
  }
  },
 
@@ -884,15 +884,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Cos'è il collaudo MFK e quanto costa?": {
  en: {
  q: "What is the MFK inspection and how much does it cost?",
- a: "The MFK (Motorfahrzeugkontrolle) is the mandatory Swiss vehicle inspection, equivalent to the Italian MOT. It costs approximately CHF 50–80. It checks brakes, lights, emissions, tyres, and general safety. For cars imported from Italy, compliance with Swiss standards is also verified."
+ a: "The MFK (Motorfahrzeugkontrolle) is the mandatory Swiss vehicle inspection, equivalent to the Italian MOT: it checks brakes, lights, emissions, tyres and safety. In Ticino the inspection fee for a car is CHF 80, plus a supplement of CHF 20 to 500 for imported vehicles. Source: cantonal regulation 760.510, as of August 2026."
  },
  de: {
  q: "Was ist die MFK-Prüfung und was kostet sie?",
- a: "Die MFK (Motorfahrzeugkontrolle) ist die obligatorische Schweizer Fahrzeugprüfung. Sie kostet ca. CHF 50–80. Geprüft werden Bremsen, Beleuchtung, Emissionen, Reifen und allgemeine Sicherheit. Bei aus Italien importierten Fahrzeugen wird auch die Konformität mit den Schweizer Normen überprüft."
+ a: "Die MFK (Motorfahrzeugkontrolle) ist die obligatorische Schweizer Fahrzeugprüfung: Geprüft werden Bremsen, Beleuchtung, Emissionen, Reifen und Sicherheit. Im Tessin beträgt die Prüfgebühr für ein Auto CHF 80, dazu kommt für importierte Fahrzeuge ein Zuschlag von CHF 20 bis 500. Quelle: kantonale Verordnung 760.510, Stand August 2026."
  },
  fr: {
  q: "Qu'est-ce que le contrôle technique MFK et combien coûte-t-il ?",
- a: "Le MFK (Motorfahrzeugkontrolle) est le contrôle technique obligatoire suisse, équivalent du contrôle technique italien. Il coûte environ CHF 50 à 80. Il vérifie les freins, l'éclairage, les émissions, les pneus et la sécurité générale. Pour les voitures importées d'Italie, la conformité aux normes suisses est aussi vérifiée."
+ a: "Le MFK (Motorfahrzeugkontrolle) est le contrôle technique obligatoire suisse : il vérifie les freins, l'éclairage, les émissions, les pneus et la sécurité. Au Tessin, l'émolument d'examen d'une voiture est de CHF 80, plus un supplément de CHF 20 à 500 pour les véhicules importés. Source : règlement cantonal 760.510, état août 2026."
  }
  },
 
@@ -900,15 +900,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Quanto costa l'assicurazione auto in Svizzera rispetto all'Italia?": {
  en: {
  q: "How much does car insurance cost in Switzerland compared to Italy?",
- a: "Swiss liability insurance costs on average CHF 800–1,500/year, similar or slightly more expensive than Italy. The Italian bonus-malus record is not recognized, so you often start from an intermediate class. The cheapest insurers in Ticino are generally Smile.direct and Vaudoise."
+ a: "The liability premium depends on the car, your age, canton, claims history and deductible: there is no single figure, so compare several quotes. The Italian bonus-malus class does not transfer automatically: some insurers take the claims certificate into account, so ask your Italian insurer for it."
  },
  de: {
  q: "Was kostet die Autoversicherung in der Schweiz im Vergleich zu Italien?",
- a: "Die Schweizer Haftpflichtversicherung kostet durchschnittlich CHF 800–1.500/Jahr, ähnlich oder etwas teurer als in Italien. Das italienische Bonus-Malus-System wird nicht anerkannt, daher startet man oft in einer mittleren Klasse. Die günstigsten Versicherer im Tessin sind in der Regel Smile.direct und Vaudoise."
+ a: "Die Haftpflichtprämie hängt von Fahrzeug, Alter, Kanton, Schadenverlauf und Selbstbehalt ab: Eine für alle gültige Zahl gibt es nicht, holen Sie mehrere Offerten ein. Der italienische Bonus-Malus wird nicht automatisch übernommen: Einige Versicherer berücksichtigen die Schadenbestätigung, verlangen Sie diese bei Ihrer italienischen Versicherung."
  },
  fr: {
  q: "Combien coûte l'assurance automobile en Suisse par rapport à l'Italie ?",
- a: "L'assurance RC suisse coûte en moyenne CHF 800 à 1 500/an, similaire ou légèrement plus chère qu'en Italie. Le bonus-malus italien n'est pas reconnu, on commence donc souvent dans une classe intermédiaire. Les assureurs les moins chers au Tessin sont généralement Smile.direct et Vaudoise."
+ a: "La prime RC dépend du véhicule, de l'âge, du canton, des sinistres et de la franchise : aucun chiffre ne vaut pour tous, comparez plusieurs offres. Le bonus-malus italien n'est pas repris automatiquement : certains assureurs tiennent compte de l'attestation de sinistralité, demandez-la à votre assureur italien."
  }
  },
 
@@ -1797,15 +1797,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Come si calcola la pensione di un frontaliere?": {
  en: {
  q: "How is a cross-border worker's pension calculated?",
- a: "A cross-border worker's pension has 3 components: Swiss AVS (1st pillar, max CHF 2,520/month with 44 years of contributions), LPP (2nd pillar, depends on accumulated contributions), and Italian INPS (for years worked in Italy). The Swiss and Italian contribution periods can be totalized."
+ a: "A cross-border worker's pension has 3 components: Swiss AVS (1st pillar, max CHF 2,520/month in 2026 and 2,560 from 2027 with 44 years of contributions), LPP (2nd pillar, depends on accumulated contributions), and Italian INPS (for years worked in Italy). The Swiss and Italian contribution periods can be totalized."
  },
  de: {
  q: "Wie wird die Rente eines Grenzgängers berechnet?",
- a: "Die Rente eines Grenzgängers hat 3 Komponenten: Schweizer AHV (1. Säule, max. CHF 2.520/Monat bei 44 Beitragsjahren), BVG (2. Säule, abhängig von den angesammelten Beiträgen) und italienische INPS (für in Italien gearbeitete Jahre). Die Schweizer und italienischen Beitragszeiten können zusammengerechnet werden."
+ a: "Die Rente eines Grenzgängers hat 3 Komponenten: Schweizer AHV (1. Säule, max. CHF 2.520/Monat 2026 und 2.560 ab 2027 bei 44 Beitragsjahren), BVG (2. Säule, abhängig von den angesammelten Beiträgen) und italienische INPS (für in Italien gearbeitete Jahre). Die Schweizer und italienischen Beitragszeiten können zusammengerechnet werden."
  },
  fr: {
  q: "Comment est calculée la retraite d'un frontalier ?",
- a: "La retraite d'un frontalier comporte 3 composantes : l'AVS suisse (1er pilier, max CHF 2 520/mois avec 44 ans de cotisations), la LPP (2e pilier, selon les cotisations accumulées) et l'INPS italienne (pour les années travaillées en Italie). Les périodes de cotisation suisses et italiennes peuvent être totalisées."
+ a: "La retraite d'un frontalier comporte 3 composantes : l'AVS suisse (1er pilier, max CHF 2 520/mois en 2026 et 2 560 dès 2027 avec 44 ans de cotisations), la LPP (2e pilier, selon les cotisations accumulées) et l'INPS italienne (pour les années travaillées en Italie). Les périodes de cotisation suisses et italiennes peuvent être totalisées."
  }
  },
 

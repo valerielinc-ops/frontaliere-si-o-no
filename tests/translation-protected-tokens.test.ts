@@ -609,6 +609,8 @@ describe('local-mt mop-up (Argos tier) — the third writer uses the same exit p
     // cache del giudice: funzione pura.
     // `writeMopupSlice` e' il confine sincrono gia' coperto dal test dedicato;
     // definirlo all'import non scrive nessun dato.
+    // `queueLanguageRefresh` mette in coda i corpi nella lingua sbagliata:
+    // riceve candidati e mappa dei target, non legge ne' scrive file.
     expect(Object.keys(mopup).sort()).toEqual([
       'MOPUP_TRAFFIC_LANE',
       'buildMopupRequest',
@@ -628,6 +630,7 @@ describe('local-mt mop-up (Argos tier) — the third writer uses the same exit p
       'orderMopupJobsByTraffic',
       'orderMopupRequestsTitleFirst',
       'overwriteQueueBudget',
+      'queueLanguageRefresh',
       'queueableMopupSlots',
       'readOverwriteRollback',
       'recordOverwriteRollback',

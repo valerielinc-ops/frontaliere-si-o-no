@@ -32,6 +32,7 @@ import {
   renderFastBatchWithinCap,
   runShardPushes,
   FAST_LANE_HISTORY_CAP,
+  MAX_FILLED_PAGES_PER_RUN,
   SHARD_PUSH_CONCURRENCY,
   startLeaseHeartbeat,
   validateFirstPartyAssets,
@@ -875,7 +876,7 @@ describe("jobs fast-publish HTML asset contract", () => {
     const blocked = Array.from({ length: 30 }, (_, i) => ({
       id: `blocked-${i}`, job: { section: "vallese" },
     }));
-    const free = Array.from({ length: 30 }, (_, i) => ({
+    const free = Array.from({ length: 300 }, (_, i) => ({
       id: `free-${i}`, job: { section: "ticino" },
     }));
     const readHistory = vi.fn(async ({ section }: { section: string }) => section === "vallese" ? 50 : 49);
@@ -894,8 +895,8 @@ describe("jobs fast-publish HTML asset contract", () => {
           scopeForRoute: (section: string) => ({ section, locale: "de" }),
         },
       );
-      expect(selected).toEqual(free.slice(0, 28));
-      expect(selected.length * pagesPerOffer + hubPages.length).toBe(200);
+      expect(selected).toEqual(free.slice(0, 178));
+      expect(selected.length * pagesPerOffer + hubPages.length).toBe(MAX_FILLED_PAGES_PER_RUN);
       expect(readHistory.mock.calls).toEqual([
         [{ section: "vallese", locale: "de" }],
         [{ section: "ticino", locale: "de" }],
@@ -928,10 +929,42 @@ describe("jobs fast-publish HTML asset contract", () => {
           },
         },
       );
-      expect(selected).toEqual(free.slice(0, 50));
+      expect(selected).toEqual(free);
       expect(log).toHaveBeenCalledWith(
         "[jobs-fast] skipped-at-selection offers=37 reason=shard-writer-busy shards=zurigo-en",
       );
+    } finally {
+      log.mockRestore();
+    }
+  });
+
+  // Run 51511532144 published 46 offers with 1654 new ones queued. More offers on
+  // the same shards need no other lease, push or Pages build.
+  it("fills the batch with offers on the shards it already opens, and opens no other", async () => {
+    // Newest first: one new Bern offer every two, then one from a different canton.
+    const bern = Array.from({ length: 400 }, (_, i) => ({ id: `be-${i}`, job: { section: "berna" }, recentNew: true }));
+    const others = Array.from({ length: 400 }, (_, i) => ({
+      id: `other-${i}`, job: { section: `shard-${i}` }, recentNew: true,
+    }));
+    const queue = bern.flatMap((offer, i) => [offer, others[i]]);
+    const log = vi.spyOn(console, "log").mockImplementation(() => {});
+    try {
+      const selected = await selectBatch(queue, () => 4, () => [], {
+        cap: 50,
+        readHistory: async () => 1,
+        routesForCandidate: ({ job }: (typeof queue)[number]) => ACTIVE_JOB_PAGE_LOCALES.map((locale) => `${job.section}:${locale}`),
+        scopeForRoute: (route: string) => {
+          const [section, locale] = route.split(":");
+          return { section, locale };
+        },
+      });
+      // The first 50 offers are the ones the lane has always taken.
+      expect(selected.slice(0, 50)).toEqual(queue.slice(0, 50));
+      expect(selected.slice(50)).toEqual(bern.slice(25, 175));
+      expect(selected.length * 4).toBe(MAX_FILLED_PAGES_PER_RUN);
+      expect(log).toHaveBeenCalledWith(expect.stringContaining(
+        "batch-split offers=200 recent_new=200 backlog=0 backlog_share_pct=0 filled_on_open_shards=150 ",
+      ));
     } finally {
       log.mockRestore();
     }
@@ -1025,7 +1058,7 @@ describe("jobs fast-publish HTML asset contract", () => {
         expect(old / size).toBeGreaterThanOrEqual(0.2);
       }
       expect(logs).toContain(
-        "[jobs-fast] batch-split offers=50 recent_new=40 backlog=10 backlog_share_pct=20 queued_recent_new=500 queued_backlog=500",
+        "[jobs-fast] batch-split offers=50 recent_new=40 backlog=10 backlog_share_pct=20 filled_on_open_shards=0 queued_recent_new=500 queued_backlog=500",
       );
     });
 
@@ -1044,8 +1077,9 @@ describe("jobs fast-publish HTML asset contract", () => {
           [/^old-1?\d$/u.test(id) ? "full" : "free"],
         scopeForRoute: (section: string) => ({ section, locale: "it" }),
       });
-      expect(recent).toHaveLength(40);
-      expect(backlog).toEqual(Array.from({ length: 10 }, (_, i) => `old-${i + 20}`));
+      // The offers that fill the batch keep the same share.
+      expect(recent).toHaveLength(160);
+      expect(backlog).toEqual(Array.from({ length: 40 }, (_, i) => `old-${i + 20}`));
     });
   });
 
@@ -1335,7 +1369,7 @@ describe("fast publisher output cap", () => {
   it("passes only the oldest fitting render to publication", async () => {
     const candidates = ["oldest", "middle", "newest"].map((id) => ({ id }));
     const render = vi.fn(async (batch: typeof candidates) => ({
-      pages: batch.flatMap(({ id }) => Array.from({ length: 80 }, () => ({ id }))),
+      pages: batch.flatMap(({ id }) => Array.from({ length: 300 }, () => ({ id }))),
       hubUpdates: [{}],
     }));
     const publish = vi.fn();
@@ -1345,15 +1379,15 @@ describe("fast publisher output cap", () => {
     expect(render.mock.calls.map(([attempt]) => attempt.map(({ id }) => id))).toEqual([
       ["oldest", "middle", "newest"], ["oldest"],
     ]);
-    expect(pageCount).toBe(81);
+    expect(pageCount).toBe(301);
     expect(publish).toHaveBeenCalledExactlyOnceWith(receipt, [candidates[0]]);
     expect(candidates.map(({ id }) => id)).toEqual(["oldest", "middle", "newest"]);
   });
 
   it("fails when the actual singleton still exceeds the cap", async () => {
-    const render = vi.fn(async () => ({ pages: Array(200), hubUpdates: [{}] }));
+    const render = vi.fn(async () => ({ pages: Array(MAX_FILLED_PAGES_PER_RUN), hubUpdates: [{}] }));
     await expect(renderFastBatchWithinCap([{ id: "oldest" }], render))
-      .rejects.toThrow("output page cap exceeded (201 > 200)");
+      .rejects.toThrow("output page cap exceeded (801 > 800)");
     expect(render).toHaveBeenCalledOnce();
   });
 });
