@@ -339,11 +339,11 @@ const CarTransferGuide: React.FC = () => {
  <div className="space-y-3 text-sm">
  <div className="flex justify-between items-center py-2 border-b border-edge">
  <span className="text-subtle">{t('carTransfer.plates.costPlate')}</span>
- <span className="font-bold text-strong">CHF 30–50</span>
+ <span className="font-bold text-strong">CHF 40</span>
  </div>
  <div className="flex justify-between items-center py-2 border-b border-edge">
  <span className="text-subtle">{t('carTransfer.plates.costLicenseDoc')}</span>
- <span className="font-bold text-strong">CHF 50–80</span>
+ <span className="font-bold text-strong">CHF 50</span>
  </div>
  <div className="flex justify-between items-center py-2 border-b border-edge">
  <span className="text-subtle">{t('carTransfer.plates.costVignette')}</span>
@@ -492,12 +492,12 @@ const CarTransferGuide: React.FC = () => {
  { item: t('carTransfer.costs.importVatItem'), amount: t('carTransfer.costs.importVatAmount'), note: t('carTransfer.costs.importVatNote') },
  { item: t('carTransfer.costs.customsDutyItem'), amount: t('carTransfer.costs.customsDutyAmount'), note: t('carTransfer.costs.customsDutyNote') },
  { item: t('carTransfer.costs.assessmentProofItem'), amount: t('carTransfer.costs.assessmentProofAmount'), note: t('carTransfer.costs.assessmentProofNote') },
- { item: t('carTransfer.costs.row2Item'), amount: 'CHF 60\u2013100', note: t('carTransfer.costs.row2Note') },
- { item: t('carTransfer.costs.row3Item'), amount: 'CHF 30\u201350', note: t('carTransfer.costs.row3Note') },
- { item: t('carTransfer.costs.row4Item'), amount: 'CHF 50\u201380', note: t('carTransfer.costs.row4Note') },
+ { item: t('carTransfer.costs.row2Item'), amount: 'CHF 80 + 20\u2013500', note: t('carTransfer.costs.row2Note') },
+ { item: t('carTransfer.costs.row3Item'), amount: 'CHF 40', note: t('carTransfer.costs.row3Note') },
+ { item: t('carTransfer.costs.row4Item'), amount: 'CHF 50', note: t('carTransfer.costs.row4Note') },
  { item: t('carTransfer.costs.row5Item'), amount: 'CHF 40', note: t('carTransfer.costs.row5Note') },
  { item: t('carTransfer.costs.row6Item'), amount: t('carTransfer.costs.row6Amount'), note: t('carTransfer.costs.row6Note') },
- { item: t('carTransfer.costs.row7Item'), amount: 'CHF 35', note: t('carTransfer.costs.row7Note') },
+ { item: t('carTransfer.costs.row7Item'), amount: t('carTransfer.costs.row7Amount'), note: t('carTransfer.costs.row7Note') },
  ]}
  />
  <p className="mt-4 rounded-xl bg-accent-subtle p-4 text-sm text-accent">{t('carTransfer.costs.noUniversalTotal')}</p>

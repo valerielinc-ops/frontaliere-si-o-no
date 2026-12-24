@@ -2690,7 +2690,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "totalTime": "PT30M",
  "step": [
  { "@type": "HowToStep", "name": "Assicurazione svizzera", "text": "Stipulare un'assicurazione RC con una compagnia svizzera" },
- { "@type": "HowToStep", "name": "Sdoganamento", "text": "Dichiarare il veicolo alla dogana svizzera; come masserizia di trasloco si usa il modulo 18.44" },
+ { "@type": "HowToStep", "name": "Sdoganamento", "text": "Dichiarare il veicolo al primo passaggio del confine, a un ufficio doganale svizzero presidiato; come masserizia di trasloco si usa il modulo 18.44" },
  { "@type": "HowToStep", "name": "Collaudo MFK", "text": "Superare il controllo tecnico svizzero presso la Sezione della Circolazione" },
  { "@type": "HowToStep", "name": "Immatricolazione", "text": "Richiedere le targhe svizzere cantonali" },
  { "@type": "HowToStep", "name": "Cambio patente", "text": "Convertire la patente italiana in patente svizzera entro 12 mesi" }
@@ -2729,7 +2729,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Cos'è il collaudo MFK e quanto costa?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "L'MFK (Motorfahrzeugkontrolle) è il controllo tecnico obbligatorio svizzero, equivalente alla revisione italiana. Costa circa CHF 50-80. Verifica freni, luci, emissioni, pneumatici e sicurezza generale. Per auto importate dall'Italia, controllano anche la conformità alle norme svizzere."
+ "text": "L'MFK (Motorfahrzeugkontrolle) è il controllo tecnico obbligatorio svizzero, equivalente alla revisione italiana: verifica freni, luci, emissioni, pneumatici e sicurezza. In Ticino la tassa d'esame per un'automobile è di CHF 80, più un supplemento da CHF 20 a 500 per i veicoli importati. Fonte: regolamento cantonale 760.510, stato agosto 2026."
  }
  },
  {
@@ -2737,7 +2737,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Quanto costa l'assicurazione auto in Svizzera rispetto all'Italia?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "L'assicurazione RC svizzera costa mediamente CHF 800-1.500/anno, simile o leggermente più cara dell'Italia. Il bonus-malus italiano non viene riconosciuto, quindi si parte spesso da una classe intermedia. Le compagnie più economiche in Ticino sono generalmente Smile.direct e Vaudoise."
+ "text": "Il premio della RC dipende da veicolo, età, cantone, sinistri e franchigia: non c'è una cifra valida per tutti, confronta più preventivi. Il bonus-malus italiano non passa in automatico: alcune compagnie tengono conto dell'attestato di rischio, chiedilo alla tua assicurazione italiana."
  }
  }
  ]

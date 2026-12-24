@@ -884,15 +884,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Cos'è il collaudo MFK e quanto costa?": {
  en: {
  q: "What is the MFK inspection and how much does it cost?",
- a: "The MFK (Motorfahrzeugkontrolle) is the mandatory Swiss vehicle inspection, equivalent to the Italian MOT. It costs approximately CHF 50–80. It checks brakes, lights, emissions, tyres, and general safety. For cars imported from Italy, compliance with Swiss standards is also verified."
+ a: "The MFK (Motorfahrzeugkontrolle) is the mandatory Swiss vehicle inspection, equivalent to the Italian MOT: it checks brakes, lights, emissions, tyres and safety. In Ticino the inspection fee for a car is CHF 80, plus a supplement of CHF 20 to 500 for imported vehicles. Source: cantonal regulation 760.510, as of August 2026."
  },
  de: {
  q: "Was ist die MFK-Prüfung und was kostet sie?",
- a: "Die MFK (Motorfahrzeugkontrolle) ist die obligatorische Schweizer Fahrzeugprüfung. Sie kostet ca. CHF 50–80. Geprüft werden Bremsen, Beleuchtung, Emissionen, Reifen und allgemeine Sicherheit. Bei aus Italien importierten Fahrzeugen wird auch die Konformität mit den Schweizer Normen überprüft."
+ a: "Die MFK (Motorfahrzeugkontrolle) ist die obligatorische Schweizer Fahrzeugprüfung: Geprüft werden Bremsen, Beleuchtung, Emissionen, Reifen und Sicherheit. Im Tessin beträgt die Prüfgebühr für ein Auto CHF 80, dazu kommt für importierte Fahrzeuge ein Zuschlag von CHF 20 bis 500. Quelle: kantonale Verordnung 760.510, Stand August 2026."
  },
  fr: {
  q: "Qu'est-ce que le contrôle technique MFK et combien coûte-t-il ?",
- a: "Le MFK (Motorfahrzeugkontrolle) est le contrôle technique obligatoire suisse, équivalent du contrôle technique italien. Il coûte environ CHF 50 à 80. Il vérifie les freins, l'éclairage, les émissions, les pneus et la sécurité générale. Pour les voitures importées d'Italie, la conformité aux normes suisses est aussi vérifiée."
+ a: "Le MFK (Motorfahrzeugkontrolle) est le contrôle technique obligatoire suisse : il vérifie les freins, l'éclairage, les émissions, les pneus et la sécurité. Au Tessin, l'émolument d'examen d'une voiture est de CHF 80, plus un supplément de CHF 20 à 500 pour les véhicules importés. Source : règlement cantonal 760.510, état août 2026."
  }
  },
 
@@ -900,15 +900,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Quanto costa l'assicurazione auto in Svizzera rispetto all'Italia?": {
  en: {
  q: "How much does car insurance cost in Switzerland compared to Italy?",
- a: "Swiss liability insurance costs on average CHF 800–1,500/year, similar or slightly more expensive than Italy. The Italian bonus-malus record is not recognized, so you often start from an intermediate class. The cheapest insurers in Ticino are generally Smile.direct and Vaudoise."
+ a: "The liability premium depends on the car, your age, canton, claims history and deductible: there is no single figure, so compare several quotes. The Italian bonus-malus class does not transfer automatically: some insurers take the claims certificate into account, so ask your Italian insurer for it."
  },
  de: {
  q: "Was kostet die Autoversicherung in der Schweiz im Vergleich zu Italien?",
- a: "Die Schweizer Haftpflichtversicherung kostet durchschnittlich CHF 800–1.500/Jahr, ähnlich oder etwas teurer als in Italien. Das italienische Bonus-Malus-System wird nicht anerkannt, daher startet man oft in einer mittleren Klasse. Die günstigsten Versicherer im Tessin sind in der Regel Smile.direct und Vaudoise."
+ a: "Die Haftpflichtprämie hängt von Fahrzeug, Alter, Kanton, Schadenverlauf und Selbstbehalt ab: Eine für alle gültige Zahl gibt es nicht, holen Sie mehrere Offerten ein. Der italienische Bonus-Malus wird nicht automatisch übernommen: Einige Versicherer berücksichtigen die Schadenbestätigung, verlangen Sie diese bei Ihrer italienischen Versicherung."
  },
  fr: {
  q: "Combien coûte l'assurance automobile en Suisse par rapport à l'Italie ?",
- a: "L'assurance RC suisse coûte en moyenne CHF 800 à 1 500/an, similaire ou légèrement plus chère qu'en Italie. Le bonus-malus italien n'est pas reconnu, on commence donc souvent dans une classe intermédiaire. Les assureurs les moins chers au Tessin sont généralement Smile.direct et Vaudoise."
+ a: "La prime RC dépend du véhicule, de l'âge, du canton, des sinistres et de la franchise : aucun chiffre ne vaut pour tous, comparez plusieurs offres. Le bonus-malus italien n'est pas repris automatiquement : certains assureurs tiennent compte de l'attestation de sinistralité, demandez-la à votre assureur italien."
  }
  },
 
