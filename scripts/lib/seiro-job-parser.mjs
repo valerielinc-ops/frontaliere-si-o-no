@@ -2,7 +2,7 @@
 /**
  * SEIRO GmbH job parser — Fetcher and job builder.
  *
- * Source: https://seiro.ch/gesundheitswesen/aerzte
+ * Source: https://seiro.ch/gesundheitswesen/aerzte, listed by /api/vacancies?taxonomies=8
  *
  * Exports the 4 required functions for the crawler template:
  *   - fetchAllSeiroJobs()  — Fetch and parse all jobs
@@ -16,6 +16,7 @@ import { slugify, stripHtml } from './crawler-template.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { mergeSourcePostingDates } from './source-posting-date.mjs';
 import { copySpecFetchMetadata, loadSpec, runSpecInProduction } from './prospector/spec-crawler.mjs';
+import { extractDetailFields, isSufficientVacancyDescription } from './prospector/extract.mjs';
 import {
   sourceBackedSwissGeographyFields,
   resolveSpecRowSwissGeography,
@@ -37,6 +38,38 @@ function normalize(value = '') {
 
 function normalizeSpace(s = '') {
   return String(s || '').replace(/\s+/g, ' ').trim();
+}
+
+/**
+ * The listing page shows 20 ads and loads the rest from this API, which the
+ * seed address reads in one request. A second page would be a truncated
+ * listing, so it fails the run.
+ */
+export function extractSeiroListingCandidates(body = '') {
+  const data = JSON.parse(body);
+  if (!Array.isArray(data?.records) || data.lastPage > 1) {
+    throw new Error('[seiro] the vacancy API did not return the whole listing');
+  }
+  return data.records
+    .filter((record) => record?.title && /^\/[a-z0-9-]+$/i.test(String(record.path || '')))
+    .map((record) => ({
+      title: String(record.title).trim(),
+      url: `https://seiro.ch/jobs${record.path}`,
+      location: String(record.location || '').trim(),
+      via: 'seiro-vacancy-api',
+    }));
+}
+
+/**
+ * A vacancy page has no JobPosting and often no heading over its text, so the
+ * generic reader finds nothing: the text is the CMS block of the page. Ads on
+ * the first screen of the listing used to take it from there instead.
+ */
+export function extractSeiroDetailFields(html, url, opts) {
+  const fields = extractDetailFields(html, url, opts);
+  if (isSufficientVacancyDescription(fields.description)) return fields;
+  const block = /<div class="prose [^"]*\bcontent\b[^"]*"[^>]*>([\s\S]*?)<\/div>/.exec(String(html))?.[1];
+  return block ? { ...fields, description: stripHtml(block) } : fields;
 }
 
 /* ── Company Matchers ──────────────────────────────────────── */
@@ -112,7 +145,10 @@ function detectEmploymentType(text = '') {
  */
 async function fetchJobListings() {
   const spec = loadSpec(SEIRO_KEY);
-  return runSpecInProduction(spec);
+  return runSpecInProduction(spec, {
+    listingExtractor: extractSeiroListingCandidates,
+    detailExtractor: extractSeiroDetailFields,
+  });
 }
 
 /**

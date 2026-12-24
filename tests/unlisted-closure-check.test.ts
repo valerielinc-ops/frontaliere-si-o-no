@@ -52,6 +52,14 @@ describe('probeVacancyPage', () => {
     await expect(probeWith('<h1>Fachperson Betreuung 1</h1>')).resolves.toMatchObject({ state: 'unknown' });
   });
 
+  it('reads an umantis page from the application link of the same vacancy', async () => {
+    const page = (vacancy: number) => `<div>Fachperson</div><a href="/Vacancies/${vacancy}/Application/CheckLogin/1">Weiter</a>`;
+    vi.stubGlobal('fetch', vi.fn(async () => new Response(page(2600), { status: 200 })));
+    const at = (vacancy: number) => probeVacancyPage(job(1, { url: `https://recruitingapp-1.umantis.com/Vacancies/${vacancy}/Description/1` }), { now });
+    await expect(at(2600)).resolves.toMatchObject({ state: 'open' });
+    await expect(at(2601)).resolves.toMatchObject({ state: 'unknown' });
+  });
+
   it('reads a closure', async () => {
     await expect(probeWith('', 404)).resolves.toMatchObject({ state: 'closed' });
     await expect(probeWith('', 410)).resolves.toMatchObject({ state: 'closed' });

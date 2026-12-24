@@ -1732,6 +1732,9 @@ export function normalizeSpecPagination(spec) {
     : [];
   const selfNextIsTerminal = raw.selfNextIsTerminal === true;
   const countDuplicateRowsForCoverage = raw.countDuplicateRowsForCoverage === true;
+  const nextHrefAttribute = /^data-[a-z-]+$/.test(String(raw.nextHrefAttribute || ''))
+    ? raw.nextHrefAttribute
+    : '';
   return {
     maxPages,
     minCoverage,
@@ -1743,6 +1746,7 @@ export function normalizeSpecPagination(spec) {
     pageStateParams,
     selfNextIsTerminal,
     countDuplicateRowsForCoverage,
+    nextHrefAttribute,
   };
 }
 
@@ -1925,7 +1929,29 @@ export function findNextListingPageUrl(html, pageUrl, pagination) {
     if (samePageFragment) continue;
     return next.href;
   }
-  return findNumberedNextListingPageUrl(html, current.href, pagination);
+  return findDeclaredNextListingPageUrl(html, current, pagination)
+    || findNumberedNextListingPageUrl(html, current.href, pagination);
+}
+
+/**
+ * The next address a source keeps in a `data-` attribute instead of a link
+ * (`pagination.nextHrefAttribute`, Umantis tables). Their last page still
+ * declares one, which leads back to the first: the listing ends once the rows
+ * shown reach the table's `TableTotalLines` (absent on page one).
+ */
+function findDeclaredNextListingPageUrl(html, current, pagination) {
+  if (!pagination?.nextHrefAttribute) return null;
+  const shown = Number(/\bdata-pagination-to\s*=\s*"(\d+)"/i.exec(String(html || ''))?.[1]);
+  const total = Number(/\bTableTotalLines&quot;:&quot;(\d+)/.exec(String(html || ''))?.[1]);
+  if (shown >= total) return null;
+  const target = new RegExp(`\\b${pagination.nextHrefAttribute}\\s*=\\s*"([^"]+)"`, 'i')
+    .exec(String(html || ''))?.[1];
+  if (!target) return null;
+  let next;
+  try { next = new URL(target.replace(/&amp;/g, '&'), current); } catch { return null; }
+  if (next.origin !== current.origin) return null;
+  next.hash = '';
+  return next.href === current.href ? null : next.href;
 }
 
 /**

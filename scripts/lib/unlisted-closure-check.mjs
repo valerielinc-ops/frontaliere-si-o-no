@@ -75,6 +75,12 @@ export async function probeVacancyPage(job, { now = Date.now(), validate = valid
   if (postings.length === 0 && headings(html).some(matches) && APPLY_CONTROL.test(html)) {
     return { state: 'open', reason: 'title-and-apply-on-page' };
   }
+  // Umantis pages have neither structured data nor a heading: the link to the
+  // application form of this very vacancy is the sign that it takes candidates.
+  const vacancy = String(job.url).match(/\/Vacancies\/(\d+)\//)?.[1];
+  if (postings.length === 0 && vacancy && html.includes(`/Vacancies/${vacancy}/Application`)) {
+    return { state: 'open', reason: 'application-link-on-page' };
+  }
   return { state: 'unknown', reason: 'vacancy-not-shown' };
 }
 

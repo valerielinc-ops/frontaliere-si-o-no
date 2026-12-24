@@ -5,7 +5,7 @@
   "platform": "",
   "mode": "template",
   "seedUrls": [
-    "https://seiro.ch/gesundheitswesen/aerzte"
+    "https://seiro.ch/api/vacancies?taxonomies=8"
   ],
   "detailTemplate": "/jobs/*",
   "detailEnrichment": true,
