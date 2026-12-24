@@ -1,7 +1,7 @@
 {
   "crawlerKey": "bcv",
-  "assembledAt": "2026-12-24T11:11:28.506Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-24T22:38:48.412Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
       "id": "bcv-d95eeda95728",
@@ -34,7 +34,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Auditrice-ou-auditeur-manager-TIC-et-Cyber/1456103033/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:11:23.832Z",
+      "crawledAt": "2026-12-24T22:38:35.322Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -88,7 +88,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T11:11:23.832Z",
+      "validThrough": "2027-02-10T22:38:35.322Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -122,7 +122,7 @@
       "url": "https://jobs.bcv.ch/job/Aigle-Responsable-r%C3%A9gionale-ou-Responsable-r%C3%A9gional-PME-R%C3%A9gion-Chablais/1434865933/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:11:23.430Z",
+      "crawledAt": "2026-12-24T22:38:34.900Z",
       "addressLocality": "Aigle",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -172,7 +172,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:11:23.430Z",
+      "validThrough": "2027-01-23T22:38:34.900Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -206,7 +206,7 @@
       "url": "https://jobs.bcv.ch/job/Pully-Conseill%C3%A8re-ou-Conseiller-bancaire-%28r%C3%A9gion-Lavaux%29/1467797733/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:11:22.982Z",
+      "crawledAt": "2026-12-24T22:38:34.440Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -256,7 +256,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T11:11:22.982Z",
+      "validThrough": "2027-03-19T22:38:34.440Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -290,7 +290,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Corporate-Sales-Rates-&-FX/1277101301/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:11:22.528Z",
+      "crawledAt": "2026-12-24T22:38:34.015Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -313,7 +313,8 @@
       "sfJobId": "1277101301",
       "previousSlugsByLocale": {
         "fr": [
-          "corporate-sales-rates-fx-bcv-lausanne"
+          "corporate-sales-rates-fx-bcv-lausanne",
+          "fx-vendite-banque-cantonale-vaudoise-lausanne"
         ],
         "it": [
           "fx-sales-bcv-lausanne",
@@ -321,14 +322,16 @@
         ],
         "en": [
           "fx-sales-banque-cantonale-vaudoise-lausanne",
-          "corporate-sales-rates-fx-bcv-lausanne"
+          "corporate-sales-rates-fx-bcv-lausanne",
+          "fx-vendite-banque-cantonale-vaudoise-lausanne"
         ],
         "de": [
           "fx-sales-bcv-lausanne",
           "unternehmensumsatzraten-fx-banque-cantonale-vaudoise-lausanne",
           "corporate-sales-rates-fx-banque-cantonale-vaudoise-lausanne",
           "firmenkundenvertrieb-zinsen-und-devisen-banque-cantonale-vaudoise-lausanne",
-          "corporate-sales-rates-fx-bcv-lausanne"
+          "corporate-sales-rates-fx-bcv-lausanne",
+          "fx-vendite-banque-cantonale-vaudoise-lausanne"
         ]
       },
       "previousSlugs": [
@@ -354,7 +357,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T11:11:22.528Z",
+      "validThrough": "2027-01-23T22:38:34.015Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -388,7 +391,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Senior-credit-officer-Grandes-Entreprises/1461468933/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:11:22.041Z",
+      "crawledAt": "2026-12-24T22:38:33.575Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -442,7 +445,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T11:11:22.041Z",
+      "validThrough": "2027-03-02T22:38:33.575Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -476,7 +479,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Responsable-de-projets-IT-Cr%C3%A9dit/1460355733/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:11:21.604Z",
+      "crawledAt": "2026-12-24T22:38:33.095Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -537,7 +540,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-23T11:11:21.604Z",
+      "validThrough": "2027-02-22T22:38:33.095Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -571,7 +574,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Experte-ou-expert-en-Business-Controlling/1459193333/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:11:21.187Z",
+      "crawledAt": "2026-12-24T22:38:32.658Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -625,7 +628,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-20T11:11:21.187Z",
+      "validThrough": "2027-02-19T22:38:32.658Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -659,7 +662,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Responsable-du-Secr%C3%A9tariat-g%C3%A9n%C3%A9ral-de-la-BCV/1441409733/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:11:20.758Z",
+      "crawledAt": "2026-12-24T22:38:32.227Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -709,7 +712,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T11:11:20.758Z",
+      "validThrough": "2027-01-23T22:38:32.227Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -743,7 +746,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Analyste-d%C3%A9veloppeur-Java-full-stack-et-front-end-senior-IT-Distribution-Marketing/1414629533/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:11:20.333Z",
+      "crawledAt": "2026-12-24T22:38:31.776Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -793,7 +796,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T11:11:20.333Z",
+      "validThrough": "2027-01-23T22:38:31.776Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -827,7 +830,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Administratrice-ou-Administrateur-Hopex/1455264733/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:11:19.920Z",
+      "crawledAt": "2026-12-24T22:38:31.336Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -883,7 +886,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-05T11:11:19.920Z",
+      "validThrough": "2027-02-04T22:38:31.336Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -917,7 +920,7 @@
       "url": "https://jobs.bcv.ch/job/Vevey-Conseiller-ou-Conseill%C3%A8re-PME-sp%C3%A9cialis%C3%A9%28e%29-R%C3%A9gion-Riviera/1420578833/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:11:19.483Z",
+      "crawledAt": "2026-12-24T22:38:30.903Z",
       "addressLocality": "Vevey",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -967,7 +970,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:11:19.483Z",
+      "validThrough": "2027-01-23T22:38:30.903Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1001,7 +1004,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Compliance-officer-Support-clients-et-blanchiment/1466702733/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:11:19.065Z",
+      "crawledAt": "2026-12-24T22:38:30.482Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1051,7 +1054,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T11:11:19.065Z",
+      "validThrough": "2027-03-18T22:38:30.482Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1085,7 +1088,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Experte-ou-Expert-Oracle-Exadata/1458283933/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:11:18.653Z",
+      "crawledAt": "2026-12-24T22:38:30.014Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1133,7 +1136,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-16T11:11:18.653Z",
+      "validThrough": "2027-02-16T22:38:30.014Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1167,7 +1170,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Stage-de-Master-%2880%29-Infrastructures-IT/1454190133/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:11:18.217Z",
+      "crawledAt": "2026-12-24T22:38:29.554Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1223,7 +1226,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-03T11:11:18.217Z",
+      "validThrough": "2027-02-03T22:38:29.554Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1257,7 +1260,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Experte-ou-expert-en-gestion-des-risques-TIC-&-Cyber/1456125133/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:11:17.808Z",
+      "crawledAt": "2026-12-24T22:38:29.138Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1290,10 +1293,12 @@
           "experte-ou-expert-en-gestion-des-risques-tic-cyber-bcv-lausanne"
         ],
         "de": [
-          "experte-ou-expert-en-gestion-des-risques-tic-cyber-bcv-lausanne"
+          "experte-ou-expert-en-gestion-des-risques-tic-cyber-bcv-lausanne",
+          "ict-cyber-risk-management-expert-banque-cantonale-vaudoise-lausanne"
         ],
         "fr": [
-          "experte-ou-expert-en-gestion-des-risques-tic-cyber-banque-cantonale-vaudoise-lausanne"
+          "experte-ou-expert-en-gestion-des-risques-tic-cyber-banque-cantonale-vaudoise-lausanne",
+          "ict-cyber-risk-management-expert-banque-cantonale-vaudoise-lausanne"
         ]
       },
       "firstSeenAt": "2026-11-12T21:50:06.022Z",
@@ -1311,7 +1316,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T11:11:17.808Z",
+      "validThrough": "2027-02-10T22:38:29.138Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1345,7 +1350,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Cheffe-ou-chef-de-secteur-Back-office-R%C3%A9glementaire-Client/1465535833/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:11:17.413Z",
+      "crawledAt": "2026-12-24T22:38:28.698Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1430,7 +1435,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T11:11:17.413Z",
+      "validThrough": "2027-03-15T22:38:28.698Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1464,7 +1469,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Conseiller-%C3%A8re-ou-conseiller-fiscal-e-senior/1459359533/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:11:16.996Z",
+      "crawledAt": "2026-12-24T22:38:28.227Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1518,7 +1523,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-20T11:11:16.996Z",
+      "validThrough": "2027-02-19T22:38:28.227Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1552,7 +1557,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Conseill%C3%A8re-ou-Conseiller-Private-Banking-International/1457336133/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:11:16.547Z",
+      "crawledAt": "2026-12-24T22:38:27.657Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1616,7 +1621,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-12T11:11:16.547Z",
+      "validThrough": "2027-02-11T22:38:27.657Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1650,7 +1655,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Responsable-de-projets-IT-SAP/1383719133/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:11:16.133Z",
+      "crawledAt": "2026-12-24T22:38:27.211Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1718,7 +1723,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T11:11:16.133Z",
+      "validThrough": "2027-01-23T22:38:27.211Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1752,7 +1757,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Sp%C3%A9cialiste-en-financement-immobilier-Acquisition-et-d%C3%A9veloppement/1282231601/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:11:15.705Z",
+      "crawledAt": "2026-12-24T22:38:26.787Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1804,7 +1809,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T11:11:15.705Z",
+      "validThrough": "2027-01-23T22:38:26.787Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1838,7 +1843,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Gestionnaire-trade-finance/1451512033/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:11:15.229Z",
+      "crawledAt": "2026-12-24T22:38:26.322Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1901,7 +1906,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T11:11:15.229Z",
+      "validThrough": "2027-01-25T22:38:26.322Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1935,7 +1940,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Adjoint-ou-adjointe-de-d%C3%A9partement-Op%C3%A9rations/1465012233/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:11:14.808Z",
+      "crawledAt": "2026-12-24T22:38:25.903Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2020,7 +2025,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T11:11:14.808Z",
+      "validThrough": "2027-03-15T22:38:25.903Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2054,7 +2059,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Conseill%C3%A8re-ou-Conseiller-Senior-Private-Banking-Key-Clients/1242200201/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:11:14.399Z",
+      "crawledAt": "2026-12-24T22:38:25.463Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2119,7 +2124,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T11:11:14.399Z",
+      "validThrough": "2027-01-23T22:38:25.463Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2153,7 +2158,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Sp%C3%A9cialiste-fiscalit%C3%A9-op%C3%A9rationnelle/1468123033/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:11:13.874Z",
+      "crawledAt": "2026-12-24T22:38:25.036Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2174,10 +2179,10 @@
       "requirements": [],
       "requirementsByLocale": {},
       "sfJobId": "1468123033",
+      "previousSlugs": [
+        "specialiste-fiscalite-operationnelle-bcv-lausanne"
+      ],
       "previousSlugsByLocale": {
-        "fr": [
-          "specialiste-fiscalite-operationnelle-bcv-lausanne"
-        ],
         "it": [
           "specialiste-fiscalite-operationnelle-bcv-lausanne"
         ],
@@ -2186,11 +2191,11 @@
         ],
         "de": [
           "specialiste-fiscalite-operationnelle-bcv-lausanne"
+        ],
+        "fr": [
+          "specialiste-fiscalite-operationnelle-bcv-lausanne"
         ]
       },
-      "previousSlugs": [
-        "specialiste-fiscalite-operationnelle-bcv-lausanne"
-      ],
       "firstSeenAt": "2026-12-21T10:29:02.491Z",
       "salaryMin": 85000,
       "salaryMax": 180500,
@@ -2206,7 +2211,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T11:11:13.874Z",
+      "validThrough": "2027-03-21T22:38:25.036Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2240,7 +2245,7 @@
       "url": "https://jobs.bcv.ch/job/Structured-products-sales-for-German-speaking-Switzerland/1456585633/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T11:11:13.445Z",
+      "crawledAt": "2026-12-24T22:38:24.589Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2294,7 +2299,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T11:11:13.445Z",
+      "validThrough": "2027-02-09T22:38:24.589Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2328,7 +2333,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Conseill%C3%A8re-experte-ou-Conseiller-expert-Client%C3%A8le-Immobili%C3%A8re/1455264033/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:11:12.916Z",
+      "crawledAt": "2026-12-24T22:38:24.099Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2382,7 +2387,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-05T11:11:12.916Z",
+      "validThrough": "2027-02-04T22:38:24.099Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2416,7 +2421,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Collaboratrice-ou-collaborateur-Charg%C3%A9%28e%29-de-recherches-judiciaires-%C3%A0-100/1464573733/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:11:12.452Z",
+      "crawledAt": "2026-12-24T22:38:23.640Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2493,7 +2498,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T11:11:12.452Z",
+      "validThrough": "2027-03-15T22:38:23.640Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2527,7 +2532,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Responsable-de-Service-Conseil-Bancaire-%C3%A0-Distance/1449787533/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:11:12.028Z",
+      "crawledAt": "2026-12-24T22:38:23.208Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2581,7 +2586,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T11:11:12.028Z",
+      "validThrough": "2027-01-23T22:38:23.208Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2615,7 +2620,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Stagiaire-universitaire-12-mois-Cybers%C3%A9curit%C3%A9/1445248333/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:11:11.607Z",
+      "crawledAt": "2026-12-24T22:38:22.749Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2668,7 +2673,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T11:11:11.607Z",
+      "validThrough": "2027-01-23T22:38:22.749Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2702,7 +2707,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Gestionnaire-avoirs-sans-nouvelles/1433973833/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:11:11.187Z",
+      "crawledAt": "2026-12-24T22:38:22.304Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2752,7 +2757,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T11:11:11.187Z",
+      "validThrough": "2027-01-23T22:38:22.304Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2786,7 +2791,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Gestionnaire-de-services-applicatifs/1468564933/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:11:10.625Z",
+      "crawledAt": "2026-12-24T22:38:21.845Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2807,10 +2812,11 @@
       "requirements": [],
       "requirementsByLocale": {},
       "sfJobId": "1468564933",
+      "previousSlugs": [
+        "gestionnaire-de-services-applicatifs-banque-cantonale-vaudoise-lausanne",
+        "gestionnaire-de-services-applicatifs-bcv-lausanne"
+      ],
       "previousSlugsByLocale": {
-        "fr": [
-          "gestionnaire-de-services-applicatifs-bcv-lausanne"
-        ],
         "it": [
           "gestionnaire-de-services-applicatifs-bcv-lausanne",
           "gestionnaire-de-services-applicatifs-banque-cantonale-vaudoise-lausanne"
@@ -2822,12 +2828,11 @@
         "de": [
           "gestionnaire-de-services-applicatifs-banque-cantonale-vaudoise-lausanne",
           "gestionnaire-de-services-applicatifs-bcv-lausanne"
+        ],
+        "fr": [
+          "gestionnaire-de-services-applicatifs-bcv-lausanne"
         ]
       },
-      "previousSlugs": [
-        "gestionnaire-de-services-applicatifs-banque-cantonale-vaudoise-lausanne",
-        "gestionnaire-de-services-applicatifs-bcv-lausanne"
-      ],
       "firstSeenAt": "2026-12-22T11:50:10.468Z",
       "salaryMin": 75500,
       "salaryMax": 130500,
@@ -2843,7 +2848,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T11:11:10.625Z",
+      "validThrough": "2027-03-22T22:38:21.845Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2877,7 +2882,7 @@
       "url": "https://jobs.bcv.ch/job/Payerne-Conseill%C3%A8re-ou-Conseiller-Private-R%C3%A9gion-Broye/1457247633/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:11:10.214Z",
+      "crawledAt": "2026-12-24T22:38:21.389Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2931,7 +2936,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T11:11:10.214Z",
+      "validThrough": "2027-02-11T22:38:21.389Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2965,7 +2970,7 @@
       "url": "https://jobs.bcv.ch/job/Lausanne-Senior-credit-officer-PME-Pros-Immobilier-Particuliers/1440007133/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:11:09.816Z",
+      "crawledAt": "2026-12-24T22:38:20.949Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3015,7 +3020,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T11:11:09.816Z",
+      "validThrough": "2027-01-23T22:38:20.949Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3049,7 +3054,7 @@
       "url": "https://jobs.bcv.ch/job/Pully-Assistante-ou-Assistant-conseiller-Private-Banking-r%C3%A9gion-Lavaux/1462997133/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:11:09.376Z",
+      "crawledAt": "2026-12-24T22:38:20.511Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3103,7 +3108,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T11:11:09.376Z",
+      "validThrough": "2027-03-03T22:38:20.511Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3137,7 +3142,7 @@
       "url": "https://jobs.bcv.ch/job/Aigle-Responsable-r%C3%A9gional-Private-Banking-Chablais/1265000701/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:11:08.806Z",
+      "crawledAt": "2026-12-24T22:38:20.067Z",
       "addressLocality": "Aigle",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3187,7 +3192,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:11:08.806Z",
+      "validThrough": "2027-01-23T22:38:20.067Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3221,7 +3226,7 @@
       "url": "https://jobs.bcv.ch/job/Payerne-Responsable-r%C3%A9gional-Private-Banking-Broye/1188391001/",
       "source": "Banque Cantonale Vaudoise Dedicated Parser (SuccessFactors)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:11:08.349Z",
+      "crawledAt": "2026-12-24T22:38:19.585Z",
       "addressLocality": "Payerne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -3276,7 +3281,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:11:08.349Z",
+      "validThrough": "2027-01-23T22:38:19.585Z",
       "validThroughSource": "last-observed-window"
     },
     {

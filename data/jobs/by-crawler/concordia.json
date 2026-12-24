@@ -1,7 +1,7 @@
 {
   "crawlerKey": "concordia",
-  "assembledAt": "2026-12-24T11:11:06.436Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-24T22:38:33.034Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
       "id": "concordia-0003cd275673",
@@ -35,7 +35,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/specialiste-en-prestations-f-h-nb-80-a-lausanne/0afd7385-8aa0-43b5-9127-189da99a6382",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:10:53.290Z",
+      "crawledAt": "2026-12-24T22:38:14.262Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -84,7 +84,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T11:10:53.290Z",
+      "validThrough": "2027-03-01T22:38:14.262Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -119,7 +119,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-in-horw/e0fd5ac7-fd8a-49ef-94c2-d8ff535c5f92",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:52.932Z",
+      "crawledAt": "2026-12-24T22:38:13.896Z",
       "addressLocality": "Horw",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -168,7 +168,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T11:10:52.932Z",
+      "validThrough": "2027-03-02T22:38:13.896Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -203,7 +203,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/devops-client-engineer-w-m-d-80/09b3e48b-787b-42f7-99e3-ac2ee9b0dbf3",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:52.575Z",
+      "crawledAt": "2026-12-24T22:38:13.480Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -246,7 +246,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T11:10:52.575Z",
+      "validThrough": "2027-03-02T22:38:13.480Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -281,7 +281,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/conseiller-ou-conseillere-a-la-clientele-temporaire-f-m-nb-a-sion/8ac4c2b7-e408-464c-a44d-34ca36a0f70c",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:10:52.152Z",
+      "crawledAt": "2026-12-24T22:38:13.058Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -334,7 +334,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T11:10:52.152Z",
+      "validThrough": "2027-03-02T22:38:13.058Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -369,7 +369,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-geschaeftsstelle-in-eich/00c6f690-e5b3-472b-b4c7-92d4e59b2fa2",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:51.773Z",
+      "crawledAt": "2026-12-24T22:38:12.635Z",
       "addressLocality": "Eich",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -420,7 +420,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T11:10:51.773Z",
+      "validThrough": "2027-03-02T22:38:12.635Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -455,7 +455,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/senior-sql-dwh-engineer-w-m-d-80/ffd4ea29-22ad-42b1-be53-832cd114f62f",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:51.419Z",
+      "crawledAt": "2026-12-24T22:38:12.234Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -490,7 +490,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T11:10:51.419Z",
+      "validThrough": "2027-03-02T22:38:12.234Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -519,12 +519,13 @@
         "de": "Du bist ein Verkaufstalent und gestaltest deinen Tag gerne selbst? Dann werde Teil der CONCORDIA-Familie und erobere die Verkaufsregion Littau-Reussbühl.\n\n## Das erwartet dich\n• Du bist unser Verkaufs- und Beratungsexperte im Aussendienst mit Fokus auf die Neukundengewinnung.\n• Du vereinbarst proaktiv Termine, erstellst Offerten und verkaufst bedarfsgerechte Krankenversicherungs- und Vorsorgelösungen.\n• Verschiedene Verkaufsaktionen setzt du aktiv um – dein Erfolg wird durch ein attraktives Provisionsmodell belohnt.\n• Du organisierst Messe- und Standaktionen und nimmst dran teil, um neue Kontakte zu knüpfen und ein Netzwerk aufzubauen.\n\n## Das bringst du mit\n• Du verfügst über eine abgeschlossene Berufsausbildung in einem dienstleistungs- oder verkaufsorientierten Umfeld.\n• Kundenkontakt, Verkauf und Beratung sind deine Leidenschaft.\n• Du verfügst über sehr gute Deutschkenntnisse, jede weitere Sprache von Vorteil.\n• Ebenfalls bist du im Besitz des Führerausweises Kat. B und hast ein eigenes Auto.\n• Die VBV-Ausbildung hast du abgeschlossen oder du bist bereit, diese zu absolvieren - wir unterstützen dich dabei.\n\n## Deine Vorteile\n• Aus- und Weiterbildung Wir unterstützen dich bei internen und externen Weiterbildungen und begleiten dich bei deiner Karriereplanung.\n• Pensionskasse Du profitierst von attraktiven Leistungen und überdurchschnittlichen Arbeitgeberbeiträgen.\n• Krankenversicherungs­prämien Du und deine Familie profitieren von reduzierten Prämien und ausgewählten Rabatten.\n• Versicherungen Wir übernehmen deine Prämien für die Lohnausfallversicherungen bei Krankheit und Unfall.\n• Mitarbeitende werben Mitarbeitende Du erhältst eine Provision, wenn du neue Mitarbeitende für die CONCORDIA gewinnst.\n• Ferien Geniesse mindestens fünf Wochen Ferien pro Jahr. Du kannst bis zwei Wochen zusätzliche Ferien pro Jahr einkaufen.\nMöchtest du aktiv zu unserem Erfolg beitragen? Dann bewirb dich gleich online.\nRitterstrasse 2, 6014 Luzern\nWeiterkommen: 100 % gesund\nDas erwartet dich\nDas bringst du mit\n\n## Deine Vorteile\nAus- und Weiterbildung\nWir unterstützen dich bei internen und externen Weiterbildungen und begleiten dich bei deiner Karriereplanung.\nPensionskasse\nDu profitierst von attraktiven Leistungen und überdurchschnittlichen Arbeitgeberbeiträgen.\nKrankenversicherungs­prämien\nDu und deine Familie profitieren von reduzierten Prämien und ausgewählten Rabatten.\nVersicherungen\nWir übernehmen deine Prämien für die Lohnausfallversicherungen bei Krankheit und Unfall.\nMitarbeitende werben Mitarbeitende\nDu erhältst eine Provision, wenn du neue Mitarbeitende für die CONCORDIA gewinnst.\nFerien\nGeniesse mindestens fünf Wochen Ferien pro Jahr. Du kannst bis zwei Wochen zusätzliche Ferien pro Jahr einkaufen.\nAlle Vorteile entdecken\n\n## Darum CONCORDIA\nAls Expertin für Gesundheit setzt sich die CONCORDIA für ein Arbeitsumfeld ein, in dem sich Mitarbeitende wohlfühlen und verwirklichen können. Es ist geprägt von abwechslungsreichen Aufgaben, vielseitigen Teams und einem familiären Umgang. Zudem motivieren wir unsere Mitarbeitenden, sich weiterzuentwickeln und voranzukommen. Menschen, die Spass an der Arbeit haben und beruflich vorwärtskommen wollen, finden bei uns, was sie suchen: Jobs, die zu 100 % gesund sind.",
         "fr": "Vous êtes un talent de vente et aimez façonner votre journée vous-même? Puis devenez membre de la famille concORDIA et de conquérir la région de vente Littau-Reussbühl.\n\nC'est ce qui vous attend.\n• Vous êtes notre expert en ventes et conseils dans le domaine avec un accent sur l'acquisition de nouveaux clients.\n• Vous vous engagez de façon proactive sur les dates, lancez des offres et vendez des solutions d'assurance-maladie et de retraite qui répondent à vos besoins.\n• Vous mettez en œuvre activement diverses promotions de vente – votre succès est récompensé par un modèle attrayant de la jyrie.\n• Vous organisez des salons et des stands d'action et participez à ceux-ci pour établir de nouveaux contacts et établir un réseau.\n\nApporte ça avec toi.\n• Vous avez suivi une formation professionnelle dans un environnement de service ou de vente.\n• Le contact, les ventes et les conseils des clients sont votre passion.\n• Vous avez de très bonnes compétences en allemand, toutes les autres langues sont un avantage.\n• Vous êtes également en possession de la carte de guide Kat. B et avez votre propre voiture.\n• Vous avez terminé la formation VBV ou vous êtes prêt à la compléter - nous vous accompagnerons dans cette.\n\nVos avantages\n• Éducation et formation Nous vous accompagnons dans vos études et votre planification de carrière.\n• Caisse de retraite Vous bénéficiez de prestations attrayantes et de cotisations d'employeur supérieures à la moyenne.\n• L'assurance maladie, vous et votre famille bénéficiez de primes réduites et de réductions choisies.\n• Assurance Nous prendrons en charge vos primes pour l'assurance perte en cas de maladie et d'accident.\n• Les employés annoncent les employés Vous recevrez une commission si vous gagnez de nouveaux employés pour la concORDIE.\n• Vacances Profitez d'au moins cinq semaines de vacances par an. Vous pouvez faire vos achats jusqu'à deux semaines de vacances supplémentaires par an.\nVoulez-vous contribuer activement à notre succès? Puis postuler en ligne.\nRitterstrasse 2, 6014 Lucerne\nProgrès : 100% en santé\nC'est ce qui vous attend.\nApporte ça avec toi.\n\nVos avantages\nÉducation et formation\nNous vous accompagnons dans votre formation interne et externe et vous accompagnons dans votre planification de carrière.\nCaisse de retraite\nVous bénéficiez de prestations attrayantes et de cotisations d'employeur supérieures à la moyenne.\nAssurance maladie, primes\nVous et votre famille bénéficiez de primes réduites et de réductions sélectionnées.\nAssurances\nNous prendrons vos primes pour l'assurance perte en cas de maladie et d'accident.\nEmployés recruteurs\nVous recevrez une commission si vous gagnez de nouveaux employés pour la concORDIE.\nJours fériés\nProfitez d'au moins cinq semaines de vacances par an. Vous pouvez faire vos achats jusqu'à deux semaines de vacances supplémentaires par an.\nDécouvrez tous les avantages\n\nC'est pourquoi la concORDIE\nEn tant qu'expert en santé, la ConcORDIA s'engage dans un environnement de travail où les employés peuvent se sentir à l'aise et se réaliser. Elle se caractérise par des tâches variées, des équipes polyvalentes et des relations familiales. Nous encourageons également nos employés à se développer et à progresser."
       },
+      "needsRetranslation": true,
       "location": "Luzern",
       "canton": "LU",
       "url": "https://jobs.concordia.ch/offene-stellen/versicherungsberater-in-in-littau-reussbuehl/b6d141d2-e64c-4530-a7d0-cd039e5042bb",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:51.021Z",
+      "crawledAt": "2026-12-24T22:38:11.770Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -576,9 +577,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T11:10:51.021Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-03-02T22:38:11.770Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "concordia-ab0dcdbfc1e4",
@@ -611,7 +611,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-in-graenichen/8e7c70bd-2f93-4a3d-80c7-4b0537c1aad1",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:50.642Z",
+      "crawledAt": "2026-12-24T22:38:11.350Z",
       "addressLocality": "Gränichen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -662,7 +662,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T11:10:50.642Z",
+      "validThrough": "2027-03-02T22:38:11.350Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -697,7 +697,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/it-application-manager-in-crm-80/5fe08cf5-fe02-469f-a195-4af320a129e8",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:50.241Z",
+      "crawledAt": "2026-12-24T22:38:10.933Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -743,7 +743,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T11:10:50.241Z",
+      "validThrough": "2027-03-02T22:38:10.933Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -777,7 +777,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/versicherungsberater-in-in-luzern/b820e465-cd9e-4284-9fda-ac5df9d5ea26",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:49.828Z",
+      "crawledAt": "2026-12-24T22:38:10.460Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -826,7 +826,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T11:10:49.828Z",
+      "validThrough": "2027-03-02T22:38:10.460Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -861,7 +861,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-geschaeftsstelle-in-alpnach/abfc75bd-b679-4d00-b2d5-87f93332a5f4",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:49.416Z",
+      "crawledAt": "2026-12-24T22:38:10.037Z",
       "addressLocality": "Alpnach",
       "addressRegion": "OW",
       "addressCountry": "CH",
@@ -910,7 +910,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T11:10:49.416Z",
+      "validThrough": "2027-03-02T22:38:10.037Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -945,7 +945,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/versicherungsberater-in-in-baar/ba6c7de3-bc3e-4d48-8dd5-805ba46cb990",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:49.005Z",
+      "crawledAt": "2026-12-24T22:38:09.632Z",
       "addressLocality": "Baar",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -994,7 +994,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T11:10:49.005Z",
+      "validThrough": "2027-03-02T22:38:09.632Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1029,7 +1029,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/senior-client-engineer-w-m-d-80/0b2cb00e-00ef-4909-8206-f897cb25d869",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:48.564Z",
+      "crawledAt": "2026-12-24T22:38:09.195Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1064,7 +1064,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T11:10:48.564Z",
+      "validThrough": "2027-03-02T22:38:09.195Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1098,7 +1098,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/assistent-in-vertrauensaerztlicher-dienst-80/a21db705-7bd4-43dd-acaf-6ca66bdd845a",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:48.138Z",
+      "crawledAt": "2026-12-24T22:38:08.719Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1147,7 +1147,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T11:10:48.138Z",
+      "validThrough": "2027-03-02T22:38:08.719Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1181,7 +1181,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/apprentissage-d-employe-de-commerce-f-h-nb-avec-cfc-d-assurances-maladie-et-sociale-agence-de-geneve/55c27e6d-1e26-489b-a1f1-e4831d792d3a",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:10:47.784Z",
+      "crawledAt": "2026-12-24T22:38:08.317Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1232,7 +1232,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T11:10:47.784Z",
+      "validThrough": "2027-03-03T22:38:08.317Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1267,7 +1267,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/teamleiter-in-kundenberatung-in-aarau/71ed6177-ef0f-4a1f-955a-00f9b82c95be",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:47.412Z",
+      "crawledAt": "2026-12-24T22:38:07.904Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1318,7 +1318,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T11:10:47.412Z",
+      "validThrough": "2027-03-03T22:38:07.904Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1353,7 +1353,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-80-in-buchs-sg/57fdccf4-3f8e-48dd-af96-7dc8febfa5a3",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:47.002Z",
+      "crawledAt": "2026-12-24T22:38:07.502Z",
       "addressLocality": "Buchs",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1402,7 +1402,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T11:10:47.002Z",
+      "validThrough": "2027-03-03T22:38:07.502Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1437,7 +1437,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-80-in-pfaeffikon-und-einsiedeln/9e5096ee-4773-4dd9-bdec-bb84a4875207",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:46.602Z",
+      "crawledAt": "2026-12-24T22:38:07.119Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1488,7 +1488,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T11:10:46.602Z",
+      "validThrough": "2027-03-03T22:38:07.119Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1523,7 +1523,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/gesundheitsberater-in-telemedizin-dipl-pflegefachperson-hf-60-bei-monvia/1079f4be-f520-4744-a271-1ac9fb842bff",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:46.180Z",
+      "crawledAt": "2026-12-24T22:38:06.709Z",
       "addressLocality": "Olten",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1574,7 +1574,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T11:10:46.180Z",
+      "validThrough": "2027-03-03T22:38:06.709Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1609,7 +1609,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/versicherungsberater-in-in-zug/125de359-1d54-4f2b-ab8f-20aa4cfa046d",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:45.797Z",
+      "crawledAt": "2026-12-24T22:38:06.352Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -1652,7 +1652,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T11:10:45.797Z",
+      "validThrough": "2027-03-03T22:38:06.352Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1687,7 +1687,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-geschaeftsstelle-in-laufen/345ccf55-c1dc-4977-a3ed-e149af17de09",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:45.360Z",
+      "crawledAt": "2026-12-24T22:38:05.899Z",
       "addressLocality": "Laufen",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1736,7 +1736,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T11:10:45.360Z",
+      "validThrough": "2027-03-03T22:38:05.899Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1771,7 +1771,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/leistungsspezialist-in-leistungspruefung/b417d799-105a-442d-b7aa-3ddcc07c850c",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:44.953Z",
+      "crawledAt": "2026-12-24T22:38:05.427Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1824,7 +1824,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T11:10:44.953Z",
+      "validThrough": "2027-03-03T22:38:05.427Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1859,7 +1859,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/versicherungsberater-in-80-in-bern/beda264c-f915-44c1-8528-b28e56b23d88",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:44.560Z",
+      "crawledAt": "2026-12-24T22:38:05.014Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1910,7 +1910,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T11:10:44.560Z",
+      "validThrough": "2027-03-03T22:38:05.014Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1945,7 +1945,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/agenturleiter-in-in-biel/b30e64b9-de97-4d4d-830e-238888b6cc7a",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:44.155Z",
+      "crawledAt": "2026-12-24T22:38:04.577Z",
       "addressLocality": "Biel",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1990,7 +1990,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T11:10:44.155Z",
+      "validThrough": "2027-03-03T22:38:04.577Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2025,7 +2025,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-temporaer-in-affoltern-am-albis/f771c927-e391-42c6-8024-360735f50d4c",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:43.737Z",
+      "crawledAt": "2026-12-24T22:38:04.165Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2074,7 +2074,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T11:10:43.737Z",
+      "validThrough": "2027-03-03T22:38:04.165Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2109,7 +2109,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/leistungsspezialist-in-leistungspruefung-mit-franzoesisch-oder-italienischkenntnissen/3841f3ad-e692-47a7-858e-5d2acceb6634",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:43.348Z",
+      "crawledAt": "2026-12-24T22:38:03.770Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2158,7 +2158,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T11:10:43.348Z",
+      "validThrough": "2027-03-04T22:38:03.770Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2193,7 +2193,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-geschaeftsstelle-ca-in-grosswangen/9570d248-e5c7-4365-9eb7-e1e47b5d5c3b",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:42.902Z",
+      "crawledAt": "2026-12-24T22:38:03.332Z",
       "addressLocality": "Grosswangen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2244,7 +2244,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T11:10:42.902Z",
+      "validThrough": "2027-03-04T22:38:03.332Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2279,7 +2279,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/agenturleiter-in-in-kloten/a071e134-76d7-4690-8059-28612de76dbf",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:42.497Z",
+      "crawledAt": "2026-12-24T22:38:02.918Z",
       "addressLocality": "Kloten",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2328,7 +2328,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T11:10:42.497Z",
+      "validThrough": "2027-03-04T22:38:02.918Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2363,7 +2363,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-in-frick/7a5e3aa1-309c-4439-9e11-646730c2f6f9",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:42.058Z",
+      "crawledAt": "2026-12-24T22:38:02.498Z",
       "addressLocality": "Frick",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2412,7 +2412,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T11:10:42.058Z",
+      "validThrough": "2027-03-04T22:38:02.498Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2447,7 +2447,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/versicherungsberater-in-in-lenzburg/d15dcf3c-5402-42c2-95bc-b76134bb99df",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:41.651Z",
+      "crawledAt": "2026-12-24T22:38:02.008Z",
       "addressLocality": "Lenzburg",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2496,7 +2496,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T11:10:41.651Z",
+      "validThrough": "2027-03-04T22:38:02.008Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2531,7 +2531,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/drg-tarifspezialist-in-mit-schwerpunkt-digitale-entwicklung-80/bb7f2c64-b9df-405b-b253-849e5295a883",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:41.256Z",
+      "crawledAt": "2026-12-24T22:38:01.504Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2582,7 +2582,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T11:10:41.256Z",
+      "validThrough": "2027-03-04T22:38:01.504Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2617,7 +2617,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/fachexpert-in-fachfuehrung-leistungen-80/61d6e2d5-c132-430e-9eac-4b07efa2635f",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:40.869Z",
+      "crawledAt": "2026-12-24T22:38:01.103Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2666,7 +2666,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T11:10:40.869Z",
+      "validThrough": "2027-03-07T22:38:01.103Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2701,7 +2701,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-80-in-biel/b0c22e4f-cce0-44cb-b0a9-c80d47b821fd",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:40.412Z",
+      "crawledAt": "2026-12-24T22:38:00.633Z",
       "addressLocality": "Biel",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2744,7 +2744,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T11:10:40.412Z",
+      "validThrough": "2027-03-09T22:38:00.633Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2779,7 +2779,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-60-in-thun/2fea5977-a7c2-4294-b6d2-c763e5ae5cf3",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:39.996Z",
+      "crawledAt": "2026-12-24T22:38:00.000Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2828,7 +2828,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T11:10:39.996Z",
+      "validThrough": "2027-03-09T22:38:00.000Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2862,7 +2862,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-agenturgebiet-duedingen/143fe683-e09f-4832-b1c1-19620cda5c2b",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:39.570Z",
+      "crawledAt": "2026-12-24T22:37:59.598Z",
       "addressLocality": "Düdingen",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -2909,7 +2909,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T11:10:39.570Z",
+      "validThrough": "2027-03-10T22:37:59.598Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2943,7 +2943,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/versicherungsberater-in-agenturgebiet-duedingen/6b25be5b-6d69-475c-98bf-1ca31f07ebf9",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:39.153Z",
+      "crawledAt": "2026-12-24T22:37:59.172Z",
       "addressLocality": "Düdingen",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -2992,7 +2992,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T11:10:39.153Z",
+      "validThrough": "2027-03-10T22:37:59.172Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3021,12 +3021,13 @@
         "de": "Infrastruktur gehört für dich in Code und wird nicht im Azure Portal zusammengeklickt? Bei Drift denkst du an Terraform und nicht an quietschende Reifen, Pods haben für dich nichts mit Kaffee zu tun und ein CrashLoopBackOff bringt höchstens den Container aus der Ruhe, aber nicht dich?\nGleichzeitig ist dir klar, dass nicht jede Applikation einen eigenen Cluster braucht und manche nicht einmal einen Container. Du bewegst dich sicher in AKS und OpenShift, baust Infrastruktur so, wie andere gute Software bauen, und bleibst auch dann noch dran, wenn deine Lösung in Produktion ist.\n\n## Das erwartet dich\n• Du baust unsere Cloud-Plattform auf Microsoft Azure mit aus und verantwortest Engineering und Betrieb unserer Kubernetes-Umgebungen mit AKS und OpenShift.\n• Du entwickelst Infrastruktur wie Software: mit Terraform-Modulen, Code-Reviews, automatisierten Tests und Pipelines, vor denen auch am Freitagnachmittag niemand Angst hat.\n• Du stellst den Entwicklungsteams wiederverwendbare Bausteine und Self-Services bereit, mit denen sie ihre Applikationen schnell und sicher auf die Plattform bringen.\n• Du kümmerst dich um Netzwerk, Security, Monitoring und Upgrades, damit die Cluster stabil laufen und du nachts schlafen kannst.\n• Du gehst bei kniffligen technischen Themen voran, vertrittst deine Ideen im Team und bringst sie bis in die Produktion.\n• Du testest neue Ansätze mit KI-gestütztem Engineering und entscheidest mit, was davon auf unsere Plattform gehört.\n\n## Das bringst du mit\n• Du hast Kubernetes im Griff und nicht umgekehrt: Du hast produktive Cluster aufgebaut und betrieben, mit AKS, OpenShift oder am liebsten mit beidem.\n• Du beherrschst Infrastructure as Code mit Terraform und weisst, wie man Module sauber schneidet, testet und versioniert.\n• Du arbeitest selbstverständlich mit Git und CI/CD-Pipelines. GitOps mit Argo CD kennst du bereits oder willst es bei uns lernen.\n• Du kennst dich in Microsoft Azure aus, insbesondere bei Netzwerk, Identitäten und Security, oder bringst solide Erfahrung aus einer anderen Cloud mit.\n• Du merkst, wann es eine durchdachte Abstraktion braucht und wann 20 Zeilen YAML reichen.\n• Du packst Themen selbstständig an, bleibst neugierig und behältst dein Wissen nicht für dich.\n• Du sprichst und schreibst sicher Deutsch. Englische Dokumentation liest du ohne Übersetzungstool.\n• Du hast einen Fachhochschulabschluss in Informatik oder dir das entsprechende Können in der Praxis erarbeitet.\n\n## Deine Vorteile\n• Flexible Arbeitszeit Du hast eine 41-Stunden-Woche, bezahlte Pausen und je nach Funktion flexible Arbeitszeiten.\n• Home-Office Für ausgewählte Tätigkeiten kannst du regelmässig von zu Hause aus arbeiten.\n• Familienfreundlich Wir unterstützen dich mit grosszügig bezahltem Elternurlaub, attraktiven Zulagen und Beiträgen an die Kinderbetreuung.\n• Pensionskasse Du profitierst von attraktiven Leistungen und überdurchschnittlichen Arbeitgeberbeiträgen.\n• Krankenversicherungs­prämien Du und deine Familie profitieren von reduzierten Prämien und ausgewählten Rabatten.\n• Versicherungen Wir übernehmen deine Prämien für die Lohnausfallversicherungen bei Krankheit und Unfall.\nFür unsere Cloud Plattform Crew suchen wir jemanden mit Erfahrung und Freude am Engineering.\nTribschenstrasse 4, 6005 Luzern\nEhrliche Zusammenarbeit: 100 % gesund\nDas erwartet dich\nDas bringst du mit\n\n## Deine Vorteile\nFlexible Arbeitszeit\nDu hast eine 41-Stunden-Woche, bezahlte Pausen und je nach Funktion flexible Arbeitszeiten.\nHome-Office\nFür ausgewählte Tätigkeiten kannst du regelmässig von zu Hause aus arbeiten.\nFamilienfreundlich\nWir unterstützen dich mit grosszügig bezahltem Elternurlaub, attraktiven Zulagen und Beiträgen an die Kinderbetreuung.\nPensionskasse\nDu profitierst von attraktiven Leistungen und überdurchschnittlichen Arbeitgeberbeiträgen.\nKrankenversicherungs­prämien\nDu und deine Familie profitieren von reduzierten Prämien und ausgewählten Rabatten.\nVersicherungen\nWir übernehmen deine Prämien für die Lohnausfallversicherungen bei Krankheit und Unfall.\nAlle Vorteile entdecken\n\n## Darum CONCORDIA\nAls Expertin für Gesundheit setzt sich die CONCORDIA für ein Arbeitsumfeld ein, in dem sich Mitarbeitende wohlfühlen und verwirklichen können. Es ist geprägt von abwechslungsreichen Aufgaben, vielseitigen Teams und einem familiären Umgang. Zudem motivieren wir unsere Mitarbeitenden, sich weiterzuentwickeln und voranzukommen. Menschen, die Spass an der Arbeit haben und beruflich vorwärtskommen wollen, finden bei uns, was sie suchen: Jobs, die zu 100 % gesund sind.",
         "fr": "Description\n\nPour vous, l’infrastructure se définit dans le code, et non en cliquant partout dans le portail Azure ? Quand vous entendez parler de drift, vous pensez à Terraform plutôt qu’à des pneus qui crissent ; les pods n’ont rien à voir avec le café pour vous, et un CrashLoopBackOff ne perturberait tout au plus que le conteneur, pas vous ?\n\nEn même temps, vous savez que chaque application n’a pas besoin de son propre cluster, et que certaines n’ont même pas besoin d’un conteneur. Vous évoluez avec aisance dans AKS et OpenShift, vous construisez l’infrastructure comme d’autres conçoivent de bons logiciels et vous restez impliqué même une fois votre solution en production.\n\nCe qui vous attend\n\n- Vous contribuez au développement de notre plateforme cloud sur Microsoft Azure et assumez la responsabilité de l’ingénierie et de l’exploitation de nos environnements Kubernetes avec AKS et OpenShift.\n- Vous concevez l’infrastructure comme un logiciel : avec des modules Terraform, des revues de code, des tests automatisés et des pipelines qui n’effraient personne, même le vendredi après-midi.\n- Vous mettez à la disposition des équipes de développement des composants réutilisables et des services en libre-service, qui leur permettent de déployer rapidement et en toute sécurité leurs applications sur la plateforme.\n- Vous vous occupez du réseau, de la sécurité, de la supervision et des mises à niveau, afin que les clusters fonctionnent de manière stable et que vous puissiez dormir la nuit.\n- Vous prenez les devants sur les sujets techniques complexes, défendez vos idées au sein de l’équipe et les concrétisez jusqu’à la mise en production.\n- Vous testez de nouvelles approches en vous appuyant sur l’ingénierie assistée par l’IA et contribuez à décider de ce qui doit intégrer notre plateforme.\n\nCe que vous apportez\n\n- Vous maîtrisez Kubernetes, et non l’inverse : vous avez mis en place et exploité des clusters en production, avec AKS, OpenShift ou, idéalement, les deux.\n- Vous maîtrisez l’Infrastructure as Code avec Terraform et savez comment structurer, tester et versionner proprement des modules.\n- Vous travaillez naturellement avec Git et des pipelines CI/CD. Vous connaissez déjà GitOps avec Argo CD, ou souhaitez l’apprendre chez nous.\n- Vous connaissez bien Microsoft Azure, notamment en matière de réseau, d’identités et de sécurité, ou disposez d’une solide expérience avec un autre cloud.\n- Vous savez reconnaître quand une abstraction bien pensée est nécessaire et quand 20 lignes de YAML suffisent.\n- Vous prenez les sujets en main de manière autonome, restez curieux et ne gardez pas vos connaissances pour vous.\n- Vous parlez et écrivez l’allemand avec assurance. Vous lisez la documentation en anglais sans outil de traduction.\n- Vous êtes titulaire d’un diplôme d’une haute école spécialisée en informatique ou avez acquis les compétences correspondantes dans la pratique.\n\nVos avantages\n\n- Horaires flexibles Vous avez une semaine de 41 heures, des pauses rémunérées et, selon votre fonction, des horaires flexibles.\n- Travail à domicile Pour certaines activités, vous pouvez travailler régulièrement depuis chez vous.\n- Compatible avec la vie de famille Nous vous soutenons avec un congé parental généreusement rémunéré, des allocations attrayantes et des contributions à la garde d’enfants.\n- Caisse de pension Vous bénéficiez de prestations attrayantes et de cotisations patronales supérieures à la moyenne.\n- Primes d’assurance-maladie Vous et votre famille bénéficiez de primes réduites et de rabais sélectionnés.\n- Assurances Nous prenons en charge vos primes pour les assurances perte de gain en cas de maladie et d’accident.\n\nPour notre équipe Cloud Platform, nous recherchons une personne ayant de l’expérience et appréciant l’ingénierie.\n\nContact\n\nTribschenstrasse 4, 6005 Lucerne\n\nUne collaboration sincère : 100 % en bonne santé\n\nVoici ce qui vous attend\n\n- Horaires de travail flexibles\nVous avez une semaine de 41 heures, des pauses rémunérées et, selon la fonction, des horaires de travail flexibles.\n- Télétravail\nPour certaines activités, vous pouvez travailler régulièrement depuis chez vous.\n- Convivial pour les familles\nNous vous soutenons grâce à un congé parental généreusement rémunéré, des allocations attractives et des contributions aux frais de garde des enfants.\n- Caisse de pension\nVous bénéficiez de prestations attractives et de cotisations patronales supérieures à la moyenne.\n- Primes d’assurance-maladie\nVous et votre famille bénéficiez de primes réduites et de rabais sélectionnés.\n- Assurances\nNous prenons en charge vos primes d’assurance perte de gain en cas de maladie et d’accident.\n\nDécouvrez tous les avantages\n\nPourquoi CONCORDIA\n\nEn tant qu’experte de la santé, CONCORDIA s’engage en faveur d’un environnement de travail où les collaborateurs se sentent bien et peuvent s’épanouir. Il se caractérise par des tâches variées, des équipes aux profils divers et une ambiance conviviale. De plus, nous encourageons nos collaborateurs à se développer et à progresser. Les personnes qui aiment leur travail et souhaitent progresser professionnellement trouvent chez nous ce qu’elles recherchent : des emplois 100 % sains."
       },
+      "needsRetranslation": true,
       "location": "Luzern",
       "canton": "LU",
       "url": "https://jobs.concordia.ch/offene-stellen/cloud-platform-engineer-azure-kubernetes-w-m-d-80/02a88ead-4af0-4d15-bffd-6a609eba9f3a",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:38.786Z",
+      "crawledAt": "2026-12-24T22:37:58.767Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3075,9 +3076,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T11:10:38.786Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-03-18T22:37:58.767Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "concordia-074ef32190fc",
@@ -3111,7 +3111,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-60-in-kloten/eca05b5a-888f-49ee-862b-bf2a07bdd04c",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:38.394Z",
+      "crawledAt": "2026-12-24T22:37:58.346Z",
       "addressLocality": "Kloten",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3160,7 +3160,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T11:10:38.394Z",
+      "validThrough": "2027-03-18T22:37:58.346Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3195,7 +3195,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-in-hochdorf/0e236965-fffd-425d-bdb2-3149dca7a1ef",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:38.005Z",
+      "crawledAt": "2026-12-24T22:37:57.930Z",
       "addressLocality": "Hochdorf",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3244,7 +3244,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T11:10:38.005Z",
+      "validThrough": "2027-03-18T22:37:57.930Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3279,7 +3279,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-geschaeftsstelle-in-rain/77fbb928-c3d4-433e-b0c6-7209f7502622",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:37.549Z",
+      "crawledAt": "2026-12-24T22:37:57.482Z",
       "addressLocality": "Rain",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3328,7 +3328,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T11:10:37.549Z",
+      "validThrough": "2027-03-21T22:37:57.482Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3363,7 +3363,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/linux-system-engineer-w-m-d-60/7f615913-3bf5-437a-b7c6-ca2005057188",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:37.137Z",
+      "crawledAt": "2026-12-24T22:37:57.053Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3398,7 +3398,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T11:10:37.137Z",
+      "validThrough": "2027-03-21T22:37:57.053Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3433,7 +3433,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-in-wil-sg/11bcb225-8698-40b4-94e0-19061bb67c71",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:36.742Z",
+      "crawledAt": "2026-12-24T22:37:56.605Z",
       "addressLocality": "Wil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -3482,7 +3482,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T11:10:36.742Z",
+      "validThrough": "2027-03-22T22:37:56.605Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3517,7 +3517,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-60-in-langenthal/f0a0dbbe-c0d3-40e9-a97a-dc694f5dc9d3",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:36.315Z",
+      "crawledAt": "2026-12-24T22:37:56.172Z",
       "addressLocality": "Langenthal",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3537,6 +3537,9 @@
       "applyUrl": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-60-in-langenthal/f0a0dbbe-c0d3-40e9-a97a-dc694f5dc9d3",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "kundenberater-in-60-100-in-langenthal-concordia-langenthal"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "kundenberater-in-60-100-in-langenthal-concordia-langenthal"
@@ -3548,9 +3551,6 @@
           "kundenberater-in-60-100-in-langenthal-concordia-langenthal"
         ]
       },
-      "previousSlugs": [
-        "kundenberater-in-60-100-in-langenthal-concordia-langenthal"
-      ],
       "firstSeenAt": "2026-09-19T22:53:53.670Z",
       "salaryMin": 77500,
       "salaryMax": 121000,
@@ -3566,16 +3566,16 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T11:10:36.315Z",
+      "validThrough": "2027-03-23T22:37:56.172Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "concordia-daddd0789eed",
       "slug": "consulente-clienti-100-in-thalwil-concordia-thalwil",
       "slugByLocale": {
-        "de": "kundenberater-in-100-in-thalwil-concordia-thalwil",
         "it": "consulente-clienti-100-in-thalwil-concordia-thalwil",
         "en": "customer-advisor-100-in-thalwil-concordia-thalwil",
+        "de": "kundenberater-in-100-in-thalwil-concordia-thalwil",
         "fr": "conseiller-client-100-en-thalwil-concordia-thalwil"
       },
       "company": "Concordia",
@@ -3583,24 +3583,25 @@
       "companyDomain": "concordia.ch",
       "title": "Kundenberater:in, 100 % in Thalwil",
       "titleByLocale": {
-        "de": "Kundenberater:in, 100 % in Thalwil",
         "it": "Consulente clienti, 100% in Thalwil",
         "en": "Customer advisor, 100% in Thalwil",
+        "de": "Kundenberater:in, 100 % in Thalwil",
         "fr": "Conseiller client, 100 % en Thalwil"
       },
       "description": "Unsere Vielfalt ist unser Kapital: Die CONCORDIA vereint Menschen aus verschiedenen Kulturen, Berufen und Aufgabengebieten. Bereicherst auch du bald unser Team? Wir verstärken unseren Bereich XY und suchen vielseitige und aufgeschlossene Menschen wie dich.\n\n## Das erwartet dich\n• Du akquirierst Neukunden und verkaufst bedarfsgerechte Krankenversicherungs- und Vorsorgelösungen.\n• Bestehende Versicherte betreust du eigenständig und pflegst den täglichen Kundenkontakt.\n• Du erstellst Offerten, führst administrative Arbeiten aus und vereinbarst proaktiv Termine.\n• An Messe- und Standaktionen arbeitest du mit und vertrittst die CONCORDIA vor Ort\n\n## Das bringst du mit\n• Du verfügst über eine abgeschlossene Berufsausbildung in einem dienstleistungs- oder verkaufsorientierten Umfeld.\n• Kundenkontakt, Verkauf und Beratung sind deine Leidenschaft und administrative Fähigkeiten runden dein Profil ab.\n• Du verfügst über sehr gute Deutschkenntnisse, jede weitere Sprache ist von Vorteil.\n• Die VBV-Ausbildung hast du abgeschlossen oder du bist bereit, diese zu absolvieren - wir unterstützen dich dabei.\n\n## Deine Vorteile\n• Aus- und Weiterbildung Wir unterstützen dich bei internen und externen Weiterbildungen und begleiten dich bei deiner Karriereplanung.\n• Pensionskasse Du profitierst von attraktiven Leistungen und überdurchschnittlichen Arbeitgeberbeiträgen.\n• Krankenversicherungs­prämien Du und deine Familie profitieren von reduzierten Prämien und ausgewählten Rabatten.\n• Ferien Geniesse mindestens fünf Wochen Ferien pro Jahr. Du kannst bis zwei Wochen zusätzliche Ferien pro Jahr einkaufen.\n• Dienstaltersgeschenk Deine Treue zählt: Ab fünf Dienstjahren bedanken wir uns alle fünf Jahre mit einem Dienstaltersgeschenk.\n• Quereinsteigende willkommen Dein Werdegang darf ungewöhnlich sein. Alles, was es braucht, um durchzustarten, lernst du bei uns.\nMöchtest du aktiv zu unserem Erfolg beitragen? Dann bewirb dich gleich online.\nGotthardstrasse 52, 8800 Thalwil\nVielfalt bei der Arbeit: 100 % gesund\nDas erwartet dich\nDas bringst du mit\n\n## Deine Vorteile\nAus- und Weiterbildung\nWir unterstützen dich bei internen und externen Weiterbildungen und begleiten dich bei deiner Karriereplanung.\nPensionskasse\nDu profitierst von attraktiven Leistungen und überdurchschnittlichen Arbeitgeberbeiträgen.\nKrankenversicherungs­prämien\nDu und deine Familie profitieren von reduzierten Prämien und ausgewählten Rabatten.\nFerien\nGeniesse mindestens fünf Wochen Ferien pro Jahr. Du kannst bis zwei Wochen zusätzliche Ferien pro Jahr einkaufen.\nDienstaltersgeschenk\nDeine Treue zählt: Ab fünf Dienstjahren bedanken wir uns alle fünf Jahre mit einem Dienstaltersgeschenk.\nQuereinsteigende willkommen\nDein Werdegang darf ungewöhnlich sein. Alles, was es braucht, um durchzustarten, lernst du bei uns.\nAlle Vorteile entdecken\n\n## Darum CONCORDIA\nAls Expertin für Gesundheit setzt sich die CONCORDIA für ein Arbeitsumfeld ein, in dem sich Mitarbeitende wohlfühlen und verwirklichen können. Es ist geprägt von abwechslungsreichen Aufgaben, vielseitigen Teams und einem familiären Umgang. Zudem motivieren wir unsere Mitarbeitenden, sich weiterzuentwickeln und voranzukommen. Menschen, die Spass an der Arbeit haben und beruflich vorwärtskommen wollen, finden bei uns, was sie suchen: Jobs, die zu 100 % gesund sind.",
       "descriptionByLocale": {
-        "de": "Unsere Vielfalt ist unser Kapital: Die CONCORDIA vereint Menschen aus verschiedenen Kulturen, Berufen und Aufgabengebieten. Bereicherst auch du bald unser Team? Wir verstärken unseren Bereich XY und suchen vielseitige und aufgeschlossene Menschen wie dich.\n\n## Das erwartet dich\n• Du akquirierst Neukunden und verkaufst bedarfsgerechte Krankenversicherungs- und Vorsorgelösungen.\n• Bestehende Versicherte betreust du eigenständig und pflegst den täglichen Kundenkontakt.\n• Du erstellst Offerten, führst administrative Arbeiten aus und vereinbarst proaktiv Termine.\n• An Messe- und Standaktionen arbeitest du mit und vertrittst die CONCORDIA vor Ort\n\n## Das bringst du mit\n• Du verfügst über eine abgeschlossene Berufsausbildung in einem dienstleistungs- oder verkaufsorientierten Umfeld.\n• Kundenkontakt, Verkauf und Beratung sind deine Leidenschaft und administrative Fähigkeiten runden dein Profil ab.\n• Du verfügst über sehr gute Deutschkenntnisse, jede weitere Sprache ist von Vorteil.\n• Die VBV-Ausbildung hast du abgeschlossen oder du bist bereit, diese zu absolvieren - wir unterstützen dich dabei.\n\n## Deine Vorteile\n• Aus- und Weiterbildung Wir unterstützen dich bei internen und externen Weiterbildungen und begleiten dich bei deiner Karriereplanung.\n• Pensionskasse Du profitierst von attraktiven Leistungen und überdurchschnittlichen Arbeitgeberbeiträgen.\n• Krankenversicherungs­prämien Du und deine Familie profitieren von reduzierten Prämien und ausgewählten Rabatten.\n• Ferien Geniesse mindestens fünf Wochen Ferien pro Jahr. Du kannst bis zwei Wochen zusätzliche Ferien pro Jahr einkaufen.\n• Dienstaltersgeschenk Deine Treue zählt: Ab fünf Dienstjahren bedanken wir uns alle fünf Jahre mit einem Dienstaltersgeschenk.\n• Quereinsteigende willkommen Dein Werdegang darf ungewöhnlich sein. Alles, was es braucht, um durchzustarten, lernst du bei uns.\nMöchtest du aktiv zu unserem Erfolg beitragen? Dann bewirb dich gleich online.\nGotthardstrasse 52, 8800 Thalwil\nVielfalt bei der Arbeit: 100 % gesund\nDas erwartet dich\nDas bringst du mit\n\n## Deine Vorteile\nAus- und Weiterbildung\nWir unterstützen dich bei internen und externen Weiterbildungen und begleiten dich bei deiner Karriereplanung.\nPensionskasse\nDu profitierst von attraktiven Leistungen und überdurchschnittlichen Arbeitgeberbeiträgen.\nKrankenversicherungs­prämien\nDu und deine Familie profitieren von reduzierten Prämien und ausgewählten Rabatten.\nFerien\nGeniesse mindestens fünf Wochen Ferien pro Jahr. Du kannst bis zwei Wochen zusätzliche Ferien pro Jahr einkaufen.\nDienstaltersgeschenk\nDeine Treue zählt: Ab fünf Dienstjahren bedanken wir uns alle fünf Jahre mit einem Dienstaltersgeschenk.\nQuereinsteigende willkommen\nDein Werdegang darf ungewöhnlich sein. Alles, was es braucht, um durchzustarten, lernst du bei uns.\nAlle Vorteile entdecken\n\n## Darum CONCORDIA\nAls Expertin für Gesundheit setzt sich die CONCORDIA für ein Arbeitsumfeld ein, in dem sich Mitarbeitende wohlfühlen und verwirklichen können. Es ist geprägt von abwechslungsreichen Aufgaben, vielseitigen Teams und einem familiären Umgang. Zudem motivieren wir unsere Mitarbeitenden, sich weiterzuentwickeln und voranzukommen. Menschen, die Spass an der Arbeit haben und beruflich vorwärtskommen wollen, finden bei uns, was sie suchen: Jobs, die zu 100 % gesund sind.",
         "it": "La nostra diversità è la nostra capitale: CONCORDIA riunisce persone provenienti da diverse culture, professioni e settori di responsabilità. Potrai anche arricchire il nostro team presto? Stiamo rafforzando il nostro campo XY e alla ricerca di persone versatili e di mentalità aperta come te.\n\n## Questo è ciò che vi aspetta\n• Acquisire nuovi clienti e vendere soluzioni di assicurazione sanitaria e pensione basate sulle esigenze.\n• Si prende in considerazione indipendentemente le persone assicurate esistenti e mantenere il contatto quotidiano del cliente.\n• Si crea offerte, eseguire il lavoro amministrativo e programmare proattivamente appuntamenti.\n• Lavori su fiere e azioni stand e rappresenti CONCORDIA sul sito\n\n## Lo porti con te.\n• Hai completato la formazione professionale in un ambiente di servizio o di vendita.\n• Il contatto con i clienti, le vendite e la consulenza sono la vostra passione e competenze amministrative completano il vostro profilo.\n• Hai una buona conoscenza del tedesco, ogni altra lingua è un vantaggio.\n• Hai completato l'allenamento VBV o sei pronto a completarlo - ti supportiamo.\n\n## I vantaggi\n• Vi sosteniamo nell'istruzione superiore interna ed esterna e vi sosteniamo nella vostra pianificazione di carriera.\n• Lei beneficia di benefici attraenti e contributi del datore di lavoro superiore alla media.\n• Tu e la tua famiglia beneficiate di premi ridotti e sconti selezionati.\n• Vacanze Godetevi almeno cinque settimane di vacanze all'anno. È possibile acquistare fino a due settimane di vacanza extra all'anno.\n• La vostra lealtà conta: Da cinque anni di servizio, vi ringraziamo ogni cinque anni con un dono di anzianità.\n• Benvenuti tra gli ospiti La tua carriera potrebbe essere insolita. Tutto quello che serve per iniziare, impari con noi.\nVuoi contribuire attivamente al nostro successo? Quindi applicare online subito.\nGotthardstrasse 52, 8800 Thalwil\nDiversità al lavoro: 100% sano\nQuesto è ciò che vi aspetta\nLo porti con te.\n\n## I vantaggi\nIstruzione e formazione\nVi sosteniamo nell'istruzione superiore interna ed esterna e vi accompagniamo nella vostra pianificazione di carriera.\nFondo pensioni\nLei beneficia di servizi attraenti e contributi del datore di lavoro sopra la media.\nPremi di assicurazione sanitaria\nTu e la tua famiglia beneficiate di premi ridotti e sconti selezionati.\nVacanze\nGodetevi almeno cinque settimane di vacanza all'anno. È possibile acquistare fino a due settimane di vacanza extra all'anno.\nRegalo di anzianità\nLa vostra lealtà conta: Da cinque anni di servizio, vi ringraziamo ogni cinque anni con un dono di anzianità.\nAccoglienza degli insegnanti\nLa tua carriera potrebbe essere insolita. Tutto quello che serve per iniziare, impari con noi.\nScopri tutti i vantaggi\n\n## Pertanto CONCORDIA\nCome esperto di salute, CONCORDIA si impegna in un ambiente di lavoro in cui i dipendenti si sentono a proprio agio e possono realizzare. È caratterizzato da varie attività, squadre versatili e una relazione familiare. Inoltre invitiamo i nostri dipendenti a sviluppare e andare avanti. Le persone che si divertono al lavoro e vogliono progredire professionalmente troveranno quello che stanno cercando: posti di lavoro che sono 100% sani.",
         "en": "Our diversity is our capital: CONCORDIA brings together people from different cultures, professions and areas of responsibility. Will you also enrich our team soon? We are strengthening our field XY and looking for versatile and open-minded people like you.\n\n## This is what awaits you\n• You acquire new customers and sell needs-based health insurance and pension solutions.\n• You independently look after existing insured persons and maintain daily customer contact.\n• You create offers, perform administrative work and proactively schedule appointments.\n• You work on trade fairs and stand actions and represent CONCORDIA on site\n\n## You bring that with you\n• You have completed vocational training in a service or sales-oriented environment.\n• Customer contact, sales and consulting are your passion and administrative skills round off your profile.\n• You have very good knowledge of German, every other language is an advantage.\n• You have completed the VBV training or you are ready to complete it - we support you.\n\n## Your advantages\n• We support you in internal and external further education and support you in your career planning.\n• You benefit from attractive benefits and above-average employer contributions.\n• You and your family benefit from reduced premiums and selected discounts.\n• Holidays Enjoy at least five weeks of holidays per year. You can buy up to two weeks of extra vacation per year.\n• Your loyalty counts: From five years of service, we thank you every five years with a gift of seniority.\n• Cross-starters welcome Your career may be unusual. Everything it takes to get started, you learn with us.\nDo you want to actively contribute to our success? Then apply online right away.\nGotthardstrasse 52, 8800 Thalwil\nDiversity at work: 100% healthy\nThis is what awaits you\nYou bring that with you\n\n## Your advantages\nEducation and training\nWe support you in internal and external further education and accompany you in your career planning.\nPension Fund\nYou benefit from attractive services and above-average employer contributions.\nHealth insurance premiums\nYou and your family benefit from reduced premiums and selected discounts.\nHolidays\nEnjoy at least five weeks of vacation per year. You can buy up to two weeks of extra vacation per year.\nGift of seniority\nYour loyalty counts: From five years of service, we thank you every five years with a gift of seniority.\nReachers welcome\nYour career may be unusual. Everything it takes to get started, you learn with us.\nDiscover all the advantages\n\n## Therefore CONCORDIA\nAs an expert in health, CONCORDIA is committed to a working environment in which employees feel comfortable and can realize. It is characterized by varied tasks, versatile teams and a family relationship. We also motivate our employees to develop and move forward. People who have fun at work and want to progress professionally will find what they are looking for: jobs that are 100% healthy.",
+        "de": "Unsere Vielfalt ist unser Kapital: Die CONCORDIA vereint Menschen aus verschiedenen Kulturen, Berufen und Aufgabengebieten. Bereicherst auch du bald unser Team? Wir verstärken unseren Bereich XY und suchen vielseitige und aufgeschlossene Menschen wie dich.\n\n## Das erwartet dich\n• Du akquirierst Neukunden und verkaufst bedarfsgerechte Krankenversicherungs- und Vorsorgelösungen.\n• Bestehende Versicherte betreust du eigenständig und pflegst den täglichen Kundenkontakt.\n• Du erstellst Offerten, führst administrative Arbeiten aus und vereinbarst proaktiv Termine.\n• An Messe- und Standaktionen arbeitest du mit und vertrittst die CONCORDIA vor Ort\n\n## Das bringst du mit\n• Du verfügst über eine abgeschlossene Berufsausbildung in einem dienstleistungs- oder verkaufsorientierten Umfeld.\n• Kundenkontakt, Verkauf und Beratung sind deine Leidenschaft und administrative Fähigkeiten runden dein Profil ab.\n• Du verfügst über sehr gute Deutschkenntnisse, jede weitere Sprache ist von Vorteil.\n• Die VBV-Ausbildung hast du abgeschlossen oder du bist bereit, diese zu absolvieren - wir unterstützen dich dabei.\n\n## Deine Vorteile\n• Aus- und Weiterbildung Wir unterstützen dich bei internen und externen Weiterbildungen und begleiten dich bei deiner Karriereplanung.\n• Pensionskasse Du profitierst von attraktiven Leistungen und überdurchschnittlichen Arbeitgeberbeiträgen.\n• Krankenversicherungs­prämien Du und deine Familie profitieren von reduzierten Prämien und ausgewählten Rabatten.\n• Ferien Geniesse mindestens fünf Wochen Ferien pro Jahr. Du kannst bis zwei Wochen zusätzliche Ferien pro Jahr einkaufen.\n• Dienstaltersgeschenk Deine Treue zählt: Ab fünf Dienstjahren bedanken wir uns alle fünf Jahre mit einem Dienstaltersgeschenk.\n• Quereinsteigende willkommen Dein Werdegang darf ungewöhnlich sein. Alles, was es braucht, um durchzustarten, lernst du bei uns.\nMöchtest du aktiv zu unserem Erfolg beitragen? Dann bewirb dich gleich online.\nGotthardstrasse 52, 8800 Thalwil\nVielfalt bei der Arbeit: 100 % gesund\nDas erwartet dich\nDas bringst du mit\n\n## Deine Vorteile\nAus- und Weiterbildung\nWir unterstützen dich bei internen und externen Weiterbildungen und begleiten dich bei deiner Karriereplanung.\nPensionskasse\nDu profitierst von attraktiven Leistungen und überdurchschnittlichen Arbeitgeberbeiträgen.\nKrankenversicherungs­prämien\nDu und deine Familie profitieren von reduzierten Prämien und ausgewählten Rabatten.\nFerien\nGeniesse mindestens fünf Wochen Ferien pro Jahr. Du kannst bis zwei Wochen zusätzliche Ferien pro Jahr einkaufen.\nDienstaltersgeschenk\nDeine Treue zählt: Ab fünf Dienstjahren bedanken wir uns alle fünf Jahre mit einem Dienstaltersgeschenk.\nQuereinsteigende willkommen\nDein Werdegang darf ungewöhnlich sein. Alles, was es braucht, um durchzustarten, lernst du bei uns.\nAlle Vorteile entdecken\n\n## Darum CONCORDIA\nAls Expertin für Gesundheit setzt sich die CONCORDIA für ein Arbeitsumfeld ein, in dem sich Mitarbeitende wohlfühlen und verwirklichen können. Es ist geprägt von abwechslungsreichen Aufgaben, vielseitigen Teams und einem familiären Umgang. Zudem motivieren wir unsere Mitarbeitenden, sich weiterzuentwickeln und voranzukommen. Menschen, die Spass an der Arbeit haben und beruflich vorwärtskommen wollen, finden bei uns, was sie suchen: Jobs, die zu 100 % gesund sind.",
         "fr": "Notre diversité est notre capitale : la CONCORDIE rassemble des personnes de différentes cultures, professions et domaines de responsabilité. Vous enrichirez notre équipe bientôt ? Nous renforçons notre domaine XY et recherchons des gens polyvalents et ouverts comme vous.\n\n## C'est ce qui vous attend\n• Vous achetez de nouveaux clients et vendez des solutions d'assurance maladie et de retraite basées sur les besoins.\n• Vous vous occupez indépendamment des assurés existants et gardez le contact quotidien avec le client.\n• Vous créez des offres, effectuez des tâches administratives et planifiez des rendez-vous de façon proactive.\n• Vous travaillez sur des salons et des stand actions et représentez CONCORDIA sur le site\n\n## Apporte ça avec toi.\n• Vous avez suivi une formation professionnelle dans un environnement de service ou de vente.\n• Le contact client, les ventes et les conseils sont votre passion et vos compétences administratives complètent votre profil.\n• Vous avez une très bonne connaissance de l'allemand, toutes les autres langues sont un avantage.\n• Vous avez terminé la formation VBV ou vous êtes prêt à la terminer - nous vous soutenons.\n\n## Vos avantages\n• Nous vous accompagnons dans la formation continue interne et externe et vous accompagnons dans votre planification de carrière.\n• Vous bénéficiez de prestations attrayantes et de cotisations d'employeur supérieures à la moyenne.\n• Vous et votre famille bénéficiez de primes réduites et de rabais sélectionnés.\n• Vacances Profitez d'au moins cinq semaines de vacances par an. Vous pouvez acheter jusqu'à deux semaines de vacances supplémentaires par année.\n• Votre fidélité compte : à partir de cinq ans de service, nous vous remercions tous les cinq ans avec un don d'ancienneté.\n• Bienvenue aux croisés Votre carrière peut être inhabituelle. Tout ce qu'il faut pour commencer, tu apprends avec nous.\nVoulez-vous contribuer activement à notre succès? Puis appliquez en ligne immédiatement.\nGotthardstrasse 52, 8800 Thalwil\nDiversité au travail: 100% santé\nC'est ce qui vous attend\nApporte ça avec toi.\n\n## Vos avantages\nÉducation et formation\nNous vous accompagnons dans la formation continue interne et externe et vous accompagnons dans votre planification de carrière.\nCaisse des pensions\nVous bénéficiez de services attrayants et de cotisations d'employeur supérieures à la moyenne.\nPrimes d'assurance maladie\nVous et votre famille bénéficiez de primes réduites et de rabais sélectionnés.\nVacances\nProfitez d'au moins cinq semaines de vacances par année. Vous pouvez acheter jusqu'à deux semaines de vacances supplémentaires par année.\nDon d'ancienneté\nVotre fidélité compte : à partir de cinq ans de service, nous vous remercions tous les cinq ans avec un don d'ancienneté.\nBienvenue aux destinataires\nVotre carrière peut être inhabituelle. Tout ce qu'il faut pour commencer, tu apprends avec nous.\nDécouvrez tous les avantages\n\n## Par conséquent, CONCORDIE\nEn tant qu'expert en santé, CONCORDIA est engagée dans un environnement de travail dans lequel les employés se sentent à l'aise et peuvent se réaliser. Il se caractérise par des tâches variées, des équipes polyvalentes et une relation familiale. Nous encourageons également nos employés à se développer et à aller de l'avant. Les gens qui s'amusent au travail et veulent progresser professionnellement trouveront ce qu'ils recherchent : des emplois 100% sains."
       },
+      "needsRetranslation": false,
       "location": "Thalwil",
       "canton": "ZH",
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-in-thalwil/73f0a2e9-4e0d-4924-b795-726703aebed7",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:35.864Z",
+      "crawledAt": "2026-12-24T22:37:55.612Z",
       "addressLocality": "Thalwil",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3619,9 +3620,22 @@
       "postingDateSource": "reported",
       "applyUrl": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-in-thalwil/73f0a2e9-4e0d-4924-b795-726703aebed7",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "it": [
+          "kundenberater-in-100-in-thalwil-concordia-thalwil"
+        ],
+        "en": [
+          "kundenberater-in-100-in-thalwil-concordia-thalwil"
+        ],
+        "fr": [
+          "kundenberater-in-100-in-thalwil-concordia-thalwil"
+        ]
       },
+      "previousSlugs": [
+        "kundenberater-in-100-in-thalwil-concordia-thalwil"
+      ],
+      "firstSeenAt": "2026-12-24T11:10:35.864Z",
       "salaryMin": 84000,
       "salaryMax": 131000,
       "salarySource": "estimated",
@@ -3636,20 +3650,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-24T11:10:35.864Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T11:10:35.864Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "kundenberater-in-100-in-thalwil-concordia-thalwil"
-        ],
-        "en": [
-          "kundenberater-in-100-in-thalwil-concordia-thalwil"
-        ],
-        "fr": [
-          "kundenberater-in-100-in-thalwil-concordia-thalwil"
-        ]
-      }
+      "validThrough": "2027-03-24T22:37:55.612Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }
