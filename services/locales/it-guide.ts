@@ -792,7 +792,7 @@ const translations: Record<string, string> = {
  'firstday.tax_sub1': 'Controlla la tabella in busta paga: A, B, C o H se sei vecchio frontaliere, R, S, T o U se sei nuovo',
  'firstday.tax_sub2': 'Scadenze in Italia: 730 entro il 30 settembre, modello Redditi di regola entro il 31 ottobre',
  'firstday.tax_sub3': 'Franchigia di 10.000 euro dal 2024, se rientri ogni giorno e paghi le imposte anche in Italia',
- 'firstday.pillar3_sub1': 'Versamento massimo 2026: CHF 7\'258 l\'anno per chi ha il secondo pilastro',
+ 'firstday.pillar3_sub1': 'Versamento massimo: CHF 7\'258 l\'anno nel 2026 e 7\'373 dal 2027 per chi ha il secondo pilastro',
  'firstday.pillar3_sub2': 'In Ticino puoi chiedere il ricalcolo dell\'imposta entro il 31 marzo, se almeno il 90% dei tuoi redditi è imponibile in Svizzera',
  'firstday.730_sub1': 'Dichiarare lo stipendio svizzero in euro, con il cambio del giorno in cui lo hai ricevuto o del giorno precedente più vicino',
  'firstday.730_sub2': 'Credito d\'imposta per imposte pagate in Svizzera (evitare doppia imposizione)',

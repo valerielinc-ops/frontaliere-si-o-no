@@ -771,7 +771,7 @@ const deGuide: Record<string, string> = {
  'firstday.tax_sub1': 'Prüfen Sie den Tarif auf der Lohnabrechnung: A, B, C oder H für alte Grenzgänger, R, S, T oder U für neue',
  'firstday.tax_sub2': 'Fristen in Italien: Formular 730 bis 30. September, Formular Redditi in der Regel bis 31. Oktober',
  'firstday.tax_sub3': '10\'000 Euro Freibetrag seit 2024, wenn Sie täglich zurückkehren und auch in Italien Steuern zahlen',
- 'firstday.pillar3_sub1': 'Höchstbetrag 2026: CHF 7\'258 pro Jahr mit zweiter Säule',
+ 'firstday.pillar3_sub1': 'Höchstbetrag: CHF 7\'258 pro Jahr 2026 und CHF 7\'373 ab 2027 mit zweiter Säule',
  'firstday.pillar3_sub2': 'Im Tessin können Sie bis zum 31. März eine Neuberechnung der Steuer verlangen, wenn mindestens 90 % Ihrer Einkünfte in der Schweiz steuerbar sind',
  'firstday.730_sub1': 'Schweizer Lohn in Euro deklarieren, zum Kurs des Tages, an dem Sie ihn erhalten haben, oder des nächstliegenden Vortages',
  'firstday.730_sub2': 'Steuergutschrift für in der Schweiz bezahlte Steuern',
