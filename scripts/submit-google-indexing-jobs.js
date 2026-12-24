@@ -273,8 +273,14 @@ export async function* liveCheckWaves(selected, {
 
 // ── Publish ─────────────────────────────────────────────────
 
-async function publish(token, url, type, attempt = 1, beforeRequest = () => true) {
-  if (!beforeRequest()) return { ok: false, status: 0, quotaExhausted: true, body: 'shared quota exhausted' };
+/**
+ * POST one notification, retrying a 5xx or a transport error up to MAX_RETRIES
+ * times. `beforeRequest` reserves the quota once per URL: the retries are the
+ * same notification, and reserving each of them spent up to three of the day's
+ * requests on a URL that never got through.
+ */
+export async function publish(token, url, type, attempt = 1, beforeRequest = () => true) {
+  if (attempt === 1 && !beforeRequest()) return { ok: false, status: 0, quotaExhausted: true, body: 'shared quota exhausted' };
   try {
     const res = await fetchWithTimeout(INDEXING_PUBLISH, {
       method: 'POST',
