@@ -1,7 +1,7 @@
 {
   "crawlerKey": "sika",
-  "assembledAt": "2026-12-23T22:49:18.812Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T22:05:12.346Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
       "id": "sika-830dc4ea55aa",
@@ -34,7 +34,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-801917fc-80ba-4766-a2ec-8beac8c4bb54.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:49:14.706Z",
+      "crawledAt": "2026-12-24T22:05:00.351Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Zürich",
@@ -83,7 +83,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:49:14.706Z",
+      "validThrough": "2027-01-23T22:05:00.351Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-03295a71-729c-4904-8b5e-f2574649a9c0.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:49:13.508Z",
+      "crawledAt": "2026-12-24T22:05:00.117Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Zürich",
@@ -166,7 +166,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:49:13.508Z",
+      "validThrough": "2027-01-23T22:05:00.117Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -200,7 +200,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-14ec562b-e189-4f29-a2f7-af58ab74c7f4.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:49:12.323Z",
+      "crawledAt": "2026-12-24T22:04:59.884Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Zürich",
@@ -249,7 +249,7 @@
       },
       "firstSeenAt": "2026-06-17T13:57:19.553Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -257,12 +257,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:49:12.323Z",
+      "validThrough": "2027-01-23T22:04:59.884Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -296,7 +296,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-e62349e4-b260-46b1-b5b1-558137b84dfa.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:49:11.141Z",
+      "crawledAt": "2026-12-24T22:04:58.752Z",
       "addressLocality": "Sarnen",
       "postalCode": "6060",
       "streetAddress": "Sarnen",
@@ -345,7 +345,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:49:11.141Z",
+      "validThrough": "2027-01-23T22:04:58.752Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -379,7 +379,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-f60aaabf-46d6-48de-bd14-7b67aa95a9ba.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:49:10.910Z",
+      "crawledAt": "2026-12-24T22:04:57.673Z",
       "addressLocality": "Sarnen",
       "postalCode": "6060",
       "streetAddress": "Sarnen",
@@ -399,20 +399,20 @@
       "applyUrl": "https://www.sika.com/en/career/jobs/job-posting-page/jid-f60aaabf-46d6-48de-bd14-7b67aa95a9ba.html",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "lehrstelle-als-polymechaniker-in-efz-2027-sika-ch"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "lehrstelle-als-polymechaniker-in-efz-2027-sika-ch"
-        ],
         "it": [
           "lehrstelle-als-polymechaniker-in-efz-2027-sika-ch"
         ],
         "en": [
           "lehrstelle-als-polymechaniker-in-efz-2027-sika-ch"
+        ],
+        "de": [
+          "lehrstelle-als-polymechaniker-in-efz-2027-sika-ch"
         ]
       },
-      "previousSlugs": [
-        "lehrstelle-als-polymechaniker-in-efz-2027-sika-ch"
-      ],
       "firstSeenAt": "2026-06-17T13:57:08.974Z",
       "salaryMin": 6800,
       "salaryMax": 15200,
@@ -428,7 +428,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:49:10.910Z",
+      "validThrough": "2027-01-23T22:04:57.673Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -462,7 +462,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-bdfb0e95-97e0-4a0d-af2c-174bfdd23681.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:49:09.872Z",
+      "crawledAt": "2026-12-24T22:04:56.566Z",
       "addressLocality": "Sarnen",
       "postalCode": "6060",
       "streetAddress": "Sarnen",
@@ -498,21 +498,21 @@
         ]
       },
       "firstSeenAt": "2026-06-17T13:57:02.407Z",
-      "salaryMin": 127000,
-      "salaryMax": 171000,
+      "salaryMin": 74000,
+      "salaryMax": 101500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 127000,
-          "maxValue": 171000,
+          "minValue": 74000,
+          "maxValue": 101500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:49:09.872Z",
+      "validThrough": "2027-01-23T22:04:56.566Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -546,7 +546,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-0923cb82-640a-4fe7-a00e-b8832c0307a9.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:49:08.773Z",
+      "crawledAt": "2026-12-24T22:04:56.332Z",
       "addressLocality": "Sarnen",
       "postalCode": "6060",
       "streetAddress": "Sarnen",
@@ -581,21 +581,21 @@
         ]
       },
       "firstSeenAt": "2026-06-17T13:57:00.845Z",
-      "salaryMin": 72000,
-      "salaryMax": 97000,
+      "salaryMin": 74000,
+      "salaryMax": 101500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72000,
-          "maxValue": 97000,
+          "minValue": 74000,
+          "maxValue": 101500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:49:08.773Z",
+      "validThrough": "2027-01-23T22:04:56.332Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -629,7 +629,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-d49d212d-425b-4df8-b472-647e7f47b720.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:49:07.663Z",
+      "crawledAt": "2026-12-24T22:04:56.099Z",
       "addressLocality": "Sarnen",
       "postalCode": "6060",
       "streetAddress": "Sarnen",
@@ -691,7 +691,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:49:07.663Z",
+      "validThrough": "2027-01-23T22:04:56.099Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -725,7 +725,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-16cc041b-642b-405a-8c8b-1eb258ed05ba.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:49:04.881Z",
+      "crawledAt": "2026-12-24T22:04:55.067Z",
       "addressLocality": "Sarnen",
       "postalCode": "6060",
       "streetAddress": "Sarnen",
@@ -778,7 +778,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:49:04.881Z",
+      "validThrough": "2027-01-23T22:04:55.067Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -812,7 +812,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-9b6bfb1d-bd31-45c4-ba52-1678901ee794.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:49:02.895Z",
+      "crawledAt": "2026-12-24T22:04:54.834Z",
       "addressLocality": "Altstätten",
       "postalCode": "9450",
       "streetAddress": "Altstätten",
@@ -849,21 +849,21 @@
         ]
       },
       "firstSeenAt": "2026-06-23T12:33:58.578Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 58000,
+      "salaryMax": 86500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 58000,
+          "maxValue": 86500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:49:02.895Z",
+      "validThrough": "2027-01-23T22:04:54.834Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -897,7 +897,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-3e5739e9-cee4-4b47-92c7-67b01f151b2e.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:49:01.663Z",
+      "crawledAt": "2026-12-24T22:04:54.563Z",
       "addressLocality": "Widen",
       "postalCode": "8967",
       "streetAddress": "Widen",
@@ -938,21 +938,21 @@
         "servicetechniker-monteur-w-m-d-fur-pumpen-und-dosieranlagen-einsatzgebiet-50"
       ],
       "firstSeenAt": "2026-12-02T14:55:31.021Z",
-      "salaryMin": 36300,
-      "salaryMax": 55300,
+      "salaryMin": 35000,
+      "salaryMax": 51300,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 36300,
-          "maxValue": 55300,
+          "minValue": 35000,
+          "maxValue": 51300,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:49:01.663Z",
+      "validThrough": "2027-01-23T22:04:54.563Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -986,7 +986,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-d60c6ce1-5511-421d-bb24-b7240688f0c5.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:59.180Z",
+      "crawledAt": "2026-12-24T22:04:53.638Z",
       "addressLocality": "Düdingen",
       "postalCode": "3186",
       "streetAddress": "Düdingen",
@@ -1035,7 +1035,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:59.180Z",
+      "validThrough": "2027-01-23T22:04:53.638Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1069,7 +1069,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-d008f907-3479-4421-970f-a81ee94402c3.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:58.132Z",
+      "crawledAt": "2026-12-24T22:04:52.653Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Zürich",
@@ -1102,21 +1102,21 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-10-01T21:25:21.206Z",
-      "salaryMin": 113500,
-      "salaryMax": 172000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113500,
-          "maxValue": 172000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:58.132Z",
+      "validThrough": "2027-01-23T22:04:52.653Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1150,7 +1150,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-4e5ad3fa-7a15-462f-9fd2-e1825b9c3ce2.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:55.963Z",
+      "crawledAt": "2026-12-24T22:04:52.419Z",
       "addressLocality": "Widen",
       "postalCode": "8967",
       "streetAddress": "Widen",
@@ -1185,21 +1185,21 @@
         ]
       },
       "firstSeenAt": "2026-12-04T21:24:37.533Z",
-      "salaryMin": 99500,
-      "salaryMax": 151000,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99500,
-          "maxValue": 151000,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:55.963Z",
+      "validThrough": "2027-01-23T22:04:52.419Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1233,7 +1233,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-a59da0b4-eae8-4a6a-bbe8-eb7b46d5097a.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:54.887Z",
+      "crawledAt": "2026-12-24T22:04:52.184Z",
       "addressLocality": "Romanshorn",
       "postalCode": "8590",
       "streetAddress": "Romanshorn",
@@ -1289,7 +1289,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:54.887Z",
+      "validThrough": "2027-01-23T22:04:52.184Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1323,7 +1323,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-40cd3de7-667b-42a1-8711-7f423ba87261.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:53.681Z",
+      "crawledAt": "2026-12-24T22:04:51.950Z",
       "addressLocality": "Arbon / Romanshorn",
       "postalCode": "9320",
       "streetAddress": "Arbon / Romanshorn",
@@ -1375,7 +1375,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:53.681Z",
+      "validThrough": "2027-01-23T22:04:51.950Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1409,7 +1409,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-f8c274e8-611d-4253-9602-49e5c5a31e35.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:52.546Z",
+      "crawledAt": "2026-12-24T22:04:50.649Z",
       "addressLocality": "Birr",
       "postalCode": "5242",
       "streetAddress": "Birr",
@@ -1458,7 +1458,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:52.546Z",
+      "validThrough": "2027-01-23T22:04:50.649Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1492,7 +1492,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-614d2631-c71b-4bbc-a607-4b7452ac340d.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:48:51.277Z",
+      "crawledAt": "2026-12-24T22:04:49.382Z",
       "addressLocality": "Échandens",
       "postalCode": "1026",
       "streetAddress": "Échandens",
@@ -1527,21 +1527,21 @@
         ]
       },
       "firstSeenAt": "2026-12-17T22:32:25.805Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:51.277Z",
+      "validThrough": "2027-01-23T22:04:49.382Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1575,7 +1575,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-2d249080-6993-4976-b459-182503a3c779.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:50.216Z",
+      "crawledAt": "2026-12-24T22:04:49.107Z",
       "addressLocality": "Sarnen",
       "postalCode": "6060",
       "streetAddress": "Sarnen",
@@ -1607,21 +1607,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:04:31.822Z",
-      "salaryMin": 78500,
-      "salaryMax": 119000,
+      "salaryMin": 75000,
+      "salaryMax": 109500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 78500,
-          "maxValue": 119000,
+          "minValue": 75000,
+          "maxValue": 109500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:50.216Z",
+      "validThrough": "2027-01-23T22:04:49.107Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1655,7 +1655,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-f896bcfe-7f50-43c5-aaf0-0c00f264b190.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:49.147Z",
+      "crawledAt": "2026-12-24T22:04:48.838Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Zürich",
@@ -1694,21 +1694,21 @@
         ]
       },
       "firstSeenAt": "2026-11-11T09:29:41.301Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:49.147Z",
+      "validThrough": "2027-01-23T22:04:48.838Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1742,7 +1742,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-7aa49f5d-932d-440a-a2eb-435943032043.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:47.893Z",
+      "crawledAt": "2026-12-24T22:04:47.792Z",
       "addressLocality": "Sarnen",
       "postalCode": "6060",
       "streetAddress": "Sarnen",
@@ -1777,21 +1777,21 @@
         ]
       },
       "firstSeenAt": "2026-11-17T21:36:51.104Z",
-      "salaryMin": 79000,
-      "salaryMax": 121500,
+      "salaryMin": 79500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 121500,
+          "minValue": 79500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:47.893Z",
+      "validThrough": "2027-01-23T22:04:47.792Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1825,7 +1825,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-48ca988c-b964-4894-bbd0-b218553955f1.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:46.834Z",
+      "crawledAt": "2026-12-24T22:04:47.558Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Zürich",
@@ -1866,21 +1866,21 @@
         ]
       },
       "firstSeenAt": "2026-10-16T21:22:51.061Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:46.834Z",
+      "validThrough": "2027-01-23T22:04:47.558Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1914,7 +1914,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-7900f36e-3cd1-4050-be26-6d0fe6f179bf.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:45.705Z",
+      "crawledAt": "2026-12-24T22:04:47.284Z",
       "addressLocality": "Kemptthal",
       "postalCode": "8310",
       "streetAddress": "Kemptthal",
@@ -1949,21 +1949,21 @@
         ]
       },
       "firstSeenAt": "2026-10-23T21:23:40.697Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:45.705Z",
+      "validThrough": "2027-01-23T22:04:47.284Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1997,7 +1997,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-3f20ee8a-18d4-46c5-8d78-c08b80e686a8.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:44.576Z",
+      "crawledAt": "2026-12-24T22:04:47.011Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Zürich",
@@ -2036,21 +2036,21 @@
         ]
       },
       "firstSeenAt": "2026-10-27T21:21:02.183Z",
-      "salaryMin": 134000,
-      "salaryMax": 180500,
+      "salaryMin": 78000,
+      "salaryMax": 107000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 134000,
-          "maxValue": 180500,
+          "minValue": 78000,
+          "maxValue": 107000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:44.576Z",
+      "validThrough": "2027-01-23T22:04:47.011Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2084,7 +2084,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-de3fd00a-e533-415b-b1b9-2c1ee89f175c.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:43.526Z",
+      "crawledAt": "2026-12-24T22:04:46.737Z",
       "addressLocality": "Birr",
       "postalCode": "5242",
       "streetAddress": "Birr",
@@ -2118,21 +2118,21 @@
           "lager-und-speditionsmitarbeiter-in-100-sika-ch"
         ]
       },
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 62500,
+      "salaryMax": 93500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 62500,
+          "maxValue": 93500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:43.526Z",
+      "validThrough": "2027-01-23T22:04:46.737Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2166,7 +2166,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-3a1f482e-c688-4a1a-aa81-3e4c4544e342.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:42.532Z",
+      "crawledAt": "2026-12-24T22:04:45.722Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Zürich",
@@ -2222,7 +2222,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:42.532Z",
+      "validThrough": "2027-01-23T22:04:45.722Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2256,7 +2256,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-d5db50f8-cc38-488d-bded-1eccee77963a.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:40.819Z",
+      "crawledAt": "2026-12-24T22:04:44.646Z",
       "addressLocality": "Widen",
       "postalCode": "8967",
       "streetAddress": "Widen",
@@ -2291,21 +2291,21 @@
         ]
       },
       "firstSeenAt": "2026-11-05T09:25:16.023Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:40.819Z",
+      "validThrough": "2027-01-23T22:04:44.646Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2339,7 +2339,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-fd6e6da3-e5bb-4a01-8d64-c497194c2406.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:39.598Z",
+      "crawledAt": "2026-12-24T22:04:44.411Z",
       "addressLocality": "Baar",
       "postalCode": "6340",
       "streetAddress": "Zugerstrasse 50",
@@ -2374,16 +2374,16 @@
         ]
       },
       "firstSeenAt": "2026-12-02T14:55:16.120Z",
-      "salaryMin": 74500,
-      "salaryMax": 127000,
+      "salaryMin": 89000,
+      "salaryMax": 153500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 74500,
-          "maxValue": 127000,
+          "minValue": 89000,
+          "maxValue": 153500,
           "unitText": "YEAR"
         }
       },
@@ -2402,7 +2402,7 @@
         "checkedAt": "2026-11-09T15:44:03.756Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T22:48:39.598Z",
+      "validThrough": "2027-01-26T22:04:44.411Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2436,7 +2436,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-4f30bafc-9f15-4a91-88b7-bdc1ef8e04d0.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:37.708Z",
+      "crawledAt": "2026-12-24T22:04:42.283Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Zürich",
@@ -2477,21 +2477,21 @@
         ]
       },
       "firstSeenAt": "2026-11-19T21:26:49.147Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T22:48:37.708Z",
+      "validThrough": "2027-02-02T22:04:42.283Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2525,7 +2525,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-b0873f2a-db77-4801-bdc7-269b8786834b.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:36.735Z",
+      "crawledAt": "2026-12-24T22:04:42.049Z",
       "addressLocality": "Sarnen",
       "postalCode": "6060",
       "streetAddress": "Sarnen",
@@ -2557,107 +2557,22 @@
         ]
       },
       "firstSeenAt": "2026-12-17T22:32:09.953Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 76000,
+      "salaryMax": 122500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 76000,
+          "maxValue": 122500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T22:48:36.735Z",
+      "validThrough": "2027-02-21T22:04:42.049Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "sika-dc46d12b2f52",
-      "slug": "programma-di-tirocinio-internazionale-appalti-indiretti-sika-zurich",
-      "slugByLocale": {
-        "it": "programma-di-tirocinio-internazionale-appalti-indiretti-sika-zurich",
-        "en": "international-traineeship-program-indirect-procurement-sika-ch",
-        "de": "internationales-traineeship-programm-indirekte-beschaffung-sika-zurich",
-        "fr": "programme-de-stages-internationaux-approvisionnement-indirect-sika-zurich"
-      },
-      "company": "Sika",
-      "companyKey": "sika",
-      "companyDomain": "sika.com",
-      "title": "International Traineeship Program - Indirect Procurement",
-      "titleByLocale": {
-        "it": "Programma di tirocinio internazionale - Appalti indiretti",
-        "en": "International Traineeship Program - Indirect Procurement",
-        "de": "Internationales Traineeship Programm - Indirekte Beschaffung",
-        "fr": "Programme de stages internationaux - Approvisionnement indirect"
-      },
-      "description": "About the Role\n• Support strategic sourcing and category management activities across various Indirect Procurement categories, IT, Engineering Services, and Industrial Equipment\n\n• Contribute to the development and implementation of global procurement strategies and supplier roadmaps\n\n• Assist with supplier selection processes, RFQs, tenders, supplier evaluations, and market analyses\n\n• Support supplier relationship management and performance monitoring activities\n\n• Participate in contract management and negotiation preparations alongside experienced procurement managers\n\n• Analyze spend data and procurement performance metrics to identify optimization and standardization opportunities\n\n• Collaborate with production sites and business stakeholders on procurement initiatives and sourcing projects\n\nYour Skills and Experience\n• Recently completed or soon-to-be completed Master's degree in Business Administration, Supply Chain Management, Procurement, Engineering, Information Technology, Economics, or a related field\n\n• Strong interest in Procurement, Strategic Sourcing, Supplier Management, and Industrial Manufacturing environments\n\n• Strong analytical and problem-solving skills with the ability to interpret data and derive actionable insights\n\n• Excellent communication and stakeholder management skills\n\n• International mindset and willingness to work in a global, matrixed organization\n\n• Fluency in English\n\nWhy Join Us\nWhat We Offer\n\n• Structured 18-month Global Procurement Traineeship with rotations and development opportunities\n\n• Mentoring and coaching from experienced procurement leaders and category managers\n\n• Exposure to a broad range of Indirect Procurement categories and global sourcing activities\n\n• International project exposure and collaboration with teams across Sika's global network\n\n• A strong foundation for future career opportunities within Procurement, Supply Chain, or Category Management\n\nWe offer competitive salaries, aligned with local market benchmarks and the specific scope and responsibilities of each role. Compensation is determined based skills relevant to the position, education and/or training. We are committed to fair and equitable pay practices in accordance with applicable laws and regulations.\n\nAbout Sika\nSika is a specialty chemicals company with a globally leading position in the development and production of systems and products for bonding, sealing, damping, reinforcing, and protection in the building sector and industry. Sika has subsidiaries in 103 countries around the world, produces in over 400 factories, and develops innovative technologies for customers worldwide. In doing so, it plays a crucial role in enabling the transformation of the construction and transportation industries toward greater environmental compatibility. Approximately 33,000 employees generated CHF 11.20 billion in sales in 2025.\nSika is gearing up for the next edition of its International Traineeship Program 2027, starting March `27!\n\nThis exciting journey lasts 18 months , starting in Switzerland.\nDuring this rotational program , you’ll gain hands-on experience across different areas, build a strong network, and prepare for your next big step: an international assignment abroad.\nReady to launch your international career with us?\nAs digital manufacturing and Industry 4.0 continue to transform industrial operations, Procurement plays a key role in enabling innovation, operational excellence, and sustainable growth. Our 18-month Global Procurement Traineeship offers graduates and early-career professionals the opportunity to gain hands-on experience across Indirect Procurement, digital manufacturing and strategic sourcing.",
-      "descriptionByLocale": {
-        "it": "Informazioni sul ruolo\n• Sostenere le attività strategiche di approvvigionamento e gestione delle categorie indiretti, IT, Servizi di ingegneria e attrezzature industriali\n\n• Contribuire allo sviluppo e all'attuazione di strategie di approvvigionamento globale e roadmap dei fornitori\n\n• Assistere con processi di selezione dei fornitori, RFQ, gare, valutazioni dei fornitori e analisi di mercato\n\n• Supporta le attività di gestione e monitoraggio delle prestazioni dei rapporti dei fornitori\n\n• Partecipare alla gestione dei contratti e ai preparati di negoziazione insieme a esperti responsabili degli appalti\n\n• Analyze spende metriche di dati e prestazioni di approvvigionamento per identificare opportunità di ottimizzazione e standardizzazione\n\n• Collaborare con i siti di produzione e gli stakeholder aziendali per iniziative di approvvigionamento e progetti di approvvigionamento\n\nLe tue abilità ed esperienza\n• Recentemente completato o presto completato Master in Business Administration, Supply Chain Management, Procurement, Ingegneria, Information Technology, Economia o un campo relativo\n\n• Forte interesse per gli ambienti Procurement, Strategic Sourcing, Gestione del Fornitore e Industrial Manufacturing\n\n• Forte capacità analitiche e di problem solving con la capacità di interpretare i dati e di ricavare intuizioni attuabili\n\n• Eccellente capacità di comunicazione e gestione degli stakeholder\n\n• mentalità internazionale e la volontà di lavorare in un'organizzazione globale, matrice\n\n• Fluency in inglese\n\nPerché unirsi a noi\nCosa offriamo\n\n• Strutturato 18 mesi Global Procurement Traineship con rotazioni e opportunità di sviluppo\n\n• Mentoring e coaching da leader di approvvigionamento esperti e manager di categoria\n\n• Esposizione a una vasta gamma di categorie di appalti indiretti e attività di approvvigionamento globale\n\n• Esposizione internazionale del progetto e collaborazione con i team della rete globale di Sika\n\n• Una solida base per le future opportunità di carriera all'interno di Procurement, Supply Chain, o Categoria Management\n\nOffriamo stipendi competitivi, allineati con i benchmark del mercato locale e la portata e le responsabilità specifiche di ogni ruolo. Il compenso è determinato competenze basate rilevanti per la posizione, l'istruzione e/o la formazione. Ci impegniamo a pratiche di pagamento equa ed equa in conformità con le leggi e i regolamenti applicabili.\n\nA proposito di Sika\nSika è una società specializzata di prodotti chimici con una posizione leader a livello globale nello sviluppo e nella produzione di sistemi e prodotti per l'associazione, la sigillatura, l'umidità, il rafforzamento e la protezione nel settore edilizio e industriale. Sika ha filiali in 103 paesi in tutto il mondo, produce in oltre 400 fabbriche e sviluppa tecnologie innovative per i clienti in tutto il mondo. In tal modo, svolge un ruolo cruciale nel consentire la trasformazione delle industrie di costruzione e trasporto verso una maggiore compatibilità ambientale. Circa 33.000 dipendenti hanno generato un fatturato di CHF 11.20 miliardi nel 2025.\nSika si sta preparando per la prossima edizione del suo International Traineeship Program 2027, a partire da marzo `27!\n\nQuesto emozionante viaggio dura 18 mesi, a partire dalla Svizzera.\nDurante questo programma rotazionale, avrai esperienza pratica in diverse aree, costruirai una forte rete e ti preparerai per il tuo prossimo grande passo: un incarico internazionale all'estero.\nPronto a lanciare la tua carriera internazionale con noi?\nPoiché la produzione digitale e l'industria 4.0 continuano a trasformare le operazioni industriali, Procurement svolge un ruolo chiave nel consentire l'innovazione, l'eccellenza operativa e la crescita sostenibile. Il nostro Global Procurement Traineeship di 18 mesi offre ai laureati e ai professionisti di assistenza anticipata l'opportunità di acquisire esperienza pratica in Indirect Procurement, digital manufacturing e sourcing strategico.",
-        "en": "About the Role\n• Support strategic sourcing and category management activities across various Indirect Procurement categories, IT, Engineering Services, and Industrial Equipment\n\n• Contribute to the development and implementation of global procurement strategies and supplier roadmaps\n\n• Assist with supplier selection processes, RFQs, tenders, supplier evaluations, and market analyses\n\n• Support supplier relationship management and performance monitoring activities\n\n• Participate in contract management and negotiation preparations alongside experienced procurement managers\n\n• Analyze spend data and procurement performance metrics to identify optimization and standardization opportunities\n\n• Collaborate with production sites and business stakeholders on procurement initiatives and sourcing projects\n\nYour Skills and Experience\n• Recently completed or soon-to-be completed Master's degree in Business Administration, Supply Chain Management, Procurement, Engineering, Information Technology, Economics, or a related field\n\n• Strong interest in Procurement, Strategic Sourcing, Supplier Management, and Industrial Manufacturing environments\n\n• Strong analytical and problem-solving skills with the ability to interpret data and derive actionable insights\n\n• Excellent communication and stakeholder management skills\n\n• International mindset and willingness to work in a global, matrixed organization\n\n• Fluency in English\n\nWhy Join Us\nWhat We Offer\n\n• Structured 18-month Global Procurement Traineeship with rotations and development opportunities\n\n• Mentoring and coaching from experienced procurement leaders and category managers\n\n• Exposure to a broad range of Indirect Procurement categories and global sourcing activities\n\n• International project exposure and collaboration with teams across Sika's global network\n\n• A strong foundation for future career opportunities within Procurement, Supply Chain, or Category Management\n\nWe offer competitive salaries, aligned with local market benchmarks and the specific scope and responsibilities of each role. Compensation is determined based skills relevant to the position, education and/or training. We are committed to fair and equitable pay practices in accordance with applicable laws and regulations.\n\nAbout Sika\nSika is a specialty chemicals company with a globally leading position in the development and production of systems and products for bonding, sealing, damping, reinforcing, and protection in the building sector and industry. Sika has subsidiaries in 103 countries around the world, produces in over 400 factories, and develops innovative technologies for customers worldwide. In doing so, it plays a crucial role in enabling the transformation of the construction and transportation industries toward greater environmental compatibility. Approximately 33,000 employees generated CHF 11.20 billion in sales in 2025.\nSika is gearing up for the next edition of its International Traineeship Program 2027, starting March `27!\n\nThis exciting journey lasts 18 months , starting in Switzerland.\nDuring this rotational program , you’ll gain hands-on experience across different areas, build a strong network, and prepare for your next big step: an international assignment abroad.\nReady to launch your international career with us?\nAs digital manufacturing and Industry 4.0 continue to transform industrial operations, Procurement plays a key role in enabling innovation, operational excellence, and sustainable growth. Our 18-month Global Procurement Traineeship offers graduates and early-career professionals the opportunity to gain hands-on experience across Indirect Procurement, digital manufacturing and strategic sourcing.",
-        "de": "Über die Rolle\n• Unterstützung strategischer Sourcing- und Category-Management-Aktivitäten in verschiedenen indirekten Beschaffungskategorien, IT, Engineering Services und Industrieausrüstung\n\n• Beitrag zur Entwicklung und Umsetzung globaler Beschaffungsstrategien und Lieferanten-Roadmaps\n\n• Unterstützung bei Lieferantenauswahlprozessen, RFQs, Ausschreibungen, Lieferantenbewertungen und Marktanalysen\n\n• Unterstützung des Lieferantenbeziehungsmanagements und der Leistungsüberwachung\n\n• Teilnahme an Vertragsmanagement und Verhandlungsvorbereitungen neben erfahrenen Beschaffungsmanagern\n\n• Analyse von Ausgabendaten und Leistungskennzahlen für den Einkauf, um Optimierungs- und Standardisierungsmöglichkeiten zu identifizieren\n\n• Zusammenarbeit mit Produktionsstandorten und Unternehmensbeteiligten bei Beschaffungsinitiativen und Sourcing-Projekten\n\nIhre Fähigkeiten und Erfahrungen\n• Vor kurzem abgeschlossen oder in Kürze abgeschlossen Master-Abschluss in Business Administration, Supply Chain Management, Beschaffung, Engineering, Informationstechnologie, Wirtschaft oder einem verwandten Bereich\n\n• Starkes Interesse an Beschaffung, strategischer Beschaffung, Lieferantenmanagement und industriellen Fertigungsumgebungen\n\n• Starke analytische und problemlösende Fähigkeiten mit der Fähigkeit, Daten zu interpretieren und umsetzbare Erkenntnisse abzuleiten\n\n• Hervorragende Kommunikation und Stakeholder Management Fähigkeiten\n\n• Internationale Denkweise und Bereitschaft, in einer globalen, matrixförmigen Organisation zu arbeiten\n\n• Fluency in Englisch\n\nWarum uns beitreten\nWas wir anbieten\n\n• Strukturiertes 18-monatiges Global Procurement Traineeship mit Rotationen und Entwicklungsmöglichkeiten\n\n• Mentoring und Coaching von erfahrenen Einkaufsleitern und Category Managern\n\n• Exposition gegenüber einer breiten Palette von Kategorien indirekter Beschaffung und globalen Sourcing-Aktivitäten\n\n• Internationale Projektexposition und Zusammenarbeit mit Teams im globalen Netzwerk von Sika\n\n• Eine starke Grundlage für zukünftige Karrieremöglichkeiten in Beschaffung, Supply Chain oder Category Management\n\nWir bieten wettbewerbsfähige Gehälter, die auf lokale Marktbenchmarks und den spezifischen Umfang und die Verantwortlichkeiten jeder Rolle abgestimmt sind. Die Vergütung wird auf der Grundlage von Fähigkeiten festgelegt, die für die Position, Ausbildung und / oder Ausbildung relevant sind. Wir verpflichten uns zu fairen und gerechten Vergütungspraktiken in Übereinstimmung mit geltenden Gesetzen und Vorschriften.\n\nÜber Sika\nSika ist ein Spezialchemieunternehmen mit einer weltweit führenden Position in der Entwicklung und Produktion von Systemen und Produkten für Kleben, Abdichtung, Dämpfung, Verstärkung und Schutz im Bausektor und in der Industrie. Sika hat Tochtergesellschaften in 103 Ländern auf der ganzen Welt, produziert in über 400 Fabriken und entwickelt innovative Technologien für Kunden weltweit. Dabei spielt sie eine entscheidende Rolle bei der Transformation der Bau- und Transportindustrie hin zu einer besseren Umweltverträglichkeit. Rund 33.000 Mitarbeiter erwirtschafteten 2025 einen Umsatz von CHF 11.20 Milliarden.\nSika bereitet sich auf die nächste Ausgabe seines International Traineeship Program 2027 vor, beginnend am 27. März!\n\nDiese spannende Reise dauert 18 Monate, beginnend in der Schweiz.\nWährend dieses Rotationsprogramms sammeln Sie praktische Erfahrungen in verschiedenen Bereichen, bauen ein starkes Netzwerk auf und bereiten sich auf Ihren nächsten großen Schritt vor: einen internationalen Einsatz im Ausland.\nBereit, Ihre internationale Karriere bei uns zu starten?\nDa die digitale Fertigung und Industrie 4.0 den industriellen Betrieb weiter verändern, spielt die Beschaffung eine Schlüsselrolle bei der Ermöglichung von Innovation, operativer Exzellenz und nachhaltigem Wachstum. Unser 18-monatiges Global Procurement Traineeship bietet Absolventen und Berufseinsteigern die Möglichkeit, praktische Erfahrungen in den Bereichen indirekte Beschaffung, digitale Fertigung und strategische Beschaffung zu sammeln.",
-        "fr": "À propos du rôle\n• Appuyer les activités stratégiques d'approvisionnement et de gestion de catégorie pour diverses catégories d'approvisionnement indirect, les TI, les services d'ingénierie et le matériel industriel\n\n• Contribuer à l ' élaboration et à la mise en œuvre de stratégies mondiales d ' achat et de feuilles de route pour les fournisseurs\n\n• Aider aux processus de sélection des fournisseurs, aux QDP, aux appels d'offres, aux évaluations des fournisseurs et aux analyses de marché\n\n• Appuyer les activités de gestion des relations avec les fournisseurs et de suivi des résultats\n\n• Participer à la gestion des contrats et à la préparation des négociations aux côtés de gestionnaires expérimentés des achats\n\n• Analyser les paramètres de performance des données et des achats pour identifier les possibilités d'optimisation et de normalisation\n\n• Collaborer avec les sites de production et les intervenants commerciaux aux initiatives d'approvisionnement et aux projets d'approvisionnement\n\nVos compétences et votre expérience\n• Maîtrise en administration des affaires, gestion de la chaîne d'approvisionnement, approvisionnement, ingénierie, technologie de l'information, économie ou domaine connexe\n\n• Fort intérêt pour les environnements d'approvisionnement, d'approvisionnement stratégique, de gestion des fournisseurs et de fabrication industrielle\n\n• De solides compétences en analyse et en résolution de problèmes avec la capacité d'interpréter les données et d'en tirer des enseignements concrets\n\n• Excellentes compétences en communication et gestion des parties prenantes\n\n• État d'esprit international et volonté de travailler dans une organisation mondiale et matricielle\n\n• Connaissance de l'anglais\n\nPourquoi nous rejoindre\nCe que nous offrons\n\n• Stage d'approvisionnement mondial structuré de 18 mois avec rotations et possibilités de développement\n\n• Mentoring et encadrement de chefs d ' approvisionnement et de gestionnaires de catégorie expérimentés\n\n• Exposition à un large éventail de catégories d ' achats indirects et d ' activités mondiales d ' approvisionnement\n\n• Présentation de projets internationaux et collaboration avec les équipes du réseau mondial de Sika\n\n• Une base solide pour les futures possibilités de carrière au sein de la gestion des achats, de la chaîne d'approvisionnement ou de la catégorie\n\nNous offrons des salaires concurrentiels, conformes aux critères du marché local et à la portée et aux responsabilités spécifiques de chaque rôle. La rémunération est déterminée en fonction des compétences liées au poste, à l'éducation ou à la formation. Nous nous engageons à appliquer des pratiques salariales justes et équitables conformément aux lois et règlements applicables.\n\nÀ propos de Sika\nSika est une société chimique spécialisée qui occupe une position de leader mondial dans le développement et la production de systèmes et de produits de collage, d'étanchéité, d'amortissement, de renforcement et de protection dans le secteur du bâtiment et l'industrie. Sika a des filiales dans 103 pays à travers le monde, produit dans plus de 400 usines et développe des technologies innovantes pour les clients dans le monde entier. Ce faisant, elle joue un rôle crucial dans la transformation des industries de la construction et des transports en une meilleure compatibilité environnementale. Environ 33 000 employés ont généré des ventes de CHF 11,20 milliards en 2025.\nSika prépare la prochaine édition de son Programme international de stages 2027, qui débutera le 27 mars!\n\nCe voyage passionnant dure 18 mois, à partir de Suisse.\nAu cours de ce programme de rotation , vous allez acquérir une expérience pratique dans différents domaines, construire un réseau solide, et préparer votre prochaine grande étape : une affectation internationale à l'étranger.\nPrêt à lancer votre carrière internationale avec nous?\nAlors que la fabrication numérique et l'industrie 4.0 continuent de transformer les activités industrielles, l'approvisionnement joue un rôle clé dans l'innovation, l'excellence opérationnelle et la croissance durable. Notre stage d'approvisionnement mondial de 18 mois offre aux diplômés et aux professionnels en début de carrière la possibilité d'acquérir une expérience pratique dans les domaines de l'approvisionnement indirect, de la fabrication numérique et de l'approvisionnement stratégique."
-      },
-      "location": "Zürich, Zurich",
-      "canton": "ZH",
-      "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-9181b559-9e8d-41bd-a3dc-153019fb36e5.html",
-      "source": "Sika Dedicated Parser",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:59:06.977Z",
-      "addressLocality": "Zürich",
-      "postalCode": "8001",
-      "streetAddress": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Altro",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Specialty chemicals (construction & industrial)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-26",
-      "postedDate": "2026-11-26",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.sika.com/en/career/jobs/job-posting-page/jid-9181b559-9e8d-41bd-a3dc-153019fb36e5.html",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "international-traineeship-program-indirect-procurement-sika-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "international-traineeship-program-indirect-procurement-sika-ch"
-        ],
-        "de": [
-          "international-traineeship-program-indirect-procurement-sika-ch"
-        ],
-        "fr": [
-          "international-traineeship-program-indirect-procurement-sika-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-08T21:21:49.347Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T09:59:06.977Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T22:49:14.914Z"
     },
     {
       "id": "sika-6f0e0fed2fce",
@@ -2690,7 +2605,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-33f38fdd-684f-41c3-a387-0e2a1cc31628.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:36.481Z",
+      "crawledAt": "2026-12-24T22:04:41.038Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Zürich",
@@ -2723,7 +2638,7 @@
       },
       "firstSeenAt": "2026-12-17T22:32:06.804Z",
       "salaryMin": 101500,
-      "salaryMax": 154000,
+      "salaryMax": 152000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -2731,12 +2646,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 101500,
-          "maxValue": 154000,
+          "maxValue": 152000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T22:48:36.481Z",
+      "validThrough": "2027-02-28T22:04:41.038Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2770,7 +2685,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-feb8f8d5-6c94-41dd-9e88-3becde25b072.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:35.350Z",
+      "crawledAt": "2026-12-24T22:04:40.781Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Zürich",
@@ -2790,38 +2705,38 @@
       "applyUrl": "https://www.sika.com/en/career/jobs/job-posting-page/jid-feb8f8d5-6c94-41dd-9e88-3becde25b072.html",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-12-22T22:57:51.886Z",
+      "previousSlugs": [
+        "lab-technician-sika-ch",
+        "lab-technician-sika-zurich"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "lab-technician-sika-zurich"
-        ],
         "it": [
           "lab-technician-sika-ch"
+        ],
+        "de": [
+          "lab-technician-sika-zurich"
         ],
         "fr": [
           "lab-technician-sika-ch"
         ]
       },
-      "previousSlugs": [
-        "lab-technician-sika-ch",
-        "lab-technician-sika-zurich"
-      ],
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-22T22:57:51.886Z",
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T22:48:35.350Z",
+      "validThrough": "2027-03-03T22:04:40.781Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2855,7 +2770,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-d273d474-7df1-46a9-ba3c-8c5739847303.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:34.226Z",
+      "crawledAt": "2026-12-24T22:04:39.699Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Zürich",
@@ -2890,21 +2805,21 @@
         ]
       },
       "firstSeenAt": "2026-12-17T22:32:05.737Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 58000,
+      "salaryMax": 85000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 58000,
+          "maxValue": 85000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T22:48:34.226Z",
+      "validThrough": "2027-03-03T22:04:39.699Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2938,7 +2853,7 @@
       "url": "https://www.sika.com/en/career/jobs/job-posting-page/jid-bc52720d-03f1-4798-bad6-e79d926a72f1.html",
       "source": "Sika Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:32.973Z",
+      "crawledAt": "2026-12-24T22:04:39.408Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Zürich",
@@ -2971,21 +2886,21 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T23:40:00.686Z",
-      "salaryMin": 101500,
-      "salaryMax": 154000,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 101500,
-          "maxValue": 154000,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T22:48:32.973Z",
+      "validThrough": "2027-03-08T22:04:39.408Z",
       "validThroughSource": "last-observed-window"
     }
   ]
