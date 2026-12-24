@@ -70,6 +70,7 @@ import {
 } from './lib/agroscope-job-parser.mjs';
 import { enrichProspectiveJobsFromDetailPages } from './lib/prospective-ch-job-parser-common.mjs';
 import { restoreDeferredDetailBodies } from './lib/deferred-detail-body.mjs';
+import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { exitCrawlerOnError, fetchJson } from './lib/crawler-template.mjs';
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
 
@@ -238,7 +239,7 @@ function jobMatchKey(job = {}) {
   return extractStableJobId(job.url) || String(job.slug || '').trim().toLowerCase();
 }
 
-function mergeJobs(discoveredJobs) {
+export function mergeJobs(discoveredJobs) {
   const existing = readExistingCrawlerJobs(COMPANY_KEY, DATA_JOBS);
   const nonTargetJobs = existing.filter((job) => !isTargetJob(job));
   const targetExisting = existing.filter(isTargetJob);
@@ -321,7 +322,7 @@ function validateLocales() {
   });
 }
 
-async function main() {
+export async function main() {
   setCrawlerStartTime();
   registerCrawlerSummaryGuard(COMPANY_KEY, 'Agroscope');
   console.log('===============================================');
@@ -387,4 +388,6 @@ async function main() {
   await assembleJobsDataset();
 }
 
-main().catch((error) => exitCrawlerOnError(error, 'Agroscope'));
+if (isInvokedDirectly(import.meta.url)) {
+  main().catch((error) => exitCrawlerOnError(error, 'Agroscope'));
+}

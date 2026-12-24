@@ -59,6 +59,7 @@ vi.mock('../scripts/lib/prospective-platform-fetch.mjs', () => ({
 
 import { runStandardCrawlerPipeline } from '../scripts/lib/crawler-template.mjs';
 import { createProspectiveChParser } from '../scripts/lib/prospective-ch-job-parser-common.mjs';
+import { deferDetailBody, restoreDeferredDetailBodies } from '../scripts/lib/deferred-detail-body.mjs';
 
 const FIXTURES = path.resolve(process.cwd(), 'tests/fixtures/prospective-detail');
 const fixture = (name: string) => readFileSync(path.join(FIXTURES, name), 'utf8');
@@ -76,17 +77,18 @@ const parser = createProspectiveChParser({
   detailPageDescription: true,
 });
 
-function stubSource(detailStatus: number) {
+function stubSource(detail: number | Error) {
   const listing = JSON.parse(fixture('equans-listing-technicien-cvc.json'));
   const html = fixture('equans-technicien-cvc.html');
   vi.stubGlobal('fetch', vi.fn(async (url: string) => {
     if (url.includes('/public/v1/medium/')) return { ok: true, status: 200, json: async () => listing };
+    if (detail instanceof Error) throw detail;
     return {
-      ok: detailStatus === 200,
-      status: detailStatus,
+      ok: detail === 200,
+      status: detail,
       url,
       headers: { get: (name: string) => (name.toLowerCase() === 'content-type' ? 'text/html' : null) },
-      text: async () => (detailStatus === 200 ? html : ''),
+      text: async () => (detail === 200 ? html : ''),
     };
   }));
 }
@@ -126,8 +128,8 @@ async function storedRecord() {
   return job;
 }
 
-async function crawl(detailStatus: number) {
-  stubSource(detailStatus);
+async function crawl(detail: number | Error) {
+  stubSource(detail);
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'prospective-temporary-root-'));
   try {
     await runStandardCrawlerPipeline({
@@ -156,12 +158,19 @@ afterEach(() => {
 });
 
 describe('Prospective vacancy page temporarily unreadable', () => {
-  it.each([429, 503])('keeps the stored description and translations on HTTP %i', async (status) => {
+  it.each([
+    ['HTTP 408', 408],
+    ['HTTP 425', 425],
+    ['HTTP 429', 429],
+    ['HTTP 503', 503],
+    ['a network error', new TypeError('fetch failed')],
+    ['a timeout', new DOMException('The operation was aborted due to timeout', 'TimeoutError')],
+  ])('keeps the stored description and translations on %s', async (_label, detail) => {
     vi.stubEnv('JOBS_CRAWLER_RETRIES', '0');
     const stored = await storedRecord();
     mocks.stored = [stored];
 
-    const job = await crawl(status);
+    const job = await crawl(detail);
 
     expect(job.description).toBe(stored.description);
     expect(job.descriptionByLocale).toEqual(stored.descriptionByLocale);
@@ -188,6 +197,19 @@ describe('Prospective vacancy page temporarily unreadable', () => {
     expect(job.needsRetranslation).toBe(true);
   });
 
+  it('does not restore under a reused requisition: same URL, another source title', async () => {
+    const stored = await storedRecord();
+    // Same employer, same page address, same boilerplate: only the role differs.
+    stored.title = 'Chef de projet ventilation H/F';
+    stored.titleByLocale = { ...stored.titleByLocale, [stored.sourceLang]: stored.title };
+    mocks.stored = [stored];
+
+    const job = await crawl(429);
+
+    expect(job.description).toContain('Aufgaben:');
+    expect(job.description).not.toContain('Voici ce que nous vous offrons');
+  });
+
   it('does not restore a stored body that belongs to another vacancy', async () => {
     const stored = await storedRecord();
     stored.description = Array(80).fill('Ganz andere Stelle im Lager.').join(' ');
@@ -198,5 +220,43 @@ describe('Prospective vacancy page temporarily unreadable', () => {
 
     expect(job.description).toContain('Aufgaben:');
     expect(job.description).not.toContain('Ganz andere Stelle');
+  });
+});
+
+describe('restoreDeferredDetailBodies', () => {
+  const URL_A = 'https://jobs.example.ch/offene-stellen/careers';
+  const storedRow = (title: string) => ({
+    url: URL_A, title, sourceLang: 'de', titleByLocale: { de: title },
+    description: 'Gespeicherte Stellenbeschreibung', descriptionByLocale: { de: 'Gespeicherte Stellenbeschreibung' },
+  });
+  const freshRow = (title: string, { deferred = true } = {}) => {
+    const job = { url: URL_A, title, sourceLang: 'de', description: 'Kurztext', descriptionByLocale: { de: 'Kurztext' } };
+    if (deferred) deferDetailBody(job, () => true);
+    return job;
+  };
+
+  it('gives no body to two fresh records that share one identity', () => {
+    const jobs = [freshRow('Pflegefachperson'), freshRow('Pflegefachperson')];
+
+    expect(restoreDeferredDetailBodies(jobs, [storedRow('Pflegefachperson')])).toBe(0);
+    expect(jobs.map((job) => job.description)).toEqual(['Kurztext', 'Kurztext']);
+  });
+
+  it('counts a readable twin too: the identity is ambiguous either way', () => {
+    const jobs = [freshRow('Pflegefachperson'), freshRow('Pflegefachperson', { deferred: false })];
+
+    expect(restoreDeferredDetailBodies(jobs, [storedRow('Pflegefachperson')])).toBe(0);
+  });
+
+  it('matches the source title across case, punctuation and entity encoding', () => {
+    const jobs = [freshRow('Fachperson Pflege &amp; Betreuung (a)')];
+
+    expect(restoreDeferredDetailBodies(jobs, [storedRow('Fachperson  pflege & Betreuung a')])).toBe(1);
+  });
+
+  it('keeps the mark through object spreads, the only copy the runners make', () => {
+    const jobs = [{ ...freshRow('Pflegefachperson') }];
+
+    expect(restoreDeferredDetailBodies(jobs, [storedRow('Pflegefachperson')])).toBe(1);
   });
 });

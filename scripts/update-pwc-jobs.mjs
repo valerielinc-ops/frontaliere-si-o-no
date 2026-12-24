@@ -446,7 +446,7 @@ export async function fetchAllPwcJobs() {
   return dropRepostedListings(jobs, COMPANY_NAME, { pageDescribed });
 }
 
-async function main() {
+export async function main() {
   setCrawlerStartTime();
   registerCrawlerSummaryGuard(COMPANY_KEY, 'PwC Switzerland');
   console.log('===============================================');

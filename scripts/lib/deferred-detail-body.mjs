@@ -8,10 +8,21 @@
  * A parser marks such a job with {@link deferDetailBody}; before the merge the
  * runner calls {@link restoreDeferredDetailBodies} with the stored slice. The
  * mark is a symbol, so it survives object spreads and never reaches a slice.
+ * A JSON round trip or structuredClone() drops it without an error: nothing
+ * between the parser and the restore may copy jobs that way (the runner tests
+ * in prospective-detail-temporary-failure.test.ts go red if something does).
  */
+import { decodeHtmlEntities } from './decode-html-entities.mjs';
 import { sourceBodyForJob } from './stored-source-body.mjs';
 
 const DEFERRED_DETAIL_BODY = Symbol('deferredDetailBody');
+
+// The source title as one comparable word: case, punctuation, spacing and
+// entity encoding differ between a fresh row and the stored one.
+function titleKey(value) {
+  return decodeHtmlEntities(String(value || '')).normalize('NFKC').toLowerCase()
+    .replace(/[^\p{L}\p{N}]+/gu, '');
+}
 
 /**
  * @param {object} job  fresh job still carrying its listing text
@@ -24,8 +35,10 @@ export function deferDetailBody(job, accepts) {
 
 /**
  * Give every marked job the body stored for it. A job with no stored record
- * (new vacancy), with an ambiguous identity, or whose stored body the parser
- * rejects keeps its listing text and is read again on the next run.
+ * (new vacancy), whose identity two stored or two fresh records share, whose
+ * stored record has another source title (a reused requisition), or whose
+ * stored body the parser rejects keeps its listing text and is read again on
+ * the next run.
  *
  * @param {object[]} jobs  fresh jobs, updated in place
  * @param {object[]} storedJobs  the crawler's stored slice
@@ -38,12 +51,25 @@ export function restoreDeferredDetailBodies(jobs, storedJobs, keyOfJob = (job) =
     const key = keyOfJob(stored);
     if (key) storedByKey.set(key, storedByKey.has(key) ? null : stored);
   }
+  const fresh = Array.isArray(jobs) ? jobs : [];
+  const seenFreshKeys = new Set();
+  const sharedFreshKeys = new Set();
+  for (const job of fresh) {
+    const key = keyOfJob(job);
+    if (!key) continue;
+    if (seenFreshKeys.has(key)) sharedFreshKeys.add(key);
+    seenFreshKeys.add(key);
+  }
   let restored = 0;
-  for (const job of Array.isArray(jobs) ? jobs : []) {
+  for (const job of fresh) {
     const accepts = job?.[DEFERRED_DETAIL_BODY];
     if (!accepts) continue;
-    const stored = storedByKey.get(keyOfJob(job));
-    const body = stored ? sourceBodyForJob(stored) : '';
+    const key = keyOfJob(job);
+    const stored = sharedFreshKeys.has(key) ? null : storedByKey.get(key);
+    if (!stored) continue;
+    const title = titleKey(job.title);
+    if (!title || title !== titleKey(stored.titleByLocale?.[stored.sourceLang] || stored.title)) continue;
+    const body = sourceBodyForJob(stored);
     if (!body || !accepts(body)) continue;
     const sourceLang = job.sourceLang || 'de';
     const listingText = job.descriptionByLocale?.[sourceLang] || job.description || '';
