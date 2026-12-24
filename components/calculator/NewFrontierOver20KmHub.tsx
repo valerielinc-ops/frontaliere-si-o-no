@@ -44,9 +44,9 @@ type Copy = {
 const COPY_BY_LOCALE: Record<Locale, Copy> = {
  it: {
  badge: 'Tariffa ticinese {year}',
- title: 'Nuovi frontalieri oltre 20 km',
+ title: 'Frontalieri oltre 20 km',
  subtitle: 'Casi pratici, confronto con chi vive entro 20 km e simulazione immediata del tuo netto.',
- intro: 'Questa landing serve a capire in modo concreto cosa cambia se sei un nuovo frontaliere, lavori in Ticino e vivi in un comune italiano oltre 20 km dal confine. Sotto trovi tre casi già calcolati e un confronto diretto con lo scenario entro 20 km.',
+ intro: 'Questa landing serve a capire in modo concreto cosa cambia se lavori in Ticino e vivi in un comune italiano oltre 20 km dal confine, fuori dall’Accordo sui frontalieri. Sotto trovi tre casi già calcolati e un confronto diretto con lo scenario entro 20 km.',
  bullets: [
  'Oltre 20 km si applica la ritenuta svizzera ordinaria e l’Italia tassa il reddito con credito.',
  'Entro 20 km la Svizzera trattiene l’80% e l’Italia tassa con credito per le imposte già pagate.',
@@ -54,7 +54,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  ],
  casesTitle: 'Casi pratici già calcolati',
  compareTitle: 'Confronto rapido entro vs oltre 20 km',
- compareBody: 'Per uno stesso nuovo frontaliere single con 80.000 CHF, il punto chiave è quanto trattiene la Svizzera: oltre 20 km la ritenuta è ordinaria, entro 20 km è ridotta all’80%. In entrambi i casi l’Italia tassa con credito d’imposta.',
+ compareBody: 'Per uno stesso lavoratore single con 80.000 CHF, il punto chiave è quanto trattiene la Svizzera: oltre 20 km la ritenuta è ordinaria, entro 20 km è ridotta all’80%. In entrambi i casi l’Italia tassa con credito d’imposta.',
  compareOver: 'Netto mensile oltre 20 km',
  compareWithin: 'Netto mensile entro 20 km',
  compareDelta: 'Differenza mensile a favore dello scenario migliore',
@@ -74,8 +74,8 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  faqTitle: 'FAQ essenziali',
  faq: [
  {
- q: 'Chi è considerato nuovo frontaliere oltre 20 km?',
- a: 'Chi lavora in Svizzera e vive in un comune italiano fuori dall’elenco della fascia di 20 km. Ai sensi dell’Accordo non è frontaliere: ritenuta ordinaria in Svizzera e tassazione in Italia con credito.',
+ q: 'Chi vive oltre 20 km è un nuovo frontaliere?',
+ a: 'No. Chi lavora in Svizzera e vive in un comune italiano fuori dall’elenco della fascia di 20 km non è frontaliere ai sensi dell’Accordo: ritenuta ordinaria in Svizzera e tassazione in Italia con credito.',
  },
  {
  q: 'È meglio vivere entro o oltre 20 km?',
@@ -86,7 +86,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  a: 'No. È una guida pratica per orientarti e stimare il netto. Per la dichiarazione serve sempre una verifica puntuale della tua situazione.',
  },
  ],
- caseSummary: 'Nuovo frontaliere, residenza oltre 20 km',
+ caseSummary: 'Residenza oltre 20 km, fuori dall’Accordo',
  labelGross: 'Stipendio lordo',
  labelSocial: 'Contributi sociali',
  labelTaxes: 'Imposte totali',
@@ -96,9 +96,9 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  },
  en: {
  badge: 'Ticino tariff {year}',
- title: 'New cross-border workers over 20 km',
+ title: 'Cross-border workers over 20 km',
  subtitle: 'Practical cases, comparison with residents within 20 km, and a ready-to-use net salary simulation.',
- intro: 'This page helps you understand what changes when you are a new cross-border worker, work in Ticino, and live in an Italian municipality more than 20 km from the border. Below you can see three pre-calculated cases and a direct comparison with the within-20-km scenario.',
+ intro: 'This page helps you understand what changes when you work in Ticino and live in an Italian municipality more than 20 km from the border, outside the cross-border Agreement. Below you can see three pre-calculated cases and a direct comparison with the within-20-km scenario.',
  bullets: [
  'Over 20 km, ordinary Swiss withholding applies and Italy taxes the income with a credit.',
  'Within 20 km, Switzerland withholds 80% and Italy taxes the income with a foreign tax credit.',
@@ -106,7 +106,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  ],
  casesTitle: 'Pre-calculated practical cases',
  compareTitle: 'Quick comparison: within vs over 20 km',
- compareBody: 'For the same new single cross-border worker earning CHF 80,000, the key difference is how much Switzerland withholds: over 20 km the ordinary rate, within 20 km 80% of it. In both cases Italy taxes the income with a tax credit.',
+ compareBody: 'For the same single worker earning CHF 80,000, the key difference is how much Switzerland withholds: over 20 km the ordinary rate, within 20 km 80% of it. In both cases Italy taxes the income with a tax credit.',
  compareOver: 'Monthly net over 20 km',
  compareWithin: 'Monthly net within 20 km',
  compareDelta: 'Monthly difference in favor of the better scenario',
@@ -126,8 +126,8 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  faqTitle: 'Essential FAQ',
  faq: [
  {
- q: 'Who is considered a new cross-border worker over 20 km?',
- a: 'Someone who works in Switzerland and lives in an Italian municipality outside the official 20 km list. Under the Agreement this is not a cross-border worker: ordinary Swiss withholding and taxation in Italy with a credit.',
+ q: 'Is someone living over 20 km away a new cross-border worker?',
+ a: 'No. Someone who works in Switzerland and lives in an Italian municipality outside the official 20 km list is not a cross-border worker under the Agreement: ordinary Swiss withholding and taxation in Italy with a credit.',
  },
  {
  q: 'Is it better to live within or over 20 km?',
@@ -138,7 +138,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  a: 'No. This is a practical guide to estimate your net position. Your real tax filing still needs a case-specific review.',
  },
  ],
- caseSummary: 'New cross-border worker, residence over 20 km',
+ caseSummary: 'Residence over 20 km, outside the Agreement',
  labelGross: 'Gross salary',
  labelSocial: 'Social contributions',
  labelTaxes: 'Total taxes',
@@ -148,9 +148,9 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  },
  de: {
  badge: 'Tessiner Tarif {year}',
- title: 'Neue Grenzgaenger ueber 20 km',
+ title: 'Grenzgaenger ueber 20 km',
  subtitle: 'Praxisfaelle, Vergleich mit Wohnsitz innerhalb von 20 km und direkter Netto-Rechner.',
- intro: 'Diese Seite zeigt konkret, was sich aendert, wenn du ein neuer Grenzgaenger bist, im Tessin arbeitest und in einer italienischen Gemeinde mehr als 20 km von der Grenze entfernt wohnst. Unten findest du drei bereits berechnete Faelle und einen direkten Vergleich mit dem Szenario innerhalb von 20 km.',
+ intro: 'Diese Seite zeigt konkret, was sich aendert, wenn du im Tessin arbeitest und in einer italienischen Gemeinde mehr als 20 km von der Grenze entfernt wohnst, ausserhalb des Grenzgaengerabkommens. Unten findest du drei bereits berechnete Faelle und einen direkten Vergleich mit dem Szenario innerhalb von 20 km.',
  bullets: [
  'Ueber 20 km gilt die ordentliche Schweizer Quellensteuer und Italien besteuert das Einkommen mit Anrechnung.',
  'Innerhalb von 20 km behaelt die Schweiz 80% ein und Italien besteuert mit Steuergutschrift.',
@@ -158,7 +158,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  ],
  casesTitle: 'Berechnete Praxisfaelle',
  compareTitle: 'Schnellvergleich: innerhalb vs ueber 20 km',
- compareBody: 'Bei einem neuen alleinstehenden Grenzgaenger mit CHF 80.000 liegt der Unterschied vor allem darin, wie viel die Schweiz einbehaelt: ueber 20 km den ordentlichen Satz, innerhalb 20 km 80 % davon. In beiden Faellen besteuert Italien mit Steueranrechnung.',
+ compareBody: 'Bei einer alleinstehenden Person mit CHF 80.000 liegt der Unterschied vor allem darin, wie viel die Schweiz einbehaelt: ueber 20 km den ordentlichen Satz, innerhalb 20 km 80 % davon. In beiden Faellen besteuert Italien mit Steueranrechnung.',
  compareOver: 'Monatliches Netto ueber 20 km',
  compareWithin: 'Monatliches Netto innerhalb 20 km',
  compareDelta: 'Monatliche Differenz zugunsten des besseren Szenarios',
@@ -178,8 +178,8 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  faqTitle: 'Wichtige FAQ',
  faq: [
  {
- q: 'Wer gilt als neuer Grenzgaenger ueber 20 km?',
- a: 'Wer in der Schweiz arbeitet und in einer italienischen Gemeinde ausserhalb der offiziellen 20-km-Liste wohnt. Im Sinne des Abkommens ist das kein Grenzgaenger: ordentliche Quellensteuer und Besteuerung in Italien mit Anrechnung.',
+ q: 'Ist man mit Wohnsitz ueber 20 km ein neuer Grenzgaenger?',
+ a: 'Nein. Wer in der Schweiz arbeitet und in einer italienischen Gemeinde ausserhalb der offiziellen 20-km-Liste wohnt, ist kein Grenzgaenger im Sinne des Abkommens: ordentliche Quellensteuer und Besteuerung in Italien mit Anrechnung.',
  },
  {
  q: 'Ist es besser innerhalb oder ueber 20 km zu wohnen?',
@@ -190,7 +190,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  a: 'Nein. Sie hilft bei Orientierung und Groessenordnung, ersetzt aber keine individuelle steuerliche Pruefung.',
  },
  ],
- caseSummary: 'Neuer Grenzgaenger, Wohnsitz ueber 20 km',
+ caseSummary: 'Wohnsitz ueber 20 km, ausserhalb des Abkommens',
  labelGross: 'Bruttolohn',
  labelSocial: 'Sozialabgaben',
  labelTaxes: 'Steuern gesamt',
@@ -200,9 +200,9 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  },
  fr: {
  badge: 'Barème tessinois {year}',
- title: 'Nouveaux frontaliers a plus de 20 km',
+ title: 'Frontaliers a plus de 20 km',
  subtitle: 'Cas pratiques, comparaison avec les residents a moins de 20 km et simulation immediate du net.',
- intro: 'Cette page explique concretement ce qui change si vous etes un nouveau frontalier, travaillez au Tessin et vivez dans une commune italienne a plus de 20 km de la frontiere. Vous trouverez ci-dessous trois cas deja calcules et une comparaison directe avec le scenario a moins de 20 km.',
+ intro: 'Cette page explique concretement ce qui change si vous travaillez au Tessin et vivez dans une commune italienne a plus de 20 km de la frontiere, hors de l’accord sur les frontaliers. Vous trouverez ci-dessous trois cas deja calcules et une comparaison directe avec le scenario a moins de 20 km.',
  bullets: [
  'Au-dela de 20 km, la retenue suisse ordinaire s’applique et l’Italie impose le revenu avec credit.',
  'En dessous de 20 km, la Suisse retient 80% et l’Italie taxe avec credit pour l’impot deja paye.',
@@ -210,7 +210,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  ],
  casesTitle: 'Cas pratiques deja calcules',
  compareTitle: 'Comparaison rapide: moins vs plus de 20 km',
- compareBody: 'Pour un meme nouveau frontalier celibataire avec CHF 80 000, la difference principale est ce que la Suisse retient: au-dela de 20 km le taux ordinaire, en dessous de 20 km 80 % de ce taux. Dans les deux cas l’Italie impose avec credit d’impot.',
+ compareBody: 'Pour une meme personne celibataire avec CHF 80 000, la difference principale est ce que la Suisse retient: au-dela de 20 km le taux ordinaire, en dessous de 20 km 80 % de ce taux. Dans les deux cas l’Italie impose avec credit d’impot.',
  compareOver: 'Net mensuel au-dela de 20 km',
  compareWithin: 'Net mensuel dans les 20 km',
  compareDelta: 'Difference mensuelle en faveur du meilleur scenario',
@@ -230,8 +230,8 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  faqTitle: 'FAQ essentielles',
  faq: [
  {
- q: 'Qui est considere comme nouveau frontalier a plus de 20 km?',
- a: 'Toute personne travaillant en Suisse et residant dans une commune italienne hors de la liste officielle des 20 km. Au sens de l’Accord ce n’est pas un frontalier: retenue suisse ordinaire et imposition en Italie avec credit.',
+ q: 'A plus de 20 km, est-on un nouveau frontalier?',
+ a: 'Non. Une personne travaillant en Suisse et residant dans une commune italienne hors de la liste officielle des 20 km n’est pas frontaliere au sens de l’Accord: retenue suisse ordinaire et imposition en Italie avec credit.',
  },
  {
  q: 'Vaut-il mieux vivre a moins ou a plus de 20 km?',
@@ -242,7 +242,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  a: 'Non. C’est une page d’orientation pratique pour estimer le net. Une verification individuelle reste necessaire pour la declaration reelle.',
  },
  ],
- caseSummary: 'Nouveau frontalier, residence a plus de 20 km',
+ caseSummary: 'Residence a plus de 20 km, hors accord',
  labelGross: 'Salaire brut',
  labelSocial: 'Cotisations sociales',
  labelTaxes: 'Impots totaux',

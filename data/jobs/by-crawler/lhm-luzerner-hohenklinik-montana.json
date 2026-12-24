@@ -1,7 +1,7 @@
 {
   "crawlerKey": "lhm-luzerner-hohenklinik-montana",
-  "assembledAt": "2026-12-23T14:45:55.729Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T11:13:50.537Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "lhm-luzerner-hohenklinik-montana-4be678959842",
@@ -35,7 +35,7 @@
       "url": "https://www.lhm.ch/de/allgemein/jobs/fachaerztin-arzt-allgemeine-innere-medizin",
       "source": "Luzerner Höhenklinik Montana Dedicated Parser (Custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:45:41.215Z",
+      "crawledAt": "2026-12-24T11:13:47.364Z",
       "addressLocality": "Crans-Montana",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -69,22 +69,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T13:47:25.756Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85000,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:45:41.215Z",
+      "validThrough": "2027-01-23T11:13:47.364Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://www.lhm.ch/de/allgemein/jobs/assistenzaerztin-assistenzarzt",
       "source": "Luzerner Höhenklinik Montana Dedicated Parser (Custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:45:40.931Z",
+      "crawledAt": "2026-12-24T11:13:47.077Z",
       "addressLocality": "Crans-Montana",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -183,22 +183,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T13:47:27.000Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85000,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:45:40.931Z",
+      "validThrough": "2027-01-23T11:13:47.077Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -233,7 +233,7 @@
       "url": "https://www.lhm.ch/de/allgemein/jobs/oberaerztin-oberarzt-oder-stv",
       "source": "Luzerner Höhenklinik Montana Dedicated Parser (Custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:45:40.639Z",
+      "crawledAt": "2026-12-24T11:13:46.802Z",
       "addressLocality": "Crans-Montana",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -267,22 +267,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T13:47:26.172Z",
-      "salaryMin": 116500,
-      "salaryMax": 162500,
+      "salaryMin": 115500,
+      "salaryMax": 164000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 116500,
-          "maxValue": 162500,
+          "minValue": 115500,
+          "maxValue": 164000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:45:40.639Z",
+      "validThrough": "2027-01-23T11:13:46.802Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -317,7 +317,7 @@
       "url": "https://www.lhm.ch/de/allgemein/jobs/infirmier-praticien-formateur",
       "source": "Luzerner Höhenklinik Montana Dedicated Parser (Custom HTML)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:45:40.351Z",
+      "crawledAt": "2026-12-24T11:13:46.520Z",
       "addressLocality": "Crans-Montana",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -355,22 +355,22 @@
         ]
       },
       "firstSeenAt": "2026-08-03T12:55:30.005Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85000,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:45:40.351Z",
+      "validThrough": "2027-01-23T11:13:46.520Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -405,7 +405,7 @@
       "url": "https://www.lhm.ch/de/allgemein/jobs/pflegefachfrau-pflegefachmann-hf-fh-stationsleiterin",
       "source": "Luzerner Höhenklinik Montana Dedicated Parser (Custom HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:45:40.069Z",
+      "crawledAt": "2026-12-24T11:13:46.239Z",
       "addressLocality": "Crans-Montana",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -484,22 +484,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T13:47:25.338Z",
-      "salaryMin": 116500,
-      "salaryMax": 162500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 116500,
-          "maxValue": 162500,
+          "minValue": 85000,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Crans-Montana",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:45:40.069Z",
+      "validThrough": "2027-01-23T11:13:46.239Z",
       "validThroughSource": "last-observed-window"
     }
   ]

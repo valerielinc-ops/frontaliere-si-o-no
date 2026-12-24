@@ -1,7 +1,7 @@
 {
   "crawlerKey": "spruengli",
-  "assembledAt": "2026-12-23T23:15:01.677Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T11:13:03.530Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "spruengli-2ae72e7e5ca8",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "master-data-specialista-80-100-confiserie-sprungli-ag-dietikon",
         "en": "master-data-specialist-80-100-spruengli-dietikon",
-        "de": "master-data-specialist-80-100-confiserie-sprungli-ag-dietikon",
+        "de": "master-data-specialist-80-100-spruengli-dietikon",
         "fr": "master-data-specialiste-80-100-confiserie-sprungli-ag-dietikon"
       },
       "company": "Confiserie Sprüngli AG",
@@ -34,7 +34,7 @@
       "url": "https://apply.refline.ch/116352/1298/pub/1/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:49.673Z",
+      "crawledAt": "2026-12-24T11:12:53.021Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "streetAddress": "Bernstrasse 89",
@@ -58,7 +58,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "master-data-specialist-80-100-spruengli-dietikon"
+          "master-data-specialist-80-100-confiserie-sprungli-ag-dietikon"
         ],
         "it": [
           "master-data-specialist-80-100-spruengli-dietikon"
@@ -68,25 +68,26 @@
         ]
       },
       "previousSlugs": [
-        "master-data-specialist-80-100-spruengli-dietikon"
+        "master-data-specialist-80-100-spruengli-dietikon",
+        "master-data-specialist-80-100-confiserie-sprungli-ag-dietikon"
       ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-22T22:42:28.398Z",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 134500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T23:14:49.673Z",
+      "validThrough": "2027-03-23T11:12:53.021Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -95,7 +96,7 @@
       "slugByLocale": {
         "it": "responsabile-di-reparto-impasti-e-prodotti-da-forno-100-confiserie-sprungli-ag-dietikon",
         "en": "department-head-doughs-and-pastries-100-confiserie-sprungli-ag-dietikon",
-        "de": "abteilungsleiter-in-teige-und-geback-100-confiserie-sprungli-ag-dietikon",
+        "de": "abteilungsleiter-in-teige-und-geback-100-spruengli-dietikon",
         "fr": "responsable-de-departement-pates-et-patisseries-100-confiserie-sprungli-ag-dietikon"
       },
       "company": "Confiserie Sprüngli AG",
@@ -120,7 +121,7 @@
       "url": "https://apply.refline.ch/116352/1292/pub/1/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:49.671Z",
+      "crawledAt": "2026-12-24T11:12:53.018Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "streetAddress": "Bernstrasse 89",
@@ -144,7 +145,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "abteilungsleiter-in-teige-und-geback-100-spruengli-dietikon"
+          "abteilungsleiter-in-teige-und-geback-100-confiserie-sprungli-ag-dietikon"
         ],
         "it": [
           "abteilungsleiter-in-teige-und-geback-100-spruengli-dietikon",
@@ -165,21 +166,21 @@
         "abteilungsleiter-in-teige-und-geback-100-confiserie-sprungli-ag-dietikon"
       ],
       "firstSeenAt": "2026-12-21T10:37:14.070Z",
-      "salaryMin": 134000,
-      "salaryMax": 180500,
+      "salaryMin": 107000,
+      "salaryMax": 147000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 134000,
-          "maxValue": 180500,
+          "minValue": 107000,
+          "maxValue": 147000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T23:14:49.671Z",
+      "validThrough": "2027-03-15T11:12:53.018Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -189,7 +190,7 @@
         "it": "vice-responsabile-di-filiale-60-ginevra-citta-confiserie-sprungli-ag-genf",
         "en": "deputy-branch-manager-60-city-of-geneva-confiserie-sprungli-ag-genf",
         "de": "stellvertretende-r-filialleiter-in-60-stadt-genf-confiserie-sprungli-ag-genf",
-        "fr": "responsable-adjoint-e-de-succursale-60-geneve-ville-confiserie-sprungli-ag-genf"
+        "fr": "responsable-adjoint-e-de-succursale-60-geneve-ville-spruengli-genf"
       },
       "company": "Confiserie Sprüngli AG",
       "companyKey": "spruengli",
@@ -213,7 +214,7 @@
       "url": "https://apply.refline.ch/116352/1294/pub/1/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:14:49.670Z",
+      "crawledAt": "2026-12-24T11:12:53.017Z",
       "addressLocality": "Genf",
       "addressRegion": "GE",
       "streetAddress": "34rue du Marché",
@@ -237,7 +238,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "fr": [
-          "responsable-adjoint-e-de-succursale-60-geneve-ville-spruengli-genf"
+          "responsable-adjoint-e-de-succursale-60-geneve-ville-confiserie-sprungli-ag-genf"
         ],
         "it": [
           "responsable-adjoint-e-de-succursale-60-geneve-ville-spruengli-genf",
@@ -255,21 +256,21 @@
         "responsable-adjoint-e-de-succursale-60-geneve-ville-confiserie-sprungli-ag-genf"
       ],
       "firstSeenAt": "2026-12-18T02:38:48.813Z",
-      "salaryMin": 60900,
-      "salaryMax": 93600,
+      "salaryMin": 43500,
+      "salaryMax": 68100,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60900,
-          "maxValue": 93600,
+          "minValue": 43500,
+          "maxValue": 68100,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T23:14:49.670Z",
+      "validThrough": "2027-03-18T11:12:53.017Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -303,7 +304,7 @@
       "url": "https://apply.refline.ch/116352/1272/pub/7/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:49.668Z",
+      "crawledAt": "2026-12-24T11:12:53.016Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "streetAddress": "Bahnhofplatz",
@@ -365,21 +366,21 @@
         "verkaufsberater-in-50-100-zug-bahnhof-spruengli-zug"
       ],
       "firstSeenAt": "2026-10-15T21:22:10.109Z",
-      "salaryMin": 79000,
-      "salaryMax": 121500,
+      "salaryMin": 79500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 121500,
+          "minValue": 79500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:14:49.668Z",
+      "validThrough": "2027-01-23T11:12:53.016Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -413,7 +414,7 @@
       "url": "https://apply.refline.ch/116352/1064/pub/91/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:49.667Z",
+      "crawledAt": "2026-12-24T11:12:53.016Z",
       "addressLocality": "Zermatt",
       "addressRegion": "VS",
       "streetAddress": "Bahnhofstrasse 9",
@@ -454,21 +455,21 @@
         ]
       },
       "firstSeenAt": "2026-09-01T14:17:28.133Z",
-      "salaryMin": 72000,
-      "salaryMax": 111000,
+      "salaryMin": 72500,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72000,
-          "maxValue": 111000,
+          "minValue": 72500,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:14:49.667Z",
+      "validThrough": "2027-01-23T11:12:53.016Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -502,7 +503,7 @@
       "url": "https://apply.refline.ch/116352/1207/pub/46/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:49.666Z",
+      "crawledAt": "2026-12-24T11:12:53.015Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "streetAddress": "Bernstrasse 89",
@@ -539,21 +540,21 @@
         ]
       },
       "firstSeenAt": "2026-10-05T21:35:24.003Z",
-      "salaryMin": 22100,
-      "salaryMax": 33500,
+      "salaryMin": 22800,
+      "salaryMax": 34100,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 22100,
-          "maxValue": 33500,
+          "minValue": 22800,
+          "maxValue": 34100,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:14:49.666Z",
+      "validThrough": "2027-01-23T11:12:53.015Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -587,7 +588,7 @@
       "url": "https://apply.refline.ch/116352/1289/pub/1/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:49.665Z",
+      "crawledAt": "2026-12-24T11:12:53.014Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "streetAddress": "Bernstrasse 89",
@@ -624,21 +625,21 @@
         ]
       },
       "firstSeenAt": "2026-12-03T09:21:35.943Z",
-      "salaryMin": 76000,
-      "salaryMax": 102500,
+      "salaryMin": 78000,
+      "salaryMax": 107000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 76000,
-          "maxValue": 102500,
+          "minValue": 78000,
+          "maxValue": 107000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T23:14:49.665Z",
+      "validThrough": "2027-03-03T11:12:53.014Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -672,7 +673,7 @@
       "url": "https://apply.refline.ch/116352/1275/pub/5/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:49.664Z",
+      "crawledAt": "2026-12-24T11:12:53.013Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "streetAddress": "Steinenberg 14",
@@ -724,21 +725,21 @@
         ]
       },
       "firstSeenAt": "2026-10-22T09:31:38.830Z",
-      "salaryMin": 59200,
-      "salaryMax": 90800,
+      "salaryMin": 59600,
+      "salaryMax": 92800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 59200,
-          "maxValue": 90800,
+          "minValue": 59600,
+          "maxValue": 92800,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:14:49.664Z",
+      "validThrough": "2027-01-23T11:12:53.013Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -772,7 +773,7 @@
       "url": "https://apply.refline.ch/116352/1247/pub/13/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:49.663Z",
+      "crawledAt": "2026-12-24T11:12:53.012Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bahnhofstrasse 21",
@@ -840,7 +841,7 @@
         ]
       },
       "firstSeenAt": "2026-09-02T13:44:42.471Z",
-      "salaryMin": 73000,
+      "salaryMin": 73500,
       "salaryMax": 91500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -848,13 +849,108 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
+          "minValue": 73500,
           "maxValue": 91500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:14:49.663Z",
+      "validThrough": "2027-01-23T11:12:53.012Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "spruengli-089685a2a5d7",
+      "slug": "responsabile-di-turno-100-cafe-bar-aeroporto-di-zurigo-confiserie-sprungli-ag-zurich-flughafen",
+      "slugByLocale": {
+        "it": "responsabile-di-turno-100-cafe-bar-aeroporto-di-zurigo-confiserie-sprungli-ag-zurich-flughafen",
+        "en": "shift-supervisor-100-cafe-bar-zurich-airport-confiserie-sprungli-ag-zurich-flughafen",
+        "de": "schichtleiter-in-100-cafe-bar-flughafen-zurich-spruengli-zurich",
+        "fr": "responsable-de-shift-100-cafe-bar-aeroport-de-zurich-confiserie-sprungli-ag-zurich-flughafen"
+      },
+      "company": "Confiserie Sprüngli AG",
+      "companyKey": "spruengli",
+      "companyDomain": "spruengli.ch",
+      "title": "Schichtleiter*in (100%) Café & Bar Flughafen Zürich",
+      "titleByLocale": {
+        "it": "Responsabile di turno (100%) Café & Bar Aeroporto di Zurigo",
+        "en": "Shift Supervisor (100%) Café & Bar Zurich Airport",
+        "de": "Schichtleiter*in (100%) Café & Bar Flughafen Zürich",
+        "fr": "Responsable de shift (100%) Café & Bar Aéroport de Zurich"
+      },
+      "description": "Das 1836 gegründete Schweizer Familienunternehmen zählt heute mit seinem erlesenen Sortiment zu den renommiertesten Confiserien Europas. Die Produkte aus dem Hause Sprüngli stehen für beste Qualität, einmalige Frische und Natürlichkeit. Die vollendeten Kreationen bringen täglich Kundinnen und Kunden aus aller Welt ins Schwärmen.\n\nSchichtleiter*in (100%) Café & Bar Flughafen Zürich\n\n100%, Zürich\n\nArbeiten bei Sprüngli\n\n2018 wurde die Confiserie Sprüngli im schweizweiten Ranking des Choco Guide unter den Bewertungskriterien Ambiente, Service, Qualität, Angebot, Frische und Innovation mit dem 1. Platz für das beste Café ausgezeichnet. Möchtest auch du zu den Besten gehören und täglich deinen wertvollen Beitrag leisten? Wir verwöhnen unsere Gäste am Paradeplatz im traditionellen, 1859 eröffneten Café-Restaurant im ersten Stock oder in der modernen Café-Bar im Parterre sowie in der Café&Lounge und Café-Bar am Flughafen Zürich.\n Zur Verstärkung unseres Teams suchen wir in unseren Betrieben am Flughafen Zürich eine engagierte Persönlichkeit als\n\nWas du bei uns bewegst\n\n• Leidenschaftliche Gastgeberrolle & aktive Mitarbeit im Tagesgeschäft\n\n• Ansprechpartner für Feedbacks und Wünsche unserer Gäste\n\n• Operative Schichtleitung der jeweiligen Abteilung\n\n• Administrative und operative Aufgaben mit eigenem Verantwortungsbereich\n\n• Einhaltung und Förderung der definierten Qualitäts- und Hygienestandards\n\n• Überwachung der Betriebsabläufe gemäss den vorgegebenen Standards\n\n• Du leitest deine Schicht und sorgst für einen reibungslosen Ablauf\n\n• Training, Förderung und Motivation der Mitarbeitenden\n\n• Gewährleisten des Informationsflusses\n\n• Vorbildfunktion\n\nWas wir uns wünschen\n\nFür diese herausfordernde Position suchen wir eine sehr engagierte und offene Persönlichkeit mit einem Auge fürs Detail sowie einer strukturierten, team- und prozessorientierten Arbeitsweise. Du besitzt ein ausgeprägtes Organisationstalent und unterstützen gerne die Mitarbeitenden in ihrem Weiterkommen.\n\n• Leidenschaftliche Gastgeberrolle\n\n• Restaurationsfachfrau/ -mann EFZ\n\n• Ausgewiesene erste Führungserfahrung in einer ähnlichen Position\n\n• Du sprichst fliessend Deutsch und Englisch, weitere Fremdsprachen von Vorteil\n\n• Die MS-Office-Palette nutzt Du gewandt\n\n• Flexibilität bezüglich Arbeitszeiten (Schichteinsätze zwischen 6.00 und 21.30 Uhr im 7 Tages-Betrieb)\n\nDarauf kannst du dich freuen\n\n• Durchdienst ohne Zimmerstunde\n\n• Essenszulage\n\n• Gratis Parkplätze\n\n• Individuelle Entwicklungs - und Weiterbildungsmöglichkeiten\n\n• Grosszügige Einkaufsvergünstigung & weitere Fringe Benefits\n\n• Zusätzlicher freier Tag als Geburtstagswertschätzung\n\n• Ein lebhaftes und modernes Umfeld mit einer kollegialen Du-Kultur\n\n• Ein motiviertes und engagiertes Team, welches sich jetzt schon auf dich freut\n\nBist du interessiert?\nDann freuen wir uns auf deine elektronische Bewerbung.*\nDerzeit nehmen wir keine Bewerbungen von Stellenvermittlungen für diese Position entgegen.",
+      "descriptionByLocale": {
+        "it": "Fondata nel 1836, l'azienda di famiglia svizzera è oggi una delle più rinomate confiserie d'Europa con la sua squisita gamma. I prodotti Sprüngli sono sinonimo di qualità, freschezza e naturalezza uniche. Le creazioni completate portano clienti da tutto il mondo a sciamare ogni giorno.\n\nShift manager (100%) Café & Bar Zurich Airport\n\n100%, Zurigo\n\nLavorare a Sprüngli\n\nNel 2018, la Confiserie Sprüngli è stata premiata al primo posto per la migliore caffetteria della classifica svizzera della Guida Choco secondo i criteri di valutazione Ambiente, Servizio, Qualità, Offerte, Fresco e Innovazione. Vorresti anche essere tra i migliori e dare il tuo prezioso contributo ogni giorno? Noi coccoleremo i nostri ospiti al Paradeplatz nel tradizionale ristorante-caffetteria al primo piano aperto nel 1859 o nel moderno bar-caffetteria del Parterre, nonché al Café&Lounge e al Café-Bar dell'aeroporto di Zurigo.\nPer rafforzare il nostro team, stiamo cercando una personalità impegnata nelle nostre operazioni all'aeroporto di Zurigo.\n\nCosa fai con noi\n\n• Appassionato ruolo ospite & partecipazione attiva al business quotidiano\n\n• Persona di contatto per feedback e desideri dei nostri ospiti\n\n• Gestione dei turni operativi del rispettivo reparto\n\n• Compiti amministrativi e operativi con la propria area di responsabilità\n\n• Rispetto e promozione di standard di qualità e igiene definiti\n\n• Monitoraggio dei processi operativi secondo gli standard specificati\n\n• Guida il tuo turno e assicurati un processo regolare\n\n• Formazione, promozione e motivazione dei dipendenti\n\n• Assicurare il flusso di informazioni\n\n• Funzione esemplare\n\nCosa vogliamo\n\nPer questa posizione impegnativa, siamo alla ricerca di una personalità molto impegnata e aperta con un occhio per i dettagli e un modo di lavoro strutturato, di squadra e orientato al processo. Hai un forte talento organizzativo e sei felice di sostenere i dipendenti nel loro progresso.\n\n• ruolo di hosting appassionato\n\n• Specialista di restauro EFZ\n\n• Provata prima esperienza di leadership in una posizione simile\n\n• Lei parla fluente tedesco e inglese, altre lingue straniere sono benefiche\n\n• Si utilizza la gamma MS-Office saggiamente\n\n• Flessibilità dell'orario di lavoro (cambiamenti tra le 6.00 e le 21.30 in 7 giorni di funzionamento)\n\nNon vedo l'ora.\n\n• Attraverso il servizio senza orario di camera\n\n• Assegno alimentare\n\n• Parcheggio gratuito\n\n• Sviluppo individuale e ulteriori opportunità di istruzione\n\n• Sconto acquisto generoso & altri vantaggi Fringe\n\n• Ulteriore giorno libero come apprezzamento di compleanno\n\n• Un ambiente vivace e moderno con una cultura collegiale\n\n• Un team motivato e impegnato che già vi aspetta\n\nSei interessato?\nAllora non vediamo l'ora della vostra applicazione elettronica. *\nAttualmente non accettiamo richieste di reclutamento per questa posizione.",
+        "en": "Founded in 1836, the Swiss family business is today one of the most renowned confiseries in Europe with its exquisite range. Sprüngli products stand for the best quality, unique freshness and naturalness. The completed creations bring customers from all over the world to swarm daily.\n\nShift manager (100%) Café & Bar Zurich Airport\n\n100%, Zurich\n\nWorking at Sprüngli\n\nIn 2018, the Confiserie Sprüngli was awarded first place for the best café in the Swiss ranking of the Choco Guide under the evaluation criteria Ambiente, Service, Quality, Offerings, Freshness and Innovation. Would you also like to be among the best and make your valuable contribution every day? We pamper our guests at the Paradeplatz in the traditional café-restaurant on the first floor opened in 1859 or in the modern café-bar in the Parterre as well as in the Café&Lounge and Café-Bar at Zurich Airport.\nTo strengthen our team, we are looking for a committed personality in our operations at Zurich Airport.\n\nWhat you do with us\n\n• Passionate host role & active participation in day-to-day business\n\n• Contact person for feedback and wishes of our guests\n\n• Operational shift management of the respective department\n\n• Administrative and operational tasks with own area of responsibility\n\n• Compliance with and promotion of defined quality and hygiene standards\n\n• Monitoring of operational processes in accordance with the specified standards\n\n• You guide your shift and ensure a smooth process\n\n• Training, promotion and motivation of employees\n\n• Ensure information flow\n\n• Exemplary function\n\nWhat we want\n\nFor this challenging position, we are looking for a very committed and open personality with an eye for detail as well as a structured, team- and process-oriented way of working. You have a strong organizational talent and are happy to support employees in their progress.\n\n• Passionate hosting role\n\n• Restoration specialist EFZ\n\n• Proven first leadership experience in a similar position\n\n• You speak fluent German and English, other foreign languages are beneficial\n\n• You use the MS-Office range wisely\n\n• Flexibility regarding working hours (shifts between 6.00 and 21.30 in 7 day operation)\n\nYou can look forward to that.\n\n• Through service without room hour\n\n• Food allowance\n\n• Free parking\n\n• Individual development - and further education opportunities\n\n• Generous shopping discount & other Fringe Benefits\n\n• Additional free day as a birthday appreciation\n\n• A lively and modern environment with a collegial du culture\n\n• A motivated and committed team that is already looking forward to you\n\nAre you interested?\nThen we look forward to your electronic application. *\nWe are not currently accepting recruitment applications for this position.",
+        "de": "Das 1836 gegründete Schweizer Familienunternehmen zählt heute mit seinem erlesenen Sortiment zu den renommiertesten Confiserien Europas. Die Produkte aus dem Hause Sprüngli stehen für beste Qualität, einmalige Frische und Natürlichkeit. Die vollendeten Kreationen bringen täglich Kundinnen und Kunden aus aller Welt ins Schwärmen.\n\nSchichtleiter*in (100%) Café & Bar Flughafen Zürich\n\n100%, Zürich\n\nArbeiten bei Sprüngli\n\n2018 wurde die Confiserie Sprüngli im schweizweiten Ranking des Choco Guide unter den Bewertungskriterien Ambiente, Service, Qualität, Angebot, Frische und Innovation mit dem 1. Platz für das beste Café ausgezeichnet. Möchtest auch du zu den Besten gehören und täglich deinen wertvollen Beitrag leisten? Wir verwöhnen unsere Gäste am Paradeplatz im traditionellen, 1859 eröffneten Café-Restaurant im ersten Stock oder in der modernen Café-Bar im Parterre sowie in der Café&Lounge und Café-Bar am Flughafen Zürich.\nZur Verstärkung unseres Teams suchen wir in unseren Betrieben am Flughafen Zürich eine engagierte Persönlichkeit als\n\nWas du bei uns bewegst\n\n• Leidenschaftliche Gastgeberrolle & aktive Mitarbeit im Tagesgeschäft\n\n• Ansprechpartner für Feedbacks und Wünsche unserer Gäste\n\n• Operative Schichtleitung der jeweiligen Abteilung\n\n• Administrative und operative Aufgaben mit eigenem Verantwortungsbereich\n\n• Einhaltung und Förderung der definierten Qualitäts- und Hygienestandards\n\n• Überwachung der Betriebsabläufe gemäss den vorgegebenen Standards\n\n• Du leitest deine Schicht und sorgst für einen reibungslosen Ablauf\n\n• Training, Förderung und Motivation der Mitarbeitenden\n\n• Gewährleisten des Informationsflusses\n\n• Vorbildfunktion\n\nWas wir uns wünschen\n\nFür diese herausfordernde Position suchen wir eine sehr engagierte und offene Persönlichkeit mit einem Auge fürs Detail sowie einer strukturierten, team- und prozessorientierten Arbeitsweise. Du besitzt ein ausgeprägtes Organisationstalent und unterstützen gerne die Mitarbeitenden in ihrem Weiterkommen.\n\n• Leidenschaftliche Gastgeberrolle\n\n• Restaurationsfachfrau/ -mann EFZ\n\n• Ausgewiesene erste Führungserfahrung in einer ähnlichen Position\n\n• Du sprichst fliessend Deutsch und Englisch, weitere Fremdsprachen von Vorteil\n\n• Die MS-Office-Palette nutzt Du gewandt\n\n• Flexibilität bezüglich Arbeitszeiten (Schichteinsätze zwischen 6.00 und 21.30 Uhr im 7 Tages-Betrieb)\n\nDarauf kannst du dich freuen\n\n• Durchdienst ohne Zimmerstunde\n\n• Essenszulage\n\n• Gratis Parkplätze\n\n• Individuelle Entwicklungs - und Weiterbildungsmöglichkeiten\n\n• Grosszügige Einkaufsvergünstigung & weitere Fringe Benefits\n\n• Zusätzlicher freier Tag als Geburtstagswertschätzung\n\n• Ein lebhaftes und modernes Umfeld mit einer kollegialen Du-Kultur\n\n• Ein motiviertes und engagiertes Team, welches sich jetzt schon auf dich freut\n\nBist du interessiert?\nDann freuen wir uns auf deine elektronische Bewerbung.*\nDerzeit nehmen wir keine Bewerbungen von Stellenvermittlungen für diese Position entgegen.",
+        "fr": "Fondée en 1836, l'entreprise familiale suisse est aujourd'hui l'une des confiseries les plus renommées d'Europe avec sa gamme exquise. Les produits Sprüngli sont synonymes de la meilleure qualité, de fraîcheur unique et de naturel. Les créations achevées amènent des clients du monde entier à sillonner quotidiennement.\n\nChef de poste (100%) Café & Bar Aéroport de Zurich\n\n100 %, Zurich\n\nTravailler chez Sprüngli\n\nEn 2018, la Confiserie Sprüngli a obtenu la première place pour le meilleur café du classement suisse du Guide Choco sous les critères d'évaluation Ambiente, Service, Qualité, Offres, Freshness et Innovation. Aimeriez-vous aussi être parmi les meilleurs et faire votre précieuse contribution chaque jour? Nous choyons nos invités à la Paradeplatz dans le café-restaurant traditionnel au premier étage ouvert en 1859 ou dans le café-bar moderne du Parterre ainsi que dans le Café-Lounge et le Café-Bar à l'aéroport de Zurich.\nPour renforcer notre équipe, nous recherchons une personnalité engagée dans nos opérations à l'aéroport de Zurich.\n\nCe que tu fais de nous\n\n• Rôle d'hôte passionné et participation active aux affaires quotidiennes\n\n• Personne de contact pour les commentaires et les souhaits de nos invités\n\n• Gestion des équipes opérationnelles du département concerné\n\n• Tâches administratives et opérationnelles avec domaine de responsabilité propre\n\n• Respect et promotion de normes de qualité et d'hygiène définies\n\n• Surveillance des processus opérationnels conformément aux normes spécifiées\n\n• Vous guidez votre poste et vous assurez un processus en douceur\n\n• Formation, promotion et motivation des employés\n\n• Assurer la circulation de l'information\n\n• Fonction exemplaire\n\nCe que nous voulons\n\nPour cette position stimulante, nous recherchons une personnalité très engagée et ouverte avec un œil pour les détails ainsi qu'un mode de travail structuré, axé sur l'équipe et le processus. Vous avez un fort talent organisationnel et êtes heureux de soutenir les employés dans leur progression.\n\n• Rôle d'accueil passionné\n\n• Spécialiste de la restauration EFZ\n\n• Première expérience de leadership prouvée dans un poste similaire\n\n• Vous parlez couramment allemand et anglais, d'autres langues étrangères sont bénéfiques\n\n• Vous utilisez la gamme MS-Office avec sagesse\n\n• Flexibilité en matière d'horaires de travail (postes compris entre 6,00 et 21,30 en 7 jours de fonctionnement)\n\nVous pouvez attendre avec impatience.\n\n• Par le service sans heure de chambre\n\n• Indemnité alimentaire\n\n• Parking gratuit\n\n• Développement individuel - et possibilités de formation continue\n\n• Remise shopping généreux et autres avantages Fringe\n\n• Journée gratuite supplémentaire comme une appréciation d'anniversaire\n\n• Un environnement animé et moderne avec une collégiale du culture\n\n• Une équipe motivée et engagée qui vous attend déjà\n\nÇa t'intéresse ?\nEnsuite, nous attendons avec impatience votre application électronique. *\nNous n'acceptons pas actuellement les candidatures de recrutement pour ce poste."
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://apply.refline.ch/116352/1257/pub/12/index.html",
+      "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T11:12:53.011Z",
+      "addressLocality": "Zürich-Flughafen",
+      "addressRegion": "ZH",
+      "streetAddress": "Postfach 1462",
+      "postalCode": "8001",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Ristorazione",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Alimentare / Confetteria",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-08-27T11:19:10.551060+00:00",
+      "postedDate": "2026-08-27T11:19:10.551060+00:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://apply.refline.ch/116352/1257/pub/12/index.html",
+      "hiringOrganizationName": "Confiserie Sprüngli AG",
+      "jobReqId": "1257",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "schichtleiter-in-100-cafe-bar-flughafen-zurich-spruengli-zurich",
+        "schichtleiter-in-100-cafe-bar-flughafen-zurich-confiserie-sprungli-ag-zurich-flughafen",
+        "responsabile-di-turno-100-cafe-bar-aeroporto-di-zurigo-confiserie-sprungli-ag-zurich",
+        "shift-supervisor-100-cafe-bar-zurich-airport-confiserie-sprungli-ag-zurich",
+        "responsable-de-shift-100-cafe-bar-aeroport-de-zurich-confiserie-sprungli-ag-zurich"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "schichtleiter-in-100-cafe-bar-flughafen-zurich-spruengli-zurich",
+          "schichtleiter-in-100-cafe-bar-flughafen-zurich-confiserie-sprungli-ag-zurich-flughafen",
+          "responsabile-di-turno-100-cafe-bar-aeroporto-di-zurigo-confiserie-sprungli-ag-zurich"
+        ],
+        "en": [
+          "schichtleiter-in-100-cafe-bar-flughafen-zurich-confiserie-sprungli-ag-zurich-flughafen",
+          "shift-supervisor-100-cafe-bar-zurich-airport-confiserie-sprungli-ag-zurich",
+          "schichtleiter-in-100-cafe-bar-flughafen-zurich-spruengli-zurich"
+        ],
+        "fr": [
+          "schichtleiter-in-100-cafe-bar-flughafen-zurich-confiserie-sprungli-ag-zurich-flughafen",
+          "responsable-de-shift-100-cafe-bar-aeroport-de-zurich-confiserie-sprungli-ag-zurich",
+          "schichtleiter-in-100-cafe-bar-flughafen-zurich-spruengli-zurich"
+        ]
+      },
+      "firstSeenAt": "2026-09-03T13:43:43.445Z",
+      "salaryMin": 73500,
+      "salaryMax": 91500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 73500,
+          "maxValue": 91500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-23T11:12:53.011Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -888,7 +984,7 @@
       "url": "https://apply.refline.ch/116352/1112/pub/18/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:49.662Z",
+      "crawledAt": "2026-12-24T11:12:53.011Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "streetAddress": "Bernstrasse 89",
@@ -959,102 +1055,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:14:49.662Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "spruengli-089685a2a5d7",
-      "slug": "responsabile-di-turno-100-cafe-bar-aeroporto-di-zurigo-confiserie-sprungli-ag-zurich-flughafen",
-      "slugByLocale": {
-        "it": "responsabile-di-turno-100-cafe-bar-aeroporto-di-zurigo-confiserie-sprungli-ag-zurich-flughafen",
-        "en": "shift-supervisor-100-cafe-bar-zurich-airport-confiserie-sprungli-ag-zurich-flughafen",
-        "de": "schichtleiter-in-100-cafe-bar-flughafen-zurich-spruengli-zurich",
-        "fr": "responsable-de-shift-100-cafe-bar-aeroport-de-zurich-confiserie-sprungli-ag-zurich-flughafen"
-      },
-      "company": "Confiserie Sprüngli AG",
-      "companyKey": "spruengli",
-      "companyDomain": "spruengli.ch",
-      "title": "Schichtleiter*in (100%) Café & Bar Flughafen Zürich",
-      "titleByLocale": {
-        "it": "Responsabile di turno (100%) Café & Bar Aeroporto di Zurigo",
-        "en": "Shift Supervisor (100%) Café & Bar Zurich Airport",
-        "de": "Schichtleiter*in (100%) Café & Bar Flughafen Zürich",
-        "fr": "Responsable de shift (100%) Café & Bar Aéroport de Zurich"
-      },
-      "description": "Das 1836 gegründete Schweizer Familienunternehmen zählt heute mit seinem erlesenen Sortiment zu den renommiertesten Confiserien Europas. Die Produkte aus dem Hause Sprüngli stehen für beste Qualität, einmalige Frische und Natürlichkeit. Die vollendeten Kreationen bringen täglich Kundinnen und Kunden aus aller Welt ins Schwärmen.\n\nSchichtleiter*in (100%) Café & Bar Flughafen Zürich\n\n100%, Zürich\n\nArbeiten bei Sprüngli\n\n2018 wurde die Confiserie Sprüngli im schweizweiten Ranking des Choco Guide unter den Bewertungskriterien Ambiente, Service, Qualität, Angebot, Frische und Innovation mit dem 1. Platz für das beste Café ausgezeichnet. Möchtest auch du zu den Besten gehören und täglich deinen wertvollen Beitrag leisten? Wir verwöhnen unsere Gäste am Paradeplatz im traditionellen, 1859 eröffneten Café-Restaurant im ersten Stock oder in der modernen Café-Bar im Parterre sowie in der Café&Lounge und Café-Bar am Flughafen Zürich.\n Zur Verstärkung unseres Teams suchen wir in unseren Betrieben am Flughafen Zürich eine engagierte Persönlichkeit als\n\nWas du bei uns bewegst\n\n• Leidenschaftliche Gastgeberrolle & aktive Mitarbeit im Tagesgeschäft\n\n• Ansprechpartner für Feedbacks und Wünsche unserer Gäste\n\n• Operative Schichtleitung der jeweiligen Abteilung\n\n• Administrative und operative Aufgaben mit eigenem Verantwortungsbereich\n\n• Einhaltung und Förderung der definierten Qualitäts- und Hygienestandards\n\n• Überwachung der Betriebsabläufe gemäss den vorgegebenen Standards\n\n• Du leitest deine Schicht und sorgst für einen reibungslosen Ablauf\n\n• Training, Förderung und Motivation der Mitarbeitenden\n\n• Gewährleisten des Informationsflusses\n\n• Vorbildfunktion\n\nWas wir uns wünschen\n\nFür diese herausfordernde Position suchen wir eine sehr engagierte und offene Persönlichkeit mit einem Auge fürs Detail sowie einer strukturierten, team- und prozessorientierten Arbeitsweise. Du besitzt ein ausgeprägtes Organisationstalent und unterstützen gerne die Mitarbeitenden in ihrem Weiterkommen.\n\n• Leidenschaftliche Gastgeberrolle\n\n• Restaurationsfachfrau/ -mann EFZ\n\n• Ausgewiesene erste Führungserfahrung in einer ähnlichen Position\n\n• Du sprichst fliessend Deutsch und Englisch, weitere Fremdsprachen von Vorteil\n\n• Die MS-Office-Palette nutzt Du gewandt\n\n• Flexibilität bezüglich Arbeitszeiten (Schichteinsätze zwischen 6.00 und 21.30 Uhr im 7 Tages-Betrieb)\n\nDarauf kannst du dich freuen\n\n• Durchdienst ohne Zimmerstunde\n\n• Essenszulage\n\n• Gratis Parkplätze\n\n• Individuelle Entwicklungs - und Weiterbildungsmöglichkeiten\n\n• Grosszügige Einkaufsvergünstigung & weitere Fringe Benefits\n\n• Zusätzlicher freier Tag als Geburtstagswertschätzung\n\n• Ein lebhaftes und modernes Umfeld mit einer kollegialen Du-Kultur\n\n• Ein motiviertes und engagiertes Team, welches sich jetzt schon auf dich freut\n\nBist du interessiert?\nDann freuen wir uns auf deine elektronische Bewerbung.*\nDerzeit nehmen wir keine Bewerbungen von Stellenvermittlungen für diese Position entgegen.",
-      "descriptionByLocale": {
-        "it": "Fondata nel 1836, l'azienda di famiglia svizzera è oggi una delle più rinomate confiserie d'Europa con la sua squisita gamma. I prodotti Sprüngli sono sinonimo di qualità, freschezza e naturalezza uniche. Le creazioni completate portano clienti da tutto il mondo a sciamare ogni giorno.\n\nShift manager (100%) Café & Bar Zurich Airport\n\n100%, Zurigo\n\nLavorare a Sprüngli\n\nNel 2018, la Confiserie Sprüngli è stata premiata al primo posto per la migliore caffetteria della classifica svizzera della Guida Choco secondo i criteri di valutazione Ambiente, Servizio, Qualità, Offerte, Fresco e Innovazione. Vorresti anche essere tra i migliori e dare il tuo prezioso contributo ogni giorno? Noi coccoleremo i nostri ospiti al Paradeplatz nel tradizionale ristorante-caffetteria al primo piano aperto nel 1859 o nel moderno bar-caffetteria del Parterre, nonché al Café&Lounge e al Café-Bar dell'aeroporto di Zurigo.\nPer rafforzare il nostro team, stiamo cercando una personalità impegnata nelle nostre operazioni all'aeroporto di Zurigo.\n\nCosa fai con noi\n\n• Appassionato ruolo ospite & partecipazione attiva al business quotidiano\n\n• Persona di contatto per feedback e desideri dei nostri ospiti\n\n• Gestione dei turni operativi del rispettivo reparto\n\n• Compiti amministrativi e operativi con la propria area di responsabilità\n\n• Rispetto e promozione di standard di qualità e igiene definiti\n\n• Monitoraggio dei processi operativi secondo gli standard specificati\n\n• Guida il tuo turno e assicurati un processo regolare\n\n• Formazione, promozione e motivazione dei dipendenti\n\n• Assicurare il flusso di informazioni\n\n• Funzione esemplare\n\nCosa vogliamo\n\nPer questa posizione impegnativa, siamo alla ricerca di una personalità molto impegnata e aperta con un occhio per i dettagli e un modo di lavoro strutturato, di squadra e orientato al processo. Hai un forte talento organizzativo e sei felice di sostenere i dipendenti nel loro progresso.\n\n• ruolo di hosting appassionato\n\n• Specialista di restauro EFZ\n\n• Provata prima esperienza di leadership in una posizione simile\n\n• Lei parla fluente tedesco e inglese, altre lingue straniere sono benefiche\n\n• Si utilizza la gamma MS-Office saggiamente\n\n• Flessibilità dell'orario di lavoro (cambiamenti tra le 6.00 e le 21.30 in 7 giorni di funzionamento)\n\nNon vedo l'ora.\n\n• Attraverso il servizio senza orario di camera\n\n• Assegno alimentare\n\n• Parcheggio gratuito\n\n• Sviluppo individuale e ulteriori opportunità di istruzione\n\n• Sconto acquisto generoso & altri vantaggi Fringe\n\n• Ulteriore giorno libero come apprezzamento di compleanno\n\n• Un ambiente vivace e moderno con una cultura collegiale\n\n• Un team motivato e impegnato che già vi aspetta\n\nSei interessato?\nAllora non vediamo l'ora della vostra applicazione elettronica. *\nAttualmente non accettiamo richieste di reclutamento per questa posizione.",
-        "en": "Founded in 1836, the Swiss family business is today one of the most renowned confiseries in Europe with its exquisite range. Sprüngli products stand for the best quality, unique freshness and naturalness. The completed creations bring customers from all over the world to swarm daily.\n\nShift manager (100%) Café & Bar Zurich Airport\n\n100%, Zurich\n\nWorking at Sprüngli\n\nIn 2018, the Confiserie Sprüngli was awarded first place for the best café in the Swiss ranking of the Choco Guide under the evaluation criteria Ambiente, Service, Quality, Offerings, Freshness and Innovation. Would you also like to be among the best and make your valuable contribution every day? We pamper our guests at the Paradeplatz in the traditional café-restaurant on the first floor opened in 1859 or in the modern café-bar in the Parterre as well as in the Café&Lounge and Café-Bar at Zurich Airport.\nTo strengthen our team, we are looking for a committed personality in our operations at Zurich Airport.\n\nWhat you do with us\n\n• Passionate host role & active participation in day-to-day business\n\n• Contact person for feedback and wishes of our guests\n\n• Operational shift management of the respective department\n\n• Administrative and operational tasks with own area of responsibility\n\n• Compliance with and promotion of defined quality and hygiene standards\n\n• Monitoring of operational processes in accordance with the specified standards\n\n• You guide your shift and ensure a smooth process\n\n• Training, promotion and motivation of employees\n\n• Ensure information flow\n\n• Exemplary function\n\nWhat we want\n\nFor this challenging position, we are looking for a very committed and open personality with an eye for detail as well as a structured, team- and process-oriented way of working. You have a strong organizational talent and are happy to support employees in their progress.\n\n• Passionate hosting role\n\n• Restoration specialist EFZ\n\n• Proven first leadership experience in a similar position\n\n• You speak fluent German and English, other foreign languages are beneficial\n\n• You use the MS-Office range wisely\n\n• Flexibility regarding working hours (shifts between 6.00 and 21.30 in 7 day operation)\n\nYou can look forward to that.\n\n• Through service without room hour\n\n• Food allowance\n\n• Free parking\n\n• Individual development - and further education opportunities\n\n• Generous shopping discount & other Fringe Benefits\n\n• Additional free day as a birthday appreciation\n\n• A lively and modern environment with a collegial du culture\n\n• A motivated and committed team that is already looking forward to you\n\nAre you interested?\nThen we look forward to your electronic application. *\nWe are not currently accepting recruitment applications for this position.",
-        "de": "Das 1836 gegründete Schweizer Familienunternehmen zählt heute mit seinem erlesenen Sortiment zu den renommiertesten Confiserien Europas. Die Produkte aus dem Hause Sprüngli stehen für beste Qualität, einmalige Frische und Natürlichkeit. Die vollendeten Kreationen bringen täglich Kundinnen und Kunden aus aller Welt ins Schwärmen.\n\nSchichtleiter*in (100%) Café & Bar Flughafen Zürich\n\n100%, Zürich\n\nArbeiten bei Sprüngli\n\n2018 wurde die Confiserie Sprüngli im schweizweiten Ranking des Choco Guide unter den Bewertungskriterien Ambiente, Service, Qualität, Angebot, Frische und Innovation mit dem 1. Platz für das beste Café ausgezeichnet. Möchtest auch du zu den Besten gehören und täglich deinen wertvollen Beitrag leisten? Wir verwöhnen unsere Gäste am Paradeplatz im traditionellen, 1859 eröffneten Café-Restaurant im ersten Stock oder in der modernen Café-Bar im Parterre sowie in der Café&Lounge und Café-Bar am Flughafen Zürich.\nZur Verstärkung unseres Teams suchen wir in unseren Betrieben am Flughafen Zürich eine engagierte Persönlichkeit als\n\nWas du bei uns bewegst\n\n• Leidenschaftliche Gastgeberrolle & aktive Mitarbeit im Tagesgeschäft\n\n• Ansprechpartner für Feedbacks und Wünsche unserer Gäste\n\n• Operative Schichtleitung der jeweiligen Abteilung\n\n• Administrative und operative Aufgaben mit eigenem Verantwortungsbereich\n\n• Einhaltung und Förderung der definierten Qualitäts- und Hygienestandards\n\n• Überwachung der Betriebsabläufe gemäss den vorgegebenen Standards\n\n• Du leitest deine Schicht und sorgst für einen reibungslosen Ablauf\n\n• Training, Förderung und Motivation der Mitarbeitenden\n\n• Gewährleisten des Informationsflusses\n\n• Vorbildfunktion\n\nWas wir uns wünschen\n\nFür diese herausfordernde Position suchen wir eine sehr engagierte und offene Persönlichkeit mit einem Auge fürs Detail sowie einer strukturierten, team- und prozessorientierten Arbeitsweise. Du besitzt ein ausgeprägtes Organisationstalent und unterstützen gerne die Mitarbeitenden in ihrem Weiterkommen.\n\n• Leidenschaftliche Gastgeberrolle\n\n• Restaurationsfachfrau/ -mann EFZ\n\n• Ausgewiesene erste Führungserfahrung in einer ähnlichen Position\n\n• Du sprichst fliessend Deutsch und Englisch, weitere Fremdsprachen von Vorteil\n\n• Die MS-Office-Palette nutzt Du gewandt\n\n• Flexibilität bezüglich Arbeitszeiten (Schichteinsätze zwischen 6.00 und 21.30 Uhr im 7 Tages-Betrieb)\n\nDarauf kannst du dich freuen\n\n• Durchdienst ohne Zimmerstunde\n\n• Essenszulage\n\n• Gratis Parkplätze\n\n• Individuelle Entwicklungs - und Weiterbildungsmöglichkeiten\n\n• Grosszügige Einkaufsvergünstigung & weitere Fringe Benefits\n\n• Zusätzlicher freier Tag als Geburtstagswertschätzung\n\n• Ein lebhaftes und modernes Umfeld mit einer kollegialen Du-Kultur\n\n• Ein motiviertes und engagiertes Team, welches sich jetzt schon auf dich freut\n\nBist du interessiert?\nDann freuen wir uns auf deine elektronische Bewerbung.*\nDerzeit nehmen wir keine Bewerbungen von Stellenvermittlungen für diese Position entgegen.",
-        "fr": "Fondée en 1836, l'entreprise familiale suisse est aujourd'hui l'une des confiseries les plus renommées d'Europe avec sa gamme exquise. Les produits Sprüngli sont synonymes de la meilleure qualité, de fraîcheur unique et de naturel. Les créations achevées amènent des clients du monde entier à sillonner quotidiennement.\n\nChef de poste (100%) Café & Bar Aéroport de Zurich\n\n100 %, Zurich\n\nTravailler chez Sprüngli\n\nEn 2018, la Confiserie Sprüngli a obtenu la première place pour le meilleur café du classement suisse du Guide Choco sous les critères d'évaluation Ambiente, Service, Qualité, Offres, Freshness et Innovation. Aimeriez-vous aussi être parmi les meilleurs et faire votre précieuse contribution chaque jour? Nous choyons nos invités à la Paradeplatz dans le café-restaurant traditionnel au premier étage ouvert en 1859 ou dans le café-bar moderne du Parterre ainsi que dans le Café-Lounge et le Café-Bar à l'aéroport de Zurich.\nPour renforcer notre équipe, nous recherchons une personnalité engagée dans nos opérations à l'aéroport de Zurich.\n\nCe que tu fais de nous\n\n• Rôle d'hôte passionné et participation active aux affaires quotidiennes\n\n• Personne de contact pour les commentaires et les souhaits de nos invités\n\n• Gestion des équipes opérationnelles du département concerné\n\n• Tâches administratives et opérationnelles avec domaine de responsabilité propre\n\n• Respect et promotion de normes de qualité et d'hygiène définies\n\n• Surveillance des processus opérationnels conformément aux normes spécifiées\n\n• Vous guidez votre poste et vous assurez un processus en douceur\n\n• Formation, promotion et motivation des employés\n\n• Assurer la circulation de l'information\n\n• Fonction exemplaire\n\nCe que nous voulons\n\nPour cette position stimulante, nous recherchons une personnalité très engagée et ouverte avec un œil pour les détails ainsi qu'un mode de travail structuré, axé sur l'équipe et le processus. Vous avez un fort talent organisationnel et êtes heureux de soutenir les employés dans leur progression.\n\n• Rôle d'accueil passionné\n\n• Spécialiste de la restauration EFZ\n\n• Première expérience de leadership prouvée dans un poste similaire\n\n• Vous parlez couramment allemand et anglais, d'autres langues étrangères sont bénéfiques\n\n• Vous utilisez la gamme MS-Office avec sagesse\n\n• Flexibilité en matière d'horaires de travail (postes compris entre 6,00 et 21,30 en 7 jours de fonctionnement)\n\nVous pouvez attendre avec impatience.\n\n• Par le service sans heure de chambre\n\n• Indemnité alimentaire\n\n• Parking gratuit\n\n• Développement individuel - et possibilités de formation continue\n\n• Remise shopping généreux et autres avantages Fringe\n\n• Journée gratuite supplémentaire comme une appréciation d'anniversaire\n\n• Un environnement animé et moderne avec une collégiale du culture\n\n• Une équipe motivée et engagée qui vous attend déjà\n\nÇa t'intéresse ?\nEnsuite, nous attendons avec impatience votre application électronique. *\nNous n'acceptons pas actuellement les candidatures de recrutement pour ce poste."
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://apply.refline.ch/116352/1257/pub/12/index.html",
-      "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:49.661Z",
-      "addressLocality": "Zürich-Flughafen",
-      "addressRegion": "ZH",
-      "streetAddress": "Postfach 1462",
-      "postalCode": "8001",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ristorazione",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Alimentare / Confetteria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-08-27T11:19:10.551060+00:00",
-      "postedDate": "2026-08-27T11:19:10.551060+00:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://apply.refline.ch/116352/1257/pub/12/index.html",
-      "hiringOrganizationName": "Confiserie Sprüngli AG",
-      "jobReqId": "1257",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "schichtleiter-in-100-cafe-bar-flughafen-zurich-spruengli-zurich",
-        "schichtleiter-in-100-cafe-bar-flughafen-zurich-confiserie-sprungli-ag-zurich-flughafen",
-        "responsabile-di-turno-100-cafe-bar-aeroporto-di-zurigo-confiserie-sprungli-ag-zurich",
-        "shift-supervisor-100-cafe-bar-zurich-airport-confiserie-sprungli-ag-zurich",
-        "responsable-de-shift-100-cafe-bar-aeroport-de-zurich-confiserie-sprungli-ag-zurich"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "schichtleiter-in-100-cafe-bar-flughafen-zurich-spruengli-zurich",
-          "schichtleiter-in-100-cafe-bar-flughafen-zurich-confiserie-sprungli-ag-zurich-flughafen",
-          "responsabile-di-turno-100-cafe-bar-aeroporto-di-zurigo-confiserie-sprungli-ag-zurich"
-        ],
-        "en": [
-          "schichtleiter-in-100-cafe-bar-flughafen-zurich-confiserie-sprungli-ag-zurich-flughafen",
-          "shift-supervisor-100-cafe-bar-zurich-airport-confiserie-sprungli-ag-zurich",
-          "schichtleiter-in-100-cafe-bar-flughafen-zurich-spruengli-zurich"
-        ],
-        "fr": [
-          "schichtleiter-in-100-cafe-bar-flughafen-zurich-confiserie-sprungli-ag-zurich-flughafen",
-          "responsable-de-shift-100-cafe-bar-aeroport-de-zurich-confiserie-sprungli-ag-zurich",
-          "schichtleiter-in-100-cafe-bar-flughafen-zurich-spruengli-zurich"
-        ]
-      },
-      "firstSeenAt": "2026-09-03T13:43:43.445Z",
-      "salaryMin": 97500,
-      "salaryMax": 122500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 122500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:14:49.661Z",
+      "validThrough": "2027-01-23T11:12:53.011Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1088,7 +1089,7 @@
       "url": "https://apply.refline.ch/116352/1237/pub/24/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:49.659Z",
+      "crawledAt": "2026-12-24T11:12:53.009Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "streetAddress": "Bernstrasse 89",
@@ -1129,21 +1130,21 @@
         ]
       },
       "firstSeenAt": "2026-09-01T00:41:48.693Z",
-      "salaryMin": 76000,
-      "salaryMax": 102500,
+      "salaryMin": 78000,
+      "salaryMax": 107000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 76000,
-          "maxValue": 102500,
+          "minValue": 78000,
+          "maxValue": 107000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:14:49.659Z",
+      "validThrough": "2027-01-23T11:12:53.009Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1177,7 +1178,7 @@
       "url": "https://apply.refline.ch/116352/0015/pub/94/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:49.658Z",
+      "crawledAt": "2026-12-24T11:12:53.008Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "streetAddress": "Bernstrasse 89",
@@ -1240,7 +1241,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:14:49.658Z",
+      "validThrough": "2027-01-23T11:12:53.008Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1274,7 +1275,7 @@
       "url": "https://apply.refline.ch/116352/1190/pub/51/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:49.657Z",
+      "crawledAt": "2026-12-24T11:12:53.007Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "streetAddress": "Bernstrasse 89",
@@ -1315,21 +1316,21 @@
         ]
       },
       "firstSeenAt": "2026-09-01T00:41:48.690Z",
-      "salaryMin": 76000,
-      "salaryMax": 102500,
+      "salaryMin": 78000,
+      "salaryMax": 107000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 76000,
-          "maxValue": 102500,
+          "minValue": 78000,
+          "maxValue": 107000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:14:49.657Z",
+      "validThrough": "2027-01-23T11:12:53.007Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1363,7 +1364,7 @@
       "url": "https://apply.refline.ch/116352/1260/pub/11/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:49.655Z",
+      "crawledAt": "2026-12-24T11:12:53.006Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "streetAddress": "Bernstrasse 89",
@@ -1404,21 +1405,21 @@
         ]
       },
       "firstSeenAt": "2026-09-09T13:54:40.495Z",
-      "salaryMin": 76000,
-      "salaryMax": 102500,
+      "salaryMin": 78000,
+      "salaryMax": 107000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 76000,
-          "maxValue": 102500,
+          "minValue": 78000,
+          "maxValue": 107000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:14:49.655Z",
+      "validThrough": "2027-01-23T11:12:53.006Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1452,7 +1453,7 @@
       "url": "https://apply.refline.ch/116352/1282/pub/4/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:49.654Z",
+      "crawledAt": "2026-12-24T11:12:53.005Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "streetAddress": "Bernstrasse 89",
@@ -1501,21 +1502,21 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:29:03.129Z",
-      "salaryMin": 134000,
-      "salaryMax": 180500,
+      "salaryMin": 78000,
+      "salaryMax": 107000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 134000,
-          "maxValue": 180500,
+          "minValue": 78000,
+          "maxValue": 107000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-07T23:14:49.654Z",
+      "validThrough": "2027-02-07T11:12:53.005Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1549,7 +1550,7 @@
       "url": "https://apply.refline.ch/116352/1286/pub/1/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:49.653Z",
+      "crawledAt": "2026-12-24T11:12:53.004Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bahnhofstrasse 21",
@@ -1591,7 +1592,7 @@
       },
       "firstSeenAt": "2026-11-27T21:33:13.012Z",
       "salaryMin": 91400,
-      "salaryMax": 138600,
+      "salaryMax": 136800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1599,12 +1600,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 91400,
-          "maxValue": 138600,
+          "maxValue": 136800,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T23:14:49.653Z",
+      "validThrough": "2027-02-26T11:12:53.004Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1638,7 +1639,7 @@
       "url": "https://apply.refline.ch/116352/1287/pub/1/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:49.651Z",
+      "crawledAt": "2026-12-24T11:12:53.002Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bahnhofstrasse 21",
@@ -1679,21 +1680,21 @@
         ]
       },
       "firstSeenAt": "2026-11-27T21:33:13.009Z",
-      "salaryMin": 58800,
-      "salaryMax": 89200,
+      "salaryMin": 60800,
+      "salaryMax": 90800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58800,
-          "maxValue": 89200,
+          "minValue": 60800,
+          "maxValue": 90800,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T23:14:49.651Z",
+      "validThrough": "2027-02-26T11:12:53.002Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1727,7 +1728,7 @@
       "url": "https://apply.refline.ch/116352/1285/pub/1/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:49.649Z",
+      "crawledAt": "2026-12-24T11:12:53.000Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "streetAddress": "Hertensteinstrasse 62",
@@ -1768,21 +1769,21 @@
         ]
       },
       "firstSeenAt": "2026-11-17T06:49:47.955Z",
-      "salaryMin": 63200,
-      "salaryMax": 97200,
+      "salaryMin": 63600,
+      "salaryMax": 99200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 63200,
-          "maxValue": 97200,
+          "minValue": 63600,
+          "maxValue": 99200,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-14T23:14:49.649Z",
+      "validThrough": "2027-02-15T11:12:53.000Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1816,7 +1817,7 @@
       "url": "https://apply.refline.ch/116352/1271/pub/5/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:49.648Z",
+      "crawledAt": "2026-12-24T11:12:52.999Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Stadelhoferstrasse 8",
@@ -1866,21 +1867,21 @@
         ]
       },
       "firstSeenAt": "2026-10-15T21:22:10.109Z",
-      "salaryMin": 83000,
-      "salaryMax": 127500,
+      "salaryMin": 84000,
+      "salaryMax": 131000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127500,
+          "minValue": 84000,
+          "maxValue": 131000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:14:49.648Z",
+      "validThrough": "2027-01-23T11:12:52.999Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1914,7 +1915,7 @@
       "url": "https://apply.refline.ch/116352/1267/pub/2/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:49.647Z",
+      "crawledAt": "2026-12-24T11:12:52.998Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bahnhofstrasse 21",
@@ -1990,7 +1991,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:14:49.647Z",
+      "validThrough": "2027-01-23T11:12:52.998Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2024,7 +2025,7 @@
       "url": "https://apply.refline.ch/116352/1039/pub/69/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:49.645Z",
+      "crawledAt": "2026-12-24T11:12:52.996Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Bahnhofstrasse 21",
@@ -2089,7 +2090,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:14:49.645Z",
+      "validThrough": "2027-01-23T11:12:52.996Z",
       "validThroughSource": "last-observed-window"
     }
   ]

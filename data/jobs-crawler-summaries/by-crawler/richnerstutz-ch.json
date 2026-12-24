@@ -1,7 +1,7 @@
 {
   "key": "richnerstutz-ch",
   "label": "Richnerstutz AG",
-  "generatedAt": "2026-12-23T23:34:54.120Z",
+  "generatedAt": "2026-12-24T11:08:44.584Z",
   "total": 3,
   "discovered": null,
   "parsed": 3,
@@ -14,13 +14,13 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 3,
   "removedCount": 0,
-  "unchangedCount": 2,
-  "durationMs": 11341,
-  "avgDurationMs": 11341,
+  "unchangedCount": 0,
+  "durationMs": 11974,
+  "avgDurationMs": 11974,
   "durationHistory": [
-    11341
+    11974
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -36,7 +36,7 @@
       "url": "https://richnerstutz.ch/jobs/monteur",
       "source": "Richnerstutz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:34:51.394Z",
+      "crawledAt": "2026-12-24T11:08:41.076Z",
       "addressLocality": "Villmergen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -54,8 +54,8 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://richnerstutz.ch/jobs/monteur",
       "firstSeenAt": "2026-11-08T09:38:33.684Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -73,7 +73,7 @@
       },
       "streetAddress": "Nordstrasse 7",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-06T23:34:51.394Z",
+      "validThrough": "2027-02-06T11:08:41.076Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -82,10 +82,7 @@
         "translation": 25,
         "completeness": 23
       }
-    }
-  ],
-  "removedJobs": [],
-  "unchangedJobs": [
+    },
     {
       "id": "richnerstutz-ch-863f9c69d469",
       "slug": "progettista-specializzato-in-interior-design-richnerstutz-ag-5612-villmergen",
@@ -98,7 +95,7 @@
       "url": "https://richnerstutz.ch/jobs/fachplanerin-raumgestaltung",
       "source": "Richnerstutz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:34:51.393Z",
+      "crawledAt": "2026-12-24T11:08:41.075Z",
       "addressLocality": "Villmergen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -116,8 +113,8 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://richnerstutz.ch/jobs/fachplanerin-raumgestaltung",
       "firstSeenAt": "2026-11-08T09:38:33.683Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -135,7 +132,7 @@
       },
       "streetAddress": "Nordstrasse 7",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-06T23:34:51.393Z",
+      "validThrough": "2027-02-06T11:08:41.075Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -157,7 +154,7 @@
       "url": "https://richnerstutz.ch/jobs/projektleiterin-werbetechnik",
       "source": "Richnerstutz AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:34:51.391Z",
+      "crawledAt": "2026-12-24T11:08:41.073Z",
       "addressLocality": "Villmergen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -175,8 +172,8 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://richnerstutz.ch/jobs/projektleiterin-werbetechnik",
       "firstSeenAt": "2026-11-08T09:38:33.675Z",
-      "salaryMin": 85500,
-      "salaryMax": 129500,
+      "salaryMin": 62500,
+      "salaryMax": 93500,
       "salarySource": "estimated",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -194,7 +191,7 @@
       },
       "streetAddress": "Nordstrasse 7",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-06T23:34:51.391Z",
+      "validThrough": "2027-02-06T11:08:41.073Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -205,5 +202,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

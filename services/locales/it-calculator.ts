@@ -364,6 +364,7 @@ const translations: Record<string, string> = {
  'calc.regime.oldFrontier': 'Vecchio Frontaliere',
  'calc.regime.oldFrontierOver20km': 'Vecchio frontaliere, comune fuori elenco',
  'calc.regime.newFrontier': 'Nuovo Frontaliere',
+ 'calc.regime.outsideAgreement': 'Fuori dall\'Accordo: comune fuori elenco',
  'calc.notes.standardRates': 'Imposta alla fonte: tariffa ticinese {year}',
  'calc.notes.taxTable': 'Tabella Fiscale',
  'calc.notes.exclusiveTax': 'Tassazione esclusiva in Svizzera (Accordo 1974)',

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "arxada",
-  "assembledAt": "2026-12-23T23:26:36.717Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T11:10:59.548Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "arxada-44a205bcd0da",
@@ -50,7 +50,7 @@
       "applyUrl": "https://lsi.wd3.myworkdayjobs.com/en/Arxada_Careers/job/CH---Visp/Operator-in_R50117",
       "source": "Arxada Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:33.013Z",
+      "crawledAt": "2026-12-24T11:10:54.127Z",
       "jobReqId": "R50117",
       "previousSlugs": [
         "operator-in-2-schicht-arxada-ch-2",
@@ -97,16 +97,16 @@
       "localeMismatchSuppressedLen": 4300,
       "retranslationAttempts": 3,
       "firstSeenAt": "2026-05-06T10:21:39.223Z",
-      "salaryMin": 68000,
-      "salaryMax": 92000,
+      "salaryMin": 69000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68000,
-          "maxValue": 92000,
+          "minValue": 69000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
@@ -125,7 +125,7 @@
       },
       "streetAddress": "Lonzastrasse 2",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:26:33.013Z",
+      "validThrough": "2027-01-23T11:10:54.127Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -175,7 +175,7 @@
       "applyUrl": "https://lsi.wd3.myworkdayjobs.com/en/Arxada_Careers/job/CH---Visp/Lab-Assistant-in---Junior-Chemist-R-T_R54033",
       "source": "Arxada Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:32.710Z",
+      "crawledAt": "2026-12-24T11:10:53.819Z",
       "jobReqId": "R54033",
       "previousSlugs": [
         "assistente-in-laboratorio-junior-chemist-r-t-arxada-visp",
@@ -200,16 +200,16 @@
         ]
       },
       "firstSeenAt": "2026-04-29T21:17:43.554Z",
-      "salaryMin": 55000,
-      "salaryMax": 92000,
+      "salaryMin": 53500,
+      "salaryMax": 90000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 55000,
-          "maxValue": 92000,
+          "minValue": 53500,
+          "maxValue": 90000,
           "unitText": "YEAR"
         }
       },
@@ -228,7 +228,7 @@
       },
       "streetAddress": "Lonzastrasse 2",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:26:32.710Z",
+      "validThrough": "2027-01-23T11:10:53.819Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -278,7 +278,7 @@
       "applyUrl": "https://lsi.wd3.myworkdayjobs.com/en/Arxada_Careers/job/CH---Visp/Lehrstelle-Elektroinstallateur-in-EFZ_R54071",
       "source": "Arxada Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:32.407Z",
+      "crawledAt": "2026-12-24T11:10:53.515Z",
       "jobReqId": "R54071",
       "previousSlugs": [
         "lehrstelle-elektroinstallateur-in-efz-arxada-ch",
@@ -361,7 +361,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "lehrstelle-installateur-trice-electricien-ne-efz-arxada-visp-06240570",
           "lehrstelle-electrical-installer-efz-arxada-visp-d74393c8",
           "lehrstelle-installateur-trice-electricien-ne-efz-arxada-visp-ccc4aa72",
           "lehrstelle-electrical-installer-efz-arxada-visp-ded910aa",
@@ -380,7 +379,8 @@
           "lehrstelle-installateur-trice-electricien-ne-efz-arxada-visp-537ff056",
           "lehrstelle-electrical-installer-efz-arxada-visp-de31b9b6",
           "lehrstelle-installateur-trice-electricien-ne-efz-arxada-visp-0c5b30a6",
-          "lehrstelle-electrical-installer-efz-arxada-visp-2194ee74"
+          "lehrstelle-electrical-installer-efz-arxada-visp-2194ee74",
+          "lehrstelle-installateur-trice-electricien-ne-efz-arxada-visp-06240570"
         ],
         "en": [
           "lehrstelle-elektroinstallateur-in-efz-arxada-ch",
@@ -424,7 +424,7 @@
       },
       "streetAddress": "Lonzastrasse 2",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-26T23:26:32.407Z",
+      "validThrough": "2027-01-26T11:10:53.515Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -474,7 +474,7 @@
       "applyUrl": "https://lsi.wd3.myworkdayjobs.com/en/Arxada_Careers/job/CH---Visp/Mitarbeiter-in-Ab--und-Beladecenter---Site-Support_R54146",
       "source": "Arxada Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:32.104Z",
+      "crawledAt": "2026-12-24T11:10:53.212Z",
       "jobReqId": "R54146",
       "previousSlugs": [
         "mitarbeiter-in-ab-und-beladecenter-site-support-arxada-ch",
@@ -495,16 +495,16 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:07:58.989Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 61000,
+      "salaryMax": 91000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 61000,
+          "maxValue": 91000,
           "unitText": "YEAR"
         }
       },
@@ -523,7 +523,7 @@
       },
       "streetAddress": "Lonzastrasse 2",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-17T23:26:32.104Z",
+      "validThrough": "2027-02-17T11:10:53.212Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -573,7 +573,7 @@
       "applyUrl": "https://lsi.wd3.myworkdayjobs.com/en/Arxada_Careers/job/CH---Visp/Rohrschlosser-in--Schweisser-in-ANAP-ab-August-2027_R54166",
       "source": "Arxada Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:31.799Z",
+      "crawledAt": "2026-12-24T11:10:52.906Z",
       "jobReqId": "R54166",
       "previousSlugs": [
         "rohrschlosser-in-schweisser-in-anap-ab-august-2027-arxada-ch"
@@ -590,16 +590,16 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:44:19.585Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
@@ -618,7 +618,7 @@
       },
       "streetAddress": "Lonzastrasse 2",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T23:26:31.799Z",
+      "validThrough": "2027-03-03T11:10:52.906Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -668,7 +668,7 @@
       "applyUrl": "https://lsi.wd3.myworkdayjobs.com/en/Arxada_Careers/job/CH---Visp-HR/Human-Resources-Business-Partner--Visp_R54213-1",
       "source": "Arxada Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:26:31.496Z",
+      "crawledAt": "2026-12-24T11:10:52.602Z",
       "jobReqId": "R54213",
       "previousSlugs": [
         "human-resources-business-partner-visp-arxada-ch"
@@ -685,16 +685,16 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:44:19.258Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 61000,
+      "salaryMax": 91000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 61000,
+          "maxValue": 91000,
           "unitText": "YEAR"
         }
       },
@@ -702,7 +702,7 @@
       "addressRegion": "VS",
       "streetAddress": "Visp HR",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T23:26:31.496Z",
+      "validThrough": "2027-03-16T11:10:52.602Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -752,7 +752,7 @@
       "applyUrl": "https://lsi.wd3.myworkdayjobs.com/en/Arxada_Careers/job/CH---Visp/Manager--Occupational--Safety-and-Hygiene_R54099",
       "source": "Arxada Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:26:31.190Z",
+      "crawledAt": "2026-12-24T11:10:52.296Z",
       "jobReqId": "R54099",
       "previousSlugs": [
         "manager-occupational-safety-and-hygiene-arxada-ch",
@@ -778,16 +778,16 @@
         ]
       },
       "firstSeenAt": "2026-11-09T21:37:43.771Z",
-      "salaryMin": 124500,
-      "salaryMax": 207000,
+      "salaryMin": 79000,
+      "salaryMax": 133000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 124500,
-          "maxValue": 207000,
+          "minValue": 79000,
+          "maxValue": 133000,
           "unitText": "YEAR"
         }
       },
@@ -806,7 +806,7 @@
       },
       "streetAddress": "Lonzastrasse 2",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-07T23:26:31.190Z",
+      "validThrough": "2027-02-07T11:10:52.296Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -875,16 +875,16 @@
         ]
       },
       "firstSeenAt": "2026-11-11T09:48:26.413Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },

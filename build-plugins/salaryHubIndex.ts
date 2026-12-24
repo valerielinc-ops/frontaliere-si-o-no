@@ -119,7 +119,7 @@ const LABELS: Record<Locale, IndexLabels> = {
   it: {
     metaTitle: 'Tutti gli scenari di stipendio netto frontaliere — indice {year}',
     metaDescription:
-      'Indice completo: stipendio netto per oltre 400 scenari frontaliere — da CHF 40\u00a0000 a CHF 150\u00a0000, single o sposato, con figli, vecchi e nuovi frontalieri, entro o oltre 20 km. Simulazione {year}.',
+      'Indice completo: stipendio netto per oltre 400 scenari frontaliere — da CHF 40\u00a0000 a CHF 150\u00a0000, single o sposato, con figli, vecchi e nuovi frontalieri entro 20 km e chi abita oltre 20 km. Simulazione {year}.',
     h1: 'Tutti gli scenari di stipendio netto per frontalieri',
     intro:
       'Questo indice raccoglie ogni simulazione disponibile nel calcolatore stipendio frontaliere: 18 livelli di reddito lordo (da CHF 40\u00a0000 a CHF 150\u00a0000), combinati con stato civile, numero di figli, tipo di frontaliere (vecchio o nuovo) e zona di distanza dal confine (entro 20 km, oltre 20 km). Ogni link porta a una pagina con il netto annuo, il netto mensile, la tabella fiscale ticinese applicata, l\u2019aliquota effettiva e il confronto con un residente svizzero. L’imposta alla fonte segue la tariffa ticinese {year}.',
@@ -153,7 +153,9 @@ const LABELS: Record<Locale, IndexLabels> = {
       const parts: string[] = [];
       parts.push(s.maritalStatus === 'MARRIED' ? 'sposato/a' : 'single');
       if (s.children > 0) parts.push(s.children === 1 ? '1 figlio' : `${s.children} figli`);
-      parts.push(s.frontierType === 'OLD' ? 'vecchio frontaliere' : 'nuovo frontaliere');
+      // Oltre 20 km non si è «nuovo frontaliere»: resta la sola zona.
+      if (s.frontierType === 'OLD') parts.push('vecchio frontaliere');
+      else if (s.distanceZone === 'WITHIN_20KM') parts.push('nuovo frontaliere');
       parts.push(s.distanceZone === 'WITHIN_20KM' ? 'entro 20 km' : 'oltre 20 km');
       return parts.join(', ');
     },
@@ -173,7 +175,7 @@ const LABELS: Record<Locale, IndexLabels> = {
   en: {
     metaTitle: 'All cross-border net-salary scenarios — {year} index',
     metaDescription:
-      'Full directory of 400+ net-salary scenarios for Swiss-Italian cross-border workers — CHF 40,000 to CHF 150,000, single or married, with children, old or new agreement, within or beyond 20 km. {year} simulation.',
+      'Full directory of 400+ net-salary scenarios for Swiss-Italian cross-border workers — CHF 40,000 to CHF 150,000, single or married, with children, old or new agreement within 20 km, or living beyond 20 km. {year} simulation.',
     h1: 'All net-salary scenarios for cross-border workers',
     intro:
       'This index lists every simulation available in the cross-border salary calculator: 18 gross-income tiers (CHF 40,000 to CHF 150,000) combined with marital status, number of children, worker type (old or new) and border-distance zone (within 20 km, beyond 20 km). Each link opens a page with annual net, monthly net, the Ticino withholding tax table, the effective rate and the side-by-side comparison against a Swiss resident. Tax at source follows Ticino’s {year} tariff.',
@@ -207,7 +209,9 @@ const LABELS: Record<Locale, IndexLabels> = {
       const parts: string[] = [];
       parts.push(s.maritalStatus === 'MARRIED' ? 'married' : 'single');
       if (s.children > 0) parts.push(s.children === 1 ? '1 child' : `${s.children} children`);
-      parts.push(s.frontierType === 'OLD' ? 'old cross-border worker' : 'new cross-border worker');
+      // Oltre 20 km non si è «nuovo frontaliere»: resta la sola zona.
+      if (s.frontierType === 'OLD') parts.push('old cross-border worker');
+      else if (s.distanceZone === 'WITHIN_20KM') parts.push('new cross-border worker');
       parts.push(s.distanceZone === 'WITHIN_20KM' ? 'within 20 km' : 'over 20 km');
       return parts.join(', ');
     },
@@ -227,7 +231,7 @@ const LABELS: Record<Locale, IndexLabels> = {
   de: {
     metaTitle: 'Alle Grenzg\u00e4nger-Nettogehaltsszenarien — Index {year}',
     metaDescription:
-      '\u00dcber 400 Nettogehaltsszenarien f\u00fcr italienische Grenzg\u00e4nger \u2014 CHF 40\u2019000 bis CHF 150\u2019000, ledig oder verheiratet, mit Kindern, alter oder neuer Grenzg\u00e4nger, innerhalb oder jenseits 20 km. Simulation {year}.',
+      '\u00dcber 400 Nettogehaltsszenarien f\u00fcr italienische Grenzg\u00e4nger \u2014 CHF 40\u2019000 bis CHF 150\u2019000, ledig oder verheiratet, mit Kindern, alte oder neue Grenzg\u00e4nger bis 20 km und Wohnsitz \u00fcber 20 km. Simulation {year}.',
     h1: 'Alle Nettogehaltsszenarien f\u00fcr Grenzg\u00e4nger',
     intro:
       'Dieses Verzeichnis listet jede Simulation des Grenzg\u00e4nger-Lohnrechners: 18 Bruttoeinkommensstufen (CHF 40\u2019000 bis CHF 150\u2019000) kombiniert mit Zivilstand, Kinderzahl, Grenzg\u00e4ngertyp (alt oder neu) und Distanzzone (innerhalb 20 km, jenseits 20 km). Jeder Link \u00f6ffnet eine Seite mit Jahres- und Monatsnetto, Tessiner Quellensteuertabelle, effektivem Steuersatz und CH-IT-Vergleich. Die Quellensteuer folgt dem Tessiner Tarif {year}.',
@@ -261,7 +265,9 @@ const LABELS: Record<Locale, IndexLabels> = {
       const parts: string[] = [];
       parts.push(s.maritalStatus === 'MARRIED' ? 'verheiratet' : 'ledig');
       if (s.children > 0) parts.push(s.children === 1 ? '1 Kind' : `${s.children} Kinder`);
-      parts.push(s.frontierType === 'OLD' ? 'alter Grenzg\u00e4nger' : 'neuer Grenzg\u00e4nger');
+      // Oltre 20 km non si è «nuovo frontaliere»: resta la sola zona.
+      if (s.frontierType === 'OLD') parts.push('alter Grenzg\u00e4nger');
+      else if (s.distanceZone === 'WITHIN_20KM') parts.push('neuer Grenzg\u00e4nger');
       parts.push(s.distanceZone === 'WITHIN_20KM' ? 'innerhalb 20 km' : '\u00fcber 20 km');
       return parts.join(', ');
     },
@@ -281,7 +287,7 @@ const LABELS: Record<Locale, IndexLabels> = {
   fr: {
     metaTitle: 'Tous les sc\u00e9narios de salaire net frontalier \u2014 index {year}',
     metaDescription:
-      'Plus de 400 sc\u00e9narios de salaire net pour frontaliers italiens \u2014 CHF 40\u00a0000 \u00e0 CHF 150\u00a0000, c\u00e9libataire ou mari\u00e9, avec enfants, ancien ou nouveau frontalier, moins ou plus de 20 km. Simulation {year}.',
+      'Plus de 400 sc\u00e9narios de salaire net pour frontaliers italiens \u2014 CHF 40\u00a0000 \u00e0 CHF 150\u00a0000, c\u00e9libataire ou mari\u00e9, avec enfants, ancien ou nouveau frontalier \u00e0 moins de 20 km, ou domicile \u00e0 plus de 20 km. Simulation {year}.',
     h1: 'Tous les sc\u00e9narios de salaire net pour frontaliers',
     intro:
       'Cet index recense chaque simulation disponible dans le calculateur frontalier : 18 niveaux de revenu brut (CHF 40\u00a0000 \u00e0 CHF 150\u00a0000) combin\u00e9s avec l\u2019\u00e9tat civil, le nombre d\u2019enfants, le type de frontalier (ancien ou nouveau) et la zone de distance (moins de 20 km, plus de 20 km). Chaque lien ouvre une page d\u00e9taill\u00e9e avec le net annuel, le net mensuel, le bar\u00e8me \u00e0 la source tessinois, le taux effectif et la comparaison avec un r\u00e9sident suisse. L’impôt à la source suit le barème tessinois {year}.',
@@ -315,7 +321,9 @@ const LABELS: Record<Locale, IndexLabels> = {
       const parts: string[] = [];
       parts.push(s.maritalStatus === 'MARRIED' ? 'mari\u00e9(e)' : 'c\u00e9libataire');
       if (s.children > 0) parts.push(s.children === 1 ? '1 enfant' : `${s.children} enfants`);
-      parts.push(s.frontierType === 'OLD' ? 'ancien frontalier' : 'nouveau frontalier');
+      // Oltre 20 km non si è «nuovo frontaliere»: resta la sola zona.
+      if (s.frontierType === 'OLD') parts.push('ancien frontalier');
+      else if (s.distanceZone === 'WITHIN_20KM') parts.push('nouveau frontalier');
       parts.push(s.distanceZone === 'WITHIN_20KM' ? 'moins de 20 km' : 'plus de 20 km');
       return parts.join(', ');
     },

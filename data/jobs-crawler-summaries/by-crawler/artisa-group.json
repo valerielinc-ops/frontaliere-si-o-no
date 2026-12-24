@@ -1,23 +1,21 @@
 {
   "key": "artisa-group",
   "label": "Artisa Group",
-  "generatedAt": "2026-12-23T23:16:31.984Z",
+  "generatedAt": "2026-12-24T11:14:25.634Z",
   "total": 2,
   "authoritativeEmptySnapshot": false,
   "authoritativeSnapshotVerified": true,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 2,
   "removedCount": 0,
-  "unchangedCount": 2,
-  "durationMs": 2915,
-  "avgDurationMs": 2915,
+  "unchangedCount": 0,
+  "durationMs": 2839,
+  "avgDurationMs": 2839,
   "durationHistory": [
-    2915
+    2839
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "title": "Consulente vendita immobiliare (m/w)",
       "slug": "consulente-vendita-immobiliare-m-w-artisa-group-lugano",
@@ -39,10 +37,10 @@
       "postedDate": "",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-22T23:16:31.780Z",
+      "validThrough": "2027-01-23T11:14:25.453Z",
       "id": "artisa-group-602dc2ab62a9",
       "salaryMin": 49500,
-      "salaryMax": 75000,
+      "salaryMax": 74500,
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddress": "Via Nassa 5",
@@ -53,9 +51,8 @@
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-23T23:16:31.780Z",
+      "crawledAt": "2026-12-24T11:14:25.453Z",
       "crawledAtSource": "slice-writer",
-      "needsRetranslation": true,
       "_qualityScore": 95,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -87,10 +84,10 @@
       "postingDateSource": "unknown",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-22T23:16:31.780Z",
+      "validThrough": "2027-01-23T11:14:25.453Z",
       "id": "artisa-group-ce53cb93ea60",
       "salaryMin": 49500,
-      "salaryMax": 75000,
+      "salaryMax": 74500,
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddress": "Via Nassa 5",
@@ -98,10 +95,9 @@
       "firstSeenAt": "2026-10-07T21:40:39.703Z",
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-23T23:16:31.780Z",
+      "crawledAt": "2026-12-24T11:14:25.453Z",
       "crawledAtSource": "slice-writer",
       "sourceIdentity": "url:https://artisagroup.com/carriera",
-      "needsRetranslation": true,
       "_qualityScore": 95,
       "_qualityBreakdown": {
         "cleanliness": 25,
@@ -111,5 +107,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

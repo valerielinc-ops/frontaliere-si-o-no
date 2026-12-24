@@ -1,7 +1,7 @@
 {
   "key": "creditx-ch",
   "label": "CreditX Sàrl",
-  "generatedAt": "2026-12-23T23:34:30.808Z",
+  "generatedAt": "2026-12-24T11:08:32.838Z",
   "total": 2,
   "discovered": 2,
   "parsed": 2,
@@ -51,18 +51,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 2,
   "removedCount": 0,
-  "unchangedCount": 2,
-  "durationMs": 16038,
-  "avgDurationMs": 16038,
+  "unchangedCount": 0,
+  "durationMs": 17155,
+  "avgDurationMs": 17155,
   "durationHistory": [
-    16038
+    17155
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "creditx-ch-52825786a669",
       "slug": "responsabile-relazioni-senior-creditx-sarl-sion-vs",
@@ -75,7 +73,7 @@
       "url": "https://www.creditx.ch/careers/relationship-manager-senior-sion",
       "source": "CreditX Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:34:27.515Z",
+      "crawledAt": "2026-12-24T11:08:28.381Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -92,8 +90,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.creditx.ch/careers/relationship-manager-senior-sion",
       "firstSeenAt": "2026-11-04T21:49:23.619Z",
-      "salaryMin": 174500,
-      "salaryMax": 306000,
+      "salaryMin": 141500,
+      "salaryMax": 300500,
       "salarySource": "estimated",
       "postalCode": "1950",
       "companyRegisteredAddress": {
@@ -112,7 +110,7 @@
       },
       "streetAddress": "Place de l'Aubade 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:34:27.515Z",
+      "validThrough": "2027-01-23T11:08:28.381Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -134,7 +132,7 @@
       "url": "https://www.creditx.ch/careers/relationship-manager-junior-sion",
       "source": "CreditX Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:34:27.512Z",
+      "crawledAt": "2026-12-24T11:08:28.378Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -151,8 +149,8 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.creditx.ch/careers/relationship-manager-junior-sion",
       "firstSeenAt": "2026-11-04T21:49:23.617Z",
-      "salaryMin": 73000,
-      "salaryMax": 128000,
+      "salaryMin": 59000,
+      "salaryMax": 125000,
       "salarySource": "estimated",
       "postalCode": "1950",
       "companyRegisteredAddress": {
@@ -171,7 +169,7 @@
       },
       "streetAddress": "Place de l'Aubade 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-28T23:34:27.512Z",
+      "validThrough": "2027-01-28T11:08:28.378Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -182,5 +180,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

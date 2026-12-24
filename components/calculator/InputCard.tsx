@@ -408,7 +408,7 @@ const InputCardBase: React.FC<Props> = ({ inputs, setInputs, onCalculate, exchan
  </div>
  <div className="flex items-center justify-between p-3 bg-accent-subtle rounded-xl border border-accent-border/50">
  <span className="text-xs font-bold text-link uppercase">{t('input.type')}</span>
- <span className="font-bold text-sm text-accent">{inputs.frontierWorkerType === 'NEW' ? t('input.newFrontShort') : t('input.oldFrontShort')}</span>
+ <span className="font-bold text-sm text-accent">{inputs.frontierWorkerType === 'OLD' ? t('input.oldFrontShort') : inputs.distanceZone === 'OVER_20KM' ? t('input.over20km') : t('input.newFrontShort')}</span>
  </div>
  <div className="flex items-center justify-between p-3 bg-surface-alt rounded-xl border border-edge">
  <span className="text-xs font-bold text-subtle uppercase">{t('input.profile')}</span>

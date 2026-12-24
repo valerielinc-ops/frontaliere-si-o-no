@@ -1,7 +1,7 @@
 {
   "crawlerKey": "solina",
-  "assembledAt": "2026-12-23T21:40:04.677Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T11:08:41.821Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "solina-e0e02df7e063",
@@ -35,7 +35,7 @@
       "url": "https://jobs.solina.ch/offene-stellen/ausbildung-praktika/details/praktikantin-wh3pi42l",
       "source": "Stiftung Solina Dedicated Parser (TYPO3 + onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:00.988Z",
+      "crawledAt": "2026-12-24T11:08:36.397Z",
       "addressLocality": "Standortübergreifend",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -106,7 +106,7 @@
       },
       "streetAddress": "Standortübergreifend",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:40:00.988Z",
+      "validThrough": "2027-01-23T11:08:36.397Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -141,7 +141,7 @@
       "url": "https://jobs.solina.ch/offene-stellen/ausbildung-praktika/details/vorpraktikantin-hthofbkc",
       "source": "Stiftung Solina Dedicated Parser (TYPO3 + onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:00.691Z",
+      "crawledAt": "2026-12-24T11:08:36.080Z",
       "addressLocality": "Spiez",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -206,7 +206,7 @@
       },
       "streetAddress": "Stockhornstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:40:00.691Z",
+      "validThrough": "2027-01-23T11:08:36.080Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -240,7 +240,7 @@
       "url": "https://jobs.solina.ch/offene-stellen/pflege-betreuung/assistentin-gesundheitsoziales-pflegehelferin-fax39qeg",
       "source": "Stiftung Solina Dedicated Parser (TYPO3 + onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:00.411Z",
+      "crawledAt": "2026-12-24T11:08:35.798Z",
       "addressLocality": "Spiez",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -274,7 +274,7 @@
         ]
       },
       "firstSeenAt": "2026-12-08T21:20:59.394Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -282,7 +282,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
@@ -303,7 +303,7 @@
       },
       "streetAddress": "Stockhornstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:40:00.411Z",
+      "validThrough": "2027-01-23T11:08:35.798Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -338,7 +338,7 @@
       "url": "https://jobs.solina.ch/offene-stellen/pflege-betreuung/pflegefachfrau-pflegefachmann-pn26ljh7",
       "source": "Stiftung Solina Dedicated Parser (TYPO3 + onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:40:00.132Z",
+      "crawledAt": "2026-12-24T11:08:35.506Z",
       "addressLocality": "Spiez",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -376,7 +376,7 @@
         ]
       },
       "firstSeenAt": "2026-07-10T22:04:27.133Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -384,7 +384,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
@@ -405,7 +405,7 @@
       },
       "streetAddress": "Stockhornstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:40:00.132Z",
+      "validThrough": "2027-01-23T11:08:35.506Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -440,7 +440,7 @@
       "url": "https://jobs.solina.ch/offene-stellen/pflege-betreuung/fachfrau-fachmann-gesundheit-tb2xa9yv",
       "source": "Stiftung Solina Dedicated Parser (TYPO3 + onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:39:59.852Z",
+      "crawledAt": "2026-12-24T11:08:35.219Z",
       "addressLocality": "Spiez",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -541,16 +541,16 @@
         ]
       },
       "firstSeenAt": "2026-07-10T22:04:26.742Z",
-      "salaryMin": 73000,
-      "salaryMax": 124500,
+      "salaryMin": 87500,
+      "salaryMax": 151000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
-          "maxValue": 124500,
+          "minValue": 87500,
+          "maxValue": 151000,
           "unitText": "YEAR"
         }
       },
@@ -570,7 +570,7 @@
       },
       "streetAddress": "Stockhornstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:39:59.852Z",
+      "validThrough": "2027-01-23T11:08:35.219Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -605,7 +605,7 @@
       "url": "https://jobs.solina.ch/offene-stellen/pflege-betreuung/stv-wohnbereichsleiterin-pc99jrf8",
       "source": "Stiftung Solina Dedicated Parser (TYPO3 + onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:39:59.571Z",
+      "crawledAt": "2026-12-24T11:08:34.932Z",
       "addressLocality": "Spiez",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -641,16 +641,16 @@
         ]
       },
       "firstSeenAt": "2026-07-10T22:04:26.363Z",
-      "salaryMin": 115000,
-      "salaryMax": 160000,
+      "salaryMin": 114000,
+      "salaryMax": 161500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 115000,
-          "maxValue": 160000,
+          "minValue": 114000,
+          "maxValue": 161500,
           "unitText": "YEAR"
         }
       },
@@ -670,7 +670,7 @@
       },
       "streetAddress": "Stockhornstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:39:59.571Z",
+      "validThrough": "2027-01-23T11:08:34.932Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -705,7 +705,7 @@
       "url": "https://jobs.solina.ch/offene-stellen/pflege-betreuung/fachfrau-fachmann-gesundheit-s0jnwdrh",
       "source": "Stiftung Solina Dedicated Parser (TYPO3 + onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:39:59.291Z",
+      "crawledAt": "2026-12-24T11:08:34.643Z",
       "addressLocality": "Steffisburg Ziegelei",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -726,7 +726,8 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "fachfrau-fachmann-gesundheit-solina-steffisburg-ziegelei",
-        "fachfrau-fachmann-gesundheit-stiftung-solina-steffisburg-ziegelei"
+        "fachfrau-fachmann-gesundheit-stiftung-solina-steffisburg-ziegelei",
+        "fachfrau-fachmann-gesundheit-solina-steffisburg-ziegelei-77vq35"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -738,32 +739,32 @@
           "fachfrau-fachmann-gesundheit-solina-steffisburg-ziegelei",
           "fachfrau-fachmann-gesundheit-solina-steffisburg-ziegelei-77vq35"
         ],
+        "de": [
+          "fachfrau-fachmann-gesundheit-solina-steffisburg-ziegelei-77vq35"
+        ],
         "fr": [
           "fachfrau-fachmann-gesundheit-stiftung-solina-steffisburg-ziegelei",
           "fachfrau-fachmann-gesundheit-solina-steffisburg-ziegelei",
           "fachfrau-fachmann-gesundheit-solina-steffisburg-ziegelei-77vq35"
-        ],
-        "de": [
-          "fachfrau-fachmann-gesundheit-solina-steffisburg-ziegelei-77vq35"
         ]
       },
       "firstSeenAt": "2026-07-10T22:04:25.601Z",
-      "salaryMin": 73000,
-      "salaryMax": 124500,
+      "salaryMin": 87500,
+      "salaryMax": 151000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
-          "maxValue": 124500,
+          "minValue": 87500,
+          "maxValue": 151000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Steffisburg Ziegelei",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:39:59.291Z",
+      "validThrough": "2027-01-23T11:08:34.643Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -798,7 +799,7 @@
       "url": "https://jobs.solina.ch/offene-stellen/pflege-betreuung/stv-wohnbereichsleiterin-f2mc96am",
       "source": "Stiftung Solina Dedicated Parser (TYPO3 + onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:39:59.011Z",
+      "crawledAt": "2026-12-24T11:08:34.361Z",
       "addressLocality": "Steffisburg Kirchbühl",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -836,22 +837,22 @@
         ]
       },
       "firstSeenAt": "2026-09-19T22:51:48.623Z",
-      "salaryMin": 115000,
-      "salaryMax": 160000,
+      "salaryMin": 114000,
+      "salaryMax": 161500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 115000,
-          "maxValue": 160000,
+          "minValue": 114000,
+          "maxValue": 161500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Steffisburg Kirchbühl",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:39:59.011Z",
+      "validThrough": "2027-01-23T11:08:34.361Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -886,7 +887,7 @@
       "url": "https://jobs.solina.ch/offene-stellen/pflege-betreuung/fachfrau-fachmann-betreuung-3ca3t28y",
       "source": "Stiftung Solina Dedicated Parser (TYPO3 + onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:39:58.729Z",
+      "crawledAt": "2026-12-24T11:08:34.079Z",
       "addressLocality": "Spiez",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -943,7 +944,7 @@
         ]
       },
       "firstSeenAt": "2026-07-10T22:04:23.316Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -951,7 +952,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
@@ -972,7 +973,7 @@
       },
       "streetAddress": "Stockhornstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:39:58.729Z",
+      "validThrough": "2027-01-23T11:08:34.079Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1006,7 +1007,7 @@
       "url": "https://jobs.solina.ch/offene-stellen/pflege-betreuung/pflegefachperson-fachperson-gesundheit-nachtdienst-ja0t5x3v",
       "source": "Stiftung Solina Dedicated Parser (TYPO3 + onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:39:58.447Z",
+      "crawledAt": "2026-12-24T11:08:33.797Z",
       "addressLocality": "Spiez",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1040,7 +1041,7 @@
         ]
       },
       "firstSeenAt": "2026-09-19T22:51:47.800Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1048,7 +1049,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
@@ -1069,7 +1070,7 @@
       },
       "streetAddress": "Stockhornstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:39:58.447Z",
+      "validThrough": "2027-01-23T11:08:33.797Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1104,7 +1105,7 @@
       "url": "https://jobs.solina.ch/offene-stellen/pflege-betreuung/sozialpaedagogin-sozialpaedagoge-qo6r5vk5",
       "source": "Stiftung Solina Dedicated Parser (TYPO3 + onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:39:58.160Z",
+      "crawledAt": "2026-12-24T11:08:33.507Z",
       "addressLocality": "Spiez",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1140,7 +1141,7 @@
         ]
       },
       "firstSeenAt": "2026-07-10T22:04:19.865Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1148,7 +1149,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
@@ -1169,7 +1170,7 @@
       },
       "streetAddress": "Stockhornstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:39:58.160Z",
+      "validThrough": "2027-01-23T11:08:33.507Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1204,7 +1205,7 @@
       "url": "https://jobs.solina.ch/offene-stellen/pflege-betreuung/stv-wohnbereichsleiterin-ugb7iwhs",
       "source": "Stiftung Solina Dedicated Parser (TYPO3 + onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:39:57.879Z",
+      "crawledAt": "2026-12-24T11:08:33.218Z",
       "addressLocality": "Steffisburg Ziegelei",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1248,22 +1249,22 @@
         ]
       },
       "firstSeenAt": "2026-07-10T22:04:25.221Z",
-      "salaryMin": 115000,
-      "salaryMax": 160000,
+      "salaryMin": 84000,
+      "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 115000,
-          "maxValue": 160000,
+          "minValue": 84000,
+          "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Steffisburg Ziegelei",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:39:57.879Z",
+      "validThrough": "2027-01-23T11:08:33.218Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1298,7 +1299,7 @@
       "url": "https://jobs.solina.ch/offene-stellen/pflege-betreuung/stv-wohnbereichsleiterin-embpvyh4",
       "source": "Stiftung Solina Dedicated Parser (TYPO3 + onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:39:57.596Z",
+      "crawledAt": "2026-12-24T11:08:32.921Z",
       "addressLocality": "Steffisburg Ziegelei",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1319,7 +1320,8 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "stv-wohnbereichsleiter-in-solina-steffisburg-ziegelei",
-        "stv-wohnbereichsleiter-in-solina-steffisburg-ziegelei-j3s53f"
+        "stv-wohnbereichsleiter-in-solina-steffisburg-ziegelei-j3s53f",
+        "stv-living-area-manager-in-stiftung-solina-steffisburg-ziegelei"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -1340,22 +1342,22 @@
         ]
       },
       "firstSeenAt": "2026-07-10T22:04:25.221Z",
-      "salaryMin": 115000,
-      "salaryMax": 160000,
+      "salaryMin": 84000,
+      "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 115000,
-          "maxValue": 160000,
+          "minValue": 84000,
+          "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Steffisburg Ziegelei",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:39:57.596Z",
+      "validThrough": "2027-01-23T11:08:32.921Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1390,7 +1392,7 @@
       "url": "https://jobs.solina.ch/offene-stellen/pflege-betreuung/pflegefachfrau-pflegefachmann-6wryvsu8",
       "source": "Stiftung Solina Dedicated Parser (TYPO3 + onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:39:57.313Z",
+      "crawledAt": "2026-12-24T11:08:32.627Z",
       "addressLocality": "Steffisburg Kirchbühl",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1424,7 +1426,7 @@
         ]
       },
       "firstSeenAt": "2026-09-19T22:51:43.233Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1432,14 +1434,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Steffisburg Kirchbühl",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:39:57.313Z",
+      "validThrough": "2027-01-23T11:08:32.627Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1474,7 +1476,7 @@
       "url": "https://jobs.solina.ch/offene-stellen/pflege-betreuung/fachfrau-fachmann-gesundheit-15lpybev",
       "source": "Stiftung Solina Dedicated Parser (TYPO3 + onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:39:57.027Z",
+      "crawledAt": "2026-12-24T11:08:32.336Z",
       "addressLocality": "Steffisburg Kirchbühl",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1508,22 +1510,22 @@
         ]
       },
       "firstSeenAt": "2026-09-19T22:51:42.822Z",
-      "salaryMin": 73000,
-      "salaryMax": 124500,
+      "salaryMin": 87500,
+      "salaryMax": 151000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
-          "maxValue": 124500,
+          "minValue": 87500,
+          "maxValue": 151000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Steffisburg Kirchbühl",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:39:57.027Z",
+      "validThrough": "2027-01-23T11:08:32.336Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1557,7 +1559,7 @@
       "url": "https://jobs.solina.ch/offene-stellen/pflege-betreuung/dipl-physiotherapeutin-hvg2ob2q",
       "source": "Stiftung Solina Dedicated Parser (TYPO3 + onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:39:56.743Z",
+      "crawledAt": "2026-12-24T11:08:32.051Z",
       "addressLocality": "Standortübergreifend",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1595,7 +1597,7 @@
         ]
       },
       "firstSeenAt": "2026-09-25T14:44:51.295Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1603,14 +1605,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Standortübergreifend",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:39:56.743Z",
+      "validThrough": "2027-01-23T11:08:32.051Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1645,7 +1647,7 @@
       "url": "https://jobs.solina.ch/offene-stellen/hotellerie-gastronomie/mitarbeiterin-hauswirtschaft-5mlj7z2k",
       "source": "Stiftung Solina Dedicated Parser (TYPO3 + onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:39:56.437Z",
+      "crawledAt": "2026-12-24T11:08:31.719Z",
       "addressLocality": "Spiez",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1684,7 +1686,7 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:27:59.706Z",
-      "salaryMin": 67500,
+      "salaryMin": 68500,
       "salaryMax": 84500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1692,7 +1694,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67500,
+          "minValue": 68500,
           "maxValue": 84500,
           "unitText": "YEAR"
         }
@@ -1713,7 +1715,7 @@
       },
       "streetAddress": "Stockhornstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:39:56.437Z",
+      "validThrough": "2027-01-23T11:08:31.719Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1747,7 +1749,7 @@
       "url": "https://jobs.solina.ch/offene-stellen/pflege-betreuung/assistentin-gesundheit-soziales-pflegehelferin-c1pzot5c",
       "source": "Stiftung Solina Dedicated Parser (TYPO3 + onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:39:56.156Z",
+      "crawledAt": "2026-12-24T11:08:31.431Z",
       "addressLocality": "Steffisburg Ziegelei",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1813,7 +1815,7 @@
         ]
       },
       "firstSeenAt": "2026-12-15T05:37:29.357Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1821,14 +1823,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Steffisburg Ziegelei",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:39:56.156Z",
+      "validThrough": "2027-01-23T11:08:31.431Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1863,7 +1865,7 @@
       "url": "https://jobs.solina.ch/offene-stellen/pflege-betreuung/aktivierungsfachfrau-aktivierungsfachmann-hf-cunjr3o2",
       "source": "Stiftung Solina Dedicated Parser (TYPO3 + onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:39:55.869Z",
+      "crawledAt": "2026-12-24T11:08:31.123Z",
       "addressLocality": "Steffisburg Kirchbühl",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1897,7 +1899,7 @@
         ]
       },
       "firstSeenAt": "2026-11-05T21:31:26.907Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1905,14 +1907,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Steffisburg Kirchbühl",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T21:39:55.869Z",
+      "validThrough": "2027-02-03T11:08:31.123Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1947,7 +1949,7 @@
       "url": "https://jobs.solina.ch/offene-stellen/pflege-betreuung/wohnbereichsleiterin-kader-chsjwhs2",
       "source": "Stiftung Solina Dedicated Parser (TYPO3 + onlyfy.jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:39:55.567Z",
+      "crawledAt": "2026-12-24T11:08:30.822Z",
       "addressLocality": "Spiez",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1981,16 +1983,16 @@
         ]
       },
       "firstSeenAt": "2026-12-18T02:04:04.293Z",
-      "salaryMin": 115000,
-      "salaryMax": 160000,
+      "salaryMin": 84000,
+      "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 115000,
-          "maxValue": 160000,
+          "minValue": 84000,
+          "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
@@ -2010,8 +2012,94 @@
       },
       "streetAddress": "Stockhornstrasse 12",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-16T21:39:55.567Z",
+      "validThrough": "2027-03-16T11:08:30.822Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "solina-0a81730fb050",
+      "slug": "hauptberufsbildner-in-fabe-solina-spiez",
+      "slugByLocale": {
+        "de": "hauptberufsbildner-in-fabe-solina-spiez",
+        "it": "hauptberufsbildner-in-fabe-solina-spiez",
+        "en": "hauptberufsbildner-in-fabe-solina-spiez",
+        "fr": "hauptberufsbildner-in-fabe-solina-spiez"
+      },
+      "company": "Stiftung Solina",
+      "companyKey": "solina",
+      "companyDomain": "solina.ch",
+      "title": "Hauptberufsbildner:in FaBe",
+      "titleByLocale": {
+        "de": "Hauptberufsbildner:in FaBe",
+        "it": "Hauptberufsbildner:in FaBe",
+        "en": "Hauptberufsbildner:in FaBe",
+        "fr": "Hauptberufsbildner:in FaBe"
+      },
+      "description": "Hauptberufsbildner:in FaBe\n\n## Mehr als Akten Du schaffst Möglichkeiten\nHauptberufsbildner:in FaBe Mischkonzept ab 80% Spiez ab März 2027 oder nach Vereinbarung\nWir bieten erwachsenen Menschen mit Unterstützungsbedarf eine Perspektive in einem Umfeld, in dem sie sich geborgen fühlen und wo sie individuell und professionell umsorgt werden. Das gelingt nur gemeinsam.\nDu bist nicht allein, dein Team steht hinter dir. Wir leben Wertschätzung, fördern den Teamgeist und feiern unseren Zusammenhalt – mit Teamevents, Personalpartys und gemeinsamen Ausflügen.\nDu hast das Potenzial, wir machen den Weg frei. Mit einem überdurchschnittlichen internen Weiterbildungsprogramm und der Möglichkeit, Zusatzfunktionen zu übernehmen, unterstützen wir deine berufliche Entwicklung. Dank unserer offenen Feedbackkultur bleibst du immer einen Schritt voraus: mitgestalten statt mitarbeiten.\nDu zählst, auch über den Job hinaus. Wir sichern dich ab mit 16 Wochen Mutterschaftsurlaub und bis zu 6 Wochen Vaterschaftsurlaub bei vollem Lohn. Zusätzlich zu den gesetzlichen Familienzulagen erhältst du bei uns Betreuungszulagen. Und obendrauf profitierst du von einer zeitgemässen Pensionskassenlösung.\nAlle Vorteile entdecken\n## Dein Arbeitsort\nIn der Solina Spiez arbeiten 390 Mitarbeitende und wohnen 224 Bewohner:innen.\nMehr zum Standort\n## Wie du wirkst\n• Organisation und Koordination der beruflichen Grundbildung FaBe, Fachrichtung Menschen mit Beeinträchtigung\n• Fachliche Begleitung, Beratung und Unterstützung der Berufsbildenden\n• Planung und Durchführung von Lernbegleitungen, Ausbildungsgesprächen und Standortbestimmungen\n• Individuelle Förderung und Begleitung der Lernenden während ihrer gesamten Ausbildung\n• Mitwirkung bei der Rekrutierung und Auswahl neuer Lernender\n• Planung und Durchführung interner Schulungen\n• Mitarbeit bei der Organisation und Durchführung von Ausbildungsanlässen\n## Was dich ausmacht\n• Abgeschlossene Ausbildung als Fachperson Betreuung EFZ\n• Mehrjährige Berufserfahrung in der Betreuung von Menschen mit Beeinträchtigung\n• Abgeschlossener Berufsbildnerkurs, eine Weiterbildung zum/zur Prüfungsexpert:in ist von Vorteil\n• Erfahrung in der Ausbildung und Begleitung von Lernenden\n• Fundierte Kenntnisse der Bildungsverordnung und des Bildungsplans FaBe\n## Bewerbung lieber per Mail oder Post?\njobs solina ch\nSolina Spiez HRM Stockhornstrasse 12 3700 Spiez\n• Du schickst die Bewerbu ng ab\n• Wir prüfen deine Unterlagen\n• In einem persönlichen Gespräch lernen wir uns kennen\n• Am Einblickstag erlebst du den Alltag bei uns\n• Du unterschreibst den Vertrag\n• Du trittst die Stelle an\n+41 33 655 43 36 jobs solina ch",
+      "descriptionByLocale": {
+        "de": "Hauptberufsbildner:in FaBe\n\n## Mehr als Akten Du schaffst Möglichkeiten\nHauptberufsbildner:in FaBe Mischkonzept ab 80% Spiez ab März 2027 oder nach Vereinbarung\nWir bieten erwachsenen Menschen mit Unterstützungsbedarf eine Perspektive in einem Umfeld, in dem sie sich geborgen fühlen und wo sie individuell und professionell umsorgt werden. Das gelingt nur gemeinsam.\nDu bist nicht allein, dein Team steht hinter dir. Wir leben Wertschätzung, fördern den Teamgeist und feiern unseren Zusammenhalt – mit Teamevents, Personalpartys und gemeinsamen Ausflügen.\nDu hast das Potenzial, wir machen den Weg frei. Mit einem überdurchschnittlichen internen Weiterbildungsprogramm und der Möglichkeit, Zusatzfunktionen zu übernehmen, unterstützen wir deine berufliche Entwicklung. Dank unserer offenen Feedbackkultur bleibst du immer einen Schritt voraus: mitgestalten statt mitarbeiten.\nDu zählst, auch über den Job hinaus. Wir sichern dich ab mit 16 Wochen Mutterschaftsurlaub und bis zu 6 Wochen Vaterschaftsurlaub bei vollem Lohn. Zusätzlich zu den gesetzlichen Familienzulagen erhältst du bei uns Betreuungszulagen. Und obendrauf profitierst du von einer zeitgemässen Pensionskassenlösung.\nAlle Vorteile entdecken\n## Dein Arbeitsort\nIn der Solina Spiez arbeiten 390 Mitarbeitende und wohnen 224 Bewohner:innen.\nMehr zum Standort\n## Wie du wirkst\n• Organisation und Koordination der beruflichen Grundbildung FaBe, Fachrichtung Menschen mit Beeinträchtigung\n• Fachliche Begleitung, Beratung und Unterstützung der Berufsbildenden\n• Planung und Durchführung von Lernbegleitungen, Ausbildungsgesprächen und Standortbestimmungen\n• Individuelle Förderung und Begleitung der Lernenden während ihrer gesamten Ausbildung\n• Mitwirkung bei der Rekrutierung und Auswahl neuer Lernender\n• Planung und Durchführung interner Schulungen\n• Mitarbeit bei der Organisation und Durchführung von Ausbildungsanlässen\n## Was dich ausmacht\n• Abgeschlossene Ausbildung als Fachperson Betreuung EFZ\n• Mehrjährige Berufserfahrung in der Betreuung von Menschen mit Beeinträchtigung\n• Abgeschlossener Berufsbildnerkurs, eine Weiterbildung zum/zur Prüfungsexpert:in ist von Vorteil\n• Erfahrung in der Ausbildung und Begleitung von Lernenden\n• Fundierte Kenntnisse der Bildungsverordnung und des Bildungsplans FaBe\n## Bewerbung lieber per Mail oder Post?\njobs solina ch\nSolina Spiez HRM Stockhornstrasse 12 3700 Spiez\n• Du schickst die Bewerbu ng ab\n• Wir prüfen deine Unterlagen\n• In einem persönlichen Gespräch lernen wir uns kennen\n• Am Einblickstag erlebst du den Alltag bei uns\n• Du unterschreibst den Vertrag\n• Du trittst die Stelle an\n+41 33 655 43 36 jobs solina ch",
+        "it": "Hauptberufsbildner:in FaBe\n\n## Mehr als Akten Du schaffst Möglichkeiten\nHauptberufsbildner:in FaBe Mischkonzept ab 80% Spiez ab März 2027 oder nach Vereinbarung\nWir bieten erwachsenen Menschen mit Unterstützungsbedarf eine Perspektive in einem Umfeld, in dem sie sich geborgen fühlen und wo sie individuell und professionell umsorgt werden. Das gelingt nur gemeinsam.\nDu bist nicht allein, dein Team steht hinter dir. Wir leben Wertschätzung, fördern den Teamgeist und feiern unseren Zusammenhalt – mit Teamevents, Personalpartys und gemeinsamen Ausflügen.\nDu hast das Potenzial, wir machen den Weg frei. Mit einem überdurchschnittlichen internen Weiterbildungsprogramm und der Möglichkeit, Zusatzfunktionen zu übernehmen, unterstützen wir deine berufliche Entwicklung. Dank unserer offenen Feedbackkultur bleibst du immer einen Schritt voraus: mitgestalten statt mitarbeiten.\nDu zählst, auch über den Job hinaus. Wir sichern dich ab mit 16 Wochen Mutterschaftsurlaub und bis zu 6 Wochen Vaterschaftsurlaub bei vollem Lohn. Zusätzlich zu den gesetzlichen Familienzulagen erhältst du bei uns Betreuungszulagen. Und obendrauf profitierst du von einer zeitgemässen Pensionskassenlösung.\nAlle Vorteile entdecken\n## Dein Arbeitsort\nIn der Solina Spiez arbeiten 390 Mitarbeitende und wohnen 224 Bewohner:innen.\nMehr zum Standort\n## Wie du wirkst\n• Organisation und Koordination der beruflichen Grundbildung FaBe, Fachrichtung Menschen mit Beeinträchtigung\n• Fachliche Begleitung, Beratung und Unterstützung der Berufsbildenden\n• Planung und Durchführung von Lernbegleitungen, Ausbildungsgesprächen und Standortbestimmungen\n• Individuelle Förderung und Begleitung der Lernenden während ihrer gesamten Ausbildung\n• Mitwirkung bei der Rekrutierung und Auswahl neuer Lernender\n• Planung und Durchführung interner Schulungen\n• Mitarbeit bei der Organisation und Durchführung von Ausbildungsanlässen\n## Was dich ausmacht\n• Abgeschlossene Ausbildung als Fachperson Betreuung EFZ\n• Mehrjährige Berufserfahrung in der Betreuung von Menschen mit Beeinträchtigung\n• Abgeschlossener Berufsbildnerkurs, eine Weiterbildung zum/zur Prüfungsexpert:in ist von Vorteil\n• Erfahrung in der Ausbildung und Begleitung von Lernenden\n• Fundierte Kenntnisse der Bildungsverordnung und des Bildungsplans FaBe\n## Bewerbung lieber per Mail oder Post?\njobs solina ch\nSolina Spiez HRM Stockhornstrasse 12 3700 Spiez\n• Du schickst die Bewerbu ng ab\n• Wir prüfen deine Unterlagen\n• In einem persönlichen Gespräch lernen wir uns kennen\n• Am Einblickstag erlebst du den Alltag bei uns\n• Du unterschreibst den Vertrag\n• Du trittst die Stelle an\n+41 33 655 43 36 jobs solina ch",
+        "en": "Hauptberufsbildner:in FaBe\n\n## Mehr als Akten Du schaffst Möglichkeiten\nHauptberufsbildner:in FaBe Mischkonzept ab 80% Spiez ab März 2027 oder nach Vereinbarung\nWir bieten erwachsenen Menschen mit Unterstützungsbedarf eine Perspektive in einem Umfeld, in dem sie sich geborgen fühlen und wo sie individuell und professionell umsorgt werden. Das gelingt nur gemeinsam.\nDu bist nicht allein, dein Team steht hinter dir. Wir leben Wertschätzung, fördern den Teamgeist und feiern unseren Zusammenhalt – mit Teamevents, Personalpartys und gemeinsamen Ausflügen.\nDu hast das Potenzial, wir machen den Weg frei. Mit einem überdurchschnittlichen internen Weiterbildungsprogramm und der Möglichkeit, Zusatzfunktionen zu übernehmen, unterstützen wir deine berufliche Entwicklung. Dank unserer offenen Feedbackkultur bleibst du immer einen Schritt voraus: mitgestalten statt mitarbeiten.\nDu zählst, auch über den Job hinaus. Wir sichern dich ab mit 16 Wochen Mutterschaftsurlaub und bis zu 6 Wochen Vaterschaftsurlaub bei vollem Lohn. Zusätzlich zu den gesetzlichen Familienzulagen erhältst du bei uns Betreuungszulagen. Und obendrauf profitierst du von einer zeitgemässen Pensionskassenlösung.\nAlle Vorteile entdecken\n## Dein Arbeitsort\nIn der Solina Spiez arbeiten 390 Mitarbeitende und wohnen 224 Bewohner:innen.\nMehr zum Standort\n## Wie du wirkst\n• Organisation und Koordination der beruflichen Grundbildung FaBe, Fachrichtung Menschen mit Beeinträchtigung\n• Fachliche Begleitung, Beratung und Unterstützung der Berufsbildenden\n• Planung und Durchführung von Lernbegleitungen, Ausbildungsgesprächen und Standortbestimmungen\n• Individuelle Förderung und Begleitung der Lernenden während ihrer gesamten Ausbildung\n• Mitwirkung bei der Rekrutierung und Auswahl neuer Lernender\n• Planung und Durchführung interner Schulungen\n• Mitarbeit bei der Organisation und Durchführung von Ausbildungsanlässen\n## Was dich ausmacht\n• Abgeschlossene Ausbildung als Fachperson Betreuung EFZ\n• Mehrjährige Berufserfahrung in der Betreuung von Menschen mit Beeinträchtigung\n• Abgeschlossener Berufsbildnerkurs, eine Weiterbildung zum/zur Prüfungsexpert:in ist von Vorteil\n• Erfahrung in der Ausbildung und Begleitung von Lernenden\n• Fundierte Kenntnisse der Bildungsverordnung und des Bildungsplans FaBe\n## Bewerbung lieber per Mail oder Post?\njobs solina ch\nSolina Spiez HRM Stockhornstrasse 12 3700 Spiez\n• Du schickst die Bewerbu ng ab\n• Wir prüfen deine Unterlagen\n• In einem persönlichen Gespräch lernen wir uns kennen\n• Am Einblickstag erlebst du den Alltag bei uns\n• Du unterschreibst den Vertrag\n• Du trittst die Stelle an\n+41 33 655 43 36 jobs solina ch",
+        "fr": "Hauptberufsbildner:in FaBe\n\n## Mehr als Akten Du schaffst Möglichkeiten\nHauptberufsbildner:in FaBe Mischkonzept ab 80% Spiez ab März 2027 oder nach Vereinbarung\nWir bieten erwachsenen Menschen mit Unterstützungsbedarf eine Perspektive in einem Umfeld, in dem sie sich geborgen fühlen und wo sie individuell und professionell umsorgt werden. Das gelingt nur gemeinsam.\nDu bist nicht allein, dein Team steht hinter dir. Wir leben Wertschätzung, fördern den Teamgeist und feiern unseren Zusammenhalt – mit Teamevents, Personalpartys und gemeinsamen Ausflügen.\nDu hast das Potenzial, wir machen den Weg frei. Mit einem überdurchschnittlichen internen Weiterbildungsprogramm und der Möglichkeit, Zusatzfunktionen zu übernehmen, unterstützen wir deine berufliche Entwicklung. Dank unserer offenen Feedbackkultur bleibst du immer einen Schritt voraus: mitgestalten statt mitarbeiten.\nDu zählst, auch über den Job hinaus. Wir sichern dich ab mit 16 Wochen Mutterschaftsurlaub und bis zu 6 Wochen Vaterschaftsurlaub bei vollem Lohn. Zusätzlich zu den gesetzlichen Familienzulagen erhältst du bei uns Betreuungszulagen. Und obendrauf profitierst du von einer zeitgemässen Pensionskassenlösung.\nAlle Vorteile entdecken\n## Dein Arbeitsort\nIn der Solina Spiez arbeiten 390 Mitarbeitende und wohnen 224 Bewohner:innen.\nMehr zum Standort\n## Wie du wirkst\n• Organisation und Koordination der beruflichen Grundbildung FaBe, Fachrichtung Menschen mit Beeinträchtigung\n• Fachliche Begleitung, Beratung und Unterstützung der Berufsbildenden\n• Planung und Durchführung von Lernbegleitungen, Ausbildungsgesprächen und Standortbestimmungen\n• Individuelle Förderung und Begleitung der Lernenden während ihrer gesamten Ausbildung\n• Mitwirkung bei der Rekrutierung und Auswahl neuer Lernender\n• Planung und Durchführung interner Schulungen\n• Mitarbeit bei der Organisation und Durchführung von Ausbildungsanlässen\n## Was dich ausmacht\n• Abgeschlossene Ausbildung als Fachperson Betreuung EFZ\n• Mehrjährige Berufserfahrung in der Betreuung von Menschen mit Beeinträchtigung\n• Abgeschlossener Berufsbildnerkurs, eine Weiterbildung zum/zur Prüfungsexpert:in ist von Vorteil\n• Erfahrung in der Ausbildung und Begleitung von Lernenden\n• Fundierte Kenntnisse der Bildungsverordnung und des Bildungsplans FaBe\n## Bewerbung lieber per Mail oder Post?\njobs solina ch\nSolina Spiez HRM Stockhornstrasse 12 3700 Spiez\n• Du schickst die Bewerbu ng ab\n• Wir prüfen deine Unterlagen\n• In einem persönlichen Gespräch lernen wir uns kennen\n• Am Einblickstag erlebst du den Alltag bei uns\n• Du unterschreibst den Vertrag\n• Du trittst die Stelle an\n+41 33 655 43 36 jobs solina ch"
+      },
+      "needsRetranslation": true,
+      "location": "Spiez",
+      "canton": "BE",
+      "url": "https://jobs.solina.ch/offene-stellen/weitere-bereiche/hauptberufsbildnerin-fabe-chm5c8qp",
+      "source": "Stiftung Solina Dedicated Parser (TYPO3 + onlyfy.jobs)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T11:08:30.519Z",
+      "addressLocality": "Spiez",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "3700",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-24",
+      "postedDate": "2026-12-24",
+      "postingDateSource": "reported",
+      "applyUrl": "https://stiftung-solina.onlyfy.jobs/application/apply/hflio69ij2lazvsdjrkg4n2opc6woy",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "salaryMin": 84000,
+      "salaryMax": 119000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 84000,
+          "maxValue": 119000,
+          "unitText": "YEAR"
+        }
+      },
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "Stiftung Solina",
+        "streetAddress": "Stockhornstrasse 12",
+        "postalCode": "3700",
+        "registeredName": "Stiftung Solina",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "3700",
+        "addressLocality": "Spiez",
+        "addressRegion": "BE",
+        "checkedAt": "2026-11-09T15:43:47.942Z"
+      },
+      "streetAddress": "Stockhornstrasse 12",
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-03-24T11:08:30.519Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-24T11:08:30.519Z"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "key": "lemco-precision-com",
   "label": "Lemco Précision SA",
-  "generatedAt": "2026-12-23T23:33:14.916Z",
+  "generatedAt": "2026-12-24T11:07:10.574Z",
   "total": 1,
   "discovered": 3,
   "parsed": 3,
@@ -67,18 +67,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 18287,
-  "avgDurationMs": 18287,
+  "unchangedCount": 0,
+  "durationMs": 15884,
+  "avgDurationMs": 15884,
   "durationHistory": [
-    18287
+    15884
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "lemco-precision-com-6a36ce5ef8c4",
       "slug": "un-esperienza-professionale-unica-e-gratificante-lemco-precision-sa-1895-vionnaz",
@@ -91,7 +89,7 @@
       "url": "https://www.lemco-precision.com/career/job-openings/decolleteur-programmeur-iso-h-f-description-in-french",
       "source": "Lemco Précision SA Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:33:11.614Z",
+      "crawledAt": "2026-12-24T11:07:06.588Z",
       "addressLocality": "Vionnaz",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -110,8 +108,8 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://www.lemco-precision.com/career/job-openings/decolleteur-programmeur-iso-h-f-description-in-french",
       "firstSeenAt": "2026-11-04T21:49:59.281Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -128,7 +126,7 @@
         "checkedAt": "2026-11-16T15:23:23.814Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-02T23:33:11.614Z",
+      "validThrough": "2027-02-03T11:07:06.588Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -139,5 +137,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

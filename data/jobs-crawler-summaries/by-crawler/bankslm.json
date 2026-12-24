@@ -1,7 +1,7 @@
 {
   "key": "bankslm",
   "label": "Bank SLM AG",
-  "generatedAt": "2026-12-23T23:17:11.490Z",
+  "generatedAt": "2026-12-24T11:15:03.598Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -42,10 +42,10 @@
   "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 6514,
-  "avgDurationMs": 6514,
+  "durationMs": 4711,
+  "avgDurationMs": 4711,
   "durationHistory": [
-    6514
+    4711
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -61,7 +61,7 @@
       "url": "https://karriere.bankslm.ch/jobs/8843244-sachbearbeiter-in-infrastruktur-80-100",
       "source": "Bank SLM AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:17:07.392Z",
+      "crawledAt": "2026-12-24T11:15:00.959Z",
       "addressLocality": "Münsingen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -80,11 +80,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://karriere.bankslm.ch/jobs/8843244-sachbearbeiter-in-infrastruktur-80-100",
       "firstSeenAt": "2026-12-04T21:27:35.002Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T23:17:07.392Z",
+      "validThrough": "2027-03-05T11:15:00.959Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -97,5 +97,5 @@
   ],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

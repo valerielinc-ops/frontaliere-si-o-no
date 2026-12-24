@@ -1,9 +1,9 @@
 {
   "key": "absolut-liv-ch",
   "label": "absolutLIV AG",
-  "generatedAt": "2026-12-23T23:28:31.185Z",
+  "generatedAt": "2026-12-24T11:13:01.995Z",
   "total": 1,
-  "discovered": 95,
+  "discovered": 99,
   "parsed": 3,
   "lastFetchOutcome": null,
   "fetchReceipt": {
@@ -12,7 +12,7 @@
       "https://absolut-liv.ch/jobs"
     ],
     "phase": "detail",
-    "pages": 99,
+    "pages": 103,
     "httpStatuses": [
       {
         "status": 200,
@@ -29,6 +29,42 @@
       {
         "status": 200,
         "url": "https://absolut-liv.ch/impressum"
+      },
+      {
+        "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100017-30-1"
+      },
+      {
+        "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100019-5-1"
+      },
+      {
+        "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100054-15-1"
+      },
+      {
+        "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100097-9-1"
+      },
+      {
+        "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100097-10-1"
+      },
+      {
+        "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100019-6-1"
+      },
+      {
+        "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100019-4-1"
+      },
+      {
+        "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100100-4-1"
+      },
+      {
+        "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100014-53-1"
       },
       {
         "status": 200,
@@ -124,10 +160,6 @@
       },
       {
         "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100100-3-1"
-      },
-      {
-        "status": 200,
         "url": "https://absolut-liv.ch/jobs/2240-100010-19-1"
       },
       {
@@ -181,38 +213,6 @@
       {
         "status": 200,
         "url": "https://absolut-liv.ch/jobs/2240-100219-1-1"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100084-13-1"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100002-60-1"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100006-27-1"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100002-62-1"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100098-9-1"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100002-61-1"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100104-6-1"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100002-57-1"
       }
     ],
     "listingTerminalStatus": 200,
@@ -224,9 +224,9 @@
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
   "written": 1,
-  "detailCandidates": 95,
+  "detailCandidates": 99,
   "detailGone": 0,
-  "detailRejected": 7,
+  "detailRejected": 8,
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
@@ -234,10 +234,10 @@
   "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 111669,
-  "avgDurationMs": 111669,
+  "durationMs": 116458,
+  "avgDurationMs": 116458,
   "durationHistory": [
-    111669
+    116458
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -253,7 +253,7 @@
       "url": "https://absolut-liv.ch/jobs/2240-100025-5-1",
       "source": "absolutLIV AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:28:28.249Z",
+      "crawledAt": "2026-12-24T11:12:58.751Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -272,11 +272,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://absolut-liv.ch/jobs/2240-100025-5-1",
       "needsRetranslation": true,
-      "salaryMin": 63000,
-      "salaryMax": 112000,
+      "salaryMin": 59000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:28:28.249Z",
+      "validThrough": "2027-01-23T11:12:58.751Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:59:29.004Z",
       "_qualityScore": 84,
@@ -290,5 +290,5 @@
   ],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

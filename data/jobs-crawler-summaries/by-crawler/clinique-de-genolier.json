@@ -1,31 +1,29 @@
 {
   "key": "clinique-de-genolier",
   "label": "Clinique de Genolier",
-  "generatedAt": "2026-12-23T23:17:25.341Z",
-  "total": 2,
+  "generatedAt": "2026-12-24T11:15:25.740Z",
+  "total": 1,
   "discovered": null,
   "parsed": 1,
   "lastFetchOutcome": "ok",
   "fetchReceipt": null,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "written": 2,
+  "written": 1,
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
-  "removedCount": 0,
-  "unchangedCount": 2,
-  "durationMs": 86790,
-  "avgDurationMs": 86790,
+  "updatedCount": 1,
+  "removedCount": 1,
+  "unchangedCount": 0,
+  "durationMs": 85383,
+  "avgDurationMs": 85383,
   "durationHistory": [
-    86790
+    85383
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "clinique-de-genolier-461d8fa8e102",
       "slug": "infermiera-piscina-clinique-de-genolier-genolier",
@@ -40,7 +38,7 @@
       "applyUrl": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000165042160-infirmier-ere-pool",
       "source": "Clinique de Genolier Dedicated Parser (SMN public board CDG)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:17:15.384Z",
+      "crawledAt": "2026-12-24T11:15:15.948Z",
       "addressLocality": "Genolier",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -57,11 +55,11 @@
       "postedDate": "2026-12-03T13:36:20.203Z",
       "postingDateSource": "reported",
       "firstSeenAt": "2026-12-03T21:20:20.128Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T23:17:15.384Z",
+      "validThrough": "2027-03-04T11:15:15.948Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -70,7 +68,9 @@
         "translation": 25,
         "completeness": 25
       }
-    },
+    }
+  ],
+  "removedJobs": [
     {
       "id": "clinique-de-genolier-b713cb919a05",
       "slug": "100-segretaria-medica-clinique-de-genolier-genolier",
@@ -119,5 +119,6 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

@@ -356,6 +356,7 @@ const deCalculator: Record<string, string> = {
  'calc.regime.oldFrontier': 'Alter Grenzgänger',
  'calc.regime.oldFrontierOver20km': 'Alter Grenzgänger, Gemeinde nicht auf der Liste',
  'calc.regime.newFrontier': 'Neuer Grenzgänger',
+ 'calc.regime.outsideAgreement': 'Ausserhalb des Abkommens: Gemeinde nicht auf der Liste',
  'calc.notes.standardRates': 'Quellensteuer: Tessiner Tarif {year}',
  'calc.notes.taxTable': 'Steuertabelle',
  'calc.notes.exclusiveTax': 'Exklusive Besteuerung in der Schweiz (Abkommen 1974)',
