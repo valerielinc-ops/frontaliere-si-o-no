@@ -524,6 +524,7 @@ export const RC_TO_ENV = {
   // Every explainer video also as a story (off | dry | live, default off): the
   // queue entry and the slot record carry `story: true`. Values < 6 chars.
   SOCIAL_STORY_MODE:                   ['SOCIAL_STORY_MODE'],
+  SOCIAL_THREADS_WEB_MODE:             ['SOCIAL_THREADS_WEB_MODE'],
   // /video/ section publisher (off | dry | live, default off), read by
   // scripts/publish-video-pages.mjs. A plain word, listed in PLAIN_WORD_RC_KEYS.
   VIDEO_PAGES_MODE:                    ['VIDEO_PAGES_MODE'],
@@ -804,6 +805,7 @@ export const PLAIN_WORD_RC_KEYS = new Set([
   'SOCIAL_EXPLAINER_SEARCH_MODE',
   'SOCIAL_EXPLAINER_THEME',
   'SOCIAL_LONG_CUT_WEEKDAY',
+  'SOCIAL_THREADS_WEB_MODE',
   'SOCIAL_TOPIC_FEED_WEIGHT',
   'TIKTOK_STUDIO_BROWSER_INSIGHTS_APPROVED',
   'SOCIAL_VIDEO_FACEBOOK_MODE',

@@ -197,7 +197,7 @@ const translations: Record<string, string> = {
  'glossary.terms.modello730.example': 'Si presenta entro il 30 settembre. Lo stipendio si indica per intero: i 10.000 euro di franchigia li toglie chi calcola l\'imposta.',
  'glossary.terms.redditiPF.title': 'Modello Redditi PF',
  'glossary.terms.redditiPF.desc': 'Dichiarazione dei redditi italiana completa (ex Unico), alternativa al 730. Lo stipendio svizzero va nel quadro RC e il credito per l\'imposta svizzera nel quadro CE.',
- 'glossary.terms.redditiPF.example': 'Si invia di regola entro il 31 ottobre dell\'anno dopo. Il quadro RW serve a calcolare l\'IVAFE, se la giacenza media dei conti svizzeri nella stessa banca supera 5.000 euro.',
+ 'glossary.terms.redditiPF.example': 'Si invia di regola entro il 31 ottobre dell\'anno dopo. Il quadro RW serve a calcolare l\'IVAFE, se la giacenza media dei conti svizzeri presso lo stesso intermediario supera 5.000 euro.',
  'glossary.terms.avs.title': 'AVS/AHV (1° pilastro)',
  'glossary.terms.avs.desc': 'Assicurazione Vecchiaia e Superstiti svizzera, primo pilastro previdenziale. Contributo: 5.3% del salario lordo (parte dipendente).',
  'glossary.terms.avs.example': 'Su CHF 80.000 lordi: contributo AVS dipendente = CHF 4.240/anno. Rendita massima: CHF 2.520/mese.',

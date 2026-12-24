@@ -155,6 +155,13 @@ function safeHref(url: string, what: string): string {
   throw new Error(`${what}: URL non ammesso: ${JSON.stringify(value)}`);
 }
 
+const TERMS_PATH: Record<Locale, string> = {
+  it: '/termini-di-servizio/',
+  en: '/en/terms-of-service/',
+  de: '/de/nutzungsbedingungen/',
+  fr: '/fr/conditions-utilisation/',
+};
+
 function absUrl(href: string): string {
   const { baseUrl } = getSiteShell();
   return /^https?:\/\//.test(href) ? href : `${baseUrl}${href}`;
@@ -840,7 +847,10 @@ export function renderCantonTopicHub(input: CantonTopicHubInput): CantonSectionP
       url: pageUrl,
       inLanguage: locale,
       dateModified: updatedAt,
-      license: 'https://creativecommons.org/licenses/by/4.0/',
+      // Third-party sources keep their own terms: CC BY covers only the site's figures.
+      license: sources.some((u) => !absUrl(u).startsWith(baseUrl))
+        ? `${baseUrl}${TERMS_PATH[locale]}#licenza-dati`
+        : 'https://creativecommons.org/licenses/by/4.0/',
       isAccessibleForFree: true,
       spatialCoverage: { '@type': 'Place', name: cantonDisplayName(section, locale) },
       // Dataset creator is the same publisher entity used by every other
