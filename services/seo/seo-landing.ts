@@ -19,7 +19,7 @@ const SALARY_LANDING_FAQ_SCHEMA = {
  name: 'Come si calcola lo stipendio netto di un frontaliere in Ticino?',
  acceptedAnswer: {
  '@type': 'Answer',
- text: 'Il netto dipende da contributi sociali svizzeri (AVS/AI/IPG, AC, LPP) e dall\'imposta alla fonte in Ticino, oltre a IRPEF e credito d\'imposta in Italia (nuovo accordo 2026).',
+ text: 'Il netto dipende da contributi sociali svizzeri (AVS/AI/IPG, AC, LPP) e dall\'imposta alla fonte in Ticino, oltre a IRPEF e credito d\'imposta in Italia (regole fiscali 2026).',
  },
  },
  {
@@ -110,7 +110,7 @@ const LANDING_SEO_METADATA: Record<string, SEOMetadata> = {
  description: 'Con 40.000 CHF lordi/anno un frontaliere netta circa 2.400–2.600 €/mese dopo AVS (5,3%), imposta alla fonte (6–8%) e IRPEF con franchigia 10.000 € (2026).',
  keywords: 'stipendio netto 40000 chf, calcolo netto frontaliere, simulazione tasse 2026, imposta alla fonte ticino, irpef frontalieri',
  ogTitle: 'Stipendio netto frontaliere 40.000 CHF (2026)',
- ogDescription: 'Con 40.000 CHF lordi/anno, un frontaliere netta circa 2.400–2.600 €/mese dopo AVS, imposta alla fonte e IRPEF (accordo 2026). Simula il tuo netto.',
+ ogDescription: 'Con 40.000 CHF lordi/anno, un frontaliere netta circa 2.400–2.600 €/mese dopo AVS, imposta alla fonte e IRPEF (regole fiscali 2026). Simula il tuo netto.',
  canonicalPath: '/calcola-stipendio/stipendio-netto-40000-chf/',
  structuredData: [
  {
@@ -118,7 +118,7 @@ const LANDING_SEO_METADATA: Record<string, SEOMetadata> = {
  '@type': 'WebPage',
  name: 'Stipendio netto frontaliere 40.000 CHF',
  url: `${BASE_URL}/calcola-stipendio/stipendio-netto-40000-chf/`,
- description: 'Simulazione stipendio netto per frontalieri con reddito 40.000 CHF/anno (accordo 2026).',
+ description: 'Simulazione stipendio netto per frontalieri con reddito 40.000 CHF/anno (regole fiscali 2026).',
  },
  SALARY_LANDING_FAQ_SCHEMA,
  ],
@@ -129,7 +129,7 @@ const LANDING_SEO_METADATA: Record<string, SEOMetadata> = {
  description: 'Con 60.000 CHF lordi/anno un frontaliere netta circa 3.200–3.500 €/mese dopo AVS (5,3%), imposta alla fonte (8–10%) e IRPEF con franchigia 10.000 € (2026).',
  keywords: 'stipendio netto 60000 chf, calcolo netto frontaliere, simulazione tasse 2026, imposta alla fonte ticino, irpef frontalieri',
  ogTitle: 'Stipendio netto frontaliere 60.000 CHF (2026)',
- ogDescription: 'Con 60.000 CHF lordi/anno, un frontaliere netta circa 3.200–3.500 €/mese dopo AVS, imposta alla fonte e IRPEF (accordo 2026). Simula il tuo netto.',
+ ogDescription: 'Con 60.000 CHF lordi/anno, un frontaliere netta circa 3.200–3.500 €/mese dopo AVS, imposta alla fonte e IRPEF (regole fiscali 2026). Simula il tuo netto.',
  canonicalPath: '/calcola-stipendio/stipendio-netto-60000-chf/',
  structuredData: [
  {
@@ -137,7 +137,7 @@ const LANDING_SEO_METADATA: Record<string, SEOMetadata> = {
  '@type': 'WebPage',
  name: 'Stipendio netto frontaliere 60.000 CHF',
  url: `${BASE_URL}/calcola-stipendio/stipendio-netto-60000-chf/`,
- description: 'Simulazione stipendio netto per frontalieri con reddito 60.000 CHF/anno (accordo 2026).',
+ description: 'Simulazione stipendio netto per frontalieri con reddito 60.000 CHF/anno (regole fiscali 2026).',
  },
  SALARY_LANDING_FAQ_SCHEMA,
  ],
@@ -148,10 +148,10 @@ const LANDING_SEO_METADATA: Record<string, SEOMetadata> = {
  description: 'Con 80.000 CHF lordi/anno un frontaliere netta circa 4.200–4.600 €/mese dopo AVS (5,3%), LPP (7%), imposta alla fonte (10–12%) e IRPEF (franchigia 10.000 €).',
  keywords: 'stipendio netto 80000 chf, calcolo netto frontaliere, simulazione tasse 2026, imposta alla fonte ticino, irpef frontalieri',
  ogTitle: 'Stipendio netto frontaliere 80.000 CHF (2026)',
- ogDescription: 'Con 80.000 CHF lordi/anno, un frontaliere netta circa 4.200–4.600 €/mese dopo AVS, LPP, imposta alla fonte e IRPEF (accordo 2026). Simula il tuo netto.',
+ ogDescription: 'Con 80.000 CHF lordi/anno, un frontaliere netta circa 4.200–4.600 €/mese dopo AVS, LPP, imposta alla fonte e IRPEF (regole fiscali 2026). Simula il tuo netto.',
  canonicalPath: '/calcola-stipendio/stipendio-netto-80000-chf/',
  structuredData: [
- { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Stipendio netto frontaliere 80.000 CHF', url: `${BASE_URL}/calcola-stipendio/stipendio-netto-80000-chf/`, description: 'Simulazione netto per 80.000 CHF/anno (accordo 2026).' },
+ { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Stipendio netto frontaliere 80.000 CHF', url: `${BASE_URL}/calcola-stipendio/stipendio-netto-80000-chf/`, description: 'Simulazione netto per 80.000 CHF/anno (regole fiscali 2026).' },
  SALARY_LANDING_FAQ_SCHEMA,
  ],
  },
@@ -161,10 +161,10 @@ const LANDING_SEO_METADATA: Record<string, SEOMetadata> = {
  description: 'Con 100.000 CHF lordi/anno un frontaliere netta circa 5.100–5.600 €/mese dopo AVS (5,3%), LPP (7–9%), imposta alla fonte (12–15%) e IRPEF italiana.',
  keywords: 'stipendio netto 100000 chf, calcolo netto frontaliere, simulazione tasse 2026, imposta alla fonte ticino, irpef frontalieri',
  ogTitle: 'Stipendio netto frontaliere 100.000 CHF (2026)',
- ogDescription: 'Con 100.000 CHF lordi/anno, un frontaliere netta circa 5.100–5.600 €/mese dopo AVS, LPP e imposta alla fonte (accordo 2026). Simula il tuo netto.',
+ ogDescription: 'Con 100.000 CHF lordi/anno, un frontaliere netta circa 5.100–5.600 €/mese dopo AVS, LPP e imposta alla fonte (regole fiscali 2026). Simula il tuo netto.',
  canonicalPath: '/calcola-stipendio/stipendio-netto-100000-chf/',
  structuredData: [
- { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Stipendio netto frontaliere 100.000 CHF', url: `${BASE_URL}/calcola-stipendio/stipendio-netto-100000-chf/`, description: 'Simulazione netto per 100.000 CHF/anno (accordo 2026).' },
+ { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Stipendio netto frontaliere 100.000 CHF', url: `${BASE_URL}/calcola-stipendio/stipendio-netto-100000-chf/`, description: 'Simulazione netto per 100.000 CHF/anno (regole fiscali 2026).' },
  SALARY_LANDING_FAQ_SCHEMA,
  ],
  },
@@ -174,10 +174,10 @@ const LANDING_SEO_METADATA: Record<string, SEOMetadata> = {
  description: 'Con 120.000 CHF lordi/anno un frontaliere netta circa 5.900–6.500 €/mese dopo AVS (5,3%), LPP (9%), imposta alla fonte (13–15%) e IRPEF progressiva.',
  keywords: 'stipendio netto 120000 chf, calcolo netto frontaliere, simulazione tasse 2026, imposta alla fonte ticino, irpef frontalieri',
  ogTitle: 'Stipendio netto frontaliere 120.000 CHF (2026)',
- ogDescription: 'Con 120.000 CHF lordi/anno, un frontaliere netta circa 5.900–6.500 €/mese dopo AVS, LPP e imposta alla fonte (accordo 2026). Simula il tuo netto.',
+ ogDescription: 'Con 120.000 CHF lordi/anno, un frontaliere netta circa 5.900–6.500 €/mese dopo AVS, LPP e imposta alla fonte (regole fiscali 2026). Simula il tuo netto.',
  canonicalPath: '/calcola-stipendio/stipendio-netto-120000-chf/',
  structuredData: [
- { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Stipendio netto frontaliere 120.000 CHF', url: `${BASE_URL}/calcola-stipendio/stipendio-netto-120000-chf/`, description: 'Simulazione netto per 120.000 CHF/anno (accordo 2026).' },
+ { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Stipendio netto frontaliere 120.000 CHF', url: `${BASE_URL}/calcola-stipendio/stipendio-netto-120000-chf/`, description: 'Simulazione netto per 120.000 CHF/anno (regole fiscali 2026).' },
  SALARY_LANDING_FAQ_SCHEMA,
  ],
  },
@@ -197,13 +197,13 @@ const LANDING_SEO_METADATA: Record<string, SEOMetadata> = {
 
  'landing-salary-60000-new': {
  title: 'Stipendio netto 60.000 CHF | Nuovo frontaliere 2026',
- description: 'Simulazione stipendio netto per nuovo frontaliere con 60.000 CHF/anno secondo il nuovo accordo 2026: franchigia, credito d\'imposta e confronto CH/IT.',
+ description: 'Stipendio netto per nuovo frontaliere con 60.000 CHF/anno secondo il nuovo accordo fiscale (regole 2026): franchigia, credito d\'imposta e confronto CH/IT.',
  keywords: 'nuovo frontaliere 2026 60000 chf, franchigia 10000, credito imposta, netto frontaliere',
  ogTitle: 'Nuovo frontaliere 2026: netto 60.000 CHF',
  ogDescription: 'Simula il netto per 60.000 CHF nel regime nuovo frontaliere 2026.',
  canonicalPath: '/calcola-stipendio/stipendio-netto-60000-chf-nuovo-frontaliere-2026/',
  structuredData: [
- { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Nuovo frontaliere 2026: netto 60.000 CHF', url: `${BASE_URL}/calcola-stipendio/stipendio-netto-60000-chf-nuovo-frontaliere-2026/`, description: 'Simulazione netto nuovo frontaliere per 60.000 CHF (accordo 2026).' },
+ { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Nuovo frontaliere 2026: netto 60.000 CHF', url: `${BASE_URL}/calcola-stipendio/stipendio-netto-60000-chf-nuovo-frontaliere-2026/`, description: 'Simulazione netto nuovo frontaliere per 60.000 CHF (regole fiscali 2026).' },
  SALARY_LANDING_FAQ_SCHEMA,
  ],
  },
@@ -223,13 +223,13 @@ const LANDING_SEO_METADATA: Record<string, SEOMetadata> = {
 
  'landing-salary-80000-new': {
  title: 'Stipendio netto 80.000 CHF | Nuovo frontaliere 2026',
- description: 'Simulazione stipendio netto per nuovo frontaliere con 80.000 CHF/anno secondo il nuovo accordo 2026: franchigia, credito d\'imposta e confronto CH/IT.',
+ description: 'Stipendio netto per nuovo frontaliere con 80.000 CHF/anno secondo il nuovo accordo fiscale (regole 2026): franchigia, credito d\'imposta e confronto CH/IT.',
  keywords: 'nuovo frontaliere 2026 80000 chf, franchigia 10000, credito imposta, netto frontaliere',
  ogTitle: 'Nuovo frontaliere 2026: netto 80.000 CHF',
  ogDescription: 'Simula il netto per 80.000 CHF nel regime nuovo frontaliere 2026.',
  canonicalPath: '/calcola-stipendio/stipendio-netto-80000-chf-nuovo-frontaliere-2026/',
  structuredData: [
- { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Nuovo frontaliere 2026: netto 80.000 CHF', url: `${BASE_URL}/calcola-stipendio/stipendio-netto-80000-chf-nuovo-frontaliere-2026/`, description: 'Simulazione netto nuovo frontaliere per 80.000 CHF (accordo 2026).' },
+ { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Nuovo frontaliere 2026: netto 80.000 CHF', url: `${BASE_URL}/calcola-stipendio/stipendio-netto-80000-chf-nuovo-frontaliere-2026/`, description: 'Simulazione netto nuovo frontaliere per 80.000 CHF (regole fiscali 2026).' },
  SALARY_LANDING_FAQ_SCHEMA,
  ],
  },
@@ -249,13 +249,13 @@ const LANDING_SEO_METADATA: Record<string, SEOMetadata> = {
 
  'landing-salary-100000-new': {
  title: 'Stipendio netto 100.000 CHF | Nuovo frontaliere 2026',
- description: 'Simulazione stipendio netto per nuovo frontaliere con 100.000 CHF/anno secondo il nuovo accordo 2026: franchigia, credito d\'imposta e confronto CH/IT.',
+ description: 'Stipendio netto per nuovo frontaliere con 100.000 CHF/anno secondo il nuovo accordo fiscale (regole 2026): franchigia, credito d\'imposta e confronto CH/IT.',
  keywords: 'nuovo frontaliere 2026 100000 chf, franchigia 10000, credito imposta, netto frontaliere',
  ogTitle: 'Nuovo frontaliere 2026: netto 100.000 CHF',
  ogDescription: 'Simula il netto per 100.000 CHF nel regime nuovo frontaliere 2026.',
  canonicalPath: '/calcola-stipendio/stipendio-netto-100000-chf-nuovo-frontaliere-2026/',
  structuredData: [
- { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Nuovo frontaliere 2026: netto 100.000 CHF', url: `${BASE_URL}/calcola-stipendio/stipendio-netto-100000-chf-nuovo-frontaliere-2026/`, description: 'Simulazione netto nuovo frontaliere per 100.000 CHF (accordo 2026).' },
+ { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Nuovo frontaliere 2026: netto 100.000 CHF', url: `${BASE_URL}/calcola-stipendio/stipendio-netto-100000-chf-nuovo-frontaliere-2026/`, description: 'Simulazione netto nuovo frontaliere per 100.000 CHF (regole fiscali 2026).' },
  SALARY_LANDING_FAQ_SCHEMA,
  ],
  },
