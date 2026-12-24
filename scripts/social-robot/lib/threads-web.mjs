@@ -47,11 +47,14 @@ export function threadsWebCaption(caption) {
 }
 
 /**
- * Il testo che identifica un post è la didascalia intera: titolo e prime righe si ripetono da un giorno all'altro,
- * e un inizio uguale farebbe dare per uscito un video mai pubblicato.
+ * Il testo che identifica un post: tutta la didascalia prima degli hashtag e del rimando. Titolo e prime righe si
+ * ripetono da un giorno all'altro, quindi un inizio non basta; gli hashtag restano fuori perché Threads può
+ * mostrarne uno come argomento del post.
  */
 export function captionFingerprint(caption) {
-  return normalize(caption);
+  const lines = String(caption || '').split('\n');
+  const end = lines.findIndex((line) => /^\s*#/u.test(line) || line.trim() === BIO_LINE);
+  return normalize((end > 0 ? lines.slice(0, end) : lines).join('\n'));
 }
 
 export function threadsWebCandidates(queues, now) {
