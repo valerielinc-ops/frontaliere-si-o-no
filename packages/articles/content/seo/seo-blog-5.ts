@@ -71961,16 +71961,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-lezzeno-frontaliere-ticino': {
     title: 'Lezzeno frontaliere Ticino: costi e permessi | Frontaliere Ticino',
-    description: 'Vivere a Lezzeno e lavorare in Ticino da frontaliere: franchigia €10k, imposta fonte svizzera, LAMal, tempi pendolarismo e checklist trasferimento.',
+    description: 'Vivere a Lezzeno e lavorare in Ticino da frontaliere: imposte, contributi, cassa malati, permesso G e checklist per trasferirsi.',
     keywords: 'frontalieri, ticino, svizzera, italia, lezzeno, costi, permessi, vivere',
     ogTitle: 'Lezzeno frontaliere Ticino: costi e permessi',
-    ogDescription: 'Guida completa per vivere a Lezzeno e lavorare in Canton Ticino. Scopri la franchigia €10.000 del nuovo accordo frontalieri 2024, imposta alla fonte svizzera, LAMal, tempi di pendolarismo e documentazione necessaria per il trasferimento.',
+    ogDescription: 'Vivere a Lezzeno e lavorare in Ticino: vecchi e nuovi frontalieri, trattenute in busta paga, LAMal o servizio sanitario italiano, permesso G e scadenze.',
     canonicalPath: '/articoli-frontaliere/lezzeno-frontaliere-ticino',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Lezzeno frontaliere Ticino: costi e permessi",
-      "description": "Vivere a Lezzeno e lavorare in Ticino da frontaliere: franchigia €10k, imposta fonte svizzera, LAMal, tempi pendolarismo e checklist trasferimento.",
+      "description": "Vivere a Lezzeno e lavorare in Ticino da frontaliere: imposte, contributi, cassa malati, permesso G e checklist per trasferirsi.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -72385,16 +72385,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-vivere-mariano-comense-lavorare-ticino': {
     title: 'Mariano Comense: guida fiscale per frontalieri in Ticino',
-    description: 'Permesso G, tassazione 2024, AVS/LPP/LAMal e checklist pratica. Come trasferirsi da Mariano Comense e lavorare in Ticino. Calcola il tuo netto. Dati aggiornati.',
+    description: 'Da Mariano Comense al Ticino: imposte, contributi, cassa malati, permesso G e scadenze per chi lavora da frontaliere.',
     keywords: 'frontalieri, ticino, svizzera, italia, mariano, comense, fiscale, permesso',
     ogTitle: 'Mariano Comense: guida fiscale per frontalieri in Ticino',
-    ogDescription: 'Permesso G, tassazione 2024, AVS/LPP/LAMal e checklist pratica. Come trasferirsi da Mariano Comense e lavorare in Ticino. Calcola il tuo netto.',
+    ogDescription: 'Mariano Comense e Ticino: vecchi e nuovi frontalieri, trattenute in busta paga, LAMal o servizio sanitario italiano, permesso G.',
     canonicalPath: '/articoli-frontaliere/vivere-mariano-comense-lavorare-ticino',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Mariano Comense: guida fiscale per frontalieri in Ticino",
-      "description": "Permesso G, tassazione 2024, AVS/LPP/LAMal e checklist pratica. Come trasferirsi da Mariano Comense e lavorare in Ticino. Calcola il tuo netto. Dati aggiornati.",
+      "description": "Da Mariano Comense al Ticino: imposte, contributi, cassa malati, permesso G e scadenze per chi lavora da frontaliere.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -78551,16 +78551,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-vivere-pollein-lavorare-vallese-frontaliere': {
     title: 'Vivere a Pollein e lavorare in Vallese da frontaliere',
-    description: 'Guida completa per frontalieri che vivono a Pollein e lavorano nel Vallese svizzero: norme, tasse, permesso G, AVS, LPP, LAMal, procedure e scadenze 2024.',
+    description: 'Vivere a Pollein e lavorare in Vallese da frontaliere: imposte, contributi, cassa malati, permesso G e scadenze.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, pollein, lavorare, vallese',
     ogTitle: 'Vivere a Pollein e lavorare in Vallese da frontaliere',
-    ogDescription: 'Scopri come vivere a Pollein e lavorare nel Vallese svizzero: tutto sulla fiscalità frontaliera, permesso G, diritti AVS/LPP/LAMal, ristorni, doppia imposizione e procedure pratiche per il trasferimento. Guida 2024 per frontalieri Italia-Svizzera.',
+    ogDescription: 'Vivere a Pollein e lavorare in Vallese: vecchi e nuovi frontalieri, trattenute in busta paga, LAMal o servizio sanitario italiano, permesso G.',
     canonicalPath: '/articoli-frontaliere/vivere-pollein-lavorare-vallese-frontaliere',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Vivere a Pollein e lavorare in Vallese da frontaliere",
-      "description": "Guida completa per frontalieri che vivono a Pollein e lavorano nel Vallese svizzero: norme, tasse, permesso G, AVS, LPP, LAMal, procedure e scadenze 2024.",
+      "description": "Vivere a Pollein e lavorare in Vallese da frontaliere: imposte, contributi, cassa malati, permesso G e scadenze.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -78629,16 +78629,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-bionaz-lavorare-vallese-frontaliere': {
     title: 'Vivere a Bionaz e lavorare in Vallese: guida | Frontaliere Ticino',
-    description: 'Permesso G frontaliere, imposta alla fonte Svizzera, LAMal e tassazione italo-svizzera: la guida completa per trasferirsi a Bionaz e lavorare nella Vallese.',
+    description: 'Vivere a Bionaz e lavorare in Vallese da frontaliere: imposte, contributi, cassa malati, permesso G e scadenze.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, bionaz, lavorare, vallese',
     ogTitle: 'Vivere a Bionaz e lavorare in Vallese: guida',
-    ogDescription: 'Come trasferirsi a Bionaz e lavorare nella Vallese: Permesso G, fiscalità italo-svizzera, imposta alla fonte in Svizzera, LAMal, scadenze e procedure per il frontaliere. Guida pratica 2024–2025.',
+    ogDescription: 'Vivere a Bionaz e lavorare in Vallese: vecchi e nuovi frontalieri, trattenute in busta paga, LAMal o servizio sanitario italiano, permesso G.',
     canonicalPath: '/articoli-frontaliere/bionaz-lavorare-vallese-frontaliere',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Vivere a Bionaz e lavorare in Vallese: guida",
-      "description": "Permesso G frontaliere, imposta alla fonte Svizzera, LAMal e tassazione italo-svizzera: la guida completa per trasferirsi a Bionaz e lavorare nella Vallese.",
+      "description": "Vivere a Bionaz e lavorare in Vallese da frontaliere: imposte, contributi, cassa malati, permesso G e scadenze.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -84298,16 +84298,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-lainf-denuncia-infortunio-confine': {
     title: 'Infortunio in itinere: denuncia LAINF per frontalieri',
-    description: 'Infortunio in itinere al confine per frontalieri: copertura LAINF, differenze tra tragitto casa-lavoro e trasferta, procedura denuncia SUVA e INPS.',
+    description: 'La LAINF copre il tragitto casa-lavoro dei frontalieri anche in Italia: infortunio professionale o no, a chi notificarlo, prestazioni e termini.',
     keywords: 'frontalieri, ticino, svizzera, italia, infortunio, itinere, denuncia, lainf',
-    ogTitle: 'Infortunio in itiniere: denuncia LAINF per frontalieri',
-    ogDescription: 'Frontaliere svizzero che si infortuna durante il tragitto verso l\'Italia? La LAINF copre questi casi fino al confine. Scopri le differenze con le trasferte e la procedura di denuncia a SUVA vs INPS.',
+    ogTitle: 'Infortunio in itinere: denuncia LAINF per frontalieri',
+    ogDescription: 'Infortunio sul tragitto tra Italia e Ticino? La LAINF non si ferma al confine: ecco a chi notificarlo, entro quando e che cosa paga l’assicurazione.',
     canonicalPath: '/articoli-frontaliere/lainf-denuncia-infortunio-confine',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Infortunio in itinere: denuncia LAINF per frontalieri",
-      "description": "Infortunio in itinere al confine per frontalieri: copertura LAINF, differenze tra tragitto casa-lavoro e trasferta, procedura denuncia SUVA e INPS.",
+      "description": "La LAINF copre il tragitto casa-lavoro dei frontalieri anche in Italia: infortunio professionale o no, a chi notificarlo, prestazioni e termini.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
