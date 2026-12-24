@@ -6665,7 +6665,7 @@
       "it": "dipl-specialista-di-cura-hf-spitex-gestione-case-gesundheitszentrum-dielsdorf-regensdorf",
       "en": "dipl-care-specialist-hf-spitex-case-management-gesundheitszentrum-dielsdorf-regensdorf",
       "de": "dipl-pflegefachperson-hf-spitex-fallfuhrung-spitex-ch-regensdorf-5c8c8c14",
-      "fr": "dipl-specialiste-des-soins-hf-spitex-gestion-de-cas-gesundheitszentrum-dielsdorf-regensdorf"
+      "fr": "dipl-specialiste-des-soins-hf-spitex-gestion-de-cas-gesundheitszentrum-dielsdorf-regensdorf-b98fa8ed"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-11-28T09:19:40.952Z",
@@ -6680,7 +6680,11 @@
       ],
       "fr": [
         "dipl-pflegefachperson-hf-spitex-fallfuhrung-spitex-ch-regensdorf-5c8c8c14",
-        "dipl-pflegefachperson-hf-spitex-fallfuhrung-spitex-ch-regensdorf"
+        "dipl-pflegefachperson-hf-spitex-fallfuhrung-spitex-ch-regensdorf",
+        "dipl-specialiste-des-soins-hf-spitex-gestion-de-cas-gesundheitszentrum-dielsdorf-regensdorf"
+      ],
+      "de": [
+        "dipl-pflegefachperson-hf-spitex-fallfuhrung-spitex-ch-regensdorf-5c8c8c14"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -6691,7 +6695,8 @@
         "dipl-pflegefachperson-hf-spitex-fallfuhrung-spitex-ch-regensdorf-5c8c8c14": "ZH"
       },
       "fr": {
-        "dipl-pflegefachperson-hf-spitex-fallfuhrung-spitex-ch-regensdorf-5c8c8c14": "ZH"
+        "dipl-pflegefachperson-hf-spitex-fallfuhrung-spitex-ch-regensdorf-5c8c8c14": "ZH",
+        "dipl-specialiste-des-soins-hf-spitex-gestion-de-cas-gesundheitszentrum-dielsdorf-regensdorf-b98fa8ed": "ZH"
       },
       "de": {
         "dipl-pflegefachperson-hf-spitex-fallfuhrung-spitex-ch-regensdorf-5c8c8c14": "ZH"
@@ -6706,7 +6711,8 @@
     "sourceIdentity": "url:https://www.spitexjobs.ch/job/dipl-pflegefachperson-hf-spitex-fallfuehrung/j1000068",
     "firstSeenAt": "2026-11-24T21:19:17.964Z",
     "previousSlugs": [
-      "dipl-pflegefachperson-hf-spitex-fallfuhrung-spitex-ch-regensdorf"
+      "dipl-pflegefachperson-hf-spitex-fallfuhrung-spitex-ch-regensdorf",
+      "dipl-specialiste-des-soins-hf-spitex-gestion-de-cas-gesundheitszentrum-dielsdorf-regensdorf"
     ]
   },
   {
@@ -16892,18 +16898,21 @@
       "en": [
         "dipl-pflegefachperson-hf-fh-mit-fallfuhrung-80-100-spitex-spitex-ch-weiningen-zh-88672ebb",
         "dipl-infirmiere-hf-fh-avec-gestion-de-cas-80-100-spitex-rechtes-limmattal-weiningen-zh",
+        "dipl-nurse-hf-fh-with-case-management-80-100-spitex-spitex-rechtes-limmattal-weiningen-zh-026f75b5",
         "dipl-pflegefachperson-hf-fh-mit-fallfuhrung-80-100-spitex-spitex-ch-weiningen-zh",
         "dipl-nurse-hf-fh-with-case-management-80-100-spitex-spitex-rechtes-limmattal-weiningen-zh"
       ],
       "fr": [
         "dipl-pflegefachperson-hf-fh-mit-fallfuhrung-80-100-spitex-spitex-ch-weiningen-zh-88672ebb",
         "dipl-nurse-hf-fh-with-case-management-80-100-spitex-spitex-rechtes-limmattal-weiningen-zh",
+        "dipl-infirmiere-hf-fh-avec-gestion-de-cas-80-100-spitex-rechtes-limmattal-weiningen-zh-47104088",
         "dipl-pflegefachperson-hf-fh-mit-fallfuhrung-80-100-spitex-spitex-ch-weiningen-zh",
         "dipl-infirmiere-hf-fh-avec-gestion-de-cas-80-100-spitex-rechtes-limmattal-weiningen-zh"
       ],
       "de": [
         "dipl-nurse-hf-fh-with-case-management-80-100-spitex-spitex-rechtes-limmattal-weiningen-zh",
-        "dipl-infirmiere-hf-fh-avec-gestion-de-cas-80-100-spitex-rechtes-limmattal-weiningen-zh"
+        "dipl-infirmiere-hf-fh-avec-gestion-de-cas-80-100-spitex-rechtes-limmattal-weiningen-zh",
+        "dipl-pflegefachperson-hf-fh-mit-fallfuhrung-80-100-spitex-spitex-ch-weiningen-zh-88672ebb"
       ]
     },
     "postalCode": "8104",
@@ -19852,6 +19861,7 @@
         "dipl-pflegefachperson-hf-fh-somatik-stiftung-drei-tannen-wald-zh"
       ],
       "de": [
+        "dipl-pflegefachperson-hf-fh-somatik-spitex-ch-wald-zh-f592e900",
         "dipl-pflegefachperson-hf-fh-somatik-stiftung-drei-tannen-wald-zh"
       ]
     },
@@ -20807,6 +20817,7 @@
       ],
       "de": [
         "fachfrau-mann-gesundheit-in-der-ambulanten-pflege-fage-20-100-spitex-birseck-munchenstein-7781db2b",
+        "fachfrau-mann-gesundheit-in-der-ambulanten-pflege-fage-20-100-spitex-ch-munchenstein-42451c80",
         "fachfrau-mann-gesundheit-in-der-ambulanten-pflege-fage-20-100-spitex-birseck-munchenstein"
       ],
       "fr": [
@@ -20842,9 +20853,9 @@
       }
     },
     "previousSlugs": [
+      "fachfrau-mann-gesundheit-in-der-ambulanten-pflege-fage-20-100-spitex-birseck-munchenstein-7781db2b",
       "fachfrau-mann-gesundheit-in-der-ambulanten-pflege-fage-20-100-spitex-ch-munchenstein",
-      "fachfrau-mann-gesundheit-in-der-ambulanten-pflege-fage-20-100-spitex-birseck-munchenstein",
-      "fachfrau-mann-gesundheit-in-der-ambulanten-pflege-fage-20-100-spitex-birseck-munchenstein-7781db2b"
+      "fachfrau-mann-gesundheit-in-der-ambulanten-pflege-fage-20-100-spitex-birseck-munchenstein"
     ]
   },
   {
