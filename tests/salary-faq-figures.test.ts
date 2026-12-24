@@ -129,6 +129,11 @@ describe('fasce salariali nelle pagine generate', () => {
     }
   });
 
+  it('i benefit da chiedere non portano percentuali o budget senza fonte', () => {
+    const source = readFileSync('build-plugins/jobsSeoPagesPlugin.ts', 'utf8');
+    expect(source).not.toMatch(/8-12 %|5-15 %|1[',]500-3[',]500/);
+  });
+
   it('la pagina di un’azienda cita la regione del suo cantone', () => {
     expect(regionWageSentence('TI', 'it')).toContain('CHF 5.708 (Ticino)');
     expect(regionWageSentence('ZH', 'en')).toContain(`CHF ${grouped(LSE_WAGES.regions.zurich.total, 'en')}`);
