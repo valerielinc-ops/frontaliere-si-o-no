@@ -240,6 +240,15 @@ function pickCantonFromJsonLd(addr = {}, city = '') {
   return inferSwissTargetCanton(city) || '';
 }
 
+/**
+ * Senevita labels homonymous towns with the canton in front («SG Abtwil», «ZH
+ * Buchs»): the code is the employer's own statement and wins over the town name.
+ */
+export function splitSenevitaCantonPrefix(value = '') {
+  const match = /^(AG|AI|AR|BE|BL|BS|FR|GE|GL|GR|JU|LU|NE|NW|OW|SG|SH|SO|SZ|TG|TI|UR|VD|VS|ZG|ZH)\s+(\p{Lu}.*)$/u.exec(String(value).trim());
+  return match ? { city: match[2], cantonPrefix: match[1] } : { city: String(value).trim(), cantonPrefix: '' };
+}
+
 /* ── Factory-style export ─────────────────────────────────── */
 
 export async function fetchAllSenevitaJobs() {
@@ -329,11 +338,12 @@ export async function fetchAllSenevitaJobs() {
     if (!title) continue;
 
     const addr = posting?.jobLocation?.address || {};
-    const city = decodeEntities(addr.addressLocality || '').trim()
+    const rawCity = decodeEntities(addr.addressLocality || '').trim()
       || (listing.location ? listing.location.split(/[,–-]/)[0].replace(/^Senevita\s+/i, '').trim() : '')
       || 'Muri b. Bern';
+    const { city, cantonPrefix } = splitSenevitaCantonPrefix(rawCity);
     const postalCode = String(addr.postalCode || '').trim() || '3074';
-    const canton = pickCantonFromJsonLd(addr, city) || 'BE';
+    const canton = cantonPrefix || pickCantonFromJsonLd(addr, city) || 'BE';
 
     // Build description from JSON-LD fields (HTML → plain text)
     const descParts = [];

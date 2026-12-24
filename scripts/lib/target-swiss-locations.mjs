@@ -269,6 +269,8 @@ const CANTON_STATIC_TOKENS = {
     'chablais valaisan', 'val d herens', 'val d anniviers',
     'saastal', 'lotschental', 'simplon', 'val de bagnes',
   ],
+  // Thal-Gäu is a Solothurn district; «Thal» alone is a St. Gallen commune.
+  SO: ['thal-gäu', 'thal-gau', 'thal gau'],
 };
 
 export const TICINO_STATIC_TOKENS = [
@@ -332,11 +334,16 @@ const SAFE_WORD_BOUNDARY_CODES = new Set(['TI', 'GR', 'VS', 'GE', 'AG', 'SG', 'T
  * Swiss cantons. Uses: SWISS_CANTONS names, BFS municipalities, manual
  * aliases, static tokens, canton code patterns, and border proximity.
  */
+/** German towns that carry the name of a Swiss canton or commune. */
+function maskGermanHomonyms(text = '') {
+  return String(text || '').replace(/\bneuenburg\s+am\s+rhein\b/gi, ' ');
+}
+
 export function isCantonRelevant(text = '', cantonCode = '', {
   includeBorderProximity = true,
   includeOfficialLocality = false,
 } = {}) {
-  const lower = normalizeSwissTargetLocationText(text);
+  const lower = normalizeSwissTargetLocationText(maskGermanHomonyms(text));
   if (!lower) return false;
 
   const code = cantonCode.toUpperCase();
@@ -520,7 +527,8 @@ function strongestCantonSignal(text = '', codes = []) {
  * Infer canton from text, checking only TARGET_CANTONS.
  * Returns 2-letter code or ''.
  */
-export function inferSwissTargetCanton(text = '') {
+export function inferSwissTargetCanton(rawText = '') {
+  const text = maskGermanHomonyms(rawText);
   // Pass 0: explicit trailing canton-code suffix — the strongest possible
   // signal, including the parenthesized Swiss address form, checked across all
   // target cantons before any name/city match.
@@ -543,7 +551,8 @@ export function inferSwissTargetCanton(text = '') {
  * Infer canton from text, checking ALL 26 Swiss cantons (not just target).
  * Checks target cantons first (most common in dataset), then all others.
  */
-export function inferAnyCanton(text = '') {
+export function inferAnyCanton(rawText = '') {
+  const text = maskGermanHomonyms(rawText);
   // Pass 0: explicit trailing canton-code suffix, across ALL 26 cantons —
   // including the parenthesized Swiss address form, wins regardless of which
   // canton's name/city list would otherwise match.
@@ -682,7 +691,7 @@ const SWISS_REGION_COMPOUND_RE = /schweiz\b/i;
  * @returns {boolean}
  */
 export function locationFieldHasSwissSignal(text = '', cantonHint = '', { includeOfficialLocality = false } = {}) {
-  const s = maskForeignCompounds(String(text || ''), normalizeCantonCode(cantonHint));
+  const s = maskForeignCompounds(maskGermanHomonyms(text), normalizeCantonCode(cantonHint));
   if (!s.trim()) return false;
   return SWISS_COUNTRY_RE.test(s)
     || SWISS_REGION_COMPOUND_RE.test(s)
