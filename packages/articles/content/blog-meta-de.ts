@@ -8764,7 +8764,7 @@ const blogMetaDe: Record<string, string> = {
     'blog.article.parrucchiere-frontaliere-ticino.excerpt': 'Das Gehalt eines Grenzstylisten im Tessin kann je nach Erfahrung und Art der Tätigkeit variieren.',
     'blog.article.parrucchiere-frontaliere-ticino.imageAlt': 'Lugano mit dem See im Vordergrund',
     'blog.article.frontaliere-barista-ticino-stipendio-requisiti.title': 'Grenzgänger-Barkeeper: Gehalt und Anforderungen im Tessin',
-    'blog.article.frontaliere-barista-ticino-stipendio-requisiti.excerpt': 'Durchschnittsgehalt eines Grenzbarista im Tessin: noch nicht festgelegt.',
+    'blog.article.frontaliere-barista-ticino-stipendio-requisiti.excerpt': 'Tessin, BFS-LSE 2024: CHF 3’810–4’995 brutto pro Monat (P25–P75) in CH-ISCO-Gruppe 51, zu der Barkeeper gehören.',
     'blog.article.frontaliere-barista-ticino-stipendio-requisiti.imageAlt': 'Ein Barista in Lugano',
     'blog.article.aiuto-cucina-frontaliere-ticino-stipendio.title': 'Wie viel verdient eine Grenzküchenhilfe im Tessin',
     'blog.article.aiuto-cucina-frontaliere-ticino-stipendio.excerpt': 'Der Lohn einer Grenzküchenhilfe im Tessin: Wie funktioniert die Quellensteuer und was bedeutet sie für die Arbeitnehmenden?',

@@ -53694,16 +53694,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-frontaliere-barista-ticino-stipendio-requisiti': {
     title: 'Barista frontaliere: stipendio e requisiti in Ticino',
-    description: 'Stipendio medio di un barista frontaliero in Ticino: non ancora specificato. Dati aggiornati 2026 per frontalieri in Ticino.',
+    description: 'In Ticino, RSS UST 2024: CHF 3’810–4’995 lordi al mese (P25–P75) nel gruppo CH-ISCO 51, che comprende i baristi.',
     keywords: 'frontalieri, ticino, svizzera, italia, barista, stipendio, requisiti, medio',
     ogTitle: 'Lavorare come barista in Ticino da frontaliere: stipendio medio, requisiti e riconoscimento del titolo di studio',
-    ogDescription: 'Stipendio medio di un barista frontaliero in Ticino: non ancora specificato.',
+    ogDescription: 'In Ticino, RSS UST 2024: CHF 3’810–4’995 lordi al mese (P25–P75) nel gruppo CH-ISCO 51, che comprende i baristi.',
     canonicalPath: '/articoli-frontaliere/frontaliere-barista-ticino-stipendio-requisiti',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Barista frontaliere: stipendio e requisiti in Ticino",
-      "description": "Stipendio medio di un barista frontaliero in Ticino: non ancora specificato. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "description": "In Ticino, RSS UST 2024: CHF 3’810–4’995 lordi al mese (P25–P75) nel gruppo CH-ISCO 51, che comprende i baristi.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",

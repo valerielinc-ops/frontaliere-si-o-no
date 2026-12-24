@@ -8765,7 +8765,7 @@ const blogMetaEn: Record<string, string> = {
     'blog.article.parrucchiere-frontaliere-ticino.excerpt': 'The salary of a border hairdresser in Ticino may vary depending on his experience and the type of activity he carries out.',
     'blog.article.parrucchiere-frontaliere-ticino.imageAlt': 'View of Lugano with the lake in the foreground',
     'blog.article.frontaliere-barista-ticino-stipendio-requisiti.title': 'Border bartender: salary and requirements in Ticino',
-    'blog.article.frontaliere-barista-ticino-stipendio-requisiti.excerpt': 'Average salary of a border bartender in Ticino: not yet specified.',
+    'blog.article.frontaliere-barista-ticino-stipendio-requisiti.excerpt': 'Ticino, 2024 FSO ESS: CHF 3,810–4,995 gross per month (P25–P75) in CH-ISCO group 51, which includes bartenders.',
     'blog.article.frontaliere-barista-ticino-stipendio-requisiti.imageAlt': 'A barista working in Lugano',
     'blog.article.aiuto-cucina-frontaliere-ticino-stipendio.title': 'How much does a border kitchen help earn in Ticino',
     'blog.article.aiuto-cucina-frontaliere-ticino-stipendio.excerpt': 'The salary of a border kitchen help in Ticino: how the tax at source works and what it means for workers.',

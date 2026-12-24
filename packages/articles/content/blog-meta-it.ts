@@ -8766,7 +8766,7 @@ const blogMetaIt: Record<string, string> = {
     'blog.article.parrucchiere-frontaliere-ticino.excerpt': 'Il salario di un parrucchiere frontaliere in Ticino può variare a seconda della sua esperienza e del tipo di attività che svolge.',
     'blog.article.parrucchiere-frontaliere-ticino.imageAlt': 'Vista di Lugano con il lago in primo piano',
     'blog.article.frontaliere-barista-ticino-stipendio-requisiti.title': 'Barista frontaliere: stipendio e requisiti in Ticino',
-    'blog.article.frontaliere-barista-ticino-stipendio-requisiti.excerpt': 'Stipendio medio di un barista frontaliero in Ticino: non ancora specificato.',
+    'blog.article.frontaliere-barista-ticino-stipendio-requisiti.excerpt': 'In Ticino, RSS UST 2024: CHF 3’810–4’995 lordi al mese (P25–P75) nel gruppo CH-ISCO 51, che comprende i baristi.',
     'blog.article.frontaliere-barista-ticino-stipendio-requisiti.imageAlt': 'Un barista frontaliero in un caffè di Lugano',
     'blog.article.aiuto-cucina-frontaliere-ticino-stipendio.title': 'Quanto guadagna un aiuto cucina frontaliere in Ticino',
     'blog.article.aiuto-cucina-frontaliere-ticino-stipendio.excerpt': 'Il salario di un aiuto cucina frontaliere in Ticino: come funziona l\'imposta alla fonte e cosa significa per i lavoratori.',
