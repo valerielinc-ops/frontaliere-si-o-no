@@ -19,6 +19,7 @@ import {
   firstFreeLocaleSlug,
   slugifyLocalizedLabel,
 } from './dedicated-crawler-common.mjs';
+import { moveActiveLocaleSlug } from './slug-history-journal.mjs';
 import { slugHasPlaceholderArtifact, stripPlaceholderArtifacts } from './placeholder-artifact.mjs';
 
 const LOCALES = ['it', 'en', 'de', 'fr'];
@@ -60,8 +61,7 @@ export function keepSlugsUnique({ stored, merged, keyOf }) {
     }
     const move = (job, next) => {
       const slug = job.slugByLocale[locale];
-      job.slugByLocale[locale] = next;
-      if (job.slug === slug) job.slug = next;
+      if (!moveActiveLocaleSlug(job, locale, next, { source: 'keepSlugsUnique' })) return;
       count(slug, -1);
       count(next, 1);
       changed += 1;
@@ -82,8 +82,6 @@ export function keepSlugsUnique({ stored, merged, keyOf }) {
         continue;
       }
       move(job, before);
-      const history = job.previousSlugsByLocale?.[locale];
-      if (history) job.previousSlugsByLocale[locale] = history.filter((entry) => entry !== before);
     }
     for (const job of stuck) {
       const slug = job.slugByLocale[locale];
