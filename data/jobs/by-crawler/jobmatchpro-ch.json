@@ -1,7 +1,7 @@
 {
   "crawlerKey": "jobmatchpro-ch",
-  "assembledAt": "2026-12-24T10:38:38.107Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-24T21:46:17.392Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
       "id": "jobmatchpro-ch-9ef982a462aa",
@@ -34,7 +34,7 @@
       "url": "https://jobmatchpro.ch/jobs/chauffeur-poids-lourds-5584-2",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T10:38:34.770Z",
+      "crawledAt": "2026-12-24T21:46:06.459Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -87,7 +87,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T10:38:34.770Z",
+      "validThrough": "2027-02-11T21:46:06.459Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://jobmatchpro.ch/jobs/chef-equipe-paysagiste-h-f-5629",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T10:38:34.770Z",
+      "crawledAt": "2026-12-24T21:46:06.459Z",
       "addressLocality": "Vevey",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -174,94 +174,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T10:38:34.770Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "jobmatchpro-ch-4835ad1b814e",
-      "slug": "segretario-tecnico-m-f-jobmatch-pro-sarl-lausanne",
-      "slugByLocale": {
-        "it": "segretario-tecnico-m-f-jobmatch-pro-sarl-lausanne",
-        "en": "technical-secretary-m-f-jobmatch-pro-sarl-lausanne",
-        "de": "technischer-sekretar-m-w-jobmatch-pro-sarl-lausanne",
-        "fr": "secretaire-technique-h-f-lausanne-vd-jobmatchpro-ch-ch"
-      },
-      "company": "JobMatch Pro Sàrl",
-      "companyKey": "jobmatchpro-ch",
-      "companyDomain": "jobmatchpro.ch",
-      "title": "Secrétaire technique (H/F)",
-      "titleByLocale": {
-        "it": "Segretario tecnico (M/F)",
-        "en": "Technical Secretary (M/F)",
-        "de": "Technischer Sekretär (M/W)",
-        "fr": "Secrétaire technique (H/F)"
-      },
-      "description": "Description\nÀ propos de l'entreprise\nAfin de renforcer l’équipe administrative et technique, nous recherchons pour l’un de nos clients de la région de Lausanne une Secrétaire technique (bâtiment) . Votre rôle sera essentiel pour assurer le suivi des projets, la gestion des documents techniques, ainsi que le soutien administratif aux conducteurs de travaux et à la direction.\nDescription du poste\nAfin de renforcer l’équipe administrative et technique, nous recherchons pour l’un de nos clients de la région de Lausanne une Secrétaire technique (bâtiment) . Votre rôle sera essentiel pour assurer le suivi des projets, la gestion des documents techniques, ainsi que le soutien administratif aux conducteurs de travaux et à la direction.\nMissions au quotidien\n- Gestion et suivi administratif des chantiers (correspondances, rapports, classements)\n- Préparation et mise en forme des appels d’offres, devis et contrats\n- Suivi des soumissions et établissement de comparatifs\n- Organisation des réunions de chantier et rédaction de procès-verbaux\n- Suivi des plannings et coordination avec les équipes techniques et les sous-traitants\n- Gestion des documents techniques (plans, permis, attestations, etc.)\nMissions ponctuelles\n- Participer au suivi budgétaire des chantiers en collaboration avec le service comptable\n- Assurer l’accueil téléphonique et la coordination entre les différents intervenants du projet\n- Contribuer à l’amélioration des procédures administratives et au suivi qualité\nProfil recherché\n- Expérience confirmée dans le secteur du bâtiment ou génie civil (administration technique)\n- Aisance rédactionnelle et excellente maîtrise du français (l’allemand est un plus)\n- Excellentes compétences organisationnelles et capacité à gérer les priorités\n- Maîtrise des outils bureautiques usuels (Word, Excel, Outlook)\n- Esprit d’équipe, rigueur et sens du détail\nNous vous offrons\n- Un environnement de travail stimulant et varié\n- Une équipe engagée et dynamique\n- Des projets motivants dans le domaine du bâtiment\n- Des perspectives de développement professionnel",
-      "descriptionByLocale": {
-        "it": "Designazione\nInformazioni sull'azienda\nAl fine di rafforzare il team amministrativo e tecnico, stiamo cercando un segretario tecnico (costruzione) per uno dei nostri clienti nella regione di Losanna. Il vostro ruolo sarà essenziale per il monitoraggio dei progetti, la gestione dei documenti tecnici e il supporto amministrativo per i conducenti edili e la gestione.\nDescrizione del post\nAl fine di rafforzare il team amministrativo e tecnico, stiamo cercando un segretario tecnico (costruzione) per uno dei nostri clienti nella regione di Losanna. Il vostro ruolo sarà essenziale per il monitoraggio dei progetti, la gestione dei documenti tecnici e il supporto amministrativo per i conducenti edili e la gestione.\nMissioni giornaliere\n- Gestione e controllo amministrativo dei cantieri (correspondenze, relazioni, classificazioni)\n- Preparazione e formattazione delle offerte, delle specifiche e dei contratti\n- Monitoraggio delle presentazioni e benchmarking\n- Organizzazione di riunioni del sito e report dei verbatim\n- Monitoraggio della pianificazione e del coordinamento con team tecnici e subappaltatori\n- Gestione dei documenti tecnici (piani, permessi, certificati, ecc.)\nMissioni specifiche\n- Partecipa al monitoraggio del bilancio dei progetti in collaborazione con il Servizio Contabilità\n- Assicurare la ricezione e il coordinamento telefonico tra i vari stakeholder del progetto\n- Aiuta a migliorare le procedure amministrative e il monitoraggio della qualità\nProfilo ricercato\n- Esperienza confermata nel settore dell'edilizia o dell'ingegneria civile (amministrazione tecnica)\n- Esperienza di scrittura e ottima padronanza del francese (il tedesco è un plus)\n- Eccellente capacità organizzativa e capacità di gestire le priorità\n- Mastering strumenti di ufficio comuni (Word, Excel, Outlook)\n- Spirito di squadra, rigore e dettaglio\nVi offriamo\n- Un ambiente di lavoro stimolante e vario\n- Un team impegnato e dinamico\n- Motivazione di progetti nel settore dell'edilizia\n- Prospettive di sviluppo professionale",
-        "en": "Description\nAbout the company\nIn order to strengthen the administrative and technical team, we are looking for a technical secretary (building) for one of our clients in the Lausanne region. Your role will be essential for project monitoring, management of technical documents, and administrative support for construction drivers and management.\nDescription of post\nIn order to strengthen the administrative and technical team, we are looking for a technical secretary (building) for one of our clients in the Lausanne region. Your role will be essential for project monitoring, management of technical documents, and administrative support for construction drivers and management.\nDaily missions\n- Management and administrative monitoring of construction sites (correspondences, reports, classifications)\n- Preparation and formatting of tenders, specifications and contracts\n- Monitoring of submissions and benchmarking\n- Organization of site meetings and verbatim reporting\n- Monitoring of planning and coordination with technical teams and subcontractors\n- Management of technical documents (plans, permits, certificates, etc.)\nSpecific missions\n- Participate in the budget monitoring of the projects in collaboration with the Accounting Service\n- Ensure telephone reception and coordination among the various project stakeholders\n- Help improve administrative procedures and quality monitoring\nProfile sought\n- Experience confirmed in the building or civil engineering sector (technical administration)\n- Writing experience and excellent mastery of French (German is a plus)\n- Excellent organizational skills and ability to manage priorities\n- Mastering common office tools (Word, Excel, Outlook)\n- Team spirit, rigour and detail\nWe offer you\n- A stimulating and varied working environment\n- A committed and dynamic team\n- Motivating projects in the field of building\n- Prospects for professional development",
-        "de": "Beschreibung\nÜber das Unternehmen\nUm das administrative und technische Team zu stärken, suchen wir eine technische Sekretärin (Gebäude) für einen unserer Kunden in der Region Lausanne. Ihre Rolle wird für die Projektüberwachung, die Verwaltung technischer Dokumente und die administrative Unterstützung für Bautreiber und das Management von wesentlicher Bedeutung sein.\nBeschreibung der Post\nUm das administrative und technische Team zu stärken, suchen wir eine technische Sekretärin (Gebäude) für einen unserer Kunden in der Region Lausanne. Ihre Rolle wird für die Projektüberwachung, die Verwaltung technischer Dokumente und die administrative Unterstützung für Bautreiber und das Management von wesentlicher Bedeutung sein.\nTägliche Missionen\n- Management und administrative Überwachung von Baustellen (Korrespondenzen, Berichte, Klassifikationen)\n- Erstellung und Formatierung der Angebote, Spezifikationen und Verträge\n- Überwachung von Einreichungen und Benchmarking\n- Organisation von Sitzungen vor Ort und ausführliche Sitzungsberichte\n- Überwachung der Planung und Koordinierung mit technischen Teams und Unterauftragnehmern\n- Verwaltung technischer Dokumente (Pläne, Genehmigungen, Bescheinigungen usw.)\nBesondere Missionen\n- Beteiligen Sie sich an der Budgetüberwachung der Projekte in Zusammenarbeit mit dem Accounting Service\n- Telefonempfang und Koordination zwischen den verschiedenen Projektbeteiligten sicherstellen\n- Verbesserung der Verwaltungsverfahren und Qualitätsüberwachung\nProfil gesucht\n- Erfahrung bestätigt im Hoch- oder Tiefbau (technische Verwaltung)\n- Schreiberfahrung und ausgezeichnete Beherrschung von Französisch (Deutsch ist ein Plus)\n- Hervorragende organisatorische Fähigkeiten und Fähigkeit, Prioritäten zu verwalten\n- Beherrschen von gängigen Office-Tools (Word, Excel, Outlook)\n- Teamgeist, Strenge und Details\nWir bieten Ihnen\n- Ein anregendes und abwechslungsreiches Arbeitsumfeld\n- Ein engagiertes und dynamisches Team\n- Motivierende Projekte im Bereich Bauen\n- Perspektiven für die berufliche Entwicklung",
-        "fr": "Description\nÀ propos de l'entreprise\nAfin de renforcer l’équipe administrative et technique, nous recherchons pour l’un de nos clients de la région de Lausanne une Secrétaire technique (bâtiment) . Votre rôle sera essentiel pour assurer le suivi des projets, la gestion des documents techniques, ainsi que le soutien administratif aux conducteurs de travaux et à la direction.\nDescription du poste\nAfin de renforcer l’équipe administrative et technique, nous recherchons pour l’un de nos clients de la région de Lausanne une Secrétaire technique (bâtiment) . Votre rôle sera essentiel pour assurer le suivi des projets, la gestion des documents techniques, ainsi que le soutien administratif aux conducteurs de travaux et à la direction.\nMissions au quotidien\n- Gestion et suivi administratif des chantiers (correspondances, rapports, classements)\n- Préparation et mise en forme des appels d’offres, devis et contrats\n- Suivi des soumissions et établissement de comparatifs\n- Organisation des réunions de chantier et rédaction de procès-verbaux\n- Suivi des plannings et coordination avec les équipes techniques et les sous-traitants\n- Gestion des documents techniques (plans, permis, attestations, etc.)\nMissions ponctuelles\n- Participer au suivi budgétaire des chantiers en collaboration avec le service comptable\n- Assurer l’accueil téléphonique et la coordination entre les différents intervenants du projet\n- Contribuer à l’amélioration des procédures administratives et au suivi qualité\nProfil recherché\n- Expérience confirmée dans le secteur du bâtiment ou génie civil (administration technique)\n- Aisance rédactionnelle et excellente maîtrise du français (l’allemand est un plus)\n- Excellentes compétences organisationnelles et capacité à gérer les priorités\n- Maîtrise des outils bureautiques usuels (Word, Excel, Outlook)\n- Esprit d’équipe, rigueur et sens du détail\nNous vous offrons\n- Un environnement de travail stimulant et varié\n- Une équipe engagée et dynamique\n- Des projets motivants dans le domaine du bâtiment\n- Des perspectives de développement professionnel"
-      },
-      "location": "Lausanne, VD",
-      "canton": "VD",
-      "url": "https://jobmatchpro.ch/jobs/secretaire-technique",
-      "source": "JobMatch Pro Sàrl Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-24T10:38:34.769Z",
-      "addressLocality": "Lausanne",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1003",
-      "streetAddress": "Lausanne",
-      "category": "Tecnica",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-14T14:18:27+01:00",
-      "postedDate": "2026-11-14T14:18:27+01:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobmatchpro.ch/jobs/secretaire-technique",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "secretaire-technique-h-f-lausanne-vd-jobmatchpro-ch-ch",
-        "secretaire-technique-h-f-jobmatch-pro-sarl-lausanne"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "secretaire-technique-h-f-lausanne-vd-jobmatchpro-ch-ch"
-        ],
-        "en": [
-          "secretaire-technique-h-f-lausanne-vd-jobmatchpro-ch-ch"
-        ],
-        "de": [
-          "secretaire-technique-h-f-lausanne-vd-jobmatchpro-ch-ch"
-        ],
-        "fr": [
-          "secretaire-technique-h-f-jobmatch-pro-sarl-lausanne"
-        ]
-      },
-      "firstSeenAt": "2026-12-07T21:51:52.292Z",
-      "salaryMin": 69000,
-      "salaryMax": 101000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69000,
-          "maxValue": 101000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T10:38:34.769Z",
+      "validThrough": "2027-02-08T21:46:06.459Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -295,7 +208,7 @@
       "url": "https://jobmatchpro.ch/jobs/technicien-en-etancheite",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T10:38:34.769Z",
+      "crawledAt": "2026-12-24T21:46:06.458Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -348,7 +261,181 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T10:38:34.769Z",
+      "validThrough": "2027-02-12T21:46:06.458Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "jobmatchpro-ch-4835ad1b814e",
+      "slug": "segretario-tecnico-m-f-jobmatch-pro-sarl-lausanne",
+      "slugByLocale": {
+        "it": "segretario-tecnico-m-f-jobmatch-pro-sarl-lausanne",
+        "en": "technical-secretary-m-f-jobmatch-pro-sarl-lausanne",
+        "de": "technischer-sekretar-m-w-jobmatch-pro-sarl-lausanne",
+        "fr": "secretaire-technique-h-f-lausanne-vd-jobmatchpro-ch-ch"
+      },
+      "company": "JobMatch Pro Sàrl",
+      "companyKey": "jobmatchpro-ch",
+      "companyDomain": "jobmatchpro.ch",
+      "title": "Secrétaire technique (H/F)",
+      "titleByLocale": {
+        "it": "Segretario tecnico (M/F)",
+        "en": "Technical Secretary (M/F)",
+        "de": "Technischer Sekretär (M/W)",
+        "fr": "Secrétaire technique (H/F)"
+      },
+      "description": "Description\nÀ propos de l'entreprise\nAfin de renforcer l’équipe administrative et technique, nous recherchons pour l’un de nos clients de la région de Lausanne une Secrétaire technique (bâtiment) . Votre rôle sera essentiel pour assurer le suivi des projets, la gestion des documents techniques, ainsi que le soutien administratif aux conducteurs de travaux et à la direction.\nDescription du poste\nAfin de renforcer l’équipe administrative et technique, nous recherchons pour l’un de nos clients de la région de Lausanne une Secrétaire technique (bâtiment) . Votre rôle sera essentiel pour assurer le suivi des projets, la gestion des documents techniques, ainsi que le soutien administratif aux conducteurs de travaux et à la direction.\nMissions au quotidien\n- Gestion et suivi administratif des chantiers (correspondances, rapports, classements)\n- Préparation et mise en forme des appels d’offres, devis et contrats\n- Suivi des soumissions et établissement de comparatifs\n- Organisation des réunions de chantier et rédaction de procès-verbaux\n- Suivi des plannings et coordination avec les équipes techniques et les sous-traitants\n- Gestion des documents techniques (plans, permis, attestations, etc.)\nMissions ponctuelles\n- Participer au suivi budgétaire des chantiers en collaboration avec le service comptable\n- Assurer l’accueil téléphonique et la coordination entre les différents intervenants du projet\n- Contribuer à l’amélioration des procédures administratives et au suivi qualité\nProfil recherché\n- Expérience confirmée dans le secteur du bâtiment ou génie civil (administration technique)\n- Aisance rédactionnelle et excellente maîtrise du français (l’allemand est un plus)\n- Excellentes compétences organisationnelles et capacité à gérer les priorités\n- Maîtrise des outils bureautiques usuels (Word, Excel, Outlook)\n- Esprit d’équipe, rigueur et sens du détail\nNous vous offrons\n- Un environnement de travail stimulant et varié\n- Une équipe engagée et dynamique\n- Des projets motivants dans le domaine du bâtiment\n- Des perspectives de développement professionnel",
+      "descriptionByLocale": {
+        "it": "Designazione\nInformazioni sull'azienda\nAl fine di rafforzare il team amministrativo e tecnico, stiamo cercando un segretario tecnico (costruzione) per uno dei nostri clienti nella regione di Losanna. Il vostro ruolo sarà essenziale per il monitoraggio dei progetti, la gestione dei documenti tecnici e il supporto amministrativo per i conducenti edili e la gestione.\nDescrizione del post\nAl fine di rafforzare il team amministrativo e tecnico, stiamo cercando un segretario tecnico (costruzione) per uno dei nostri clienti nella regione di Losanna. Il vostro ruolo sarà essenziale per il monitoraggio dei progetti, la gestione dei documenti tecnici e il supporto amministrativo per i conducenti edili e la gestione.\nMissioni giornaliere\n- Gestione e controllo amministrativo dei cantieri (correspondenze, relazioni, classificazioni)\n- Preparazione e formattazione delle offerte, delle specifiche e dei contratti\n- Monitoraggio delle presentazioni e benchmarking\n- Organizzazione di riunioni del sito e report dei verbatim\n- Monitoraggio della pianificazione e del coordinamento con team tecnici e subappaltatori\n- Gestione dei documenti tecnici (piani, permessi, certificati, ecc.)\nMissioni specifiche\n- Partecipa al monitoraggio del bilancio dei progetti in collaborazione con il Servizio Contabilità\n- Assicurare la ricezione e il coordinamento telefonico tra i vari stakeholder del progetto\n- Aiuta a migliorare le procedure amministrative e il monitoraggio della qualità\nProfilo ricercato\n- Esperienza confermata nel settore dell'edilizia o dell'ingegneria civile (amministrazione tecnica)\n- Esperienza di scrittura e ottima padronanza del francese (il tedesco è un plus)\n- Eccellente capacità organizzativa e capacità di gestire le priorità\n- Mastering strumenti di ufficio comuni (Word, Excel, Outlook)\n- Spirito di squadra, rigore e dettaglio\nVi offriamo\n- Un ambiente di lavoro stimolante e vario\n- Un team impegnato e dinamico\n- Motivazione di progetti nel settore dell'edilizia\n- Prospettive di sviluppo professionale",
+        "en": "Description\nAbout the company\nIn order to strengthen the administrative and technical team, we are looking for a technical secretary (building) for one of our clients in the Lausanne region. Your role will be essential for project monitoring, management of technical documents, and administrative support for construction drivers and management.\nDescription of post\nIn order to strengthen the administrative and technical team, we are looking for a technical secretary (building) for one of our clients in the Lausanne region. Your role will be essential for project monitoring, management of technical documents, and administrative support for construction drivers and management.\nDaily missions\n- Management and administrative monitoring of construction sites (correspondences, reports, classifications)\n- Preparation and formatting of tenders, specifications and contracts\n- Monitoring of submissions and benchmarking\n- Organization of site meetings and verbatim reporting\n- Monitoring of planning and coordination with technical teams and subcontractors\n- Management of technical documents (plans, permits, certificates, etc.)\nSpecific missions\n- Participate in the budget monitoring of the projects in collaboration with the Accounting Service\n- Ensure telephone reception and coordination among the various project stakeholders\n- Help improve administrative procedures and quality monitoring\nProfile sought\n- Experience confirmed in the building or civil engineering sector (technical administration)\n- Writing experience and excellent mastery of French (German is a plus)\n- Excellent organizational skills and ability to manage priorities\n- Mastering common office tools (Word, Excel, Outlook)\n- Team spirit, rigour and detail\nWe offer you\n- A stimulating and varied working environment\n- A committed and dynamic team\n- Motivating projects in the field of building\n- Prospects for professional development",
+        "de": "Beschreibung\nÜber das Unternehmen\nUm das administrative und technische Team zu stärken, suchen wir eine technische Sekretärin (Gebäude) für einen unserer Kunden in der Region Lausanne. Ihre Rolle wird für die Projektüberwachung, die Verwaltung technischer Dokumente und die administrative Unterstützung für Bautreiber und das Management von wesentlicher Bedeutung sein.\nBeschreibung der Post\nUm das administrative und technische Team zu stärken, suchen wir eine technische Sekretärin (Gebäude) für einen unserer Kunden in der Region Lausanne. Ihre Rolle wird für die Projektüberwachung, die Verwaltung technischer Dokumente und die administrative Unterstützung für Bautreiber und das Management von wesentlicher Bedeutung sein.\nTägliche Missionen\n- Management und administrative Überwachung von Baustellen (Korrespondenzen, Berichte, Klassifikationen)\n- Erstellung und Formatierung der Angebote, Spezifikationen und Verträge\n- Überwachung von Einreichungen und Benchmarking\n- Organisation von Sitzungen vor Ort und ausführliche Sitzungsberichte\n- Überwachung der Planung und Koordinierung mit technischen Teams und Unterauftragnehmern\n- Verwaltung technischer Dokumente (Pläne, Genehmigungen, Bescheinigungen usw.)\nBesondere Missionen\n- Beteiligen Sie sich an der Budgetüberwachung der Projekte in Zusammenarbeit mit dem Accounting Service\n- Telefonempfang und Koordination zwischen den verschiedenen Projektbeteiligten sicherstellen\n- Verbesserung der Verwaltungsverfahren und Qualitätsüberwachung\nProfil gesucht\n- Erfahrung bestätigt im Hoch- oder Tiefbau (technische Verwaltung)\n- Schreiberfahrung und ausgezeichnete Beherrschung von Französisch (Deutsch ist ein Plus)\n- Hervorragende organisatorische Fähigkeiten und Fähigkeit, Prioritäten zu verwalten\n- Beherrschen von gängigen Office-Tools (Word, Excel, Outlook)\n- Teamgeist, Strenge und Details\nWir bieten Ihnen\n- Ein anregendes und abwechslungsreiches Arbeitsumfeld\n- Ein engagiertes und dynamisches Team\n- Motivierende Projekte im Bereich Bauen\n- Perspektiven für die berufliche Entwicklung",
+        "fr": "Description\nÀ propos de l'entreprise\nAfin de renforcer l’équipe administrative et technique, nous recherchons pour l’un de nos clients de la région de Lausanne une Secrétaire technique (bâtiment) . Votre rôle sera essentiel pour assurer le suivi des projets, la gestion des documents techniques, ainsi que le soutien administratif aux conducteurs de travaux et à la direction.\nDescription du poste\nAfin de renforcer l’équipe administrative et technique, nous recherchons pour l’un de nos clients de la région de Lausanne une Secrétaire technique (bâtiment) . Votre rôle sera essentiel pour assurer le suivi des projets, la gestion des documents techniques, ainsi que le soutien administratif aux conducteurs de travaux et à la direction.\nMissions au quotidien\n- Gestion et suivi administratif des chantiers (correspondances, rapports, classements)\n- Préparation et mise en forme des appels d’offres, devis et contrats\n- Suivi des soumissions et établissement de comparatifs\n- Organisation des réunions de chantier et rédaction de procès-verbaux\n- Suivi des plannings et coordination avec les équipes techniques et les sous-traitants\n- Gestion des documents techniques (plans, permis, attestations, etc.)\nMissions ponctuelles\n- Participer au suivi budgétaire des chantiers en collaboration avec le service comptable\n- Assurer l’accueil téléphonique et la coordination entre les différents intervenants du projet\n- Contribuer à l’amélioration des procédures administratives et au suivi qualité\nProfil recherché\n- Expérience confirmée dans le secteur du bâtiment ou génie civil (administration technique)\n- Aisance rédactionnelle et excellente maîtrise du français (l’allemand est un plus)\n- Excellentes compétences organisationnelles et capacité à gérer les priorités\n- Maîtrise des outils bureautiques usuels (Word, Excel, Outlook)\n- Esprit d’équipe, rigueur et sens du détail\nNous vous offrons\n- Un environnement de travail stimulant et varié\n- Une équipe engagée et dynamique\n- Des projets motivants dans le domaine du bâtiment\n- Des perspectives de développement professionnel"
+      },
+      "location": "Lausanne, VD",
+      "canton": "VD",
+      "url": "https://jobmatchpro.ch/jobs/secretaire-technique",
+      "source": "JobMatch Pro Sàrl Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-24T21:46:06.457Z",
+      "addressLocality": "Lausanne",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1003",
+      "streetAddress": "Lausanne",
+      "category": "Tecnica",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-14T14:18:27+01:00",
+      "postedDate": "2026-11-14T14:18:27+01:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobmatchpro.ch/jobs/secretaire-technique",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "secretaire-technique-h-f-lausanne-vd-jobmatchpro-ch-ch",
+        "secretaire-technique-h-f-jobmatch-pro-sarl-lausanne"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "secretaire-technique-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        ],
+        "en": [
+          "secretaire-technique-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        ],
+        "de": [
+          "secretaire-technique-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        ],
+        "fr": [
+          "secretaire-technique-h-f-jobmatch-pro-sarl-lausanne"
+        ]
+      },
+      "firstSeenAt": "2026-12-07T21:51:52.292Z",
+      "salaryMin": 69000,
+      "salaryMax": 101000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 69000,
+          "maxValue": 101000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-12T21:46:06.457Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "jobmatchpro-ch-36d9ab065fa3",
+      "slug": "carpenter-cfc-m-f-jobmatch-pro-sarl-vevey",
+      "slugByLocale": {
+        "it": "carpenter-cfc-m-f-jobmatch-pro-sarl-vevey",
+        "en": "cfc-carpenter-m-f-jobmatch-pro-sarl-vevey",
+        "de": "cfc-tischler-m-w-jobmatch-pro-sarl-vevey",
+        "fr": "charpentier-cfc-h-f-vevey-vd-jobmatchpro-ch-ch"
+      },
+      "company": "JobMatch Pro Sàrl",
+      "companyKey": "jobmatchpro-ch",
+      "companyDomain": "jobmatchpro.ch",
+      "title": "Charpentier CFC (H/F)",
+      "titleByLocale": {
+        "it": "Carpenter CFC (M/F)",
+        "en": "CFC carpenter (M/F)",
+        "de": "CFC Tischler (M/W)",
+        "fr": "Charpentier CFC (H/F)"
+      },
+      "description": "Description\nRejoignez une entreprise suisse de renom spécialisée dans la construction et la rénovation en bois, qui se distingue par son savoir-faire artisanal et son engagement envers l'excellence. En tant que Charpentier, vous intégrerez une équipe dynamique et passionnée, prête à donner vie à des projets uniques et innovants.\nÀ propos de l'entreprise :\nNotre client est une entreprise suisse faisant figure de leader dans le domaine de la construction et de la rénovation d’ouvrages en bois. Présente en Suisse romande, cette société regroupe différentes structures spécialisées, ainsi qu’une équipe d’experts en charpente traditionnelle, isolation, ferblanterie, couverture et menuiserie. Ils accompagnent chaque projet depuis le design jusqu’à l’exécution, tout en valorisant une forte culture artisanale.\nVos responsabilités principales :\n- Conception et construction de structures en bois selon les plans établis\n- Rénovation et entretien d'ouvrages en bois en respectant les standards de qualité\n- Collaboration avec les différentes équipes spécialisées pour assurer la bonne progression des projets\n- Lecture et interprétation de plans techniques et dessins architecturaux\n- Respect des normes de sécurité sur le chantier et des délais impartis\n- Participation à la maintenance des outils et machines de chantier\nVotre profil :\n- CFC de charpentier ou formation équivalente\n- Expérience significative en charpente traditionnelle et en rénovation\n- Connaissance des normes de sécurité et qualité dans le secteur de la construction\n- Capacité à travailler en équipe et à communiquer avec les différents acteurs du projet\n- Sens du détail et goût pour le travail bien fait\n- Autonomie, organisation et gestion efficace du temps\nCe que nous offrons :\n- Un environnement de travail dynamique au sein d’une entreprise reconnue\n- Des projets variés et passionnants qui stimulent la créativité\n- Une ambiance de travail collaborative et respectueuse\n- Des formations continues pour le développement professionnel\nSi vous êtes prêt à relever de nouveaux défis et à apporter votre expertise à une équipe passionnée, n’hésitez pas à nous contacter pour postuler dès aujourd’hui !",
+      "descriptionByLocale": {
+        "it": "Designazione\nUnisciti a una rinomata azienda svizzera specializzata nella costruzione e nella ristrutturazione del legno, che si distingue per l'artigianato e l'impegno per l'eccellenza. Come Charpentier, si integra un team dinamico e appassionato, pronto a dare vita a progetti unici e innovativi.\nInformazioni sull'azienda:\nIl nostro cliente è un'azienda svizzera leader nella costruzione e nella ristrutturazione di opere in legno. Presente in Svizzera francofona, questa azienda riunisce varie strutture specializzate, oltre ad un team di esperti nel quadro tradizionale, isolamento, ferro da stiro, copertura e carpenteria. Essi accompagnano ogni progetto dal design all'esecuzione, valorizzando una forte cultura artigianale.\nLe vostre principali responsabilità:\n- Progettazione e costruzione di strutture in legno secondo i piani\n- Ristrutturazione e manutenzione di opere in legno secondo gli standard di qualità\n- Collaborazione con i vari team specializzati per garantire il successo dei progetti\n- Lettura e interpretazione di disegni tecnici e disegni architettonici\n- Rispetto degli standard di sicurezza del sito e delle scadenze\n- Partecipazione alla manutenzione di utensili edili e macchinari\nIl tuo profilo:\n- CFC di Carpenter o formazione equivalente\n- Esperienza significativa nella struttura tradizionale e ristrutturazione\n- Conoscenza degli standard di sicurezza e della qualità nel settore delle costruzioni\n- Capacità di lavorare come team e di comunicare con diversi attori del progetto\n- Senso di dettaglio e gusto per il lavoro ben fatto\n- Autonomia, organizzazione e gestione efficace del tempo\nCosa offriamo:\n- Un ambiente di lavoro dinamico all'interno di una società riconosciuta\n- Progetti vari ed emozionanti che stimolano la creatività\n- Un ambiente di lavoro collaborativo e rispettoso\n- Formazione continua per lo sviluppo professionale\nSe siete pronti a rispondere a nuove sfide e portare la vostra esperienza in un team appassionato, non esitate a contattarci per applicare oggi!",
+        "en": "Description\nJoin a renowned Swiss company specializing in wood construction and renovation, which stands out for its craftsmanship and commitment to excellence. As a Charpentier, you will integrate a dynamic and passionate team, ready to give life to unique and innovative projects.\nAbout the company:\nOur customer is a Swiss company leading in the construction and renovation of wooden works. Present in French-speaking Switzerland, this company brings together various specialized structures, as well as a team of experts in traditional framework, insulation, ironwork, roofing and carpentry. They accompany each project from design to execution, while enhancing a strong artisanal culture.\nYour main responsibilities:\n- Design and construction of wooden structures according to plans\n- Renovation and maintenance of wooden works according to quality standards\n- Collaboration with the various specialized teams to ensure the successful progress of the projects\n- Reading and interpreting technical drawings and architectural drawings\n- Compliance with site safety standards and deadlines\n- Participation in the maintenance of construction tools and machinery\nYour profile:\n- Carpenter's CFC or equivalent formation\n- Significant experience in traditional structure and renovation\n- Knowledge of safety standards and quality in the construction sector\n- Ability to work as a team and to communicate with different project actors\n- Sense of detail and taste for work well done\n- Autonomy, organization and effective time management\nWhat we offer:\n- A dynamic working environment within a recognised company\n- Various and exciting projects that stimulate creativity\n- A collaborative and respectful working atmosphere\n- Continuing training for professional development\nIf you are ready to meet new challenges and bring your expertise to a passionate team, don't hesitate to contact us to apply today!",
+        "de": "Beschreibung\nTreten Sie einem renommierten Schweizer Unternehmen bei, das sich auf Holzbau und -sanierung spezialisiert hat und sich durch seine Handwerkskunst und sein Engagement für Exzellenz auszeichnet. Als Charpentier integrieren Sie ein dynamisches und leidenschaftliches Team, das bereit ist, einzigartige und innovative Projekte zum Leben zu erwecken.\nÜber das Unternehmen:\nUnser Kunde ist ein Schweizer Unternehmen, das in der Konstruktion und Renovierung von Holzwerken führend ist. Dieses in der französischsprachigen Schweiz vertretene Unternehmen vereint verschiedene spezialisierte Strukturen sowie ein Team von Experten für traditionelle Rahmen, Isolierung, Eisenarbeiten, Dach- und Schreinerei. Sie begleiten jedes Projekt vom Design bis zur Ausführung und fördern gleichzeitig eine starke handwerkliche Kultur.\nIhre Hauptaufgaben:\n- Entwurf und Bau von Holzkonstruktionen nach Plänen\n- Renovierung und Instandhaltung von Holzwerken nach Qualitätsstandards\n- Zusammenarbeit mit den verschiedenen spezialisierten Teams, um den erfolgreichen Fortschritt der Projekte sicherzustellen\n- Lesen und Interpretieren von technischen Zeichnungen und Architekturzeichnungen\n- Einhaltung der Sicherheitsstandards und -fristen\n- Beteiligung an der Instandhaltung von Bauwerkzeugen und -maschinen\nIhr Profil:\n- Carpenter-FCKW oder gleichwertige Formation\n- Bedeutende Erfahrung in der traditionellen Struktur und Renovierung\n- Kenntnisse über Sicherheitsstandards und Qualität im Bausektor\n- Fähigkeit, als Team zu arbeiten und mit verschiedenen Projektakteuren zu kommunizieren\n- Sinn für Details und Geschmack für gute Arbeit\n- Autonomie, Organisation und effektives Zeitmanagement\nWas wir anbieten:\n- Ein dynamisches Arbeitsumfeld in einem anerkannten Unternehmen\n- Verschiedene und spannende Projekte, die Kreativität stimulieren\n- Eine kooperative und respektvolle Arbeitsatmosphäre\n- Weiterbildung für die berufliche Entwicklung\nWenn Sie bereit sind, sich neuen Herausforderungen zu stellen und Ihr Fachwissen in ein leidenschaftliches Team einzubringen, zögern Sie nicht, uns zu kontaktieren, um sich noch heute zu bewerben!",
+        "fr": "Description\nRejoignez une entreprise suisse de renom spécialisée dans la construction et la rénovation en bois, qui se distingue par son savoir-faire artisanal et son engagement envers l'excellence. En tant que Charpentier, vous intégrerez une équipe dynamique et passionnée, prête à donner vie à des projets uniques et innovants.\nÀ propos de l'entreprise :\nNotre client est une entreprise suisse faisant figure de leader dans le domaine de la construction et de la rénovation d’ouvrages en bois. Présente en Suisse romande, cette société regroupe différentes structures spécialisées, ainsi qu’une équipe d’experts en charpente traditionnelle, isolation, ferblanterie, couverture et menuiserie. Ils accompagnent chaque projet depuis le design jusqu’à l’exécution, tout en valorisant une forte culture artisanale.\nVos responsabilités principales :\n- Conception et construction de structures en bois selon les plans établis\n- Rénovation et entretien d'ouvrages en bois en respectant les standards de qualité\n- Collaboration avec les différentes équipes spécialisées pour assurer la bonne progression des projets\n- Lecture et interprétation de plans techniques et dessins architecturaux\n- Respect des normes de sécurité sur le chantier et des délais impartis\n- Participation à la maintenance des outils et machines de chantier\nVotre profil :\n- CFC de charpentier ou formation équivalente\n- Expérience significative en charpente traditionnelle et en rénovation\n- Connaissance des normes de sécurité et qualité dans le secteur de la construction\n- Capacité à travailler en équipe et à communiquer avec les différents acteurs du projet\n- Sens du détail et goût pour le travail bien fait\n- Autonomie, organisation et gestion efficace du temps\nCe que nous offrons :\n- Un environnement de travail dynamique au sein d’une entreprise reconnue\n- Des projets variés et passionnants qui stimulent la créativité\n- Une ambiance de travail collaborative et respectueuse\n- Des formations continues pour le développement professionnel\nSi vous êtes prêt à relever de nouveaux défis et à apporter votre expertise à une équipe passionnée, n’hésitez pas à nous contacter pour postuler dès aujourd’hui !"
+      },
+      "location": "Vevey, VD",
+      "canton": "VD",
+      "url": "https://jobmatchpro.ch/jobs/charpentier-ere-5634",
+      "source": "JobMatch Pro Sàrl Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-24T21:46:06.456Z",
+      "addressLocality": "Vevey",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1800",
+      "streetAddress": "Vevey",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-14T14:18:38+01:00",
+      "postedDate": "2026-11-14T14:18:38+01:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobmatchpro.ch/jobs/charpentier-ere-5634",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "charpentier-cfc-h-f-vevey-vd-jobmatchpro-ch-ch",
+        "charpentier-cfc-h-f-jobmatch-pro-sarl-vevey"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "charpentier-cfc-h-f-vevey-vd-jobmatchpro-ch-ch"
+        ],
+        "en": [
+          "charpentier-cfc-h-f-vevey-vd-jobmatchpro-ch-ch"
+        ],
+        "de": [
+          "charpentier-cfc-h-f-vevey-vd-jobmatchpro-ch-ch"
+        ],
+        "fr": [
+          "charpentier-cfc-h-f-jobmatch-pro-sarl-vevey"
+        ]
+      },
+      "firstSeenAt": "2026-12-07T21:51:52.297Z",
+      "salaryMin": 69000,
+      "salaryMax": 101000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 69000,
+          "maxValue": 101000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-12T21:46:06.456Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -382,7 +469,7 @@
       "url": "https://jobmatchpro.ch/jobs/ouvrier-ere-de-production-3568",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T10:38:34.768Z",
+      "crawledAt": "2026-12-24T21:46:06.456Z",
       "addressLocality": "Villeneuve",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -402,10 +489,10 @@
       "applyUrl": "https://jobmatchpro.ch/jobs/ouvrier-ere-de-production-3568",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "ouvrier-ere-de-production-villeneuve-vd-jobmatchpro-ch-ch"
+      ],
       "previousSlugsByLocale": {
-        "fr": [
-          "ouvrier-ere-de-production-villeneuve-vd-jobmatchpro-ch-ch"
-        ],
         "it": [
           "ouvrier-ere-de-production-villeneuve-vd-jobmatchpro-ch-ch"
         ],
@@ -414,11 +501,11 @@
         ],
         "de": [
           "ouvrier-ere-de-production-villeneuve-vd-jobmatchpro-ch-ch"
+        ],
+        "fr": [
+          "ouvrier-ere-de-production-villeneuve-vd-jobmatchpro-ch-ch"
         ]
       },
-      "previousSlugs": [
-        "ouvrier-ere-de-production-villeneuve-vd-jobmatchpro-ch-ch"
-      ],
       "firstSeenAt": "2026-12-07T21:51:52.299Z",
       "salaryMin": 61000,
       "salaryMax": 91000,
@@ -434,7 +521,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T10:38:34.768Z",
+      "validThrough": "2027-02-12T21:46:06.456Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -468,7 +555,7 @@
       "url": "https://jobmatchpro.ch/jobs/disponent",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T10:38:34.767Z",
+      "crawledAt": "2026-12-24T21:46:06.455Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -523,181 +610,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T10:38:34.767Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "jobmatchpro-ch-36d9ab065fa3",
-      "slug": "carpenter-cfc-m-f-jobmatch-pro-sarl-vevey",
-      "slugByLocale": {
-        "it": "carpenter-cfc-m-f-jobmatch-pro-sarl-vevey",
-        "en": "cfc-carpenter-m-f-jobmatch-pro-sarl-vevey",
-        "de": "cfc-tischler-m-w-jobmatch-pro-sarl-vevey",
-        "fr": "charpentier-cfc-h-f-vevey-vd-jobmatchpro-ch-ch"
-      },
-      "company": "JobMatch Pro Sàrl",
-      "companyKey": "jobmatchpro-ch",
-      "companyDomain": "jobmatchpro.ch",
-      "title": "Charpentier CFC (H/F)",
-      "titleByLocale": {
-        "it": "Carpenter CFC (M/F)",
-        "en": "CFC carpenter (M/F)",
-        "de": "CFC Tischler (M/W)",
-        "fr": "Charpentier CFC (H/F)"
-      },
-      "description": "Description\nRejoignez une entreprise suisse de renom spécialisée dans la construction et la rénovation en bois, qui se distingue par son savoir-faire artisanal et son engagement envers l'excellence. En tant que Charpentier, vous intégrerez une équipe dynamique et passionnée, prête à donner vie à des projets uniques et innovants.\nÀ propos de l'entreprise :\nNotre client est une entreprise suisse faisant figure de leader dans le domaine de la construction et de la rénovation d’ouvrages en bois. Présente en Suisse romande, cette société regroupe différentes structures spécialisées, ainsi qu’une équipe d’experts en charpente traditionnelle, isolation, ferblanterie, couverture et menuiserie. Ils accompagnent chaque projet depuis le design jusqu’à l’exécution, tout en valorisant une forte culture artisanale.\nVos responsabilités principales :\n- Conception et construction de structures en bois selon les plans établis\n- Rénovation et entretien d'ouvrages en bois en respectant les standards de qualité\n- Collaboration avec les différentes équipes spécialisées pour assurer la bonne progression des projets\n- Lecture et interprétation de plans techniques et dessins architecturaux\n- Respect des normes de sécurité sur le chantier et des délais impartis\n- Participation à la maintenance des outils et machines de chantier\nVotre profil :\n- CFC de charpentier ou formation équivalente\n- Expérience significative en charpente traditionnelle et en rénovation\n- Connaissance des normes de sécurité et qualité dans le secteur de la construction\n- Capacité à travailler en équipe et à communiquer avec les différents acteurs du projet\n- Sens du détail et goût pour le travail bien fait\n- Autonomie, organisation et gestion efficace du temps\nCe que nous offrons :\n- Un environnement de travail dynamique au sein d’une entreprise reconnue\n- Des projets variés et passionnants qui stimulent la créativité\n- Une ambiance de travail collaborative et respectueuse\n- Des formations continues pour le développement professionnel\nSi vous êtes prêt à relever de nouveaux défis et à apporter votre expertise à une équipe passionnée, n’hésitez pas à nous contacter pour postuler dès aujourd’hui !",
-      "descriptionByLocale": {
-        "it": "Designazione\nUnisciti a una rinomata azienda svizzera specializzata nella costruzione e nella ristrutturazione del legno, che si distingue per l'artigianato e l'impegno per l'eccellenza. Come Charpentier, si integra un team dinamico e appassionato, pronto a dare vita a progetti unici e innovativi.\nInformazioni sull'azienda:\nIl nostro cliente è un'azienda svizzera leader nella costruzione e nella ristrutturazione di opere in legno. Presente in Svizzera francofona, questa azienda riunisce varie strutture specializzate, oltre ad un team di esperti nel quadro tradizionale, isolamento, ferro da stiro, copertura e carpenteria. Essi accompagnano ogni progetto dal design all'esecuzione, valorizzando una forte cultura artigianale.\nLe vostre principali responsabilità:\n- Progettazione e costruzione di strutture in legno secondo i piani\n- Ristrutturazione e manutenzione di opere in legno secondo gli standard di qualità\n- Collaborazione con i vari team specializzati per garantire il successo dei progetti\n- Lettura e interpretazione di disegni tecnici e disegni architettonici\n- Rispetto degli standard di sicurezza del sito e delle scadenze\n- Partecipazione alla manutenzione di utensili edili e macchinari\nIl tuo profilo:\n- CFC di Carpenter o formazione equivalente\n- Esperienza significativa nella struttura tradizionale e ristrutturazione\n- Conoscenza degli standard di sicurezza e della qualità nel settore delle costruzioni\n- Capacità di lavorare come team e di comunicare con diversi attori del progetto\n- Senso di dettaglio e gusto per il lavoro ben fatto\n- Autonomia, organizzazione e gestione efficace del tempo\nCosa offriamo:\n- Un ambiente di lavoro dinamico all'interno di una società riconosciuta\n- Progetti vari ed emozionanti che stimolano la creatività\n- Un ambiente di lavoro collaborativo e rispettoso\n- Formazione continua per lo sviluppo professionale\nSe siete pronti a rispondere a nuove sfide e portare la vostra esperienza in un team appassionato, non esitate a contattarci per applicare oggi!",
-        "en": "Description\nJoin a renowned Swiss company specializing in wood construction and renovation, which stands out for its craftsmanship and commitment to excellence. As a Charpentier, you will integrate a dynamic and passionate team, ready to give life to unique and innovative projects.\nAbout the company:\nOur customer is a Swiss company leading in the construction and renovation of wooden works. Present in French-speaking Switzerland, this company brings together various specialized structures, as well as a team of experts in traditional framework, insulation, ironwork, roofing and carpentry. They accompany each project from design to execution, while enhancing a strong artisanal culture.\nYour main responsibilities:\n- Design and construction of wooden structures according to plans\n- Renovation and maintenance of wooden works according to quality standards\n- Collaboration with the various specialized teams to ensure the successful progress of the projects\n- Reading and interpreting technical drawings and architectural drawings\n- Compliance with site safety standards and deadlines\n- Participation in the maintenance of construction tools and machinery\nYour profile:\n- Carpenter's CFC or equivalent formation\n- Significant experience in traditional structure and renovation\n- Knowledge of safety standards and quality in the construction sector\n- Ability to work as a team and to communicate with different project actors\n- Sense of detail and taste for work well done\n- Autonomy, organization and effective time management\nWhat we offer:\n- A dynamic working environment within a recognised company\n- Various and exciting projects that stimulate creativity\n- A collaborative and respectful working atmosphere\n- Continuing training for professional development\nIf you are ready to meet new challenges and bring your expertise to a passionate team, don't hesitate to contact us to apply today!",
-        "de": "Beschreibung\nTreten Sie einem renommierten Schweizer Unternehmen bei, das sich auf Holzbau und -sanierung spezialisiert hat und sich durch seine Handwerkskunst und sein Engagement für Exzellenz auszeichnet. Als Charpentier integrieren Sie ein dynamisches und leidenschaftliches Team, das bereit ist, einzigartige und innovative Projekte zum Leben zu erwecken.\nÜber das Unternehmen:\nUnser Kunde ist ein Schweizer Unternehmen, das in der Konstruktion und Renovierung von Holzwerken führend ist. Dieses in der französischsprachigen Schweiz vertretene Unternehmen vereint verschiedene spezialisierte Strukturen sowie ein Team von Experten für traditionelle Rahmen, Isolierung, Eisenarbeiten, Dach- und Schreinerei. Sie begleiten jedes Projekt vom Design bis zur Ausführung und fördern gleichzeitig eine starke handwerkliche Kultur.\nIhre Hauptaufgaben:\n- Entwurf und Bau von Holzkonstruktionen nach Plänen\n- Renovierung und Instandhaltung von Holzwerken nach Qualitätsstandards\n- Zusammenarbeit mit den verschiedenen spezialisierten Teams, um den erfolgreichen Fortschritt der Projekte sicherzustellen\n- Lesen und Interpretieren von technischen Zeichnungen und Architekturzeichnungen\n- Einhaltung der Sicherheitsstandards und -fristen\n- Beteiligung an der Instandhaltung von Bauwerkzeugen und -maschinen\nIhr Profil:\n- Carpenter-FCKW oder gleichwertige Formation\n- Bedeutende Erfahrung in der traditionellen Struktur und Renovierung\n- Kenntnisse über Sicherheitsstandards und Qualität im Bausektor\n- Fähigkeit, als Team zu arbeiten und mit verschiedenen Projektakteuren zu kommunizieren\n- Sinn für Details und Geschmack für gute Arbeit\n- Autonomie, Organisation und effektives Zeitmanagement\nWas wir anbieten:\n- Ein dynamisches Arbeitsumfeld in einem anerkannten Unternehmen\n- Verschiedene und spannende Projekte, die Kreativität stimulieren\n- Eine kooperative und respektvolle Arbeitsatmosphäre\n- Weiterbildung für die berufliche Entwicklung\nWenn Sie bereit sind, sich neuen Herausforderungen zu stellen und Ihr Fachwissen in ein leidenschaftliches Team einzubringen, zögern Sie nicht, uns zu kontaktieren, um sich noch heute zu bewerben!",
-        "fr": "Description\nRejoignez une entreprise suisse de renom spécialisée dans la construction et la rénovation en bois, qui se distingue par son savoir-faire artisanal et son engagement envers l'excellence. En tant que Charpentier, vous intégrerez une équipe dynamique et passionnée, prête à donner vie à des projets uniques et innovants.\nÀ propos de l'entreprise :\nNotre client est une entreprise suisse faisant figure de leader dans le domaine de la construction et de la rénovation d’ouvrages en bois. Présente en Suisse romande, cette société regroupe différentes structures spécialisées, ainsi qu’une équipe d’experts en charpente traditionnelle, isolation, ferblanterie, couverture et menuiserie. Ils accompagnent chaque projet depuis le design jusqu’à l’exécution, tout en valorisant une forte culture artisanale.\nVos responsabilités principales :\n- Conception et construction de structures en bois selon les plans établis\n- Rénovation et entretien d'ouvrages en bois en respectant les standards de qualité\n- Collaboration avec les différentes équipes spécialisées pour assurer la bonne progression des projets\n- Lecture et interprétation de plans techniques et dessins architecturaux\n- Respect des normes de sécurité sur le chantier et des délais impartis\n- Participation à la maintenance des outils et machines de chantier\nVotre profil :\n- CFC de charpentier ou formation équivalente\n- Expérience significative en charpente traditionnelle et en rénovation\n- Connaissance des normes de sécurité et qualité dans le secteur de la construction\n- Capacité à travailler en équipe et à communiquer avec les différents acteurs du projet\n- Sens du détail et goût pour le travail bien fait\n- Autonomie, organisation et gestion efficace du temps\nCe que nous offrons :\n- Un environnement de travail dynamique au sein d’une entreprise reconnue\n- Des projets variés et passionnants qui stimulent la créativité\n- Une ambiance de travail collaborative et respectueuse\n- Des formations continues pour le développement professionnel\nSi vous êtes prêt à relever de nouveaux défis et à apporter votre expertise à une équipe passionnée, n’hésitez pas à nous contacter pour postuler dès aujourd’hui !"
-      },
-      "location": "Vevey, VD",
-      "canton": "VD",
-      "url": "https://jobmatchpro.ch/jobs/charpentier-ere-5634",
-      "source": "JobMatch Pro Sàrl Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-24T10:38:34.767Z",
-      "addressLocality": "Vevey",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1800",
-      "streetAddress": "Vevey",
-      "category": "engineering",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-14T14:18:38+01:00",
-      "postedDate": "2026-11-14T14:18:38+01:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobmatchpro.ch/jobs/charpentier-ere-5634",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "charpentier-cfc-h-f-vevey-vd-jobmatchpro-ch-ch",
-        "charpentier-cfc-h-f-jobmatch-pro-sarl-vevey"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "charpentier-cfc-h-f-vevey-vd-jobmatchpro-ch-ch"
-        ],
-        "en": [
-          "charpentier-cfc-h-f-vevey-vd-jobmatchpro-ch-ch"
-        ],
-        "de": [
-          "charpentier-cfc-h-f-vevey-vd-jobmatchpro-ch-ch"
-        ],
-        "fr": [
-          "charpentier-cfc-h-f-jobmatch-pro-sarl-vevey"
-        ]
-      },
-      "firstSeenAt": "2026-12-07T21:51:52.297Z",
-      "salaryMin": 69000,
-      "salaryMax": 101000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69000,
-          "maxValue": 101000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T10:38:34.767Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "jobmatchpro-ch-67dad5ee5682",
-      "slug": "painter-di-costruzione-cfc-m-f-jobmatch-pro-sarl-lausanne",
-      "slugByLocale": {
-        "it": "painter-di-costruzione-cfc-m-f-jobmatch-pro-sarl-lausanne",
-        "en": "building-painter-cfc-m-f-jobmatch-pro-sarl-lausanne",
-        "de": "baumaler-cfc-m-w-jobmatch-pro-sarl-lausanne",
-        "fr": "peintre-en-batiment-cfc-h-f-lausanne-vd-jobmatchpro-ch-ch"
-      },
-      "company": "JobMatch Pro Sàrl",
-      "companyKey": "jobmatchpro-ch",
-      "companyDomain": "jobmatchpro.ch",
-      "title": "Peintre en bâtiment CFC (H/F)",
-      "titleByLocale": {
-        "it": "Painter di costruzione CFC (M/F)",
-        "en": "Building Painter CFC (M/F)",
-        "de": "Baumaler CFC (M/W)",
-        "fr": "Peintre en bâtiment CFC (H/F)"
-      },
-      "description": "Description\nRejoignez une entreprise dynamique spécialisée dans la peinture et la rénovation, qui valorise le savoir-faire artisanal et dont l’expertise est reconnue dans toute la Suisse romande.\nEn tant que peintre en bâtiment, vous aurez l’opportunité de participer à des projets variés allant de la finition intérieure à des chantiers d’envergure, tout en évoluant dans un environnement de travail coopératif et stimulant.\nÀ propos de l'entreprise\nNotre client est une société renommée dans le secteur de la peinture, plâtrerie et rénovation du second œuvre. En offrant des services de qualité aux particuliers et professionnels, l'entreprise se distingue par sa rigueur et son engagement à réaliser des projets de qualité.\nAfin de compléter son équipe, elle recherche activement plusieurs Peintres en bâtiment CFC (H/F).\nVos responsabilités principales :\n- Préparer les surfaces à peindre en nettoyant, ponçant et enduisant si nécessaire.\n- Appliquer les couches de peinture, vernis ou laques en respectant les normes de qualité.\n- Collaborer avec les équipes sur site pour garantir un résultat conforme aux attentes du client.\n- Respecter les délais impartis et la sécurité sur le lieu de travail.\n- Effectuer les inspections sur les chantiers pour s'assurer de la qualité des travaux réalisés.\nVotre profil :\n- CFC de peintre en bâtiment ou équivalent.\n- Expérience préalable en tant que peintre en bâtiment ou dans un rôle similaire.\n- Maîtrise des techniques de peinture et des matériaux utilisés.\n- Capacité à travailler de manière autonome.\n- Sens du détail et souci de la qualité dans le travail fourni.\n- Permis de conduire valide = un plus.\nCe que nous offrons :\n- Une intégration rapide dans une équipe dynamique et conviviale.\n- Des projets variés qui vous permettront d’exprimer pleinement votre créativité.\n- Un environnement de travail sécurisé avec une attention particulière à la santé et sécurité.\n- Des possibilités de formation continue pour développer vos compétences.\nN'attendez plus, postulez dès maintenant pour faire partie d'une équipe passionnée ! Envoyez-nous votre candidature et saisissez l’opportunité de booster votre carrière.",
-      "descriptionByLocale": {
-        "it": "Designazione\nUnisciti a una società dinamica specializzata nella pittura e nella ristrutturazione, che valorizza il know-how artigianale e la cui esperienza è riconosciuta in tutta la Svizzera francofona.\nIn qualità di pittore edilizio, avrete l'opportunità di partecipare a vari progetti che vanno dalla finitura interna ai grandi cantieri, evolvendosi in un ambiente di lavoro cooperativo e stimolante.\nInformazioni sull'azienda\nIl nostro cliente è una rinomata azienda nella pittura, intonaco e ristrutturazione del secondo lavoro. Offrendo servizi di qualità a individui e professionisti, l'azienda si distingue per il suo rigore e l'impegno a fornire progetti di qualità.\nPer completare il suo team, è attivamente alla ricerca di diversi CFC (M/F) Building Painters.\nLe vostre principali responsabilità:\n- Preparare le superfici da verniciare con pulizia, levigatura e rivestimento se necessario.\n- Applicare strati di vernice, vernice o laccato secondo standard di qualità.\n- Lavora con i team in loco per garantire un risultato che soddisfi le aspettative dei clienti.\n- Rispetta le scadenze e la sicurezza sul lavoro.\n- Condurre ispezioni del sito per garantire la qualità del lavoro svolto.\nIl tuo profilo:\n- Pittore CFC in costruzione o equivalente.\n- Esperienza prioritaria come pittore edilizio o in un ruolo simile.\n- Mastery di tecniche di pittura e materiali utilizzati.\n- Capacità di lavorare in modo indipendente.\n- Senso di dettaglio e preoccupazione per la qualità nel lavoro fornito.\n- Patente di guida valida = uno più.\nCosa offriamo:\n- Rapida integrazione in un team dinamico e amichevole.\n- Diversi progetti che vi permetteranno di esprimere pienamente la vostra creatività.\n- Un ambiente di lavoro sicuro con particolare attenzione alla salute e alla sicurezza.\n- Proseguendo opportunità di formazione per sviluppare le vostre competenze.\nNon aspettare, applicare ora per essere parte di una squadra appassionata! Inviaci la tua domanda e approfitta dell'opportunità di migliorare la tua carriera.",
-        "en": "Description\nJoin a dynamic company specializing in painting and renovation, which values artisanal know-how and whose expertise is recognized throughout French-speaking Switzerland.\nAs a building painter, you will have the opportunity to participate in various projects ranging from interior finishing to large-scale construction sites, while evolving in a cooperative and stimulating working environment.\nAbout the company\nOur client is a renowned company in the painting, plastering and renovation of the second work. By offering quality services to individuals and professionals, the company stands out for its rigour and commitment to delivering quality projects.\nTo complement her team, she is actively searching for several CFC (M/F) Building Painters.\nYour main responsibilities:\n- Prepare the surfaces to be painted by cleaning, sanding and coating if necessary.\n- Apply paint, varnish or lacquer layers according to quality standards.\n- Work with on-site teams to ensure a result that meets customer expectations.\n- Respect deadlines and safety at work.\n- Conduct site inspections to ensure the quality of the work performed.\nYour profile:\n- Painter CFC in building or equivalent.\n- Prior experience as a building painter or in a similar role.\n- Mastery of painting techniques and materials used.\n- Ability to work independently.\n- Sense of detail and concern for quality in the work provided.\n- Valid driver's license = one plus.\nWhat we offer:\n- Fast integration into a dynamic and friendly team.\n- Various projects that will allow you to fully express your creativity.\n- A secure working environment with particular attention to health and safety.\n- Continuing training opportunities to develop your skills.\nDon't wait, apply now to be part of a passionate team! Send us your application and take the opportunity to boost your career.",
-        "de": "Beschreibung\nTreten Sie einem dynamischen Unternehmen bei, das sich auf Malerei und Renovierung spezialisiert hat, das auf handwerkliches Know-how Wert legt und dessen Expertise in der gesamten französischsprachigen Schweiz anerkannt ist.\nAls Baumaler haben Sie die Möglichkeit, an verschiedenen Projekten teilzunehmen, von der Innenausstattung bis hin zu großen Baustellen, während Sie sich in einem kooperativen und anregenden Arbeitsumfeld entwickeln.\nÜber das Unternehmen\nUnser Kunde ist ein renommiertes Unternehmen in der Malerei, Verputzung und Renovierung des zweiten Werks. Durch das Angebot qualitativ hochwertiger Dienstleistungen für Einzelpersonen und Fachleute zeichnet sich das Unternehmen durch seine Strenge und sein Engagement für Qualitätsprojekte aus.\nUm ihr Team zu ergänzen, sucht sie aktiv nach mehreren CFC (M/W) Building Painters.\nIhre Hauptaufgaben:\n- Bereiten Sie die zu lackierenden Oberflächen gegebenenfalls durch Reinigen, Schleifen und Beschichten vor.\n- Anstrich-, Lack- oder Lackschichten nach Qualitätsstandards auftragen.\n- Arbeiten Sie mit Teams vor Ort zusammen, um ein Ergebnis sicherzustellen, das den Erwartungen der Kunden entspricht.\n- Einhaltung von Fristen und Sicherheit am Arbeitsplatz.\n- Durchführung von Inspektionen vor Ort, um die Qualität der durchgeführten Arbeiten zu gewährleisten.\nIhr Profil:\n- Maler CFC im Gebäude oder gleichwertig.\n- Vorerfahrung als Baumaler oder in einer ähnlichen Rolle.\n- Beherrschung der Maltechniken und verwendeten Materialien.\n- Fähigkeit, unabhängig zu arbeiten.\n- Sinn für Details und Sorge um Qualität in der geleisteten Arbeit.\n- Gültiger Führerschein = ein Plus.\nWas wir anbieten:\n- Schnelle Integration in ein dynamisches und freundliches Team.\n- Verschiedene Projekte, die es Ihnen ermöglichen, Ihre Kreativität vollständig auszudrücken.\n- Ein sicheres Arbeitsumfeld mit besonderem Augenmerk auf Gesundheit und Sicherheit.\n- Weiterbildungsmöglichkeiten, um Ihre Fähigkeiten zu entwickeln.\nWarten Sie nicht, bewerben Sie sich jetzt, um Teil eines leidenschaftlichen Teams zu sein! Schicken Sie uns Ihre Bewerbung und nutzen Sie die Gelegenheit, Ihre Karriere zu steigern.",
-        "fr": "Description\nRejoignez une entreprise dynamique spécialisée dans la peinture et la rénovation, qui valorise le savoir-faire artisanal et dont l’expertise est reconnue dans toute la Suisse romande.\nEn tant que peintre en bâtiment, vous aurez l’opportunité de participer à des projets variés allant de la finition intérieure à des chantiers d’envergure, tout en évoluant dans un environnement de travail coopératif et stimulant.\nÀ propos de l'entreprise\nNotre client est une société renommée dans le secteur de la peinture, plâtrerie et rénovation du second œuvre. En offrant des services de qualité aux particuliers et professionnels, l'entreprise se distingue par sa rigueur et son engagement à réaliser des projets de qualité.\nAfin de compléter son équipe, elle recherche activement plusieurs Peintres en bâtiment CFC (H/F).\nVos responsabilités principales :\n- Préparer les surfaces à peindre en nettoyant, ponçant et enduisant si nécessaire.\n- Appliquer les couches de peinture, vernis ou laques en respectant les normes de qualité.\n- Collaborer avec les équipes sur site pour garantir un résultat conforme aux attentes du client.\n- Respecter les délais impartis et la sécurité sur le lieu de travail.\n- Effectuer les inspections sur les chantiers pour s'assurer de la qualité des travaux réalisés.\nVotre profil :\n- CFC de peintre en bâtiment ou équivalent.\n- Expérience préalable en tant que peintre en bâtiment ou dans un rôle similaire.\n- Maîtrise des techniques de peinture et des matériaux utilisés.\n- Capacité à travailler de manière autonome.\n- Sens du détail et souci de la qualité dans le travail fourni.\n- Permis de conduire valide = un plus.\nCe que nous offrons :\n- Une intégration rapide dans une équipe dynamique et conviviale.\n- Des projets variés qui vous permettront d’exprimer pleinement votre créativité.\n- Un environnement de travail sécurisé avec une attention particulière à la santé et sécurité.\n- Des possibilités de formation continue pour développer vos compétences.\nN'attendez plus, postulez dès maintenant pour faire partie d'une équipe passionnée ! Envoyez-nous votre candidature et saisissez l’opportunité de booster votre carrière."
-      },
-      "location": "Lausanne, VD",
-      "canton": "VD",
-      "url": "https://jobmatchpro.ch/jobs/peintre-en-batiment-5657",
-      "source": "JobMatch Pro Sàrl Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-24T10:38:34.766Z",
-      "addressLocality": "Lausanne",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1003",
-      "streetAddress": "Lausanne",
-      "category": "engineering",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-14T14:18:46+01:00",
-      "postedDate": "2026-11-14T14:18:46+01:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobmatchpro.ch/jobs/peintre-en-batiment-5657",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "peintre-en-batiment-cfc-h-f-lausanne-vd-jobmatchpro-ch-ch",
-        "peintre-en-batiment-cfc-h-f-jobmatch-pro-sarl-lausanne"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "peintre-en-batiment-cfc-h-f-lausanne-vd-jobmatchpro-ch-ch"
-        ],
-        "en": [
-          "peintre-en-batiment-cfc-h-f-lausanne-vd-jobmatchpro-ch-ch"
-        ],
-        "de": [
-          "peintre-en-batiment-cfc-h-f-lausanne-vd-jobmatchpro-ch-ch"
-        ],
-        "fr": [
-          "peintre-en-batiment-cfc-h-f-jobmatch-pro-sarl-lausanne"
-        ]
-      },
-      "firstSeenAt": "2026-12-07T21:51:52.294Z",
-      "salaryMin": 69000,
-      "salaryMax": 101000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69000,
-          "maxValue": 101000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T10:38:34.766Z",
+      "validThrough": "2027-02-12T21:46:06.455Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -731,7 +644,7 @@
       "url": "https://jobmatchpro.ch/jobs/paysagiste-cfc-h-f",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T10:38:34.766Z",
+      "crawledAt": "2026-12-24T21:46:06.454Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -784,7 +697,94 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T10:38:34.766Z",
+      "validThrough": "2027-02-12T21:46:06.454Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "jobmatchpro-ch-67dad5ee5682",
+      "slug": "painter-di-costruzione-cfc-m-f-jobmatch-pro-sarl-lausanne",
+      "slugByLocale": {
+        "it": "painter-di-costruzione-cfc-m-f-jobmatch-pro-sarl-lausanne",
+        "en": "building-painter-cfc-m-f-jobmatch-pro-sarl-lausanne",
+        "de": "baumaler-cfc-m-w-jobmatch-pro-sarl-lausanne",
+        "fr": "peintre-en-batiment-cfc-h-f-lausanne-vd-jobmatchpro-ch-ch"
+      },
+      "company": "JobMatch Pro Sàrl",
+      "companyKey": "jobmatchpro-ch",
+      "companyDomain": "jobmatchpro.ch",
+      "title": "Peintre en bâtiment CFC (H/F)",
+      "titleByLocale": {
+        "it": "Painter di costruzione CFC (M/F)",
+        "en": "Building Painter CFC (M/F)",
+        "de": "Baumaler CFC (M/W)",
+        "fr": "Peintre en bâtiment CFC (H/F)"
+      },
+      "description": "Description\nRejoignez une entreprise dynamique spécialisée dans la peinture et la rénovation, qui valorise le savoir-faire artisanal et dont l’expertise est reconnue dans toute la Suisse romande.\nEn tant que peintre en bâtiment, vous aurez l’opportunité de participer à des projets variés allant de la finition intérieure à des chantiers d’envergure, tout en évoluant dans un environnement de travail coopératif et stimulant.\nÀ propos de l'entreprise\nNotre client est une société renommée dans le secteur de la peinture, plâtrerie et rénovation du second œuvre. En offrant des services de qualité aux particuliers et professionnels, l'entreprise se distingue par sa rigueur et son engagement à réaliser des projets de qualité.\nAfin de compléter son équipe, elle recherche activement plusieurs Peintres en bâtiment CFC (H/F).\nVos responsabilités principales :\n- Préparer les surfaces à peindre en nettoyant, ponçant et enduisant si nécessaire.\n- Appliquer les couches de peinture, vernis ou laques en respectant les normes de qualité.\n- Collaborer avec les équipes sur site pour garantir un résultat conforme aux attentes du client.\n- Respecter les délais impartis et la sécurité sur le lieu de travail.\n- Effectuer les inspections sur les chantiers pour s'assurer de la qualité des travaux réalisés.\nVotre profil :\n- CFC de peintre en bâtiment ou équivalent.\n- Expérience préalable en tant que peintre en bâtiment ou dans un rôle similaire.\n- Maîtrise des techniques de peinture et des matériaux utilisés.\n- Capacité à travailler de manière autonome.\n- Sens du détail et souci de la qualité dans le travail fourni.\n- Permis de conduire valide = un plus.\nCe que nous offrons :\n- Une intégration rapide dans une équipe dynamique et conviviale.\n- Des projets variés qui vous permettront d’exprimer pleinement votre créativité.\n- Un environnement de travail sécurisé avec une attention particulière à la santé et sécurité.\n- Des possibilités de formation continue pour développer vos compétences.\nN'attendez plus, postulez dès maintenant pour faire partie d'une équipe passionnée ! Envoyez-nous votre candidature et saisissez l’opportunité de booster votre carrière.",
+      "descriptionByLocale": {
+        "it": "Designazione\nUnisciti a una società dinamica specializzata nella pittura e nella ristrutturazione, che valorizza il know-how artigianale e la cui esperienza è riconosciuta in tutta la Svizzera francofona.\nIn qualità di pittore edilizio, avrete l'opportunità di partecipare a vari progetti che vanno dalla finitura interna ai grandi cantieri, evolvendosi in un ambiente di lavoro cooperativo e stimolante.\nInformazioni sull'azienda\nIl nostro cliente è una rinomata azienda nella pittura, intonaco e ristrutturazione del secondo lavoro. Offrendo servizi di qualità a individui e professionisti, l'azienda si distingue per il suo rigore e l'impegno a fornire progetti di qualità.\nPer completare il suo team, è attivamente alla ricerca di diversi CFC (M/F) Building Painters.\nLe vostre principali responsabilità:\n- Preparare le superfici da verniciare con pulizia, levigatura e rivestimento se necessario.\n- Applicare strati di vernice, vernice o laccato secondo standard di qualità.\n- Lavora con i team in loco per garantire un risultato che soddisfi le aspettative dei clienti.\n- Rispetta le scadenze e la sicurezza sul lavoro.\n- Condurre ispezioni del sito per garantire la qualità del lavoro svolto.\nIl tuo profilo:\n- Pittore CFC in costruzione o equivalente.\n- Esperienza prioritaria come pittore edilizio o in un ruolo simile.\n- Mastery di tecniche di pittura e materiali utilizzati.\n- Capacità di lavorare in modo indipendente.\n- Senso di dettaglio e preoccupazione per la qualità nel lavoro fornito.\n- Patente di guida valida = uno più.\nCosa offriamo:\n- Rapida integrazione in un team dinamico e amichevole.\n- Diversi progetti che vi permetteranno di esprimere pienamente la vostra creatività.\n- Un ambiente di lavoro sicuro con particolare attenzione alla salute e alla sicurezza.\n- Proseguendo opportunità di formazione per sviluppare le vostre competenze.\nNon aspettare, applicare ora per essere parte di una squadra appassionata! Inviaci la tua domanda e approfitta dell'opportunità di migliorare la tua carriera.",
+        "en": "Description\nJoin a dynamic company specializing in painting and renovation, which values artisanal know-how and whose expertise is recognized throughout French-speaking Switzerland.\nAs a building painter, you will have the opportunity to participate in various projects ranging from interior finishing to large-scale construction sites, while evolving in a cooperative and stimulating working environment.\nAbout the company\nOur client is a renowned company in the painting, plastering and renovation of the second work. By offering quality services to individuals and professionals, the company stands out for its rigour and commitment to delivering quality projects.\nTo complement her team, she is actively searching for several CFC (M/F) Building Painters.\nYour main responsibilities:\n- Prepare the surfaces to be painted by cleaning, sanding and coating if necessary.\n- Apply paint, varnish or lacquer layers according to quality standards.\n- Work with on-site teams to ensure a result that meets customer expectations.\n- Respect deadlines and safety at work.\n- Conduct site inspections to ensure the quality of the work performed.\nYour profile:\n- Painter CFC in building or equivalent.\n- Prior experience as a building painter or in a similar role.\n- Mastery of painting techniques and materials used.\n- Ability to work independently.\n- Sense of detail and concern for quality in the work provided.\n- Valid driver's license = one plus.\nWhat we offer:\n- Fast integration into a dynamic and friendly team.\n- Various projects that will allow you to fully express your creativity.\n- A secure working environment with particular attention to health and safety.\n- Continuing training opportunities to develop your skills.\nDon't wait, apply now to be part of a passionate team! Send us your application and take the opportunity to boost your career.",
+        "de": "Beschreibung\nTreten Sie einem dynamischen Unternehmen bei, das sich auf Malerei und Renovierung spezialisiert hat, das auf handwerkliches Know-how Wert legt und dessen Expertise in der gesamten französischsprachigen Schweiz anerkannt ist.\nAls Baumaler haben Sie die Möglichkeit, an verschiedenen Projekten teilzunehmen, von der Innenausstattung bis hin zu großen Baustellen, während Sie sich in einem kooperativen und anregenden Arbeitsumfeld entwickeln.\nÜber das Unternehmen\nUnser Kunde ist ein renommiertes Unternehmen in der Malerei, Verputzung und Renovierung des zweiten Werks. Durch das Angebot qualitativ hochwertiger Dienstleistungen für Einzelpersonen und Fachleute zeichnet sich das Unternehmen durch seine Strenge und sein Engagement für Qualitätsprojekte aus.\nUm ihr Team zu ergänzen, sucht sie aktiv nach mehreren CFC (M/W) Building Painters.\nIhre Hauptaufgaben:\n- Bereiten Sie die zu lackierenden Oberflächen gegebenenfalls durch Reinigen, Schleifen und Beschichten vor.\n- Anstrich-, Lack- oder Lackschichten nach Qualitätsstandards auftragen.\n- Arbeiten Sie mit Teams vor Ort zusammen, um ein Ergebnis sicherzustellen, das den Erwartungen der Kunden entspricht.\n- Einhaltung von Fristen und Sicherheit am Arbeitsplatz.\n- Durchführung von Inspektionen vor Ort, um die Qualität der durchgeführten Arbeiten zu gewährleisten.\nIhr Profil:\n- Maler CFC im Gebäude oder gleichwertig.\n- Vorerfahrung als Baumaler oder in einer ähnlichen Rolle.\n- Beherrschung der Maltechniken und verwendeten Materialien.\n- Fähigkeit, unabhängig zu arbeiten.\n- Sinn für Details und Sorge um Qualität in der geleisteten Arbeit.\n- Gültiger Führerschein = ein Plus.\nWas wir anbieten:\n- Schnelle Integration in ein dynamisches und freundliches Team.\n- Verschiedene Projekte, die es Ihnen ermöglichen, Ihre Kreativität vollständig auszudrücken.\n- Ein sicheres Arbeitsumfeld mit besonderem Augenmerk auf Gesundheit und Sicherheit.\n- Weiterbildungsmöglichkeiten, um Ihre Fähigkeiten zu entwickeln.\nWarten Sie nicht, bewerben Sie sich jetzt, um Teil eines leidenschaftlichen Teams zu sein! Schicken Sie uns Ihre Bewerbung und nutzen Sie die Gelegenheit, Ihre Karriere zu steigern.",
+        "fr": "Description\nRejoignez une entreprise dynamique spécialisée dans la peinture et la rénovation, qui valorise le savoir-faire artisanal et dont l’expertise est reconnue dans toute la Suisse romande.\nEn tant que peintre en bâtiment, vous aurez l’opportunité de participer à des projets variés allant de la finition intérieure à des chantiers d’envergure, tout en évoluant dans un environnement de travail coopératif et stimulant.\nÀ propos de l'entreprise\nNotre client est une société renommée dans le secteur de la peinture, plâtrerie et rénovation du second œuvre. En offrant des services de qualité aux particuliers et professionnels, l'entreprise se distingue par sa rigueur et son engagement à réaliser des projets de qualité.\nAfin de compléter son équipe, elle recherche activement plusieurs Peintres en bâtiment CFC (H/F).\nVos responsabilités principales :\n- Préparer les surfaces à peindre en nettoyant, ponçant et enduisant si nécessaire.\n- Appliquer les couches de peinture, vernis ou laques en respectant les normes de qualité.\n- Collaborer avec les équipes sur site pour garantir un résultat conforme aux attentes du client.\n- Respecter les délais impartis et la sécurité sur le lieu de travail.\n- Effectuer les inspections sur les chantiers pour s'assurer de la qualité des travaux réalisés.\nVotre profil :\n- CFC de peintre en bâtiment ou équivalent.\n- Expérience préalable en tant que peintre en bâtiment ou dans un rôle similaire.\n- Maîtrise des techniques de peinture et des matériaux utilisés.\n- Capacité à travailler de manière autonome.\n- Sens du détail et souci de la qualité dans le travail fourni.\n- Permis de conduire valide = un plus.\nCe que nous offrons :\n- Une intégration rapide dans une équipe dynamique et conviviale.\n- Des projets variés qui vous permettront d’exprimer pleinement votre créativité.\n- Un environnement de travail sécurisé avec une attention particulière à la santé et sécurité.\n- Des possibilités de formation continue pour développer vos compétences.\nN'attendez plus, postulez dès maintenant pour faire partie d'une équipe passionnée ! Envoyez-nous votre candidature et saisissez l’opportunité de booster votre carrière."
+      },
+      "location": "Lausanne, VD",
+      "canton": "VD",
+      "url": "https://jobmatchpro.ch/jobs/peintre-en-batiment-5657",
+      "source": "JobMatch Pro Sàrl Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-24T21:46:06.453Z",
+      "addressLocality": "Lausanne",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1003",
+      "streetAddress": "Lausanne",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-14T14:18:46+01:00",
+      "postedDate": "2026-11-14T14:18:46+01:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobmatchpro.ch/jobs/peintre-en-batiment-5657",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "peintre-en-batiment-cfc-h-f-lausanne-vd-jobmatchpro-ch-ch",
+        "peintre-en-batiment-cfc-h-f-jobmatch-pro-sarl-lausanne"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "peintre-en-batiment-cfc-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        ],
+        "en": [
+          "peintre-en-batiment-cfc-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        ],
+        "de": [
+          "peintre-en-batiment-cfc-h-f-lausanne-vd-jobmatchpro-ch-ch"
+        ],
+        "fr": [
+          "peintre-en-batiment-cfc-h-f-jobmatch-pro-sarl-lausanne"
+        ]
+      },
+      "firstSeenAt": "2026-12-07T21:51:52.294Z",
+      "salaryMin": 69000,
+      "salaryMax": 101000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 69000,
+          "maxValue": 101000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-12T21:46:06.453Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -818,7 +818,7 @@
       "url": "https://jobmatchpro.ch/jobs/mecanicien-ne-machines-de-chantier-5633",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T10:38:34.763Z",
+      "crawledAt": "2026-12-24T21:46:06.452Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -871,7 +871,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T10:38:34.763Z",
+      "validThrough": "2027-02-12T21:46:06.452Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -905,7 +905,7 @@
       "url": "https://jobmatchpro.ch/jobs/serrurier-ere-5639",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T10:38:34.762Z",
+      "crawledAt": "2026-12-24T21:46:06.451Z",
       "addressLocality": "Vevey",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -958,7 +958,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T10:38:34.762Z",
+      "validThrough": "2027-02-12T21:46:06.451Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -992,7 +992,7 @@
       "url": "https://jobmatchpro.ch/jobs/magasinier-cariste-5585",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T10:38:34.761Z",
+      "crawledAt": "2026-12-24T21:46:06.448Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -1045,7 +1045,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T10:38:34.761Z",
+      "validThrough": "2027-02-12T21:46:06.448Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1079,7 +1079,7 @@
       "url": "https://jobmatchpro.ch/jobs/carreleur-euse-cfc-5635",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T10:38:34.759Z",
+      "crawledAt": "2026-12-24T21:46:06.447Z",
       "addressLocality": "Vevey",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1132,7 +1132,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T10:38:34.759Z",
+      "validThrough": "2027-02-12T21:46:06.447Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1166,7 +1166,7 @@
       "url": "https://jobmatchpro.ch/jobs/conducteur-rice-de-travaux-304643",
       "source": "JobMatch Pro Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T10:38:34.757Z",
+      "crawledAt": "2026-12-24T21:46:06.444Z",
       "addressLocality": "Bulle",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -1219,7 +1219,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-13T10:38:34.757Z",
+      "validThrough": "2027-02-12T21:46:06.444Z",
       "validThroughSource": "last-observed-window"
     }
   ]
