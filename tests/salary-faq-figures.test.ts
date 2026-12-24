@@ -34,7 +34,7 @@ const answer = (question: string, locale: Locale): string =>
 
 /** Every CHF amount of a text, without its grouping separator. */
 const amounts = (text: string): number[] =>
-  [...text.matchAll(/CHF (\d{1,3}(?:[.,  ]\d{3})*)/g)].map((m) => Number(m[1].replace(/\D/g, '')));
+  [...text.matchAll(/CHF (\d{1,3}(?:[.,' \u00A0\u202F]\d{3})*)/g)].map((m) => Number(m[1].replace(/\D/g, '')));
 
 describe('FAQ sugli stipendi: le cifre vengono dalla rilevazione UST o dalle scale dei contratti collettivi', () => {
   it.each<[string, number[]]>([
