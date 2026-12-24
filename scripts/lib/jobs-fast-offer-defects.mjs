@@ -7,9 +7,17 @@
 /**
  * Declared systemic threshold: a run with defective offers from more employers
  * than this publishes nothing. Employers, not offers: one missing logo hits every
- * offer of that employer, and a single employer can fill half a batch.
+ * offer of that employer, and a single employer can fill half a batch. The limit
+ * holds for a batch of 50 offers and grows with it: at a fixed 3, the usual few
+ * defects of a larger batch would look systemic, and the next run would pick the
+ * same batch again.
  */
 export const MAX_DEFECTIVE_EMPLOYERS_PER_RUN = 3;
+const DEFECT_LIMIT_BATCH = 50;
+
+export function defectiveEmployerLimit(batchSize) {
+  return Math.ceil((MAX_DEFECTIVE_EMPLOYERS_PER_RUN * Math.max(batchSize, DEFECT_LIMIT_BATCH)) / DEFECT_LIMIT_BATCH);
+}
 /** Waits after each failure: 1h, 2h, 4h, 8h, 16h, then one retry a day. */
 export const OFFER_RETRY_BASE_MS = 3_600_000;
 export const OFFER_BACKOFF_STEPS = 5;
@@ -59,7 +67,8 @@ export function splitHeldOffers(candidates, holds, now, hashFor) {
  * fail the same way. A systemic run saves nothing and undoes what it saved: a
  * missing logo folder must not put healthy offers on hold.
  */
-export function createOfferDefects({ employerForId, save, undo }) {
+export function createOfferDefects({ employerForId, save, undo, batchSize = 0 }) {
+  const employerLimit = defectiveEmployerLimit(batchSize);
   const reasons = new Map();
   let saved = [];
   const quietly = async (action) => {
@@ -88,10 +97,10 @@ export function createOfferDefects({ employerForId, save, undo }) {
       }
       if (entries.length === 0) return;
       const employers = new Set([...reasons.keys()].map((id) => employerForId(id)));
-      if (employers.size > MAX_DEFECTIVE_EMPLOYERS_PER_RUN) {
+      if (employers.size > employerLimit) {
         await undoSaved("systemic-failure");
         throw Object.assign(new Error(
-          `[jobs-fast] systemic failure: ${reasons.size} defective offers from ${employers.size} employers (limit ${MAX_DEFECTIVE_EMPLOYERS_PER_RUN}): ${[...reasons.values()].slice(0, 8).join("; ")}`,
+          `[jobs-fast] systemic failure: ${reasons.size} defective offers from ${employers.size} employers (limit ${employerLimit}): ${[...reasons.values()].slice(0, 8).join("; ")}`,
         ), errorProps);
       }
       // Counted before the write: a failed write may still have been applied.
