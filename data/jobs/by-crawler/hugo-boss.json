@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hugo-boss",
-  "assembledAt": "2026-12-23T21:02:38.196Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:03:17.199Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "url": "https://careers.hugoboss.com/global/en/job/HUBOGLOBAL145631EXTERNALENGLOBAL/sales-supervisor-floor-manager-boss-shop-w-m-d",
@@ -55,13 +55,13 @@
         ]
       },
       "firstSeenAt": "2026-12-15T19:02:05.689Z",
-      "crawledAt": "2026-12-23T21:02:37.329Z",
+      "crawledAt": "2026-12-24T09:03:16.577Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:02:37.329Z",
+      "validThrough": "2027-03-16T09:03:16.577Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 103500,
-      "salaryMax": 159500,
+      "salaryMin": 74500,
+      "salaryMax": 116000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -69,8 +69,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 103500,
-          "maxValue": 159500,
+          "minValue": 74500,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       }
@@ -127,13 +127,13 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:01:58.113Z",
-      "crawledAt": "2026-12-23T21:02:37.329Z",
+      "crawledAt": "2026-12-24T09:03:16.577Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T21:02:37.329Z",
+      "validThrough": "2027-03-19T09:03:16.577Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 68500,
-      "salaryMax": 105000,
+      "salaryMin": 69000,
+      "salaryMax": 107500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -141,8 +141,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 105000,
+          "minValue": 69000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       }
@@ -202,13 +202,13 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T23:01:58.113Z",
-      "crawledAt": "2026-12-23T21:02:37.329Z",
+      "crawledAt": "2026-12-24T09:03:16.577Z",
       "crawledAtSource": "slice-writer",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T21:02:37.329Z",
+      "validThrough": "2027-03-19T09:03:16.577Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 74000,
-      "salaryMax": 113500,
+      "salaryMin": 74500,
+      "salaryMax": 116000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -216,8 +216,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 74000,
-          "maxValue": 113500,
+          "minValue": 74500,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       }
@@ -270,8 +270,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T13:06:34.985Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 67000,
+      "salaryMax": 107500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -279,8 +279,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 67000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
@@ -345,8 +345,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T13:06:34.985Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 72000,
-      "salaryMax": 111000,
+      "salaryMin": 72500,
+      "salaryMax": 113500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -354,8 +354,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72000,
-          "maxValue": 111000,
+          "minValue": 72500,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },

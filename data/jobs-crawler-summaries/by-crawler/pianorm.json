@@ -1,7 +1,7 @@
 {
   "key": "pianorm",
   "label": "pianorm",
-  "generatedAt": "2026-12-23T21:10:23.292Z",
+  "generatedAt": "2026-12-24T09:09:20.734Z",
   "total": 3,
   "discovered": 4,
   "parsed": 3,
@@ -51,18 +51,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 3,
   "removedCount": 0,
-  "unchangedCount": 3,
-  "durationMs": 8706,
-  "avgDurationMs": 8706,
+  "unchangedCount": 0,
+  "durationMs": 8942,
+  "avgDurationMs": 8942,
   "durationHistory": [
-    8706
+    8942
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "pianorm-717860a2d1f6",
       "slug": "project-manager-avor-m-f-100-pianorm-illnau",
@@ -75,7 +73,7 @@
       "url": "https://www.pianorm.ch/job/projektleiter-avor-m-w-100-2-2/",
       "source": "pianorm Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:10:19.330Z",
+      "crawledAt": "2026-12-24T09:09:16.446Z",
       "addressLocality": "Illnau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -94,11 +92,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.pianorm.ch/job/projektleiter-avor-m-w-100-2-2/",
       "firstSeenAt": "2026-11-07T21:45:38.449Z",
-      "salaryMin": 113500,
-      "salaryMax": 172000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:10:19.330Z",
+      "validThrough": "2027-01-23T09:09:16.446Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -120,7 +118,7 @@
       "url": "https://www.pianorm.ch/job/cnc-maschinist-m-w-100/",
       "source": "pianorm Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:10:19.329Z",
+      "crawledAt": "2026-12-24T09:09:16.445Z",
       "addressLocality": "Illnau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -139,11 +137,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.pianorm.ch/job/cnc-maschinist-m-w-100/",
       "firstSeenAt": "2026-10-09T09:46:10.975Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:10:19.329Z",
+      "validThrough": "2027-01-23T09:09:16.445Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -165,14 +163,14 @@
       "url": "https://www.pianorm.ch/job/kalkulator-verkaeufer-m-w-100-2-2-2/",
       "source": "pianorm Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:10:19.328Z",
+      "crawledAt": "2026-12-24T09:09:16.444Z",
       "addressLocality": "Illnau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "8308",
       "streetAddress": "Kempttalstrasse 21",
-      "category": "engineering",
+      "category": "Altro",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -184,11 +182,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.pianorm.ch/job/kalkulator-verkaeufer-m-w-100-2-2-2/",
       "firstSeenAt": "2026-11-07T21:45:38.447Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-02T21:10:19.328Z",
+      "validThrough": "2027-02-03T09:09:16.444Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -199,5 +197,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

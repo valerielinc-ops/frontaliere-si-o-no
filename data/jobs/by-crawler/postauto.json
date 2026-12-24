@@ -1,7 +1,7 @@
 {
   "crawlerKey": "postauto",
-  "assembledAt": "2026-12-23T13:20:34.493Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T09:07:36.895Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "postauto-f6c1884d6e11",
@@ -34,7 +34,7 @@
       "url": "https://job.post.ch/default/job/Responsable-d'%C3%A9quipe-Personnel-de-conduite/75605-fr_FR",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:18:53.132Z",
+      "crawledAt": "2026-12-24T09:07:25.633Z",
       "addressLocality": "Aubonne",
       "addressRegion": "VD",
       "streetAddress": "Aubonne",
@@ -72,16 +72,16 @@
         ]
       },
       "firstSeenAt": "2026-12-21T21:13:34.391Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 61000,
+      "salaryMax": 91000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 61000,
+          "maxValue": 91000,
           "unitText": "YEAR"
         }
       },
@@ -119,7 +119,7 @@
       "url": "https://job.post.ch/default/job/Ticketkontrolleurin-und-Kundenberatung/75337-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:18:52.670Z",
+      "crawledAt": "2026-12-24T09:07:25.237Z",
       "addressLocality": "Interlaken",
       "addressRegion": "BE",
       "streetAddress": "Interlaken",
@@ -166,16 +166,16 @@
         ]
       },
       "firstSeenAt": "2026-08-03T22:23:10.749Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 75000,
+      "salaryMax": 120500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 75000,
+          "maxValue": 120500,
           "unitText": "YEAR"
         }
       },
@@ -213,7 +213,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Chauffeurin/75357-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:18:51.720Z",
+      "crawledAt": "2026-12-24T09:07:24.372Z",
       "addressLocality": "Sarnen",
       "addressRegion": "OW",
       "streetAddress": "Sarnen",
@@ -249,16 +249,16 @@
         ]
       },
       "firstSeenAt": "2026-08-18T21:57:55.549Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 72000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 72000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
@@ -296,7 +296,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Chauffeurin/75394-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:18:51.305Z",
+      "crawledAt": "2026-12-24T09:07:23.899Z",
       "addressLocality": "Schiers",
       "addressRegion": "GR",
       "streetAddress": "Schiers",
@@ -345,16 +345,16 @@
         ]
       },
       "firstSeenAt": "2026-12-02T15:24:34.141Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 58000,
+      "salaryMax": 86500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 58000,
+          "maxValue": 86500,
           "unitText": "YEAR"
         }
       },
@@ -392,7 +392,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Fahrerin/75404-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:18:50.901Z",
+      "crawledAt": "2026-12-24T09:07:23.488Z",
       "addressLocality": "Uznach",
       "addressRegion": "SG",
       "streetAddress": "Uznach",
@@ -428,16 +428,16 @@
         ]
       },
       "firstSeenAt": "2026-10-20T21:42:44.924Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 58000,
+      "salaryMax": 86500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 58000,
+          "maxValue": 86500,
           "unitText": "YEAR"
         }
       },
@@ -475,7 +475,7 @@
       "url": "https://job.post.ch/default/job/Kundenbetreuerin-Gesch%C3%A4ftskunden-Post/75420-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:18:50.382Z",
+      "crawledAt": "2026-12-24T09:07:23.099Z",
       "addressLocality": "Moosseedorf",
       "addressRegion": "BE",
       "streetAddress": "Moosseedorf",
@@ -513,16 +513,16 @@
         ]
       },
       "firstSeenAt": "2026-12-07T22:00:52.758Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 75000,
+      "salaryMax": 120500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 75000,
+          "maxValue": 120500,
           "unitText": "YEAR"
         }
       },
@@ -560,7 +560,7 @@
       "url": "https://job.post.ch/default/job/Sicherheitsspezialistin-%C3%96ffentlicher-Verkehr/75095-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:18:49.978Z",
+      "crawledAt": "2026-12-24T09:07:22.646Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "streetAddress": "Wallisellen",
@@ -598,16 +598,16 @@
         ]
       },
       "firstSeenAt": "2026-10-27T09:58:02.143Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 80500,
+      "salaryMax": 129500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 80500,
+          "maxValue": 129500,
           "unitText": "YEAR"
         }
       },
@@ -645,7 +645,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Fahrerin/75339-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:18:49.507Z",
+      "crawledAt": "2026-12-24T09:07:22.270Z",
       "addressLocality": "Reichenburg",
       "addressRegion": "SZ",
       "streetAddress": "Reichenburg",
@@ -681,16 +681,16 @@
         ]
       },
       "firstSeenAt": "2026-08-12T10:23:52.533Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 72000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 72000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
@@ -728,7 +728,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Fahrerin/75555-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:18:49.104Z",
+      "crawledAt": "2026-12-24T09:07:21.904Z",
       "addressLocality": "Brig",
       "addressRegion": "VS",
       "streetAddress": "Brig",
@@ -777,16 +777,16 @@
         ]
       },
       "firstSeenAt": "2026-11-03T09:51:44.673Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 61000,
+      "salaryMax": 91000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 61000,
+          "maxValue": 91000,
           "unitText": "YEAR"
         }
       },
@@ -824,7 +824,7 @@
       "url": "https://job.post.ch/default/job/PostAuto-Fahrerin/75569-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:18:48.703Z",
+      "crawledAt": "2026-12-24T09:07:21.545Z",
       "addressLocality": "Laax GR",
       "addressRegion": "GR",
       "streetAddress": "Laax GR",
@@ -874,16 +874,16 @@
           "postauto-fahrer-in-postauto-ag-laax-gr-b7411065"
         ]
       },
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 58000,
+      "salaryMax": 86500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 58000,
+          "maxValue": 86500,
           "unitText": "YEAR"
         }
       },
@@ -921,7 +921,7 @@
       "url": "https://job.post.ch/default/job/Fachspezialistin-F%C3%BChrungssupport-und-Qualit%C3%A4tsmanagement/75572-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:18:48.308Z",
+      "crawledAt": "2026-12-24T09:07:21.164Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "streetAddress": "Wallisellen",
@@ -957,25 +957,25 @@
           "fachspezialist-in-fuhrungssupport-e-qualitatsmanagement-postauto-ag-wallisellen",
           "fachspezialist-in-fuhrungssupport-und-qualitatsmanagement-postauto-wallisellen"
         ],
+        "de": [
+          "fachspezialist-in-fuhrungssupport-e-qualitatsmanagement-postauto-ag-wallisellen"
+        ],
         "fr": [
           "fachspezialist-in-fuhrungssupport-e-qualitatsmanagement-postauto-ag-wallisellen",
           "fachspezialist-in-fuhrungssupport-und-qualitatsmanagement-postauto-wallisellen"
-        ],
-        "de": [
-          "fachspezialist-in-fuhrungssupport-e-qualitatsmanagement-postauto-ag-wallisellen"
         ]
       },
       "firstSeenAt": "2026-12-22T21:14:37.620Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
@@ -1013,7 +1013,7 @@
       "url": "https://job.post.ch/default/job/Mitarbeiterin-Kundenservice-%C3%B6ffentlicher-Verkehr/75304-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:18:47.779Z",
+      "crawledAt": "2026-12-24T09:07:20.733Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "streetAddress": "Wankdorfallee 4",
@@ -1051,16 +1051,16 @@
         ]
       },
       "firstSeenAt": "2026-11-25T21:47:14.900Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 75000,
+      "salaryMax": 120500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 75000,
+          "maxValue": 120500,
           "unitText": "YEAR"
         }
       },
@@ -1098,7 +1098,7 @@
       "url": "https://job.post.ch/default/job/Mitarbeiterin-Kundenservice-%C3%B6ffentlicher-Verkehr/75344-de_DE",
       "source": "PostAuto Dedicated Parser (job.post.ch, brand=PostAuto)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:18:47.365Z",
+      "crawledAt": "2026-12-24T09:07:20.350Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "streetAddress": "Wankdorfallee 4",
@@ -1141,16 +1141,16 @@
         ]
       },
       "firstSeenAt": "2026-11-25T21:47:14.900Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 75000,
+      "salaryMax": 120500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 75000,
+          "maxValue": 120500,
           "unitText": "YEAR"
         }
       },
@@ -1226,16 +1226,16 @@
         ]
       },
       "firstSeenAt": "2026-11-23T09:51:41.579Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
@@ -1313,16 +1313,16 @@
         ]
       },
       "firstSeenAt": "2026-11-23T21:45:05.372Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 70500,
+      "salaryMax": 105500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 70500,
+          "maxValue": 105500,
           "unitText": "YEAR"
         }
       },
