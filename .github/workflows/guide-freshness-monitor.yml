@@ -1,0 +1,95 @@
+name: Guide freshness monitor
+
+# Una guida aggiornata deve arrivare ai lettori entro un'ora (piano SEO
+# 2026-12-23, voce 0.1: le guide italiane restavano in copia vecchia per giorni).
+# Una volta al giorno scripts/check-guide-freshness.mjs confronta la copia
+# servita di 20 guide con l'origine. Vede le copie di un solo datacenter
+# Cloudflare (quello del runner): un esito pulito non chiude l'issue.
+
+on:
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: guide-freshness-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    name: Monitor guide freshness
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          # checkout sparse: generato da scripts/ci/apply-checkout-profiles.mjs
+          sparse-checkout: |
+            /*
+            !/public/images/
+            !/data/jobs/
+            !/data/url-first-seen/
+            !/data/seo-404-compat/
+            !/data/translation-cache/
+            !/packages/articles/content/
+            !/data/all-known-job-slugs/
+            !/data/orphan-enriched-data/
+            !/docs/
+            !/public/data/
+            !/data/related-search-candidates.json
+            !/data/cf-hot-404s.json
+            !/data/jobs-ai-cache.json
+            !/data/dist-size-history.jsonl
+            !/data/jobs-stats-history.json
+            !/data/url-first-seen.json
+            !/data/jobs-snapshots-history/
+            !/data/slug-registry.json
+            !/data/evidence-index.json
+            !/data/health-premiums/
+            !/data/jobs-crawler-summaries/
+          sparse-checkout-cone-mode: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Check the guides
+        id: check
+        run: node scripts/check-guide-freshness.mjs --body-out="$RUNNER_TEMP/guide-freshness.md"
+
+      - name: Open or comment the stale guides issue
+        if: steps.check.outputs.status == 'alarm'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          node scripts/lib/github-issue-creator.mjs \
+            --title "Guide servite in copia vecchia da oltre un'ora" \
+            --exact-title \
+            --description "$(cat "$RUNNER_TEMP/guide-freshness.md")" \
+            --priority 2 \
+            --label Bug \
+            --label guide-freshness-monitor \
+            --workflow "${{ github.workflow }}"
+
+      - name: Report failure to GitHub Issues
+        if: failure()
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          node scripts/lib/github-issue-creator.mjs \
+            --title "Workflow Failure: ${{ github.workflow }}" \
+            --description "## Workflow fallito
+          Il controllo delle guide non ha potuto misurare (o non ha potuto scrivere l'issue).
+          **Run:** https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          **Riproduci:** \`node scripts/check-guide-freshness.mjs\`." \
+            --priority 2 \
+            --label Bug \
+            --workflow "${{ github.workflow }}"
