@@ -305,7 +305,7 @@ function readExchangeRateSnapshot(rootDir, fs) {
   try {
     const snapshot = JSON.parse(fs.readFileSync(path.join(rootDir, 'data', 'exchange-rate-snapshot.json'), 'utf8'));
     if (!Number.isFinite(snapshot.currentRate) || snapshot.currentRate <= 0 || !/^\d{4}-\d{2}-\d{2}$/.test(snapshot.rateDate)) return null;
-    return { rate: snapshot.currentRate, date: snapshot.rateDate };
+    return { rate: snapshot.currentRate, date: snapshot.rateDate, source: snapshot.source };
   } catch {
     return null;
   }
@@ -341,7 +341,7 @@ function replaceArticleCountEvidence(content, measurement, locale) {
 function replaceExchangeRateEvidence(content, snapshot, locale = 'en') {
   if (!content.includes('{{CHF_EUR_SNAPSHOT}}')) return content;
   const evidence = snapshot
-    ? formatExchangeRateEvidence(snapshot.rate, snapshot.date, locale)
+    ? formatExchangeRateEvidence(snapshot.rate, snapshot.date, locale, snapshot.source)
     : (locale === 'it'
       ? 'il tasso corrente e la relativa data sono consultabili nella pagina cambio'
       : locale === 'de'

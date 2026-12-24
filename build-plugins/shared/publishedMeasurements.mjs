@@ -1,3 +1,5 @@
+import { snapshotRateProvider } from '../../scripts/lib/exchange-rate-provider.mjs';
+
 const FRONTALIERE_DETAIL_PATH_RX = /^\/articoli-frontaliere\/(?!tutti\/?$|guida\/?$)[^/]+\/?$/i;
 
 const NUMBER_LOCALE = Object.freeze({
@@ -47,22 +49,29 @@ export function formatArticleCountEvidence(count, date, locale = 'it') {
   return `${number} — ${scope}; ${dayLabel} ${date}`;
 }
 
-/** Source and observation day to display next to a rate without repeating its value. */
-export function formatExchangeRateAttribution(date, locale = 'it') {
+const PROVIDER_NAMES = { twelvedata: 'TwelveData', frankfurter: 'Frankfurter' };
+
+/**
+ * Source and observation day to display next to a rate without repeating its value.
+ * `source` is the snapshot's: with no recorded provider only the day is shown.
+ */
+export function formatExchangeRateAttribution(date, locale = 'it', source = undefined) {
+  const name = PROVIDER_NAMES[snapshotRateProvider(source)];
   const labels = {
-    it: `fonte TwelveData · rilevato il ${date}`,
-    en: `TwelveData source · observed ${date}`,
-    de: `Quelle TwelveData · Stand ${date}`,
-    fr: `source TwelveData · relevé le ${date}`,
+    it: [`fonte ${name}`, `rilevato il ${date}`],
+    en: [`${name} source`, `observed ${date}`],
+    de: [`Quelle ${name}`, `Stand ${date}`],
+    fr: [`source ${name}`, `relevé le ${date}`],
   };
-  return labels[locale] ?? labels.it;
+  const [provider, observed] = labels[locale] ?? labels.it;
+  return name ? `${provider} · ${observed}` : observed;
 }
 
 /** Dated spot-rate evidence shared by rendered comparison copy and llms files. */
-export function formatExchangeRateEvidence(rate, date, locale = 'it') {
+export function formatExchangeRateEvidence(rate, date, locale = 'it', source = undefined) {
   const number = Number(rate).toLocaleString(NUMBER_LOCALE[locale] ?? NUMBER_LOCALE.it, {
     minimumFractionDigits: 4,
     maximumFractionDigits: 4,
   });
-  return `1 CHF = ${number} EUR · ${formatExchangeRateAttribution(date, locale)}`;
+  return `1 CHF = ${number} EUR · ${formatExchangeRateAttribution(date, locale, source)}`;
 }

@@ -1,16 +1,16 @@
 {
   "key": "grace-la-margna",
   "label": "grace",
-  "generatedAt": "2026-12-23T21:52:23.323Z",
+  "generatedAt": "2026-12-24T09:22:18.947Z",
   "total": 1,
   "newCount": 0,
   "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 6708,
-  "avgDurationMs": 6708,
+  "durationMs": 801,
+  "avgDurationMs": 801,
   "durationHistory": [
-    6708
+    801
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -37,12 +37,12 @@
       "datePosted": "2026-12-22",
       "postedDate": "2026-12-22",
       "postingDateSource": "reported",
-      "validThrough": "2027-03-22T21:52:16.181Z",
+      "validThrough": "2027-03-22T09:22:17.680Z",
       "source": "dedicated-crawler",
-      "crawledAt": "2026-12-23T21:52:16.181Z",
+      "crawledAt": "2026-12-24T09:22:17.680Z",
       "id": "grace-la-margna-27dff5e1a0e2",
-      "salaryMin": 62000,
-      "salaryMax": 78000,
+      "salaryMin": 63500,
+      "salaryMax": 79000,
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddress": "Via Serlas 5",
@@ -61,5 +61,5 @@
   ],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

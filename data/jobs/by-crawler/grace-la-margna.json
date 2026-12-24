@@ -1,7 +1,7 @@
 {
   "crawlerKey": "grace-la-margna",
-  "assembledAt": "2026-12-23T21:52:22.965Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:22:18.581Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "title": "Events Coordinator - be the spark behind every celebration",
@@ -27,7 +27,7 @@
       "datePosted": "2026-12-22",
       "postedDate": "2026-12-22",
       "postingDateSource": "reported",
-      "validThrough": "2027-03-22T21:52:16.181Z",
+      "validThrough": "2027-03-22T09:22:17.680Z",
       "titleByLocale": {
         "it": "Events Coordinatore - be the spark behind every celebration",
         "en": "Events Coordinator - be the spark behind every celebration",
@@ -47,10 +47,10 @@
         "fr": "events-coordinateur-be-the-spark-behind-every-celebration-grace-la-margna-st-moritz-st-moritz"
       },
       "source": "dedicated-crawler",
-      "crawledAt": "2026-12-23T21:52:16.181Z",
+      "crawledAt": "2026-12-24T09:22:17.680Z",
       "id": "grace-la-margna-27dff5e1a0e2",
-      "salaryMin": 62000,
-      "salaryMax": 78000,
+      "salaryMin": 63500,
+      "salaryMax": 79000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -58,8 +58,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 78000,
+          "minValue": 63500,
+          "maxValue": 79000,
           "unitText": "YEAR"
         }
       },
@@ -69,18 +69,24 @@
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T13:11:02.829Z",
       "previousSlugsByLocale": {
-        "it": [
-          "events-coordinator-be-the-spark-behind-every-celebration"
-        ],
         "de": [
-          "events-coordinator-be-the-spark-behind-every-celebration"
+          "events-coordinator-be-the-spark-behind-every-celebration",
+          "events-coordinatore-be-the-spark-behind-every-celebration-grace-la-margna-st-moritz-st-moritz"
         ],
         "fr": [
+          "events-coordinator-be-the-spark-behind-every-celebration",
+          "events-coordinatore-be-the-spark-behind-every-celebration-grace-la-margna-st-moritz-st-moritz"
+        ],
+        "en": [
+          "events-coordinatore-be-the-spark-behind-every-celebration-grace-la-margna-st-moritz-st-moritz"
+        ],
+        "it": [
           "events-coordinator-be-the-spark-behind-every-celebration"
         ]
       },
       "previousSlugs": [
-        "events-coordinator-be-the-spark-behind-every-celebration"
+        "events-coordinator-be-the-spark-behind-every-celebration",
+        "events-coordinatore-be-the-spark-behind-every-celebration-grace-la-margna-st-moritz-st-moritz"
       ]
     }
   ]

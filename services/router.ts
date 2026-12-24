@@ -2414,6 +2414,13 @@ export function parsePath(pathname: string): ParseResult {
  const table = SLUG_TABLES[locale];
  const revTop = REVERSE_TOP[locale];
 
+ // Video section (/video/ and /video/<slug>/), Italian only: static pages the
+ // publisher puts on R2 and the Worker serves (scripts/publish-video-pages.mjs).
+ // No SPA view; the article tab is what the language switcher falls back to.
+ if (locale === 'it' && parts[0] === 'video' && parts.length <= 2) {
+   return { route: { activeTab: 'blog', staticOverlay: true }, locale };
+ }
+
  // Social bio landing: the static page is emitted for every locale and owns
  // its body/head outside the SPA root. Keeping a distinct route tab preserves
  // the canonical localized path when the language switcher builds its sibling.

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ergolz-klinik",
-  "assembledAt": "2026-12-23T21:48:55.204Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:11:59.185Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "ergolz-klinik-9afa70b1ddcc",
@@ -35,7 +35,7 @@
       "url": "https://ergolz.cardiance.com/wp-content/uploads/sites/4/2026/04/Inserat-Anasthesie-Pflege-60-80.pdf",
       "source": "Ergolz Klinik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:48:52.182Z",
+      "crawledAt": "2026-12-24T09:11:56.187Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -69,16 +69,16 @@
         ]
       },
       "firstSeenAt": "2026-05-21T11:51:38.840Z",
-      "salaryMin": 70400,
-      "salaryMax": 98400,
+      "salaryMin": 70000,
+      "salaryMax": 99200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 70400,
-          "maxValue": 98400,
+          "minValue": 70000,
+          "maxValue": 99200,
           "unitText": "YEAR"
         }
       },
@@ -95,33 +95,33 @@
       },
       "streetAddress": "Hammerstrasse 35",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:48:52.182Z",
+      "validThrough": "2027-01-23T09:11:56.187Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "ergolz-klinik-14a764b55e7b",
-      "slug": "leitung-pflege-80-100-ergolz-klinik-liestal",
+      "slug": "gestione-80-100-ergolz-klinik-liestal",
       "slugByLocale": {
+        "it": "gestione-80-100-ergolz-klinik-liestal",
+        "en": "management-care-80-100-ergolz-klinik-liestal",
         "de": "leitung-pflege-80-100-ergolz-klinik-liestal",
-        "it": "leitung-pflege-80-100-ergolz-klinik-liestal",
-        "en": "leitung-pflege-80-100-ergolz-klinik-liestal",
-        "fr": "leitung-pflege-80-100-ergolz-klinik-liestal"
+        "fr": "soins-de-gestion-80-100-ergolz-klinik-liestal"
       },
       "company": "Ergolz Klinik",
       "companyKey": "ergolz-klinik",
       "companyDomain": "ergolz.cardiance.com",
       "title": "Leitung Pflege (80-100%)",
       "titleByLocale": {
-        "de": "Leitung Pflege (80-100%)",
         "it": "Gestione (80-100%)",
         "en": "Management Care (80-100%)",
+        "de": "Leitung Pflege (80-100%)",
         "fr": "Soins de gestion (80-100%)"
       },
       "description": "Leitung Pflege 80-100 % Für die Ergolz Klinik suchen wir per 1. Februar 2027 oder nach Vereinbarung eine engagierte und führungsstarke Persönlichkeit als Leitung Pflege. Du führst unser Pflegeteam fachlich und personell, gestaltest den Pflegealltag aktiv mit und entwickelst die Pflegequalität gemeinsam mit deinem Team weiter. Bei uns erwartet dich ein familiäres Umfeld mit kurzen Entscheidungswegen, einem wertschätzenden Miteinander und einem motivierten Team. Deine \n• Aufgaben  Übernahme von Führungs- und Organisationsaufgaben im Pflegebereich  Unterstützung und Begleitung der Mitarbeitenden im Pflegealltag  Mitgestaltung und Weiterentwicklung der Pflegeprozesse  Dienst- und Einsatzplanung sowie Koordination der Pflegeabläufe  Aktive Mitarbeit in der direkten Patientenpflege  Enge Zusammenarbeit mit Ärzten, Mitarbeitenden und weiteren Fachbereichen  Planung der Personalressourcen der Abteilung Pflege in Absprache mit der Klinikdirektion  Verantwortung für die Pflegequalität und für das Einhalten, Überprüfen und Entwickeln von Standards  Einschätzung, Beurteilung und Handlung von Pflegesituationen sowie Beratung und Coaching der Mitarbeitenden in komplexen Patientensituationen oder Pflegefachfragen sowie Begleitung neuer Mitarbeitenden  Mitverantwortung für die Sicherung und kontinuierliche Weiterentwicklung der Pflegequalität sowie die Implementierung und nachhaltige Verankerung unserer Pflege- und Qualitätsstandards  Planung und Koordination des Medikamenten- und Materialmanagement  Ansprechperson für Spitalapotheker  Planen und Leiten von Teamsitzungen  Mitverantwortlich für Prozessoptimierung  Verantwortung der Umsetzung von Massnahmen gemäss Qualitätsvertrag (QV) nach Art. 58a KVG Das bringst du mit  Abgeschlossene Ausbildung als diplomierte Pflegefachfrau HF  Berufserfahrung, idealerweise im Bereich Chirurgie  Führungserfahrung von Vorteil  Freude an organisatorischen und personellen Führungsaufgaben  Gleichzeitig Begeisterung für die direkte Arbeit am Patienten  Selbstständige, verantwortungsbewusste und strukturierte Arbeitsweise  Teamfähigkeit, Herzlichkeit und eine offene Kommunikation Das erwartet dich bei uns  Ein familiäres und persönliches Arbeitsumfeld  Ein kleines, motiviertes und kollegiales Team  Eine abwechslungsreiche Tätigkeit zwischen Führung und direkter Patientenpflege  Kurze Entscheidungswege und Raum für eigene Ideen  Eine verantwortungsvolle Position mit Gestaltungsmöglichkeiten  Zeitgemässe Anstellungsbedingungen bei einem Pensum von 80-100%",
       "descriptionByLocale": {
-        "de": "Leitung Pflege 80-100 % Für die Ergolz Klinik suchen wir per 1. Februar 2027 oder nach Vereinbarung eine engagierte und führungsstarke Persönlichkeit als Leitung Pflege. Du führst unser Pflegeteam fachlich und personell, gestaltest den Pflegealltag aktiv mit und entwickelst die Pflegequalität gemeinsam mit deinem Team weiter. Bei uns erwartet dich ein familiäres Umfeld mit kurzen Entscheidungswegen, einem wertschätzenden Miteinander und einem motivierten Team. Deine \n• Aufgaben  Übernahme von Führungs- und Organisationsaufgaben im Pflegebereich  Unterstützung und Begleitung der Mitarbeitenden im Pflegealltag  Mitgestaltung und Weiterentwicklung der Pflegeprozesse  Dienst- und Einsatzplanung sowie Koordination der Pflegeabläufe  Aktive Mitarbeit in der direkten Patientenpflege  Enge Zusammenarbeit mit Ärzten, Mitarbeitenden und weiteren Fachbereichen  Planung der Personalressourcen der Abteilung Pflege in Absprache mit der Klinikdirektion  Verantwortung für die Pflegequalität und für das Einhalten, Überprüfen und Entwickeln von Standards  Einschätzung, Beurteilung und Handlung von Pflegesituationen sowie Beratung und Coaching der Mitarbeitenden in komplexen Patientensituationen oder Pflegefachfragen sowie Begleitung neuer Mitarbeitenden  Mitverantwortung für die Sicherung und kontinuierliche Weiterentwicklung der Pflegequalität sowie die Implementierung und nachhaltige Verankerung unserer Pflege- und Qualitätsstandards  Planung und Koordination des Medikamenten- und Materialmanagement  Ansprechperson für Spitalapotheker  Planen und Leiten von Teamsitzungen  Mitverantwortlich für Prozessoptimierung  Verantwortung der Umsetzung von Massnahmen gemäss Qualitätsvertrag (QV) nach Art. 58a KVG Das bringst du mit  Abgeschlossene Ausbildung als diplomierte Pflegefachfrau HF  Berufserfahrung, idealerweise im Bereich Chirurgie  Führungserfahrung von Vorteil  Freude an organisatorischen und personellen Führungsaufgaben  Gleichzeitig Begeisterung für die direkte Arbeit am Patienten  Selbstständige, verantwortungsbewusste und strukturierte Arbeitsweise  Teamfähigkeit, Herzlichkeit und eine offene Kommunikation Das erwartet dich bei uns  Ein familiäres und persönliches Arbeitsumfeld  Ein kleines, motiviertes und kollegiales Team  Eine abwechslungsreiche Tätigkeit zwischen Führung und direkter Patientenpflege  Kurze Entscheidungswege und Raum für eigene Ideen  Eine verantwortungsvolle Position mit Gestaltungsmöglichkeiten  Zeitgemässe Anstellungsbedingungen bei einem Pensum von 80-100%",
         "it": "Gestione Cura 80-100% Per Ergolz Klinik stiamo cercando 1. Febbraio 2027 o su appuntamento una personalità impegnata e forte di leadership come cura di piombo. Guidate il nostro team di assistenza professionale e personale, formate attivamente la cura quotidiana e sviluppate la qualità della cura insieme al vostro team. Con noi, ci si può aspettare un ambiente familiare con brevi percorsi decisionali, una cooperazione apprezzata e un team motivato. Il tuo\n• Pianificazione delle mansioni gestionali e organizzative nel settore della cura  Sostegno e sostegno dei dipendenti nell'assistenza quotidiana  Co-design e ulteriore sviluppo dei processi di cura  Pianificazione del servizio e del dispiegamento nonché coordinamento dei processi di cura  Partecipazione attiva alla cura diretta dei pazienti  58a KVG Questo ti porta con  Formazione completa come infermiera qualificata HF  Esperienza di lavoro, idealmente nel campo della chirurgia  Esperienza di leadership di vantaggio  Gioia di attività organizzative e di gestione del personale  Allo stesso tempo entusiasmo per il lavoro diretto sul paziente  Metodo di lavoro indipendente, responsabile e strutturato  Lavoro di squadra, calore e comunicazione aperta Che vi aspetta con noi  Un ambiente di lavoro familiare e personale Un team piccolo, motivato e collaborativo Una variegata attività tra leadership e cura diretta dei pazienti  Brevi percorsi decisionali e spazio per le proprie idee  Una posizione responsabile con possibilità di progettazione  Condizioni di lavoro contemporanee con un carico di lavoro dell'80-100%",
         "en": "Management Care 80-100% For the Ergolz Klinik we are looking for 1. February 2027 or by appointment a committed and leadership-strong personality as lead care. You lead our care team professionally and personnel, actively shape the day-to-day care and develop the quality of care together with your team. With us, you can expect a family environment with short decision paths, an appreciative cooperation and a motivated team. Your\n• Tasks  Assumption of management and organizational tasks in the care sector  Support and support of employees in day-to-day care  Co-design and further development of care processes  Service and deployment planning as well as coordination of care processes  Active participation in direct patient care  Close cooperation with doctors, employees and other specialist areas  Planning of the personnel resources of the nursing department in consultation with the clinic directorate  Responsibility for the quality of care and for compliance, review and development of standards  Assessment, assessment and action of nursing situations as well as advice and coaching of employees in complex patient situations or nursing issues as well as support for new employees  Co-responsibility for the securing and continuous further development of nursing quality as well as the implementation and sustainable anchoring of our nursing and quality standards  Planning and coordination of medication and materials management  Contact person for hospital pharmacists  Planning and management of team meetings  Co-responsibility for process optimization  Responsibility for the implementation of measures according to quality contract (QV) according to art. 58a KVG That brings you with  Completed training as a qualified nurse HF  Work experience, ideally in the field of surgery  Leadership experience of advantage  Joy of organizational and personnel management tasks  At the same time enthusiasm for direct work on the patient  Independent, responsible and structured working method  Teamwork, warmth and open communication That awaits you with us  A family and personal working environment A small, motivated and collaborative team A varied activity between leadership and direct patient care  Short decision paths and space for own ideas  A responsible position with design possibilities  Contemporary employment conditions with a workload of 80-100%",
+        "de": "Leitung Pflege 80-100 % Für die Ergolz Klinik suchen wir per 1. Februar 2027 oder nach Vereinbarung eine engagierte und führungsstarke Persönlichkeit als Leitung Pflege. Du führst unser Pflegeteam fachlich und personell, gestaltest den Pflegealltag aktiv mit und entwickelst die Pflegequalität gemeinsam mit deinem Team weiter. Bei uns erwartet dich ein familiäres Umfeld mit kurzen Entscheidungswegen, einem wertschätzenden Miteinander und einem motivierten Team. Deine \n• Aufgaben  Übernahme von Führungs- und Organisationsaufgaben im Pflegebereich  Unterstützung und Begleitung der Mitarbeitenden im Pflegealltag  Mitgestaltung und Weiterentwicklung der Pflegeprozesse  Dienst- und Einsatzplanung sowie Koordination der Pflegeabläufe  Aktive Mitarbeit in der direkten Patientenpflege  Enge Zusammenarbeit mit Ärzten, Mitarbeitenden und weiteren Fachbereichen  Planung der Personalressourcen der Abteilung Pflege in Absprache mit der Klinikdirektion  Verantwortung für die Pflegequalität und für das Einhalten, Überprüfen und Entwickeln von Standards  Einschätzung, Beurteilung und Handlung von Pflegesituationen sowie Beratung und Coaching der Mitarbeitenden in komplexen Patientensituationen oder Pflegefachfragen sowie Begleitung neuer Mitarbeitenden  Mitverantwortung für die Sicherung und kontinuierliche Weiterentwicklung der Pflegequalität sowie die Implementierung und nachhaltige Verankerung unserer Pflege- und Qualitätsstandards  Planung und Koordination des Medikamenten- und Materialmanagement  Ansprechperson für Spitalapotheker  Planen und Leiten von Teamsitzungen  Mitverantwortlich für Prozessoptimierung  Verantwortung der Umsetzung von Massnahmen gemäss Qualitätsvertrag (QV) nach Art. 58a KVG Das bringst du mit  Abgeschlossene Ausbildung als diplomierte Pflegefachfrau HF  Berufserfahrung, idealerweise im Bereich Chirurgie  Führungserfahrung von Vorteil  Freude an organisatorischen und personellen Führungsaufgaben  Gleichzeitig Begeisterung für die direkte Arbeit am Patienten  Selbstständige, verantwortungsbewusste und strukturierte Arbeitsweise  Teamfähigkeit, Herzlichkeit und eine offene Kommunikation Das erwartet dich bei uns  Ein familiäres und persönliches Arbeitsumfeld  Ein kleines, motiviertes und kollegiales Team  Eine abwechslungsreiche Tätigkeit zwischen Führung und direkter Patientenpflege  Kurze Entscheidungswege und Raum für eigene Ideen  Eine verantwortungsvolle Position mit Gestaltungsmöglichkeiten  Zeitgemässe Anstellungsbedingungen bei einem Pensum von 80-100%",
         "fr": "Soins de gestion 80-100% Pour l'Ergolz Klinik nous recherchons 1. Février 2027 ou sur nomination d'une personnalité engagée et forte en leadership comme soins de tête. Vous dirigez notre équipe de soins professionnellement et de personnel, façonnez activement les soins quotidiens et développez la qualité des soins avec votre équipe. Avec nous, vous pouvez vous attendre à un environnement familial avec de courtes pistes de décision, une coopération appréciatrice et une équipe motivée. Votre\n• Tâches ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ 58a KVG Cela vous apporte avec la formation terminée comme une infirmière qualifiée HF Expérience de travail, idéalement dans le domaine de la chirurgie Expérience de leadership de l'avantage En même temps l'enthousiasme pour le travail direct sur le patient. Un environnement de travail familial et personnel Une petite équipe, motivée et collaborative Une activité variée entre leadership et soins directs aux patients Moyens de décision courts et espace pour les idées propres"
       },
       "needsRetranslation": true,
@@ -130,7 +130,7 @@
       "url": "https://ergolz.cardiance.com/wp-content/uploads/sites/4/2026/12/Inserat-Leitung-Pflege-80-100.pdf",
       "source": "Ergolz Klinik Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:48:51.658Z",
+      "crawledAt": "2026-12-24T09:11:55.667Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -148,19 +148,32 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://ergolz.cardiance.com/karriere/",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "it": [
+          "leitung-pflege-80-100-ergolz-klinik-liestal"
+        ],
+        "en": [
+          "leitung-pflege-80-100-ergolz-klinik-liestal"
+        ],
+        "fr": [
+          "leitung-pflege-80-100-ergolz-klinik-liestal"
+        ]
       },
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "previousSlugs": [
+        "leitung-pflege-80-100-ergolz-klinik-liestal"
+      ],
+      "firstSeenAt": "2026-12-23T21:48:51.658Z",
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -177,9 +190,8 @@
       },
       "streetAddress": "Hammerstrasse 35",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-23T21:48:51.658Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:48:51.658Z"
+      "validThrough": "2027-03-24T09:11:55.667Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "ergolz-klinik-121dc0678a69",
@@ -278,16 +290,16 @@
         ]
       },
       "firstSeenAt": "2026-12-15T09:00:05.181Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },

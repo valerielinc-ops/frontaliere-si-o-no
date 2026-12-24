@@ -4,7 +4,9 @@
 // path. The root landing pages are different: their editorial shell is owned
 // by the site, while the article grid is owned by the corpus. Keeping those
 // responsibilities separate lets this repair preserve the shell and replace
-// only the data-dependent grid.
+// only the data-dependent grid, plus the title, H1 and descriptions: those come
+// from the shared copy, because a shell that is only ever copied from itself
+// keeps an old headline forever.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -33,6 +35,7 @@ import {
   hasBlogImageLeak,
   rewriteBlogImageRefs,
 } from '../../packages/articles/engine/blogImageCdnFinalize.ts';
+import { applyArticleHubLandingHead } from '../../packages/articles/engine/shared/articleHubLandingHead.ts';
 import { buildTwitterCardMetaTags } from '../../packages/articles/engine/shared/twitterCardMeta.ts';
 import { compareArticleSourceDates } from '../../services/articleSourceDates.ts';
 import { localizeOfficialSourceRootLinks } from '../../build-plugins/shared/officialSourceRootLinks.ts';
@@ -325,7 +328,12 @@ export async function refreshArticleHubLandings(opts) {
       locale,
       siteBase: normalizedSiteBase,
     });
-    const finalHtml = rewriteBlogImageRefs(withTwitterCard);
+    // After the Twitter card, so a shell that had none does not count as missing it.
+    // A missing tag is reported and the page is still published with the rest.
+    const withHead = applyArticleHubLandingHead(withTwitterCard, section, locale, (tag) => console.error(
+      `::error title=Titoli delle pagine articoli::${localeLanding}: ${tag} assente nella copia online di ${url}, resta il testo vecchio`,
+    ));
+    const finalHtml = rewriteBlogImageRefs(withHead);
     if (hasBlogImageLeak(finalHtml)) {
       result.errors.push(`${localeLanding}: rendered cards still contain a same-origin blog image`);
       continue;

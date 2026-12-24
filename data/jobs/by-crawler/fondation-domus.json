@@ -1,7 +1,7 @@
 {
   "crawlerKey": "fondation-domus",
-  "assembledAt": "2026-12-23T13:55:27.121Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T09:07:53.785Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "fondation-domus-0f522931f4f1",
@@ -34,7 +34,7 @@
       "url": "https://www.jobup.ch/en/jobs/detail/645092b5-0e68-4d3d-8612-27a652644a7e/?utm_source=relationship&utm_medium=referral&utm_campaign=wb%3Ajobup%7Ctg%3Ab2c%7Ccn%3Ach%7Clg%3A%7Cmg%3Ajob-application%2Cnonbrand%2Cjob%7Ccd%3Akombi",
       "source": "Fondation Domus Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:55:17.134Z",
+      "crawledAt": "2026-12-24T09:07:50.155Z",
       "addressLocality": "Ardon",
       "postalCode": "1957",
       "addressCountry": "CH",
@@ -96,16 +96,16 @@
         ]
       },
       "firstSeenAt": "2026-12-15T08:28:03.694Z",
-      "salaryMin": 83500,
-      "salaryMax": 126500,
+      "salaryMin": 61000,
+      "salaryMax": 91000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83500,
-          "maxValue": 126500,
+          "minValue": 61000,
+          "maxValue": 91000,
           "unitText": "YEAR"
         }
       },
@@ -123,7 +123,7 @@
       },
       "streetAddress": "Route du Simplon 31",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T13:55:17.134Z",
+      "validThrough": "2027-03-15T09:07:50.155Z",
       "validThroughSource": "last-observed-window"
     }
   ]

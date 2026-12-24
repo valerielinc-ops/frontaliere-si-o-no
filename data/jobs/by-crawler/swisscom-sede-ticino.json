@@ -1335,8 +1335,8 @@
       "slugByLocale": {
         "it": "full-stack-developer-swisscom-bern-qs4t23",
         "en": "full-stack-developer-swisscom-bern-qs4t23",
-        "de": "full-stack-developer-swisscom-bern-qs4t23",
-        "fr": "full-stack-developer-swisscom-bern-qs4t23"
+        "de": "full-stack-entwickler-swisscom-bern",
+        "fr": "full-stack-developpeur-swisscom-bern"
       },
       "category": "technology",
       "datePosted": "2026-12-23",
@@ -1374,7 +1374,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T23:13:51.327Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-01T21:24:18.263Z"
+      "firstSeenAt": "2026-10-01T21:24:18.263Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "full-stack-developer-swisscom-bern-qs4t23"
+        ],
+        "fr": [
+          "full-stack-developer-swisscom-bern-qs4t23"
+        ]
+      }
     },
     {
       "url": "https://swisscom.wd103.myworkdayjobs.com/it-IT/SwisscomExternalCareers/job/Zurich/DevOps-Engineer-Kubernetes---Managed-Services_R-0006090-1",

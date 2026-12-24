@@ -270,6 +270,11 @@ describe('crawler group generation finalizer', () => {
     const manifest = finalizeCrawlerGroup(baseInput(fixture));
     expect(manifest.valid).toBe(false);
     expect(manifest.reasons).toContain('slice_hash_mismatch');
+
+    // Un membro del commit intermedio si osserva al suo commit: la scrittura successiva non e' una consegna persa.
+    // Vale solo per lui: un altro id nell'elenco non copre `acme`.
+    expect(finalizeCrawlerGroup({ ...baseInput(fixture), earlyCrawlerIds: ['sibling'] }).reasons).toContain('slice_hash_mismatch');
+    expect(finalizeCrawlerGroup({ ...baseInput(fixture), earlyCrawlerIds: ['acme'] }).reasons).toEqual([]);
   });
 
   it('rejects a forged receipt whose claimed base is not the commit parent', () => {

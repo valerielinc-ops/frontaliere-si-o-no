@@ -394,12 +394,17 @@ export function finalizeCrawlerGroup(input) {
     remoteCommit = fetchRemoteMain(input.cwd, input.remoteName, receipts, fetchPolicy, log);
 
     step = 'receipt_verification';
+    // Le slice si confrontano con la testa di main. Quelle del commit intermedio del gruppo si osservano al loro
+    // commit: fino alla fine del gruppo un altro scrittore puo' aggiornarle senza che la consegna sia persa
+    // (antenato della testa e blob nel commit si verificano comunque).
+    const earlyCrawlerIds = new Set(input.earlyCrawlerIds ?? []);
     for (const receipt of receipts) {
       if (!receiptMatchesCommit(input.cwd, receipt)) additionalReasons.push('receipt_blob_mismatch');
       if (!receiptIsAncestor(input.cwd, receipt, remoteCommit)) additionalReasons.push('receipt_commit_not_ancestor');
       for (const file of receipt.files) {
         if (file.path.startsWith('data/jobs/by-crawler/') && file.path.endsWith('.json')) {
-          remoteSliceOids[file.path] = commitFile(input.cwd, remoteCommit, file.path).blobOid;
+          const observedAt = earlyCrawlerIds.has(receipt.crawlerId) ? receipt.commit : remoteCommit;
+          remoteSliceOids[file.path] = commitFile(input.cwd, observedAt, file.path).blobOid;
         }
       }
     }
@@ -497,6 +502,7 @@ export function runCrawlerGroupGenerationFinalizerCli() {
     receiptsDir,
     runnerTemp,
     ledgerPath: process.env.CRAWLER_GENERATION_LEDGER_PATH || CRAWLER_GENERATION_LEDGER_PATH,
+    earlyCrawlerIds: (process.env.CRAWLER_GENERATION_EARLY_CRAWLERS || '').split(',').filter(Boolean),
   });
   writeJsonAtomic(outputPath, manifest, { compact: true });
   process.stdout.write(`${JSON.stringify({ valid: manifest.valid, reasons: manifest.reasons })}\n`);

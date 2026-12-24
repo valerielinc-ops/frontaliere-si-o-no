@@ -12,14 +12,15 @@
  *      (current rate) — the authoritative series the daily cron
  *      (scripts/update-exchange-history.mjs) already maintains. Used when
  *      GOOGLE_APPLICATION_CREDENTIALS is set and readable (CI).
- *   2. Frankfurter API (https://frankfurter.dev — free, ECB reference rates,
- *      $0, no key) — the exact same upstream update-exchange-history.mjs pulls
+ *   2. Frankfurter API (https://frankfurter.dev — free, rates combined from
+ *      several central banks, $0, no key) — the exact same upstream update-exchange-history.mjs pulls
  *      from. Used as the bootstrap/fallback so the script works locally with no
  *      credentials and can seed the initial committed snapshot.
  *
  * Output shape (consumed by exchangeRateSsgData.ts#loadExchangeSnapshot):
  *   {
- *     updatedAt, rateDate, currentRate, source,
+ *     updatedAt, rateDate, currentRate,
+ *     source: who publishes currentRate (scripts/lib/exchange-rate-provider.mjs),
  *     windows: { "30": {startRate,startDate,min,max,avg,changePct}, "90": ..., "365": ... },
  *     sparkline: [{date, rate}, ...],   // ~53 downsampled points over 1y
  *     monthly:   [{date, rate}, ...]    // last 12 month-end points (history table)
@@ -37,6 +38,7 @@ import { fileURLToPath } from 'node:url';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { httpFetchWithRetry } from './lib/transient-fetch.mjs';
 import { FRANKFURTER_ENDPOINTS } from './lib/frankfurter-endpoints.mjs';
+import { resolveSnapshotRate } from './lib/exchange-rate-provider.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -131,14 +133,13 @@ async function fetchFromFirestore() {
     // Prefer the live rate the SPA shows (config/exchange_rate.rate) so the
     // static hub matches the interactive comparator; fall back to the last
     // series point.
-    let currentRate = points[points.length - 1].rate;
+    let config = null;
     try {
       const cfg = await db.collection('config').doc('exchange_rate').get();
-      const liveRate = Number(cfg.exists ? cfg.data()?.rate : NaN);
-      if (isPlausibleRate(liveRate)) currentRate = liveRate;
+      config = cfg.exists ? cfg.data() : null;
     } catch { /* ignore — series last point is a fine fallback */ }
 
-    return { points, currentRate };
+    return { points, ...resolveSnapshotRate(config, points[points.length - 1].rate, isPlausibleRate) };
   } catch (e) {
     console.warn('⚠️ Firestore read failed, falling back to Frankfurter:', e.message);
     return null;
@@ -244,7 +245,7 @@ async function main() {
   if (fs1) {
     points = fs1.points;
     currentRate = fs1.currentRate;
-    source = 'firestore';
+    source = fs1.source;
     console.log(`✅ Firestore series: ${points.length} points`);
   } else {
     points = await fetchFromFrankfurter();

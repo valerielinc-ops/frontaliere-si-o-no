@@ -1,7 +1,7 @@
 {
   "crawlerKey": "klinik-im-hasel",
-  "assembledAt": "2026-12-23T21:50:09.551Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:12:29.700Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "klinik-im-hasel-b4882cfaff23",
@@ -35,7 +35,7 @@
       "url": "https://recruitingapp-2912.umantis.com/Vacancies/330/Description/1",
       "source": "Klinik im Hasel Dedicated Parser (Umantis listing tenant 2912)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:50:06.235Z",
+      "crawledAt": "2026-12-24T09:12:26.405Z",
       "addressLocality": "Gontenschwil",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -101,16 +101,16 @@
         ]
       },
       "firstSeenAt": "2026-05-19T16:17:59.522Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -127,7 +127,7 @@
       },
       "streetAddress": "Hasel 837",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:50:06.235Z",
+      "validThrough": "2027-01-23T09:12:26.405Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -162,7 +162,7 @@
       "url": "https://recruitingapp-2912.umantis.com/Vacancies/475/Description/1",
       "source": "Klinik im Hasel Dedicated Parser (Umantis listing tenant 2912)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:50:05.752Z",
+      "crawledAt": "2026-12-24T09:12:25.927Z",
       "addressLocality": "Gontenschwil",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -196,16 +196,16 @@
         ]
       },
       "firstSeenAt": "2026-07-29T11:36:57.274Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -222,7 +222,7 @@
       },
       "streetAddress": "Hasel 837",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:50:05.752Z",
+      "validThrough": "2027-01-23T09:12:25.927Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -257,7 +257,7 @@
       "url": "https://recruitingapp-2912.umantis.com/Vacancies/493/Description/1",
       "source": "Klinik im Hasel Dedicated Parser (Umantis listing tenant 2912)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:50:05.271Z",
+      "crawledAt": "2026-12-24T09:12:25.457Z",
       "addressLocality": "Gontenschwil",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -292,16 +292,16 @@
         ]
       },
       "firstSeenAt": "2026-11-11T21:17:51.324Z",
-      "salaryMin": 70400,
-      "salaryMax": 98400,
+      "salaryMin": 70000,
+      "salaryMax": 99200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 70400,
-          "maxValue": 98400,
+          "minValue": 70000,
+          "maxValue": 99200,
           "unitText": "YEAR"
         }
       },
@@ -318,7 +318,7 @@
       },
       "streetAddress": "Hasel 837",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-09T21:50:05.271Z",
+      "validThrough": "2027-02-10T09:12:25.457Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -353,7 +353,7 @@
       "url": "https://recruitingapp-2912.umantis.com/Vacancies/496/Description/1",
       "source": "Klinik im Hasel Dedicated Parser (Umantis listing tenant 2912)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:50:04.792Z",
+      "crawledAt": "2026-12-24T09:12:24.921Z",
       "addressLocality": "Gontenschwil",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -390,16 +390,16 @@
         ]
       },
       "firstSeenAt": "2026-11-24T21:22:24.476Z",
-      "salaryMin": 67500,
-      "salaryMax": 84500,
+      "salaryMin": 68500,
+      "salaryMax": 85500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67500,
-          "maxValue": 84500,
+          "minValue": 68500,
+          "maxValue": 85500,
           "unitText": "YEAR"
         }
       },
@@ -416,7 +416,7 @@
       },
       "streetAddress": "Hasel 837",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-22T21:50:04.792Z",
+      "validThrough": "2027-02-23T09:12:24.921Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -451,7 +451,7 @@
       "url": "https://recruitingapp-2912.umantis.com/Vacancies/413/Description/1",
       "source": "Klinik im Hasel Dedicated Parser (Umantis listing tenant 2912)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:50:04.304Z",
+      "crawledAt": "2026-12-24T09:12:24.405Z",
       "addressLocality": "Gontenschwil",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -542,7 +542,7 @@
       },
       "streetAddress": "Hasel 837",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:50:04.304Z",
+      "validThrough": "2027-01-23T09:12:24.405Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -577,7 +577,7 @@
       "url": "https://recruitingapp-2912.umantis.com/Vacancies/497/Description/1",
       "source": "Klinik im Hasel Dedicated Parser (Umantis listing tenant 2912)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:50:03.797Z",
+      "crawledAt": "2026-12-24T09:12:23.869Z",
       "addressLocality": "Gontenschwil",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -612,16 +612,16 @@
         ]
       },
       "firstSeenAt": "2026-12-08T21:21:30.124Z",
-      "salaryMin": 85500,
-      "salaryMax": 129500,
+      "salaryMin": 62500,
+      "salaryMax": 93500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85500,
-          "maxValue": 129500,
+          "minValue": 62500,
+          "maxValue": 93500,
           "unitText": "YEAR"
         }
       },
@@ -638,7 +638,7 @@
       },
       "streetAddress": "Hasel 837",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-08T21:50:03.797Z",
+      "validThrough": "2027-03-09T09:12:23.869Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -672,7 +672,7 @@
       "url": "https://recruitingapp-2912.umantis.com/Vacancies/498/Description/1",
       "source": "Klinik im Hasel Dedicated Parser (Umantis listing tenant 2912)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:50:03.281Z",
+      "crawledAt": "2026-12-24T09:12:23.371Z",
       "addressLocality": "Gontenschwil",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -736,16 +736,16 @@
         ]
       },
       "firstSeenAt": "2026-12-15T08:53:48.787Z",
-      "salaryMin": 70400,
-      "salaryMax": 98400,
+      "salaryMin": 70000,
+      "salaryMax": 99200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 70400,
-          "maxValue": 98400,
+          "minValue": 70000,
+          "maxValue": 99200,
           "unitText": "YEAR"
         }
       },
@@ -762,7 +762,7 @@
       },
       "streetAddress": "Hasel 837",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T21:50:03.281Z",
+      "validThrough": "2027-03-15T09:12:23.371Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -796,7 +796,7 @@
       "url": "https://recruitingapp-2912.umantis.com/Vacancies/500/Description/1",
       "source": "Klinik im Hasel Dedicated Parser (Umantis listing tenant 2912)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:50:02.754Z",
+      "crawledAt": "2026-12-24T09:12:22.881Z",
       "addressLocality": "Gontenschwil",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -837,16 +837,16 @@
           "arztsekretar-in-oder-mpa-w-m-d-80-100-klinik-im-hasel-gontenschwil"
         ]
       },
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -863,7 +863,7 @@
       },
       "streetAddress": "Hasel 837",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-23T21:50:02.754Z",
+      "validThrough": "2027-03-24T09:12:22.881Z",
       "validThroughSource": "last-observed-window"
     }
   ]

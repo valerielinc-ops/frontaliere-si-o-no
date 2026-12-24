@@ -36,7 +36,8 @@ import {
 } from './target-swiss-locations.mjs';
 import { prospectivePlatformFetch } from './prospective-platform-fetch.mjs';
 import { fetchFollowingValidatedRedirectsWithUrl } from './prospector/public-fetch-policy.mjs';
-import { fetchWithRetry, RETRYABLE_STATUS } from './transient-fetch.mjs';
+import { fetchWithRetry, isTransientFetchError, RETRYABLE_STATUS } from './transient-fetch.mjs';
+import { deferDetailBody } from './deferred-detail-body.mjs';
 
 const USER_AGENT = process.env.JOBS_CRAWLER_USER_AGENT
   || 'Mozilla/5.0 (compatible; FrontaliereTicinoBot/1.0; +https://frontaliereticino.ch/)';
@@ -528,6 +529,22 @@ export function extractProspectiveDetailText(html = '', { title = '', listingTex
 export const PROSPECTIVE_DETAIL_MIN_COVERAGE = 0.5;
 const DETAIL_GONE_STATUS = new Set([404, 410]);
 
+// A rate limit, a server error or a dropped connection: the page may well be
+// there on the next run. 404/410 and an unusable answer are not temporary.
+function isTemporaryDetailFailure(status, error) {
+  return status === 429 || status >= 500 || (!!error && isTransientFetchError(error));
+}
+
+// The stored body replaces a temporarily unreadable page only if it passes the
+// rule a freshly read page must pass against today's listing text.
+function deferToStoredDetail(job) {
+  const listingText = job.descriptionByLocale?.[job.sourceLang || 'de'] || job.description || '';
+  deferDetailBody(job, (storedBody) => (
+    prospectiveDetailCoverage(storedBody, listingText) >= PROSPECTIVE_DETAIL_MIN_COVERAGE
+    && stripHtml(storedBody).length >= stripHtml(listingText).length
+  ));
+}
+
 /**
  * The rendered vacancy text of `html` when it can replace the listing text,
  * else `{ text: '', reason }`: it must contain the listing text (coverage)
@@ -595,7 +612,9 @@ async function fetchDetailHtml(url, { transport, isTrustedDomain }) {
  * rendered detail page (`job.url`, the Prospective directlink). The listing
  * text stays in place — never a job dropped — when the page cannot be read,
  * is not on a trusted host, is gone, or does not contain the listing text
- * (coverage below {@link PROSPECTIVE_DETAIL_MIN_COVERAGE}).
+ * (coverage below {@link PROSPECTIVE_DETAIL_MIN_COVERAGE}). A temporary
+ * failure also marks the job so the runner keeps the body already stored for it
+ * (see deferred-detail-body.mjs).
  *
  * @param {object[]} jobs  crawler jobs ({ url, title, description, descriptionByLocale, sourceLang })
  * @param {{ isTrustedDomain?: (url: string) => boolean, label?: string, concurrency?: number,
@@ -639,11 +658,16 @@ export async function enrichProspectiveJobsFromDetailPages(jobs, {
           ));
         }
         page = await pageByUrl.get(url);
-      } catch {
+      } catch (error) {
         miss('fetch-failed');
+        if (isTemporaryDetailFailure(error?.status, error)) deferToStoredDetail(job);
         continue;
       }
-      if (!page.html) { miss(page.notHtml ? 'not-html' : `http-${page.status}`); continue; }
+      if (!page.html) {
+        miss(page.notHtml ? 'not-html' : `http-${page.status}`);
+        if (isTemporaryDetailFailure(page.status)) deferToStoredDetail(job);
+        continue;
+      }
       if (page.url !== url && !isTrustedDomain(page.url)) { miss('untrusted-redirect'); continue; }
       const postings = (includePostingDate || typeof onDetailPage === 'function')
         ? extractJobPostingsLd(page.html)

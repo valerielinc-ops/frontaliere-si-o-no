@@ -1,7 +1,7 @@
 {
   "crawlerKey": "beekeeper",
-  "assembledAt": "2026-12-23T13:23:08.554Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T09:15:12.419Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "beekeeper-a3683cae1f28",
@@ -34,7 +34,7 @@
       "url": "https://job.lumapps.com/jobs/8935470-senior-product-manager-zurich",
       "source": "Beekeeper Dedicated Parser (LumApps/Teamtailor)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:21:44.024Z",
+      "crawledAt": "2026-12-24T09:15:09.475Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Herostrasse 12",
@@ -55,7 +55,9 @@
       "jobReqId": "d9ac7af2-71af-4dfc-ae27-94c680cad4a8",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-12-22T23:25:45.844Z",
+      "previousSlugs": [
+        "senior-product-manager-zurich-beekeeper-zurich"
+      ],
       "previousSlugsByLocale": {
         "de": [
           "senior-product-manager-zurich-beekeeper-zurich"
@@ -64,24 +66,22 @@
           "senior-product-manager-zurich-beekeeper-zurich"
         ]
       },
-      "previousSlugs": [
-        "senior-product-manager-zurich-beekeeper-zurich"
-      ],
-      "salaryMin": 114500,
-      "salaryMax": 203000,
+      "firstSeenAt": "2026-12-22T23:25:45.844Z",
+      "salaryMin": 112500,
+      "salaryMax": 181000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 114500,
-          "maxValue": 203000,
+          "minValue": 112500,
+          "maxValue": 181000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T13:21:44.024Z",
+      "validThrough": "2027-03-23T09:15:09.475Z",
       "validThroughSource": "last-observed-window"
     }
   ]

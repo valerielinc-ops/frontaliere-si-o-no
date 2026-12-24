@@ -1,7 +1,7 @@
 {
   "key": "my",
   "label": "Teo Jakob AG",
-  "generatedAt": "2026-12-23T21:10:49.765Z",
+  "generatedAt": "2026-12-24T09:09:39.146Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -35,18 +35,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 4032,
-  "avgDurationMs": 4032,
+  "unchangedCount": 0,
+  "durationMs": 4239,
+  "avgDurationMs": 4239,
   "durationHistory": [
-    4032
+    4239
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "my-cebdca56ae70",
       "slug": "impiegata-impiegato-amministrativo-dipartimenti-servizi-e-societa-60-80-teo-jakob-ag-reiden",
@@ -59,7 +57,7 @@
       "url": "https://my.jobalino.ch/job/c50bfaa76af2ccf18823f922c7c333ec/gemeinde-reiden/sachbearbeiterin-sachbearbeiter-abteilungen-dienste-und-gesellschaft",
       "source": "Teo Jakob AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:10:45.754Z",
+      "crawledAt": "2026-12-24T09:09:34.911Z",
       "addressLocality": "Reiden",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -78,11 +76,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://my.jobalino.ch/job/c50bfaa76af2ccf18823f922c7c333ec/gemeinde-reiden/sachbearbeiterin-sachbearbeiter-abteilungen-dienste-und-gesellschaft",
       "firstSeenAt": "2026-10-24T21:50:43.241Z",
-      "salaryMin": 55600,
-      "salaryMax": 84800,
+      "salaryMin": 57600,
+      "salaryMax": 86000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:10:45.754Z",
+      "validThrough": "2027-01-23T09:09:34.911Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -93,5 +91,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

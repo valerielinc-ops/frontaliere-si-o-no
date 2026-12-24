@@ -1,7 +1,7 @@
 {
   "crawlerKey": "jensen-ag",
-  "assembledAt": "2026-12-23T21:57:08.450Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:14:57.751Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "jensen-ag-53ceb2b99456",
@@ -34,7 +34,7 @@
       "url": "https://link.ostendis.com/publication/automobil-mechatroniker-in/rvhlwspkvepl05h2dsc558dmy7o4j2ok7w8z2x6r4wtm818j6fyfkbb3ajb2lq18",
       "source": "Jensen AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:56:59.743Z",
+      "crawledAt": "2026-12-24T09:14:49.333Z",
       "addressLocality": "Rümlang",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -65,21 +65,21 @@
         ]
       },
       "firstSeenAt": "2026-12-06T21:16:07.466Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:56:59.743Z",
+      "validThrough": "2027-01-23T09:14:49.333Z",
       "validThroughSource": "last-observed-window"
     }
   ]

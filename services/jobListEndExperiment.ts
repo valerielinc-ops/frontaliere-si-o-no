@@ -1,7 +1,10 @@
 /**
  * listend-v1: what closes a job list, the multiplex of today (`control`) or a
- * display unit (`display`). Off, not answered in time, invalid or no display
- * unit yet = the multiplex and nobody enrolled. Same rules as nav-v1.
+ * display unit (`display`), on phones and desktops alike (unlike nav-v1, no
+ * phone filter). The arm is asked for when the job board mounts and each list end
+ * reads it as it comes near the viewport, when the ad would be requested anyway:
+ * nothing waits for Remote Config. Off, not answered yet, invalid or no display
+ * unit = the multiplex and nobody enrolled.
  */
 
 import { AD_SLOTS } from './adsenseSlots';
@@ -17,60 +20,46 @@ export const JOBLIST_END_RC_KEYS = Object.freeze({
 });
 export type JobListEndArm = 'control' | 'display';
 const JOBLIST_END_ARMS: readonly JobListEndArm[] = ['control', 'display'];
-/** The ad waits for the arm: a config that never answers must not leave the list without one. */
-export const JOBLIST_END_ARM_DEADLINE_MS = 3000;
 
 export const resolveJobListEndArm = (input: AdExperimentInput): JobListEndArm | null =>
   resolveAdExperimentArm(JOBLIST_END_EXPERIMENT_ID, JOBLIST_END_ARMS, input);
 
-/** Settled once per document: a late answer never swaps a unit already on screen. */
-let decided: JobListEndArm | null | undefined;
-let loading: Promise<JobListEndArm | null> | null = null;
+/** The arm Remote Config has given so far; null = none (yet). */
+let ready: JobListEndArm | null = null;
+let loading: Promise<void> | null = null;
+let tagged = false;
 
-/** The arm if nothing has to be asked (null = not enrolled), undefined while it is unknown. */
-export function peekJobListEndArm(): JobListEndArm | null | undefined {
-  if (decided !== undefined) return decided;
-  const eligible = Boolean(AD_SLOTS.JOBLIST_END_DISPLAY.slot)
-    && typeof window !== 'undefined'
-    && !hasActiveReaderNoAdsEntitlement()
-    && !isLikelyBot();
-  return eligible ? undefined : null;
+/** Whether this list end can be part of the test at all. */
+export const isJobListEndEligible = (): boolean => Boolean(AD_SLOTS.JOBLIST_END_DISPLAY.slot)
+  && typeof window !== 'undefined'
+  && !hasActiveReaderNoAdsEntitlement()
+  && !isLikelyBot();
+
+/** Ask for the arm ahead of the list end, once per document. Tags nobody: nothing was seen yet. */
+export function prepareJobListEndArm(): Promise<void> {
+  if (!isJobListEndEligible()) return Promise.resolve();
+  loading ??= readAdExperimentArm(JOBLIST_END_RC_KEYS, resolveJobListEndArm)
+    .then((arm) => { ready = arm; })
+    .catch(() => {});
+  return loading;
 }
 
-/** `ad_exp` holds one value: a visitor enrolled in nav-v1 keeps that one. */
-async function tagArm(arm: JobListEndArm): Promise<void> {
+/** The arm a list end renders now (null = the multiplex, not enrolled). */
+export function takeJobListEndArm(): JobListEndArm | null {
+  return isJobListEndEligible() ? ready : null;
+}
+
+/** Tag the arm a list end has rendered. `ad_exp` holds one value: a visitor enrolled in nav-v1 keeps that one. */
+export async function tagJobListEndArm(arm: JobListEndArm): Promise<void> {
+  if (tagged) return;
+  tagged = true;
   if (await loadNavArm()) return;
   const { Analytics } = await import('./analytics');
   Analytics.setAdExperiment(`${JOBLIST_END_EXPERIMENT_ID}:${arm}`);
 }
 
-async function readArmInTime(): Promise<JobListEndArm | null> {
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const deadline = new Promise<null>((resolve) => {
-    timer = setTimeout(resolve, JOBLIST_END_ARM_DEADLINE_MS, null);
-  });
-  try {
-    return await Promise.race([readAdExperimentArm(JOBLIST_END_RC_KEYS, resolveJobListEndArm), deadline]);
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(timer);
-  }
-}
-
-/** Resolve the arm once per document and tag it. */
-export function loadJobListEndArm(): Promise<JobListEndArm | null> {
-  const known = peekJobListEndArm();
-  if (known !== undefined) return Promise.resolve(known);
-  loading ??= readArmInTime().then((arm) => {
-    decided = arm;
-    if (arm) void tagArm(arm).catch(() => {});
-    return arm;
-  });
-  return loading;
-}
-
 export function resetJobListEndExperimentForTests(): void {
-  decided = undefined;
+  ready = null;
   loading = null;
+  tagged = false;
 }

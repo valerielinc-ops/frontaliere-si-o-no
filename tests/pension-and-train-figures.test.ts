@@ -1,6 +1,9 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { ARCOBALENO_ANNUAL_FROM_COMO_CHF, ARCOBALENO_FARES_VALID_FROM, ARCOBALENO_LUGANO_COMO } from '../services/arcobalenoFares';
+import { JSDOM } from 'jsdom';
+import { ARCOBALENO_ANNUAL_FROM_COMO_CHF, ARCOBALENO_ANNUAL_ZONES_CHF, ARCOBALENO_COMPANY_PASS, ARCOBALENO_FARES_VALID_FROM, ARCOBALENO_LUGANO_COMO } from '../services/arcobalenoFares';
+import { ALL_FAQ_HUB } from '../data/faq-hub';
+import { __renderFaqEntryPageForTest as renderFaqEntryPage } from '../build-plugins/faqHubPlugin';
 import { AVS_FULL_CONTRIBUTION_YEARS, AVS_MAX_MONTHLY_CHF } from '../services/pensionParameters';
 import SEO_PAGES_METADATA from '../services/seo/seo-pages';
 import { formatInteger } from '../services/seo/simulationFaq';
@@ -50,6 +53,29 @@ describe('prezzo dell’abbonamento transfrontaliero', () => {
     expect(answer).not.toMatch(/2[.,’ ]500|abzugsfähig|[Dd]educ|Déductible/);
   });
 
+  it('fissa le cifre dell’abbonamento annuale a zone e di quello aziendale', () => {
+    expect(ARCOBALENO_ANNUAL_ZONES_CHF).toEqual({
+      adult: { one: 504, two: 751, allFromEight: 2299 },
+      youth: { one: 285, allFromEight: 1290 },
+    });
+    expect(ARCOBALENO_COMPANY_PASS).toEqual({ employerMinPercent: 15, networkPercent: 15, minPasses: 5 });
+  });
+
+  it.each(['it', 'en', 'de', 'fr'] as const)('usa il listino nella domanda sull’abbonamento Arcobaleno (%s)', (locale) => {
+    const answer = spaces(ALL_FAQ_HUB.find(({ id }) => id === 'trasporti-arcobaleno-abbonamento-ticino')!.answer[locale]);
+    const { adult, youth } = ARCOBALENO_ANNUAL_ZONES_CHF;
+    for (const fare of [adult.one, adult.two, adult.allFromEight, youth.one, youth.allFromEight, ARCOBALENO_ANNUAL_FROM_COMO_CHF.chiassoOrMendrisio, ARCOBALENO_LUGANO_COMO.annualCHF]) {
+      expect(answer).toContain(`CHF ${spaces(formatInteger(fare, locale))} `);
+    }
+    expect(answer).toContain(ARCOBALENO_FARES_VALID_FROM.split('-').reverse().join('.'));
+  });
+
+  it('non ripete in nessuna risposta le tariffe 2025 né la tessera di cui non c’è fonte', () => {
+    for (const { id, answer } of ALL_FAQ_HUB) {
+      expect(Object.values(answer).join(' '), id).not.toMatch(/Binario 7|2[.,’' \u00a0]545|Tessera Mobilità|Mobility Card|Mobilitätskarte|Carte mobilité/i);
+    }
+  });
+
   it('usa il listino nel confronto tra offerte di lavoro e il netto torna con le voci', async () => {
     const route = '/compara-servizi/confronta-offerte-lavoro/';
     const html = (await emitStaticPages(route, [route]))[route];
@@ -68,4 +94,23 @@ describe('prezzo dell’abbonamento transfrontaliero', () => {
     expect(html).toMatch(/Como-Lugano<\/td>(?:<td[^>]*>[^<]*<\/td>){2}<td[^>]*>CHF 1\.677<\/td>/);
     expect(html).not.toMatch(/EUR 1\.(560|320|480|890)|EUR 5\.057|EUR 3\.400/);
   }, 120_000);
+});
+
+describe('FAQ Arcobaleno: dati strutturati e risposta visibile', () => {
+  const IDS = ['trasporti-arcobaleno-abbonamento-ticino', 'trasporti-carpooling-parcheggi'] as const;
+  const LOCALES = ['it', 'en', 'de', 'fr'] as const;
+  // Le citazioni «[fonte: …]» nella pagina diventano link: senza parentesi e, in francese,
+  // senza lo spazio prima dei due punti.
+  const plain = (text: string) => text.replace(/[[\]]/g, '').replace(/\bsource :/g, 'source:').replace(/\s+/g, ' ').trim();
+
+  it.each(IDS.flatMap((id) => LOCALES.map((locale) => [id, locale] as const)))('%s (%s): stesso testo', (id, locale) => {
+    const entry = ALL_FAQ_HUB.find((candidate) => candidate.id === id)!;
+    const { html } = renderFaqEntryPage(entry, locale, new Set<string>(), new Set<string>(LOCALES));
+    const page = new JSDOM(html).window.document;
+    const faq = Array.from(page.querySelectorAll('script[type="application/ld+json"]'), (node) => JSON.parse(node.textContent!))
+      .find((data) => data['@type'] === 'FAQPage');
+    const visible = page.querySelector('.fh-qa')!.textContent!;
+    expect(visible.length).toBeGreaterThan(200);
+    expect(plain(faq.mainEntity[0].acceptedAnswer.text)).toBe(plain(visible));
+  });
 });

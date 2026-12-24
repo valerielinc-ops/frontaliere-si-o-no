@@ -1,7 +1,7 @@
 {
   "crawlerKey": "my",
-  "assembledAt": "2026-12-23T21:10:49.138Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:09:38.469Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "my-cebdca56ae70",
@@ -34,7 +34,7 @@
       "url": "https://my.jobalino.ch/job/c50bfaa76af2ccf18823f922c7c333ec/gemeinde-reiden/sachbearbeiterin-sachbearbeiter-abteilungen-dienste-und-gesellschaft",
       "source": "Teo Jakob AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:10:45.754Z",
+      "crawledAt": "2026-12-24T09:09:34.911Z",
       "addressLocality": "Reiden",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -71,21 +71,21 @@
         ]
       },
       "firstSeenAt": "2026-10-24T21:50:43.241Z",
-      "salaryMin": 55600,
-      "salaryMax": 84800,
+      "salaryMin": 57600,
+      "salaryMax": 86000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 55600,
-          "maxValue": 84800,
+          "minValue": 57600,
+          "maxValue": 86000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:10:45.754Z",
+      "validThrough": "2027-01-23T09:09:34.911Z",
       "validThroughSource": "last-observed-window"
     }
   ]

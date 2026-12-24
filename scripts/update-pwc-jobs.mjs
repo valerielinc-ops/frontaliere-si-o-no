@@ -54,6 +54,7 @@ import {
   buildPwcLocalizedContent,
 } from './lib/pwc-job-parser.mjs';
 import { dropRepostedListings, enrichProspectiveJobsFromDetailPages } from './lib/prospective-ch-job-parser-common.mjs';
+import { restoreDeferredDetailBodies } from './lib/deferred-detail-body.mjs';
 import { inferAnyCanton, isTargetSwissLocation } from './lib/target-swiss-locations.mjs';
 import { extractStableJobId } from './lib/job-match-key.mjs';
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
@@ -301,6 +302,7 @@ export function mergeJobs(discoveredJobs) {
   const nonTargetJobs = existing.filter((job) => !isTargetJob(job));
   const targetExisting = existing.filter(isTargetJob);
   const beforeSnapshot = snapshotJobSlugs(targetExisting);
+  restoreDeferredDetailBodies(discoveredJobs, targetExisting, jobMatchKey);
   const existingByKey = new Map(targetExisting.map((job) => [jobMatchKey(job), job]));
 
   let added = 0;
@@ -444,7 +446,7 @@ export async function fetchAllPwcJobs() {
   return dropRepostedListings(jobs, COMPANY_NAME, { pageDescribed });
 }
 
-async function main() {
+export async function main() {
   setCrawlerStartTime();
   registerCrawlerSummaryGuard(COMPANY_KEY, 'PwC Switzerland');
   console.log('===============================================');

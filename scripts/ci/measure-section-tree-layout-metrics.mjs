@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-import { opendir, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { readdirSync } from 'node:fs';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isInvokedDirectly } from '../lib/is-invoked-directly.mjs';
@@ -24,13 +25,16 @@ function treeEntryBytes(name, isDirectory) {
   return (isDirectory ? 5 : 6) + 1 + Buffer.byteLength(name, 'utf8') + 1 + 20;
 }
 
-async function measureDirectory(directory) {
+// Synchronous on purpose: nothing else runs in this process, and one async
+// `opendir` iteration per directory costs more than reading the directory. On
+// a locale of ~2M one-page directories it took 525-679 s (run 51454681554)
+// while the audit doing this same synchronous walk took 226-330 s.
+function measureDirectory(directory) {
   let bytes = 0;
   let largest = 0;
-  const handle = await opendir(directory);
-  for await (const entry of handle) {
+  for (const entry of readdirSync(directory, { withFileTypes: true })) {
     if (entry.isDirectory()) {
-      const child = await measureDirectory(path.join(directory, entry.name));
+      const child = measureDirectory(path.join(directory, entry.name));
       if (child.bytes > 0) {
         bytes += treeEntryBytes(entry.name, true);
         largest = Math.max(largest, child.largest);
@@ -48,7 +52,7 @@ async function measureDirectory(directory) {
 
 export async function measureLargestSectionGitTreeBytes(root) {
   try {
-    const result = await measureDirectory(root);
+    const result = measureDirectory(root);
     return result.largest;
   } catch (error) {
     if (error?.code === 'ENOENT') return 0;

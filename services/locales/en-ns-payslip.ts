@@ -36,7 +36,7 @@ const enNsPayslip: Record<string, string> = {
  'payslip.netAnnual': 'Annual Net',
  'payslip.disclaimer': 'Indicative simulation: tax at source from the {year} Ticino tariff, {parametersYear} Swiss contributions. Actual deductions may vary by employer and pension fund.',
  'payslip.dataPrivacy': 'Your data stays in your browser. No data is sent to external servers.',
- 'payslip.anniFiglio': 'Family allowances not included (vary by canton: ~200-300 CHF/month per child)',
+ 'payslip.anniFiglio': 'Family allowances not included (vary by canton: at least CHF 215 a month per child, 268 if in training)',
  'payslip.exportPdf': 'Export PDF',
  'payslip.lppAgeRates': 'LPP rate by age: 25-34 (3.5%), 35-44 (5%), 45-54 (7.5%), 55-65 (9%)',
  'payslip.howto.title': 'How to simulate the payslip of a new cross-border worker',

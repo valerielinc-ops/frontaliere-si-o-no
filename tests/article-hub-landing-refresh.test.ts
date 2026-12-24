@@ -12,6 +12,7 @@ import {
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { refreshArticleHubLandings, stripCloudflareJsDetection } from '../scripts/lib/refresh-article-hub-landings.mjs';
+import { ARTICLE_HUB_LANDING_HEAD } from '../packages/articles/engine/shared/articleHubLandingHead';
 
 const LOCALES = ['it', 'en', 'de', 'fr'] as const;
 
@@ -192,6 +193,7 @@ describe('refreshArticleHubLandings', () => {
     const seen: string[] = [];
     try {
       writeFixture(root);
+      const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
       const result = await refreshArticleHubLandings({
         rootDir: root,
         distDir: dist,
@@ -202,6 +204,12 @@ describe('refreshArticleHubLandings', () => {
 
       expect(result.errors).toEqual([]);
       expect(result.written).toBe(4);
+      // Questa shell non ha né titolo né paragrafo dopo l'H1: la pagina esce lo stesso e il log lo dice.
+      const annotations = logged.mock.calls.flat().join('\n');
+      logged.mockRestore();
+      expect(annotations).toMatch(/::error .*frontaliere\/de: <title> assente/);
+      expect(annotations).toMatch(/::error .*frontaliere\/fr: paragrafo dopo <h1> assente/);
+      expect(annotations).not.toContain(': <h1> assente');
       expect(seen).toEqual([
         'https://example.test/articoli-frontaliere/',
         'https://example.test/en/cross-border-articles/',
@@ -230,6 +238,7 @@ describe('refreshArticleHubLandings', () => {
         expect(html).not.toContain('href="https://www.agenziaentrate.gov.it"');
         expect(html).not.toContain('href="https://www.bfs.admin.ch"');
         expect(html).toContain('<nav class="s-eazYqN">nav</nav>');
+        expect(html).toContain(`<h1>${ARTICLE_HUB_LANDING_HEAD.frontaliere[locale].h1}</h1>`);
       }
     } finally {
       rmSync(root, { recursive: true, force: true });

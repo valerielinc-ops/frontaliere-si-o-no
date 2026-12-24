@@ -30,6 +30,7 @@ import { BASE_URL, MIN_INDEXABLE_WORDS, countHtmlBodyWords, replaceRobotsMeta } 
 import { buildSeoPageHtml } from './shared/seoPageShell';
 import { endOfContentMultiplexHtml } from './lib/adSlotHtml';
 import { sourceDateIso } from '../services/dataFreshness';
+import { snapshotRateProvider } from '../scripts/lib/exchange-rate-provider.mjs';
 import { renderSitemapLastmod } from './shared/sitemapLastmod';
 import { renderHreflangTags, renderSitemapHreflangTags } from './shared/hreflang';
 import { WriteCollector } from './batchWrite';
@@ -285,7 +286,9 @@ interface ExchangeCopy {
   backToHub: string;
   discoverCtas: ReadonlyArray<{ title: string; href: string }>;
   updatedLabel: string;
-  sourceNote: string;
+  /** Who publishes the rate, when the snapshot records it. */
+  rateSourceNote: Record<'twelvedata' | 'frankfurter', string>;
+  seriesSourceNote: string;
 }
 
 const COPY: Record<ExchangeLocale, ExchangeCopy> = {
@@ -445,7 +448,11 @@ const COPY: Record<ExchangeLocale, ExchangeCopy> = {
       { title: 'Offerte di lavoro in Ticino', href: '/cerca-lavoro-ticino/' },
     ],
     updatedLabel: 'Aggiornato al',
-    sourceNote: 'Fonte: tasso interbancario rilevato una volta al giorno (TwelveData; tassi di riferimento BCE se non disponibile), storico da tassi di riferimento BCE.',
+    rateSourceNote: {
+      twelvedata: 'Fonte del tasso: TwelveData, rilevato una volta al giorno.',
+      frankfurter: 'Fonte del tasso: Frankfurter, ultimo valore della serie storica.',
+    },
+    seriesSourceNote: 'Serie storica: Frankfurter, che combina i tassi di più banche centrali.',
   },
   en: {
     breadcrumbHome: 'Home',
@@ -602,7 +609,11 @@ const COPY: Record<ExchangeLocale, ExchangeCopy> = {
       { title: 'Job openings in Ticino', href: '/en/find-jobs-ticino/' },
     ],
     updatedLabel: 'Updated',
-    sourceNote: 'Source: mid-market rate observed once a day (TwelveData, ECB reference rates if unavailable); history from ECB reference rates.',
+    rateSourceNote: {
+      twelvedata: 'Rate source: TwelveData, observed once a day.',
+      frankfurter: 'Rate source: Frankfurter, latest value of the historical series.',
+    },
+    seriesSourceNote: 'Historical series: Frankfurter, which combines rates from several central banks.',
   },
   de: {
     breadcrumbHome: 'Home',
@@ -759,7 +770,11 @@ const COPY: Record<ExchangeLocale, ExchangeCopy> = {
       { title: 'Stellenangebote im Tessin', href: '/de/jobs-im-tessin/' },
     ],
     updatedLabel: 'Aktualisiert am',
-    sourceNote: 'Quelle: einmal täglich erfasster Interbankenkurs (TwelveData, bei Ausfall EZB-Referenzkurse); Verlauf aus EZB-Referenzkursen.',
+    rateSourceNote: {
+      twelvedata: 'Quelle des Kurses: TwelveData, einmal täglich erfasst.',
+      frankfurter: 'Quelle des Kurses: Frankfurter, letzter Wert der Zeitreihe.',
+    },
+    seriesSourceNote: 'Zeitreihe: Frankfurter, das die Kurse mehrerer Zentralbanken zusammenführt.',
   },
   fr: {
     breadcrumbHome: 'Home',
@@ -916,7 +931,11 @@ const COPY: Record<ExchangeLocale, ExchangeCopy> = {
       { title: 'Offres d\'emploi au Tessin', href: '/fr/trouver-emploi-tessin/' },
     ],
     updatedLabel: 'Mis à jour le',
-    sourceNote: 'Source : taux interbancaire relevé une fois par jour (TwelveData, taux de référence BCE si indisponible) ; historique issu des taux de référence BCE.',
+    rateSourceNote: {
+      twelvedata: 'Source du taux : TwelveData, relevé une fois par jour.',
+      frankfurter: 'Source du taux : Frankfurter, dernière valeur de la série historique.',
+    },
+    seriesSourceNote: 'Série historique : Frankfurter, qui combine les taux de plusieurs banques centrales.',
   },
 };
 
@@ -1038,6 +1057,12 @@ interface PageOut {
   html: string;
 }
 
+/** Source line under the tiles: the rate's provider only if recorded, then the series. */
+function sourceNote(copy: ExchangeCopy, snapshotSource: string): string {
+  const provider = snapshotRateProvider(snapshotSource);
+  return provider ? `${copy.rateSourceNote[provider]} ${copy.seriesSourceNote}` : copy.seriesSourceNote;
+}
+
 function generateHubPage(
   locale: ExchangeLocale,
   snapshot: ExchangeSnapshot,
@@ -1119,7 +1144,7 @@ ${breadcrumbHtml}
   <p style="${LEDE_STYLE}">${esc(copy.hubLede(rate))}</p>
 </header>
 ${tiles}
-<p style="${BODY_STYLE};margin:8px 0 0;font-size:13px;color:var(--color-muted)">${esc(copy.updatedLabel)} ${esc(dateStr)} · ${esc(copy.sourceNote)}</p>
+<p style="${BODY_STYLE};margin:8px 0 0;font-size:13px;color:var(--color-muted)">${esc(copy.updatedLabel)} ${esc(dateStr)} · ${esc(sourceNote(copy, snapshot.source))}</p>
 
 <section style="margin:32px 0 0">
   <h2 style="${H2_STYLE}">${esc(copy.historyTitle)}</h2>
@@ -1310,7 +1335,7 @@ ${breadcrumbHtml}
   <p style="${LEDE_STYLE}">${esc(copy.amountLede(amountStr, eurNowStr, rateStr))}</p>
 </header>
 ${tiles}
-<p style="${BODY_STYLE};margin:8px 0 0;font-size:13px;color:var(--color-muted)">${esc(copy.updatedLabel)} ${esc(dateStr)} · ${esc(copy.sourceNote)}</p>
+<p style="${BODY_STYLE};margin:8px 0 0;font-size:13px;color:var(--color-muted)">${esc(copy.updatedLabel)} ${esc(dateStr)} · ${esc(sourceNote(copy, snapshot.source))}</p>
 
 <section style="margin:32px 0 0">
   <h2 style="${H2_STYLE}">${esc(copy.conversionTitle(amountStr))}</h2>

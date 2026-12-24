@@ -1,0 +1,139 @@
+name: Video Pages Publish
+
+# Publishes the /video/ section (watch pages, index, sitemap-video.xml) on R2,
+# without a site build: scripts/publish-video-pages.mjs.
+#
+# Switch: Remote Config VIDEO_PAGES_MODE (off | dry | live, default off).
+# A red «Social Explainer Video» run counts too: one content can be built while
+# another is not, and the publisher only reads the manifests that exist.
+
+on:
+  workflow_run:
+    workflows: [Social Explainer Video]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Prova senza caricare nulla (le pagine restano nell'artefatto del run)
+        type: boolean
+        default: true
+
+concurrency:
+  group: video-pages-publish
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  publish:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+      github.event.workflow_run.conclusion == 'success' || github.event.workflow_run.conclusion == 'failure')
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          # The publisher's import closure (template, Worker table, upload
+          # scripts) and the manifests; never the generated corpus. public/assets
+          # holds the inline scripts build-plugins/constants.ts reads at import.
+          sparse-checkout: |
+            /package.json
+            /package-lock.json
+            /tsconfig.json
+            /packages/
+            !/packages/articles/content/
+            /scripts/
+            /build-plugins/
+            /services/
+            /infra/cloudflare-worker/
+            /functions/package.json
+            /functions/src/lib/
+            /public/assets/
+            /data/
+            !/data/jobs/
+            !/data/seo-404-compat/
+            !/data/translation-cache/
+            !/data/all-known-job-slugs/
+            !/data/orphan-enriched-data/
+            !/data/related-search-candidates.json
+            !/data/cf-hot-404s.json
+            !/data/jobs-ai-cache.json
+            !/data/dist-size-history.jsonl
+            !/data/jobs-stats-history.json
+            !/data/url-first-seen.json
+            !/data/url-first-seen/
+            !/data/jobs-snapshots-history/
+            !/data/slug-registry.json
+            !/data/evidence-index.json
+            !/data/health-premiums/
+            !/data/jobs-crawler-summaries/
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Prepare Firebase credentials
+        env:
+          FIREBASE_SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_JSON }}
+        run: |
+          set -euo pipefail
+          if [ -z "$FIREBASE_SERVICE_ACCOUNT_JSON" ]; then
+            echo "::error::FIREBASE_SERVICE_ACCOUNT_JSON mancante"
+            exit 1
+          fi
+          printf '%s' "$FIREBASE_SERVICE_ACCOUNT_JSON" > "$RUNNER_TEMP/firebase-sa.json"
+          echo "GOOGLE_APPLICATION_CREDENTIALS=$RUNNER_TEMP/firebase-sa.json" >> "$GITHUB_ENV"
+
+      - name: Load Remote Config
+        run: >-
+          node scripts/load-rc-env.mjs
+          --only-env=VIDEO_PAGES_MODE,R2_BUCKET,R2_S3_ENDPOINT,R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY,CF_API_TOKEN
+
+      - name: Publish the video pages
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          args=("--out=$RUNNER_TEMP/video-pages")
+          if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          node --import tsx scripts/publish-video-pages.mjs "${args[@]}"
+
+      - name: Keep the rendered pages
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: video-pages
+          path: |
+            ${{ runner.temp }}/video-pages
+            !${{ runner.temp }}/video-pages/upload
+          if-no-files-found: ignore
+          retention-days: 7
+
+      # Also after a partial failure: what did reach R2 is recorded, so the
+      # next run does not upload it again and the slug is fixed for good.
+      - name: Commit the video library
+        if: ${{ !cancelled() }}
+        run: |
+          set -euo pipefail
+          if [ ! -f data/video-library.json ]; then exit 0; fi
+          git add data/video-library.json
+          if git diff --cached --quiet; then
+            echo "Archivio video invariato"; exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(video): archivio delle pagine video [skip ci]"
+          rc_exports="$(env -u GITHUB_ENV node scripts/load-rc-env.mjs --only-env=GITHUB_PAT)"
+          eval "$rc_exports"
+          bash scripts/lib/git-push-with-retry.sh --max-attempts 20

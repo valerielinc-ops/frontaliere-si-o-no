@@ -12696,7 +12696,6 @@
         ]
       },
       "firstSeenAt": "2026-12-22T10:18:49.782Z",
-      "needsRetranslation": true,
       "salaryMin": 34500,
       "salaryMax": 54000,
       "salarySource": "estimated",
@@ -12802,12 +12801,12 @@
     },
     {
       "id": "eth-zurich-2bd0242d7db3",
-      "slug": "scientific-assistant-in-health-economics-eth-zurich-ch",
+      "slug": "assistente-scientifico-nell-economia-della-salute-eth-zurich-zurich",
       "slugByLocale": {
         "en": "scientific-assistant-in-health-economics-eth-zurich-ch",
-        "it": "scientific-assistant-in-health-economics-eth-zurich-ch",
+        "it": "assistente-scientifico-nell-economia-della-salute-eth-zurich-zurich",
         "de": "scientific-assistant-in-health-economics-eth-zurich-ch",
-        "fr": "scientific-assistant-in-health-economics-eth-zurich-ch"
+        "fr": "assistant-scientifique-en-economie-de-la-sante-eth-zurich-zurich"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -12869,16 +12868,24 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T21:54:03.159Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:54:03.159Z"
+      "firstSeenAt": "2026-12-23T21:54:03.159Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "scientific-assistant-in-health-economics-eth-zurich-ch"
+        ],
+        "fr": [
+          "scientific-assistant-in-health-economics-eth-zurich-ch"
+        ]
+      }
     },
     {
       "id": "eth-zurich-cc35dcd7c021",
-      "slug": "betriebsinformatiker-in-o-ict-systemtechniker-in-m-w-d-eth-zurich",
+      "slug": "informatico-a-aziendale-o-tecnico-a-di-sistemi-ict-m-f-d-eth-zurich-zurich",
       "slugByLocale": {
         "de": "betriebsinformatiker-in-oder-ict-systemtechniker-in-m-w-d-eth-zurich-ch",
-        "it": "betriebsinformatiker-in-o-ict-systemtechniker-in-m-w-d-eth-zurich",
-        "en": "betriebsinformatiker-in-oder-ict-systemtechniker-in-m-w-d-eth-zurich-ch",
-        "fr": "betriebsinformatiker-in-oder-ict-systemtechniker-in-m-w-d-eth-zurich-ch"
+        "it": "informatico-a-aziendale-o-tecnico-a-di-sistemi-ict-m-f-d-eth-zurich-zurich",
+        "en": "business-it-specialist-or-ict-system-technician-m-f-d-eth-zurich-zurich",
+        "fr": "informaticien-informaticienne-d-entreprise-ou-technicien-technicienne-en-systemes-tic-h-f-d-eth-zurich-zurich"
       },
       "company": "ETH Zürich",
       "companyKey": "eth-zurich",
@@ -12921,13 +12928,25 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "betriebsinformatiker-in-oder-ict-systemtechniker-in-m-w-d-eth-zurich-ch",
+          "betriebsinformatiker-in-o-ict-systemtechniker-in-m-w-d-eth-zurich"
+        ],
+        "en": [
+          "betriebsinformatiker-in-o-ict-systemtechniker-in-m-w-d-eth-zurich",
           "betriebsinformatiker-in-oder-ict-systemtechniker-in-m-w-d-eth-zurich-ch"
+        ],
+        "fr": [
+          "betriebsinformatiker-in-o-ict-systemtechniker-in-m-w-d-eth-zurich",
+          "betriebsinformatiker-in-oder-ict-systemtechniker-in-m-w-d-eth-zurich-ch"
+        ],
+        "de": [
+          "betriebsinformatiker-in-o-ict-systemtechniker-in-m-w-d-eth-zurich"
         ]
       },
       "previousSlugs": [
+        "betriebsinformatiker-in-o-ict-systemtechniker-in-m-w-d-eth-zurich",
         "betriebsinformatiker-in-oder-ict-systemtechniker-in-m-w-d-eth-zurich-ch"
       ],
       "salaryMin": 79000,
