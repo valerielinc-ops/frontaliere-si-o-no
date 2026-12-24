@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ofima",
-  "assembledAt": "2026-12-23T13:54:34.970Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T10:37:11.058Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "ofima-4cc481430dd96dc3",
@@ -38,11 +38,11 @@
       "applyUrl": "https://www.ofima.ch/wp-content/uploads/2026/12/meccatronico-IF-ccif2026-siti-e-linkedin-2.pdf",
       "source": "ofima-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T13:54:27.881Z",
+      "crawledAt": "2026-12-24T10:37:07.772Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T13:54:27.881Z",
+      "validThrough": "2027-03-20T10:37:07.772Z",
       "previousSlugsByLocale": {
         "en": [
           "meccatronico-a-o-manutentore-trice-di-impianti-a-fune-ofima-locarno"
@@ -56,8 +56,9 @@
       },
       "firstSeenAt": "2026-12-20T09:14:09.542Z",
       "category": "engineering",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "experienceLevel": "junior",
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -65,8 +66,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 88000,
+          "minValue": 56000,
+          "maxValue": 82000,
           "unitText": "YEAR"
         }
       },
@@ -112,11 +113,11 @@
       "applyUrl": "https://www.ofima.ch/wp-content/uploads/2026/12/ing.-meccanico-ETH-EPF-o-FH-HES-2.pdf",
       "source": "ofima-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T13:54:17.903Z",
+      "crawledAt": "2026-12-24T10:36:57.811Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T13:54:17.903Z",
+      "validThrough": "2027-03-20T10:36:57.811Z",
       "previousSlugs": [
         "ingegnere-meccanico-ofima-locarno"
       ],
@@ -133,8 +134,8 @@
       },
       "firstSeenAt": "2026-12-20T09:13:59.506Z",
       "category": "engineering",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -142,8 +143,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 88000,
+          "minValue": 56000,
+          "maxValue": 82000,
           "unitText": "YEAR"
         }
       },
@@ -189,11 +190,11 @@
       "applyUrl": "https://www.ofima.ch/wp-content/uploads/2026/12/ing.-elettrotecnico-ETH-EPF-o-FH-HES-2.pdf",
       "source": "ofima-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T13:54:08.709Z",
+      "crawledAt": "2026-12-24T10:36:47.980Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T13:54:08.709Z",
+      "validThrough": "2027-03-20T10:36:47.980Z",
       "previousSlugs": [
         "ingegnere-elettrotecnico-ofima-locarno"
       ],
@@ -211,8 +212,8 @@
       "firstSeenAt": "2026-12-20T09:13:51.320Z",
       "category": "engineering",
       "experienceLevel": "mid",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -220,8 +221,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 88000,
+          "minValue": 56000,
+          "maxValue": 82000,
           "unitText": "YEAR"
         }
       },

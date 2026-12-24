@@ -1,7 +1,7 @@
 {
   "crawlerKey": "tally-weijl",
-  "assembledAt": "2026-12-23T22:45:47.355Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:23:34.194Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "tally-weijl-1aea5f50c780",
@@ -34,7 +34,7 @@
       "url": "https://tallyweijl.hire.trakstar.com/jobs/fk0vblw/",
       "source": "TALLY WEiJL Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:42.748Z",
+      "crawledAt": "2026-12-24T10:23:30.104Z",
       "addressLocality": "Thun",
       "addressCountry": "CH",
       "country": "CH",
@@ -48,7 +48,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-22T22:45:42.748Z",
+      "validThrough": "2027-01-23T10:23:30.104Z",
       "applyUrl": "https://tallyweijl.hire.trakstar.com/jobs/fk0vblw/",
       "requirements": [],
       "requirementsByLocale": {},
@@ -68,7 +68,7 @@
       },
       "firstSeenAt": "2026-07-06T15:31:52.455Z",
       "salaryMin": 62000,
-      "salaryMax": 94800,
+      "salaryMax": 96800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -76,7 +76,7 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 62000,
-          "maxValue": 94800,
+          "maxValue": 96800,
           "unitText": "YEAR"
         }
       },
@@ -117,7 +117,7 @@
       "url": "https://tallyweijl.hire.trakstar.com/jobs/fk0pqvj/",
       "source": "TALLY WEiJL Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:42.095Z",
+      "crawledAt": "2026-12-24T10:23:29.488Z",
       "addressLocality": "Solothurn",
       "addressCountry": "CH",
       "country": "CH",
@@ -131,7 +131,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-22T22:45:42.095Z",
+      "validThrough": "2027-01-23T10:23:29.488Z",
       "applyUrl": "https://tallyweijl.hire.trakstar.com/jobs/fk0pqvj/",
       "requirements": [],
       "requirementsByLocale": {
@@ -184,7 +184,7 @@
       },
       "firstSeenAt": "2026-04-13T11:23:50.216Z",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -192,7 +192,7 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
@@ -233,7 +233,7 @@
       "url": "https://tallyweijl.hire.trakstar.com/jobs/fk0zh5o/",
       "source": "TALLY WEiJL Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:41.476Z",
+      "crawledAt": "2026-12-24T10:23:28.873Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -247,7 +247,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-22T22:45:41.476Z",
+      "validThrough": "2027-01-23T10:23:28.873Z",
       "applyUrl": "https://tallyweijl.hire.trakstar.com/jobs/fk0zh5o/",
       "requirements": [],
       "requirementsByLocale": {
@@ -302,7 +302,7 @@
       },
       "firstSeenAt": "2026-04-13T11:23:51.502Z",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -310,7 +310,7 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
@@ -351,7 +351,7 @@
       "url": "https://tallyweijl.hire.trakstar.com/jobs/fk0zvso/",
       "source": "TALLY WEiJL Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:40.833Z",
+      "crawledAt": "2026-12-24T10:23:28.258Z",
       "addressLocality": "Winterthur",
       "addressCountry": "CH",
       "country": "CH",
@@ -365,12 +365,13 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-02-07T22:45:40.833Z",
+      "validThrough": "2027-02-07T10:23:28.258Z",
       "applyUrl": "https://tallyweijl.hire.trakstar.com/jobs/fk0zvso/",
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "teilzeit-modeberaterin-m-w-d-50-tally-weijl-winterthur"
+        "teilzeit-modeberaterin-m-w-d-50-tally-weijl-winterthur",
+        "conseiller-de-mode-a-temps-partiel-m-f-d-50-tally-weijl-winterthur"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -381,25 +382,25 @@
           "teilzeit-modeberaterin-m-w-d-50-tally-weijl-winterthur",
           "conseiller-de-mode-a-temps-partiel-m-f-d-50-tally-weijl-winterthur"
         ],
-        "fr": [
-          "teilzeit-modeberaterin-m-w-d-50-tally-weijl-winterthur",
+        "de": [
           "conseiller-de-mode-a-temps-partiel-m-f-d-50-tally-weijl-winterthur"
         ],
-        "de": [
+        "fr": [
+          "teilzeit-modeberaterin-m-w-d-50-tally-weijl-winterthur",
           "conseiller-de-mode-a-temps-partiel-m-f-d-50-tally-weijl-winterthur"
         ]
       },
       "firstSeenAt": "2026-11-09T09:28:29.271Z",
-      "salaryMin": 41500,
-      "salaryMax": 63800,
+      "salaryMin": 42000,
+      "salaryMax": 65500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 41500,
-          "maxValue": 63800,
+          "minValue": 42000,
+          "maxValue": 65500,
           "unitText": "YEAR"
         }
       },
@@ -440,7 +441,7 @@
       "url": "https://tallyweijl.hire.trakstar.com/jobs/fk0zdzo/",
       "source": "TALLY WEiJL Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:40.197Z",
+      "crawledAt": "2026-12-24T10:23:27.666Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -454,7 +455,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-22T22:45:40.197Z",
+      "validThrough": "2027-01-23T10:23:27.666Z",
       "applyUrl": "https://tallyweijl.hire.trakstar.com/jobs/fk0zdzo/",
       "requirements": [],
       "requirementsByLocale": {},
@@ -474,16 +475,16 @@
         ]
       },
       "firstSeenAt": "2026-08-03T12:35:25.243Z",
-      "salaryMin": 109000,
-      "salaryMax": 167000,
+      "salaryMin": 77500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 109000,
-          "maxValue": 167000,
+          "minValue": 77500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
@@ -524,7 +525,7 @@
       "url": "https://tallyweijl.hire.trakstar.com/jobs/fk0za59/",
       "source": "TALLY WEiJL Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:39.587Z",
+      "crawledAt": "2026-12-24T10:23:27.041Z",
       "addressLocality": "Biel/Bienne",
       "addressCountry": "CH",
       "country": "CH",
@@ -538,7 +539,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-03T22:45:39.587Z",
+      "validThrough": "2027-03-03T10:23:27.041Z",
       "applyUrl": "https://tallyweijl.hire.trakstar.com/jobs/fk0za59/",
       "requirements": [],
       "requirementsByLocale": {},
@@ -557,16 +558,16 @@
         ]
       },
       "firstSeenAt": "2026-12-03T09:21:17.694Z",
-      "salaryMin": 109000,
-      "salaryMax": 167000,
+      "salaryMin": 77500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 109000,
-          "maxValue": 167000,
+          "minValue": 77500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
@@ -607,7 +608,7 @@
       "url": "https://tallyweijl.hire.trakstar.com/jobs/fk0za5k/",
       "source": "TALLY WEiJL Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:38.992Z",
+      "crawledAt": "2026-12-24T10:23:26.448Z",
       "addressLocality": "Chur",
       "addressCountry": "CH",
       "country": "CH",
@@ -621,7 +622,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-03T22:45:38.992Z",
+      "validThrough": "2027-03-03T10:23:26.448Z",
       "applyUrl": "https://tallyweijl.hire.trakstar.com/jobs/fk0za5k/",
       "requirements": [],
       "requirementsByLocale": {},
@@ -640,16 +641,16 @@
         ]
       },
       "firstSeenAt": "2026-12-03T09:21:17.174Z",
-      "salaryMin": 34300,
-      "salaryMax": 52500,
+      "salaryMin": 34500,
+      "salaryMax": 53800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 34300,
-          "maxValue": 52500,
+          "minValue": 34500,
+          "maxValue": 53800,
           "unitText": "YEAR"
         }
       },
@@ -690,7 +691,7 @@
       "url": "https://tallyweijl.hire.trakstar.com/jobs/fk0znaa/",
       "source": "TALLY WEiJL Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:38.407Z",
+      "crawledAt": "2026-12-24T10:23:25.849Z",
       "addressLocality": "Schaffhausen",
       "addressCountry": "CH",
       "country": "CH",
@@ -704,7 +705,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-26T22:45:38.407Z",
+      "validThrough": "2027-01-26T10:23:25.849Z",
       "applyUrl": "https://tallyweijl.hire.trakstar.com/jobs/fk0znaa/",
       "requirements": [],
       "requirementsByLocale": {},
@@ -723,16 +724,16 @@
         ]
       },
       "firstSeenAt": "2026-10-28T09:18:53.444Z",
-      "salaryMin": 27400,
-      "salaryMax": 42000,
+      "salaryMin": 27600,
+      "salaryMax": 43000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 27400,
-          "maxValue": 42000,
+          "minValue": 27600,
+          "maxValue": 43000,
           "unitText": "YEAR"
         }
       },
@@ -773,7 +774,7 @@
       "url": "https://tallyweijl.hire.trakstar.com/jobs/fk0ptv7/",
       "source": "TALLY WEiJL Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:37.819Z",
+      "crawledAt": "2026-12-24T10:23:25.215Z",
       "addressLocality": "Aarau",
       "addressCountry": "CH",
       "country": "CH",
@@ -787,7 +788,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-22T22:45:37.819Z",
+      "validThrough": "2027-01-23T10:23:25.215Z",
       "applyUrl": "https://tallyweijl.hire.trakstar.com/jobs/fk0ptv7/",
       "requirements": [],
       "requirementsByLocale": {
@@ -834,16 +835,16 @@
         ]
       },
       "firstSeenAt": "2026-04-13T11:23:46.588Z",
-      "salaryMin": 74000,
-      "salaryMax": 113500,
+      "salaryMin": 74500,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 74000,
-          "maxValue": 113500,
+          "minValue": 74500,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
@@ -884,7 +885,7 @@
       "url": "https://tallyweijl.hire.trakstar.com/jobs/fk0ptvi/",
       "source": "TALLY WEiJL Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:37.159Z",
+      "crawledAt": "2026-12-24T10:23:24.565Z",
       "addressLocality": "Thun",
       "addressCountry": "CH",
       "country": "CH",
@@ -898,7 +899,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-22T22:45:37.159Z",
+      "validThrough": "2027-01-23T10:23:24.565Z",
       "applyUrl": "https://tallyweijl.hire.trakstar.com/jobs/fk0ptvi/",
       "requirements": [],
       "requirementsByLocale": {
@@ -948,7 +949,7 @@
       },
       "firstSeenAt": "2026-04-13T11:23:47.230Z",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -956,7 +957,7 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
@@ -997,7 +998,7 @@
       "url": "https://tallyweijl.hire.trakstar.com/jobs/fk0pc25/",
       "source": "TALLY WEiJL Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:36.500Z",
+      "crawledAt": "2026-12-24T10:23:23.912Z",
       "addressLocality": "Olten",
       "addressCountry": "CH",
       "country": "CH",
@@ -1011,7 +1012,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-22T22:45:36.500Z",
+      "validThrough": "2027-01-23T10:23:23.912Z",
       "applyUrl": "https://tallyweijl.hire.trakstar.com/jobs/fk0pc25/",
       "requirements": [],
       "requirementsByLocale": {
@@ -1058,7 +1059,7 @@
       },
       "firstSeenAt": "2026-04-13T11:23:47.809Z",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1066,7 +1067,7 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
@@ -1107,7 +1108,7 @@
       "url": "https://tallyweijl.hire.trakstar.com/jobs/fk0zhvv/",
       "source": "TALLY WEiJL Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:35.849Z",
+      "crawledAt": "2026-12-24T10:23:23.302Z",
       "addressLocality": "Luzern",
       "addressCountry": "CH",
       "country": "CH",
@@ -1121,7 +1122,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-22T22:45:35.849Z",
+      "validThrough": "2027-01-23T10:23:23.302Z",
       "applyUrl": "https://tallyweijl.hire.trakstar.com/jobs/fk0zhvv/",
       "requirements": [],
       "requirementsByLocale": {
@@ -1167,16 +1168,16 @@
         ]
       },
       "firstSeenAt": "2026-04-13T11:23:48.369Z",
-      "salaryMin": 79000,
-      "salaryMax": 121500,
+      "salaryMin": 79500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 121500,
+          "minValue": 79500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -1217,7 +1218,7 @@
       "url": "https://tallyweijl.hire.trakstar.com/jobs/fk0zafd/",
       "source": "TALLY WEiJL Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:35.206Z",
+      "crawledAt": "2026-12-24T10:23:22.655Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1231,7 +1232,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-02-17T22:45:35.206Z",
+      "validThrough": "2027-02-17T10:23:22.655Z",
       "applyUrl": "https://tallyweijl.hire.trakstar.com/jobs/fk0zafd/",
       "requirements": [],
       "requirementsByLocale": {},
@@ -1250,16 +1251,16 @@
         ]
       },
       "firstSeenAt": "2026-11-19T09:54:35.108Z",
-      "salaryMin": 83000,
-      "salaryMax": 127500,
+      "salaryMin": 84000,
+      "salaryMax": 131000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127500,
+          "minValue": 84000,
+          "maxValue": 131000,
           "unitText": "YEAR"
         }
       },
@@ -1300,7 +1301,7 @@
       "url": "https://tallyweijl.hire.trakstar.com/jobs/fk0zacm/",
       "source": "TALLY WEiJL Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:34.576Z",
+      "crawledAt": "2026-12-24T10:23:22.023Z",
       "addressLocality": "Ebikon",
       "addressCountry": "CH",
       "country": "CH",
@@ -1314,7 +1315,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-02T22:45:34.576Z",
+      "validThrough": "2027-03-03T10:23:22.023Z",
       "applyUrl": "https://tallyweijl.hire.trakstar.com/jobs/fk0zacm/",
       "requirements": [],
       "requirementsByLocale": {},
@@ -1333,16 +1334,16 @@
         ]
       },
       "firstSeenAt": "2026-12-02T14:53:34.352Z",
-      "salaryMin": 79000,
-      "salaryMax": 121500,
+      "salaryMin": 79500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 121500,
+          "minValue": 79500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -1383,7 +1384,7 @@
       "url": "https://tallyweijl.hire.trakstar.com/jobs/fk0zs9r/",
       "source": "TALLY WEiJL Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:33.945Z",
+      "crawledAt": "2026-12-24T10:23:21.388Z",
       "addressLocality": "Aarau",
       "addressCountry": "CH",
       "country": "CH",
@@ -1397,7 +1398,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-22T22:45:33.945Z",
+      "validThrough": "2027-01-23T10:23:21.388Z",
       "applyUrl": "https://tallyweijl.hire.trakstar.com/jobs/fk0zs9r/",
       "requirements": [],
       "requirementsByLocale": {
@@ -1453,16 +1454,16 @@
         ]
       },
       "firstSeenAt": "2026-04-13T11:23:45.359Z",
-      "salaryMin": 74000,
-      "salaryMax": 113500,
+      "salaryMin": 74500,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 74000,
-          "maxValue": 113500,
+          "minValue": 74500,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
@@ -1503,7 +1504,7 @@
       "url": "https://tallyweijl.hire.trakstar.com/jobs/fk0znas/",
       "source": "TALLY WEiJL Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:33.313Z",
+      "crawledAt": "2026-12-24T10:23:20.774Z",
       "addressLocality": "Luzern",
       "addressCountry": "CH",
       "country": "CH",
@@ -1517,7 +1518,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-26T22:45:33.313Z",
+      "validThrough": "2027-01-26T10:23:20.774Z",
       "applyUrl": "https://tallyweijl.hire.trakstar.com/jobs/fk0znas/",
       "requirements": [],
       "requirementsByLocale": {},
@@ -1536,16 +1537,16 @@
         ]
       },
       "firstSeenAt": "2026-10-28T09:18:47.214Z",
-      "salaryMin": 79000,
-      "salaryMax": 121500,
+      "salaryMin": 79500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 121500,
+          "minValue": 79500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -1586,7 +1587,7 @@
       "url": "https://tallyweijl.hire.trakstar.com/jobs/fk0zdzc/",
       "source": "TALLY WEiJL Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:32.688Z",
+      "crawledAt": "2026-12-24T10:23:20.142Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -1600,7 +1601,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-22T22:45:32.688Z",
+      "validThrough": "2027-01-23T10:23:20.142Z",
       "applyUrl": "https://tallyweijl.hire.trakstar.com/jobs/fk0zdzc/",
       "requirements": [],
       "requirementsByLocale": {},
@@ -1630,7 +1631,7 @@
       },
       "firstSeenAt": "2026-08-03T12:35:19.101Z",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1638,7 +1639,7 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
@@ -1679,7 +1680,7 @@
       "url": "https://tallyweijl.hire.trakstar.com/jobs/fk0zo4i/",
       "source": "TALLY WEiJL Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:32.068Z",
+      "crawledAt": "2026-12-24T10:23:19.543Z",
       "addressLocality": "Biel/Bienne",
       "addressCountry": "CH",
       "country": "CH",
@@ -1693,7 +1694,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-22T22:45:32.068Z",
+      "validThrough": "2027-01-23T10:23:19.543Z",
       "applyUrl": "https://tallyweijl.hire.trakstar.com/jobs/fk0zo4i/",
       "requirements": [],
       "requirementsByLocale": {},
@@ -1713,7 +1714,7 @@
       },
       "firstSeenAt": "2026-08-31T17:09:07.340Z",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1721,7 +1722,7 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
@@ -1762,7 +1763,7 @@
       "url": "https://tallyweijl.hire.trakstar.com/jobs/fk0zo4o/",
       "source": "TALLY WEiJL Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:31.444Z",
+      "crawledAt": "2026-12-24T10:23:18.952Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -1776,7 +1777,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-22T22:45:31.444Z",
+      "validThrough": "2027-01-23T10:23:18.952Z",
       "applyUrl": "https://tallyweijl.hire.trakstar.com/jobs/fk0zo4o/",
       "requirements": [],
       "requirementsByLocale": {},
@@ -1796,7 +1797,7 @@
       },
       "firstSeenAt": "2026-08-03T12:35:19.101Z",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1804,7 +1805,7 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
@@ -1845,7 +1846,7 @@
       "url": "https://tallyweijl.hire.trakstar.com/jobs/fk0z2yl/",
       "source": "TALLY WEiJL Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:30.812Z",
+      "crawledAt": "2026-12-24T10:23:18.324Z",
       "addressLocality": "Chur",
       "addressCountry": "CH",
       "country": "CH",
@@ -1859,7 +1860,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-22T22:45:30.812Z",
+      "validThrough": "2027-01-23T10:23:18.324Z",
       "applyUrl": "https://tallyweijl.hire.trakstar.com/jobs/fk0z2yl/",
       "requirements": [],
       "requirementsByLocale": {},
@@ -1878,16 +1879,16 @@
         ]
       },
       "firstSeenAt": "2026-05-04T22:44:04.893Z",
-      "salaryMin": 68500,
-      "salaryMax": 105000,
+      "salaryMin": 69000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 105000,
+          "minValue": 69000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
@@ -1928,7 +1929,7 @@
       "url": "https://tallyweijl.hire.trakstar.com/jobs/fk0zchu/",
       "source": "TALLY WEiJL Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:30.175Z",
+      "crawledAt": "2026-12-24T10:23:17.726Z",
       "addressLocality": "Baden",
       "addressCountry": "CH",
       "country": "CH",
@@ -1942,7 +1943,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-31T22:45:30.175Z",
+      "validThrough": "2027-02-01T10:23:17.726Z",
       "applyUrl": "https://tallyweijl.hire.trakstar.com/jobs/fk0zchu/",
       "requirements": [],
       "requirementsByLocale": {},
@@ -1961,16 +1962,16 @@
         ]
       },
       "firstSeenAt": "2026-11-02T21:53:58.127Z",
-      "salaryMin": 103500,
-      "salaryMax": 159500,
+      "salaryMin": 74500,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 103500,
-          "maxValue": 159500,
+          "minValue": 74500,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
@@ -2011,7 +2012,7 @@
       "url": "https://tallyweijl.hire.trakstar.com/jobs/fk0zacf/",
       "source": "TALLY WEiJL Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:29.544Z",
+      "crawledAt": "2026-12-24T10:23:17.132Z",
       "addressLocality": "Schaffhausen",
       "addressCountry": "CH",
       "country": "CH",
@@ -2025,7 +2026,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-02T22:45:29.544Z",
+      "validThrough": "2027-03-03T10:23:17.132Z",
       "applyUrl": "https://tallyweijl.hire.trakstar.com/jobs/fk0zacf/",
       "requirements": [],
       "requirementsByLocale": {},
@@ -2044,16 +2045,16 @@
         ]
       },
       "firstSeenAt": "2026-12-02T14:53:28.962Z",
-      "salaryMin": 96000,
-      "salaryMax": 147500,
+      "salaryMin": 69000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 96000,
-          "maxValue": 147500,
+          "minValue": 69000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
@@ -2094,7 +2095,7 @@
       "url": "https://tallyweijl.hire.trakstar.com/jobs/fk0zn39/",
       "source": "TALLY WEiJL Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:28.914Z",
+      "crawledAt": "2026-12-24T10:23:16.499Z",
       "addressLocality": "Thun",
       "addressCountry": "CH",
       "country": "CH",
@@ -2108,21 +2109,21 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-22T22:45:28.914Z",
+      "validThrough": "2027-01-23T10:23:16.499Z",
       "applyUrl": "https://tallyweijl.hire.trakstar.com/jobs/fk0zn39/",
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-10-19T21:17:30.848Z",
-      "salaryMin": 109000,
-      "salaryMax": 167000,
+      "salaryMin": 77500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 109000,
-          "maxValue": 167000,
+          "minValue": 77500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
@@ -2163,7 +2164,7 @@
       "url": "https://tallyweijl.hire.trakstar.com/jobs/fk0pi2p/",
       "source": "TALLY WEiJL Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:28.287Z",
+      "crawledAt": "2026-12-24T10:23:15.904Z",
       "addressLocality": "Thun",
       "addressCountry": "CH",
       "country": "CH",
@@ -2177,21 +2178,21 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-22T22:45:28.287Z",
+      "validThrough": "2027-01-23T10:23:15.904Z",
       "applyUrl": "https://tallyweijl.hire.trakstar.com/jobs/fk0pi2p/",
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-07-06T15:31:43.670Z",
-      "salaryMin": 109000,
-      "salaryMax": 167000,
+      "salaryMin": 77500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 109000,
-          "maxValue": 167000,
+          "minValue": 77500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
@@ -2232,7 +2233,7 @@
       "url": "https://tallyweijl.hire.trakstar.com/jobs/fk0zmal/",
       "source": "TALLY WEiJL Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:45:27.657Z",
+      "crawledAt": "2026-12-24T10:23:15.304Z",
       "addressLocality": "Conthey",
       "addressCountry": "CH",
       "country": "CH",
@@ -2246,7 +2247,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-22T22:45:27.657Z",
+      "validThrough": "2027-01-23T10:23:15.304Z",
       "applyUrl": "https://tallyweijl.hire.trakstar.com/jobs/fk0zmal/",
       "requirements": [],
       "requirementsByLocale": {
@@ -2298,16 +2299,16 @@
         ]
       },
       "firstSeenAt": "2026-04-13T11:23:42.270Z",
-      "salaryMin": 101500,
-      "salaryMax": 156000,
+      "salaryMin": 72500,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 101500,
-          "maxValue": 156000,
+          "minValue": 72500,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
@@ -2348,7 +2349,7 @@
       "url": "https://tallyweijl.hire.trakstar.com/jobs/fk0z297/",
       "source": "TALLY WEiJL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:45:26.980Z",
+      "crawledAt": "2026-12-24T10:23:14.670Z",
       "addressLocality": "Basel",
       "addressCountry": "CH",
       "country": "CH",
@@ -2362,7 +2363,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-19T22:45:26.980Z",
+      "validThrough": "2027-03-19T10:23:14.670Z",
       "applyUrl": "https://tallyweijl.hire.trakstar.com/jobs/fk0z297/",
       "requirements": [],
       "requirementsByLocale": {},
@@ -2434,7 +2435,7 @@
       "url": "https://tallyweijl.hire.trakstar.com/jobs/fk0z1af/",
       "source": "TALLY WEiJL Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:26.345Z",
+      "crawledAt": "2026-12-24T10:23:14.035Z",
       "addressLocality": "Schaffhausen",
       "addressCountry": "CH",
       "country": "CH",
@@ -2448,7 +2449,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-22T22:45:26.345Z",
+      "validThrough": "2027-01-23T10:23:14.035Z",
       "applyUrl": "https://tallyweijl.hire.trakstar.com/jobs/fk0z1af/",
       "requirements": [],
       "requirementsByLocale": {
@@ -2497,16 +2498,16 @@
         ]
       },
       "firstSeenAt": "2026-04-13T11:23:39.789Z",
-      "salaryMin": 68500,
-      "salaryMax": 105000,
+      "salaryMin": 69000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 105000,
+          "minValue": 69000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
@@ -2547,7 +2548,7 @@
       "url": "https://tallyweijl.hire.trakstar.com/jobs/fk0pftv/",
       "source": "TALLY WEiJL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:45:25.721Z",
+      "crawledAt": "2026-12-24T10:23:13.417Z",
       "addressLocality": "Basel",
       "addressCountry": "CH",
       "country": "CH",
@@ -2561,7 +2562,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-01-22T22:45:25.721Z",
+      "validThrough": "2027-01-23T10:23:13.417Z",
       "applyUrl": "https://tallyweijl.hire.trakstar.com/jobs/fk0pftv/",
       "requirements": [],
       "requirementsByLocale": {
@@ -2615,16 +2616,16 @@
         ]
       },
       "firstSeenAt": "2026-04-13T11:23:39.249Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 62500,
+      "salaryMax": 93500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 62500,
+          "maxValue": 93500,
           "unitText": "YEAR"
         }
       },
@@ -2665,7 +2666,7 @@
       "url": "https://tallyweijl.hire.trakstar.com/jobs/fk0zt7r/",
       "source": "TALLY WEiJL Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:45:25.079Z",
+      "crawledAt": "2026-12-24T10:23:12.776Z",
       "addressLocality": "La Chaux-de-Fonds",
       "addressCountry": "CH",
       "country": "CH",
@@ -2679,7 +2680,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-23T22:45:25.079Z",
+      "validThrough": "2027-03-24T10:23:12.776Z",
       "applyUrl": "https://tallyweijl.hire.trakstar.com/jobs/fk0zt7r/",
       "requirements": [],
       "requirementsByLocale": {},
@@ -2701,7 +2702,7 @@
         "auxilaire-tally-weijl-la-chaux-de-fonds"
       ],
       "salaryMin": 72000,
-      "salaryMax": 110500,
+      "salaryMax": 112500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -2709,7 +2710,7 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 72000,
-          "maxValue": 110500,
+          "maxValue": 112500,
           "unitText": "YEAR"
         }
       },
@@ -2750,7 +2751,7 @@
       "url": "https://tallyweijl.hire.trakstar.com/jobs/fk0zc26/",
       "source": "TALLY WEiJL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:45:24.477Z",
+      "crawledAt": "2026-12-24T10:23:12.131Z",
       "addressLocality": "Basel",
       "addressCountry": "CH",
       "country": "CH",
@@ -2764,7 +2765,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-02-03T22:45:24.477Z",
+      "validThrough": "2027-02-04T10:23:12.131Z",
       "applyUrl": "https://tallyweijl.hire.trakstar.com/jobs/fk0zc26/",
       "requirements": [],
       "requirementsByLocale": {},
@@ -2833,7 +2834,7 @@
       "url": "https://tallyweijl.hire.trakstar.com/jobs/fk0zazt/",
       "source": "TALLY WEiJL Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:23.882Z",
+      "crawledAt": "2026-12-24T10:23:11.544Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -2847,7 +2848,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-02-22T22:45:23.882Z",
+      "validThrough": "2027-02-23T10:23:11.544Z",
       "applyUrl": "https://tallyweijl.hire.trakstar.com/jobs/fk0zazt/",
       "requirements": [],
       "requirementsByLocale": {
@@ -2885,16 +2886,16 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-11-24T21:26:31.147Z",
-      "salaryMin": 109000,
-      "salaryMax": 167000,
+      "salaryMin": 77500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 109000,
-          "maxValue": 167000,
+          "minValue": 77500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "efg-international",
-  "assembledAt": "2026-12-23T23:18:27.790Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:32:28.774Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "efg-6613",
@@ -140,7 +140,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-23T23:18:23.785Z",
+      "crawledAt": "2026-12-24T10:32:24.045Z",
       "slugByLocale": {
         "it": "learning-development-specialista-efg-international-ag-lugano",
         "en": "learning-development-specialist-efg-lugano",
@@ -150,7 +150,7 @@
       "addressLocality": "Lugano",
       "addressCountry": "CH",
       "salaryMin": 49500,
-      "salaryMax": 75000,
+      "salaryMax": 74500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -158,7 +158,7 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 49500,
-          "maxValue": 75000,
+          "maxValue": 74500,
           "unitText": "YEAR"
         }
       },
@@ -167,7 +167,7 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T23:18:23.785Z",
+      "validThrough": "2027-02-25T10:32:24.045Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-26T21:24:21.234Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6613",
@@ -330,7 +330,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-23T23:18:23.780Z",
+      "crawledAt": "2026-12-24T10:32:24.038Z",
       "slugByLocale": {
         "it": "responsabile-financial-institutions-administration-efg-international-ag-lugano",
         "en": "head-of-financial-institutions-administration-efg-lugano",
@@ -339,16 +339,16 @@
       },
       "addressLocality": "Lugano",
       "addressCountry": "CH",
-      "salaryMin": 142000,
-      "salaryMax": 249500,
+      "salaryMin": 115500,
+      "salaryMax": 245000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 142000,
-          "maxValue": 249500,
+          "minValue": 115500,
+          "maxValue": 245000,
           "unitText": "YEAR"
         }
       },
@@ -357,7 +357,7 @@
       "addressRegion": "TI",
       "employmentType": "FULL_TIME",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T23:18:23.780Z",
+      "validThrough": "2027-03-02T10:32:24.038Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-02T14:58:57.654Z",
       "previousSlugsByLocale": {
@@ -428,7 +428,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-23T23:18:23.773Z",
+      "crawledAt": "2026-12-24T10:32:24.028Z",
       "slugByLocale": {
         "it": "responsabile-globale-dell-it-della-governance-dell-identita-e-del-controllo-dell-accesso-efg-international-ag-geneve",
         "en": "global-head-of-identity-governance-access-control-efg-geneve",
@@ -438,7 +438,7 @@
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "salaryMin": 97500,
-      "salaryMax": 165500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -446,7 +446,7 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 97500,
-          "maxValue": 165500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
@@ -455,7 +455,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T23:18:23.773Z",
+      "validThrough": "2027-02-19T10:32:24.028Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-21T21:19:37.019Z",
       "previousSlugsByLocale": {
@@ -527,7 +527,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-23T23:18:23.768Z",
+      "crawledAt": "2026-12-24T10:32:24.022Z",
       "slugByLocale": {
         "it": "dba-capo-squadra-efg-international-ag-geneve",
         "en": "dba-team-leader-efg-geneve",
@@ -536,16 +536,16 @@
       },
       "addressLocality": "Geneve",
       "addressCountry": "CH",
-      "salaryMin": 63000,
-      "salaryMax": 107500,
+      "salaryMin": 75500,
+      "salaryMax": 130500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 63000,
-          "maxValue": 107500,
+          "minValue": 75500,
+          "maxValue": 130500,
           "unitText": "YEAR"
         }
       },
@@ -554,7 +554,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T23:18:23.768Z",
+      "validThrough": "2027-02-04T10:32:24.022Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-05T21:13:58.262Z",
       "previousSlugsByLocale": {
@@ -626,7 +626,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-23T23:18:23.763Z",
+      "crawledAt": "2026-12-24T10:32:24.015Z",
       "slugByLocale": {
         "it": "temp-12mesi-is-gestione-del-rischio-di-terze-parti-efg-international-ag-zurich",
         "en": "temp-12months-is-third-party-risk-management-efg-zurich",
@@ -635,16 +635,16 @@
       },
       "addressLocality": "Zurich",
       "addressCountry": "CH",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
@@ -664,7 +664,7 @@
       },
       "streetAddress": "Bleicherweg 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:18:23.763Z",
+      "validThrough": "2027-01-23T10:32:24.015Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-10T22:20:59.183Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6550",
@@ -732,7 +732,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-23T23:18:23.757Z",
+      "crawledAt": "2026-12-24T10:32:24.008Z",
       "slugByLocale": {
         "it": "responsabile-information-security-management-efg-international-ag-geneve",
         "en": "head-of-information-security-management-efg-geneve",
@@ -741,16 +741,16 @@
       },
       "addressLocality": "Geneve",
       "addressCountry": "CH",
-      "salaryMin": 174500,
-      "salaryMax": 306000,
+      "salaryMin": 141500,
+      "salaryMax": 300500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 174500,
-          "maxValue": 306000,
+          "minValue": 141500,
+          "maxValue": 300500,
           "unitText": "YEAR"
         }
       },
@@ -759,7 +759,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T23:18:23.757Z",
+      "validThrough": "2027-02-02T10:32:24.008Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-03T21:28:28.747Z",
       "previousSlugsByLocale": {
@@ -831,7 +831,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-23T23:18:23.752Z",
+      "crawledAt": "2026-12-24T10:32:24.000Z",
       "slugByLocale": {
         "it": "gestione-della-vulnerabilita-efg-international-ag-geneve",
         "en": "information-security-vulnerability-management-officer-efg-geneve",
@@ -840,16 +840,16 @@
       },
       "addressLocality": "Geneve",
       "addressCountry": "CH",
-      "salaryMin": 104500,
-      "salaryMax": 183500,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 104500,
-          "maxValue": 183500,
+          "minValue": 85000,
+          "maxValue": 180500,
           "unitText": "YEAR"
         }
       },
@@ -858,7 +858,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T23:18:23.752Z",
+      "validThrough": "2027-02-02T10:32:24.000Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-03T21:28:28.740Z",
       "previousSlugsByLocale": {
@@ -930,7 +930,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-23T23:18:23.747Z",
+      "crawledAt": "2026-12-24T10:32:23.994Z",
       "slugByLocale": {
         "it": "amministratore-di-backup-commvault-efg-international-ag-geneve",
         "en": "commvault-backup-administrator-efg-geneve",
@@ -939,16 +939,16 @@
       },
       "addressLocality": "Geneve",
       "addressCountry": "CH",
-      "salaryMin": 63000,
-      "salaryMax": 107500,
+      "salaryMin": 75500,
+      "salaryMax": 130500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 63000,
-          "maxValue": 107500,
+          "minValue": 75500,
+          "maxValue": 130500,
           "unitText": "YEAR"
         }
       },
@@ -957,7 +957,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T23:18:23.747Z",
+      "validThrough": "2027-02-12T10:32:23.994Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-14T09:15:44.873Z",
       "previousSlugsByLocale": {
@@ -1026,7 +1026,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-23T23:18:23.744Z",
+      "crawledAt": "2026-12-24T10:32:23.988Z",
       "slugByLocale": {
         "it": "data-ops-ingegnere-efg-international-ag-geneve",
         "en": "data-ops-engineer-efg-geneve",
@@ -1035,16 +1035,16 @@
       },
       "addressLocality": "Geneve",
       "addressCountry": "CH",
-      "salaryMin": 63000,
-      "salaryMax": 107500,
+      "salaryMin": 75500,
+      "salaryMax": 130500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 63000,
-          "maxValue": 107500,
+          "minValue": 75500,
+          "maxValue": 130500,
           "unitText": "YEAR"
         }
       },
@@ -1053,7 +1053,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T23:18:23.744Z",
+      "validThrough": "2027-02-12T10:32:23.988Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-14T09:15:44.870Z",
       "previousSlugsByLocale": {
@@ -1125,7 +1125,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-23T23:18:23.741Z",
+      "crawledAt": "2026-12-24T10:32:23.983Z",
       "slugByLocale": {
         "it": "ingegnere-dell-osservabilita-del-cloud-e-dell-infrastruttura-efg-international-ag-geneve",
         "en": "cloud-oberservability-infrastructure-engineer-efg-geneve",
@@ -1134,16 +1134,16 @@
       },
       "addressLocality": "Geneve",
       "addressCountry": "CH",
-      "salaryMin": 63000,
-      "salaryMax": 107500,
+      "salaryMin": 75500,
+      "salaryMax": 130500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 63000,
-          "maxValue": 107500,
+          "minValue": 75500,
+          "maxValue": 130500,
           "unitText": "YEAR"
         }
       },
@@ -1152,7 +1152,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T23:18:23.741Z",
+      "validThrough": "2027-02-25T10:32:23.983Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-26T21:24:21.211Z",
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6496",
@@ -1221,7 +1221,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-23T23:18:23.736Z",
+      "crawledAt": "2026-12-24T10:32:23.976Z",
       "slugByLocale": {
         "it": "global-regulatory-reporting-specialista-efg-international-ag-geneve",
         "en": "global-regulatory-reporting-specialist-efg-geneve",
@@ -1231,16 +1231,16 @@
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "datePosted": "2026-09-14T14:56:06+00:00",
-      "salaryMin": 104500,
-      "salaryMax": 183500,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 104500,
-          "maxValue": 183500,
+          "minValue": 85000,
+          "maxValue": 180500,
           "unitText": "YEAR"
         }
       },
@@ -1267,7 +1267,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:18:23.736Z",
+      "validThrough": "2027-01-23T10:32:23.976Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "senior"
     },
@@ -1438,7 +1438,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-23T23:18:23.732Z",
+      "crawledAt": "2026-12-24T10:32:23.969Z",
       "slugByLocale": {
         "it": "it-analista-and-software-ingegnere-efg-international-ag-lugano",
         "en": "it-analyst-and-software-engineer-efg-lugano",
@@ -1448,16 +1448,16 @@
       "addressLocality": "Lugano",
       "addressCountry": "CH",
       "datePosted": "2026-09-16T14:22:35+00:00",
-      "salaryMin": 51500,
-      "salaryMax": 88000,
+      "salaryMin": 61500,
+      "salaryMax": 106500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51500,
-          "maxValue": 88000,
+          "minValue": 61500,
+          "maxValue": 106500,
           "unitText": "YEAR"
         }
       },
@@ -1481,7 +1481,7 @@
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6436",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:18:23.732Z",
+      "validThrough": "2027-01-23T10:32:23.969Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "mid"
     },
@@ -1625,7 +1625,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-23T23:18:23.700Z",
+      "crawledAt": "2026-12-24T10:32:23.918Z",
       "slugByLocale": {
         "it": "consulente-senior-per-la-pianificazione-patrimoniale-efg-international-ag-zurich",
         "en": "senior-wealth-planner-efg-zurich",
@@ -1634,16 +1634,16 @@
       },
       "addressLocality": "Zurich",
       "addressCountry": "CH",
-      "salaryMin": 189000,
-      "salaryMax": 331500,
+      "salaryMin": 176500,
+      "salaryMax": 375000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 189000,
-          "maxValue": 331500,
+          "minValue": 176500,
+          "maxValue": 375000,
           "unitText": "YEAR"
         }
       },
@@ -1663,7 +1663,7 @@
       },
       "streetAddress": "Bleicherweg 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-02T23:18:23.700Z",
+      "validThrough": "2027-03-03T10:32:23.918Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-02T14:58:57.635Z",
       "previousSlugsByLocale": {
@@ -1731,7 +1731,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-23T23:18:23.697Z",
+      "crawledAt": "2026-12-24T10:32:23.913Z",
       "slugByLocale": {
         "it": "gestione-configurazione-efg-international-ag-geneve",
         "en": "configuration-manager-efg-geneve",
@@ -1740,16 +1740,16 @@
       },
       "addressLocality": "Geneve",
       "addressCountry": "CH",
-      "salaryMin": 97500,
-      "salaryMax": 165500,
+      "salaryMin": 75500,
+      "salaryMax": 130500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 165500,
+          "minValue": 75500,
+          "maxValue": 130500,
           "unitText": "YEAR"
         }
       },
@@ -1758,7 +1758,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T23:18:23.697Z",
+      "validThrough": "2027-02-22T10:32:23.913Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-23T21:17:47.178Z",
       "previousSlugsByLocale": {
@@ -1914,7 +1914,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-23T23:18:23.695Z",
+      "crawledAt": "2026-12-24T10:32:23.910Z",
       "slugByLocale": {
         "it": "responsabile-dei-servizi-alla-clientela-bacino-di-talenti-di-ginevra-efg-international-ag-geneve",
         "en": "client-services-officer-geneva-talent-pool-efg-geneve",
@@ -1960,7 +1960,7 @@
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6066",
       "postingDateSource": "reported",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:18:23.695Z",
+      "validThrough": "2027-01-23T10:32:23.910Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "mid"
     },
@@ -2013,7 +2013,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-23T23:18:23.692Z",
+      "crawledAt": "2026-12-24T10:32:23.904Z",
       "slugByLocale": {
         "it": "sviluppatore-epm-onestream-analista-dati-business-efg-international-ag-lugano",
         "en": "epm-onestream-developer-business-data-analyst-efg-lugano",
@@ -2057,7 +2057,7 @@
       "sourceIdentity": "url:https://fa-eqai-saasfaprod1.fa.ocs.oraclecloud.com/hcmui/candidateexperience/en/sites/cx_1001/job/6039",
       "postingDateSource": "reported",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:18:23.692Z",
+      "validThrough": "2027-01-23T10:32:23.904Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "mid"
     },
@@ -2206,7 +2206,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-23T23:18:23.669Z",
+      "crawledAt": "2026-12-24T10:32:23.876Z",
       "slugByLocale": {
         "it": "responsabile-della-fondazione-efg-international-ag-zurich",
         "en": "foundation-manager-efg-international-ag-lugano-n93k14",
@@ -2282,7 +2282,7 @@
         "checkedAt": "2026-10-31T20:48:45.577Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:18:23.669Z",
+      "validThrough": "2027-01-23T10:32:23.876Z",
       "validThroughSource": "last-observed-window",
       "experienceLevel": "senior"
     },
@@ -2414,7 +2414,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-23T23:18:23.666Z",
+      "crawledAt": "2026-12-24T10:32:23.872Z",
       "slugByLocale": {
         "it": "addetto-al-servizio-clienti-gestore-patrimoniale-indipendente-efg-international-ag-zurich",
         "en": "client-service-officer-independent-asset-manager-efg-zurich",
@@ -2423,16 +2423,16 @@
       },
       "addressLocality": "Zurich",
       "addressCountry": "CH",
-      "salaryMin": 101500,
-      "salaryMax": 154000,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 101500,
-          "maxValue": 154000,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
@@ -2452,7 +2452,7 @@
       },
       "streetAddress": "Bleicherweg 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T23:18:23.666Z",
+      "validThrough": "2027-03-16T10:32:23.872Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T01:50:03.050Z",
       "previousSlugsByLocale": {
@@ -2603,7 +2603,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-23T23:18:23.661Z",
+      "crawledAt": "2026-12-24T10:32:23.865Z",
       "slugByLocale": {
         "it": "responsabile-del-rischio-aziendale-pb-coo-brm-efg-international-ag-zurich",
         "en": "business-risk-manager-pb-coo-brm-efg-zurich",
@@ -2612,16 +2612,16 @@
       },
       "addressLocality": "Zurich",
       "addressCountry": "CH",
-      "salaryMin": 189000,
-      "salaryMax": 331500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 189000,
-          "maxValue": 331500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
@@ -2641,7 +2641,7 @@
       },
       "streetAddress": "Bleicherweg 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T23:18:23.661Z",
+      "validThrough": "2027-03-19T10:32:23.865Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-19T01:04:49.546Z",
       "previousSlugsByLocale": {
@@ -2706,7 +2706,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-23T23:18:23.657Z",
+      "crawledAt": "2026-12-24T10:32:23.858Z",
       "slugByLocale": {
         "it": "corporate-tax-tirocinante-finanza-department-geneva-efg-international-ag-geneve",
         "en": "corporate-tax-intern-finance-department-geneva-efg-geneve",
@@ -2734,7 +2734,7 @@
       "postalCode": "1201",
       "streetAddress": "Geneve",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T23:18:23.657Z",
+      "validThrough": "2027-02-02T10:32:23.858Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-05-10T21:30:00.911Z",
       "previousSlugsByLocale": {
@@ -2798,7 +2798,7 @@
           }
         }
       },
-      "crawledAt": "2026-12-23T23:18:23.650Z",
+      "crawledAt": "2026-12-24T10:32:23.848Z",
       "slugByLocale": {
         "it": "responsabile-dei-servizi-ai-clienti-assistente-rm-team-medio-oriente-efg-international-ag-zurich",
         "en": "client-services-officer-rm-assistant-middle-east-team-efg-zurich",
@@ -2807,16 +2807,16 @@
       },
       "addressLocality": "Zurich",
       "addressCountry": "CH",
-      "salaryMin": 101500,
-      "salaryMax": 154000,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 101500,
-          "maxValue": 154000,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
@@ -2836,7 +2836,7 @@
       },
       "streetAddress": "Bleicherweg 8",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-23T23:18:23.650Z",
+      "validThrough": "2027-03-24T10:32:23.848Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T13:45:08.842Z",
       "previousSlugsByLocale": {
@@ -3287,15 +3287,15 @@
       "addressLocality": "Geneve",
       "addressCountry": "CH",
       "datePosted": "2026-08-14T16:10:22+00:00",
-      "salaryMin": 174500,
-      "salaryMax": 306000,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 174500,
-          "maxValue": 306000,
+          "minValue": 85000,
+          "maxValue": 180500,
           "unitText": "YEAR"
         }
       },
@@ -3478,16 +3478,16 @@
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "datePosted": "2026-09-25T07:07:02+00:00",
-      "salaryMin": 189000,
-      "salaryMax": 331500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 189000,
-          "maxValue": 331500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },

@@ -1,7 +1,7 @@
 {
   "key": "nishcom",
   "label": "nishcom",
-  "generatedAt": "2026-12-23T23:21:50.455Z",
+  "generatedAt": "2026-12-24T10:36:18.905Z",
   "total": 3,
   "discovered": 3,
   "parsed": 3,
@@ -47,18 +47,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 3,
   "removedCount": 0,
-  "unchangedCount": 3,
-  "durationMs": 6871,
-  "avgDurationMs": 6871,
+  "unchangedCount": 0,
+  "durationMs": 6789,
+  "avgDurationMs": 6789,
   "durationHistory": [
-    6871
+    6789
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "nishcom-3827dca93d1b",
       "slug": "responsabile-e-commerce-marketing-e-servizi-nishcom-langenthal",
@@ -71,7 +69,7 @@
       "url": "https://nishcom.jobs.personio.de/job/2633226",
       "source": "nishcom Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:21:47.823Z",
+      "crawledAt": "2026-12-24T10:36:16.227Z",
       "addressLocality": "Langenthal",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -90,11 +88,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://nishcom.jobs.personio.de/job/2633226",
       "firstSeenAt": "2026-12-19T22:03:06.975Z",
-      "salaryMin": 109000,
-      "salaryMax": 167000,
+      "salaryMin": 110000,
+      "salaryMax": 171500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:21:47.823Z",
+      "validThrough": "2027-01-23T10:36:16.227Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -116,7 +114,7 @@
       "url": "https://nishcom.jobs.personio.de/job/2915541",
       "source": "nishcom Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:21:47.821Z",
+      "crawledAt": "2026-12-24T10:36:16.225Z",
       "addressLocality": "Langenthal",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -135,11 +133,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://nishcom.jobs.personio.de/job/2915541",
       "firstSeenAt": "2026-12-19T22:03:06.970Z",
-      "salaryMin": 105500,
-      "salaryMax": 185000,
+      "salaryMin": 98500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T23:21:47.821Z",
+      "validThrough": "2027-03-01T10:36:16.225Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -161,7 +159,7 @@
       "url": "https://nishcom.jobs.personio.de/job/2936437",
       "source": "nishcom Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:21:47.820Z",
+      "crawledAt": "2026-12-24T10:36:16.224Z",
       "addressLocality": "Langenthal",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -180,11 +178,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://nishcom.jobs.personio.de/job/2936437",
       "firstSeenAt": "2026-12-19T22:03:06.967Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 70500,
+      "salaryMax": 105500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T23:21:47.820Z",
+      "validThrough": "2027-03-15T10:36:16.224Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -195,5 +193,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

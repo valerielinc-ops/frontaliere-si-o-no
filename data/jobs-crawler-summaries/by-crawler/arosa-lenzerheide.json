@@ -1,7 +1,7 @@
 {
   "key": "arosa-lenzerheide",
   "label": "Arosa Lenzerheide",
-  "generatedAt": "2026-12-23T23:21:26.106Z",
+  "generatedAt": "2026-12-24T10:35:26.489Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 2,
   "removedCount": 0,
-  "unchangedCount": 2,
-  "durationMs": 3912,
-  "avgDurationMs": 3912,
+  "unchangedCount": 0,
+  "durationMs": 3926,
+  "avgDurationMs": 3926,
   "durationHistory": [
-    3912
+    3926
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "arosa-lenzerheide-726881d50d40",
       "slug": "addetto-a-al-parcheggio-arosa-lenzerheide-lenzerheide",
@@ -39,7 +37,7 @@
       "url": "https://app.reflinejobs.io/3316/0051/pub/36/index.html",
       "source": "Arosa Lenzerheide Dedicated Parser (Refline 3316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:21:22.591Z",
+      "crawledAt": "2026-12-24T10:35:22.974Z",
       "addressLocality": "Lenzerheide",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -58,12 +56,12 @@
       "applyUrl": "https://app.reflinejobs.io/3316/0051/pub/36/index.html",
       "externalId": "0051",
       "firstSeenAt": "2026-11-05T21:19:23.738Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "streetAddress": "Lenzerheide",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T23:21:22.591Z",
+      "validThrough": "2027-02-04T10:35:22.974Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -85,7 +83,7 @@
       "url": "https://app.reflinejobs.io/3316/0012/pub/37/index.html",
       "source": "Arosa Lenzerheide Dedicated Parser (Refline 3316)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:21:22.143Z",
+      "crawledAt": "2026-12-24T10:35:22.521Z",
       "addressLocality": "Lenzerheide",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -104,12 +102,12 @@
       "applyUrl": "https://app.reflinejobs.io/3316/0012/pub/37/index.html",
       "externalId": "0012",
       "firstSeenAt": "2026-07-12T22:16:25.136Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "streetAddress": "Lenzerheide",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T23:21:22.143Z",
+      "validThrough": "2027-02-25T10:35:22.521Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -120,5 +118,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

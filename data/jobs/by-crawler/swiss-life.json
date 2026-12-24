@@ -1,7 +1,7 @@
 {
   "crawlerKey": "swiss-life",
-  "assembledAt": "2026-12-23T22:47:23.712Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:25:02.763Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "swiss-life-ad4d3ef352d1",
@@ -34,7 +34,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Bern/Berater-Vorsorge--w-m-d----Quereinsteigende-willkommen_R07356",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:17.689Z",
+      "crawledAt": "2026-12-24T10:24:57.044Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "streetAddress": "Bundesplatz 3",
@@ -72,21 +72,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:43.080Z",
-      "salaryMin": 105500,
-      "salaryMax": 185000,
+      "salaryMin": 98500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 185000,
+          "minValue": 98500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:47:17.689Z",
+      "validThrough": "2027-01-23T10:24:57.044Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,7 +120,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Buchs-SG/Sales-Support--w-m-d--40----60--Generalagentur-Glarus-Rheintal_R10449-1",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:17.387Z",
+      "crawledAt": "2026-12-24T10:24:56.741Z",
       "addressLocality": "Buchs SG",
       "addressRegion": "SG",
       "streetAddress": "Buchs SG",
@@ -154,21 +154,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:42.441Z",
-      "salaryMin": 41100,
-      "salaryMax": 63000,
+      "salaryMin": 41400,
+      "salaryMax": 64500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 41100,
-          "maxValue": 63000,
+          "minValue": 41400,
+          "maxValue": 64500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:47:17.387Z",
+      "validThrough": "2027-01-23T10:24:56.741Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -202,7 +202,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Lugano/Consulente-immobiliare-m-f--Agenzia-generale-Svizzera-italiana--Lugano-_R00096",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:17.085Z",
+      "crawledAt": "2026-12-24T10:24:56.439Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "streetAddress": "Piazza Riforma 1",
@@ -242,7 +242,7 @@
       },
       "firstSeenAt": "2026-09-19T23:01:41.786Z",
       "salaryMin": 59000,
-      "salaryMax": 90500,
+      "salaryMax": 92500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -250,12 +250,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 59000,
-          "maxValue": 90500,
+          "maxValue": 92500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:47:17.085Z",
+      "validThrough": "2027-01-23T10:24:56.439Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -289,7 +289,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/GA-Glarus-Rheintal/Berater-Immobilien-m-w--Generalagentur-Glarus-Rheintal_R00120",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:16.468Z",
+      "crawledAt": "2026-12-24T10:24:55.821Z",
       "addressLocality": "Buchs SG",
       "addressRegion": "SG",
       "streetAddress": "Buchs SG",
@@ -323,21 +323,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:40.464Z",
-      "salaryMin": 68500,
-      "salaryMax": 105000,
+      "salaryMin": 69000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 105000,
+          "minValue": 69000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:47:16.468Z",
+      "validThrough": "2027-01-23T10:24:55.821Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -371,7 +371,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Bern/Vorsorge--und-Finanzberatende--w-m-d----mit-Erfahrung---Generalagentur-Bern-Ost_R08751",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:47:16.165Z",
+      "crawledAt": "2026-12-24T10:24:55.518Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "streetAddress": "Bundesplatz 3",
@@ -408,21 +408,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:39.818Z",
-      "salaryMin": 105500,
-      "salaryMax": 185000,
+      "salaryMin": 98500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 185000,
+          "minValue": 98500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:47:16.165Z",
+      "validThrough": "2027-01-23T10:24:55.518Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -456,7 +456,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Bern/Vorsorge--und-Finanzberatende--w-m-d----Quereinsteigende-willkommen---Generalagentur-Bern-Ost_R08750",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:15.863Z",
+      "crawledAt": "2026-12-24T10:24:55.216Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "streetAddress": "Bundesplatz 3",
@@ -490,21 +490,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:39.152Z",
-      "salaryMin": 105500,
-      "salaryMax": 185000,
+      "salaryMin": 98500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 185000,
+          "minValue": 98500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:47:15.863Z",
+      "validThrough": "2027-01-23T10:24:55.216Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -538,7 +538,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Thun/Vorsorge--und-Finanzberatende---w-m-d----Quereinsteigende-willkommen---Generalagentur-Thun_R08842",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:15.560Z",
+      "crawledAt": "2026-12-24T10:24:54.914Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "streetAddress": "Thun",
@@ -572,21 +572,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:38.475Z",
-      "salaryMin": 105500,
-      "salaryMax": 185000,
+      "salaryMin": 98500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 185000,
+          "minValue": 98500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:47:15.560Z",
+      "validThrough": "2027-01-23T10:24:54.914Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -620,7 +620,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/GA-Baden/Vorsorge--und-Finanzberatende--w-m-d----im-Rahmen-einer-Nachfolgeregelung---Generalagentur-Baden_R09258",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:47:15.257Z",
+      "crawledAt": "2026-12-24T10:24:54.612Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "streetAddress": "Baden",
@@ -657,21 +657,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:37.807Z",
-      "salaryMin": 107000,
-      "salaryMax": 187500,
+      "salaryMin": 87000,
+      "salaryMax": 184500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 107000,
-          "maxValue": 187500,
+          "minValue": 87000,
+          "maxValue": 184500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:47:15.257Z",
+      "validThrough": "2027-01-23T10:24:54.612Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -705,7 +705,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/GA-Baden/Vorsorge--und-Finanzberatende--w-m-d----mit-Erfahrung---Generalagentur-Baden_R09256",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:47:14.955Z",
+      "crawledAt": "2026-12-24T10:24:54.310Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "streetAddress": "Baden",
@@ -742,21 +742,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:37.138Z",
-      "salaryMin": 107000,
-      "salaryMax": 187500,
+      "salaryMin": 87000,
+      "salaryMax": 184500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 107000,
-          "maxValue": 187500,
+          "minValue": 87000,
+          "maxValue": 184500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:47:14.955Z",
+      "validThrough": "2027-01-23T10:24:54.310Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -790,7 +790,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/BielBienne/Vorsorge--und-Finanzberatende--w-m-d----Quereinsteigende-willkommen---Generalagentur-Biel-Seeland_R09369",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:14.653Z",
+      "crawledAt": "2026-12-24T10:24:54.007Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "streetAddress": "Biel/Bienne",
@@ -824,21 +824,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:36.467Z",
-      "salaryMin": 105500,
-      "salaryMax": 185000,
+      "salaryMin": 98500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 185000,
+          "minValue": 98500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:47:14.653Z",
+      "validThrough": "2027-01-23T10:24:54.007Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -872,7 +872,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/BielBienne/Vorsorge--und-Finanzberatende--w-m-d----Spezialisierung-Kollektiv---Generalagentur-Biel-Seeland_R09379",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:14.351Z",
+      "crawledAt": "2026-12-24T10:24:53.704Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "streetAddress": "Biel/Bienne",
@@ -906,21 +906,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:35.797Z",
-      "salaryMin": 105500,
-      "salaryMax": 185000,
+      "salaryMin": 98500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 185000,
+          "minValue": 98500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:47:14.351Z",
+      "validThrough": "2027-01-23T10:24:53.704Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -954,7 +954,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/BielBienne/Vorsorge--und-Finanzberatende--w-m-d----Spezialisierung-Pensionsplanungen---Generalagentur-Biel-Seeland_R09380",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:47:14.048Z",
+      "crawledAt": "2026-12-24T10:24:53.401Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "streetAddress": "Biel/Bienne",
@@ -991,21 +991,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:35.139Z",
-      "salaryMin": 105500,
-      "salaryMax": 185000,
+      "salaryMin": 98500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 185000,
+          "minValue": 98500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:47:14.048Z",
+      "validThrough": "2027-01-23T10:24:53.401Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1039,7 +1039,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/BielBienne/Vorsorge--und-Finanzberatende--w-m-d----im-Rahmen-einer-Nachfolgeregelung---Generalagentur-Biel-Seeland_R09388",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:47:13.747Z",
+      "crawledAt": "2026-12-24T10:24:53.097Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "streetAddress": "Biel/Bienne",
@@ -1076,21 +1076,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:34.218Z",
-      "salaryMin": 105500,
-      "salaryMax": 185000,
+      "salaryMin": 98500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 185000,
+          "minValue": 98500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:47:13.747Z",
+      "validThrough": "2027-01-23T10:24:53.097Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1124,7 +1124,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Solothurn/Vorsorge--und-Finanzberatende--w-m-d----Quereinsteigende-willkommen---Generalagentur-Solothurn-Oberaargau_R09071",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:13.444Z",
+      "crawledAt": "2026-12-24T10:24:52.794Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "streetAddress": "Hauptgasse 72",
@@ -1179,21 +1179,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:33.553Z",
-      "salaryMin": 105500,
-      "salaryMax": 185000,
+      "salaryMin": 98500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 185000,
+          "minValue": 98500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:47:13.444Z",
+      "validThrough": "2027-01-23T10:24:52.794Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1227,7 +1227,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Solothurn/Teamleiter-Verkauf--w-m-d--Generalagentur-Solothurn-Oberaargau_R09664",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:47:13.141Z",
+      "crawledAt": "2026-12-24T10:24:52.437Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "streetAddress": "Hauptgasse 72",
@@ -1287,21 +1287,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:32.876Z",
-      "salaryMin": 109000,
-      "salaryMax": 167000,
+      "salaryMin": 77500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 109000,
-          "maxValue": 167000,
+          "minValue": 77500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:47:13.141Z",
+      "validThrough": "2027-01-23T10:24:52.437Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1335,7 +1335,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Bern/Vorsorge--und-Finanzberatende--w-m-d----mit-Erfahrung---Generalagentur-Bern-West_R05165",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:47:12.838Z",
+      "crawledAt": "2026-12-24T10:24:52.132Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "streetAddress": "Bundesplatz 3",
@@ -1372,21 +1372,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:32.201Z",
-      "salaryMin": 105500,
-      "salaryMax": 185000,
+      "salaryMin": 98500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 185000,
+          "minValue": 98500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:47:12.838Z",
+      "validThrough": "2027-01-23T10:24:52.132Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1420,7 +1420,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Zrich/Vorsorge--und-Finanzberatende--w-m-d----mit-Erfahrung---Generalagentur-Zrich-Binz_R07044",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:47:12.536Z",
+      "crawledAt": "2026-12-24T10:24:51.830Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bahnhofstrasse 1",
@@ -1457,21 +1457,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:31.547Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:47:12.536Z",
+      "validThrough": "2027-01-23T10:24:51.830Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1505,7 +1505,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Bern/Vorsorge--und-Finanzberatende--w-m-d----Quereinsteigende-willkommen---Generalagentur-Bern-West_R10027",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:12.232Z",
+      "crawledAt": "2026-12-24T10:24:51.432Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "streetAddress": "Bundesplatz 3",
@@ -1539,21 +1539,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:30.873Z",
-      "salaryMin": 105500,
-      "salaryMax": 185000,
+      "salaryMin": 98500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 185000,
+          "minValue": 98500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:47:12.232Z",
+      "validThrough": "2027-01-23T10:24:51.432Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1587,7 +1587,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Bern/Immobilienberater--w-m-d----Generalagentur-Bern-Ost_R11687",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:11.931Z",
+      "crawledAt": "2026-12-24T10:24:50.805Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "streetAddress": "Bundesplatz 3",
@@ -1622,7 +1622,7 @@
       },
       "firstSeenAt": "2026-09-19T23:01:30.199Z",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1630,12 +1630,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:47:11.931Z",
+      "validThrough": "2027-01-23T10:24:50.805Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1669,7 +1669,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Basel/Immobilienberater---w-m-d-----Generalagentur-Basel_R11919",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:11.629Z",
+      "crawledAt": "2026-12-24T10:24:50.503Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "streetAddress": "Marktplatz 9",
@@ -1703,21 +1703,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:29.513Z",
-      "salaryMin": 74000,
-      "salaryMax": 113500,
+      "salaryMin": 74500,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 74000,
-          "maxValue": 113500,
+          "minValue": 74500,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:47:11.629Z",
+      "validThrough": "2027-01-23T10:24:50.503Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1751,7 +1751,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Bern/Immobilienberater--w-m-d----Generalagentur-Baden_R11964",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:11.022Z",
+      "crawledAt": "2026-12-24T10:24:49.894Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "streetAddress": "Bundesplatz 3",
@@ -1786,7 +1786,7 @@
       },
       "firstSeenAt": "2026-09-19T23:01:28.040Z",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1794,12 +1794,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:47:11.022Z",
+      "validThrough": "2027-01-23T10:24:49.894Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1833,7 +1833,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Thun/Vorsorge--und-Finanzberatende--w-m-d----mit-Erfahrung---Generalagentur-Thun-Oberland_R07198",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:47:10.720Z",
+      "crawledAt": "2026-12-24T10:24:49.591Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "streetAddress": "Thun",
@@ -1870,21 +1870,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:27.372Z",
-      "salaryMin": 105500,
-      "salaryMax": 185000,
+      "salaryMin": 98500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 185000,
+          "minValue": 98500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:47:10.720Z",
+      "validThrough": "2027-01-23T10:24:49.591Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1918,7 +1918,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Basel/Vorsorge--und-Finanzberatende--w-m-d----mit-Erfahrung---Generalagentur-Basel_R07472",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:47:10.418Z",
+      "crawledAt": "2026-12-24T10:24:49.288Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "streetAddress": "Marktplatz 9",
@@ -1955,21 +1955,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:26.706Z",
-      "salaryMin": 107000,
-      "salaryMax": 187500,
+      "salaryMin": 87000,
+      "salaryMax": 184500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 107000,
-          "maxValue": 187500,
+          "minValue": 87000,
+          "maxValue": 184500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:47:10.418Z",
+      "validThrough": "2027-01-23T10:24:49.288Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2003,7 +2003,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Baden/Vorsorge--und-Finanzberatende--w-m-d----Quereinsteigende-willkommen---Generalagentur-Baden_R10388",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:10.116Z",
+      "crawledAt": "2026-12-24T10:24:48.984Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "streetAddress": "Baden",
@@ -2037,21 +2037,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:26.045Z",
-      "salaryMin": 107000,
-      "salaryMax": 187500,
+      "salaryMin": 87000,
+      "salaryMax": 184500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 107000,
-          "maxValue": 187500,
+          "minValue": 87000,
+          "maxValue": 184500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:47:10.116Z",
+      "validThrough": "2027-01-23T10:24:48.984Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2085,7 +2085,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Lausanne/Conseiller-conseillre-en-prvoyance-et-en-finance--f-h-d--avec-exprience-professionnelle---Agence-gnrale-Lausanne_R09222",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:09.814Z",
+      "crawledAt": "2026-12-24T10:24:48.682Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "streetAddress": "Place de la Palud 2",
@@ -2129,21 +2129,21 @@
       "localeMismatchSuppressedLen": 2104,
       "retranslationAttempts": 3,
       "firstSeenAt": "2026-09-19T23:01:25.374Z",
-      "salaryMin": 104500,
-      "salaryMax": 183500,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 104500,
-          "maxValue": 183500,
+          "minValue": 85000,
+          "maxValue": 180500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:47:09.814Z",
+      "validThrough": "2027-01-23T10:24:48.682Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2177,7 +2177,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Lausanne/Conseiller-conseillre-en-prvoyance-et-en-finance--f-h-d----Personnes-venant-d-un-autre-mtier-bienvenues---Agence-gnrale-Lausanne_R09221",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:09.511Z",
+      "crawledAt": "2026-12-24T10:24:48.379Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "streetAddress": "Place de la Palud 2",
@@ -2227,21 +2227,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:24.692Z",
-      "salaryMin": 104500,
-      "salaryMax": 183500,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 104500,
-          "maxValue": 183500,
+          "minValue": 85000,
+          "maxValue": 180500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:47:09.511Z",
+      "validThrough": "2027-01-23T10:24:48.379Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2275,7 +2275,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Genve/Conseiller-conseillre-en-prvoyance-et-en-finance--f-h-d--avec-exprience-professionnelle---Agence-gnrale-Genve-Rive-Droite_R08975-1",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:09.207Z",
+      "crawledAt": "2026-12-24T10:24:48.074Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -2315,23 +2315,22 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-09-19T23:01:23.996Z",
-      "salaryMin": 104500,
-      "salaryMax": 183500,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 104500,
-          "maxValue": 183500,
+          "minValue": 85000,
+          "maxValue": 180500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:47:09.207Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThrough": "2027-01-23T10:24:48.074Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "swiss-life-fea04833148b",
@@ -2364,7 +2363,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Genve/Conseiller-conseillre-en-prvoyance-et-en-finance--f-h-d----Personnes-venant-d-un-autre-mtier-bienvenues---Agence-gnrale-Genve-Rive-Droite_R09472-1",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:08.905Z",
+      "crawledAt": "2026-12-24T10:24:47.772Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -2414,21 +2413,21 @@
         ]
       },
       "firstSeenAt": "2026-09-23T23:44:18.883Z",
-      "salaryMin": 104500,
-      "salaryMax": 183500,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 104500,
-          "maxValue": 183500,
+          "minValue": 85000,
+          "maxValue": 180500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:47:08.905Z",
+      "validThrough": "2027-01-23T10:24:47.772Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2462,7 +2461,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Genve/Conseiller-conseillre-en-prvoyance-et-en-finance--f-h-d--avec-spcialisation-en-prvoyance-sant---Agence-gnrale-Genve-Rive-Gauche_R09474",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:08.602Z",
+      "crawledAt": "2026-12-24T10:24:47.469Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -2500,23 +2499,22 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-09-19T23:01:22.583Z",
-      "salaryMin": 104500,
-      "salaryMax": 183500,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 104500,
-          "maxValue": 183500,
+          "minValue": 85000,
+          "maxValue": 180500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:47:08.602Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThrough": "2027-01-23T10:24:47.469Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "swiss-life-dbc4f83d1761",
@@ -2549,7 +2547,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Genve/Conseiller-conseillre-en-prvoyance-et-en-finance--f-h-d----Personnes-venant-d-un-autre-mtier-bienvenues---Agence-gnrale-Genve-Rive-Gauche_R10613",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:07.989Z",
+      "crawledAt": "2026-12-24T10:24:46.856Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -2598,21 +2596,21 @@
       "localeMismatchSuppressedLen": 1211,
       "retranslationAttempts": 3,
       "firstSeenAt": "2026-09-23T23:44:18.883Z",
-      "salaryMin": 104500,
-      "salaryMax": 183500,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 104500,
-          "maxValue": 183500,
+          "minValue": 85000,
+          "maxValue": 180500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:47:07.989Z",
+      "validThrough": "2027-01-23T10:24:46.856Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2646,7 +2644,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Genve/Conseiller-en-immobilier--f-h-d----Agence-gnrale-Genve-Rive-Droite_R11652",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:07.687Z",
+      "crawledAt": "2026-12-24T10:24:46.553Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -2669,21 +2667,21 @@
       "jobReqId": "R11652",
       "hiringOrganization": "Swiss Life AG Genève Rive Droite",
       "firstSeenAt": "2026-09-19T23:01:20.546Z",
-      "salaryMin": 72000,
-      "salaryMax": 111000,
+      "salaryMin": 72500,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72000,
-          "maxValue": 111000,
+          "minValue": 72500,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:47:07.687Z",
+      "validThrough": "2027-01-23T10:24:46.553Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2717,7 +2715,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Uster/Vorsorge--und-Finanzberatende--w-m-d----mit-Erfahrung---Generalagentur-Uster_R09389",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:47:07.384Z",
+      "crawledAt": "2026-12-24T10:24:46.250Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "streetAddress": "Uster",
@@ -2754,21 +2752,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:19.877Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:47:07.384Z",
+      "validThrough": "2027-01-23T10:24:46.250Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2802,7 +2800,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Uster/Immobilienberater--w-m-d----Generalagentur-Uster_R11848",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:07.081Z",
+      "crawledAt": "2026-12-24T10:24:45.947Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "streetAddress": "Uster",
@@ -2836,21 +2834,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:18.690Z",
-      "salaryMin": 83000,
-      "salaryMax": 127500,
+      "salaryMin": 84000,
+      "salaryMax": 131000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127500,
+          "minValue": 84000,
+          "maxValue": 131000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:47:07.081Z",
+      "validThrough": "2027-01-23T10:24:45.947Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2884,7 +2882,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Schaffhausen/Vorsorge--und-Finanzberatende--w-m-d----Spezialisierung-Kollektiv---Generalagentur-Schaffhausen_R09259",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:47:06.777Z",
+      "crawledAt": "2026-12-24T10:24:45.643Z",
       "addressLocality": "Schaffhausen",
       "addressRegion": "SH",
       "streetAddress": "Vordergasse 17",
@@ -2921,21 +2919,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:18.021Z",
-      "salaryMin": 99000,
-      "salaryMax": 174000,
+      "salaryMin": 80500,
+      "salaryMax": 171500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99000,
-          "maxValue": 174000,
+          "minValue": 80500,
+          "maxValue": 171500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:47:06.777Z",
+      "validThrough": "2027-01-23T10:24:45.643Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2969,7 +2967,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Schaffhausen/Immobilienberater--w-m-d-----Generalagentur-Schaffhausen--Gebiet-Blach-_R09266",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:06.473Z",
+      "crawledAt": "2026-12-24T10:24:45.339Z",
       "addressLocality": "Schaffhausen",
       "addressRegion": "SH",
       "streetAddress": "Vordergasse 17",
@@ -3003,21 +3001,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:17.342Z",
-      "salaryMin": 68500,
-      "salaryMax": 105000,
+      "salaryMin": 69000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 105000,
+          "minValue": 69000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:47:06.473Z",
+      "validThrough": "2027-01-23T10:24:45.339Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3051,7 +3049,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Winterthur/Vorsorge--und-Finanzberatende--w-m-d----mit-Erfahrung---Generalagentur-Winterthur_R09263-1",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:47:06.170Z",
+      "crawledAt": "2026-12-24T10:24:45.036Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "streetAddress": "Stadthausstrasse 4a",
@@ -3088,21 +3086,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:16.676Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:47:06.170Z",
+      "validThrough": "2027-01-23T10:24:45.036Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3136,7 +3134,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Schaffhausen/Vorsorge--und-Finanzberatende--w-m-d----Quereinsteigende-willkommen---Generalagentur-Schaffhausen_R07403-1",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:04.947Z",
+      "crawledAt": "2026-12-24T10:24:43.691Z",
       "addressLocality": "Schaffhausen",
       "addressRegion": "SH",
       "streetAddress": "Vordergasse 17",
@@ -3170,21 +3168,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:13.937Z",
-      "salaryMin": 99000,
-      "salaryMax": 174000,
+      "salaryMin": 80500,
+      "salaryMax": 171500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99000,
-          "maxValue": 174000,
+          "minValue": 80500,
+          "maxValue": 171500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:47:04.947Z",
+      "validThrough": "2027-01-23T10:24:43.691Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3218,7 +3216,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Winterthur/Vorsorge--und-Finanzberatende--w-m-d----Quereinsteigende-willkommen---Generalagentur-Winterthur_R10111",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:04.645Z",
+      "crawledAt": "2026-12-24T10:24:43.387Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "streetAddress": "Stadthausstrasse 4a",
@@ -3252,21 +3250,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:13.249Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:47:04.645Z",
+      "validThrough": "2027-01-23T10:24:43.387Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3300,7 +3298,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Winterthur/Immobilienberater---w-m-d-----Generalagentur-Winterthur_R11693",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:04.341Z",
+      "crawledAt": "2026-12-24T10:24:43.082Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "streetAddress": "Stadthausstrasse 4a",
@@ -3334,21 +3332,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:12.577Z",
-      "salaryMin": 83000,
-      "salaryMax": 127500,
+      "salaryMin": 84000,
+      "salaryMax": 131000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127500,
+          "minValue": 84000,
+          "maxValue": 131000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:47:04.341Z",
+      "validThrough": "2027-01-23T10:24:43.082Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3382,7 +3380,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Schaffhausen/Sales-Support--w-m-d----100--Generalagentur-Schaffhausen_R11794",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:04.036Z",
+      "crawledAt": "2026-12-24T10:24:42.778Z",
       "addressLocality": "Schaffhausen",
       "addressRegion": "SH",
       "streetAddress": "Vordergasse 17",
@@ -3416,21 +3414,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:11.919Z",
-      "salaryMin": 68500,
-      "salaryMax": 105000,
+      "salaryMin": 69000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 105000,
+          "minValue": 69000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:47:04.036Z",
+      "validThrough": "2027-01-23T10:24:42.778Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3464,7 +3462,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Wil-SG/Sales-Support--w-m-d---50----70---Generalagentur-Wil_R12127",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:03.431Z",
+      "crawledAt": "2026-12-24T10:24:42.168Z",
       "addressLocality": "Wil SG",
       "addressRegion": "SG",
       "streetAddress": "Wil SG",
@@ -3501,21 +3499,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:10.604Z",
-      "salaryMin": 48000,
-      "salaryMax": 73500,
+      "salaryMin": 48300,
+      "salaryMax": 75300,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 48000,
-          "maxValue": 73500,
+          "minValue": 48300,
+          "maxValue": 75300,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:47:03.431Z",
+      "validThrough": "2027-01-23T10:24:42.168Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3549,7 +3547,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Winterthur/Teamleiter-Verkauf--w-m-d--Generalagentur-Winterthur_R09080-1",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:47:03.128Z",
+      "crawledAt": "2026-12-24T10:24:41.865Z",
       "addressLocality": "Winterthur",
       "addressRegion": "ZH",
       "streetAddress": "Stadthausstrasse 4a",
@@ -3586,21 +3584,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:09.760Z",
-      "salaryMin": 83000,
-      "salaryMax": 127500,
+      "salaryMin": 84000,
+      "salaryMax": 131000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127500,
+          "minValue": 84000,
+          "maxValue": 131000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:47:03.128Z",
+      "validThrough": "2027-01-23T10:24:41.865Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3634,7 +3632,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Uster/Vorsorge--und-Finanzberatende--w-m-d----im-Rahmen-einer-Nachfolgeregelung---Generalagentur--Uster_R10095-1",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:47:02.826Z",
+      "crawledAt": "2026-12-24T10:24:41.561Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "streetAddress": "Uster",
@@ -3671,21 +3669,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:09.100Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:47:02.826Z",
+      "validThrough": "2027-01-23T10:24:41.561Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3719,7 +3717,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Granges-Paccot/Conseiller-conseillre-en-prvoyance-et-en-finance--f-h-d--avec-spcialisation-en-thmes-de-placement----Agence-gnrale-Canton-de-Fribourg_R08974",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:02.522Z",
+      "crawledAt": "2026-12-24T10:24:41.255Z",
       "addressLocality": "Granges-Paccot",
       "addressRegion": "FR",
       "streetAddress": "Granges-Paccot",
@@ -3757,23 +3755,22 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-09-19T23:01:08.432Z",
-      "salaryMin": 105500,
-      "salaryMax": 185000,
+      "salaryMin": 98500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 185000,
+          "minValue": 98500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:47:02.522Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThrough": "2027-01-23T10:24:41.255Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "swiss-life-60d11bfb0268",
@@ -3806,7 +3803,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Granges-Paccot/Conseiller-conseillre-en-prvoyance-et-en-finance--f-h-d--Spcialisation-en-planifications-de-la-retraite------Agence-gnrale-Canton-de-Fribourg_R08973",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:02.218Z",
+      "crawledAt": "2026-12-24T10:24:40.951Z",
       "addressLocality": "Granges-Paccot",
       "addressRegion": "FR",
       "streetAddress": "Granges-Paccot",
@@ -3843,21 +3840,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:07.756Z",
-      "salaryMin": 105500,
-      "salaryMax": 185000,
+      "salaryMin": 98500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 185000,
+          "minValue": 98500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:47:02.218Z",
+      "validThrough": "2027-01-23T10:24:40.951Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3891,7 +3888,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Granges-Paccot/Conseiller-conseillre-en-prvoyance-et-en-finance--f-h-d----Personnes-venant-d-un-autre-mtier-bienvenues---Agence-gnrale-Canton-de-Fribourg_R08970",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:01.914Z",
+      "crawledAt": "2026-12-24T10:24:40.644Z",
       "addressLocality": "Granges-Paccot",
       "addressRegion": "FR",
       "streetAddress": "Granges-Paccot",
@@ -3929,21 +3926,21 @@
         ]
       },
       "firstSeenAt": "2026-09-23T23:44:06.191Z",
-      "salaryMin": 105500,
-      "salaryMax": 185000,
+      "salaryMin": 98500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 185000,
+          "minValue": 98500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:47:01.914Z",
+      "validThrough": "2027-01-23T10:24:40.644Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3977,7 +3974,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Lausanne/Conseiller-en-immobilier--f-h-d----Agence-gnrale-Lausanne_R11561",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:01.610Z",
+      "crawledAt": "2026-12-24T10:24:40.337Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "streetAddress": "Place de la Palud 2",
@@ -4000,21 +3997,21 @@
       "jobReqId": "R11561",
       "hiringOrganization": "Swiss Life AG Lausanne",
       "firstSeenAt": "2026-09-19T23:01:06.142Z",
-      "salaryMin": 72000,
-      "salaryMax": 111000,
+      "salaryMin": 72500,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72000,
-          "maxValue": 111000,
+          "minValue": 72500,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:47:01.610Z",
+      "validThrough": "2027-01-23T10:24:40.337Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4048,7 +4045,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Granges-Paccot/Conseiller-conseillre-en-prvoyance-et-en-finance--f-h-d--avec-exprience-professionnelle---Agence-gnrale-Canton-de-Fribourg_R08968",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:01.307Z",
+      "crawledAt": "2026-12-24T10:24:40.034Z",
       "addressLocality": "Granges-Paccot",
       "addressRegion": "FR",
       "streetAddress": "Granges-Paccot",
@@ -4107,23 +4104,22 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-09-19T23:01:05.471Z",
-      "salaryMin": 105500,
-      "salaryMax": 185000,
+      "salaryMin": 98500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 185000,
+          "minValue": 98500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:47:01.307Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThrough": "2027-01-23T10:24:40.034Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "swiss-life-0a73961fe4a8",
@@ -4156,7 +4152,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Granges-Paccot/Conseiller-en-immobilier--f-h-d----Agence-gnrale-Canton-de-Fribourg_R11695",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:01.003Z",
+      "crawledAt": "2026-12-24T10:24:39.727Z",
       "addressLocality": "Granges-Paccot",
       "addressRegion": "FR",
       "streetAddress": "Granges-Paccot",
@@ -4180,7 +4176,7 @@
       "hiringOrganization": "Swiss Life AG Canton de Fribourg",
       "firstSeenAt": "2026-09-19T23:01:04.715Z",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -4188,12 +4184,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:47:01.003Z",
+      "validThrough": "2027-01-23T10:24:39.727Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4227,7 +4223,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Morges/Conseiller-conseillre-en-prvoyance-et-en-finance--f-h-d--avec-exprience-professionnelle---Agence-gnrale-Morges-La-Cte_R09012",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:00.699Z",
+      "crawledAt": "2026-12-24T10:24:39.422Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "streetAddress": "Morges",
@@ -4271,21 +4267,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:04.031Z",
-      "salaryMin": 104500,
-      "salaryMax": 183500,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 104500,
-          "maxValue": 183500,
+          "minValue": 85000,
+          "maxValue": 180500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:47:00.699Z",
+      "validThrough": "2027-01-23T10:24:39.422Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4319,7 +4315,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Morges/Conseiller-conseillre-en-prvoyance-et-en-finance--f-h-d----Personnes-venant-d-un-autre-mtier-bienvenues---Agence-gnrale-Morges-La-Cte_R09287",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:47:00.397Z",
+      "crawledAt": "2026-12-24T10:24:39.118Z",
       "addressLocality": "Morges",
       "addressRegion": "VD",
       "streetAddress": "Morges",
@@ -4369,21 +4365,21 @@
       "localeMismatchSuppressedLen": 1211,
       "retranslationAttempts": 3,
       "firstSeenAt": "2026-09-23T23:44:02.993Z",
-      "salaryMin": 104500,
-      "salaryMax": 183500,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 104500,
-          "maxValue": 183500,
+          "minValue": 85000,
+          "maxValue": 180500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:47:00.397Z",
+      "validThrough": "2027-01-23T10:24:39.118Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4417,7 +4413,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Sion/Conseiller-en-immobilier--f-h-d-----Agence-gnrale-Sion-Valais-romand--Rgion-Sion---Sierre-_R11696",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:58.862Z",
+      "crawledAt": "2026-12-24T10:24:37.568Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "streetAddress": "Rue du Grand-Pont 12",
@@ -4492,21 +4488,21 @@
         ]
       },
       "firstSeenAt": "2026-04-13T11:22:38.624Z",
-      "salaryMin": 72000,
-      "salaryMax": 111000,
+      "salaryMin": 72500,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72000,
-          "maxValue": 111000,
+          "minValue": 72500,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:46:58.862Z",
+      "validThrough": "2027-01-23T10:24:37.568Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4540,7 +4536,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Sion/Conseiller-conseillre-en-prvoyance-et-en-finance--f-h-d--dans-le-cadre-du-rglement-de-la-succession---Agence-gnrale-Sion-Valais-romand---rgion-Val-de-Bagnes_R09487",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:58.559Z",
+      "crawledAt": "2026-12-24T10:24:37.262Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "streetAddress": "Rue du Grand-Pont 12",
@@ -4589,23 +4585,22 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-04-13T11:22:37.994Z",
-      "salaryMin": 104500,
-      "salaryMax": 183500,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 104500,
-          "maxValue": 183500,
+          "minValue": 85000,
+          "maxValue": 180500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:46:58.559Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThrough": "2027-01-23T10:24:37.262Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "swiss-life-4f6fc0ebcee0",
@@ -4638,7 +4633,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Sion/Conseiller-conseillre-en-prvoyance-et-en-finance--f-h-d--dans-le-cadre-du-rglement-de-la-succession---Agence-gnrale-Sion-Valais-romand---rgion-Val-d-Anniviers_R09486",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:46:58.256Z",
+      "crawledAt": "2026-12-24T10:24:36.958Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "streetAddress": "Rue du Grand-Pont 12",
@@ -4714,21 +4709,21 @@
         ]
       },
       "firstSeenAt": "2026-04-13T11:22:37.334Z",
-      "salaryMin": 104500,
-      "salaryMax": 183500,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 104500,
-          "maxValue": 183500,
+          "minValue": 85000,
+          "maxValue": 180500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:46:58.256Z",
+      "validThrough": "2027-01-23T10:24:36.958Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4762,7 +4757,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Sion/Conseiller-conseillre-en-prvoyance-et-en-finance--f-h-d--avec-exprience-professionnelle---Agence-gnrale-Sion-Valais-romand_R09485",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:57.953Z",
+      "crawledAt": "2026-12-24T10:24:36.654Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "streetAddress": "Rue du Grand-Pont 12",
@@ -4844,21 +4839,21 @@
         ]
       },
       "firstSeenAt": "2026-04-13T11:22:36.431Z",
-      "salaryMin": 104500,
-      "salaryMax": 183500,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 104500,
-          "maxValue": 183500,
+          "minValue": 85000,
+          "maxValue": 180500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:46:57.953Z",
+      "validThrough": "2027-01-23T10:24:36.654Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4892,7 +4887,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Visp/Immobilienberater--w-m-d----Generalagentur-Visp-Oberwallis_R11690",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:57.650Z",
+      "crawledAt": "2026-12-24T10:24:36.351Z",
       "addressLocality": "Visp",
       "addressRegion": "VS",
       "streetAddress": "Visp",
@@ -4961,21 +4956,21 @@
         ]
       },
       "firstSeenAt": "2026-04-13T11:22:40.576Z",
-      "salaryMin": 72000,
-      "salaryMax": 111000,
+      "salaryMin": 72500,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72000,
-          "maxValue": 111000,
+          "minValue": 72500,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:46:57.650Z",
+      "validThrough": "2027-01-23T10:24:36.351Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5009,7 +5004,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Visp/Vorsorge--und-Finanzberatende--w-m-d----im-Rahmen-einer-Nachfolgeregelung---Generalagentur-Visp-Oberwallis_R09488",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:57.347Z",
+      "crawledAt": "2026-12-24T10:24:36.048Z",
       "addressLocality": "Visp",
       "addressRegion": "VS",
       "streetAddress": "Visp",
@@ -5087,21 +5082,21 @@
         ]
       },
       "firstSeenAt": "2026-04-13T11:22:39.938Z",
-      "salaryMin": 104500,
-      "salaryMax": 183500,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 104500,
-          "maxValue": 183500,
+          "minValue": 85000,
+          "maxValue": 180500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:46:57.347Z",
+      "validThrough": "2027-01-23T10:24:36.048Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5135,7 +5130,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Visp/Vorsorge--und-Finanzberatende--w-m-d----Quereinsteigende-willkommen--Generalagentur-Visp-Oberwallis_R08506-1",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:57.043Z",
+      "crawledAt": "2026-12-24T10:24:35.744Z",
       "addressLocality": "Visp",
       "addressRegion": "VS",
       "streetAddress": "Visp",
@@ -5217,21 +5212,21 @@
         ]
       },
       "firstSeenAt": "2026-04-13T11:22:39.261Z",
-      "salaryMin": 104500,
-      "salaryMax": 183500,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 104500,
-          "maxValue": 183500,
+          "minValue": 85000,
+          "maxValue": 180500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:46:57.043Z",
+      "validThrough": "2027-01-23T10:24:35.744Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5265,7 +5260,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/St-Gallen/Immobilienberater---w-m-d-----Generalagentur-St-Gallen-Appenzellerland_R11835",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:56.124Z",
+      "crawledAt": "2026-12-24T10:24:34.824Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "streetAddress": "Gallusstrasse 14",
@@ -5299,21 +5294,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:53.330Z",
-      "salaryMin": 68500,
-      "salaryMax": 105000,
+      "salaryMin": 69000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 105000,
+          "minValue": 69000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:46:56.124Z",
+      "validThrough": "2027-01-23T10:24:34.824Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5338,16 +5333,16 @@
       "description": "Shape the future. Yours and ours.\n\nWould you like to help people to lead a self-determined life? And do you want to use your creative scope to reconcile your professional and personal ambitions? Then we can offer you an exciting prospect: at Swiss Life you will be able to deploy your individual talents and expertise in a stimulating and flexible work environment. What’s more, you will be given a good measure of responsibility and can thus contribute to shaping the future of Swiss Life.\n\nIhr Verantwortungsbereich\n\n• Verwaltung und Bestellung von Werbeartikel, -material, Visitenkarten, Büro-material, Verkaufsunterlagen (Prospektmaterial)\n\n• Bewirtschaften und bestellen von GA spezifischen Drucksachen\n\n• IT-Applikationen pflegen und Fälle bearbeiten\n\n• Administrative Unterstützung im Nichtleben-Bereich\n\n• Koordination der Zusammenarbeit zwischen dem Hauptsitz, Generalagentur, Ausendienstmitarbeitenden und Kunden\n\n• Entgegennahme von Kundenanrufen und Kundenempfang in der Generalagentur\n\n• Unterstützung des Aussendienstes bei Verkaufsförderungsaktionen\n\n• Aufbereitung von Statistiken und Reports\n\n• Erstellen von Offerten für Privat- und Unternehmenskunden\n\n• Unterstützung des Kundenberaters in sämtlichen administrativen und organisatorischen Belangen\n\n• Entgegennahme von Kundenanrufen sowie Kundenempfang in der Generalagentur\n\n• Terminvereinbarungen für Vorsorgeberater (In- und Outbound)\n\n• Unterstützung bei Verkaufsförderungsmassnahmen inkl. Verwaltung der Werbeartikel\n\n• Erfassung und Pflege von Daten in diversen Swiss Life Applikationen\n Ihre Stärken\n\n• Abgeschlossene kaufmännische Grundausbildung\n\n• Versicherungsvermittler VBV Profil Allbranchen\n\n• Mehrjährige Berufserfahrung im Assekuranz- oder Kundendienstbereich\n\n• Gute MS-Office Anwenderkenntnisse (Outlook, Word, Excel, Powerpoint)\n\n• Zahlen- und Organisationsflair\n\n• Gewinnende, belastbare und kundenorientierte Persönlichkeit\n\nYour benefits\n We help our employees to shape their professional development and their private life to their best advantage and throughout all phases of their life. Our attractive benefits , such as options for working from home, 25 to 30 days of leave, 3rd pillar premium contributions and a broad range of continued training options contribute to this goal.\n\nInformation for recruitment agencies\n For this position, Swiss Life is not accepting any application dossiers from recruitment agencies that are submitted spontaneously. Only applications submitted by prior agreement via the recruitment agency jobs portal will be accepted.\n\nNo liability will be accepted for spontaneous applications and any fees/costs incurred by them. Thank you for your understanding.\n\nYour contact\nDenzel Ernesta Tel:\n+41 43 284 33 59",
       "descriptionByLocale": {
         "it": "Forma il futuro. La tua e la nostra.\n\nVuoi aiutare le persone a condurre una vita autodeterminata? E vuoi usare il tuo scopo creativo per conciliare le tue ambizioni professionali e personali? Allora possiamo offrirvi un'emozionante prospettiva: a Swiss Life sarete in grado di distribuire i vostri singoli talenti e competenze in un ambiente di lavoro stimolante e flessibile. Inoltre, vi verrà data una buona misura di responsabilità e potrà così contribuire a plasmare il futuro della Vita Svizzera.\n\nLa vostra area di responsabilità\n\n• Gestione e ordinazione di prodotti promozionali, materiali, biglietti da visita, materiali da ufficio, documenti di vendita (materiale di prova)\n\n• Gestione e ordine della materia stampata specifica GA\n\n• Mantenere applicazioni IT e casi di gestione\n\n• Sostegno amministrativo nel settore della non vita\n\n• Coordinamento della cooperazione tra Sede Centrale, Agenzia Generale, Espatriati e Clienti\n\n• Ricevere chiamate dei clienti e ricevere clienti presso l'Agenzia Generale\n\n• Supporto per il servizio esterno in promozioni di vendita\n\n• Preparazione delle statistiche e delle relazioni\n\n• Creare offerte per clienti privati e aziendali\n\n• Supporto del consulente clienti in tutte le questioni amministrative e organizzative\n\n• Ricezione delle chiamate dei clienti e ricezione dei clienti presso l'agenzia generale\n\n• Nomine per i consiglieri pensionistici (in- e in uscita)\n\n• Sostegno alle misure di promozione delle vendite incl. Gestione dei prodotti promozionali\n\n• Raccolta e manutenzione dei dati in varie applicazioni Swiss Life\nLe loro forze\n\n• Formazione commerciale di base\n\n• Intermediari assicurativi profilo VBV Tutte le industrie\n\n• Diversi anni di esperienza professionale nel campo dell'assicurazione o del servizio clienti\n\n• Buona conoscenza utente MS-Office (Outlook, Word, Excel, PowerPoint)\n\n• Numero e carattere organizzativo\n\n• personalità vincente, resiliente e orientata al cliente\n\nI tuoi vantaggi\nAiutiamo i nostri dipendenti a plasmare il loro sviluppo professionale e la loro vita privata al massimo vantaggio e in tutte le fasi della loro vita. I nostri benefici interessanti, come le opzioni per lavorare da casa, 25 a 30 giorni di congedo, il terzo pilastro contributi premium e una vasta gamma di opzioni di formazione continua contributo a questo obiettivo.\n\nInformazioni sulle agenzie di reclutamento\nPer questa posizione, Swiss Life non accetta nessun dossier di candidatura da agenzie di reclutamento che vengono presentate spontaneamente. Saranno accettate solo le domande presentate da un accordo preventivo tramite il portale di lavoro dell'agenzia di reclutamento.\n\nNessuna responsabilità sarà accettata per le applicazioni spontanee e qualsiasi costo/costi sostenuti da loro. Grazie per la vostra comprensione.\n\nIl tuo contatto\nDenzel Ernesta Tel:\n+41 43 284 33 59",
-        "en": "Shape the future. Yours and ours.\n\nWould you like to help people to lead a self-determined life? And do you want to use your creative scope to reconcile your professional and personal ambitions? Then we can offer you an exciting prospect: at Swiss Life you will be able to deploy your individual talents and expertise in a stimulating and flexible work environment. What’s more, you will be given a good measure of responsibility and can thus contribute to shaping the future of Swiss Life.\n\nYour area of responsibility\n\n• Management and ordering of promotional products, materials, business cards, office materials, sales documents (prospectus material)\n\n• Manage and order GA-specific printed matter\n\n• Maintaining IT applications and handling cases\n\n• Administrative support in the non-life sector\n\n• Coordination of cooperation between Headquarters, General Agency, Foreign Service staff and customers\n\n• Receiving customer calls and receiving customers at the General Agency\n\n• Support for the external service in sales promotions\n\n• Preparation of statistics and reports\n\n• Creating offers for private and corporate customers\n\n• Support of the customer advisor in all administrative and organizational matters\n\n• Receiving customer calls and receiving customers at the general agency\n\n• Appointments for pension advisors (in- and outbound)\n\n• Support for sales promotion measures incl. Management of promotional products\n\n• Collection and maintenance of data in various Swiss Life applications\nTheir strengths\n\n• Basic commercial training completed\n\n• Insurance intermediaries VBV profile All industries\n\n• Several years of professional experience in the insurance or customer service sector\n\n• Good MS-Office user knowledge (Outlook, Word, Excel, PowerPoint)\n\n• Number and organizational flair\n\n• Winning, resilient and customer-oriented personality\n\nYour benefits\nWe help our employees to shape their professional development and their private life to their best advantage and throughout all phases of their life. Our attractive benefits, such as options for working from home, 25 to 30 days of leave, 3rd pillar premium contributions and a broad range of continued training options contribution to this goal.\n\nInformation for recruitment agencies\nFor this position, Swiss Life is not accepting any application dossiers from recruitment agencies that are submitted spontaneously. Only applications submitted by prior agreement via the recruitment agency jobs portal will be accepted.\n\nNo liability will be accepted for spontaneous applications and any fees/costs incurred by them. Thank you for your understanding.\n\nYour contact\nDenzel Ernesta Tel:\n+41 43 284 33 59",
+        "en": "Shape the future. Yours and ours.\n\nWould you like to help people to lead a self-determined life? And do you want to use your creative scope to reconcile your professional and personal ambitions? Then we can offer you an exciting prospect: at Swiss Life you will be able to deploy your individual talents and expertise in a stimulating and flexible work environment. What’s more, you will be given a good measure of responsibility and can thus contribute to shaping the future of Swiss Life.\n\nYour area of responsibility\n\n• Management and ordering of promotional products, materials, business cards, office materials, sales documents (prospectus material)\n\n• Manage and order GA-specific printed matter\n\n• Maintaining IT applications and handling cases\n\n• Administrative support in the non-life sector\n\n• Coordination of cooperation between Headquarters, General Agency, Foreign Service staff and customers\n\n• Receiving customer calls and receiving customers at the General Agency\n\n• Support for the external service in sales promotions\n\n• Preparation of statistics and reports\n\n• Creating offers for private and corporate customers\n\n• Support of the customer advisor in all administrative and organizational matters\n\n• Appointments for pension advisors (in- and outbound)\n\n• Support for sales promotion measures incl. Management of promotional products\n\n• Collection and maintenance of data in various Swiss Life applications\nTheir strengths\n\n• Basic commercial training completed\n\n• Insurance intermediaries VBV profile All industries\n\n• Several years of professional experience in the insurance or customer service sector\n\n• Good MS-Office user knowledge (Outlook, Word, Excel, PowerPoint)\n\n• Number and organizational flair\n\n• Winning, resilient and customer-oriented personality\n\nYour benefits\nWe help our employees to shape their professional development and their private life to their best advantage and throughout all phases of their life. Our attractive benefits, such as options for working from home, 25 to 30 days of leave, 3rd pillar premium contributions and a broad range of continued training options contribution to this goal.\n\nInformation for recruitment agencies\nFor this position, Swiss Life is not accepting any application dossiers from recruitment agencies that are submitted spontaneously. Only applications submitted by prior agreement via the recruitment agency jobs portal will be accepted.\n\nNo liability will be accepted for spontaneous applications and any fees/costs incurred by them. Thank you for your understanding.\n\nYour contact\nDenzel Ernesta Tel:\n+41 43 284 33 59",
         "de": "Shape the future. Yours and ours.\n\nWould you like to help people to lead a self-determined life? And do you want to use your creative scope to reconcile your professional and personal ambitions? Then we can offer you an exciting prospect: at Swiss Life you will be able to deploy your individual talents and expertise in a stimulating and flexible work environment. What’s more, you will be given a good measure of responsibility and can thus contribute to shaping the future of Swiss Life.\n\nIhr Verantwortungsbereich\n\n• Verwaltung und Bestellung von Werbeartikel, -material, Visitenkarten, Büro-material, Verkaufsunterlagen (Prospektmaterial)\n\n• Bewirtschaften und bestellen von GA spezifischen Drucksachen\n\n• IT-Applikationen pflegen und Fälle bearbeiten\n\n• Administrative Unterstützung im Nichtleben-Bereich\n\n• Koordination der Zusammenarbeit zwischen dem Hauptsitz, Generalagentur, Ausendienstmitarbeitenden und Kunden\n\n• Entgegennahme von Kundenanrufen und Kundenempfang in der Generalagentur\n\n• Unterstützung des Aussendienstes bei Verkaufsförderungsaktionen\n\n• Aufbereitung von Statistiken und Reports\n\n• Erstellen von Offerten für Privat- und Unternehmenskunden\n\n• Unterstützung des Kundenberaters in sämtlichen administrativen und organisatorischen Belangen\n\n• Entgegennahme von Kundenanrufen sowie Kundenempfang in der Generalagentur\n\n• Terminvereinbarungen für Vorsorgeberater (In- und Outbound)\n\n• Unterstützung bei Verkaufsförderungsmassnahmen inkl. Verwaltung der Werbeartikel\n\n• Erfassung und Pflege von Daten in diversen Swiss Life Applikationen\nIhre Stärken\n\n• Abgeschlossene kaufmännische Grundausbildung\n\n• Versicherungsvermittler VBV Profil Allbranchen\n\n• Mehrjährige Berufserfahrung im Assekuranz- oder Kundendienstbereich\n\n• Gute MS-Office Anwenderkenntnisse (Outlook, Word, Excel, Powerpoint)\n\n• Zahlen- und Organisationsflair\n\n• Gewinnende, belastbare und kundenorientierte Persönlichkeit\n\nYour benefits\nWe help our employees to shape their professional development and their private life to their best advantage and throughout all phases of their life. Our attractive benefits , such as options for working from home, 25 to 30 days of leave, 3rd pillar premium contributions and a broad range of continued training options contribute to this goal.\n\nInformation for recruitment agencies\nFor this position, Swiss Life is not accepting any application dossiers from recruitment agencies that are submitted spontaneously. Only applications submitted by prior agreement via the recruitment agency jobs portal will be accepted.\n\nNo liability will be accepted for spontaneous applications and any fees/costs incurred by them. Thank you for your understanding.\n\nYour contact\nDenzel Ernesta Tel:\n+41 43 284 33 59",
-        "fr": "Formez l'avenir. Le vôtre et le nôtre.\n\nAimeriez-vous aider les gens à mener une vie déterminée ? Et voulez-vous utiliser votre créativité pour concilier vos ambitions professionnelles et personnelles ? Ensuite, nous pouvons vous offrir une perspective passionnante: chez Swiss Life, vous pourrez déployer vos talents et votre expertise dans un environnement de travail stimulant et flexible. De plus, vous aurez une bonne mesure de responsabilité et pourrez ainsi contribuer à façonner l'avenir de Swiss Life.\n\nVotre domaine de responsabilité\n\n• Gestion et commande de produits promotionnels, matériels, cartes de visite, matériel de bureau, documents de vente (matériel de prospectus)\n\n• Gérer et commander des imprimés spécifiques à GA\n\n• Maintien des applications informatiques et traitement des dossiers\n\n• Soutien administratif dans le secteur non-vie\n\n• Coordination de la coopération entre le Siège, l'Agence générale, le personnel du service extérieur et les clients\n\n• Réception des appels des clients et réception des clients à l'Agence générale\n\n• Soutien au service externe dans les promotions de vente\n\n• Établissement de statistiques et de rapports\n\n• Création d'offres pour les clients privés et les entreprises\n\n• Appui du conseiller client pour toutes les questions administratives et organisationnelles\n\n• Réception des appels des clients et réception des clients à l'agence générale\n\n• Nominations de conseillers en pensions (à l'intérieur et à l'extérieur)\n\n• Soutien aux mesures de promotion des ventes, y compris: Gestion des produits promotionnels\n\n• Collecte et maintenance de données dans différentes applications Swiss Life\nLeurs forces\n\n• Formation commerciale de base terminée\n\n• Profil VBV des intermédiaires d'assurance Toutes les industries\n\n• Plusieurs années d'expérience professionnelle dans le secteur de l'assurance ou du service à la clientèle\n\n• Bonne connaissance des utilisateurs de MS-Office (Outlook, Word, Excel, PowerPoint)\n\n• Nombre et style organisationnel\n\n• Personnalité gagnante, résiliente et orientée vers le client\n\nVos avantages\nNous aidons nos employés à façonner leur perfectionnement professionnel et leur vie privée à leur meilleur avantage et tout au long de leur vie. Nos avantages attrayants, comme les options de travail à domicile, 25 à 30 jours de congé, les cotisations du 3e pilier et un large éventail d'options de formation continue contribuent à cet objectif.\n\nInformations pour les agences de recrutement\nPour ce poste, Swiss Life n'accepte aucun dossier de candidature émanant d'agences de recrutement soumises spontanément. Seules les candidatures soumises par accord préalable via le portail des emplois de l'agence de recrutement seront acceptées.\n\nAucune responsabilité ne sera acceptée pour les demandes spontanées et les frais ou frais encourus par elles. Merci de votre compréhension.\n\nVotre contact\nDenzel Ernesta Tél.\n+41 43 284 33 59"
+        "fr": "Formez l'avenir. Le vôtre et le nôtre.\n\nAimeriez-vous aider les gens à mener une vie déterminée ? Et voulez-vous utiliser votre créativité pour concilier vos ambitions professionnelles et personnelles ? Ensuite, nous pouvons vous offrir une perspective passionnante: chez Swiss Life, vous pourrez déployer vos talents et votre expertise dans un environnement de travail stimulant et flexible. De plus, vous aurez une bonne mesure de responsabilité et pourrez ainsi contribuer à façonner l'avenir de Swiss Life.\n\nVotre domaine de responsabilité\n\n• Gestion et commande de produits promotionnels, matériels, cartes de visite, matériel de bureau, documents de vente (matériel de prospectus)\n\n• Gérer et commander des imprimés spécifiques à GA\n\n• Maintien des applications informatiques et traitement des dossiers\n\n• Soutien administratif dans le secteur non-vie\n\n• Coordination de la coopération entre le Siège, l'Agence générale, le personnel du service extérieur et les clients\n\n• Réception des appels des clients et réception des clients à l'Agence générale\n\n• Soutien au service externe dans les promotions de vente\n\n• Établissement de statistiques et de rapports\n\n• Création d'offres pour les clients privés et les entreprises\n\n• Appui du conseiller client pour toutes les questions administratives et organisationnelles\n\n• Nominations de conseillers en pensions (à l'intérieur et à l'extérieur)\n\n• Soutien aux mesures de promotion des ventes, y compris: Gestion des produits promotionnels\n\n• Collecte et maintenance de données dans différentes applications Swiss Life\nLeurs forces\n\n• Formation commerciale de base terminée\n\n• Profil VBV des intermédiaires d'assurance Toutes les industries\n\n• Plusieurs années d'expérience professionnelle dans le secteur de l'assurance ou du service à la clientèle\n\n• Bonne connaissance des utilisateurs de MS-Office (Outlook, Word, Excel, PowerPoint)\n\n• Nombre et style organisationnel\n\n• Personnalité gagnante, résiliente et orientée vers le client\n\nVos avantages\nNous aidons nos employés à façonner leur perfectionnement professionnel et leur vie privée à leur meilleur avantage et tout au long de leur vie. Nos avantages attrayants, comme les options de travail à domicile, 25 à 30 jours de congé, les cotisations du 3e pilier et un large éventail d'options de formation continue contribuent à cet objectif.\n\nInformations pour les agences de recrutement\nPour ce poste, Swiss Life n'accepte aucun dossier de candidature émanant d'agences de recrutement soumises spontanément. Seules les candidatures soumises par accord préalable via le portail des emplois de l'agence de recrutement seront acceptées.\n\nAucune responsabilité ne sera acceptée pour les demandes spontanées et les frais ou frais encourus par elles. Merci de votre compréhension.\n\nVotre contact\nDenzel Ernesta Tél.\n+41 43 284 33 59"
       },
       "location": "St. Gallen",
       "canton": "SG",
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/St-Gallen/Sales-Support-40----100--Generalagentur-St-Gallen-Appenzellerland_R11165",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:55.821Z",
+      "crawledAt": "2026-12-24T10:24:34.521Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "streetAddress": "Gallusstrasse 14",
@@ -5384,21 +5379,22 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:52.660Z",
-      "salaryMin": 68500,
-      "salaryMax": 105000,
+      "needsRetranslation": true,
+      "salaryMin": 69000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 105000,
+          "minValue": 69000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:46:55.821Z",
+      "validThrough": "2027-01-23T10:24:34.521Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5432,7 +5428,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/St-Gallen/Vorsorge--und-Finanzberatende--w-m-d----Spezialisierung-Pensionsplanungen---Generalagentur-St-Gallen-Appenzellerland_R09201",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:55.206Z",
+      "crawledAt": "2026-12-24T10:24:33.901Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "streetAddress": "Gallusstrasse 14",
@@ -5469,21 +5465,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:51.332Z",
-      "salaryMin": 99000,
-      "salaryMax": 174000,
+      "salaryMin": 80500,
+      "salaryMax": 171500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99000,
-          "maxValue": 174000,
+          "minValue": 80500,
+          "maxValue": 171500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:46:55.206Z",
+      "validThrough": "2027-01-23T10:24:33.901Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5517,7 +5513,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/St-Gallen/Vorsorge--und-Finanzberatende--w-m-d----Quereinsteigende-willkommen---Generalagentur-St-Gallen-Appenzellerland_R08753",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:54.903Z",
+      "crawledAt": "2026-12-24T10:24:33.598Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "streetAddress": "Gallusstrasse 14",
@@ -5551,21 +5547,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:50.656Z",
-      "salaryMin": 99000,
-      "salaryMax": 174000,
+      "salaryMin": 80500,
+      "salaryMax": 171500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99000,
-          "maxValue": 174000,
+          "minValue": 80500,
+          "maxValue": 171500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:46:54.903Z",
+      "validThrough": "2027-01-23T10:24:33.598Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5599,7 +5595,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/St-Gallen/Vorsorge--und-Finanzberatende--w-m-d----im-Rahmen-einer-Nachfolgeregelung---Generalagentur-St-Gallen-Appenzellerland_R08752",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:54.601Z",
+      "crawledAt": "2026-12-24T10:24:33.295Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "streetAddress": "Gallusstrasse 14",
@@ -5636,21 +5632,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:49.971Z",
-      "salaryMin": 99000,
-      "salaryMax": 174000,
+      "salaryMin": 80500,
+      "salaryMax": 171500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99000,
-          "maxValue": 174000,
+          "minValue": 80500,
+          "maxValue": 171500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:46:54.601Z",
+      "validThrough": "2027-01-23T10:24:33.295Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5684,7 +5680,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/GA-Thurgau/Vorsorge--und-Finanzberatende--w-m-d----Quereinsteigende-willkommen---Generalagentur-Thurgau_R09621",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:54.297Z",
+      "crawledAt": "2026-12-24T10:24:32.992Z",
       "addressLocality": "Weinfelden",
       "addressRegion": "TG",
       "streetAddress": "Weinfelden",
@@ -5718,21 +5714,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:49.253Z",
-      "salaryMin": 99000,
-      "salaryMax": 174000,
+      "salaryMin": 80500,
+      "salaryMax": 171500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99000,
-          "maxValue": 174000,
+          "minValue": 80500,
+          "maxValue": 171500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:46:54.297Z",
+      "validThrough": "2027-01-23T10:24:32.992Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5766,7 +5762,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/GA-Thurgau/Vorsorge--und-Finanzberatende--w-m-d----Spezialisierung-Kollektiv---Generalagentur-Thurgau_R09622",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:53.993Z",
+      "crawledAt": "2026-12-24T10:24:32.688Z",
       "addressLocality": "Weinfelden",
       "addressRegion": "TG",
       "streetAddress": "Weinfelden",
@@ -5803,21 +5799,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:48.578Z",
-      "salaryMin": 99000,
-      "salaryMax": 174000,
+      "salaryMin": 80500,
+      "salaryMax": 171500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99000,
-          "maxValue": 174000,
+          "minValue": 80500,
+          "maxValue": 171500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:46:53.993Z",
+      "validThrough": "2027-01-23T10:24:32.688Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5851,7 +5847,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/GA-Thurgau/Vorsorge--und-Finanzberatende--w-m-d----Spezialisierung-Hypotheken-Finanzierungsexperte---Generalagentur-Thurgau_R09623",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:53.689Z",
+      "crawledAt": "2026-12-24T10:24:32.382Z",
       "addressLocality": "Weinfelden",
       "addressRegion": "TG",
       "streetAddress": "Weinfelden",
@@ -5893,21 +5889,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:47.901Z",
-      "salaryMin": 99000,
-      "salaryMax": 174000,
+      "salaryMin": 80500,
+      "salaryMax": 171500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99000,
-          "maxValue": 174000,
+          "minValue": 80500,
+          "maxValue": 171500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:46:53.689Z",
+      "validThrough": "2027-01-23T10:24:32.382Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5941,7 +5937,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Zrich/Vorsorge--und-Finanzberatende--w-m-d----Quereinsteigende-willkommen---Generalagentur-Zrich-Limmat_R09414",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:53.384Z",
+      "crawledAt": "2026-12-24T10:24:32.078Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bahnhofstrasse 1",
@@ -5975,21 +5971,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:46.557Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:46:53.384Z",
+      "validThrough": "2027-01-23T10:24:32.078Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6023,7 +6019,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Zrich/Vorsorge--und-Finanzberatende--w-m-d----Spezialisierung-Anlagethemen---Generalagentur-Zrich-Limmat_R09420",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:53.081Z",
+      "crawledAt": "2026-12-24T10:24:31.774Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bahnhofstrasse 1",
@@ -6057,21 +6053,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:45.867Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:46:53.081Z",
+      "validThrough": "2027-01-23T10:24:31.774Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6105,7 +6101,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Zrich/Vorsorge--und-Finanzberatende--w-m-d----mit-Erfahrung---Generalagentur-Zrich-Limmat_R09418",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:52.777Z",
+      "crawledAt": "2026-12-24T10:24:31.470Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bahnhofstrasse 1",
@@ -6142,21 +6138,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:45.195Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:46:52.777Z",
+      "validThrough": "2027-01-23T10:24:31.470Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6190,7 +6186,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Zrich/Vorsorge--und-Finanzberatende--w-m-d----im-Rahmen-einer-Nachfolgeregelung---Generalagentur-Zrich-Limmat_R09421",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:52.472Z",
+      "crawledAt": "2026-12-24T10:24:31.166Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bahnhofstrasse 1",
@@ -6227,21 +6223,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:44.391Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:46:52.472Z",
+      "validThrough": "2027-01-23T10:24:31.166Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6275,7 +6271,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Meilen/Vorsorge--und-Finanzberatende--w-m-d----Spezialisierung-Kollektiv---Generalagentur-Zrich-Pfannenstiel_R09262",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:52.168Z",
+      "crawledAt": "2026-12-24T10:24:30.863Z",
       "addressLocality": "Meilen",
       "addressRegion": "ZH",
       "streetAddress": "Meilen",
@@ -6312,21 +6308,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:43.712Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:46:52.168Z",
+      "validThrough": "2027-01-23T10:24:30.863Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6360,7 +6356,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Meilen/Vorsorge--und-Finanzberatende--w-m-d-----mit-Erfahrung---Generalagentur-Zrich-Pfannenstiel_R09261",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:51.861Z",
+      "crawledAt": "2026-12-24T10:24:30.556Z",
       "addressLocality": "Meilen",
       "addressRegion": "ZH",
       "streetAddress": "Meilen",
@@ -6394,21 +6390,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:42.790Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:46:51.861Z",
+      "validThrough": "2027-01-23T10:24:30.556Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6442,7 +6438,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Meilen/Vorsorge--und-Finanzberatende--m-w-d----Quereinsteigende-willkommen---Generalagentur-Zrich-Pfannenstiel_R11309",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:51.553Z",
+      "crawledAt": "2026-12-24T10:24:30.249Z",
       "addressLocality": "Meilen",
       "addressRegion": "ZH",
       "streetAddress": "Meilen",
@@ -6479,21 +6475,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:42.129Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:46:51.553Z",
+      "validThrough": "2027-01-23T10:24:30.249Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6527,7 +6523,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Aarau/Vorsorge--und-Finanzberatende--w-m-d----mit-Erfahrung---Generalagentur-Aarau_R08737",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:51.245Z",
+      "crawledAt": "2026-12-24T10:24:29.937Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "streetAddress": "Rathausgasse 1",
@@ -6564,21 +6560,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:41.418Z",
-      "salaryMin": 107000,
-      "salaryMax": 187500,
+      "salaryMin": 87000,
+      "salaryMax": 184500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 107000,
-          "maxValue": 187500,
+          "minValue": 87000,
+          "maxValue": 184500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:46:51.245Z",
+      "validThrough": "2027-01-23T10:24:29.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6612,7 +6608,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Kriens/Vorsorge--und-Finanzberatende--w-m-d----mit-Erfahrung---Generalagentur-Luzern-Stans---Gebiet-Sarnen_R09189-1",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:50.942Z",
+      "crawledAt": "2026-12-24T10:24:29.635Z",
       "addressLocality": "Kriens",
       "addressRegion": "LU",
       "streetAddress": "Kriens",
@@ -6649,21 +6645,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:40.761Z",
-      "salaryMin": 107500,
-      "salaryMax": 188500,
+      "salaryMin": 100500,
+      "salaryMax": 213000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 107500,
-          "maxValue": 188500,
+          "minValue": 100500,
+          "maxValue": 213000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:46:50.942Z",
+      "validThrough": "2027-01-23T10:24:29.635Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6697,7 +6693,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Schwyz/Vorsorge--und-Finanzberatende--w-m-d----mit-Erfahrung---Generalagentur-Schwyz-Urnerland_R09190",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:50.639Z",
+      "crawledAt": "2026-12-24T10:24:29.332Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "streetAddress": "Hauptplatz 1",
@@ -6734,21 +6730,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:40.047Z",
-      "salaryMin": 107500,
-      "salaryMax": 188500,
+      "salaryMin": 100500,
+      "salaryMax": 213000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 107500,
-          "maxValue": 188500,
+          "minValue": 100500,
+          "maxValue": 213000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:46:50.639Z",
+      "validThrough": "2027-01-23T10:24:29.332Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6782,7 +6778,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Steinhausen/Vorsorge--und-Finanzberatende--w-m-d----mit-Erfahrung---Generalagentur-Zug_R09264",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:50.336Z",
+      "crawledAt": "2026-12-24T10:24:29.029Z",
       "addressLocality": "Steinhausen",
       "addressRegion": "ZG",
       "streetAddress": "Steinhausen",
@@ -6819,21 +6815,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:39.387Z",
-      "salaryMin": 107500,
-      "salaryMax": 188500,
+      "salaryMin": 100500,
+      "salaryMax": 213000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 107500,
-          "maxValue": 188500,
+          "minValue": 100500,
+          "maxValue": 213000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:46:50.336Z",
+      "validThrough": "2027-01-23T10:24:29.029Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6867,7 +6863,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Schwyz/Vorsorge--und-Finanzberatende--w-m-d----Spezialisierung-Hypotheken-Finanzierungsexperte---Generalagentur-Schwyz-Urnerland_R09413",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:50.027Z",
+      "crawledAt": "2026-12-24T10:24:28.722Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "streetAddress": "Hauptplatz 1",
@@ -6906,21 +6902,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:38.720Z",
-      "salaryMin": 107500,
-      "salaryMax": 188500,
+      "salaryMin": 100500,
+      "salaryMax": 213000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 107500,
-          "maxValue": 188500,
+          "minValue": 100500,
+          "maxValue": 213000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:46:50.027Z",
+      "validThrough": "2027-01-23T10:24:28.722Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6954,7 +6950,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Steinhausen/Vorsorge--und-Finanzberatende--w-m-d----Spezialisierung-Kollektiv---Generalagentur-Zug_R09417",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:49.723Z",
+      "crawledAt": "2026-12-24T10:24:28.419Z",
       "addressLocality": "Steinhausen",
       "addressRegion": "ZG",
       "streetAddress": "Steinhausen",
@@ -6991,21 +6987,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:37.961Z",
-      "salaryMin": 107500,
-      "salaryMax": 188500,
+      "salaryMin": 100500,
+      "salaryMax": 213000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 107500,
-          "maxValue": 188500,
+          "minValue": 100500,
+          "maxValue": 213000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:46:49.723Z",
+      "validThrough": "2027-01-23T10:24:28.419Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7039,7 +7035,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Schwyz/Vorsorge--und-Finanzberatende--w-m-d----im-Rahmen-einer-Nachfolgeregelung---Generalagentur-Schwyz-Urnerland---Region-Innerschwyz_R09415",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:49.414Z",
+      "crawledAt": "2026-12-24T10:24:28.110Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "streetAddress": "Hauptplatz 1",
@@ -7076,21 +7072,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:37.287Z",
-      "salaryMin": 107500,
-      "salaryMax": 188500,
+      "salaryMin": 100500,
+      "salaryMax": 213000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 107500,
-          "maxValue": 188500,
+          "minValue": 100500,
+          "maxValue": 213000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:46:49.414Z",
+      "validThrough": "2027-01-23T10:24:28.110Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7124,7 +7120,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Steinhausen/Vorsorge--und-Finanzberatende--w-m-d----im-Rahmen-einer-Nachfolgeregelung---Generalagentur-Zug_R09416",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:49.111Z",
+      "crawledAt": "2026-12-24T10:24:27.807Z",
       "addressLocality": "Steinhausen",
       "addressRegion": "ZG",
       "streetAddress": "Steinhausen",
@@ -7161,21 +7157,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:36.607Z",
-      "salaryMin": 107500,
-      "salaryMax": 188500,
+      "salaryMin": 100500,
+      "salaryMax": 213000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 107500,
-          "maxValue": 188500,
+          "minValue": 100500,
+          "maxValue": 213000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:46:49.111Z",
+      "validThrough": "2027-01-23T10:24:27.807Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7209,7 +7205,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Sursee/Vorsorge--und-Finanzberatende--w-m-d----Quereinsteigende-willkommen---Generalagentur-Sursee_R09465",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:48.802Z",
+      "crawledAt": "2026-12-24T10:24:27.499Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "streetAddress": "Sursee",
@@ -7243,21 +7239,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:35.903Z",
-      "salaryMin": 107500,
-      "salaryMax": 188500,
+      "salaryMin": 100500,
+      "salaryMax": 213000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 107500,
-          "maxValue": 188500,
+          "minValue": 100500,
+          "maxValue": 213000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:46:48.802Z",
+      "validThrough": "2027-01-23T10:24:27.499Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7291,7 +7287,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Kriens/Vorsorge--und-Finanzberatende--w-m-d----Quereinsteiger-willkommen---Generalagentur-Luzern-Stans_R06680",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:48.499Z",
+      "crawledAt": "2026-12-24T10:24:27.196Z",
       "addressLocality": "Kriens",
       "addressRegion": "LU",
       "streetAddress": "Kriens",
@@ -7325,21 +7321,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:35.096Z",
-      "salaryMin": 107500,
-      "salaryMax": 188500,
+      "salaryMin": 100500,
+      "salaryMax": 213000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 107500,
-          "maxValue": 188500,
+          "minValue": 100500,
+          "maxValue": 213000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:46:48.499Z",
+      "validThrough": "2027-01-23T10:24:27.196Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7373,7 +7369,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Aarau/Immobilienberater---w-m-d-----Generalagentur-Aarau_R11692",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:48.196Z",
+      "crawledAt": "2026-12-24T10:24:26.893Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "streetAddress": "Rathausgasse 1",
@@ -7407,21 +7403,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:34.396Z",
-      "salaryMin": 74000,
-      "salaryMax": 113500,
+      "salaryMin": 74500,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 74000,
-          "maxValue": 113500,
+          "minValue": 74500,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:46:48.196Z",
+      "validThrough": "2027-01-23T10:24:26.893Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7455,7 +7451,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Luzern/Immobilienberater---w-m-d-----Generalagentur-Luzern-Stans_R11686",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:47.893Z",
+      "crawledAt": "2026-12-24T10:24:26.591Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "streetAddress": "Kornmarkt 3",
@@ -7489,21 +7485,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:33.059Z",
-      "salaryMin": 79000,
-      "salaryMax": 121500,
+      "salaryMin": 79500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 121500,
+          "minValue": 79500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:46:47.893Z",
+      "validThrough": "2027-01-23T10:24:26.591Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7537,7 +7533,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Schwyz/Teamleiter-Verkauf--w-m-d--Generalagentur-Schwyz-Urnerland_R12013",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:47.590Z",
+      "crawledAt": "2026-12-24T10:24:26.288Z",
       "addressLocality": "Schwyz",
       "addressRegion": "SZ",
       "streetAddress": "Hauptplatz 1",
@@ -7574,21 +7570,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:32.393Z",
-      "salaryMin": 79000,
-      "salaryMax": 121500,
+      "salaryMin": 79500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 121500,
+          "minValue": 79500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:46:47.590Z",
+      "validThrough": "2027-01-23T10:24:26.288Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7622,7 +7618,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Solothurn/Vorsorge--und-Finanzberatende--w-m-d----im-Rahmen-einer-Nachfolgeregelung---Generalagentur-Solothurn-Oberaargau_R12530",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:47.286Z",
+      "crawledAt": "2026-12-24T10:24:25.984Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "streetAddress": "Hauptgasse 72",
@@ -7659,21 +7655,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:31.731Z",
-      "salaryMin": 105500,
-      "salaryMax": 185000,
+      "salaryMin": 98500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 185000,
+          "minValue": 98500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:46:47.286Z",
+      "validThrough": "2027-01-23T10:24:25.984Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7707,7 +7703,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Solothurn/Vorsorge--und-Finanzberatende--w-m-d----Quereinsteigende-willkommen---Generalagentur-Solothurn-Oberaargau--Gebiet-Langenthal-_R12529",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:46.984Z",
+      "crawledAt": "2026-12-24T10:24:25.681Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "streetAddress": "Hauptgasse 72",
@@ -7748,21 +7744,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:31.051Z",
-      "salaryMin": 105500,
-      "salaryMax": 185000,
+      "salaryMin": 98500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 185000,
+          "minValue": 98500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:46:46.984Z",
+      "validThrough": "2027-01-23T10:24:25.681Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7796,7 +7792,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Solothurn/Vorsorge--und-Finanzberatende--w-m-d----Quereinsteigende-willkommen---Generalagentur-Solothurn-Oberaargau--Gebiet-Olten-_R12528",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:46.680Z",
+      "crawledAt": "2026-12-24T10:24:25.377Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "streetAddress": "Hauptgasse 72",
@@ -7837,21 +7833,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:30.363Z",
-      "salaryMin": 105500,
-      "salaryMax": 185000,
+      "salaryMin": 98500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 185000,
+          "minValue": 98500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:46:46.680Z",
+      "validThrough": "2027-01-23T10:24:25.377Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7885,7 +7881,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Aarau/Vorsorge--und-Finanzberatende--w-m-d----Quereinsteigende-willkommen---Generalagentur-Aarau_R12559",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:46.377Z",
+      "crawledAt": "2026-12-24T10:24:25.073Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "streetAddress": "Rathausgasse 1",
@@ -7919,21 +7915,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:29.627Z",
-      "salaryMin": 107000,
-      "salaryMax": 187500,
+      "salaryMin": 87000,
+      "salaryMax": 184500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 107000,
-          "maxValue": 187500,
+          "minValue": 87000,
+          "maxValue": 184500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:46:46.377Z",
+      "validThrough": "2027-01-23T10:24:25.073Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7958,16 +7954,16 @@
       "description": "Shape the future. Yours and ours.\n\nWould you like to help people to lead a self-determined life? And do you want to use your creative scope to reconcile your professional and personal ambitions? Then we can offer you an exciting prospect: at Swiss Life you will be able to deploy your individual talents and expertise in a stimulating and flexible work environment. What’s more, you will be given a good measure of responsibility and can thus contribute to shaping the future of Swiss Life.\n\nIhr Verantwortungsbereich\n\n• Verwaltung und Bestellung von Werbeartikel, -material, Visitenkarten, Büro-material, Verkaufsunterlagen (Prospektmaterial)\n\n• Bewirtschaften und bestellen von GA spezifischen Drucksachen\n\n• IT-Applikationen pflegen und Fälle bearbeiten\n\n• Administrative Unterstützung im Nichtleben-Bereich\n\n• Koordination der Zusammenarbeit zwischen dem Hauptsitz, Generalagentur, Ausendienstmitarbeitenden und Kunden\n\n• Entgegennahme von Kundenanrufen und Kundenempfang in der Generalagentur\n\n• Unterstützung des Aussendienstes bei Verkaufsförderungsaktionen\n\n• Aufbereitung von Statistiken und Reports\n\n• Erstellen von Offerten für Privat- und Unternehmenskunden\n\n• Unterstützung des Kundenberaters in sämtlichen administrativen und organisatorischen Belangen\n\n• Entgegennahme von Kundenanrufen sowie Kundenempfang in der Generalagentur\n\n• Terminvereinbarungen für Vorsorgeberater (In- und Outbound)\n\n• Unterstützung bei Verkaufsförderungsmassnahmen inkl. Verwaltung der Werbeartikel\n\n• Erfassung und Pflege von Daten in diversen Swiss Life Applikationen\n Ihre Stärken\n\n• Abgeschlossene kaufmännische Grundausbildung\n\n• VBV-Ausbildung abgeschlossen\n\n• Mehrjährige Berufserfahrung im Assekuranz- oder Kundendienstbereich\n\n• Gute MS-Office Anwenderkenntnisse (Outlook, Word, Excel, Powerpoint)\n\n• Zahlen- und Organisationsflair\n\n• Gewinnende, belastbare und kundenorientierte Persönlichkeit\n\nYour benefits\n We help our employees to shape their professional development and their private life to their best advantage and throughout all phases of their life. Our attractive benefits , such as options for working from home, 25 to 30 days of leave, 3rd pillar premium contributions and a broad range of continued training options contribute to this goal.\n\nInformation for recruitment agencies\n For this position, Swiss Life is not accepting any application dossiers from recruitment agencies that are submitted spontaneously. Only applications submitted by prior agreement via the recruitment agency jobs portal will be accepted.\n\nNo liability will be accepted for spontaneous applications and any fees/costs incurred by them. Thank you for your understanding.\n\nYour contact\nSara Röthlisberger Tel:\n+41 43 284 40 85",
       "descriptionByLocale": {
         "it": "Forma il futuro. La tua e la nostra.\n\nVuoi aiutare le persone a condurre una vita autodeterminata? E vuoi usare il tuo scopo creativo per conciliare le tue ambizioni professionali e personali? Allora possiamo offrirvi un'emozionante prospettiva: a Swiss Life sarete in grado di distribuire i vostri singoli talenti e competenze in un ambiente di lavoro stimolante e flessibile. Inoltre, vi verrà data una buona misura di responsabilità e potrà così contribuire a plasmare il futuro della Vita Svizzera.\n\nLa vostra area di responsabilità\n\n• Gestione e ordinazione di prodotti promozionali, materiali, biglietti da visita, materiali da ufficio, documenti di vendita (materiale di prova)\n\n• Gestione e ordine della materia stampata specifica GA\n\n• Mantenere applicazioni IT e casi di gestione\n\n• Sostegno amministrativo nel settore della non vita\n\n• Coordinamento della cooperazione tra Sede Centrale, Agenzia Generale, Espatriati e Clienti\n\n• Ricevere chiamate dei clienti e ricevere clienti presso l'Agenzia Generale\n\n• Supporto per il servizio esterno in promozioni di vendita\n\n• Preparazione delle statistiche e delle relazioni\n\n• Creare offerte per clienti privati e aziendali\n\n• Supporto del consulente clienti in tutte le questioni amministrative e organizzative\n\n• Ricezione delle chiamate dei clienti e ricezione dei clienti presso l'agenzia generale\n\n• Nomine per i consiglieri pensionistici (in- e in uscita)\n\n• Sostegno alle misure di promozione delle vendite incl. Gestione dei prodotti promozionali\n\n• Raccolta e manutenzione dei dati in varie applicazioni Swiss Life\nLe loro forze\n\n• Formazione commerciale di base\n\n• Formazione VBV completata\n\n• Diversi anni di esperienza professionale nel campo dell'assicurazione o del servizio clienti\n\n• Buona conoscenza utente MS-Office (Outlook, Word, Excel, PowerPoint)\n\n• Numero e carattere organizzativo\n\n• personalità vincente, resiliente e orientata al cliente\n\nI tuoi vantaggi\nAiutiamo i nostri dipendenti a plasmare il loro sviluppo professionale e la loro vita privata al massimo vantaggio e in tutte le fasi della loro vita. I nostri benefici interessanti, come le opzioni per lavorare da casa, 25 a 30 giorni di congedo, il terzo pilastro contributi premium e una vasta gamma di opzioni di formazione continua contributo a questo obiettivo.\n\nInformazioni sulle agenzie di reclutamento\nPer questa posizione, Swiss Life non accetta nessun dossier di candidatura da agenzie di reclutamento che vengono presentate spontaneamente. Saranno accettate solo le domande presentate da un accordo preventivo tramite il portale di lavoro dell'agenzia di reclutamento.\n\nNessuna responsabilità sarà accettata per le applicazioni spontanee e qualsiasi costo/costi sostenuti da loro. Grazie per la vostra comprensione.\n\nIl tuo contatto\nSara Röthlisberger tel:\n+41 43 284 40 85",
-        "en": "Shape the future. Yours and ours.\n\nWould you like to help people to lead a self-determined life? And do you want to use your creative scope to reconcile your professional and personal ambitions? Then we can offer you an exciting prospect: at Swiss Life you will be able to deploy your individual talents and expertise in a stimulating and flexible work environment. What’s more, you will be given a good measure of responsibility and can thus contribute to shaping the future of Swiss Life.\n\nYour area of responsibility\n\n• Management and ordering of promotional products, materials, business cards, office materials, sales documents (prospectus material)\n\n• Manage and order GA-specific printed matter\n\n• Maintaining IT applications and handling cases\n\n• Administrative support in the non-life sector\n\n• Coordination of cooperation between Headquarters, General Agency, Foreign Service staff and customers\n\n• Receiving customer calls and receiving customers at the General Agency\n\n• Support for the external service in sales promotions\n\n• Preparation of statistics and reports\n\n• Creating offers for private and corporate customers\n\n• Support of the customer advisor in all administrative and organizational matters\n\n• Receiving customer calls and receiving customers at the general agency\n\n• Appointments for pension advisors (in- and outbound)\n\n• Support for sales promotion measures incl. Management of promotional products\n\n• Collection and maintenance of data in various Swiss Life applications\nTheir strengths\n\n• Basic commercial training completed\n\n• VBV training completed\n\n• Several years of professional experience in the insurance or customer service sector\n\n• Good MS-Office user knowledge (Outlook, Word, Excel, PowerPoint)\n\n• Number and organizational flair\n\n• Winning, resilient and customer-oriented personality\n\nYour benefits\nWe help our employees to shape their professional development and their private life to their best advantage and throughout all phases of their life. Our attractive benefits, such as options for working from home, 25 to 30 days of leave, 3rd pillar premium contributions and a broad range of continued training options contribution to this goal.\n\nInformation for recruitment agencies\nFor this position, Swiss Life is not accepting any application dossiers from recruitment agencies that are submitted spontaneously. Only applications submitted by prior agreement via the recruitment agency jobs portal will be accepted.\n\nNo liability will be accepted for spontaneous applications and any fees/costs incurred by them. Thank you for your understanding.\n\nYour contact\nSara Röthlisberger tel:\n+41 43 284 40 85",
+        "en": "Shape the future. Yours and ours.\n\nWould you like to help people to lead a self-determined life? And do you want to use your creative scope to reconcile your professional and personal ambitions? Then we can offer you an exciting prospect: at Swiss Life you will be able to deploy your individual talents and expertise in a stimulating and flexible work environment. What’s more, you will be given a good measure of responsibility and can thus contribute to shaping the future of Swiss Life.\n\nYour area of responsibility\n\n• Management and ordering of promotional products, materials, business cards, office materials, sales documents (prospectus material)\n\n• Manage and order GA-specific printed matter\n\n• Maintaining IT applications and handling cases\n\n• Administrative support in the non-life sector\n\n• Coordination of cooperation between Headquarters, General Agency, Foreign Service staff and customers\n\n• Receiving customer calls and receiving customers at the General Agency\n\n• Support for the external service in sales promotions\n\n• Preparation of statistics and reports\n\n• Creating offers for private and corporate customers\n\n• Support of the customer advisor in all administrative and organizational matters\n\n• Appointments for pension advisors (in- and outbound)\n\n• Support for sales promotion measures incl. Management of promotional products\n\n• Collection and maintenance of data in various Swiss Life applications\nTheir strengths\n\n• Basic commercial training completed\n\n• VBV training completed\n\n• Several years of professional experience in the insurance or customer service sector\n\n• Good MS-Office user knowledge (Outlook, Word, Excel, PowerPoint)\n\n• Number and organizational flair\n\n• Winning, resilient and customer-oriented personality\n\nYour benefits\nWe help our employees to shape their professional development and their private life to their best advantage and throughout all phases of their life. Our attractive benefits, such as options for working from home, 25 to 30 days of leave, 3rd pillar premium contributions and a broad range of continued training options contribution to this goal.\n\nInformation for recruitment agencies\nFor this position, Swiss Life is not accepting any application dossiers from recruitment agencies that are submitted spontaneously. Only applications submitted by prior agreement via the recruitment agency jobs portal will be accepted.\n\nNo liability will be accepted for spontaneous applications and any fees/costs incurred by them. Thank you for your understanding.\n\nYour contact\nSara Röthlisberger tel:\n+41 43 284 40 85",
         "de": "Shape the future. Yours and ours.\n\nWould you like to help people to lead a self-determined life? And do you want to use your creative scope to reconcile your professional and personal ambitions? Then we can offer you an exciting prospect: at Swiss Life you will be able to deploy your individual talents and expertise in a stimulating and flexible work environment. What’s more, you will be given a good measure of responsibility and can thus contribute to shaping the future of Swiss Life.\n\nIhr Verantwortungsbereich\n\n• Verwaltung und Bestellung von Werbeartikel, -material, Visitenkarten, Büro-material, Verkaufsunterlagen (Prospektmaterial)\n\n• Bewirtschaften und bestellen von GA spezifischen Drucksachen\n\n• IT-Applikationen pflegen und Fälle bearbeiten\n\n• Administrative Unterstützung im Nichtleben-Bereich\n\n• Koordination der Zusammenarbeit zwischen dem Hauptsitz, Generalagentur, Ausendienstmitarbeitenden und Kunden\n\n• Entgegennahme von Kundenanrufen und Kundenempfang in der Generalagentur\n\n• Unterstützung des Aussendienstes bei Verkaufsförderungsaktionen\n\n• Aufbereitung von Statistiken und Reports\n\n• Erstellen von Offerten für Privat- und Unternehmenskunden\n\n• Unterstützung des Kundenberaters in sämtlichen administrativen und organisatorischen Belangen\n\n• Entgegennahme von Kundenanrufen sowie Kundenempfang in der Generalagentur\n\n• Terminvereinbarungen für Vorsorgeberater (In- und Outbound)\n\n• Unterstützung bei Verkaufsförderungsmassnahmen inkl. Verwaltung der Werbeartikel\n\n• Erfassung und Pflege von Daten in diversen Swiss Life Applikationen\nIhre Stärken\n\n• Abgeschlossene kaufmännische Grundausbildung\n\n• VBV-Ausbildung abgeschlossen\n\n• Mehrjährige Berufserfahrung im Assekuranz- oder Kundendienstbereich\n\n• Gute MS-Office Anwenderkenntnisse (Outlook, Word, Excel, Powerpoint)\n\n• Zahlen- und Organisationsflair\n\n• Gewinnende, belastbare und kundenorientierte Persönlichkeit\n\nYour benefits\nWe help our employees to shape their professional development and their private life to their best advantage and throughout all phases of their life. Our attractive benefits , such as options for working from home, 25 to 30 days of leave, 3rd pillar premium contributions and a broad range of continued training options contribute to this goal.\n\nInformation for recruitment agencies\nFor this position, Swiss Life is not accepting any application dossiers from recruitment agencies that are submitted spontaneously. Only applications submitted by prior agreement via the recruitment agency jobs portal will be accepted.\n\nNo liability will be accepted for spontaneous applications and any fees/costs incurred by them. Thank you for your understanding.\n\nYour contact\nSara Röthlisberger Tel:\n+41 43 284 40 85",
-        "fr": "Formez l'avenir. Le vôtre et le nôtre.\n\nAimeriez-vous aider les gens à mener une vie déterminée ? Et voulez-vous utiliser votre créativité pour concilier vos ambitions professionnelles et personnelles ? Ensuite, nous pouvons vous offrir une perspective passionnante: chez Swiss Life, vous pourrez déployer vos talents et votre expertise dans un environnement de travail stimulant et flexible. De plus, vous aurez une bonne mesure de responsabilité et pourrez ainsi contribuer à façonner l'avenir de Swiss Life.\n\nVotre domaine de responsabilité\n\n• Gestion et commande de produits promotionnels, matériels, cartes de visite, matériel de bureau, documents de vente (matériel de prospectus)\n\n• Gérer et commander des imprimés spécifiques à GA\n\n• Maintien des applications informatiques et traitement des dossiers\n\n• Soutien administratif dans le secteur non-vie\n\n• Coordination de la coopération entre le Siège, l'Agence générale, le personnel du service extérieur et les clients\n\n• Réception des appels des clients et réception des clients à l'Agence générale\n\n• Soutien au service externe dans les promotions de vente\n\n• Établissement de statistiques et de rapports\n\n• Création d'offres pour les clients privés et les entreprises\n\n• Appui du conseiller client pour toutes les questions administratives et organisationnelles\n\n• Réception des appels des clients et réception des clients à l'agence générale\n\n• Nominations de conseillers en pensions (à l'intérieur et à l'extérieur)\n\n• Soutien aux mesures de promotion des ventes, y compris: Gestion des produits promotionnels\n\n• Collecte et maintenance de données dans différentes applications Swiss Life\nLeurs forces\n\n• Formation commerciale de base terminée\n\n• Formation VBV terminée\n\n• Plusieurs années d'expérience professionnelle dans le secteur de l'assurance ou du service à la clientèle\n\n• Bonne connaissance des utilisateurs de MS-Office (Outlook, Word, Excel, PowerPoint)\n\n• Nombre et style organisationnel\n\n• Personnalité gagnante, résiliente et orientée vers le client\n\nVos avantages\nNous aidons nos employés à façonner leur perfectionnement professionnel et leur vie privée à leur meilleur avantage et tout au long de leur vie. Nos avantages attrayants, comme les options de travail à domicile, 25 à 30 jours de congé, les cotisations du 3e pilier et un large éventail d'options de formation continue contribuent à cet objectif.\n\nInformations pour les agences de recrutement\nPour ce poste, Swiss Life n'accepte aucun dossier de candidature émanant d'agences de recrutement soumises spontanément. Seules les candidatures soumises par accord préalable via le portail des emplois de l'agence de recrutement seront acceptées.\n\nAucune responsabilité ne sera acceptée pour les demandes spontanées et les frais ou frais encourus par elles. Merci de votre compréhension.\n\nVotre contact\nSara Röthlisberger Tél:\n+41 43 284 40 85"
+        "fr": "Formez l'avenir. Le vôtre et le nôtre.\n\nAimeriez-vous aider les gens à mener une vie déterminée ? Et voulez-vous utiliser votre créativité pour concilier vos ambitions professionnelles et personnelles ? Ensuite, nous pouvons vous offrir une perspective passionnante: chez Swiss Life, vous pourrez déployer vos talents et votre expertise dans un environnement de travail stimulant et flexible. De plus, vous aurez une bonne mesure de responsabilité et pourrez ainsi contribuer à façonner l'avenir de Swiss Life.\n\nVotre domaine de responsabilité\n\n• Gestion et commande de produits promotionnels, matériels, cartes de visite, matériel de bureau, documents de vente (matériel de prospectus)\n\n• Gérer et commander des imprimés spécifiques à GA\n\n• Maintien des applications informatiques et traitement des dossiers\n\n• Soutien administratif dans le secteur non-vie\n\n• Coordination de la coopération entre le Siège, l'Agence générale, le personnel du service extérieur et les clients\n\n• Réception des appels des clients et réception des clients à l'Agence générale\n\n• Soutien au service externe dans les promotions de vente\n\n• Établissement de statistiques et de rapports\n\n• Création d'offres pour les clients privés et les entreprises\n\n• Appui du conseiller client pour toutes les questions administratives et organisationnelles\n\n• Nominations de conseillers en pensions (à l'intérieur et à l'extérieur)\n\n• Soutien aux mesures de promotion des ventes, y compris: Gestion des produits promotionnels\n\n• Collecte et maintenance de données dans différentes applications Swiss Life\nLeurs forces\n\n• Formation commerciale de base terminée\n\n• Formation VBV terminée\n\n• Plusieurs années d'expérience professionnelle dans le secteur de l'assurance ou du service à la clientèle\n\n• Bonne connaissance des utilisateurs de MS-Office (Outlook, Word, Excel, PowerPoint)\n\n• Nombre et style organisationnel\n\n• Personnalité gagnante, résiliente et orientée vers le client\n\nVos avantages\nNous aidons nos employés à façonner leur perfectionnement professionnel et leur vie privée à leur meilleur avantage et tout au long de leur vie. Nos avantages attrayants, comme les options de travail à domicile, 25 à 30 jours de congé, les cotisations du 3e pilier et un large éventail d'options de formation continue contribuent à cet objectif.\n\nInformations pour les agences de recrutement\nPour ce poste, Swiss Life n'accepte aucun dossier de candidature émanant d'agences de recrutement soumises spontanément. Seules les candidatures soumises par accord préalable via le portail des emplois de l'agence de recrutement seront acceptées.\n\nAucune responsabilité ne sera acceptée pour les demandes spontanées et les frais ou frais encourus par elles. Merci de votre compréhension.\n\nVotre contact\nSara Röthlisberger Tél:\n+41 43 284 40 85"
       },
       "location": "Aarau",
       "canton": "AG",
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Aarau/Sales-Support-60--Generalagentur-Aarau_R12557",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:46.075Z",
+      "crawledAt": "2026-12-24T10:24:24.771Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "streetAddress": "Rathausgasse 1",
@@ -8004,21 +8000,22 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:28.951Z",
-      "salaryMin": 44400,
-      "salaryMax": 68100,
+      "needsRetranslation": true,
+      "salaryMin": 44700,
+      "salaryMax": 69600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 44400,
-          "maxValue": 68100,
+          "minValue": 44700,
+          "maxValue": 69600,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:46:46.075Z",
+      "validThrough": "2027-01-23T10:24:24.771Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8035,7 +8032,7 @@
       "companyDomain": "swisslife.ch",
       "title": "Teamleiter Verkauf (w/m/d) Generalagentur Solothurn-Oberaargau",
       "titleByLocale": {
-        "it": "Capo squadra Vendite (m/f/d) Generalagentur Solothurn-Oberaargau",
+        "it": "Teamleiter vendita (w/m/d) agenzia generale Solothurn-Oberaargau",
         "en": "Team leader Sales (m/f/d) Generalagentur Solothurn-Oberaargau",
         "de": "Teamleiter Verkauf (w/m/d) Generalagentur Solothurn-Oberaargau",
         "fr": "Chef d'équipe Ventes (h/f/d) Général Agentur Soleure-Oberaargau"
@@ -8052,7 +8049,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Solothurn/Teamleiter-Verkauf--w-m-d--Generalagentur-Solothurn-Oberaargau_R12565",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:45.772Z",
+      "crawledAt": "2026-12-24T10:24:24.469Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "streetAddress": "Hauptgasse 72",
@@ -8100,8 +8097,9 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:01:32.876Z",
+      "needsRetranslation": true,
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -8109,12 +8107,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:46:45.772Z",
+      "validThrough": "2027-01-23T10:24:24.469Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8148,7 +8146,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Lugano/Consulente-previdenziale-e-finanziaria-o--f-m-d----anche-senza-esperienza-nel-settore---agenzia-generale-Svizzera-italiana_R06653",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:44.861Z",
+      "crawledAt": "2026-12-24T10:24:23.560Z",
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "streetAddress": "Piazza Riforma 1",
@@ -8171,21 +8169,21 @@
       "jobReqId": "R06653",
       "hiringOrganization": "Swiss Life AG Svizzera italiana",
       "firstSeenAt": "2026-09-19T23:00:25.656Z",
-      "salaryMin": 51500,
-      "salaryMax": 88000,
+      "salaryMin": 61500,
+      "salaryMax": 106500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51500,
-          "maxValue": 88000,
+          "minValue": 61500,
+          "maxValue": 106500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:46:44.861Z",
+      "validThrough": "2027-01-23T10:24:23.560Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8219,7 +8217,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Baden/Vorsorge--und-Finanzberatende--w-m-d----Spezialisierung-Kollektiv---Generalagentur-Baden_R12793",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:44.555Z",
+      "crawledAt": "2026-12-24T10:24:23.254Z",
       "addressLocality": "Baden",
       "addressRegion": "AG",
       "streetAddress": "Baden",
@@ -8256,21 +8254,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:24.970Z",
-      "salaryMin": 107000,
-      "salaryMax": 187500,
+      "salaryMin": 87000,
+      "salaryMax": 184500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 107000,
-          "maxValue": 187500,
+          "minValue": 87000,
+          "maxValue": 184500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:46:44.555Z",
+      "validThrough": "2027-01-23T10:24:23.254Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8304,7 +8302,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Weinfelden/Teamleiter-Verkauf--w-m-d--Generalagentur-Thurgau_R13290",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:43.640Z",
+      "crawledAt": "2026-12-24T10:24:22.340Z",
       "addressLocality": "Weinfelden",
       "addressRegion": "TG",
       "streetAddress": "Weinfelden",
@@ -8341,21 +8339,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:20.934Z",
-      "salaryMin": 96000,
-      "salaryMax": 147500,
+      "salaryMin": 69000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 96000,
-          "maxValue": 147500,
+          "minValue": 69000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:46:43.640Z",
+      "validThrough": "2027-01-23T10:24:22.340Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8389,7 +8387,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Sursee/Vorsorge--und-Finanzberatende--w-m-d----mit-Erfahrung---Generalagentur-Sursee---Gebiet-Malters_R09255",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:43.337Z",
+      "crawledAt": "2026-12-24T10:24:22.037Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "streetAddress": "Sursee",
@@ -8426,21 +8424,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:20.266Z",
-      "salaryMin": 107500,
-      "salaryMax": 188500,
+      "salaryMin": 100500,
+      "salaryMax": 213000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 107500,
-          "maxValue": 188500,
+          "minValue": 100500,
+          "maxValue": 213000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:46:43.337Z",
+      "validThrough": "2027-01-23T10:24:22.037Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8474,7 +8472,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Genve/Responsable-quipe-de-vente--f-h-d----Agence-gnrale-Genve-Rive-Gauche_R13638",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:43.033Z",
+      "crawledAt": "2026-12-24T10:24:21.734Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -8508,21 +8506,21 @@
         ]
       },
       "firstSeenAt": "2026-10-14T21:20:20.963Z",
-      "salaryMin": 83500,
-      "salaryMax": 126500,
+      "salaryMin": 61000,
+      "salaryMax": 91000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83500,
-          "maxValue": 126500,
+          "minValue": 61000,
+          "maxValue": 91000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:46:43.033Z",
+      "validThrough": "2027-01-23T10:24:21.734Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8556,7 +8554,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Solothurn/Vorsorge--und-Finanzberatende--w-m-d----Quereinsteigende-willkommen---Generalagentur-Solothurn-Oberaargau_R13695",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:42.730Z",
+      "crawledAt": "2026-12-24T10:24:21.431Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "streetAddress": "Hauptgasse 72",
@@ -8593,23 +8591,22 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-09-19T23:01:33.553Z",
-      "salaryMin": 105500,
-      "salaryMax": 185000,
+      "salaryMin": 98500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 185000,
+          "minValue": 98500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T22:46:42.730Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThrough": "2027-01-28T10:24:21.431Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "swiss-life-c3f1ba0765a3",
@@ -8642,7 +8639,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/St-Gallen/Teamleiter-Verkauf--w-m-d---Generalagentur-St-Gallen-Appenzellerland--Herisau--Appenzell--St-Gallen-_R13791",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:42.427Z",
+      "crawledAt": "2026-12-24T10:24:21.127Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "streetAddress": "Gallusstrasse 14",
@@ -8679,21 +8676,21 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-11-11T09:24:58.409Z",
-      "salaryMin": 96000,
-      "salaryMax": 147500,
+      "salaryMin": 69000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 96000,
-          "maxValue": 147500,
+          "minValue": 69000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-08T22:46:42.427Z",
+      "validThrough": "2027-02-08T10:24:21.127Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8727,7 +8724,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Zrich/Identity-Security-Engineer-80---100-_R13905",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:42.122Z",
+      "crawledAt": "2026-12-24T10:24:20.824Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bahnhofstrasse 1",
@@ -8764,21 +8761,21 @@
         ]
       },
       "firstSeenAt": "2026-11-18T21:21:23.115Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-16T22:46:42.122Z",
+      "validThrough": "2027-02-16T10:24:20.824Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8812,7 +8809,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/BielBienne/Teamleiter-Verkauf--w-m-d--Biel-Seeland_R13910",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:41.816Z",
+      "crawledAt": "2026-12-24T10:24:20.520Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "streetAddress": "Biel/Bienne",
@@ -8849,21 +8846,21 @@
         ]
       },
       "firstSeenAt": "2026-11-19T10:04:13.885Z",
-      "salaryMin": 109000,
-      "salaryMax": 167000,
+      "salaryMin": 77500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 109000,
-          "maxValue": 167000,
+          "minValue": 77500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T22:46:41.816Z",
+      "validThrough": "2027-02-17T10:24:20.520Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8897,7 +8894,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Kriens/Mitarbeiter-Sales-Support--w-m-d--20----Generalagentur-Luzern-Stans_R13925",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:41.512Z",
+      "crawledAt": "2026-12-24T10:24:20.217Z",
       "addressLocality": "Kriens",
       "addressRegion": "LU",
       "streetAddress": "Kriens",
@@ -8933,21 +8930,21 @@
         ]
       },
       "firstSeenAt": "2026-11-19T21:34:46.989Z",
-      "salaryMin": 31600,
-      "salaryMax": 48600,
+      "salaryMin": 31800,
+      "salaryMax": 49600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 31600,
-          "maxValue": 48600,
+          "minValue": 31800,
+          "maxValue": 49600,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T22:46:41.512Z",
+      "validThrough": "2027-02-17T10:24:20.217Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8981,7 +8978,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Basel/Teamleiter-Verkauf--w-m-d----Generalagentur-Basel_R13960",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:41.206Z",
+      "crawledAt": "2026-12-24T10:24:19.914Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "streetAddress": "Marktplatz 9",
@@ -9018,21 +9015,21 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:37:27.537Z",
-      "salaryMin": 103500,
-      "salaryMax": 159500,
+      "salaryMin": 74500,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 103500,
-          "maxValue": 159500,
+          "minValue": 74500,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T22:46:41.206Z",
+      "validThrough": "2027-02-22T10:24:19.914Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9066,7 +9063,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Zrich/AI-Software-Engineer--w-m-d--80-100-_R13836",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:40.901Z",
+      "crawledAt": "2026-12-24T10:24:19.611Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bahnhofstrasse 1",
@@ -9103,21 +9100,21 @@
         ]
       },
       "firstSeenAt": "2026-11-11T21:26:08.505Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T22:46:40.901Z",
+      "validThrough": "2027-02-09T10:24:19.611Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9151,7 +9148,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Zrich/AI-Security---Governance-Engineer--w-m-d--80---100-_R13967",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:40.598Z",
+      "crawledAt": "2026-12-24T10:24:19.307Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bahnhofstrasse 1",
@@ -9188,21 +9185,21 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:37:26.304Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-28T22:46:40.598Z",
+      "validThrough": "2027-02-28T10:24:19.307Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9236,7 +9233,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Zrich/Praktikum-Young-Insurance-Professional-VBV-w-m-d-_R14028",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:40.293Z",
+      "crawledAt": "2026-12-24T10:24:19.003Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bahnhofstrasse 1",
@@ -9287,7 +9284,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T22:46:40.293Z",
+      "validThrough": "2027-03-01T10:24:19.003Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9321,7 +9318,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Zrich/Senior-Aktuar-Lebensversicherung--w-m-d--80-100-_R14058",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:39.989Z",
+      "crawledAt": "2026-12-24T10:24:18.699Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bahnhofstrasse 1",
@@ -9358,21 +9355,21 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:37:25.686Z",
-      "salaryMin": 189000,
-      "salaryMax": 331500,
+      "salaryMin": 176500,
+      "salaryMax": 375000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 189000,
-          "maxValue": 331500,
+          "minValue": 176500,
+          "maxValue": 375000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T22:46:39.989Z",
+      "validThrough": "2027-03-03T10:24:18.699Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9406,7 +9403,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Bern/XMLNAME--Senior--Wealth-Planner---Relationship-Manager--w-m-d-_R12540",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:39.685Z",
+      "crawledAt": "2026-12-24T10:24:18.395Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "streetAddress": "Bundesplatz 3",
@@ -9448,21 +9445,21 @@
         "senior-financial-planner-relationship-manager-w-m-d-100-swiss-life-ch"
       ],
       "firstSeenAt": "2026-09-19T23:00:23.629Z",
-      "salaryMin": 175000,
-      "salaryMax": 307500,
+      "salaryMin": 164000,
+      "salaryMax": 348000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 175000,
-          "maxValue": 307500,
+          "minValue": 164000,
+          "maxValue": 348000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:46:39.685Z",
+      "validThrough": "2027-01-23T10:24:18.395Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9496,7 +9493,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Schaffhausen/Vorsorge--und-Finanzberatende--w-m-d----Quereinsteigende-willkommen---Generalagentur-Schaffhausen--Geschftsstelle-Blach-_R14164",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:39.382Z",
+      "crawledAt": "2026-12-24T10:24:18.093Z",
       "addressLocality": "Schaffhausen",
       "addressRegion": "SH",
       "streetAddress": "Vordergasse 17",
@@ -9530,21 +9527,21 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:37:25.072Z",
-      "salaryMin": 99000,
-      "salaryMax": 174000,
+      "salaryMin": 80500,
+      "salaryMax": 171500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99000,
-          "maxValue": 174000,
+          "minValue": 80500,
+          "maxValue": 171500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T22:46:39.382Z",
+      "validThrough": "2027-03-14T10:24:18.093Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9578,7 +9575,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Zrich/Kreditanalyst-Hypotheken--w-m-d--80-100-_R14144",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:39.079Z",
+      "crawledAt": "2026-12-24T10:24:17.790Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bahnhofstrasse 1",
@@ -9615,21 +9612,21 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:37:24.764Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:46:39.079Z",
+      "validThrough": "2027-03-15T10:24:17.790Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9663,7 +9660,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Zrich/Business-Analyst--w-m-d----Vergtungssystem-FiANTEC-80---100-_R14170",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:38.775Z",
+      "crawledAt": "2026-12-24T10:24:17.486Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bahnhofstrasse 1",
@@ -9697,21 +9694,21 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:37:24.455Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:46:38.775Z",
+      "validThrough": "2027-03-15T10:24:17.486Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9745,7 +9742,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Zrich/Spezialist-Support---Operations-Anlagegeschft-1e--w-m-d--80-100-_R14111-1",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:38.471Z",
+      "crawledAt": "2026-12-24T10:24:17.183Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bahnhofstrasse 1",
@@ -9782,21 +9779,21 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:37:24.148Z",
-      "salaryMin": 76000,
-      "salaryMax": 102500,
+      "salaryMin": 78000,
+      "salaryMax": 107000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 76000,
-          "maxValue": 102500,
+          "minValue": 78000,
+          "maxValue": 107000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T22:46:38.471Z",
+      "validThrough": "2027-03-16T10:24:17.183Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9830,7 +9827,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Genve/Responsable-quipe-de-vente--f-h-d--Agence-gnrale-Genve-Rive-Droite_R14109",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:38.168Z",
+      "crawledAt": "2026-12-24T10:24:16.879Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -9865,21 +9862,21 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T23:37:23.840Z",
-      "salaryMin": 174500,
-      "salaryMax": 306000,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 174500,
-          "maxValue": 306000,
+          "minValue": 85000,
+          "maxValue": 180500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T22:46:38.168Z",
+      "validThrough": "2027-03-17T10:24:16.879Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9913,7 +9910,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Zrich/Strategy-Analyst_R13558",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:37.864Z",
+      "crawledAt": "2026-12-24T10:24:16.576Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bahnhofstrasse 1",
@@ -9957,21 +9954,21 @@
         ]
       },
       "firstSeenAt": "2026-11-17T08:34:26.683Z",
-      "salaryMin": 189000,
-      "salaryMax": 331500,
+      "salaryMin": 176500,
+      "salaryMax": 375000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 189000,
-          "maxValue": 331500,
+          "minValue": 176500,
+          "maxValue": 375000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-15T22:46:37.864Z",
+      "validThrough": "2027-02-15T10:24:16.576Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10005,7 +10002,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Zrich/Sales-Outbound-Specialist-DE-FR--w-m-d--50---100-_R14143",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:37.560Z",
+      "crawledAt": "2026-12-24T10:24:16.273Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bahnhofstrasse 1",
@@ -10039,21 +10036,21 @@
         ]
       },
       "firstSeenAt": "2026-12-19T22:36:50.098Z",
-      "salaryMin": 83000,
-      "salaryMax": 127500,
+      "salaryMin": 84000,
+      "salaryMax": 131000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127500,
+          "minValue": 84000,
+          "maxValue": 131000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:46:37.560Z",
+      "validThrough": "2027-03-18T10:24:16.273Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10087,7 +10084,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Zrich/Finanzplaner--w-m-d--DE-FR-80-100-_R13973",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:37.257Z",
+      "crawledAt": "2026-12-24T10:24:15.970Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bahnhofstrasse 1",
@@ -10131,21 +10128,21 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:37:27.231Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-23T22:46:37.257Z",
+      "validThrough": "2027-02-23T10:24:15.970Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10179,7 +10176,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Zrich/Senior-Controller-Finance-Processes---Digitalisation_R14209",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:36.951Z",
+      "crawledAt": "2026-12-24T10:24:15.666Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bahnhofstrasse 1",
@@ -10216,21 +10213,21 @@
         ]
       },
       "firstSeenAt": "2026-12-21T22:36:52.057Z",
-      "salaryMin": 189000,
-      "salaryMax": 331500,
+      "salaryMin": 176500,
+      "salaryMax": 375000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 189000,
-          "maxValue": 331500,
+          "minValue": 176500,
+          "maxValue": 375000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:46:36.951Z",
+      "validThrough": "2027-03-21T10:24:15.666Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10264,7 +10261,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Zrich/Business-Owner--w-m-d--Anlagegeschft-Privatkunden-80-100-_R14070",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:36.646Z",
+      "crawledAt": "2026-12-24T10:24:15.362Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bahnhofstrasse 1",
@@ -10309,21 +10306,21 @@
         ]
       },
       "firstSeenAt": "2026-12-21T22:36:51.749Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:46:36.646Z",
+      "validThrough": "2027-03-21T10:24:15.362Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10357,7 +10354,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Zrich/Immobilienberater-in-Swiss-Life-Immopulse-Deutschschweiz_R00060",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:36.343Z",
+      "crawledAt": "2026-12-24T10:24:15.059Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bahnhofstrasse 1",
@@ -10393,21 +10390,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:18.932Z",
-      "salaryMin": 83000,
-      "salaryMax": 127500,
+      "salaryMin": 84000,
+      "salaryMax": 131000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127500,
+          "minValue": 84000,
+          "maxValue": 131000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:46:36.343Z",
+      "validThrough": "2027-01-23T10:24:15.059Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10441,7 +10438,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Zrich/Vorsorge--und-Finanzberatende--w-m-d----Deutschschweiz_R08709",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:36.039Z",
+      "crawledAt": "2026-12-24T10:24:14.756Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bahnhofstrasse 1",
@@ -10475,21 +10472,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:00:18.244Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:46:36.039Z",
+      "validThrough": "2027-01-23T10:24:14.756Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10523,7 +10520,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Lausanne/Conseiller-conseillre-en-prvoyance-et-en-finance--f-h-d----Romandie_R08713",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:46:35.734Z",
+      "crawledAt": "2026-12-24T10:24:14.452Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "streetAddress": "Place de la Palud 2",
@@ -10599,21 +10596,21 @@
         ]
       },
       "firstSeenAt": "2026-04-13T11:22:35.812Z",
-      "salaryMin": 104500,
-      "salaryMax": 183500,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 104500,
-          "maxValue": 183500,
+          "minValue": 85000,
+          "maxValue": 180500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:46:35.734Z",
+      "validThrough": "2027-01-23T10:24:14.452Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -10647,7 +10644,7 @@
       "url": "https://swisslife.wd3.myworkdayjobs.com/en-US/Swiss_Life_Career_Site/job/Zrich/Associate-Consultant---Relationship-Manager--w-m-d--100-_R14012",
       "source": "Swiss Life Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:35.430Z",
+      "crawledAt": "2026-12-24T10:24:14.147Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bahnhofstrasse 1",
@@ -10684,21 +10681,21 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-11-19T21:33:47.280Z",
-      "salaryMin": 189000,
-      "salaryMax": 331500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 189000,
-          "maxValue": 331500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-28T22:46:35.430Z",
+      "validThrough": "2027-02-28T10:24:14.147Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "schweizerhof-flims",
-  "assembledAt": "2026-12-23T13:54:06.744Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T10:36:09.654Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "schweizerhof-flims-f2f02441a96d",
@@ -34,7 +34,7 @@
       "url": "https://romantikhotels.hcm4all.de/list/18877",
       "source": "Schweizerhof Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:51:53.288Z",
+      "crawledAt": "2026-12-24T10:36:00.563Z",
       "addressLocality": "Flims",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -63,21 +63,21 @@
         ]
       },
       "firstSeenAt": "2026-09-29T21:15:02.870Z",
-      "salaryMin": 62000,
-      "salaryMax": 78000,
+      "salaryMin": 63500,
+      "salaryMax": 79000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 78000,
+          "minValue": 63500,
+          "maxValue": 79000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:51:53.288Z",
+      "validThrough": "2027-01-23T10:36:00.563Z",
       "validThroughSource": "last-observed-window"
     }
   ]

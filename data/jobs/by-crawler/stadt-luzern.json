@@ -1,7 +1,7 @@
 {
   "crawlerKey": "stadt-luzern",
-  "assembledAt": "2026-12-23T22:57:00.586Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:35:26.671Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "stadt-luzern-87064cd5ff02",
@@ -35,7 +35,7 @@
       "url": "https://job.stadtluzern.ch/stellen/stadtluzern/offene-stellen/geomatikingenieur-in-fh-geomatiktechniker-in-eidg-fa/eab851b2-2bc7-4d4e-8ca2-827b952bdeb3",
       "source": "Stadt Luzern Dedicated Parser (Prospective medium 1005002)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:04.644Z",
+      "crawledAt": "2026-12-24T10:29:47.433Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -70,21 +70,21 @@
         ]
       },
       "firstSeenAt": "2026-07-04T12:19:10.037Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 76000,
+      "salaryMax": 122500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 76000,
+          "maxValue": 122500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:53:04.644Z",
+      "validThrough": "2027-01-23T10:29:47.433Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -119,7 +119,7 @@
       "url": "https://job.stadtluzern.ch/stellen/stadtluzern/offene-stellen/lehrstelle-als-gaertner-in-eba-fachrichtung-garten-und-landschaftsbau/4873df83-63d1-4f37-8c83-0599cbd58336",
       "source": "Stadt Luzern Dedicated Parser (Prospective medium 1005002)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:04.643Z",
+      "crawledAt": "2026-12-24T10:29:47.431Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -168,7 +168,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:53:04.643Z",
+      "validThrough": "2027-01-23T10:29:47.431Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -202,7 +202,7 @@
       "url": "https://job.stadtluzern.ch/stellen/stadtluzern/offene-stellen/j+s-leiter-innen-fuer-schneesportlager/e50a316a-23f2-4eba-a903-9849901baef6",
       "source": "Stadt Luzern Dedicated Parser (Prospective medium 1005002)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:04.642Z",
+      "crawledAt": "2026-12-24T10:29:47.429Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -264,21 +264,21 @@
         ]
       },
       "firstSeenAt": "2026-09-23T23:42:47.784Z",
-      "salaryMin": 96000,
-      "salaryMax": 146000,
+      "salaryMin": 104500,
+      "salaryMax": 168500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 96000,
-          "maxValue": 146000,
+          "minValue": 104500,
+          "maxValue": 168500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:53:04.642Z",
+      "validThrough": "2027-01-23T10:29:47.429Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -312,7 +312,7 @@
       "url": "https://job.stadtluzern.ch/stellen/stadtluzern/offene-stellen/zivilstandsbeamtin-zivilstandsbeamter/c07a2e9a-1e2c-4bde-adbd-a04c02d94ab9",
       "source": "Stadt Luzern Dedicated Parser (Prospective medium 1005002)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:04.640Z",
+      "crawledAt": "2026-12-24T10:29:47.427Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -365,21 +365,21 @@
         ]
       },
       "firstSeenAt": "2026-10-30T21:33:03.843Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 76000,
+      "salaryMax": 122500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 76000,
+          "maxValue": 122500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T22:53:04.640Z",
+      "validThrough": "2027-01-29T10:29:47.427Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -396,7 +396,7 @@
       "companyDomain": "stadtluzern.ch",
       "title": "Ausbildungsplatz Soziokulturelle Animation Jugendarbeit Littau und Reussbühl (60 %)",
       "titleByLocale": {
-        "it": "Sociocultural animation Lavoro giovanile Lituano e Reussbühl (60%)",
+        "it": "Ausbildungsplatz Soziokulturelle Animation Jugendarbeit Littau e Reussbühl (60 %)",
         "en": "Sociocultural animation Youth work Lithuanian and Reussbühl (60%)",
         "de": "Ausbildungsplatz Soziokulturelle Animation Jugendarbeit Littau und Reussbühl (60 %)",
         "fr": "Animation socioculturelle Travail jeunesse Lituanien et Reussbühl (60%)"
@@ -414,7 +414,7 @@
       "url": "https://job.stadtluzern.ch/stellen/stadtluzern/offene-stellen/ausbildungsplatz-soziokulturelle-animation-jugendarbeit-littau-und-reussbuehl/8048abe3-06d1-43fe-8b3d-4549f96941a6",
       "source": "Stadt Luzern Dedicated Parser (Prospective medium 1005002)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:04.639Z",
+      "crawledAt": "2026-12-24T10:29:47.426Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -456,23 +456,22 @@
         ]
       },
       "firstSeenAt": "2026-11-05T09:35:34.644Z",
-      "salaryMin": 41700,
-      "salaryMax": 63600,
+      "salaryMin": 45600,
+      "salaryMax": 73500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 41700,
-          "maxValue": 63600,
+          "minValue": 45600,
+          "maxValue": 73500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-03T22:53:04.639Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThrough": "2027-02-03T10:29:47.426Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadt-luzern-06840df44ee8",
@@ -506,7 +505,7 @@
       "url": "https://job.stadtluzern.ch/stellen/stadtluzern/offene-stellen/stellvertretung-als-klassen-oder-fachlehrperson-6-klasse-schule-staffeln/68bbe86a-7a4d-4cbf-befa-f868a769c0ee",
       "source": "Stadt Luzern Dedicated Parser (Prospective medium 1005002)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:04.638Z",
+      "crawledAt": "2026-12-24T10:29:47.425Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -543,21 +542,21 @@
         ]
       },
       "firstSeenAt": "2026-11-17T08:27:42.560Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 76000,
+      "salaryMax": 122500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 76000,
+          "maxValue": 122500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-15T22:53:04.638Z",
+      "validThrough": "2027-02-15T10:29:47.425Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -592,7 +591,7 @@
       "url": "https://job.stadtluzern.ch/stellen/stadtluzern/offene-stellen/ausbildungsplatz-soziokulturelle-animation-quartierarbeit-und-entwicklung/93dce08c-77cb-4b40-8ad5-e5bd09cbf8c3",
       "source": "Stadt Luzern Dedicated Parser (Prospective medium 1005002)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:04.637Z",
+      "crawledAt": "2026-12-24T10:29:47.423Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -629,21 +628,21 @@
         ]
       },
       "firstSeenAt": "2026-11-17T08:27:42.535Z",
-      "salaryMin": 41700,
-      "salaryMax": 63600,
+      "salaryMin": 45600,
+      "salaryMax": 73500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 41700,
-          "maxValue": 63600,
+          "minValue": 45600,
+          "maxValue": 73500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-15T22:53:04.637Z",
+      "validThrough": "2027-02-15T10:29:47.423Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -678,7 +677,7 @@
       "url": "https://job.stadtluzern.ch/stellen/stadtluzern/offene-stellen/mitarbeiter-in-steueramt/ea98b756-4f6d-4cc0-aa78-d4a06f675d61",
       "source": "Stadt Luzern Dedicated Parser (Prospective medium 1005002)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:04.635Z",
+      "crawledAt": "2026-12-24T10:29:47.421Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -713,21 +712,21 @@
         ]
       },
       "firstSeenAt": "2026-11-17T21:37:42.219Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 76000,
+      "salaryMax": 122500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 76000,
+          "maxValue": 122500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-15T22:53:04.635Z",
+      "validThrough": "2027-02-16T10:29:47.421Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -762,7 +761,7 @@
       "url": "https://job.stadtluzern.ch/stellen/stadtluzern/offene-stellen/mitarbeiter-in-unterhalt-und-betrieb-siedlungsentwaesserung/491435df-576b-4df6-ac51-13f17d7d5ebe",
       "source": "Stadt Luzern Dedicated Parser (Prospective medium 1005002)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:04.634Z",
+      "crawledAt": "2026-12-24T10:29:47.419Z",
       "addressLocality": "Emmen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -797,21 +796,21 @@
         ]
       },
       "firstSeenAt": "2026-12-02T14:55:03.998Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 76000,
+      "salaryMax": 122500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 76000,
+          "maxValue": 122500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T22:53:04.634Z",
+      "validThrough": "2027-03-03T10:29:47.419Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -846,7 +845,7 @@
       "url": "https://job.stadtluzern.ch/stellen/stadtluzern/offene-stellen/lausbeauftragte-r/5d6f2938-b1f4-412e-858c-912baa3f6a52",
       "source": "Stadt Luzern Dedicated Parser (Prospective medium 1005002)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:04.633Z",
+      "crawledAt": "2026-12-24T10:29:47.416Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -889,21 +888,21 @@
         ]
       },
       "firstSeenAt": "2026-12-15T09:46:31.009Z",
-      "salaryMin": 13900,
-      "salaryMax": 21200,
+      "salaryMin": 15200,
+      "salaryMax": 24500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 13900,
-          "maxValue": 21200,
+          "minValue": 15200,
+          "maxValue": 24500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:53:04.633Z",
+      "validThrough": "2027-03-15T10:29:47.416Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -938,7 +937,7 @@
       "url": "https://job.stadtluzern.ch/stellen/stadtluzern/offene-stellen/fachperson-fuer-die-planungs-und-baukoordination-sowie-baubewilligungen/35de1821-7360-4f35-adfe-b43096c4a4f4",
       "source": "Stadt Luzern Dedicated Parser (Prospective medium 1005002)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:04.632Z",
+      "crawledAt": "2026-12-24T10:29:47.415Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -971,21 +970,21 @@
         ]
       },
       "firstSeenAt": "2026-09-25T14:49:33.157Z",
-      "salaryMin": 48700,
-      "salaryMax": 74200,
+      "salaryMin": 53200,
+      "salaryMax": 85800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 48700,
-          "maxValue": 74200,
+          "minValue": 53200,
+          "maxValue": 85800,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:53:04.632Z",
+      "validThrough": "2027-01-23T10:29:47.415Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1020,7 +1019,7 @@
       "url": "https://job.stadtluzern.ch/stellen/stadtluzern/offene-stellen/stellvertretung-mitarbeiter-in-administration/1395f77f-ff53-43de-b504-8598a4eb260a",
       "source": "Stadt Luzern Dedicated Parser (Prospective medium 1005002)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:04.630Z",
+      "crawledAt": "2026-12-24T10:29:47.414Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1057,21 +1056,21 @@
         ]
       },
       "firstSeenAt": "2026-12-17T22:32:01.797Z",
-      "salaryMin": 34800,
-      "salaryMax": 53000,
+      "salaryMin": 38000,
+      "salaryMax": 61300,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 34800,
-          "maxValue": 53000,
+          "minValue": 38000,
+          "maxValue": 61300,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T22:53:04.630Z",
+      "validThrough": "2027-03-18T10:29:47.414Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1106,7 +1105,7 @@
       "url": "https://job.stadtluzern.ch/stellen/stadtluzern/offene-stellen/fachbearbeiter-in-vorsorge-pensionskasse-stadt-luzern/53735ea2-8a83-4f40-bc2e-5961b372a133",
       "source": "Stadt Luzern Dedicated Parser (Prospective medium 1005002)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:04.629Z",
+      "crawledAt": "2026-12-24T10:29:47.412Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1141,21 +1140,21 @@
         ]
       },
       "firstSeenAt": "2026-12-17T22:32:01.793Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 76000,
+      "salaryMax": 122500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 76000,
+          "maxValue": 122500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T22:53:04.629Z",
+      "validThrough": "2027-03-18T10:29:47.412Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1189,7 +1188,7 @@
       "url": "https://job.stadtluzern.ch/stellen/stadtluzern/offene-stellen/berufsbeistandsperson-kinder-und-jugendschutz/6e6d663a-f25e-43b2-a2c0-54cd605b3a01",
       "source": "Stadt Luzern Dedicated Parser (Prospective medium 1005002)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:04.627Z",
+      "crawledAt": "2026-12-24T10:29:47.411Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1226,21 +1225,21 @@
         ]
       },
       "firstSeenAt": "2026-11-05T21:29:35.016Z",
-      "salaryMin": 55600,
-      "salaryMax": 84800,
+      "salaryMin": 60800,
+      "salaryMax": 98000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 55600,
-          "maxValue": 84800,
+          "minValue": 60800,
+          "maxValue": 98000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-03T22:53:04.627Z",
+      "validThrough": "2027-02-04T10:29:47.411Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1275,7 +1274,7 @@
       "url": "https://job.stadtluzern.ch/stellen/stadtluzern/offene-stellen/chauffeur-in-kat-c/c0af7389-e266-4241-810b-81ae79586e3d",
       "source": "Stadt Luzern Dedicated Parser (Prospective medium 1005002)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:04.626Z",
+      "crawledAt": "2026-12-24T10:29:47.410Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1310,21 +1309,21 @@
         ]
       },
       "firstSeenAt": "2026-12-17T22:32:01.777Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 76000,
+      "salaryMax": 122500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 76000,
+          "maxValue": 122500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T22:53:04.626Z",
+      "validThrough": "2027-03-18T10:29:47.410Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1359,7 +1358,7 @@
       "url": "https://job.stadtluzern.ch/stellen/stadtluzern/offene-stellen/kaufmaennische-r-sachbearbeiter-in/6ac2ba6b-5dc0-4dd6-b9fd-0e6ce1a677a9",
       "source": "Stadt Luzern Dedicated Parser (Prospective medium 1005002)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:04.585Z",
+      "crawledAt": "2026-12-24T10:29:47.363Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1394,21 +1393,21 @@
         ]
       },
       "firstSeenAt": "2026-12-17T22:32:01.646Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 76000,
+      "salaryMax": 122500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 76000,
+          "maxValue": 122500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T22:53:04.585Z",
+      "validThrough": "2027-03-18T10:29:47.363Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1437,12 +1436,13 @@
         "de": "Wir setzen auf Nähe und Offenheit: Bei der Stadtverwaltung leben wir die Du-Kultur – bereits im Bewerbungsprozess.\nJeden Sommer fotografieren Menschen aus aller Welt die blühende Kapellbrücke. Die Pflanzen dafür wachsen in unserer eigenen Bio-Gärtnerei – dank eines Teams, das mit Fachwissen und Herzblut arbeitet. Dieses Team braucht dich: eine Führungspersönlichkeit, die Menschen begeistert, Verantwortung überträgt und den Betrieb voranbringt. Als Leiter*in Produktion und Zentrale Dienste führst du eine zentrale Drehscheibe von Stadtgrün und gestaltest in unserem Führungsteam das grüne Luzern mit.\n\n## Deine Aufgaben\n• Du führst und entwickelst dein Ressort mit rund 30 Mitarbeitenden einschliesslich Lernenden. Du gibst Orientierung, förderst Eigenverantwortung und stärkst eine wertschätzende, verbindliche Zusammenarbeit.\n• Du verantwortest die Anzucht- und Produktionsgärtnerei nach Bio-Suisse-Richtlinien und berätst die anderen Ressorts bei der Pflanzenverwendung.\n• Du stellst Einkauf, Logistik und Disposition für ganz Stadtgrün sicher und entwickelst die betrieblichen Dienstleistungen weiter.\n• Du sorgst für fachgerechte, ökologische und wirtschaftliche Pflege- und Unterhaltsarbeiten und entwickelst die Flächen und Infrastruktur deines Ressorts weiter.\n• Du leitest kleinere Sanierungs- und Erneuerungsprojekte, wirkst in bereichsübergreifenden Vorhaben mit und steuerst Budget, Kosten und Ressourcen.\n• Du pflegst die Zusammenarbeit mit internen und externen Partner*innen und repräsentierst Stadtgrün auch bei Betriebsführungen und Fachanlässen.\n• Du trägst die Gesamtverantwortung für die Berufsbildung in drei Berufsgruppen und stellst gemeinsam mit den Praxisbildner*innen eine qualitätsorientierte Ausbildung sicher.\n\n## Dein Profil\n• Du hast mehrjährige Führungserfahrung und Freude daran, unterschiedliche Menschen für gemeinsame Ziele zu gewinnen. Du hörst zu, entscheidest klar und sprichst auch schwierige Themen respektvoll an.\n• Du bist Gärtnermeister*in, Gartenbautechniker*in oder bringst eine gleichwertige Qualifikation mit. Die Pflanzenproduktion ist dir vertraut.\n• Du denkst über den eigenen Bereich hinaus, erkennst Zusammenhänge und verbindest Organisationsgeschick mit betriebswirtschaftlichem Verständnis.\n• Du trittst offen und überzeugend auf, präsentierst gerne und setzt Ideen gemeinsam mit anderen pragmatisch um.\n• Du hast ein ausgeprägtes Interesse an der Berufsbildung, verstehst es, Lernende zu fördern und arbeitest gerne mit Praxisbildner*innen sowie externen Bildungsinstitutionen zusammen.\nWir schaffen Lebensqualität für Mensch und Natur. Unsere Arbeit umfasst 130 Spielplätze, rund 12'000 Bäume, 26 Park- und Grünanlagen, 16 Familiengartenareale, 5 Friedhöfe, 26 Sportrasenfelder sowie Ökoflächen und das Grün entlang der Strassen. Mit 120 Mitarbeitenden, darunter 12 Lernende, und 6 festen Sozialarbeitsplätzen bewirtschaften wir knapp 2 Millionen Quadratmeter Grünfläche.\nLohn\nFachbereichsleiter*in 2, Lohnklassen 15-17\n\"Lohnsystem der Stadt\"\nFamilienfreundlich\nMutterschaftsurlaub:\n16 Wochen, 100 % bezahlt.\nVaterschaftsurlaub:\n20 bezahlte Tage\nZusätzlich besteht die Möglichkeit von Elternurlaub und einer Pensenreduktion.\nFamilienzulagen\nBesondere Familienzulage von Fr. 300.– pro Monat zusätzlich zu den Kinder-/Ausbildungszulagen, abhängig vom Beschäftigungsgrad.\nPensionskasse\nVon den Pensionskassenbeiträgen übernehmen die Stadt Luzern 62 % und die Arbeitnehmenden 38 %.\nÖV\nBezugsmöglichkeit eines bis zu 50 % verbilligten Jahrespassepartouts der Zone 10.\nGratis Nextbike-Mitgliedschaft\nUrlaub\nJe nach Alter 25 oder mehr Ferientage\n15 bezahlte Feiertage\nWeiterbildung\nBreites internes Kursangebot\nUnterstützung bei externen Weiterbildungen\nMobil, flexibles Arbeiten\nMobiles, flexibles Arbeiten wird unterstützt.\nSinnstiftend\nGemeinsam gestalten wir Luzern. Bringe dich ein.\nWeitere Vorteile\nÜber 2000 Mitarbeitende, 1200 Lehrpersonen und über 60 Lernende in 12 Berufen: Die Stadt Luzern ist eine der grössten Arbeitgeberinnen der Region – und gleichzeitig nahbar und sympathisch. Gemeinsam engagieren wir uns für die Stadt und die Bevölkerung. Dabei bieten wir viel Gestaltungsspielraum und leben ein unkompliziertes Miteinander. Wir fördern mobiles Arbeiten sowie die interne und externe Weiterbildung. Und: Die Vereinbarkeit von Familie und Beruf ist uns ein Kernanliegen.",
         "fr": "Nous nous concentrons sur la proximité et l'ouverture : À l'administration municipale, nous vivons la du-culture – déjà dans le processus de candidature.\nChaque été, des gens du monde entier photographient le florissant Kapellbrücke. Les plantes pour cela poussent dans notre propre jardinage biologique – grâce à une équipe qui travaille avec expertise et passion. Cette équipe a besoin de vous : un leader qui inspire les gens, transfère les responsabilités et fait avancer les opérations. En tant que chef de la production et des services centraux, vous dirigez un centre-ville vert et formez vert Lucerne dans notre équipe de gestion.\n\n## Vos tâches\n• Vous dirigez et développez votre département avec environ 30 employés, y compris les apprenants. Vous fournissez une orientation, promouvoir la responsabilité personnelle et renforcer une coopération reconnaissante et contraignante.\n• Vous êtes responsable de la culture et de la production du jardinage selon les directives de la Suisse biologique et conseillez les autres départements sur l'utilisation des plantes.\n• Vous assurez l'achat, la logistique et la planification pour toute la ville verte et développez les services opérationnels plus loin.\n• Vous fournissez des soins professionnels, écologiques et économiques et des travaux d'entretien et développez l'espace et l'infrastructure de votre département.\n• Vous dirigez de petits projets de rénovation et de renouvellement, participez à des projets interdivisionnels et contrôlez le budget, les coûts et les ressources.\n• Vous maintenez votre coopération avec des partenaires internes et externes et représentez Stadtgrün lors de visites d'entreprises et d'événements commerciaux.\n• Vous assumez la responsabilité globale de la formation professionnelle dans trois groupes professionnels et, avec les formateurs, vous assurez une formation de qualité.\n\n## Votre profil\n• Vous avez plusieurs années d'expérience de leadership et aimez gagner différentes personnes pour des objectifs communs. Vous écoutez, décidez clairement et traitez avec respect les sujets difficiles.\n• Vous êtes maître jardinier, technicien horticole ou apportez une qualification équivalente. La production végétale vous est familière.\n• Vous pensez au-delà de votre propre domaine, reconnaître les liens et combiner les compétences organisationnelles avec la compréhension des affaires.\n• Vous semblez ouvert et convaincant, comme présenter et mettre en œuvre pragmatiquement des idées avec les autres.\n• Vous vous intéressez beaucoup à la formation professionnelle, vous comprenez comment promouvoir les apprenants et vous aimez travailler avec des formateurs et des établissements d'enseignement externes.\nNous créons une qualité de vie pour les gens et la nature. Notre travail comprend 130 terrains de jeux, environ 12 000 arbres, 26 parcs et espaces verts, 16 jardins familiaux, 5 cimetières, 26 terrains de sport ainsi que des espaces écologiques et la verdure le long des rues. Avec 120 employés, dont 12 apprentis, et 6 emplois sociaux permanents, nous gérons près de 2 millions de mètres carrés d'espace vert.\nSalaires\nDirecteur de département 2, classes salariales 15-17\n\"Système de la ville\"\nAdaptation à la famille\nCongé de maternité:\n16 semaines, 100% payé.\nCongé de paternité:\n20 jours payés\nEn outre, le congé parental et la réduction des peines sont possibles.\nAllocations familiales\nAllocation familiale spéciale de 300.– par mois en plus des allocations pour enfants/éducation, selon le niveau d'emploi.\nCaisse des pensions\nSur les cotisations de retraite, la Ville de Lucerne paie 62 % et les salariés 38 %.\nOSP\nPossibilité d'acheter un forfait annuel zone 10 avec un rabais de jusqu'à 50%\nAdhésion gratuite à Nextbike\nVacances\nSelon l'âge de 25 jours ou plus de vacances\n15 jours fériés payés\nFormation\nLarge offre de cours internes\nAppui à la formation externe\nTravail mobile et flexible\nUn travail mobile et flexible est pris en charge.\nSignifiant\nEnsemble, nous formons Lucerne. S'impliquer.\nAutres prestations\nPlus de 2000 employés, 1200 enseignants et plus de 60 apprenants dans 12 professions : La ville de Lucerne est l'un des plus grands employeurs de la région – et en même temps accessible et sympathique. Ensemble, nous sommes attachés à la ville et à la population. Nous offrons beaucoup de liberté créative et vivons une coopération simple. Nous encourageons le travail mobile ainsi que la formation interne et externe. Et: La compatibilité de la famille et du travail est une préoccupation fondamentale pour nous."
       },
+      "needsRetranslation": false,
       "location": "Luzern",
       "canton": "LU",
       "url": "https://job.stadtluzern.ch/stellen/stadtluzern/offene-stellen/leiter-in-produktion-und-zentrale-dienste-stadtgruen/7d7dece4-e10f-4d1b-860f-91af8ce7192b",
       "source": "Stadt Luzern Dedicated Parser (Prospective medium 1005002)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:04.584Z",
+      "crawledAt": "2026-12-24T10:29:47.362Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1477,21 +1477,21 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:44:04.087Z",
-      "salaryMin": 96000,
-      "salaryMax": 146000,
+      "salaryMin": 104500,
+      "salaryMax": 168500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 96000,
-          "maxValue": 146000,
+          "minValue": 104500,
+          "maxValue": 168500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T22:53:04.584Z",
+      "validThrough": "2027-03-19T10:29:47.362Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1526,7 +1526,7 @@
       "url": "https://job.stadtluzern.ch/stellen/stadtluzern/offene-stellen/kaufmaennische-fachperson-erwachsenenschutz/3f3d149e-75d3-4157-9e7c-6a4a81275bbb",
       "source": "Stadt Luzern Dedicated Parser (Prospective medium 1005002)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:04.582Z",
+      "crawledAt": "2026-12-24T10:29:47.360Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1561,21 +1561,21 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:44:04.079Z",
-      "salaryMin": 62600,
-      "salaryMax": 95400,
+      "salaryMin": 68400,
+      "salaryMax": 110300,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62600,
-          "maxValue": 95400,
+          "minValue": 68400,
+          "maxValue": 110300,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T22:53:04.582Z",
+      "validThrough": "2027-03-19T10:29:47.360Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1592,7 +1592,7 @@
       "companyDomain": "stadtluzern.ch",
       "title": "Sozialpädagog*in HF/FH oder Fachperson Betreuung EFZ - Betreuung Unterlöchli (zirka 30 %)",
       "titleByLocale": {
-        "it": "Formazione professionale in HF/FH o in un'assistenza specializzata EFZ - unterlöchli (circa 30%)",
+        "it": "Sozialpädagog*in HF/FH o Fachperson Betreuung CFC - Betreuung Unterlöchli (zirka 30 %)",
         "en": "Social pedagogue (HF/FH) or care specialist (EFZ) – Unterlöchli care (approximately 30%)",
         "de": "Sozialpädagog*in HF/FH oder Fachperson Betreuung EFZ - Betreuung Unterlöchli (zirka 30 %)",
         "fr": "Éducateur/éducatrice social/e ES/HES ou spécialiste de l’encadrement CFC – Encadrement Unterlöchli (environ 30 %)"
@@ -1610,7 +1610,7 @@
       "url": "https://job.stadtluzern.ch/stellen/stadtluzern/offene-stellen/sozialpaedagog-in-hf-fh-oder-fachperson-betreuung-efz-betreuung-unterloechli-zirka/8060b122-8d57-4da9-be4f-a021f5786548",
       "source": "Stadt Luzern Dedicated Parser (Prospective medium 1005002)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:04.579Z",
+      "crawledAt": "2026-12-24T10:29:47.356Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1645,23 +1645,22 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:44:04.074Z",
-      "salaryMin": 20900,
-      "salaryMax": 31800,
+      "salaryMin": 22800,
+      "salaryMax": 36800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 20900,
-          "maxValue": 31800,
+          "minValue": 22800,
+          "maxValue": 36800,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T22:53:04.579Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThrough": "2027-03-19T10:29:47.356Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadt-luzern-6bb8aea378b4",
@@ -1695,7 +1694,7 @@
       "url": "https://job.stadtluzern.ch/stellen/stadtluzern/offene-stellen/bereichsleiter-in-schulfuehrung/bed488d0-ba8b-49a6-8088-563952a18116",
       "source": "Stadt Luzern Dedicated Parser (Prospective medium 1005002)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:04.577Z",
+      "crawledAt": "2026-12-24T10:29:47.354Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1730,21 +1729,21 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:44:04.034Z",
-      "salaryMin": 96000,
-      "salaryMax": 146000,
+      "salaryMin": 104500,
+      "salaryMax": 168500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 96000,
-          "maxValue": 146000,
+          "minValue": 104500,
+          "maxValue": 168500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T22:53:04.577Z",
+      "validThrough": "2027-03-19T10:29:47.354Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1778,7 +1777,7 @@
       "url": "https://job.stadtluzern.ch/stellen/stadtluzern/offene-stellen/gaertner-in/69023b24-794c-4edc-beb0-f7688e0e9210",
       "source": "Stadt Luzern Dedicated Parser (Prospective medium 1005002)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:04.575Z",
+      "crawledAt": "2026-12-24T10:29:47.353Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1815,21 +1814,21 @@
         ]
       },
       "firstSeenAt": "2026-10-16T21:21:03.978Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 76000,
+      "salaryMax": 122500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 76000,
+          "maxValue": 122500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:53:04.575Z",
+      "validThrough": "2027-01-23T10:29:47.353Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1864,7 +1863,7 @@
       "url": "https://job.stadtluzern.ch/stellen/stadtluzern/offene-stellen/praktikant-in-umweltschutz/1af2521a-b0a6-40eb-9125-e41650032b72",
       "source": "Stadt Luzern Dedicated Parser (Prospective medium 1005002)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:04.574Z",
+      "crawledAt": "2026-12-24T10:29:47.351Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1913,7 +1912,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:53:04.574Z",
+      "validThrough": "2027-03-22T10:29:47.351Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1947,7 +1946,7 @@
       "url": "https://job.stadtluzern.ch/stellen/stadtluzern/offene-stellen/sozialarbeiter-sozialarbeiterin-kesb/db534c3b-76e8-4717-aac4-4840be292659",
       "source": "Stadt Luzern Dedicated Parser (Prospective medium 1005002)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:04.572Z",
+      "crawledAt": "2026-12-24T10:29:47.350Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1982,21 +1981,21 @@
         ]
       },
       "firstSeenAt": "2026-12-21T22:45:39.538Z",
-      "salaryMin": 55600,
-      "salaryMax": 84800,
+      "salaryMin": 60800,
+      "salaryMax": 98000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 55600,
-          "maxValue": 84800,
+          "minValue": 60800,
+          "maxValue": 98000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:53:04.572Z",
+      "validThrough": "2027-03-22T10:29:47.350Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2031,7 +2030,7 @@
       "url": "https://job.stadtluzern.ch/stellen/stadtluzern/offene-stellen/jahrespraktikum-soziokulturelle-animation-quartierarbeit-und-entwicklung/77236cc4-c552-4ab2-9b17-ddc072d63ef4",
       "source": "Stadt Luzern Dedicated Parser (Prospective medium 1005002)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:04.571Z",
+      "crawledAt": "2026-12-24T10:29:47.348Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2082,7 +2081,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-15T22:53:04.571Z",
+      "validThrough": "2027-02-15T10:29:47.348Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2117,7 +2116,7 @@
       "url": "https://job.stadtluzern.ch/stellen/stadtluzern/offene-stellen/berufsfeuerwehrfrau-berufsfeuerwehrmann/51992e18-e87b-4ea5-8a56-0411d1dd7dd8",
       "source": "Stadt Luzern Dedicated Parser (Prospective medium 1005002)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:04.569Z",
+      "crawledAt": "2026-12-24T10:29:47.345Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2152,30 +2151,30 @@
         ]
       },
       "firstSeenAt": "2026-12-22T23:05:01.274Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 76000,
+      "salaryMax": 122500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 76000,
+          "maxValue": 122500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:53:04.569Z",
+      "validThrough": "2027-03-23T10:29:47.345Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadt-luzern-a8f528964029",
       "slug": "sozialpadagog-in-schuler-innen-wohngruppe-kinder-e-jugendsiedlung-utenberg-80-stadt-luzern",
       "slugByLocale": {
-        "de": "sozialpadagog-in-schuler-innen-wohngruppe-kinder-und-jugendsiedlung-utenberg-80-stadt",
         "it": "sozialpadagog-in-schuler-innen-wohngruppe-kinder-e-jugendsiedlung-utenberg-80-stadt-luzern",
         "en": "social-pedagogue-students-residential-group-children-s-and-youth-housing-estate-utenberg-80-stadt-luzern-luzern",
+        "de": "sozialpadagog-in-schuler-innen-wohngruppe-kinder-und-jugendsiedlung-utenberg-80-stadt",
         "fr": "etudiants-en-pediatrie-sociale-groupe-residentiel-lotissement-pour-enfants-et-jeunes-utenberg-80-stadt-luzern-luzern"
       },
       "company": "Stadt Luzern",
@@ -2183,24 +2182,25 @@
       "companyDomain": "stadtluzern.ch",
       "title": "Sozialpädagog*in Schüler*innen Wohngruppe Kinder- und Jugendsiedlung Utenberg (80 %)",
       "titleByLocale": {
-        "de": "Sozialpädagog*in Schüler*innen Wohngruppe Kinder- und Jugendsiedlung Utenberg (80 %)",
         "it": "Gruppo residenziale di Studenti Pedagogi Sociali Complesso residenziale per bambini e giovani Utenberg (80%)",
         "en": "Social Pedagogue Students Residential Group Children's and Youth Housing Estate Utenberg (80%)",
+        "de": "Sozialpädagog*in Schüler*innen Wohngruppe Kinder- und Jugendsiedlung Utenberg (80 %)",
         "fr": "Étudiants en pédiatrie sociale Groupe résidentiel Lotissement pour enfants et jeunes Utenberg (80 %)"
       },
       "description": "Wir setzen auf Nähe und Offenheit: Bei der Stadtverwaltung leben wir die Du-Kultur – bereits im Bewerbungsprozess.\nMöchtest du deine konstruktive und offene Art bei der Arbeit mit Kindern, Jugendlichen und Eltern einbringen? Und ihnen empathisch begegnen? Wir freuen uns auf deine Bewerbung.\n\n## Deine Aufgaben\n• Du begleitest Kinder und Jugendliche, die in ihrer Wohngruppe leben mit Einbezug deren Lebens- und Entwicklungsräume.\n• Du bist verantwortlich für einzelne umfassende Fallführungen mit systemischem Fokus in der Elternzusammenarbeit.\n• Du wirkst aktiv an Teamsitzungen mit, Supervisionen sowie systemischer und psychiatrische Fach- und Fallberatung.\n• Du arbeitest in Fachgruppen mit und stellst eine professionelle Entwicklungs- und Förderplanung sicher.\n\n## Dein Profil\n• Studium in Sozialpädagogik/Soziale Arbeit (FH/HF) oder vergleichbare Ausbildung.\n• Als vertrauenswürdige Person begegnest du den Menschen wertschätzend und gestaltest Beziehungen engagiert.\n• Bei Konflikten agierst du besonnen und entscheidungsfreudig.\n• Du arbeitest lösungsorientiert und gehst auch herausfordernde Situationen mit einer Prise Humor an.\n• Du schätzt unregelmässige Arbeitszeiten (Abend-, Nacht- und teilweise Wochenenddienst).\n• Interesse an der Ausbildung und Begleitung von PraktikantInnen und Sozialpädagog*innen in Ausbildung.\n\n## Weiteres zur Stelle\nWeitere Informationen findest du auf unserer Webseite.\nDie Kinder- und Jugendsiedlung Utenberg beschäftigt rund 90 Mitarbeitende. Wir unterstützen mit Betreuungs- und Wohnangeboten rund 70 Kinder, Jugendliche und Familien in ihrer Entwicklung, damit sie ein selbstbestimmtes Leben führen können.\nLohn\nSozialpädagog*in, Sozialarbeiter*in, Soziokulturelle*r Animator*in 1, Lohnklassen 11-13\n\"Lohnsystem der Stadt\"\nFamilienfreundlich\nMutterschaftsurlaub:\n16 Wochen, 100 % bezahlt.\nVaterschaftsurlaub:\n20 bezahlte Tage\nZusätzlich besteht die Möglichkeit von Elternurlaub und einer Pensenreduktion.\nFamilienzulagen\nBesondere Familienzulage von Fr. 300.– pro Monat zusätzlich zu den Kinder-/Ausbildungszulagen, abhängig vom Beschäftigungsgrad.\nPensionskasse\nVon den Pensionskassenbeiträgen übernehmen die Stadt Luzern 62 % und die Arbeitnehmenden 38 %.\nÖV\nBezugsmöglichkeit eines bis zu 50 % verbilligten Jahrespassepartouts der Zone 10.\nGratis Nextbike-Mitgliedschaft\nUrlaub\nJe nach Alter 25 oder mehr Ferientage\n15 bezahlte Feiertage\nWeiterbildung\nBreites internes Kursangebot\nUnterstützung bei externen Weiterbildungen\nSinnstiftend\nGemeinsam gestalten wir Luzern. Bringe dich ein.\nWeitere Vorteile\nÜber 2000 Mitarbeitende, 1200 Lehrpersonen und über 60 Lernende in 12 Berufen: Die Stadt Luzern ist eine der grössten Arbeitgeberinnen der Region – und gleichzeitig nahbar und sympathisch. Gemeinsam engagieren wir uns für die Stadt und die Bevölkerung. Dabei bieten wir viel Gestaltungsspielraum und leben ein unkompliziertes Miteinander. Wir fördern mobiles Arbeiten sowie die interne und externe Weiterbildung. Und: Die Vereinbarkeit von Familie und Beruf ist uns ein Kernanliegen.",
       "descriptionByLocale": {
-        "de": "Wir setzen auf Nähe und Offenheit: Bei der Stadtverwaltung leben wir die Du-Kultur – bereits im Bewerbungsprozess.\nMöchtest du deine konstruktive und offene Art bei der Arbeit mit Kindern, Jugendlichen und Eltern einbringen? Und ihnen empathisch begegnen? Wir freuen uns auf deine Bewerbung.\n\n## Deine Aufgaben\n• Du begleitest Kinder und Jugendliche, die in ihrer Wohngruppe leben mit Einbezug deren Lebens- und Entwicklungsräume.\n• Du bist verantwortlich für einzelne umfassende Fallführungen mit systemischem Fokus in der Elternzusammenarbeit.\n• Du wirkst aktiv an Teamsitzungen mit, Supervisionen sowie systemischer und psychiatrische Fach- und Fallberatung.\n• Du arbeitest in Fachgruppen mit und stellst eine professionelle Entwicklungs- und Förderplanung sicher.\n\n## Dein Profil\n• Studium in Sozialpädagogik/Soziale Arbeit (FH/HF) oder vergleichbare Ausbildung.\n• Als vertrauenswürdige Person begegnest du den Menschen wertschätzend und gestaltest Beziehungen engagiert.\n• Bei Konflikten agierst du besonnen und entscheidungsfreudig.\n• Du arbeitest lösungsorientiert und gehst auch herausfordernde Situationen mit einer Prise Humor an.\n• Du schätzt unregelmässige Arbeitszeiten (Abend-, Nacht- und teilweise Wochenenddienst).\n• Interesse an der Ausbildung und Begleitung von PraktikantInnen und Sozialpädagog*innen in Ausbildung.\n\n## Weiteres zur Stelle\nWeitere Informationen findest du auf unserer Webseite.\nDie Kinder- und Jugendsiedlung Utenberg beschäftigt rund 90 Mitarbeitende. Wir unterstützen mit Betreuungs- und Wohnangeboten rund 70 Kinder, Jugendliche und Familien in ihrer Entwicklung, damit sie ein selbstbestimmtes Leben führen können.\nLohn\nSozialpädagog*in, Sozialarbeiter*in, Soziokulturelle*r Animator*in 1, Lohnklassen 11-13\n\"Lohnsystem der Stadt\"\nFamilienfreundlich\nMutterschaftsurlaub:\n16 Wochen, 100 % bezahlt.\nVaterschaftsurlaub:\n20 bezahlte Tage\nZusätzlich besteht die Möglichkeit von Elternurlaub und einer Pensenreduktion.\nFamilienzulagen\nBesondere Familienzulage von Fr. 300.– pro Monat zusätzlich zu den Kinder-/Ausbildungszulagen, abhängig vom Beschäftigungsgrad.\nPensionskasse\nVon den Pensionskassenbeiträgen übernehmen die Stadt Luzern 62 % und die Arbeitnehmenden 38 %.\nÖV\nBezugsmöglichkeit eines bis zu 50 % verbilligten Jahrespassepartouts der Zone 10.\nGratis Nextbike-Mitgliedschaft\nUrlaub\nJe nach Alter 25 oder mehr Ferientage\n15 bezahlte Feiertage\nWeiterbildung\nBreites internes Kursangebot\nUnterstützung bei externen Weiterbildungen\nSinnstiftend\nGemeinsam gestalten wir Luzern. Bringe dich ein.\nWeitere Vorteile\nÜber 2000 Mitarbeitende, 1200 Lehrpersonen und über 60 Lernende in 12 Berufen: Die Stadt Luzern ist eine der grössten Arbeitgeberinnen der Region – und gleichzeitig nahbar und sympathisch. Gemeinsam engagieren wir uns für die Stadt und die Bevölkerung. Dabei bieten wir viel Gestaltungsspielraum und leben ein unkompliziertes Miteinander. Wir fördern mobiles Arbeiten sowie die interne und externe Weiterbildung. Und: Die Vereinbarkeit von Familie und Beruf ist uns ein Kernanliegen.",
         "it": "Ci concentriamo sulla prossimità e l'apertura: All'amministrazione comunale viviamo la du-culture – già nel processo di applicazione.\nVolete contribuire al vostro modo costruttivo e aperto di lavorare con bambini, giovani e genitori? Si sentono empatici? Attendiamo con ansia la vostra applicazione.\n\n## I tuoi compiti\n• Accompagnate bambini e adolescenti che vivono nel loro gruppo residenziale, compresi i loro spazi viventi e di sviluppo.\n• Lei è responsabile di singoli casi completi con un focus sistematico nella cooperazione dei genitori.\n• Partecipa attivamente a riunioni di squadra, supervisione e specialista sistemico e psichiatrico e consulenza caso.\n• Si lavora in gruppi specializzati e garantire lo sviluppo professionale e la pianificazione dei finanziamenti.\n\n## Il tuo profilo\n• Studi in educazione sociale/lavoro sociale (FH/HF) o istruzione comparabile.\n• Come persona degna di fiducia, incontri persone in modo apprezzativo e impegnato.\n• Nei conflitti, agisci con calma e con decisione.\n• Si lavora orientata alla soluzione e anche affrontare situazioni difficili con un pizzico di umorismo.\n• Si stimano orari di lavoro irregolari (settimana, notte e talvolta servizio di fine settimana).\n• Interessato alla formazione e all'accompagnamento di tirocinanti e pedagoghi sociali nella formazione.\n\n## Altro sul posto\nUlteriori informazioni sono disponibili sul nostro sito web.\nL'Utenberg Children's and Youth Settlement impiega circa 90 persone. Con i servizi di assistenza all'infanzia e all'alloggio, sosteniamo circa 70 bambini, giovani e famiglie nel loro sviluppo in modo che possano condurre una vita autodeterminata.\nSalari\nEducatore sociale, assistente sociale, animatore socio-culturale 1, classi salariali 11-13\n\"Il sistema delle acque della città\"\nFamiglia amichevole\ncongedo di maternità:\n16 settimane, pagata al 100%.\ncongedo di paternità:\n20 giorni pagati\nInoltre, vi è la possibilità di congedo parentale e una riduzione della pena.\nAssegni familiari\nIndennità speciale di famiglia di p. 300.– al mese oltre agli assegni di istruzione/bambino, a seconda del livello di occupazione.\nFondo pensioni\nTra i contributi pensionistici, la Città di Lucerna versa il 62 % e i dipendenti il 38 %.\nPSO\nPossibilità di acquisto di una zona 10 abbonamento annuale con uno sconto fino al 50%\nFree Nextbike Membership\nVacanze\nA seconda dell'età 25 o più giorni di vacanza\n15 giorni\nFormazione\nAmpia offerta di corsi interni\nSupporto per la formazione esterna\nSignificato\nInsieme formiamo Lucerna. Fatti coinvolgere.\nAltri vantaggi\nOltre 2000 dipendenti, 1200 insegnanti e oltre 60 studenti in 12 professioni: La città di Lucerna è uno dei maggiori datori di lavoro della regione – e allo stesso tempo si avvicina e simpatica. Insieme ci impegniamo per la città e la popolazione. Offriamo molta libertà creativa e viviamo una collaborazione semplice. Promuoviamo il lavoro mobile così come la formazione interna ed esterna. E: La compatibilità della famiglia e del lavoro è una preoccupazione fondamentale per noi.",
         "en": "We focus on proximity and openness: At the city administration we live the du-culture – already in the application process.\nWould you like to contribute your constructive and open way of working with children, young people and parents? Do they feel empathetic? We look forward to your application.\n\n## Your tasks\n• You accompany children and adolescents who live in their residential group, including their living and developmental spaces.\n• You are responsible for individual comprehensive cases with a systemic focus in parental cooperation.\n• You actively participate in team meetings, supervision and systemic and psychiatric specialist and case counselling.\n• You work in specialist groups and ensure professional development and funding planning.\n\n## Your profile\n• Studies in Social Education/Social Work (FH/HF) or comparable education.\n• As a trustworthy person, you meet people in an appreciative and committed way.\n• In conflicts, you act calmly and decisively.\n• You work solution-oriented and also tackle challenging situations with a pinch of humor.\n• You estimate irregular working hours (evening, night and sometimes weekend service).\n• Interested in the training and accompaniment of interns and social pedagogues in training.\n\n## More on the spot\nFurther information can be found on our website.\nThe Utenberg Children's and Youth Settlement employs around 90 people. With childcare and housing services, we support around 70 children, young people and families in their development so that they can lead a self-determined life.\nWages\nSocial educator, social worker, socio-cultural animator 1, wage classes 11-13\n\"Wage system of the city\"\nFamily friendly\nMaternity leave:\n16 weeks, 100% paid.\nPaternity leave:\n20 paid days\nIn addition, there is the possibility of parental leave and a penalty reduction.\nFamily allowances\nSpecial family allowance of Fr. 300.– per month in addition to child/education allowances, depending on the level of employment.\nPension Fund\nOf the pension contributions, the City of Lucerne pays 62 % and the employees 38 %.\nPSOs\nPossibility to purchase a zone 10 annual pass partout with a discount of up to 50%\nFree Nextbike Membership\nHolidays\nDepending on age 25 or more days of holiday\n15 paid holidays\nTraining\nBroad internal course offering\nSupport for external training\nMeaningful\nTogether we shape Lucerne. Get involved.\nOther benefits\nOver 2000 employees, 1200 teachers and over 60 learners in 12 professions: The city of Lucerne is one of the largest employers in the region – and at the same time approachable and sympathetic. Together we are committed to the city and the population. We offer a lot of creative freedom and live an uncomplicated cooperation. We promote mobile working as well as internal and external training. And: The compatibility of family and work is a core concern for us.",
+        "de": "Wir setzen auf Nähe und Offenheit: Bei der Stadtverwaltung leben wir die Du-Kultur – bereits im Bewerbungsprozess.\nMöchtest du deine konstruktive und offene Art bei der Arbeit mit Kindern, Jugendlichen und Eltern einbringen? Und ihnen empathisch begegnen? Wir freuen uns auf deine Bewerbung.\n\n## Deine Aufgaben\n• Du begleitest Kinder und Jugendliche, die in ihrer Wohngruppe leben mit Einbezug deren Lebens- und Entwicklungsräume.\n• Du bist verantwortlich für einzelne umfassende Fallführungen mit systemischem Fokus in der Elternzusammenarbeit.\n• Du wirkst aktiv an Teamsitzungen mit, Supervisionen sowie systemischer und psychiatrische Fach- und Fallberatung.\n• Du arbeitest in Fachgruppen mit und stellst eine professionelle Entwicklungs- und Förderplanung sicher.\n\n## Dein Profil\n• Studium in Sozialpädagogik/Soziale Arbeit (FH/HF) oder vergleichbare Ausbildung.\n• Als vertrauenswürdige Person begegnest du den Menschen wertschätzend und gestaltest Beziehungen engagiert.\n• Bei Konflikten agierst du besonnen und entscheidungsfreudig.\n• Du arbeitest lösungsorientiert und gehst auch herausfordernde Situationen mit einer Prise Humor an.\n• Du schätzt unregelmässige Arbeitszeiten (Abend-, Nacht- und teilweise Wochenenddienst).\n• Interesse an der Ausbildung und Begleitung von PraktikantInnen und Sozialpädagog*innen in Ausbildung.\n\n## Weiteres zur Stelle\nWeitere Informationen findest du auf unserer Webseite.\nDie Kinder- und Jugendsiedlung Utenberg beschäftigt rund 90 Mitarbeitende. Wir unterstützen mit Betreuungs- und Wohnangeboten rund 70 Kinder, Jugendliche und Familien in ihrer Entwicklung, damit sie ein selbstbestimmtes Leben führen können.\nLohn\nSozialpädagog*in, Sozialarbeiter*in, Soziokulturelle*r Animator*in 1, Lohnklassen 11-13\n\"Lohnsystem der Stadt\"\nFamilienfreundlich\nMutterschaftsurlaub:\n16 Wochen, 100 % bezahlt.\nVaterschaftsurlaub:\n20 bezahlte Tage\nZusätzlich besteht die Möglichkeit von Elternurlaub und einer Pensenreduktion.\nFamilienzulagen\nBesondere Familienzulage von Fr. 300.– pro Monat zusätzlich zu den Kinder-/Ausbildungszulagen, abhängig vom Beschäftigungsgrad.\nPensionskasse\nVon den Pensionskassenbeiträgen übernehmen die Stadt Luzern 62 % und die Arbeitnehmenden 38 %.\nÖV\nBezugsmöglichkeit eines bis zu 50 % verbilligten Jahrespassepartouts der Zone 10.\nGratis Nextbike-Mitgliedschaft\nUrlaub\nJe nach Alter 25 oder mehr Ferientage\n15 bezahlte Feiertage\nWeiterbildung\nBreites internes Kursangebot\nUnterstützung bei externen Weiterbildungen\nSinnstiftend\nGemeinsam gestalten wir Luzern. Bringe dich ein.\nWeitere Vorteile\nÜber 2000 Mitarbeitende, 1200 Lehrpersonen und über 60 Lernende in 12 Berufen: Die Stadt Luzern ist eine der grössten Arbeitgeberinnen der Region – und gleichzeitig nahbar und sympathisch. Gemeinsam engagieren wir uns für die Stadt und die Bevölkerung. Dabei bieten wir viel Gestaltungsspielraum und leben ein unkompliziertes Miteinander. Wir fördern mobiles Arbeiten sowie die interne und externe Weiterbildung. Und: Die Vereinbarkeit von Familie und Beruf ist uns ein Kernanliegen.",
         "fr": "Nous nous concentrons sur la proximité et l'ouverture : À l'administration municipale, nous vivons la du-culture – déjà dans le processus de candidature.\nAimeriez-vous contribuer à votre façon constructive et ouverte de travailler avec les enfants, les jeunes et les parents? Ils se sentent empathiques ? Nous attendons avec impatience votre candidature.\n\n## Vos tâches\n• Vous accompagnez les enfants et les adolescents qui vivent dans leur groupe résidentiel, y compris leurs espaces de vie et de développement.\n• Vous êtes responsable de cas individuels complets avec une attention systémique dans la coopération parentale.\n• Vous participez activement aux réunions d'équipe, à la supervision, aux spécialistes systémiques et psychiatriques et au counseling.\n• Vous travaillez dans des groupes spécialisés et vous assurez le perfectionnement professionnel et la planification du financement.\n\n## Votre profil\n• Études en éducation sociale/travail social (FH/HF) ou enseignement comparable.\n• En tant que personne digne de confiance, vous rencontrez les gens d'une manière reconnaissante et engagée.\n• Dans les conflits, vous agissez calmement et résolument.\n• Vous travaillez vers une solution et vous affrontez des situations difficiles avec une pincée d'humour.\n• Vous estimez les heures de travail irrégulières (le soir, la nuit et parfois le week-end).\n• Intéressé par la formation et l'accompagnement des stagiaires et des pédagogues sociaux en formation.\n\n## Plus sur place\nDe plus amples informations sont disponibles sur notre site Web.\nL'établissement pour enfants et jeunes d'Utenberg emploie environ 90 personnes. Grâce aux services de garde d'enfants et de logement, nous soutenons environ 70 enfants, jeunes et familles dans leur développement afin qu'ils puissent mener une vie autonome.\nSalaires\nÉducateur social, travailleur social, animateur socioculturel 1, classes salariales 11-13\n\"Système de la ville\"\nAdaptation à la famille\nCongé de maternité:\n16 semaines, 100% payé.\nCongé de paternité:\n20 jours payés\nEn outre, le congé parental et la réduction des peines sont possibles.\nAllocations familiales\nAllocation familiale spéciale de 300.– par mois en plus des allocations pour enfants/éducation, selon le niveau d'emploi.\nCaisse des pensions\nSur les cotisations de retraite, la Ville de Lucerne paie 62 % et les salariés 38 %.\nOSP\nPossibilité d'acheter un forfait annuel zone 10 avec un rabais de jusqu'à 50%\nAdhésion gratuite à Nextbike\nVacances\nSelon l'âge de 25 jours ou plus de vacances\n15 jours fériés payés\nFormation\nLarge offre de cours internes\nAppui à la formation externe\nSignifiant\nEnsemble, nous formons Lucerne. S'impliquer.\nAutres prestations\nPlus de 2000 employés, 1200 enseignants et plus de 60 apprenants dans 12 professions : La ville de Lucerne est l'un des plus grands employeurs de la région – et en même temps accessible et sympathique. Ensemble, nous sommes attachés à la ville et à la population. Nous offrons beaucoup de liberté créative et vivons une coopération simple. Nous encourageons le travail mobile ainsi que la formation interne et externe. Et: La compatibilité de la famille et du travail est une préoccupation fondamentale pour nous."
       },
+      "needsRetranslation": false,
       "location": "Luzern",
       "canton": "LU",
       "url": "https://job.stadtluzern.ch/stellen/stadtluzern/offene-stellen/sozialpaedagog-in-schueler-innen-wohngruppe-kinder-und-jugendsiedlung-utenberg/3495dc5e-e868-444e-9998-ee50166c8e8c",
       "source": "Stadt Luzern Dedicated Parser (Prospective medium 1005002)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:04.567Z",
+      "crawledAt": "2026-12-24T10:29:47.343Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2219,9 +2219,10 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://job.stadtluzern.ch/stellen/stadtluzern/offene-stellen/sozialpaedagog-in-schueler-innen-wohngruppe-kinder-und-jugendsiedlung-utenberg/3495dc5e-e868-444e-9998-ee50166c8e8c",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "sozialpadagog-in-schuler-innen-wohngruppe-kinder-und-jugendsiedlung-utenberg-80-stadt"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "sozialpadagog-in-schuler-innen-wohngruppe-kinder-und-jugendsiedlung-utenberg-80-stadt"
@@ -2233,34 +2234,31 @@
           "sozialpadagog-in-schuler-innen-wohngruppe-kinder-und-jugendsiedlung-utenberg-80-stadt"
         ]
       },
-      "previousSlugs": [
-        "sozialpadagog-in-schuler-innen-wohngruppe-kinder-und-jugendsiedlung-utenberg-80-stadt"
-      ],
-      "salaryMin": 55600,
-      "salaryMax": 84800,
+      "firstSeenAt": "2026-12-23T22:53:04.567Z",
+      "salaryMin": 60800,
+      "salaryMax": 98000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 55600,
-          "maxValue": 84800,
+          "minValue": 60800,
+          "maxValue": 98000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:53:04.567Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:53:04.567Z"
+      "validThrough": "2027-03-24T10:29:47.343Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadt-luzern-4dca9e992968",
       "slug": "teamleiter-in-stationare-kinder-e-jugendwohngruppe-in-der-kinder-e-jugendsiedlung-utenberg-80-90-stadt-luzern",
       "slugByLocale": {
-        "de": "teamleiter-in-stationare-kinder-und-jugendwohngruppe-in-der-kinder-und-jugendsiedlung",
         "it": "teamleiter-in-stationare-kinder-e-jugendwohngruppe-in-der-kinder-e-jugendsiedlung-utenberg-80-90-stadt-luzern",
         "en": "team-leader-of-the-inpatient-children-s-and-youth-residential-group-at-the-utenberg-children-s-and-youth-housing-estate",
+        "de": "teamleiter-in-stationare-kinder-und-jugendwohngruppe-in-der-kinder-und-jugendsiedlung",
         "fr": "chef-d-equipe-du-groupe-residentiel-pour-enfants-et-jeunes-hospitalises-au-lotissement-pour-enfants-et-jeunes-d-utenberg"
       },
       "company": "Stadt Luzern",
@@ -2268,24 +2266,25 @@
       "companyDomain": "stadtluzern.ch",
       "title": "Teamleiter*in stationäre Kinder- und Jugendwohngruppe in der Kinder- und Jugendsiedlung Utenberg (80-90 %)",
       "titleByLocale": {
-        "de": "Teamleiter*in stationäre Kinder- und Jugendwohngruppe in der Kinder- und Jugendsiedlung Utenberg (80-90 %)",
         "it": "Capo squadra del gruppo residenziale per bambini e giovani in regime di ricovero presso il complesso residenziale per bambini e giovani di Utenberg (80-90%)",
         "en": "Team leader of the inpatient children's and youth residential group at the Utenberg Children's and Youth Housing Estate (80-90%)",
+        "de": "Teamleiter*in stationäre Kinder- und Jugendwohngruppe in der Kinder- und Jugendsiedlung Utenberg (80-90 %)",
         "fr": "Chef d'équipe du groupe résidentiel pour enfants et jeunes hospitalisés au lotissement pour enfants et jeunes d'Utenberg (80-90 %)"
       },
       "description": "Wir setzen auf Nähe und Offenheit: Bei der Stadtverwaltung leben wir die Du-Kultur – bereits im Bewerbungsprozess.\nMöchtest du deine konstruktive und offene Art bei der Arbeit mit Kindern, Jugendlichen und Eltern einbringen? Und mit deinem Führungstalent einen Beitrag zur Entwicklung der Institution leisten? Wir freuen uns auf deine Bewerbung.\n\n## Deine Aufgaben\n• Du hast die umfassende Fallverantwortung für sieben Kinder, Jugendliche und junge Erwachsene mit Einbezug deren Lebens- und Entwicklungsräume, weiter führst du die jeweiligen Standortgespräche\n• Du coachst deine Mitarbeitenden der Wohngruppe in der Elternzusammenarbeit mit systemischem Fokus\n• Du führst, unterstützt und qualifizierst in Personalprozessen\n• Du übernimmst die Qualitätssicherung innerhalb des Angebotes\n• Du arbeitest im Kadergremium und in Fachgruppen und prägst damit die Weiterentwicklung der Institution mit.\n• Du führst Teamsitzungen, wirkst mit an Supervisionen sowie systemischer und psychiatrischer Fach- und Fallberatung.\n• Du begleitest angehende Sozialpädagog*innen während der Ausbildung.\n\n## Dein Profil\n• Studium in Sozialpädagogik/Soziale Arbeit (FH/HF) oder vergleichbare Ausbildung\n• Berufserfahrung im stationären Bereich\n• Du hast bereits eine Führungsausbildung oder hast Interesse eine zu absolvieren.\n• Als vertrauenswürdige Person begegnest du den Menschen wertschätzend und gestaltest Beziehungen engagiert und klar.\n• Bei Konflikten agierst du besonnen und entscheidungsfreudig.\n• Du arbeitest lösungsorientiert und gehst auch herausfordernde Situationen mit einer Prise Humor an.\n• Du übernimmst gerne Verantwortung und es macht dir Freude in der Führung wie auch in der Sozialpädagogik zu arbeiten.\n• Neben Bürotagen schätzt du auch unregelmässige Arbeitszeiten (Abend-, einige Nacht- und wenige Wochenenddienste).\n\n## Weiteres zur Stelle\nWeitere Informationen findest du auf unserer Webseite.\nDie Kinder- und Jugendsiedlung Utenberg beschäftigt rund 90 Mitarbeitende. Wir unterstützen mit Betreuungs- und Wohnangeboten rund 70 Kinder, Jugendliche und Familien in ihrer Entwicklung, damit sie ein selbstbestimmtes Leben führen können.\nLohn\nFachbereichsleiter*in 1, Lohnklassen 13-15\n\"Lohnsystem der Stadt\"\nFamilienfreundlich\nMutterschaftsurlaub:\n16 Wochen, 100 % bezahlt.\nVaterschaftsurlaub:\n20 bezahlte Tage\nZusätzlich besteht die Möglichkeit von Elternurlaub und einer Pensenreduktion.\nFamilienzulagen\nBesondere Familienzulage von Fr. 300.– pro Monat zusätzlich zu den Kinder-/Ausbildungszulagen, abhängig vom Beschäftigungsgrad.\nPensionskasse\nVon den Pensionskassenbeiträgen übernehmen die Stadt Luzern 62 % und die Arbeitnehmenden 38 %.\nÖV\nBezugsmöglichkeit eines bis zu 50 % verbilligten Jahrespassepartouts der Zone 10.\nGratis Nextbike-Mitgliedschaft\nUrlaub\nJe nach Alter 25 oder mehr Ferientage\n15 bezahlte Feiertage\nWeiterbildung\nBreites internes Kursangebot\nUnterstützung bei externen Weiterbildungen\nSinnstiftend\nGemeinsam gestalten wir Luzern. Bringe dich ein.\nWeitere Vorteile\nÜber 2000 Mitarbeitende, 1200 Lehrpersonen und über 60 Lernende in 12 Berufen: Die Stadt Luzern ist eine der grössten Arbeitgeberinnen der Region – und gleichzeitig nahbar und sympathisch. Gemeinsam engagieren wir uns für die Stadt und die Bevölkerung. Dabei bieten wir viel Gestaltungsspielraum und leben ein unkompliziertes Miteinander. Wir fördern mobiles Arbeiten sowie die interne und externe Weiterbildung. Und: Die Vereinbarkeit von Familie und Beruf ist uns ein Kernanliegen.",
       "descriptionByLocale": {
-        "de": "Wir setzen auf Nähe und Offenheit: Bei der Stadtverwaltung leben wir die Du-Kultur – bereits im Bewerbungsprozess.\nMöchtest du deine konstruktive und offene Art bei der Arbeit mit Kindern, Jugendlichen und Eltern einbringen? Und mit deinem Führungstalent einen Beitrag zur Entwicklung der Institution leisten? Wir freuen uns auf deine Bewerbung.\n\n## Deine Aufgaben\n• Du hast die umfassende Fallverantwortung für sieben Kinder, Jugendliche und junge Erwachsene mit Einbezug deren Lebens- und Entwicklungsräume, weiter führst du die jeweiligen Standortgespräche\n• Du coachst deine Mitarbeitenden der Wohngruppe in der Elternzusammenarbeit mit systemischem Fokus\n• Du führst, unterstützt und qualifizierst in Personalprozessen\n• Du übernimmst die Qualitätssicherung innerhalb des Angebotes\n• Du arbeitest im Kadergremium und in Fachgruppen und prägst damit die Weiterentwicklung der Institution mit.\n• Du führst Teamsitzungen, wirkst mit an Supervisionen sowie systemischer und psychiatrischer Fach- und Fallberatung.\n• Du begleitest angehende Sozialpädagog*innen während der Ausbildung.\n\n## Dein Profil\n• Studium in Sozialpädagogik/Soziale Arbeit (FH/HF) oder vergleichbare Ausbildung\n• Berufserfahrung im stationären Bereich\n• Du hast bereits eine Führungsausbildung oder hast Interesse eine zu absolvieren.\n• Als vertrauenswürdige Person begegnest du den Menschen wertschätzend und gestaltest Beziehungen engagiert und klar.\n• Bei Konflikten agierst du besonnen und entscheidungsfreudig.\n• Du arbeitest lösungsorientiert und gehst auch herausfordernde Situationen mit einer Prise Humor an.\n• Du übernimmst gerne Verantwortung und es macht dir Freude in der Führung wie auch in der Sozialpädagogik zu arbeiten.\n• Neben Bürotagen schätzt du auch unregelmässige Arbeitszeiten (Abend-, einige Nacht- und wenige Wochenenddienste).\n\n## Weiteres zur Stelle\nWeitere Informationen findest du auf unserer Webseite.\nDie Kinder- und Jugendsiedlung Utenberg beschäftigt rund 90 Mitarbeitende. Wir unterstützen mit Betreuungs- und Wohnangeboten rund 70 Kinder, Jugendliche und Familien in ihrer Entwicklung, damit sie ein selbstbestimmtes Leben führen können.\nLohn\nFachbereichsleiter*in 1, Lohnklassen 13-15\n\"Lohnsystem der Stadt\"\nFamilienfreundlich\nMutterschaftsurlaub:\n16 Wochen, 100 % bezahlt.\nVaterschaftsurlaub:\n20 bezahlte Tage\nZusätzlich besteht die Möglichkeit von Elternurlaub und einer Pensenreduktion.\nFamilienzulagen\nBesondere Familienzulage von Fr. 300.– pro Monat zusätzlich zu den Kinder-/Ausbildungszulagen, abhängig vom Beschäftigungsgrad.\nPensionskasse\nVon den Pensionskassenbeiträgen übernehmen die Stadt Luzern 62 % und die Arbeitnehmenden 38 %.\nÖV\nBezugsmöglichkeit eines bis zu 50 % verbilligten Jahrespassepartouts der Zone 10.\nGratis Nextbike-Mitgliedschaft\nUrlaub\nJe nach Alter 25 oder mehr Ferientage\n15 bezahlte Feiertage\nWeiterbildung\nBreites internes Kursangebot\nUnterstützung bei externen Weiterbildungen\nSinnstiftend\nGemeinsam gestalten wir Luzern. Bringe dich ein.\nWeitere Vorteile\nÜber 2000 Mitarbeitende, 1200 Lehrpersonen und über 60 Lernende in 12 Berufen: Die Stadt Luzern ist eine der grössten Arbeitgeberinnen der Region – und gleichzeitig nahbar und sympathisch. Gemeinsam engagieren wir uns für die Stadt und die Bevölkerung. Dabei bieten wir viel Gestaltungsspielraum und leben ein unkompliziertes Miteinander. Wir fördern mobiles Arbeiten sowie die interne und externe Weiterbildung. Und: Die Vereinbarkeit von Familie und Beruf ist uns ein Kernanliegen.",
         "it": "Ci concentriamo sulla prossimità e l'apertura: All'amministrazione comunale viviamo la du-culture – già nel processo di applicazione.\nVolete contribuire al vostro modo costruttivo e aperto di lavorare con bambini, giovani e genitori? E con il tuo talento di leadership per contribuire allo sviluppo dell'istituzione? Attendiamo con ansia la vostra applicazione.\n\n## I tuoi compiti\n• Hai la completa responsabilità dei casi per sette bambini, adolescenti e giovani adulti per quanto riguarda i loro spazi di vita e di sviluppo, continui le rispettive discussioni sulla posizione\n• Tu istruisci i tuoi dipendenti nel gruppo residenziale in collaborazione con i genitori con un focus sistemico\n• Guida, supporto e qualifica nei processi del personale\n• Si assume la garanzia di qualità all'interno dell'offerta\n• Lavorate nel consiglio di amministrazione e in gruppi specializzati e formate così l'ulteriore sviluppo dell'istituzione.\n• Potrai condurre riunioni di squadra, partecipare alla supervisione e specialista sistemico e psichiatrico e consulenza caso.\n• Si accompagnano potenziali pedagoghi sociali durante la formazione.\n\n## Il tuo profilo\n• Studi sull'educazione sociale/lavoro sociale (FH/HF) o formazione comparabile\n• Esperienza professionale nel settore stazionario\n• Hai già una formazione di leadership o sei interessato a completarne uno.\n• Come persona degna di fiducia, incontri persone in modo apprezzativo e crei relazioni che sono impegnate e chiare.\n• Nei conflitti, agisci con calma e con decisione.\n• Si lavora orientata alla soluzione e anche affrontare situazioni difficili con un pizzico di umorismo.\n• Ti piace assumerti la responsabilità e godere di lavorare nella leadership e nell'educazione sociale.\n• Oltre ai giorni di ufficio, apprezzi anche le ore di lavoro irregolari (settimana, qualche notte e pochi servizi di fine settimana).\n\n## Altro sul posto\nUlteriori informazioni sono disponibili sul nostro sito web.\nL'Utenberg Children's and Youth Settlement impiega circa 90 persone. Con i servizi di assistenza all'infanzia e all'alloggio, sosteniamo circa 70 bambini, giovani e famiglie nel loro sviluppo in modo che possano condurre una vita autodeterminata.\nSalari\nDipartimento manager 1, classi salariali 13-15\n\"Il sistema delle acque della città\"\nFamiglia amichevole\ncongedo di maternità:\n16 settimane, pagata al 100%.\ncongedo di paternità:\n20 giorni pagati\nInoltre, vi è la possibilità di congedo parentale e una riduzione della pena.\nAssegni familiari\nIndennità speciale di famiglia di p. 300.– al mese oltre agli assegni di istruzione/bambino, a seconda del livello di occupazione.\nFondo pensioni\nTra i contributi pensionistici, la Città di Lucerna versa il 62 % e i dipendenti il 38 %.\nPSO\nPossibilità di acquisto di una zona 10 abbonamento annuale con uno sconto fino al 50%\nFree Nextbike Membership\nVacanze\nA seconda dell'età 25 o più giorni di vacanza\n15 giorni\nFormazione\nAmpia offerta di corsi interni\nSupporto per la formazione esterna\nSignificato\nInsieme formiamo Lucerna. Fatti coinvolgere.\nAltri vantaggi\nOltre 2000 dipendenti, 1200 insegnanti e oltre 60 studenti in 12 professioni: La città di Lucerna è uno dei maggiori datori di lavoro della regione – e allo stesso tempo si avvicina e simpatica. Insieme ci impegniamo per la città e la popolazione. Offriamo molta libertà creativa e viviamo una collaborazione semplice. Promuoviamo il lavoro mobile così come la formazione interna ed esterna. E: La compatibilità della famiglia e del lavoro è una preoccupazione fondamentale per noi.",
         "en": "We focus on proximity and openness: At the city administration we live the du-culture – already in the application process.\nWould you like to contribute your constructive and open way of working with children, young people and parents? And with your leadership talent to contribute to the development of the institution? We look forward to your application.\n\n## Your tasks\n• You have the comprehensive case responsibility for seven children, adolescents and young adults with regard to their living and development spaces, you continue the respective location discussions\n• You coach your employees in the residential group in parental cooperation with a systemic focus\n• You lead, support and qualify in personnel processes\n• You take over the quality assurance within the offer\n• You work on the board of directors and in specialist groups and thus shape the further development of the institution.\n• You will lead team meetings, participate in supervision and systemic and psychiatric specialist and case counselling.\n• You accompany prospective social pedagogues during training.\n\n## Your profile\n• Studies in Social Education/Social Work (FH/HF) or comparable training\n• Professional experience in the stationary sector\n• You already have a leadership education or are interested in completing one.\n• As a trustworthy person, you meet people in an appreciative way and create relationships that are committed and clear.\n• In conflicts, you act calmly and decisively.\n• You work solution-oriented and also tackle challenging situations with a pinch of humor.\n• You like to take on responsibility and enjoy working in leadership as well as in social education.\n• In addition to office days, you also appreciate irregular working hours (evening, some night and few weekend services).\n\n## More on the spot\nFurther information can be found on our website.\nThe Utenberg Children's and Youth Settlement employs around 90 people. With childcare and housing services, we support around 70 children, young people and families in their development so that they can lead a self-determined life.\nWages\nDepartment manager 1, wage classes 13-15\n\"Wage system of the city\"\nFamily friendly\nMaternity leave:\n16 weeks, 100% paid.\nPaternity leave:\n20 paid days\nIn addition, there is the possibility of parental leave and a penalty reduction.\nFamily allowances\nSpecial family allowance of Fr. 300.– per month in addition to child/education allowances, depending on the level of employment.\nPension Fund\nOf the pension contributions, the City of Lucerne pays 62 % and the employees 38 %.\nPSOs\nPossibility to purchase a zone 10 annual pass partout with a discount of up to 50%\nFree Nextbike Membership\nHolidays\nDepending on age 25 or more days of holiday\n15 paid holidays\nTraining\nBroad internal course offering\nSupport for external training\nMeaningful\nTogether we shape Lucerne. Get involved.\nOther benefits\nOver 2000 employees, 1200 teachers and over 60 learners in 12 professions: The city of Lucerne is one of the largest employers in the region – and at the same time approachable and sympathetic. Together we are committed to the city and the population. We offer a lot of creative freedom and live an uncomplicated cooperation. We promote mobile working as well as internal and external training. And: The compatibility of family and work is a core concern for us.",
+        "de": "Wir setzen auf Nähe und Offenheit: Bei der Stadtverwaltung leben wir die Du-Kultur – bereits im Bewerbungsprozess.\nMöchtest du deine konstruktive und offene Art bei der Arbeit mit Kindern, Jugendlichen und Eltern einbringen? Und mit deinem Führungstalent einen Beitrag zur Entwicklung der Institution leisten? Wir freuen uns auf deine Bewerbung.\n\n## Deine Aufgaben\n• Du hast die umfassende Fallverantwortung für sieben Kinder, Jugendliche und junge Erwachsene mit Einbezug deren Lebens- und Entwicklungsräume, weiter führst du die jeweiligen Standortgespräche\n• Du coachst deine Mitarbeitenden der Wohngruppe in der Elternzusammenarbeit mit systemischem Fokus\n• Du führst, unterstützt und qualifizierst in Personalprozessen\n• Du übernimmst die Qualitätssicherung innerhalb des Angebotes\n• Du arbeitest im Kadergremium und in Fachgruppen und prägst damit die Weiterentwicklung der Institution mit.\n• Du führst Teamsitzungen, wirkst mit an Supervisionen sowie systemischer und psychiatrischer Fach- und Fallberatung.\n• Du begleitest angehende Sozialpädagog*innen während der Ausbildung.\n\n## Dein Profil\n• Studium in Sozialpädagogik/Soziale Arbeit (FH/HF) oder vergleichbare Ausbildung\n• Berufserfahrung im stationären Bereich\n• Du hast bereits eine Führungsausbildung oder hast Interesse eine zu absolvieren.\n• Als vertrauenswürdige Person begegnest du den Menschen wertschätzend und gestaltest Beziehungen engagiert und klar.\n• Bei Konflikten agierst du besonnen und entscheidungsfreudig.\n• Du arbeitest lösungsorientiert und gehst auch herausfordernde Situationen mit einer Prise Humor an.\n• Du übernimmst gerne Verantwortung und es macht dir Freude in der Führung wie auch in der Sozialpädagogik zu arbeiten.\n• Neben Bürotagen schätzt du auch unregelmässige Arbeitszeiten (Abend-, einige Nacht- und wenige Wochenenddienste).\n\n## Weiteres zur Stelle\nWeitere Informationen findest du auf unserer Webseite.\nDie Kinder- und Jugendsiedlung Utenberg beschäftigt rund 90 Mitarbeitende. Wir unterstützen mit Betreuungs- und Wohnangeboten rund 70 Kinder, Jugendliche und Familien in ihrer Entwicklung, damit sie ein selbstbestimmtes Leben führen können.\nLohn\nFachbereichsleiter*in 1, Lohnklassen 13-15\n\"Lohnsystem der Stadt\"\nFamilienfreundlich\nMutterschaftsurlaub:\n16 Wochen, 100 % bezahlt.\nVaterschaftsurlaub:\n20 bezahlte Tage\nZusätzlich besteht die Möglichkeit von Elternurlaub und einer Pensenreduktion.\nFamilienzulagen\nBesondere Familienzulage von Fr. 300.– pro Monat zusätzlich zu den Kinder-/Ausbildungszulagen, abhängig vom Beschäftigungsgrad.\nPensionskasse\nVon den Pensionskassenbeiträgen übernehmen die Stadt Luzern 62 % und die Arbeitnehmenden 38 %.\nÖV\nBezugsmöglichkeit eines bis zu 50 % verbilligten Jahrespassepartouts der Zone 10.\nGratis Nextbike-Mitgliedschaft\nUrlaub\nJe nach Alter 25 oder mehr Ferientage\n15 bezahlte Feiertage\nWeiterbildung\nBreites internes Kursangebot\nUnterstützung bei externen Weiterbildungen\nSinnstiftend\nGemeinsam gestalten wir Luzern. Bringe dich ein.\nWeitere Vorteile\nÜber 2000 Mitarbeitende, 1200 Lehrpersonen und über 60 Lernende in 12 Berufen: Die Stadt Luzern ist eine der grössten Arbeitgeberinnen der Region – und gleichzeitig nahbar und sympathisch. Gemeinsam engagieren wir uns für die Stadt und die Bevölkerung. Dabei bieten wir viel Gestaltungsspielraum und leben ein unkompliziertes Miteinander. Wir fördern mobiles Arbeiten sowie die interne und externe Weiterbildung. Und: Die Vereinbarkeit von Familie und Beruf ist uns ein Kernanliegen.",
         "fr": "Nous nous concentrons sur la proximité et l'ouverture : À l'administration municipale, nous vivons la du-culture – déjà dans le processus de candidature.\nAimeriez-vous contribuer à votre façon constructive et ouverte de travailler avec les enfants, les jeunes et les parents? Et avec votre talent de leadership pour contribuer au développement de l'institution? Nous attendons avec impatience votre candidature.\n\n## Vos tâches\n• Vous avez la responsabilité globale de sept enfants, adolescents et jeunes adultes en ce qui concerne leurs espaces de vie et de développement, vous continuez les discussions de localisation respectives\n• Vous entraînez vos employés dans le groupe résidentiel en coopération parentale avec un objectif systémique\n• Vous dirigez, soutenez et qualifiez dans les processus de personnel\n• Vous prenez en charge l'assurance qualité dans l'offre\n• Vous travaillez au conseil d'administration et dans des groupes spécialisés et façonnez ainsi le développement ultérieur de l'institution.\n• Vous dirigerez des réunions d'équipe, participerez à la supervision, aux spécialistes systémiques et psychiatriques et au counseling de cas.\n• Vous accompagnez les futurs pédagogues sociaux pendant la formation.\n\n## Votre profil\n• Études en éducation sociale/travail social (FH/HF) ou formation comparable\n• Expérience professionnelle dans le secteur stationnaire\n• Vous avez déjà une formation en leadership ou êtes intéressé à l'achever.\n• En tant que personne digne de confiance, vous rencontrez les gens d'une manière reconnaissante et créez des relations qui sont engagées et claires.\n• Dans les conflits, vous agissez calmement et résolument.\n• Vous travaillez vers une solution et vous affrontez des situations difficiles avec une pincée d'humour.\n• Vous aimez assumer vos responsabilités et vous amusez à travailler dans le leadership ainsi que dans l'éducation sociale.\n• En plus des jours de bureau, vous appréciez également les horaires de travail irréguliers (soir, quelques nuits et quelques services de week-end).\n\n## Plus sur place\nDe plus amples informations sont disponibles sur notre site Web.\nL'établissement pour enfants et jeunes d'Utenberg emploie environ 90 personnes. Grâce aux services de garde d'enfants et de logement, nous soutenons environ 70 enfants, jeunes et familles dans leur développement afin qu'ils puissent mener une vie autonome.\nSalaires\nDirecteur de département 1, classes salariales 13-15\n\"Système de la ville\"\nAdaptation à la famille\nCongé de maternité:\n16 semaines, 100% payé.\nCongé de paternité:\n20 jours payés\nEn outre, le congé parental et la réduction des peines sont possibles.\nAllocations familiales\nAllocation familiale spéciale de 300.– par mois en plus des allocations pour enfants/éducation, selon le niveau d'emploi.\nCaisse des pensions\nSur les cotisations de retraite, la Ville de Lucerne paie 62 % et les salariés 38 %.\nOSP\nPossibilité d'acheter un forfait annuel zone 10 avec un rabais de jusqu'à 50%\nAdhésion gratuite à Nextbike\nVacances\nSelon l'âge de 25 jours ou plus de vacances\n15 jours fériés payés\nFormation\nLarge offre de cours internes\nAppui à la formation externe\nSignifiant\nEnsemble, nous formons Lucerne. S'impliquer.\nAutres prestations\nPlus de 2000 employés, 1200 enseignants et plus de 60 apprenants dans 12 professions : La ville de Lucerne est l'un des plus grands employeurs de la région – et en même temps accessible et sympathique. Ensemble, nous sommes attachés à la ville et à la population. Nous offrons beaucoup de liberté créative et vivons une coopération simple. Nous encourageons le travail mobile ainsi que la formation interne et externe. Et: La compatibilité de la famille et du travail est une préoccupation fondamentale pour nous."
       },
+      "needsRetranslation": false,
       "location": "Luzern",
       "canton": "LU",
       "url": "https://job.stadtluzern.ch/stellen/stadtluzern/offene-stellen/teamleiter-in-stationaere-kinder-und-jugendwohngruppe-in-der-kinder-und-jugendsiedlung-utenberg/e540ac56-4b17-443d-b0a8-db4807ab299f",
       "source": "Stadt Luzern Dedicated Parser (Prospective medium 1005002)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:04.566Z",
+      "crawledAt": "2026-12-24T10:29:47.340Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2304,9 +2303,10 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://job.stadtluzern.ch/stellen/stadtluzern/offene-stellen/teamleiter-in-stationaere-kinder-und-jugendwohngruppe-in-der-kinder-und-jugendsiedlung-utenberg/e540ac56-4b17-443d-b0a8-db4807ab299f",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "teamleiter-in-stationare-kinder-und-jugendwohngruppe-in-der-kinder-und-jugendsiedlung"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "teamleiter-in-stationare-kinder-und-jugendwohngruppe-in-der-kinder-und-jugendsiedlung"
@@ -2318,34 +2318,31 @@
           "teamleiter-in-stationare-kinder-und-jugendwohngruppe-in-der-kinder-und-jugendsiedlung"
         ]
       },
-      "previousSlugs": [
-        "teamleiter-in-stationare-kinder-und-jugendwohngruppe-in-der-kinder-und-jugendsiedlung"
-      ],
-      "salaryMin": 62600,
-      "salaryMax": 95400,
+      "firstSeenAt": "2026-12-23T22:53:04.566Z",
+      "salaryMin": 68400,
+      "salaryMax": 110300,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62600,
-          "maxValue": 95400,
+          "minValue": 68400,
+          "maxValue": 110300,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:53:04.566Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:53:04.566Z"
+      "validThrough": "2027-03-24T10:29:47.340Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadt-luzern-32db6297a6eb",
       "slug": "funzionario-amministrativo-90-100-stadt-luzern-luzern",
       "slugByLocale": {
-        "de": "sachbearbeiter-in-administration-90-100-stadt-luzern-luzern",
         "it": "funzionario-amministrativo-90-100-stadt-luzern-luzern",
         "en": "administrative-officer-90-100-stadt-luzern-luzern",
+        "de": "sachbearbeiter-in-administration-90-100-stadt-luzern-luzern",
         "fr": "responsable-administratif-90-100-stadt-luzern-luzern"
       },
       "company": "Stadt Luzern",
@@ -2353,30 +2350,31 @@
       "companyDomain": "stadtluzern.ch",
       "title": "Sachbearbeiter*in Administration (90 - 100 %)",
       "titleByLocale": {
-        "de": "Sachbearbeiter*in Administration (90 - 100 %)",
         "it": "Funzionario amministrativo (90 - 100%)",
         "en": "Administrative Officer (90 - 100%)",
+        "de": "Sachbearbeiter*in Administration (90 - 100 %)",
         "fr": "Responsable administratif (90 - 100 %)"
       },
       "description": "Wir setzen auf Nähe und Offenheit: Bei der Stadtverwaltung leben wir die Du-Kultur – bereits im Bewerbungsprozess.\nWillst du Büroarbeit in einer sinnstiftenden Tätigkeit verbinden?\n\n## Deine Aufgaben\n• Du unterstützt die Sozialarbeitenden in der administrativen Fallführung im Rahmen der wirtschaftlichen Sozialhilfe für die Klient*innen der Stadt Luzern.\n• Du wirkst bei der Fallaufnahme von Klient*innen mit (inkl. Schalteraufgabe)\n• Du bearbeitest und pflegst Daten in der Betriebssoftware «Tutoris».\n• Die Verarbeitung des täglichen Zahlungsverkehrs erledigst du gewissenhaft und effizient.\n• Allgemeine Controlling-Aufgaben erledigst du exakt und zuverlässig.\n• Du arbeitest mit internen und externen Fachstellen, Sozialversicherungen und Behörden zusammen.\n• Du bringst Interesse an der Ausbildung und Begleitung von Lernenden mit.\n\n## Dein Profil\n• Du verfügst über eine kaufmännische Berufsausbildung.\n• Berufserfahrung in administrativer Betreuung von Klient*innen der wirtschaftlichen Sozialhilfe erleichtern dir den Einstieg.\n• Du hast ein Flair für Zahlen und bist IT-affin.\n• Deine vernetzte und lösungsorientierte Denkweise gehört zu deinen Stärken.\n• Deine Arbeitsweise zeichnet sich durch Sorgfalt sowie Organisation und Struktur aus.\n• Du bist eine offene und flexible Persönlichkeit, arbeitest gerne im Team und hast zuvorkommende und wertschätzende Umgangsformen.\n• Dein Interesse, aktiv Arbeitsprozesse zu optimieren und weiterzuentwickeln, runden dein Profil ab.\nIn den Sozialen Diensten arbeiten über 160 Mitarbeitende für Einwohnerinnen und Einwohner in Notlagen. Wir beraten und unterstützen diese in den Bereichen Existenzsicherung, Erwachsenenschutz sowie der sozialen und beruflichen Integration.\nLohn\nAdministrative*r Sachbearbeiter*in 2, Lohnklassen 7-9\n\"Lohnsystem der Stadt\"\nFamilienfreundlich\nMutterschaftsurlaub:\n16 Wochen, 100 % bezahlt.\nVaterschaftsurlaub:\n20 bezahlte Tage\nZusätzlich besteht die Möglichkeit von Elternurlaub und einer Pensenreduktion.\nFamilienzulagen\nBesondere Familienzulage von Fr. 300.– pro Monat zusätzlich zu den Kinder-/Ausbildungszulagen, abhängig vom Beschäftigungsgrad.\nPensionskasse\nVon den Pensionskassenbeiträgen übernehmen die Stadt Luzern 62 % und die Arbeitnehmenden 38 %.\nÖV\nBezugsmöglichkeit eines bis zu 50 % verbilligten Jahrespassepartouts der Zone 10.\nGratis Nextbike-Mitgliedschaft\nUrlaub\nJe nach Alter 25 oder mehr Ferientage\n15 bezahlte Feiertage\nWeiterbildung\nBreites internes Kursangebot\nUnterstützung bei externen Weiterbildungen\nMobil, flexibles Arbeiten\nMobiles, flexibles Arbeiten wird unterstützt.\nSinnstiftend\nGemeinsam gestalten wir Luzern. Bringe dich ein.\nWeitere Vorteile\nÜber 2000 Mitarbeitende, 1200 Lehrpersonen und über 60 Lernende in 12 Berufen: Die Stadt Luzern ist eine der grössten Arbeitgeberinnen der Region – und gleichzeitig nahbar und sympathisch. Gemeinsam engagieren wir uns für die Stadt und die Bevölkerung. Dabei bieten wir viel Gestaltungsspielraum und leben ein unkompliziertes Miteinander. Wir fördern mobiles Arbeiten sowie die interne und externe Weiterbildung. Und: Die Vereinbarkeit von Familie und Beruf ist uns ein Kernanliegen.",
       "descriptionByLocale": {
-        "de": "Wir setzen auf Nähe und Offenheit: Bei der Stadtverwaltung leben wir die Du-Kultur – bereits im Bewerbungsprozess.\nWillst du Büroarbeit in einer sinnstiftenden Tätigkeit verbinden?\n\n## Deine Aufgaben\n• Du unterstützt die Sozialarbeitenden in der administrativen Fallführung im Rahmen der wirtschaftlichen Sozialhilfe für die Klient*innen der Stadt Luzern.\n• Du wirkst bei der Fallaufnahme von Klient*innen mit (inkl. Schalteraufgabe)\n• Du bearbeitest und pflegst Daten in der Betriebssoftware «Tutoris».\n• Die Verarbeitung des täglichen Zahlungsverkehrs erledigst du gewissenhaft und effizient.\n• Allgemeine Controlling-Aufgaben erledigst du exakt und zuverlässig.\n• Du arbeitest mit internen und externen Fachstellen, Sozialversicherungen und Behörden zusammen.\n• Du bringst Interesse an der Ausbildung und Begleitung von Lernenden mit.\n\n## Dein Profil\n• Du verfügst über eine kaufmännische Berufsausbildung.\n• Berufserfahrung in administrativer Betreuung von Klient*innen der wirtschaftlichen Sozialhilfe erleichtern dir den Einstieg.\n• Du hast ein Flair für Zahlen und bist IT-affin.\n• Deine vernetzte und lösungsorientierte Denkweise gehört zu deinen Stärken.\n• Deine Arbeitsweise zeichnet sich durch Sorgfalt sowie Organisation und Struktur aus.\n• Du bist eine offene und flexible Persönlichkeit, arbeitest gerne im Team und hast zuvorkommende und wertschätzende Umgangsformen.\n• Dein Interesse, aktiv Arbeitsprozesse zu optimieren und weiterzuentwickeln, runden dein Profil ab.\nIn den Sozialen Diensten arbeiten über 160 Mitarbeitende für Einwohnerinnen und Einwohner in Notlagen. Wir beraten und unterstützen diese in den Bereichen Existenzsicherung, Erwachsenenschutz sowie der sozialen und beruflichen Integration.\nLohn\nAdministrative*r Sachbearbeiter*in 2, Lohnklassen 7-9\n\"Lohnsystem der Stadt\"\nFamilienfreundlich\nMutterschaftsurlaub:\n16 Wochen, 100 % bezahlt.\nVaterschaftsurlaub:\n20 bezahlte Tage\nZusätzlich besteht die Möglichkeit von Elternurlaub und einer Pensenreduktion.\nFamilienzulagen\nBesondere Familienzulage von Fr. 300.– pro Monat zusätzlich zu den Kinder-/Ausbildungszulagen, abhängig vom Beschäftigungsgrad.\nPensionskasse\nVon den Pensionskassenbeiträgen übernehmen die Stadt Luzern 62 % und die Arbeitnehmenden 38 %.\nÖV\nBezugsmöglichkeit eines bis zu 50 % verbilligten Jahrespassepartouts der Zone 10.\nGratis Nextbike-Mitgliedschaft\nUrlaub\nJe nach Alter 25 oder mehr Ferientage\n15 bezahlte Feiertage\nWeiterbildung\nBreites internes Kursangebot\nUnterstützung bei externen Weiterbildungen\nMobil, flexibles Arbeiten\nMobiles, flexibles Arbeiten wird unterstützt.\nSinnstiftend\nGemeinsam gestalten wir Luzern. Bringe dich ein.\nWeitere Vorteile\nÜber 2000 Mitarbeitende, 1200 Lehrpersonen und über 60 Lernende in 12 Berufen: Die Stadt Luzern ist eine der grössten Arbeitgeberinnen der Region – und gleichzeitig nahbar und sympathisch. Gemeinsam engagieren wir uns für die Stadt und die Bevölkerung. Dabei bieten wir viel Gestaltungsspielraum und leben ein unkompliziertes Miteinander. Wir fördern mobiles Arbeiten sowie die interne und externe Weiterbildung. Und: Die Vereinbarkeit von Familie und Beruf ist uns ein Kernanliegen.",
         "it": "Ci concentriamo sulla prossimità e l'apertura: All'amministrazione comunale viviamo la du-culture – già nel processo di applicazione.\nVuoi combinare lavoro in ufficio in un'attività significativa?\n\n## I tuoi compiti\n• Lei sostiene i lavoratori sociali nella gestione dei casi amministrativi nell'ambito dell'assistenza sociale economica per i clienti della città di Lucerna.\n• Partecipa alla registrazione caso di client (compreso il compito di commutazione)\n• Lei modifica e mantiene i dati nel software operativo \"Tutoris\".\n• Il trattamento dei pagamenti giornalieri viene effettuato in modo coscienzioso ed efficiente.\n• I compiti di controllo generali vengono eseguiti con precisione e affidabilità.\n• Lavora con specialisti interni ed esterni, società di assicurazione sociale e autorità.\n• Sei interessato alla formazione e all'accompagnamento degli studenti.\n\n## Il tuo profilo\n• Ha una formazione professionale commerciale.\n• Esperienza professionale nella cura amministrativa dei clienti di benessere economico rende più facile per voi per iniziare.\n• Hai un debole per i numeri e sei affine IT.\n• Il vostro pensiero in rete e orientato alla soluzione è uno dei vostri punti di forza.\n• Il vostro modo di lavorare è caratterizzato da cura, organizzazione e struttura.\n• Sei una personalità aperta e flessibile, godere di lavorare in un team e avere modi cortesi e apprezzati.\n• Il vostro interesse per ottimizzare e sviluppare attivamente i processi di lavoro completa il vostro profilo.\nNei servizi sociali più di 160 dipendenti lavorano per i residenti in emergenze. Noi li consigliamo e li sosteniamo nei settori della sicurezza del sostentamento, della protezione degli adulti e dell'integrazione sociale e professionale.\nSalari\nUfficio amministrativo 2, classi paga 7-9\n\"Il sistema delle acque della città\"\nFamiglia amichevole\ncongedo di maternità:\n16 settimane, pagata al 100%.\ncongedo di paternità:\n20 giorni pagati\nInoltre, vi è la possibilità di congedo parentale e una riduzione della pena.\nAssegni familiari\nIndennità speciale di famiglia di p. 300.– al mese oltre agli assegni di istruzione/bambino, a seconda del livello di occupazione.\nFondo pensioni\nTra i contributi pensionistici, la Città di Lucerna versa il 62 % e i dipendenti il 38 %.\nPSO\nPossibilità di acquisto di una zona 10 abbonamento annuale con uno sconto fino al 50%\nFree Nextbike Membership\nVacanze\nA seconda dell'età 25 o più giorni di vacanza\n15 giorni\nFormazione\nAmpia offerta di corsi interni\nSupporto per la formazione esterna\nLavoro mobile, flessibile\nIl lavoro mobile e flessibile è supportato.\nSignificato\nInsieme formiamo Lucerna. Fatti coinvolgere.\nAltri vantaggi\nOltre 2000 dipendenti, 1200 insegnanti e oltre 60 studenti in 12 professioni: La città di Lucerna è uno dei maggiori datori di lavoro della regione – e allo stesso tempo si avvicina e simpatica. Insieme ci impegniamo per la città e la popolazione. Offriamo molta libertà creativa e viviamo una collaborazione semplice. Promuoviamo il lavoro mobile così come la formazione interna ed esterna. E: La compatibilità della famiglia e del lavoro è una preoccupazione fondamentale per noi.",
         "en": "We focus on proximity and openness: At the city administration we live the du-culture – already in the application process.\nDo you want to combine office work in a meaningful activity?\n\n## Your tasks\n• You support the social workers in administrative case management within the framework of economic social assistance for the clients of the city of Lucerne.\n• You participate in the case recording of clients (including switch task)\n• You edit and maintain data in the operating software \"Tutoris\".\n• The processing of daily payments is done conscientiously and efficiently.\n• General controlling tasks are performed accurately and reliably.\n• You work with internal and external specialists, social insurance companies and authorities.\n• You are interested in training and accompanying learners.\n\n## Your profile\n• You have commercial vocational training.\n• Professional experience in administrative care of economic welfare clients makes it easier for you to get started.\n• You have a flair for numbers and are IT-affine.\n• Your networked and solution-oriented thinking is one of your strengths.\n• Your way of working is characterized by care, organization and structure.\n• You are an open and flexible personality, enjoy working in a team and have courteous and appreciative manners.\n• Your interest in actively optimizing and developing work processes completes your profile.\nIn the social services more than 160 employees work for residents in emergencies. We advise and support them in the areas of livelihood security, adult protection and social and professional integration.\nWages\nAdministrative clerk 2, pay classes 7-9\n\"Wage system of the city\"\nFamily friendly\nMaternity leave:\n16 weeks, 100% paid.\nPaternity leave:\n20 paid days\nIn addition, there is the possibility of parental leave and a penalty reduction.\nFamily allowances\nSpecial family allowance of Fr. 300.– per month in addition to child/education allowances, depending on the level of employment.\nPension Fund\nOf the pension contributions, the City of Lucerne pays 62 % and the employees 38 %.\nPSOs\nPossibility to purchase a zone 10 annual pass partout with a discount of up to 50%\nFree Nextbike Membership\nHolidays\nDepending on age 25 or more days of holiday\n15 paid holidays\nTraining\nBroad internal course offering\nSupport for external training\nMobile, flexible working\nMobile, flexible working is supported.\nMeaningful\nTogether we shape Lucerne. Get involved.\nOther benefits\nOver 2000 employees, 1200 teachers and over 60 learners in 12 professions: The city of Lucerne is one of the largest employers in the region – and at the same time approachable and sympathetic. Together we are committed to the city and the population. We offer a lot of creative freedom and live an uncomplicated cooperation. We promote mobile working as well as internal and external training. And: The compatibility of family and work is a core concern for us.",
+        "de": "Wir setzen auf Nähe und Offenheit: Bei der Stadtverwaltung leben wir die Du-Kultur – bereits im Bewerbungsprozess.\nWillst du Büroarbeit in einer sinnstiftenden Tätigkeit verbinden?\n\n## Deine Aufgaben\n• Du unterstützt die Sozialarbeitenden in der administrativen Fallführung im Rahmen der wirtschaftlichen Sozialhilfe für die Klient*innen der Stadt Luzern.\n• Du wirkst bei der Fallaufnahme von Klient*innen mit (inkl. Schalteraufgabe)\n• Du bearbeitest und pflegst Daten in der Betriebssoftware «Tutoris».\n• Die Verarbeitung des täglichen Zahlungsverkehrs erledigst du gewissenhaft und effizient.\n• Allgemeine Controlling-Aufgaben erledigst du exakt und zuverlässig.\n• Du arbeitest mit internen und externen Fachstellen, Sozialversicherungen und Behörden zusammen.\n• Du bringst Interesse an der Ausbildung und Begleitung von Lernenden mit.\n\n## Dein Profil\n• Du verfügst über eine kaufmännische Berufsausbildung.\n• Berufserfahrung in administrativer Betreuung von Klient*innen der wirtschaftlichen Sozialhilfe erleichtern dir den Einstieg.\n• Du hast ein Flair für Zahlen und bist IT-affin.\n• Deine vernetzte und lösungsorientierte Denkweise gehört zu deinen Stärken.\n• Deine Arbeitsweise zeichnet sich durch Sorgfalt sowie Organisation und Struktur aus.\n• Du bist eine offene und flexible Persönlichkeit, arbeitest gerne im Team und hast zuvorkommende und wertschätzende Umgangsformen.\n• Dein Interesse, aktiv Arbeitsprozesse zu optimieren und weiterzuentwickeln, runden dein Profil ab.\nIn den Sozialen Diensten arbeiten über 160 Mitarbeitende für Einwohnerinnen und Einwohner in Notlagen. Wir beraten und unterstützen diese in den Bereichen Existenzsicherung, Erwachsenenschutz sowie der sozialen und beruflichen Integration.\nLohn\nAdministrative*r Sachbearbeiter*in 2, Lohnklassen 7-9\n\"Lohnsystem der Stadt\"\nFamilienfreundlich\nMutterschaftsurlaub:\n16 Wochen, 100 % bezahlt.\nVaterschaftsurlaub:\n20 bezahlte Tage\nZusätzlich besteht die Möglichkeit von Elternurlaub und einer Pensenreduktion.\nFamilienzulagen\nBesondere Familienzulage von Fr. 300.– pro Monat zusätzlich zu den Kinder-/Ausbildungszulagen, abhängig vom Beschäftigungsgrad.\nPensionskasse\nVon den Pensionskassenbeiträgen übernehmen die Stadt Luzern 62 % und die Arbeitnehmenden 38 %.\nÖV\nBezugsmöglichkeit eines bis zu 50 % verbilligten Jahrespassepartouts der Zone 10.\nGratis Nextbike-Mitgliedschaft\nUrlaub\nJe nach Alter 25 oder mehr Ferientage\n15 bezahlte Feiertage\nWeiterbildung\nBreites internes Kursangebot\nUnterstützung bei externen Weiterbildungen\nMobil, flexibles Arbeiten\nMobiles, flexibles Arbeiten wird unterstützt.\nSinnstiftend\nGemeinsam gestalten wir Luzern. Bringe dich ein.\nWeitere Vorteile\nÜber 2000 Mitarbeitende, 1200 Lehrpersonen und über 60 Lernende in 12 Berufen: Die Stadt Luzern ist eine der grössten Arbeitgeberinnen der Region – und gleichzeitig nahbar und sympathisch. Gemeinsam engagieren wir uns für die Stadt und die Bevölkerung. Dabei bieten wir viel Gestaltungsspielraum und leben ein unkompliziertes Miteinander. Wir fördern mobiles Arbeiten sowie die interne und externe Weiterbildung. Und: Die Vereinbarkeit von Familie und Beruf ist uns ein Kernanliegen.",
         "fr": "Nous nous concentrons sur la proximité et l'ouverture : À l'administration municipale, nous vivons la du-culture – déjà dans le processus de candidature.\nVoulez-vous combiner le travail de bureau dans une activité significative?\n\n## Vos tâches\n• Vous aidez les travailleurs sociaux dans la gestion administrative des dossiers dans le cadre de l'aide sociale économique pour les clients de la ville de Lucerne.\n• Vous participez à l'enregistrement de cas de clients (y compris la tâche de commutation)\n• Vous modifiez et maintenez les données dans le logiciel d'exploitation \"Tutoris\".\n• Le traitement des paiements quotidiens se fait consciencieusement et efficacement.\n• Les tâches générales de contrôle sont exécutées avec précision et fiabilité.\n• Vous travaillez avec des spécialistes internes et externes, des compagnies d'assurance sociale et des autorités.\n• Vous êtes intéressé par la formation et l'accompagnement des apprenants.\n\n## Votre profil\n• Vous avez une formation professionnelle commerciale.\n• L'expérience professionnelle dans les soins administratifs des clients de bien-être économique vous permet de commencer plus facilement.\n• Vous avez un flair pour les chiffres et êtes IT-affine.\n• Votre pensée en réseau et orientée vers la solution est l'une de vos forces.\n• Votre façon de travailler est caractérisée par les soins, l'organisation et la structure.\n• Vous êtes une personnalité ouverte et flexible, aimez travailler en équipe et avez des manières courtoises et reconnaissantes.\n• Votre intérêt à optimiser et développer activement les processus de travail complète votre profil.\nDans les services sociaux, plus de 160 employés travaillent pour les résidents en situation d'urgence. Nous les conseillons et les soutenons dans les domaines de la sécurité des moyens de subsistance, de la protection des adultes et de l'intégration sociale et professionnelle.\nSalaires\nCommis administratif 2, classes de paye 7-9\n\"Système de la ville\"\nAdaptation à la famille\nCongé de maternité:\n16 semaines, 100% payé.\nCongé de paternité:\n20 jours payés\nEn outre, le congé parental et la réduction des peines sont possibles.\nAllocations familiales\nAllocation familiale spéciale de 300.– par mois en plus des allocations pour enfants/éducation, selon le niveau d'emploi.\nCaisse des pensions\nSur les cotisations de retraite, la Ville de Lucerne paie 62 % et les salariés 38 %.\nOSP\nPossibilité d'acheter un forfait annuel zone 10 avec un rabais de jusqu'à 50%\nAdhésion gratuite à Nextbike\nVacances\nSelon l'âge de 25 jours ou plus de vacances\n15 jours fériés payés\nFormation\nLarge offre de cours internes\nAppui à la formation externe\nTravail mobile et flexible\nUn travail mobile et flexible est pris en charge.\nSignifiant\nEnsemble, nous formons Lucerne. S'impliquer.\nAutres prestations\nPlus de 2000 employés, 1200 enseignants et plus de 60 apprenants dans 12 professions : La ville de Lucerne est l'un des plus grands employeurs de la région – et en même temps accessible et sympathique. Ensemble, nous sommes attachés à la ville et à la population. Nous offrons beaucoup de liberté créative et vivons une coopération simple. Nous encourageons le travail mobile ainsi que la formation interne et externe. Et: La compatibilité de la famille et du travail est une préoccupation fondamentale pour nous."
       },
+      "needsRetranslation": false,
       "location": "Luzern",
       "canton": "LU",
       "url": "https://job.stadtluzern.ch/stellen/stadtluzern/offene-stellen/sachbearbeiter-in-administration/e7ce1e27-0f52-4a99-b122-50726a9d7e42",
       "source": "Stadt Luzern Dedicated Parser (Prospective medium 1005002)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:53:04.549Z",
+      "crawledAt": "2026-12-24T10:29:47.315Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "6003",
-      "streetAddress": "Hirschengraben 17",
+      "streetAddress": "Obergrundstrasse 3",
       "category": "Amministrazione Pubblica",
       "contract": "full-time",
       "employmentType": "FULL_TIME",
@@ -2389,26 +2387,7 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://job.stadtluzern.ch/stellen/stadtluzern/offene-stellen/sachbearbeiter-in-administration/e7ce1e27-0f52-4a99-b122-50726a9d7e42",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
-      "salaryMin": 69500,
-      "salaryMax": 106000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:53:04.549Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:53:04.549Z",
+      "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
           "sachbearbeiter-in-administration-90-100-stadt-luzern-luzern"
@@ -2419,7 +2398,27 @@
         "fr": [
           "sachbearbeiter-in-administration-90-100-stadt-luzern-luzern"
         ]
-      }
+      },
+      "previousSlugs": [
+        "sachbearbeiter-in-administration-90-100-stadt-luzern-luzern"
+      ],
+      "firstSeenAt": "2026-12-23T22:53:04.549Z",
+      "salaryMin": 76000,
+      "salaryMax": 122500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 76000,
+          "maxValue": 122500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-24T10:29:47.315Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }
