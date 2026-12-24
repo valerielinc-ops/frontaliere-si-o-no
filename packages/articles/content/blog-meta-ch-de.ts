@@ -1493,7 +1493,7 @@ const blogMetaChDe: Record<string, string> = {
     'blog.article.ia-cambia-lavoro-ma-non-sostituisce-persone.excerpt': 'Adecco-Präsident Denis Machuel sagt, dass künstliche Intelligenz (KI) Menschen nicht ersetzt, sondern ihnen hilft, besser zu arbeiten.',
     'blog.article.ia-cambia-lavoro-ma-non-sostituisce-persone.imageAlt': 'Ein Manager spricht über AI und Arbeit in der Schweiz',
     'blog.article.terzo-pilastro-3a-vantaggi-canton-ginevra.title': 'Dritte Säule 3a: Vorteile für den Kanton Genf',
-    'blog.article.terzo-pilastro-3a-vantaggi-canton-ginevra.excerpt': 'Das neue Abkommen zwischen der Schweiz und Italien für Grenzgänger sieht die Schaffung eines einheitlichen Steuersystems vor.',
+    'blog.article.terzo-pilastro-3a-vantaggi-canton-ginevra.excerpt': 'Säule 3a und Quellensteuer: wann der Abzug verlangt werden muss und warum das Abkommen Italien–Schweiz Genf nicht betrifft.',
     'blog.article.terzo-pilastro-3a-vantaggi-canton-ginevra.imageAlt': 'Genf, Hauptstadt des Kantons Genf',
     'blog.article.chiude-bachmann-krawatten-zurigo.title': 'Mehr. Nach 70 Jahren wird die letzte Krawattenfabrik der Schweiz geschlossen',
     'blog.article.chiude-bachmann-krawatten-zurigo.excerpt': 'Bachmann Krawatten aus Zürich Oerlikon hat Konkurs angemeldet und die elf Mitarbeiter arbeitslos gemacht.',

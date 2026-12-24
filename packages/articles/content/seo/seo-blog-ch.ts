@@ -19110,16 +19110,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
 
   'blog-terzo-pilastro-3a-vantaggi-canton-ginevra': {
     title: 'Terzo pilastro 3a: vantaggi per il Canton Ginevra',
-    description: 'La nuova convenzione tra la Svizzera e l\'Italia per i frontalieri prevede la creazione di un regime di imposta unico.',
+    description: 'Pilastro 3a e imposta alla fonte: quando va chiesta la deduzione. L\'Accordo Italia-Svizzera non riguarda Ginevra.',
     keywords: 'frontalieri, ticino, svizzera, italia, terzo, pilastro, vantaggi, canton',
     ogTitle: 'Terzo pilastro 3a: vantaggi per il Canton Ginevra',
-    ogDescription: 'La nuova convenzione tra la Svizzera e l\'Italia per i frontalieri prevede la creazione di un regime di imposta unico.',
+    ogDescription: 'Pilastro 3a e imposta alla fonte: quando va chiesta la deduzione. L\'Accordo Italia-Svizzera non riguarda Ginevra.',
     canonicalPath: '/articoli-svizzera/terzo-pilastro-3a-vantaggi-canton-ginevra/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Terzo pilastro 3a: vantaggi per il Canton Ginevra",
-      "description": "La nuova convenzione tra la Svizzera e l'Italia per i frontalieri prevede la creazione di un regime di imposta unico.",
+      "description": "Pilastro 3a e imposta alla fonte: quando va chiesta la deduzione. L'Accordo Italia-Svizzera non riguarda Ginevra.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -25226,16 +25226,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
 
   'blog-premi-cassa-malati-lamal-2026-cantone-bern': {
     title: 'LAMal nel Cantone Berna: guida ai premi e sussidi',
-    description: 'I premi LAMal nel Cantone Berna sono soggetti a differenze rispetto ad altri cantoni svizzeri. Ecco cosa sapere sulla franchigia ottimale, sul cambio cassa.',
+    description: 'I premi LAMal nel Cantone Berna sono soggetti a differenze rispetto ad altri cantoni svizzeri. Ecco cosa sapere su franchigia e cambio cassa.',
     keywords: 'frontalieri, ticino, svizzera, italia, lamal, cantone, berna, premi',
     ogTitle: 'Guida ai premi LAMal nel Cantone Berna',
-    ogDescription: 'I premi LAMal nel Cantone Berna sono soggetti a differenze rispetto ad altri cantoni svizzeri. Ecco cosa sapere sulla franchigia ottimale, sul cambio cassa e sui sussidi disponibili.',
+    ogDescription: 'I premi LAMal nel Cantone Berna sono soggetti a differenze rispetto ad altri cantoni svizzeri. Ecco cosa sapere su franchigia, cambio cassa e sussidi.',
     canonicalPath: '/articoli-svizzera/premi-cassa-malati-lamal-2026-cantone-bern/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "LAMal nel Cantone Berna: guida ai premi e sussidi",
-      "description": "I premi LAMal nel Cantone Berna sono soggetti a differenze rispetto ad altri cantoni svizzeri. Ecco cosa sapere sulla franchigia ottimale, sul cambio cassa.",
+      "description": "I premi LAMal nel Cantone Berna sono soggetti a differenze rispetto ad altri cantoni svizzeri. Ecco cosa sapere su franchigia e cambio cassa.",
       "image": {
         "@type": "ImageObject",
         "url": `${BASE_URL}/images/blog/premi-cassa-malati-lamal-2026-cantone-bern.webp`,

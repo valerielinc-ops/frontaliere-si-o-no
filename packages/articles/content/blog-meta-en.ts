@@ -8897,7 +8897,7 @@ const blogMetaEn: Record<string, string> = {
     'blog.article.livigno-s-chanf-in-treno.excerpt': 'A rail link between Livigno and S-chanf could be made in the future.',
     'blog.article.livigno-s-chanf-in-treno.imageAlt': 'A train station in Ticino with trains connecting Livigno and S-chanf.',
     'blog.article.cuoco-frontaliere-ticino-guadagno.title': 'How much does a border cook earn in Ticino?',
-    'blog.article.cuoco-frontaliere-ticino-guadagno.excerpt': 'The New Frontier Agreement of 23/12/2020 provides for frontier workers to be treated similarly to Swiss workers. Here\'s what\'s changing for border cooks in Ticino.',
+    'blog.article.cuoco-frontaliere-ticino-guadagno.excerpt': 'Estimated pay of a cross-border cook in Ticino, and the tax, contribution and health rules for people living in Italy.',
     'blog.article.cuoco-frontaliere-ticino-guadagno.imageAlt': 'View of Lugano from the lake',
     'blog.article.franco-digitale-bns-dice-no.title': 'Digital franc, the SNB says no. What changes for border workers?',
     'blog.article.franco-digitale-bns-dice-no.excerpt': 'The Swiss National Bank will not introduce the digital franc to the general public.',
