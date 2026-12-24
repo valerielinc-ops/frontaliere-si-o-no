@@ -9,6 +9,7 @@
  * Le parole chiave per Google sono nel testo vero: titolo, riassunto e la trascrizione scena per scena.
  */
 import { asyncCssLink } from './htmlTemplate';
+import { SECTION_LEGACY_TI_PATH } from './shared/cantonSection';
 import { buildSeoPageHtml } from './shared/seoPageShell';
 
 export const VIDEO_SITE_ORIGIN = 'https://frontaliereticino.ch';
@@ -67,7 +68,7 @@ const BRAND = 'Frontaliere Ticino';
 const BRAND_MARK = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="22" height="22" aria-hidden="true"><rect x="10" y="10" width="80" height="80" rx="16" fill="#1e293b"/><rect x="22" y="22" width="56" height="20" rx="4" fill="#94a3b8"/><rect x="22" y="52" width="24" height="24" rx="6" fill="#dc2626"/><path d="M34 58v12M28 64h12" stroke="white" stroke-width="3" stroke-linecap="round"/><rect x="54" y="52" width="8" height="24" fill="#16a34a"/><rect x="62" y="52" width="8" height="24" fill="white"/><rect x="70" y="52" width="8" height="24" fill="#dc2626"/></svg>';
 /** Le stesse voci e gli stessi indirizzi della barra del sito. */
 const SITE_TABS = [
-  ['Lavoro', '/cerca-lavoro-ticino/'],
+  ['Lavoro', SECTION_LEGACY_TI_PATH.it],
   ['Calcolatore', '/'],
   ['Confronti', '/compara-servizi/cambio-franco-euro/'],
   ['Fisco &amp; Previdenza', '/tasse-e-pensione/'],
@@ -76,7 +77,7 @@ const SITE_TABS = [
 ] as const;
 const FOOTER_LINKS = [
   ['Video', VIDEO_INDEX_PATH],
-  ['Offerte di lavoro in Ticino', '/cerca-lavoro-ticino/'],
+  ['Offerte di lavoro in Ticino', SECTION_LEGACY_TI_PATH.it],
   ['Chi siamo', '/chi-siamo/'],
   ['Metodologia', '/metodologia/'],
   ['Correzioni', '/correzioni/'],
