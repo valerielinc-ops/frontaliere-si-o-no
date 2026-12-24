@@ -5,6 +5,7 @@ import { CAREER_LANDING_COPY } from '@/build-plugins/careerLandingsCopy';
 import { SECTION_EDITORIAL } from '@/build-plugins/editorialContent';
 import { FRONTALIERE_PILLAR_COPY } from '@/build-plugins/frontalierePillarCopy';
 import { CLINICS, ROCA } from '@/build-plugins/nursingPayFigures';
+import { buildHubClosingHtml, buildHubFaqHtml, buildHubMethodologyHtml } from '@/build-plugins/seoHubsPlugin';
 import { regionWageSentence } from '@/build-plugins/shared/lseSentences';
 import { LSE_WAGES } from '@/build-plugins/shared/lseWages.generated';
 import { DEFAULT_INPUTS } from '@/constants';
@@ -199,5 +200,44 @@ describe('concorsi cantonali, pagina pilastro e hub', () => {
     const hubs = readFileSync('build-plugins/seoHubsPlugin.ts', 'utf8');
     expect(hubs).not.toMatch(/\(22 ?%|13[.,'\\]{0,2}500 (datori|distinct|verschiedene|employeurs)/);
     expect(hubs).toContain('79.384');
+  });
+});
+
+describe('pagine hub: le cifre nel testo stampato, in quattro lingue', () => {
+  const HUBS = ['jobs', 'sectors', 'companies', 'articles'] as const;
+  const net = (gross: number) => Math.round(calculateSimulation({ ...DEFAULT_INPUTS, annualIncomeCHF: gross, frontierWorkerType: 'NEW', expensesIT: [], expensesCH: [], ticinoWithholdingTaxYear: 2026 }).itResident.netIncomeAnnual / 100) * 100;
+  /** Ticino figures of the UST survey, and the calculator profiles with their gross salaries. */
+  const pay = [ticino.total, ...Object.values(ticino.sectors).map((c) => c.chf), ...Object.values(ticino.positions).map((c) => c.chf), 60000, net(60000), 80000, net(80000)];
+  /** Published recognition fees (SERI, Swiss Red Cross, MEBEKO), December 2026. */
+  const fees = [350, 550, 130, 800, 1000];
+  /** Every CHF amount, written before or after the currency, ranges included. */
+  const money = (html: string): number[] => {
+    const number = "\\d+(?:[.,'’ \\u00A0\\u202F]\\d{3})*";
+    const text = html.replace(/<[^>]+>/g, ' ').replace(/&#39;|&apos;/g, "'");
+    const found = [
+      ...text.matchAll(new RegExp(`CHF\\s?(${number})(?:\\s?[-–]\\s?(${number}))?`, 'g')),
+      ...text.matchAll(new RegExp(`(${number})(?:\\s?[-–]\\s?(${number}))?\\s?(?:CHF|franchi|Franken|francs)`, 'g')),
+    ];
+    return found.flatMap((m) => [m[1], m[2]]).filter(Boolean).map((v) => Number(v.replace(/\D/g, '')));
+  };
+  const faqs = (locale: Locale) => HUBS.flatMap((hub) =>
+    [...buildHubFaqHtml(locale, hub).matchAll(/<h3[^>]*>(.*?)<\/h3>\s*<p[^>]*>(.*?)<\/p>/gs)].map((m) => ({ hub, q: m[1], a: m[2] })));
+  const SALARY_QUESTION = /guadagna|stipendi|salar|salary|earn|verdien|Lohn|Löhne|gagne|salaire/i;
+
+  it.each(LOCALES)('%s: le FAQ sugli stipendi usano solo la mediana UST e i netti del calcolatore', (locale) => {
+    const salary = faqs(locale).filter((f) => SALARY_QUESTION.test(f.q));
+    expect(salary.length).toBeGreaterThan(0);
+    for (const { q, a } of salary) {
+      for (const value of money(a)) expect(pay, `${q}: CHF ${value}`).toContain(value);
+      expect(a, q).not.toMatch(/EUR|€/);
+    }
+    expect(salary.flatMap((f) => money(f.a))).toContain(ticino.total);
+  });
+
+  it.each(LOCALES)('%s: nessun altro importo senza fonte in metodo, FAQ e chiusura', (locale) => {
+    const text = HUBS.map((hub) => buildHubMethodologyHtml(locale, hub) + buildHubFaqHtml(locale, hub)).join('\n') + buildHubClosingHtml(locale);
+    for (const value of money(text)) expect([...pay, ...fees], `CHF ${value}`).toContain(value);
+    expect(text).not.toMatch(/(EUR|€)\s?\d|\d\s?(EUR\b|€)/);
+    expect(text).not.toMatch(/[≈~] ?\d+ ?%|60 ?%|\b[39]-(6|13) ?%/);
   });
 });

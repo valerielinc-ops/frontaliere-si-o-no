@@ -596,7 +596,7 @@ const deComparatori: Record<string, string> = {
  'costOfLiving.transport': 'Öffentlicher Verkehr',
  'costOfLiving.health': 'Krankenversicherung',
  'costOfLiving.frontaliereTipTitle': 'Tipp für Grenzgänger',
- 'costOfLiving.frontaliereTip': 'Die meisten Grenzgänger leben in Italien und arbeiten in der Schweiz: verdienen in CHF und geben in EUR aus - das Beste aus beiden Welten. Die Mieten an der italienischen Grenze sind 40-60% niedriger als im Tessin.',
+ 'costOfLiving.frontaliereTip': 'Die meisten Grenzgänger leben in Italien und arbeiten in der Schweiz: verdienen in CHF und geben in EUR aus - das Beste aus beiden Welten. Vergleichen Sie die tatsächlichen Mieten in den für Sie infrage kommenden Gegenden beidseits der Grenze.',
  'costOfLiving.sourcesTitle': 'Datenquellen',
  'costOfLiving.disclaimer': 'Richtpreise basierend auf Durchschnittsdaten von Immobilienportalen und Numbeo. Die tatsächlichen Preise können variieren.',
  'nursery.title': 'Krippenvergleich',
