@@ -6,7 +6,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // eslint-disable-next-line @typescript-eslint/ban-ts-comment
 // @ts-expect-error — plain JS script module, no type declarations.
-import { main, publishVideoPages, resolveVideoPagesMode } from '../scripts/publish-video-pages.mjs';
+import { main, offloadToCdn, publishVideoPages, resolveVideoPagesMode } from '../scripts/publish-video-pages.mjs';
+import { readableNumbers, watchDescription } from '../build-plugins/videoPageShell';
 import { daysAgo } from './helpers/annualReportFixture';
 
 const PAGE = 'https://frontaliereticino.ch/articoli-frontaliere/permesso-g/';
@@ -41,6 +42,8 @@ function run(mode: 'dry' | 'live', overrides: Record<string, unknown> = {}) {
     purge: vi.fn((_urls: string[]) => {}),
     publishSitemap: vi.fn((_dir: string) => true),
     fetchImpl: vi.fn(async (url: string) => new Response(url.endsWith('.mp4') ? MP4 : JPG)),
+    offload: vi.fn((pages: { html: string }[]) => pages.map((page) => page.html)),
+    renderSocialImage: vi.fn(async () => JPG),
   };
   const options = { mode, root, outDir: path.join(root, 'out'), log: () => {}, checkSource: async () => true, ...spies, ...overrides };
   return { spies, result: publishVideoPages(options) };
@@ -75,7 +78,14 @@ describe('publish-video-pages', () => {
     const page = readFileSync(path.join(root, 'out', 'video', `permesso-g-${day}`, 'index.html'), 'utf8');
     expect(page).toContain('"@type":"VideoObject"');
     expect(page).toContain(`https://frontaliereticino.ch/video/permesso-g-${day}/`);
+    // Site stylesheet and header, never the SPA: its live router would replace the page with a 404.
+    expect(page).toContain('/assets/index.css');
+    expect(page).toContain('aria-label="Navigazione principale"');
+    expect(page).not.toContain('index-entry');
+    expect(page).toContain("'video_start'");
     expect(existsSync(path.join(root, 'out', 'video', 'index.html'))).toBe(true);
+    // Too short a description gets a generic site-wide filler appended by the shell.
+    for (const html of [page, readFileSync(path.join(root, 'out', 'video', 'index.html'), 'utf8')]) expect(html).not.toContain('Scopri guide pratiche');
     expect(readFileSync(path.join(root, 'out', 'sitemap-video.xml'), 'utf8')).toContain(`/video/permesso-g-${day}/`);
     expect(spies.upload).not.toHaveBeenCalled();
     expect(spies.publishSitemap).not.toHaveBeenCalled();
@@ -92,6 +102,7 @@ describe('publish-video-pages', () => {
     expect(first.spies.upload.mock.calls.map((call) => call[1])).toEqual([
       `videos/web/${slug}-${MEDIA_SHA8}.mp4`,
       `videos/web/${slug}-${MEDIA_SHA8}.jpg`,
+      `videos/web/${slug}-${MEDIA_SHA8}-og.jpg`,
       `edge/video/${slug}/index.html`,
       'edge/video/index.html',
     ]);
@@ -110,6 +121,22 @@ describe('publish-video-pages', () => {
     expect(second.spies.publishSitemap).not.toHaveBeenCalled();
     expect(second.spies.purge).not.toHaveBeenCalled();
     expect(readFileSync(libraryFile(), 'utf8')).toBe(before);
+  });
+
+  it('points every asset at the CDN, where the apex answers 404', () => {
+    const [html] = offloadToCdn([{
+      relative: 'video/index.html',
+      html: '<!doctype html><html><head><link rel=stylesheet href=/assets/index.css></head><body></body></html>',
+    }]);
+    expect(html).toContain('https://cdn.frontaliereticino.ch/assets/index.css');
+    expect(html).not.toMatch(/(?<![\w.])\/assets\//);
+  }, 60_000);
+
+  it('writes numbers for the reader and a description long enough to stay untouched', () => {
+    expect(readableNumbers('Il 5.3 per cento fino a 148200 franchi nel 2026.')).toBe('Il 5,3 per cento fino a 148.200 franchi nel 2026.');
+    const description = watchDescription({ description: 'Chi richiede il permesso G e a chi si presenta la domanda.', durationMs: 52_000 });
+    expect(description.length).toBeGreaterThanOrEqual(120);
+    expect(description.length).toBeLessThanOrEqual(150);
   });
 
   it('does not record a video whose upload failed, so the next run retries it', async () => {

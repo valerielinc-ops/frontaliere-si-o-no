@@ -25,6 +25,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import { CDN_ASSET_ORIGIN } from '../build-plugins/shared/cdnAssetOffloadRx.mjs';
 import { CDN_BASE, VIDEO_SECTION_PREFIX, videoSectionCdnKey } from '../infra/cloudflare-worker/locale-router.js';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { purgeUrlsInChunks, uploadFile } from './publish-edge-files.mjs';
@@ -58,6 +59,7 @@ export function resolveVideoPagesMode(env = process.env) {
   return VIDEO_PAGES_MODES.includes(raw) ? /** @type {any} */ (raw) : 'off';
 }
 
+const APEX_ASSET_RE = /(?<![\w.@])\/assets\/[\w./-]+\.(?:css|js|mjs|woff2?)/u;
 const sha256 = (data) => createHash('sha256').update(data).digest('hex');
 const cdnUrl = (key) => `${MEDIA_ORIGIN}/${key.replace(/^\//, '')}`;
 
@@ -80,7 +82,45 @@ export function readManifests(dir) {
 async function loadTemplate() {
   // A per-run build id would change every page on every run, and tell the SPA it comes from another build.
   process.env.STATIC_BUILD_ID_META = 'off';
+  process.env.ASSET_CDN = CDN_ASSET_ORIGIN;
   return import('../build-plugins/videoPageShell.ts');
+}
+
+/**
+ * The site's CSS, JS and data exist only on the CDN: on the apex `/assets/` answers 404, and the page shows up
+ * bare. Rewrites the pages the way the other publishers outside the build do, and refuses to return one that
+ * still points at the apex.
+ *
+ * @param {readonly { relative: string, html: string }[]} pages
+ * @returns {string[]}
+ */
+export function offloadToCdn(pages) {
+  if (!pages.length) return [];
+  const stage = mkdtempSync(path.join(os.tmpdir(), 'video-offload-'));
+  try {
+    for (const { relative, html } of pages) {
+      const file = path.join(stage, 'dist', relative);
+      mkdirSync(path.dirname(file), { recursive: true });
+      writeFileSync(file, html);
+    }
+    const list = path.join(stage, 'files.txt');
+    writeFileSync(list, pages.map((page) => page.relative).join('\0'));
+    const result = spawnSync(
+      process.execPath,
+      [path.join(ROOT, 'scripts/offload-generated-images-cdn.mjs'), '--files-from', list],
+      { cwd: stage, env: { ...process.env, CDN_BASE: CDN_ASSET_ORIGIN }, stdio: 'inherit' },
+    );
+    if (result.status !== 0) throw new Error('riscrittura verso il CDN non riuscita');
+    return pages.map(({ relative }) => {
+      const html = readFileSync(path.join(stage, 'dist', relative), 'utf8');
+      // The minifier drops attribute quotes, so `href=/assets/…` has to be caught too.
+      const left = html.match(APEX_ASSET_RE);
+      if (left) throw new Error(`${relative}: resta un riferimento ${left[0]} che sul sito risponde 404`);
+      return html;
+    });
+  } finally {
+    rmSync(stage, { recursive: true, force: true });
+  }
 }
 
 async function fetchBytes(url, fetchImpl) {
@@ -102,12 +142,38 @@ async function firstMatching(urls, accept, fetchImpl) {
   return null;
 }
 
-async function copyMedia(video, { put, fetchImpl }) {
+/**
+ * The 1200×630 preview for social cards: a centre crop of the 9:16 cover would cut its title off. The band with
+ * the title card is enlarged over a blurred copy of the whole cover.
+ */
+export async function socialImageFromCover(cover) {
+  const { default: sharp } = await import('sharp');
+  const { width, height } = await sharp(cover).metadata();
+  const band = await sharp(cover)
+    .extract({ left: 0, top: Math.round(height * 0.155), width, height: Math.round(height * 0.4) })
+    .resize({ height: 630 })
+    .toBuffer();
+  return sharp(cover).resize(1200, 630, { fit: 'cover' }).blur(24).composite([{ input: band }]).jpeg({ quality: 82 }).toBuffer();
+}
+
+async function copyMedia(video, { put, fetchImpl, renderSocialImage, log }) {
   const mp4 = await firstMatching(video.sources.video, (bytes) => sha256(bytes) === video.sha256, fetchImpl);
   const cover = await firstMatching(video.sources.poster, (bytes) => bytes[0] === 0xff && bytes[1] === 0xd8, fetchImpl);
   if (!mp4 || !cover) return false;
-  return put(mp4, videoMediaKey(video.slug, video.sha256, 'mp4'), MEDIA_CACHE_CONTROL)
+  const copied = put(mp4, videoMediaKey(video.slug, video.sha256, 'mp4'), MEDIA_CACHE_CONTROL)
     && put(cover, videoMediaKey(video.slug, video.sha256, 'jpg'), MEDIA_CACHE_CONTROL);
+  if (!copied) return false;
+  // Optional: without it the page declares the cover itself, and the next run tries again.
+  try {
+    const key = videoMediaKey(video.slug, `${video.sha256}`, 'jpg').replace(/\.jpg$/, '-og.jpg');
+    if (put(await renderSocialImage(cover), key, MEDIA_CACHE_CONTROL)) {
+      video.socialImageUrl = cdnUrl(key);
+      video.socialImageSha256 = video.sha256;
+    }
+  } catch (error) {
+    log(`  anteprima social non creata per ${video.slug}: ${error.message}`);
+  }
+  return true;
 }
 
 function defaultPublishSitemap(dir) {
@@ -131,6 +197,8 @@ export async function publishVideoPages({
   upload = uploadFile,
   purge = purgeUrlsInChunks,
   publishSitemap = defaultPublishSitemap,
+  offload = offloadToCdn,
+  renderSocialImage = socialImageFromCover,
 }) {
   const { renderVideoWatchPage, renderVideoIndexPage, videoPagePath } = await loadTemplate();
   const libraryFile = path.join(root, LIBRARY_FILE);
@@ -155,16 +223,19 @@ export async function publishVideoPages({
     file,
     `${JSON.stringify({ schemaVersion: LIBRARY_SCHEMA_VERSION, ...hashes, videos }, null, 2)}\n`,
   );
-  const renderPage = (video, older) => renderVideoWatchPage(video, {
-    related: older.slice(-RELATED_VIDEOS).reverse(),
-    distDir: outDir,
-  });
-  const renderIndex = (videos) => renderVideoIndexPage([...videos].reverse(), { distDir: outDir });
+  const renderPage = (video, older) => renderVideoWatchPage(video, { related: older.slice(-RELATED_VIDEOS).reverse() });
+  const renderIndex = (videos) => renderVideoIndexPage([...videos].reverse());
   const hashes = { indexSha256: library.indexSha256, sitemapSha256: library.sitemapSha256 };
 
+  const pageFile = (pagePath) => `${pagePath.slice(1)}index.html`;
+
   if (mode !== 'live') {
-    merged.forEach((video, index) => write(`${videoPagePath(video.slug).slice(1)}index.html`, renderPage(video, merged.slice(0, index))));
-    write('video/index.html', renderIndex(merged));
+    const pages = merged.map((video, index) => ({
+      relative: pageFile(videoPagePath(video.slug)),
+      html: renderPage(video, merged.slice(0, index)),
+    }));
+    pages.push({ relative: 'video/index.html', html: renderIndex(merged) });
+    offload(pages).forEach((html, index) => write(pages[index].relative, html));
     write('sitemap-video.xml', videoSitemapXml([...merged].reverse(), videoPagePath));
     save(path.join(outDir, 'video-library.json'), merged, {});
     log(`[video-pages] prova: ${merged.length} pagine in ${outDir}, niente caricato`);
@@ -188,36 +259,45 @@ export async function publishVideoPages({
   };
 
   const previousBySource = new Map(library.videos.map((video) => [video.sourceUrl, video]));
-  const published = [];
+  // Media first: a page is written only for a video whose files are on R2.
+  const ready = [];
   for (const candidate of merged) {
     const previous = previousBySource.get(candidate.sourceUrl);
     const video = { ...candidate };
-    const fail = (what) => {
-      failures.push(`${video.slug}: ${what}`);
-      // Keep what is already live; a video that never made it stays out of index and sitemap.
-      if (previous) published.push(previous);
-    };
-    if (video.mediaSha256 !== video.sha256) {
-      if (!(await copyMedia(video, { put, fetchImpl }))) {
-        fail('copia di video e copertina non riuscita');
+    if (video.mediaSha256 !== video.sha256 || video.socialImageSha256 !== video.sha256) {
+      if (!(await copyMedia(video, { put, fetchImpl, renderSocialImage, log }))) {
+        failures.push(`${video.slug}: copia di video e copertina non riuscita`);
+        // Keep what is already live; a video that never made it stays out of index and sitemap.
+        if (previous) ready.push({ video: previous, previous });
         continue;
       }
       video.mediaSha256 = video.sha256;
     }
-    const html = renderPage(video, published);
+    ready.push({ video, previous });
+  }
+
+  const readyVideos = ready.map(({ video }) => video);
+  const htmls = offload(ready.map(({ video }, index) => ({
+    relative: pageFile(videoPagePath(video.slug)),
+    html: renderPage(video, readyVideos.slice(0, index)),
+  })));
+  const published = [];
+  ready.forEach(({ video, previous }, index) => {
+    const html = htmls[index];
     if (sha256(html) !== video.pageSha256) {
       if (!putPage(html, videoPagePath(video.slug))) {
-        fail('pagina non caricata');
-        continue;
+        failures.push(`${video.slug}: pagina non caricata`);
+        if (previous) published.push(previous);
+        return;
       }
       video.pageSha256 = sha256(html);
     }
     published.push(video);
-  }
+  });
   const videos = sortOldestFirst(published);
 
   if (videos.length) {
-    const index = renderIndex(videos);
+    const [index] = offload([{ relative: 'video/index.html', html: renderIndex(videos) }]);
     if (sha256(index) !== hashes.indexSha256) {
       if (putPage(index, `${VIDEO_SECTION_PREFIX}/`)) hashes.indexSha256 = sha256(index);
       else failures.push('indice /video/ non caricato');
