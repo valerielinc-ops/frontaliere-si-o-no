@@ -1,10 +1,10 @@
 /**
  * listend-v1: what closes a job list, the multiplex of today (`control`) or a
  * display unit (`display`), on phones and desktops alike (unlike nav-v1, no
- * phone filter). No list end waits for Remote Config: the arm is asked for when
- * the job board mounts and the first list end of the document takes what is
- * known then. Off, not answered yet, invalid or no display unit = the multiplex
- * and nobody enrolled.
+ * phone filter). The arm is asked for when the job board mounts and each list end
+ * reads it as it comes near the viewport, when the ad would be requested anyway:
+ * nothing waits for Remote Config. Off, not answered yet, invalid or no display
+ * unit = the multiplex and nobody enrolled.
  */
 
 import { AD_SLOTS } from './adsenseSlots';
@@ -27,29 +27,26 @@ export const resolveJobListEndArm = (input: AdExperimentInput): JobListEndArm | 
 /** The arm Remote Config has given so far; null = none (yet). */
 let ready: JobListEndArm | null = null;
 let loading: Promise<void> | null = null;
-/** Fixed by the first list end of the document: a later answer never swaps a unit nor tags anyone. */
-let served: JobListEndArm | null | undefined;
 let tagged = false;
 
-const isEligible = (): boolean => Boolean(AD_SLOTS.JOBLIST_END_DISPLAY.slot)
+/** Whether this list end can be part of the test at all. */
+export const isJobListEndEligible = (): boolean => Boolean(AD_SLOTS.JOBLIST_END_DISPLAY.slot)
   && typeof window !== 'undefined'
   && !hasActiveReaderNoAdsEntitlement()
   && !isLikelyBot();
 
 /** Ask for the arm ahead of the list end, once per document. Tags nobody: nothing was seen yet. */
 export function prepareJobListEndArm(): Promise<void> {
-  if (!isEligible()) return Promise.resolve();
+  if (!isJobListEndEligible()) return Promise.resolve();
   loading ??= readAdExperimentArm(JOBLIST_END_RC_KEYS, resolveJobListEndArm)
     .then((arm) => { ready = arm; })
     .catch(() => {});
   return loading;
 }
 
-/** The arm a list end renders now (null = the multiplex, not enrolled). Never waits. */
+/** The arm a list end renders now (null = the multiplex, not enrolled). */
 export function takeJobListEndArm(): JobListEndArm | null {
-  if (!isEligible()) return null;
-  if (served === undefined) served = ready;
-  return served;
+  return isJobListEndEligible() ? ready : null;
 }
 
 /** Tag the arm a list end has rendered. `ad_exp` holds one value: a visitor enrolled in nav-v1 keeps that one. */
@@ -64,6 +61,5 @@ export async function tagJobListEndArm(arm: JobListEndArm): Promise<void> {
 export function resetJobListEndExperimentForTests(): void {
   ready = null;
   loading = null;
-  served = undefined;
   tagged = false;
 }

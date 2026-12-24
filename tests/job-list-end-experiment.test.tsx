@@ -162,7 +162,7 @@ describe('the unit of each arm', () => {
     expect(banner(container)).toEqual(MULTIPLEX);
   });
 
-  it('never swaps a rendered unit: a late `display` answer changes and tags nothing, also on the next list end', async () => {
+  it('never swaps a rendered unit: a late `display` answer counts from the next list end on', async () => {
     enable('{"display":100}');
     rc.hangs = true;
     const asked = prepareJobListEndArm();
@@ -172,9 +172,10 @@ describe('the unit of each arm', () => {
     await act(async () => { await asked; });
     first.rerender(<JobListEndAd className="mt-4" />);
     expect(banner(first.container)).toEqual(MULTIPLEX);
-    expect(banner(render(<JobListEndAd className="mt-4" />).container)).toEqual(MULTIPLEX);
     await settle();
     expect(setAdExperiment).not.toHaveBeenCalled();
+    expect(banner(render(<JobListEndAd className="mt-4" />).container)).toEqual(DISPLAY);
+    expect(banner(first.container)).toEqual(MULTIPLEX);
   });
 
   it('tags nobody when the arm is known but no list end was rendered', async () => {
@@ -216,6 +217,53 @@ describe('the unit of each arm', () => {
     } finally {
       window.innerWidth = width;
     }
+  });
+});
+
+describe('a list end below the fold', () => {
+  let near: () => void = () => {};
+  beforeEach(() => {
+    vi.stubGlobal('IntersectionObserver', class {
+      constructor(callback: (entries: { isIntersecting: boolean }[]) => void) {
+        near = () => { void act(() => { callback([{ isIntersecting: true }]); }); };
+      }
+      observe() {}
+      disconnect() {}
+    });
+  });
+  afterEach(() => { vi.unstubAllGlobals(); });
+
+  it('takes the arm when it comes near, so a list already there at the first render is enrolled too', async () => {
+    enable('{"display":100}');
+    // The order of the board: the list end renders, then the mount effect asks.
+    const { container } = render(<JobListEndAd className="mt-4" />);
+    await act(async () => { await prepareJobListEndArm(); });
+    await settle();
+    expect(banner(container)).toBeNull();
+    expect(setAdExperiment).not.toHaveBeenCalled();
+    near();
+    await settle();
+    expect(banner(container)).toEqual(DISPLAY);
+    expect(setAdExperiment).toHaveBeenCalledWith('listend-v1:display');
+  });
+
+  it('shows the multiplex and enrols nobody when it is near before the answer', async () => {
+    enable('{"display":100}');
+    rc.hangs = true;
+    void prepareJobListEndArm();
+    const { container } = render(<JobListEndAd className="mt-4" />);
+    near();
+    expect(banner(container)).toEqual(MULTIPLEX);
+    await settle();
+    expect(setAdExperiment).not.toHaveBeenCalled();
+  });
+
+  it('shows the multiplex as it comes near with the flag off', async () => {
+    const { container } = render(<JobListEndAd className="mt-4" />);
+    await act(async () => { await prepareJobListEndArm(); });
+    near();
+    expect(banner(container)).toEqual(MULTIPLEX);
+    expect(setAdExperiment).not.toHaveBeenCalled();
   });
 });
 
