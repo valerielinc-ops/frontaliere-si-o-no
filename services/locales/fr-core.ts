@@ -2564,7 +2564,7 @@ const frCore: Record<string, string> = {
  'salaryQuiz.sector.consulting': 'Conseil',
  'salaryQuiz.sector.healthcare': 'Santé',
  'salaryQuiz.sector.education': 'Éducation',
- 'salaryQuiz.sector.hospitality': 'Hôtellerie-restauration',
+ 'salaryQuiz.sector.hospitality': 'Restauration',
  'salaryQuiz.sector.construction': 'Construction',
  'salaryQuiz.sector.retail': 'Commerce',
  'salaryQuiz.sector.logistics': 'Logistique',

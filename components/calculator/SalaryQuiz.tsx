@@ -33,10 +33,11 @@ export const SECTORS: Record<string, SectorWages> = {
  pharma_biotech: { icon: '🧬', noga: '21', p25: 4455, p50: 5369, p75: 7149, p90: 10188 },
  finance_banking: { icon: '🏦', noga: '64', p25: 6589, p50: 8431, p75: 11577, p90: 17087 },
  engineering: { icon: '⚙️', noga: '71', p25: 5181, p50: 6320, p75: 8199, p90: 10720 },
+ // Cube row "70 Att. di sedi centrali; consul. gest.": the name holds a semicolon.
  consulting: { icon: '📊', noga: '70', p25: 4597, p50: 6192, p75: 10222, p90: 15701, uncertain: true },
  healthcare: { icon: '🏥', noga: '86', p25: 5091, p50: 5878, p75: 7144, p90: 8776 },
  education: { icon: '📚', noga: '85', p25: 4160, p50: 5410, p75: 7706, p90: 9081, uncertain: true },
- hospitality: { icon: '🍽️', noga: '56', p25: 3748, p50: 4066, p75: 4600, p90: 5233 },
+ hospitality: { icon: '🍽️', noga: '56', p25: 3748, p50: 4066, p75: 4600, p90: 5233, uncertain: true },
  construction: { icon: '🏗️', noga: '43', p25: 5087, p50: 5653, p75: 6568, p90: 8029 },
  retail: { icon: '🛒', noga: '47', p25: 4181, p50: 4736, p75: 5638, p90: 7756 },
  logistics: { icon: '🚛', noga: '52', p25: 3911, p50: 4557, p75: 6601, p90: 8736, uncertain: true },

@@ -48,6 +48,12 @@ describe('quiz stipendio: stesso netto del calcolatore', () => {
     expect(SECTORS.other.p50).toBe(5393);
   });
 
+  it('segnala come incerti i settori con un valore tra parentesi nel cubo USTAT (CV > 5%)', () => {
+    const uncertain = Object.entries(SECTORS).filter(([, wages]) => wages.uncertain).map(([sector]) => sector);
+    // NOGA 56: solo il P90; 85: P50 e P75; 52: P50, P75 e P90; 70: tutti e quattro.
+    expect(uncertain.sort()).toEqual(['consulting', 'education', 'hospitality', 'logistics']);
+  });
+
   it('settore o esperienza sconosciuti non producono un numero', () => {
     expect(quizEstimate('spazio', 'mid')).toBeNull();
     expect(quizEstimate('retail', 'stagista')).toBeNull();

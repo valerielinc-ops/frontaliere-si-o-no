@@ -2587,7 +2587,7 @@ const enCore: Record<string, string> = {
  'salaryQuiz.sector.consulting': 'Consulting',
  'salaryQuiz.sector.healthcare': 'Healthcare',
  'salaryQuiz.sector.education': 'Education',
- 'salaryQuiz.sector.hospitality': 'Hospitality',
+ 'salaryQuiz.sector.hospitality': 'Food service',
  'salaryQuiz.sector.construction': 'Construction',
  'salaryQuiz.sector.retail': 'Retail',
  'salaryQuiz.sector.logistics': 'Logistics',
