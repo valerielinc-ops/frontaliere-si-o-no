@@ -2476,7 +2476,7 @@ const enCore: Record<string, string> = {
  'bonus.types.signing': 'Signing bonus',
  'bonus.typesDesc.signing': 'One-time bonus paid upon signing the employment contract.',
  'bonus.types.childAllowance': 'Family allowances',
- 'bonus.typesDesc.childAllowance': 'Child allowances (CHF 200-300/month) and training allowances (CHF 250-350/month).',
+ 'bonus.typesDesc.childAllowance': 'Child allowances (at least CHF 215 a month) and training allowances (at least CHF 268 a month). Ticino pays the minimum, several cantons pay more.',
  'bonus.types.mealVouchers': 'Meal vouchers',
  'bonus.typesDesc.mealVouchers': 'In-kind compensation exempt up to CHF 180/month in Switzerland.',
  'bonus.types.transport': 'Transport allowance',
