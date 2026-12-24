@@ -316,18 +316,22 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachperson-stationare-alterspsychiatrie-upd-bern",
-          "dipl-cura-professionale-psichiatria-stazionaria-pensione-universitare-psychiatrische-dienste-bern-upd-bern"
+          "dipl-cura-professionale-psichiatria-stazionaria-pensione-universitare-psychiatrische-dienste-bern-upd-bern",
+          "dipl-pflegefachperson-stationare-alterspsychiatrie-upd-bern-2"
         ],
         "en": [
           "dipl-care-professional-stationary-retirement-psychiatry-universitare-psychiatrische-dienste-bern-upd-bern",
-          "dipl-pflegefachperson-stationare-alterspsychiatrie-upd-bern"
+          "dipl-pflegefachperson-stationare-alterspsychiatrie-upd-bern",
+          "dipl-pflegefachperson-stationare-alterspsychiatrie-upd-bern-2"
         ],
         "de": [
-          "dipl-pflegefachperson-stationare-alterspsychiatrie-upd-bern"
+          "dipl-pflegefachperson-stationare-alterspsychiatrie-upd-bern",
+          "dipl-pflegefachperson-stationare-alterspsychiatrie-upd-bern-2"
         ],
         "fr": [
           "dipl-psychiatrie-de-retraite-stationnaire-universitare-psychiatrische-dienste-bern-upd-bern",
-          "dipl-pflegefachperson-stationare-alterspsychiatrie-upd-bern"
+          "dipl-pflegefachperson-stationare-alterspsychiatrie-upd-bern",
+          "dipl-pflegefachperson-stationare-alterspsychiatrie-upd-bern-2"
         ]
       },
       "firstSeenAt": "2026-09-29T21:25:33.559Z",
@@ -3287,17 +3291,23 @@
         "it": [
           "fachperson-gesundheit-als-nachtwache-mit-zusatzfunktion-brandschutz-upd-bern",
           "operatore-trice-sociosanitario-a-in-qualita-di-sorvegliante-notturno-a-con-funzione-aggiuntiva-di-protezione-antincendio",
-          "fachperson-gesundheit-come-nachtwache-con-zusatzfunktion-brandschutz-universitare-psychiatrische-dienste-bern-upd-bern-c3ea757fee"
+          "fachperson-gesundheit-come-nachtwache-con-zusatzfunktion-brandschutz-universitare-psychiatrische-dienste-bern-upd-bern-c3ea757fee",
+          "specialista-sanitario-come-guardiano-notturno-con-funzione-aggiuntiva-di-protezione-antincendio-universitare-psychiatrische-765a55947e"
         ],
         "en": [
           "health-professional-as-a-night-watch-with-additional-function-fire-protection-universitare-psychiatrische-dienste-af29c7",
           "fachperson-gesundheit-als-nachtwache-mit-zusatzfunktion-brandschutz-universitare-psychiatrische-dienste-bern-upd-bern",
-          "fachperson-gesundheit-als-nachtwache-mit-zusatzfunktion-brandschutz-upd-bern"
+          "fachperson-gesundheit-als-nachtwache-mit-zusatzfunktion-brandschutz-upd-bern",
+          "specialista-sanitario-come-guardiano-notturno-con-funzione-aggiuntiva-di-protezione-antincendio-universitare-psychiatrische-765a55947e"
         ],
         "fr": [
           "un-professionnel-de-la-sante-en-tant-que-veille-de-nuit-avec-fonction-supplementaire-protection-incendie-af29c7",
           "fachperson-gesundheit-als-nachtwache-mit-zusatzfunktion-brandschutz-universitare-psychiatrische-dienste-bern-upd-bern",
-          "fachperson-gesundheit-als-nachtwache-mit-zusatzfunktion-brandschutz-upd-bern"
+          "fachperson-gesundheit-als-nachtwache-mit-zusatzfunktion-brandschutz-upd-bern",
+          "specialista-sanitario-come-guardiano-notturno-con-funzione-aggiuntiva-di-protezione-antincendio-universitare-psychiatrische-765a55947e"
+        ],
+        "de": [
+          "specialista-sanitario-come-guardiano-notturno-con-funzione-aggiuntiva-di-protezione-antincendio-universitare-psychiatrische-765a55947e"
         ]
       },
       "firstSeenAt": "2026-09-30T21:19:34.094Z",
@@ -4552,13 +4562,19 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "fachperson-gesundheit-als-nachtwache-mit-zusatzfunktion-brandschutz-upd-bern"
+          "fachperson-gesundheit-als-nachtwache-mit-zusatzfunktion-brandschutz-upd-bern",
+          "operatore-operatrice-sociosanitario-a-come-sorvegliante-notturno-a-con-funzione-aggiuntiva-di-protezione-antincendio"
         ],
         "en": [
-          "fachperson-gesundheit-als-nachtwache-mit-zusatzfunktion-brandschutz-upd-bern"
+          "fachperson-gesundheit-als-nachtwache-mit-zusatzfunktion-brandschutz-upd-bern",
+          "operatore-operatrice-sociosanitario-a-come-sorvegliante-notturno-a-con-funzione-aggiuntiva-di-protezione-antincendio"
         ],
         "fr": [
-          "fachperson-gesundheit-als-nachtwache-mit-zusatzfunktion-brandschutz-upd-bern"
+          "fachperson-gesundheit-als-nachtwache-mit-zusatzfunktion-brandschutz-upd-bern",
+          "operatore-operatrice-sociosanitario-a-come-sorvegliante-notturno-a-con-funzione-aggiuntiva-di-protezione-antincendio"
+        ],
+        "de": [
+          "operatore-operatrice-sociosanitario-a-come-sorvegliante-notturno-a-con-funzione-aggiuntiva-di-protezione-antincendio"
         ]
       },
       "firstSeenAt": "2026-09-30T21:19:34.094Z",
@@ -10490,13 +10506,27 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "oberarztin-oberarzt-kinder-und-jugendliche-upd-bern"
+          "oberarztin-oberarzt-kinder-und-jugendliche-upd-bern",
+          "senior-physician-children-and-adolescents-universitare-psychiatrische-dienste-bern-upd-bern-107d2c73",
+          "oberarztin-oberarzt-kinder-und-jugendliche-upd-bern-ccee1477",
+          "medecin-superieur-enfants-et-adolescents-universitare-psychiatrische-dienste-bern-upd-bern-21ecbc6c"
         ],
         "en": [
-          "oberarztin-oberarzt-kinder-und-jugendliche-upd-bern"
+          "oberarztin-oberarzt-kinder-und-jugendliche-upd-bern",
+          "senior-physician-children-and-adolescents-universitare-psychiatrische-dienste-bern-upd-bern-107d2c73",
+          "oberarztin-oberarzt-kinder-und-jugendliche-upd-bern-ccee1477",
+          "medecin-superieur-enfants-et-adolescents-universitare-psychiatrische-dienste-bern-upd-bern-21ecbc6c"
         ],
         "fr": [
-          "oberarztin-oberarzt-kinder-und-jugendliche-upd-bern"
+          "oberarztin-oberarzt-kinder-und-jugendliche-upd-bern",
+          "senior-physician-children-and-adolescents-universitare-psychiatrische-dienste-bern-upd-bern-107d2c73",
+          "oberarztin-oberarzt-kinder-und-jugendliche-upd-bern-ccee1477",
+          "medecin-superieur-enfants-et-adolescents-universitare-psychiatrische-dienste-bern-upd-bern-21ecbc6c"
+        ],
+        "de": [
+          "senior-physician-children-and-adolescents-universitare-psychiatrische-dienste-bern-upd-bern-107d2c73",
+          "oberarztin-oberarzt-kinder-und-jugendliche-upd-bern-ccee1477",
+          "medecin-superieur-enfants-et-adolescents-universitare-psychiatrische-dienste-bern-upd-bern-21ecbc6c"
         ]
       },
       "previousSlugs": [

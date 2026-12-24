@@ -2271,7 +2271,8 @@
         "oberarztin-oberarzt-klinik-per-intensivmedizin-kantonsspital-aarau-ksa-aarau",
         "oberarztin-oberarzt-ksa-ch-76b45969",
         "oberarztin-oberarzt-ksa-ch-9ztnbb",
-        "oberarztin-oberarzt-ksa-ch"
+        "oberarztin-oberarzt-ksa-ch",
+        "oberarztin-oberarzt-ksa-ch-2"
       ],
       "en": [
         "oberarztin-oberarzt-kantonsspital-aarau-ksa-aarau",
@@ -2282,7 +2283,8 @@
         "medecin-chef-kantonsspital-aarau-ksa-aarau",
         "senior-physician-senior-physician-clinic-for-intensive-care-medicine-kantonsspital-aarau-ksa-aarau",
         "oberarztin-oberarzt-kantonsspital-aarau-ksa-aarau-d5ab88e2",
-        "oberarztin-oberarzt-ksa-ch"
+        "oberarztin-oberarzt-ksa-ch",
+        "oberarztin-oberarzt-ksa-ch-2"
       ],
       "fr": [
         "oberarztin-oberarzt-kantonsspital-aarau-ksa-aarau",
@@ -2293,7 +2295,8 @@
         "senior-physician-kantonsspital-aarau-ksa-aarau-91d9e6",
         "medecin-superieur-medecin-superieur-clinique-de-medecine-intensive-kantonsspital-aarau-ksa-aarau",
         "oberarztin-oberarzt-kantonsspital-aarau-ksa-aarau-d5ab88e2",
-        "oberarztin-oberarzt-ksa-ch"
+        "oberarztin-oberarzt-ksa-ch",
+        "oberarztin-oberarzt-ksa-ch-2"
       ],
       "de": [
         "oberarztin-oberarzt-ksa-ch-77e368a0",
@@ -2304,7 +2307,8 @@
         "oberarztin-oberarzt-klinik-fur-intensivmedizin-ksa-ch",
         "oberarztin-oberarzt-ksa-ch-76b45969",
         "oberarztin-oberarzt-ksa-ch-9ztnbb",
-        "oberarztin-oberarzt-ksa-ch-9ztiv6"
+        "oberarztin-oberarzt-ksa-ch-9ztiv6",
+        "oberarztin-oberarzt-ksa-ch-2"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -2750,10 +2754,18 @@
     ],
     "previousSlugsByLocale": {
       "it": [
-        "pflegecontroller-in-ksa-ch"
+        "pflegecontroller-in-ksa-ch",
+        "controllore-in-kantonsspital-aarau-ksa-aarau"
       ],
       "fr": [
-        "pflegecontroller-in-kantonsspital-aarau-ksa-aarau"
+        "pflegecontroller-in-kantonsspital-aarau-ksa-aarau",
+        "controllore-in-kantonsspital-aarau-ksa-aarau"
+      ],
+      "en": [
+        "controllore-in-kantonsspital-aarau-ksa-aarau"
+      ],
+      "de": [
+        "controllore-in-kantonsspital-aarau-ksa-aarau"
       ]
     },
     "postalCode": "5000",
@@ -5069,7 +5081,8 @@
         "med-praxisassistent-in-ksa-ch-8e257e1d",
         "med-praxisassistent-in-ksa-ch-e9c59439",
         "med-praxisassistent-in-ksa-ch-187a6fd4",
-        "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau"
+        "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau",
+        "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau-9ztixr"
       ],
       "it": [
         "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau-9ztlty",
@@ -5094,7 +5107,8 @@
         "med-assistente-pratico-kantonsspital-aarau-ksa-aarau-5e991cca",
         "med-praxisassistent-in-ksa-ch-187a6fd4",
         "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau-75d6fe37",
-        "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau"
+        "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau",
+        "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau-9ztixr"
       ],
       "en": [
         "med-practical-assistant-kantonsspital-aarau-ksa-aarau-ca1a26",
@@ -5110,7 +5124,8 @@
         "medical-practice-assistant-kantonsspital-aarau-ksa-aarau-e457f6",
         "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau-9ztlsy",
         "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau-75d6fe37",
-        "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau"
+        "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau",
+        "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau-9ztixr"
       ],
       "fr": [
         "med-assistant-pratique-kantonsspital-aarau-ksa-aarau-ca1a26",
@@ -5126,7 +5141,8 @@
         "med-assistant-pratique-kantonsspital-aarau-ksa-aarau",
         "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau-9ztj18",
         "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau-9ztlsy",
-        "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau"
+        "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau",
+        "med-praxisassistent-in-kantonsspital-aarau-ksa-aarau-9ztixr"
       ]
     },
     "postalCode": "5000",
@@ -12985,5 +13001,213 @@
     "salaryMax": 94000,
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR"
+  },
+  {
+    "id": "ksa-4bebb7661cc0",
+    "slug": "gestione-del-team-kantonsspital-aarau-ksa-aarau",
+    "title": "Teamleitung Pflege",
+    "titleByLocale": {
+      "it": "Gestione del team",
+      "en": "Team management",
+      "de": "Teamleitung Pflege",
+      "fr": "Gestion de l'équipe"
+    },
+    "company": "Kantonsspital Aarau (KSA)",
+    "companyKey": "ksa",
+    "location": "Aarau",
+    "canton": "AG",
+    "addressLocality": "Aarau",
+    "descriptionByLocale": {
+      "it": "Compiti:\n• Si assume la responsabilità congiunta per la gestione e l'organizzazione di un reparto letto medico con un focus sulla chirurgia a mano, chirurgia plastica e urologia.\n\n• Nella gestione quotidiana, gestisci i processi umani e operativi insieme ai servizi di cogestione e contribuisci a un funzionamento stabile ed efficiente della stazione.\n\n• Promuovi e accompagni lo sviluppo professionale e personale dei tuoi dipendenti e forma una formazione strutturata di nuovi membri del team.\n\n• Essi creano condizioni quadro che permettono una cura di alta qualità e concentrata sul paziente e sono attivamente coinvolti nell'ulteriore sviluppo di processi e strutture.\n\n• Vivi una cooperazione costruttiva, interprofessionale e interdisciplinare nella vita quotidiana e la promuovi in modo mirato.\n\nRequisiti\n• Sei un'infermiera qualificata con almeno due anni di esperienza professionale, idealmente in un ospedale cura acuta.\n\n• Hanno formazione di leadership o sono disposti a completarlo.\n\n• Convincono attraverso un'alta competenza sociale e di sé, forti capacità organizzative e un pensiero e un'azione strutturati e orientati alla soluzione.\n\n• Come personalità impegnata, vi assumete la responsabilità, formate attivamente i cambiamenti e godete di accompagnare il vostro team nel suo sviluppo, rafforzando i dipendenti e progettando insieme soluzioni sostenibili per una cura quotidiana esigente.\n\nBenvenuti all'Ospedale cantonale Aarau (KSA).\nSia nell'Ospedale cantonale Aarau, nelle località KSA Bahnhof Aarau, KSA Lenzburg o KSA Frick – siamo lì per voi tutto il giorno. Con la nostra vasta gamma di servizi, dalla cura di base alla medicina altamente specializzata, siamo competenti e affidabili in tutte le posizioni.",
+      "en": "Tasks:\n• You take on joint responsibility for the management and organisation of a medical bed ward with a focus on hand surgery, plastic surgery and urology.\n\n• In day-to-day management, you manage the human and operational processes together with the co-management departments and contribute to a stable and efficient station operation.\n\n• You promote and accompany the professional and personal development of your employees and shape a structured training of new team members.\n\n• They create framework conditions that enable high-quality and patient-centered care and are actively involved in the further development of processes and structures.\n\n• You live a constructive, interprofessional and interdisciplinary cooperation in everyday life and promote it in a targeted manner.\n\nRequirements\n• You are a qualified nurse with at least two years of professional experience, ideally in an acute care hospital.\n\n• They have leadership training or are willing to complete it.\n\n• They convince through high social and self-competence, strong organizational skills and a structured and solution-oriented thinking and action.\n\n• As a committed personality, you take responsibility, actively shape changes and enjoy accompanying your team in its development, strengthening employees and jointly designing sustainable solutions for a demanding day-to-day care.\n\nWelcome to the Cantonal Hospital Aarau (KSA).\nWhether in the Cantonal Hospital Aarau, at the locations KSA Bahnhof Aarau, KSA Lenzburg or KSA Frick – we are there for you around the clock. With our wide range of services, from basic care to highly specialized medicine, we are competent and reliable at all locations.",
+      "de": "Aufgaben:\n• Sie übernehmen Mitverantwortung für die Führung und Organisation einer chirurgischen Bettenstation mit den Schwerpunkten Hand-, Plastische Chirurgie und Urologie.\n\n• Im Führungsalltag steuern Sie gemeinsam mit den Co-Abteilungsleitungen die personellen und betrieblichen Prozesse und tragen zu einem stabilen und leistungsfähigen Stationsbetrieb bei.\n\n• Sie fördern und begleiten die fachliche und persönliche Entwicklung Ihrer Mitarbeitenden und gestalten eine strukturierte Einarbeitung neuer Teammitglieder.\n\n• Sie schaffen Rahmenbedingungen, die eine qualitativ hochstehende und patientenzentrierte Pflege ermöglichen und bringen sich aktiv in die Weiterentwicklung von Prozessen und Strukturen ein.\n\n• Eine konstruktive, interprofessionelle und interdisziplinäre Zusammenarbeit leben Sie im Alltag und fördern diese gezielt.\n\nAnforderungen:\n• Sie sind eine diplomierte Pflegefachperson mit mindestens zwei Jahren Berufserfahrung, idealerweise in einem Akutspital.\n\n• Sie verfügen über eine Führungsausbildung oder bringen die Bereitschaft mit, diese zu absolvieren.\n\n• Sie überzeugen durch hohe Sozial- und Selbstkompetenz, ausgeprägte organisatorische Fähigkeiten sowie ein strukturiertes und lösungsorientiertes Denken und Handeln.\n\n• Als engagierte Persönlichkeit übernehmen Sie Verantwortung, gestalten Veränderungen aktiv mit und haben Freude daran, Ihr Team in seiner Entwicklung zu begleiten, Mitarbeitende zu stärken und gemeinsam nachhaltige Lösungen für einen anspruchsvollen Pflegealltag zu gestalten.\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
+      "fr": "Tâches :\n• Vous assumez la responsabilité conjointe de la gestion et de l'organisation d'un lit médical avec un accent sur la chirurgie manuelle, la chirurgie plastique et l'urologie.\n\n• Dans la gestion quotidienne, vous gérez les processus humains et opérationnels avec les départements de cogestion et contribuez à une exploitation stable et efficace de la station.\n\n• Vous favorisez et accompagnez le développement professionnel et personnel de vos employés et façonnez une formation structurée des nouveaux membres de l'équipe.\n\n• Ils créent des conditions-cadres qui permettent des soins de qualité et axés sur le patient et participent activement au développement des processus et des structures.\n\n• Vous vivez une coopération constructive, interprofessionnelle et interdisciplinaire dans la vie quotidienne et la promeut de manière ciblée.\n\nExigences\n• Vous êtes une infirmière qualifiée ayant au moins deux ans d'expérience professionnelle, idéalement dans un hôpital de soins actifs.\n\n• Ils ont une formation en leadership ou sont prêts à l'achever.\n\n• Ils convainquent par une grande compétence sociale et personnelle, de solides compétences organisationnelles et une pensée et une action structurées et orientées vers la solution.\n\n• En tant que personnalité engagée, vous prenez la responsabilité, façonnez activement les changements et aimez accompagner votre équipe dans son développement, renforcer les employés et concevoir conjointement des solutions durables pour un soin quotidien exigeant.\n\nBienvenue à l'hôpital cantonal Aarau (KSA).\nQue ce soit à l'hôpital cantonal Aarau, aux emplacements KSA Bahnhof Aarau, KSA Lenzburg ou KSA Frick – nous sommes là pour vous 24h/24. Avec notre large gamme de services, des soins de base à la médecine hautement spécialisée, nous sommes compétents et fiables à tous les endroits."
+    },
+    "slugByLocale": {
+      "it": "gestione-del-team-kantonsspital-aarau-ksa-aarau",
+      "en": "team-management-kantonsspital-aarau-ksa-aarau",
+      "fr": "gestion-de-l-equipe-kantonsspital-aarau-ksa-aarau"
+    },
+    "sector": "Sanità / Ospedali",
+    "expiredAt": "2026-09-16T23:40:43.626Z",
+    "postalCode": "5001",
+    "salaryMin": 88000,
+    "salaryMax": 123000,
+    "salaryCurrency": "CHF",
+    "sourceIdentity": "url:https://recruitingapp-122706.umantis.com/vacancies/5559/application/checklogin/1",
+    "firstSeenAt": "2026-07-13T13:10:48.036Z"
+  },
+  {
+    "id": "ksa-2819d31aa5ae",
+    "slug": "registered-nurse-nursing-professional-kantonsspital-aarau-ksa-aarau",
+    "title": "Dipl. Pflegefachfrau / Pflegefachmann",
+    "titleByLocale": {
+      "it": "Dipl. Pflegefachfrau / Pflegefachmann",
+      "en": "Registered Nurse / Nursing Professional",
+      "de": "Dipl. Pflegefachfrau / Pflegefachmann",
+      "fr": "Infirmier / Infirmière Diplômé(e)"
+    },
+    "company": "Kantonsspital Aarau (KSA)",
+    "companyKey": "ksa",
+    "location": "Aarau",
+    "canton": "AG",
+    "addressLocality": "Aarau",
+    "descriptionByLocale": {
+      "it": "Compiti\n- Vi impieghiamo in base alle vostre esigenze di servizio.\n- Supporto dei nostri team in vari reparti di medicina e chirurgia.\n- Una collaborazione costruttiva, interdisciplinare e interprofessionale è parte integrante della loro vita quotidiana.\n\nRequisiti\n- Diploma infermieristico a livello SSS o SUP (diplomi esteri con riconoscimento CRS).\n- Almeno 2 anni di esperienza professionale in un ospedale per casi acuti.\n- Gioia e flessibilità nel lavorare in team diversi.\n- Le situazioni che cambiano rapidamente e che sono impegnative sono una sfida entusiasmante.\n\nBenvenuti all'Ospedale cantonale di Aarau (KSA)\nChe si tratti dell'ospedale cantonale di Aarau, delle sedi KSA Bahnhof Aarau, KSA Lenzburg o KSA Frick, siamo a vostra disposizione 24 ore su 24. Con la nostra ampia offerta, dalle cure di base alla medicina altamente specializzata, siamo al vostro fianco in modo competente e affidabile in tutte le sedi.",
+      "en": "Tasks - We use you according to your service wishes - Support of our teams on different departments of medicine and surgery. - A constructive, interdisciplinary and interprof-essional cooperation is an essential part of their everyday life.\n\nRequirements - nursing diploma at the level of HF or FH (foreign diplomas with SRK recognition). - At least 2 years of professional experience in an acute hospital. - Joy and flexibility to work in different teams. - You find fast changing and challenging situations an exciting challenge.\n\nWelcome to the Cantonal Hospital Aarau (KSA) Whether in the Cantonal Hospital Aarau, at the locations of KSA Bahnhof Aarau, KSA Lanceburg or KSA Frick – we are there for you around the clock. With our wide range of services, from basic care to highly specialised medicine, we are competent and reliable at all locations.",
+      "de": "Aufgaben:\n• Wir setzen Sie nach ihren Dienstwünschen ein.\n\n• Unterstützung unserer Teams auf verschiedenen Abteilungen der Medizin und Chirurgie.\n\n• Eine konstruktive, interdisziplinäre und interprofessionelle Zusammenarbeit ist wesentlicher Bestandteil ihres Alltags.\n\nAnforderungen:\n• Pflegediplom auf Stufe HF oder FH (ausländische Diplome mit SRK-Anerkennung).\n\n• Mindestens 2 Jahre Berufserfahrung in einem Akutspital.\n\n• Freude und Flexibilität in unterschiedlichen Teams zu arbeiten.\n\n• Schnell wechselnde und anspruchsvolle Situationen empfinden Sie als spannende Herausforderung.\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
+      "fr": "Tâches - Nous vous utilisons selon vos souhaits de service - Soutien de nos équipes dans différents départements de médecine et de chirurgie. - Une coopération constructive, interdisciplinaire et interprofessionnelle est un élément essentiel de leur vie quotidienne.\n\nExigences - Diplôme d'infirmière au niveau de la FH ou de la FH (diplômes étrangers reconnus SRK). - Au moins 2 ans d'expérience professionnelle dans un hôpital de soins actifs. - Joy et flexibilité pour travailler dans différentes équipes. - Vous trouvez les situations rapides et difficiles un défi passionnant.\n\nBienvenue à l'Hôpital Cantonal Aarau (KSA) Que ce soit à l'Hôpital Cantonal Aarau, aux endroits de KSA Bahnhof Aarau, KSA Lanceburg ou KSA Frick – nous sommes là pour vous 24h/24. Avec notre large gamme de services, des soins de base à la médecine hautement spécialisée, nous sommes compétents et fiables à tous les endroits."
+    },
+    "slugByLocale": {
+      "en": "registered-nurse-nursing-professional-kantonsspital-aarau-ksa-aarau"
+    },
+    "sector": "Sanità / Ospedali",
+    "expiredAt": "2026-09-09T13:42:13.468Z",
+    "postalCode": "5001",
+    "salaryMin": 88000,
+    "salaryMax": 123000,
+    "salaryCurrency": "CHF",
+    "sourceIdentity": "url:https://recruitingapp-122706.umantis.com/vacancies/5490/application/checklogin/1",
+    "firstSeenAt": "2026-07-10T12:11:07.792Z"
+  },
+  {
+    "id": "ksa-1570a6c9765e",
+    "slug": "farmacia-kantonsspital-aarau-ksa-aarau",
+    "title": "Apotheker/in",
+    "titleByLocale": {
+      "it": "Farmacia",
+      "en": "Pharmacist",
+      "de": "Apotheker/in",
+      "fr": "Pharmacienne"
+    },
+    "company": "Kantonsspital Aarau (KSA)",
+    "companyKey": "ksa",
+    "location": "Aarau",
+    "canton": "AG",
+    "addressLocality": "Aarau",
+    "descriptionByLocale": {
+      "it": "Compiti:\n• Fanno parte del team di produzione citostatica centrale di KSA.\n\n• Responsabile insieme ai farmacisti e ai laboratori del reparto Preparano terapie citostatiche individuali utilizzando il software Cato®.\n\n• I suoi compiti principali includono la convalida farmaceutica delle prescrizioni mediche, assicurando la produzione tempestiva tenendo conto delle linee guida GMP, e il test e l'approvazione dei preparati.\n\nRequisiti\n• Hai una laurea completa in farmacia.\n\n• L'esperienza iniziale in un reparto citostatico è utile.\n\n• Hanno familiarità con la produzione di droga su piccola scala e le linee guida PIC/GMP.\n\n• Come lavoratore autonomo, ostile. personalità affidabile, leale e flessibile attribuisce importanza alla buona cooperazione interdisciplinare in un piccolo team.\n\n• Sono resilienti e disposti ad assumersi la responsabilità.\n\n• Buona conoscenza IT e buona comunicazione con colleghi, medici e infermieri arrotondano il tuo profilo.\n\nBenvenuti all'Ospedale cantonale Aarau (KSA).\nSia nell'Ospedale cantonale Aarau, nelle località KSA Bahnhof Aarau, KSA Lenzburg o KSA Frick – siamo lì per voi tutto il giorno. Con la nostra vasta gamma di servizi, dalla cura di base alla medicina altamente specializzata, siamo competenti e affidabili in tutte le posizioni.",
+      "en": "Tasks:\n• They are part of the central cytostatics manufacturing team at KSA.\n\n• Responsible together with the pharmacists and laboratories of the department They prepare individual cytostatic therapies using the Cato® software.\n\n• Its main tasks include pharmaceutical validation of medical prescriptions, ensuring timely production taking into account GMP guidelines, and testing and approval of preparations.\n\nRequirements\n• You have a completed pharmacy degree.\n\n• Initial experience in a cytostatics department is beneficial.\n\n• They are familiar with small-scale drug production and the PIC/GMP guidelines.\n\n• As self-employed, dutiful. reliable, loyal and flexible personality attaches importance to good interdisciplinary cooperation in a small team.\n\n• They are resilient and willing to take responsibility.\n\n• Good IT knowledge as well as good communication with colleagues, doctors and nurses round off your profile.\n\nWelcome to the Cantonal Hospital Aarau (KSA).\nWhether in the Cantonal Hospital Aarau, at the locations KSA Bahnhof Aarau, KSA Lenzburg or KSA Frick – we are there for you around the clock. With our wide range of services, from basic care to highly specialized medicine, we are competent and reliable at all locations.",
+      "de": "Aufgaben:\n• Sie sind Teil des Teams zentrale Zytostatika-Herstellung der Spitalpharmazie KSA.\n\n• Zusammen mit den Apothekerinnen/Apothekern und Laborantinnen/Laboranten der Abteilung verantworten Sie die Herstellung individueller Zytostatika-Therapien unter Verwendung der Soft-ware Cato®.\n\n• Zu Ihren Hauptaufgaben zählen die pharmazeutische Validierung der ärztlichen Verordnungen, die Sicherstellung der zeitgerechten Herstellung unter Berücksichtigung der GMP-Richtlinien sowie die Prüfung und Freigabe der Zubereitungen.\n\nAnforderungen:\n• Sie verfügen über ein abgeschlossenes Pharmaziestudium.\n\n• Erste Erfahrungen in einer Zytostatika-Abteilung sind von Vorteil.\n\n• Sie sind vertraut mit der Arzneimittelherstellung in kleinen Mengen und den PIC/GMP-Richtlinien.\n\n• Als selbständige, pflichtbewusste. zuverlässige, loyale und flexible Persönlichkeit legen Sie Wert auf eine gute interdisziplinäre Zusammenarbeit in einem kleinen Team.\n\n• Sie sind belastbar und bereit, Verantwortung zu übernehmen.\n\n• Gute EDV-Kenntnisse sowie eine gute Kommunikation mit Kolleginnen/Kollegen, Ärztinnen/Ärzten und Pflegenden runden Ihr Profil ab.\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
+      "fr": "Tâches :\n• Ils font partie de l'équipe centrale de fabrication de cytostatiques de KSA.\n\n• Responsables avec les pharmaciens et les laboratoires du département Ils préparent des thérapies cytostatiques individuelles à l'aide du logiciel Cato®.\n\n• Ses principales tâches comprennent la validation pharmaceutique des prescriptions médicales, la production en temps opportun en tenant compte des lignes directrices sur les BPF, ainsi que les essais et l'approbation des préparations.\n\nExigences\n• Vous avez un diplôme de pharmacie.\n\n• L'expérience initiale dans un service cytostatique est bénéfique.\n\n• Ils connaissent bien la production à petite échelle de médicaments et les lignes directrices PIC/BPF.\n\n• En tant qu'indépendant. une personnalité fiable, fidèle et flexible attache de l'importance à une bonne coopération interdisciplinaire au sein d'une petite équipe.\n\n• Ils sont résilients et prêts à assumer leurs responsabilités.\n\n• De bonnes connaissances en TI ainsi qu'une bonne communication avec vos collègues, médecins et infirmières complètent votre profil.\n\nBienvenue à l'hôpital cantonal Aarau (KSA).\nQue ce soit à l'hôpital cantonal Aarau, aux emplacements KSA Bahnhof Aarau, KSA Lenzburg ou KSA Frick – nous sommes là pour vous 24h/24. Avec notre large gamme de services, des soins de base à la médecine hautement spécialisée, nous sommes compétents et fiables à tous les endroits."
+    },
+    "slugByLocale": {
+      "it": "farmacia-kantonsspital-aarau-ksa-aarau",
+      "fr": "pharmacienne-kantonsspital-aarau-ksa-aarau"
+    },
+    "sector": "Sanità / Ospedali",
+    "expiredAt": "2026-09-07T15:03:33.551Z",
+    "postalCode": "5001",
+    "salaryMin": 88000,
+    "salaryMax": 123000,
+    "salaryCurrency": "CHF",
+    "sourceIdentity": "url:https://recruitingapp-122706.umantis.com/vacancies/5453/application/checklogin/1",
+    "firstSeenAt": "2026-07-10T12:11:07.793Z"
+  },
+  {
+    "id": "ksa-5845952e5136",
+    "slug": "specialista-professionista-della-salute-05-10-07-10-2026-kantonsspital-aarau-ksa-aarau",
+    "title": "Berufswahlpraktikum Fachfrau/Fachmann Gesundheit 05.10. - 07.10.2026",
+    "titleByLocale": {
+      "it": "Specialista / Professionista della Salute 05.10. - 07.10.2026",
+      "en": "Vocational elective internship Specialist / Health Professional 05.10. - 07.10.2026",
+      "de": "Berufswahlpraktikum Fachfrau/Fachmann Gesundheit 05.10. - 07.10.2026",
+      "fr": "Stage professionnel au choix Spécialiste / Professionnels de la santé 05.10. - 07.10.2026"
+    },
+    "company": "Kantonsspital Aarau (KSA)",
+    "companyKey": "ksa",
+    "location": "Aarau",
+    "canton": "AG",
+    "addressLocality": "Aarau",
+    "descriptionByLocale": {
+      "it": "Si otterrà una visione approfondita della pratica delle professioni sanitarie. Puoi chiarire seri desideri di carriera. Potrai conoscere la vita quotidiana della salute specialistica EFZ. Le possibilità dipendono dall'offerta della struttura. L'età minima per un tirocinio elettivo di carriera è di 14 anni. La durata dello stage professionale è di 3 giorni (lunedì - mercoledì). I 3 giorni sono spesi sulla stessa stazione. Prerequisito è scuola secondaria o distrettuale. Sono preferiti le applicazioni del Canton Aargau e dell'Aarau Agglomeration (Olten, Lostorf, Winznau, Gösgen, Gretzenbach, Erlinsbach). Consigliamo una distanza massima di 45 minuti.",
+      "en": "You will get an in-depth insight into the practice of the health professions. You can clarify serious career wishes. You will get to know the everyday life of the specialist health EFZ. The possibilities depend on the offer of the establishment. The minimum age for a career elective traineeship is 14 years. The duration of the vocational internship is 3 days (Monday - Wednesday). The 3 days are spent on the same station. Prerequisite is secondary or district school. Applications from the Canton of Aargau as well as from the Agglomeration Aarau (Olten, Lostorf, Winznau, Gösgen, Gretzenbach, Erlinsbach) are preferred. We recommend a maximum distance of 45 minutes.",
+      "de": "Sie erhalten einen vertieften Einblick in die Praxis der Gesundheitsberufe. Ernsthafte Berufswünsche können Sie abklären. Sie lernen den Alltag von Fachfrau/Fachmann Gesundheit EFZ kennen. Die Möglichkeiten richten sich nach dem Angebot des Betriebs. Das Mindestalter für ein Berufswahlpraktikum beträgt 14 Jahre. Die Dauer des Berufswahlpraktikums beträgt 3 Tage (Montag - Mittwoch). Die 3 Tage werden jeweils auf der gleichen Station verbracht. Voraussetzung ist Sekundar- oder Bezirksschule. Bewerbungen aus dem Kanton Aargau sowie aus der Agglomeration Aarau (Olten, Lostorf, Winznau, Gösgen, Gretzenbach, Erlinsbach) werden bevorzugt. Wir empfehlen einen Anfahrtsweg von maximal 45 Minuten.",
+      "fr": "Vous aurez un aperçu approfondi de la pratique des professions de la santé. Vous pouvez clarifier de sérieux souhaits de carrière. Vous apprendrez à connaître la vie quotidienne du spécialiste de la santé EFZ. Les possibilités dépendent de l'offre de l'établissement. L'âge minimum d'un stage au choix de carrière est de 14 ans. La durée du stage professionnel est de 3 jours (lundi - mercredi). Les 3 jours sont passés sur la même station. Prérequis est l'école secondaire ou de district. Les applications du canton d'Argau ainsi que de l'agglomération d'Aarau (Olten, Lostorf, Winznau, Gösgen, Gretzenbach, Erlinsbach) sont préférées. Nous vous recommandons une distance maximale de 45 minutes."
+    },
+    "slugByLocale": {
+      "it": "specialista-professionista-della-salute-05-10-07-10-2026-kantonsspital-aarau-ksa-aarau",
+      "en": "vocational-elective-internship-specialist-health-professional-05-10-07-10-2026-kantonsspital-aarau-ksa-aarau",
+      "de": "berufswahlpraktikum-fachfrau-fachmann-gesundheit-05-10-07-10-2026-ksa-ch",
+      "fr": "stage-professionnel-au-choix-specialiste-professionnels-de-la-sante-05-10-07-10-2026-kantonsspital-aarau-ksa-aarau"
+    },
+    "sector": "Sanità / Ospedali",
+    "expiredAt": "2026-09-02T23:07:29.750Z",
+    "postalCode": "5001",
+    "salaryMin": 52500,
+    "salaryMax": 96500,
+    "salaryCurrency": "CHF",
+    "sourceIdentity": "url:https://recruitingapp-122706.umantis.com/vacancies/4710/application/checklogin/1",
+    "firstSeenAt": "2026-07-10T12:11:07.793Z"
+  },
+  {
+    "id": "ksa-d31f95d2346f",
+    "slug": "servizio-notturno-continuo-dipl-infermiera-nurse-professionale-kantonsspital-aarau-ksa-aarau",
+    "title": "Dauernachtdienst - Dipl. Pflegefachfrau / Pflegefachmann",
+    "titleByLocale": {
+      "it": "Servizio notturno continuo - Dipl. Infermiera / nurse professionale",
+      "en": "Continuous Night Service - Dipl. Nurse/nurse professional",
+      "de": "Dauernachtdienst - Dipl. Pflegefachfrau / Pflegefachmann",
+      "fr": "Service continu de nuit - Dipl. Infirmière/infirmière professionnelle"
+    },
+    "company": "Kantonsspital Aarau (KSA)",
+    "companyKey": "ksa",
+    "location": "Aarau",
+    "canton": "AG",
+    "addressLocality": "Aarau",
+    "descriptionByLocale": {
+      "it": "Compiti:\nSi preoccupano per i pazienti con malattie neurologiche. Il loro compito centrale è la consultazione, la progettazione e l'attuazione del processo di cura. Si impegnano per l'attuazione della cura del paziente e professionale.\n\nRequisiti\nHa completato la formazione professionale come infermiera HF o FH. La vostra esperienza professionale in un ospedale acuto è un vantaggio, ma non un prerequisito. Sei una personalità aperta e porti gioia e impegno alla tua professione. Sono abituati a affrontare situazioni in rapida evoluzione.\n\nBenvenuti all'Ospedale cantonale Aarau (KSA).\nSia nell'Ospedale cantonale Aarau, nelle località KSA Bahnhof Aarau, KSA Lenzburg o KSA Frick – siamo lì per voi tutto il giorno. Con la nostra vasta gamma di servizi, dalla cura di base alla medicina altamente specializzata, siamo competenti e affidabili in tutte le posizioni.",
+      "en": "Tasks:\nThey care for patients with neurological diseases. Their central task is the consultation, design and implementation of the care process. They are committed to the implementation of patient-oriented and professional care.\n\nRequirements\nYou have completed vocational training as a nurse HF or FH. Your professional experience in an acute hospital is an advantage but not a prerequisite. You are an open-minded personality and bring joy and commitment to your profession. They are used to dealing with quickly changing situations.\n\nWelcome to the Cantonal Hospital Aarau (KSA).\nWhether in the Cantonal Hospital Aarau, at the locations KSA Bahnhof Aarau, KSA Lenzburg or KSA Frick – we are there for you around the clock. With our wide range of services, from basic care to highly specialized medicine, we are competent and reliable at all locations.",
+      "de": "Aufgaben:\nSie pflegen und betreuen Patientinnen und Patienten mit neurologischen Krankheitsbildern. Ihre zentrale Aufgabe ist die Beratung, Gestaltung und Durchführung des Pflegeprozesses. Sie engagieren sich für die Umsetzung einer patientenorientierten und professionellen Pflege.\n\nAnforderungen:\nSie verfügen über eine abgeschlossene Berufsausbildung als Pflegefachfrau/mann HF oder FH. Ihre Berufserfahrung in einem Akutspital ist von Vorteil aber keine Voraussetzung. Sie sind eine aufgeschlossene Persönlichkeit und bringen Freude und Engagement für Ihren Beruf mit. Sie sind gewohnt, mit schnell ändernden Situationen umzugehen.\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
+      "fr": "Tâches :\nIls s'occupent des patients atteints de maladies neurologiques. Leur tâche centrale est la consultation, la conception et la mise en oeuvre du processus de soins. Ils sont attachés à la mise en oeuvre de soins axés sur le patient et professionnels.\n\nExigences\nVous avez suivi une formation professionnelle en tant qu'infirmière HF ou FH. Votre expérience professionnelle dans un hôpital aigu est un avantage, mais pas une condition préalable. Vous êtes une personnalité ouverte d'esprit et apportez joie et engagement à votre profession. Ils sont habitués à faire face à des situations en évolution rapide.\n\nBienvenue à l'hôpital cantonal Aarau (KSA).\nQue ce soit à l'hôpital cantonal Aarau, aux emplacements KSA Bahnhof Aarau, KSA Lenzburg ou KSA Frick – nous sommes là pour vous 24h/24. Avec notre large gamme de services, des soins de base à la médecine hautement spécialisée, nous sommes compétents et fiables à tous les endroits."
+    },
+    "slugByLocale": {
+      "it": "servizio-notturno-continuo-dipl-infermiera-nurse-professionale-kantonsspital-aarau-ksa-aarau",
+      "en": "continuous-night-service-dipl-nurse-nurse-professional-kantonsspital-aarau-ksa-aarau",
+      "de": "dauernachtdienst-dipl-pflegefachfrau-pflegefachmann-ksa-ch",
+      "fr": "service-continu-de-nuit-dipl-infirmiere-infirmiere-professionnelle-kantonsspital-aarau-ksa-aarau"
+    },
+    "sector": "Sanità / Ospedali",
+    "expiredAt": "2026-08-31T17:04:39.662Z",
+    "postalCode": "5001",
+    "salaryMin": 88000,
+    "salaryMax": 123000,
+    "salaryCurrency": "CHF",
+    "sourceIdentity": "url:https://recruitingapp-122706.umantis.com/vacancies/3219/application/checklogin/1",
+    "firstSeenAt": "2026-07-10T12:11:07.792Z"
+  },
+  {
+    "id": "ksa-0e4faf4798dc",
+    "slug": "fachexpertin-fachexperte-pflege-ksa-ch-2",
+    "title": "Fachexpertin / Fachexperte Pflege",
+    "titleByLocale": {
+      "it": "Expert / Expert Care",
+      "en": "Expert / Expert Care",
+      "de": "Fachexpertin / Fachexperte Pflege",
+      "fr": "Expert / Expert Care"
+    },
+    "company": "Kantonsspital Aarau (KSA)",
+    "companyKey": "ksa",
+    "location": "Aarau",
+    "canton": "AG",
+    "addressLocality": "Aarau",
+    "descriptionByLocale": {
+      "it": "Compiti:\n• Sul nostro reparto letto, si garantisce la cura basata su prove e professionale, in cui si prende cura di pazienti con situazioni di cura complesse, così come accompagnare, sostenere e promuovere dipendenti e studenti.\n\n• Sulla base della riflessione e della revisione in corso, insieme alla gestione del dipartimento, gli esperti specializzati delle altre stazioni e l'esperto di assistenza, progetta e progetta strategie di sviluppo adeguate e sostenibili per implementare temi fondamentali come il rafforzamento del processo di cura, l'implementazione di innovazioni, la formazione dei dipendenti, ecc.\n\nRequisiti\n• Sei un dipl. Specialista infermieristico HF/FH con una laurea o MAS in cure specialistiche, preferibilmente oncologiche, o sono in uno di questi corsi di laurea.\n\n• Un modo di lavorare riflettente, paziente e orientato alla soluzione, nonché un senso di responsabilità e di impegno vi distinguono.\n\n• Coltivano un approccio rispettoso, professionale e cooperativo a pazienti, parenti e dipendenti a tutti i livelli e quindi promuovono l'importante cooperazione interprofessionale.\nVi dà il piacere di muoversi nel vasto campo tra competenze, leadership, leadership e istruzione e di essere un modello di ruolo positivo con la vostra professionalità.\n\nBenvenuti all'Ospedale cantonale Aarau (KSA).\nSia nell'Ospedale cantonale Aarau, nelle località KSA Bahnhof Aarau, KSA Lenzburg o KSA Frick – siamo lì per voi tutto il giorno. Con la nostra vasta gamma di servizi, dalla cura di base alla medicina altamente specializzata, siamo competenti e affidabili in tutte le posizioni.",
+      "en": "Tasks:\n• On our bedside ward, you ensure evidence-based and professional care, in which you care for patients with complex care situations, as well as accompany, support and promote employees and students.\n\n• On the basis of ongoing reflection and review, together with the department management, the specialist experts of the other stations and the care expert, you plan and design adequate and sustainable development strategies to implement core topics such as strengthening the care process, implementing innovations, coaching of employees, etc.\n\nRequirements\n• You are a dipl. Nursing specialist HF/FH with a Bachelor or MAS in specialized, preferably oncological care, or are in one of these degree programmes.\n\n• A reflective, patient- and solution-oriented way of working as well as a sense of responsibility and commitment distinguish you.\n\n• They cultivate a respectful, professional and cooperative approach to patients, relatives and employees at all levels and thus promote the important interprofessional cooperation.\nIt gives you pleasure to move in the broad field between expertise, leadership, leadership and education and to be a positive role model with your professionalism.\n\nWelcome to the Cantonal Hospital Aarau (KSA).\nWhether in the Cantonal Hospital Aarau, at the locations KSA Bahnhof Aarau, KSA Lenzburg or KSA Frick – we are there for you around the clock. With our wide range of services, from basic care to highly specialized medicine, we are competent and reliable at all locations.",
+      "de": "Aufgaben:\n• Sie stellen auf unserer Bettenstation eine evidenz-basierte und professionelle Pflege sicher, in dem Sie Patientinnen mit komplexen Pflegesituationen pflegen, sowie Mitarbeitende und Studierende begleiten, unterstützen und fördern.\n\n• Anhand von laufender Reflektion und Überprüfung planen und gestalten Sie zusammen mit der Abteilungsleitung, den Fachexpertinnen und Fachexperten der anderen Stationen und der Pflegeexpertin adäquate und nachhaltige Entwicklungsstrategien um Kernthemen wie z.B. Festigung des Pflegeprozesses, Umsetzung von Neuerungen, Coaching von Mitarbeitende usw. zu implementieren.\n\nAnforderungen:\n• Sie sind eine Dipl. Pflegefachperson HF/FH mit einem Bachelor oder MAS in spezialisierter, vorzugsweise onkologischer Pflege, oder befinden sich in einem dieser Studiengänge.\n\n• Eine reflektierte, Patienten- und Lösungsorientierte Arbeitsweise sowie Verantwortungsbewusstsein und Engagement zeichnen Sie aus.\n\n• Sie pflegen einen respektvollen, professionellen und kooperativen Umgang mit Patientinnen, Angehörigen und Mitarbeitenden auf allen Ebenen und fördern damit die wichtige interprofessionelle Zusammenarbeit.\nEs macht Ihnen Freude, sich in dem breiten Gebiet zwischen Fachexpertise, Führung, Leadership und Bildung zu bewegen und mit Ihrer Professionalität ein positives Vorbild zu sein.\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
+      "fr": "Tâches :\n• Dans notre service de chevet, vous veillez à des soins professionnels et fondés sur des données probantes, dans lesquels vous prenez soin de patients ayant des situations de soins complexes, ainsi que d'accompagner, de soutenir et de promouvoir les employés et les étudiants.\n\n• Sur la base d'une réflexion et d'un examen continus, en collaboration avec la direction du département, les experts des autres stations et l'expert en soins, vous planifiez et concevez des stratégies de développement adéquates et durables pour mettre en œuvre des thèmes essentiels tels que le renforcement du processus de soins, la mise en oeuvre d'innovations, l'encadrement des employés, etc.\n\nExigences\n• Vous êtes un diplome. Spécialiste des soins infirmiers HF/FH avec un baccalauréat ou un MAS en soins spécialisés, de préférence oncologiques, ou sont dans l'un de ces programmes de diplôme.\n\n• Une façon de travailler réfléchie, axée sur le patient et la solution, ainsi qu'un sentiment de responsabilité et d'engagement vous distinguent.\n\n• Ils développent une approche respectueuse, professionnelle et coopérative des patients, des parents et des employés à tous les niveaux et favorisent ainsi l'importante coopération interprofessionnelle.\nIl vous donne le plaisir de progresser dans le vaste domaine entre expertise, leadership, leadership et éducation et d'être un modèle positif avec votre professionnalisme.\n\nBienvenue à l'hôpital cantonal Aarau (KSA).\nQue ce soit à l'hôpital cantonal Aarau, aux emplacements KSA Bahnhof Aarau, KSA Lenzburg ou KSA Frick – nous sommes là pour vous 24h/24. Avec notre large gamme de services, des soins de base à la médecine hautement spécialisée, nous sommes compétents et fiables à tous les endroits."
+    },
+    "slugByLocale": {
+      "it": "fachexpertin-fachexperte-pflege-ksa-ch-2",
+      "en": "specialist-specialist-care-kantonsspital-aarau-ksa-aarau"
+    },
+    "sector": "Sanità / Ospedali",
+    "expiredAt": "2026-08-31T17:04:39.661Z",
+    "postalCode": "5001",
+    "salaryMin": 88000,
+    "salaryMax": 123000,
+    "salaryCurrency": "CHF",
+    "sourceIdentity": "url:https://recruitingapp-122706.umantis.com/vacancies/5463/application/checklogin/1",
+    "firstSeenAt": "2026-08-24T21:34:35.239Z"
   }
 ]

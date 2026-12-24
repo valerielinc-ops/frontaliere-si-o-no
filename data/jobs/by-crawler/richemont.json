@@ -154,13 +154,31 @@
         "it": [
           "m-f-dryer-jaeger-lecoultre-le-sentier",
           "m-w-trockner-jaeger-lecoultre-le-sentier",
-          "sertisseur-h-f-richemont-le-sentier"
+          "sertisseur-h-f-richemont-le-sentier",
+          "crimper-m-f-jaeger-lecoultre-le-sentier",
+          "dryer-h-f-jaeger-lecoultre-le-sentier",
+          "trockner-h-f-jaeger-lecoultre-le-sentier",
+          "sertisseur-h-f-jaeger-lecoultre-le-sentier"
         ],
         "en": [
-          "sertisseur-h-f-richemont-le-sentier"
+          "sertisseur-h-f-richemont-le-sentier",
+          "crimper-m-f-jaeger-lecoultre-le-sentier",
+          "dryer-h-f-jaeger-lecoultre-le-sentier",
+          "trockner-h-f-jaeger-lecoultre-le-sentier",
+          "sertisseur-h-f-jaeger-lecoultre-le-sentier"
         ],
         "de": [
-          "sertisseur-h-f-richemont-le-sentier"
+          "sertisseur-h-f-richemont-le-sentier",
+          "crimper-m-f-jaeger-lecoultre-le-sentier",
+          "dryer-h-f-jaeger-lecoultre-le-sentier",
+          "trockner-h-f-jaeger-lecoultre-le-sentier",
+          "sertisseur-h-f-jaeger-lecoultre-le-sentier"
+        ],
+        "fr": [
+          "crimper-m-f-jaeger-lecoultre-le-sentier",
+          "dryer-h-f-jaeger-lecoultre-le-sentier",
+          "trockner-h-f-jaeger-lecoultre-le-sentier",
+          "sertisseur-h-f-jaeger-lecoultre-le-sentier"
         ]
       },
       "firstSeenAt": "2026-06-13T22:42:49.573Z",
@@ -240,13 +258,19 @@
       "previousSlugsByLocale": {
         "it": [
           "referent-e-cao-plm-fao-creo-windchill-richemont-neuchatel",
-          "cad-plm-fao-spezialist-creo-windchill-panerai-neuchatel"
+          "cad-plm-fao-spezialist-creo-windchill-panerai-neuchatel",
+          "referent-cad-plm-cam-creo-windchill-panerai-neuchatel"
         ],
         "en": [
-          "referent-e-cao-plm-fao-creo-windchill-richemont-neuchatel"
+          "referent-e-cao-plm-fao-creo-windchill-richemont-neuchatel",
+          "referent-cad-plm-cam-creo-windchill-panerai-neuchatel"
         ],
         "de": [
-          "referent-e-cao-plm-fao-creo-windchill-richemont-neuchatel"
+          "referent-e-cao-plm-fao-creo-windchill-richemont-neuchatel",
+          "referent-cad-plm-cam-creo-windchill-panerai-neuchatel"
+        ],
+        "fr": [
+          "referent-cad-plm-cam-creo-windchill-panerai-neuchatel"
         ]
       },
       "needsRetranslation": true,
@@ -1361,16 +1385,24 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "chef-de-projets-richemont-buttes"
+          "chef-de-projets-richemont-buttes",
+          "chef-de-projects-valfleurier-buttes",
+          "chef-de-cuisine-professionnel-valfleurier-buttes"
         ],
         "en": [
-          "chef-de-projets-richemont-buttes"
+          "chef-de-projets-richemont-buttes",
+          "chef-de-projects-valfleurier-buttes",
+          "chef-de-cuisine-professionnel-valfleurier-buttes"
         ],
         "de": [
-          "chef-de-projets-richemont-buttes"
+          "chef-de-projets-richemont-buttes",
+          "chef-de-projects-valfleurier-buttes",
+          "chef-de-cuisine-professionnel-valfleurier-buttes"
         ],
         "fr": [
-          "chef-de-projets-valfleurier-buttes"
+          "chef-de-projets-valfleurier-buttes",
+          "chef-de-projects-valfleurier-buttes",
+          "chef-de-cuisine-professionnel-valfleurier-buttes"
         ]
       },
       "previousSlugs": [
@@ -2866,13 +2898,27 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "manager-mecanique-et-outillage-richemont-le-sentier"
+          "manager-mecanique-et-outillage-richemont-le-sentier",
+          "manager-mecanique-et-outillage-jaeger-lecoultre-le-sentier",
+          "gestionnaire-mecanique-et-outillage-jaeger-lecoultre-le-sentier",
+          "gestore-mecanique-et-outillage-jaeger-lecoultre-le-sentier"
         ],
         "en": [
-          "manager-mecanique-et-outillage-richemont-le-sentier"
+          "manager-mecanique-et-outillage-richemont-le-sentier",
+          "manager-mecanique-et-outillage-jaeger-lecoultre-le-sentier",
+          "gestionnaire-mecanique-et-outillage-jaeger-lecoultre-le-sentier",
+          "gestore-mecanique-et-outillage-jaeger-lecoultre-le-sentier"
         ],
         "de": [
-          "manager-mecanique-et-outillage-richemont-le-sentier"
+          "manager-mecanique-et-outillage-richemont-le-sentier",
+          "manager-mecanique-et-outillage-jaeger-lecoultre-le-sentier",
+          "gestionnaire-mecanique-et-outillage-jaeger-lecoultre-le-sentier",
+          "gestore-mecanique-et-outillage-jaeger-lecoultre-le-sentier"
+        ],
+        "fr": [
+          "manager-mecanique-et-outillage-jaeger-lecoultre-le-sentier",
+          "gestionnaire-mecanique-et-outillage-jaeger-lecoultre-le-sentier",
+          "gestore-mecanique-et-outillage-jaeger-lecoultre-le-sentier"
         ]
       },
       "firstSeenAt": "2026-09-16T09:31:35.837Z",
@@ -3209,13 +3255,31 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "stage-r-i-micro-usinage-laser-3d-de-precision-richemont-couvet"
+          "stage-r-i-micro-usinage-laser-3d-de-precision-richemont-couvet",
+          "stage-r-i-micro-lavorazione-laser-3d-di-precisione-richemont-couvet",
+          "r-i-internship-precision-3d-laser-micro-use-richemont-couvet",
+          "f-i-praktikum-prazisions-3d-laser-mikronutzung-richemont-couvet",
+          "laser-micro-map-3d-de-pre-richemont-couvet"
         ],
         "en": [
-          "stage-r-i-micro-usinage-laser-3d-de-precision-richemont-couvet"
+          "stage-r-i-micro-usinage-laser-3d-de-precision-richemont-couvet",
+          "stage-r-i-micro-lavorazione-laser-3d-di-precisione-richemont-couvet",
+          "r-i-internship-precision-3d-laser-micro-use-richemont-couvet",
+          "f-i-praktikum-prazisions-3d-laser-mikronutzung-richemont-couvet",
+          "laser-micro-map-3d-de-pre-richemont-couvet"
         ],
         "de": [
-          "stage-r-i-micro-usinage-laser-3d-de-precision-richemont-couvet"
+          "stage-r-i-micro-usinage-laser-3d-de-precision-richemont-couvet",
+          "stage-r-i-micro-lavorazione-laser-3d-di-precisione-richemont-couvet",
+          "r-i-internship-precision-3d-laser-micro-use-richemont-couvet",
+          "f-i-praktikum-prazisions-3d-laser-mikronutzung-richemont-couvet",
+          "laser-micro-map-3d-de-pre-richemont-couvet"
+        ],
+        "fr": [
+          "stage-r-i-micro-lavorazione-laser-3d-di-precisione-richemont-couvet",
+          "r-i-internship-precision-3d-laser-micro-use-richemont-couvet",
+          "f-i-praktikum-prazisions-3d-laser-mikronutzung-richemont-couvet",
+          "laser-micro-map-3d-de-pre-richemont-couvet"
         ]
       },
       "firstSeenAt": "2026-09-23T23:56:37.657Z",
