@@ -618,9 +618,9 @@
       },
       "slugByLocale": {
         "de": "luftfahrzeugmechaniker-in-helikopter-loadmaster-swiss-armed-forces-vtg-dubendorf-oi10ja",
-        "it": "meccanico-a-aeronautico-a-per-elicotteri-loadmaster-confederazione-svizzera-dubendorf",
-        "en": "aircraft-mechanic-helicopter-loadmaster-confederazione-svizzera-dubendorf",
-        "fr": "mecanicien-mecanicienne-aeronautique-helicoptere-chef-cheffe-de-chargement-confederazione-svizzera-dubendorf"
+        "it": "meccanico-a-aeronautico-a-per-elicotteri-loadmaster-swiss-armed-forces-vtg-dubendorf",
+        "en": "aircraft-mechanic-helicopter-loadmaster-swiss-armed-forces-vtg-dubendorf",
+        "fr": "mecanicien-mecanicienne-aeronautique-helicoptere-chef-cheffe-de-chargement-swiss-armed-forces-vtg-dubendorf"
       },
       "id": "confederazione-ticino-2ca1acc55957",
       "salaryMin": 76000,
@@ -645,19 +645,28 @@
       "validThroughSource": "source",
       "firstSeenAt": "2026-06-10T22:26:55.170Z",
       "previousSlugs": [
-        "luftfahrzeugmechaniker-in-helikopter-loadmaster-confederazione-dubendorf"
+        "luftfahrzeugmechaniker-in-helikopter-loadmaster-confederazione-dubendorf",
+        "luftfahrzeugmechaniker-in-helikopter-loadmaster-swiss-armed-forces-vtg-dubendorf-oi10ja",
+        "meccanico-a-aeronautico-a-per-elicotteri-loadmaster-confederazione-svizzera-dubendorf",
+        "aircraft-mechanic-helicopter-loadmaster-confederazione-svizzera-dubendorf",
+        "mecanicien-mecanicienne-aeronautique-helicoptere-chef-cheffe-de-chargement-confederazione-svizzera-dubendorf"
       ],
       "previousSlugsByLocale": {
         "en": [
           "luftfahrzeugmechaniker-in-helikopter-loadmaster-confederazione-dubendorf",
-          "luftfahrzeugmechaniker-in-helikopter-loadmaster-swiss-armed-forces-vtg-dubendorf-oi10ja"
+          "luftfahrzeugmechaniker-in-helikopter-loadmaster-swiss-armed-forces-vtg-dubendorf-oi10ja",
+          "aircraft-mechanic-helicopter-loadmaster-confederazione-svizzera-dubendorf",
+          "meccanico-a-aeronautico-a-per-elicotteri-loadmaster-confederazione-svizzera-dubendorf"
         ],
         "de": [
-          "luftfahrzeugmechaniker-in-helikopter-loadmaster-confederazione-dubendorf"
+          "luftfahrzeugmechaniker-in-helikopter-loadmaster-confederazione-dubendorf",
+          "meccanico-a-aeronautico-a-per-elicotteri-loadmaster-confederazione-svizzera-dubendorf"
         ],
         "fr": [
           "luftfahrzeugmechaniker-in-helikopter-loadmaster-confederazione-dubendorf",
-          "luftfahrzeugmechaniker-in-helikopter-loadmaster-swiss-armed-forces-vtg-dubendorf-oi10ja"
+          "luftfahrzeugmechaniker-in-helikopter-loadmaster-swiss-armed-forces-vtg-dubendorf-oi10ja",
+          "mecanicien-mecanicienne-aeronautique-helicoptere-chef-cheffe-de-chargement-confederazione-svizzera-dubendorf",
+          "meccanico-a-aeronautico-a-per-elicotteri-loadmaster-confederazione-svizzera-dubendorf"
         ],
         "it": [
           "luftfahrzeugmechaniker-in-helikopter-loadmaster-swiss-armed-forces-vtg-dubendorf-oi10ja",
