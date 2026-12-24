@@ -133,4 +133,23 @@ describe('Phase 8(g) — canton hub editorial structure', () => {
     expect(blocks[0]).not.toMatch(/nel Canton Svizzera/);
     expect(blocks[0]).toContain(`raccoglie ${(5000).toLocaleString('it-CH')} annunci`);
   });
+
+  // Only Ticino in Italian gets the long shape; every other canton landing is
+  // built by the localized branch, whose FAQ these counts pin.
+  it('keeps the FAQ of every canton landing, TI and non-TI, in all four locales', () => {
+    const questions = (canton: string, locale: 'it' | 'en' | 'de' | 'fr') =>
+      buildCantonHubEditorial({
+        canton,
+        locale,
+        display: canton === 'TI' ? 'Ticino' : 'Zurigo',
+        jobsCount: 120,
+        totalPages: 5,
+        archiveBaseHref: '/x/',
+      }).join('').match(/<p class="s-F2hp6o">/g)?.length;
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+      expect(questions('ZH', locale), `ZH/${locale}`).toBe(3);
+      expect(questions('BE', locale), `BE/${locale}`).toBe(3);
+      expect(questions('TI', locale), `TI/${locale}`).toBe(locale === 'it' ? 6 : 3);
+    }
+  });
 });
