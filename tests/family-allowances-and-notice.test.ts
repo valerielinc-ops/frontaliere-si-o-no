@@ -77,6 +77,8 @@ describe('articoli corretti', () => {
       expect(article, id).toMatch(/268/);
       expect(article, id).not.toMatch(wrong);
     }
+    // Totali ricavati dal vecchio importo di 400 franchi: due figli 9.600 l'anno, tre figli 1.200 al mese.
+    expect(body('blog-body', locale, 'assegni-familiari-frontalieri-ticino')).not.toMatch(/9[.,]600|1[.,]200/);
     const ticino = body('blog-body-ch', locale, 'nascita-figlio-frontaliere-2026')
       .split(/(?<=\.) /).filter((sentence) => /Ticino|Tessin/.test(sentence) && /CHF/.test(sentence));
     expect(ticino).toHaveLength(1);
