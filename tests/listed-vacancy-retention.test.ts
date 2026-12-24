@@ -110,6 +110,7 @@ import {
 
 import { runStandardCrawlerPipeline } from '../scripts/lib/crawler-template.mjs';
 import { listedUnpublishedWarning, splitListedUnpublished } from '../scripts/lib/listed-vacancy-retention.mjs';
+import { keepSlugsUnique } from '../scripts/lib/unique-slug-guard.mjs';
 
 const SCRATCH_PATH = path.join(os.tmpdir(), `frontaliere-jobs-scratch-${COMPANY_KEY}.json`);
 const SOURCE_BODY = Array(60).fill('source').join(' ');
@@ -186,5 +187,33 @@ describe('splitListedUnpublished', () => {
     expect(listedUnpublishedWarning('X', atLimit)).toBe('');
     const above = splitListedUnpublished({ stored: [], fresh: fresh.slice(1), listedUrls, keyOf });
     expect(listedUnpublishedWarning('X', above)).toContain('2/5');
+  });
+});
+
+describe('keepSlugsUnique', () => {
+  const keyOf = (row: { url?: string }) => String(row.url || '');
+  const posting = (n: number, slug: string, previous: string[] = []) => ({
+    url: url(n),
+    slug,
+    slugByLocale: { it: `posto-${n}`, de: slug },
+    previousSlugsByLocale: { de: previous },
+  });
+
+  it('keeps the stored slugs of two postings a merge moved onto one', () => {
+    const stored = [posting(1, 'stelle-luzern'), posting(2, 'stelle-luzern-b2')];
+    const merged = [
+      posting(1, 'stelle-ostschweiz', ['stelle-luzern']),
+      posting(2, 'stelle-ostschweiz', ['stelle-luzern-b2']),
+    ];
+    expect(keepSlugsUnique({ stored, merged, keyOf })).toBe(2);
+    expect(merged.map((row) => row.slugByLocale.de)).toEqual(['stelle-luzern', 'stelle-luzern-b2']);
+    expect(merged.map((row) => row.slug)).toEqual(['stelle-luzern', 'stelle-luzern-b2']);
+    expect(merged[0].previousSlugsByLocale.de).toEqual([]);
+  });
+
+  it('lets a slug change that collides with nothing', () => {
+    const merged = [posting(1, 'stelle-ostschweiz', ['stelle-luzern'])];
+    expect(keepSlugsUnique({ stored: [posting(1, 'stelle-luzern')], merged, keyOf })).toBe(0);
+    expect(merged[0].slugByLocale.de).toBe('stelle-ostschweiz');
   });
 });

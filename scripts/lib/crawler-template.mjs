@@ -180,6 +180,7 @@ import {
 } from './dedicated-crawler-common.mjs';
 import { mergeJobIdentity } from './job-match-key.mjs';
 import { listedUnpublishedWarning, splitListedUnpublished } from './listed-vacancy-retention.mjs';
+import { keepSlugsUnique } from './unique-slug-guard.mjs';
 import { restoreDeferredDetailBodies } from './deferred-detail-body.mjs';
 import { stepTiming } from './step-timing.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
@@ -1506,6 +1507,10 @@ export async function runStandardCrawlerPipeline(config) {
     ...mergePreserveLocaleData(listing.mergeable, sourceBodyJobs, mergeOpts),
     ...listing.retained,
   ];
+  const slugsPutBack = keepSlugsUnique({ stored: mergeBaseline, merged, keyOf: sourceBodyMatchKey });
+  if (slugsPutBack > 0) {
+    console.log(`  🔒 ${companyLabel}: ${slugsPutBack} slug(s) kept, the new one was already another job's.`);
+  }
   const slugStableMergeWithSpontaneous = preserveExistingSlugs
     ? restoreExistingSlugIdentity(companyExisting, merged).jobs
     : merged;
