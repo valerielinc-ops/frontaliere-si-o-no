@@ -6,6 +6,7 @@ import {
   cantonNamedByLocation, isSlashSeparatedMultiLocation, splitJobLocation,
 } from '../../scripts/lib/job-location-display.mjs';
 import { swissMunicipalityCantons } from '../../scripts/lib/target-swiss-locations.mjs';
+import { cantonOfDoubleNamedLocality } from '../../scripts/lib/swiss-locality-directory.mjs';
 import { normalizeCityKey, normalizeCitySlug } from './cantonResolvers.mjs';
 
 /**
@@ -138,6 +139,9 @@ function readPlace(raw: string): ProvenPlace | null {
   // "Rheinfelden (DE)", "Lugano (IT)", "Laufenburg (Baden)".
   if (conflict || !city || /[(),;|]/.test(city)) return null;
   const owners = cantonsOfName(city);
+  // «2501 Biel»: the code in front says which of the two towns it is, also when
+  // the locality list does not carry that very code.
+  const byCode = leadingPostalCode ? cantonOfDoubleNamedLocality(city, leadingPostalCode[1]) : '';
   let canton: string;
   if (named) {
     // The written canton settles a homonym, but the place must exist there:
@@ -145,11 +149,14 @@ function readPlace(raw: string): ProvenPlace | null {
     // `cantonNamedByLocation` rejects a company "AG" and two named cantons.
     if (cantonNamedByLocation(text) !== named || !owners.has(named)) return null;
     canton = named;
+  } else if (byCode && owners.has(byCode)) {
+    canton = byCode;
   } else {
     if (owners.size !== 1) return null;
     [canton] = owners;
   }
-  if (leadingPostalCode && !places().cantonsByPostalCode.get(leadingPostalCode[1])?.has(canton)) return null;
+  if (leadingPostalCode && byCode !== canton
+    && !places().cantonsByPostalCode.get(leadingPostalCode[1])?.has(canton)) return null;
   return { city, canton, nameIsUnique: owners.size === 1, written: Boolean(named || leadingPostalCode) };
 }
 
@@ -174,7 +181,8 @@ function provenPlace(job: ArchivedPlace): ProvenPlace | null {
   const postalCode = String(job.postalCode ?? '').trim();
   if (postalCode) {
     const swiss = SWISS_POSTAL_CODE.exec(postalCode);
-    if (!swiss || !places().cantonsByPostalCode.get(swiss[1])?.has(place.canton)) return null;
+    if (!swiss || (!places().cantonsByPostalCode.get(swiss[1])?.has(place.canton)
+      && cantonOfDoubleNamedLocality(place.city, swiss[1]) !== place.canton)) return null;
   }
   // Any foreign mark already returned above: what is left in a country field or a currency is Swiss.
   const swissProof = place.written || Boolean(postalCode || job.salaryCurrency

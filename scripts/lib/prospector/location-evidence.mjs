@@ -10,6 +10,7 @@ import {
   swissCityFromLocationField,
   swissMunicipalityCantons,
 } from '../target-swiss-locations.mjs';
+import { cantonOfDoubleNamedLocality } from '../swiss-locality-directory.mjs';
 import {
   FOREIGN_COUNTRY_NAME_LABELS,
   ISO_ALPHA2_COUNTRY_CODES,
@@ -315,7 +316,13 @@ export function resolveSourceBackedSwissGeography(value, addressCountry = '') {
   // registry hit as sufficient evidence.
   if (hasPostalAddressEvidence && !addressLocality && !country
     && normalizeSwissTargetLocationText(location) === 'zurich') return null;
-  const municipalityCantons = swissMunicipalityCantons(locality, {
+  // A postal code written with the name tells a double-named town from the
+  // hamlet that carries one half of it («2501 Biel» is not Biel VS).
+  const writtenCode = String(evidence.postalCode || '').trim()
+    || location.match(/(?:^|\D)(\d{4})(?=\D|$)/)?.[1] || '';
+  const doubleNamedCanton = explicitCanton ? ''
+    : cantonOfDoubleNamedLocality(locality.replace(/^(?:CH[\s-]?)?\d{4}\s+/i, ''), writtenCode);
+  const municipalityCantons = doubleNamedCanton ? [doubleNamedCanton] : swissMunicipalityCantons(locality, {
     includeOfficialLocalities: allowOfficialLocality,
   });
   if (!explicitCanton && municipalityCantons.length > 1) return null;
