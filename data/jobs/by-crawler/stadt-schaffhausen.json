@@ -6,12 +6,12 @@
     {
       "id": "stadt-schaffhausen-4896",
       "externalId": "4896",
-      "slug": "einsatzleitung-nachbarschaftshilfe-freiwilligenarbeit-100-stadt-schaffhausen-schaffhausen-4088e5c7",
+      "slug": "comando-operativo-di-assistenza-di-vicinato-volunteering-100-stadt-schaffhausen-schaffhausen-4088e5c7",
       "slugByLocale": {
         "de": "einsatzleitung-nachbarschaftshilfe-freiwilligenarbeit-100-stadt-schaffhausen-schaffhausen-4088e5c7",
-        "it": "einsatzleitung-nachbarschaftshilfe-freiwilligenarbeit-100-stadt-schaffhausen-schaffhausen-4088e5c7",
-        "en": "einsatzleitung-nachbarschaftshilfe-freiwilligenarbeit-100-stadt-schaffhausen-schaffhausen-4088e5c7",
-        "fr": "einsatzleitung-nachbarschaftshilfe-freiwilligenarbeit-100-stadt-schaffhausen-schaffhausen-4088e5c7"
+        "it": "comando-operativo-di-assistenza-di-vicinato-volunteering-100-stadt-schaffhausen-schaffhausen-4088e5c7",
+        "en": "neighbourhood-assistance-operation-command-volunteering-100-stadt-schaffhausen-schaffhausen-4088e5c7",
+        "fr": "commandement-de-l-operation-d-assistance-au-voisinage-volontariat-100-stadt-schaffhausen-schaffhausen-4088e5c7"
       },
       "slugDisambiguator": "4088e5c7",
       "company": "Stadt Schaffhausen",
@@ -77,17 +77,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-22T22:49:40.945Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:49:40.945Z"
+      "firstSeenAt": "2026-12-23T22:49:40.945Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "einsatzleitung-nachbarschaftshilfe-freiwilligenarbeit-100-stadt-schaffhausen-schaffhausen-4088e5c7"
+        ],
+        "en": [
+          "einsatzleitung-nachbarschaftshilfe-freiwilligenarbeit-100-stadt-schaffhausen-schaffhausen-4088e5c7"
+        ],
+        "fr": [
+          "einsatzleitung-nachbarschaftshilfe-freiwilligenarbeit-100-stadt-schaffhausen-schaffhausen-4088e5c7"
+        ]
+      }
     },
     {
       "id": "stadt-schaffhausen-4583",
       "externalId": "4583",
-      "slug": "zuruck-in-den-pflegeberuf-wir-unterstutzen-dich-dabei-stadt-schaffhausen-schaffhausen-fa853e50",
+      "slug": "torniamo-alla-professione-di-infermiera-ti-sosteniamo-in-questo-stadt-schaffhausen-schaffhausen-fa853e50",
       "slugByLocale": {
         "de": "zuruck-in-den-pflegeberuf-wir-unterstutzen-dich-dabei-stadt-schaffhausen-schaffhausen-fa853e50",
-        "it": "zuruck-in-den-pflegeberuf-wir-unterstutzen-dich-dabei-stadt-schaffhausen-schaffhausen-fa853e50",
-        "en": "zuruck-in-den-pflegeberuf-wir-unterstutzen-dich-dabei-stadt-schaffhausen-schaffhausen-fa853e50",
-        "fr": "zuruck-in-den-pflegeberuf-wir-unterstutzen-dich-dabei-stadt-schaffhausen-schaffhausen-fa853e50"
+        "it": "torniamo-alla-professione-di-infermiera-ti-sosteniamo-in-questo-stadt-schaffhausen-schaffhausen-fa853e50",
+        "en": "back-to-the-nursing-profession-we-support-you-in-this-stadt-schaffhausen-schaffhausen-fa853e50",
+        "fr": "retour-a-la-profession-d-infirmiere-nous-vous-soutenons-dans-cette-demarche-stadt-schaffhausen-schaffhausen-fa853e50"
       },
       "slugDisambiguator": "fa853e50",
       "company": "Stadt Schaffhausen",
@@ -153,17 +164,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-22T22:49:39.434Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:49:39.434Z"
+      "firstSeenAt": "2026-12-23T22:49:39.434Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "zuruck-in-den-pflegeberuf-wir-unterstutzen-dich-dabei-stadt-schaffhausen-schaffhausen-fa853e50"
+        ],
+        "en": [
+          "zuruck-in-den-pflegeberuf-wir-unterstutzen-dich-dabei-stadt-schaffhausen-schaffhausen-fa853e50"
+        ],
+        "fr": [
+          "zuruck-in-den-pflegeberuf-wir-unterstutzen-dich-dabei-stadt-schaffhausen-schaffhausen-fa853e50"
+        ]
+      }
     },
     {
       "id": "stadt-schaffhausen-5185",
       "externalId": "5185",
-      "slug": "landschaftsarchitektin-landschaftsarchitekt-stadt-schaffhausen-schaffhausen-3fefce23",
+      "slug": "architettura-del-paesaggio-stadt-schaffhausen-schaffhausen-3fefce23",
       "slugByLocale": {
         "de": "landschaftsarchitektin-landschaftsarchitekt-stadt-schaffhausen-schaffhausen-3fefce23",
-        "it": "landschaftsarchitektin-landschaftsarchitekt-stadt-schaffhausen-schaffhausen-3fefce23",
-        "en": "landschaftsarchitektin-landschaftsarchitekt-stadt-schaffhausen-schaffhausen-3fefce23",
-        "fr": "landschaftsarchitektin-landschaftsarchitekt-stadt-schaffhausen-schaffhausen-3fefce23"
+        "it": "architettura-del-paesaggio-stadt-schaffhausen-schaffhausen-3fefce23",
+        "en": "landscape-architect-stadt-schaffhausen-schaffhausen-3fefce23",
+        "fr": "architecte-paysagiste-stadt-schaffhausen-schaffhausen-3fefce23"
       },
       "slugDisambiguator": "3fefce23",
       "company": "Stadt Schaffhausen",
@@ -229,17 +251,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-22T22:49:37.940Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:49:37.940Z"
+      "firstSeenAt": "2026-12-23T22:49:37.940Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "landschaftsarchitektin-landschaftsarchitekt-stadt-schaffhausen-schaffhausen-3fefce23"
+        ],
+        "en": [
+          "landschaftsarchitektin-landschaftsarchitekt-stadt-schaffhausen-schaffhausen-3fefce23"
+        ],
+        "fr": [
+          "landschaftsarchitektin-landschaftsarchitekt-stadt-schaffhausen-schaffhausen-3fefce23"
+        ]
+      }
     },
     {
       "id": "stadt-schaffhausen-5202",
       "externalId": "5202",
-      "slug": "abteilungsleitung-bauprojektmanagement-100-stadt-schaffhausen-schaffhausen-3b5a9663",
+      "slug": "capo-dipartimento-costruzione-project-management-100-sh-power-schaffhausen-3b5a9663",
       "slugByLocale": {
         "de": "abteilungsleitung-bauprojektmanagement-100-stadt-schaffhausen-schaffhausen-3b5a9663",
-        "it": "abteilungsleitung-bauprojektmanagement-100-stadt-schaffhausen-schaffhausen-3b5a9663",
-        "en": "abteilungsleitung-bauprojektmanagement-100-stadt-schaffhausen-schaffhausen-3b5a9663",
-        "fr": "abteilungsleitung-bauprojektmanagement-100-stadt-schaffhausen-schaffhausen-3b5a9663"
+        "it": "capo-dipartimento-costruzione-project-management-100-sh-power-schaffhausen-3b5a9663",
+        "en": "head-of-department-construction-project-management-100-sh-power-schaffhausen-3b5a9663",
+        "fr": "chef-du-departement-gestion-des-projets-de-construction-100-sh-power-schaffhausen-3b5a9663"
       },
       "slugDisambiguator": "3b5a9663",
       "company": "SH POWER",
@@ -305,17 +338,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T22:49:36.780Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:49:36.780Z"
+      "firstSeenAt": "2026-12-23T22:49:36.780Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "abteilungsleitung-bauprojektmanagement-100-stadt-schaffhausen-schaffhausen-3b5a9663"
+        ],
+        "en": [
+          "abteilungsleitung-bauprojektmanagement-100-stadt-schaffhausen-schaffhausen-3b5a9663"
+        ],
+        "fr": [
+          "abteilungsleitung-bauprojektmanagement-100-stadt-schaffhausen-schaffhausen-3b5a9663"
+        ]
+      }
     },
     {
       "id": "stadt-schaffhausen-5219",
       "externalId": "5219",
-      "slug": "leitung-alterszentrum-kirchhofplatz-stadt-schaffhausen-schaffhausen-529cc12d",
+      "slug": "capo-del-centro-storico-kirchhofplatz-stadt-schaffhausen-schaffhausen-529cc12d",
       "slugByLocale": {
         "de": "leitung-alterszentrum-kirchhofplatz-stadt-schaffhausen-schaffhausen-529cc12d",
-        "it": "leitung-alterszentrum-kirchhofplatz-stadt-schaffhausen-schaffhausen-529cc12d",
-        "en": "leitung-alterszentrum-kirchhofplatz-stadt-schaffhausen-schaffhausen-529cc12d",
-        "fr": "leitung-alterszentrum-kirchhofplatz-stadt-schaffhausen-schaffhausen-529cc12d"
+        "it": "capo-del-centro-storico-kirchhofplatz-stadt-schaffhausen-schaffhausen-529cc12d",
+        "en": "head-of-the-old-centre-kirchhofplatz-stadt-schaffhausen-schaffhausen-529cc12d",
+        "fr": "chef-de-l-ancien-centre-kirchhofplatz-stadt-schaffhausen-schaffhausen-529cc12d"
       },
       "slugDisambiguator": "529cc12d",
       "company": "Stadt Schaffhausen",
@@ -382,17 +426,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-22T22:49:36.433Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:49:36.433Z"
+      "firstSeenAt": "2026-12-23T22:49:36.433Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitung-alterszentrum-kirchhofplatz-stadt-schaffhausen-schaffhausen-529cc12d"
+        ],
+        "en": [
+          "leitung-alterszentrum-kirchhofplatz-stadt-schaffhausen-schaffhausen-529cc12d"
+        ],
+        "fr": [
+          "leitung-alterszentrum-kirchhofplatz-stadt-schaffhausen-schaffhausen-529cc12d"
+        ]
+      }
     },
     {
       "id": "stadt-schaffhausen-5107",
       "externalId": "5107",
-      "slug": "vorlehrstelle-betreuung-alter-im-alterszentrum-breite-stadt-schaffhausen-schaffhausen-2e4445a1",
+      "slug": "pre-apprendistato-cura-eta-presso-il-centro-eta-breite-stadt-schaffhausen-schaffhausen-2e4445a1",
       "slugByLocale": {
         "de": "vorlehrstelle-betreuung-alter-im-alterszentrum-breite-stadt-schaffhausen-schaffhausen-2e4445a1",
-        "it": "vorlehrstelle-betreuung-alter-im-alterszentrum-breite-stadt-schaffhausen-schaffhausen-2e4445a1",
-        "en": "vorlehrstelle-betreuung-alter-im-alterszentrum-breite-stadt-schaffhausen-schaffhausen-2e4445a1",
-        "fr": "vorlehrstelle-betreuung-alter-im-alterszentrum-breite-stadt-schaffhausen-schaffhausen-2e4445a1"
+        "it": "pre-apprendistato-cura-eta-presso-il-centro-eta-breite-stadt-schaffhausen-schaffhausen-2e4445a1",
+        "en": "pre-apprenticeship-care-age-at-the-age-centre-breite-stadt-schaffhausen-schaffhausen-2e4445a1",
+        "fr": "soins-preapprentissage-age-au-centre-d-age-breite-stadt-schaffhausen-schaffhausen-2e4445a1"
       },
       "slugDisambiguator": "2e4445a1",
       "company": "Stadt Schaffhausen",
@@ -458,17 +513,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-22T22:49:34.933Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:49:34.933Z"
+      "firstSeenAt": "2026-12-23T22:49:34.933Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "vorlehrstelle-betreuung-alter-im-alterszentrum-breite-stadt-schaffhausen-schaffhausen-2e4445a1"
+        ],
+        "en": [
+          "vorlehrstelle-betreuung-alter-im-alterszentrum-breite-stadt-schaffhausen-schaffhausen-2e4445a1"
+        ],
+        "fr": [
+          "vorlehrstelle-betreuung-alter-im-alterszentrum-breite-stadt-schaffhausen-schaffhausen-2e4445a1"
+        ]
+      }
     },
     {
       "id": "stadt-schaffhausen-5126",
       "externalId": "5126",
-      "slug": "lernende-lernender-restaurationsangestellte-restaurationsangestellter-eba-im-alterszentrum-b1271384",
+      "slug": "apprendista-apprendista-dipendente-di-ristoro-dipendente-di-ristorante-eba-presso-il-centro-anziani-breite-b1271384",
       "slugByLocale": {
         "de": "lernende-lernender-restaurationsangestellte-restaurationsangestellter-eba-im-alterszentrum-b1271384",
-        "it": "lernende-lernender-restaurationsangestellte-restaurationsangestellter-eba-im-alterszentrum-b1271384",
-        "en": "lernende-lernender-restaurationsangestellte-restaurationsangestellter-eba-im-alterszentrum-b1271384",
-        "fr": "lernende-lernender-restaurationsangestellte-restaurationsangestellter-eba-im-alterszentrum-b1271384"
+        "it": "apprendista-apprendista-dipendente-di-ristoro-dipendente-di-ristorante-eba-presso-il-centro-anziani-breite-b1271384",
+        "en": "apprentice-apprentice-restaurant-employee-restaurant-employee-eba-at-the-elderly-center-breite-stadt-b1271384",
+        "fr": "apprenti-employe-de-restaurant-employe-de-restaurant-eba-au-centre-pour-personnes-agees-breite-stadt-b1271384"
       },
       "slugDisambiguator": "b1271384",
       "company": "Stadt Schaffhausen",
@@ -534,17 +600,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-22T22:49:33.434Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:49:33.434Z"
+      "firstSeenAt": "2026-12-23T22:49:33.434Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "lernende-lernender-restaurationsangestellte-restaurationsangestellter-eba-im-alterszentrum-b1271384"
+        ],
+        "en": [
+          "lernende-lernender-restaurationsangestellte-restaurationsangestellter-eba-im-alterszentrum-b1271384"
+        ],
+        "fr": [
+          "lernende-lernender-restaurationsangestellte-restaurationsangestellter-eba-im-alterszentrum-b1271384"
+        ]
+      }
     },
     {
       "id": "stadt-schaffhausen-5226",
       "externalId": "5226",
-      "slug": "abteilungsleiter-in-netze-gas-e-wasser-sh-power-schaffhausen",
+      "slug": "responsabile-delle-reti-di-gas-e-acqua-sh-power-schaffhausen-1f74fe9e",
       "slugByLocale": {
         "de": "abteilungsleiter-in-netze-gas-und-wasser-stadt-schaffhausen-schaffhausen-1f74fe9e",
-        "it": "abteilungsleiter-in-netze-gas-e-wasser-sh-power-schaffhausen",
-        "en": "abteilungsleiter-in-netze-gas-und-wasser-stadt-schaffhausen-schaffhausen-1f74fe9e",
-        "fr": "abteilungsleiter-in-netze-gas-und-wasser-stadt-schaffhausen-schaffhausen-1f74fe9e"
+        "it": "responsabile-delle-reti-di-gas-e-acqua-sh-power-schaffhausen-1f74fe9e",
+        "en": "head-of-gas-and-water-networks-sh-power-schaffhausen-1f74fe9e",
+        "fr": "responsable-des-reseaux-de-gaz-et-d-eau-sh-power-schaffhausen-1f74fe9e"
       },
       "slugDisambiguator": "1f74fe9e",
       "company": "SH POWER",
@@ -595,10 +672,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "abteilungsleiter-in-netze-gas-und-wasser-stadt-schaffhausen-schaffhausen-1f74fe9e",
+          "abteilungsleiter-in-netze-gas-e-wasser-sh-power-schaffhausen"
+        ],
+        "en": [
+          "abteilungsleiter-in-netze-gas-e-wasser-sh-power-schaffhausen",
           "abteilungsleiter-in-netze-gas-und-wasser-stadt-schaffhausen-schaffhausen-1f74fe9e"
+        ],
+        "fr": [
+          "abteilungsleiter-in-netze-gas-e-wasser-sh-power-schaffhausen",
+          "abteilungsleiter-in-netze-gas-und-wasser-stadt-schaffhausen-schaffhausen-1f74fe9e"
+        ],
+        "de": [
+          "abteilungsleiter-in-netze-gas-e-wasser-sh-power-schaffhausen"
         ]
       },
       "previousSlugs": [
+        "abteilungsleiter-in-netze-gas-e-wasser-sh-power-schaffhausen",
         "abteilungsleiter-in-netze-gas-und-wasser-stadt-schaffhausen-schaffhausen-1f74fe9e"
       ],
       "salaryMin": 57500,
@@ -623,12 +713,12 @@
     {
       "id": "stadt-schaffhausen-5238",
       "externalId": "5238",
-      "slug": "dipl-pflegefachperson-hf-fh-stadt-schaffhausen-schaffhausen-5d908182",
+      "slug": "infermiera-hf-fh-stadt-schaffhausen-schaffhausen-5d908182",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-fh-stadt-schaffhausen-schaffhausen-5d908182",
-        "it": "dipl-pflegefachperson-hf-fh-stadt-schaffhausen-schaffhausen-5d908182",
-        "en": "dipl-pflegefachperson-hf-fh-stadt-schaffhausen-schaffhausen-5d908182",
-        "fr": "dipl-pflegefachperson-hf-fh-stadt-schaffhausen-schaffhausen-5d908182"
+        "it": "infermiera-hf-fh-stadt-schaffhausen-schaffhausen-5d908182",
+        "en": "dipl-nurse-hf-fh-stadt-schaffhausen-schaffhausen-5d908182",
+        "fr": "infirmiere-diplomee-hf-fh-stadt-schaffhausen-schaffhausen-5d908182"
       },
       "slugDisambiguator": "5d908182",
       "company": "Stadt Schaffhausen",
@@ -694,17 +784,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-07T22:49:31.936Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:49:31.936Z"
+      "firstSeenAt": "2026-12-23T22:49:31.936Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-hf-fh-stadt-schaffhausen-schaffhausen-5d908182"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-stadt-schaffhausen-schaffhausen-5d908182"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-fh-stadt-schaffhausen-schaffhausen-5d908182"
+        ]
+      }
     },
     {
       "id": "stadt-schaffhausen-5236",
       "externalId": "5236",
-      "slug": "fachbauleiter-in-gas-e-wasser-come-teamleiterin-teamleiter-sh-power-schaffhausen",
+      "slug": "responsabile-del-sito-di-gas-e-acqua-come-capo-squadra-sh-power-schaffhausen-a2d5e0c8",
       "slugByLocale": {
         "de": "fachbauleiter-in-gas-und-wasser-als-teamleiterin-teamleiter-stadt-schaffhausen-a2d5e0c8",
-        "it": "fachbauleiter-in-gas-e-wasser-come-teamleiterin-teamleiter-sh-power-schaffhausen",
-        "en": "fachbauleiter-in-gas-und-wasser-als-teamleiterin-teamleiter-stadt-schaffhausen-a2d5e0c8",
-        "fr": "fachbauleiter-in-gas-und-wasser-als-teamleiterin-teamleiter-stadt-schaffhausen-a2d5e0c8"
+        "it": "responsabile-del-sito-di-gas-e-acqua-come-capo-squadra-sh-power-schaffhausen-a2d5e0c8",
+        "en": "gas-and-water-site-manager-as-team-leader-sh-power-schaffhausen-a2d5e0c8",
+        "fr": "responsable-du-site-de-gaz-et-d-eau-en-tant-que-chef-d-equipe-sh-power-schaffhausen-a2d5e0c8"
       },
       "slugDisambiguator": "a2d5e0c8",
       "company": "SH POWER",
@@ -755,10 +856,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fachbauleiter-in-gas-und-wasser-als-teamleiterin-teamleiter-stadt-schaffhausen-a2d5e0c8",
+          "fachbauleiter-in-gas-e-wasser-come-teamleiterin-teamleiter-sh-power-schaffhausen"
+        ],
+        "en": [
+          "fachbauleiter-in-gas-e-wasser-come-teamleiterin-teamleiter-sh-power-schaffhausen",
           "fachbauleiter-in-gas-und-wasser-als-teamleiterin-teamleiter-stadt-schaffhausen-a2d5e0c8"
+        ],
+        "fr": [
+          "fachbauleiter-in-gas-e-wasser-come-teamleiterin-teamleiter-sh-power-schaffhausen",
+          "fachbauleiter-in-gas-und-wasser-als-teamleiterin-teamleiter-stadt-schaffhausen-a2d5e0c8"
+        ],
+        "de": [
+          "fachbauleiter-in-gas-e-wasser-come-teamleiterin-teamleiter-sh-power-schaffhausen"
         ]
       },
       "previousSlugs": [
+        "fachbauleiter-in-gas-e-wasser-come-teamleiterin-teamleiter-sh-power-schaffhausen",
         "fachbauleiter-in-gas-und-wasser-als-teamleiterin-teamleiter-stadt-schaffhausen-a2d5e0c8"
       ],
       "salaryMin": 57500,
@@ -783,12 +897,12 @@
     {
       "id": "stadt-schaffhausen-5239",
       "externalId": "5239",
-      "slug": "fachfrau-fachmann-gesundheit-efz-pflege-betreuung-aktivierung-auf-unserer-kurzzeitstation-9f26ba11",
+      "slug": "specialista-sanitario-efz-cure-supporto-e-attivazione-nel-nostro-reparto-a-breve-termine-stadt-schaffhausen-9f26ba11",
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-efz-pflege-betreuung-aktivierung-auf-unserer-kurzzeitstation-9f26ba11",
-        "it": "fachfrau-fachmann-gesundheit-efz-pflege-betreuung-aktivierung-auf-unserer-kurzzeitstation-9f26ba11",
-        "en": "fachfrau-fachmann-gesundheit-efz-pflege-betreuung-aktivierung-auf-unserer-kurzzeitstation-9f26ba11",
-        "fr": "fachfrau-fachmann-gesundheit-efz-pflege-betreuung-aktivierung-auf-unserer-kurzzeitstation-9f26ba11"
+        "it": "specialista-sanitario-efz-cure-supporto-e-attivazione-nel-nostro-reparto-a-breve-termine-stadt-schaffhausen-9f26ba11",
+        "en": "health-efz-care-care-activation-on-our-short-term-station-stadt-schaffhausen-schaffhausen-9f26ba11",
+        "fr": "sante-efz-soins-soins-et-activation-sur-notre-station-de-courte-duree-stadt-schaffhausen-schaffhausen-9f26ba11"
       },
       "slugDisambiguator": "9f26ba11",
       "company": "Stadt Schaffhausen",
@@ -854,17 +968,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-08T22:49:30.434Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:49:30.434Z"
+      "firstSeenAt": "2026-12-23T22:49:30.434Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-gesundheit-efz-pflege-betreuung-aktivierung-auf-unserer-kurzzeitstation-9f26ba11"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-efz-pflege-betreuung-aktivierung-auf-unserer-kurzzeitstation-9f26ba11"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-efz-pflege-betreuung-aktivierung-auf-unserer-kurzzeitstation-9f26ba11"
+        ]
+      }
     },
     {
       "id": "stadt-schaffhausen-5140",
       "externalId": "5140",
-      "slug": "elektrikerin-elektriker-klaranlage-ara-roti-stadt-schaffhausen-neuhausen-23f82833",
+      "slug": "impianti-di-trattamento-acque-reflue-elettriche-elettrici-ara-roti-stadt-schaffhausen-neuhausen-23f82833",
       "slugByLocale": {
         "de": "elektrikerin-elektriker-klaranlage-ara-roti-stadt-schaffhausen-neuhausen-23f82833",
-        "it": "elektrikerin-elektriker-klaranlage-ara-roti-stadt-schaffhausen-neuhausen-23f82833",
-        "en": "elektrikerin-elektriker-klaranlage-ara-roti-stadt-schaffhausen-neuhausen-23f82833",
-        "fr": "elektrikerin-elektriker-klaranlage-ara-roti-stadt-schaffhausen-neuhausen-23f82833"
+        "it": "impianti-di-trattamento-acque-reflue-elettriche-elettrici-ara-roti-stadt-schaffhausen-neuhausen-23f82833",
+        "en": "electrician-electrician-wastewater-treatment-plant-ara-roti-stadt-schaffhausen-neuhausen-23f82833",
+        "fr": "electricien-electricien-station-de-traitement-des-eaux-usees-ara-roti-stadt-schaffhausen-neuhausen-23f82833"
       },
       "slugDisambiguator": "23f82833",
       "company": "Stadt Schaffhausen",
@@ -931,17 +1056,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-15T22:49:28.956Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:49:28.956Z"
+      "firstSeenAt": "2026-12-23T22:49:28.956Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "elektrikerin-elektriker-klaranlage-ara-roti-stadt-schaffhausen-neuhausen-23f82833"
+        ],
+        "en": [
+          "elektrikerin-elektriker-klaranlage-ara-roti-stadt-schaffhausen-neuhausen-23f82833"
+        ],
+        "fr": [
+          "elektrikerin-elektriker-klaranlage-ara-roti-stadt-schaffhausen-neuhausen-23f82833"
+        ]
+      }
     },
     {
       "id": "stadt-schaffhausen-5222",
       "externalId": "5222",
-      "slug": "netzelektriker-in-anlagenmonteur-in-trafostationen-stadt-schaffhausen-schaffhausen-bc37843c",
+      "slug": "elettricista-di-rete-installatore-di-sistema-per-stazioni-trasformatrici-sh-power-schaffhausen-bc37843c",
       "slugByLocale": {
         "de": "netzelektriker-in-anlagenmonteur-in-trafostationen-stadt-schaffhausen-schaffhausen-bc37843c",
-        "it": "netzelektriker-in-anlagenmonteur-in-trafostationen-stadt-schaffhausen-schaffhausen-bc37843c",
-        "en": "netzelektriker-in-anlagenmonteur-in-trafostationen-stadt-schaffhausen-schaffhausen-bc37843c",
-        "fr": "netzelektriker-in-anlagenmonteur-in-trafostationen-stadt-schaffhausen-schaffhausen-bc37843c"
+        "it": "elettricista-di-rete-installatore-di-sistema-per-stazioni-trasformatrici-sh-power-schaffhausen-bc37843c",
+        "en": "network-electrician-system-installer-for-transformer-stations-sh-power-schaffhausen-bc37843c",
+        "fr": "electricien-reseau-installateur-de-systeme-pour-stations-transformatrices-sh-power-schaffhausen-bc37843c"
       },
       "slugDisambiguator": "bc37843c",
       "company": "SH POWER",
@@ -1007,17 +1143,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T22:49:28.913Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:49:28.913Z"
+      "firstSeenAt": "2026-12-23T22:49:28.913Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "netzelektriker-in-anlagenmonteur-in-trafostationen-stadt-schaffhausen-schaffhausen-bc37843c"
+        ],
+        "en": [
+          "netzelektriker-in-anlagenmonteur-in-trafostationen-stadt-schaffhausen-schaffhausen-bc37843c"
+        ],
+        "fr": [
+          "netzelektriker-in-anlagenmonteur-in-trafostationen-stadt-schaffhausen-schaffhausen-bc37843c"
+        ]
+      }
     },
     {
       "id": "stadt-schaffhausen-5190",
       "externalId": "5190",
-      "slug": "pflegefachpersonen-hf-o-fachpersonen-gesundheit-cfc-stadt-schaffhausen",
+      "slug": "professionisti-infermieristici-hf-o-efz-per-professionisti-sanitari-stadt-schaffhausen-schaffhausen-93f0cf35",
       "slugByLocale": {
         "de": "pflegefachpersonen-hf-oder-fachpersonen-gesundheit-efz-stadt-schaffhausen-schaffhausen-93f0cf35",
-        "it": "pflegefachpersonen-hf-o-fachpersonen-gesundheit-cfc-stadt-schaffhausen",
-        "en": "pflegefachpersonen-hf-oder-fachpersonen-gesundheit-efz-stadt-schaffhausen-schaffhausen-93f0cf35",
-        "fr": "pflegefachpersonen-hf-oder-fachpersonen-gesundheit-efz-stadt-schaffhausen-schaffhausen-93f0cf35"
+        "it": "professionisti-infermieristici-hf-o-efz-per-professionisti-sanitari-stadt-schaffhausen-schaffhausen-93f0cf35",
+        "en": "nurses-hf-or-health-efz-stadt-schaffhausen-schaffhausen-93f0cf35",
+        "fr": "infirmieres-hf-ou-sante-efz-stadt-schaffhausen-schaffhausen-93f0cf35"
       },
       "slugDisambiguator": "93f0cf35",
       "company": "Stadt Schaffhausen",
@@ -1069,10 +1216,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "pflegefachpersonen-hf-oder-fachpersonen-gesundheit-efz-stadt-schaffhausen-schaffhausen-93f0cf35",
+          "pflegefachpersonen-hf-o-fachpersonen-gesundheit-cfc-stadt-schaffhausen"
+        ],
+        "en": [
+          "pflegefachpersonen-hf-o-fachpersonen-gesundheit-cfc-stadt-schaffhausen",
           "pflegefachpersonen-hf-oder-fachpersonen-gesundheit-efz-stadt-schaffhausen-schaffhausen-93f0cf35"
+        ],
+        "fr": [
+          "pflegefachpersonen-hf-o-fachpersonen-gesundheit-cfc-stadt-schaffhausen",
+          "pflegefachpersonen-hf-oder-fachpersonen-gesundheit-efz-stadt-schaffhausen-schaffhausen-93f0cf35"
+        ],
+        "de": [
+          "pflegefachpersonen-hf-o-fachpersonen-gesundheit-cfc-stadt-schaffhausen"
         ]
       },
       "previousSlugs": [
+        "pflegefachpersonen-hf-o-fachpersonen-gesundheit-cfc-stadt-schaffhausen",
         "pflegefachpersonen-hf-oder-fachpersonen-gesundheit-efz-stadt-schaffhausen-schaffhausen-93f0cf35"
       ],
       "salaryMin": 57500,
@@ -1096,12 +1256,12 @@
     {
       "id": "stadt-schaffhausen-5249",
       "externalId": "5249",
-      "slug": "teamleiterin-teamleiter-erwachsenenschutz-stadt-schaffhausen-schaffhausen-a8d0f7f2",
+      "slug": "team-leader-protezione-per-adulti-stadt-schaffhausen-schaffhausen-a8d0f7f2",
       "slugByLocale": {
         "de": "teamleiterin-teamleiter-erwachsenenschutz-stadt-schaffhausen-schaffhausen-a8d0f7f2",
-        "it": "teamleiterin-teamleiter-erwachsenenschutz-stadt-schaffhausen-schaffhausen-a8d0f7f2",
-        "en": "teamleiterin-teamleiter-erwachsenenschutz-stadt-schaffhausen-schaffhausen-a8d0f7f2",
-        "fr": "teamleiterin-teamleiter-erwachsenenschutz-stadt-schaffhausen-schaffhausen-a8d0f7f2"
+        "it": "team-leader-protezione-per-adulti-stadt-schaffhausen-schaffhausen-a8d0f7f2",
+        "en": "team-leader-adult-protection-stadt-schaffhausen-schaffhausen-a8d0f7f2",
+        "fr": "protection-des-adultes-stadt-schaffhausen-schaffhausen-a8d0f7f2"
       },
       "slugDisambiguator": "a8d0f7f2",
       "company": "Stadt Schaffhausen",
@@ -1167,17 +1327,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-22T22:49:25.819Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:49:25.819Z"
+      "firstSeenAt": "2026-12-23T22:49:25.819Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleiterin-teamleiter-erwachsenenschutz-stadt-schaffhausen-schaffhausen-a8d0f7f2"
+        ],
+        "en": [
+          "teamleiterin-teamleiter-erwachsenenschutz-stadt-schaffhausen-schaffhausen-a8d0f7f2"
+        ],
+        "fr": [
+          "teamleiterin-teamleiter-erwachsenenschutz-stadt-schaffhausen-schaffhausen-a8d0f7f2"
+        ]
+      }
     },
     {
       "id": "stadt-schaffhausen-5230",
       "externalId": "5230",
-      "slug": "fachfrau-fachmann-gesundheit-efz-stadt-schaffhausen-schaffhausen-04e5cad1",
+      "slug": "specialista-sanitario-efz-stadt-schaffhausen-schaffhausen-04e5cad1",
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-efz-stadt-schaffhausen-schaffhausen-04e5cad1",
-        "it": "fachfrau-fachmann-gesundheit-efz-stadt-schaffhausen-schaffhausen-04e5cad1",
-        "en": "fachfrau-fachmann-gesundheit-efz-stadt-schaffhausen-schaffhausen-04e5cad1",
-        "fr": "fachfrau-fachmann-gesundheit-efz-stadt-schaffhausen-schaffhausen-04e5cad1"
+        "it": "specialista-sanitario-efz-stadt-schaffhausen-schaffhausen-04e5cad1",
+        "en": "professional-health-efz-stadt-schaffhausen-schaffhausen-04e5cad1",
+        "fr": "sante-professionnelle-efz-stadt-schaffhausen-schaffhausen-04e5cad1"
       },
       "slugDisambiguator": "04e5cad1",
       "company": "Stadt Schaffhausen",
@@ -1243,17 +1414,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-27T22:49:24.318Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:49:24.318Z"
+      "firstSeenAt": "2026-12-23T22:49:24.318Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-gesundheit-efz-stadt-schaffhausen-schaffhausen-04e5cad1"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-efz-stadt-schaffhausen-schaffhausen-04e5cad1"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-efz-stadt-schaffhausen-schaffhausen-04e5cad1"
+        ]
+      }
     },
     {
       "id": "stadt-schaffhausen-5240",
       "externalId": "5240",
-      "slug": "stellvertretende-stationsleitung-mit-zusatzfunktion-wundexpertin-wundexperte-stadt-439cfb01",
+      "slug": "vice-responsabile-di-reparto-con-ulteriore-ruolo-di-esperto-di-ferite-stadt-schaffhausen-schaffhausen-439cfb01",
       "slugByLocale": {
         "de": "stellvertretende-stationsleitung-mit-zusatzfunktion-wundexpertin-wundexperte-stadt-439cfb01",
-        "it": "stellvertretende-stationsleitung-mit-zusatzfunktion-wundexpertin-wundexperte-stadt-439cfb01",
-        "en": "stellvertretende-stationsleitung-mit-zusatzfunktion-wundexpertin-wundexperte-stadt-439cfb01",
-        "fr": "stellvertretende-stationsleitung-mit-zusatzfunktion-wundexpertin-wundexperte-stadt-439cfb01"
+        "it": "vice-responsabile-di-reparto-con-ulteriore-ruolo-di-esperto-di-ferite-stadt-schaffhausen-schaffhausen-439cfb01",
+        "en": "deputy-station-manager-with-additional-function-wound-expert-stadt-schaffhausen-schaffhausen-439cfb01",
+        "fr": "directeur-adjoint-de-station-avec-expert-supplementaire-en-blessure-fonctionnelle-stadt-schaffhausen-439cfb01"
       },
       "slugDisambiguator": "439cfb01",
       "company": "Stadt Schaffhausen",
@@ -1319,17 +1501,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-10T22:49:22.823Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:49:22.823Z"
+      "firstSeenAt": "2026-12-23T22:49:22.823Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stellvertretende-stationsleitung-mit-zusatzfunktion-wundexpertin-wundexperte-stadt-439cfb01"
+        ],
+        "en": [
+          "stellvertretende-stationsleitung-mit-zusatzfunktion-wundexpertin-wundexperte-stadt-439cfb01"
+        ],
+        "fr": [
+          "stellvertretende-stationsleitung-mit-zusatzfunktion-wundexpertin-wundexperte-stadt-439cfb01"
+        ]
+      }
     },
     {
       "id": "stadt-schaffhausen-5247",
       "externalId": "5247",
-      "slug": "dipl-pflegefachperson-hf-fh-per-unser-tagdienst-befristet-per-6-12-monate-con-option-zur-festanstellung-stadt-schaffhausen",
+      "slug": "dipl-infermieristico-specialista-hf-fh-per-il-nostro-turno-diurno-limitato-a-6-12-mesi-con-opzione-di-impiego-a04ebe01",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-fh-fur-unser-tagdienst-befristet-fur-6-12-monate-mit-option-zur-a04ebe01",
-        "it": "dipl-pflegefachperson-hf-fh-per-unser-tagdienst-befristet-per-6-12-monate-con-option-zur-festanstellung-stadt-schaffhausen",
-        "en": "dipl-pflegefachperson-hf-fh-fur-unser-tagdienst-befristet-fur-6-12-monate-mit-option-zur-a04ebe01",
-        "fr": "dipl-pflegefachperson-hf-fh-fur-unser-tagdienst-befristet-fur-6-12-monate-mit-option-zur-a04ebe01"
+        "it": "dipl-infermieristico-specialista-hf-fh-per-il-nostro-turno-diurno-limitato-a-6-12-mesi-con-opzione-di-impiego-a04ebe01",
+        "en": "dipl-nursing-professional-hf-fh-for-our-day-service-temporary-for-6-12-months-with-permanent-employment-option-a04ebe01",
+        "fr": "dipl-professionnel-infirmier-hf-fh-pour-notre-service-de-jour-temporaire-de-6-a-12-mois-avec-option-d-emploi-a04ebe01"
       },
       "slugDisambiguator": "a04ebe01",
       "company": "Stadt Schaffhausen",
@@ -1381,10 +1574,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachperson-hf-fh-fur-unser-tagdienst-befristet-fur-6-12-monate-mit-option-zur-a04ebe01",
+          "dipl-pflegefachperson-hf-fh-per-unser-tagdienst-befristet-per-6-12-monate-con-option-zur-festanstellung-stadt-schaffhausen"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-per-unser-tagdienst-befristet-per-6-12-monate-con-option-zur-festanstellung-stadt-schaffhausen",
           "dipl-pflegefachperson-hf-fh-fur-unser-tagdienst-befristet-fur-6-12-monate-mit-option-zur-a04ebe01"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-fh-per-unser-tagdienst-befristet-per-6-12-monate-con-option-zur-festanstellung-stadt-schaffhausen",
+          "dipl-pflegefachperson-hf-fh-fur-unser-tagdienst-befristet-fur-6-12-monate-mit-option-zur-a04ebe01"
+        ],
+        "de": [
+          "dipl-pflegefachperson-hf-fh-per-unser-tagdienst-befristet-per-6-12-monate-con-option-zur-festanstellung-stadt-schaffhausen"
         ]
       },
       "previousSlugs": [
+        "dipl-pflegefachperson-hf-fh-per-unser-tagdienst-befristet-per-6-12-monate-con-option-zur-festanstellung-stadt-schaffhausen",
         "dipl-pflegefachperson-hf-fh-fur-unser-tagdienst-befristet-fur-6-12-monate-mit-option-zur-a04ebe01"
       ],
       "salaryMin": 57500,
@@ -1408,12 +1614,12 @@
     {
       "id": "stadt-schaffhausen-5241",
       "externalId": "5241",
-      "slug": "dipl-pflegefachperson-hf-fh-per-unser-nachtdienstteam-befristet-per-6-12-monate-con-option-zur-festanstellung-stadt-schaffhausen",
+      "slug": "dipl-infermieristica-specialista-hf-fh-per-il-nostro-team-del-turno-di-notte-limitato-da-6-12-mesi-con-opzione-4c932eba",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-fh-fur-unser-nachtdienstteam-befristet-fur-6-12-monate-mit-option-4c932eba",
-        "it": "dipl-pflegefachperson-hf-fh-per-unser-nachtdienstteam-befristet-per-6-12-monate-con-option-zur-festanstellung-stadt-schaffhausen",
-        "en": "dipl-pflegefachperson-hf-fh-fur-unser-nachtdienstteam-befristet-fur-6-12-monate-mit-option-4c932eba",
-        "fr": "dipl-pflegefachperson-hf-fh-fur-unser-nachtdienstteam-befristet-fur-6-12-monate-mit-option-4c932eba"
+        "it": "dipl-infermieristica-specialista-hf-fh-per-il-nostro-team-del-turno-di-notte-limitato-da-6-12-mesi-con-opzione-4c932eba",
+        "en": "dipl-nurse-hf-fh-for-our-night-service-team-temporary-for-6-12-months-with-permanent-employment-option-stadt-4c932eba",
+        "fr": "infirmiere-diplomee-hf-fh-pour-notre-equipe-de-service-de-nuit-temporaire-de-6-a-12-mois-avec-option-d-emploi-4c932eba"
       },
       "slugDisambiguator": "4c932eba",
       "company": "Stadt Schaffhausen",
@@ -1465,10 +1671,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachperson-hf-fh-fur-unser-nachtdienstteam-befristet-fur-6-12-monate-mit-option-4c932eba",
+          "dipl-pflegefachperson-hf-fh-per-unser-nachtdienstteam-befristet-per-6-12-monate-con-option-zur-festanstellung-stadt-schaffhausen"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-per-unser-nachtdienstteam-befristet-per-6-12-monate-con-option-zur-festanstellung-stadt-schaffhausen",
           "dipl-pflegefachperson-hf-fh-fur-unser-nachtdienstteam-befristet-fur-6-12-monate-mit-option-4c932eba"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-fh-per-unser-nachtdienstteam-befristet-per-6-12-monate-con-option-zur-festanstellung-stadt-schaffhausen",
+          "dipl-pflegefachperson-hf-fh-fur-unser-nachtdienstteam-befristet-fur-6-12-monate-mit-option-4c932eba"
+        ],
+        "de": [
+          "dipl-pflegefachperson-hf-fh-per-unser-nachtdienstteam-befristet-per-6-12-monate-con-option-zur-festanstellung-stadt-schaffhausen"
         ]
       },
       "previousSlugs": [
+        "dipl-pflegefachperson-hf-fh-per-unser-nachtdienstteam-befristet-per-6-12-monate-con-option-zur-festanstellung-stadt-schaffhausen",
         "dipl-pflegefachperson-hf-fh-fur-unser-nachtdienstteam-befristet-fur-6-12-monate-mit-option-4c932eba"
       ],
       "salaryMin": 57500,
@@ -1492,12 +1711,12 @@
     {
       "id": "stadt-schaffhausen-5265",
       "externalId": "5265",
-      "slug": "mitarbeiterin-betreuung-kinder-e-jugend-kinderkrippe-lebensraum-stadt-schaffhausen",
+      "slug": "membro-dello-staff-per-l-assistenza-all-infanzia-e-ai-giovani-asilo-nido-lebensraum-stadt-schaffhausen-3b9cb137",
       "slugByLocale": {
         "de": "mitarbeiterin-betreuung-kinder-und-jugend-kinderkrippe-lebensraum-stadt-schaffhausen-3b9cb137",
-        "it": "mitarbeiterin-betreuung-kinder-e-jugend-kinderkrippe-lebensraum-stadt-schaffhausen",
-        "en": "mitarbeiterin-betreuung-kinder-und-jugend-kinderkrippe-lebensraum-stadt-schaffhausen-3b9cb137",
-        "fr": "mitarbeiterin-betreuung-kinder-und-jugend-kinderkrippe-lebensraum-stadt-schaffhausen-3b9cb137"
+        "it": "membro-dello-staff-per-l-assistenza-all-infanzia-e-ai-giovani-asilo-nido-lebensraum-stadt-schaffhausen-3b9cb137",
+        "en": "employee-care-for-children-and-youth-nursery-habitat-stadt-schaffhausen-schaffhausen-3b9cb137",
+        "fr": "prise-en-charge-des-enfants-et-des-jeunes-par-les-employes-milieu-de-pepiniere-stadt-schaffhausen-schaffhausen-3b9cb137"
       },
       "slugDisambiguator": "3b9cb137",
       "company": "Stadt Schaffhausen",
@@ -1549,10 +1768,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-betreuung-kinder-und-jugend-kinderkrippe-lebensraum-stadt-schaffhausen-3b9cb137",
+          "mitarbeiterin-betreuung-kinder-e-jugend-kinderkrippe-lebensraum-stadt-schaffhausen"
+        ],
+        "en": [
+          "mitarbeiterin-betreuung-kinder-e-jugend-kinderkrippe-lebensraum-stadt-schaffhausen",
           "mitarbeiterin-betreuung-kinder-und-jugend-kinderkrippe-lebensraum-stadt-schaffhausen-3b9cb137"
+        ],
+        "fr": [
+          "mitarbeiterin-betreuung-kinder-e-jugend-kinderkrippe-lebensraum-stadt-schaffhausen",
+          "mitarbeiterin-betreuung-kinder-und-jugend-kinderkrippe-lebensraum-stadt-schaffhausen-3b9cb137"
+        ],
+        "de": [
+          "mitarbeiterin-betreuung-kinder-e-jugend-kinderkrippe-lebensraum-stadt-schaffhausen"
         ]
       },
       "previousSlugs": [
+        "mitarbeiterin-betreuung-kinder-e-jugend-kinderkrippe-lebensraum-stadt-schaffhausen",
         "mitarbeiterin-betreuung-kinder-und-jugend-kinderkrippe-lebensraum-stadt-schaffhausen-3b9cb137"
       ],
       "salaryMin": 57500,
@@ -1576,12 +1808,12 @@
     {
       "id": "stadt-schaffhausen-5251",
       "externalId": "5251",
-      "slug": "leitung-quartiergruppen-spitex-stadt-schaffhausen-schaffhausen-627b6d68",
+      "slug": "capo-dei-gruppi-trimestrali-spitex-stadt-schaffhausen-schaffhausen-627b6d68",
       "slugByLocale": {
         "de": "leitung-quartiergruppen-spitex-stadt-schaffhausen-schaffhausen-627b6d68",
-        "it": "leitung-quartiergruppen-spitex-stadt-schaffhausen-schaffhausen-627b6d68",
-        "en": "leitung-quartiergruppen-spitex-stadt-schaffhausen-schaffhausen-627b6d68",
-        "fr": "leitung-quartiergruppen-spitex-stadt-schaffhausen-schaffhausen-627b6d68"
+        "it": "capo-dei-gruppi-trimestrali-spitex-stadt-schaffhausen-schaffhausen-627b6d68",
+        "en": "head-of-quarterly-groups-spitex-stadt-schaffhausen-schaffhausen-627b6d68",
+        "fr": "chef-des-groupes-trimestriels-spitex-stadt-schaffhausen-schaffhausen-627b6d68"
       },
       "slugDisambiguator": "627b6d68",
       "company": "Stadt Schaffhausen",
@@ -1647,17 +1879,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T22:49:16.836Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:49:16.836Z"
+      "firstSeenAt": "2026-12-23T22:49:16.836Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitung-quartiergruppen-spitex-stadt-schaffhausen-schaffhausen-627b6d68"
+        ],
+        "en": [
+          "leitung-quartiergruppen-spitex-stadt-schaffhausen-schaffhausen-627b6d68"
+        ],
+        "fr": [
+          "leitung-quartiergruppen-spitex-stadt-schaffhausen-schaffhausen-627b6d68"
+        ]
+      }
     },
     {
       "id": "stadt-schaffhausen-4430",
       "externalId": "4430",
-      "slug": "pflegefachperson-hf-in-ausbildung-befristet-in-der-spitex-region-schaffhausen-stadt-schaffhausen",
+      "slug": "infermiera-hf-in-formazione-temporanea-nella-regione-spitex-schaffhausen-stadt-schaffhausen-schaffhausen-d1ba9be7",
       "slugByLocale": {
         "de": "pflegefachperson-hf-in-ausbildung-befristet-in-der-spitex-region-schaffhausen-stadt-d1ba9be7",
-        "it": "pflegefachperson-hf-in-ausbildung-befristet-in-der-spitex-region-schaffhausen-stadt-schaffhausen",
-        "en": "pflegefachperson-hf-in-ausbildung-befristet-in-der-spitex-region-schaffhausen-stadt-d1ba9be7",
-        "fr": "pflegefachperson-hf-in-ausbildung-befristet-in-der-spitex-region-schaffhausen-stadt-d1ba9be7"
+        "it": "infermiera-hf-in-formazione-temporanea-nella-regione-spitex-schaffhausen-stadt-schaffhausen-schaffhausen-d1ba9be7",
+        "en": "nurse-hf-in-temporary-training-in-the-spitex-region-schaffhausen-stadt-schaffhausen-schaffhausen-d1ba9be7",
+        "fr": "infirmiere-hf-en-formation-temporaire-dans-la-region-de-spitex-schaffhausen-stadt-schaffhausen-schaffhausen-d1ba9be7"
       },
       "slugDisambiguator": "d1ba9be7",
       "company": "Stadt Schaffhausen",
@@ -1709,10 +1952,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "pflegefachperson-hf-in-ausbildung-befristet-in-der-spitex-region-schaffhausen-stadt-d1ba9be7",
+          "pflegefachperson-hf-in-ausbildung-befristet-in-der-spitex-region-schaffhausen-stadt-schaffhausen"
+        ],
+        "en": [
+          "pflegefachperson-hf-in-ausbildung-befristet-in-der-spitex-region-schaffhausen-stadt-schaffhausen",
           "pflegefachperson-hf-in-ausbildung-befristet-in-der-spitex-region-schaffhausen-stadt-d1ba9be7"
+        ],
+        "fr": [
+          "pflegefachperson-hf-in-ausbildung-befristet-in-der-spitex-region-schaffhausen-stadt-schaffhausen",
+          "pflegefachperson-hf-in-ausbildung-befristet-in-der-spitex-region-schaffhausen-stadt-d1ba9be7"
+        ],
+        "de": [
+          "pflegefachperson-hf-in-ausbildung-befristet-in-der-spitex-region-schaffhausen-stadt-schaffhausen"
         ]
       },
       "previousSlugs": [
+        "pflegefachperson-hf-in-ausbildung-befristet-in-der-spitex-region-schaffhausen-stadt-schaffhausen",
         "pflegefachperson-hf-in-ausbildung-befristet-in-der-spitex-region-schaffhausen-stadt-d1ba9be7"
       ],
       "salaryMin": 57500,
@@ -1736,12 +1992,12 @@
     {
       "id": "stadt-schaffhausen-5284",
       "externalId": "5284",
-      "slug": "bereichsleiter-bereichsleiterin-finanzen-stadt-schaffhausen-schaffhausen-2a8f199e",
+      "slug": "capo-del-dipartimento-finanze-stadt-schaffhausen-schaffhausen-2a8f199e",
       "slugByLocale": {
         "de": "bereichsleiter-bereichsleiterin-finanzen-stadt-schaffhausen-schaffhausen-2a8f199e",
-        "it": "bereichsleiter-bereichsleiterin-finanzen-stadt-schaffhausen-schaffhausen-2a8f199e",
-        "en": "bereichsleiter-bereichsleiterin-finanzen-stadt-schaffhausen-schaffhausen-2a8f199e",
-        "fr": "bereichsleiter-bereichsleiterin-finanzen-stadt-schaffhausen-schaffhausen-2a8f199e"
+        "it": "capo-del-dipartimento-finanze-stadt-schaffhausen-schaffhausen-2a8f199e",
+        "en": "head-of-department-finance-stadt-schaffhausen-schaffhausen-2a8f199e",
+        "fr": "chef-du-departement-des-finances-stadt-schaffhausen-schaffhausen-2a8f199e"
       },
       "slugDisambiguator": "2a8f199e",
       "company": "Stadt Schaffhausen",
@@ -1807,17 +2063,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-22T22:49:13.825Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:49:13.825Z"
+      "firstSeenAt": "2026-12-23T22:49:13.825Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "bereichsleiter-bereichsleiterin-finanzen-stadt-schaffhausen-schaffhausen-2a8f199e"
+        ],
+        "en": [
+          "bereichsleiter-bereichsleiterin-finanzen-stadt-schaffhausen-schaffhausen-2a8f199e"
+        ],
+        "fr": [
+          "bereichsleiter-bereichsleiterin-finanzen-stadt-schaffhausen-schaffhausen-2a8f199e"
+        ]
+      }
     },
     {
       "id": "stadt-schaffhausen-5244",
       "externalId": "5244",
-      "slug": "mitarbeiterin-collaboratore-trice-betreuung-kinder-e-jugend-schulerhort-breite-stadt-schaffhausen",
+      "slug": "membro-dello-staff-per-l-assistenza-all-infanzia-e-ai-giovani-schulerfried-breite-stadt-schaffhausen-8df4c57c",
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-betreuung-kinder-und-jugend-schulerhort-breite-stadt-8df4c57c",
-        "it": "mitarbeiterin-collaboratore-trice-betreuung-kinder-e-jugend-schulerhort-breite-stadt-schaffhausen",
-        "en": "mitarbeiterin-mitarbeiter-betreuung-kinder-und-jugend-schulerhort-breite-stadt-8df4c57c",
-        "fr": "mitarbeiterin-mitarbeiter-betreuung-kinder-und-jugend-schulerhort-breite-stadt-8df4c57c"
+        "it": "membro-dello-staff-per-l-assistenza-all-infanzia-e-ai-giovani-schulerfried-breite-stadt-schaffhausen-8df4c57c",
+        "en": "employee-care-for-children-and-youth-student-hoard-width-stadt-schaffhausen-schaffhausen-8df4c57c",
+        "fr": "soins-aux-employes-pour-les-enfants-et-les-jeunes-largeur-de-garde-des-etudiants-stadt-schaffhausen-8df4c57c"
       },
       "slugDisambiguator": "8df4c57c",
       "company": "Stadt Schaffhausen",
@@ -1869,10 +2136,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-betreuung-kinder-und-jugend-schulerhort-breite-stadt-8df4c57c",
+          "mitarbeiterin-collaboratore-trice-betreuung-kinder-e-jugend-schulerhort-breite-stadt-schaffhausen"
+        ],
+        "en": [
+          "mitarbeiterin-collaboratore-trice-betreuung-kinder-e-jugend-schulerhort-breite-stadt-schaffhausen",
           "mitarbeiterin-mitarbeiter-betreuung-kinder-und-jugend-schulerhort-breite-stadt-8df4c57c"
+        ],
+        "fr": [
+          "mitarbeiterin-collaboratore-trice-betreuung-kinder-e-jugend-schulerhort-breite-stadt-schaffhausen",
+          "mitarbeiterin-mitarbeiter-betreuung-kinder-und-jugend-schulerhort-breite-stadt-8df4c57c"
+        ],
+        "de": [
+          "mitarbeiterin-collaboratore-trice-betreuung-kinder-e-jugend-schulerhort-breite-stadt-schaffhausen"
         ]
       },
       "previousSlugs": [
+        "mitarbeiterin-collaboratore-trice-betreuung-kinder-e-jugend-schulerhort-breite-stadt-schaffhausen",
         "mitarbeiterin-mitarbeiter-betreuung-kinder-und-jugend-schulerhort-breite-stadt-8df4c57c"
       ],
       "salaryMin": 57500,

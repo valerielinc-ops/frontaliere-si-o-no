@@ -2487,12 +2487,12 @@
     },
     {
       "id": "brack-alltron-recruitee-2888118",
-      "slug": "specialized-sales-datacenter-brack-alltron-magenwil",
+      "slug": "datacenter-di-vendita-specializzato-brack-alltron-ag-magenwil",
       "slugByLocale": {
         "de": "specialized-sales-datacenter-brack-alltron-magenwil",
-        "it": "specialized-sales-datacenter-brack-alltron-magenwil",
-        "en": "specialized-sales-datacenter-brack-alltron-magenwil",
-        "fr": "specialized-sales-datacenter-brack-alltron-magenwil"
+        "it": "datacenter-di-vendita-specializzato-brack-alltron-ag-magenwil",
+        "en": "specialized-sales-data-center-brack-alltron-ag-magenwil",
+        "fr": "centre-de-donnees-sur-les-ventes-specialisees-brack-alltron-ag-magenwil"
       },
       "company": "Brack.Alltron AG",
       "companyKey": "brack-alltron",
@@ -2550,16 +2550,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T22:51:46.090Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:51:46.090Z"
+      "firstSeenAt": "2026-12-23T22:51:46.090Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "specialized-sales-datacenter-brack-alltron-magenwil"
+        ],
+        "en": [
+          "specialized-sales-datacenter-brack-alltron-magenwil"
+        ],
+        "fr": [
+          "specialized-sales-datacenter-brack-alltron-magenwil"
+        ]
+      }
     },
     {
       "id": "brack-alltron-recruitee-2888127",
-      "slug": "sales-support-brack-alltron-magenwil",
+      "slug": "supporto-vendite-brack-alltron-ag-magenwil",
       "slugByLocale": {
         "de": "sales-support-brack-alltron-magenwil",
-        "it": "sales-support-brack-alltron-magenwil",
+        "it": "supporto-vendite-brack-alltron-ag-magenwil",
         "en": "sales-support-brack-alltron-magenwil",
-        "fr": "sales-support-brack-alltron-magenwil"
+        "fr": "appui-aux-ventes-brack-alltron-ag-magenwil"
       },
       "company": "Brack.Alltron AG",
       "companyKey": "brack-alltron",
@@ -2618,7 +2629,15 @@
       "validThrough": "2027-03-23T22:51:46.090Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T22:51:46.090Z",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "previousSlugsByLocale": {
+        "it": [
+          "sales-support-brack-alltron-magenwil"
+        ],
+        "fr": [
+          "sales-support-brack-alltron-magenwil"
+        ]
+      }
     }
   ]
 }

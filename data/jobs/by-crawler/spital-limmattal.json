@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "spital-limmattal-f1e45ef0c303",
-      "slug": "fms-praktikant-in-bettenstation-spital-limmattal-ch",
+      "slug": "fms-intern-nella-stazione-a-letto-spital-limmattal-schlieren",
       "slugByLocale": {
         "de": "fms-praktikant-in-bettenstation-spital-limmattal-ch",
-        "it": "fms-praktikant-in-bettenstation-spital-limmattal-ch",
-        "en": "fms-praktikant-in-bettenstation-spital-limmattal-ch",
-        "fr": "fms-praktikant-in-bettenstation-spital-limmattal-ch"
+        "it": "fms-intern-nella-stazione-a-letto-spital-limmattal-schlieren",
+        "en": "fms-intern-in-bed-station-spital-limmattal-schlieren",
+        "fr": "fms-interne-dans-la-station-de-lit-spital-limmattal-schlieren"
       },
       "company": "Spital Limmattal",
       "companyKey": "spital-limmattal",
@@ -73,7 +73,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T21:46:02.702Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:46:02.702Z"
+      "firstSeenAt": "2026-12-23T21:46:02.702Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fms-praktikant-in-bettenstation-spital-limmattal-ch"
+        ],
+        "en": [
+          "fms-praktikant-in-bettenstation-spital-limmattal-ch"
+        ],
+        "fr": [
+          "fms-praktikant-in-bettenstation-spital-limmattal-ch"
+        ]
+      }
     },
     {
       "id": "spital-limmattal-f8f1d060a80d",

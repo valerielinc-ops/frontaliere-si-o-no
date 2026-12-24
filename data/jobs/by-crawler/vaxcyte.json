@@ -269,10 +269,10 @@
     },
     {
       "id": "vaxcyte-c88e9ef3d462",
-      "slug": "quality-assurance-specialist-iii-external-manufacturing-vaxcyte-ch",
+      "slug": "quality-assurance-specialista-iii-external-manufacturing-vaxcyte-visp",
       "slugByLocale": {
         "en": "quality-assurance-specialist-iii-external-manufacturing-vaxcyte-ch",
-        "it": "quality-assurance-specialist-iii-external-manufacturing-vaxcyte-ch",
+        "it": "quality-assurance-specialista-iii-external-manufacturing-vaxcyte-visp",
         "de": "quality-assurance-specialist-iii-external-manufacturing-vaxcyte-ch",
         "fr": "quality-assurance-specialist-iii-external-manufacturing-vaxcyte-ch"
       },
@@ -340,7 +340,12 @@
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T23:01:36.351Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "quality-assurance-specialist-iii-external-manufacturing-vaxcyte-ch"
+        ]
+      }
     },
     {
       "id": "vaxcyte-b1d12bd03aba",
@@ -348,8 +353,8 @@
       "slugByLocale": {
         "en": "quality-assurance-specialist-ii-external-manufacturing-vaxcyte-ch",
         "it": "quality-assurance-specialist-ii-external-manufacturing-vaxcyte-ch",
-        "de": "quality-assurance-specialist-ii-external-manufacturing-vaxcyte-ch",
-        "fr": "quality-assurance-specialist-ii-external-manufacturing-vaxcyte-ch"
+        "de": "qualitat-assurance-spezialist-ii-external-manufacturing-vaxcyte-visp",
+        "fr": "qualite-assurance-specialiste-ii-external-manufacturing-vaxcyte-visp"
       },
       "company": "Vaxcyte",
       "companyKey": "vaxcyte",
@@ -416,7 +421,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T23:01:36.348Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T23:01:36.348Z"
+      "firstSeenAt": "2026-12-23T23:01:36.348Z",
+      "previousSlugsByLocale": {
+        "de": [
+          "quality-assurance-specialist-ii-external-manufacturing-vaxcyte-ch"
+        ],
+        "fr": [
+          "quality-assurance-specialist-ii-external-manufacturing-vaxcyte-ch"
+        ]
+      }
     },
     {
       "id": "vaxcyte-44aff7c349e6",

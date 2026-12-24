@@ -8223,8 +8223,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-gemeindepolizei-mittelrheintal-kanton-st-gallen-ch",
         "it": "collaboratore-trice-gemeindepolizei-mittelrheintal-kanton-st-gallen-polizeistation-widnau",
-        "en": "mitarbeiter-in-gemeindepolizei-mittelrheintal-kanton-st-gallen-ch",
-        "fr": "mitarbeiter-in-gemeindepolizei-mittelrheintal-kanton-st-gallen-ch"
+        "en": "municipal-police-officer-mittelrheintal-kanton-st-gallen-polizeistation-widnau",
+        "fr": "employe-de-la-police-municipale-de-la-vallee-du-rhin-moyen-kanton-st-gallen-polizeistation-widnau"
       },
       "company": "Kanton St. Gallen",
       "companyKey": "kanton-st-gallen",
@@ -8273,6 +8273,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-gemeindepolizei-mittelrheintal-kanton-st-gallen-ch"
+        ],
+        "en": [
+          "mitarbeiter-in-gemeindepolizei-mittelrheintal-kanton-st-gallen-ch"
+        ],
+        "fr": [
           "mitarbeiter-in-gemeindepolizei-mittelrheintal-kanton-st-gallen-ch"
         ]
       },

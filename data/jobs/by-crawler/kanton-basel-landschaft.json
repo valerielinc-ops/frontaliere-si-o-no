@@ -6057,10 +6057,10 @@
     },
     {
       "id": "kanton-basel-landschaft-bfc3575624c5",
-      "slug": "netzwerk-spezialistin-netzwerk-spezialist-kanton-basel-landschaft-liestal",
+      "slug": "specialista-di-rete-specialista-di-rete-kantonale-verwaltung-basel-landschaft-liestal",
       "slugByLocale": {
         "de": "netzwerk-spezialistin-netzwerk-spezialist-kanton-basel-landschaft-liestal",
-        "it": "netzwerk-spezialistin-netzwerk-spezialist-kanton-basel-landschaft-liestal",
+        "it": "specialista-di-rete-specialista-di-rete-kantonale-verwaltung-basel-landschaft-liestal",
         "en": "netzwerk-spezialistin-netzwerk-spezialist-kanton-basel-landschaft-liestal",
         "fr": "netzwerk-spezialistin-netzwerk-spezialist-kanton-basel-landschaft-liestal"
       },
@@ -6124,7 +6124,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T21:48:20.144Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:48:20.144Z"
+      "firstSeenAt": "2026-12-23T21:48:20.144Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "netzwerk-spezialistin-netzwerk-spezialist-kanton-basel-landschaft-liestal"
+        ]
+      }
     },
     {
       "id": "kanton-basel-landschaft-3780ece23c57",
@@ -6479,12 +6484,12 @@
     },
     {
       "id": "kanton-basel-landschaft-25528cd5e544",
-      "slug": "untersuchungsbeauftragte-untersuchungsbeauftragter-hauptabteilung-allgemeine-delikte",
+      "slug": "investigatore-investigatore-divisione-general-offences-kantonale-verwaltung-basel-landschaft-muttenz",
       "slugByLocale": {
         "de": "untersuchungsbeauftragte-untersuchungsbeauftragter-hauptabteilung-allgemeine-delikte",
-        "it": "untersuchungsbeauftragte-untersuchungsbeauftragter-hauptabteilung-allgemeine-delikte",
-        "en": "untersuchungsbeauftragte-untersuchungsbeauftragter-hauptabteilung-allgemeine-delikte",
-        "fr": "untersuchungsbeauftragte-untersuchungsbeauftragter-hauptabteilung-allgemeine-delikte"
+        "it": "investigatore-investigatore-divisione-general-offences-kantonale-verwaltung-basel-landschaft-muttenz",
+        "en": "investigator-investigator-general-offences-division-kantonale-verwaltung-basel-landschaft-muttenz",
+        "fr": "enqueteur-enqueteur-division-des-infractions-generales-kantonale-verwaltung-basel-landschaft-muttenz"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
       "companyKey": "kanton-basel-landschaft",
@@ -6546,7 +6551,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T21:48:20.133Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:48:20.133Z"
+      "firstSeenAt": "2026-12-23T21:48:20.133Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "untersuchungsbeauftragte-untersuchungsbeauftragter-hauptabteilung-allgemeine-delikte"
+        ],
+        "en": [
+          "untersuchungsbeauftragte-untersuchungsbeauftragter-hauptabteilung-allgemeine-delikte"
+        ],
+        "fr": [
+          "untersuchungsbeauftragte-untersuchungsbeauftragter-hauptabteilung-allgemeine-delikte"
+        ]
+      }
     },
     {
       "id": "kanton-basel-landschaft-98241d1a10c8",
@@ -6636,12 +6652,12 @@
     },
     {
       "id": "kanton-basel-landschaft-c65507b9c7c6",
-      "slug": "hr-beraterin-hr-berater-kanton-basel-landschaft-liestal",
+      "slug": "consulente-hr-kantonale-verwaltung-basel-landschaft-liestal",
       "slugByLocale": {
         "de": "hr-beraterin-hr-berater-kanton-basel-landschaft-liestal",
-        "it": "hr-beraterin-hr-berater-kanton-basel-landschaft-liestal",
-        "en": "hr-beraterin-hr-berater-kanton-basel-landschaft-liestal",
-        "fr": "hr-beraterin-hr-berater-kanton-basel-landschaft-liestal"
+        "it": "consulente-hr-kantonale-verwaltung-basel-landschaft-liestal",
+        "en": "hr-consultant-hr-consultant-kantonale-verwaltung-basel-landschaft-liestal",
+        "fr": "conseillere-rh-conseiller-rh-kantonale-verwaltung-basel-landschaft-liestal"
       },
       "company": "Kantonale Verwaltung Basel-Landschaft",
       "companyKey": "kanton-basel-landschaft",
@@ -6703,7 +6719,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T21:48:20.130Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:48:20.130Z"
+      "firstSeenAt": "2026-12-23T21:48:20.130Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "hr-beraterin-hr-berater-kanton-basel-landschaft-liestal"
+        ],
+        "en": [
+          "hr-beraterin-hr-berater-kanton-basel-landschaft-liestal"
+        ],
+        "fr": [
+          "hr-beraterin-hr-berater-kanton-basel-landschaft-liestal"
+        ]
+      }
     },
     {
       "id": "kanton-basel-landschaft-3daed8bfad18",

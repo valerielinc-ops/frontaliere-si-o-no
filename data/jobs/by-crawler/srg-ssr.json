@@ -4613,10 +4613,10 @@
     },
     {
       "id": "srg-ssr-80af97d38fc4",
-      "slug": "responsable-developpement-srg-ssr-zurich",
+      "slug": "capo-dello-sviluppo-srg-ssr-zurich",
       "slugByLocale": {
         "fr": "responsable-developpement-srg-ssr-zurich",
-        "it": "responsable-developpement-srg-ssr-zurich",
+        "it": "capo-dello-sviluppo-srg-ssr-zurich",
         "en": "responsable-developpement-srg-ssr-zurich",
         "de": "responsable-developpement-srg-ssr-zurich"
       },
@@ -4701,14 +4701,19 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T22:28:31.519Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:28:31.519Z"
+      "firstSeenAt": "2026-12-23T22:28:31.519Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-developpement-srg-ssr-zurich"
+        ]
+      }
     },
     {
       "id": "srg-ssr-8dfac3d5a85a",
-      "slug": "chef-fe-de-projet-audience-amp-portefeuille-des-offres-srg-ssr-zurich",
+      "slug": "audience-offerta-portfolio-srg-ssr-zurich",
       "slugByLocale": {
         "fr": "chef-fe-de-projet-audience-amp-portefeuille-des-offres-srg-ssr-zurich",
-        "it": "chef-fe-de-projet-audience-amp-portefeuille-des-offres-srg-ssr-zurich",
+        "it": "audience-offerta-portfolio-srg-ssr-zurich",
         "en": "chef-fe-de-projet-audience-amp-portefeuille-des-offres-srg-ssr-zurich",
         "de": "chef-fe-de-projet-audience-amp-portefeuille-des-offres-srg-ssr-zurich"
       },
@@ -4793,7 +4798,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T22:28:31.009Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:28:31.009Z"
+      "firstSeenAt": "2026-12-23T22:28:31.009Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-fe-de-projet-audience-amp-portefeuille-des-offres-srg-ssr-zurich"
+        ]
+      }
     },
     {
       "id": "srg-ssr-4b0973fb476f",

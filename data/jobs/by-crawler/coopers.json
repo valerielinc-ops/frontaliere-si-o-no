@@ -3845,12 +3845,12 @@
     },
     {
       "id": "coopers-2dbdf2e65620",
-      "slug": "senior-business-analyst-m-w-d-coopers-bern",
+      "slug": "senior-business-analista-m-w-d-coopers-group-ag-bern",
       "slugByLocale": {
         "de": "senior-business-analyst-m-w-d-coopers-bern",
-        "it": "senior-business-analyst-m-w-d-coopers-bern",
+        "it": "senior-business-analista-m-w-d-coopers-group-ag-bern",
         "en": "senior-business-analyst-m-w-d-coopers-bern",
-        "fr": "senior-business-analyst-m-w-d-coopers-bern"
+        "fr": "senior-business-analyste-m-w-d-coopers-group-ag-bern"
       },
       "company": "Coopers Group AG",
       "companyKey": "coopers",
@@ -3926,7 +3926,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-21T22:49:43.718Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:49:43.718Z"
+      "firstSeenAt": "2026-12-23T22:49:43.718Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-business-analyst-m-w-d-coopers-bern"
+        ],
+        "fr": [
+          "senior-business-analyst-m-w-d-coopers-bern"
+        ]
+      }
     },
     {
       "id": "coopers-6188b225a2c3",

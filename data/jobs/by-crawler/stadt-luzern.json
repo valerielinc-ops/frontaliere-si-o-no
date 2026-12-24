@@ -2175,8 +2175,8 @@
       "slugByLocale": {
         "de": "sozialpadagog-in-schuler-innen-wohngruppe-kinder-und-jugendsiedlung-utenberg-80-stadt",
         "it": "sozialpadagog-in-schuler-innen-wohngruppe-kinder-e-jugendsiedlung-utenberg-80-stadt-luzern",
-        "en": "sozialpadagog-in-schuler-innen-wohngruppe-kinder-und-jugendsiedlung-utenberg-80-stadt",
-        "fr": "sozialpadagog-in-schuler-innen-wohngruppe-kinder-und-jugendsiedlung-utenberg-80-stadt"
+        "en": "social-pedagogue-students-residential-group-children-s-and-youth-housing-estate-utenberg-80-stadt-luzern-luzern",
+        "fr": "etudiants-en-pediatrie-sociale-groupe-residentiel-lotissement-pour-enfants-et-jeunes-utenberg-80-stadt-luzern-luzern"
       },
       "company": "Stadt Luzern",
       "companyKey": "stadt-luzern",
@@ -2225,6 +2225,12 @@
       "previousSlugsByLocale": {
         "it": [
           "sozialpadagog-in-schuler-innen-wohngruppe-kinder-und-jugendsiedlung-utenberg-80-stadt"
+        ],
+        "en": [
+          "sozialpadagog-in-schuler-innen-wohngruppe-kinder-und-jugendsiedlung-utenberg-80-stadt"
+        ],
+        "fr": [
+          "sozialpadagog-in-schuler-innen-wohngruppe-kinder-und-jugendsiedlung-utenberg-80-stadt"
         ]
       },
       "previousSlugs": [
@@ -2254,8 +2260,8 @@
       "slugByLocale": {
         "de": "teamleiter-in-stationare-kinder-und-jugendwohngruppe-in-der-kinder-und-jugendsiedlung",
         "it": "teamleiter-in-stationare-kinder-e-jugendwohngruppe-in-der-kinder-e-jugendsiedlung-utenberg-80-90-stadt-luzern",
-        "en": "teamleiter-in-stationare-kinder-und-jugendwohngruppe-in-der-kinder-und-jugendsiedlung",
-        "fr": "teamleiter-in-stationare-kinder-und-jugendwohngruppe-in-der-kinder-und-jugendsiedlung"
+        "en": "team-leader-of-the-inpatient-children-s-and-youth-residential-group-at-the-utenberg-children-s-and-youth-housing-estate",
+        "fr": "chef-d-equipe-du-groupe-residentiel-pour-enfants-et-jeunes-hospitalises-au-lotissement-pour-enfants-et-jeunes-d-utenberg"
       },
       "company": "Stadt Luzern",
       "companyKey": "stadt-luzern",
@@ -2304,6 +2310,12 @@
       "previousSlugsByLocale": {
         "it": [
           "teamleiter-in-stationare-kinder-und-jugendwohngruppe-in-der-kinder-und-jugendsiedlung"
+        ],
+        "en": [
+          "teamleiter-in-stationare-kinder-und-jugendwohngruppe-in-der-kinder-und-jugendsiedlung"
+        ],
+        "fr": [
+          "teamleiter-in-stationare-kinder-und-jugendwohngruppe-in-der-kinder-und-jugendsiedlung"
         ]
       },
       "previousSlugs": [
@@ -2329,12 +2341,12 @@
     },
     {
       "id": "stadt-luzern-32db6297a6eb",
-      "slug": "sachbearbeiter-in-administration-90-100-stadt-luzern-luzern",
+      "slug": "funzionario-amministrativo-90-100-stadt-luzern-luzern",
       "slugByLocale": {
         "de": "sachbearbeiter-in-administration-90-100-stadt-luzern-luzern",
-        "it": "sachbearbeiter-in-administration-90-100-stadt-luzern-luzern",
-        "en": "sachbearbeiter-in-administration-90-100-stadt-luzern-luzern",
-        "fr": "sachbearbeiter-in-administration-90-100-stadt-luzern-luzern"
+        "it": "funzionario-amministrativo-90-100-stadt-luzern-luzern",
+        "en": "administrative-officer-90-100-stadt-luzern-luzern",
+        "fr": "responsable-administratif-90-100-stadt-luzern-luzern"
       },
       "company": "Stadt Luzern",
       "companyKey": "stadt-luzern",
@@ -2396,7 +2408,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T22:53:04.549Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:53:04.549Z"
+      "firstSeenAt": "2026-12-23T22:53:04.549Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-administration-90-100-stadt-luzern-luzern"
+        ],
+        "en": [
+          "sachbearbeiter-in-administration-90-100-stadt-luzern-luzern"
+        ],
+        "fr": [
+          "sachbearbeiter-in-administration-90-100-stadt-luzern-luzern"
+        ]
+      }
     }
   ]
 }

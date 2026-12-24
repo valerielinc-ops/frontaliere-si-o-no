@@ -1049,7 +1049,7 @@
       },
       "slugByLocale": {
         "it": "recruiter-societe-cooperative-migros-neuchatel-fribourg-marin-epagnier",
-        "en": "recruteur-euse-societe-cooperative-migros-neuchatel-fribourg-marin-epagnier-omidg1",
+        "en": "recruiter-societe-cooperative-migros-neuchatel-fribourg-marin-epagnier",
         "de": "personalvermittler-societe-cooperative-migros-neuchatel-fribourg-marin-epagnier",
         "fr": "recruteur-euse-societe-cooperative-migros-neuchatel-fribourg-marin-epagnier-omidg1"
       },
@@ -1077,7 +1077,7 @@
         ],
         "en": [
           "recruteur-euse-societe-cooperative-migros-neuchatel-fribourg-marin-epagnier",
-          "recruiter-societe-cooperative-migros-neuchatel-fribourg-marin-epagnier"
+          "recruteur-euse-societe-cooperative-migros-neuchatel-fribourg-marin-epagnier-omidg1"
         ],
         "de": [
           "recruteur-euse-societe-cooperative-migros-neuchatel-fribourg-marin-epagnier",
@@ -1196,7 +1196,7 @@
       "slugByLocale": {
         "it": "responsabile-di-progetto-supply-chain-migros-logistics-suhr",
         "en": "project-manager-supply-chain-migros-logistics-suhr",
-        "de": "projektleiter-in-lieferkette-migros-logistics-suhr-ogb3th",
+        "de": "projektleiter-in-supply-chain-migros-logistics-suhr",
         "fr": "chef-de-projet-dans-la-chaine-d-approvisionnement-migros-logistics-suhr"
       },
       "requirementsByLocale": {
@@ -1230,13 +1230,14 @@
           "projektleiter-in-supply-chain-migros-logistics-suhr"
         ],
         "de": [
-          "projektleiter-in-supply-chain-migros-logistics-suhr"
+          "projektleiter-in-lieferkette-migros-logistics-suhr-ogb3th"
         ]
       },
       "previousSlugs": [
         "projektleiter-in-supply-chain-migros-logistics-suhr-ogb3th",
         "projektleiter-in-chaine-d-approvisionnement-migros-logistics-suhr-ogb3th",
-        "projektleiter-in-supply-chain-migros-logistics-suhr"
+        "projektleiter-in-supply-chain-migros-logistics-suhr",
+        "projektleiter-in-lieferkette-migros-logistics-suhr-ogb3th"
       ],
       "salarySource": "estimated",
       "baseSalary": {

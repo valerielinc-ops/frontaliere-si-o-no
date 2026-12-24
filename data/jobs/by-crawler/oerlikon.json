@@ -257,7 +257,7 @@
       "slugByLocale": {
         "it": "messa-in-funzione-gn-ingegnere-oerlikon-wohlen",
         "en": "commissioning-gn-engineer-oerlikon-wohlen",
-        "de": "inbetriebnahme-gn-engineer-oerlikon-ch",
+        "de": "inbetriebnahme-gn-engineer-oerlikon-wohlen",
         "fr": "mise-en-service-gn-ingenieur-oerlikon-wohlen"
       },
       "company": "Oerlikon",
@@ -303,7 +303,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "inbetriebnahme-gn-engineer-oerlikon-wohlen"
+          "inbetriebnahme-gn-engineer-oerlikon-ch"
         ],
         "it": [
           "inbetriebnahme-gn-engineer-oerlikon-ch"
@@ -316,8 +316,7 @@
         ]
       },
       "previousSlugs": [
-        "inbetriebnahme-gn-engineer-oerlikon-ch",
-        "inbetriebnahme-gn-engineer-oerlikon-wohlen"
+        "inbetriebnahme-gn-engineer-oerlikon-ch"
       ],
       "firstSeenAt": "2026-08-19T09:48:37.612Z",
       "salaryMin": 72500,

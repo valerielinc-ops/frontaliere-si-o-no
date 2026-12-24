@@ -3199,12 +3199,12 @@
     },
     {
       "id": "volksschule-luzern-2a829379c028",
-      "slug": "stellvertretung-come-klassen-o-fachlehrperson-6-klasse-schulhaus-staffeln-volksschule-stadt-luzern",
+      "slug": "sostituzione-come-insegnante-di-classe-o-di-materia-per-la-classe-6-edificio-scolastico-staffeln-volksschule-stadt",
       "slugByLocale": {
         "de": "stellvertretung-als-klassen-oder-fachlehrperson-6-klasse-schulhaus-staffeln-volksschule",
-        "it": "stellvertretung-come-klassen-o-fachlehrperson-6-klasse-schulhaus-staffeln-volksschule-stadt-luzern",
-        "en": "stellvertretung-als-klassen-oder-fachlehrperson-6-klasse-schulhaus-staffeln-volksschule",
-        "fr": "stellvertretung-als-klassen-oder-fachlehrperson-6-klasse-schulhaus-staffeln-volksschule"
+        "it": "sostituzione-come-insegnante-di-classe-o-di-materia-per-la-classe-6-edificio-scolastico-staffeln-volksschule-stadt",
+        "en": "substitute-as-a-class-or-subject-teacher-for-year-6-staffeln-school-volksschule-stadt-luzern-luzern",
+        "fr": "remplacement-en-tant-qu-enseignant-de-classe-ou-d-une-matiere-en-6e-annee-ecole-de-staffeln-volksschule-stadt-luzern"
       },
       "company": "Volksschule Stadt Luzern",
       "companyKey": "volksschule-luzern",
@@ -3252,10 +3252,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "stellvertretung-als-klassen-oder-fachlehrperson-6-klasse-schulhaus-staffeln-volksschule",
+          "stellvertretung-come-klassen-o-fachlehrperson-6-klasse-schulhaus-staffeln-volksschule-stadt-luzern"
+        ],
+        "en": [
+          "stellvertretung-come-klassen-o-fachlehrperson-6-klasse-schulhaus-staffeln-volksschule-stadt-luzern",
           "stellvertretung-als-klassen-oder-fachlehrperson-6-klasse-schulhaus-staffeln-volksschule"
+        ],
+        "fr": [
+          "stellvertretung-come-klassen-o-fachlehrperson-6-klasse-schulhaus-staffeln-volksschule-stadt-luzern",
+          "stellvertretung-als-klassen-oder-fachlehrperson-6-klasse-schulhaus-staffeln-volksschule"
+        ],
+        "de": [
+          "stellvertretung-come-klassen-o-fachlehrperson-6-klasse-schulhaus-staffeln-volksschule-stadt-luzern"
         ]
       },
       "previousSlugs": [
+        "stellvertretung-come-klassen-o-fachlehrperson-6-klasse-schulhaus-staffeln-volksschule-stadt-luzern",
         "stellvertretung-als-klassen-oder-fachlehrperson-6-klasse-schulhaus-staffeln-volksschule"
       ],
       "salaryMin": 59500,

@@ -7577,12 +7577,12 @@
     },
     {
       "id": "ksb-28cd40681a30",
-      "slug": "assistent-in-departementsmanagement-frauen-kinder-50-60-ksb-ch",
+      "slug": "assistente-nella-direzione-del-dipartimento-donne-e-bambini-50-60-kantonsspital-baden-ksb-baden",
       "slugByLocale": {
-        "it": "assistent-in-departementsmanagement-frauen-kinder-50-60-ksb-ch",
-        "en": "assistent-in-departementsmanagement-frauen-kinder-50-60-ksb-ch",
+        "it": "assistente-nella-direzione-del-dipartimento-donne-e-bambini-50-60-kantonsspital-baden-ksb-baden",
+        "en": "assistant-in-department-management-women-children-50-60-kantonsspital-baden-ksb-baden",
         "de": "assistent-in-departementsmanagement-frauen-kinder-50-60-ksb-ch",
-        "fr": "assistent-in-departementsmanagement-frauen-kinder-50-60-ksb-ch"
+        "fr": "assistante-dans-la-gestion-departementale-femmes-et-enfants-50-60-kantonsspital-baden-ksb-baden"
       },
       "company": "Kantonsspital Baden (KSB)",
       "companyKey": "ksb",
@@ -7642,7 +7642,18 @@
       "streetAddress": "Baden",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-22T23:25:47.623Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistent-in-departementsmanagement-frauen-kinder-50-60-ksb-ch"
+        ],
+        "en": [
+          "assistent-in-departementsmanagement-frauen-kinder-50-60-ksb-ch"
+        ],
+        "fr": [
+          "assistent-in-departementsmanagement-frauen-kinder-50-60-ksb-ch"
+        ]
+      }
     },
     {
       "id": "ksb-d91bc57a7865",

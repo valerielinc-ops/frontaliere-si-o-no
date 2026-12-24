@@ -10334,12 +10334,12 @@
     },
     {
       "id": "raiffeisen-411f55c1a400",
-      "slug": "conseiller-a-la-clientele-privee-f-h-raiffeisen-payerne",
+      "slug": "consulente-clienti-privato-m-f-raiffeisen-payerne",
       "slugByLocale": {
         "fr": "conseiller-a-la-clientele-privee-f-h-raiffeisen-payerne",
-        "it": "conseiller-a-la-clientele-privee-f-h-raiffeisen-payerne",
-        "en": "conseiller-a-la-clientele-privee-f-h-raiffeisen-payerne",
-        "de": "conseiller-a-la-clientele-privee-f-h-raiffeisen-payerne"
+        "it": "consulente-clienti-privato-m-f-raiffeisen-payerne",
+        "en": "private-customer-advisor-m-f-raiffeisen-payerne",
+        "de": "privater-kundenberater-m-w-raiffeisen-payerne"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10401,16 +10401,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T22:46:55.684Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:46:55.684Z"
+      "firstSeenAt": "2026-12-23T22:46:55.684Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "conseiller-a-la-clientele-privee-f-h-raiffeisen-payerne"
+        ],
+        "en": [
+          "conseiller-a-la-clientele-privee-f-h-raiffeisen-payerne"
+        ],
+        "de": [
+          "conseiller-a-la-clientele-privee-f-h-raiffeisen-payerne"
+        ]
+      }
     },
     {
       "id": "raiffeisen-d3c0dcc4e883",
-      "slug": "teamleiter-kreditverarbeitung-w-m-d-raiffeisen-st-gallen",
+      "slug": "team-leader-di-elaborazione-del-credito-m-f-d-raiffeisen-st-gallen",
       "slugByLocale": {
         "de": "teamleiter-kreditverarbeitung-w-m-d-raiffeisen-st-gallen",
-        "it": "teamleiter-kreditverarbeitung-w-m-d-raiffeisen-st-gallen",
-        "en": "teamleiter-kreditverarbeitung-w-m-d-raiffeisen-st-gallen",
-        "fr": "teamleiter-kreditverarbeitung-w-m-d-raiffeisen-st-gallen"
+        "it": "team-leader-di-elaborazione-del-credito-m-f-d-raiffeisen-st-gallen",
+        "en": "team-leader-credit-processing-m-f-d-raiffeisen-st-gallen",
+        "fr": "chef-d-equipe-de-traitement-de-credit-h-f-d-raiffeisen-st-gallen"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10472,14 +10483,25 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T22:46:55.678Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:46:55.678Z"
+      "firstSeenAt": "2026-12-23T22:46:55.678Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleiter-kreditverarbeitung-w-m-d-raiffeisen-st-gallen"
+        ],
+        "en": [
+          "teamleiter-kreditverarbeitung-w-m-d-raiffeisen-st-gallen"
+        ],
+        "fr": [
+          "teamleiter-kreditverarbeitung-w-m-d-raiffeisen-st-gallen"
+        ]
+      }
     },
     {
       "id": "raiffeisen-fcdde4e96a52",
-      "slug": "senior-privatkundenberater-in-immobilien-w-m-d-raiffeisen-zurich",
+      "slug": "consulente-senior-privato-clienti-m-f-d-immobiliare-raiffeisen-zurich",
       "slugByLocale": {
         "de": "senior-privatkundenberater-in-immobilien-w-m-d-raiffeisen-zurich",
-        "it": "senior-privatkundenberater-in-immobilien-w-m-d-raiffeisen-zurich",
+        "it": "consulente-senior-privato-clienti-m-f-d-immobiliare-raiffeisen-zurich",
         "en": "senior-privatkundenberater-in-immobilien-w-m-d-raiffeisen-zurich",
         "fr": "senior-privatkundenberater-in-immobilien-w-m-d-raiffeisen-zurich"
       },
@@ -10543,7 +10565,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T22:46:55.667Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:46:55.667Z"
+      "firstSeenAt": "2026-12-23T22:46:55.667Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-privatkundenberater-in-immobilien-w-m-d-raiffeisen-zurich"
+        ]
+      }
     },
     {
       "id": "raiffeisen-aba654582d5f",
@@ -10552,7 +10579,7 @@
         "de": "senior-outbound-w-m-d-raiffeisen-zurich",
         "it": "senior-outbound-w-m-d-raiffeisen-zurich",
         "en": "senior-outbound-w-m-d-raiffeisen-zurich",
-        "fr": "senior-outbound-w-m-d-raiffeisen-zurich"
+        "fr": "senior-sortant-h-f-d-raiffeisen-zurich"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10614,16 +10641,21 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T22:46:55.662Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:46:55.662Z"
+      "firstSeenAt": "2026-12-23T22:46:55.662Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "senior-outbound-w-m-d-raiffeisen-zurich"
+        ]
+      }
     },
     {
       "id": "raiffeisen-2eaa1c53e04f",
-      "slug": "conseiller-ere-clientele-privee-de-base-cpb-raiffeisen-troistorrents",
+      "slug": "core-private-client-advisor-cpb-raiffeisen-troistorrents",
       "slugByLocale": {
         "fr": "conseiller-ere-clientele-privee-de-base-cpb-raiffeisen-troistorrents",
-        "it": "conseiller-ere-clientele-privee-de-base-cpb-raiffeisen-troistorrents",
+        "it": "core-private-client-advisor-cpb-raiffeisen-troistorrents",
         "en": "conseiller-ere-clientele-privee-de-base-cpb-raiffeisen-troistorrents",
-        "de": "conseiller-ere-clientele-privee-de-base-cpb-raiffeisen-troistorrents"
+        "de": "private-client-advisor-cpb-raiffeisen-troistorrents"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10688,16 +10720,24 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T22:46:55.657Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:46:55.657Z"
+      "firstSeenAt": "2026-12-23T22:46:55.657Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "conseiller-ere-clientele-privee-de-base-cpb-raiffeisen-troistorrents"
+        ],
+        "de": [
+          "conseiller-ere-clientele-privee-de-base-cpb-raiffeisen-troistorrents"
+        ]
+      }
     },
     {
       "id": "raiffeisen-cd942c5a555c",
-      "slug": "privatkundenberater-individual-fokus-anlagen-w-m-d-raiffeisen-zurich",
+      "slug": "consulente-clienti-privato-individual-focus-equipment-m-f-d-raiffeisen-zurich",
       "slugByLocale": {
         "de": "privatkundenberater-individual-fokus-anlagen-w-m-d-raiffeisen-zurich",
-        "it": "privatkundenberater-individual-fokus-anlagen-w-m-d-raiffeisen-zurich",
-        "en": "privatkundenberater-individual-fokus-anlagen-w-m-d-raiffeisen-zurich",
-        "fr": "privatkundenberater-individual-fokus-anlagen-w-m-d-raiffeisen-zurich"
+        "it": "consulente-clienti-privato-individual-focus-equipment-m-f-d-raiffeisen-zurich",
+        "en": "private-client-advisor-individual-focus-equipment-m-f-d-raiffeisen-zurich",
+        "fr": "conseiller-client-prive-equipement-individuel-h-f-d-raiffeisen-zurich"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10759,16 +10799,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T22:46:55.649Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:46:55.649Z"
+      "firstSeenAt": "2026-12-23T22:46:55.649Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "privatkundenberater-individual-fokus-anlagen-w-m-d-raiffeisen-zurich"
+        ],
+        "en": [
+          "privatkundenberater-individual-fokus-anlagen-w-m-d-raiffeisen-zurich"
+        ],
+        "fr": [
+          "privatkundenberater-individual-fokus-anlagen-w-m-d-raiffeisen-zurich"
+        ]
+      }
     },
     {
       "id": "raiffeisen-986b5f283bd4",
-      "slug": "kundenberater-w-m-d-raiffeisen-zurich",
+      "slug": "servizio-clienti-m-f-d-raiffeisen-zurich",
       "slugByLocale": {
         "de": "kundenberater-w-m-d-raiffeisen-zurich",
-        "it": "kundenberater-w-m-d-raiffeisen-zurich",
-        "en": "kundenberater-w-m-d-raiffeisen-zurich",
-        "fr": "kundenberater-w-m-d-raiffeisen-zurich"
+        "it": "servizio-clienti-m-f-d-raiffeisen-zurich",
+        "en": "customer-service-provider-m-f-d-raiffeisen-zurich",
+        "fr": "fournisseur-de-services-a-la-clientele-h-f-d-raiffeisen-zurich"
       },
       "company": "Raiffeisen",
       "companyKey": "raiffeisen",
@@ -10830,7 +10881,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T22:46:55.643Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:46:55.643Z"
+      "firstSeenAt": "2026-12-23T22:46:55.643Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kundenberater-w-m-d-raiffeisen-zurich"
+        ],
+        "en": [
+          "kundenberater-w-m-d-raiffeisen-zurich"
+        ],
+        "fr": [
+          "kundenberater-w-m-d-raiffeisen-zurich"
+        ]
+      }
     },
     {
       "id": "raiffeisen-43ce9d6d740f",

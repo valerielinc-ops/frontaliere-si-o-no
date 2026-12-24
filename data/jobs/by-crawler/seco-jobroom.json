@@ -80392,7 +80392,7 @@
       "slugByLocale": {
         "it": "impiegato-in-logistica-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bfbd4125",
         "en": "employee-in-logistics-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bellinzona-bfbd4125",
-        "de": "angestellter-in-logistik-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bellinzona-bfbd4125",
+        "de": "impiegato-in-logistica-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bfbd4125",
         "fr": "employe-in-logistique-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bellinzona-bfbd4125"
       },
       "slugDisambiguator": "bfbd4125",
@@ -80442,14 +80442,15 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "impiegato-in-logistica-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bfbd4125"
+        "impiegato-in-logistica-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bfbd4125",
+        "angestellter-in-logistik-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bellinzona-bfbd4125"
       ],
       "previousSlugsByLocale": {
         "en": [
           "impiegato-in-logistica-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bfbd4125"
         ],
         "de": [
-          "impiegato-in-logistica-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bfbd4125"
+          "angestellter-in-logistik-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bellinzona-bfbd4125"
         ],
         "fr": [
           "impiegato-in-logistica-afc-magazziniere-con-esperienza-u-d-n-100-adecco-bfbd4125"
@@ -189688,12 +189689,12 @@
     },
     {
       "id": "seco-jobroom-853accf3-bec7-4d83-8f19-e778a63817dc",
-      "slug": "produktionsmitarbeiter-im-3-schichtbetrieb-80-100-w-m-d-hamilton-ag-domat-ems-853accf3",
+      "slug": "dipendenti-di-produzione-in-funzionamento-a-3-turni-80-100-m-f-d-hamilton-ag-domat-ems-853accf3",
       "slugByLocale": {
         "de": "produktionsmitarbeiter-im-3-schichtbetrieb-80-100-w-m-d-hamilton-ag-domat-ems-853accf3",
-        "it": "produktionsmitarbeiter-im-3-schichtbetrieb-80-100-w-m-d-hamilton-ag-domat-ems-853accf3",
-        "en": "produktionsmitarbeiter-im-3-schichtbetrieb-80-100-w-m-d-hamilton-ag-domat-ems-853accf3",
-        "fr": "produktionsmitarbeiter-im-3-schichtbetrieb-80-100-w-m-d-hamilton-ag-domat-ems-853accf3"
+        "it": "dipendenti-di-produzione-in-funzionamento-a-3-turni-80-100-m-f-d-hamilton-ag-domat-ems-853accf3",
+        "en": "production-employees-in-3-shift-operation-80-100-m-f-d-hamilton-ag-domat-ems-853accf3",
+        "fr": "employes-de-production-en-3-equipes-80-100-h-f-d-hamilton-ag-domat-ems-853accf3"
       },
       "slugDisambiguator": "853accf3",
       "company": "Hamilton AG",
@@ -189760,14 +189761,25 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-23T23:32:16.387Z",
-      "translationHoldSince": "2026-12-23T23:34:19.638Z"
+      "translationHoldReleasedAt": "2026-12-24T08:56:13.755Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "produktionsmitarbeiter-im-3-schichtbetrieb-80-100-w-m-d-hamilton-ag-domat-ems-853accf3"
+        ],
+        "en": [
+          "produktionsmitarbeiter-im-3-schichtbetrieb-80-100-w-m-d-hamilton-ag-domat-ems-853accf3"
+        ],
+        "fr": [
+          "produktionsmitarbeiter-im-3-schichtbetrieb-80-100-w-m-d-hamilton-ag-domat-ems-853accf3"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-8a250b51-f06a-436c-b69b-eb149f1e16dd",
-      "slug": "dachdecker-efz-m-w-d-grischa-personal-ag-chur-8a250b51",
+      "slug": "dachdecker-cfc-m-w-d-grischa-personal-ag-chur-8a250b51",
       "slugByLocale": {
         "de": "dachdecker-efz-m-w-d-grischa-personal-ag-chur-8a250b51",
-        "it": "dachdecker-efz-m-w-d-grischa-personal-ag-chur-8a250b51",
+        "it": "dachdecker-cfc-m-w-d-grischa-personal-ag-chur-8a250b51",
         "en": "dachdecker-efz-m-w-d-grischa-personal-ag-chur-8a250b51",
         "fr": "dachdecker-efz-m-w-d-grischa-personal-ag-chur-8a250b51"
       },
@@ -189850,14 +189862,19 @@
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-23T23:32:16.387Z",
-      "translationHoldSince": "2026-12-23T23:34:19.638Z"
+      "translationHoldReleasedAt": "2026-12-24T08:56:13.755Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dachdecker-efz-m-w-d-grischa-personal-ag-chur-8a250b51"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-8c6b768a-bf1d-44f5-b4a0-e0a1d56b7a85",
-      "slug": "addetto-a-alle-vendite-100-coop-pronto-maienfeld-8c6b768a",
+      "slug": "addetto-a-alle-vendite-100-coop-pronto-maienfeld",
       "slugByLocale": {
-        "de": "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld-8c6b768a",
-        "it": "addetto-a-alle-vendite-100-coop-pronto-maienfeld-8c6b768a",
+        "de": "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld",
+        "it": "addetto-a-alle-vendite-100-coop-pronto-maienfeld",
         "en": "associate-sales-100-coop-pronto-maienfeld-8c6b768a",
         "fr": "collaborateur-trice-vente-100-coop-pronto-maienfeld-8c6b768a"
       },
@@ -189909,16 +189926,24 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld-8c6b768a"
+          "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld-8c6b768a",
+          "addetto-a-alle-vendite-100-coop-pronto-maienfeld-8c6b768a"
         ],
         "en": [
+          "addetto-a-alle-vendite-100-coop-pronto-maienfeld-8c6b768a",
           "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld-8c6b768a"
         ],
         "fr": [
+          "addetto-a-alle-vendite-100-coop-pronto-maienfeld-8c6b768a",
+          "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld-8c6b768a"
+        ],
+        "de": [
+          "addetto-a-alle-vendite-100-coop-pronto-maienfeld-8c6b768a",
           "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld-8c6b768a"
         ]
       },
       "previousSlugs": [
+        "addetto-a-alle-vendite-100-coop-pronto-maienfeld-8c6b768a",
         "mitarbeiter-in-verkauf-100-coop-pronto-maienfeld-8c6b768a"
       ],
       "salaryMin": 68500,
@@ -190191,12 +190216,12 @@
     },
     {
       "id": "seco-jobroom-fdba6ba6-37eb-432b-a9bf-9216da9ee32a",
-      "slug": "solaranlagemonteur-m-w-d-grischa-personal-ag-chur-fdba6ba6",
+      "slug": "mercato-solarange-m-f-d-grischa-personal-ag-chur-fdba6ba6",
       "slugByLocale": {
         "de": "solaranlagemonteur-m-w-d-grischa-personal-ag-chur-fdba6ba6",
-        "it": "solaranlagemonteur-m-w-d-grischa-personal-ag-chur-fdba6ba6",
-        "en": "solaranlagemonteur-m-w-d-grischa-personal-ag-chur-fdba6ba6",
-        "fr": "solaranlagemonteur-m-w-d-grischa-personal-ag-chur-fdba6ba6"
+        "it": "mercato-solarange-m-f-d-grischa-personal-ag-chur-fdba6ba6",
+        "en": "solarange-market-m-f-d-grischa-personal-ag-chur-fdba6ba6",
+        "fr": "marche-de-solarange-h-f-d-grischa-personal-ag-chur-fdba6ba6"
       },
       "slugDisambiguator": "fdba6ba6",
       "company": "Grischa Personal AG",
@@ -190277,16 +190302,27 @@
       "streetAddressSource": "zefix-registry",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-23T23:32:16.387Z",
-      "translationHoldSince": "2026-12-23T23:34:19.638Z"
+      "translationHoldReleasedAt": "2026-12-24T08:56:13.755Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "solaranlagemonteur-m-w-d-grischa-personal-ag-chur-fdba6ba6"
+        ],
+        "en": [
+          "solaranlagemonteur-m-w-d-grischa-personal-ag-chur-fdba6ba6"
+        ],
+        "fr": [
+          "solaranlagemonteur-m-w-d-grischa-personal-ag-chur-fdba6ba6"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-724bc6b0-c3d7-4b18-98a8-ee60c0acd9ba",
-      "slug": "polymechaniker-cnc-drehen-m-w-d-uiker-antriebstechnik-ag-landquart-724bc6b0",
+      "slug": "tornitura-cnc-polimeccanica-m-f-d-uiker-antriebstechnik-ag-landquart-724bc6b0",
       "slugByLocale": {
         "de": "polymechaniker-cnc-drehen-m-w-d-uiker-antriebstechnik-ag-landquart-724bc6b0",
-        "it": "polymechaniker-cnc-drehen-m-w-d-uiker-antriebstechnik-ag-landquart-724bc6b0",
-        "en": "polymechaniker-cnc-drehen-m-w-d-uiker-antriebstechnik-ag-landquart-724bc6b0",
-        "fr": "polymechaniker-cnc-drehen-m-w-d-uiker-antriebstechnik-ag-landquart-724bc6b0"
+        "it": "tornitura-cnc-polimeccanica-m-f-d-uiker-antriebstechnik-ag-landquart-724bc6b0",
+        "en": "polymechanic-cnc-turning-m-f-d-uiker-antriebstechnik-ag-landquart-724bc6b0",
+        "fr": "cnc-polymecanique-tournant-h-f-d-uiker-antriebstechnik-ag-landquart-724bc6b0"
       },
       "slugDisambiguator": "724bc6b0",
       "company": "UIKER Antriebstechnik AG",
@@ -190353,16 +190389,27 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-23T23:32:16.387Z",
-      "translationHoldSince": "2026-12-23T23:34:19.638Z"
+      "translationHoldReleasedAt": "2026-12-24T08:56:13.755Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "polymechaniker-cnc-drehen-m-w-d-uiker-antriebstechnik-ag-landquart-724bc6b0"
+        ],
+        "en": [
+          "polymechaniker-cnc-drehen-m-w-d-uiker-antriebstechnik-ag-landquart-724bc6b0"
+        ],
+        "fr": [
+          "polymechaniker-cnc-drehen-m-w-d-uiker-antriebstechnik-ag-landquart-724bc6b0"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-bb7a2a97-24ac-41fe-80d9-6c8959454e3d",
-      "slug": "technischer-leiter-m-w-d-andermatt-sedrun-sport-ag-rueras",
+      "slug": "direttore-tecnico-m-f-d-andermatt-sedrun-sport-ag-rueras-bb7a2a97",
       "slugByLocale": {
-        "de": "technischer-leiter-w-m-d-andermatt-sedrun-sport-ag-rueras-bb7a2a97",
-        "it": "technischer-leiter-m-w-d-andermatt-sedrun-sport-ag-rueras",
-        "en": "technischer-leiter-w-m-d-andermatt-sedrun-sport-ag-rueras-bb7a2a97",
-        "fr": "technischer-leiter-w-m-d-andermatt-sedrun-sport-ag-rueras-bb7a2a97"
+        "de": "technischer-leiter-m-w-d-andermatt-sedrun-sport-ag-rueras",
+        "it": "direttore-tecnico-m-f-d-andermatt-sedrun-sport-ag-rueras-bb7a2a97",
+        "en": "technical-director-m-f-d-andermatt-sedrun-sport-ag-rueras-bb7a2a97",
+        "fr": "directeur-technique-h-f-d-andermatt-sedrun-sport-ag-rueras-bb7a2a97"
       },
       "slugDisambiguator": "bb7a2a97",
       "company": "Andermatt-Sedrun Sport AG",
@@ -190414,10 +190461,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "technischer-leiter-w-m-d-andermatt-sedrun-sport-ag-rueras-bb7a2a97",
+          "technischer-leiter-m-w-d-andermatt-sedrun-sport-ag-rueras"
+        ],
+        "en": [
+          "technischer-leiter-m-w-d-andermatt-sedrun-sport-ag-rueras",
+          "technischer-leiter-w-m-d-andermatt-sedrun-sport-ag-rueras-bb7a2a97"
+        ],
+        "de": [
+          "technischer-leiter-w-m-d-andermatt-sedrun-sport-ag-rueras-bb7a2a97"
+        ],
+        "fr": [
+          "technischer-leiter-m-w-d-andermatt-sedrun-sport-ag-rueras",
           "technischer-leiter-w-m-d-andermatt-sedrun-sport-ag-rueras-bb7a2a97"
         ]
       },
       "previousSlugs": [
+        "technischer-leiter-m-w-d-andermatt-sedrun-sport-ag-rueras",
         "technischer-leiter-w-m-d-andermatt-sedrun-sport-ag-rueras-bb7a2a97"
       ],
       "salaryMin": 92000,
@@ -190437,7 +190497,7 @@
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
       "firstSeenAt": "2026-11-23T21:46:29.279Z",
-      "translationHoldSince": "2026-12-23T23:34:19.638Z"
+      "translationHoldReleasedAt": "2026-12-24T08:56:13.755Z"
     }
   ]
 }

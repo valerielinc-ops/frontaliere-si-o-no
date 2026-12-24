@@ -2695,7 +2695,7 @@
       "slugByLocale": {
         "it": "segretario-medico-m-f-d-70-95-universitats-kinderspital-zurich-kispi-zurich",
         "en": "medical-secretary-m-f-d-70-95-universitats-kinderspital-zurich-kispi-zurich",
-        "de": "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich",
+        "de": "arztsekretarin-m-w-d-70-95-universitats-kinderspital-zurich-kispi-zurich",
         "fr": "secretaire-medical-h-f-d-70-95-universitats-kinderspital-zurich-kispi-zurich"
       },
       "company": "Universitäts-Kinderspital Zürich (Kispi)",
@@ -2741,7 +2741,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "arztsekretarin-m-w-d-70-95-universitats-kinderspital-zurich-kispi-zurich"
+          "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich"
         ],
         "it": [
           "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich"
@@ -2754,8 +2754,7 @@
         ]
       },
       "previousSlugs": [
-        "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich",
-        "arztsekretarin-m-w-d-70-95-universitats-kinderspital-zurich-kispi-zurich"
+        "arztsekretarin-m-w-d-70-95-kispi-zurich-zurich"
       ],
       "firstSeenAt": "2026-12-03T09:19:23.890Z",
       "salaryMin": 86900,
@@ -3066,7 +3065,7 @@
       "slugByLocale": {
         "it": "segretario-medico-m-f-d-80-universitats-kinderspital-zurich-kispi-zurich",
         "en": "medical-secretary-m-f-d-80-universitats-kinderspital-zurich-kispi-zurich",
-        "de": "arztsekretarin-m-w-d-80-kispi-zurich-zurich",
+        "de": "arztsekretarin-m-w-d-80-universitats-kinderspital-zurich-kispi-zurich",
         "fr": "secretaire-medical-h-f-d-80-universitats-kinderspital-zurich-kispi-zurich"
       },
       "company": "Universitäts-Kinderspital Zürich (Kispi)",
@@ -3112,7 +3111,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "arztsekretarin-m-w-d-80-universitats-kinderspital-zurich-kispi-zurich"
+          "arztsekretarin-m-w-d-80-kispi-zurich-zurich"
         ],
         "it": [
           "arztsekretarin-m-w-d-80-kispi-zurich-zurich"
@@ -3125,8 +3124,7 @@
         ]
       },
       "previousSlugs": [
-        "arztsekretarin-m-w-d-80-kispi-zurich-zurich",
-        "arztsekretarin-m-w-d-80-universitats-kinderspital-zurich-kispi-zurich"
+        "arztsekretarin-m-w-d-80-kispi-zurich-zurich"
       ],
       "firstSeenAt": "2026-12-07T21:16:58.856Z",
       "salaryMin": 73200,
@@ -4500,12 +4498,12 @@
     },
     {
       "id": "kispi-zurich-ad572a6a6922",
-      "slug": "leitende-arztin-arzt-m-w-d-60-100-kispi-zurich-zurich",
+      "slug": "medico-senior-m-f-d-60-100-universitats-kinderspital-zurich-kispi-zurich",
       "slugByLocale": {
         "de": "leitende-arztin-arzt-m-w-d-60-100-kispi-zurich-zurich",
-        "it": "leitende-arztin-arzt-m-w-d-60-100-kispi-zurich-zurich",
-        "en": "leitende-arztin-arzt-m-w-d-60-100-kispi-zurich-zurich",
-        "fr": "leitende-arztin-arzt-m-w-d-60-100-kispi-zurich-zurich"
+        "it": "medico-senior-m-f-d-60-100-universitats-kinderspital-zurich-kispi-zurich",
+        "en": "senior-physician-m-f-d-60-100-universitats-kinderspital-zurich-kispi-zurich",
+        "fr": "medecin-principal-h-f-d-60-100-universitats-kinderspital-zurich-kispi-zurich"
       },
       "company": "Universitäts-Kinderspital Zürich (Kispi)",
       "companyKey": "kispi-zurich",
@@ -4567,7 +4565,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T23:19:29.417Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T23:19:29.417Z"
+      "firstSeenAt": "2026-12-23T23:19:29.417Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitende-arztin-arzt-m-w-d-60-100-kispi-zurich-zurich"
+        ],
+        "en": [
+          "leitende-arztin-arzt-m-w-d-60-100-kispi-zurich-zurich"
+        ],
+        "fr": [
+          "leitende-arztin-arzt-m-w-d-60-100-kispi-zurich-zurich"
+        ]
+      }
     }
   ]
 }

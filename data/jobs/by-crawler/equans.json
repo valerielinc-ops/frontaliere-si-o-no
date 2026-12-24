@@ -11172,10 +11172,10 @@
     },
     {
       "id": "equans-98412c75e21e",
-      "slug": "automatikmonteur-in-equans-brig-glis",
+      "slug": "installatore-installatrice-di-sistemi-automatici-equans-switzerland-brig-glis",
       "slugByLocale": {
         "de": "automatikmonteur-in-equans-brig-glis",
-        "it": "automatikmonteur-in-equans-brig-glis",
+        "it": "installatore-installatrice-di-sistemi-automatici-equans-switzerland-brig-glis",
         "en": "automatikmonteur-in-equans-brig-glis",
         "fr": "automatikmonteur-in-equans-brig-glis"
       },
@@ -11239,7 +11239,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T21:50:36.680Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:50:36.680Z"
+      "firstSeenAt": "2026-12-23T21:50:36.680Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "automatikmonteur-in-equans-brig-glis"
+        ]
+      }
     },
     {
       "id": "equans-66a4ac89e3e2",
@@ -11495,12 +11500,12 @@
     },
     {
       "id": "equans-be4e486bbaf4",
-      "slug": "servicemonteur-in-elektro-equans-sargans",
+      "slug": "installatore-trice-di-assistenza-elettrica-equans-switzerland-sargans",
       "slugByLocale": {
         "de": "servicemonteur-in-elektro-equans-sargans",
-        "it": "servicemonteur-in-elektro-equans-sargans",
-        "en": "servicemonteur-in-elektro-equans-sargans",
-        "fr": "servicemonteur-in-elektro-equans-sargans"
+        "it": "installatore-trice-di-assistenza-elettrica-equans-switzerland-sargans",
+        "en": "electrical-service-technician-equans-switzerland-sargans",
+        "fr": "technicien-ne-de-maintenance-en-electricite-equans-switzerland-sargans"
       },
       "company": "Equans Switzerland",
       "companyKey": "equans",
@@ -11562,7 +11567,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T21:50:36.653Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:50:36.653Z"
+      "firstSeenAt": "2026-12-23T21:50:36.653Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "servicemonteur-in-elektro-equans-sargans"
+        ],
+        "en": [
+          "servicemonteur-in-elektro-equans-sargans"
+        ],
+        "fr": [
+          "servicemonteur-in-elektro-equans-sargans"
+        ]
+      }
     },
     {
       "id": "equans-a1f939e596a2",

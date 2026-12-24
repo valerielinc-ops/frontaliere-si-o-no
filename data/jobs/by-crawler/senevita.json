@@ -17579,8 +17579,8 @@
       "slugByLocale": {
         "de": "fitness-und-bewegungstrainer-in-senevita-be-muri-b-bern",
         "it": "fitness-e-bewegungstrainer-in-senevita-be-muri-b-bern",
-        "en": "fitness-and-exercise-trainer-senevita-be-muri-b-bern",
-        "fr": "entraineur-entraineuse-de-fitness-et-d-exercices-physiques-senevita-be-muri-b-bern"
+        "en": "fitness-and-exercise-trainer-senevita-be-muri-b",
+        "fr": "entraineur-entraineuse-de-fitness-et-d-exercices-physiques-senevita-be-muri-b"
       },
       "company": "Senevita",
       "companyKey": "senevita",
@@ -17631,17 +17631,17 @@
         ],
         "en": [
           "fitness-und-bewegungstrainer-in-senevita-be-muri-b-bern",
-          "fitness-and-exercise-trainer-senevita-be-muri-b"
+          "fitness-and-exercise-trainer-senevita-be-muri-b-bern"
         ],
         "fr": [
           "fitness-und-bewegungstrainer-in-senevita-be-muri-b-bern",
-          "entraineur-entraineuse-de-fitness-et-d-exercices-physiques-senevita-be-muri-b"
+          "entraineur-entraineuse-de-fitness-et-d-exercices-physiques-senevita-be-muri-b-bern"
         ]
       },
       "previousSlugs": [
         "fitness-und-bewegungstrainer-in-senevita-be-muri-b-bern",
-        "fitness-and-exercise-trainer-senevita-be-muri-b",
-        "entraineur-entraineuse-de-fitness-et-d-exercices-physiques-senevita-be-muri-b"
+        "fitness-and-exercise-trainer-senevita-be-muri-b-bern",
+        "entraineur-entraineuse-de-fitness-et-d-exercices-physiques-senevita-be-muri-b-bern"
       ],
       "salaryMin": 85000,
       "salaryMax": 119000,
@@ -17663,12 +17663,12 @@
     },
     {
       "id": "senevita-0bfcd2a44a62",
-      "slug": "dipl-aktivierungsfachperson-hf-60-80-senevita-zh-buchs",
+      "slug": "dipl-specialista-di-attivazione-hf-60-80-senevita-zh-buchs",
       "slugByLocale": {
         "de": "dipl-aktivierungsfachperson-hf-60-80-senevita-zh-buchs",
-        "it": "dipl-aktivierungsfachperson-hf-60-80-senevita-zh-buchs",
-        "en": "dipl-aktivierungsfachperson-hf-60-80-senevita-zh-buchs",
-        "fr": "dipl-aktivierungsfachperson-hf-60-80-senevita-zh-buchs"
+        "it": "dipl-specialista-di-attivazione-hf-60-80-senevita-zh-buchs",
+        "en": "dipl-activation-specialist-hf-60-80-senevita-zh-buchs",
+        "fr": "dipl-specialiste-de-l-activation-hf-60-80-senevita-zh-buchs"
       },
       "company": "Senevita",
       "companyKey": "senevita",
@@ -17730,16 +17730,27 @@
       "streetAddress": "ZH Buchs",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-23T23:14:21.999Z"
+      "firstSeenAt": "2026-12-23T23:14:21.999Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-aktivierungsfachperson-hf-60-80-senevita-zh-buchs"
+        ],
+        "en": [
+          "dipl-aktivierungsfachperson-hf-60-80-senevita-zh-buchs"
+        ],
+        "fr": [
+          "dipl-aktivierungsfachperson-hf-60-80-senevita-zh-buchs"
+        ]
+      }
     },
     {
       "id": "senevita-ac1071756108",
-      "slug": "koch-kochin-100-senevita-zh-dietikon",
+      "slug": "cucinare-cucinare-100-senevita-zh-dietikon",
       "slugByLocale": {
         "de": "koch-kochin-100-senevita-zh-dietikon",
-        "it": "koch-kochin-100-senevita-zh-dietikon",
-        "en": "koch-kochin-100-senevita-zh-dietikon",
-        "fr": "koch-kochin-100-senevita-zh-dietikon"
+        "it": "cucinare-cucinare-100-senevita-zh-dietikon",
+        "en": "cook-cook-100-senevita-zh-dietikon",
+        "fr": "cuire-cuire-100-senevita-zh-dietikon"
       },
       "company": "Senevita",
       "companyKey": "senevita",
@@ -17801,16 +17812,27 @@
       "streetAddress": "ZH Dietikon",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-23T23:13:55.469Z"
+      "firstSeenAt": "2026-12-23T23:13:55.469Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "koch-kochin-100-senevita-zh-dietikon"
+        ],
+        "en": [
+          "koch-kochin-100-senevita-zh-dietikon"
+        ],
+        "fr": [
+          "koch-kochin-100-senevita-zh-dietikon"
+        ]
+      }
     },
     {
       "id": "senevita-24224f28db05",
-      "slug": "kochin-koch-40-60-senevita-zh-buchs",
+      "slug": "cuocere-cucinare-40-60-senevita-zh-buchs",
       "slugByLocale": {
         "de": "kochin-koch-40-60-senevita-zh-buchs",
-        "it": "kochin-koch-40-60-senevita-zh-buchs",
-        "en": "kochin-koch-40-60-senevita-zh-buchs",
-        "fr": "kochin-koch-40-60-senevita-zh-buchs"
+        "it": "cuocere-cucinare-40-60-senevita-zh-buchs",
+        "en": "cook-cook-40-60-senevita-zh-buchs",
+        "fr": "cuire-cuire-40-60-senevita-zh-buchs"
       },
       "company": "Senevita",
       "companyKey": "senevita",
@@ -17872,7 +17894,18 @@
       "streetAddress": "ZH Buchs",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-23T23:13:52.258Z"
+      "firstSeenAt": "2026-12-23T23:13:52.258Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kochin-koch-40-60-senevita-zh-buchs"
+        ],
+        "en": [
+          "kochin-koch-40-60-senevita-zh-buchs"
+        ],
+        "fr": [
+          "kochin-koch-40-60-senevita-zh-buchs"
+        ]
+      }
     },
     {
       "id": "senevita-666bcb4586b5",
@@ -17880,8 +17913,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-kuche-40-befristet-senevita-zh-buchs",
         "it": "collaboratore-trice-kuche-40-befristet-senevita-zh-buchs",
-        "en": "mitarbeiter-in-kuche-40-befristet-senevita-zh-buchs",
-        "fr": "mitarbeiter-in-kuche-40-befristet-senevita-zh-buchs"
+        "en": "kitchen-employee-40-temporary-senevita-zh-buchs",
+        "fr": "employe-de-cuisine-40-temporaire-senevita-zh-buchs"
       },
       "company": "Senevita",
       "companyKey": "senevita",
@@ -17929,6 +17962,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-kuche-40-befristet-senevita-zh-buchs"
+        ],
+        "en": [
+          "mitarbeiter-in-kuche-40-befristet-senevita-zh-buchs"
+        ],
+        "fr": [
           "mitarbeiter-in-kuche-40-befristet-senevita-zh-buchs"
         ]
       },

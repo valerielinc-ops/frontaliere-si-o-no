@@ -653,12 +653,12 @@
     },
     {
       "id": "kidston-ch-e51732ff6770",
-      "slug": "senior-cloud-automation-engineer-bern-region-temporar-zurich-region-kidston-ch-ch",
+      "slug": "ingegnere-senior-cloud-automazione-regione-berna-temporaneo-kidston-people-gmbh-zurich-region",
       "slugByLocale": {
         "de": "senior-cloud-automation-engineer-bern-region-temporar-zurich-region-kidston-ch-ch",
-        "it": "senior-cloud-automation-engineer-bern-region-temporar-zurich-region-kidston-ch-ch",
+        "it": "ingegnere-senior-cloud-automazione-regione-berna-temporaneo-kidston-people-gmbh-zurich-region",
         "en": "senior-cloud-automation-engineer-bern-region-temporar-zurich-region-kidston-ch-ch",
-        "fr": "senior-cloud-automation-engineer-bern-region-temporar-zurich-region-kidston-ch-ch"
+        "fr": "ingenieur-cloud-automatisation-senior-region-berne-temporaire-kidston-people-gmbh-zurich-region"
       },
       "company": "Kidston People GmbH",
       "companyKey": "kidston-ch",
@@ -722,14 +722,22 @@
       "validThrough": "2027-03-23T23:24:49.581Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T23:24:49.581Z",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-cloud-automation-engineer-bern-region-temporar-zurich-region-kidston-ch-ch"
+        ],
+        "fr": [
+          "senior-cloud-automation-engineer-bern-region-temporar-zurich-region-kidston-ch-ch"
+        ]
+      }
     },
     {
       "id": "kidston-ch-44143cfb76b0",
-      "slug": "opentext-operations-orchestration-oo-expert-zurich-region-temporar-zurich-region-kidston",
+      "slug": "esperto-di-opentext-operations-orchestration-oo-regione-di-zurich-temporaneo-kidston-people-gmbh-zurich-region",
       "slugByLocale": {
         "de": "opentext-operations-orchestration-oo-expert-zurich-region-temporar-zurich-region-kidston",
-        "it": "opentext-operations-orchestration-oo-expert-zurich-region-temporar-zurich-region-kidston",
+        "it": "esperto-di-opentext-operations-orchestration-oo-regione-di-zurich-temporaneo-kidston-people-gmbh-zurich-region",
         "en": "opentext-operations-orchestration-oo-expert-zurich-region-temporar-zurich-region-kidston",
         "fr": "opentext-operations-orchestration-oo-expert-zurich-region-temporar-zurich-region-kidston"
       },
@@ -795,7 +803,12 @@
       "validThrough": "2027-03-23T23:24:49.580Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T23:24:49.580Z",
-      "retranslationAttempts": 1
+      "retranslationAttempts": 1,
+      "previousSlugsByLocale": {
+        "it": [
+          "opentext-operations-orchestration-oo-expert-zurich-region-temporar-zurich-region-kidston"
+        ]
+      }
     },
     {
       "id": "kidston-ch-6a1aa883fd5e",

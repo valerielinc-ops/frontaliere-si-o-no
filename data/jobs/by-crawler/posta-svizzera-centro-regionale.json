@@ -15346,12 +15346,12 @@
         "de": "Mitarbeiter:in Innendienst Tourenvorbereitung",
         "fr": "Collaborateur/collaboratrice au service interne Préparation des tournées"
       },
-      "slug": "addetto-a-al-servizio-interno-preparazione-dei-giri-die-schweizerische-post-emmenbrucke-rothenburg",
+      "slug": "addetto-a-al-servizio-interno-preparazione-dei-giri-die-schweizerische-post-emmenbrucke",
       "slugByLocale": {
-        "it": "addetto-a-al-servizio-interno-preparazione-dei-giri-die-schweizerische-post-emmenbrucke-rothenburg",
-        "en": "back-office-staff-member-for-tour-preparation-die-schweizerische-post-emmenbrucke-rothenburg",
+        "it": "addetto-a-al-servizio-interno-preparazione-dei-giri-die-schweizerische-post-emmenbrucke",
+        "en": "back-office-staff-member-for-tour-preparation-die-schweizerische-post-emmenbrucke",
         "de": "mitarbeiter-in-innendienst-tourenvorbereitung-post",
-        "fr": "collaborateur-collaboratrice-au-service-interne-preparation-des-tournees-die-schweizerische-post-emmenbrucke-rothenburg"
+        "fr": "collaborateur-collaboratrice-au-service-interne-preparation-des-tournees-die-schweizerische-post-emmenbrucke"
       },
       "sourceLang": "de",
       "department": "",
@@ -15374,23 +15374,32 @@
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-innendienst-tourenvorbereitung-post",
-          "collaboratore-trice-servizio-interno-tourenvorbereitung-die-schweizerische-post-emmenbrucke"
+          "collaboratore-trice-servizio-interno-tourenvorbereitung-die-schweizerische-post-emmenbrucke",
+          "addetto-a-al-servizio-interno-preparazione-dei-giri-die-schweizerische-post-emmenbrucke-rothenburg"
         ],
         "en": [
+          "addetto-a-al-servizio-interno-preparazione-dei-giri-die-schweizerische-post-emmenbrucke-rothenburg",
           "collaboratore-trice-servizio-interno-tourenvorbereitung-die-schweizerische-post-emmenbrucke",
-          "mitarbeiter-in-innendienst-tourenvorbereitung-post"
+          "mitarbeiter-in-innendienst-tourenvorbereitung-post",
+          "back-office-staff-member-for-tour-preparation-die-schweizerische-post-emmenbrucke-rothenburg"
         ],
         "fr": [
+          "addetto-a-al-servizio-interno-preparazione-dei-giri-die-schweizerische-post-emmenbrucke-rothenburg",
           "collaboratore-trice-servizio-interno-tourenvorbereitung-die-schweizerische-post-emmenbrucke",
-          "mitarbeiter-in-innendienst-tourenvorbereitung-post"
+          "mitarbeiter-in-innendienst-tourenvorbereitung-post",
+          "collaborateur-collaboratrice-au-service-interne-preparation-des-tournees-die-schweizerische-post-emmenbrucke-rothenburg"
         ],
         "de": [
+          "addetto-a-al-servizio-interno-preparazione-dei-giri-die-schweizerische-post-emmenbrucke-rothenburg",
           "collaboratore-trice-servizio-interno-tourenvorbereitung-die-schweizerische-post-emmenbrucke"
         ]
       },
       "previousSlugs": [
+        "addetto-a-al-servizio-interno-preparazione-dei-giri-die-schweizerische-post-emmenbrucke-rothenburg",
         "collaboratore-trice-servizio-interno-tourenvorbereitung-die-schweizerische-post-emmenbrucke",
-        "mitarbeiter-in-innendienst-tourenvorbereitung-post"
+        "mitarbeiter-in-innendienst-tourenvorbereitung-post",
+        "back-office-staff-member-for-tour-preparation-die-schweizerische-post-emmenbrucke-rothenburg",
+        "collaborateur-collaboratrice-au-service-interne-preparation-des-tournees-die-schweizerische-post-emmenbrucke-rothenburg"
       ],
       "salaryMin": 69500,
       "salaryMax": 106000,
@@ -16612,10 +16621,10 @@
         "en": "Senior AI Business Transformation Expert:in",
         "fr": "Expert·e senior en transformation d’entreprise par l’IA"
       },
-      "slug": "senior-ai-business-transformation-expert-in-post",
+      "slug": "esperto-senior-di-trasformazione-aziendale-dell-ai-die-schweizerische-post-bellinzona-bern-lausanne-zurich",
       "slugByLocale": {
         "de": "senior-ai-business-transformation-expert-in-post",
-        "it": "senior-ai-business-transformation-expert-in-post",
+        "it": "esperto-senior-di-trasformazione-aziendale-dell-ai-die-schweizerische-post-bellinzona-bern-lausanne-zurich",
         "en": "senior-ai-business-transformation-expert-in-post",
         "fr": "senior-ai-business-transformation-expert-in-post"
       },
@@ -16656,7 +16665,12 @@
       "postalCode": "8001",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-23T21:03:53.619Z"
+      "firstSeenAt": "2026-12-23T21:03:53.619Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-ai-business-transformation-expert-in-post"
+        ]
+      }
     }
   ]
 }

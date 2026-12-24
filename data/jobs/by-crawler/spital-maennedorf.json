@@ -4252,11 +4252,11 @@
     },
     {
       "id": "spital-maennedorf-17a05b6abae8",
-      "slug": "fachfrau-gesundheit-efz-dialyse-40-80-spital-maennedorf-ch",
+      "slug": "specialista-sanitario-efz-dialisi-40-80-spital-mannedorf-mannedorf",
       "slugByLocale": {
         "de": "fachfrau-gesundheit-efz-dialyse-40-80-spital-maennedorf-ch",
-        "it": "fachfrau-gesundheit-efz-dialyse-40-80-spital-maennedorf-ch",
-        "en": "fachfrau-gesundheit-efz-dialyse-40-80-spital-maennedorf-ch",
+        "it": "specialista-sanitario-efz-dialisi-40-80-spital-mannedorf-mannedorf",
+        "en": "health-professional-efz-dialysis-40-80-spital-mannedorf-mannedorf",
         "fr": "fachfrau-gesundheit-efz-dialyse-40-80-spital-maennedorf-ch"
       },
       "company": "Spital Männedorf",
@@ -4337,7 +4337,15 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-23T23:18:32.810Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T23:18:32.810Z"
+      "firstSeenAt": "2026-12-23T23:18:32.810Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-gesundheit-efz-dialyse-40-80-spital-maennedorf-ch"
+        ],
+        "en": [
+          "fachfrau-gesundheit-efz-dialyse-40-80-spital-maennedorf-ch"
+        ]
+      }
     },
     {
       "id": "spital-maennedorf-54cdc42b7004",

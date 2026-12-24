@@ -746,10 +746,10 @@
     },
     {
       "id": "schulthess-klinik-e154a244d709",
-      "slug": "arztsekretarin-arztsekretar-schulter-e-ellbogenchirurgie-schulthess-klinik-zurich",
+      "slug": "segretaria-medica-segretario-medico-chirurgia-della-spalla-e-del-gomito-schulthess-klinik-zurich",
       "slugByLocale": {
         "de": "arztsekretarin-arztsekretar-schulter-und-ellbogenchirurgie-schulthess-klinik-zurich",
-        "it": "arztsekretarin-arztsekretar-schulter-e-ellbogenchirurgie-schulthess-klinik-zurich",
+        "it": "segretaria-medica-segretario-medico-chirurgia-della-spalla-e-del-gomito-schulthess-klinik-zurich",
         "en": "arztsekretarin-arztsekretar-schulter-und-ellbogenchirurgie-schulthess-klinik-zurich",
         "fr": "arztsekretarin-arztsekretar-schulter-und-ellbogenchirurgie-schulthess-klinik-zurich"
       },
@@ -799,10 +799,21 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "arztsekretarin-arztsekretar-schulter-und-ellbogenchirurgie-schulthess-klinik-zurich"
+          "arztsekretarin-arztsekretar-schulter-und-ellbogenchirurgie-schulthess-klinik-zurich",
+          "arztsekretarin-arztsekretar-schulter-e-ellbogenchirurgie-schulthess-klinik-zurich"
+        ],
+        "en": [
+          "arztsekretarin-arztsekretar-schulter-e-ellbogenchirurgie-schulthess-klinik-zurich"
+        ],
+        "de": [
+          "arztsekretarin-arztsekretar-schulter-e-ellbogenchirurgie-schulthess-klinik-zurich"
+        ],
+        "fr": [
+          "arztsekretarin-arztsekretar-schulter-e-ellbogenchirurgie-schulthess-klinik-zurich"
         ]
       },
       "previousSlugs": [
+        "arztsekretarin-arztsekretar-schulter-e-ellbogenchirurgie-schulthess-klinik-zurich",
         "arztsekretarin-arztsekretar-schulter-und-ellbogenchirurgie-schulthess-klinik-zurich"
       ],
       "salaryMin": 91500,

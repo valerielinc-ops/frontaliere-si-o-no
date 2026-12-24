@@ -718,12 +718,12 @@
     },
     {
       "id": "nant-cfa2f1add023",
-      "slug": "infirmier-ere-a-80-mistral-nant-corsier-sur-vevey",
+      "slug": "infermiera-all-80-mistral-fondation-de-nant-corsier-sur-vevey",
       "slugByLocale": {
         "fr": "infirmier-ere-a-80-mistral-nant-corsier-sur-vevey",
-        "it": "infirmier-ere-a-80-mistral-nant-corsier-sur-vevey",
-        "en": "infirmier-ere-a-80-mistral-nant-corsier-sur-vevey",
-        "de": "infirmier-ere-a-80-mistral-nant-corsier-sur-vevey"
+        "it": "infermiera-all-80-mistral-fondation-de-nant-corsier-sur-vevey",
+        "en": "nurse-at-80-mistral-fondation-de-nant-corsier-sur-vevey",
+        "de": "krankenschwester-bei-80-mistral-fondation-de-nant-corsier-sur-vevey"
       },
       "company": "Fondation de Nant",
       "companyKey": "nant",
@@ -786,7 +786,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T21:45:40.593Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:45:40.593Z"
+      "firstSeenAt": "2026-12-23T21:45:40.593Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "infirmier-ere-a-80-mistral-nant-corsier-sur-vevey"
+        ],
+        "en": [
+          "infirmier-ere-a-80-mistral-nant-corsier-sur-vevey"
+        ],
+        "de": [
+          "infirmier-ere-a-80-mistral-nant-corsier-sur-vevey"
+        ]
+      }
     }
   ]
 }
