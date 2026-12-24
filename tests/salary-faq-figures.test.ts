@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 
 import { SECTION_EDITORIAL } from '@/build-plugins/editorialContent';
 import { LSE_WAGES } from '@/build-plugins/shared/lseWages.generated';
+import { getTicinoTaxRate } from '@/services/calculationService';
 import { FAQ_TRANSLATIONS } from '@/services/seo/faq-translations';
 
 /**
@@ -63,9 +64,35 @@ describe('FAQ sugli stipendi: le cifre sono quelle della rilevazione UST', () =>
       'Qual è lo stipendio medio a Lugano per un frontaliere?',
       'Quanto pagherò in più rispetto al vecchio regime?',
       "Quanto vale il potere d'acquisto reale dei salari svizzeri?",
+      'Il costo della vita a Lugano è più alto di Milano?',
+      'In quali ruoli non conviene diventare frontaliere?',
     ]) {
       expect(amounts(italian(question)), question).toEqual([]);
       for (const locale of ['en', 'de', 'fr'] as const) expect(amounts(answer(question, locale)), question).toEqual([]);
+    }
+  });
+
+  it('il confronto per settore non inventa percentuali in nessuna lingua', () => {
+    for (const locale of LOCALES) {
+      expect(answer('Quali settori hanno il differenziale più ampio?', locale), locale).not.toMatch(/\d ?%/);
+    }
+  });
+
+  it('le trattenute citate su CHF 70.000 sono quelle della tariffa', () => {
+    const percent = (marital: 'SINGLE' | 'MARRIED', children: number) =>
+      Math.round(getTicinoTaxRate(70000, marital, children, false, false, 2026).rate * 100);
+    expect([percent('SINGLE', 0), percent('MARRIED', 2)]).toEqual([10, 1]);
+    const text = readFileSync('build-plugins/editorialContent.ts', 'utf8');
+    expect(text).toContain('pays about 10% withholding tax (2026)');
+    expect(text).toContain('(Table B2) at the same salary pays about 1%');
+    expect(text).not.toMatch(/(Table|Tabelle|barème) C2/);
+  });
+
+  it('i settori più richiesti hanno le mediane della rilevazione, non una forbice inventata', () => {
+    for (const locale of ['en', 'de', 'fr'] as const) {
+      const text = SECTION_EDITORIAL['/cerca-lavoro-ticino'][locale].join('\n');
+      for (const code of ['56', '21', '62', '64']) expect(text, locale).toContain(`CHF ${grouped(sector(code), locale)}`);
+      expect(text).not.toMatch(/55[.,' ]000/);
     }
   });
 
