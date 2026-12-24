@@ -60,6 +60,34 @@ export function stripPlaceholderArtifacts(value, { prose = false } = {}) {
     .replace(/^[\s,;:|/–-]+|[\s,;:|/–-]+$/g, '');
 }
 
+// Path words that name the page, not the posting.
+const PAGE_WORDS = new Set(('all apply application career careers description detail details emploi emplois '
+  + 'index job jobs karriere lavoro offene offer offre offres position positions posizione posizioni '
+  + 'stelle stellen vacancies vacancy view').split(' '));
+const GENDER_MARK = /^(?:mwd|wmd|mfd|fmd|dfm|hfd|mwx)$/i;
+const OPAQUE_SEGMENT = /^(?:[0-9a-f]{8}-[0-9a-f-]{20,}|[^\p{L}]*)$/iu;
+
+/**
+ * The name the employer's own address gives the posting
+ * (`…/fachkraft-recycling-wmd/<id>` → «Fachkraft recycling»), or '' when the
+ * address holds only ids and page words.
+ */
+export function titleFromPostingUrl(url) {
+  let segments;
+  try {
+    segments = new URL(String(url)).pathname.split('/').filter(Boolean).map((part) => decodeURIComponent(part));
+  } catch {
+    return '';
+  }
+  while (segments.length && OPAQUE_SEGMENT.test(segments.at(-1))) segments.pop();
+  const words = String(segments.at(-1) || '').replace(/\.[a-z]{2,5}$/i, '').split(/[-_+\s]+/)
+    .filter((word) => word && !/\d/.test(word) && !GENDER_MARK.test(word));
+  if (words.filter((word) => /^\p{L}{3,}$/u.test(word)).length < 2) return '';
+  if (words.some((word) => PAGE_WORDS.has(word.toLowerCase()))) return '';
+  const text = stripPlaceholderArtifacts(words.join(' '));
+  return text ? text[0].toUpperCase() + text.slice(1) : '';
+}
+
 /**
  * True when `slug` carries an artifact the employer's own words do not: a
  * company really called «Nan» keeps its slug.

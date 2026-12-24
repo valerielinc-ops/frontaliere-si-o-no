@@ -10,7 +10,9 @@
  *
  * The writer cases run the REAL writer in a child process on a temporary copy
  * of its import closure (scheme of slice-writer-observation-heartbeat.test.ts):
- * no crawler slice is read and no tracked file is touched.
+ * no crawler slice is read and no tracked file is touched. Nothing here imports
+ * the detection module (tests/placeholder-artifact-detection.test.ts does), so
+ * against older sources the cases fail on behaviour.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { spawnSync } from 'node:child_process';
@@ -22,11 +24,6 @@ import { fileURLToPath } from 'node:url';
 import { ASSEMBLE_AUX_DATA_INPUTS, listAssembleCodeClosure } from '../scripts/assemble-jobs-dataset.mjs';
 import { registryPinnedLocaleSlug } from '../scripts/lib/dedicated-crawler-common.mjs';
 import { mayReplacePublishedSlug } from '../scripts/lib/published-slug-stability.mjs';
-import {
-  slugHasPlaceholderArtifact,
-  stripPlaceholderArtifacts,
-  textHasPlaceholderArtifact,
-} from '../scripts/lib/placeholder-artifact.mjs';
 
 const REPO_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const KEY = 'festival-osservato';
@@ -104,7 +101,8 @@ function crawlerRun(fresh: Job[]): Job[] {
   if (result.status !== 0) {
     throw new Error(`write-slice.mjs exited ${result.status}\n${result.stdout}\n${result.stderr}`);
   }
-  const files = sliceFiles();
+  // The rows a later run no longer lists go to the archive, a file of the same name.
+  const files = sliceFiles().filter((file) => !file.includes(`${path.sep}expired${path.sep}`));
   expect(files, `exactly one ${KEY}.json written`).toHaveLength(1);
   return JSON.parse(fs.readFileSync(files[0], 'utf8')).jobs as Job[];
 }
@@ -162,6 +160,63 @@ describe('slice writer: no placeholder value is persisted, and no ad is dropped'
   });
 });
 
+describe('slice writer: a text made only of a program value', () => {
+  const onlyArtifact = (n: number, title: string, overrides: Job = {}) => posting(
+    n,
+    title,
+    `posizione-${n}-locarno-festival-osservato-ch`,
+    overrides,
+  );
+
+  it('leaves the description empty when there is no earlier one', () => {
+    const written = crawlerRun([
+      onlyArtifact(11, 'Cassiera di biglietteria', {
+        description: '[object Object]',
+        descriptionByLocale: { it: '[object Object]', de: 'undefined' },
+      }),
+    ]);
+    const job = written.find((row) => row.id === `${KEY}-11`)!;
+    expect(job.title).toBe('Cassiera di biglietteria');
+    expect(job.description).toBe('');
+    expect(job.descriptionByLocale.it).toBe('');
+    expect(job.descriptionByLocale.de).toBe('');
+  });
+
+  it('takes the title from another language, else from the source address', () => {
+    const written = crawlerRun([
+      onlyArtifact(12, 'undefined', {
+        titleByLocale: { it: 'undefined', de: 'Kassierin Ticketschalter' },
+      }),
+      onlyArtifact(13, '[object Object]', {
+        url: 'https://jobs.festival-osservato.invalid/stellen/tecnico-luci-e-suono/4471',
+      }),
+    ]);
+    const byId = new Map(written.map((job) => [job.id, job]));
+    expect(byId.get(`${KEY}-12`)!.title).toBe('Kassierin Ticketschalter');
+    expect(byId.get(`${KEY}-12`)!.titleByLocale.it).toBe('Kassierin Ticketschalter');
+    expect(byId.get(`${KEY}-13`)!.title).toBe('Tecnico luci e suono');
+    expect(byId.get(`${KEY}-13`)!.titleByLocale.it).toBe('Tecnico luci e suono');
+  });
+
+  it('does not publish a new ad with no name at all and keeps the one already online', () => {
+    const online = posting(14, 'Responsabile accoglienza', 'responsabile-accoglienza-locarno-festival-osservato-ch');
+    crawlerRun([online]);
+
+    const written = crawlerRun([
+      posting(14, 'undefined', online.slug),
+      onlyArtifact(15, '[object Object]'),
+      posting(16, 'Macchinista di sala', 'macchinista-di-sala-locarno-festival-osservato-ch'),
+    ]);
+    const ids = written.map((job) => job.id);
+    expect(ids).toContain(`${KEY}-16`);
+    expect(ids).not.toContain(`${KEY}-15`);
+    const kept = written.find((job) => job.id === `${KEY}-14`)!;
+    expect(kept.title).toBe('Responsabile accoglienza');
+    expect(kept.titleByLocale.it).toBe('Responsabile accoglienza');
+    expect(JSON.stringify(written)).not.toMatch(/\[object Object\]|"undefined"/);
+  });
+});
+
 describe('a broken slug is not a published name to defend', () => {
   const job = { title: 'Betriebsmechaniker', company: 'Bell Schweiz AG', location: 'Oensingen' };
   // Employer and town are in the slug, so only the artifact makes it replaceable.
@@ -177,32 +232,5 @@ describe('a broken slug is not a published name to defend', () => {
     expect(registryPinnedLocaleSlug(registered, 'de', 'de', {
       titleByLocale: { de: job.title }, company: job.company, location: job.location, sourceTitle: job.title,
     })).toBeNull();
-  });
-});
-
-describe('placeholder detection stays narrow', () => {
-  it.each([
-    ['F[object Object]B and Events Intern', false],
-    ['Website [object] Digital Platforms Assistant', false],
-    ['Verkäufer NaN%', false],
-    ['• undefined\n\nCompetencies', true],
-    ['financial policies.undefined\n\nPeople come first', true],
-  ])('flags %j', (text, prose) => {
-    expect(textHasPlaceholderArtifact(text, { prose })).toBe(true);
-    expect(textHasPlaceholderArtifact(stripPlaceholderArtifacts(text, { prose }), { prose })).toBe(false);
-  });
-
-  it.each([
-    'Ein Arbeitsplatz mit null Toleranz für Belästigung.',
-    'Responsabile Objektschutz e Object Manager',
-    'The role is offered for an undefined period.',
-    'Banane e nanotecnologie',
-  ])('leaves %j alone', (text) => {
-    expect(textHasPlaceholderArtifact(text, { prose: true })).toBe(false);
-  });
-
-  it('keeps the slug of an employer whose own name is the token', () => {
-    expect(slugHasPlaceholderArtifact('contabile-nan-sa-lugano', { company: 'Nan SA' })).toBe(false);
-    expect(slugHasPlaceholderArtifact('netto-null-kooperationen', null)).toBe(false);
   });
 });

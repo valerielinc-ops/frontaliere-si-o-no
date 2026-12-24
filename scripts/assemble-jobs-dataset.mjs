@@ -3795,7 +3795,8 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
   // Last word on the text of every crawler, after each step above that can carry
   // a stored value forward: no `[object Object]`, `undefined` or `NaN` in place
   // of a word is persisted.
-  const artifacts = repairPlaceholderArtifactsInPlace(finalJobs, priorJobs || []);
+  // Both baselines: a row on disk that the previous run does not list is online too.
+  const artifacts = repairPlaceholderArtifactsInPlace(finalJobs, [...(existingSlice?.jobs || []), ...(priorJobs || [])]);
   if (artifacts.fields > 0 || artifacts.slugs > 0) {
     console.warn(`  🧩 placeholder artifacts repaired: ${artifacts.fields} text field(s), ${artifacts.slugs} slug(s) (${crawlerKey})`);
   }
