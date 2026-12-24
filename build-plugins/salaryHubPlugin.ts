@@ -25,6 +25,7 @@ import { generatePageHtml } from './salaryHubContent';
 import { EVERGREEN_ARTICLES, generateArticleHtml } from './salaryHubArticles';
 import { calculateSimulation } from '../services/calculationService';
 import { buildScenarioIndexHtml, SCENARIO_INDEX_PATH } from './salaryHubIndex';
+import { TI_WITHHOLDING_TARIFF_YEAR } from '../services/ticinoTariffYear';
 import { resolveSalaryHubFlushed } from './shared/buildSignals';
 import { getTrafficEvidenceFilter } from './shared/trafficEvidenceFilter';
 import {
@@ -176,7 +177,13 @@ export function salaryHubPlugin(rootDir: string): Plugin {
       }
 
       // ── Generate evergreen blog articles ──────────────────
-      const scenarioData = { scenarios, results };
+      // Le guide sono scritte per il 2026 («Per il 2026, un frontaliere single...»):
+      // i loro netti restano su quella tariffa anche quando le simulazioni passano al 2027.
+      const scenarioData = {
+        scenarios,
+        results: new Map(scenarios.map((scenario) =>
+          [scenario, calculateSimulation(scenarioToInputs(scenario, TI_WITHHOLDING_TARIFF_YEAR))] as const)),
+      };
       let articleCount = 0;
       const ARTICLE_PREFIX: Record<Locale, string> = {
         it: '/guida-frontaliere',

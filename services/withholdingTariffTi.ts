@@ -20,8 +20,14 @@
  *   C  coniugato, due redditi                    T  come C, nuovo frontaliere entro 20 km
  * Le tariffe R, S, T, U incorporano gia' il tetto dell'80% dell'Accordo 2020
  * (art. 3): non si applica nessun ulteriore fattore.
- * Le tabelle 2027 includono anche W/X/Y/Z. La selezione per qualifica fiscale
- * 2027 è in frontierWithholdingTi2027.ts.
+ * Dal 2027 chi abita all'estero fuori dall'Accordo (comune fuori elenco o rientro
+ * settimanale) passa da A/B/C/H a W/X/Y/Z, senza deduzione cantonale per i figli
+ * (DFE, «Tipologia di lavoratori frontalieri», valida dal 01.01.2027). La
+ * selezione per qualifica fiscale completa è in frontierWithholdingTi2027.ts.
+ *
+ * L'anno: senza un anno esplicito vale il 2026 dichiarato nei testi; i calcolatori
+ * passano quello in vigore (`defaultTicinoCalculatorTaxYear`).
+ * Chi scrive «2026» a mano accanto a una cifra deve passare 2026.
  *
  * Base di calcolo: reddito mensile soggetto = (salario lordo annuo + assegni
  * familiari) / 12; imposta annua = reddito annuo soggetto x aliquota della riga.
@@ -32,14 +38,13 @@ import { tariffs as TARIFFS_2026 } from '../data/withholding-tax/ti-2026.json';
 import { tariffs as TARIFFS_2027 } from '../data/withholding-tax/ti-2027.json';
 
 import { SWISS_CHILD_ALLOWANCE_ANNUAL } from '../constants';
+import { TI_WITHHOLDING_TARIFF_YEAR, type TicinoWithholdingTaxYear } from './ticinoTariffYear';
 
-export type TicinoWithholdingTaxYear = 2026 | 2027;
+export { TI_WITHHOLDING_TARIFF_YEAR, type TicinoWithholdingTaxYear };
 
-export type TicinoTariffLetter = 'A' | 'B' | 'C' | 'H' | 'R' | 'S' | 'T' | 'U';
+export type TicinoTariffLetter = 'A' | 'B' | 'C' | 'H' | 'R' | 'S' | 'T' | 'U' | 'W' | 'X' | 'Y' | 'Z';
 export type TicinoMaritalStatus = 'SINGLE' | 'MARRIED' | 'DIVORCED' | 'WIDOWED';
 
-/** Anno di riferimento per i chiamanti che non selezionano una tariffa. */
-export const TI_WITHHOLDING_TARIFF_YEAR: TicinoWithholdingTaxYear = 2026;
 /** Massimo numero di figli coperto dalla tariffa generata (oltre si usa l'ultimo). */
 export const TI_TARIFF_MAX_CHILDREN = 5;
 
@@ -55,22 +60,32 @@ export interface TicinoTariffSelector {
   spouseWorks: boolean;
   /** Nuovo frontaliere con residenza entro 20 km: tariffe R/S/T/U. */
   newFrontierWithin20km?: boolean;
+  /** Residente all'estero fuori dall'Accordo: A/B/C/H nel 2026, W/X/Y/Z dal 2027. */
+  abroadOutsideAgreement?: boolean;
+}
+
+/** Lettere per [persona sola, un reddito, due redditi, persona sola con figli]. */
+const ORDINARY_LETTERS = ['A', 'B', 'C', 'H'] as const;
+const NEW_FRONTIER_LETTERS = ['R', 'S', 'T', 'U'] as const;
+const ABROAD_LETTERS = ['W', 'X', 'Y', 'Z'] as const;
+
+function tariffLetters(sel: TicinoTariffSelector, year: TicinoWithholdingTaxYear): readonly TicinoTariffLetter[] {
+  if (sel.newFrontierWithin20km) return NEW_FRONTIER_LETTERS;
+  return sel.abroadOutsideAgreement && year >= 2027 ? ABROAD_LETTERS : ORDINARY_LETTERS;
 }
 
 /**
  * Codice tariffa (es. `S2`, `A0`, `U1`) per lo stato civile: persone sole,
  * divorziate e vedove -> A (H con figli); coniugati -> B o C secondo il reddito
  * del coniuge. I nuovi frontalieri entro 20 km usano la lettera gemella
- * (A->R, B->S, C->T, H->U).
+ * (A->R, B->S, C->T, H->U); dal 2027 anche chi e' fuori dall'Accordo
+ * (A->W, B->X, C->Y, H->Z).
  */
-export function ticinoTariffCode(sel: TicinoTariffSelector): string {
+export function ticinoTariffCode(sel: TicinoTariffSelector, year: TicinoWithholdingTaxYear = TI_WITHHOLDING_TARIFF_YEAR): string {
   const kids = Math.min(TI_TARIFF_MAX_CHILDREN, Math.max(0, Math.floor(Number.isFinite(sel.children) ? sel.children : 0)));
-  const nf = sel.newFrontierWithin20km === true;
-  let letter: TicinoTariffLetter;
-  if (sel.maritalStatus === 'MARRIED') letter = sel.spouseWorks ? (nf ? 'T' : 'C') : (nf ? 'S' : 'B');
-  else if (kids > 0) letter = nf ? 'U' : 'H';
-  else letter = nf ? 'R' : 'A';
-  return `${letter}${kids}`;
+  const [single, oneIncome, twoIncomes, loneParent] = tariffLetters(sel, year);
+  if (sel.maritalStatus === 'MARRIED') return `${sel.spouseWorks ? twoIncomes : oneIncome}${kids}`;
+  return `${kids > 0 ? loneParent : single}${kids}`;
 }
 
 /**

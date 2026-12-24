@@ -233,21 +233,24 @@ export function installHouseAds(
     }
     if (!keepEligible) { frame.removeAttribute('data-ft-house-eligible'); eligibleFrames.delete(frame); }
   };
-  const viewable = (entry: Entry) => {
-    if (!permitted() || !entry.creative.isConnected || document.visibilityState === 'hidden' || modalVisible() || !visible(entry.creative)) return false;
+  // `permitted` reads the whole document: it is asked last, and once per pass.
+  const viewable = (entry: Entry, isPermitted: () => boolean) => {
+    if (!entry.creative.isConnected || document.visibilityState === 'hidden' || modalVisible() || !visible(entry.creative)) return false;
     const r = entry.creative.getBoundingClientRect();
     const area = r.width * r.height;
     const shown = Math.max(0, Math.min(r.right, document.documentElement.clientWidth) - Math.max(0, r.left)) * Math.max(0, Math.min(r.bottom, innerHeight) - Math.max(0, r.top));
-    return area > 0 && shown / area >= .5;
+    return area > 0 && shown / area >= .5 && isPermitted();
   };
   const measure = () => {
+    let verdict: boolean | undefined;
+    const isPermitted = () => { if (verdict === undefined) verdict = permitted(); return verdict; };
     for (const entry of entries.values()) {
       if (entry.seen) continue;
-      if (!viewable(entry)) { clearTimeout(entry.timer); entry.timer = undefined; continue; }
+      if (!viewable(entry, isPermitted)) { clearTimeout(entry.timer); entry.timer = undefined; continue; }
       if (entry.timer) continue;
       entry.timer = setTimeout(() => {
         entry.timer = undefined;
-        if (!viewable(entry) || entry.seen) return;
+        if (!viewable(entry, permitted) || entry.seen) return;
         entry.seen = true;
         const frame = entry.creative.closest<HTMLElement>('[data-house]');
         if (frame) {
@@ -284,8 +287,9 @@ export function installHouseAds(
       remove(frame);
     }
     if (path !== location.pathname) { for (const frame of eligibleFrames) remove(frame); path = location.pathname; readerSubscriptionTarget = null; }
-    for (const frame of eligibleFrames) if (!frame.isConnected || !permitted()) remove(frame);
-    if (!permitted()) return;
+    const isPermitted = permitted();
+    for (const frame of eligibleFrames) if (!frame.isConnected || !isPermitted) remove(frame);
+    if (!isPermitted) return;
     const candidates: Array<{
       frame: HTMLElement;
       host: HTMLElement;

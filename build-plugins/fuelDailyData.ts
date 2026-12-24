@@ -232,7 +232,8 @@ export function slugify(raw: string | null | undefined): string {
     .replace(/['’]/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
-    .slice(0, 80); // URL length sanity cap
+    .slice(0, 80) // URL length sanity cap
+    .replace(/-+$/, ''); // the cut can fall right after a hyphen
 }
 
 /**
@@ -307,81 +308,8 @@ export function buildFuelItalianStationPath(
   return joinPath([prefix, section, italy, citySlug, stationsSeg, stationSlug]);
 }
 
-/**
- * Map a raw city string (from a station address) to a Ticino zone.
- * Returns null for cities outside the 5 canonical zones — those stations are
- * skipped from per-station page generation (we emit only Ticino stations).
- *
- * The mapping is case-insensitive and matches the city *exactly* (after
- * trimming). We do NOT do fuzzy partial matching to avoid false positives
- * (e.g. "Gondo" in Valais must not match "Gondo" anywhere).
- */
-export const FUEL_CITY_TO_ZONE: Record<string, FuelZone> = {
-  // Chiasso zone (Mendrisiotto south)
-  chiasso: 'chiasso',
-  balerna: 'chiasso',
-  coldrerio: 'chiasso',
-  vacallo: 'chiasso',
-  novazzano: 'chiasso',
-  'morbio inferiore': 'chiasso',
-  // Mendrisio
-  mendrisio: 'mendrisio',
-  stabio: 'mendrisio',
-  'san pietro di stabio': 'mendrisio',
-  serfontana: 'mendrisio',
-  // Lugano (Luganese)
-  lugano: 'lugano',
-  caslano: 'lugano',
-  magliaso: 'lugano',
-  bioggio: 'lugano',
-  purasca: 'lugano',
-  monteggio: 'lugano',
-  'molinazzo di monteggio': 'lugano',
-  molinazzo: 'lugano',
-  gandria: 'lugano',
-  cadempino: 'lugano',
-  manno: 'lugano',
-  tesserete: 'lugano',
-  lugaggia: 'lugano',
-  muzzano: 'lugano',
-  morcote: 'lugano',
-  // Bellinzona (incl. Moesano)
-  bellinzona: 'bellinzona',
-  giubiasco: 'bellinzona',
-  arbedo: 'bellinzona',
-  roveredo: 'bellinzona',
-  grono: 'bellinzona',
-  'san vittore': 'bellinzona',
-  cama: 'bellinzona',
-  // Locarno (incl. Vallemaggia, Gambarogno)
-  locarno: 'locarno',
-  brissago: 'locarno',
-  'vira (gambarogno)': 'locarno',
-  gordevio: 'locarno',
-  giumaglio: 'locarno',
-};
-
-/**
- * Extract the city name from the tail of a station address string.
- * Heuristic: "...Via Foo 12, 6830 Chiasso" → "Chiasso".
- * Returns the lowercase city or null when the pattern doesn't match.
- */
-export function extractCityFromAddress(address: string | null | undefined): string | null {
-  if (!address) return null;
-  const parts = address.split(',');
-  if (parts.length === 0) return null;
-  const last = parts[parts.length - 1].trim();
-  // Strip leading postal code (e.g. "6830 Chiasso" → "Chiasso")
-  const withoutCap = last.replace(/^\d{4,5}\s+/, '').trim();
-  return withoutCap.toLowerCase() || null;
-}
-
-/** Resolve the Ticino zone for a raw station address. */
-export function zoneForAddress(address: string | null | undefined): FuelZone | null {
-  const city = extractCityFromAddress(address);
-  if (!city) return null;
-  return FUEL_CITY_TO_ZONE[city] ?? null;
-}
+// City → zone lives in a dependency-free module: the data generator needs it too.
+export { FUEL_CITY_TO_ZONE, extractCityFromAddress, zoneForAddress } from '../scripts/lib/fuel-station-zones.mjs';
 
 /**
  * Curated list of Italian border cities we emit hubs for. Chosen because:

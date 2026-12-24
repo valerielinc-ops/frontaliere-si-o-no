@@ -136,6 +136,16 @@ describe('page of a job URL without a proven posting', () => {
     expect(index.page('it', 'magazziniere-meilen-zurich', request()).heading).toBe('Lavoro da magazziniere nel Canton Zurigo: offerte attive');
   });
 
+  it.each([
+    ['Zürich', 'ZH', 'zurich', { it: 'a Zurigo', en: 'in Zurich', de: 'in Zürich', fr: 'à Zurich' }],
+    ['Genève', 'GE', 'geneve', { it: 'a Ginevra', en: 'in Geneva', de: 'in Genf', fr: 'à Genève' }],
+    ['Neuchâtel', 'NE', 'neuchatel', { it: 'a Neuchâtel', en: 'in Neuchâtel', de: 'in Neuenburg', fr: 'à Neuchâtel' }],
+    ['Winterthur', 'ZH', 'winterthur', { it: 'a Winterthur', en: 'in Winterthur', de: 'in Winterthur', fr: 'à Winterthour' }],
+  ])('writes %s like the page of the town does', (town, canton, slug, names) => {
+    const index = landings(['Uno', 'Due', 'Tre'].map((name) => job('Magazziniere', `Ditta ${name}`, town, canton)));
+    for (const locale of LOCALES) expect(index.page(locale, `xyz-${slug}`, request()).heading).toContain(names[locale]);
+  });
+
   it('names an employer only above its own open vacancies', () => {
     const index = landings();
     const page = index.page('it', 'xyz-lugano', request({ employer: 'osteria uno' }));

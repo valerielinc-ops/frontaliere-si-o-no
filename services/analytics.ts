@@ -2229,6 +2229,12 @@ export const Analytics = {
  });
  },
 
+ /** `ad_exp` user property of the navigation tests (services/navExperiment.ts). */
+ setAdExperiment: (value: string) => setProps({ ad_exp: value }),
+
+ /** False while events still wait in memory for Firebase: a page load now would drop them. */
+ canLeaveDocument: (): boolean => _firebaseReady,
+
  /** Experiment telemetry routed only to Firebase Analytics/GA4. */
  trackExperimentEvent: (eventName: string, params?: Record<string, any>) => {
   logFirebaseOnly(eventName, params);
@@ -2299,8 +2305,8 @@ export const Analytics = {
  /**
  * Vista dettaglio comune — single event, no double-fire with select_content
  */
- trackMunicipalityView: (name: string, taxLevel: string) => {
- log('municipality_view', { municipality_name: name, tax_level: taxLevel });
+ trackMunicipalityView: (name: string) => {
+ log('municipality_view', { municipality_name: name });
  },
 
  /**

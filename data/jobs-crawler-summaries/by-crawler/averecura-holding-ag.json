@@ -1,7 +1,7 @@
 {
   "key": "averecura-holding-ag",
   "label": "averecura holding ag",
-  "generatedAt": "2026-12-23T13:46:41.248Z",
+  "generatedAt": "2026-12-23T23:24:33.194Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -38,10 +38,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 1,
-  "durationMs": 6202,
-  "avgDurationMs": 6202,
+  "durationMs": 3843,
+  "avgDurationMs": 3843,
   "durationHistory": [
-    6202
+    3843
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -59,7 +59,7 @@
       "url": "https://app.reflinejobs.io/3034/0108/index.html",
       "source": "averecura holding ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:46:35.992Z",
+      "crawledAt": "2026-12-23T23:24:30.481Z",
       "addressLocality": "Hombrechtikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -82,7 +82,7 @@
       "salaryMax": 128000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:46:35.992Z",
+      "validThrough": "2027-01-22T23:24:30.481Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 99,
       "_qualityBreakdown": {
@@ -93,5 +93,5 @@
       }
     }
   ],
-  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
+  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
 }

@@ -33001,7 +33001,7 @@
         {
           "query": "erzieher jobs lugano",
           "clicks": 0,
-          "impressions": 40
+          "impressions": 42
         },
         {
           "query": "pädagoge jobs lugano",
@@ -33099,7 +33099,7 @@
           "impressions": 1
         }
       ],
-      "totalImpressions": 96,
+      "totalImpressions": 98,
       "totalClicks": 0,
       "topQuery": "erzieher jobs lugano",
       "title": "Erzieher",
@@ -64530,10 +64530,10 @@
         "fr": "polymechaniker-in-montage-fur-hightech-anlagen-sta-personal-ag-hochdorf"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-san-gallo/polymechaniker-in-montage-fur-hightech-anlagen-sta-personal-ag-hochdorf",
-        "en": "/en/find-jobs-st-gallen/polymechaniker-in-montage-fur-hightech-anlagen-sta-personal-ag-hochdorf",
+        "it": "/cerca-lavoro-lucerna/polymechaniker-in-montage-fur-hightech-anlagen-sta-personal-ag-hochdorf",
+        "en": "/en/find-jobs-lucerne/polymechaniker-in-montage-fur-hightech-anlagen-sta-personal-ag-hochdorf",
         "de": "/de/jobs-im-st-gallen/polymechaniker-in-montage-fur-hightech-anlagen-sta-personal-ag-hochdorf",
-        "fr": "/fr/trouver-emploi-saint-gall/polymechaniker-in-montage-fur-hightech-anlagen-sta-personal-ag-hochdorf"
+        "fr": "/fr/trouver-emploi-lucerne/polymechaniker-in-montage-fur-hightech-anlagen-sta-personal-ag-hochdorf"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -84035,6 +84035,64 @@
       "source": [
         "gsc",
         "all-known-slugs"
+      ]
+    },
+    {
+      "slug": "staatsanwaltin-staatsanwalt-kantonale-verwaltung-zurich-zurich",
+      "locale": "de",
+      "path": "/de/jobs-in-zurich/staatsanwaltin-staatsanwalt-kantonale-verwaltung-zurich-zurich/",
+      "observedPaths": {
+        "de": "/de/jobs-in-zurich/staatsanwaltin-staatsanwalt-kantonale-verwaltung-zurich-zurich/"
+      },
+      "queries": [
+        {
+          "query": "staatsanwalt stellen",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 1,
+      "totalClicks": 0,
+      "topQuery": "staatsanwalt stellen",
+      "title": "Staatsanwaltin staatsanwalt kantonale verwaltung zurich",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "",
+      "companyKey": "",
+      "location": "Zürich",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "staatsanwaltin-staatsanwalt-kantonale-verwaltung-zurich-zurich",
+        "en": "staatsanwaltin-staatsanwalt-kantonale-verwaltung-zurich-zurich",
+        "de": "staatsanwaltin-staatsanwalt-kantonale-verwaltung-zurich-zurich",
+        "fr": "staatsanwaltin-staatsanwalt-kantonale-verwaltung-zurich-zurich"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-zurigo/staatsanwaltin-staatsanwalt-kantonale-verwaltung-zurich-zurich",
+        "en": "/en/find-jobs-zurich/staatsanwaltin-staatsanwalt-kantonale-verwaltung-zurich-zurich",
+        "de": "/de/jobs-im-zurich/staatsanwaltin-staatsanwalt-kantonale-verwaltung-zurich-zurich",
+        "fr": "/fr/trouver-emploi-zurich/staatsanwaltin-staatsanwalt-kantonale-verwaltung-zurich-zurich"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
       ]
     },
     {

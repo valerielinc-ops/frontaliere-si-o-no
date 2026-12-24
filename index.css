@@ -998,10 +998,12 @@ main.seo-static-content.static-job-page {
   width: 100%;
   padding: 16px 12px 56px;
 }
+/* Breadcrumb on its own row, top banner below it at full width. */
 .job-detail-top-row {
   display: flex;
-  align-items: center;
-  gap: 1rem;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
   min-height: 44px;
   margin-bottom: 1.5rem;
 }
@@ -1017,7 +1019,6 @@ main.seo-static-content.static-job-page {
   main.seo-static-content.static-job-page { padding: 32px 16px 56px; }
   .job-detail-top-banner-reserve {
     display: block;
-    flex: 1 1 0%;
     min-width: 0;
     min-height: 100px;
   }
@@ -1098,6 +1099,34 @@ main.seo-static-content.static-job-page {
   .plate-auction-static .plate-auction-table-wrap {
     margin-top: 10px;
   }
+}
+
+/* Plate auctions, served snapshot → live page. The snapshot sits after #root:
+   until the app has its data, its own column adds nothing below the header, or
+   it would push the snapshot off screen and then swap it (CLS 0.93). Out of
+   flow, not `display: none`: the page stays mounted. If the feed fails, the
+   message and its retry take their own height only, above the snapshot. */
+body:has(main.plate-auction-static) .app-shell-col:has(#main-content.plate-auctions-main):not(:has(#main-content [data-dynamic-ready="true"])) {
+  min-height: 0;
+}
+body:has(main.plate-auction-static) .app-shell-col:has(#main-content.plate-auctions-main):not(:has(#main-content [data-dynamic-ready="true"])) > footer {
+  display: none;
+}
+body:has(main.plate-auction-static) .app-shell-col:not(:has(#main-content [data-dynamic-ready="true"])) #main-content.plate-auctions-main {
+  min-height: 0;
+}
+body:has(main.plate-auction-static) .app-shell-col:not(:has(#main-content [data-dynamic-ready="true"], #main-content [role="alert"])) #main-content.plate-auctions-main {
+  position: absolute;
+  visibility: hidden;
+  height: 0;
+  overflow: hidden;
+}
+
+/* Once the live page is in, the emptied snapshot column leaves too: on a wide
+   screen its frame would otherwise travel from the top to under the live page.
+   Never while a side rail holds anything: an ad unit is not ours to hide. */
+body:has(#main-content.plate-auctions-main [data-dynamic-ready="true"]) > .ft-rail-grid:has(> main.plate-auction-static):not(:has(> aside > *)) {
+  display: none;
 }
 
 /* Dynamic plate-auction surface — mobile interaction pass. The filter panel
@@ -2027,8 +2056,10 @@ article[data-job-detail-content] > .google-auto-placed:has(ins[data-ad-status="u
 .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
 .scrollbar-hide::-webkit-scrollbar { display: none; }
 
-/* Content-visibility for off-screen content — performance, non-critical */
-.content-auto { content-visibility: auto; contain-intrinsic-size: auto 850px; }
+/* Article cards below the first row. The reserve is the height a card really
+   has (about 350px at every width): at 850px a list of 16 looked twice as long
+   as it is, with empty cards that shrank under the finger while scrolling. */
+.content-auto { content-visibility: auto; contain-intrinsic-size: auto 350px; }
 
 /* Hide native spin buttons — cosmetic */
 input::-webkit-outer-spin-button,

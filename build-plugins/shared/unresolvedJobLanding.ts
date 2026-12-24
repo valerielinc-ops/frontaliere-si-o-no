@@ -35,6 +35,7 @@ import { cantonScopeText, openVacanciesHeading, provenSectionCanton } from '../.
 import { cantonsOfName } from './archivedRecordCanton';
 import { resolveCantonFromSection } from './cantonSection';
 import { normalizeCitySlug } from './cantonResolvers.mjs';
+import { CITY_EXONYMS } from './cityExonyms';
 import { JOB_ROLE_LABELS } from './jobRoleLabels';
 
 export type LandingLocale = 'it' | 'en' | 'de' | 'fr';
@@ -89,28 +90,7 @@ export function roleNamedBy(text: string): string | null {
   return best?.id ?? null;
 }
 
-/** Names of the larger towns that differ between the site languages. */
-const CITY_EXONYMS: Record<string, Record<LandingLocale, string>> = {
-  zurich: { it: 'Zurigo', en: 'Zurich', de: 'Zürich', fr: 'Zurich' },
-  geneve: { it: 'Ginevra', en: 'Geneva', de: 'Genf', fr: 'Genève' },
-  bern: { it: 'Berna', en: 'Bern', de: 'Bern', fr: 'Berne' },
-  basel: { it: 'Basilea', en: 'Basel', de: 'Basel', fr: 'Bâle' },
-  lausanne: { it: 'Losanna', en: 'Lausanne', de: 'Lausanne', fr: 'Lausanne' },
-  luzern: { it: 'Lucerna', en: 'Lucerne', de: 'Luzern', fr: 'Lucerne' },
-  'st-gallen': { it: 'San Gallo', en: 'St. Gallen', de: 'St. Gallen', fr: 'Saint-Gall' },
-  chur: { it: 'Coira', en: 'Chur', de: 'Chur', fr: 'Coire' },
-  fribourg: { it: 'Friburgo', en: 'Fribourg', de: 'Freiburg', fr: 'Fribourg' },
-  neuchatel: { it: 'Neuchâtel', en: 'Neuchâtel', de: 'Neuenburg', fr: 'Neuchâtel' },
-  'biel-bienne': { it: 'Bienne', en: 'Biel', de: 'Biel', fr: 'Bienne' },
-  schaffhausen: { it: 'Sciaffusa', en: 'Schaffhausen', de: 'Schaffhausen', fr: 'Schaffhouse' },
-  solothurn: { it: 'Soletta', en: 'Solothurn', de: 'Solothurn', fr: 'Soleure' },
-  zug: { it: 'Zugo', en: 'Zug', de: 'Zug', fr: 'Zoug' },
-  thun: { it: 'Thun', en: 'Thun', de: 'Thun', fr: 'Thoune' },
-  sion: { it: 'Sion', en: 'Sion', de: 'Sitten', fr: 'Sion' },
-  sierre: { it: 'Sierre', en: 'Sierre', de: 'Siders', fr: 'Sierre' },
-  glarus: { it: 'Glarona', en: 'Glarus', de: 'Glarus', fr: 'Glaris' },
-};
-/** Spellings a slug or a crawled location uses for one of the towns above. */
+/** Spellings a slug or a crawled location uses for a town of CITY_EXONYMS. */
 const CITY_SLUG_VARIANTS: Record<string, string> = {
   geneva: 'geneve', biel: 'biel-bienne', bienne: 'biel-bienne', 'sankt-gallen': 'st-gallen', zuerich: 'zurich',
   neuenburg: 'neuchatel', freiburg: '', koblenz: '', lindau: '', carona: '', rheinfelden: '', laufenburg: '', neuhausen: '',

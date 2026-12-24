@@ -888,11 +888,12 @@ export async function loadTabTranslations(tab: string): Promise<void> {
 }
 
 /**
- * Load ALL translation chunks (IT + current locale). Used by site search.
+ * Load ALL translation chunks (IT + current locale). Used by site search and,
+ * with the locale of the URL, before the first frame of a served page.
  * Never rejects: a chunk that fails to load stays unmarked, so t() falls back
  * to Italian for its keys and the next call retries it.
  */
-export async function loadAllTranslations(): Promise<void> {
+export async function loadAllTranslations(locale: Locale = currentLocale): Promise<void> {
  await itReady.catch(swallowBackgroundLoadError);
  const promises: Promise<void>[] = [];
  for (const [page, loader] of Object.entries(itPageLoaders)) {
@@ -903,14 +904,14 @@ export async function loadAllTranslations(): Promise<void> {
  }).catch(swallowBackgroundLoadError));
  }
  }
- if (currentLocale !== 'it') {
- const chunks = localeChunkLoaders[currentLocale];
+ if (locale !== 'it') {
+ const chunks = localeChunkLoaders[locale];
  if (chunks) {
  for (const [page, loader] of Object.entries(chunks)) {
- if (!loadedLocaleChunks[currentLocale].has(page)) {
+ if (!loadedLocaleChunks[locale].has(page)) {
  promises.push(loader().then(m => {
- mergeLocaleTranslations(currentLocale, m.default);
- loadedLocaleChunks[currentLocale].add(page);
+ mergeLocaleTranslations(locale, m.default);
+ loadedLocaleChunks[locale].add(page);
  }).catch(swallowBackgroundLoadError));
  }
  }

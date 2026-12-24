@@ -32,6 +32,7 @@ const INVENTORY: Record<string, ReadonlyArray<{ html: RegExp; why: string }>> = 
   'components/community/JobBoard.tsx': [
     { html: /^renderJobDescriptionContent\(/, why: 'descrizione crawler completa serializzata da jobDescriptionTextToHtml e sanitizer allowlist condiviso' },
     { html: /^renderPublisherMarkdown\(/, why: 'markdown dei publisher: escape di tutto il testo PRIMA delle trasformazioni' },
+    { html: /^hubAnswerHtml$/, why: 'innerHTML di [data-hub-answer] della pagina statica stessa, scritto dalla build con escape di ogni nome' },
   ],
   'components/comparators/HealthInsurance.tsx': [
     { html: /^t\('health\.warningText'\)$/, why: 'traduzione di prima parte con markup controllato' },
@@ -54,6 +55,12 @@ const INVENTORY: Record<string, ReadonlyArray<{ html: RegExp; why: string }>> = 
   ],
   'components/community/SalaryPercentileCard.tsx': [
     { html: /^inlineScriptJson\(structuredData\)$/, why: 'JSON-LD dei percentili osservati serializzato per lo script inline' },
+  ],
+  'components/calculator/FiscalExamplesSection.tsx': [
+    { html: /^renderFiscalExamplesTable\(locale\)$/, why: 'tabella di prima parte dal motore fiscale, testi con escape in build-plugins/shared/fiscalExamplesTable.ts' },
+  ],
+  'components/shared/ComparisonBlocks.tsx': [
+    { html: /^blocks\.join\(''\)$/, why: 'HTML di prima parte da build-plugins/comparisons, lo stesso della pagina servita, senza dati dell’utente' },
   ],
   'components/guide/TrafficAlerts.tsx': [
     { html: /^t\('/, why: 'stringhe i18n di prima parte' },

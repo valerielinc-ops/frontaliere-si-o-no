@@ -13,9 +13,10 @@
  */
 
 import type { JobBoardLocale } from './jobBoardSeoPure';
-import { buildCityHubTitle } from '../services/seo/job-board-titles';
+import { buildCityHubH1, buildCityHubTitle } from '../services/seo/job-board-titles';
 import { buildCityHubMeta } from '../services/seo/meta-descriptions';
 import { getCantonCities, normalizeCitySlug, getCityCanton } from './shared/cantonCities';
+import { cityAtPhrase } from './shared/cityPhrases';
 import {
   SECTION_LEGACY_TI,
   isKnownCityHubSlug as isKnownCityHubSlugFromResolver,
@@ -173,57 +174,37 @@ export interface CityHubSeoEntry {
   h1: string;
 }
 
-/**
- * Build locale-aware, count-aware SEO copy for a city hub page.
- *
- * Mirrors the pattern of {@link buildJobBoardSeo} — inserts a live job count
- * for high-intent queries like "lavoro lugano".
- */
+export interface CityHubSeoOptions {
+  /** Localized canton name; omitted by the Ticino hubs. */
+  cantonDisplay?: string;
+  /** The town as this language writes it («Ginevra»); defaults to the municipality list. */
+  cityDisplay?: string;
+  /** Fields with the most jobs in town, named in the description. */
+  fields?: readonly string[];
+}
+
+/** Locale-aware, count-aware SEO copy of a town hub page. */
 export function buildCityHubSeo(
   locale: JobBoardLocale,
   city: CityHubKey,
   count: number,
   year: number,
-  cantonDisplay?: string,
+  { cantonDisplay, cityDisplay, fields }: CityHubSeoOptions = {},
 ): CityHubSeoEntry {
   const safeCount = Number.isFinite(count) && count > 0 ? Math.floor(count) : 0;
-  const prefix = safeCount > 0 ? `${safeCount} ` : '';
-  const name = CITY_HUB_DISPLAY_NAME[city] ?? cityHubDisplayName(city);
-  // F3a — short <title> comes from the shared module (50-60 visible chars).
-  // OG title + H1 keep the verbose legacy copy (unconstrained length).
-  // cantonDisplay is forwarded only when the caller is in a non-TI canton city
-  // hub — TI callers pass undefined and keep the legacy Ticino/Tessin copy.
-  const title = buildCityHubTitle({
-    locale,
-    cityDisplay: name,
-    count: safeCount,
-    year,
-    cantonDisplay,
-  });
-  const desc = buildCityHubMeta({ locale, cityDisplay: name, count: safeCount, cantonDisplay });
-
-  switch (locale) {
-    case 'it': {
-      const ogT = `${prefix}Offerte di Lavoro ${name} ${year} | Aggiornate Oggi`;
-      const h1 = safeCount > 0 ? `${safeCount} Offerte di Lavoro a ${name}` : `Offerte di Lavoro a ${name}`;
-      return { title, desc, ogT, ogD: desc, h1 };
-    }
-    case 'en': {
-      const ogT = `${prefix}Jobs in ${name} ${year} | Updated Daily`;
-      const h1 = safeCount > 0 ? `${safeCount} Jobs in ${name}` : `Jobs in ${name}`;
-      return { title, desc, ogT, ogD: desc, h1 };
-    }
-    case 'de': {
-      const ogT = `${prefix}Jobs in ${name} ${year} | Täglich Aktualisiert`;
-      const h1 = safeCount > 0 ? `${safeCount} Jobs in ${name}` : `Jobs in ${name}`;
-      return { title, desc, ogT, ogD: desc, h1 };
-    }
-    case 'fr': {
-      const ogT = `${prefix}Emploi à ${name} ${year} | Mises à Jour Quotidiennes`;
-      const h1 = safeCount > 0 ? `${safeCount} Offres d'emploi à ${name}` : `Offres d'emploi à ${name}`;
-      return { title, desc, ogT, ogD: desc, h1 };
-    }
-  }
+  const prefix = safeCount > 1 ? `${safeCount} ` : '';
+  const name = cityDisplay ?? CITY_HUB_DISPLAY_NAME[city] ?? cityHubDisplayName(city);
+  const args = { locale, cityDisplay: name, count: safeCount, cantonDisplay };
+  const title = buildCityHubTitle({ ...args, year });
+  const desc = buildCityHubMeta({ ...args, fields });
+  const h1 = buildCityHubH1(args);
+  const ogT = {
+    it: `${prefix}Offerte di Lavoro ${name} ${year} | Aggiornate Oggi`,
+    en: `${prefix}Jobs in ${name} ${year} | Updated Daily`,
+    de: `${prefix}Jobs in ${name} ${year} | Täglich Aktualisiert`,
+    fr: `${prefix}Emploi ${cityAtPhrase(name, 'fr')} ${year} | Mises à Jour Quotidiennes`,
+  }[locale];
+  return { title, desc, ogT, ogD: desc, h1 };
 }
 
 /**

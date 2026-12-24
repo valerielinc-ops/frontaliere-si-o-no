@@ -1,7 +1,7 @@
 {
   "crawlerKey": "stiftung-kind-autismus",
-  "assembledAt": "2026-12-23T13:08:01.004Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T21:52:10.602Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "stiftung-kind-autismus-a8888267502c",
@@ -34,7 +34,7 @@
       "url": "https://app.reflinejobs.io/2044/0108/pub/102/index.html",
       "source": "Stiftung Kind und Autismus Dedicated Parser (Refline 2044)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:07:49.434Z",
+      "crawledAt": "2026-12-23T21:52:07.213Z",
       "addressLocality": "Urdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -100,7 +100,7 @@
       },
       "streetAddress": "Bergstrasse 28",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T13:07:49.434Z",
+      "validThrough": "2027-01-22T21:52:07.213Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -134,7 +134,7 @@
       "url": "https://app.reflinejobs.io/2044/0105/pub/101/index.html",
       "source": "Stiftung Kind und Autismus Dedicated Parser (Refline 2044)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:07:48.984Z",
+      "crawledAt": "2026-12-23T21:52:06.782Z",
       "addressLocality": "Urdorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -171,16 +171,16 @@
         ]
       },
       "firstSeenAt": "2026-09-10T23:22:05.031Z",
-      "salaryMin": 82000,
-      "salaryMax": 114500,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 82000,
-          "maxValue": 114500,
+          "minValue": 12200,
+          "maxValue": 18600,
           "unitText": "YEAR"
         }
       },
@@ -200,7 +200,7 @@
       },
       "streetAddress": "Bergstrasse 28",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T13:07:48.984Z",
+      "validThrough": "2027-01-22T21:52:06.782Z",
       "validThroughSource": "last-observed-window"
     }
   ]

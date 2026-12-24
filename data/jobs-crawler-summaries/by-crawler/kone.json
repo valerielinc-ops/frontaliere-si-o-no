@@ -1,7 +1,7 @@
 {
   "key": "kone",
   "label": "KONE",
-  "generatedAt": "2026-12-23T13:23:04.672Z",
+  "generatedAt": "2026-12-23T22:52:07.467Z",
   "total": 5,
   "discovered": null,
   "parsed": 5,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 5,
-  "durationMs": 8626,
-  "avgDurationMs": 8626,
+  "durationMs": 4918,
+  "avgDurationMs": 4918,
   "durationHistory": [
-    8626
+    4918
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
       "url": "https://kone.wd3.myworkdayjobs.com/en-US/Careers/job/Bern/Verkaufsberater-in-Neuanlagen---Region-Bern_R0663874",
       "source": "KONE Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:22:57.687Z",
+      "crawledAt": "2026-12-23T22:52:04.386Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -63,7 +63,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:22:57.687Z",
+      "validThrough": "2027-01-22T22:52:04.386Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -86,7 +86,7 @@
       "url": "https://kone.wd3.myworkdayjobs.com/en-US/Careers/job/Brttisellen/Aufzugsmonteur-in---Region-Luzern_R0664487",
       "source": "KONE Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:22:57.328Z",
+      "crawledAt": "2026-12-23T22:52:04.032Z",
       "addressLocality": "Brüttisellen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -113,7 +113,7 @@
       "postalCode": "8306",
       "streetAddress": "Brüttisellen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T13:22:57.328Z",
+      "validThrough": "2027-01-25T22:52:04.032Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -136,7 +136,7 @@
       "url": "https://kone.wd3.myworkdayjobs.com/en-US/Careers/job/Brttisellen/Servicetechnikerin-Aufzge---Region-Luzern_R0666713",
       "source": "KONE Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:22:56.925Z",
+      "crawledAt": "2026-12-23T22:52:03.665Z",
       "addressLocality": "Brüttisellen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -163,7 +163,7 @@
       "postalCode": "8306",
       "streetAddress": "Brüttisellen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T13:22:56.925Z",
+      "validThrough": "2027-02-23T22:52:03.665Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -186,7 +186,7 @@
       "url": "https://kone.wd3.myworkdayjobs.com/en-US/Careers/job/Brttisellen/Servicetechniker-Aufzge---Region-Horgen--Rschlikon-und-Umgebung_R0666347",
       "source": "KONE Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:22:56.515Z",
+      "crawledAt": "2026-12-23T22:52:03.296Z",
       "addressLocality": "Brüttisellen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -213,7 +213,7 @@
       "postalCode": "8306",
       "streetAddress": "Brüttisellen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T13:22:56.515Z",
+      "validThrough": "2027-02-14T22:52:03.296Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -236,7 +236,7 @@
       "url": "https://kone.wd3.myworkdayjobs.com/en-US/Careers/job/Sion/Rparateur-trice-Ascenseurs-Rgion-Valais-Vaud_R0667476-1",
       "source": "KONE Dedicated Parser (Workday)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:22:56.080Z",
+      "crawledAt": "2026-12-23T22:52:02.921Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -263,7 +263,7 @@
       "postalCode": "1950",
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T13:22:56.080Z",
+      "validThrough": "2027-03-17T22:52:02.921Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -274,5 +274,5 @@
       }
     }
   ],
-  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
+  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
 }

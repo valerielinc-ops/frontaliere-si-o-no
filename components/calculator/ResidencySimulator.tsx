@@ -5,6 +5,7 @@ import { ArrowLeftRight, MapPin, TrendingUp, AlertCircle, ChevronDown, ChevronUp
 import { MUNICIPALITIES, type Municipality } from '@/data/municipalities';
 import { lazyRetry } from '@/services/lazyRetry';
 import { calculateMunicipalityTaxImpact } from '@/services/calculationService';
+import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
 
 const LeadMagnetCTA = lazyRetry(() => import('@/components/shared/LeadMagnetCTA'));
 const RelatedTools = lazyRetry(() => import('@/components/shared/RelatedTools'));
@@ -569,7 +570,7 @@ function BestMunicipalitySection({ grossMonthlyCHF, chfEurRate }: { grossMonthly
  // Addizionale comunale con la regola unica del motore (`calculateMunicipalityTaxImpact`):
  // base = lordo meno contributi e franchigia (non il lordo intero), dovuta solo se
  // resta IRPEF dopo detrazioni e credito svizzero.
- const taxImpact = calculateMunicipalityTaxImpact(grossMonthlyCHF * 12, chfEurRate, loc.irpefComunale ?? 0.6, loc.fascia ?? '1');
+ const taxImpact = calculateMunicipalityTaxImpact(grossMonthlyCHF * 12, chfEurRate, loc.irpefComunale ?? 0.6, loc.fascia ?? '1', undefined, defaultTicinoCalculatorTaxYear());
  const irpefAnnual = taxImpact.finalItalianTaxEUR > 0 ? taxImpact.addizionaleComunale : 0;
  const totalMonthlyCost = monthlyCost + irpefAnnual / 12;
  const commuteScore = (loc.distanceToBorderKm ?? 50) + (loc.avgQueueMinutes ?? 15) * 2;

@@ -776,7 +776,7 @@ export async function subscribeJobAlertOneTap(
   category: string,
   locale: 'it' | 'en' | 'de' | 'fr',
   source?: JobAlertSource,
-  cantonCode?: string | null,
+  cantonCode?: string | readonly string[] | null,
   emailConsent?: import('./newsletterSubscribers').UnifiedEmailConsentInput | null,
   filters?: JobAlertOneTapFilters,
 ): Promise<JobAlert> {
@@ -785,7 +785,7 @@ export async function subscribeJobAlertOneTap(
     locations: [...(filters?.locations ?? [])],
     contractTypes: [...(filters?.contractTypes ?? [])],
     sectors: [...(filters?.sectors ?? [])],
-    cantonFilter: cantonCode ? [cantonCode] : null,
+    cantonFilter: cantonCode ? [cantonCode].flat() : null,
     frequency: 'weekly',
     locale,
     sourceJobSlug: source?.slug ?? null,

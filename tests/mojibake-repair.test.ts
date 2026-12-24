@@ -18,6 +18,15 @@ describe('job mojibake repair', () => {
     expect(repairMojibakeText('ActivitÃ', 'fr')).toBe('ActivitÃ');
   });
 
+  it('restores the final à an Italian word lost with its no-break space', () => {
+    expect(repairMojibakeText('Le societÃ di pubblicazione, qualitÃ, prioritÃ.', 'it'))
+      .toBe('Le società di pubblicazione, qualità, priorità.');
+    // Not a word ending, or not Italian: still ambiguous.
+    expect(repairMojibakeText('ORIENTAÇÃO', 'it')).toBe('ORIENTAÇÃO');
+    expect(repairMojibakeText('sociÃxtà', 'it')).toBe('sociÃxtà');
+    expect(repairMojibakeText('societÃ', 'en')).toBe('societÃ');
+  });
+
   it('does not classify valid French Âge as mojibake', () => {
     expect(hasMojibake('Âge idéal')).toBe(false);
     expect(repairMojibakeText('Âge idéal', 'fr')).toBe('Âge idéal');

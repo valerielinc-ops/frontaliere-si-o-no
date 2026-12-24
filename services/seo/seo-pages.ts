@@ -34,7 +34,7 @@ const HOWTO_CALCULATOR = {
  "totalTime": "PT1M",
  "step": [
  { "@type": "HowToStep", "position": 1, "name": "Inserisci il salario lordo annuo", "text": "Inserisci il tuo salario lordo annuo in CHF nel campo dedicato.", "url": `${BASE_URL}/calcola-stipendio/` },
- { "@type": "HowToStep", "position": 2, "name": "Seleziona stato civile e figli", "text": "Scegli stato civile (single, coniugato, genitore solo) e numero di figli per determinare la tabella d'imposta corretta (A, B, C o H).", "url": `${BASE_URL}/calcola-stipendio/` },
+ { "@type": "HowToStep", "position": 2, "name": "Seleziona stato civile e figli", "text": "Scegli stato civile (celibe o nubile, coniugato, genitore solo) e numero di figli. Da questi dati dipende la tabella d'imposta: A, B, C o H per i vecchi frontalieri, R, S, T o U per i nuovi.", "url": `${BASE_URL}/calcola-stipendio/` },
  { "@type": "HowToStep", "position": 3, "name": "Scegli vecchio o nuovo frontaliere", "text": "Indica lo status fiscale verificato: attività qualificante come frontaliere tra il 31 dicembre 2018 e il 17 luglio 2023, Comune nell’elenco ufficiale e rientro in principio quotidiano. La data dell’ultimo contratto da sola non basta.", "url": `${BASE_URL}/calcola-stipendio/` },
  { "@type": "HowToStep", "position": 4, "name": "Analizza i risultati", "text": "Visualizza il dettaglio di imposta alla fonte, contributi sociali (AVS, AC, LAA, LPP), eventuale IRPEF italiana e stipendio netto mensile in CHF e EUR.", "url": `${BASE_URL}/calcola-stipendio/` }
  ]
@@ -43,17 +43,17 @@ const HOWTO_CALCULATOR = {
 const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  'direct-employers': {
   title: 'Pubblica gratis un’offerta di lavoro | Frontaliere Ticino',
-  description: 'Piccole aziende e negozi possono pubblicare gratis un’offerta in Ticino senza account: verifica del datore, moderazione umana e scadenza automatica dopo 30 giorni.',
+  description: 'Piccole aziende e negozi pubblicano gratis un’offerta di lavoro in Ticino: accedi con Google, LinkedIn o email. Resta online finché non la togli.',
   keywords: 'pubblicare offerta lavoro ticino gratis, offerta lavoro negozio ticino, datore lavoro ticino, candidatura frontaliere',
   ogTitle: 'Pubblica gratis un’offerta di lavoro',
-  ogDescription: 'Un accesso sicuro al flusso publisher gratuito per i piccoli datori. Verifica reCAPTCHA, moderazione e scadenza automatica.',
+  ogDescription: 'Un modulo gratuito per i piccoli datori in Ticino: accedi, descrivi il posto e indica il link per candidarsi.',
   canonicalPath: '/pubblica-offerta-gratuita/',
   structuredData: {
    "@context": "https://schema.org",
    "@type": "WebPage",
    "name": "Pubblica gratis un’offerta di lavoro",
    "url": `${BASE_URL}/pubblica-offerta-gratuita/`,
-   "description": "Flusso publisher gratuito per inviare un’offerta alla moderazione di Frontaliere Ticino.",
+   "description": "Modulo gratuito per pubblicare un’offerta di lavoro in Ticino su Frontaliere Ticino.",
    "inLanguage": "it",
    "isPartOf": { "@id": `${BASE_URL}/#website` },
    "publisher": { "@id": `${BASE_URL}/#organization` }
@@ -79,30 +79,30 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
  'direct-employers-en': {
   title: 'Post a free job offer | Frontaliere Ticino',
-  description: 'Small businesses and shops can post a free Ticino job offer through the publisher flow: secure access, reCAPTCHA verification, moderation and automatic expiry.',
-  keywords: 'post free job Ticino, small employer Ticino, job offer without account, cross-border worker jobs',
+  description: 'Small businesses and shops can post a Ticino job for free: sign in with Google, LinkedIn or email. The ad stays online until you remove it.',
+  keywords: 'post free job Ticino, small employer Ticino, free job ad Ticino, cross-border worker jobs',
   ogTitle: 'Post a free job offer',
-  ogDescription: 'A secure publisher flow for small employers who are not online. reCAPTCHA verification, moderation and automatic expiry.',
+  ogDescription: 'A free form for small employers in Ticino: sign in, describe the job and add the application link.',
   canonicalPath: '/en/post-free-job/',
-  structuredData: { "@context": "https://schema.org", "@type": "WebPage", "name": "Post a free job offer", "url": `${BASE_URL}/en/post-free-job/`, "description": "Publisher flow for small employers who want to submit a free job offer for moderation.", "inLanguage": "en", "isPartOf": { "@id": `${BASE_URL}/#website` }, "publisher": { "@id": `${BASE_URL}/#organization` } }
+  structuredData: { "@context": "https://schema.org", "@type": "WebPage", "name": "Post a free job offer", "url": `${BASE_URL}/en/post-free-job/`, "description": "Free form to post a job in Ticino on Frontaliere Ticino.", "inLanguage": "en", "isPartOf": { "@id": `${BASE_URL}/#website` }, "publisher": { "@id": `${BASE_URL}/#organization` } }
  },
  'direct-employers-de': {
   title: 'Kostenloses Stellenangebot veröffentlichen | Frontaliere Ticino',
-  description: 'Kleine Unternehmen und Geschäfte können kostenlos Stellen im Tessin ohne Konto veröffentlichen: Arbeitgeberprüfung, Moderation und Ablauf nach 30 Tagen.',
-  keywords: 'kostenlose Stelle Tessin veröffentlichen, kleine Arbeitgeber Tessin, Stelle ohne Konto, Jobs Grenzgänger',
+  description: 'Kleine Betriebe und Geschäfte veröffentlichen Stellen im Tessin kostenlos: Anmeldung mit Google, LinkedIn oder E-Mail. Online, bis Sie das Inserat entfernen.',
+  keywords: 'kostenlose Stelle Tessin veröffentlichen, kleine Arbeitgeber Tessin, Stelle gratis inserieren, Jobs Grenzgänger',
   ogTitle: 'Kostenloses Stellenangebot veröffentlichen',
-  ogDescription: 'Ein sicherer Publisher-Ablauf für kleine Arbeitgeber ohne Online-Portal. Prüfung, Moderation und automatische Löschung.',
+  ogDescription: 'Kostenloses Formular für kleine Arbeitgeber im Tessin: anmelden, Stelle beschreiben, Bewerbungslink angeben.',
   canonicalPath: '/de/kostenlose-stelle-veroeffentlichen/',
-  structuredData: { "@context": "https://schema.org", "@type": "WebPage", "name": "Kostenloses Stellenangebot veröffentlichen", "url": `${BASE_URL}/de/kostenlose-stelle-veroeffentlichen/`, "description": "Publisher-Ablauf für kleine Arbeitgeber, die ein kostenloses Stellenangebot zur Moderation senden möchten.", "inLanguage": "de", "isPartOf": { "@id": `${BASE_URL}/#website` }, "publisher": { "@id": `${BASE_URL}/#organization` } }
+  structuredData: { "@context": "https://schema.org", "@type": "WebPage", "name": "Kostenloses Stellenangebot veröffentlichen", "url": `${BASE_URL}/de/kostenlose-stelle-veroeffentlichen/`, "description": "Kostenloses Formular zum Veröffentlichen einer Stelle im Tessin auf Frontaliere Ticino.", "inLanguage": "de", "isPartOf": { "@id": `${BASE_URL}/#website` }, "publisher": { "@id": `${BASE_URL}/#organization` } }
  },
  'direct-employers-fr': {
   title: 'Publier gratuitement une offre d’emploi | Frontaliere Ticino',
-  description: 'Les petites entreprises et commerces peuvent publier une offre gratuite au Tessin sans compte : vérification de l’employeur, modération et expiration après 30 jours.',
-  keywords: 'publier offre emploi gratuite Tessin, petit employeur Tessin, offre sans compte, emploi frontalier',
+  description: 'Petites entreprises et commerces : publiez gratuitement une offre au Tessin. Connexion Google, LinkedIn ou e-mail. En ligne jusqu’à ce que vous la retiriez.',
+  keywords: 'publier offre emploi gratuite Tessin, petit employeur Tessin, annonce gratuite Tessin, emploi frontalier',
   ogTitle: 'Publier gratuitement une offre d’emploi',
-  ogDescription: 'Un flux publisher sécurisé pour les petits employeurs sans portail en ligne. Vérification reCAPTCHA, modération et expiration automatique.',
+  ogDescription: 'Un formulaire gratuit pour les petits employeurs au Tessin : connectez-vous, décrivez le poste et indiquez le lien de candidature.',
   canonicalPath: '/fr/publier-offre-gratuite/',
-  structuredData: { "@context": "https://schema.org", "@type": "WebPage", "name": "Publier gratuitement une offre d’emploi", "url": `${BASE_URL}/fr/publier-offre-gratuite/`, "description": "Flux publisher pour les petits employeurs qui souhaitent envoyer une offre gratuite à modérer.", "inLanguage": "fr", "isPartOf": { "@id": `${BASE_URL}/#website` }, "publisher": { "@id": `${BASE_URL}/#organization` } }
+  structuredData: { "@context": "https://schema.org", "@type": "WebPage", "name": "Publier gratuitement une offre d’emploi", "url": `${BASE_URL}/fr/publier-offre-gratuite/`, "description": "Formulaire gratuit pour publier une offre d’emploi au Tessin sur Frontaliere Ticino.", "inLanguage": "fr", "isPartOf": { "@id": `${BASE_URL}/#website` }, "publisher": { "@id": `${BASE_URL}/#organization` } }
  },
  'permanent-employers-en': {
   title: 'Employers open to spontaneous applications | Frontaliere Ticino',
@@ -392,7 +392,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  mainEntity: [
  { '@type': 'Question', name: "Cos'è l'IRPEF e perché riguarda anche i frontalieri?", acceptedAnswer: { '@type': 'Answer', text: "L’IRPEF è l’imposta italiana sul reddito delle persone fisiche. Riguarda il salario svizzero dei nuovi frontalieri fiscali perché l’accordo prevede imposizione italiana con credito per l’imposta svizzera. Il salario dei vecchi frontalieri qualificati dall’articolo 9 resta invece soggetto alla sola imposizione svizzera. Non basta una data di assunzione per stabilire il regime. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
  { '@type': 'Question', name: "Quali sono gli scaglioni IRPEF 2026 per un frontaliere?", acceptedAnswer: { '@type': 'Answer', text: "Nel 2026 gli scaglioni IRPEF italiani sono: 23% fino a €28.000, 33% tra €28.000 e €50.000, 43% oltre €50.000. A questi si sommano addizionale regionale (1,23%–3,33%) e comunale (0–0,9%). Per i nuovi frontalieri, i primi €10.000 di reddito svizzero convertito in EUR sono esenti grazie alla franchigia." } },
- { '@type': 'Question', name: "Come si dichiara il reddito svizzero nel 730 o nel Redditi PF?", acceptedAnswer: { '@type': 'Answer', text: "Nel modello 730 un nuovo frontaliere indica lo stipendio svizzero nel quadro C con il codice 4, per intero: i 10.000 euro di franchigia li toglie chi calcola l'imposta. Il credito per l'imposta svizzera va nel quadro G, rigo G4. Il quadro CE serve solo a chi usa il modello Redditi Persone fisiche. Chi sceglie l'imposta sostitutiva italiana pari al 25% di quella svizzera, possibile solo in alcuni comuni, compila invece il rigo M38. Istruzioni: https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026" } },
+ { '@type': 'Question', name: "Come si dichiara il reddito svizzero nel 730 o nel Redditi PF?", acceptedAnswer: { '@type': 'Answer', text: "Nel modello 730 un nuovo frontaliere indica lo stipendio svizzero nel quadro C con il codice 4, per intero: i 10.000 euro di franchigia li toglie chi calcola l'imposta. Il credito per l'imposta svizzera va nel quadro G, rigo G4. Il quadro CE serve solo a chi usa il modello Redditi Persone fisiche. Chi sceglie l'imposta sostitutiva italiana pari al 25% di quella svizzera, possibile solo in alcuni comuni, compila invece il rigo M38. In Ticino chi sceglie questa opzione paga il 100% dell'imposta alla fonte, non l'80%: su 100 franchi di imposta ordinaria, 100 in Ticino e 25 in Italia. Istruzioni: https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026" } },
  { '@type': 'Question', name: "Come funziona il credito d'imposta per la doppia tassazione?", acceptedAnswer: { '@type': 'Answer', text: "Il credito d'imposta permette di detrarre dall'IRPEF italiana le imposte già pagate in Svizzera sullo stesso reddito. Il credito è limitato alla quota di IRPEF proporzionalmente riferita al reddito estero. In pratica si paga la differenza tra IRPEF italiana teorica e imposta alla fonte svizzera effettivamente versata, evitando la doppia imposizione come previsto dalla Convenzione contro le doppie imposizioni." } },
  { '@type': 'Question', name: "Cos'è l'acconto IRPEF e devo pagarlo anche come frontaliere?", acceptedAnswer: { '@type': 'Answer', text: "Sì. L'acconto IRPEF è un anticipo sulle tasse dell'anno in corso, pari al 100% dell'imposta dell'anno precedente (se superiore a €51,65), diviso in due rate: 40% a giugno e 60% a novembre. I nuovi frontalieri sono soggetti all'acconto a partire dal secondo anno di dichiarazione. Se non si paga, si applicano sanzioni e interessi." } },
  { '@type': 'Question', name: "Il vecchio frontaliere paga IRPEF sul reddito svizzero?", acceptedAnswer: { '@type': 'Answer', text: "I vecchi frontalieri qualificati non pagano IRPEF italiana sul salario svizzero coperto dall’articolo 9; altri redditi e obblighi di monitoraggio vanno valutati separatamente. I nuovi frontalieri fiscali dichiarano il reddito anche in Italia con credito per l’imposta svizzera. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } }
@@ -742,7 +742,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "FAQPage",
  "mainEntity": [
  { "@type": "Question", "name": "Come funziona il calcolatore stipendio per frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Inserisci il tuo stipendio lordo annuo in CHF, stato civile, numero di figli, comune di residenza e tipo di frontaliere (nuovo o vecchio). Il simulatore calcola automaticamente contributi svizzeri (AVS, LPP, AC), imposta alla fonte ticinese, IRPEF italiana con franchigia, e mostra il netto mensile in CHF e EUR." } },
- { "@type": "Question", "name": "Il calcolatore è aggiornato al 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Sì, il calcolatore utilizza le aliquote 2026: tabelle imposta alla fonte Ticino, scaglioni IRPEF, contributi AVS 5.3%, LPP per fascia d'età, e il tasso di cambio CHF/EUR aggiornato in tempo reale. Il nuovo accordo fiscale (franchigia €10.000 per nuovi frontalieri) è pienamente integrato. Nel pannello «Stima dell’imposta alla fonte in Ticino» è selezionabile anche l'anno fiscale 2027, con la tariffa ufficiale; il confronto del netto resta sulle tariffe 2026." } },
+ { "@type": "Question", "name": "Quale tariffa usa il calcolatore?", "acceptedAnswer": { "@type": "Answer", "text": "Fino al 31 dicembre 2026 il calcolatore usa la tariffa ticinese 2026 dell'imposta alla fonte; dal 1° gennaio 2027 passa da solo a quella 2027. I contributi (AVS 5.3%, LPP per fascia d'età) e gli scaglioni IRPEF usati sono quelli pubblicati per il 2026; il cambio CHF/EUR è aggiornato di frequente. Il nuovo accordo fiscale (franchigia €10.000 per nuovi frontalieri) è pienamente integrato. Nel pannello «Stima dell’imposta alla fonte in Ticino» puoi scegliere tu l'anno fiscale, 2026 o 2027, con la tariffa ufficiale." } },
  { "@type": "Question", "name": "Qual è la differenza tra gli strumenti disponibili?", "acceptedAnswer": { "@type": "Answer", "text": "Il simulatore principale calcola il netto da un lordo. 'Confronto RAL' paragona stipendi CH e IT. 'Busta Paga' simula una busta paga completa. 'What-If' mostra l'impatto di scenari alternativi (figli, cambio residenza, promozione). 'Permesso G vs B' confronta costi e benefici tra commuting e residenza." } },
  { "@type": "Question", "name": "Il simulatore funziona anche per i vecchi frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Sì. Selezionando il regime dei vecchi frontalieri, il simulatore applica l’imposta svizzera senza IRPEF italiana sul salario coperto dall’articolo 9. Verifica di soddisfare i requisiti prima di scegliere il regime; non è una scelta libera fra due opzioni fiscali. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
  { "@type": "Question", "name": "Conviene davvero fare il frontaliere nel 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Per la maggior parte dei profili sì: con uno stipendio lordo CH di CHF 60.000 il netto mensile è circa 3.200–3.500 €, superiore di 800–1.200 € rispetto all'equivalente italiano. La convenienza dipende da stato civile, numero di figli, comune di residenza (addizionali IRPEF), distanza dal confine e costo dei trasporti. Usa il nostro simulatore 'What-If' per confrontare il tuo caso specifico con il reddito italiano attuale prima di decidere." } },
@@ -815,7 +815,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Come funziona la dogana svizzera per i frontalieri?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "I frontalieri attraversano i valichi doganali con il permesso G. I tempi di attesa variano: 5-15 minuti in orari normali, fino a 45-60 minuti nelle ore di punta (7:00-8:30 e 17:00-18:30). I valichi principali sono Chiasso, Ponte Chiasso, Brogeda, Gaggiolo e Stabio."
+ "text": "I frontalieri attraversano i valichi doganali con il permesso G. Le attese cambiano da un valico all'altro e da un'ora all'altra, soprattutto quando i pendolari entrano in Ticino al mattino e rientrano nel tardo pomeriggio: prima di partire guarda l'ultima attesa misurata nella pagina del valico. I valichi principali sono Chiasso, Ponte Chiasso, Brogeda, Gaggiolo e Stabio."
  }
  },
  {
@@ -953,7 +953,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Come si compila il modello 730 da frontaliere?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Nel modello 730 un nuovo frontaliere indica lo stipendio svizzero nel quadro C con il codice 4, per intero: i 10.000 euro di franchigia li toglie chi calcola l'imposta. Il credito per l'imposta svizzera va nel quadro G, rigo G4. Il quadro CE serve solo a chi usa il modello Redditi Persone fisiche. Chi sceglie l'imposta sostitutiva italiana pari al 25% di quella svizzera, possibile solo in alcuni comuni, compila invece il rigo M38. Il termine del 730/2026 era il 30 settembre 2026. Istruzioni: https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026"
+ "text": "Nel modello 730 un nuovo frontaliere indica lo stipendio svizzero nel quadro C con il codice 4, per intero: i 10.000 euro di franchigia li toglie chi calcola l'imposta. Il credito per l'imposta svizzera va nel quadro G, rigo G4. Il quadro CE serve solo a chi usa il modello Redditi Persone fisiche. Chi sceglie l'imposta sostitutiva italiana pari al 25% di quella svizzera, possibile solo in alcuni comuni, compila invece il rigo M38. In Ticino chi sceglie questa opzione paga il 100% dell'imposta alla fonte, non l'80%: su 100 franchi di imposta ordinaria, 100 in Ticino e 25 in Italia. Il termine del 730/2026 era il 30 settembre 2026. Istruzioni: https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026"
  }
  },
  {
@@ -1075,7 +1075,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "totalTime": "PT2M",
  "step": [
  { "@type": "HowToStep", "position": 1, "name": "Inserisci lo stipendio lordo annuo in CHF", "text": "Inserisci il tuo stipendio lordo annuo in franchi svizzeri. Il simulatore lo userà per calcolare contributi sociali (AVS 5,3%, LPP, AC 1,1%) e imposta alla fonte.", "url": `${BASE_URL}/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/` },
- { "@type": "HowToStep", "position": 2, "name": "Seleziona stato civile e numero di figli", "text": "Scegli stato civile (celibe/nubile, coniugato, genitore solo) e indica i figli a carico. Questi dati determinano la tariffa d'imposta alla fonte (R, S, T o U per i nuovi frontalieri con comune entro i 20 km; A, B, C o H negli altri casi) e le detrazioni IRPEF.", "url": `${BASE_URL}/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/` },
+ { "@type": "HowToStep", "position": 2, "name": "Seleziona stato civile e numero di figli", "text": "Scegli stato civile (celibe/nubile, coniugato, genitore solo) e indica i figli a carico. Questi dati determinano la tariffa d'imposta alla fonte (R, S, T o U per i nuovi frontalieri con comune entro i 20 km; A, B, C, H per i vecchi frontalieri; oltre 20 km W, X, Y, Z dal 2027) e le detrazioni IRPEF.", "url": `${BASE_URL}/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/` },
  { "@type": "HowToStep", "position": 3, "name": "Scegli il tipo di frontaliere e la zona di residenza", "text": "Indica se sei un nuovo o un vecchio frontaliere e se risiedi entro o oltre i 20 km; la percentuale di addizionale IRPEF si può modificare. Per il regime dell'accordo contano anche l'inclusione del comune nell'elenco ufficiale, il lavoro nei Cantoni previsti e il rientro abituale; la distanza da sola non determina l'aliquota.", "url": `${BASE_URL}/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/` },
  { "@type": "HowToStep", "position": 4, "name": "Leggi il risultato: netto mensile in EUR", "text": "Il simulatore stima imposta alla fonte, imposta italiana e credito quando applicabili. Il trattamento dipende dallo status fiscale e dai requisiti della legge italiana per l'eventuale deduzione di 10.000 €; verifica i risultati con le autorità competenti.", "url": `${BASE_URL}/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/` }
  ]
@@ -1113,7 +1113,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Come calcolo lo stipendio netto come nuovo frontaliere?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Usa il simulatore gratuito: inserisci lo stipendio lordo annuo in CHF, stato civile, figli, tipo di frontaliere e zona di residenza. Il calcolatore applica automaticamente contributi svizzeri (AVS, LPP, AC), imposta alla fonte del Ticino dalla tariffa ufficiale 2026 (R, S, T, U per i nuovi frontalieri), IRPEF con franchigia e credito d'imposta, mostrando il netto mensile in EUR."
+ "text": "Usa il simulatore gratuito: inserisci lo stipendio lordo annuo in CHF, stato civile, figli, tipo di frontaliere e zona di residenza. Il calcolatore applica automaticamente contributi svizzeri (AVS, LPP, AC), imposta alla fonte del Ticino dalla tariffa ufficiale in vigore (R, S, T, U per i nuovi frontalieri), IRPEF con franchigia e credito d'imposta, mostrando il netto mensile in EUR."
  }
  },
  {
@@ -1121,7 +1121,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Come si calcolano le tasse per i nuovi frontalieri 2026?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Il calcolo segue tre fasi: prima si sottraggono i contributi sociali svizzeri (AVS 5,3%, AC 1,1%, LPP in base all'età), poi si legge l'imposta alla fonte nella tariffa ufficiale del Ticino 2026 (R, S, T o U per i nuovi frontalieri, che include già il tetto dell'80% dell'aliquota ordinaria), infine si calcola l'IRPEF italiana sul reddito convertito in EUR meno la franchigia di €10.000, detraendo il credito d'imposta per le tasse già versate in Svizzera."
+ "text": "Il calcolo segue tre fasi: prima si sottraggono i contributi sociali svizzeri (AVS 5,3%, AC 1,1%, LPP in base all'età), poi si legge l'imposta alla fonte nella tariffa ufficiale del Ticino in vigore (R, S, T o U per i nuovi frontalieri, che include già il tetto dell'80% dell'aliquota ordinaria), infine si calcola l'IRPEF italiana sul reddito convertito in EUR meno la franchigia di €10.000, detraendo il credito d'imposta per le tasse già versate in Svizzera."
  }
  },
  {
@@ -1133,10 +1133,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  }
  },
  { "@type": "Question", "name": "Esempio: quanto resta di 60.000 e 80.000 CHF lordi come nuovo frontaliere?", "acceptedAnswer": { "@type": "Answer", "text": "Un nuovo frontaliere single con comune entro i 20 km (30 anni, nessun figlio, nessun premio sanitario, cambio illustrativo fisso 1,0841) con 60.000 CHF lordi ne trattiene circa 40.062 netti all'anno (43.432 euro) e con 80.000 CHF lordi circa 49.289 (53.434 euro). Un coniugato con un solo reddito e due figli, con 80.000 CHF lordi, ne trattiene circa 55.809 (60.502 euro). Sono stime del calcolatore con le regole 2026, con LPP sul salario coordinato (minimo legale); la tabella con tutti gli otto profili è su questa pagina." } },
- { "@type": "Question", "name": "Quali tariffe R, S, T e U dell'imposta alla fonte si applicano ai nuovi frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Per i nuovi frontalieri con comune entro i 20 km la tariffa ufficiale del Ticino 2026 usa i codici R (persona sola senza figli), S (coniugato con un solo reddito), T (coniugato con due redditi) e U (persona sola con figli); la cifra dopo la lettera è il numero di figli, per esempio R0, S2, T2, U1. Queste tariffe includono già il tetto dell'80% dell'accordo: non si applica nessun ulteriore sconto. Gli altri casi (vecchi frontalieri, residenti, oltre i 20 km) restano su A, B, C e H. Esempi del calcolatore: 80.000 CHF lordi, single (R0): 7.120 CHF di imposta alla fonte; coniugato con un reddito e due figli (S2): 1.448 CHF; genitore solo con un figlio e 60.000 CHF lordi (U1): 1.314 CHF. Fonte: https://www.estv.admin.ch/de/quellensteuertarife-import-in-lohnbuchhaltungssysteme" } },
+ { "@type": "Question", "name": "Quali tariffe R, S, T e U dell'imposta alla fonte si applicano ai nuovi frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Per i nuovi frontalieri con comune entro i 20 km la tariffa ufficiale del Ticino usa i codici R (persona sola senza figli), S (coniugato con un solo reddito), T (coniugato con due redditi) e U (persona sola con figli); la cifra dopo la lettera è il numero di figli, per esempio R0, S2, T2, U1. Queste tariffe includono già il tetto dell'80% dell'accordo: non si applica nessun ulteriore sconto. Nel 2026 gli altri casi (vecchi frontalieri, residenti, oltre i 20 km) usano A, B, C e H. Dal 1° gennaio 2027 in Ticino chi abita all'estero e non rientra nell'Accordo (comune fuori elenco o rientro settimanale) e chi sceglie in Italia l'imposta sostitutiva del 25% usano le tabelle W, X, Y e Z, senza deduzione cantonale per i figli. Esempi del calcolatore con la tariffa 2026: 80.000 CHF lordi, single (R0): 7.120 CHF di imposta alla fonte; coniugato con un reddito e due figli (S2): 1.448 CHF; genitore solo con un figlio e 60.000 CHF lordi (U1): 1.314 CHF. Fonte: https://www.estv.admin.ch/de/quellensteuertarife-import-in-lohnbuchhaltungssysteme" } },
  { "@type": "Question", "name": "Gli assegni familiari si tassano per un nuovo frontaliere?", "acceptedAnswer": { "@type": "Answer", "text": "In Svizzera sì, in Italia no. Gli assegni familiari ticinesi (215 CHF al mese per figlio, 268 in formazione; il simulatore usa 2.580 CHF all'anno per figlio) sono soggetti all'imposta alla fonte svizzera e quindi entrano nella base della tariffa: con due figli, 80.000 CHF lordi diventano una base di 85.160 CHF. Per i frontalieri non sono reddito IRPEF italiano (L. 83/2023, art. 6). Fonti: https://sozialversicherungen.admin.ch/it/d/6423/download e https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2023-06-13;83" } },
- { "@type": "Question", "name": "Cosa cambia nel 2027 per la tassazione dei nuovi frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Dal 1° gennaio 2027 si applica il nuovo testo unico italiano delle imposte sui redditi (D.Lgs. 117/2026, art. 377); la franchigia di 10.000 € passa all'art. 217. Una proposta della legge di bilancio (A.C. 3174-bis, art. 9) porterebbe il secondo scaglione IRPEF al 33% fino a 55.000 € e una tassa salute fissa di 30-150 € al mese: sono proposte, non legge. Al 5 dicembre 2026 la tariffa ticinese 2027 dell'imposta alla fonte (tar27ti) non era ancora pubblicata, quindi il simulatore mantiene le regole 2026 finché quelle del 2027 non sono definitive. Fonti: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-06-19;117 e https://documenti.camera.it/leg19/dossier/Pdf/ID0016vol1.pdf" } },
- { "@type": "Question", "name": "Cos'è l'imposta sostitutiva al 25% per i frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "L'art. 221 del nuovo testo unico (D.Lgs. 117/2026, applicabile dal 2027) codifica l'opzione introdotta dall'art. 6 del D.L. 113/2024 (convertito dalla L. 143/2024), che vale dal periodo d'imposta 2024. I residenti nei comuni elencati nell'Allegato H (per le province di Brescia e Sondrio, nell'Allegato I, con lavoro in Ticino o Vallese) possono optare per un'imposta sostitutiva di IRPEF e addizionali pari al 25% delle imposte svizzere, se sono frontalieri ai sensi dell'Accordo del 2020, se il 17 luglio 2023 lavoravano in Svizzera (Grigioni, Ticino o Vallese, per un datore svizzero) oppure lo avevano fatto tra il 31 dicembre 2018 e quella data, e se i redditi sono tassati in Svizzera. Chi ha smesso di lavorare in Svizzera prima del 31 dicembre 2018 non rientra. Le imposte svizzere sugli stessi redditi non si detraggono. Il simulatore non la modella: verifica comune e requisiti prima di farci affidamento. Fonte: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-06-19;117" } }
+ { "@type": "Question", "name": "Cosa cambia nel 2027 per la tassazione dei nuovi frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Dal 1° gennaio 2027 si applica il nuovo testo unico italiano delle imposte sui redditi (D.Lgs. 117/2026, art. 377); la franchigia di 10.000 € passa all'art. 217. Una proposta della legge di bilancio (A.C. 3174-bis, art. 9) porterebbe il secondo scaglione IRPEF al 33% fino a 55.000 € e una tassa salute fissa di 30-150 € al mese: sono proposte, non legge. La tariffa ticinese 2027 dell'imposta alla fonte è pubblicata (AFC, 10 dicembre 2026). Il simulatore usa la tariffa dell'anno scritto accanto al risultato. Dal 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale per i figli; i vecchi la mantengono. Contributi e scaglioni IRPEF del simulatore sono quelli del 2026. Fonti: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-06-19;117 e https://documenti.camera.it/leg19/dossier/Pdf/ID0016vol1.pdf" } },
+ { "@type": "Question", "name": "Cos'è l'imposta sostitutiva al 25% per i frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "L'art. 221 del nuovo testo unico (D.Lgs. 117/2026, applicabile dal 2027) codifica l'opzione introdotta dall'art. 6 del D.L. 113/2024 (convertito dalla L. 143/2024), che vale dal periodo d'imposta 2024. I residenti nei comuni elencati nell'Allegato H (per le province di Brescia e Sondrio, nell'Allegato I, con lavoro in Ticino o Vallese) possono optare per un'imposta sostitutiva di IRPEF e addizionali pari al 25% delle imposte svizzere, se sono frontalieri ai sensi dell'Accordo del 2020, se il 17 luglio 2023 lavoravano in Svizzera (Grigioni, Ticino o Vallese, per un datore svizzero) oppure lo avevano fatto tra il 31 dicembre 2018 e quella data, e se i redditi sono tassati in Svizzera. Chi ha smesso di lavorare in Svizzera prima del 31 dicembre 2018 non rientra. Le imposte svizzere sugli stessi redditi non si detraggono. In Ticino chi sceglie questa opzione paga il 100% dell'imposta alla fonte, non l'80%: su 100 franchi di imposta ordinaria, 100 in Ticino e 25 in Italia. Il simulatore non la modella: verifica comune e requisiti prima di farci affidamento. Fonte: https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2026-06-19;117" } }
  ]
  }
  ]
@@ -1512,7 +1512,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "mainEntity": [
  { "@type": "Question", "name": "Come funziona il simulatore What-If per frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Inserisci il tuo scenario attuale (stipendio, stato civile, figli, residenza) e poi modifica una o più variabili per vedere in tempo reale come cambia il tuo netto. Ad esempio: cosa succede se arriva un figlio? Se cambi residenza? Se lo stipendio aumenta del 10%?" } },
  { "@type": "Question", "name": "Quali scenari posso simulare?", "acceptedAnswer": { "@type": "Answer", "text": "Puoi simulare: nascita di un figlio (impatto su detrazioni e assegni), cambio stato civile (matrimonio/divorzio), aumento o diminuzione stipendio, cambio zona di residenza (entro/oltre 20 km dal confine), passaggio da vecchio a nuovo frontaliere, e variazione del tasso di cambio CHF/EUR." } },
- { "@type": "Question", "name": "La simulazione What-If è affidabile?", "acceptedAnswer": { "@type": "Answer", "text": "La simulazione utilizza le stesse tabelle fiscali del calcolatore principale: aliquote imposta alla fonte Ticino 2026, scaglioni IRPEF, contributi AVS/LPP/AC. I risultati sono stime orientative, non consulenza fiscale professionale." } }
+ { "@type": "Question", "name": "La simulazione What-If è affidabile?", "acceptedAnswer": { "@type": "Answer", "text": "La simulazione utilizza le stesse tabelle fiscali del calcolatore principale: aliquote dell'imposta alla fonte ticinese in vigore, scaglioni IRPEF, contributi AVS/LPP/AC. I risultati sono stime orientative, non consulenza fiscale professionale." } }
  ]
  }
  ]
@@ -1540,19 +1540,19 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  calendar: {
- title: 'Scadenze Fiscali Frontalieri 2026 | Tasse Canton Ticino',
- description: 'Scadenze fiscali frontalieri 2026: tasse canton Ticino, imposta alla fonte, IRPEF, 730, Modello Redditi, AVS. Countdown, documenti necessari e sanzioni.',
- keywords: 'scadenze fiscali frontalieri 2026, calendario tasse frontaliere, 730 frontalieri, modello redditi frontaliere, quadro rw svizzera, imposta alla fonte scadenza, irpef frontalieri',
- ogTitle: 'Scadenze Tasse Frontalieri 2026 | Canton Ticino e Italia',
- ogDescription: '📅 Scadenze tasse frontaliero canton Ticino 2026: IRPEF, 730, imposta alla fonte, AVS. Countdown e documenti necessari!',
+ title: 'Scadenze Fiscali Frontalieri 2026 e 2027 | Canton Ticino',
+ description: 'Scadenze fiscali frontalieri 2026 e 2027: tasse canton Ticino, imposta alla fonte, IRPEF, 730, Modello Redditi, AVS. Date, documenti e sanzioni.',
+ keywords: 'scadenze fiscali frontalieri 2026, scadenze fiscali frontalieri 2027, calendario tasse frontaliere, 730 frontalieri, modello redditi frontaliere, quadro rw svizzera, imposta alla fonte scadenza, irpef frontalieri',
+ ogTitle: 'Scadenze Tasse Frontalieri 2026 e 2027 | Ticino e Italia',
+ ogDescription: '📅 Scadenze tasse frontaliero canton Ticino 2026 e 2027: IRPEF, 730, imposta alla fonte, AVS. Date e documenti necessari.',
  canonicalPath: '/tasse-e-pensione/scadenze-fiscali/',
  structuredData: [
  {
  "@context": "https://schema.org",
  "@type": "Article",
- "headline": "Calendario Scadenze Fiscali 2026 per Frontalieri CH-IT",
+ "headline": "Calendario Scadenze Fiscali 2026 e 2027 per Frontalieri CH-IT",
  "url": `${BASE_URL}/tasse-e-pensione/scadenze-fiscali/`,
- "description": "Tutte le scadenze fiscali 2026 per frontalieri: IRPEF, 730, imposta alla fonte, AVS con countdown e documenti necessari",
+ "description": "Scadenze fiscali 2026 e 2027 per frontalieri: IRPEF, 730, imposta alla fonte e AVS, con i documenti necessari",
  "inLanguage": "it",
  "author": {"@id": "https://frontaliereticino.ch/#organization"},
  "datePublished": "2026-01-01T00:00:00+01:00",
@@ -1933,11 +1933,11 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  border: {
- title: 'Traffico Dogana Chiasso 2027: Attese e Brogeda Live',
- description: 'Traffico dogana Chiasso 2027: tempi attesa live Brogeda A2, Chiasso Strada e Ponte Chiasso, webcam BAZG e valichi alternativi Gaggiolo e Ponte Tresa.',
+ title: 'Traffico Dogana Chiasso 2027: Attese a Brogeda e Webcam',
+ description: 'Traffico dogana Chiasso 2027: ultima attesa rilevata a Brogeda A2, Chiasso Strada e Ponte Chiasso, webcam BAZG, valichi Gaggiolo e Ponte Tresa.',
  keywords: 'traffico dogana chiasso brogeda, tempi di attesa dogana chiasso, coda dogana chiasso, valichi frontiera svizzera italia, dogana chiasso, tempi attesa dogana, ponte tresa orari, gaggiolo brogeda, stabio valico, percorsi alternativi frontiera, coda brogeda',
  ogTitle: 'Traffico Dogana Chiasso Brogeda | Tempi di Attesa e Code',
- ogDescription: 'Traffico dogana Chiasso e Brogeda: tempi di attesa live, webcam e valichi alternativi per evitare le code.',
+ ogDescription: 'Traffico dogana Chiasso e Brogeda: ultima attesa rilevata, webcam e valichi alternativi per evitare le code.',
  canonicalPath: '/traffico-dogane/',
  structuredData: [
  {
@@ -2084,11 +2084,11 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "description": "Comuni italiani dell’elenco ufficiale dei comuni di frontiera: territorio in tutto o in parte entro 20 km dal confine con Ticino, Grigioni o Vallese",
  "numberOfItems": BORDER_MUNICIPALITY_COUNT,
  "itemListElement": [
- { "@type": "ListItem", "position": 1, "item": { "@type": "City", "name": "Chiasso (confine)", "containedInPlace": { "@type": "AdministrativeArea", "name": "Como" } } },
- { "@type": "ListItem", "position": 2, "item": { "@type": "City", "name": "Ponte Tresa", "containedInPlace": { "@type": "AdministrativeArea", "name": "Varese" } } },
- { "@type": "ListItem", "position": 3, "item": { "@type": "City", "name": "Lavena Ponte Tresa", "containedInPlace": { "@type": "AdministrativeArea", "name": "Varese" } } },
- { "@type": "ListItem", "position": 4, "item": { "@type": "City", "name": "Campione d'Italia", "containedInPlace": { "@type": "AdministrativeArea", "name": "Como" } } },
- { "@type": "ListItem", "position": 5, "item": { "@type": "City", "name": "Luino", "containedInPlace": { "@type": "AdministrativeArea", "name": "Varese" } } }
+ { "@type": "ListItem", "position": 1, "item": { "@type": "City", "name": "Como", "containedInPlace": { "@type": "AdministrativeArea", "name": "Como" } } },
+ { "@type": "ListItem", "position": 2, "item": { "@type": "City", "name": "Varese", "containedInPlace": { "@type": "AdministrativeArea", "name": "Varese" } } },
+ { "@type": "ListItem", "position": 3, "item": { "@type": "City", "name": "Gallarate", "containedInPlace": { "@type": "AdministrativeArea", "name": "Varese" } } },
+ { "@type": "ListItem", "position": 4, "item": { "@type": "City", "name": "Cantù", "containedInPlace": { "@type": "AdministrativeArea", "name": "Como" } } },
+ { "@type": "ListItem", "position": 5, "item": { "@type": "City", "name": "Saronno", "containedInPlace": { "@type": "AdministrativeArea", "name": "Varese" } } }
  ]
  }
  ]
@@ -2461,11 +2461,11 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  'border-map': {
- title: 'Mappa Confine Svizzera-Italia 2027: Valichi e Tempi Live',
- description: 'Mappa interattiva confine Svizzera-Italia: valichi del Ticino, tempi di attesa live, webcam e comuni italiani entro 20 km.',
+ title: 'Mappa Confine Svizzera-Italia 2027: Valichi e Webcam',
+ description: 'Mappa interattiva confine Svizzera-Italia: valichi del Ticino, ultima attesa rilevata, webcam e comuni italiani entro 20 km.',
  keywords: 'mappa valichi ticino, mappa dogane svizzera italia, valichi confine ticino, chiasso brogeda mappa, gaggiolo ponte tresa mappa, webcam valichi confine, tempi attesa dogane ticino, comuni frontiera svizzera, mappa comuni frontalieri, addizionale irpef comuni confine, dove vivere frontaliere, comuni como varese frontalieri, affitti comuni frontiera',
- ogTitle: 'Mappa Confine Svizzera-Italia 2027: Valichi e Tempi Live',
- ogDescription: 'Mappa interattiva del confine Svizzera-Italia: valichi, tempi live, webcam e comuni di frontiera.',
+ ogTitle: 'Mappa Confine Svizzera-Italia 2027: Valichi e Webcam',
+ ogDescription: 'Mappa interattiva del confine Svizzera-Italia: valichi, ultima attesa rilevata, webcam e comuni di frontiera.',
  canonicalPath: '/guida-frontaliere/mappa-confine/',
  h1: 'Mappa confine Svizzera-Italia 2027 — valichi, comuni entro 20 km e tempi di attesa',
  structuredData: [
@@ -2486,13 +2486,13 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@context": "https://schema.org",
  "@type": "FAQPage",
  "mainEntity": [
- { "@type": "Question", "name": "Quanti valichi di confine ci sono tra Ticino e Italia?", "acceptedAnswer": { "@type": "Answer", "text": "Il Ticino ha 9 valichi stradali principali verso l'Italia: Chiasso-Brogeda A2 (autostradale, il più trafficato), Chiasso Centro (Ponte Chiasso, SS35), Chiasso-Strada (alternativa a Brogeda), Gaggiolo/Cantello-Stabio (SS344), Ponte Tresa (SS233), Bizzarone-Novazzano, Luino-Fornasette, Zenna-Dirinella (Lago Maggiore), Maslianico-Roggiana. Tutti sono aperti 24 ore su 24, con orari di punta mattino 06:00-09:00 e sera 16:30-19:30." } },
+ { "@type": "Question", "name": "Quanti valichi di confine ci sono tra Ticino e Italia?", "acceptedAnswer": { "@type": "Answer", "text": "Il Ticino ha 9 valichi stradali principali verso l'Italia: Chiasso-Brogeda A2 (autostradale, il più trafficato), Chiasso Centro (Ponte Chiasso, SS35), Chiasso-Strada (alternativa a Brogeda), Gaggiolo/Cantello-Stabio (SS344), Ponte Tresa (SS233), Bizzarone-Novazzano, Luino-Fornasette, Zenna-Dirinella (Lago Maggiore), Maslianico-Roggiana. Tutti sono aperti 24 ore su 24, e il traffico dei pendolari si concentra al mattino verso il Ticino e nel tardo pomeriggio verso l'Italia." } },
  { "@type": "Question", "name": "Qual è la fascia di 20 km per il nuovo accordo frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Il requisito riguarda il Comune di residenza fiscale incluso nell’elenco ufficiale concordato dai due Stati, non la distanza della singola casa dal confine. La residenza nella fascia non basta: servono attività in Ticino, Grigioni o Vallese e rientro in linea di principio quotidiano. La distinzione vecchi/nuovi dipende inoltre dall’attività qualificante nel periodo 31 dicembre 2018–17 luglio 2023. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
- { "@type": "Question", "name": "Quali valichi hanno meno coda al mattino?", "acceptedAnswer": { "@type": "Answer", "text": "I valichi con tempi medi d'attesa più bassi al mattino sono Zenna-Dirinella (2-5 min, Locarnese), Ponte Tresa (5-15 min, Luganese ovest), Luino-Fornasette (4-10 min, Malcantone) e Bizzarone-Novazzano (4-10 min, Mendrisiotto). Brogeda A2 e Chiasso Centro restano i più congestionati con 15-30 minuti di coda nelle fasce di punta. Verifica i tempi aggiornati sulle webcam BAZG/USTRA incorporate nelle schede di ogni valico." } },
+ { "@type": "Question", "name": "Quali valichi hanno meno coda al mattino?", "acceptedAnswer": { "@type": "Answer", "text": "Non c'è un valico sempre più veloce: dipende dal giorno e dall'ora. Nella pagina di ogni valico trovi l'ultima attesa misurata con la sua ora e, quando le misure bastano, l'attesa tipica al mattino: confronta due o tre valichi prima di partire. Zenna-Dirinella (Locarnese), Luino-Fornasette (Malcantone) e Bizzarone-Novazzano (Mendrisiotto) possono essere un'alternativa a Brogeda e a Chiasso Centro, se il percorso non si allunga troppo." } },
  { "@type": "Question", "name": "Come funzionano le addizionali IRPEF nei comuni di frontiera?", "acceptedAnswer": { "@type": "Answer", "text": "I comuni italiani entro la fascia 20 km applicano un'addizionale comunale IRPEF che va da 0% (comuni che azzerano grazie ai ristorni fiscali svizzeri) fino a 0,9%. Comuni con zero addizionale grazie ai ristorni: Maslianico, Bizzarone, Ronago, Cermenate. Comuni con addizionale massima: Como città (0,8%), Varese città (0,8%). Per un frontaliere con reddito CHF 80.000 la differenza tra 0% e 0,8% di addizionale è circa €570/anno di IRPEF in più. La scelta del comune di residenza ha quindi un impatto netto misurabile." } },
- { "@type": "Question", "name": "Le webcam dei valichi sono in diretta?", "acceptedAnswer": { "@type": "Answer", "text": "Sì: la mappa incorpora i feed live di BAZG (Ufficio federale della dogana e della sicurezza dei confini) e di USTRA (Ufficio federale delle strade) per i valichi autostradali Chiasso-Brogeda e Gaggiolo. I feed si aggiornano ogni 60-120 secondi. Per i valichi minori senza webcam ufficiale pubblichiamo i tempi medi calcolati dai dati storici BAZG delle ultime 12 settimane per ogni fascia oraria." } },
- { "@type": "Question", "name": "Dove trovo una mappa del confine Italia-Svizzera aggiornata 2027?", "acceptedAnswer": { "@type": "Answer", "text": `La mappa del confine Italia-Svizzera 2027 di frontaliereticino.ch è aggiornata ogni settimana: incorpora i 9 valichi autorizzati del Canton Ticino (Chiasso-Brogeda A2, Chiasso Centro, Chiasso Strada, Gaggiolo-Stabio, Ponte Tresa, Bizzarone-Novazzano, Luino-Fornasette, Zenna-Dirinella, Maslianico-Roggiana) con coordinate geografiche esatte, tempi medi di attesa per fascia oraria e webcam live BAZG/USTRA. Copre anche i ${BORDER_MUNICIPALITY_COUNT} comuni italiani dell'elenco ufficiale, quelli con territorio in tutto o in parte entro 20 km dal confine: risiedere in uno di essi è uno dei requisiti per lo status di frontaliere fiscale secondo il Nuovo Accordo, in vigore dal 17 luglio 2023.` } },
- { "@type": "Question", "name": "Quali sono i valichi della mappa confine tra Lugano e l'Italia?", "acceptedAnswer": { "@type": "Answer", "text": "Tra Lugano (centro urbano principale del Ticino) e il confine italiano la mappa mostra 5 valichi principali ordinati per distanza: Ponte Tresa (15 km, Malcantone), Gaggiolo-Stabio (18 km, Mendrisiotto nord), Bizzarone-Novazzano (20 km, Mendrisiotto), Chiasso Strada/Chiasso Centro (25 km, Mendrisiotto sud), Brogeda A2 autostradale (27 km). Tempi ottimali dal centro di Lugano: 25-35 min via autostrada A2 verso Como, 20-25 min verso Varese via Ponte Tresa in orari non di punta. Chiasso-Brogeda è il principale valico autostradale tra Ticino e Lombardia." } },
+ { "@type": "Question", "name": "Le webcam dei valichi sono in diretta?", "acceptedAnswer": { "@type": "Answer", "text": "Sono immagini pubbliche aggiornate di continuo dal gestore della webcam, per esempio il Canton Ticino per Chiasso, Brogeda e Gaggiolo. Il ritmo lo decide il gestore: guarda l'ora stampata sull'immagine, quando c'è. Non tutti i valichi hanno una webcam: per gli altri trovi l'ultima attesa misurata sul traffico stradale, con l'ora della misura." } },
+ { "@type": "Question", "name": "Dove trovo una mappa del confine Italia-Svizzera aggiornata 2027?", "acceptedAnswer": { "@type": "Answer", "text": `La mappa del confine Italia-Svizzera 2027 di frontaliereticino.ch è aggiornata ogni settimana: incorpora i 9 valichi autorizzati del Canton Ticino (Chiasso-Brogeda A2, Chiasso Centro, Chiasso Strada, Gaggiolo-Stabio, Ponte Tresa, Bizzarone-Novazzano, Luino-Fornasette, Zenna-Dirinella, Maslianico-Roggiana) con coordinate geografiche, ultima attesa misurata e webcam pubbliche dove disponibili. Copre anche i ${BORDER_MUNICIPALITY_COUNT} comuni italiani dell'elenco ufficiale, quelli con territorio in tutto o in parte entro 20 km dal confine: risiedere in uno di essi è uno dei requisiti per lo status di frontaliere fiscale secondo il Nuovo Accordo, in vigore dal 17 luglio 2023.` } },
+ { "@type": "Question", "name": "Quali sono i valichi della mappa confine tra Lugano e l'Italia?", "acceptedAnswer": { "@type": "Answer", "text": "Tra Lugano (centro urbano principale del Ticino) e il confine italiano la mappa mostra 5 valichi principali ordinati per distanza: Ponte Tresa (15 km, Malcantone), Gaggiolo-Stabio (18 km, Mendrisiotto nord), Bizzarone-Novazzano (20 km, Mendrisiotto), Chiasso Strada/Chiasso Centro (25 km, Mendrisiotto sud), Brogeda A2 autostradale (27 km). Le distanze sono indicative: per il tempo di viaggio contano il traffico sull'A2 e l'attesa al valico in quel momento. Chiasso-Brogeda è il principale valico autostradale tra Ticino e Lombardia." } },
  { "@type": "Question", "name": "La mappa confine Svizzera-Italia mostra anche le dogane secondarie?", "acceptedAnswer": { "@type": "Answer", "text": "Sì. La nostra mappa confine Svizzera-Italia distingue i 4 valichi principali aperti 24/7 (Chiasso-Brogeda A2, Chiasso Strada, Gaggiolo, Ponte Tresa) dalle 5 dogane secondarie con orari ridotti (Bizzarone-Novazzano 06:00-23:00, Luino-Fornasette 06:00-21:00, Zenna-Dirinella 06:00-22:00, Maslianico-Roggiana 05:00-23:00, Chiasso Centro 05:00-01:00). Per ogni valico indichiamo orari, stato attuale (aperto/chiuso/coda), tipologia di merci ammesse e restrizioni (es. Pizzamiglio/Maslianico non ammette camion > 3,5 t). Dati ufficiali UDSC/BAZG aggiornati mensilmente." } }
  ],
  "speakable": SPEAKABLE_SECTION
@@ -2516,7 +2516,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "Place",
  "name": "Valico di Chiasso-Brogeda (A2)",
  "alternateName": ["Brogeda", "Chiasso Autostrada", "Brogeda Merci"],
- "description": "Principale valico autostradale A2 tra Como (Italia) e Ticino (Svizzera). Apertura 24h, dogana presente, copertura BAZG. Tempi medi attesa: 8-15 min mattina, 12-25 min sera.",
+ "description": "Principale valico autostradale A2 tra Como (Italia) e Ticino (Svizzera). Apertura 24h, dogana presente, copertura BAZG. Ultima attesa misurata nella pagina del valico.",
  "geo": { "@type": "GeoCoordinates", "latitude": 45.8409, "longitude": 9.0376 },
  "address": { "@type": "PostalAddress", "addressLocality": "Chiasso", "addressRegion": "TI", "postalCode": "6830", "addressCountry": "CH" },
  "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "23:59", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"] },
@@ -2527,7 +2527,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "Place",
  "name": "Valico di Chiasso Centro (Ponte Chiasso)",
  "alternateName": ["Ponte Chiasso", "Chiasso Strada"],
- "description": "Valico stradale SS35 Como-Chiasso, 24h con dogana. Tempi medi attesa: 15-30 min mattina, 20-40 min sera. Alternativa consigliata: Brogeda autostrada.",
+ "description": "Valico stradale SS35 Como-Chiasso, 24h con dogana. Ultima attesa misurata nella pagina del valico. Alternativa vicina: Brogeda, sull'autostrada.",
  "geo": { "@type": "GeoCoordinates", "latitude": 45.8326, "longitude": 9.0340 },
  "address": { "@type": "PostalAddress", "addressLocality": "Chiasso", "addressRegion": "TI", "postalCode": "6830", "addressCountry": "CH" },
  "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "23:59", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"] },
@@ -2538,7 +2538,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "Place",
  "name": "Valico di Gaggiolo (Cantello-Stabio)",
  "alternateName": ["Gaggiolo", "Stabio Confine", "Cantello-Stabio"],
- "description": "Valico stradale SS344 Varese-Mendrisio, 24h con dogana. Traffico alto, seconda via d'accesso più importante al Mendrisiotto. Tempi medi attesa: 10-20 min mattina, 15-30 min sera.",
+ "description": "Valico stradale SS344 Varese-Mendrisio, 24h con dogana. Traffico alto, seconda via d'accesso più importante al Mendrisiotto. Ultima attesa misurata nella pagina del valico.",
  "geo": { "@type": "GeoCoordinates", "latitude": 45.8411, "longitude": 8.9134 },
  "address": { "@type": "PostalAddress", "addressLocality": "Stabio", "addressRegion": "TI", "postalCode": "6855", "addressCountry": "CH" },
  "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "23:59", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"] },
@@ -2549,7 +2549,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "Place",
  "name": "Valico di Ponte Tresa",
  "alternateName": ["Ponte Tresa", "Lavena Ponte Tresa"],
- "description": "Valico stradale SS233 tra Lavena Ponte Tresa (Varese) e Ponte Tresa (Ticino), aperto 24h. Accesso a Luganese ovest e Malcantone. Tempi medi attesa: 5-15 min mattina.",
+ "description": "Valico stradale SS233 tra Lavena Ponte Tresa (Varese) e Ponte Tresa (Ticino), aperto 24h. Accesso a Luganese ovest e Malcantone. Ultima attesa misurata nella pagina del valico.",
  "geo": { "@type": "GeoCoordinates", "latitude": 45.9670, "longitude": 8.8589 },
  "address": { "@type": "PostalAddress", "addressLocality": "Ponte Tresa", "addressRegion": "TI", "postalCode": "6988", "addressCountry": "CH" },
  "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "23:59", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"] },
@@ -2560,7 +2560,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "Place",
  "name": "Valico di Chiasso-Strada",
  "alternateName": ["Chiasso Strada", "Strada Regina Brogeda"],
- "description": "Valico stradale parallelo all'autostrada Brogeda, 24h senza dogana permanente. Utile come alternativa quando Brogeda A2 è congestionato. Tempi medi attesa: 5-10 min.",
+ "description": "Valico stradale parallelo all'autostrada Brogeda, 24h senza dogana permanente. Utile come alternativa quando Brogeda A2 è congestionato. Ultima attesa misurata nella pagina del valico.",
  "geo": { "@type": "GeoCoordinates", "latitude": 45.8361, "longitude": 9.0300 },
  "address": { "@type": "PostalAddress", "addressLocality": "Chiasso", "addressRegion": "TI", "postalCode": "6830", "addressCountry": "CH" },
  "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "23:59", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"] },
@@ -2571,7 +2571,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "Place",
  "name": "Valico di Bizzarone-Novazzano",
  "alternateName": ["Bizzarone", "Novazzano"],
- "description": "Valico stradale tra Bizzarone (Como) e Novazzano (Ticino), 24h. Alternativa locale a Brogeda per accedere al Mendrisiotto. Tempi medi attesa: 4-10 min.",
+ "description": "Valico stradale tra Bizzarone (Como) e Novazzano (Ticino), 24h. Alternativa locale a Brogeda per accedere al Mendrisiotto. Ultima attesa misurata nella pagina del valico.",
  "geo": { "@type": "GeoCoordinates", "latitude": 45.8523, "longitude": 8.9748 },
  "address": { "@type": "PostalAddress", "addressLocality": "Novazzano", "addressRegion": "TI", "postalCode": "6883", "addressCountry": "CH" },
  "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "23:59", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"] },
@@ -2582,7 +2582,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "Place",
  "name": "Valico di Luino-Fornasette",
  "alternateName": ["Luino", "Fornasette"],
- "description": "Valico stradale tra Luino (Varese) e Fornasette (Malcantone), aperto 24h. Accesso al Luganese nord-ovest e Valle del Vedeggio. Tempi medi attesa: 4-10 min.",
+ "description": "Valico stradale tra Luino (Varese) e Fornasette (Malcantone), aperto 24h. Accesso al Luganese nord-ovest e Valle del Vedeggio. Ultima attesa misurata nella pagina del valico.",
  "geo": { "@type": "GeoCoordinates", "latitude": 45.9931, "longitude": 8.7878 },
  "address": { "@type": "PostalAddress", "addressLocality": "Fornasette", "addressRegion": "TI", "postalCode": "6989", "addressCountry": "CH" },
  "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "23:59", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"] },
@@ -2593,7 +2593,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "Place",
  "name": "Valico di Zenna-Dirinella",
  "alternateName": ["Zenna", "Dirinella"],
- "description": "Valico stradale sul Lago Maggiore tra Zenna (Varese) e Dirinella (Gambarogno), aperto 24h. Accesso al Locarnese da sud. Tempi medi attesa: 2-5 min.",
+ "description": "Valico stradale sul Lago Maggiore tra Zenna (Varese) e Dirinella (Gambarogno), aperto 24h. Accesso al Locarnese da sud. Ultima attesa misurata nella pagina del valico.",
  "geo": { "@type": "GeoCoordinates", "latitude": 46.1040, "longitude": 8.7579 },
  "address": { "@type": "PostalAddress", "addressLocality": "Dirinella", "addressRegion": "TI", "postalCode": "6573", "addressCountry": "CH" },
  "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "opens": "00:00", "closes": "23:59", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"] },
@@ -2689,7 +2689,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "totalTime": "PT30M",
  "step": [
  { "@type": "HowToStep", "name": "Assicurazione svizzera", "text": "Stipulare un'assicurazione RC con una compagnia svizzera" },
- { "@type": "HowToStep", "name": "Sdoganamento", "text": "Dichiarare il veicolo alla dogana svizzera con il modulo 18.44" },
+ { "@type": "HowToStep", "name": "Sdoganamento", "text": "Dichiarare il veicolo alla dogana svizzera; come masserizia di trasloco si usa il modulo 18.44" },
  { "@type": "HowToStep", "name": "Collaudo MFK", "text": "Superare il controllo tecnico svizzero presso la Sezione della Circolazione" },
  { "@type": "HowToStep", "name": "Immatricolazione", "text": "Richiedere le targhe svizzere cantonali" },
  { "@type": "HowToStep", "name": "Cambio patente", "text": "Convertire la patente italiana in patente svizzera entro 12 mesi" }
@@ -2821,13 +2821,13 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "HowToStep",
  "position": 2,
  "name": "Indica età, stato civile e figli a carico",
- "text": "Seleziona età (determina l'aliquota LPP), stato civile (barème A celibe o B coniugato) e numero di figli a carico. Ogni figlio riduce l'imposta alla fonte di circa 1 punto percentuale."
+ "text": "Seleziona età (determina l'aliquota LPP), stato civile e numero di figli a carico. Stato civile e figli decidono la tabella d'imposta, quindi l'aliquota."
  },
  {
  "@type": "HowToStep",
  "position": 3,
- "name": "Scegli la zona di residenza (entro o oltre 20 km)",
- "text": "Indica la residenza fiscale. Il Comune può incidere sulle addizionali e sull'applicazione dell'accordo, ma il regime dipende anche dai criteri ufficiali, dalla storia lavorativa e dal rientro abituale; oltre 20 km non significa automaticamente ritenuta svizzera del 100%."
+ "name": "Indica dove abiti",
+ "text": "Indica se il tuo comune è nell'elenco ufficiale dei comuni di confine. Un nuovo frontaliere che abita in un comune dell'elenco e rientra di regola ogni giorno paga l'80% dell'imposta alla fonte ordinaria svizzera. La distanza da sola non decide l'aliquota."
  },
  {
  "@type": "HowToStep",
@@ -2840,7 +2840,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "HowToStep",
  "position": 5,
  "name": "Visualizza la simulazione dell'imposta alla fonte",
- "text": "Consulta il calcolo dell'imposta alla fonte applicata secondo il barème cantonale ticinese A/B/C/H 2026, con la percentuale e l'importo in CHF su base mensile."
+ "text": "Consulta l'imposta alla fonte calcolata sulle tabelle ticinesi in vigore (R, S, T o U per i nuovi frontalieri), con la percentuale e l'importo mensile in CHF."
  },
  {
  "@type": "HowToStep",
@@ -2882,7 +2882,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Come si calcola l'imposta alla fonte in Ticino nel 2026?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "L'imposta alla fonte in Ticino è applicata dal datore di lavoro secondo il barème cantonale: A (celibe/nubile senza figli), B (coniugato/a unico reddito), C (coniugato/a doppio reddito) e H (famiglia monoparentale). L'aliquota dipende dal reddito mensile lordo e varia da circa 2% (CHF 3.000/mese) a 16% (oltre CHF 15.000/mese). Ogni figlio a carico riduce l'aliquota di circa 1 punto percentuale."
+ "text": "L'imposta alla fonte in Ticino è applicata dal datore di lavoro secondo il barème cantonale: A (celibe/nubile senza figli), B (coniugato/a unico reddito), C (coniugato/a doppio reddito) e H (famiglia monoparentale). L'aliquota dipende dal reddito mensile lordo: nel 2026, senza figli e in tabella A, è del 3,8% con 3.000 franchi al mese, dell'8,4% con 5.000 e del 19,1% con 15.000. I figli riducono l'imposta in misura diversa secondo il salario e la tabella."
  }
  },
  {
@@ -2898,7 +2898,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "I contributi AVS e LPP sono deducibili in Italia?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Sì. I contributi previdenziali obbligatori AVS/AI/IPG (5,3%) e LPP (2° pilastro) trattenuti in Svizzera sono deducibili dal reddito imponibile IRPEF nella dichiarazione italiana dei nuovi frontalieri, riducendo di fatto la base imponibile italiana. Conserva il certificato di salario annuale svizzero (Lohnausweis) per il commercialista."
+ "text": "La legge italiana 83/2023 (art. 5) rende deducibili i contributi di prepensionamento di categoria pagati in Svizzera. Per AVS e secondo pilastro non basta che siano trattenuti o deducibili in Svizzera: porta il certificato di salario (Lohnausweis) al CAF o al commercialista e chiedi come indicarli nella tua dichiarazione. I versamenti al pilastro 3a sono volontari e vanno valutati a parte."
  }
  },
  {
@@ -2922,7 +2922,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Il simulatore include la tredicesima e gli assegni familiari?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Lo stipendio lordo annuale inserito comprende già la tredicesima (si divide per 13 per il lordo mensile). Gli assegni familiari cantonali (circa CHF 200-300 al mese per figlio in Ticino) non sono invece inclusi nella simulazione perché non soggetti a trattenute sociali e imposta alla fonte: vanno sommati al netto calcolato."
+ "text": "Lo stipendio lordo annuale inserito comprende già la tredicesima (si divide per 13 per il lordo mensile). Gli assegni familiari non sono inclusi: in Ticino, nel 2026, sono 215 franchi al mese per figlio e 268 per un figlio in formazione. Non pagano i contributi sociali, ma contano per l'imposta alla fonte."
  }
  }
  ]
@@ -3031,14 +3031,14 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "HowToStep",
  "position": 3,
  "name": "Aprire un Conto Bancario Svizzero",
- "text": "Apri un conto corrente in Svizzera (PostFinance, Raiffeisen, UBS o Credit Suisse) per ricevere lo stipendio in CHF.",
+ "text": "Apri un conto corrente in Svizzera (per esempio PostFinance, Raiffeisen o UBS) per ricevere lo stipendio in CHF.",
  "url": `${BASE_URL}/compara-servizi/confronta-banche/`
  },
  {
  "@type": "HowToStep",
  "position": 4,
  "name": "Scegliere l'Assicurazione Sanitaria",
- "text": "Scegli tra LAMal svizzera e SSN italiano (diritto d'opzione). Confronta i premi tra le 14 casse malati disponibili per il Canton Ticino.",
+ "text": "Hai tre mesi dall'inizio del lavoro per chiedere al Cantone in cui lavori l'esenzione dalla LAMal e restare nel servizio sanitario italiano. Se scegli la LAMal, confronta i premi per chi abita in Italia.",
  "url": `${BASE_URL}/compara-servizi/confronta-casse-malati/`
  },
  {
@@ -3052,7 +3052,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "HowToStep",
  "position": 6,
  "name": "Comprendere il Regime Fiscale",
- "text": "Informati sul regime fiscale applicabile: imposta alla fonte in Svizzera e, per i nuovi frontalieri (dal 17/07/2023), anche IRPEF in Italia con franchigia di €10.000.",
+ "text": "Tutti pagano l'imposta alla fonte in Svizzera. I nuovi frontalieri dichiarano lo stipendio anche in Italia, con 10.000 euro di franchigia e il credito per l'imposta svizzera. I vecchi frontalieri sono tassati solo in Svizzera.",
  "url": `${BASE_URL}/calcola-stipendio/`
  }
  ]
@@ -3265,7 +3265,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "In quale quadro della dichiarazione si indica il credito d'imposta?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Dipende dal modello. Nel modello 730 il credito va nel quadro G, rigo G4; nel modello Redditi Persone fisiche va nel quadro CE. Chi sceglie l'imposta sostitutiva italiana pari al 25% di quella svizzera, possibile solo in alcuni comuni, compila invece il rigo M38."
+ "text": "Dipende dal modello. Nel modello 730 il credito va nel quadro G, rigo G4; nel modello Redditi Persone fisiche va nel quadro CE. Chi sceglie l'imposta sostitutiva italiana pari al 25% di quella svizzera, possibile solo in alcuni comuni, compila invece il rigo M38. In Ticino chi sceglie questa opzione paga il 100% dell'imposta alla fonte, non l'80%: su 100 franchi di imposta ordinaria, 100 in Ticino e 25 in Italia."
  }
  },
  {
@@ -3909,7 +3909,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "HowToStep",
  "position": 5,
  "name": "Compilazione e invio",
- "text": "Nel modello 730 indica lo stipendio nel quadro C con il codice 4 e il credito per l'imposta svizzera nel rigo G4. Nel modello Redditi Persone fisiche usa il quadro RC, il quadro CE e, se devi dichiarare il conto svizzero, il quadro RW.",
+ "text": "Nel modello 730 indica lo stipendio nel quadro C con il codice 4 e il credito per l'imposta svizzera nel rigo G4. Nel modello Redditi Persone fisiche usa i quadri RC e CE.",
  "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi/`
  }
  ]
@@ -3923,7 +3923,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Devo dichiarare il reddito svizzero in Italia?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Sì, tutti i redditi esteri vanno dichiarati nel quadro RW e nel quadro RC/RL della dichiarazione."
+ "text": "Un nuovo frontaliere sì. Nel modello 730 indica lo stipendio svizzero per intero nel quadro C con il codice 4 e il credito per l'imposta svizzera nel quadro G, rigo G4. Nel modello Redditi Persone fisiche usa invece i quadri RC e CE. Un vecchio frontaliere non dichiara in Italia lo stipendio tassato solo in Svizzera, ma deve dichiarare gli altri redditi."
  }
  },
  {
@@ -3983,7 +3983,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  { "@type": "HowToStep", "position": 1, "name": "Verifica regime fiscale", "text": "Controlla il regime transitorio previsto dall'articolo 9 dell'accordo del 2020 e, separatamente, l'eventuale deduzione italiana di 10.000 € prevista dall'articolo 4 della legge 83/2023. La data di assunzione da sola non determina il regime.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-italia/` },
  { "@type": "HowToStep", "position": 2, "name": "Raccogli documenti", "text": "Lohnausweis, CU, attestato LPP, ricevute spese mediche e trasporti.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-italia/` },
  { "@type": "HowToStep", "position": 3, "name": "Calcola deduzioni", "text": "Verifica con le istruzioni del modello italiano quali contributi e spese sono deducibili o detraibili. Non trasferire nella dichiarazione italiana i limiti di deduzione svizzeri.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-italia/` },
- { "@type": "HowToStep", "position": 4, "name": "Compila e invia", "text": "Nel modello 730 usa il quadro C e il rigo G4; nel modello Redditi Persone fisiche i quadri RC, CE e, se serve, RW. Nel 2026 il 730 scadeva il 30 settembre, il modello Redditi il 2 novembre.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-italia/` }
+ { "@type": "HowToStep", "position": 4, "name": "Compila e invia", "text": "Nel modello 730 usa il quadro C e il rigo G4; nel modello Redditi Persone fisiche i quadri RC e CE. Nel 2026 il 730 scadeva il 30 settembre, il modello Redditi il 2 novembre.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-italia/` }
  ]
  },
  {
@@ -4052,7 +4052,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "totalTime": "PT1H30M",
  "estimatedCost": { "@type": "MonetaryAmount", "currency": "CHF", "value": "0" },
  "step": [
- { "@type": "HowToStep", "position": 1, "name": "Verifica imposta alla fonte", "text": "Controlla la percentuale applicata dal datore di lavoro sulla base della tabella A/B/C/H del Canton Ticino.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-svizzera/` },
+ { "@type": "HowToStep", "position": 1, "name": "Verifica imposta alla fonte", "text": "Confronta la percentuale applicata dal datore di lavoro con le tabelle del Canton Ticino: A, B, C o H per i vecchi frontalieri, R, S, T o U per i nuovi.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-svizzera/` },
  { "@type": "HowToStep", "position": 2, "name": "Verifica la procedura applicabile", "text": "Distingui una trattenuta errata dalla tassazione ordinaria ulteriore. La FAQ 5.3 AFC esclude la TOU per i frontalieri fiscali dell’accordo Italia–Svizzera.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-svizzera/` },
  { "@type": "HowToStep", "position": 3, "name": "Deduzioni cantonali", "text": "Per le categorie fuori dall’accordo verifica con l’autorità fiscale l’eventuale accesso alla procedura ordinaria e alle deduzioni. Non presumere che il permesso G dia accesso alla TOU.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-svizzera/` },
  { "@type": "HowToStep", "position": 4, "name": "Presenta la richiesta e attendi la decisione", "text": "Segui la procedura e i termini indicati dall’autorità cantonale per il tuo caso. La presentazione della domanda non garantisce un rimborso.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-svizzera/` }
@@ -4108,20 +4108,20 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  nursery: {
- title: 'Confronta Asili Nido Ticino vs Italia 2026 | Costi',
- description: 'Confronta asili nido tra Ticino e Italia: costi mensili, orari, criteri di ammissione, sussidi disponibili. Calcola il costo reale della custodia per.',
- keywords: 'asili nido ticino, asili nido como, costi asilo svizzera, asili frontalieri, custodia bambini ticino, confronto asili nido, sussidi asilo svizzera italia',
- ogTitle: 'Asili Nido Ticino vs Italia | Confronto per Frontalieri',
- ogDescription: '👶 Confronta costi, orari e sussidi asili nido tra Ticino e Italia per famiglie di frontalieri.',
+ title: 'Asili Nido in Ticino per Frontalieri | Rette e Orari',
+ description: 'Dieci asili nido ticinesi campione con fasce di retta, orari e liste d’attesa indicativi, e una stima del costo in base al tuo stipendio.',
+ keywords: 'asili nido ticino, costi asilo svizzera, asili frontalieri, custodia bambini ticino, confronto asili nido ticino',
+ ogTitle: 'Asili Nido in Ticino | Confronto per Frontalieri',
+ ogDescription: '👶 Fasce di retta, orari e liste d’attesa indicativi di 10 asili nido ticinesi campione.',
  canonicalPath: '/vivere-in-ticino/confronta-asili-nido/',
- h1: 'Confronta asili nido Ticino vs Italia 2026 — costi, orari e liste d\'attesa',
+ h1: 'Confronta asili nido in Ticino — rette, orari e liste d\'attesa',
  structuredData: [
  {
  "@context": "https://schema.org",
  "@type": "WebPage",
- "name": "Confronto Asili Nido Ticino-Italia",
+ "name": "Confronto Asili Nido in Ticino",
  "url": `${BASE_URL}/vivere-in-ticino/confronta-asili-nido/`,
- "description": "Confronto costi e disponibilità asili nido tra Canton Ticino e Italia per famiglie di frontalieri",
+ "description": "Confronto di un campione di asili nido del Canton Ticino per famiglie di frontalieri",
  "applicationCategory": "LifestyleApplication",
  "operatingSystem": "Web",
  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "CHF" },
@@ -4131,19 +4131,19 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@context": "https://schema.org",
  "@type": "ItemList",
  "name": "Asili Nido nel Canton Ticino",
- "description": "Elenco degli asili nido nel Canton Ticino con costi, orari e disponibilità",
+ "description": "Campione di asili nido nel Canton Ticino con fasce di retta indicative",
  "numberOfItems": 10,
  "itemListElement": [
- { "@type": "ListItem", "position": 1, "item": { "@type": "ChildCare", "name": "Nido Comunale Lugano", "address": { "@type": "PostalAddress", "addressLocality": "Lugano", "addressRegion": "Ticino", "addressCountry": "CH" }, "openingHours": "Mo-Fr 06:30-18:30", "priceRange": "CHF 400-2200/mese" } },
- { "@type": "ListItem", "position": 2, "item": { "@type": "ChildCare", "name": "Nido Comunale Bellinzona", "address": { "@type": "PostalAddress", "addressLocality": "Bellinzona", "addressRegion": "Ticino", "addressCountry": "CH" }, "openingHours": "Mo-Fr 06:45-18:30", "priceRange": "CHF 350-2000/mese" } },
- { "@type": "ListItem", "position": 3, "item": { "@type": "ChildCare", "name": "Nido Comunale Locarno", "address": { "@type": "PostalAddress", "addressLocality": "Locarno", "addressRegion": "Ticino", "addressCountry": "CH" }, "openingHours": "Mo-Fr 07:00-18:00", "priceRange": "CHF 380-2100/mese" } },
- { "@type": "ListItem", "position": 4, "item": { "@type": "ChildCare", "name": "Nido Comunale Mendrisio", "address": { "@type": "PostalAddress", "addressLocality": "Mendrisio", "addressRegion": "Ticino", "addressCountry": "CH" }, "openingHours": "Mo-Fr 06:30-18:30", "priceRange": "CHF 350-1900/mese" } },
- { "@type": "ListItem", "position": 5, "item": { "@type": "ChildCare", "name": "Nido Comunale Chiasso", "address": { "@type": "PostalAddress", "addressLocality": "Chiasso", "addressRegion": "Ticino", "addressCountry": "CH" }, "openingHours": "Mo-Fr 07:00-18:00", "priceRange": "CHF 300-1800/mese" } },
- { "@type": "ListItem", "position": 6, "item": { "@type": "ChildCare", "name": "Asilo Nido Piccoli Passi", "address": { "@type": "PostalAddress", "addressLocality": "Lugano", "addressRegion": "Ticino", "addressCountry": "CH" }, "openingHours": "Mo-Fr 07:00-19:00", "priceRange": "CHF 1800-2800/mese" } },
- { "@type": "ListItem", "position": 7, "item": { "@type": "ChildCare", "name": "Centro Infanzia Girotondo", "address": { "@type": "PostalAddress", "addressLocality": "Manno", "addressRegion": "Ticino", "addressCountry": "CH" }, "openingHours": "Mo-Fr 07:00-18:30", "priceRange": "CHF 1600-2500/mese" } },
- { "@type": "ListItem", "position": 8, "item": { "@type": "ChildCare", "name": "Nido Aziendale USI/SUPSI", "address": { "@type": "PostalAddress", "addressLocality": "Lugano", "addressRegion": "Ticino", "addressCountry": "CH" }, "openingHours": "Mo-Fr 07:30-18:00", "priceRange": "CHF 800-1800/mese" } },
- { "@type": "ListItem", "position": 9, "item": { "@type": "ChildCare", "name": "Micro-nido Il Sole", "address": { "@type": "PostalAddress", "addressLocality": "Bellinzona", "addressRegion": "Ticino", "addressCountry": "CH" }, "openingHours": "Mo-Fr 07:00-18:00", "priceRange": "CHF 1500-2300/mese" } },
- { "@type": "ListItem", "position": 10, "item": { "@type": "ChildCare", "name": "Nido Familiare Le Stelle", "address": { "@type": "PostalAddress", "addressLocality": "Locarno", "addressRegion": "Ticino", "addressCountry": "CH" }, "openingHours": "Mo-Fr 07:30-18:00", "priceRange": "CHF 1400-2200/mese" } }
+ { "@type": "ListItem", "position": 1, "item": { "@type": "ChildCare", "name": "Nido Comunale Lugano", "address": { "@type": "PostalAddress", "addressLocality": "Lugano", "addressRegion": "Ticino", "addressCountry": "CH" }, "priceRange": "CHF 400-2200/mese" } },
+ { "@type": "ListItem", "position": 2, "item": { "@type": "ChildCare", "name": "Nido Comunale Bellinzona", "address": { "@type": "PostalAddress", "addressLocality": "Bellinzona", "addressRegion": "Ticino", "addressCountry": "CH" }, "priceRange": "CHF 350-2000/mese" } },
+ { "@type": "ListItem", "position": 3, "item": { "@type": "ChildCare", "name": "Nido Comunale Locarno", "address": { "@type": "PostalAddress", "addressLocality": "Locarno", "addressRegion": "Ticino", "addressCountry": "CH" }, "priceRange": "CHF 380-2100/mese" } },
+ { "@type": "ListItem", "position": 4, "item": { "@type": "ChildCare", "name": "Nido Comunale Mendrisio", "address": { "@type": "PostalAddress", "addressLocality": "Mendrisio", "addressRegion": "Ticino", "addressCountry": "CH" }, "priceRange": "CHF 350-1900/mese" } },
+ { "@type": "ListItem", "position": 5, "item": { "@type": "ChildCare", "name": "Nido Comunale Chiasso", "address": { "@type": "PostalAddress", "addressLocality": "Chiasso", "addressRegion": "Ticino", "addressCountry": "CH" }, "priceRange": "CHF 300-1800/mese" } },
+ { "@type": "ListItem", "position": 6, "item": { "@type": "ChildCare", "name": "Asilo Nido Piccoli Passi", "address": { "@type": "PostalAddress", "addressLocality": "Lugano", "addressRegion": "Ticino", "addressCountry": "CH" }, "priceRange": "CHF 1800-2800/mese" } },
+ { "@type": "ListItem", "position": 7, "item": { "@type": "ChildCare", "name": "Centro Infanzia Girotondo", "address": { "@type": "PostalAddress", "addressLocality": "Manno", "addressRegion": "Ticino", "addressCountry": "CH" }, "priceRange": "CHF 1600-2500/mese" } },
+ { "@type": "ListItem", "position": 8, "item": { "@type": "ChildCare", "name": "Nido Aziendale USI/SUPSI", "address": { "@type": "PostalAddress", "addressLocality": "Lugano", "addressRegion": "Ticino", "addressCountry": "CH" }, "priceRange": "CHF 800-1800/mese" } },
+ { "@type": "ListItem", "position": 9, "item": { "@type": "ChildCare", "name": "Micro-nido Il Sole", "address": { "@type": "PostalAddress", "addressLocality": "Bellinzona", "addressRegion": "Ticino", "addressCountry": "CH" }, "priceRange": "CHF 1500-2300/mese" } },
+ { "@type": "ListItem", "position": 10, "item": { "@type": "ChildCare", "name": "Nido Familiare Le Stelle", "address": { "@type": "PostalAddress", "addressLocality": "Locarno", "addressRegion": "Ticino", "addressCountry": "CH" }, "priceRange": "CHF 1400-2200/mese" } }
  ]
  },
  {
@@ -4342,7 +4342,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
 
  trafficHistory: {
  title: 'Storico Traffico Dogane Svizzera-Italia | Dati e Tendenze',
- description: 'Storico del traffico ai valichi di frontiera Svizzera-Italia: grafici, tendenze settimanali e mensili, confronto tra dogane. Dati per pianificare gli.',
+ description: 'Attese ai valichi tra Svizzera e Italia per giorno della settimana e ora svizzera: medie delle misure, valico per valico, per scegliere quando partire.',
  keywords: 'storico traffico dogane, traffico valichi svizzera italia, storico code frontiera, tendenze traffico chiasso, traffico gaggiolo stabio, dati traffico frontaliere, orari migliori frontiera',
  ogTitle: 'Storico Traffico Dogane | Dati e Tendenze Frontiera CH-IT',
  ogDescription: '📈 Storico traffico ai valichi Svizzera-Italia: grafici, tendenze e confronto tra dogane per pianificare gli spostamenti.',
@@ -4352,15 +4352,13 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "Dataset",
  "name": "Storico Traffico Dogane Svizzera-Italia",
  "url": `${BASE_URL}/statistiche/storico-traffico-dogane/`,
- "description": "Dati storici del traffico ai valichi di frontiera tra Svizzera e Italia con tendenze e confronti",
+ "description": "Attese medie misurate ai valichi di frontiera tra Svizzera e Italia, per giorno della settimana e ora svizzera",
  "license": "https://creativecommons.org/licenses/by-nc/4.0/",
  "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" },
- "temporalCoverage": "2020/2026",
+ "temporalCoverage": "2026/2026",
  "variableMeasured": [
- { "@type": "PropertyValue", "name": "Volume veicoli", "value": "Transiti giornalieri per valico" },
- { "@type": "PropertyValue", "name": "Tendenze settimanali", "value": "Distribuzione traffico per giorno della settimana" },
- { "@type": "PropertyValue", "name": "Tendenze mensili", "value": "Variazione stagionale del traffico" },
- { "@type": "PropertyValue", "name": "Confronto valichi", "value": "Ranking valichi per volume" }
+ { "@type": "PropertyValue", "name": "Attesa media", "value": "Minuti in più rispetto alla strada libera, per valico" },
+ { "@type": "PropertyValue", "name": "Giorno e ora", "value": "Media per giorno della settimana e ora svizzera" }
  ],
  "distribution": [{ "@type": "DataDownload", "encodingFormat": "text/html", "contentUrl": `${BASE_URL}/statistiche/storico-traffico-dogane/` }]
  }
@@ -7273,7 +7271,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  { "@type": "Question", "name": "Qual è la differenza fra nuovi e vecchi frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Per i nuovi frontalieri fiscali la Svizzera applica l’80% dell’aliquota ordinaria dell’imposta alla fonte; l’Italia tassa il reddito concedendo il credito per l’imposta svizzera. L’80% non è una ripartizione del gettito tra i due Paesi. I vecchi frontalieri che soddisfano l’articolo 9 mantengono la tassazione esclusiva svizzera sul salario interessato. Il regime non termina automaticamente nel 2033 o nel 2034: il 2033 è l’ultimo anno fiscale dei ristorni svizzeri all’Italia. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
  { "@type": "Question", "name": "Cos'è il credito d'imposta per frontalieri?", "acceptedAnswer": { "@type": "Answer", "text": "Il credito d'imposta evita che un nuovo frontaliere paghi due volte sullo stesso stipendio: dall'IRPEF si scala l'imposta alla fonte già pagata in Svizzera. Nel modello 730 il credito va nel quadro G, rigo G4; nel modello Redditi Persone fisiche va nel quadro CE. Conserva il certificato di salario svizzero: prova l'imposta trattenuta." } },
  { "@type": "Question", "name": "Le tasse svizzere sono più basse di quelle italiane?", "acceptedAnswer": { "@type": "Answer", "text": "Il confronto dipende da reddito, situazione personale, contributi, regime fiscale e deduzioni riconosciute nei due Paesi. Per un nuovo frontaliere qualificato va considerata anche l'imposta italiana e il credito per quella svizzera; confronta il netto del tuo caso." } },
- { "@type": "Question", "name": "Come si calcola l'imposta alla fonte in Ticino?", "acceptedAnswer": { "@type": "Answer", "text": "L'imposta alla fonte è una ritenuta mensile applicata dal datore di lavoro svizzero secondo le tabelle A/B/C/H del Canton Ticino: A per single senza figli, B per single con figli, C per coniugati, H per monoparentali. L'aliquota è progressiva e dipende dal reddito lordo mensile, dalla confessione religiosa e dal numero di figli a carico." } },
+ { "@type": "Question", "name": "Come si calcola l'imposta alla fonte in Ticino?", "acceptedAnswer": { "@type": "Answer", "text": "L'imposta alla fonte è una ritenuta mensile applicata dal datore di lavoro svizzero con le tabelle del Canton Ticino. Per i vecchi frontalieri: A (celibe o nubile), B (sposato, un solo reddito), C (sposato, due redditi) e H (genitore solo). Per i nuovi: R, S, T e U, pari all'80%. L'aliquota è progressiva e dipende dal reddito lordo mensile e dal numero di figli a carico." } },
  { "@type": "Question", "name": "Devo presentare la dichiarazione dei redditi in Italia da frontaliere?", "acceptedAnswer": { "@type": "Answer", "text": "I vecchi frontalieri qualificati non pagano IRPEF italiana sul salario svizzero coperto dall’articolo 9; altri redditi e obblighi di monitoraggio vanno valutati separatamente. I nuovi frontalieri fiscali dichiarano il reddito anche in Italia con credito per l’imposta svizzera. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
  { "@type": "Question", "name": "Cosa succede se cambio datore di lavoro in Svizzera nel 2026?", "acceptedAnswer": { "@type": "Answer", "text": "Il cambio di datore non comporta automaticamente la perdita del regime dei vecchi frontalieri. Contano la precedente attività come frontaliere fiscale nel periodo 31 dicembre 2018–17 luglio 2023 e il rispetto delle condizioni applicabili. Verifica con il nuovo datore la documentazione per la tariffa corretta. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } },
  { "@type": "Question", "name": "Come si recupera l'imposta alla fonte pagata in eccesso in Ticino?", "acceptedAnswer": { "@type": "Answer", "text": "Occorre distinguere un errore nella trattenuta dalla tassazione ordinaria ulteriore (TOU). Per i frontalieri fiscali dell’accordo Italia–Svizzera, la FAQ 5.3 dell’AFC esclude la TOU: superare CHF 120.000 non dà automaticamente accesso a questa procedura. Per una trattenuta errata verifica il conteggio con il datore e la procedura e i termini con l’autorità fiscale cantonale; non esiste un rimborso fisso garantito. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" } }

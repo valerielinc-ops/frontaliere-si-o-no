@@ -103,6 +103,7 @@ import {
   renderProfessionCompaniesEmptyState,
   renderProfessionJourney,
 } from './shared/professionJourney';
+import { readAlertPlaceOffer } from '../services/jobAlertPlaceOffer';
 
 /** Real active jobs a (city, profession) pair needs to get a page the first time. */
 const MIN_JOBS = 3;
@@ -173,6 +174,8 @@ interface Copy {
    */
   moreOffers: (role: string, city: string) => string;
   cta: (city: string) => string;
+  /** Alert link when the sender reads «role city»; `role` is the in-sentence form. */
+  alertCta: (role: string, city: string) => string;
   breadcrumbHome: string;
   breadcrumbTicino: string;
   /** `<title>` candidates, longest first; `role` capitalised, `sentenceRole` not. */
@@ -202,6 +205,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
     employersLead: (r, c, list) => `Datori di lavoro con più offerte attive per ${r} a ${c}: ${list}.`,
     moreOffers: (r, c) => `Cerca altre offerte da ${r} a ${c}`,
     cta: (c) => `Vedi tutte le offerte a ${c}`,
+    alertCta: (r, c) => `Avvisami per ${r} a ${c}`,
     breadcrumbHome: 'Home',
     breadcrumbTicino: 'Ticino',
     titles: (r, _s, c, n) => {
@@ -228,6 +232,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
     employersLead: (r, c, list) => `Employers with the most active ${r} openings in ${c}: ${list}.`,
     moreOffers: (r, c) => `Search more ${r} jobs in ${c}`,
     cta: (c) => `See all openings in ${c}`,
+    alertCta: (r, c) => `Alert me about ${r} jobs in ${c}`,
     breadcrumbHome: 'Home',
     breadcrumbTicino: 'Ticino',
     titles: (r, _s, c, n) => {
@@ -254,6 +259,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
     employersLead: (r, c, list) => `Arbeitgeber mit den meisten aktiven Stellen als ${r} in ${c}: ${list}.`,
     moreOffers: (r, c) => `Weitere Stellen als ${r} in ${c} suchen`,
     cta: (c) => `Alle Stellen in ${c} ansehen`,
+    alertCta: (r, c) => `Alert für ${r} in ${c} erhalten`,
     breadcrumbHome: 'Home',
     breadcrumbTicino: 'Tessin',
     titles: (r, _s, c, n) => {
@@ -280,6 +286,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
     employersLead: (r, c, list) => `Employeurs avec le plus d'offres actives pour ${r} à ${c} : ${list}.`,
     moreOffers: (r, c) => `Chercher d’autres offres ${/^[aeioué]/i.test(r) ? 'd’' : 'de '}${r} à ${c}`,
     cta: (c) => `Voir toutes les offres à ${c}`,
+    alertCta: (r, c) => `M’alerter pour ${r} à ${c}`,
     breadcrumbHome: 'Accueil',
     breadcrumbTicino: 'Tessin',
     titles: (_r, s, c, n) => [`Emploi ${s} à ${c} : ${n === 1 ? '1 offre' : `${n} offres`}`, `Emploi ${s} à ${c} (${n})`, `Emploi ${s} à ${c}`],
@@ -485,12 +492,14 @@ export function renderProfessionCityPage(opts: {
     jobBoardPath,
     `${professionCitySearchRole(locale, id)} ${def.plainName.toLowerCase()}`,
   );
-  // The alert keeps the role alone: its sender matches the keyword as one
-  // phrase, so «role city» would hardly ever fire.
-  const alertHref = buildProfessionJourneyAlertHref(
-    jobBoardPath,
-    isCityOnlyProfessionId(id) ? professionCitySearchRole(locale, id) : role.toLowerCase(),
-  );
+  // The alert gets «role city»: the sender looks in the town first, then in its
+  // canton. Where it cannot read the two back (a town name that is also a word)
+  // it would search the whole phrase, so the role stays alone.
+  const alertRole = isCityOnlyProfessionId(id) ? professionCitySearchRole(locale, id) : role.toLowerCase();
+  const roleAndTown = `${alertRole} ${def.plainName}`.toLowerCase();
+  const readsTown = readAlertPlaceOffer(roleAndTown, [def.cantonBfs], locale)?.role.toLowerCase()
+    === alertRole.toLowerCase();
+  const alertHref = buildProfessionJourneyAlertHref(jobBoardPath, readsTown ? roleAndTown : alertRole);
   const employers = snapshot.topEmployers.length > 0
     ? `<section id="${PROFESSION_JOURNEY_ANCHORS.companies}"><h2 class="s-h2">${esc(c.employersHeading(cityDisplay))}</h2>
 <p class="my-2">${esc(c.employersLead(sentenceRole, cityDisplay, employerList))}</p>
@@ -535,6 +544,7 @@ export function renderProfessionCityPage(opts: {
       companies: `#${PROFESSION_JOURNEY_ANCHORS.companies}`,
       alert: alertHref,
     },
+    alertLabel: readsTown ? c.alertCta(sentenceRole, cityDisplay) : undefined,
     requirementsInListings: true,
     compactNetScope: true,
     netSalaryPrefilled: salary.source === 'sample',

@@ -84,8 +84,15 @@ function TrendingSection({ trendingJobs, popularity, onJobClick, heading, ariaLa
  setShowFade(!atEnd);
  };
  el.addEventListener('scroll', onScroll, { passive: true });
- onScroll();
- return () => el.removeEventListener('scroll', onScroll);
+ // First measure from the observer, after the browser has laid the page out:
+ // reading the widths here forced that layout inside the render (up to 320ms
+ // on the job board, CPU 6x).
+ const resize = new ResizeObserver(onScroll);
+ resize.observe(el);
+ return () => {
+ el.removeEventListener('scroll', onScroll);
+ resize.disconnect();
+ };
  }, [trendingJobs]);
 
  const renderCardBody = (job?: TrendingJob) => {

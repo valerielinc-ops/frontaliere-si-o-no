@@ -18,6 +18,7 @@ import {
   cantonSalaryFactor,
   cantonSectorFloor,
   normalizeSalaryCantonCode,
+  STATUTORY_MIN_WAGE_ANNUAL,
 } from './cantonSalaryIndex';
 
 export interface SalaryBand {
@@ -30,10 +31,11 @@ export interface SalaryBand {
 }
 
 /**
- * Absolute floor for any annual salary fallback — roughly the Ticino
- * minimum wage (CHF 19.75/h × 40h × 52w ≈ 41,080).
+ * Absolute floor for any annual salary fallback: the Ticino legal minimum in
+ * force, CHF 20.00/h (lower bound, 2026) × 40h × 52w = CHF 41'600. Read from
+ * the canton salary index, so one yearly refresh moves every consumer.
  */
-export const TICINO_MIN_ANNUAL_CHF = 41080;
+export const TICINO_MIN_ANNUAL_CHF = STATUTORY_MIN_WAGE_ANNUAL.TI;
 
 /**
  * Canonical Ticino median annual salaries, keyed by normalised sector

@@ -15923,6 +15923,109 @@
       ]
     },
     {
+      "slug": "chef-de-rang-grotto-ca-nostra-ristorante-cento-brione-sopra-minusio",
+      "locale": "it",
+      "path": "/cerca-lavoro-ticino/chef-de-rang-grotto-ca-nostra-ristorante-cento-brione-sopra-minusio/",
+      "observedPaths": {
+        "it": "/cerca-lavoro-ticino/chef-de-rang-grotto-ca-nostra-ristorante-cento-brione-sopra-minusio/"
+      },
+      "queries": [
+        {
+          "query": "lavoro ticino negli ultimi 3 giorni",
+          "clicks": 0,
+          "impressions": 6
+        },
+        {
+          "query": "lavoro ristorazione svizzera",
+          "clicks": 0,
+          "impressions": 3
+        },
+        {
+          "query": "offerte di lavoro ticino negli ultimi 3 giorni",
+          "clicks": 0,
+          "impressions": 3
+        },
+        {
+          "query": "lavoro ristorazione ticino",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
+          "query": "offerte di lavoro ristorazione ticino",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
+          "query": "offerte di lavoro ticino nell'ultima settimana",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
+          "query": "offerte lavoro cuoco ticino",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
+          "query": "offerte lavoro ristorazione ticino",
+          "clicks": 0,
+          "impressions": 2
+        },
+        {
+          "query": "offerte di lavoro cuoco ticino",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
+          "query": "offerte di lavoro ticino cuoco",
+          "clicks": 0,
+          "impressions": 1
+        }
+      ],
+      "totalImpressions": 24,
+      "totalClicks": 0,
+      "topQuery": "lavoro ticino negli ultimi 3 giorni",
+      "title": "Chef de rang brione sopra",
+      "titleByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "descriptionByLocale": {
+        "it": "",
+        "en": "",
+        "de": "",
+        "fr": ""
+      },
+      "company": "Grotto Ca’ Nostra / Ristorante Cento",
+      "companyKey": "grotto-ca-nostra-ristorante-cento",
+      "location": "Minusio",
+      "sector": "",
+      "salaryMin": 0,
+      "salaryCurrency": "CHF",
+      "slugByLocale": {
+        "it": "chef-de-rang-grotto-ca-nostra-ristorante-cento-brione-sopra-minusio",
+        "en": "chef-de-rang-grotto-ca-nostra-ristorante-cento-brione-sopra-minusio",
+        "de": "chef-de-rang-grotto-ca-nostra-ristorante-cento-brione-sopra-minusio",
+        "fr": "chef-de-rang-grotto-ca-nostra-ristorante-cento-brione-sopra-minusio"
+      },
+      "localePaths": {
+        "it": "/cerca-lavoro-ticino/chef-de-rang-grotto-ca-nostra-ristorante-cento-brione-sopra-minusio",
+        "en": "/en/find-jobs-ticino/chef-de-rang-grotto-ca-nostra-ristorante-cento-brione-sopra-minusio",
+        "de": "/de/jobs-im-tessin/chef-de-rang-grotto-ca-nostra-ristorante-cento-brione-sopra-minusio",
+        "fr": "/fr/trouver-emploi-tessin/chef-de-rang-grotto-ca-nostra-ristorante-cento-brione-sopra-minusio"
+      },
+      "sourceUrl": "",
+      "googleStatus": "unknown",
+      "googleCanonical": "",
+      "lastCrawlTime": "",
+      "source": [
+        "gsc",
+        "all-known-slugs",
+        "slug-parsing"
+      ]
+    },
+    {
       "slug": "chef-de-rayon-produits-alimentaires-de-base-coop-genossenschaft-emmen-o9g7mn",
       "locale": "it",
       "path": "/cerca-lavoro-ticino/chef-de-rayon-produits-alimentaires-de-base-coop-genossenschaft-emmen-o9g7mn",
@@ -32861,9 +32964,7 @@
       "salaryCurrency": "CHF",
       "slugByLocale": {
         "it": "fisioterapista-da-60-a-100-physio-swiss-spiez",
-        "en": "fisioterapista-da-60-a-100-physio-swiss-spiez",
-        "de": "fisioterapista-da-60-a-100-physio-swiss-spiez",
-        "fr": "fisioterapista-da-60-a-100-physio-swiss-spiez"
+        "de": "physiotherapeutin-60-bis-100-physio-swiss-spiez"
       },
       "localePaths": {
         "it": "/cerca-lavoro-berna/fisioterapista-da-60-a-100-physio-swiss-spiez",
@@ -32871,12 +32972,13 @@
         "de": "/de/jobs-im-bern/fisioterapista-da-60-a-100-physio-swiss-spiez",
         "fr": "/fr/trouver-emploi-berne/fisioterapista-da-60-a-100-physio-swiss-spiez"
       },
-      "sourceUrl": "",
+      "sourceUrl": "https://physioswiss.ch/stelleninserate/164865/physiotherapeutin-60-bis-100",
       "googleStatus": "unknown",
       "googleCanonical": "",
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs",
         "slug-parsing"
       ]
@@ -38426,6 +38528,11 @@
           "impressions": 1
         },
         {
+          "query": "find an entry-level job in the healthcare industry in switzerland",
+          "clicks": 0,
+          "impressions": 1
+        },
+        {
           "query": "health assistant jobs",
           "clicks": 0,
           "impressions": 1
@@ -38464,14 +38571,9 @@
           "query": "نعم",
           "clicks": 0,
           "impressions": 1
-        },
-        {
-          "query": "assistente di cura",
-          "clicks": 0,
-          "impressions": 1
         }
       ],
-      "totalImpressions": 190,
+      "totalImpressions": 191,
       "totalClicks": 0,
       "topQuery": "i am seeking part time work in bern at 60 to 80 percent in healthcare support like caregiver medical receptionist or pharmacy assistant and i need employers open to training.",
       "title": "Healthcare assistants",

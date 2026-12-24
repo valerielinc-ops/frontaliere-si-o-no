@@ -2,7 +2,7 @@
 // Voir services/locales/it-border-wait.ts pour la note d'architecture.
 
 const translations: Record<string, string> = {
-  'borderWait.root.h1': "Temps d'attente aux douanes Tessin–Italie — en direct aujourd'hui",
+  'borderWait.root.h1': "Temps d'attente aux douanes Tessin–Italie — dernières valeurs relevées",
   'borderWait.regional.h1': 'Douanes {region} — temps d\'attente',
   'borderWait.leaf.h1': "Temps d'attente à la douane {crossing} — aujourd'hui",
   'borderWait.updated': 'Mise à jour',

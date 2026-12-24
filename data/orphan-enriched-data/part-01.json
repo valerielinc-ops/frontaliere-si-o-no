@@ -4923,10 +4923,10 @@
         "fr": "apprentissage-en-tant-que-specialiste-du-commerce-de-detail-efz-lebensmittel-volg-lichtensteig"
       },
       "localePaths": {
-        "it": "/cerca-lavoro-argovia/apprenticeship-as-a-retail-specialist-efz-lebensmittel-volg-lichtensteig",
-        "en": "/en/find-jobs-aargau/apprenticeship-as-a-retail-specialist-efz-lebensmittel-volg-lichtensteig",
+        "it": "/cerca-lavoro-san-gallo/apprenticeship-as-a-retail-specialist-efz-lebensmittel-volg-lichtensteig",
+        "en": "/en/find-jobs-st-gallen/apprenticeship-as-a-retail-specialist-efz-lebensmittel-volg-lichtensteig",
         "de": "/de/jobs-im-st-gallen/apprenticeship-as-a-retail-specialist-efz-lebensmittel-volg-lichtensteig",
-        "fr": "/fr/trouver-emploi-argovie/apprenticeship-as-a-retail-specialist-efz-lebensmittel-volg-lichtensteig"
+        "fr": "/fr/trouver-emploi-saint-gall/apprenticeship-as-a-retail-specialist-efz-lebensmittel-volg-lichtensteig"
       },
       "sourceUrl": "",
       "googleStatus": "unknown",
@@ -47658,17 +47658,17 @@
           "impressions": 7
         },
         {
+          "query": "posti di lavoro locarno",
+          "clicks": 0,
+          "impressions": 7
+        },
+        {
           "query": "addetto alle vendite lugano",
           "clicks": 0,
           "impressions": 6
         },
         {
           "query": "locarno offerte di lavoro",
-          "clicks": 0,
-          "impressions": 6
-        },
-        {
-          "query": "posti di lavoro locarno",
           "clicks": 0,
           "impressions": 6
         },
@@ -47708,7 +47708,7 @@
           "impressions": 3
         }
       ],
-      "totalImpressions": 265,
+      "totalImpressions": 272,
       "totalClicks": 5,
       "topQuery": "lavoro locarno",
       "title": "locarno",
@@ -49548,7 +49548,7 @@
         {
           "query": "job offers",
           "clicks": 0,
-          "impressions": 61
+          "impressions": 64
         },
         {
           "query": "jobs lugano",
@@ -49631,7 +49631,7 @@
           "impressions": 8
         }
       ],
-      "totalImpressions": 1133,
+      "totalImpressions": 1138,
       "totalClicks": 6,
       "topQuery": "full time jobs near me",
       "title": "lugano",
@@ -49685,32 +49685,37 @@
         {
           "query": "offre d'emploi lugano",
           "clicks": 0,
-          "impressions": 52
+          "impressions": 54
         },
         {
           "query": "offre d'emploi tessin",
           "clicks": 0,
-          "impressions": 44
+          "impressions": 45
         },
         {
           "query": "emploi lugano",
           "clicks": 0,
-          "impressions": 40
+          "impressions": 41
         },
         {
           "query": "stellen lugano",
           "clicks": 0,
-          "impressions": 25
+          "impressions": 28
         },
         {
           "query": "agence de recrutement lugano",
           "clicks": 0,
-          "impressions": 22
+          "impressions": 23
         },
         {
           "query": "agence interim tessin",
           "clicks": 0,
-          "impressions": 15
+          "impressions": 16
+        },
+        {
+          "query": "stellenangebot lugano",
+          "clicks": 0,
+          "impressions": 8
         },
         {
           "query": "agence d'intérim à lugano",
@@ -49724,11 +49729,6 @@
         },
         {
           "query": "agence pour l emploi lugano",
-          "clicks": 0,
-          "impressions": 6
-        },
-        {
-          "query": "stellenangebot lugano",
           "clicks": 0,
           "impressions": 6
         },
@@ -49773,7 +49773,7 @@
           "impressions": 2
         }
       ],
-      "totalImpressions": 471,
+      "totalImpressions": 482,
       "totalClicks": 0,
       "topQuery": "recrutement lugano",
       "title": "lugano",
@@ -49817,7 +49817,7 @@
         {
           "query": "frontaliere ticino offerte di lavoro",
           "clicks": 4,
-          "impressions": 121
+          "impressions": 123
         },
         {
           "query": "lavoro ticino",
@@ -49915,7 +49915,7 @@
           "impressions": 4
         }
       ],
-      "totalImpressions": 470,
+      "totalImpressions": 473,
       "totalClicks": 8,
       "topQuery": "frontaliere ticino offerte di lavoro",
       "title": "lugano",
@@ -62184,9 +62184,9 @@
       "salaryMin": 0,
       "salaryCurrency": "CHF",
       "slugByLocale": {
-        "it": "physiotherapeute-diplome-e-equipe-medecine-interne-40-100-physio-swiss-vallese",
-        "en": "physiotherapeute-diplome-e-equipe-medecine-interne-40-100-physio-swiss-vallese",
-        "de": "physiotherapeute-diplome-e-equipe-medecine-interne-40-100-physio-swiss-vallese",
+        "it": "fisioterapista-diplomato-a-team-medicina-interna-40-100-physio-swiss-vallese",
+        "en": "qualified-physiotherapist-internal-medicine-team-40-100-physio-swiss-vallese",
+        "de": "physiotherapeutdiploleme-e-interne-medizinische-ausrustung-40-100-physio-swiss-2501-biel",
         "fr": "physiotherapeute-diplome-e-equipe-medecine-interne-40-100-physio-swiss-vallese"
       },
       "localePaths": {
@@ -62195,12 +62195,13 @@
         "de": "/de/jobs-im-wallis/physiotherapeute-diplome-e-equipe-medecine-interne-40-100-physio-swiss-vallese",
         "fr": "/fr/trouver-emploi-valais/physiotherapeute-diplome-e-equipe-medecine-interne-40-100-physio-swiss-vallese"
       },
-      "sourceUrl": "",
+      "sourceUrl": "https://physioswiss.ch/stelleninserate/164777/physiotherapeute-diplomee-equipe-medecine-interne-40-100",
       "googleStatus": "unknown",
       "googleCanonical": "",
       "lastCrawlTime": "",
       "source": [
         "gsc",
+        "slug-registry",
         "all-known-slugs"
       ]
     },

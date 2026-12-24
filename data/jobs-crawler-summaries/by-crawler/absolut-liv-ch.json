@@ -1,9 +1,9 @@
 {
   "key": "absolut-liv-ch",
   "label": "absolutLIV AG",
-  "generatedAt": "2026-12-23T14:59:34.023Z",
+  "generatedAt": "2026-12-23T23:28:31.185Z",
   "total": 1,
-  "discovered": 94,
+  "discovered": 95,
   "parsed": 3,
   "lastFetchOutcome": null,
   "fetchReceipt": {
@@ -12,7 +12,7 @@
       "https://absolut-liv.ch/jobs"
     ],
     "phase": "detail",
-    "pages": 98,
+    "pages": 99,
     "httpStatuses": [
       {
         "status": 200,
@@ -29,6 +29,10 @@
       {
         "status": 200,
         "url": "https://absolut-liv.ch/impressum"
+      },
+      {
+        "status": 200,
+        "url": "https://absolut-liv.ch/jobs/2240-100124-3-1"
       },
       {
         "status": 200,
@@ -209,10 +213,6 @@
       {
         "status": 200,
         "url": "https://absolut-liv.ch/jobs/2240-100002-57-1"
-      },
-      {
-        "status": 200,
-        "url": "https://absolut-liv.ch/jobs/2240-100186-5-1"
       }
     ],
     "listingTerminalStatus": 200,
@@ -224,22 +224,23 @@
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
   "written": 1,
-  "detailCandidates": 94,
+  "detailCandidates": 95,
   "detailGone": 0,
   "detailRejected": 7,
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 0,
-  "removedCount": 1,
+  "newCount": 0,
+  "updatedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 112516,
-  "avgDurationMs": 112516,
+  "durationMs": 111669,
+  "avgDurationMs": 111669,
   "durationHistory": [
-    112516
+    111669
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "absolut-liv-ch-14d539cad020",
       "slug": "marketing-personlichkeit-sea-mediaplanung-region-basel-basel-absolut-liv-ch-ch",
@@ -252,7 +253,7 @@
       "url": "https://absolut-liv.ch/jobs/2240-100025-5-1",
       "source": "absolutLIV AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:59:29.004Z",
+      "crawledAt": "2026-12-23T23:28:28.249Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -275,7 +276,7 @@
       "salaryMax": 112000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:59:29.004Z",
+      "validThrough": "2027-01-22T23:28:28.249Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-23T14:59:29.004Z",
       "_qualityScore": 84,
@@ -287,54 +288,7 @@
       }
     }
   ],
-  "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "absolut-liv-ch-cf0aca84dde6",
-      "slug": "responsabile-dell-assistenza-clienti-80-100-regione-di-olten-absolutliv-ag-olten",
-      "company": "absolutLIV AG",
-      "companyKey": "absolut-liv-ch",
-      "companyDomain": "absolut-liv.ch",
-      "title": "Führungspersönlichkeit im Kundensupport 80 - 100% Region Olten",
-      "location": "Olten",
-      "canton": "SO",
-      "url": "https://absolut-liv.ch/jobs/2240-100038-38-1",
-      "source": "absolutLIV AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:15:07.546Z",
-      "addressLocality": "Olten",
-      "addressRegion": "SO",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "4600",
-      "streetAddress": "Olten",
-      "category": "Risorse Umane",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "1840-12-31",
-      "postedDate": "1840-12-31",
-      "postingDateSource": "reported",
-      "applyUrl": "https://absolut-liv.ch/jobs/2240-100038-38-1",
-      "firstSeenAt": "2026-12-19T01:47:23.647Z",
-      "salaryMin": 94500,
-      "salaryMax": 143000,
-      "salarySource": "estimated",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:15:07.546Z",
-      "validThroughSource": "last-observed-window",
-      "_qualityScore": 93,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 18,
-        "translation": 25,
-        "completeness": 25
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
+  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
 }

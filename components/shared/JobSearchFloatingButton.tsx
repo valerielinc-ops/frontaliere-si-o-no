@@ -18,15 +18,43 @@ const JOB_BOARD_PATH_PREFIXES = [
   JOB_BOARD_PREFIX_LEGACY_DE,
 ].map((prefix) => prefix.toLowerCase());
 
-function useFloatingButtonBlocked(): boolean {
-  const [blocked, setBlocked] = useState(
-    () => hasActiveSlot() || hasVisibleBottomOverlay(),
-  );
+const CHECK_EVERY_MS = 250;
+
+/**
+ * The check reads styles and boxes, and the observer hears every change of the
+ * page. Run on each of them it recomputed the layout in the middle of whatever
+ * the reader had just tapped; run in a task after the next frame it reads what
+ * the browser has already computed. It also searches the whole document, so a
+ * page that keeps changing gets one check for all the changes of a quarter of
+ * a second.
+ */
+function afterNextFrame(run: () => void): { schedule: () => void; cancel: () => void } {
+  let frame = 0;
+  let task: ReturnType<typeof setTimeout> | undefined;
+  return {
+    schedule: () => {
+      if (frame) return;
+      frame = window.requestAnimationFrame(() => {
+        task = setTimeout(() => { frame = 0; run(); }, CHECK_EVERY_MS);
+      });
+    },
+    cancel: () => {
+      window.cancelAnimationFrame(frame);
+      clearTimeout(task);
+      frame = 0;
+    },
+  };
+}
+
+function useFloatingButtonBlocked(enabled: boolean): boolean {
+  // Hidden until the first check: it starts with a page already laid out.
+  const [blocked, setBlocked] = useState(true);
 
   useEffect(() => {
-    const sync = () => {
+    if (!enabled) return undefined;
+    const { schedule: sync, cancel } = afterNextFrame(() => {
       setBlocked(hasActiveSlot() || hasVisibleBottomOverlay());
-    };
+    });
 
     sync();
     const unsubscribe = subscribe(sync);
@@ -43,11 +71,12 @@ function useFloatingButtonBlocked(): boolean {
     window.addEventListener('resize', sync, { passive: true });
 
     return () => {
+      cancel();
       unsubscribe();
       observer?.disconnect();
       window.removeEventListener('resize', sync);
     };
-  }, []);
+  }, [enabled]);
 
   return blocked;
 }
@@ -74,9 +103,10 @@ export function buildJobSearchHref(locale: Locale): string {
 const JobSearchFloatingButton: React.FC = () => {
   const { t, locale } = useTranslation();
   const pathname = typeof window !== 'undefined' ? window.location.pathname : '';
-  const blocked = useFloatingButtonBlocked();
+  const onJobBoard = isJobBoardPath(pathname);
+  const blocked = useFloatingButtonBlocked(!onJobBoard);
 
-  if (isJobBoardPath(pathname) || blocked) return null;
+  if (onJobBoard || blocked) return null;
 
   const label = t(
     'jobBoard.homeCta.mobile.title',

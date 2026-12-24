@@ -50,6 +50,7 @@ import { articleSourceDate, articleSchemaDates, compareArticleSourceDates } from
 import { resolveArticleAdDensity, inlineSlotIndex, STANDARD_ARTICLE_AD_DENSITY, AD_ELIGIBLE_MIN_WORDS, AD_ELIGIBLE_MIN_CHARS, type ArticleAdDensityProfile } from '@/services/articleAdDensity';
 import { collectArticleBodySegments, countArticleBodyChars, countArticleBodyWords } from '@/services/articleBodySegments';
 import { extractArticleEditorialSummary } from '@/packages/articles/engine/shared/articleEditorialSummary';
+import ArticleBreadcrumbs from '@/components/community/ArticleBreadcrumbs';
 import { ARTICLE_LAYOUT_STYLE, ARTICLE_LAYOUT_VERSION, claimArticleLayoutExposure, isArticleLayoutTreatment, resolveArticleLayoutExposure } from '@/packages/articles/engine/shared/articleLayoutExperiment';
 import { isAdStraddleBlock, isListBlock, isTableBlock, LIST_ITEM_RE, TABLE_SEPARATOR_RE } from '@/services/adPlacement';
 import { CDN_BLOG_BASE } from '@/services/seo/blogImageCdn';
@@ -116,6 +117,8 @@ import { generateInitialsLogo } from '@/services/logoService';
 import { cdnImageUrl } from '@/services/cdnImageBase';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
 import { normalizeTrendingArticleEntries, type TrendingArticleEntry } from '@/services/trendingArticlePayload';
+import { StaticPageView, useStaticPageFrame } from '@/components/shared/StaticPageFrame';
+import { ARTICLE_HUB_CARD_LIMIT } from '@/packages/articles/engine/shared/articleHubCardBudget.mjs';
 const LeadMagnetCTA = lazyRetry(() => import('@/components/shared/LeadMagnetCTA'));
 const ConsultingCTA = lazyRetry(() => import('@/components/calculator/ConsultingCTA').then(m => ({ default: m.ConsultingCTA })));
 const PreferredSourceCTA = lazyRetry(() => import('@/components/shared/PreferredSourceCTA'));
@@ -898,7 +901,10 @@ export function extractHeadings(bodySegments: string[]): TocHeading[] {
  return headings;
 }
 
-const ARTICLES_PER_PAGE = 7; // 1 hero + 6 grid cards
+// Same count as the served hub: hydration must not take cards (and links) away.
+const ARTICLES_PER_PAGE = ARTICLE_HUB_CARD_LIMIT; // 1 hero + 15 grid cards
+/** Each probe is a request for a whole article page: the newest few, not the page of cards. */
+const PUBLICATION_PROBE_LIMIT = 7;
 
 type ResponsiveImageSet = {
  thumbWebp: string;
@@ -1336,6 +1342,7 @@ function BlogArticlesContent({
  const nav = useNavigation();
  const { t } = useTranslation();
  const [locale] = useLocale();
+ const staticPageFrame = useStaticPageFrame();
  const [blogReady, setBlogReady] = useState(false);
  const bodyRequestKey = selectedArticle ? `${section}:${locale}:${selectedArticle}` : null;
  const [readyBody, setReadyBody] = useState<{ key: string; source: 'loaded' | 'legacy'; path: string } | null>(null);
@@ -1402,13 +1409,6 @@ function BlogArticlesContent({
    setCurrentPage(page);
   }
  }, [section, page]);
- const [gridRevealCount, setGridRevealCount] = useState(() => {
- if (typeof window === 'undefined') return 2;
- const w = window.innerWidth;
- if (w < 640) return 4;
- if (w < 1024) return 8;
- return 9;
- });
  const [imageFallbackMap, setImageFallbackMap] = useState<Record<string, true>>({});
 
  // Reading progress bar state
@@ -1656,9 +1656,9 @@ function BlogArticlesContent({
 
    setArticles(admitted(merged));
    if (publication) {
-    const prefix = [...merged].sort(compareArticleSourceDates).slice(0, ARTICLES_PER_PAGE);
+    const prefix = [...merged].sort(compareArticleSourceDates).slice(0, PUBLICATION_PROBE_LIMIT);
     const unverifiedPaths = [...new Set(prefix.filter((article) => !established(article)).map(swissArticlePath))];
-    // Verify at most the initial visible cards, two requests at a time.
+    // Verify at most the newest cards, two requests at a time.
     for (let offset = 0; offset < unverifiedPaths.length && !cancelled; offset += 2) {
      await Promise.all(unverifiedPaths.slice(offset, offset + 2).map(async (path) => {
       if (await hasVerifiedPublishedArticleDocument(path, 'it', publicationAbort.signal) && !cancelled) {
@@ -2103,24 +2103,6 @@ function BlogArticlesContent({
  setImageFallbackMap(prev => (prev[imagePath] ? prev : { ...prev, [imagePath]: true }));
  }, []);
 
- // Track viewport for mobile-first performance tuning on hub list.
- useEffect(() => {
- let rafId = 0;
- const updateViewport = () => {
- cancelAnimationFrame(rafId);
- rafId = requestAnimationFrame(() => {
- const w = window.innerWidth;
- // Keep initial above-the-fold payload tiny on mobile.
- if (w < 640) setGridRevealCount(4);
- else if (w < 1024) setGridRevealCount(8);
- else setGridRevealCount(9);
- });
- };
- updateViewport();
- window.addEventListener('resize', updateViewport);
- return () => { window.removeEventListener('resize', updateViewport); cancelAnimationFrame(rafId); };
- }, []);
-
  const filteredArticles = useMemo(() => {
  const sectionArticles = isCantonArticleSection(section)
   ? articles.filter(article => cantonRuntimeIds.has(article.id))
@@ -2231,14 +2213,6 @@ function BlogArticlesContent({
  setListPage(1);
  setMobileArticleLimit(ARTICLES_PER_PAGE);
  };
-
- // Reset progressive reveal when user changes page/category.
- useEffect(() => {
- const w = typeof window !== 'undefined' ? window.innerWidth : 375;
- if (w < 640) setGridRevealCount(4);
- else if (w < 1024) setGridRevealCount(8);
- else setGridRevealCount(9);
- }, [currentPage, selectedCategory]);
 
  // Category stats for the list-view header (must be above early returns to maintain stable hook order)
  const categoryStats = useMemo(() => {
@@ -2509,7 +2483,10 @@ function BlogArticlesContent({
  // pending without suppressing the accessible loading contract.
 
  // ── Loading blog translations ──────────────────────
- if (!blogReady) {
+ // The served cards stay until the live list is complete: articles published
+ // after this bundle would otherwise push the first cards down.
+ const servedCardsStandIn = !selectedArticle && !!staticPageFrame?.view && !registryAttemptComplete;
+ if (!blogReady || servedCardsStandIn) {
  if (selectedArticle) {
   const copy = ARTICLE_BODY_LOAD_COPY[locale];
   if (!selectedArticleObj && (bodyLoadIssue || registryAttemptComplete)) {
@@ -2532,7 +2509,9 @@ function BlogArticlesContent({
   );
  }
  return (
- <div className="min-h-[80vh] space-y-6 p-4">
+ <StaticPageView
+ fallback={(
+ <div key="list-loading" className="min-h-[80vh] space-y-6 p-4">
  {/* Skeleton hero card */}
  <div className="rounded-2xl overflow-hidden bg-surface-raised animate-pulse h-64 sm:h-80" />
  {/* Skeleton article grid — matches real layout: 6 cards with image h-40 + content ~120px */}
@@ -2542,6 +2521,8 @@ function BlogArticlesContent({
  ))}
  </div>
  </div>
+ )}
+ />
  );
  }
 
@@ -2801,15 +2782,12 @@ function BlogArticlesContent({
  aria-label={t('blog.toc.readingProgress')}
  />
 
- {/* Back button — prominent */}
- <button
- onClick={handleBackToList}
- className="mb-6 inline-flex items-center gap-2 px-4 py-2 min-h-[44px] bg-surface border border-edge rounded-xl text-sm font-semibold text-body hover:bg-surface-raised transition-colors shadow-sm"
- aria-label={t('blog.backToList')}
- >
- <ArrowLeft size={16} />
- {t('blog.backToList')}
- </button>
+ <ArticleBreadcrumbs
+  section={section}
+  locale={locale}
+  title={t(`blog.article.${article.id}.title`)}
+  onSectionClick={handleBackToList}
+ />
 
  {/* 3-column grid: left rail | article | right rail. The article adds a
      compact 160px rail tier at 1200–1279px, keeps the existing 180px tier at
@@ -3594,15 +3572,15 @@ function BlogArticlesContent({
  // CLS fix (Phase 6 — 2026-05-18): reserve min-height to absorb the
  // async articles-load reflow that Lighthouse desktop attributed score 0.17
  // to this container on /articoli-frontaliere/.
- <div className="max-w-5xl mx-auto space-y-6 min-h-[640px]">
+ <div key="list" className="max-w-5xl mx-auto space-y-6 min-h-[640px]">
  {/* Header with stats hook */}
- <div className="text-center mb-2">
+ {!staticPageFrame?.heading && <div className="text-center mb-2">
  <h1 className="text-2xl sm:text-3xl font-bold font-display text-strong mb-2 flex items-center justify-center gap-2">
  <BookOpen size={28} className="text-accent" />
  {isCantonArticleSection(section) ? cantonSectionLabel(section, locale) : t('blog.title')}
  </h1>
  <p className="text-subtle">{isCantonArticleSection(section) ? cantonSectionSubtitle(section, locale) : t('blog.subtitle')}</p>
- </div>
+ </div>}
 
  {/* Stats bar — gives immediate sense of depth and freshness */}
  {articles.length > 0 && (
@@ -3715,7 +3693,7 @@ function BlogArticlesContent({
  {/* Article grid — newspaper 3-column layout */}
  {pageArticles.length > 1 && (
  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 [content-visibility:auto] [contain-intrinsic-size:auto_600px]" aria-live="polite">
- {pageArticles.slice(1, isMobile ? undefined : 1 + gridRevealCount).map((article, idx) => (
+ {pageArticles.slice(1).map((article, idx) => (
  <Fragment key={article.id}>
  <a
  href={buildPath(buildArticleLinkRoute(article.id))}
@@ -3813,18 +3791,6 @@ function BlogArticlesContent({
  )}
  </Fragment>
  ))}
- </div>
- )}
-
- {/* Progressive reveal under the fold (desktop only — mobile uses infinite scroll) */}
- {!isMobile && pageArticles.length > 1 && gridRevealCount < (pageArticles.length - 1) && (
- <div className="flex justify-center mt-2">
- <button
- onClick={() => setGridRevealCount(pageArticles.length - 1)}
- className="px-4 py-2 rounded-lg text-sm font-semibold bg-surface border border-edge text-body hover:bg-surface-raised transition-colors"
- >
- {t('blog.readMore')}
- </button>
  </div>
  )}
 

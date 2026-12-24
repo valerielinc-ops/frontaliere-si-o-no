@@ -49,6 +49,7 @@ import { fmtMinutes } from '@/services/borderWaitFormat';
 import { slugifyCrossingName } from '@/services/borderCrossingSlug';
 import { getMunicipalityNames, findMunicipality } from '@/data/municipalities';
 import { calculateSimulation } from '@/services/calculationService';
+import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
 import { useExchangeRate } from '@/services/exchangeRateService';
 import { DEFAULT_INPUTS } from '@/constants';
 import type { SimulationInputs } from '@/types';
@@ -734,6 +735,7 @@ const UserProfile: React.FC = () => {
  ...profilePartial,
  annualIncomeCHF: salary,
  customExchangeRate: fxRate,
+ ticinoWithholdingTaxYear: defaultTicinoCalculatorTaxYear(),
  };
  return calculateSimulation(simInputs);
  } catch {

@@ -646,6 +646,20 @@ const PAST_EVENT_NOTICE: Record<Locale, string> = {
   fr: 'Cet événement a déjà eu lieu — les informations ci-dessous ne sont conservées qu\'à titre de référence.',
 };
 
+/** Lead of the notice above, and the way out it offers to the upcoming events. */
+const PAST_EVENT_LABELS: Record<Locale, { ended: string; upcoming: string }> = {
+  it: { ended: 'Evento concluso.', upcoming: 'Vedi i prossimi eventi' },
+  en: { ended: 'Event ended.', upcoming: 'See upcoming events' },
+  de: { ended: 'Veranstaltung beendet.', upcoming: 'Kommende Veranstaltungen ansehen' },
+  fr: { ended: 'Événement terminé.', upcoming: 'Voir les prochains événements' },
+};
+
+function renderPastEventNotice(locale: Locale, upcomingPath: string): string {
+  const { ended, upcoming } = PAST_EVENT_LABELS[locale];
+  // `s-01ocQJ` is the amber callout atom of seo-static.css; `ev-past` has no rule of its own.
+  return `<p class="ev-past s-01ocQJ"><strong>${esc(ended)}</strong> ${esc(PAST_EVENT_NOTICE[locale])} <a class="ev-lnk" href="${upcomingPath}">${esc(upcoming)} →</a></p>`;
+}
+
 const EVENT_LIST_INFEED_AFTER = 12;
 const EVENT_LIST_INFEED_MARKER = '<!-- EVENTS_LIST_INFEED -->';
 const EVENT_AD_LABEL: Record<Locale, string> = {
@@ -4515,7 +4529,7 @@ export function renderEventDetailPage(params: {
       ${description ? `<p class="ev-p-sm3">${esc(description)}</p>` : ''}
     </header>
 
-    ${isPast ? `<p class="ev-past">${esc(PAST_EVENT_NOTICE[locale])}</p>` : ''}
+    ${isPast ? renderPastEventNotice(locale, sameComuneEvents.length > 0 ? comunePath : nationalIndexPath(locale)) : ''}
 
     ${renderEventsJourney(locale, canton, canonicalPath)}
 

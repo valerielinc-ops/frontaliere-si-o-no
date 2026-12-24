@@ -1,7 +1,7 @@
 {
   "key": "atec-personal",
   "label": "ATEC Personal AG",
-  "generatedAt": "2026-12-23T13:55:20.893Z",
+  "generatedAt": "2026-12-23T21:08:30.958Z",
   "total": 5,
   "discovered": 5,
   "parsed": 5,
@@ -58,10 +58,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 5,
-  "durationMs": 25038,
-  "avgDurationMs": 25038,
+  "durationMs": 19194,
+  "avgDurationMs": 19194,
   "durationHistory": [
-    25038
+    19194
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -79,7 +79,7 @@
       "url": "https://atec-personal.ch/stellenangebot/schreiner-allrounder-80-100-a-3185-schmitten-fr/c7a1cdf8-2bb1-4b95-b834-a0457751086a",
       "source": "ATEC Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:55:09.353Z",
+      "crawledAt": "2026-12-23T21:08:26.517Z",
       "addressLocality": "Schmitten FR",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -102,7 +102,7 @@
       "salaryMax": 116500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T13:55:09.353Z",
+      "validThrough": "2027-03-15T21:08:26.517Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -124,7 +124,7 @@
       "url": "https://atec-personal.ch/stellenangebot/zeichner-efz-fachrichtung-architektur-80-100-a-3178-boesingen/99a3ab56-0938-4f49-bec5-392a3229310c",
       "source": "ATEC Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:55:09.349Z",
+      "crawledAt": "2026-12-23T21:08:26.516Z",
       "addressLocality": "Bösingen",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -147,7 +147,7 @@
       "salaryMax": 116500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T13:55:09.349Z",
+      "validThrough": "2027-03-15T21:08:26.516Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -169,7 +169,7 @@
       "url": "https://atec-personal.ch/stellenangebot/geschaeftsleiter-in-100-3186-duedingen/06315ddb-ecb5-4685-8792-472e32499f1a",
       "source": "ATEC Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:55:09.347Z",
+      "crawledAt": "2026-12-23T21:08:26.515Z",
       "addressLocality": "Düdingen",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -203,7 +203,7 @@
         "streetAddressSource": "zefix-registry"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-27T13:55:09.347Z",
+      "validThrough": "2027-02-27T21:08:26.515Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -225,7 +225,7 @@
       "url": "https://atec-personal.ch/stellenangebot/sachbearbeiter-in-export-80-100-region-fribourg/64f9a2b5-8931-4ce4-afdb-ac75157d91f9",
       "source": "ATEC Personal AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:55:09.344Z",
+      "crawledAt": "2026-12-23T21:08:26.514Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -248,7 +248,7 @@
       "postalCode": "1700",
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-27T13:55:09.344Z",
+      "validThrough": "2027-02-27T21:08:26.514Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -270,7 +270,7 @@
       "url": "https://atec-personal.ch/stellenangebot/export-specialist-80-100-fribourg/84772793-50f6-4d0f-bbd4-e836049d9668",
       "source": "ATEC Personal AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:55:09.341Z",
+      "crawledAt": "2026-12-23T21:08:26.513Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -293,7 +293,7 @@
       "salarySource": "estimated",
       "postalCode": "1700",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-27T13:55:09.341Z",
+      "validThrough": "2027-02-27T21:08:26.513Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -304,5 +304,5 @@
       }
     }
   ],
-  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
+  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
 }

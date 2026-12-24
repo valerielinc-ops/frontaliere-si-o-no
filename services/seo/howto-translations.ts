@@ -27,8 +27,8 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  description: "Step-by-step guide to calculating your net salary as a cross-border worker using the free tax simulator from Frontaliere Ticino.",
  steps: [
  { name: "Enter your annual gross salary", text: "Enter your annual gross salary in CHF in the designated field." },
- { name: "Select marital status and children", text: "Choose your marital status (single, married, single parent) and number of children to determine the correct tax table (A, B, C or H)." },
- { name: "Choose old or new cross-border worker status", text: "Indicate whether you were hired before or after 17 July 2023 and whether you live within or beyond 20 km from the Swiss border." },
+ { name: "Select marital status and children", text: "Choose your marital status (single, married, single parent) and number of children. They decide the tax table: A, B, C or H for old cross-border workers, R, S, T or U for new ones." },
+ { name: "Choose old or new cross-border worker status", text: "Enter your tax status: you count as an old cross-border worker if you worked in Ticino, Graubünden or Valais between 31 December 2018 and 17 July 2023, lived in a listed Italian municipality and, as a rule, returned home every day. The date of your latest contract is not enough." },
  { name: "Analyze the results", text: "View the breakdown of withholding tax, social contributions (AVS, AC, LAA, LPP), any Italian IRPEF, and your monthly net salary in CHF and EUR." }
  ]
  },
@@ -37,8 +37,8 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  description: "Schritt-fuer-Schritt-Anleitung zur Berechnung Ihres Nettogehalts als Grenzgaenger mit dem kostenlosen Steuersimulator von Frontaliere Ticino.",
  steps: [
  { name: "Geben Sie Ihr Jahresbruttgehalt ein", text: "Geben Sie Ihr Jahresbruttogehalt in CHF in das vorgesehene Feld ein." },
- { name: "Familienstand und Kinder waehlen", text: "Waehlen Sie Ihren Familienstand (ledig, verheiratet, alleinerziehend) und die Anzahl der Kinder, um die richtige Steuertabelle (A, B, C oder H) zu bestimmen." },
- { name: "Alten oder neuen Grenzgaengerstatus waehlen", text: "Geben Sie an, ob Sie vor oder nach dem 17. Juli 2023 eingestellt wurden und ob Sie innerhalb oder ausserhalb von 20 km von der Schweizer Grenze wohnen." },
+ { name: "Zivilstand und Kinder wählen", text: "Wählen Sie Ihren Zivilstand (ledig, verheiratet, alleinerziehend) und die Anzahl der Kinder. Davon hängt der Tarif ab: A, B, C oder H für alte Grenzgänger, R, S, T oder U für neue." },
+ { name: "Alten oder neuen Grenzgängerstatus wählen", text: "Geben Sie Ihren Steuerstatus an: Alter Grenzgänger ist, wer zwischen dem 31. Dezember 2018 und dem 17. Juli 2023 im Tessin, in Graubünden oder im Wallis gearbeitet, in einer italienischen Gemeinde der Liste gewohnt hat und in der Regel täglich zurückgekehrt ist. Das Datum des letzten Vertrags genügt nicht." },
  { name: "Ergebnisse analysieren", text: "Sehen Sie die Aufschluesselung von Quellensteuer, Sozialabgaben (AHV, ALV, UVG, BVG), eventueller italienischer IRPEF und Ihrem monatlichen Nettogehalt in CHF und EUR." }
  ]
  },
@@ -47,8 +47,8 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  description: "Guide etape par etape pour calculer votre salaire net en tant que frontalier avec le simulateur fiscal gratuit de Frontaliere Ticino.",
  steps: [
  { name: "Saisissez votre salaire brut annuel", text: "Saisissez votre salaire brut annuel en CHF dans le champ prevu." },
- { name: "Selectionnez la situation familiale et les enfants", text: "Choisissez votre situation familiale (celibataire, marie(e), parent seul) et le nombre d'enfants pour determiner le bareme d'imposition correct (A, B, C ou H)." },
- { name: "Choisissez ancien ou nouveau frontalier", text: "Indiquez si vous avez ete embauche(e) avant ou apres le 17 juillet 2023 et si vous residez a moins ou plus de 20 km de la frontiere suisse." },
+ { name: "Sélectionnez la situation familiale et les enfants", text: "Choisissez votre situation familiale (célibataire, marié, parent seul) et le nombre d'enfants. Ils déterminent le barème : A, B, C ou H pour les anciens frontaliers, R, S, T ou U pour les nouveaux." },
+ { name: "Choisissez ancien ou nouveau frontalier", text: "Indiquez votre statut fiscal : est ancien frontalier celui qui a travaillé au Tessin, dans les Grisons ou en Valais entre le 31 décembre 2018 et le 17 juillet 2023, en habitant dans une commune italienne de la liste et en rentrant en principe chaque jour. La date du dernier contrat ne suffit pas." },
  { name: "Analysez les resultats", text: "Consultez le detail de l'impot a la source, des cotisations sociales (AVS, AC, LAA, LPP), de l'eventuel IRPEF italien et de votre salaire net mensuel en CHF et EUR." }
  ]
  }
@@ -61,7 +61,7 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  description: "Step-by-step guide to importing and registering an Italian vehicle in Switzerland",
  steps: [
  { name: "Swiss insurance", text: "Take out liability insurance with a Swiss insurance company" },
- { name: "Customs clearance", text: "Declare the vehicle at Swiss customs using form 18.44" },
+ { name: "Customs clearance", text: "Declare the vehicle at Swiss customs; for household effects use form 18.44" },
  { name: "MFK inspection", text: "Pass the Swiss technical inspection at the Traffic Office (Sezione della Circolazione)" },
  { name: "Registration", text: "Apply for Swiss cantonal license plates" },
  { name: "License conversion", text: "Convert your Italian driving license to a Swiss one within 12 months" }
@@ -72,7 +72,7 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  description: "Schritt-fuer-Schritt-Anleitung zur Einfuhr und Zulassung eines italienischen Fahrzeugs in der Schweiz",
  steps: [
  { name: "Schweizer Versicherung", text: "Schliessen Sie eine Haftpflichtversicherung bei einer Schweizer Versicherungsgesellschaft ab" },
- { name: "Verzollung", text: "Deklarieren Sie das Fahrzeug beim Schweizer Zoll mit dem Formular 18.44" },
+ { name: "Verzollung", text: "Deklarieren Sie das Fahrzeug beim Schweizer Zoll; als Uebersiedlungsgut mit dem Formular 18.44" },
  { name: "MFK-Pruefung", text: "Bestehen Sie die technische Pruefung beim Strassenverkehrsamt (Sezione della Circolazione)" },
  { name: "Zulassung", text: "Beantragen Sie die kantonalen Schweizer Kontrollschilder" },
  { name: "Fuehrerschein-Umtausch", text: "Tauschen Sie Ihren italienischen Fuehrerschein innerhalb von 12 Monaten in einen Schweizer um" }
@@ -83,7 +83,7 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  description: "Guide etape par etape pour importer et immatriculer un vehicule italien en Suisse",
  steps: [
  { name: "Assurance suisse", text: "Souscrire une assurance RC aupres d'une compagnie suisse" },
- { name: "Dedouanement", text: "Declarer le vehicule a la douane suisse avec le formulaire 18.44" },
+ { name: "Dedouanement", text: "Declarer le vehicule a la douane suisse; comme effet de demenagement avec le formulaire 18.44" },
  { name: "Controle MFK", text: "Reussir le controle technique suisse aupres de l'Office de la circulation" },
  { name: "Immatriculation", text: "Demander les plaques d'immatriculation cantonales suisses" },
  { name: "Conversion du permis", text: "Convertir votre permis de conduire italien en permis suisse dans les 12 mois" }
@@ -99,10 +99,10 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  steps: [
  { name: "Apply for the G Permit", text: "Apply for a G work permit from Canton Ticino. You need an employment contract and valid ID; in Ticino the copy must be certified by the Gendarmeria. Border zones no longer apply to EU/EFTA citizens." },
  { name: "Register with AIRE", text: "If you are moving to Switzerland, register with AIRE (Registry of Italians Residing Abroad) at the competent Italian consulate within 90 days." },
- { name: "Open a Swiss Bank Account", text: "Open a current account in Switzerland (PostFinance, Raiffeisen, UBS or Credit Suisse) to receive your salary in CHF." },
- { name: "Choose Health Insurance", text: "Choose between Swiss LAMal and Italian SSN (right of option). Compare premiums among the 14 health insurers available for Canton Ticino." },
+ { name: "Open a Swiss Bank Account", text: "Open a current account in Switzerland (for example with PostFinance, Raiffeisen or UBS) to receive your salary in CHF." },
+ { name: "Choose Health Insurance", text: "You have three months from the start of your job to ask the canton where you work for an exemption from LAMal and stay in the Italian health service. If you choose LAMal, compare the premiums for people who live in Italy." },
  { name: "Organize Daily Transport", text: "Plan your commute: car, TILO train, bus, or a combination. Check border crossing wait times and calculate commuting costs." },
- { name: "Understand the Tax Regime", text: "Learn about the applicable tax regime: withholding tax in Switzerland and, for new cross-border workers (from 17/07/2023), also IRPEF in Italy with a EUR 10,000 exemption." }
+ { name: "Understand the Tax Regime", text: "Everyone pays tax at source in Switzerland. New cross-border workers also declare the salary in Italy, with a €10,000 allowance and a credit for the Swiss tax. Old cross-border workers are taxed only in Switzerland." }
  ]
  },
  de: {
@@ -111,10 +111,10 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  steps: [
  { name: "G-Bewilligung beantragen", text: "Beantragen Sie die G-Arbeitsbewilligung beim Kanton Tessin. Sie benoetigen einen Arbeitsvertrag und einen gueltigen Ausweis; im Tessin muss die Kopie von der Gendarmerie beglaubigt werden. Fuer EU/EFTA-Buerger gelten keine Grenzzonen mehr." },
  { name: "Bei AIRE anmelden", text: "Wenn Sie in die Schweiz ziehen, melden Sie sich innerhalb von 90 Tagen beim zustaendigen italienischen Konsulat bei AIRE (Register der im Ausland lebenden Italiener) an." },
- { name: "Schweizer Bankkonto eroeffnen", text: "Eroeffnen Sie ein Girokonto in der Schweiz (PostFinance, Raiffeisen, UBS oder Credit Suisse), um Ihr Gehalt in CHF zu erhalten." },
- { name: "Krankenversicherung waehlen", text: "Waehlen Sie zwischen Schweizer KVG und italienischem SSN (Optionsrecht). Vergleichen Sie die Praemien der 14 im Kanton Tessin verfuegbaren Krankenkassen." },
+ { name: "Schweizer Bankkonto eröffnen", text: "Eröffnen Sie ein Konto in der Schweiz (zum Beispiel bei PostFinance, Raiffeisen oder UBS), um Ihren Lohn in CHF zu erhalten." },
+ { name: "Krankenversicherung wählen", text: "Sie haben drei Monate ab Stellenantritt, um beim Arbeitskanton die Befreiung von der KVG-Versicherungspflicht zu beantragen und im italienischen Gesundheitsdienst zu bleiben. Wählen Sie die Versicherung nach KVG, vergleichen Sie die Prämien für Personen mit Wohnsitz in Italien." },
  { name: "Taeglichen Transport organisieren", text: "Planen Sie Ihren Arbeitsweg: Auto, TILO-Zug, Bus oder eine Kombination. Pruefen Sie die Wartezeiten an den Grenzuebergaengen und berechnen Sie die Pendelkosten." },
- { name: "Steuerregime verstehen", text: "Informieren Sie sich ueber das geltende Steuerregime: Quellensteuer in der Schweiz und fuer neue Grenzgaenger (ab 17.07.2023) auch IRPEF in Italien mit einem Freibetrag von 10.000 EUR." }
+ { name: "Steuerregime verstehen", text: "Alle zahlen in der Schweiz Quellensteuer. Neue Grenzgänger deklarieren den Lohn auch in Italien, mit einem Freibetrag von 10'000 Euro und Anrechnung der Schweizer Steuer. Alte Grenzgänger werden nur in der Schweiz besteuert." }
  ]
  },
  fr: {
@@ -123,10 +123,10 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  steps: [
  { name: "Demander le permis G", text: "Demandez le permis de travail G aupres du Canton du Tessin. Vous avez besoin d'un contrat de travail et d'une piece d'identite valide ; au Tessin, la copie doit etre certifiee par la Gendarmerie. Les zones frontalieres ne s'appliquent plus aux citoyens UE/AELE." },
  { name: "S'inscrire a l'AIRE", text: "Si vous vous installez en Suisse, inscrivez-vous a l'AIRE (Registre des Italiens residant a l'etranger) aupres du consulat italien competent dans les 90 jours." },
- { name: "Ouvrir un compte bancaire suisse", text: "Ouvrez un compte courant en Suisse (PostFinance, Raiffeisen, UBS ou Credit Suisse) pour recevoir votre salaire en CHF." },
- { name: "Choisir l'assurance maladie", text: "Choisissez entre la LAMal suisse et le SSN italien (droit d'option). Comparez les primes parmi les 14 assureurs disponibles pour le Canton du Tessin." },
+ { name: "Ouvrir un compte bancaire suisse", text: "Ouvrez un compte courant en Suisse (par exemple chez PostFinance, Raiffeisen ou UBS) pour recevoir votre salaire en CHF." },
+ { name: "Choisir l'assurance maladie", text: "Vous avez trois mois dès le début de votre emploi pour demander au canton où vous travaillez l'exemption de la LAMal et rester dans le service de santé italien. Si vous choisissez la LAMal, comparez les primes pour les personnes domiciliées en Italie." },
  { name: "Organiser le transport quotidien", text: "Planifiez votre trajet domicile-travail : voiture, train TILO, bus ou combinaison. Verifiez les temps d'attente aux postes-frontieres et calculez les couts de pendulaire." },
- { name: "Comprendre le regime fiscal", text: "Renseignez-vous sur le regime fiscal applicable : impot a la source en Suisse et, pour les nouveaux frontaliers (a partir du 17/07/2023), egalement l'IRPEF en Italie avec une franchise de 10 000 EUR." }
+ { name: "Comprendre le régime fiscal", text: "Tout le monde paie l'impôt à la source en Suisse. Les nouveaux frontaliers déclarent aussi le salaire en Italie, avec un abattement de 10 000 euros et un crédit pour l'impôt suisse. Les anciens frontaliers sont imposés uniquement en Suisse." }
  ]
  }
  },
@@ -135,35 +135,35 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  "Compilare la Dichiarazione dei Redditi da Frontaliere": {
  en: {
  name: "Filing Tax Returns as a Cross-Border Worker",
- description: "Step-by-step guide to filing tax returns for cross-border workers between Switzerland and Italy: documents, deductions, deadlines and FAQ.",
+ description: "Step-by-step guide to tax returns for cross-border workers between Switzerland and Italy: documents, deductions, deadlines and FAQ.",
  steps: [
- { name: "Overview and tax regime", text: "Understand the applicable tax regime: 2026 new agreement with EUR 10,000 exemption for new cross-border workers, or old agreement for pre-2024 cross-border workers. Check if you need to use the Modello Redditi PF." },
- { name: "Gather documents", text: "Gather all required documents: Lohnausweis (salary certificate), LPP certificate, pillar 3a certificate, medical expense receipts, transport pass, health insurance certificate, CU." },
- { name: "Calculate deductions", text: "Calculate applicable deductions: transport expenses (max CHF 3,200), meals, LPP contributions, pillar 3a (max CHF 7,258), health insurance, child expenses, donations." },
- { name: "2026 tax deadlines", text: "Meet the deadlines: salary certificate (31/01), pre-filled CU (31/03), online pre-filled return (30/04), submit 730 (30/06), submit Redditi PF (30/09), IRPEF advance (30/11)." },
- { name: "Complete and submit", text: "Complete the Modello Redditi PF with section RC for employment income, section CE for tax credit on Swiss taxes, and section RW for monitoring the Swiss bank account." }
+ { name: "Overview and tax regime", text: "Check your status under the 2020 Italy-Switzerland Agreement and the transitional rules of Article 9. Your hiring date alone is not enough. For the Italian €10,000 allowance, check the conditions in Article 4 of Law 83/2023." },
+ { name: "Gather documents", text: "Gather the documents you need: Swiss salary certificate (Lohnausweis), pension fund certificate, pillar 3a certificate, receipts for medical expenses, transport pass, health insurance certificate and Certificazione Unica." },
+ { name: "Calculate deductions", text: "Keep the Italian return and the Swiss procedure apart. Check which deductions apply to your status and which documents you need. Cross-border workers under the Agreement cannot use subsequent ordinary assessment to deduct pillar 3a." },
+ { name: "2026 tax deadlines", text: "Deadlines in 2026: Certificazione Unica by 16 March, pre-filled return online from 30 April, form 730 by 30 September, form Redditi Persone fisiche by 2 November, second IRPEF advance by 30 November." },
+ { name: "Complete and submit", text: "In form 730, enter the salary in section C with code 4 and the credit for Swiss tax in line G4. In form Redditi Persone fisiche, use sections RC and CE." }
  ]
  },
  de: {
- name: "Steuererklaerung als Grenzgaenger ausfuellen",
- description: "Schritt-fuer-Schritt-Anleitung zur Steuererklaerung fuer Grenzgaenger zwischen der Schweiz und Italien: Dokumente, Abzuege, Fristen und FAQ.",
+ name: "Steuererklärung als Grenzgänger ausfüllen",
+ description: "Schritt-für-Schritt-Anleitung zur Steuererklärung für Grenzgänger zwischen der Schweiz und Italien: Unterlagen, Abzüge, Fristen und FAQ.",
  steps: [
- { name: "Ueberblick und Steuerregime", text: "Verstehen Sie das geltende Steuerregime: Neues Abkommen 2026 mit Freibetrag von 10.000 EUR fuer neue Grenzgaenger oder altes Abkommen fuer Grenzgaenger vor 2024. Pruefen Sie, ob Sie das Modello Redditi PF verwenden muessen." },
- { name: "Dokumente sammeln", text: "Sammeln Sie alle erforderlichen Dokumente: Lohnausweis, BVG-Bescheinigung, Saeulen-3a-Bescheinigung, Arztkosten-Belege, Transportabonnement, Krankenversicherungsbescheinigung, CU." },
- { name: "Abzuege berechnen", text: "Berechnen Sie die anwendbaren Abzuege: Transportkosten (max. CHF 3.200), Verpflegung, BVG-Beitraege, Saeule 3a (max. CHF 7.258), Krankenversicherung, Kinderkosten, Spenden." },
- { name: "Steuerfristen 2026", text: "Halten Sie die Fristen ein: Lohnausweis (31.01.), vorausgefuellte CU (31.03.), Online-Vorausfuellung (30.04.), 730 einreichen (30.06.), Redditi PF einreichen (30.09.), IRPEF-Vorauszahlung (30.11.)." },
- { name: "Ausfuellen und einreichen", text: "Fuellen Sie das Modello Redditi PF aus: Abschnitt RC fuer Arbeitseinkommen, Abschnitt CE fuer die Steuergutschrift auf Schweizer Steuern und Abschnitt RW fuer die Ueberwachung des Schweizer Bankkontos." }
+ { name: "Überblick und Steuerstatus", text: "Prüfen Sie Ihren Status nach dem Abkommen Italien-Schweiz von 2020 und den Übergangsregeln von Artikel 9. Das Einstellungsdatum allein genügt nicht. Für den italienischen Freibetrag von 10'000 Euro gelten die Voraussetzungen von Artikel 4 des Gesetzes 83/2023." },
+ { name: "Unterlagen sammeln", text: "Sammeln Sie die nötigen Unterlagen: Lohnausweis, Pensionskassenausweis, Bescheinigung der Säule 3a, Belege für Arztkosten, Abonnement für den Arbeitsweg, Krankenversicherungsnachweis und Certificazione Unica." },
+ { name: "Abzüge berechnen", text: "Trennen Sie die italienische Erklärung vom Schweizer Verfahren. Prüfen Sie, welche Abzüge für Ihren Status gelten und welche Belege nötig sind. Grenzgänger im Sinne des Abkommens können keine nachträgliche ordentliche Veranlagung beantragen, um die Säule 3a abzuziehen." },
+ { name: "Steuerfristen 2026", text: "Fristen 2026: Certificazione Unica bis 16. März, vorausgefüllte Erklärung online ab 30. April, Formular 730 bis 30. September, Formular Redditi Persone fisiche bis 2. November, zweite IRPEF-Vorauszahlung bis 30. November." },
+ { name: "Ausfüllen und einreichen", text: "Im Formular 730 tragen Sie den Lohn in Abschnitt C mit Code 4 und die Anrechnung der Schweizer Steuer in Zeile G4 ein. Im Formular Redditi Persone fisiche nutzen Sie die Abschnitte RC und CE." }
  ]
  },
  fr: {
- name: "Remplir la declaration de revenus en tant que frontalier",
- description: "Guide etape par etape pour la declaration de revenus des frontaliers entre la Suisse et l'Italie : documents, deductions, delais et FAQ.",
+ name: "Remplir la déclaration de revenus en tant que frontalier",
+ description: "Guide étape par étape de la déclaration de revenus des frontaliers entre la Suisse et l'Italie : documents, déductions, délais et FAQ.",
  steps: [
- { name: "Apercu et regime fiscal", text: "Comprenez le regime fiscal applicable : nouvel accord 2026 avec franchise de 10 000 EUR pour les nouveaux frontaliers, ou ancien accord pour les frontaliers d'avant 2024. Verifiez si vous devez utiliser le Modello Redditi PF." },
- { name: "Rassembler les documents", text: "Rassemblez tous les documents necessaires : Lohnausweis (certificat de salaire), attestation LPP, attestation pilier 3a, justificatifs de frais medicaux, abonnement transports, attestation assurance maladie, CU." },
- { name: "Calculer les deductions", text: "Calculez les deductions applicables : frais de transport (max CHF 3 200), repas, cotisations LPP, pilier 3a (max CHF 7 258), assurance maladie, frais pour enfants, dons." },
- { name: "Delais fiscaux 2026", text: "Respectez les delais : certificat de salaire (31/01), CU pre-rempli (31/03), declaration pre-remplie en ligne (30/04), envoi 730 (30/06), envoi Redditi PF (30/09), acompte IRPEF (30/11)." },
- { name: "Remplir et envoyer", text: "Remplissez le Modello Redditi PF avec la section RC pour les revenus d'emploi, la section CE pour le credit d'impot sur les taxes suisses et la section RW pour la surveillance du compte bancaire suisse." }
+ { name: "Aperçu et régime fiscal", text: "Vérifiez votre statut selon l'Accord entre l'Italie et la Suisse de 2020 et les règles transitoires de l'article 9. La date d'embauche ne suffit pas. Pour l'abattement italien de 10 000 euros, vérifiez les conditions de l'article 4 de la loi 83/2023." },
+ { name: "Rassembler les documents", text: "Rassemblez les documents nécessaires : certificat de salaire suisse (Lohnausweis), certificat de la caisse de pension, attestation du pilier 3a, justificatifs de frais médicaux, abonnement de transport, attestation d'assurance maladie et Certificazione Unica." },
+ { name: "Calculer les déductions", text: "Distinguez la déclaration italienne de la procédure suisse. Vérifiez les déductions admises pour votre statut et les documents demandés. Les frontaliers au sens de l'Accord ne peuvent pas déduire le pilier 3a par la taxation ordinaire ultérieure." },
+ { name: "Délais fiscaux 2026", text: "Échéances de 2026 : Certificazione Unica jusqu'au 16 mars, déclaration préremplie en ligne dès le 30 avril, formulaire 730 jusqu'au 30 septembre, formulaire Redditi Persone fisiche jusqu'au 2 novembre, deuxième acompte IRPEF jusqu'au 30 novembre." },
+ { name: "Remplir et envoyer", text: "Dans le formulaire 730, indiquez le salaire dans le cadre C avec le code 4 et le crédit pour l'impôt suisse à la ligne G4. Dans le formulaire Redditi Persone fisiche, utilisez les cadres RC et CE." }
  ]
  }
  },
@@ -174,30 +174,30 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  name: "Filing Italian Tax Returns as a Cross-Border Worker",
  description: "Guide to the Italian tax return for cross-border workers: documents, IRPEF deductions, tax credit and 2026 deadlines.",
  steps: [
- { name: "Verify tax regime", text: "2026 new agreement with EUR 10,000 exemption or old agreement. Use the Modello Redditi PF." },
- { name: "Gather documents", text: "Lohnausweis, CU, LPP certificate, medical expense receipts and transport receipts." },
- { name: "Calculate deductions", text: "Transport (max EUR 3,200), LPP contributions, pillar 3a, health insurance, children." },
- { name: "Complete and submit", text: "Section RC for income, section CE for tax credit, section RW for Swiss account. Deadline 730: 30/06, Redditi PF: 30/09." }
+ { name: "Check your tax regime", text: "Check the transitional regime in Article 9 of the 2020 Agreement and, separately, the Italian €10,000 allowance in Article 4 of Law 83/2023. The hiring date alone does not decide the regime." },
+ { name: "Gather documents", text: "Swiss salary certificate (Lohnausweis), Certificazione Unica, pension fund certificate, receipts for medical and transport expenses." },
+ { name: "Calculate deductions", text: "Use the instructions for the Italian form to check which contributions and expenses you can deduct. Do not carry the Swiss deduction limits over into the Italian return." },
+ { name: "Complete and submit", text: "In form 730 use section C and line G4; in form Redditi Persone fisiche use sections RC and CE. In 2026 form 730 was due by 30 September and form Redditi by 2 November." }
  ]
  },
  de: {
- name: "Italienische Steuererklaerung als Grenzgaenger ausfuellen",
- description: "Anleitung zur italienischen Steuererklaerung fuer Grenzgaenger: Dokumente, IRPEF-Abzuege, Steuergutschrift und Fristen 2026.",
+ name: "Italienische Steuererklärung als Grenzgänger ausfüllen",
+ description: "Anleitung zur italienischen Steuererklärung für Grenzgänger: Unterlagen, IRPEF-Abzüge, Steueranrechnung und Fristen 2026.",
  steps: [
- { name: "Steuerregime pruefen", text: "Neues Abkommen 2026 mit Freibetrag 10.000 EUR oder altes Abkommen. Verwenden Sie das Modello Redditi PF." },
- { name: "Dokumente sammeln", text: "Lohnausweis, CU, BVG-Bescheinigung, Arztkosten-Belege und Transportbelege." },
- { name: "Abzuege berechnen", text: "Transport (max. 3.200 EUR), BVG-Beitraege, Saeule 3a, Krankenversicherung, Kinder." },
- { name: "Ausfuellen und einreichen", text: "Abschnitt RC fuer Einkommen, Abschnitt CE fuer Steuergutschrift, Abschnitt RW fuer Schweizer Konto. Frist 730: 30.06., Redditi PF: 30.09." }
+ { name: "Steuerstatus prüfen", text: "Prüfen Sie die Übergangsregelung in Artikel 9 des Abkommens von 2020 und getrennt davon den italienischen Freibetrag von 10'000 Euro in Artikel 4 des Gesetzes 83/2023. Das Einstellungsdatum allein entscheidet nicht." },
+ { name: "Unterlagen sammeln", text: "Lohnausweis, Certificazione Unica, Pensionskassenausweis, Belege für Arzt- und Fahrkosten." },
+ { name: "Abzüge berechnen", text: "Prüfen Sie anhand der Anleitung zum italienischen Formular, welche Beiträge und Ausgaben abziehbar sind. Übernehmen Sie die Schweizer Höchstbeträge nicht in die italienische Erklärung." },
+ { name: "Ausfüllen und einreichen", text: "Im Formular 730 nutzen Sie Abschnitt C und Zeile G4, im Formular Redditi Persone fisiche die Abschnitte RC und CE. 2026 war das Formular 730 bis 30. September fällig, das Formular Redditi bis 2. November." }
  ]
  },
  fr: {
- name: "Remplir la declaration de revenus italienne en tant que frontalier",
- description: "Guide pour la declaration de revenus italienne des frontaliers : documents, deductions IRPEF, credit d'impot et delais 2026.",
+ name: "Remplir la déclaration de revenus italienne en tant que frontalier",
+ description: "Guide de la déclaration de revenus italienne des frontaliers : documents, déductions IRPEF, crédit d'impôt et délais 2026.",
  steps: [
- { name: "Verifier le regime fiscal", text: "Nouvel accord 2026 avec franchise 10 000 EUR ou ancien accord. Utilisez le Modello Redditi PF." },
- { name: "Rassembler les documents", text: "Lohnausweis, CU, attestation LPP, justificatifs de frais medicaux et de transports." },
- { name: "Calculer les deductions", text: "Transport (max 3 200 EUR), cotisations LPP, pilier 3a, assurance maladie, enfants." },
- { name: "Remplir et envoyer", text: "Section RC pour les revenus, section CE pour le credit d'impot, section RW pour le compte suisse. Delai 730 : 30/06, Redditi PF : 30/09." }
+ { name: "Vérifier le régime fiscal", text: "Vérifiez le régime transitoire de l'article 9 de l'Accord de 2020 et, séparément, l'abattement italien de 10 000 euros prévu par l'article 4 de la loi 83/2023. La date d'embauche ne détermine pas à elle seule le régime." },
+ { name: "Rassembler les documents", text: "Certificat de salaire suisse (Lohnausweis), Certificazione Unica, certificat de la caisse de pension, justificatifs de frais médicaux et de transport." },
+ { name: "Calculer les déductions", text: "Vérifiez dans les instructions du formulaire italien quelles cotisations et dépenses sont déductibles. Ne reportez pas dans la déclaration italienne les plafonds de déduction suisses." },
+ { name: "Remplir et envoyer", text: "Dans le formulaire 730, utilisez le cadre C et la ligne G4 ; dans le formulaire Redditi Persone fisiche, les cadres RC et CE. En 2026, le 730 était à envoyer jusqu'au 30 septembre et le formulaire Redditi jusqu'au 2 novembre." }
  ]
  }
  },
@@ -206,32 +206,32 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  "Dichiarazione Fiscale in Svizzera per Frontalieri": {
  en: {
  name: "Swiss Tax Return for Cross-Border Workers",
- description: "How to file the Swiss tax return as a cross-border worker: withholding tax, TDR, rectification and deductions in Canton Ticino.",
+ description: "How to check the tax withheld in Switzerland and find the procedure that applies to your tax status.",
  steps: [
- { name: "Check withholding tax", text: "Check the percentage applied by your employer based on the A/B/C/H tax table for Canton Ticino." },
- { name: "Submit the TDR", text: "Complete the TDR (Tariffa Doganale Ridotta) form for rectification: transport expenses, LPP, pillar 3a, medical expenses." },
- { name: "Cantonal deductions", text: "Deductions for transport (max CHF 3,200), meals, LPP, pillar 3a (max CHF 7,258), health insurance." },
- { name: "Submit and await refund", text: "Submit the TDR to the Tax Office. The refund is credited directly to your bank account." }
+ { name: "Check the tax at source", text: "Check the percentage your employer applies against the Ticino tax tables: A, B, C or H for old cross-border workers, R, S, T or U for new ones." },
+ { name: "Check which procedure applies", text: "A wrong deduction is not the same as subsequent ordinary assessment. FAQ 5.3 of the Swiss Federal Tax Administration excludes that assessment for cross-border workers under the Italy-Switzerland Agreement." },
+ { name: "Cantonal deductions", text: "If you do not fall under the Agreement, ask the tax authority whether you can use the ordinary procedure and its deductions. Do not assume that a G permit gives you access to it." },
+ { name: "Submit your request and wait for the decision", text: "Follow the procedure and deadlines the cantonal authority gives for your case. Filing a request does not guarantee a refund." }
  ]
  },
  de: {
- name: "Schweizer Steuererklaerung fuer Grenzgaenger",
- description: "So fuellen Sie die Schweizer Steuererklaerung als Grenzgaenger aus: Quellensteuer, TDR, Berichtigung und Abzuege im Kanton Tessin.",
+ name: "Schweizer Steuererklärung für Grenzgänger",
+ description: "So prüfen Sie den Schweizer Steuerabzug und finden das Verfahren, das für Ihren Steuerstatus gilt.",
  steps: [
- { name: "Quellensteuer pruefen", text: "Pruefen Sie den vom Arbeitgeber angewandten Prozentsatz anhand der Steuertabelle A/B/C/H des Kantons Tessin." },
- { name: "TDR einreichen", text: "Fuellen Sie das TDR-Formular (Tariffa Doganale Ridotta) fuer die Berichtigung aus: Transportkosten, BVG, Saeule 3a, Arztkosten." },
- { name: "Kantonale Abzuege", text: "Abzuege fuer Transport (max. CHF 3.200), Verpflegung, BVG, Saeule 3a (max. CHF 7.258), Krankenversicherung." },
- { name: "Einreichen und Rueckerstattung abwarten", text: "Reichen Sie die TDR beim Steueramt ein. Die Rueckerstattung wird direkt auf Ihr Bankkonto gutgeschrieben." }
+ { name: "Quellensteuer prüfen", text: "Vergleichen Sie den vom Arbeitgeber angewandten Satz mit den Tessiner Tarifen: A, B, C oder H für alte Grenzgänger, R, S, T oder U für neue." },
+ { name: "Das richtige Verfahren bestimmen", text: "Ein falscher Abzug ist nicht dasselbe wie die nachträgliche ordentliche Veranlagung. Die FAQ 5.3 der Eidgenössischen Steuerverwaltung schliesst diese Veranlagung für Grenzgänger im Sinne des Abkommens Italien-Schweiz aus." },
+ { name: "Kantonale Abzüge", text: "Wer nicht unter das Abkommen fällt, klärt mit der Steuerbehörde, ob das ordentliche Verfahren und dessen Abzüge offenstehen. Der Ausweis G allein gibt keinen Anspruch darauf." },
+ { name: "Antrag einreichen und Entscheid abwarten", text: "Halten Sie sich an das Verfahren und die Fristen, die der Kanton für Ihren Fall angibt. Ein Antrag garantiert keine Rückerstattung." }
  ]
  },
  fr: {
- name: "Declaration fiscale en Suisse pour les frontaliers",
- description: "Comment remplir la declaration fiscale suisse en tant que frontalier : impot a la source, TDR, rectification et deductions au Canton du Tessin.",
+ name: "Déclaration fiscale en Suisse pour les frontaliers",
+ description: "Comment vérifier l'impôt retenu en Suisse et trouver la procédure qui correspond à votre statut fiscal.",
  steps: [
- { name: "Verifier l'impot a la source", text: "Verifiez le pourcentage applique par votre employeur selon le bareme A/B/C/H du Canton du Tessin." },
- { name: "Soumettre la TDR", text: "Remplissez le formulaire TDR (Tariffa Doganale Ridotta) pour la rectification : frais de transport, LPP, pilier 3a, frais medicaux." },
- { name: "Deductions cantonales", text: "Deductions pour le transport (max CHF 3 200), repas, LPP, pilier 3a (max CHF 7 258), assurance maladie." },
- { name: "Soumettre et attendre le remboursement", text: "Soumettez la TDR a l'Office d'imposition. Le remboursement est credite directement sur votre compte bancaire." }
+ { name: "Vérifier l'impôt à la source", text: "Comparez le pourcentage appliqué par votre employeur avec les barèmes du Tessin : A, B, C ou H pour les anciens frontaliers, R, S, T ou U pour les nouveaux." },
+ { name: "Vérifier la procédure applicable", text: "Une retenue erronée n'est pas la même chose que la taxation ordinaire ultérieure. La FAQ 5.3 de l'Administration fédérale des contributions exclut cette taxation pour les frontaliers au sens de l'Accord entre l'Italie et la Suisse." },
+ { name: "Déductions cantonales", text: "Si vous n'êtes pas concerné par l'Accord, demandez à l'autorité fiscale si la procédure ordinaire et ses déductions vous sont ouvertes. Le permis G n'y donne pas droit automatiquement." },
+ { name: "Déposer la demande et attendre la décision", text: "Suivez la procédure et les délais indiqués par l'autorité cantonale pour votre cas. Le dépôt d'une demande ne garantit pas un remboursement." }
  ]
  }
  },
@@ -243,10 +243,10 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  description: "Step-by-step guide to simulating a new cross-border worker's payslip for 2026 with Ticino withholding tax, AVS/LPP deductions and CH vs IT net comparison.",
  steps: [
  { name: "Enter the annual gross salary in CHF", text: "Enter the annual gross salary in Swiss francs (CHF) as stated in the employment contract. The simulator automatically derives the monthly gross by dividing by 13 (13th month included)." },
- { name: "Provide age, marital status and children", text: "Select age (drives the LPP rate), marital status (table A single or B married) and number of dependent children. Each child reduces the withholding tax by about one percentage point." },
- { name: "Pick your residence zone (within or beyond 20 km)", text: "Indicate whether you live within 20 km of the Swiss border or beyond. Under the 2026 New Agreement, new cross-border workers within 20 km pay 80% withholding tax in Switzerland and Italian IRPEF with a €10,000 exemption, while beyond 20 km the Swiss withholding is 100%." },
+ { name: "Provide age, marital status and children", text: "Select age (drives the LPP rate), marital status and number of dependent children. Marital status and children decide the tax table, and so the rate." },
+ { name: "Pick where you live", text: "Say whether your municipality is on the official list of border municipalities. New cross-border workers who live in a listed municipality and return home as a rule every day pay 80% of the ordinary Swiss tax at source. Distance alone does not decide the rate." },
  { name: "Review the Swiss social deductions", text: "Check the breakdown of mandatory contributions: AVS/AI/IPG (5.3%), AD unemployment (1.1%), AINF non-occupational accident insurance, IJM daily sickness allowance, and LPP (2nd pillar, age-bracketed rate 25-65)." },
- { name: "Visualize the withholding tax simulation", text: "See the withholding tax computed on the Ticino cantonal table A/B/C/H 2026, with percentage and CHF amount on a monthly basis." },
+ { name: "Check the tax at source", text: "See the tax at source calculated on the Ticino tables in force (R, S, T or U for new cross-border workers), with the percentage and the monthly amount in CHF." },
  { name: "Compare the Swiss net with the Italian net in euro", text: "Compare the Swiss net with the Italian net taking into account IRPEF and the tax credit: this is the amount actually left to a new cross-border worker in 2026." },
  { name: "Export the payslip to PDF", text: "Download the simulation summary as a PDF including all AVS, AD, AINF, IJM, LPP deductions and withholding tax: useful for comparing it against the real payslip issued by the employer." }
  ]
@@ -256,10 +256,10 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  description: "Schritt-fuer-Schritt-Anleitung zur Simulation der Lohnabrechnung eines neuen Grenzgaengers fuer 2026 mit Tessiner Quellensteuer, AHV/BVG-Abzuegen und Netto-Vergleich CH vs. IT.",
  steps: [
  { name: "Bruttojahresgehalt in CHF eingeben", text: "Geben Sie das Bruttojahresgehalt in Schweizer Franken (CHF) gemaess Arbeitsvertrag ein. Der Simulator berechnet das Monatsbrutto durch Division durch 13 (13. Monatslohn inbegriffen)." },
- { name: "Alter, Zivilstand und Kinder angeben", text: "Waehlen Sie Alter (bestimmt den BVG-Satz), Zivilstand (Tarif A ledig oder B verheiratet) und Anzahl der unterhaltsberechtigten Kinder. Jedes Kind reduziert die Quellensteuer um etwa einen Prozentpunkt." },
- { name: "Wohnzone waehlen (innerhalb oder ausserhalb 20 km)", text: "Geben Sie an, ob Sie innerhalb von 20 km zur Schweizer Grenze wohnen oder weiter entfernt. Nach dem neuen Abkommen 2026 zahlen neue Grenzgaenger innerhalb 20 km 80% Quellensteuer in der Schweiz und italienische IRPEF mit €10'000 Freibetrag, ausserhalb 20 km betraegt die Schweizer Quellensteuer 100%." },
+ { name: "Alter, Zivilstand und Kinder angeben", text: "Wählen Sie Alter (bestimmt den BVG-Satz), Zivilstand und Anzahl der unterhaltsberechtigten Kinder. Zivilstand und Kinder bestimmen den Tarif und damit den Steuersatz." },
+ { name: "Wohnort wählen", text: "Geben Sie an, ob Ihre Gemeinde auf der offiziellen Liste der Grenzgemeinden steht. Neue Grenzgänger, die in einer Gemeinde der Liste wohnen und in der Regel täglich heimkehren, zahlen 80 % der ordentlichen Schweizer Quellensteuer. Die Entfernung allein entscheidet nicht." },
  { name: "Schweizer Sozialabzuege pruefen", text: "Ueberpruefen Sie die Aufschluesselung der obligatorischen Beitraege: AHV/IV/EO (5,3%), ALV Arbeitslosenversicherung (1,1%), UVG Nichtberufsunfallversicherung, Krankentaggeld IJM und BVG (2. Saeule, altersgestaffelter Satz 25-65)." },
- { name: "Quellensteuer-Simulation anzeigen", text: "Sehen Sie die nach dem Tessiner Tarif A/B/C/H 2026 berechnete Quellensteuer mit Prozentsatz und CHF-Betrag auf Monatsbasis." },
+ { name: "Quellensteuer prüfen", text: "Sehen Sie die Quellensteuer nach den geltenden Tessiner Tarifen (R, S, T oder U für neue Grenzgänger) mit Prozentsatz und Monatsbetrag in CHF." },
  { name: "Schweizer Netto mit italienischem Netto in Euro vergleichen", text: "Vergleichen Sie das Schweizer Netto mit dem italienischen unter Beruecksichtigung von IRPEF und Steuergutschrift: das ist der Betrag, der einem neuen Grenzgaenger 2026 tatsaechlich bleibt." },
  { name: "Lohnabrechnung als PDF exportieren", text: "Laden Sie die Zusammenfassung der Simulation als PDF mit allen Abzuegen AHV, ALV, UVG, IJM, BVG und Quellensteuer herunter: nuetzlich zum Vergleich mit der echten Lohnabrechnung des Arbeitgebers." }
  ]
@@ -269,10 +269,10 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  description: "Guide etape par etape pour simuler la fiche de paie d'un nouveau frontalier en 2026 avec l'impot a la source tessinois, les deductions AVS/LPP et la comparaison du net CH vs IT.",
  steps: [
  { name: "Saisissez le salaire brut annuel en CHF", text: "Saisissez le salaire brut annuel en francs suisses (CHF) tel qu'indique sur le contrat de travail. Le simulateur calcule automatiquement le brut mensuel en divisant par 13 (13e mois inclus)." },
- { name: "Indiquez age, etat civil et enfants a charge", text: "Selectionnez l'age (determine le taux LPP), l'etat civil (bareme A celibataire ou B marie) et le nombre d'enfants a charge. Chaque enfant reduit l'impot a la source d'environ un point de pourcentage." },
- { name: "Choisissez la zone de residence (jusqu'a ou au-dela de 20 km)", text: "Indiquez si vous residez a moins de 20 km de la frontiere suisse ou au-dela. Selon le Nouvel Accord 2026, les nouveaux frontaliers dans les 20 km paient 80% d'impot a la source en Suisse et l'IRPEF italien avec une franchise de 10 000 €, au-dela de 20 km la retenue suisse est de 100%." },
+ { name: "Indiquez âge, état civil et enfants à charge", text: "Sélectionnez l'âge (détermine le taux LPP), l'état civil et le nombre d'enfants à charge. L'état civil et les enfants déterminent le barème, donc le taux." },
+ { name: "Choisissez votre commune de résidence", text: "Indiquez si votre commune figure sur la liste officielle des communes frontalières. Les nouveaux frontaliers qui habitent dans une commune de la liste et rentrent en principe chaque jour paient 80 % de l'impôt à la source suisse ordinaire. La distance ne détermine pas à elle seule le taux." },
  { name: "Verifiez les deductions sociales suisses", text: "Consultez le detail des cotisations obligatoires : AVS/AI/APG (5,3%), AC chomage (1,1%), AANP accident non professionnel, IJM indemnites maladie et LPP (2e pilier, taux par tranche d'age 25-65)." },
- { name: "Visualisez la simulation de l'impot a la source", text: "Consultez l'impot a la source calcule selon le bareme cantonal tessinois A/B/C/H 2026, avec le pourcentage et le montant en CHF sur une base mensuelle." },
+ { name: "Vérifiez l'impôt à la source", text: "Consultez l'impôt à la source calculé selon les barèmes tessinois en vigueur (R, S, T ou U pour les nouveaux frontaliers), avec le pourcentage et le montant mensuel en CHF." },
  { name: "Comparez le net suisse avec le net italien en euros", text: "Comparez le net suisse au net italien en tenant compte de l'IRPEF et du credit d'impot : c'est le montant qui reste effectivement a un nouveau frontalier en 2026." },
  { name: "Exportez la fiche de paie en PDF", text: "Telechargez le recapitulatif de la simulation en PDF avec toutes les deductions AVS, AC, AANP, IJM, LPP et l'impot a la source : utile pour la comparer a la vraie fiche de paie remise par l'employeur." }
  ]
@@ -289,7 +289,7 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  { name: "Check the residence requirement", text: "Make sure you reside in an EU/EFTA state and can guarantee a return home at least once a week. Border zones no longer apply to EU/EFTA citizens." },
  { name: "The employer submits the application", text: "The Swiss employer submits the G permit application to the cantonal Migration Office where the workplace is located." },
  { name: "Receive the G permit", text: "Once approved, you receive the G permit: in Ticino it costs CHF 75 for EU/EFTA adults (CHF 40 for minors) and is valid for 5 years with an open-ended contract or one over a year, otherwise for the contract term." },
- { name: "Renew at expiry", text: "Renewal is automatic on the employer's request, as long as the employment relationship is still active." }
+ { name: "Renew before expiry", text: "Check when your permit expires and apply for renewal under the procedure of your canton. Renewal is not automatic: in Ticino you must apply at least 14 days before it expires." }
  ]
  },
  de: {
@@ -300,7 +300,7 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  { name: "Wohnsitzvoraussetzung pruefen", text: "Stellen Sie sicher, dass Sie in einem EU/EFTA-Staat wohnen und mindestens einmal pro Woche heimkehren koennen. Fuer EU/EFTA-Buerger gelten keine Grenzzonen mehr." },
  { name: "Arbeitgeber reicht den Antrag ein", text: "Der Schweizer Arbeitgeber reicht den Antrag auf die G-Bewilligung beim kantonalen Migrationsamt am Arbeitsort ein." },
  { name: "G-Bewilligung erhalten", text: "Nach Genehmigung erhalten Sie die G-Bewilligung: im Tessin kostet sie CHF 75 fuer Erwachsene aus EU/EFTA (CHF 40 fuer Minderjaehrige) und gilt 5 Jahre bei unbefristetem oder ueber einjaehrigem Vertrag, sonst fuer die Vertragsdauer." },
- { name: "Bei Ablauf verlaengern", text: "Die Verlaengerung erfolgt automatisch auf Antrag des Arbeitgebers, solange das Arbeitsverhaeltnis weiterhin besteht." }
+ { name: "Vor Ablauf verlängern", text: "Prüfen Sie das Ablaufdatum und beantragen Sie die Verlängerung nach dem Verfahren Ihres Kantons. Sie erfolgt nicht automatisch: Im Tessin muss sie mindestens 14 Tage vor Ablauf beantragt werden." }
  ]
  },
  fr: {
@@ -311,7 +311,7 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  { name: "Verifiez la condition de residence", text: "Assurez-vous de resider dans un Etat UE/AELE et de pouvoir rentrer au moins une fois par semaine. Les zones frontalieres ne s'appliquent plus aux citoyens UE/AELE." },
  { name: "L'employeur depose la demande", text: "L'employeur suisse depose la demande de permis G aupres de l'Office cantonal des migrations du lieu de travail." },
  { name: "Recevez le permis G", text: "Une fois approuve, vous recevez le permis G : au Tessin il coute CHF 75 pour les adultes UE/AELE (CHF 40 pour les mineurs) et vaut 5 ans avec un contrat a duree indeterminee ou de plus d'un an, sinon pour la duree du contrat." },
- { name: "Renouvelez a l'echeance", text: "Le renouvellement est automatique sur demande de l'employeur, tant que la relation de travail est toujours active." }
+ { name: "Renouvelez avant l'échéance", text: "Vérifiez la date d'échéance et demandez le renouvellement selon la procédure de votre canton. Il n'est pas automatique : au Tessin, il faut le demander au moins 14 jours avant l'échéance." }
  ]
  }
  }

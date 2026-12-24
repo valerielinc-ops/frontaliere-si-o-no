@@ -7,6 +7,7 @@ import { SkeletonFisco } from '@/components/shared/Skeletons';
 import AiExtractableTable from '@/components/shared/AiExtractableTable';
 import FaqAccordion from '@/components/shared/FaqAccordion';
 import DataFreshness from '@/components/shared/DataFreshness';
+import { TitledSection, ToolSuspense } from '@/components/shared/StaticPageFrame';
 
 const AdSenseBanner = lazyRetry(() => import('@/components/shared/AdSenseBanner'));
 import { AD_SLOTS } from '@/services/adsenseSlots';
@@ -30,11 +31,9 @@ export default function FiscoTabContent() {
  : fiscoSubTab === 'withholding-rates' ? 2026 : undefined;
  const { taxReturnCountry, setTaxReturnCountry, userProfile, authUser } = useTabContent();
 
- return (
- <div className="max-w-7xl mx-auto space-y-8">
- {fiscoSubTab !== 'new-frontier-tax-sim' && withholdingYear !== 2027 && <div data-speakable>
- <h1 className="text-base sm:text-2xl font-bold font-display text-heading mb-2 sm:mb-4">{t('seoContent.fisco.title')}</h1>
- </div>}
+ const ownTitle = fiscoSubTab === 'new-frontier-tax-sim' || withholdingYear === 2027;
+ const content = (
+ <>
  <DataFreshness dateKind="reviewed" source={t('freshness.source.cantonTicino')} sourceUrl="https://www4.ti.ch/dfe/dc/divisione" variant="badge" />
  <Suspense fallback={<div className="min-h-[44px]" />}>
  <SeoContentBlock context="fisco" />
@@ -42,9 +41,9 @@ export default function FiscoTabContent() {
  {fiscoSubTab === 'tax-return' ? (
  <TaxReturnGuide initialCountry={taxReturnCountry} onCountryChange={setTaxReturnCountry} />
  ) : withholdingYear ? (
- <Suspense fallback={<SkeletonFisco />}><WithholdingRatesHub year={withholdingYear} /></Suspense>
+ <ToolSuspense fallback={<SkeletonFisco />}><WithholdingRatesHub year={withholdingYear} /></ToolSuspense>
  ) : fiscoSubTab === 'calendar' ? (
- <Suspense fallback={<SkeletonFisco />}><TaxCalendar /></Suspense>
+ <ToolSuspense fallback={<SkeletonFisco />}><TaxCalendar /></ToolSuspense>
  ) : fiscoSubTab === 'holidays' ? (
  <FrontierGuide activeSection="holidays" />
  ) : fiscoSubTab === 'ristorni' ? (
@@ -54,11 +53,11 @@ export default function FiscoTabContent() {
  ) : fiscoSubTab === 'pillar3' ? (
  <Pillar3Simulator />
  ) : fiscoSubTab === 'quiz' ? (
- <Suspense fallback={<SkeletonFisco />}><WeeklyQuiz /></Suspense>
+ <ToolSuspense fallback={<SkeletonFisco />}><WeeklyQuiz /></ToolSuspense>
  ) : fiscoSubTab === 'tax-credit' ? (
- <Suspense fallback={<SkeletonFisco />}><TaxCreditCalculator /></Suspense>
+ <ToolSuspense fallback={<SkeletonFisco />}><TaxCreditCalculator /></ToolSuspense>
  ) : fiscoSubTab === 'new-frontier-tax-sim' ? (
- <Suspense fallback={<SkeletonFisco />}><NewFrontierTaxSimHub /></Suspense>
+ <ToolSuspense fallback={<SkeletonFisco />}><NewFrontierTaxSimHub /></ToolSuspense>
  ) : null}
 
  {/* AI-extractable comparison table + FAQ — in <details> for crawlability without breaking page flow */}
@@ -103,6 +102,18 @@ export default function FiscoTabContent() {
  <Suspense fallback={null}>
  <AdSenseBanner adSlot={AD_SLOTS.ARTICLE_END_MULTIPLEX.slot} adFormat={AD_SLOTS.ARTICLE_END_MULTIPLEX.format} className="mt-8 mb-4" />
  </Suspense>
+ </>
+ );
+
+ return (
+ <div className="max-w-7xl mx-auto space-y-8">
+ {ownTitle ? content : (
+ <TitledSection title={(
+ <div data-speakable>
+ <h1 className="text-base sm:text-2xl font-bold font-display text-heading mb-2 sm:mb-4">{t('seoContent.fisco.title')}</h1>
+ </div>
+ )}>{content}</TitledSection>
+ )}
  </div>
  );
 }

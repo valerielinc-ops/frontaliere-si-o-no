@@ -1,7 +1,7 @@
 {
   "crawlerKey": "buehler",
-  "assembledAt": "2026-12-23T13:13:23.002Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T22:42:42.678Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "buehler-a037706e7c7b",
@@ -34,7 +34,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/lehre-als-industrielackierer-in-efz/55cb4bc5-649a-4f85-b5f0-aa3372f6245e",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:13:02.376Z",
+      "crawledAt": "2026-12-23T22:42:33.356Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -72,21 +72,21 @@
         ]
       },
       "firstSeenAt": "2026-07-01T11:17:55.648Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 9000,
+      "salaryMax": 15600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 9000,
+          "maxValue": 15600,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:13:02.376Z",
+      "validThrough": "2027-01-22T22:42:33.356Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/solution-architect-sap-c4c-v2/f4d0350e-0c77-48e8-9d25-9af7c77e60fd",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:13:01.675Z",
+      "crawledAt": "2026-12-23T22:42:33.267Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -170,7 +170,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:13:01.675Z",
+      "validThrough": "2027-01-22T22:42:33.267Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -205,7 +205,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/complaint-officer-spezialist-in-beschwerdemanagement/4d026bb7-a22d-4f8a-a56d-371088f8cd5a",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:13:01.120Z",
+      "crawledAt": "2026-12-23T22:42:33.175Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -258,7 +258,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-03T13:13:01.120Z",
+      "validThrough": "2027-02-03T22:42:33.175Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -292,7 +292,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/team-lead-for-project-directors/b3888007-cb11-4e91-a503-25b37bddfae8",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:13:01.006Z",
+      "crawledAt": "2026-12-23T22:42:33.164Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -341,7 +341,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T13:13:01.006Z",
+      "validThrough": "2027-02-09T22:42:33.164Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -375,7 +375,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/solution-architect-customer-service-systems/54fa09f0-053b-4161-b472-5940e89039c7",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:13:00.800Z",
+      "crawledAt": "2026-12-23T22:42:33.143Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -430,96 +430,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:13:00.800Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "buehler-0c4907ee3645",
-      "slug": "process-commissioning-ingegnere-wheat-rye-buhler-group-uzwil-1f8bd03ca6",
-      "slugByLocale": {
-        "it": "process-commissioning-ingegnere-wheat-rye-buhler-group-uzwil-1f8bd03ca6",
-        "en": "process-commissioning-engineer-wheat-amp-rye-buehler-uzwil",
-        "de": "process-commissioning-ingenieur-wheat-rye-buhler-group-uzwil",
-        "fr": "process-commissioning-ingenieur-wheat-rye-buhler-group-uzwil"
-      },
-      "company": "Bühler Group",
-      "companyKey": "buehler",
-      "companyDomain": "buhlergroup.com",
-      "title": "Process Commissioning Engineer Wheat & Rye",
-      "titleByLocale": {
-        "it": "Process Commissioning Ingegnere Wheat & Rye",
-        "en": "Process Commissioning Engineer Wheat & Rye",
-        "de": "Process Commissioning Ingenieur Wheat & Rye",
-        "fr": "Process Commissioning Ingénieur Wheat & Rye"
-      },
-      "description": "As a Process Commissioning Engineer in the Wheat & Rye business, you will immerse yourself in the heart of the global grain and food industry. You will commission state-of-the-art milling plants worldwide, experience different countries and cultures, work closely with our customers, share your expertise through training, and directly contribute to ensuring that mills around the world operate efficiently, safely and to the highest quality standards.\n\nAufgaben:\n• You independently commission new machines and milling plants worldwide and ensure their successful handover to our customers\n\n• You train and advise our customers and their employees, conveying technological and process engineering expertise in a practical way\n\n• You carry out service and maintenance work on existing machines and plants\n\n• You prepare detailed process diagrams using AutoCAD under guidance\n\nAnforderungen:\n• Completed vocational training as a grain miller or process technologist in the milling and animal feed industry; several years of experience in the operation and maintenance of grain mills is an advantage\n\n• Basic knowledge of electrical engineering, an affinity for automation, and confidence using digital tools such as Microsoft 365\n\n• Strong customer and service orientation, a high degree of personal responsibility, and openness and enjoyment in working with people from different cultures\n\n• Good German and English skills (at least B1), together with strong communication skills when working with different stakeholder groups; additional foreign languages are an advantage\n\n• High degree of flexibility and willingness to travel worldwide (over 60%); subject to positive development, there is the possibility of company-funded further training at the Swiss School of Milling in St. Gallen\n\nWir bieten:\nAttractive vacation entitlement\nEnough time for relaxation and personal interests - we offer from 25 to 30 days of vacation per year depending on age.\n\nAttractive mobility concept\nWe offer an OSTWIND ZVV / Z-Pass + half-fare travelcard for CHF 365 + CHF 400 public transport credit as well as an attractive first-class travelcard or free parking.\n\nVIVA Restaurant\nWe offer our employees a daily fitness menu from 9, 00 CHF.\n\nEmployer-funded pension plan\nThe Bühler Pension Fund offers Bühler employees an independent pension fund that ensures reliable financial security in retirement: www.pk-buhler.ch\n\nHealth-Port\nWe are committed to preventive health care through laboratory analyses, massages, nutritional advice, physiotherapy, group courses and a company doctor.\n\nSports activities\nWe promote physical activity through self-organized circuit training and running groups as well as vouchers for Update and Activ Fitness.\n\nTwo billion people eat food every day that was produced with Bühler equipment. One billion people drive vehicles whose parts were manufactured with our machines.\nBühler aims to balance humanity, nature, and the economy in every decision as it develops solutions that unlock sustainable business opportunities in the global food, feed, and mobility industries.\nWe strive to create innovations for a better world, with a special focus on healthy, safe, and sustainable solutions. Therefore, we team up with customers, start-ups, multinationals, and academia to accelerate impact together.",
-      "descriptionByLocale": {
-        "it": "Come Ingegnere per la Commissione di Processo nel settore Wheat & Rye, ti immergerai nel cuore dell'industria globale del grano e del cibo. In tutto il mondo potrete commissionare impianti di fresatura all'avanguardia, sperimentare diversi paesi e culture, lavorare a stretto contatto con i nostri clienti, condividere le vostre competenze attraverso la formazione, e contribuire direttamente a garantire che i mulini di tutto il mondo operano in modo efficiente, sicuro e ai più elevati standard di qualità.\n\nAufgaben:\n• Indipendentemente commissionare nuove macchine e impianti di fresatura in tutto il mondo e garantire la loro consegna di successo ai nostri clienti\n\n• Si allena e consiglia ai nostri clienti e ai loro dipendenti, trasmettendo competenze di ingegneria tecnologica e di processo in modo pratico\n\n• Effettuare lavori di manutenzione e manutenzione su macchine e impianti esistenti\n\n• Si preparano diagrammi di processo dettagliati utilizzando AutoCAD sotto guida\n\nAnforderungen:\n• Formazione professionale completata come un mulino a grano o tecnologo di processo nel settore della fresatura e dell'alimentazione animale; diversi anni di esperienza nel funzionamento e manutenzione dei mulini a grano è un vantaggio\n\n• Conoscenza di base dell'ingegneria elettrica, un'affinità per l'automazione e la fiducia utilizzando strumenti digitali come Microsoft 365\n\n• Forte orientamento al cliente e al servizio, alto grado di responsabilità personale, apertura e godimento nel lavorare con persone di diverse culture\n\n• Buone competenze in tedesco e inglese (almeno B1), insieme a forti capacità di comunicazione quando si lavora con diversi gruppi di stakeholder; lingue straniere aggiuntive sono un vantaggio\n\n• Alto grado di flessibilità e disponibilità a viaggiare in tutto il mondo (oltre il 60%); a fronte di uno sviluppo positivo, c'è la possibilità di formazione continua finanziata dall'azienda presso la Scuola svizzera di Milling a St. Gallen\n\nWir bieten:\nAttraente diritto di vacanza\nAbbastanza tempo per il relax e gli interessi personali - offriamo da 25 a 30 giorni di vacanza all'anno a seconda dell'età.\n\nConcetto di mobilità attraente\nOffriamo una OSTWIND ZVV / Z-Pass + mezza carta di viaggio per CHF 365 + CHF 400 credito di trasporto pubblico, nonché una attraente carta di viaggio di prima classe o un parcheggio gratuito.\n\nRistorante VIVA\nOffriamo ai nostri dipendenti un menu di fitness giornaliero da 9, 00 CHF.\n\nPiano pensionistico finanziato dal datore di lavoro\nIl Bühler Pension Fund offre ai dipendenti Bühler un fondo pensione indipendente che garantisce una sicurezza finanziaria affidabile in pensione: www.pk-buhler.ch\n\nSalute-Porto\nCi impegniamo per l'assistenza sanitaria preventiva attraverso analisi di laboratorio, massaggi, consulenza nutrizionale, fisioterapia, corsi di gruppo e un medico aziendale.\n\nAttività sportive\nPromuoviamo l'attività fisica attraverso la formazione di circuiti auto-organizzati e gruppi in esecuzione, nonché buoni per l'aggiornamento e l'attivazione di fitness.\n\nDue miliardi di persone mangiano cibo ogni giorno che è stato prodotto con attrezzature Bühler. Un miliardo di persone guidano veicoli le cui parti sono state prodotte con le nostre macchine.\nBühler si propone di bilanciare l'umanità, la natura e l'economia in ogni decisione, sviluppando soluzioni che sbloccano opportunità di business sostenibili nel settore alimentare, alimentare e della mobilità globale.\nCi sforziamo di creare innovazioni per un mondo migliore, con un focus speciale su soluzioni sane, sicure e sostenibili. Pertanto, ci impegniamo con clienti, start-up, multinazionali e accademia per accelerare l'impatto insieme.",
-        "en": "As a Process Commissioning Engineer in the Wheat & Rye business, you will immerse yourself in the heart of the global grain and food industry. You will commission state-of-the-art milling plants worldwide, experience different countries and cultures, work closely with our customers, share your expertise through training, and directly contribute to ensuring that mills around the world operate efficiently, safely and to the highest quality standards.\n\nAufgaben:\n• You independently commission new machines and milling plants worldwide and ensure their successful handover to our customers\n\n• You train and advise our customers and their employees, conveying technological and process engineering expertise in a practical way\n\n• You carry out service and maintenance work on existing machines and plants\n\n• You prepare detailed process diagrams using AutoCAD under guidance\n\nAnforderungen:\n• Completed vocational training as a grain miller or process technologist in the milling and animal feed industry; several years of experience in the operation and maintenance of grain mills is an advantage\n\n• Basic knowledge of electrical engineering, an affinity for automation, and confidence using digital tools such as Microsoft 365\n\n• Strong customer and service orientation, a high degree of personal responsibility, and openness and enjoyment in working with people from different cultures\n\n• Good German and English skills (at least B1), together with strong communication skills when working with different stakeholder groups; additional foreign languages are an advantage\n\n• High degree of flexibility and willingness to travel worldwide (over 60%); subject to positive development, there is the possibility of company-funded further training at the Swiss School of Milling in St. Gallen\n\nWir bieten:\nAttractive vacation entitlement\nEnough time for relaxation and personal interests - we offer from 25 to 30 days of vacation per year depending on age.\n\nAttractive mobility concept\nWe offer an OSTWIND ZVV / Z-Pass + half-fare travelcard for CHF 365 + CHF 400 public transport credit as well as an attractive first-class travelcard or free parking.\n\nVIVA Restaurant\nWe offer our employees a daily fitness menu from 9, 00 CHF.\n\nEmployer-funded pension plan\nThe Bühler Pension Fund offers Bühler employees an independent pension fund that ensures reliable financial security in retirement: www.pk-buhler.ch\n\nHealth-Port\nWe are committed to preventive health care through laboratory analyses, massages, nutritional advice, physiotherapy, group courses and a company doctor.\n\nSports activities\nWe promote physical activity through self-organized circuit training and running groups as well as vouchers for Update and Activ Fitness.\n\nTwo billion people eat food every day that was produced with Bühler equipment. One billion people drive vehicles whose parts were manufactured with our machines.\nBühler aims to balance humanity, nature, and the economy in every decision as it develops solutions that unlock sustainable business opportunities in the global food, feed, and mobility industries.\nWe strive to create innovations for a better world, with a special focus on healthy, safe, and sustainable solutions. Therefore, we team up with customers, start-ups, multinationals, and academia to accelerate impact together.",
-        "de": "Als Process Commissioning Engineer im Bereich Weizen & Roggen tauchen Sie in das Herz der globalen Getreide- und Lebensmittelindustrie ein. Sie beauftragen weltweit modernste Mahlwerke, erleben verschiedene Länder und Kulturen, arbeiten eng mit unseren Kunden zusammen, teilen Ihr Fachwissen durch Schulungen und tragen direkt dazu bei, dass Mühlen auf der ganzen Welt effizient, sicher und nach höchsten Qualitätsstandards arbeiten.\n\nAufgaben:\n• Sie nehmen selbstständig neue Maschinen und Fräsanlagen weltweit in Betrieb und sorgen für deren erfolgreiche Übergabe an unsere Kunden\n\n• Sie schulen und beraten unsere Kunden und deren Mitarbeiter und vermitteln praxisnah technologische und verfahrenstechnische Expertise\n\n• Sie führen Service- und Wartungsarbeiten an bestehenden Maschinen und Anlagen durch\n\n• Sie erstellen detaillierte Prozessdiagramme mit AutoCAD unter Anleitung\n\nAnforderungen:\n• Absolvierte Berufsausbildung zum Kornmühlen- oder Prozesstechnologen in der Mahl- und Futtermittelindustrie; mehrjährige Erfahrung im Betrieb und in der Wartung von Getreidemühlen ist von Vorteil\n\n• Grundkenntnisse der Elektrotechnik, Affinität zur Automatisierung und Vertrauen mit digitalen Tools wie Microsoft 365\n\n• Starke Kunden- und Serviceorientierung, ein hohes Maß an Eigenverantwortung sowie Offenheit und Freude an der Arbeit mit Menschen aus unterschiedlichen Kulturen\n\n• Gute Deutsch- und Englischkenntnisse (mindestens B1) sowie starke Kommunikationsfähigkeit bei der Arbeit mit unterschiedlichen Stakeholdergruppen; zusätzliche Fremdsprachen sind von Vorteil\n\n• Hohe Flexibilität und Reisebereitschaft weltweit (über 60 %); vorbehaltlich einer positiven Entwicklung besteht die Möglichkeit einer unternehmensfinanzierten Weiterbildung an der Swiss School of Milling in St. Gallen\n\nWir bieten:\nAttraktive Urlaubsberechtigung\nGenug Zeit für Entspannung und persönliche Interessen - wir bieten von 25 bis 30 Tagen Urlaub pro Jahr je nach Alter.\n\nAttraktives Mobilitätskonzept\nWir bieten eine OSTWIND ZVV / Z-Pass + Halbtax-Fahrkarte für CHF 365 + CHF 400 öffentlicher Nahverkehr sowie eine attraktive First-Class-Fahrkarte oder kostenlose Parkplätze an.\n\nVIVA Restaurant\nWir bieten unseren Mitarbeitern ein tägliches Fitnessmenü ab 9.00 CHF.\n\nArbeitgebergedeckte Altersvorsorge\nDie Bühler Pensionskasse bietet Bühler Mitarbeitern eine unabhängige Pensionskasse, die eine zuverlässige finanzielle Absicherung im Ruhestand gewährleistet: www.pk-buhler.ch\n\nGesundheitshafen\nWir engagieren uns für die präventive Gesundheitsversorgung durch Laboranalysen, Massagen, Ernährungsberatung, Physiotherapie, Gruppenkurse und einen Betriebsarzt.\n\nSportarten\nWir fördern körperliche Aktivität durch selbstorganisiertes Zirkeltraining und Laufgruppen sowie Gutscheine für Update und Activ Fitness.\n\nZwei Milliarden Menschen essen täglich Lebensmittel, die mit Bühler-Geräten hergestellt wurden. Eine Milliarde Menschen fahren Fahrzeuge, deren Teile mit unseren Maschinen hergestellt wurden.\nBühler zielt darauf ab, Mensch, Natur und Wirtschaft bei jeder Entscheidung in Einklang zu bringen, indem es Lösungen entwickelt, die nachhaltige Geschäftsmöglichkeiten in der globalen Lebensmittel-, Futtermittel- und Mobilitätsbranche erschließen.\nWir bemühen uns, Innovationen für eine bessere Welt zu schaffen, mit besonderem Fokus auf gesunde, sichere und nachhaltige Lösungen. Daher arbeiten wir mit Kunden, Start-ups, multinationalen Unternehmen und der akademischen Welt zusammen, um die Wirkung gemeinsam zu beschleunigen.",
-        "fr": "En tant qu'ingénieur en mise en service de processus dans le secteur du blé et du seigle, vous vous plongerez au cœur de l'industrie céréalière et alimentaire mondiale. Vous commanderez des usines de fraisage à la fine pointe de la technologie dans le monde entier, vivrez différents pays et cultures, travaillerez en étroite collaboration avec nos clients, partagerez votre expertise grâce à une formation et contribuerez directement à assurer que les usines du monde entier fonctionnent efficacement, en toute sécurité et selon les normes de qualité les plus élevées.\n\nAufgaben:\n• Vous commandez indépendamment de nouvelles machines et usines de fraisage dans le monde entier et assurez leur transfert réussi à nos clients\n\n• Vous formez et conseillez nos clients et leurs employés, en transmettant de manière pratique l'expertise en ingénierie technologique et process\n\n• Vous effectuez des travaux de service et de maintenance sur des machines et des installations existantes\n\n• Vous préparez des diagrammes de processus détaillés en utilisant AutoCAD sous la direction\n\nC'est pas vrai.\n• Formation professionnelle terminée en tant que meunier ou technologue en transformation dans l'industrie de la mouture et de l'alimentation animale; plusieurs années d'expérience dans l'exploitation et l'entretien des moulins à grains sont un avantage\n\n• Connaissance de base de l'ingénierie électrique, affinité pour l'automatisation et confiance à l'aide d'outils numériques tels que Microsoft 365\n\n• Une forte orientation client et service, un haut degré de responsabilité personnelle, et l'ouverture et la jouissance de travailler avec des gens de différentes cultures\n\n• Bonnes compétences en allemand et en anglais (au moins B1), ainsi que de solides compétences en communication avec différents groupes d'intervenants; des langues étrangères supplémentaires sont un avantage\n\n• Haute flexibilité et volonté de voyager dans le monde (plus de 60%); sous réserve d'un développement positif, il est possible de poursuivre la formation financée par l'entreprise à l'École suisse de fraisage de St. Gallen\n\n- Oui.\nIndemnités de vacances attrayantes\nAssez de temps pour la détente et les intérêts personnels - nous offrons de 25 à 30 jours de vacances par an selon l'âge.\n\nConcept de mobilité attractive\nNous offrons une carte de voyage OSTWIND ZVV / Z-Pass + demi-tarif pour CHF 365 + CHF 400 crédit de transport en commun ainsi qu'une jolie carte de voyage de première classe ou un parking gratuit.\n\nVIVA Restaurant\nNous offrons à nos employés un menu de fitness quotidien à partir de 9, 00 CHF.\n\nRégime de retraite financé par l'employeur\nLa Caisse de retraite Bühler offre aux salariés de Bühler une caisse de retraite indépendante qui assure une sécurité financière fiable à la retraite : www.pk-buhler.ch\n\nSanté-Port\nNous sommes engagés dans les soins de santé préventifs par des analyses de laboratoire, des massages, des conseils nutritionnels, la physiothérapie, des cours de groupe et un médecin d'entreprise.\n\nActivités sportives\nNous favorisons l'activité physique par l'entraînement en circuit auto-organisé et des groupes de course ainsi que des bons de mise à jour et de fitness Activ.\n\nDeux milliards de personnes mangent chaque jour de la nourriture produite avec des équipements Bühler. Un milliard de personnes conduisent des véhicules dont les pièces ont été fabriquées avec nos machines.\nBühler vise à équilibrer l'humanité, la nature et l'économie dans chaque décision en développant des solutions qui ouvrent des opportunités commerciales durables dans les industries mondiales de l'alimentation humaine, des aliments pour animaux et de la mobilité.\nNous nous efforçons de créer des innovations pour un monde meilleur, en mettant l'accent sur des solutions saines, sûres et durables. Par conséquent, nous faisons équipe avec les clients, les start-up, les multinationales et les universités pour accélérer l'impact ensemble."
-      },
-      "location": "Uzwil",
-      "canton": "SG",
-      "url": "https://jobs.buhlergroup.com/job-vacancies/process-commissioning-engineer-wheat-rye/bd996559-3042-4d4c-bfb1-9cd9d55b7fd3",
-      "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:13:00.758Z",
-      "addressLocality": "Uzwil",
-      "addressRegion": "SG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "9240",
-      "streetAddress": "Gupfenstrasse 5",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.buhlergroup.com/successfactors/DC74_PROD/buhlergroup/en/apply?id=3811",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "process-commissioning-engineer-wheat-amp-rye-buehler-uzwil-2",
-        "process-commissioning-ingegnere-wheat-rye-buhler-group-uzwil",
-        "process-commissioning-engineer-wheat-amp-rye-buehler-uzwil"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "process-commissioning-engineer-wheat-amp-rye-buehler-uzwil-2",
-          "process-commissioning-ingegnere-wheat-rye-buhler-group-uzwil",
-          "process-commissioning-engineer-wheat-amp-rye-buehler-uzwil"
-        ],
-        "de": [
-          "process-commissioning-engineer-wheat-amp-rye-buehler-uzwil-2",
-          "process-commissioning-engineer-wheat-amp-rye-buehler-uzwil"
-        ],
-        "fr": [
-          "process-commissioning-engineer-wheat-amp-rye-buehler-uzwil-2",
-          "process-commissioning-engineer-wheat-amp-rye-buehler-uzwil"
-        ]
-      },
-      "firstSeenAt": "2026-11-23T09:26:10.843Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T13:13:00.758Z",
+      "validThrough": "2027-01-22T22:42:33.143Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -553,7 +464,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/process-engineer-wheat-rye/0b172876-6452-4bee-8d6c-f8dd73fb6926",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:13:00.742Z",
+      "crawledAt": "2026-12-23T22:42:33.138Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -608,7 +519,96 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T13:13:00.742Z",
+      "validThrough": "2027-02-21T22:42:33.138Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "buehler-0c4907ee3645",
+      "slug": "process-commissioning-ingegnere-wheat-rye-buhler-group-uzwil-1f8bd03ca6",
+      "slugByLocale": {
+        "it": "process-commissioning-ingegnere-wheat-rye-buhler-group-uzwil-1f8bd03ca6",
+        "en": "process-commissioning-engineer-wheat-amp-rye-buehler-uzwil",
+        "de": "process-commissioning-ingenieur-wheat-rye-buhler-group-uzwil",
+        "fr": "process-commissioning-ingenieur-wheat-rye-buhler-group-uzwil"
+      },
+      "company": "Bühler Group",
+      "companyKey": "buehler",
+      "companyDomain": "buhlergroup.com",
+      "title": "Process Commissioning Engineer Wheat & Rye",
+      "titleByLocale": {
+        "it": "Process Commissioning Ingegnere Wheat & Rye",
+        "en": "Process Commissioning Engineer Wheat & Rye",
+        "de": "Process Commissioning Ingenieur Wheat & Rye",
+        "fr": "Process Commissioning Ingénieur Wheat & Rye"
+      },
+      "description": "As a Process Commissioning Engineer in the Wheat & Rye business, you will immerse yourself in the heart of the global grain and food industry. You will commission state-of-the-art milling plants worldwide, experience different countries and cultures, work closely with our customers, share your expertise through training, and directly contribute to ensuring that mills around the world operate efficiently, safely and to the highest quality standards.\n\nAufgaben:\n• You independently commission new machines and milling plants worldwide and ensure their successful handover to our customers\n\n• You train and advise our customers and their employees, conveying technological and process engineering expertise in a practical way\n\n• You carry out service and maintenance work on existing machines and plants\n\n• You prepare detailed process diagrams using AutoCAD under guidance\n\nAnforderungen:\n• Completed vocational training as a grain miller or process technologist in the milling and animal feed industry; several years of experience in the operation and maintenance of grain mills is an advantage\n\n• Basic knowledge of electrical engineering, an affinity for automation, and confidence using digital tools such as Microsoft 365\n\n• Strong customer and service orientation, a high degree of personal responsibility, and openness and enjoyment in working with people from different cultures\n\n• Good German and English skills (at least B1), together with strong communication skills when working with different stakeholder groups; additional foreign languages are an advantage\n\n• High degree of flexibility and willingness to travel worldwide (over 60%); subject to positive development, there is the possibility of company-funded further training at the Swiss School of Milling in St. Gallen\n\nWir bieten:\nAttractive vacation entitlement\nEnough time for relaxation and personal interests - we offer from 25 to 30 days of vacation per year depending on age.\n\nAttractive mobility concept\nWe offer an OSTWIND ZVV / Z-Pass + half-fare travelcard for CHF 365 + CHF 400 public transport credit as well as an attractive first-class travelcard or free parking.\n\nVIVA Restaurant\nWe offer our employees a daily fitness menu from 9, 00 CHF.\n\nEmployer-funded pension plan\nThe Bühler Pension Fund offers Bühler employees an independent pension fund that ensures reliable financial security in retirement: www.pk-buhler.ch\n\nHealth-Port\nWe are committed to preventive health care through laboratory analyses, massages, nutritional advice, physiotherapy, group courses and a company doctor.\n\nSports activities\nWe promote physical activity through self-organized circuit training and running groups as well as vouchers for Update and Activ Fitness.\n\nTwo billion people eat food every day that was produced with Bühler equipment. One billion people drive vehicles whose parts were manufactured with our machines.\nBühler aims to balance humanity, nature, and the economy in every decision as it develops solutions that unlock sustainable business opportunities in the global food, feed, and mobility industries.\nWe strive to create innovations for a better world, with a special focus on healthy, safe, and sustainable solutions. Therefore, we team up with customers, start-ups, multinationals, and academia to accelerate impact together.",
+      "descriptionByLocale": {
+        "it": "Come Ingegnere per la Commissione di Processo nel settore Wheat & Rye, ti immergerai nel cuore dell'industria globale del grano e del cibo. In tutto il mondo potrete commissionare impianti di fresatura all'avanguardia, sperimentare diversi paesi e culture, lavorare a stretto contatto con i nostri clienti, condividere le vostre competenze attraverso la formazione, e contribuire direttamente a garantire che i mulini di tutto il mondo operano in modo efficiente, sicuro e ai più elevati standard di qualità.\n\nAufgaben:\n• Indipendentemente commissionare nuove macchine e impianti di fresatura in tutto il mondo e garantire la loro consegna di successo ai nostri clienti\n\n• Si allena e consiglia ai nostri clienti e ai loro dipendenti, trasmettendo competenze di ingegneria tecnologica e di processo in modo pratico\n\n• Effettuare lavori di manutenzione e manutenzione su macchine e impianti esistenti\n\n• Si preparano diagrammi di processo dettagliati utilizzando AutoCAD sotto guida\n\nAnforderungen:\n• Formazione professionale completata come un mulino a grano o tecnologo di processo nel settore della fresatura e dell'alimentazione animale; diversi anni di esperienza nel funzionamento e manutenzione dei mulini a grano è un vantaggio\n\n• Conoscenza di base dell'ingegneria elettrica, un'affinità per l'automazione e la fiducia utilizzando strumenti digitali come Microsoft 365\n\n• Forte orientamento al cliente e al servizio, alto grado di responsabilità personale, apertura e godimento nel lavorare con persone di diverse culture\n\n• Buone competenze in tedesco e inglese (almeno B1), insieme a forti capacità di comunicazione quando si lavora con diversi gruppi di stakeholder; lingue straniere aggiuntive sono un vantaggio\n\n• Alto grado di flessibilità e disponibilità a viaggiare in tutto il mondo (oltre il 60%); a fronte di uno sviluppo positivo, c'è la possibilità di formazione continua finanziata dall'azienda presso la Scuola svizzera di Milling a St. Gallen\n\nWir bieten:\nAttraente diritto di vacanza\nAbbastanza tempo per il relax e gli interessi personali - offriamo da 25 a 30 giorni di vacanza all'anno a seconda dell'età.\n\nConcetto di mobilità attraente\nOffriamo una OSTWIND ZVV / Z-Pass + mezza carta di viaggio per CHF 365 + CHF 400 credito di trasporto pubblico, nonché una attraente carta di viaggio di prima classe o un parcheggio gratuito.\n\nRistorante VIVA\nOffriamo ai nostri dipendenti un menu di fitness giornaliero da 9, 00 CHF.\n\nPiano pensionistico finanziato dal datore di lavoro\nIl Bühler Pension Fund offre ai dipendenti Bühler un fondo pensione indipendente che garantisce una sicurezza finanziaria affidabile in pensione: www.pk-buhler.ch\n\nSalute-Porto\nCi impegniamo per l'assistenza sanitaria preventiva attraverso analisi di laboratorio, massaggi, consulenza nutrizionale, fisioterapia, corsi di gruppo e un medico aziendale.\n\nAttività sportive\nPromuoviamo l'attività fisica attraverso la formazione di circuiti auto-organizzati e gruppi in esecuzione, nonché buoni per l'aggiornamento e l'attivazione di fitness.\n\nDue miliardi di persone mangiano cibo ogni giorno che è stato prodotto con attrezzature Bühler. Un miliardo di persone guidano veicoli le cui parti sono state prodotte con le nostre macchine.\nBühler si propone di bilanciare l'umanità, la natura e l'economia in ogni decisione, sviluppando soluzioni che sbloccano opportunità di business sostenibili nel settore alimentare, alimentare e della mobilità globale.\nCi sforziamo di creare innovazioni per un mondo migliore, con un focus speciale su soluzioni sane, sicure e sostenibili. Pertanto, ci impegniamo con clienti, start-up, multinazionali e accademia per accelerare l'impatto insieme.",
+        "en": "As a Process Commissioning Engineer in the Wheat & Rye business, you will immerse yourself in the heart of the global grain and food industry. You will commission state-of-the-art milling plants worldwide, experience different countries and cultures, work closely with our customers, share your expertise through training, and directly contribute to ensuring that mills around the world operate efficiently, safely and to the highest quality standards.\n\nAufgaben:\n• You independently commission new machines and milling plants worldwide and ensure their successful handover to our customers\n\n• You train and advise our customers and their employees, conveying technological and process engineering expertise in a practical way\n\n• You carry out service and maintenance work on existing machines and plants\n\n• You prepare detailed process diagrams using AutoCAD under guidance\n\nAnforderungen:\n• Completed vocational training as a grain miller or process technologist in the milling and animal feed industry; several years of experience in the operation and maintenance of grain mills is an advantage\n\n• Basic knowledge of electrical engineering, an affinity for automation, and confidence using digital tools such as Microsoft 365\n\n• Strong customer and service orientation, a high degree of personal responsibility, and openness and enjoyment in working with people from different cultures\n\n• Good German and English skills (at least B1), together with strong communication skills when working with different stakeholder groups; additional foreign languages are an advantage\n\n• High degree of flexibility and willingness to travel worldwide (over 60%); subject to positive development, there is the possibility of company-funded further training at the Swiss School of Milling in St. Gallen\n\nWir bieten:\nAttractive vacation entitlement\nEnough time for relaxation and personal interests - we offer from 25 to 30 days of vacation per year depending on age.\n\nAttractive mobility concept\nWe offer an OSTWIND ZVV / Z-Pass + half-fare travelcard for CHF 365 + CHF 400 public transport credit as well as an attractive first-class travelcard or free parking.\n\nVIVA Restaurant\nWe offer our employees a daily fitness menu from 9, 00 CHF.\n\nEmployer-funded pension plan\nThe Bühler Pension Fund offers Bühler employees an independent pension fund that ensures reliable financial security in retirement: www.pk-buhler.ch\n\nHealth-Port\nWe are committed to preventive health care through laboratory analyses, massages, nutritional advice, physiotherapy, group courses and a company doctor.\n\nSports activities\nWe promote physical activity through self-organized circuit training and running groups as well as vouchers for Update and Activ Fitness.\n\nTwo billion people eat food every day that was produced with Bühler equipment. One billion people drive vehicles whose parts were manufactured with our machines.\nBühler aims to balance humanity, nature, and the economy in every decision as it develops solutions that unlock sustainable business opportunities in the global food, feed, and mobility industries.\nWe strive to create innovations for a better world, with a special focus on healthy, safe, and sustainable solutions. Therefore, we team up with customers, start-ups, multinationals, and academia to accelerate impact together.",
+        "de": "Als Process Commissioning Engineer im Bereich Weizen & Roggen tauchen Sie in das Herz der globalen Getreide- und Lebensmittelindustrie ein. Sie beauftragen weltweit modernste Mahlwerke, erleben verschiedene Länder und Kulturen, arbeiten eng mit unseren Kunden zusammen, teilen Ihr Fachwissen durch Schulungen und tragen direkt dazu bei, dass Mühlen auf der ganzen Welt effizient, sicher und nach höchsten Qualitätsstandards arbeiten.\n\nAufgaben:\n• Sie nehmen selbstständig neue Maschinen und Fräsanlagen weltweit in Betrieb und sorgen für deren erfolgreiche Übergabe an unsere Kunden\n\n• Sie schulen und beraten unsere Kunden und deren Mitarbeiter und vermitteln praxisnah technologische und verfahrenstechnische Expertise\n\n• Sie führen Service- und Wartungsarbeiten an bestehenden Maschinen und Anlagen durch\n\n• Sie erstellen detaillierte Prozessdiagramme mit AutoCAD unter Anleitung\n\nAnforderungen:\n• Absolvierte Berufsausbildung zum Kornmühlen- oder Prozesstechnologen in der Mahl- und Futtermittelindustrie; mehrjährige Erfahrung im Betrieb und in der Wartung von Getreidemühlen ist von Vorteil\n\n• Grundkenntnisse der Elektrotechnik, Affinität zur Automatisierung und Vertrauen mit digitalen Tools wie Microsoft 365\n\n• Starke Kunden- und Serviceorientierung, ein hohes Maß an Eigenverantwortung sowie Offenheit und Freude an der Arbeit mit Menschen aus unterschiedlichen Kulturen\n\n• Gute Deutsch- und Englischkenntnisse (mindestens B1) sowie starke Kommunikationsfähigkeit bei der Arbeit mit unterschiedlichen Stakeholdergruppen; zusätzliche Fremdsprachen sind von Vorteil\n\n• Hohe Flexibilität und Reisebereitschaft weltweit (über 60 %); vorbehaltlich einer positiven Entwicklung besteht die Möglichkeit einer unternehmensfinanzierten Weiterbildung an der Swiss School of Milling in St. Gallen\n\nWir bieten:\nAttraktive Urlaubsberechtigung\nGenug Zeit für Entspannung und persönliche Interessen - wir bieten von 25 bis 30 Tagen Urlaub pro Jahr je nach Alter.\n\nAttraktives Mobilitätskonzept\nWir bieten eine OSTWIND ZVV / Z-Pass + Halbtax-Fahrkarte für CHF 365 + CHF 400 öffentlicher Nahverkehr sowie eine attraktive First-Class-Fahrkarte oder kostenlose Parkplätze an.\n\nVIVA Restaurant\nWir bieten unseren Mitarbeitern ein tägliches Fitnessmenü ab 9.00 CHF.\n\nArbeitgebergedeckte Altersvorsorge\nDie Bühler Pensionskasse bietet Bühler Mitarbeitern eine unabhängige Pensionskasse, die eine zuverlässige finanzielle Absicherung im Ruhestand gewährleistet: www.pk-buhler.ch\n\nGesundheitshafen\nWir engagieren uns für die präventive Gesundheitsversorgung durch Laboranalysen, Massagen, Ernährungsberatung, Physiotherapie, Gruppenkurse und einen Betriebsarzt.\n\nSportarten\nWir fördern körperliche Aktivität durch selbstorganisiertes Zirkeltraining und Laufgruppen sowie Gutscheine für Update und Activ Fitness.\n\nZwei Milliarden Menschen essen täglich Lebensmittel, die mit Bühler-Geräten hergestellt wurden. Eine Milliarde Menschen fahren Fahrzeuge, deren Teile mit unseren Maschinen hergestellt wurden.\nBühler zielt darauf ab, Mensch, Natur und Wirtschaft bei jeder Entscheidung in Einklang zu bringen, indem es Lösungen entwickelt, die nachhaltige Geschäftsmöglichkeiten in der globalen Lebensmittel-, Futtermittel- und Mobilitätsbranche erschließen.\nWir bemühen uns, Innovationen für eine bessere Welt zu schaffen, mit besonderem Fokus auf gesunde, sichere und nachhaltige Lösungen. Daher arbeiten wir mit Kunden, Start-ups, multinationalen Unternehmen und der akademischen Welt zusammen, um die Wirkung gemeinsam zu beschleunigen.",
+        "fr": "En tant qu'ingénieur en mise en service de processus dans le secteur du blé et du seigle, vous vous plongerez au cœur de l'industrie céréalière et alimentaire mondiale. Vous commanderez des usines de fraisage à la fine pointe de la technologie dans le monde entier, vivrez différents pays et cultures, travaillerez en étroite collaboration avec nos clients, partagerez votre expertise grâce à une formation et contribuerez directement à assurer que les usines du monde entier fonctionnent efficacement, en toute sécurité et selon les normes de qualité les plus élevées.\n\nAufgaben:\n• Vous commandez indépendamment de nouvelles machines et usines de fraisage dans le monde entier et assurez leur transfert réussi à nos clients\n\n• Vous formez et conseillez nos clients et leurs employés, en transmettant de manière pratique l'expertise en ingénierie technologique et process\n\n• Vous effectuez des travaux de service et de maintenance sur des machines et des installations existantes\n\n• Vous préparez des diagrammes de processus détaillés en utilisant AutoCAD sous la direction\n\nC'est pas vrai.\n• Formation professionnelle terminée en tant que meunier ou technologue en transformation dans l'industrie de la mouture et de l'alimentation animale; plusieurs années d'expérience dans l'exploitation et l'entretien des moulins à grains sont un avantage\n\n• Connaissance de base de l'ingénierie électrique, affinité pour l'automatisation et confiance à l'aide d'outils numériques tels que Microsoft 365\n\n• Une forte orientation client et service, un haut degré de responsabilité personnelle, et l'ouverture et la jouissance de travailler avec des gens de différentes cultures\n\n• Bonnes compétences en allemand et en anglais (au moins B1), ainsi que de solides compétences en communication avec différents groupes d'intervenants; des langues étrangères supplémentaires sont un avantage\n\n• Haute flexibilité et volonté de voyager dans le monde (plus de 60%); sous réserve d'un développement positif, il est possible de poursuivre la formation financée par l'entreprise à l'École suisse de fraisage de St. Gallen\n\n- Oui.\nIndemnités de vacances attrayantes\nAssez de temps pour la détente et les intérêts personnels - nous offrons de 25 à 30 jours de vacances par an selon l'âge.\n\nConcept de mobilité attractive\nNous offrons une carte de voyage OSTWIND ZVV / Z-Pass + demi-tarif pour CHF 365 + CHF 400 crédit de transport en commun ainsi qu'une jolie carte de voyage de première classe ou un parking gratuit.\n\nVIVA Restaurant\nNous offrons à nos employés un menu de fitness quotidien à partir de 9, 00 CHF.\n\nRégime de retraite financé par l'employeur\nLa Caisse de retraite Bühler offre aux salariés de Bühler une caisse de retraite indépendante qui assure une sécurité financière fiable à la retraite : www.pk-buhler.ch\n\nSanté-Port\nNous sommes engagés dans les soins de santé préventifs par des analyses de laboratoire, des massages, des conseils nutritionnels, la physiothérapie, des cours de groupe et un médecin d'entreprise.\n\nActivités sportives\nNous favorisons l'activité physique par l'entraînement en circuit auto-organisé et des groupes de course ainsi que des bons de mise à jour et de fitness Activ.\n\nDeux milliards de personnes mangent chaque jour de la nourriture produite avec des équipements Bühler. Un milliard de personnes conduisent des véhicules dont les pièces ont été fabriquées avec nos machines.\nBühler vise à équilibrer l'humanité, la nature et l'économie dans chaque décision en développant des solutions qui ouvrent des opportunités commerciales durables dans les industries mondiales de l'alimentation humaine, des aliments pour animaux et de la mobilité.\nNous nous efforçons de créer des innovations pour un monde meilleur, en mettant l'accent sur des solutions saines, sûres et durables. Par conséquent, nous faisons équipe avec les clients, les start-up, les multinationales et les universités pour accélérer l'impact ensemble."
+      },
+      "location": "Uzwil",
+      "canton": "SG",
+      "url": "https://jobs.buhlergroup.com/job-vacancies/process-commissioning-engineer-wheat-rye/bd996559-3042-4d4c-bfb1-9cd9d55b7fd3",
+      "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-23T22:42:33.136Z",
+      "addressLocality": "Uzwil",
+      "addressRegion": "SG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "9240",
+      "streetAddress": "Gupfenstrasse 5",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.buhlergroup.com/successfactors/DC74_PROD/buhlergroup/en/apply?id=3811",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "process-commissioning-engineer-wheat-amp-rye-buehler-uzwil-2",
+        "process-commissioning-ingegnere-wheat-rye-buhler-group-uzwil",
+        "process-commissioning-engineer-wheat-amp-rye-buehler-uzwil"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "process-commissioning-engineer-wheat-amp-rye-buehler-uzwil-2",
+          "process-commissioning-ingegnere-wheat-rye-buhler-group-uzwil",
+          "process-commissioning-engineer-wheat-amp-rye-buehler-uzwil"
+        ],
+        "de": [
+          "process-commissioning-engineer-wheat-amp-rye-buehler-uzwil-2",
+          "process-commissioning-engineer-wheat-amp-rye-buehler-uzwil"
+        ],
+        "fr": [
+          "process-commissioning-engineer-wheat-amp-rye-buehler-uzwil-2",
+          "process-commissioning-engineer-wheat-amp-rye-buehler-uzwil"
+        ]
+      },
+      "firstSeenAt": "2026-11-23T09:26:10.843Z",
+      "salaryMin": 81500,
+      "salaryMax": 114000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 81500,
+          "maxValue": 114000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-02-21T22:42:33.136Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -643,7 +643,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/muellereitechnolog-in-getreidemuellerei/1a9c7cd0-b9b3-4881-a602-881580a9e039",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:13:00.712Z",
+      "crawledAt": "2026-12-23T22:42:33.132Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -701,7 +701,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T13:13:00.712Z",
+      "validThrough": "2027-02-21T22:42:33.132Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -735,7 +735,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/getreidemueller-in/f1862e52-897d-4b6f-9b7c-fb44b3b701cc",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:13:00.700Z",
+      "crawledAt": "2026-12-23T22:42:33.130Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -793,7 +793,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T13:13:00.700Z",
+      "validThrough": "2027-02-21T22:42:33.130Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -827,7 +827,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/business-risk-advisor-internal-audit/54798928-4428-43ac-9995-95aa558f3f4c",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:13:00.447Z",
+      "crawledAt": "2026-12-23T22:42:33.094Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -876,7 +876,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T13:13:00.447Z",
+      "validThrough": "2027-03-02T22:42:33.094Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -910,7 +910,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/automation-engineer-r-d/9b323f51-c393-4edd-81e6-fa19c66a562f",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:13:00.379Z",
+      "crawledAt": "2026-12-23T22:42:33.085Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -956,7 +956,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T13:13:00.379Z",
+      "validThrough": "2027-03-02T22:42:33.085Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -991,7 +991,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/senior-installation-supervisor/06d9b391-fd2d-4d74-9093-a8866cc21c0f",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:13:00.313Z",
+      "crawledAt": "2026-12-23T22:42:33.077Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1042,7 +1042,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-01T13:13:00.313Z",
+      "validThrough": "2027-01-31T22:42:33.077Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1068,15 +1068,16 @@
       "descriptionByLocale": {
         "it": "Descrizione\n\nDagli alimenti per animali alla pasta e ai noodles asiatici, dai prodotti proteici vegetali ai cereali e agli snack: le innovative soluzioni di processo della nostra Business Area Value Nutrition sono presenti ovunque. In qualità di Senior Automation Engineer, si concentrerà sulla progettazione elettrica di complessi sistemi di controllo degli impianti. Supporterà il team di automazione mettendo a disposizione le sue competenze in ambito elettrotecnico. Se desidera entrare a far parte di un team motivato e nutre una passione per l’elettrotecnica e l’automazione, saremo lieti di ricevere la sua candidatura!\n\nAttività\n\n- Definisce il concetto hardware sulla base di specifiche e norme ed elabora concetti di controllo degli impianti con ampie reti di bus di campo\n- È responsabile del coordinamento periodico dei progetti con gli ingegneri meccanici, del software e dell’installazione elettrica\n- Elabora gli schemi elettrici per i sistemi di controllo di impianti e macchine utilizzando diversi sistemi ECAD (Ruplan, EBase e Comos), nonché le relative distinte materiali\n- Coordina la produzione dei quadri elettrici con la fabbrica, compreso il successivo FAT\n- Fornisce supporto nei test IO e nella messa in servizio\n\nRequisiti\n\n- Formazione tecnica completata: apprendistato e/o diploma HF in automazione o in un ambito comparabile\n- Esperienza pratica nell’automazione dei processi industriali e conoscenza nell’uso di un sistema ECAD, oppure disponibilità ad apprenderne l’utilizzo\n- Buone capacità comunicative orali e scritte in tedesco e inglese\n- Personalità dinamica, desiderosa di imparare e flessibile\n- Disponibilità a viaggiare del 10%\n\nOffriamo\n\n- Ristorante aziendale VIVA\nOffriamo ai nostri collaboratori un menu fitness giornaliero a partire da 9, 00 CHF.\n- Interessante piano di mobilità\nOffriamo un OSTWIND ZVV / Z-Pass + Halbtax a 365 CHF + 400CHF di credito per il trasporto pubblico, nonché un interessante abbonamento di prima classe o parcheggi gratuiti.\n- Porto sanitario\nCi impegniamo nella prevenzione sanitaria offrendo analisi di laboratorio, massaggi, consulenza nutrizionale, fisioterapia, corsi di gruppo e un medico aziendale.\n- Piano pensionistico finanziato dal datore di lavoro\nLa cassa pensioni Bühler offre ai suoi collaboratori una cassa pensioni indipendente, che garantisce una sicurezza finanziaria affidabile durante la pensione: www.pk-buhler.ch\n- Interessante diritto alle ferie\nTempo sufficiente per il riposo e gli interessi personali: offriamo da 25 fino a 30 giorni di ferie all’anno, a seconda dell’età.\n- Abbonamenti di telefonia mobile\nOffriamo condizioni speciali per gli abbonamenti di telefonia mobile tramite Mobilezone presso Sunrise e Swisscom.\n\nInformazioni su Bühler\n\nDue miliardi di persone consumano ogni giorno alimenti prodotti su impianti Bühler. Un miliardo di persone viaggia in veicoli i cui componenti sono stati prodotti con tecnologie Bühler.\n\nCon ogni decisione, Bühler persegue l'obiettivo di conciliare le esigenze dell'economia, delle persone e della natura. In questo modo sviluppiamo soluzioni che aprono opportunità commerciali sostenibili nei settori globali dell'industria alimentare, dei mangimi e della mobilità.\n\nVogliamo creare innovazioni per un mondo migliore, con particolare attenzione a soluzioni sane, sicure e sostenibili. Per questo collaboriamo con clienti, start-up, multinazionali e scienziati per ottenere insieme un impatto più rapido.",
         "en": "From animal feed to pasta and Asian pasta, vegetable protein products to Zerealien and snacks, the innovative process solutions of our Business Area Value Nutrition are found everywhere. As Senior Automation Engineer, you focus on the electrical planning of complex plant control systems. You support the automation team with their expertise in the field of electrical engineering. If you want to become part of a motivated team and have a fascination for electrical engineering and automation, we look forward to receiving your application!\n\nTasks:\n• They define the hardware concept based on specifications and standards and create system control concepts with large fieldbus networks\n\n• You are responsible for the regular project co-ordination with mechanical, software and electrical installation engineers\n\n• They create the electrical diagrams for plant and machine controls using various ECAD systems (Ruplan, EBase and Comos) and the associated material parts lists\n\n• They coordinate the control cabinet production with the factory including subsequent FAT\n\n• They support IO tests and commissioning\n\nRequirements:\n• Completed technical training – apprenticeship and/or HF degree in automation technology or in a comparable field\n\n• Practical experience in industrial process automation as well as knowledge in handling an ECAD system or the willingness to learn such a system\n\n• Good oral and written communication skills in German and English\n\n• Dynamic, learning and flexible personality\n\n• 10% willingness to travel\n\nWe offer:\nStaff restaurant VIVA\nWe offer our employees a daily fitness menu starting from 9 00 CHF.\n\nAttractive mobility concept\nWe offer an OSTWIND ZVV / Z-Pass + Half-tax for 365 CHF + 400CHF ÖV-credit as well as an attractive first-class subscription or free parking.\n\nHealth port\nWe are committed to health prevention through laboratory analyses, massages, nutrition advice, physiotherapy, group courses and a company doctor.\n\nEmployer-funded pension plan\nBühler Pensionskasse offers its employees an independent pension fund that ensures a reliable financial retirement: www.pk-buhler.ch\n\nAttractive holiday entitlement\nSufficient time for recreation and personal interests - we offer from 25 to 30 days of holidays per year depending on the age of one.\n\nMobile subscriptions\nWe offer special conditions for mobile subscriptions via mobile zone at Sunrise and at S.W.O.\n\nTwo billion people eat food every day, produced on Bühler plants. One billion people travel in vehicles whose parts were produced with Bühler technology.\nWith every decision, Bühler pursues the goal of reconciling the needs of business, people and nature. We develop solutions that open up sustainable business opportunities in the global food, feed and mobility industries.\nWe want to create innovations for a better world, with a particular focus on healthy, safe and sustainable solutions. That's why we work with customers, start-ups, multinational corporations and scientists to achieve a faster impact together.",
-        "de": "Von Tierfutter über Teigwaren und asiatische Nudeln, pflanzliche Eiweissprodukte bis hin zu Zerealien und Snacks; überall finden sich die innovativen Prozesslösungen unserer Business Area Value Nutrition wieder. Als Senior Automation Engineer setzen Sie den Fokus auf die Elektroplanung von komplexen Anlagensteuerungen. Dabei unterstützen Sie das Automationsteam mit ihrem Fachwissen im Bereich der Elektrotechnik. Wenn sie Teil eines motivierten Teams werden möchten und eine Faszination für Elektrotechnik und Automation haben, freuen wir uns auf Ihre Bewerbung!\n\nAufgaben:\n• Sie definieren das Hardwarekonzept anhand von Spezifikationen und Normen und erstellen Anlagensteuerungskonzepte mit grossen Feldbus Netzwerken\n\n• Sie sind verantwortlich für die regelmässige Projektkoordination mit Mechanik-, Software- sowie Elektroinstallationsingenieuren\n\n• Sie erstellen die Elektroschemata für Anlagen- und Maschinensteuerungen mittels verschiedener ECAD-Systeme (Ruplan, EBase sowie Comos) sowie die zugehörigen Materialstücklisten\n\n• Sie koordinieren die Schaltschrankproduktion mit der Fabrik inklusive anschliessendem FAT\n\n• Sie unterstützen bei IO-Tests und Inbetriebnahmen\n\nAnforderungen:\n• Abgeschlossene technische Ausbildung – Lehre und/oder HF-Abschluss im Bereich Automatisierungstechnik oder in einem vergleichbaren Feld\n\n• Praktische Erfahrung in der industriellen Prozess-Automation sowie Kenntnisse im Umgang mit einem ECAD-System oder die Bereitschaft, ein solches zu erlernen\n\n• Gute mündliche und schriftliche Kommunikationsfähigkeiten in Deutsch und Englisch\n\n• Dynamische, lernbereite und flexible Persönlichkeit\n\n• Reisebereitschaft von 10%\n\nWir bieten:\nPersonalrestaurant VIVA\nWir bieten unseren Mitarbeitenden ein tägliches Fitnessmenü ab 9, 00 CHF.\n\nAttraktives Mobilitätskonzept\nWir bieten ein OSTWIND ZVV / Z-Pass + Halbtax für 365 CHF + 400CHF ÖV-Guthaben sowie ein attraktives Erstklass-Abonnement oder kostenlose Parkplätze.\n\nHealth-Port\nWir setzen uns für Gesundheitsprävention durch Laboranalysen, Massagen, Ernährungsberatung, Physiotherapie, Gruppenkurse sowie einen Betriebsarzt ein.\n\nArbeitgeberfinanzierter Pensionsplan\nDie Bühler Pensionskasse bietet ihren Mitarbeitenden eine eigenständige Pensionskasse, die eine verlässliche finanzielle Abischerung im Ruhestand sicherstellt: www.pk-buhler.ch\n\nAttraktiver Ferienanspruch\nAusreichend Zeit für Erholung und persönliche Interessen - wir bieten von 25 bis zu 30 Tage Ferien pro Jahr abhängig vom Lebensjahr.\n\nHandy-Abonnements\nWir bieten Spezialkonditionen bei Handyabonnements über Mobilezone bei Sunrise und Swisscom.\n\nZwei Milliarden Menschen essen täglich Lebensmittel, die auf Anlagen von Bühler hergestellt wurden. Eine Milliarde Menschen reisen in Fahrzeugen, deren Teile mit Technologien von Bühler produziert wurden.\nMit jeder Entscheidung verfolgt Bühler das Ziel, die Bedürfnisse von Wirtschaft, Mensch und Natur in Einklang zu bringen. So entwickeln wir Lösungen, die nachhaltige Geschäftsmöglichkeiten in der globalen Lebensmittel-, Futtermittel- und Mobilitätsindustrie eröffnen.\nWir wollen Innovationen für eine bessere Welt schaffen, mit besonderem Fokus auf gesunde, sichere und nachhaltige Lösungen. Deshalb arbeiten wir mit Kunden, Start-ups, multinationalen Konzernen und Wissenschaftlern zusammen, um gemeinsam eine schnellere Wirkung zu erzielen.",
+        "de": "Von Tierfutter über Teigwaren und asiatische Nudeln, pflanzliche Eiweissprodukte bis hin zu Zerealien und Snacks; überall finden sich die innovativen Prozesslösungen unserer Business Area Value Nutrition wieder. Als Senior Automation Engineer<strong> </strong>setzen Sie den Fokus<strong> </strong>auf die Elektroplanung von komplexen Anlagensteuerungen. Dabei unterstützen Sie das Automationsteam mit ihrem Fachwissen im Bereich der Elektrotechnik. Wenn sie Teil eines motivierten Teams werden möchten und eine Faszination für Elektrotechnik und Automation haben, freuen wir uns auf Ihre Bewerbung!\n\nAufgaben:\n• Sie definieren das Hardwarekonzept anhand von Spezifikationen und Normen und erstellen Anlagensteuerungskonzepte mit grossen Feldbus Netzwerken\n\n• Sie sind verantwortlich für die regelmässige Projektkoordination mit Mechanik-, Software- sowie Elektroinstallationsingenieuren\n\n• Sie erstellen die Elektroschemata für Anlagen- und Maschinensteuerungen mittels verschiedener ECAD-Systeme (Ruplan, EBase sowie Comos) sowie die zugehörigen Materialstücklisten\n\n• Sie koordinieren die Schaltschrankproduktion mit der Fabrik inklusive anschliessendem FAT\n\n• Sie unterstützen bei IO-Tests und Inbetriebnahmen\n\nAnforderungen:\n• Abgeschlossene technische Ausbildung – Lehre und/oder HF-Abschluss im Bereich Automatisierungstechnik oder in einem vergleichbaren Feld\n\n• Praktische Erfahrung in der industriellen Prozess-Automation sowie Kenntnisse im Umgang mit einem ECAD-System oder die Bereitschaft, ein solches zu erlernen\n\n• Gute mündliche und schriftliche Kommunikationsfähigkeiten in Deutsch und Englisch\n\n• Dynamische, lernbereite und flexible Persönlichkeit\n\n• Reisebereitschaft von 10%\n\nWir bieten:\nPersonalrestaurant VIVA\nWir bieten unseren Mitarbeitenden ein tägliches Fitnessmenü ab 9, 00 CHF.\n\nAttraktives Mobilitätskonzept\nWir bieten ein OSTWIND ZVV / Z-Pass + Halbtax für 365 CHF + 400CHF ÖV-Guthaben sowie ein attraktives Erstklass-Abonnement oder kostenlose Parkplätze.\n\nHealth-Port\nWir setzen uns für Gesundheitsprävention durch Laboranalysen, Massagen, Ernährungsberatung, Physiotherapie, Gruppenkurse sowie einen Betriebsarzt ein.\n\nArbeitgeberfinanzierter Pensionsplan\nDie Bühler Pensionskasse bietet ihren Mitarbeitenden eine eigenständige Pensionskasse, die eine verlässliche finanzielle Abischerung im Ruhestand sicherstellt: www.pk-buhler.ch\n\nAttraktiver Ferienanspruch\nAusreichend Zeit für Erholung und persönliche Interessen - wir bieten von 25 bis zu 30 Tage Ferien pro Jahr abhängig vom Lebensjahr.\n\nHandy-Abonnements\nWir bieten Spezialkonditionen bei Handyabonnements über Mobilezone bei Sunrise und Swisscom.\n\nZwei Milliarden Menschen essen täglich Lebensmittel, die auf Anlagen von Bühler hergestellt wurden. Eine Milliarde Menschen reisen in Fahrzeugen, deren Teile mit Technologien von Bühler produziert wurden.\nMit jeder Entscheidung verfolgt Bühler das Ziel, die Bedürfnisse von Wirtschaft, Mensch und Natur in Einklang zu bringen. So entwickeln wir Lösungen, die nachhaltige Geschäftsmöglichkeiten in der globalen Lebensmittel-, Futtermittel- und Mobilitätsindustrie eröffnen.\nWir wollen Innovationen für eine bessere Welt schaffen, mit besonderem Fokus auf gesunde, sichere und nachhaltige Lösungen. Deshalb arbeiten wir mit Kunden, Start-ups, multinationalen Konzernen und Wissenschaftlern zusammen, um gemeinsam eine schnellere Wirkung zu erzielen.",
         "fr": "Description\n\nDe l’alimentation animale aux pâtes et nouilles asiatiques, en passant par les produits protéinés d’origine végétale, les céréales et les snacks, les solutions de traitement innovantes de notre Business Area Value Nutrition sont présentes partout. En tant qu’ingénieur senior en automatisation, vous vous concentrez sur la conception électrique de systèmes de commande complexes. Vous apportez à l’équipe d’automatisation votre expertise en électrotechnique. Si vous souhaitez rejoindre une équipe motivée et que l’électrotechnique et l’automatisation vous passionnent, nous nous réjouissons de recevoir votre candidature !\n\nTâches\n\n- Vous définissez le concept matériel en vous basant sur les spécifications et les normes, et élaborez des concepts de commande d’installations avec de grands réseaux de bus de terrain\n- Vous êtes responsable de la coordination régulière des projets avec les ingénieurs en mécanique, en logiciel et en installation électrique\n- Vous élaborez les schémas électriques des systèmes de commande d’installations et de machines à l’aide de différents systèmes ECAD (Ruplan, EBase ainsi que Comos), ainsi que les listes de matériel correspondantes\n- Vous coordonnez la production des armoires électriques avec l’usine, y compris le FAT qui s’ensuit\n- Vous apportez votre soutien lors des tests IO et des mises en service\n\nExigences\n\n- Formation technique achevée – apprentissage et/ou diplôme HF dans le domaine de la technique d’automatisation ou dans un domaine comparable\n- Expérience pratique en automatisation des processus industriels, ainsi que connaissances dans l’utilisation d’un système ECAD ou volonté d’en apprendre l’utilisation\n- Bonnes compétences en communication orale et écrite en allemand et en anglais\n- Personnalité dynamique, désireuse d’apprendre et flexible\n- Disponibilité à voyager à hauteur de 10%\n\nNous proposons\n\n- Restaurant du personnel VIVA\nNous proposons à nos collaborateurs un menu fitness quotidien à partir de 9, 00 CHF.\n- Concept de mobilité attrayant\nNous proposons un OSTWIND ZVV / Z-Pass + Halbtax pour 365 CHF + 400CHF de crédit pour les transports publics, ainsi qu'un abonnement de première classe attrayant ou des places de stationnement gratuites.\n- Port sanitaire\nNous nous engageons en faveur de la prévention en matière de santé par le biais d'analyses de laboratoire, de massages, de conseils en nutrition, de physiothérapie, de cours collectifs ainsi que d'un médecin d'entreprise.\n- Plan de prévoyance financé par l'employeur\nLa caisse de pension Bühler offre à ses employés une caisse de pension indépendante qui garantit une sécurité financière fiable à la retraite : www.pk-buhler.ch\n- Un droit aux vacances attractif\nSuffisamment de temps pour se reposer et s’adonner à ses intérêts personnels : nous proposons de 25 à 30 jours de vacances par an, selon votre âge.\n- Abonnements de téléphonie mobile\nNous proposons des conditions spéciales sur les abonnements de téléphonie mobile via Mobilezone chez Sunrise et Swisscom.\n\nÀ propos de Bühler\n\nDeux milliards de personnes consomment chaque jour des aliments fabriqués sur des équipements de Bühler. Un milliard de personnes se déplacent dans des véhicules dont les pièces ont été produites à l’aide des technologies de Bühler.\n\nÀ chaque décision, Bühler vise à concilier les besoins de l’économie, des personnes et de la nature. Nous développons ainsi des solutions qui ouvrent des perspectives commerciales durables dans les secteurs mondiaux de l’alimentation, de l’alimentation animale et de la mobilité.\n\nNous voulons créer des innovations pour un monde meilleur, en mettant particulièrement l’accent sur des solutions saines, sûres et durables. C’est pourquoi nous collaborons avec des clients, des start-up, des multinationales et des scientifiques afin d’obtenir ensemble un impact plus rapide."
       },
+      "needsRetranslation": true,
       "location": "Uzwil",
       "canton": "SG",
       "url": "https://jobs.buhlergroup.com/offene-stellen/senior-automation-engineer/1355233a-01d3-4c1a-b070-75d56c8ec88d",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:13:00.299Z",
+      "crawledAt": "2026-12-23T22:42:33.075Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1130,9 +1131,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-17T13:13:00.299Z",
-      "validThroughSource": "last-observed-window",
-      "needsRetranslation": true
+      "validThrough": "2027-02-16T22:42:33.075Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "buehler-2ccef972834f",
@@ -1165,7 +1165,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/assistant-to-the-r-d-management-team/365d8565-df57-4d4f-963b-ff49aff4170d",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:13:00.227Z",
+      "crawledAt": "2026-12-23T22:42:33.063Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1217,7 +1217,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T13:13:00.227Z",
+      "validThrough": "2027-03-04T22:42:33.063Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1252,7 +1252,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/elektroplaner-in-automatisierungstechnik-hardware-engineer-automation/644fdefb-efe7-44f8-9324-f9ed575fc92c",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:13:00.213Z",
+      "crawledAt": "2026-12-23T22:42:33.061Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1307,7 +1307,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T13:13:00.213Z",
+      "validThrough": "2027-03-04T22:42:33.061Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1342,7 +1342,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/scrum-master/2b7b2ad3-de01-4b40-91cb-9400d67da85d",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:13:00.120Z",
+      "crawledAt": "2026-12-23T22:42:33.038Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1391,7 +1391,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T13:13:00.120Z",
+      "validThrough": "2027-03-07T22:42:33.038Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1425,7 +1425,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/head-of-business-development-advanced-materials/0111ca20-1f18-467b-82ee-d4f951c5f760",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:12:59.554Z",
+      "crawledAt": "2026-12-23T22:42:32.945Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1474,7 +1474,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T13:12:59.554Z",
+      "validThrough": "2027-03-18T22:42:32.945Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1509,7 +1509,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/senior-team-coach-scrum-master/dda1d96a-6082-4df7-9b90-5b95788493c5",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:12:59.333Z",
+      "crawledAt": "2026-12-23T22:42:32.911Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1558,7 +1558,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T13:12:59.333Z",
+      "validThrough": "2027-03-19T22:42:32.911Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1592,7 +1592,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/team-architect-net-c-angular/c28aa94c-0e09-474f-8487-8fe5ac9d0679",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:12:59.316Z",
+      "crawledAt": "2026-12-23T22:42:32.909Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1641,7 +1641,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T13:12:59.316Z",
+      "validThrough": "2027-03-19T22:42:32.909Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1675,7 +1675,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/shipping-specialist/55e7273c-4cec-47ff-8d59-fa612cafc66a",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:12:59.302Z",
+      "crawledAt": "2026-12-23T22:42:32.907Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1724,7 +1724,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:12:59.302Z",
+      "validThrough": "2027-01-22T22:42:32.907Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1759,7 +1759,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/industrielackierer-in/0b9db333-ec32-4dc5-8638-f46c9249472a",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:12:59.285Z",
+      "crawledAt": "2026-12-23T22:42:32.904Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1808,7 +1808,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T13:12:59.285Z",
+      "validThrough": "2027-03-21T22:42:32.904Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1842,7 +1842,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/life-cycle-manager-r-d/c27c9f2d-b930-4d9a-a931-f8c678787cce",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:12:59.269Z",
+      "crawledAt": "2026-12-23T22:42:32.902Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1891,7 +1891,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T13:12:59.269Z",
+      "validThrough": "2027-03-21T22:42:32.902Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1926,7 +1926,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/project-manager-grinding-dispersing/e7fc5c56-12f7-490f-9a8d-8a3bb91794a6",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:12:59.256Z",
+      "crawledAt": "2026-12-23T22:42:32.899Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1972,7 +1972,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T13:12:59.256Z",
+      "validThrough": "2027-01-24T22:42:32.899Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2007,7 +2007,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/team-manager-field-service/98a54706-1655-4146-9326-1ef03f5a6b97",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:12:59.184Z",
+      "crawledAt": "2026-12-23T22:42:32.888Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2053,7 +2053,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T13:12:59.184Z",
+      "validThrough": "2027-03-21T22:42:32.888Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2088,7 +2088,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/sachbearbeiter-in-auftragsabwicklung-customer-service/c3340dbd-ee69-4c19-8aba-0fb3eb916c75",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:12:58.812Z",
+      "crawledAt": "2026-12-23T22:42:32.810Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2137,33 +2137,33 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T13:12:58.812Z",
+      "validThrough": "2027-03-22T22:42:32.810Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "buehler-a35f44a3390c",
-      "slug": "intern-software-development-ai-6-monate-buehler-uzwil",
+      "slug": "tirocinante-software-development-ai-6-monate-buhler-group-uzwil",
       "slugByLocale": {
-        "de": "intern-software-development-ai-6-monate-buehler-uzwil",
-        "it": "intern-software-development-ai-6-monate-buehler-uzwil",
+        "it": "tirocinante-software-development-ai-6-monate-buhler-group-uzwil",
         "en": "internal-software-development-ai-6-months-buhler-group-uzwil",
-        "fr": "intern-software-development-ai-6-monate-buehler-uzwil"
+        "de": "intern-software-development-ai-6-monate-buehler-uzwil",
+        "fr": "stagiaire-software-development-ai-6-monate-buhler-group-uzwil"
       },
       "company": "Bühler Group",
       "companyKey": "buehler",
       "companyDomain": "buhlergroup.com",
       "title": "Intern Software Development AI (6 Monate)",
       "titleByLocale": {
-        "de": "Intern Software Development AI (6 Monate)",
         "it": "Tirocinante Software Development AI (6 Monate)",
         "en": "Internal Software Development AI (6 months)",
+        "de": "Intern Software Development AI (6 Monate)",
         "fr": "Stagiaire Software Development AI (6 Monate)"
       },
       "description": "Du begeisterst dich für Künstliche Intelligenz, Softwareentwicklung und innovative Technologien? Dann bietet dir dieses Praktikum für 6 Monate im Bereich Grinding & Dispersing bei Bühler die perfekte Gelegenheit, dein theoretisches Wissen in die Praxis umzusetzen. Arbeite gemeinsam mit erfahrenen Expertinnen und Experten an spannenden KI- und Softwareprojekten, bringe deine eigenen Ideen ein und gestalte innovative Lösungen für die industrielle Automatisierung von morgen mit.\n\nAufgaben:\n• Du arbeitest aktiv an innovativen KI- und Softwareprojekten mit direktem Bezug zur industriellen Praxis mit\n\n• Du bringst eigene Ideen ein und unterstützt bei der Entwicklung und Umsetzung von Prototypen\n\n• Du erhältst spannende Einblicke in moderne industrielle Automatisierungssysteme und deren Einsatzmöglichkeiten\n\n• Du arbeitest eng mit erfahrenen Software- und Automatisierungsingenieurinnen und -ingenieuren zusammen\n\n• Du experimentierst mit neuen KI-Technologien und entwickelst gemeinsam mit dem Team innovative Lösungsansätze\n\nAnforderungen:\n• Fortgeschrittenes Bachelor- oder Masterstudium in Informatik, Software Engineering, Künstlicher Intelligenz, Automatisierungstechnik oder einer vergleichbaren technischen Fachrichtung\n\n• Gute Programmierkenntnisse in Maschinesprachen sowie angewandte Informatik\n\n• Selbstständige, strukturierte und lösungsorientierte Arbeitsweise sowie Freude an der Zusammenarbeit im Team\n\n• Interesse an industrieller Automatisierung, innovativen Technologien und dem Einsatz von KI\n\n• Gute Deutsch- und Englischkenntnisse\n\nWir bieten:\nPersonalrestaurant VIVA\nWir bieten unseren Mitarbeitenden ein tägliches Fitnessmenü ab 9, 00 CHF.\n\nAttraktives Mobilitätskonzept\nWir bieten ein OSTWIND ZVV / Z-Pass + Halbtax für 365 CHF + 400CHF ÖV-Guthaben sowie ein attraktives Erstklass-Abonnement oder kostenlose Parkplätze.\n\nHealth-Port\nWir setzen uns für Gesundheitsprävention durch Laboranalysen, Massagen, Ernährungsberatung, Physiotherapie, Gruppenkurse sowie einen Betriebsarzt ein.\n\nHandy-Abonnements\nWir bieten Spezialkonditionen bei Handyabonnements über Mobilezone bei Sunrise und Swisscom.\n\nArbeitgeberfinanzierter Pensionsplan\nDie Bühler Pensionskasse bietet ihren Mitarbeitenden eine eigenständige Pensionskasse, die eine verlässliche finanzielle Abischerung im Ruhestand sicherstellt: www.pk-buhler.ch\n\nAttraktiver Ferienanspruch\nAusreichend Zeit für Erholung und persönliche Interessen - wir bieten von 25 bis zu 30 Tage Ferien pro Jahr abhängig vom Lebensjahr.\n\nZwei Milliarden Menschen essen täglich Lebensmittel, die auf Anlagen von Bühler hergestellt wurden. Eine Milliarde Menschen reisen in Fahrzeugen, deren Teile mit Technologien von Bühler produziert wurden.\nMit jeder Entscheidung verfolgt Bühler das Ziel, die Bedürfnisse von Wirtschaft, Mensch und Natur in Einklang zu bringen. So entwickeln wir Lösungen, die nachhaltige Geschäftsmöglichkeiten in der globalen Lebensmittel-, Futtermittel- und Mobilitätsindustrie eröffnen.\nWir wollen Innovationen für eine bessere Welt schaffen, mit besonderem Fokus auf gesunde, sichere und nachhaltige Lösungen. Deshalb arbeiten wir mit Kunden, Start-ups, multinationalen Konzernen und Wissenschaftlern zusammen, um gemeinsam eine schnellere Wirkung zu erzielen.",
       "descriptionByLocale": {
-        "de": "Du begeisterst dich für Künstliche Intelligenz, Softwareentwicklung und innovative Technologien? Dann bietet dir dieses Praktikum für 6 Monate im Bereich Grinding & Dispersing bei Bühler die perfekte Gelegenheit, dein theoretisches Wissen in die Praxis umzusetzen. Arbeite gemeinsam mit erfahrenen Expertinnen und Experten an spannenden KI- und Softwareprojekten, bringe deine eigenen Ideen ein und gestalte innovative Lösungen für die industrielle Automatisierung von morgen mit.\n\nAufgaben:\n• Du arbeitest aktiv an innovativen KI- und Softwareprojekten mit direktem Bezug zur industriellen Praxis mit\n\n• Du bringst eigene Ideen ein und unterstützt bei der Entwicklung und Umsetzung von Prototypen\n\n• Du erhältst spannende Einblicke in moderne industrielle Automatisierungssysteme und deren Einsatzmöglichkeiten\n\n• Du arbeitest eng mit erfahrenen Software- und Automatisierungsingenieurinnen und -ingenieuren zusammen\n\n• Du experimentierst mit neuen KI-Technologien und entwickelst gemeinsam mit dem Team innovative Lösungsansätze\n\nAnforderungen:\n• Fortgeschrittenes Bachelor- oder Masterstudium in Informatik, Software Engineering, Künstlicher Intelligenz, Automatisierungstechnik oder einer vergleichbaren technischen Fachrichtung\n\n• Gute Programmierkenntnisse in Maschinesprachen sowie angewandte Informatik\n\n• Selbstständige, strukturierte und lösungsorientierte Arbeitsweise sowie Freude an der Zusammenarbeit im Team\n\n• Interesse an industrieller Automatisierung, innovativen Technologien und dem Einsatz von KI\n\n• Gute Deutsch- und Englischkenntnisse\n\nWir bieten:\nPersonalrestaurant VIVA\nWir bieten unseren Mitarbeitenden ein tägliches Fitnessmenü ab 9, 00 CHF.\n\nAttraktives Mobilitätskonzept\nWir bieten ein OSTWIND ZVV / Z-Pass + Halbtax für 365 CHF + 400CHF ÖV-Guthaben sowie ein attraktives Erstklass-Abonnement oder kostenlose Parkplätze.\n\nHealth-Port\nWir setzen uns für Gesundheitsprävention durch Laboranalysen, Massagen, Ernährungsberatung, Physiotherapie, Gruppenkurse sowie einen Betriebsarzt ein.\n\nHandy-Abonnements\nWir bieten Spezialkonditionen bei Handyabonnements über Mobilezone bei Sunrise und Swisscom.\n\nArbeitgeberfinanzierter Pensionsplan\nDie Bühler Pensionskasse bietet ihren Mitarbeitenden eine eigenständige Pensionskasse, die eine verlässliche finanzielle Abischerung im Ruhestand sicherstellt: www.pk-buhler.ch\n\nAttraktiver Ferienanspruch\nAusreichend Zeit für Erholung und persönliche Interessen - wir bieten von 25 bis zu 30 Tage Ferien pro Jahr abhängig vom Lebensjahr.\n\nZwei Milliarden Menschen essen täglich Lebensmittel, die auf Anlagen von Bühler hergestellt wurden. Eine Milliarde Menschen reisen in Fahrzeugen, deren Teile mit Technologien von Bühler produziert wurden.\nMit jeder Entscheidung verfolgt Bühler das Ziel, die Bedürfnisse von Wirtschaft, Mensch und Natur in Einklang zu bringen. So entwickeln wir Lösungen, die nachhaltige Geschäftsmöglichkeiten in der globalen Lebensmittel-, Futtermittel- und Mobilitätsindustrie eröffnen.\nWir wollen Innovationen für eine bessere Welt schaffen, mit besonderem Fokus auf gesunde, sichere und nachhaltige Lösungen. Deshalb arbeiten wir mit Kunden, Start-ups, multinationalen Konzernen und Wissenschaftlern zusammen, um gemeinsam eine schnellere Wirkung zu erzielen.",
         "it": "Sei appassionato di intelligenza artificiale, sviluppo software e tecnologie innovative? Poi questo tirocinio per 6 mesi nel campo di Grinding & Dispersing a Bühler vi offre l'opportunità perfetta per mettere in pratica la vostra conoscenza teorica. Lavorare insieme a esperti esperti su progetti AI e software entusiasmanti, portare le proprie idee e progettare soluzioni innovative per l'automazione industriale di domani.\n\nCompiti:\n• Sei attivamente coinvolto in progetti innovativi di AI e software direttamente correlati alla pratica industriale\n\n• Porti le tue idee e il tuo supporto nello sviluppo e nell'implementazione di prototipi\n\n• Potrai ottenere interessanti intuizioni nei moderni sistemi di automazione industriale e le loro possibilità di applicazione\n\n• Lavori a stretto contatto con esperti ingegneri di software e automazione\n\n• Sperimenta le nuove tecnologie AI e sviluppi soluzioni innovative insieme al team\n\nRequisiti\n• Laurea avanzata o Master in informatica, ingegneria del software, intelligenza artificiale, tecnologia di automazione o una disciplina tecnica comparabile\n\n• Buona conoscenza della programmazione nelle lingue della macchina e informatica applicata\n\n• Metodo di lavoro indipendente, strutturato e orientato alla soluzione, nonché il piacere di lavorare insieme in un team\n\n• Interesse nell'automazione industriale, tecnologie innovative e utilizzo dell'AI\n\n• Buona conoscenza della lingua tedesca e inglese\n\nOffriamo:\nRistorante personale VIVA\nOffriamo ai nostri dipendenti un menu di fitness giornaliero da 9.00 CHF.\n\nConcetto di mobilità attraente\nOffriamo un OSTWIND ZVV / Z-Pass + Half-Tax per 365 CHF + 400CHF credito di trasporto pubblico e un attraente abbonamento di prima classe o parcheggio gratuito.\n\nPorta salute\nSiamo impegnati nella prevenzione della salute attraverso analisi di laboratorio, massaggi, consigli nutrizionali, fisioterapia, corsi di gruppo e un medico aziendale.\n\nAbbonamenti mobili\nOffriamo condizioni speciali per gli abbonamenti mobili tramite Mobilezone a Sunrise e Swisscom.\n\nPiano pensionistico finanziato dal datore di lavoro\nBühler Pensionskasse offre ai propri dipendenti un fondo pensione indipendente che garantisce un pensionamento finanziario affidabile: www.pk-buhler.ch\n\nAttraente diritto di vacanza\nTempo sufficiente per la ricreazione e gli interessi personali - offriamo da 25 a 30 giorni di vacanze all'anno a seconda dell'anno di vita.\n\nDue miliardi di persone mangiano cibo prodotto nelle piante di Bühler ogni giorno. Un miliardo di persone viaggiano in veicoli le cui parti sono state prodotte utilizzando le tecnologie Bühler.\nCon ogni decisione, Bühler persegue l'obiettivo di conciliare le esigenze dell'economia, delle persone e della natura. In questo modo, sviluppiamo soluzioni che aprono opportunità di business sostenibili nel settore alimentare, alimentare e della mobilità globale.\nVogliamo innovare per un mondo migliore, con particolare attenzione alle soluzioni sane, sicure e sostenibili. Ecco perché lavoriamo con clienti, start-up, multinazionali e scienziati per ottenere un impatto più veloce insieme.",
         "en": "Are you passionate about artificial intelligence, software development and innovative technologies? Then this internship for 6 months in the field of Grinding & Dispersing at Bühler offers you the perfect opportunity to put your theoretical knowledge into practice. Work together with experienced experts on exciting AI and software projects, bring your own ideas and design innovative solutions for the industrial automation of tomorrow.\n\nTasks:\n• You are actively involved in innovative AI and software projects directly related to industrial practice\n\n• You bring your own ideas and support in the development and implementation of prototypes\n\n• You will get exciting insights into modern industrial automation systems and their application possibilities\n\n• You work closely with experienced software and automation engineers\n\n• You experiment with new AI technologies and develop innovative solutions together with the team\n\nRequirements\n• Advanced Bachelor's or Master's degree in computer science, software engineering, artificial intelligence, automation technology or a comparable technical discipline\n\n• Good programming knowledge in machine languages and applied computer science\n\n• Independent, structured and solution-oriented working method as well as enjoyment of working together in a team\n\n• Interest in industrial automation, innovative technologies and the use of AI\n\n• Good knowledge of German and English\n\nWe offer:\nStaff restaurant VIVA\nWe offer our employees a daily fitness menu from 9.00 CHF.\n\nAttractive mobility concept\nWe offer an OSTWIND ZVV / Z-Pass + Half-Tax for 365 CHF + 400CHF public transport credit as well as an attractive first-class subscription or free parking.\n\nHealth port\nWe are committed to health prevention through laboratory analyses, massages, nutritional advice, physiotherapy, group courses and a company doctor.\n\nMobile subscriptions\nWe offer special conditions for mobile subscriptions via Mobilezone at Sunrise and Swisscom.\n\nEmployer-funded pension plan\nBühler Pensionskasse offers its employees an independent pension fund that ensures reliable financial retirement: www.pk-buhler.ch\n\nAttractive holiday entitlement\nSufficient time for recreation and personal interests - we offer from 25 to 30 days of holidays per year depending on the year of life.\n\nTwo billion people eat food produced on Bühler plants every day. One billion people travel in vehicles whose parts were produced using Bühler technologies.\nWith every decision, Bühler pursues the goal of reconciling the needs of the economy, people and nature. In this way, we develop solutions that open up sustainable business opportunities in the global food, feed and mobility industries.\nWe want to innovate for a better world, with a particular focus on healthy, safe and sustainable solutions. This is why we work with customers, start-ups, multinational corporations and scientists to achieve a faster impact together.",
+        "de": "Du begeisterst dich für Künstliche Intelligenz, Softwareentwicklung und innovative Technologien? Dann bietet dir dieses Praktikum für 6 Monate im Bereich Grinding & Dispersing bei Bühler die perfekte Gelegenheit, dein theoretisches Wissen in die Praxis umzusetzen. Arbeite gemeinsam mit erfahrenen Expertinnen und Experten an spannenden KI- und Softwareprojekten, bringe deine eigenen Ideen ein und gestalte innovative Lösungen für die industrielle Automatisierung von morgen mit.\n\nAufgaben:\n• Du arbeitest aktiv an innovativen KI- und Softwareprojekten mit direktem Bezug zur industriellen Praxis mit\n\n• Du bringst eigene Ideen ein und unterstützt bei der Entwicklung und Umsetzung von Prototypen\n\n• Du erhältst spannende Einblicke in moderne industrielle Automatisierungssysteme und deren Einsatzmöglichkeiten\n\n• Du arbeitest eng mit erfahrenen Software- und Automatisierungsingenieurinnen und -ingenieuren zusammen\n\n• Du experimentierst mit neuen KI-Technologien und entwickelst gemeinsam mit dem Team innovative Lösungsansätze\n\nAnforderungen:\n• Fortgeschrittenes Bachelor- oder Masterstudium in Informatik, Software Engineering, Künstlicher Intelligenz, Automatisierungstechnik oder einer vergleichbaren technischen Fachrichtung\n\n• Gute Programmierkenntnisse in Maschinesprachen sowie angewandte Informatik\n\n• Selbstständige, strukturierte und lösungsorientierte Arbeitsweise sowie Freude an der Zusammenarbeit im Team\n\n• Interesse an industrieller Automatisierung, innovativen Technologien und dem Einsatz von KI\n\n• Gute Deutsch- und Englischkenntnisse\n\nWir bieten:\nPersonalrestaurant VIVA\nWir bieten unseren Mitarbeitenden ein tägliches Fitnessmenü ab 9, 00 CHF.\n\nAttraktives Mobilitätskonzept\nWir bieten ein OSTWIND ZVV / Z-Pass + Halbtax für 365 CHF + 400CHF ÖV-Guthaben sowie ein attraktives Erstklass-Abonnement oder kostenlose Parkplätze.\n\nHealth-Port\nWir setzen uns für Gesundheitsprävention durch Laboranalysen, Massagen, Ernährungsberatung, Physiotherapie, Gruppenkurse sowie einen Betriebsarzt ein.\n\nHandy-Abonnements\nWir bieten Spezialkonditionen bei Handyabonnements über Mobilezone bei Sunrise und Swisscom.\n\nArbeitgeberfinanzierter Pensionsplan\nDie Bühler Pensionskasse bietet ihren Mitarbeitenden eine eigenständige Pensionskasse, die eine verlässliche finanzielle Abischerung im Ruhestand sicherstellt: www.pk-buhler.ch\n\nAttraktiver Ferienanspruch\nAusreichend Zeit für Erholung und persönliche Interessen - wir bieten von 25 bis zu 30 Tage Ferien pro Jahr abhängig vom Lebensjahr.\n\nZwei Milliarden Menschen essen täglich Lebensmittel, die auf Anlagen von Bühler hergestellt wurden. Eine Milliarde Menschen reisen in Fahrzeugen, deren Teile mit Technologien von Bühler produziert wurden.\nMit jeder Entscheidung verfolgt Bühler das Ziel, die Bedürfnisse von Wirtschaft, Mensch und Natur in Einklang zu bringen. So entwickeln wir Lösungen, die nachhaltige Geschäftsmöglichkeiten in der globalen Lebensmittel-, Futtermittel- und Mobilitätsindustrie eröffnen.\nWir wollen Innovationen für eine bessere Welt schaffen, mit besonderem Fokus auf gesunde, sichere und nachhaltige Lösungen. Deshalb arbeiten wir mit Kunden, Start-ups, multinationalen Konzernen und Wissenschaftlern zusammen, um gemeinsam eine schnellere Wirkung zu erzielen.",
         "fr": "Êtes-vous passionné par l'intelligence artificielle, le développement de logiciels et les technologies innovantes? Ensuite, ce stage de 6 mois dans le domaine du Grinding & Dispersing à Bühler vous offre l'occasion parfaite de mettre en pratique vos connaissances théoriques. Travailler avec des experts expérimentés sur des projets d'IA et de logiciels passionnants, apporter vos propres idées et concevoir des solutions innovantes pour l'automatisation industrielle de demain.\n\nTâches :\n• Vous participez activement à des projets innovants d'IA et de logiciels directement liés à la pratique industrielle\n\n• Vous apportez vos propres idées et votre soutien dans le développement et la mise en œuvre de prototypes\n\n• Vous obtiendrez des informations passionnantes sur les systèmes modernes d'automatisation industrielle et leurs possibilités d'application\n\n• Vous travaillez en étroite collaboration avec des ingénieurs expérimentés du logiciel et de l'automatisation\n\n• Vous expérimentez de nouvelles technologies d'IA et développez des solutions innovantes avec l'équipe\n\nExigences\n• Baccalauréat ou maîtrise en informatique, génie logiciel, intelligence artificielle, technologie d'automatisation ou discipline technique comparable\n\n• Bonnes connaissances en programmation en langages machine et informatique appliquée\n\n• Méthode de travail indépendante, structurée et axée sur les solutions, ainsi que la jouissance de travailler en équipe\n\n• Intérêt pour l'automatisation industrielle, les technologies innovantes et l'utilisation de l'IA\n\n• Bonne connaissance de l'allemand et de l'anglais\n\nNous offrons:\nRestaurant du personnel VIVA\nNous offrons à nos employés un menu de fitness quotidien à partir de 9.00 CHF.\n\nConcept de mobilité attractive\nNous offrons un OSTWIND ZVV / Z-Pass + Half-Tax pour 365 CHF + 400CHF crédit de transport public ainsi qu'un abonnement de première classe attrayant ou un parking gratuit.\n\nPort sanitaire\nNous sommes engagés dans la prévention de la santé par des analyses de laboratoire, des massages, des conseils nutritionnels, la physiothérapie, des cours de groupe et un médecin d'entreprise.\n\nAbonnements mobiles\nNous offrons des conditions spéciales pour les abonnements mobiles via Mobilezone à Sunrise et Swisscom.\n\nRégime de retraite financé par l'employeur\nBühler Pensionskasse offre à ses salariés une caisse de retraite indépendante qui assure une retraite financière fiable: www.pk-buhler.ch\n\nIndemnités de vacances attrayantes\nTemps suffisant pour les loisirs et les intérêts personnels - nous offrons de 25 à 30 jours de vacances par an selon l'année de vie.\n\nDeux milliards de personnes mangent chaque jour des aliments produits sur les plantes de Bühler. Un milliard de personnes voyagent dans des véhicules dont les pièces ont été produites grâce aux technologies Bühler.\nAvec chaque décision, Bühler poursuit l'objectif de concilier les besoins de l'économie, des personnes et de la nature. De cette façon, nous développons des solutions qui ouvrent des opportunités commerciales durables dans les industries mondiales des aliments pour animaux, des aliments pour animaux et de la mobilité.\nNous voulons innover pour un monde meilleur, avec un accent particulier sur des solutions saines, sûres et durables. C'est pourquoi nous travaillons avec les clients, les start-up, les multinationales et les scientifiques pour obtenir un impact plus rapide ensemble."
       },
       "location": "Uzwil",
@@ -2171,7 +2171,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/intern-software-development-ai-6-monate/feb98a72-4628-4a62-8f08-3f209b2ea920",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:12:58.801Z",
+      "crawledAt": "2026-12-23T22:42:32.806Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2190,31 +2190,38 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://jobs.buhlergroup.com/successfactors/DC74_PROD/buhlergroup/de/apply?id=3970",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "en": [
+          "intern-software-development-ai-6-monate-buehler-uzwil"
+        ],
+        "it": [
+          "intern-software-development-ai-6-monate-buehler-uzwil"
+        ],
+        "fr": [
+          "intern-software-development-ai-6-monate-buehler-uzwil"
+        ]
       },
-      "salaryMin": 54000,
-      "salaryMax": 91500,
+      "previousSlugs": [
+        "intern-software-development-ai-6-monate-buehler-uzwil"
+      ],
+      "firstSeenAt": "2026-12-23T13:12:58.801Z",
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 54000,
-          "maxValue": 91500,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T13:12:58.801Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T13:12:58.801Z",
-      "previousSlugsByLocale": {
-        "en": [
-          "intern-software-development-ai-6-monate-buehler-uzwil"
-        ]
-      }
+      "validThrough": "2027-03-23T22:42:32.806Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "buehler-8c591f8977f7",
@@ -2248,7 +2255,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/senior-process-engineer-die-casting/e9a28721-0d61-4772-88ec-99c4f8f018df",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:12:58.780Z",
+      "crawledAt": "2026-12-23T22:42:32.798Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2304,7 +2311,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:12:58.780Z",
+      "validThrough": "2027-01-22T22:42:32.798Z",
       "validThroughSource": "last-observed-window"
     },
     {

@@ -11,6 +11,7 @@ import { SimulationInputs, SimulationResult } from '@/types';
 import { DEFAULT_INPUTS } from '@/constants';
 import { useTranslation } from '@/services/i18n';
 import type { UserProfileData } from '@/components/pages/UserProfile';
+import { ToolTitle } from '@/components/shared/StaticPageFrame';
 
 interface WhatIfScenario {
  id: string;
@@ -177,8 +178,9 @@ const WhatIfSimulator: React.FC<WhatIfSimulatorProps> = ({ baseInputs, baseResul
  }), [baseInputs, modifiedInputs]);
 
  const whatIfResult = useMemo(() => {
- return calculateSimulation(whatIfInputs as SimulationInputs);
- }, [whatIfInputs]);
+ // Stessa tariffa del risultato di partenza: la differenza mostrata e' della sola modifica.
+ return calculateSimulation({ ...whatIfInputs, ticinoWithholdingTaxYear: baseResult.ticinoWithholdingTaxYear } as SimulationInputs);
+ }, [whatIfInputs, baseResult.ticinoWithholdingTaxYear]);
 
  const handleFieldChange = (key: keyof SimulationInputs, value: any) => {
  setModifiedInputs(prev => ({ ...prev, [key]: value }));
@@ -276,7 +278,7 @@ const WhatIfSimulator: React.FC<WhatIfSimulatorProps> = ({ baseInputs, baseResul
  <Sparkles size={32} className="text-warning" />
  <div className="flex-1 min-w-0">
  <div className="flex items-center gap-3 flex-wrap">
- <h1 className="text-2xl sm:text-3xl font-extrabold font-display text-heading">{t('whatif.title')}</h1>
+ <ToolTitle className="text-2xl sm:text-3xl font-extrabold font-display text-heading">{t('whatif.title')}</ToolTitle>
  <span className="inline-flex items-center gap-1.5 px-3 py-1 text-xs font-bold uppercase tracking-wider bg-warning-subtle text-warning border border-warning-border rounded-full">
  ✨ {t('whatif.experimentalBadge')}
  </span>

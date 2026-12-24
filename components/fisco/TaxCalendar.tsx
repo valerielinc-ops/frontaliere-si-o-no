@@ -21,6 +21,7 @@ import {
 } from '@/services/taxCalendarState';
 import { TAX_CALENDAR_YEARS, formatDeadline, localIsoDate, type TaxCalendarYear } from '@/services/italianTaxDeadlines';
 import { getTaxCalendarDeadlines, splitByPast, type TaxDeadline } from '@/services/taxCalendarDeadlines';
+import { ToolTitle } from '@/components/shared/StaticPageFrame';
 
 const CATEGORY_ICONS = {
  irpef: Euro,
@@ -612,7 +613,7 @@ const TaxCalendar: React.FC<TaxCalendarProps> = ({ initialTab }) => {
  {/* Header */}
  <Callout status="warning" icon={activeTab === 'fiscal' ? <Calendar size={32} /> : <Star size={32} />} className="p-5 sm:p-8">
  <div>
- <h1 className="text-2xl sm:text-3xl font-extrabold font-display text-heading">{t(activeTab === 'fiscal' ? 'calendar.title' : 'calendar.holidaysTitle', { year: viewYear })}</h1>
+ <ToolTitle className="text-2xl sm:text-3xl font-extrabold font-display text-heading">{t(activeTab === 'fiscal' ? 'calendar.title' : 'calendar.holidaysTitle', { year: viewYear })}</ToolTitle>
  <p className="text-muted mt-1">{activeTab === 'fiscal' ? t('calendar.subtitle') : t('calendar.holidaysSubtitle', { year: viewYear })}</p>
  </div>
 

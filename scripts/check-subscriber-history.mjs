@@ -11,6 +11,7 @@
  *   CHECK_EMAIL=someone@example.com node scripts/check-subscriber-history.mjs
  */
 
+import './lib/public-log-redaction.mjs';
 import fs from 'node:fs';
 
 function fmtTs(ts) {

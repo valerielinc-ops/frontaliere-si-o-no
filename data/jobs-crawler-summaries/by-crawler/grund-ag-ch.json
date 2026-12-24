@@ -1,7 +1,7 @@
 {
   "key": "grund-ag-ch",
   "label": "Grund AG Fahrzeuge",
-  "generatedAt": "2026-12-23T09:18:06.344Z",
+  "generatedAt": "2026-12-23T21:11:59.455Z",
   "total": 2,
   "discovered": 2,
   "parsed": 2,
@@ -43,18 +43,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 2,
   "removedCount": 0,
-  "unchangedCount": 2,
-  "durationMs": 9534,
-  "avgDurationMs": 9534,
+  "unchangedCount": 0,
+  "durationMs": 5702,
+  "avgDurationMs": 5702,
   "durationHistory": [
-    9534
+    5702
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "grund-ag-ch-d07ce0e95f63",
       "slug": "posto-di-apprendistato-come-meccatronico-a-d-automobili-afc-veicoli-commerciali-grund-ag-fahrzeuge-triengen-lu",
@@ -67,7 +65,7 @@
       "url": "https://www.yousty.ch/de-CH/lehrstellen/profile/8804713-automobil-mechatroniker-in-efz-nutzfahrzeuge-triengen-lu-grund-ag-fahrzeuge",
       "source": "Grund AG Fahrzeuge Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:17:59.232Z",
+      "crawledAt": "2026-12-23T21:11:56.800Z",
       "addressLocality": "Triengen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -86,11 +84,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.yousty.ch/de-CH/lehrstellen/profile/8804713-automobil-mechatroniker-in-efz-nutzfahrzeuge-triengen-lu-grund-ag-fahrzeuge",
       "firstSeenAt": "2026-10-28T20:14:05.194Z",
-      "salaryMin": 54000,
-      "salaryMax": 82000,
+      "salaryMin": 8400,
+      "salaryMax": 15600,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T09:17:59.232Z",
+      "validThrough": "2027-01-22T21:11:56.800Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 99,
       "_qualityBreakdown": {
@@ -112,7 +110,7 @@
       "url": "https://www.yousty.ch/de-CH/lehrstellen/profile/8804712-automobil-fachmann-frau-efz-nutzfahrzeuge-triengen-lu-grund-ag-fahrzeuge",
       "source": "Grund AG Fahrzeuge Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:17:59.229Z",
+      "crawledAt": "2026-12-23T21:11:56.799Z",
       "addressLocality": "Triengen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -131,11 +129,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.yousty.ch/de-CH/lehrstellen/profile/8804712-automobil-fachmann-frau-efz-nutzfahrzeuge-triengen-lu-grund-ag-fahrzeuge",
       "firstSeenAt": "2026-10-28T20:14:05.193Z",
-      "salaryMin": 54000,
-      "salaryMax": 82000,
+      "salaryMin": 7800,
+      "salaryMax": 13200,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T09:17:59.229Z",
+      "validThrough": "2027-01-22T21:11:56.799Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 99,
       "_qualityBreakdown": {
@@ -146,5 +144,7 @@
       }
     }
   ],
-  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
 }

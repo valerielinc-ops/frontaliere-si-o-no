@@ -351,17 +351,19 @@ describe('calculateNaspi', () => {
     expect(result.monthlyInitial).toBe(1584.70);
   });
 
-  it('is not eligible at all below the 18-week minimum contribution requirement (Legge di Bilancio 2026)', () => {
-    // 4 months worked ≈ 17 weeks contributed — below the 18-week floor
-    const result = calculateNaspi(3000, 4, 35, 1.0);
+  it('is not eligible at all below the 13-week minimum contribution requirement', () => {
+    // 2 months worked ≈ 9 weeks contributed — below the 13-week floor
+    const result = calculateNaspi(3000, 2, 35, 1.0);
     expect(result.eligible).toBe(false);
     expect(result.duration).toBe(0);
     expect(result.rows).toHaveLength(0);
   });
 
-  it('is eligible once net contributed weeks reach the 18-week minimum', () => {
-    const result = calculateNaspi(3000, 24, 35, 1.0);
-    expect(result.eligible).toBe(true);
+  it('is eligible once net contributed weeks reach the 13-week minimum', () => {
+    expect(calculateNaspi(3000, 24, 35, 1.0).eligible).toBe(true);
+    // 3 months = 13 weeks, the INPS requirement; 4 months were wrongly refused with 18.
+    expect(calculateNaspi(3000, 3, 35, 1.0).eligible).toBe(true);
+    expect(calculateNaspi(3000, 4, 35, 1.0).eligible).toBe(true);
   });
 
   it('derives duration from half the contributed weeks, capped at 24 months', () => {
@@ -455,19 +457,19 @@ describe('calculateSeasonalScenario', () => {
       ...base,
       monthsWorked: 8,
       monthsOnNaspi: 4,
-      monthsAlreadyIndemnifiedInQuadriennio: 43, // near-exhausted quadriennio, but still above the 18-week minimum
+      monthsAlreadyIndemnifiedInQuadriennio: 43, // near-exhausted quadriennio, but still above the 13-week minimum
     });
     expect(nearExhausted.naspiEligibleMonths).toBe(3);
     expect(nearExhausted.naspiMonthsPaid).toBe(3);
     expect(nearExhausted.naspiShortfallMonths).toBe(1);
   });
 
-  it('has zero NASpI entitlement below the 18-week minimum requirement', () => {
+  it('has zero NASpI entitlement below the 13-week minimum requirement', () => {
     const belowMinimum = calculateSeasonalScenario({
       ...base,
       monthsWorked: 8,
       monthsOnNaspi: 4,
-      monthsAlreadyIndemnifiedInQuadriennio: 44, // leaves under 18 net weeks — no entitlement at all
+      monthsAlreadyIndemnifiedInQuadriennio: 46, // leaves under 13 net weeks — no entitlement at all
     });
     expect(belowMinimum.naspiEligibleMonths).toBe(0);
     expect(belowMinimum.naspiMonthsPaid).toBe(0);

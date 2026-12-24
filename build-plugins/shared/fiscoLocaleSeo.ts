@@ -54,8 +54,8 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
       description: 'Swiss tax return for cross-border workers: withholding tax, tariff correction (TDR), Ticino deductions and third-pillar 3a contributions.',
     },
     calendar: {
-      title: 'Tax Deadline Calendar 2026',
-      description: "Cross-border workers' 2026 tax deadlines: withholding tax, IRPEF, Form 730, Redditi and AVS, with required documents, countdown and penalties.",
+      title: 'Tax Deadline Calendar 2026 and 2027',
+      description: 'Cross-border workers\' tax deadlines for 2026 and 2027: tax at source, IRPEF, Form 730 and Redditi, AVS. With required documents and late penalties.',
     },
     holidays: {
       title: 'Ticino Public Holidays 2026',
@@ -109,8 +109,8 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
       description: 'Schweizer Steuererklärung für Grenzgänger: Quellensteuer, Tarifkorrektur (TDR), Tessiner Abzüge und Beiträge zur dritten Säule 3a.',
     },
     calendar: {
-      title: 'Steuerterminkalender 2026',
-      description: 'Steuertermine der Grenzgänger 2026: Quellensteuer, IRPEF, Formular 730 und Redditi, AHV. Mit Countdown, nötigen Dokumenten und Strafen bei Verspätung.',
+      title: 'Steuerterminkalender 2026 und 2027',
+      description: 'Steuertermine der Grenzgänger 2026 und 2027: Quellensteuer, IRPEF, Formular 730 und Redditi, AHV. Mit nötigen Dokumenten und Strafen bei Verspätung.',
     },
     holidays: {
       title: 'Feiertage Tessin 2026',
@@ -164,8 +164,8 @@ const FISCO_LOCALE_SEO: Record<FiscoSeoLocale, Record<FiscoSeoSection, FiscoLoca
       description: 'Déclaration suisse pour frontaliers : impôt à la source, rectification du tarif (TDR), déductions tessinoises et troisième pilier 3a.',
     },
     calendar: {
-      title: 'Échéances fiscales 2026',
-      description: 'Échéances fiscales 2026 des frontaliers : impôt à la source, IRPEF, modèle 730, Redditi et AVS, documents requis et pénalités de retard.',
+      title: 'Échéances fiscales 2026 et 2027',
+      description: 'Échéances fiscales des frontaliers en 2026 et 2027 : impôt à la source, IRPEF, modèle 730 et Redditi, AVS. Documents requis et pénalités de retard.',
     },
     holidays: {
       title: 'Jours fériés du Tessin 2026',

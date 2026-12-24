@@ -28,6 +28,7 @@
  * Flags mirror env: --dry-run, --keep N, --max-delete N.
  */
 
+import './lib/public-log-redaction.mjs';
 import { httpFetchWithRetry } from './lib/transient-fetch.mjs';
 
 const API_BASE = 'https://api.mailjet.com';

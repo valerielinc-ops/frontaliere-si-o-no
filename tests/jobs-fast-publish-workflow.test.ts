@@ -136,6 +136,16 @@ describe("active jobs fast-publish workflow", () => {
     });
   });
 
+  it("keeps the list of the URLs every run takes out of the sitemaps, failed runs included", () => {
+    const steps = workflow.jobs.publish.steps;
+    const render = steps.find((step: { id?: string }) => step.id === "fast-publish");
+    const artifact = steps.find((step: { name?: string }) => step.name === "Upload sitemap removal list");
+    expect(artifact.if).toContain("always()");
+    expect(artifact.with.path).toBe(render.env.JOBS_FAST_REMOVALS_FILE);
+    const publisher = read("scripts/publish-jobs-fast.mjs");
+    expect(publisher).toContain("process.env.JOBS_FAST_REMOVALS_FILE");
+  });
+
   it("shares per-shard and sitemap writer leases with the full publisher", () => {
     const deployPublish = read(".github/workflows/deploy-publish.yml");
     const itPushHelper = read("scripts/ci/push-it-shard-group.sh");

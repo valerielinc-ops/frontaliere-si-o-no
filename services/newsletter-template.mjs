@@ -79,7 +79,7 @@ const NL_I18N = {
     jobsLabel: 'Lavoro',
     toolsLabel: 'Strumenti',
     topClicked: 'Più cliccata',
-    realtimeUpdate: 'Aggiornamento in tempo reale',
+    todayUpdate: 'Il punto di oggi',
     rateLabel: 'Tasso CHF \u2192 EUR',
     vsLastWeek: 'vs settimana scorsa',
     conversionImpact: 'Convertendo {chf}, al tasso indicato riceveresti circa {eur} {direction} rispetto a una settimana fa.',
@@ -132,7 +132,7 @@ const NL_I18N = {
     jobsLabel: 'Jobs',
     toolsLabel: 'Tools',
     topClicked: 'Most clicked',
-    realtimeUpdate: 'Real-time update',
+    todayUpdate: 'Today’s update',
     rateLabel: 'Rate CHF \u2192 EUR',
     vsLastWeek: 'vs last week',
     conversionImpact: 'Converting {chf} at the rate shown would get you about {eur} {direction} than a week ago.',
@@ -185,7 +185,7 @@ const NL_I18N = {
     jobsLabel: 'Stellen',
     toolsLabel: 'Tools',
     topClicked: 'Meistgeklickt',
-    realtimeUpdate: 'Echtzeit-Update',
+    todayUpdate: 'Stand heute',
     rateLabel: 'Kurs CHF \u2192 EUR',
     vsLastWeek: 'vs letzte Woche',
     conversionImpact: 'Beim Umtausch von {chf} zum angezeigten Kurs würdest du rund {eur} {direction} als vor einer Woche erhalten.',
@@ -238,7 +238,7 @@ const NL_I18N = {
     jobsLabel: 'Emplois',
     toolsLabel: 'Outils',
     topClicked: 'Plus cliqu\u00e9e',
-    realtimeUpdate: 'Mise \u00e0 jour en temps r\u00e9el',
+    todayUpdate: 'Le point du jour',
     rateLabel: 'Taux CHF \u2192 EUR',
     vsLastWeek: 'vs semaine derni\u00e8re',
     conversionImpact: 'En convertissant {chf} au taux affiché, tu recevrais environ {eur} {direction} que la semaine dernière.',
@@ -407,7 +407,7 @@ function renderHeroExchangeRate({ rate, previousRate, locale, recipientName }) {
 
   return `
     <tr><td class="section-pad" style="background:${BRAND_DARK};color:#fff;padding:32px 28px 28px;text-align:center;">
-      <div style="font-size:13px;letter-spacing:2px;color:${BRAND_ORANGE};font-weight:700;margin-bottom:6px;">${nlT(locale, 'realtimeUpdate')}</div>
+      <div style="font-size:13px;letter-spacing:2px;color:${BRAND_ORANGE};font-weight:700;margin-bottom:6px;">${nlT(locale, 'todayUpdate')}</div>
       <div style="font-size:28px;font-weight:800;margin:0 0 4px;line-height:1.2;color:#fff;">${personalizeGreeting(locale, recipientName)}</div>
       <div style="font-size:14px;color:#94a3b8;margin:0 0 20px;">${nlT(locale, 'greetingSub')}</div>
 

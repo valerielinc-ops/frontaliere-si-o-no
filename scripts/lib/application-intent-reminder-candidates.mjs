@@ -53,6 +53,7 @@ function queryForDueRange(collection, field, oldestDueAt, now) {
 export async function loadApplicationIntentReminderCandidates(db, {
   now = new Date(),
   pageSize = APPLICATION_INTENT_REMINDER_QUERY_PAGE_SIZE,
+  minAgeMs = APPLICATION_INTENT_REMINDER_DELAY_MS,
 } = {}) {
   if (!Number.isSafeInteger(pageSize) || pageSize < 1) {
     throw new TypeError('application-intent reminder pageSize must be a positive safe integer');
@@ -66,11 +67,13 @@ export async function loadApplicationIntentReminderCandidates(db, {
       + APPLICATION_INTENT_REMINDER_DELAY_MS
       - APPLICATION_INTENT_REMINDER_WRITE_SKEW_MS,
   );
+  // dueAt is stored as click + 48h: a shorter quiet period reads that far ahead.
+  const newestDueDate = new Date(nowMs + APPLICATION_INTENT_REMINDER_DELAY_MS - minAgeMs);
   const collectionGroup = db.collectionGroup(APPLICATION_INTENTS_COLLECTION);
   const ranges = [
-    [oldestDueDate, nowDate],
-    [oldestDueDate.toISOString(), nowDate.toISOString()],
-    [oldestDueDate.getTime(), nowMs],
+    [oldestDueDate, newestDueDate],
+    [oldestDueDate.toISOString(), newestDueDate.toISOString()],
+    [oldestDueDate.getTime(), newestDueDate.getTime()],
   ];
   const queries = DUE_FIELDS.flatMap((field) => ranges.map(([lower, upper]) => (
     queryForDueRange(collectionGroup, field, lower, upper)

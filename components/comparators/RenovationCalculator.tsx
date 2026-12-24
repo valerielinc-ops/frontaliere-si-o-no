@@ -5,6 +5,7 @@ import { lazyRetry } from '@/services/lazyRetry';
 
 const RelatedTools = lazyRetry(() => import('@/components/shared/RelatedTools'));
 import { calculateMunicipalityTaxImpact } from '@/services/calculationService';
+import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
 import FaqAccordion from '@/components/shared/FaqAccordion';
 import { useExchangeRate } from '@/services/exchangeRateService';
 import { Hammer, Euro, Calculator, Info, CheckCircle2, Home, Leaf, Zap, ChevronDown, ChevronUp, AlertTriangle, HelpCircle, TrendingUp, BarChart3, FileText, CreditCard, Clock } from 'lucide-react';
@@ -106,7 +107,7 @@ const RenovationCalculator: React.FC<RenovationCalculatorProps> = ({ simulationR
  // This matches the main calculator logic: social deductions, franchigia, brackets, addizionali, Swiss credit
  const taxResult = useMemo(() => {
  if (stipendioLordo <= 0) return null;
- return calculateMunicipalityTaxImpact(stipendioLordo, exchangeRate, 0.8, '1', 35);
+ return calculateMunicipalityTaxImpact(stipendioLordo, exchangeRate, 0.8, '1', 35, defaultTicinoCalculatorTaxYear());
  }, [stipendioLordo]);
 
  const redditoImponibile = taxResult?.italianTaxableBaseEUR ? Math.round(taxResult.italianTaxableBaseEUR) : 0;

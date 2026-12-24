@@ -7091,17 +7091,17 @@ const BLOG_SEO_METADATA_7: Record<string, SEOMetadata> = {
   },
 
   'blog-permesso-g-b-2026-20km-frontalieri': {
-    title: 'Permesso G vs B frontalieri 2026 entro 20 km: quando conviene cambiare',
-    description: 'Confronto tecnico tra Permesso G e B per frontalieri Ticino nel 2026. Focus su \'entro 20 km\' con checklist operativa e scenari concreti. Dati aggiornati 2026.',
+    title: 'Permesso G o B nel 2026: cosa cambia per il frontaliere',
+    description: 'Permesso G e B a confronto: conta dove abiti. Nessun passaggio obbligatorio; i 20 km riguardano le imposte, non il permesso né i contributi.',
     keywords: 'frontalieri, ticino, svizzera, italia, permesso, entro, quando, conviene',
-    ogTitle: 'Permesso G vs B frontalieri 2026 entro 20 km: quando conviene cambiare',
-    ogDescription: 'Confronto tecnico tra Permesso G e B per frontalieri Ticino nel 2026. Focus su \'entro 20 km\' con checklist operativa e scenari concreti.',
+    ogTitle: 'Permesso G o B nel 2026: cosa cambia per il frontaliere',
+    ogDescription: 'Permesso G e B a confronto: conta dove abiti. Nessun passaggio obbligatorio; i 20 km riguardano le imposte, non il permesso né i contributi.',
     canonicalPath: '/articoli-frontaliere/permesso-g-b-2026-20km-frontalieri/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Confronto tecnico tra Permesso G e B per frontalieri Ticino nel 2026. Focus su 'entro 20 km' con checklist operativa e scenari concreti.",
-      "description": "Confronto tecnico tra Permesso G e B per frontalieri Ticino nel 2026. Focus su 'entro 20 km' con checklist operativa e scenari concreti. Dati aggiornati 2026.",
+      "headline": "Permesso G o B nel 2026: cosa cambia per il frontaliere",
+      "description": "Permesso G e B a confronto: conta dove abiti. Nessun passaggio obbligatorio; i 20 km riguardano le imposte, non il permesso né i contributi.",
       "image": {
         "@type": "ImageObject", "url": `${BASE_URL}/images/blog/permesso-g-b-2026-20km-frontalieri.webp`,
         "width": 1200,

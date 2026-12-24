@@ -1,7 +1,7 @@
 {
   "key": "monte-tamaro",
   "label": "Monte Tamaro",
-  "generatedAt": "2026-12-23T13:20:54.356Z",
+  "generatedAt": "2026-12-23T22:32:23.548Z",
   "total": 3,
   "discovered": null,
   "parsed": 3,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 3,
-  "durationMs": 86193,
-  "avgDurationMs": 86193,
+  "durationMs": 9424,
+  "avgDurationMs": 9424,
   "durationHistory": [
-    86193
+    9424
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -42,11 +42,11 @@
       "applyUrl": "https://www.montetamaro.ch/it/jobs?jobid=5e50c8aff07bb7b8#:~:text=Tecnico%20%E2%80%93%20Impianti%20a%20Fune%2080%2D100%25",
       "source": "monte-tamaro-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T13:19:29.233Z",
+      "crawledAt": "2026-12-23T22:32:14.952Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-19T13:19:29.233Z",
+      "validThrough": "2027-03-19T22:32:14.952Z",
       "firstSeenAt": "2026-12-19T09:22:44.434Z",
       "category": "engineering",
       "experienceLevel": "junior",
@@ -84,11 +84,11 @@
       "applyUrl": "https://www.montetamaro.ch/it/jobs?jobid=a2c9b451c6298499#:~:text=Adetto%20Tirolese%2FSlittovia%2C%20tuttofare",
       "source": "monte-tamaro-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T13:19:29.233Z",
+      "crawledAt": "2026-12-23T22:32:14.952Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-19T13:19:29.233Z",
+      "validThrough": "2027-03-19T22:32:14.952Z",
       "firstSeenAt": "2026-12-19T09:22:44.434Z",
       "category": "hospitality",
       "experienceLevel": "junior",
@@ -126,11 +126,11 @@
       "applyUrl": "https://www.montetamaro.ch/it/jobs?jobid=a68d4d82ba37701b#:~:text=Tecnico%20Specializzato%20Impianti%20a%20Fune%2080%2D100%25",
       "source": "monte-tamaro-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T13:19:29.232Z",
+      "crawledAt": "2026-12-23T22:32:14.951Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-19T13:19:29.232Z",
+      "validThrough": "2027-03-19T22:32:14.951Z",
       "firstSeenAt": "2026-12-19T09:22:44.433Z",
       "category": "engineering",
       "salaryMin": 58000,
@@ -152,5 +152,5 @@
       }
     }
   ],
-  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
+  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
 }

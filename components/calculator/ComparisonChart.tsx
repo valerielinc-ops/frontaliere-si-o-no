@@ -104,7 +104,7 @@ const ComparisonChartBase: React.FC<Props> = ({ result, inputs, isDarkMode, isFo
  Analytics.trackChartInteraction(tabId, 'change_tab');
  };
 
- const { chResident, itResident, savingsCHF } = result;
+ const { chResident, itResident, savingsCHF, ticinoWithholdingTaxYear } = result;
  
  // Data for Bar Chart (Overview)
  const netLabel = t('chart.net');
@@ -156,16 +156,16 @@ const ComparisonChartBase: React.FC<Props> = ({ result, inputs, isDarkMode, isFo
  const data = [];
  for (let income = 50000; income <= 300000; income += 10000) {
  // 1. CH Resident
- const simCH = calculateSimulation({ ...inputs, annualIncomeCHF: income });
+ const simCH = calculateSimulation({ ...inputs, ticinoWithholdingTaxYear, annualIncomeCHF: income });
  
  // 2. New Frontier < 20km
- const simNewLess20 = calculateSimulation({ ...inputs, annualIncomeCHF: income, frontierWorkerType: 'NEW', distanceZone: 'WITHIN_20KM' });
+ const simNewLess20 = calculateSimulation({ ...inputs, ticinoWithholdingTaxYear, annualIncomeCHF: income, frontierWorkerType: 'NEW', distanceZone: 'WITHIN_20KM' });
  
  // 3. New Frontier > 20km
- const simNewMore20 = calculateSimulation({ ...inputs, annualIncomeCHF: income, frontierWorkerType: 'NEW', distanceZone: 'OVER_20KM' });
+ const simNewMore20 = calculateSimulation({ ...inputs, ticinoWithholdingTaxYear, annualIncomeCHF: income, frontierWorkerType: 'NEW', distanceZone: 'OVER_20KM' });
 
  // 4. Old Frontier < 20km (Reference): oltre 20 km coincide con la serie 3
- const simOld = calculateSimulation({ ...inputs, annualIncomeCHF: income, frontierWorkerType: 'OLD', distanceZone: 'WITHIN_20KM' });
+ const simOld = calculateSimulation({ ...inputs, ticinoWithholdingTaxYear, annualIncomeCHF: income, frontierWorkerType: 'OLD', distanceZone: 'WITHIN_20KM' });
 
  // Calculate Taxes (Total Deductions: Social + Tax + Health for CH; Social + Tax for IT)
  // Note:"Tasse" in this context usually means the burden.
@@ -197,7 +197,7 @@ const ComparisonChartBase: React.FC<Props> = ({ result, inputs, isDarkMode, isFo
  } catch {
  return [];
  }
- }, [inputs, analysisMode]);
+ }, [inputs, ticinoWithholdingTaxYear, analysisMode]);
 
  // KPI Calculations
  const effectiveTaxRateCH = ((chResident.taxes / chResident.grossIncome) * 100).toFixed(1);

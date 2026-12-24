@@ -11,6 +11,7 @@ import react from '@vitejs/plugin-react';
 /* ── Custom build plugins (extracted for clarity) ─────────────── */
 import { buildIdPlugin } from './build-plugins/buildIdPlugin';
 import { seoBlogShardIndexPlugin, RESOLVED_SEO_BLOG_SHARD_INDEX_ID } from './build-plugins/seoBlogShardIndexPlugin';
+import { transportCarFuelPlugin } from './build-plugins/comparisons/transportCarFuel';
 import { newsTickerDataPlugin } from './build-plugins/newsTickerDataPlugin';
 import { staticScriptsPlugin } from './build-plugins/staticScriptsPlugin';
 import { versionedCdnAssetsPlugin } from './build-plugins/versionedCdnAssetsPlugin';
@@ -85,6 +86,7 @@ import { salaryProfessionCantonPages } from './build-plugins/salaryProfessionCan
 import { salaryBadgeEmbedPlugin } from './build-plugins/salaryBadgeEmbedPlugin';
 import { professionCityLandings } from './build-plugins/professionCityLandings';
 import { professionCityLinksPlugin } from './build-plugins/professionCityLinksPlugin';
+import { publicAdminCantonPages } from './build-plugins/publicAdminCantonPages';
 import { healthPremiumsLandingPlugin } from './build-plugins/healthPremiumsLandingPlugin';
 import { exchangeRatePagesPlugin } from './build-plugins/exchangeRatePagesPlugin';
 // blogContextualLinksPlugin import retained for tests / type re-exports.
@@ -195,6 +197,8 @@ export default defineConfig(({ mode, command }) => {
  // a FAST_BUILD that skipped this plugin would fail to resolve it. Costs one
  // read of the eight seo-blog*.ts sources per build.
  seoBlogShardIndexPlugin(__dirname),
+ // Writes the petrol figures into services/transportCarFuel.ts, which TransportCalculator imports.
+ transportCarFuelPlugin(__dirname),
  // ── Content-hash manifest DISABLED 2026-04-28 ────────────────
  // Was bootstrapping a SHA256 manifest used by WriteCollector to skip
  // writes for unchanged HTML across builds. Net ROI in this repo turned
@@ -273,6 +277,9 @@ export default defineConfig(({ mode, command }) => {
  // dist/embed/salary-badge-data.json from data/profession-salary-medians.json.
  salaryBadgeEmbedPlugin(__dirname),
  professionCityLandings(__dirname),
+ // «Public administration» page per canton (Ticino excluded). Reads
+ // data/jobs.json; the links to it come from jobsSeoPagesPlugin.
+ publicAdminCantonPages(__dirname),
  healthPremiumsLandingPlugin(__dirname),
  // CHF/EUR exchange vertical (epic #4452): hub + amount long-tail pages
  // from the committed data/exchange-rate-snapshot.json (daily cron refresh).

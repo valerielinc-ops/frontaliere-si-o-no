@@ -26,6 +26,9 @@ import {
   PLATE_HUB_HEADING,
   plateCantonRows,
   plateCantonHeading,
+  plateDetailHeading,
+  plateDirectoryHeading,
+  plateRankingsHeading,
   plateCantonDescription,
   plateCantonPagedTitle,
   plateCantonTitle,
@@ -69,9 +72,9 @@ const COPY: Record<PlateLocale, { title: string; shortTitle: string; directoryTi
 // table is bounded. This copy explains the snapshot, pagination and source
 // policy; it is not a threshold-specific filler string.
 const CATALOGUE_GUIDE: Record<PlateLocale, string> = {
-  it: 'Il catalogo riunisce le targhe pubblicate nello snapshot verificato del cantone. Le pagine numerate dividono l’elenco in gruppi leggibili: apri una scheda per vedere stato, prezzo e scadenza disponibili, poi controlla sempre il collegamento ufficiale prima di fare affidamento su un dato. Le righe storiche restano pubblicate solo quando la fonte le rende verificabili e gli elementi in conflitto vengono esclusi. Il numero totale indica le righe pubblicate nello snapshot, non una previsione di nuove aste; il catalogo non raccoglie dati personali e non sostituisce la fonte cantonale. Una scheda storica può restare raggiungibile anche quando non compare più nel catalogo corrente: questo indice mostra le righe dello snapshot senza rimuovere gli URL già pubblicati.',
-  en: 'This catalogue groups the plate records published in the canton’s verified snapshot. Numbered pages keep the list readable: open a listing to see the available status, price and deadline, then check the official source before relying on a value. Historical rows remain visible only when an official publication makes them verifiable, and conflicting records are left out rather than presented as facts. The total count describes published records in this snapshot, not a promise of future auctions; the catalogue does not collect personal data and never replaces the canton’s official publication. Prices and deadlines can change after the snapshot, so the source link is the authority for the latest status. A historical listing can remain reachable after leaving the current catalogue: this index shows snapshot rows without removing previously published URLs.',
-  de: 'Dieser Katalog bündelt die Kontrollschilder aus dem geprüften Snapshot des Kantons. Nummerierte Seiten halten die Liste lesbar: Öffnen Sie einen Eintrag, um verfügbaren Status, Preis und Frist zu sehen, und prüfen Sie die offizielle Quelle, bevor Sie einen Wert verwenden. Historische Zeilen bleiben nur sichtbar, wenn eine offizielle Veröffentlichung sie überprüfbar macht; widersprüchliche Datensätze werden nicht als Tatsachen ausgegeben. Die Gesamtzahl beschreibt veröffentlichte Datensätze dieses Snapshots und keine Zusage für künftige Auktionen; der Katalog sammelt keine Personendaten und ersetzt die offizielle kantonale Veröffentlichung nicht. Preise und Fristen können sich nach dem Snapshot ändern. Ein historischer Eintrag kann auch nach dem aktuellen Katalog erreichbar bleiben: Dieser Index zeigt die Snapshot-Zeilen, ohne bereits veröffentlichte URLs zu entfernen.',
+  it: 'Il catalogo riunisce le targhe presenti nell’ultimo elenco verificato del cantone. Le pagine numerate dividono l’elenco in gruppi leggibili: apri una scheda per vedere stato, prezzo e scadenza disponibili, poi controlla sempre il collegamento ufficiale prima di fare affidamento su un dato. Le righe storiche restano pubblicate solo quando la fonte le rende verificabili e gli elementi in conflitto vengono esclusi. Il numero totale indica le voci presenti nell’elenco letto, non una previsione di nuove aste; il catalogo non raccoglie dati personali e non sostituisce la fonte cantonale. Una scheda storica può restare raggiungibile anche quando non compare più nel catalogo corrente: questo indice mostra le voci dell’elenco senza rimuovere le pagine già pubblicate.',
+  en: 'This catalogue groups the plate records in the canton’s latest verified list. Numbered pages keep the list readable: open a listing to see the available status, price and deadline, then check the official source before relying on a value. Historical rows remain visible only when an official publication makes them verifiable, and conflicting records are left out rather than presented as facts. The total count describes the records in this list, not a promise of future auctions; the catalogue does not collect personal data and never replaces the canton’s official publication. Prices and deadlines can change after the list was read, so the source link is the authority for the latest status. A historical listing can remain reachable after leaving the current catalogue: this index shows the listed entries without removing previously published pages.',
+  de: 'Dieser Katalog bündelt die Kontrollschilder aus der zuletzt geprüften Liste des Kantons. Nummerierte Seiten halten die Liste lesbar: Öffnen Sie einen Eintrag, um verfügbaren Status, Preis und Frist zu sehen, und prüfen Sie die offizielle Quelle, bevor Sie einen Wert verwenden. Historische Zeilen bleiben nur sichtbar, wenn eine offizielle Veröffentlichung sie überprüfbar macht; widersprüchliche Datensätze werden nicht als Tatsachen ausgegeben. Die Gesamtzahl beschreibt die Einträge dieser Liste und keine Zusage für künftige Auktionen; der Katalog sammelt keine Personendaten und ersetzt die offizielle kantonale Veröffentlichung nicht. Preise und Fristen können sich nach dem Abruf der Liste ändern. Ein historischer Eintrag kann auch nach dem aktuellen Katalog erreichbar bleiben: Dieser Index zeigt die Einträge der Liste, ohne bereits veröffentlichte Seiten zu entfernen.',
   fr: 'Ce catalogue rassemble les plaques publiées dans le relevé cantonal vérifié. Les pages numérotées gardent la liste lisible : ouvrez une fiche pour voir le statut, le prix et l’échéance disponibles, puis vérifiez toujours la source officielle avant de vous fier à une valeur. Les lignes historiques restent visibles uniquement lorsqu’une publication officielle les rend vérifiables, et les données contradictoires sont écartées. Le nombre total décrit les fiches publiées dans ce relevé, pas une promesse de nouvelles enchères ; le catalogue ne recueille aucune donnée personnelle et ne remplace pas la publication officielle du canton. Les prix et les échéances peuvent changer après le relevé. Une fiche historique peut rester accessible après sa sortie du catalogue courant : cet index montre les lignes du relevé sans supprimer les URL déjà publiées.',
 };
 
@@ -329,8 +332,8 @@ const DETAIL_GUIDE: Record<PlateLocale, { heading: string; fields: string; verif
   },
   en: {
     heading: 'How to read this listing',
-    fields: 'This listing describes a single lot: the plate as the canton publishes it, the vehicle type it is paired with, the auction status and, when the source exposes them, the starting price, the current bid, the number of bids and the deadline. The current price is the last bid visible when the snapshot was taken and does not indicate a completed sale.',
-    verify: 'The canton’s own publication remains the reference: the link to the official source lets you check the row before acting on it. A final price enters the history only once an official source makes it verifiable, so a listing can stay without a final price even after closing, and rows that conflict between two snapshots are not published at all.',
+    fields: 'This listing describes a single lot: the plate as the canton publishes it, the vehicle type it is paired with, the auction status and, when the source exposes them, the starting price, the current bid, the number of bids and the deadline. The current price is the last bid visible when the list was read and does not indicate a completed sale.',
+    verify: 'The canton’s own publication remains the reference: the link to the official source lets you check the row before acting on it. A final price enters the history only once an official source makes it verifiable, so a listing can stay without a final price even after closing, and rows that conflict between two readings are not published at all.',
     privacy: 'Bidder names are neither collected nor published, and no personal data is derived from the catalogues.',
   },
   de: {
@@ -446,15 +449,19 @@ export function renderPlateAuctionPage({ locale, view, canton, page, plate, vehi
   // directory keeps its fuller descriptive heading even though its SERP title
   // is intentionally compact: this preserves visible context for large
   // catalogues without putting the redundant listing suffix back in `<title>`.
-  // Hub and canton pages take their heading from the module the app renders
-  // from, so it does not change when the feed arrives.
+  // Every view takes its heading from the module the app renders from, so it
+  // does not change when the feed arrives.
   const h1Source = view === 'directory'
-    ? `${copy.title}: ${name || canton || copy.title} — ${copy.allListings}`
+    ? plateDirectoryHeading(locale, name || canton || copy.title)
     : view === 'hub'
       ? PLATE_HUB_HEADING[locale]
-      : view === 'canton' && name
-        ? plateCantonHeading(locale, name, pageNumber)
-        : title;
+      : view === 'rankings'
+        ? plateRankingsHeading(locale)
+        : view === 'detail'
+          ? plateDetailHeading(locale, detailRow?.normalizedPlate || plate || copy.detail, name || detailRow?.canton || copy.title)
+          : name
+            ? plateCantonHeading(locale, name, pageNumber)
+            : title;
   const h1 = differentiateH1FromTitle(h1Source, title, locale);
   // Home is the site home, not the auction hub. Every level above the current
   // page is listed once, in the visible trail and in the BreadcrumbList.

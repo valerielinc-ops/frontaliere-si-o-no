@@ -18,7 +18,7 @@ import {
 import * as worker from '../infra/cloudflare-agent-search/agent-search.js';
 import { SITE_PAGES } from '../infra/cloudflare-agent-search/site-pages.js';
 
-const { SITE_ORIGIN, SITE_PAGE_KINDS, createIndexBuilder, hydrateIndex, parsePageHead, searchIndex, sectionLabel } = worker;
+const { SITE_ORIGIN, SITE_PAGE_KINDS, createIndexBuilder, hydrateIndex, intentPage, parsePageHead, searchIndex, sectionLabel } = worker;
 
 const S: string = SITE_ORIGIN;
 type Row = [string, string[], string[], string[]];
@@ -228,6 +228,59 @@ describe('searching them', () => {
   it('offers the other languages of the page', () => {
     const [hit] = searchIndex(index([row('tool', '/calcola/', 'Calcolatore', '/en/calc/')]), 'calcolatore', { lang: 'it' });
     expect(hit.alternates).toEqual({ en: `${S}/en/calc/` });
+  });
+});
+
+describe('a query that asks to compute the net salary', () => {
+  const calculator: Row = [
+    'tool',
+    [`${S}/calcola-stipendio/`, `${S}/en/calculate-salary/`, `${S}/de/gehalt-berechnen/`, `${S}/fr/calculer-salaire/`],
+    ['Calcolo stipendio netto Svizzera 2026', 'Salary Calculator', 'Gehaltsrechner', 'Calculateur de Salaire'],
+    ['Imposta alla fonte, AVS e LPP.', 'Free tools and expert guides.', 'Kostenlose Tools und Expertenratgeber.', 'Outils gratuits et guides experts.'],
+  ];
+  const guide: Row = [
+    'tool',
+    [`${S}/guida/`, `${S}/en/guide/`, `${S}/de/ratgeber/`, `${S}/fr/guide/`],
+    [
+      'Stipendio netto frontaliere 2026: guida completa al calcolo',
+      'Cross-border worker net salary 2026: complete calculation guide',
+      'Nettolohn Grenzgänger 2026: Berechnungsleitfaden zum Berechnen',
+      'Salaire net frontalier 2026: guide complet pour calculer',
+    ],
+    [
+      'Calcola lo stipendio netto frontaliere.',
+      'Calculate the net salary of a cross-border worker.',
+      'Nettolohn als Grenzgänger berechnen.',
+      'Calculer le salaire net frontalier.',
+    ],
+  ];
+  const index = () => {
+    const builder = createIndexBuilder();
+    builder.addSitePages([calculator, guide]);
+    return hydrateIndex(builder.finish({ builtAt: 0, minArticles: 1 }));
+  };
+
+  it.each([
+    ['calcola stipendio netto frontaliere', 'it', '/calcola-stipendio/'],
+    ['calculate net salary cross-border worker', 'en', '/en/calculate-salary/'],
+    ['Nettolohn Grenzgänger berechnen', 'de', '/de/gehalt-berechnen/'],
+    ['calculer salaire net frontalier', 'fr', '/fr/calculer-salaire/'],
+  ])('puts the calculator first for «%s»', (query, language, path) => {
+    for (const lang of ['', language]) {
+      const hits = searchIndex(index(), query, { lang });
+      expect(hits[0]).toMatchObject({ url: `${S}${path}`, language });
+      expect(hits.filter((hit) => hit.url === `${S}${path}`)).toHaveLength(1);
+      expect(hits[0].score).toBeGreaterThan(hits[1].score);
+    }
+  });
+
+  it.each([
+    'stipendio netto frontaliere',
+    'calcola stipendio netto 100000 CHF frontaliere',
+    'calcola tredicesima stipendio netto',
+    'calculate unemployment pay',
+  ])('leaves the ranking alone for «%s»', (query) => {
+    expect(intentPage(query)).toBeNull();
   });
 });
 

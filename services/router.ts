@@ -21,6 +21,7 @@ import { STABIO_DOSSO_PETITION_PATHS } from './petitionRoute';
 import { EVENTS_ARCHIVE_SEGMENT } from './eventsArchivePaths';
 import { SLUG_TABLES, type SlugTable } from './routeSlugs.data';
 import { isCalculatorIndexPath } from './calculatorIndexPath';
+import { isServedStaticPage } from './servedStaticPage';
 import { isAdminSectionSlug } from '../components/admin/adminSections';
 import { cdnDataUrl } from './cdnDataBase';
 import { buildJobSlugRecord, jobSlugShardKey, jobSlugShardPath } from './jobSlugShards';
@@ -58,6 +59,7 @@ import { JOB_RECENCY_LANDING_SLUGS as RECENCY_LANDING_SLUGS } from '../build-plu
 import { FUEL_DAILY_ROUTES, isFuelDailyPath } from '../build-plugins/fuelDailyData';
 import { HEALTH_PREMIUMS_ROUTES, isHealthPremiumsPath } from '../build-plugins/shared/healthPremiumsPaths';
 import { parseAutoSectorHubPath } from '../build-plugins/shared/autoSectorHubPaths';
+import { PUBLIC_ADMIN_SEGMENT } from '../build-plugins/shared/publicAdminPaths';
 import sectorHubPublicationRegistry from '../data/sector-hub-publications.json';
 import { JOB_MARKET_SNAPSHOT_ROUTES, isJobMarketSnapshotPath } from '../build-plugins/jobMarketSnapshotData';
 import { isSalaryStatsPath, parseSalaryStatsPath } from '../build-plugins/salaryStatsData';
@@ -2282,6 +2284,8 @@ const CANTON_HUB_EXACT_SLUGS: ReadonlySet<string> = new Set([
   'settori', 'sectors', 'branchen', 'secteurs',
   // aziende / companies / unternehmen / entreprises
   'aziende', 'companies', 'unternehmen', 'entreprises',
+  // Public administration page of the canton (build-plugins/publicAdminCantonPages.ts)
+  ...Object.values(PUBLIC_ADMIN_SEGMENT),
 ]);
 
 /**
@@ -3859,6 +3863,12 @@ export function parsePath(pathname: string): ParseResult {
  // OAuth callback routes are handled by App.tsx useEffect — don't flag as 404
  if (pathname.startsWith('/auth/')) {
  return { route: { activeTab: 'calculator', calcolatoreSubTab: 'calculator' }, locale };
+ }
+
+ // No pattern above knows this URL, but the document on screen IS its static
+ // page: keep it, like every other build-only landing.
+ if (isServedStaticPage(pathname)) {
+ return { route: { activeTab: 'guida', guidaSubTab: 'first-day', staticOverlay: true }, locale };
  }
 
  return { route: { activeTab: 'calculator', calcolatoreSubTab: 'calculator' }, locale, notFoundPath: pathname };

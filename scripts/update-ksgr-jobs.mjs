@@ -215,7 +215,7 @@ function buildJobFromApiData(apiJob, existingByUrl, extras = null) {
     slugByLocale: existing?.slugByLocale || { de: slug },
     titleByLocale: existing?.titleByLocale || { de: title },
     descriptionByLocale: { ...(existing?.descriptionByLocale || {}), de: description },
-    baseSalary: existing?.baseSalary || { currency: 'CHF', value: { minValue: 41080, unitText: 'YEAR' } },
+    baseSalary: existing?.baseSalary || { currency: 'CHF', value: { minValue: 41600, unitText: 'YEAR' } },
     featured: false,
     previousSlugs: existing?.previousSlugs || [],
     previousSlugsByLocale: existing?.previousSlugsByLocale || {},

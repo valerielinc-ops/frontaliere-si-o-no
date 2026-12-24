@@ -214,6 +214,17 @@ describe('reconcilePdfTitle', () => {
   it('prefers pdfTitle when page title is a generic uppercase label', () => {
     expect(reconcilePdfTitle('OPEN POSITION', 'Senior Financial Analyst')).toBe('Senior Financial Analyst');
   });
+
+  it('keeps the page title when the PDF line is not a heading of the same role', () => {
+    const cases = [
+      ['SENIOR SYSTEM ENGINEER', 'virtualizzati, infrastrutture di rete ed endpoint aziendali.'],
+      ['CAPO REPARTO', 'Mansioni principali:'],
+      ['SALES E MARKETING MANAGER', 'Per un nostro cliente stiamo ricercando la seguente figura:'],
+      ['VERKAUFSLEITER IN INDUSTRIEVERPACKUNGEN', 'Im Auftrag eines strukturierten Industrieunternehmens im Bereich'],
+      ['CONSULENTE PATRIMONIALE SENIOR CH', 'La posizione:'],
+    ];
+    for (const [pageTitle, pdfLine] of cases) expect(reconcilePdfTitle(pageTitle, pdfLine)).toBe(pageTitle);
+  });
 });
 
 // ─── parseLwphrOpenJobs ───────────────────────────────────────────────────

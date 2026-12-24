@@ -2,7 +2,7 @@
 // Siehe services/locales/it-border-wait.ts für den Architekturhinweis.
 
 const translations: Record<string, string> = {
-  'borderWait.root.h1': 'Wartezeiten an den Tessiner Grenzen zu Italien — live heute',
+  'borderWait.root.h1': 'Wartezeiten an den Tessiner Grenzen zu Italien — letzte Messwerte',
   'borderWait.regional.h1': 'Grenzübergänge {region} — Wartezeiten',
   'borderWait.leaf.h1': 'Wartezeiten am Grenzübergang {crossing} — heute',
   'borderWait.updated': 'Aktualisiert',

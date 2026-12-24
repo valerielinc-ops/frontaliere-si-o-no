@@ -261,15 +261,19 @@ const SVIZZERA_HUB_BRIDGE_LINK_COUNT = 60;
 // showed 2.132 such pages averaging position 25.4 (issue #4303), well
 // below the per-canton families that already gate+bridge (Zurigo 16.7,
 // Berna 11.0). Below this floor, `renderClusterPage` emits a real
-// `buildCanonicalBridgePage` bridge (200 OK, noindex,follow, canonical →
-// the Svizzera hub) instead of a thin near-duplicate page — same pattern
-// as `emitCantonHubBelowFloorBridge` (seoHubsPlugin.ts) and
-// professionCantonLandings.ts's below-floor path. This does NOT reinstate
+// `buildCanonicalBridgePage` bridge (200 OK, noindex,follow, self-canonical,
+// visible link to the Svizzera hub and to the few real matching jobs)
+// instead of a thin near-duplicate page. This does NOT reinstate
 // the `return null` (→ 404) suppression a past reviewer rejected here (see
 // the MIN_MATCHING_JOBS=0 comment above matchingJobs.length check below):
 // the URL still resolves 200 with live, crawlable content: it just stops
 // competing with the hub and real per-canton clusters for the same query.
 const MIN_JOBS_FOR_INDEXABLE_CLUSTER = 3;
+
+// Hysteresis: a page that already reached a sitemap leaves the index only when
+// it drops below this, so a count oscillating around the floor does not flip
+// robots on every deploy. A page never published still needs the floor above.
+const MIN_JOBS_TO_STAY_INDEXABLE_CLUSTER = 2;
 
 // The P1 demand gate deliberately does not add another inventory threshold.
 // A substantive cluster that has Search Console demand can stay indexable with
@@ -1251,6 +1255,8 @@ interface ClusterContext {
   matchingJobCount: number;
   matchingJobs: RawJob[];
   topCompanies: string[];
+  /** The canonical URL is in the first-seen ledger: it was indexable before. */
+  reachedSitemap?: boolean;
   /**
    * URL canton group key used for the cluster's CANONICAL URL. Now hardcoded
    * to `AGGREGATE_KEY` so every cluster canonicalizes to the Switzerland-wide
@@ -2499,13 +2505,35 @@ const BELOW_FLOOR_BRIDGE_COPY: Record<Locale, {
   },
 };
 
+const BELOW_FLOOR_JOBS_HEADING: Record<Locale, string> = {
+  it: 'Annunci trovati',
+  en: 'Matching listings',
+  de: 'Passende Stellenanzeigen',
+  fr: 'Annonces correspondantes',
+};
+
+/**
+ * Records whether this cluster's URL already reached a sitemap, which lowers
+ * its floor to MIN_JOBS_TO_STAY_INDEXABLE_CLUSTER. Reads through the
+ * fail-closed `isPublished`: an empty, partial or released ledger would answer
+ * «never published» for every cluster and drop indexed pages, so it aborts
+ * the build instead.
+ */
+export function markReachedSitemap(
+  ctx: ClusterContext,
+  ledger: { isPublished(urlPaths: readonly string[]): boolean },
+): void {
+  ctx.reachedSitemap = ledger.isPublished([
+    buildClusterPath(ctx.candidate.locale, ctx.candidate.slug, ctx.cantonGroup),
+  ]);
+}
+
 /**
  * True when a cluster falls below MIN_JOBS_FOR_INDEXABLE_CLUSTER and has no
  * AI-enriched-intro exemption — i.e. `renderClusterPage` emits a
  * noindex,follow below-floor bridge instead of an indexable self-canonical
- * page. Its canonical target depends on intent: aggregate hub for generic
- * searches, the concorsi landing for Lugano, or the same URL when no
- * equivalent city landing exists. Single source of truth shared by the full render
+ * page with a self-canonical (one signal, see renderClusterBelowFloorBridge).
+ * Single source of truth shared by the full render
  * path (`renderClusterPage`) and the locale-shard render-skip path
  * (BUILD_LOCALE, LOCALE-SHARD-BUILD-PLAN Fase 0): both must agree on which
  * URLs are self-canonical, or the skip path's cheap `sitemapLocs` entries
@@ -2513,7 +2541,8 @@ const BELOW_FLOOR_BRIDGE_COPY: Record<Locale, {
  * see CACHE_VERSION v8 history for the incident this de-duplication fixes.
  */
 export function isClusterBelowFloor(ctx: ClusterContext, enriched: EnrichedEntry | undefined): boolean {
-  if (clusterMatchingJobCount(ctx) >= MIN_JOBS_FOR_INDEXABLE_CLUSTER) return false;
+  const floor = ctx.reachedSitemap ? MIN_JOBS_TO_STAY_INDEXABLE_CLUSTER : MIN_JOBS_FOR_INDEXABLE_CLUSTER;
+  if (clusterMatchingJobCount(ctx) >= floor) return false;
 
   const publicTenderIntent = isPublicTenderIntent(ctx.keyword, ctx.city, ctx.candidate.locale);
   const citySpecificPublicTender = Boolean(
@@ -2533,9 +2562,8 @@ export function isClusterBelowFloor(ctx: ClusterContext, enriched: EnrichedEntry
 
 /**
  * True when the cluster is an indexable self-canonical landing rather than a
- * below-floor noindex bridge. A city-specific bridge can self-canonicalize
- * when no equivalent landing exists, but it remains outside sitemaps and
- * hreflang groups because it is still noindex.
+ * below-floor noindex bridge. A bridge also self-canonicalizes, but it stays
+ * outside sitemaps and hreflang groups because it is noindex.
  */
 export function hasSelfCanonicalClusterUrl(
   ctx: ClusterContext,
@@ -2798,11 +2826,12 @@ export function decideClusterDemand(
  * Below-floor bridge (issue #4303 item 4): consolidates clusters with
  * fewer than MIN_JOBS_FOR_INDEXABLE_CLUSTER matching jobs into the
  * Switzerland-wide hub instead of emitting a thin near-duplicate page.
- * Mirrors the established pattern (`emitCantonHubBelowFloorBridge` in
- * seoHubsPlugin.ts, professionCantonLandings.ts's below-floor path):
- * still a real 200 OK page at the cluster's own `urlPath` (never a 404),
- * `noindex,follow` + `<link rel="canonical">` pointing at the live hub so
- * link equity and crawl budget consolidate there. Self-mapped in
+ * Still a real 200 OK page at the cluster's own `urlPath` (never a 404).
+ * ONE indexing signal: `noindex,follow` with a self-canonical. A canonical
+ * naming the hub next to `noindex` said both "drop me" and "index that one
+ * instead"; the visible CTA carries the visitor and `follow` carries the
+ * crawler to the hub. The real matching jobs (fewer than the floor) are
+ * listed, so a search with demand answers with ads. Self-mapped in
  * `searchConsoleCompat.ts` (SEARCH_COMBO_SEGMENT_PATTERN already resolves
  * this URL shape — see the comment added there).
  *
@@ -2820,24 +2849,19 @@ export function renderClusterBelowFloorBridge(
   keyword: string,
   hreflang: ReadonlyArray<{ locale: Locale; url: string }> = [],
   publicTender?: { city: string; matchingJobCount: number },
+  relatedJobs: ReadonlyArray<{ label: string; url: string }> = [],
 ): PageOutput {
   const hubPath = `${LOCALE_PREFIX[locale]}/${resolveCantonSection(locale as CantonLocale, AGGREGATE_KEY)}/`.replace(/\/+/g, '/');
-  const hubUrl = `${BASE_URL}${hubPath}`;
   const copy = BELOW_FLOOR_BRIDGE_COPY[locale] || BELOW_FLOOR_BRIDGE_COPY.it;
   const tenderCopy = publicTender ? COPY[locale].publicTender : null;
   const tenderLandingPath = publicTender && normalizeText(publicTender.city).trim() === 'lugano'
     ? buildCareerLandingPath(locale, 'concorsi-pubblici-lugano')
     : null;
-  // No hreflang on below-floor bridges. Most canonicalize to another page;
-  // Bellinzona/Mendrisio keep a self canonical because the site has no matching
-  // city landing, but remain noindex and outside alternate groups.
+  // No hreflang on below-floor bridges: they are noindex and stay outside
+  // alternate groups.
   void hreflang;
   let html = buildCanonicalBridgePage({
-    canonicalUrl: tenderLandingPath
-      ? `${BASE_URL}${tenderLandingPath}`
-      : publicTender
-        ? canonicalUrl
-        : hubUrl,
+    canonicalUrl,
     pathLabel: tenderLandingPath
       ?? (publicTender ? CONCORSI_TI_PORTAL_URL : hubPath),
     title: publicTender && tenderCopy ? tenderCopy.bridgeTitle(publicTender.city) : copy.title,
@@ -2856,6 +2880,10 @@ export function renderClusterBelowFloorBridge(
     '</head>',
     ` <script type="application/ld+json">${buildClusterBreadcrumbLd(locale)}</script>\n </head>`,
   );
+  if (relatedJobs.length > 0) {
+    const items = relatedJobs.map((job) => `<li><a href="${esc(job.url)}">${esc(job.label)}</a></li>`).join('');
+    html = html.replace('</main>', () => `<h2>${esc(BELOW_FLOOR_JOBS_HEADING[locale])}</h2><ul>${items}</ul></main>`);
+  }
   if (hasSalaryIntent(keyword)) {
     html = html.replace('</main>', `<p>${esc(buildSalaryAnswer(locale, ''))}</p><p><a href="${CALC_HREF[locale]}">${esc(COPY[locale].ctaCalculator)}</a></p></main>`);
   }
@@ -3995,6 +4023,13 @@ export function renderClusterPage(inputs: PageInputs): PageOutput {
       publicTenderIntent
         ? { city: publicTenderCity, matchingJobCount: clusterMatchingJobCount(ctx) }
         : undefined,
+      ctx.matchingJobs.flatMap((job) => {
+        const url = jobLocalizedUrl(job, locale, activeJobSitemapLocs);
+        const title = String(job.titleByLocale?.[locale] ?? job.title ?? '').trim();
+        return url && title
+          ? [{ url, label: [title, job.company, job.location].filter(Boolean).join(' · ') }]
+          : [];
+      }),
     );
   }
 
@@ -6517,6 +6552,9 @@ function buildRelatedSearchClustersPlugin(rootDir: string): Plugin {
       const familyKeyByCtx = new Map<ClusterContext, string>();
       const __tClusterDecide = profileStart();
       for (const ctx of contexts) {
+        // Read before any decision: the floor, the related links and the
+        // renderer all go through isClusterBelowFloor on this same object.
+        markReachedSitemap(ctx, trafficFilter);
         const emission = decideClusterEmission({
           ctx,
           locale: ctx.candidate.locale,

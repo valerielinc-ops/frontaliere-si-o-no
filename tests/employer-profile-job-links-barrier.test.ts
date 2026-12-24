@@ -157,7 +157,7 @@ it('links the canonical EOC profile and TI offers in the four locales of the sam
     await build();
 
     const profiles = await signals.employerProfilesFlushed;
-    const hubs = signals.getEmittedEocTicinoHubs();
+    const hubs = signals.getEmittedEmployerJobHubs();
     expect(hubs.map(({ locale }) => locale).sort()).toEqual([...locales].sort());
     const destinationLinks = linksPlugin(root).closeBundle as () => Promise<void>;
     const files = (route: string) => [path.join(dist, route, 'index.html'), path.join(dist, route.replace(/\/$/u, '') + '.html')];
@@ -196,7 +196,7 @@ it('links the canonical EOC profile and TI offers in the four locales of the sam
     for (const file of [
       italianIndex, ...files(it.profile), ...files(en.profile),
       files(de.hub)[0], ...files(de.profile),
-    ]) expect(fs.readFileSync(file, 'utf-8'), file).not.toContain('data-eoc-reciprocal-link');
+    ]) expect(fs.readFileSync(file, 'utf-8'), file).not.toContain('data-employer-reciprocal-links');
     for (const [file, html] of baseline) fs.writeFileSync(file, html, 'utf-8');
 
     await destinationLinks();
@@ -209,7 +209,7 @@ it('links the canonical EOC profile and TI offers in the four locales of the sam
           expect(hasSelfCanonical(html, `https://frontaliereticino.ch${route}`), file).toBe(true);
           const links = scanMarkupStartTags(html, 'a').filter(({ raw }) => readAttr(raw, 'href') === other);
           expect(links, file).toHaveLength(1);
-          expect(html.match(/data-eoc-reciprocal-link/gu), file).toHaveLength(1);
+          expect(html.match(/data-employer-reciprocal-links/gu), file).toHaveLength(1);
           return html;
         });
         if (route === profile) expect(copies[0]).toBe(copies[1]);
@@ -256,7 +256,7 @@ it('links the canonical EOC profile and TI offers in the four locales of the sam
     fs.writeFileSync(path.join(data, 'jobs.json'), JSON.stringify([...jobs, conflictingJob]));
     releaseJobsJson(root);
     await build();
-    expect(signals.getEmittedEocTicinoHubs().map(({ path }) => path).sort()).toEqual(
+    expect(signals.getEmittedEmployerJobHubs().map(({ path }) => path).sort()).toEqual(
       routePairs.map(({ hub }) => hub).sort(),
     );
     for (const { profile, hub } of routePairs) {
@@ -265,12 +265,12 @@ it('links the canonical EOC profile and TI offers in the four locales of the sam
         const html = fs.readFileSync(file, 'utf-8');
         expect(hasSelfCanonical(html, `https://frontaliereticino.ch${route}`), file).toBe(true);
         expect(html, file).not.toMatch(/<meta[^>]+name="robots"[^>]+content="noindex/iu);
-        expect(html, file).not.toContain('data-eoc-reciprocal-link');
+        expect(html, file).not.toContain('data-employer-reciprocal-links');
       }
     }
     await destinationLinks();
     for (const file of baseline.keys()) {
-      expect(fs.readFileSync(file, 'utf-8'), file).not.toContain('data-eoc-reciprocal-link');
+      expect(fs.readFileSync(file, 'utf-8'), file).not.toContain('data-employer-reciprocal-links');
     }
     const currentProfiles = await signals.employerProfilesFlushed;
     expect(currentProfiles.filter(({ path, indexable }) => indexable && routePairs.some(({ profile }) => profile === path)))
@@ -296,7 +296,7 @@ it('links the canonical EOC profile and TI offers in the four locales of the sam
     expect((await signals.employerProfilesFlushed)
       .filter(({ indexable, attestedEocIdentity }) => indexable && attestedEocIdentity)
       .map(({ path }) => path).sort()).toEqual(routePairs.map(({ profile }) => profile).sort());
-    expect(signals.getEmittedEocTicinoHubs().map(({ path }) => path).sort()).toEqual(
+    expect(signals.getEmittedEmployerJobHubs().map(({ path }) => path).sort()).toEqual(
       routePairs.map(({ hub }) => hub).sort(),
     );
     for (const { hub } of routePairs) {
@@ -308,7 +308,7 @@ it('links the canonical EOC profile and TI offers in the four locales of the sam
     signals.resolveJobsSeoPagesFlushed();
     await destinationLinks();
     for (const file of baseline.keys()) {
-      expect(fs.readFileSync(file, 'utf-8'), file).not.toContain('data-eoc-reciprocal-link');
+      expect(fs.readFileSync(file, 'utf-8'), file).not.toContain('data-employer-reciprocal-links');
     }
   } finally {
     vi.unstubAllEnvs();

@@ -255,27 +255,27 @@
     "slugByLocale": {
       "it": "progettista-elettrico-a-m-w-d-100-yellowshark-ag-bern",
       "en": "electrical-planner-m-w-100-yellowshark-ag-bern-be",
-      "de": "elektroplaner-m-w-100-bern-be-yellowshark-ch",
+      "de": "elektroplaner-m-w-100-bern-be-yellowshark-ch-1a3a8c18",
       "fr": "planificateur-trice-electrique-m-w-100-yellowshark-ag-bern-be"
     },
     "sector": "Altro",
     "expiredAt": "2026-12-23T09:44:13.478Z",
     "previousSlugs": [
-      "elektroplaner-m-w-100-bern-be-yellowshark-ch",
-      "elektroplaner-m-w-100-bern-be-yellowshark-ch-1a3a8c18"
+      "elektroplaner-m-w-100-bern-be-yellowshark-ch-1a3a8c18",
+      "elektroplaner-m-w-100-bern-be-yellowshark-ch"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "elektroplaner-m-w-100-bern-be-yellowshark-ch",
-        "elektroplaner-m-w-100-bern-be-yellowshark-ch-1a3a8c18"
+        "elektroplaner-m-w-100-bern-be-yellowshark-ch-1a3a8c18",
+        "elektroplaner-m-w-100-bern-be-yellowshark-ch"
       ],
       "en": [
-        "elektroplaner-m-w-100-bern-be-yellowshark-ch",
-        "elektroplaner-m-w-100-bern-be-yellowshark-ch-1a3a8c18"
+        "elektroplaner-m-w-100-bern-be-yellowshark-ch-1a3a8c18",
+        "elektroplaner-m-w-100-bern-be-yellowshark-ch"
       ],
       "fr": [
-        "elektroplaner-m-w-100-bern-be-yellowshark-ch",
-        "elektroplaner-m-w-100-bern-be-yellowshark-ch-1a3a8c18"
+        "elektroplaner-m-w-100-bern-be-yellowshark-ch-1a3a8c18",
+        "elektroplaner-m-w-100-bern-be-yellowshark-ch"
       ],
       "de": [
         "elektroplaner-m-w-100-bern-be-yellowshark-ch-1a3a8c18"
@@ -4274,6 +4274,30 @@
         "locale": "fr",
         "slug": "operatore-di-macchine-m-f-yellowshark-ag-liestal-bl",
         "path": "/fr/trouver-emploi-bale/operatore-di-macchine-m-f-yellowshark-ag-liestal-bl",
+        "canton": "BASILEA"
+      },
+      {
+        "locale": "it",
+        "slug": "macchina-di-lavaggio-m-f-yellowshark-ag-liestal-bl",
+        "path": "/cerca-lavoro-ticino/macchina-di-lavaggio-m-f-yellowshark-ag-liestal-bl",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "macchina-di-lavaggio-m-f-yellowshark-ag-liestal-bl",
+        "path": "/en/find-jobs-basel/macchina-di-lavaggio-m-f-yellowshark-ag-liestal-bl",
+        "canton": "BASILEA"
+      },
+      {
+        "locale": "de",
+        "slug": "macchina-di-lavaggio-m-f-yellowshark-ag-liestal-bl",
+        "path": "/de/jobs-in-basel/macchina-di-lavaggio-m-f-yellowshark-ag-liestal-bl",
+        "canton": "BASILEA"
+      },
+      {
+        "locale": "fr",
+        "slug": "macchina-di-lavaggio-m-f-yellowshark-ag-liestal-bl",
+        "path": "/fr/trouver-emploi-bale/macchina-di-lavaggio-m-f-yellowshark-ag-liestal-bl",
         "canton": "BASILEA"
       }
     ],
@@ -14716,7 +14740,7 @@
     "slugByLocale": {
       "it": "pittura-m-f-yellowshark-ag-schwyz-f8522e5802",
       "en": "painter-m-f-yellowshark-ag-schwyz",
-      "de": "maler-m-w-d-yellowshark-ag-schwyz",
+      "de": "maler-m-w-d-yellowshark-ag-schwyz-7e34bbf9",
       "fr": "peintre-h-f-yellowshark-ag-schwyz"
     },
     "sector": "Altro",
@@ -14724,8 +14748,9 @@
     "previousSlugs": [
       "pittura-m-f-yellowshark-ag-schwyz",
       "pittura-m-f-yellowshark-ag-schwyz-7d392e9ce6",
+      "maler-m-w-schwyz-sz-yellowshark-ch-0811afb1",
       "maler-m-w-schwyz-sz-yellowshark-ch",
-      "maler-m-w-schwyz-sz-yellowshark-ch-0811afb1"
+      "maler-m-w-d-yellowshark-ag-schwyz"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -14736,7 +14761,8 @@
       ],
       "de": [
         "maler-m-w-schwyz-sz-yellowshark-ch-0811afb1",
-        "maler-m-w-schwyz-sz-yellowshark-ch"
+        "maler-m-w-schwyz-sz-yellowshark-ch",
+        "maler-m-w-d-yellowshark-ag-schwyz"
       ],
       "en": [
         "maler-m-w-schwyz-sz-yellowshark-ch-0811afb1"
@@ -14752,7 +14778,8 @@
         "maler-m-w-schwyz-sz-yellowshark-ch-0811afb1": "SZ"
       },
       "de": {
-        "maler-m-w-schwyz-sz-yellowshark-ch-0811afb1": "SZ"
+        "maler-m-w-schwyz-sz-yellowshark-ch-0811afb1": "SZ",
+        "maler-m-w-d-yellowshark-ag-schwyz-7e34bbf9": "SZ"
       },
       "en": {
         "maler-m-w-schwyz-sz-yellowshark-ch-0811afb1": "SZ"
@@ -50919,7 +50946,7 @@
   },
   {
     "id": "yellowshark-4163cc9567c2",
-    "slug": "techniker-gebaudeautomation-con-perspektive-zum-projektleiter-m-w-d-80-100-yellowshark-ag-winterthur",
+    "slug": "techniker-gebaudeautomation-con-perspektive-zum-projektleiter-m-w-d-80-100-yellowshark-ag-winterthur-fc5c9831",
     "title": "Techniker Gebäudeautomation mit Perspektive zum Projektleiter (m/w) 80-100%",
     "titleByLocale": {
       "it": "Tecnico building automation con prospettiva project manager (m/f) 80-100%",
@@ -50939,45 +50966,43 @@
       "fr": "X/Twitter\n• Dieses Feld dient zur Validierung und sollte nicht verändert werden.\n• SCHRITT 01\n• Hier sind Sie richtig\n• Geben Sie bitte Ihre Kontaktdaten an.\n• Anrede (erforderlich)\n• Frau\n• Herr\n• Vorname (erforderlich)\n• Nachname (erforderlich)\n• E-Mail (erforderlich)\n• Dieses Feld wird bei der Anzeige des Formulars ausgeblendet\n• Email workflow step\n• Strasse (erforderlich)\n• Hausnummer (erforderlich)\n• PLZ (erforderlich)\n• Ort (erforderlich)\n• Land (erforderlich)\n• Land\n• Nationalität (erforderlich)\n• Nationalität\n• Mobile (erforderlich)\n• Telefon (optional)\n• Geburtstag (erforderlich)\n• Monat (erforderlich)\n• Jahr (erforderlich)\n• Datenschutzerklärung (erforderlich)\n• Ich akzeptiere die Datenschutzerklärung (erforderlich)\n• SCHRITT 02\n• Jetzt bitte noch Ihre Dokumente\n• Laden Sie Ihren Lebenslauf und Ihre Zeugnisse hoch.\n• Lebenslauf (erforderlich)\n• Ziehe Dateien hier her oder\n• Wähle Dateien aus\n• Akzeptierte Dateitypen: pdf, doc, docx, Max. Dateigröße: 64 MB, Max. Dateien: 1.\n• Weitere Dateien\n• Ziehe Dateien hier her oder\n• Wähle Dateien aus\n• Akzeptierte Dateitypen: pdf, jpeg, jpg, png, doc, docx, xls, xlsx, Max. Dateigröße: 20 MB, Max. Dateien: 5.\n• Kommentar (optional)\n• Stellenantritt möglich (erforderlich)\nFür ein etabliertes Schweizer Unternehmen im Bereich Gebäudetechnik suchen wir eine technisch versierte Persönlichkeit als Techniker Gebäudeautomation mit Perspektive zum Projektleiter. Das Unternehmen realisiert anspruchsvolle Lösungen für die Gebäudeautomation und bietet dabei langfristige Entwicklungsmöglichkeiten innerhalb einer professionellen und gleichzeitig persönlichen Organisation.\nDie Position eignet sich besonders für jemanden, der bereits praktische Erfahrung in der Gebäude- oder Industrieautomation mitbringt und sich mittelfristig in Richtung Projektleitung weiterentwickeln möchte.\nAufgaben\n• – Mitarbeit bei der technischen Umsetzung von Automationslösungen für moderne Gebäude\n• – Programmierung und Konfiguration von Automationssystemen für HLK- und Raumautomationsanwendungen\n• – Technische Umsetzung von Projekten von der Planung bis zur erfolgreichen Inbetriebnahme\n• – Parametrierung, Prüfung und Optimierung der eingesetzten Steuerungs- und Automationssysteme\n• – Durchführung von Inbetriebnahmen und systematischer Fehlersuche vor Ort\n• – Unterstützung bei der technischen Projektabwicklung und Koordination einzelner Aufgabenpakete\n• – Betreuung und Beratung von Kunden bei technischen Fragestellungen\n• – Enge Zusammenarbeit mit Projektleitern, Monteuren und weiteren Fachbereichen\n• – Übernahme zunehmend selbstständiger Verantwortung innerhalb der Projekte\n• – Schrittweise Entwicklung in Richtung Projektleitung mit entsprechender Übernahme von Budget-, Termin- und Kundenverantwortung\n• Profil\n• – Abgeschlossene technische Grundausbildung im Bereich Elektro, Gebäudetechnik oder Automation\n• – Weiterbildung auf HF-Stufe von Vorteil oder Bereitschaft, sich entsprechend weiterzuentwickeln\n• – Praktische Erfahrung in der Gebäudeautomation, HLK-Automation oder Industrie-/Prozessautomation\n• – Erfahrung mit SPS-Programmierungen wie z.B. KNX, BACnet, DALI, Desigo usw.\n• – Freude an Inbetriebnahmen, technischen Herausforderungen und direktem Kundenkontakt\n• – Selbstständige, strukturierte und lösungsorientierte Arbeitsweise\n• – Belastbare und teamorientierte Persönlichkeit\n• – Teamfähigkeit und gute Kommunikationsfähigkeiten\n• – Fliessende Deutschkenntnisse, weitere Sprachen von Vorteil\n• Wissenswertes\n• Das erwartet Sie:\n• – Klar definierte Entwicklungsperspektive vom Techniker zum Projektleiter\n• – Fortschrittliche Anstellungsbedingungen\n• – Flexible Arbeitszeiten\n• – Mindestens 5 Wochen Ferien\n• – Modernes und innovatives Arbeitsumfeld mit spannenden Projekten\n• – Möglichkeit, eigene Ideen in die Realität umzusetzen\n• Haben wir Ihr Interesse geweckt?\n• Dann freuen wir uns auf Ihre vollständigen Bewerbungsunterlagen. Dazu gehört ein Lebenslauf, die Arbeitszeugnisse sowie Diplome."
     },
     "slugByLocale": {
-      "it": "techniker-gebaudeautomation-con-perspektive-zum-projektleiter-m-w-d-80-100-yellowshark-ag-winterthur",
+      "it": "techniker-gebaudeautomation-con-perspektive-zum-projektleiter-m-w-d-80-100-yellowshark-ag-winterthur-fc5c9831",
       "en": "building-automation-technician-with-perspective-on-project-manager-m-f-80-100-yellowshark-ag-winterthur",
       "de": "techniker-gebaudeautomation-mit-perspektive-zum-projektleiter-m-w-80-100-winterthur-zh-0ae38d0f",
-      "fr": "technicien-d-automatisation-du-batiment-avec-perspective-sur-le-gestionnaire-de-projet-h-f-80-100-yellowshark-ag"
+      "fr": "technicien-d-automatisation-du-batiment-avec-perspective-sur-le-gestionnaire-de-projet-h-f-80-100-yellowshark-d44e1685"
     },
     "sector": "Altro",
     "expiredAt": "2026-11-28T22:05:46.941Z",
-    "previousSlugs": [
-      "building-automation-technician-with-perspective-on-project-manager-m-f-80-100-yellowshark-ag-winterthur-zh",
-      "techniker-gebaudeautomation-mit-perspektive-zum-projektleiter-m-w-80-100-winterthur-zh"
-    ],
     "previousSlugsByLocale": {
       "it": [
         "techniker-gebaudeautomation-mit-perspektive-zum-projektleiter-m-w-80-100-winterthur-zh-0ae38d0f",
-        "techniker-gebaudeautomation-mit-perspektive-zum-projektleiter-m-w-80-100-winterthur-zh"
+        "building-automation-technician-with-perspective-on-project-manager-m-f-80-100-yellowshark-ag-winterthur-zh"
       ],
       "en": [
         "techniker-gebaudeautomation-mit-perspektive-zum-projektleiter-m-w-80-100-winterthur-zh-0ae38d0f",
-        "building-automation-technician-with-perspective-on-project-manager-m-f-80-100-yellowshark-ag-winterthur-zh",
-        "techniker-gebaudeautomation-mit-perspektive-zum-projektleiter-m-w-80-100-winterthur-zh"
+        "building-automation-technician-with-perspective-on-project-manager-m-f-80-100-yellowshark-ag-winterthur-zh-246aa054"
       ],
       "fr": [
         "techniker-gebaudeautomation-mit-perspektive-zum-projektleiter-m-w-80-100-winterthur-zh-0ae38d0f",
-        "techniker-gebaudeautomation-mit-perspektive-zum-projektleiter-m-w-80-100-winterthur-zh"
+        "building-automation-technician-with-perspective-on-project-manager-m-f-80-100-yellowshark-ag-winterthur-zh"
       ],
       "de": [
-        "techniker-gebaudeautomation-mit-perspektive-zum-projektleiter-m-w-80-100-winterthur-zh-0ae38d0f"
+        "techniker-gebaudeautomation-mit-perspektive-zum-projektleiter-m-w-80-100-winterthur-zh-0ae38d0f",
+        "building-automation-technician-with-perspective-on-project-manager-m-f-80-100-yellowshark-ag-winterthur-zh"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "techniker-gebaudeautomation-mit-perspektive-zum-projektleiter-m-w-80-100-winterthur-zh-0ae38d0f": "ZH"
+        "techniker-gebaudeautomation-mit-perspektive-zum-projektleiter-m-w-80-100-winterthur-zh-0ae38d0f": "ZH",
+        "techniker-gebaudeautomation-con-perspektive-zum-projektleiter-m-w-d-80-100-yellowshark-ag-winterthur-fc5c9831": "ZH"
       },
       "en": {
-        "building-automation-technician-with-perspective-on-project-manager-m-f-80-100-yellowshark-ag-winterthur-zh": "ZH",
-        "techniker-gebaudeautomation-mit-perspektive-zum-projektleiter-m-w-80-100-winterthur-zh-0ae38d0f": "ZH"
+        "techniker-gebaudeautomation-mit-perspektive-zum-projektleiter-m-w-80-100-winterthur-zh-0ae38d0f": "ZH",
+        "building-automation-technician-with-perspective-on-project-manager-m-f-80-100-yellowshark-ag-winterthur-zh-246aa054": "ZH"
       },
       "fr": {
-        "techniker-gebaudeautomation-mit-perspektive-zum-projektleiter-m-w-80-100-winterthur-zh-0ae38d0f": "ZH"
+        "techniker-gebaudeautomation-mit-perspektive-zum-projektleiter-m-w-80-100-winterthur-zh-0ae38d0f": "ZH",
+        "technicien-d-automatisation-du-batiment-avec-perspective-sur-le-gestionnaire-de-projet-h-f-80-100-yellowshark-d44e1685": "ZH"
       },
       "de": {
         "techniker-gebaudeautomation-mit-perspektive-zum-projektleiter-m-w-80-100-winterthur-zh-0ae38d0f": "ZH"
@@ -50990,7 +51015,11 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.yellowshark.com/job/sa067214",
-    "firstSeenAt": "2026-09-28T21:58:25.649Z"
+    "firstSeenAt": "2026-09-28T21:58:25.649Z",
+    "previousSlugs": [
+      "building-automation-technician-with-perspective-on-project-manager-m-f-80-100-yellowshark-ag-winterthur-zh",
+      "building-automation-technician-with-perspective-on-project-manager-m-f-80-100-yellowshark-ag-winterthur-zh-246aa054"
+    ]
   },
   {
     "id": "yellowshark-96a5689404e3",
@@ -201853,7 +201882,7 @@
     }
   },
   {
-    "slug": "it-project-manager-infrastructure-m-f-80-100-yellowshark-ag-dubendorf-zh",
+    "slug": "it-project-manager-infrastructure-m-f-80-100-yellowshark-ag-dubendorf-zh-37a19ab0",
     "title": "IT Projektleiter Infrastruktur (m/w) 80-100%",
     "titleByLocale": {
       "it": "IT Project Manager Infrastructure (m/f) 80-100 %",
@@ -201872,8 +201901,8 @@
       "fr": "18.09.2026\nGestionnaire de projet informatique Infrastructure (h/f) 80-100 %\n8600 Dübendorf (Hybrid)\nGestion de projets informatiques\n- Emploi permanent\nHybride\nBande salariale\n100 000 - 120 000 CHF\n01\nFutur employeur\nYellowshark AG est l'un des principaux fournisseurs suisses de services au personnel spécialisés dans les technologies de l'information, les professions commerciales, l'industrie et la technologie. Dans toute la Suisse germanophone, Yellowshark met votre carrière au niveau supérieur en vous réunissant avec des entreprises connues depuis plus de 15 ans!\nAvec une connaissance approfondie du marché et un large réseau, Yellowshark propose des solutions sur mesure pour un emploi permanent. Bénéficiez d'une équipe dévouée qui comprend vos objectifs de carrière et ouvre des opportunités passionnantes pour les employeurs attrayants. Prenez l'étape suivante avec Yellowshark à vos côtés!\nOn a eu votre intérêt? Faites votre demande aujourd'hui avec vos documents de demande complets et significatifs. Nous sommes impatients de vous rencontrer!\nVeuillez noter que nous ne pouvons malheureusement pas considérer les documents de demande incomplets.\n02\nVotre tâche\n– Prise de responsabilité technique pour l'exploitation et le développement ultérieur d'environnements clients définis\n– Gestion technique des projets d'infrastructure de la conception à la mise en œuvre réussie\n– Conseiller les clients de manière compétente sur l'infrastructure informatique, le lieu de travail moderne et la gestion du cycle de vie\nAnalyser, optimiser et développer les environnements Microsoft 365 et VMware\n– Créer des concepts de solutions techniques et coordonner leur mise en œuvre avec des spécialistes internes\n– Contrôler et surveiller les objectifs du projet, les délais, la qualité et les coûts indépendamment\n– Les employés de soutien associés dirigent, accompagnent et développent professionnellement\n– Agir comme un contact technique entre les clients, le support, l'ingénierie et d'autres participants au projet\n03\nAvantages\n- Participation à la formation externe\n- Organisation indépendante du Daily Business\n- Hiérarchies plates\n- Une organisation flexible du temps de travail\n- Heures de travail annuelles flexibles et de confiance\n- Conditions d'emploi progressives\n- Travail à domicile ou hybride garanti\n- Au moins 5 semaines de vacances\n04\nVotre profil\n– A complété la formation en informatique, par exemple l'informatique / EFZ avec la formation continue, dipl. Informatique HF ou qualification comparable\n– Plusieurs années d'expérience professionnelle dans la gestion technique de projets IT et dans le soutien des clients IT exigeants\n– Très bonne connaissance de Microsoft 365, Intune, Gestion des périphériques mobiles et équipes Microsoft\nExpérience approfondie des technologies VMware, en particulier Horizon VDI et VMware ESXi\nExpérience dans la conception et le développement d'infrastructures informatiques modernes et de solutions sur le lieu de travail\n– Fortes compétences en conseil, communication et leadership ainsi que des méthodes de travail structurées et indépendantes\n– Connaissance de l'allemand (C2) et très bonne connaissance de l'anglais (B2)\n– En possession du permis de conduire Cat. B\n05\nIl faut savoir\n– Travail hybride au bureau, au client et à la maison\n– Modèles flexibles de temps de travail pour le design contemporain\n– Beaucoup de liberté de conception pour les projets clients et les solutions techniques\n– Soutien financier à l'enseignement et à la formation professionnels\n– Possibilité d'achat de vacances supplémentaires\n– Courts processus décisionnels et coopération interne simple\n– Équipe collégiale et professionnelle avec des activités conjointes régulières\n– Beaucoup de responsabilités personnelles et d'opportunités de développement à l'interface de la technologie, de la gestion de projet et du conseil à la clientèle\nAutres recommandations\nAppliquer maintenant\nMalheureusement, nous ne pouvons pas soutenir les applications de votre région.\nPersonne à contacter\nT\nCourriel\nÀ l'équipe\nProcessus de demande\n01\nSoumettre votre demande en 10 minutes\n02\nExamen des documents\n03\nRéponse dans les 5 jours\nJeu de rôle\nObtenez les dernières offres d'emploi directement dans votre boîte aux lettres.\nDemande spontanée\nVous prenez l'initiative, nous examinons les offres d'emploi appropriées.\nEMPLOI PRÉCÉDENT\nPROCHAINE EMPLOI\nAvons-nous suscité votre intérêt?\nEnvoyez votre application en 3 étapes faciles.\nAppliquer maintenant\nMalheureusement, nous ne pouvons pas soutenir les applications de votre région."
     },
     "slugByLocale": {
-      "it": "it-project-manager-infrastructure-m-f-80-100-yellowshark-ag-dubendorf-zh",
-      "en": "it-project-manager-infrastructure-m-f-80-100-yellowshark-ag-dubendorf",
+      "it": "it-project-manager-infrastructure-m-f-80-100-yellowshark-ag-dubendorf-zh-37a19ab0",
+      "en": "it-project-manager-infrastructure-m-f-80-100-yellowshark-ag-dubendorf-a2b3c9c7",
       "de": "it-projektleiter-infrastruktur-m-w-80-100-dubendorf-zh-yellowshark-ch-3ca19fb6",
       "fr": "gestionnaire-de-projet-informatique-infrastructure-h-f-80-100-yellowshark-ag-dubendorf-zh"
     },
@@ -201907,11 +201936,13 @@
     "previousSlugCantonByLocale": {
       "it": {
         "it-projektleiter-infrastruktur-m-w-80-100-dubendorf-zh-yellowshark-ch-3ca19fb6": "ZH",
-        "it-projektleiter-infrastruktur-m-w-d-80-100-yellowshark-ag-dubendorf-5f95fa97": "ZH"
+        "it-projektleiter-infrastruktur-m-w-d-80-100-yellowshark-ag-dubendorf-5f95fa97": "ZH",
+        "it-project-manager-infrastructure-m-f-80-100-yellowshark-ag-dubendorf-zh-37a19ab0": "ZH"
       },
       "en": {
         "it-projektleiter-infrastruktur-m-w-80-100-dubendorf-zh-yellowshark-ch-3ca19fb6": "ZH",
-        "it-projektleiter-infrastruktur-m-w-d-80-100-yellowshark-ag-dubendorf-5f95fa97": "ZH"
+        "it-projektleiter-infrastruktur-m-w-d-80-100-yellowshark-ag-dubendorf-5f95fa97": "ZH",
+        "it-project-manager-infrastructure-m-f-80-100-yellowshark-ag-dubendorf-a2b3c9c7": "ZH"
       },
       "fr": {
         "it-projektleiter-infrastruktur-m-w-80-100-dubendorf-zh-yellowshark-ch-3ca19fb6": "ZH",
@@ -222988,7 +223019,17 @@
     ],
     "previousSlugsByLocale": {
       "it": [
-        "key-account-manager-m-w-80-100-zurich-zh-yellowshark-ch-b5304fab"
+        "key-account-manager-m-w-80-100-zurich-zh-yellowshark-ch-b5304fab",
+        "gestionnaire-de-comptes-cles-h-f-80-100-yellowshark-ag-zurich-zh"
+      ],
+      "en": [
+        "gestionnaire-de-comptes-cles-h-f-80-100-yellowshark-ag-zurich-zh"
+      ],
+      "de": [
+        "gestionnaire-de-comptes-cles-h-f-80-100-yellowshark-ag-zurich-zh"
+      ],
+      "fr": [
+        "gestionnaire-de-comptes-cles-h-f-80-100-yellowshark-ag-zurich-zh"
       ]
     },
     "previousSlugs": [
@@ -229740,10 +229781,18 @@
     "previousSlugsByLocale": {
       "it": [
         "junior-system-administrator-aarau-ag-yellowshark-ch-22a25bdc",
-        "amministratore-di-sistema-junior-yellowshark-ag-aarau-ag-6cb6d7c9"
+        "amministratore-di-sistema-junior-yellowshark-ag-aarau-ag-6cb6d7c9",
+        "administrateur-auxiliaire-du-systeme-yellowshark-ag-aarau-ag"
       ],
       "fr": [
-        "junior-system-administrator-aarau-ag-yellowshark-ch-22a25bdc"
+        "junior-system-administrator-aarau-ag-yellowshark-ch-22a25bdc",
+        "administrateur-auxiliaire-du-systeme-yellowshark-ag-aarau-ag"
+      ],
+      "en": [
+        "administrateur-auxiliaire-du-systeme-yellowshark-ag-aarau-ag"
+      ],
+      "de": [
+        "administrateur-auxiliaire-du-systeme-yellowshark-ag-aarau-ag"
       ]
     },
     "postalCode": "5000",

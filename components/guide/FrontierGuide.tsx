@@ -3,6 +3,7 @@ const U1_SECO_SOURCE = 'https://www.arbeit.swiss/it/persone-in-cerca-dimpiego/pr
 import React, { useState, useEffect, useMemo, useCallback, useRef, useDeferredValue, Suspense } from 'react';
 import AvgRentValue from '@/components/shared/AvgRentValue';
 import IrpefAddizionaleValue from '@/components/shared/IrpefAddizionaleValue';
+import { useStaticPageFrame } from '@/components/shared/StaticPageFrame';
 import { useTranslation } from '../../services/i18n';
 import { PROVINCE_NAMES } from '../../services/provinceList';
 import { lazyRetry } from '@/services/lazyRetry';
@@ -10,6 +11,8 @@ import { requestSlot, releaseSlot, isActive, subscribe, markSlotShown, POPUP_PRI
 // NaspiCalculator pulls Recharts (~vendor-charts ~150KB gzip). Lazy-load it so the
 // FrontierGuide chunk stays chart-free until the unemployment section is rendered.
 const NaspiCalculator = lazyRetry(() => import('@/components/calculator/NaspiCalculator'));
+// Senza un Suspense proprio: aspetta insieme alla guida, così il verdetto non spinge giù la pagina.
+const UnemploymentComparison = lazyRetry(() => import('./UnemploymentComparison'));
 // Keep the Leaflet shell out of the eager guide chunk; load it with the map tab.
 const LazyMapCanvas = lazyRetry(() => import('@/components/shared/MapCanvas'));
 // Shown inside the reserved map box while Leaflet loads — same height, no shift.
@@ -112,11 +115,6 @@ function getBorderCrossing(province: string, lat: number, lng: number, name: str
  }
 }
 
-// Determine new/old agreement type based on distance from Swiss border
-function getAgreementType(distanceKm: number): 'new' | 'old' | 'both' {
- return distanceKm <= 20 ? 'both' : 'old';
-}
-
 function currentWaitLabel(slug: string, snapshot: WaitSnapshot = CURRENT_BORDER_WAIT): string {
  const current = snapshot.perCrossing?.[slug];
  const total = effectiveWaitMinutes(current);
@@ -130,19 +128,14 @@ function trafficToneClasses(level: BorderCrossing['trafficLevel']): string {
 }
 
 
-// Custom marker icons per tipo (need the `L` handed over by MapCanvas)
+// Custom marker icon (needs the `L` handed over by MapCanvas)
 const TRAFFIC_COLORS = { high: '#ef4444', medium: '#f59e0b', low: '#10b981' } as const;
 const MUNICIPALITIES_PAGE_SIZE = 24;
 
-const createCustomIcon = (L: any, type: 'new' | 'old' | 'both') => {
- const colors = {
- new: '#533afd', // stripe-600
- old: '#ea580c', // orange-600
- both: '#9333ea' // stripe-600
- };
+const createCustomIcon = (L: any) => {
  return L.divIcon({
  className: 'custom-marker',
- html: `<div style="background-color: ${colors[type]}; width: 28px; height: 28px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); border: 3px solid white; box-shadow: 0 3px 6px rgba(0,0,0,0.4);"></div>`,
+ html: `<div style="background-color: #533afd; width: 28px; height: 28px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); border: 3px solid white; box-shadow: 0 3px 6px rgba(0,0,0,0.4);"></div>`,
  iconSize: [28, 28],
  iconAnchor: [14, 28],
  popupAnchor: [0, -28]
@@ -200,7 +193,6 @@ interface Municipality {
  borderCrossingCustomsPresent: boolean;
  borderCrossingHasWebcam: boolean;
  population: number;
- type: 'new' | 'old' | 'both';
  lat: number;
  lng: number;
  irpefAddizionale: number;
@@ -434,11 +426,7 @@ const MunicipalityDetailPanel: React.FC<MunicipalityDetailPanelProps> = React.me
  <div>
  <h3 className="text-xl font-bold font-display text-strong">{municipality.name}</h3>
  <p className="text-sm text-muted mt-0.5">
- {municipality.province} · {
- municipality.type === 'both'
- ? `${t('guide.new')} + ${t('guide.old')}`
- : municipality.type === 'new' ? t('guide.new') : t('guide.old')
- }
+ {municipality.province} · {t('guide.listed')}
  </p>
  </div>
  <button
@@ -617,26 +605,15 @@ const MunicipalityCard: React.FC<MunicipalityCardProps> = React.memo(({ m, isSel
  role="button"
  tabIndex={0}
  aria-expanded={isSelected}
- className={`bg-gradient-to-br ${m.type === 'new' ? 'from-accent-subtle to-accent-subtle border-accent-border' : 'from-warning-subtle to-danger-subtle border-warning-border'} rounded-2xl border-2 p-5 hover:shadow-lg transition-[color,background-color,border-color,box-shadow] cursor-pointer select-none ${isSelected ? 'ring-2 ring-accent ring-offset-2 shadow-lg' : ''}`}
+ className={`bg-gradient-to-br from-accent-subtle to-accent-subtle border-accent-border rounded-2xl border-2 p-5 hover:shadow-lg transition-[color,background-color,border-color,box-shadow] cursor-pointer select-none ${isSelected ? 'ring-2 ring-accent ring-offset-2 shadow-lg' : ''}`}
  >
  <div className="flex items-start justify-between gap-4">
  <div className="flex-1">
  <div className="flex items-center gap-3 mb-2 flex-wrap">
  <h3 className="text-xl font-bold font-display text-strong">{m.name}</h3>
- {m.type === 'both' ? (
- <>
  <span className="px-2.5 py-1 rounded-lg text-xs font-bold bg-accent-strong text-on-accent">
- {t('guide.new')}
+ {t('guide.listed')}
  </span>
- <span className="px-2.5 py-1 rounded-lg text-xs font-bold bg-warning-strong text-on-accent">
- {t('guide.old')}
- </span>
- </>
- ) : (
- <span className={`px-2.5 py-1 rounded-lg text-xs font-bold ${m.type === 'new' ? 'bg-accent-strong text-on-accent' : 'bg-warning-strong text-on-accent'}`}>
- {m.type === 'new' ? t('guide.new') : t('guide.old')}
- </span>
- )}
  <span className="ml-auto text-xs text-accent font-medium">
  {isSelected ? '▲' : '▼'} {t('guide.municipalities.detail.clickHint')}
  </span>
@@ -701,7 +678,7 @@ const MunicipalityCard: React.FC<MunicipalityCardProps> = React.memo(({ m, isSel
  </div>
  </div>
  </div>
- <CheckCircle2 size={24} className={`flex-shrink-0 ${isSelected ? 'text-accent' : m.type === 'new' ? 'text-accent' : 'text-warning'}`} />
+ <CheckCircle2 size={24} className="flex-shrink-0 text-accent" />
  </div>
  </div>
 ));
@@ -729,21 +706,6 @@ const MunicipalityMap: React.FC<MunicipalityMapProps> = React.memo(({ municipali
  </p>
  </div>
  </div>
- {/* Legenda */}
- <div className="flex gap-4 mb-4 flex-wrap text-sm">
- <div className="flex items-center gap-2">
- <div className="w-4 h-4 rounded-full bg-accent-strong"></div>
- <span className="text-body">{t('guide.legendNewOnly')}</span>
- </div>
- <div className="flex items-center gap-2">
- <div className="w-4 h-4 rounded-full bg-warning-strong"></div>
- <span className="text-body">{t('guide.legendOldOnly')}</span>
- </div>
- <div className="flex items-center gap-2">
- <div className="w-4 h-4 rounded-full bg-accent-strong"></div>
- <span className="text-body">{t('guide.legendBoth')}</span>
- </div>
- </div>
  <Suspense fallback={MAP_LOADING}>
  <LazyMapCanvas
  center={[46.0, 9.2]}
@@ -753,21 +715,16 @@ const MunicipalityMap: React.FC<MunicipalityMapProps> = React.memo(({ municipali
  placeholder={MAP_LOADING}
  >
  {({ Marker, Popup, L }) => {
- // Build the 3 icon variants once instead of calling createCustomIcon per
- // marker — Leaflet icon construction is part of the long task this boundary
- // isolates.
- const iconByType: Record<'new' | 'old' | 'both', any> = {
- new: createCustomIcon(L, 'new'),
- old: createCustomIcon(L, 'old'),
- both: createCustomIcon(L, 'both'),
- };
+ // Build the icon once instead of calling createCustomIcon per marker —
+ // Leaflet icon construction is part of the long task this boundary isolates.
+ const icon = createCustomIcon(L);
  return (
   <>
   {municipalities.map((m) => (
  <Marker
  key={m.name}
  position={[m.lat, m.lng]}
- icon={iconByType[m.type]}
+ icon={icon}
  >
  <Popup>
  <div className="text-sm">
@@ -778,16 +735,7 @@ const MunicipalityMap: React.FC<MunicipalityMapProps> = React.memo(({ municipali
  <p><strong>{t('guide.population')}:</strong> {m.population.toLocaleString('it-IT')}</p>
  <p><strong>{t('guide.borderCrossing')}:</strong> {m.borderCrossing}</p>
  <div className="flex gap-1 mt-2">
- {m.type === 'both' ? (
- <>
- <span className="px-2 py-0.5 rounded bg-accent-strong text-on-accent text-xs font-bold">{t('guide.new')}</span>
- <span className="px-2 py-0.5 rounded bg-warning-strong text-on-accent text-xs font-bold">{t('guide.old')}</span>
- </>
- ) : (
- <span className={`px-2 py-0.5 rounded ${m.type === 'new' ? 'bg-accent-strong' : 'bg-warning-strong'} text-on-accent text-xs font-bold`}>
- {m.type === 'new' ? t('guide.new') : t('guide.old')}
- </span>
- )}
+ <span className="px-2 py-0.5 rounded bg-accent-strong text-on-accent text-xs font-bold">{t('guide.listed')}</span>
  </div>
  </div>
  </div>
@@ -833,7 +781,11 @@ const FrontierGuide: React.FC<FrontierGuideProps> = ({ activeSection: externalSe
 
  // Guide welcome banner — shown once, auto-dismissed after 15s
  const BANNER_KEY = 'frontaliere_guide_banner_dismissed';
+ // The served page already opens with its own title and introduction: there the
+ // banner would only repeat them, and push the tool down seconds after load.
+ const titledByServedPage = Boolean(useStaticPageFrame()?.heading);
  const [showBanner, setShowBanner] = useState(() => {
+ if (titledByServedPage) return false;
  try { return localStorage.getItem(BANNER_KEY) !== 'true'; } catch { return true; }
  });
  const [bannerVisible, setBannerVisible] = useState(false);
@@ -877,7 +829,6 @@ const FrontierGuide: React.FC<FrontierGuideProps> = ({ activeSection: externalSe
  };
 
  const [sortBy, setSortBy] = useState<'distance' | 'population'>('population');
- const [filterType, setFilterType] = useState<'all' | 'new' | 'old'>('all');
  const [filterProvince, setFilterProvince] = useState<string>('all');
  const [municipalitySearch, setMunicipalitySearch] = useState('');
  // INP fix: the input/buttons stay bound to the immediate value (typing/click
@@ -885,13 +836,12 @@ const FrontierGuide: React.FC<FrontierGuideProps> = ({ activeSection: externalSe
  // re-render reads DEFERRED copies so it runs at low priority off the
  // interaction's critical path. Real-user INP p75 on this page was ~1728ms
  // pre-fix (#2795); only `municipalitySearch` was deferred there — the sort/
- // filter-chip buttons (sortBy, filterType, filterProvince) fed the same
+ // filter-chip buttons (sortBy, filterProvince) fed the same
  // heavy `filteredMunicipalities` memo undeferred, which field data (#4302,
  // INP p75 1696ms) shows still dominates since chip clicks are at least as
  // common as typing a search query.
  const deferredMunicipalitySearch = useDeferredValue(municipalitySearch);
  const deferredSortBy = useDeferredValue(sortBy);
- const deferredFilterType = useDeferredValue(filterType);
  const deferredFilterProvince = useDeferredValue(filterProvince);
  const [municipalityPage, setMunicipalityPage] = useState(1);
  const [borderFilter, setBorderFilter] = useState<'all' | 'low-traffic' | '24h' | 'morning' | 'evening'>('all');
@@ -907,7 +857,7 @@ const FrontierGuide: React.FC<FrontierGuideProps> = ({ activeSection: externalSe
  const handleMunicipalityClick = useCallback((municipality: Municipality) => {
  const opening = selectedMunicipalityRef.current?.name !== municipality.name;
  setSelectedMunicipality(opening ? municipality : null);
- Analytics.trackMunicipalityView(municipality.name, municipality.type);
+ Analytics.trackMunicipalityView(municipality.name);
  if (opening) {
  Analytics.trackUIInteraction('guida', 'municipalities', 'card', 'detail_opened', municipality.name);
  }
@@ -918,7 +868,7 @@ const FrontierGuide: React.FC<FrontierGuideProps> = ({ activeSection: externalSe
  Analytics.trackMapInteraction(type === 'border' ? 'Border Crossings' : 'Municipalities', 'Click Marker', location);
  };
 
- // Comuni frontalieri — lista completa da data/municipalities.ts (115 comuni, 5 province)
+ // Comuni frontalieri — elenco ufficiale completo da data/municipalities.ts (518 comuni, 12 province in 4 regioni)
  // Static fields: nearestOpenCrossing is expensive and doesn't depend on liveWait;
  // computed once at mount so the live-fetch update doesn't re-run them 518×.
  const lombardyMunicipalitiesBase = useMemo(() => BORDER_MUNICIPALITIES.map(m => {
@@ -940,7 +890,6 @@ const FrontierGuide: React.FC<FrontierGuideProps> = ({ activeSection: externalSe
  borderCrossingCustomsPresent: crossing.customsPresent,
  borderCrossingHasWebcam: (crossing.webcams?.length ?? 0) > 0,
  population: m.population,
- type: getAgreementType(m.distanceKm),
  lat: m.lat,
  lng: m.lng,
  irpefAddizionale: m.irpefAddizionale,
@@ -957,15 +906,12 @@ const FrontierGuide: React.FC<FrontierGuideProps> = ({ activeSection: externalSe
  const q = deferredMunicipalitySearch.trim().toLowerCase();
  if (q && !`${m.name} ${m.province} ${m.borderCrossing}`.toLowerCase().includes(q)) return false;
  if (deferredFilterProvince !== 'all' && m.province !== PROVINCE_NAMES[deferredFilterProvince]) return false;
- if (deferredFilterType === 'all') return true;
- if (deferredFilterType === 'new') return m.type === 'new' || m.type === 'both';
- if (deferredFilterType === 'old') return m.type === 'old' || m.type === 'both';
  return true;
  })
  .sort((a, b) => {
  if (deferredSortBy === 'distance') return a.distance - b.distance;
  return b.population - a.population;
- }), [lombardyMunicipalitiesBase, deferredFilterProvince, deferredFilterType, deferredSortBy, deferredMunicipalitySearch]);
+ }), [lombardyMunicipalitiesBase, deferredFilterProvince, deferredSortBy, deferredMunicipalitySearch]);
  const municipalityPageCount = Math.max(1, Math.ceil(filteredMunicipalities.length / MUNICIPALITIES_PAGE_SIZE));
  const currentMunicipalityPage = Math.min(municipalityPage, municipalityPageCount);
  const visibleMunicipalities = useMemo(() => {
@@ -994,7 +940,7 @@ const FrontierGuide: React.FC<FrontierGuideProps> = ({ activeSection: externalSe
  // still part of the filtered result set.
  useEffect(() => {
  setMunicipalityPage(1);
- }, [deferredMunicipalitySearch, deferredSortBy, deferredFilterType, deferredFilterProvince]);
+ }, [deferredMunicipalitySearch, deferredSortBy, deferredFilterProvince]);
  useEffect(() => {
  if (municipalityPage !== currentMunicipalityPage) setMunicipalityPage(currentMunicipalityPage);
  }, [municipalityPage, currentMunicipalityPage]);
@@ -1125,39 +1071,6 @@ const FrontierGuide: React.FC<FrontierGuideProps> = ({ activeSection: externalSe
  }`}
  >
   {t('guide.population')}
- </button>
- </div>
- <div className="flex items-center gap-2">
- <span className="text-sm font-bold text-body">{t('guide.show')}:</span>
- <button
- onClick={() => setFilterType('all')}
- className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
- filterType === 'all'
- ? 'bg-accent-strong text-on-accent shadow-md'
- : 'bg-surface-raised text-subtle hover:bg-surface-raised'
- }`}
- >
- {t('guide.all')}
- </button>
- <button
- onClick={() => setFilterType('new')}
- className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
- filterType === 'new'
- ? 'bg-accent-strong text-on-accent shadow-md'
- : 'bg-surface-raised text-subtle hover:bg-surface-raised'
- }`}
- >
- {t('guide.newWithin20km')}
- </button>
- <button
- onClick={() => setFilterType('old')}
- className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
- filterType === 'old'
- ? 'bg-warning-strong text-on-accent shadow-md'
- : 'bg-surface-raised text-subtle hover:bg-surface-raised'
- }`}
- >
- {t('guide.oldBeyond20km')}
  </button>
  </div>
  </div>
@@ -2680,6 +2593,8 @@ const FrontierGuide: React.FC<FrontierGuideProps> = ({ activeSection: externalSe
  subtitle={t('guide.unemployment.description')}
  />
 
+ <UnemploymentComparison />
+
  {/* Introduction */}
  <InfoCard icon={AlertCircle} title={t('guide.unemployment.intro.title')} color="orange">
  <p className="text-subtle text-sm leading-relaxed mb-3">{t('guide.unemployment.intro.text')}</p>
@@ -2837,29 +2752,6 @@ const FrontierGuide: React.FC<FrontierGuideProps> = ({ activeSection: externalSe
  <li className="flex items-start gap-2"><ArrowRight size={14} className="text-accent mt-0.5 shrink-0" />{t('guide.unemployment.it.frontalieri3')}</li>
  </ul>
  </div>
- </div>
- </InfoCard>
-
- {/* Comparison Table */}
- <InfoCard icon={BarChart3} title={t('guide.unemployment.comparison.title')} color="purple">
- <div className="overflow-x-auto">
- <table className="w-full text-sm">
- <thead>
- <tr className="bg-surface-raised">
- <th className="p-3 text-left rounded-tl-lg"></th>
- <th className="p-3 text-center text-danger font-bold">🇨🇭 {t('guide.unemployment.comparison.switzerland')}</th>
- <th className="p-3 text-center text-success font-bold rounded-tr-lg">🇮🇹 {t('guide.unemployment.comparison.italy')}</th>
- </tr>
- </thead>
- <tbody className="divide-y divide-edge">
- <tr><td className="p-3 font-medium">{t('guide.unemployment.comparison.name')}</td><td className="p-3 text-center">AD / ALV</td><td className="p-3 text-center">NASpI</td></tr>
- <tr><td className="p-3 font-medium">{t('guide.unemployment.comparison.amount')}</td><td className="p-3 text-center">70-80%</td><td className="p-3 text-center">75% → 25%</td></tr>
- <tr><td className="p-3 font-medium">{t('guide.unemployment.comparison.maxDuration')}</td><td className="p-3 text-center">520 {t('guide.unemployment.ch.days')}</td><td className="p-3 text-center">24 {t('guide.unemployment.ch.months')}</td></tr>
- <tr><td className="p-3 font-medium">{t('guide.unemployment.comparison.deadline')}</td><td className="p-3 text-center">{t('guide.unemployment.comparison.chDeadline')}</td><td className="p-3 text-center">68 {t('guide.unemployment.ch.days')}</td></tr>
- <tr><td className="p-3 font-medium">{t('guide.unemployment.comparison.body')}</td><td className="p-3 text-center">SECO / URC</td><td className="p-3 text-center">INPS</td></tr>
- <tr><td className="p-3 font-medium">{t('guide.unemployment.comparison.waitingPeriod')}</td><td className="p-3 text-center">5 {t('guide.unemployment.ch.days')}</td><td className="p-3 text-center">8 {t('guide.unemployment.ch.days')}</td></tr>
- </tbody>
- </table>
  </div>
  </InfoCard>
 

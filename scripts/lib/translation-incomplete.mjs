@@ -49,6 +49,128 @@ function containsMojibake(value) {
 }
 
 /**
+ * What a description slot is judged against, built once per job: the crawled
+ * description, the source-locale slot and their repetition profiles.
+ */
+function descriptionContext(job) {
+  const dbl = job.descriptionByLocale || {};
+  const srcLang = normalizeJobLocale(job.sourceLang) || 'it';
+  const baseDesc = (job.description || '').trim();
+  const profileOf = (text) => (text ? repetitionProfile(text) : null);
+  let baseProfile;
+  let sourceSlotProfile;
+  return {
+    srcLang,
+    baseDesc,
+    sourceDescriptions: sourceLocaleTextCandidates(job, 'description'),
+    sourceStructureDesc: hasStructuredContent(baseDesc)
+      ? baseDesc
+      : (dbl[srcLang] || baseDesc).trim(),
+    // A translation is compared with the source slot AND the crawled
+    // description (the cleaner one decides), the source slot with the
+    // description only.
+    repetitionReferences(locale) {
+      if (baseProfile === undefined) baseProfile = profileOf(baseDesc);
+      if (locale === srcLang) return [baseProfile];
+      if (sourceSlotProfile === undefined) sourceSlotProfile = profileOf((dbl[srcLang] || '').trim());
+      return [sourceSlotProfile, baseProfile];
+    },
+  };
+}
+
+/**
+ * Why the stored description of `locale` needs translation work, or '' when it
+ * does not. One verdict for the completeness predicate below and for the local
+ * MT lane (`missingSlots()` and the write guard of local-mt-mopup.mjs): the
+ * lane used to ask only for length, copy and flattened lists, so a job kept in
+ * the queue by any other reason had no slot the lane could fill. Measured on
+ * 2026-12-23: 460 of 2235 flagged jobs, median age 106 days, some of them
+ * serving the German text on the IT, EN and FR pages.
+ */
+export function descriptionSlotDefect(job, locale, context = descriptionContext(job)) {
+  const desc = String((job.descriptionByLocale || {})[locale] || '').trim();
+  const { srcLang, baseDesc } = context;
+
+  if (desc.length < MIN_DESC_CHARS) return 'short';
+
+  // A visible locale slot with malformed UTF-8 must be regenerated even if
+  // it otherwise has plausible length, language and structure. This catches
+  // fossilized provider output that predates the publish-time repair.
+  if (hasMojibake(desc)) return 'mojibake';
+
+  // A slot holding an AI model's reasoning or an echo of its prompt instead
+  // of the ad (formatter leak, then translated into every locale — 11 jobs /
+  // 31 slots on 2026-09-29). Long, not a copy and in a plausible language, so
+  // no check below sees it; without this the job is never selected for
+  // repair and a flagged one is un-flagged by reconcileRetranslationState.
+  // Checked on every slot, source included: the forced relocalization resets
+  // the source slot from the crawled description and retranslates from it.
+  // Same predicate as the title: reasoning leak or meta-response.
+  if (isModelMetaAnswer(desc, baseDesc)) return 'meta-answer';
+
+  // A slot where the translator fell into a repetition loop
+  // («Risk-Lights-Lights-Lights-…», 181 jobs / 284 slots on 2026-09-29), judged
+  // against what it was translated from so a source that repeats on its own
+  // (a CSS dump, a phone number) does not keep a job in the queue that no
+  // retranslation can change.
+  if (detectDegenerateRepetition(desc, { references: context.repetitionReferences(locale) })) {
+    return 'repetition';
+  }
+
+  if (locale !== srcLang) {
+    // Description identical to source (not translated). Compare both the
+    // canonical source-locale slot and the legacy `description` field: crawlers
+    // can preserve different whitespace/HTML encoding in those two fields.
+    if (context.sourceDescriptions.some((source) => isDescriptionSourceCopy(desc, source))) {
+      return 'source-copy';
+    }
+
+    // A source list that disappeared from a saved locale is a translation
+    // defect even when the flattened text is long enough and not a byte-copy.
+    // Keep this in the selector so fossil slots without needsRetranslation are
+    // queued for repair instead of waiting for a crawler to touch them again.
+    if (isStructureFlattenedCopy(context.sourceStructureDesc, desc)) return 'structure-flattened';
+  }
+
+  // Cross-locale description contamination: description text detected as a
+  // DIFFERENT language than the locale slot it sits in. This catches:
+  //   1. Crawler seed-copies of source text that weren't translated
+  //   2. AI translation that wrote to the wrong locale slot
+  //   3. Locale slots polluted with a different translation pass
+  // Only flag when detection is confident (>=SOURCE_LANG_HOLD_CONFIDENCE) and the detected language
+  // is actually one of our supported locales (avoid false positives on short
+  // or mixed-language text). Aligned with the shared source-language hold
+  // threshold to reduce false positives from Romance-language cognates
+  // (IT/FR share many words).
+  const detected = detectLanguageWithConfidence(desc, locale);
+  if (
+    detected.confidence >= SOURCE_LANG_HOLD_CONFIDENCE &&
+    detected.lang !== locale &&
+    LOCALES.includes(detected.lang)
+  ) return 'wrong-language';
+
+  // Thin translation: locale description is suspiciously short compared to the source.
+  // Language-pair aware thresholds — Italian is the most verbose Romance language,
+  // so IT→DE/FR translations naturally compress 40-50%. FR/DE sources also compress.
+  // Only EN source uses the stricter 0.55 threshold (EN→other compression is minimal).
+  if (locale !== srcLang) {
+    const srcDesc = sourceLocaleTextForTranslation(job, 'description', 120);
+    if (srcDesc.length >= 500) {
+      const normDesc = normalizeForLengthComparison(desc);
+      const normSrc = normalizeForLengthComparison(srcDesc);
+      // IT source compresses heavily to DE/FR (40-50% normal) → 0.45
+      // FR/DE source compresses to other languages → 0.50
+      // EN source has minimal compression → 0.55
+      const thinRatio = srcLang === 'it' ? 0.45
+        : (srcLang === 'fr' || srcLang === 'de') ? 0.50
+        : 0.55;
+      if (normSrc.length >= 500 && normDesc.length < normSrc.length * thinRatio) return 'thin';
+    }
+  }
+  return '';
+}
+
+/**
  * Check if a job has incomplete locale coverage.
  * Yield each incomplete locale once, in publication order.
  */
@@ -58,10 +180,6 @@ function* incompleteLocales(job) {
   const srcLang = normalizeJobLocale(job.sourceLang) || 'it';
   const titleSrcLang = jobTitleSourceLang(job, srcLang);
   const baseDesc = (job.description || '').trim();
-  const sourceDescriptions = sourceLocaleTextCandidates(job, 'description');
-  const sourceStructureDesc = hasStructuredContent(baseDesc)
-    ? baseDesc
-    : (dbl[srcLang] || baseDesc).trim();
 
   // Requirements are rendered beside the description and may be arrays in
   // crawler slices. A title/description-only check lets malformed bullets
@@ -87,11 +205,7 @@ function* incompleteLocales(job) {
 
   if (sourceDescriptionTruncated && !LOCALES.includes(srcLang)) yield null;
 
-  // Repetition profiles of the texts a slot was translated from, built once per
-  // job: the crawled description and the source-locale slot (see below).
-  let baseProfile;
-  let sourceSlotProfile;
-  const profileOf = (text) => (text ? repetitionProfile(text) : null);
+  const context = descriptionContext(job);
 
   for (const locale of LOCALES) {
     if (locale === srcLang && sourceDescriptionTruncated) {
@@ -99,18 +213,8 @@ function* incompleteLocales(job) {
       continue;
     }
     const title = (tbl[locale] || '').trim();
-    const desc = (dbl[locale] || '').trim();
 
-    // Missing or too short
-    if (title.length < MIN_TITLE_CHARS || desc.length < MIN_DESC_CHARS) {
-      yield locale;
-      continue;
-    }
-
-    // A visible locale slot with malformed UTF-8 must be regenerated even if
-    // it otherwise has plausible length, language and structure. This catches
-    // fossilized provider output that predates the publish-time repair.
-    if (hasMojibake(title) || hasMojibake(desc)) {
+    if (title.length < MIN_TITLE_CHARS || hasMojibake(title)) {
       yield locale;
       continue;
     }
@@ -126,34 +230,6 @@ function* incompleteLocales(job) {
     // carries is not a meta-response. Titles also get the reasoning/prompt-echo
     // check of the descriptions below («<think> Okay, let's tackle…»).
     if (isModelMetaAnswer(title, job.title || '')) {
-      yield locale;
-      continue;
-    }
-
-    // A slot holding an AI model's reasoning or an echo of its prompt instead
-    // of the ad (formatter leak, then translated into every locale — 11 jobs /
-    // 31 slots on 2026-09-29). Long, not a copy and in a plausible language, so
-    // no check below sees it; without this the job is never selected for
-    // repair and a flagged one is un-flagged by reconcileRetranslationState.
-    // Checked on every slot, source included: the forced relocalization resets
-    // the source slot from the crawled description and retranslates from it.
-    // Same predicate as the title above: reasoning leak or meta-response.
-    if (isModelMetaAnswer(desc, baseDesc)) {
-      yield locale;
-      continue;
-    }
-
-    // A slot where the translator fell into a repetition loop
-    // («Risk-Lights-Lights-Lights-…», 181 jobs / 284 slots on 2026-09-29), judged
-    // against what it was translated from so a source that repeats on its own
-    // (a CSS dump, a phone number) does not keep a job in the queue that no
-    // retranslation can change. A translation is compared with the source slot
-    // AND the crawled description (the cleaner one decides), the source slot
-    // with the description only.
-    if (baseProfile === undefined) baseProfile = profileOf(baseDesc);
-    if (sourceSlotProfile === undefined) sourceSlotProfile = profileOf((dbl[srcLang] || '').trim());
-    const references = locale === srcLang ? [baseProfile] : [sourceSlotProfile, baseProfile];
-    if (detectDegenerateRepetition(desc, { references })) {
       yield locale;
       continue;
     }
@@ -202,67 +278,7 @@ function* incompleteLocales(job) {
       }
     }
 
-    // Description identical to source (not translated). Compare both the
-    // canonical source-locale slot and the legacy `description` field: crawlers
-    // can preserve different whitespace/HTML encoding in those two fields.
-    if (locale !== srcLang && sourceDescriptions.some((source) => isDescriptionSourceCopy(desc, source))) {
-      yield locale;
-      continue;
-    }
-
-    // A source list that disappeared from a saved locale is a translation
-    // defect even when the flattened text is long enough and not a byte-copy.
-    // Keep this in the selector so fossil slots without needsRetranslation are
-    // queued for repair instead of waiting for a crawler to touch them again.
-    if (locale !== srcLang && isStructureFlattenedCopy(sourceStructureDesc, desc)) {
-      yield locale;
-      continue;
-    }
-
-    // Cross-locale description contamination: description text detected as a
-    // DIFFERENT language than the locale slot it sits in. This catches:
-    //   1. Crawler seed-copies of source text that weren't translated
-    //   2. AI translation that wrote to the wrong locale slot
-    //   3. Locale slots polluted with a different translation pass
-    // Only flag when detection is confident (>=SOURCE_LANG_HOLD_CONFIDENCE) and the detected language
-    // is actually one of our supported locales (avoid false positives on short
-    // or mixed-language text). Aligned with the shared source-language hold
-    // threshold to reduce false positives from Romance-language cognates
-    // (IT/FR share many words).
-    if (desc.length >= MIN_DESC_CHARS) {
-      const detected = detectLanguageWithConfidence(desc, locale);
-      if (
-        detected.confidence >= SOURCE_LANG_HOLD_CONFIDENCE &&
-        detected.lang !== locale &&
-        LOCALES.includes(detected.lang)
-      ) {
-        yield locale;
-        continue;
-      }
-    }
-
-    // Thin translation: locale description is suspiciously short compared to the source.
-    // Language-pair aware thresholds — Italian is the most verbose Romance language,
-    // so IT→DE/FR translations naturally compress 40-50%. FR/DE sources also compress.
-    // Only EN source uses the stricter 0.55 threshold (EN→other compression is minimal).
-    if (locale !== srcLang && desc.length > 0) {
-      const srcLangThin = srcLang;
-      const srcDesc = sourceLocaleTextForTranslation(job, 'description', 120);
-      if (srcDesc.length >= 500) {
-        const normDesc = normalizeForLengthComparison(desc);
-        const normSrc = normalizeForLengthComparison(srcDesc);
-        // IT source compresses heavily to DE/FR (40-50% normal) → 0.45
-        // FR/DE source compresses to other languages → 0.50
-        // EN source has minimal compression → 0.55
-        const thinRatio = srcLangThin === 'it' ? 0.45
-          : (srcLangThin === 'fr' || srcLangThin === 'de') ? 0.50
-          : 0.55;
-        if (normSrc.length >= 500 && normDesc.length < normSrc.length * thinRatio) {
-          yield locale;
-          continue;
-        }
-      }
-    }
+    if (descriptionSlotDefect(job, locale, context)) yield locale;
 
     // (The second title check — "cross-locale contamination", same escape hatch,
     // three hand-rolled stop-word regexes and the unreliable hint detector — was

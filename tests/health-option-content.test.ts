@@ -66,9 +66,11 @@ describe('health option guidance', () => {
     const component = readFileSync('components/comparators/HealthInsurance.tsx', 'utf8');
     expect(component).toContain("t('health.warningText')");
     expect(component).not.toContain('<strong>irrevocabile</strong>');
-    const leadMagnet = readFileSync('components/shared/LeadMagnetCTA.tsx', 'utf8');
-    expect(leadMagnet).toContain('chiedi formalmente l’esenzione dalla LAMal');
-    expect(leadMagnet).toContain('all’autorità del Cantone di lavoro entro 3 mesi');
-    expect(leadMagnet).not.toMatch(/scelta irreversibile/i);
+    const checklists = readFileSync('components/shared/leadMagnetChecklists.ts', 'utf8');
+    expect(checklists).toContain("hai tre mesi dall'inizio del lavoro per chiedere al Cantone in cui lavori l'esenzione dalla LAMal");
+    expect(checklists).toContain('you have three months from the start of your job to ask the canton where you work for an exemption from LAMal');
+    expect(checklists).toContain('kann innert drei Monaten nach Stellenantritt beim Arbeitskanton die Befreiung von der KVG-Versicherungspflicht beantragen');
+    expect(checklists).toContain("vous avez trois mois dès le début de votre emploi pour demander au canton où vous travaillez l'exemption de la LAMal");
+    expect(checklists).not.toMatch(/scelta irreversibile|irreversible choice|unwiderruflich|choix irréversible/i);
   });
 });

@@ -99,7 +99,7 @@ describe('calendario fiscale', () => {
     expect(html).toContain(month);
     expect(html).toContain('Prossima scadenza');
     expect(html).toContain(next);
-    expect(html).toContain(`Calendario Scadenze Fiscali ${today.slice(0, 4)}`);
+    expect(html).toContain('Calendario Scadenze Fiscali 2026 e 2027');
   });
 
   it.each(LOCALES)('ha tutti i testi in %s', locale => {

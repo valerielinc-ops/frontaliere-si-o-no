@@ -58,7 +58,8 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-import { getRetranslationLocales } from './lib/translation-incomplete.mjs';
+import { descriptionSlotDefect, getRetranslationLocales } from './lib/translation-incomplete.mjs';
+import { hasMojibake, repairMojibakeText } from './lib/repair-mojibake.mjs';
 import { isIncomplete, reconcileRetranslationState } from './relocalize-pending-jobs.mjs';
 import {
   isDescriptionSourceCopy,
@@ -137,6 +138,7 @@ const MIN_DESC_CHARS = 120;
 const WRITE_GUARD_DECISIONS = [
   'write',
   'skip:candidate-untranslated',
+  'skip:candidate-incomplete',
   'skip:semantic-mismatch',
   'skip:semantic-unavailable',
   'skip:semantic-reject',
@@ -183,6 +185,7 @@ const OPUS_MT_RESCUE_DECISIONS = new Set([
 ]);
 const NEGATIVE_CACHE_DECISIONS = new Set([
   'skip:candidate-untranslated',
+  'skip:candidate-incomplete',
   'skip:source-copy',
   'skip:finalize-empty',
   'skip:no-op',
@@ -364,9 +367,8 @@ function negativeCacheBlocksMopupSlot(cache, key, { job, locale, field }, now) {
 /**
  * For a job in scope, return the list of { locale, field } slots that are
  * actually missing/inadequate and should be (re)translated from the source
- * locale. Mirrors the per-locale "missing or too short" / "source copy" checks
- * in isIncomplete() at field granularity — we only fill genuinely-bad slots so
- * we never clobber a good existing translation.
+ * locale. Same per-locale verdict as isIncomplete(), at field granularity — we
+ * only fill genuinely-bad slots so we never clobber a good existing translation.
  *
  * Title also goes through titleLooksUntranslated() — the same lexicon-based
  * detector mark-mistranslated-jobs.mjs uses to set needsRetranslation. Without
@@ -411,14 +413,19 @@ export function missingSlots(job) {
     }
 
     if (locale !== descriptionSrcLang) {
-      // Description missing, too short, or an untranslated copy of the source desc.
-      const descriptionNeedsRepair = sourceDescCandidates.some((source) =>
-        source.length >= MIN_DESC_CHARS && (
+      // Description missing, too short, or an untranslated copy of the source
+      // desc — plus every other reason the completeness predicate keeps the job
+      // flagged for (wrong language, broken encoding, thin, repetition). Without
+      // the shared verdict those jobs stayed queued with no slot to fill.
+      const translatableSources = sourceDescCandidates.filter((source) => source.length >= MIN_DESC_CHARS);
+      const descriptionNeedsRepair = translatableSources.length > 0 && (
+        translatableSources.some((source) =>
           desc.length < MIN_DESC_CHARS
           || isDescriptionSourceCopy(desc, source)
           || isStructureFlattenedCopy(source, desc)
-          || isModelMetaAnswer(desc, source)
-        ));
+          || isModelMetaAnswer(desc, source))
+        || descriptionSlotDefect(job, locale) !== ''
+      );
       if (descriptionNeedsRepair) {
         slots.push({ locale, field: 'description' });
       }
@@ -534,13 +541,17 @@ export function finalizeMopupTranslation({
   fieldType = 'title',
   protectedTokens = [],
 }) {
-  return finalizeTranslatedText({
+  const finalized = finalizeTranslatedText({
     sourceText,
     translatedText: balanceMarkdownMarkers(String(rawText ?? ''), { sourceText }),
     targetLang,
     fieldType,
     protectedTokens,
   }).trim();
+  // Argos itself writes «societÃ» for «società» (the model learned it from
+  // mis-encoded text): stored as is, the completeness predicate flags the slot
+  // again right after the repair.
+  return hasMojibake(finalized) ? repairMojibakeText(finalized, targetLang).trim() : finalized;
 }
 
 function isProtectedSourceCopy(sourceText = '', candidate = '') {
@@ -1039,9 +1050,20 @@ export function classifyMopupStructure({
     // vs +109) and a minimum length ratio against the existing text (+109, a
     // wash). The minimum guard is also the best-measured one.
     //
-    // Descriptions never reach here: missingSlots() queues a description on
-    // exactly this same length-or-copy test, so the two predicates already
-    // agree and the blocked set is empty (0 of 14'989 description slots).
+    // Descriptions: missingSlots() queues them on the completeness verdict, so
+    // this guard asks the same verdict of the stored text and of the candidate.
+    // A defective stored text is replaced only by a candidate that has no
+    // defect left: one that would be flagged again is not written, and the
+    // negative cache keeps it from being translated on every pass.
+    if (field === 'description' && existing !== incoming && descriptionSlotDefect(job, locale)) {
+      const candidateDefect = descriptionSlotDefect({
+        ...job,
+        descriptionByLocale: { ...job.descriptionByLocale, [locale]: incoming },
+      }, locale);
+      return candidateDefect
+        ? { ...base, incoming, decision: 'skip:candidate-incomplete', reason: candidateDefect }
+        : { ...base, incoming, decision: 'write' };
+    }
     if (!langAware || field !== 'title') {
       return {
         ...base,

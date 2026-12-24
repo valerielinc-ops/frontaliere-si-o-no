@@ -1,7 +1,7 @@
 {
   "crawlerKey": "fondazione-san-gottardo",
-  "assembledAt": "2026-12-22T09:12:45.672Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-23T21:07:03.157Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "fondazione-san-gottardo-99c00ffc1086",
@@ -39,7 +39,7 @@
       "url": "https://www.fsangottardo.ch/concorsi/107-10-12-2026-concorso-vegliatrice-tore",
       "source": "Fondazione San Gottardo Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-22T09:11:43.034Z",
+      "crawledAt": "2026-12-23T21:06:52.166Z",
       "category": "Altro",
       "contract": "other",
       "employmentType": "OTHER",
@@ -70,7 +70,7 @@
       },
       "streetAddress": "Lopagno",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T09:11:43.034Z",
+      "validThrough": "2027-03-15T21:06:52.166Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -109,7 +109,7 @@
       "url": "https://www.fsangottardo.ch/concorsi/106-03-12-2026-concorso-cuoco-a-souschef",
       "source": "Fondazione San Gottardo Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-22T09:11:40.806Z",
+      "crawledAt": "2026-12-23T21:06:50.116Z",
       "category": "Altro",
       "contract": "other",
       "employmentType": "OTHER",
@@ -156,7 +156,7 @@
       },
       "streetAddress": "Lopagno",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T09:11:40.806Z",
+      "validThrough": "2027-03-04T21:06:50.116Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -195,7 +195,7 @@
       "url": "https://www.fsangottardo.ch/lavoro",
       "source": "Fondazione San Gottardo Dedicated Parser (Internship Opportunity)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-22T09:11:37.395Z",
+      "crawledAt": "2026-12-23T21:06:48.685Z",
       "category": "Altro",
       "contract": "internship",
       "employmentType": "INTERN",
@@ -236,22 +236,22 @@
         ]
       },
       "firstSeenAt": "2026-10-29T22:08:55.462Z",
-      "salaryMin": 41600,
-      "salaryMax": 63000,
+      "salaryMin": 25100,
+      "salaryMax": 30100,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 41600,
-          "maxValue": 63000,
+          "minValue": 25100,
+          "maxValue": 30100,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lopagno",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:11:37.395Z",
+      "validThrough": "2027-01-22T21:06:48.685Z",
       "validThroughSource": "last-observed-window"
     }
   ]

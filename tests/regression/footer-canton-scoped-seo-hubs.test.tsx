@@ -124,6 +124,7 @@ vi.mock('@/services/calculationService', async (importOriginal) => {
       itResident: { ...mockTaxResult, currency: 'EUR' as const },
       savingsCHF: 500,
       savingsEUR: 460,
+      ticinoWithholdingTaxYear: 2026,
       exchangeRate: 0.92,
       monthsBasis: 12,
     })),

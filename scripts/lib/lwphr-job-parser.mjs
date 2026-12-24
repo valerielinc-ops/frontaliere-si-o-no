@@ -46,7 +46,12 @@ export function extractTitleFromPdfText(pdfText = '') {
  *
  * - If pdfTitle is empty, fall back to pageTitle.
  * - If overlap >= MIN_TITLE_OVERLAP (0.7), the two refer to the same role → keep pageTitle.
- * - Otherwise the PDF heading is more specific/accurate → prefer pdfTitle.
+ * - Otherwise pdfTitle wins only when it is a heading that refines the same role:
+ *   no closing punctuation and at least one word of four letters or more in
+ *   common with pageTitle. The real heading is usually in capitals, so the
+ *   first short mixed-case line can be an intro, a section label or a wrapped
+ *   sentence («Mansioni principali:», «gruppi di capacità.»).
+ * - A generic page label («Open position», «PDF») always yields to pdfTitle.
  *
  * @param {string} pageTitle - Title from the HTML careers page link text
  * @param {string} pdfTitle  - Title candidate extracted from the PDF body
@@ -55,7 +60,16 @@ export function extractTitleFromPdfText(pdfText = '') {
 export function reconcilePdfTitle(pageTitle = '', pdfTitle = '') {
   if (!pdfTitle) return pageTitle;
   if (titleOverlap(pageTitle, pdfTitle) >= MIN_TITLE_OVERLAP) return pageTitle;
-  return pdfTitle;
+  if (LWPHR_GENERIC_PAGE_TITLE_RE.test(normalize(pageTitle).replace(/\u200b/g, ''))) return pdfTitle;
+  if (/[.:;,]$/.test(normalize(pdfTitle))) return pageTitle;
+  const roleWords = new Set(titleWords(pageTitle));
+  return titleWords(pdfTitle).some((word) => roleWords.has(word)) ? pdfTitle : pageTitle;
+}
+
+const LWPHR_GENERIC_PAGE_TITLE_RE = /^(?:open positions?|posizion[ei] apert[ae]|apply|download|scarica|pdf)?$/iu;
+
+function titleWords(value = '') {
+  return String(value).toLowerCase().split(/[^\p{L}]+/u).filter((word) => word.length >= 4);
 }
 
 /**

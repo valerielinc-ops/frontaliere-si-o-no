@@ -263,12 +263,12 @@ export const SEO_STATIC_GRID_RESERVE_CSS =
  */
 export const JOB_BOARD_STATIC_HANDOFF_RESERVE_CSS =
   'main.seo-static-content.static-job-page{display:block;max-width:2400px;margin-inline:auto;width:100%;padding:16px 12px 56px}' +
-  '.job-detail-top-row{display:flex;align-items:center;gap:1rem;min-height:44px;margin-bottom:1.5rem}' +
+  '.job-detail-top-row{display:flex;flex-direction:column;justify-content:center;gap:.5rem;min-height:44px;margin-bottom:1.5rem}' +
   '.job-detail-top-row .bn{margin:0;width:auto}' +
   '.job-detail-top-banner-reserve{display:none}' +
   '.static-job-rail-center{min-width:0;width:100%}' +
   '.static-job-inner-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}' +
-  '@media(min-width:1024px){main.seo-static-content.static-job-page{padding-top:32px;padding-inline:16px}.job-detail-top-banner-reserve{display:block;flex:1 1 0%;min-width:0;min-height:100px}.static-job-inner-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:1.5rem}.static-job-inner-grid>.proposal{grid-column:span 8/span 8}.static-job-inner-grid>.job-detail-rail{grid-column:span 4/span 4}}';
+  '@media(min-width:1024px){main.seo-static-content.static-job-page{padding-top:32px;padding-inline:16px}.job-detail-top-banner-reserve{display:block;min-width:0;min-height:100px}.static-job-inner-grid{grid-template-columns:repeat(12,minmax(0,1fr));gap:1.5rem}.static-job-inner-grid>.proposal{grid-column:span 8/span 8}.static-job-inner-grid>.job-detail-rail{grid-column:span 4/span 4}}';
 
 /**
  * The bare job-board hub has no SPA sub-navigation. Align its static rail
@@ -407,7 +407,13 @@ export const SEO_STATIC_HERO_RESERVE_CSS =
  */
 export const ROOT_HEADER_RESERVE_CSS =
   '.ft-hdr-reserve{height:56px}' +
-  '@media(min-width:768px){.ft-hdr-reserve{height:80px}}';
+  '@media(min-width:768px){.ft-hdr-reserve{height:80px}}' +
+  // The pages served with their content inside #root have no spacer: the header
+  // pushed the text down 56 px (CLS 0.2 when the copy is moved, not remounted).
+  // React's own <main> is never a direct child of #root.
+  '#root:has(>main#main-content:first-child){padding-top:56px}' +
+  '#root>main#main-content:first-child{margin-inline:auto}' +
+  '@media(min-width:768px){#root:has(>main#main-content:first-child){padding-top:80px}}';
 
 /**
  * Search-index hub layout, mirrored from the ASYNC `seo-static.css` into this

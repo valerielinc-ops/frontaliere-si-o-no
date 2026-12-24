@@ -6,6 +6,9 @@ const RelatedTools = lazyRetry(() => import('@/components/shared/RelatedTools'))
 import { useTranslation } from '@/services/i18n';
 import { Analytics } from '@/services/analytics';
 import PartnerRecommendations from '@/components/shared/PartnerRecommendations';
+import ComparisonBlocks from '@/components/shared/ComparisonBlocks';
+import { renderTransportComparisonBlocks } from '@/build-plugins/comparisons/transportComparison';
+import carFuel from '@/services/transportCarFuel';
 
 interface TransportOption {
  type: 'car-benzina' | 'car-diesel' | 'car-electric' | 'train' | 'ebike';
@@ -23,7 +26,7 @@ const transportOptions: TransportOption[] = [
 ];
 
 const TransportCalculator: React.FC = () => {
- const { t } = useTranslation();
+ const { t, locale } = useTranslation();
  const [kmOneWay, setKmOneWay] = useState<number>(30);
  const [workDaysPerMonth, setWorkDaysPerMonth] = useState<number>(20);
  const [fuelPriceCH, setFuelPriceCH] = useState<number>(1.85); // CHF/litro benzina
@@ -173,6 +176,9 @@ const TransportCalculator: React.FC = () => {
 
  return (
  <div className="space-y-6 pb-8">
+ {/* Prima del calcolatore: il verdetto usa il listino, non le stime qui sotto. */}
+ <ComparisonBlocks tableId="transport-comparison" blocks={renderTransportComparisonBlocks(locale, carFuel)} />
+
  {/* Experimental Warning Banner */}
  <div className="bg-warning-subtle border-2 border-warning-border rounded-xl p-4">
  <div className="flex items-start gap-3">

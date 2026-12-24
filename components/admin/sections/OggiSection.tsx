@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Activity, ArrowRight, CalendarClock, CheckCircle2, CircleAlert, ExternalLink, RefreshCw, RotateCcw } from 'lucide-react';
 import { useAuth } from '@/services/authService';
+import { cdnDataUrl } from '@/services/cdnDataBase';
 import { useAdminWorkflow } from '@/components/admin/AdminWorkflowProvider';
 import { adminSectionPath } from '@/components/admin/lib/adminNavigation';
 import { buildTodaySummary, formatTodayDate } from '@/components/admin/lib/adminToday';
@@ -54,7 +55,7 @@ interface TodaySourceErrors {
 }
 
 async function loadSchedules(): Promise<SchedulePayload> {
-  const response = await fetch('/data/admin-workflow-schedules.json', { cache: 'no-store' });
+  const response = await fetch(cdnDataUrl('/data/admin-workflow-schedules.json'), { cache: 'no-store' });
   if (!response.ok) throw new Error('schedule_unavailable');
   const payload = await response.json() as Partial<SchedulePayload>;
   if (!payload || !Array.isArray(payload.workflows)) throw new Error('schedule_invalid');

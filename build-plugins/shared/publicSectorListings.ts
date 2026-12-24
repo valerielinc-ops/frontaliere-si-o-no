@@ -8,13 +8,16 @@
 
 import { extractDeadline } from '../../scripts/lib/ticino-comuni-notice.mjs';
 import { resolveKnownJobCanton } from './cantonSection';
+import { postingCalendarDay } from './jobPostedDate';
+import { publicEmployerOf } from './publicEmployers';
 
 /** Public-sector employer matcher — covers cantonal, communal, parastatal entities. */
 const PUBLIC_SECTOR_COMPANY_REGEX =
   /\b(comune di|cantone|amministrazione cantonale|cancelleria|repubblica e cantone|eoc|ente ospedaliero|supsi|usi\b|università della svizzera|aet|ses(?:\s|$)|polizia|polcantonale|polizia cantonale|ffs|tilo|tpl|trasporti pubblici luganesi|aziende industriali|cardiocentro|istituto cantonale|fondazione cantonale|swissmedic|confederazione svizzera)\b/i;
 
 export function isPublicSectorEmployerJob(job: { company?: string; companyKey?: string }): boolean {
-  return PUBLIC_SECTOR_COMPANY_REGEX.test(`${job.company ?? ''} ${job.companyKey ?? ''}`);
+  return PUBLIC_SECTOR_COMPANY_REGEX.test(`${job.company ?? ''} ${job.companyKey ?? ''}`)
+    || publicEmployerOf(job) !== null;
 }
 
 /** A listing not observed on its source for longer than this is not shown as current. */
@@ -48,8 +51,9 @@ export function swissDay(now: number | Date): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Zurich' }).format(now);
 }
 
+/** The ISO day a source states, or `''` when it is not a real calendar date. */
 function isoDay(value: string | undefined): string {
-  return /^\d{4}-\d{2}-\d{2}/.exec(value ?? '')?.[0] ?? '';
+  return /^\d{4}-/.test(value ?? '') ? postingCalendarDay(value) ?? '' : '';
 }
 
 /**
@@ -63,6 +67,12 @@ export function publicListingDeadline(job: PublicListingInput): string {
     extractDeadline(job.description ?? '') ||
     (job.validThroughSource === 'source' ? isoDay(job.validThrough) : '')
   );
+}
+
+/** The stated deadline, only while it has not passed. */
+export function openListingDeadline(job: PublicListingInput, now: number): string {
+  const deadline = publicListingDeadline(job);
+  return deadline && deadline >= swissDay(now) ? deadline : '';
 }
 
 function seenRecently(job: PublicListingInput, now: number): boolean {

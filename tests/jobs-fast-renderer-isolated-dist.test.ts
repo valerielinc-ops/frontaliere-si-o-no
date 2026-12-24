@@ -367,7 +367,7 @@ describe('fast publisher isolated renderer dist', () => {
         .map(({ cantonSlug, locale }: { cantonSlug: string; locale: string }) =>
           `<sitemap><loc>${apex}/sitemap-jobs-${cantonSlug}-${locale}.xml</loc></sitemap>`).join('') + '</sitemapindex>';
       const planSitemaps = (selected: typeof full) => prepareSitemapUpdates(
-        selected, path.join(root, 'test-publish'), [], new Map(), {}, fullBuildSitemapLocs,
+        selected, path.join(root, 'test-publish'), [], fullBuildSitemapLocs,
         new Set(), empty, async (url: string) => url.endsWith('/sitemap-index.xml') ? index : empty,
       );
       const pendingHubs = new Set<string>();
@@ -546,8 +546,6 @@ describe('fast publisher isolated renderer dist', () => {
         receipt,
         path.join(root, 'test-publish-de-primary'),
         [],
-        new Map(),
-        {},
         fullBuildSitemapLocs,
         new Set(),
         emptyJobsXml,

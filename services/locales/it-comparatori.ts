@@ -46,8 +46,8 @@ const translations: Record<string, string> = {
  'livability.map': 'Mappa',
  'livability.table': 'Classifica',
  'livability.disclaimer': 'Punteggio calcolato su dati pubblici 2024-2025. Le medie degli affitti sono indicative e possono variare.',
- 'livability.fascia1': 'Fascia 1 (0-20 km)',
- 'livability.fascia2': 'Fascia 2 (>20 km)',
+ 'livability.fascia1': 'Fascia 1 (in elenco)',
+ 'livability.fascia2': 'Fascia 2 (fuori elenco)',
  'livability.km': 'km',
 
  // SalaryCompare

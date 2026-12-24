@@ -20,11 +20,19 @@
  *     --past=<assembled.json>:<cleaned.json>[,<assembled.json>:<cleaned.json>] \
  *     --deployed-before=<ISO start of the last successful full deploy> [--write]
  *
+ * After a new pay estimator (#23171) both files of the pair are cleaned datasets of
+ * the same commit, <old-pay.json>:<new-pay.json>, one that already has the new
+ * estimator. Run the steps above in two copies of that checkout; in the copy of
+ * <old-pay.json>, put the previous estimator back before the assembly:
+ *   git show <commit of the new estimator>^:scripts/lib/salary-estimation.mjs \
+ *     > scripts/lib/salary-estimation.mjs
+ *
  * The assembler can open GitHub issues: run it with a `gh` that fails first in
  * PATH. Without `--write` this script only counts.
  */
 import { buildActiveJobPathOwners, localizedActiveJobSlug } from "../build-plugins/shared/activeJobPageSelection.ts";
 import { resolveJobCanton } from "../build-plugins/shared/cantonSection.ts";
+import { takesPublicAdminSlug } from "../build-plugins/shared/publicAdminPaths.ts";
 import { buildCanonicalJobDetailPath } from "../build-plugins/shared/jobDetailPath.ts";
 import { compareActiveJobsByStableOrder } from "../build-plugins/jobsSeoPagesPlugin.ts";
 import { isListingInventoryJob, normalizeListingIdentity } from "../services/jobBoardInventory.ts";
@@ -53,7 +61,7 @@ function laneOffers(file) {
       .filter((job) => !isFixtureJob(job))
       .filter((job) => isListingInventoryJob(job))
       .map((job) => normalizeListingIdentity(job))
-      .filter((job) => Boolean(job.slug))
+      .filter((job) => Boolean(job.slug) && !takesPublicAdminSlug(job))
       .sort(compareActiveJobsByStableOrder),
   );
   const pathOwners = buildActiveJobPathOwners(

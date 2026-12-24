@@ -62,6 +62,19 @@ describe('jobDisplayTitle — the identity title is the employer original', () =
 // in its own language; the original only when the locale has no usable
 // translation.
 describe('localizedJobDisplayTitle — the page shows the title in its language', () => {
+  it('shows the position without reference codes, and leaves them to the identity', () => {
+    const job = {
+      sourceLang: 'de',
+      title: 'Kundenberater 100% - Ref. 1159',
+      titleByLocale: { it: 'Consulente alla clientela 100% - rif. 1159', en: 'Customer Advisor 100% - ref. 1159', fr: 'Conseiller à la clientèle 100% - réf. 1159' },
+    };
+    expect(['it', 'en', 'de', 'fr'].map((locale) => localizedJobDisplayTitle(job, locale)))
+      .toEqual(['Consulente alla clientela 100%', 'Customer Advisor 100%', 'Kundenberater 100%', 'Conseiller à la clientèle 100%']);
+    expect(jobDisplayTitle(job)).toBe('Kundenberater 100% - Ref. 1159');
+    // A title that is only a code stays what it is.
+    expect(localizedJobDisplayTitle({ title: '(10748)' }, 'it')).toBe('(10748)');
+  });
+
   const opts = (locale: string) => ({ locale, url: 'https://frontaliereticino.ch/x/', baseUrl: 'https://frontaliereticino.ch' });
 
   it('uses the translated slot of every locale that has one', () => {

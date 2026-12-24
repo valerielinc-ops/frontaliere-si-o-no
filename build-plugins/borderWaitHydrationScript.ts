@@ -8,8 +8,9 @@ import { LIVE_BORDER_TRAFFIC_PROVIDERS } from '../functions/src/borderWaitQualit
  *   The static pages are pre-rendered at build time from the
  *   `data/border-wait-current.json` snapshot, which can be 4–8 hours stale
  *   between deploys. The cron-scheduled traffic collector writes fresh
- *   per-crossing wait-times to the Firestore `trafficCurrent` collection
- *   every 15 minutes during commuter peaks. This script bridges the gap:
+ *   per-crossing wait-times to the Firestore `trafficCurrent` collection in
+ *   the slots of functions/src/lib/trafficCollectionCalendar.js. This script
+ *   bridges the gap:
  *   on first JS run it asks a read-only Cloud Function for the latest snapshot
  *   and overwrites the rendered numbers in place. It refreshes every 15 minutes
  *   while visible and resumes when the tab returns.

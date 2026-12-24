@@ -46,6 +46,7 @@
  *   Total:          up to 24 indexes
  */
 
+import { formatFuelDay, fuelPriceDate } from './shared/fuelObservation';
 import {
   FUEL_DAILY_LOCALES,
   FUEL_LOCALE_PREFIX,
@@ -147,6 +148,8 @@ export interface SwissStationLeaf {
   readonly dieselUpdatedAt?: string | null;
   /** Retrieval timestamp; distinct from an unavailable pump-change timestamp. */
   readonly observedAt?: string | null;
+  /** Outdated price of a fuel with no usable one: listed with its date. */
+  readonly lastKnown?: Partial<Record<FuelType, { priceChf: number; updatedAt: string | null } | null>>;
   readonly priceStatus?: {
     readonly sp95?: 'available' | 'unavailable' | string;
     readonly diesel?: 'available' | 'unavailable' | string;
@@ -572,75 +575,41 @@ export interface IndexTitleSet {
 
 export type FuelIndexScope = 'ticino' | 'national';
 
-/** Copy for the national Swiss index. It must describe a combined snapshot
- * plus open inventory, never a complete census. */
+/** Copy for the national Swiss index: what a driver looks for (prices by
+ * canton), where the prices come from, and that the list is not a census. */
 function nationalSwissTitleFor(locale: FuelDailyLocale, fuelLabel: string, hasOpenInventory = true): IndexTitleSet {
   const lower = fuelLabel.toLowerCase();
-  if (!hasOpenInventory) {
-    if (locale === 'it') return {
-      title: `Stazioni ${lower} in Svizzera — snapshot nazionale`,
-      description: `Snapshot nazionale dei prezzi delle stazioni ${lower}, raggruppato per cantone o gruppo cantonale. Completezza della fonte non verificata; i prezzi mancanti restano visibili.`,
-      h1: `Stazioni ${lower} in Svizzera — snapshot nazionale`,
-      lede: `Tutte le stazioni restituite dalla fonte nazionale dei prezzi ${lower}, raggruppate per cantone o gruppo cantonale e distribuite su pagine navigabili.`,
-      methodology: `Questo indice conserva il provider snapshot nazionale disponibile e mantiene distinti inventario, prezzo e momento di acquisizione. La completezza della fonte non è verificata e l’elenco non è un censimento completo delle pompe svizzere. Benzina e diesel sono campi indipendenti: quando il prezzo ${lower} manca, la stazione resta nell’elenco con lo stato “Prezzo non disponibile per questo carburante”. L’orario di acquisizione indica quando il campione è stato letto; la sorgente può non fornire l’orario della variazione alla pompa. Per le stazioni ticinesi manteniamo i collegamenti alle pagine dettaglio esistenti; le altre restano righe informative finché non esiste un contratto URL nazionale.`,
-      frontaliereContext: `Per chi attraversa il confine Italia-Svizzera, il confronto utile dipende dal percorso reale, dal carburante scelto e dalla data del dato. Un prezzo nazionale può essere lontano dal tuo valico e non include automaticamente il costo della deviazione. Confronta lo stesso carburante in una valuta comune con un cambio datato, considera chilometri, pedaggi e tempo aggiuntivi e verifica sempre il prezzo esposto alla pompa. Le pagine Ticino continuano a servire il comparatore frontaliero, mentre questo indice conserva la vista nazionale della fonte disponibile.`,
-    };
-    if (locale === 'en') return {
-      title: `Swiss ${lower} stations — national snapshot`,
-      description: `National price snapshot for ${lower} stations grouped by canton or canton group. Source completeness is not verified; missing prices remain visible.`,
-      h1: `Swiss ${lower} stations — national snapshot`,
-      lede: `Every station returned by the national ${lower} price source, grouped by canton or canton group and split across browseable pages.`,
-      methodology: `This index preserves the available national provider snapshot and keeps inventory, price and collection time distinct. Source completeness is not verified and this is not a complete census of Swiss pumps. Petrol and diesel are independent fields: when the ${lower} price is missing, the station remains visible with “Price unavailable for this fuel”. Collection time records when the sample was read; the source may not provide the time when the pump price changed. Existing Ticino station detail links remain available; other stations are informational rows until a national URL contract exists.`,
-      frontaliereContext: `For cross-border commuters, a useful comparison depends on the actual route, fuel type and observation date. A national price may be far from your crossing and does not include detour costs. Compare the same fuel in one currency with a dated exchange rate, account for extra kilometres, tolls and time, and check the displayed pump price before refuelling. Ticino pages still serve the border comparator, while this index preserves the national view from the available source.`,
-    };
-    if (locale === 'de') return {
-      title: `Schweizer ${lower}-Tankstellen — nationaler Snapshot`,
-      description: `Nationaler Preissnapshot der ${lower}-Tankstellen, nach Kanton oder Kantonsgruppe gruppiert. Vollständigkeit der Quelle nicht verifiziert; fehlende Preise bleiben sichtbar.`,
-      h1: `Schweizer ${lower}-Tankstellen — nationaler Snapshot`,
-      lede: `Alle Tankstellen aus der nationalen ${lower}-Preisquelle, nach Kanton oder Kantonsgruppe gruppiert und auf navigierbare Seiten verteilt.`,
-      methodology: `Dieser Index bewahrt den verfügbaren nationalen provider snapshot und hält Inventar, Preis und Abrufzeit getrennt. Die Vollständigkeit der Quelle ist nicht verifiziert; dies ist keine vollständige Zählung aller Schweizer Zapfsäulen. Benzin und Diesel sind unabhängige Felder: Fehlt der ${lower}-Preis, bleibt die Tankstelle mit „Preis für diesen Kraftstoff nicht verfügbar“ sichtbar. Die Abrufzeit bezeichnet das Lesen des Samples; die Quelle liefert möglicherweise nicht den Zeitpunkt der Preisänderung. Bestehende Tessiner Detail-URLs bleiben erhalten; andere Stationen sind Informationszeilen, bis ein nationaler URL-Vertrag besteht.`,
-      frontaliereContext: `Für Grenzgänger hängt ein sinnvoller Vergleich von tatsächlicher Strecke, Kraftstoff und Erhebungsdatum ab. Ein nationaler Preis kann weit vom Übergang entfernt sein und enthält keine Umwegkosten. Vergleichen Sie denselben Kraftstoff in einer Währung mit datiertem Wechselkurs, berücksichtigen Sie zusätzliche Kilometer, Maut und Zeit und prüfen Sie den Preis an der Zapfsäule. Die Tessiner Seiten bleiben der Grenzvergleich, während dieser Index die nationale Sicht der verfügbaren Quelle bewahrt.`,
-    };
-    return {
-      title: `Stations ${lower} en Suisse — snapshot national`,
-      description: `Snapshot national des prix des stations ${lower}, groupés par canton ou groupe cantonal. Complétude de la source non vérifiée ; les prix manquants restent visibles.`,
-      h1: `Stations ${lower} en Suisse — snapshot national`,
-      lede: `Toutes les stations renvoyées par la source nationale de prix ${lower}, groupées par canton ou groupe cantonal et réparties sur des pages navigables.`,
-      methodology: `Cet index conserve le provider snapshot national disponible et garde séparés inventaire, observation de prix et date d’acquisition. La complétude de la source n’est pas vérifiée ; il ne s’agit pas d’un recensement complet des pompes suisses. L’essence et le diesel sont des champs indépendants : si le prix ${lower} manque, la station reste visible avec le statut « Prix indisponible pour ce carburant ». La date d’acquisition indique quand l’échantillon a été lu ; la source ne fournit peut-être pas l’heure du changement à la pompe. Les URL de détail tessinoises existantes restent disponibles ; les autres stations sont des lignes informatives jusqu’à un contrat URL national.`,
-      frontaliereContext: `Pour les frontaliers, une comparaison utile dépend du trajet réel, du carburant et de la date du relevé. Un prix national peut être éloigné du passage et n’inclut pas les frais du détour. Comparez le même carburant dans une devise avec un taux daté, comptez kilomètres, péages et temps supplémentaires et vérifiez le prix affiché à la pompe. Les pages tessinoises restent dédiées au comparateur, tandis que cet index conserve la vue nationale de la source disponible.`,
-    };
-  }
   if (locale === 'it') return {
-    title: `Stazioni ${lower} in Svizzera — snapshot TCS + OSM`,
-    description: `Snapshot nazionale dei prezzi TCS e inventario fisico OpenStreetMap delle stazioni ${lower}, raggruppati per cantone o gruppo cantonale. Completezza inventariale non verificata; i prezzi mancanti restano visibili.`,
-    h1: `Stazioni ${lower} in Svizzera — snapshot TCS + OSM`,
-    lede: `Tutte le stazioni restituite dal prezzo nazionale TCS o dal registro fisico OpenStreetMap, raggruppate per cantone o gruppo cantonale e distribuite su pagine navigabili.`,
-    methodology: `Questo indice unisce il TCS provider snapshot acquisito dalla Cloud Function verificata con il registro fisico OpenStreetMap, mantenendo separati inventario e prezzo. Conserva tutte le righe dopo la deduplicazione stabile. Il contratto espone inventoryCompleteness: not-verified: non è un censimento completo delle pompe svizzere e non implica che ogni punto vendita sia presente. La benzina e il diesel sono campi indipendenti: quando il prezzo ${lower} manca, la stazione resta nell’elenco con lo stato “Prezzo non disponibile per questo carburante”. L’orario di acquisizione indica quando il campione è stato letto; la sorgente TCS non fornisce necessariamente l’orario della variazione alla pompa. Per le stazioni ticinesi manteniamo i collegamenti alle pagine dettaglio esistenti; le altre restano righe informative finché non esiste un contratto URL nazionale.`,
-    frontaliereContext: `Per chi attraversa il confine Italia-Svizzera, il confronto utile dipende dal percorso reale, dal carburante scelto e dalla data del dato. Un prezzo nazionale può essere lontano dal tuo valico e non include automaticamente il costo della deviazione. Confronta lo stesso carburante in una valuta comune con un cambio datato, considera chilometri, pedaggi e tempo aggiuntivi e verifica sempre il prezzo esposto alla pompa. Le pagine Ticino continuano a servire il comparatore frontaliero: la sua proiezione resta limitata alle stazioni entro 25 km dai comuni italiani monitorati, mentre questo indice conserva la vista nazionale TCS + OpenStreetMap.`,
+    title: `Stazioni ${lower} in Svizzera: prezzi per cantone`,
+    description: `Stazioni ${lower} in Svizzera, cantone per cantone: indirizzo, prezzo segnalato al TCS e data. In Ticino, una pagina per ogni stazione con prezzo.`,
+    h1: `Stazioni ${lower} in Svizzera, cantone per cantone`,
+    lede: `Indirizzo e prezzo ${lower} delle stazioni svizzere, raggruppate per cantone.`,
+    methodology: `I prezzi vengono da TCS Benzinpreis, dove gli automobilisti segnalano quanto costa il carburante alla pompa.${hasOpenInventory ? ' Le stazioni che il TCS non elenca vengono da OpenStreetMap, la mappa libera curata dai volontari: di queste conosciamo l’indirizzo ma non il prezzo.' : ''} L’elenco non è un censimento ufficiale e qualche stazione può mancare. Benzina e diesel sono separati: se manca il prezzo ${lower}, la stazione resta nell’elenco con la scritta «Prezzo non disponibile per questo carburante». Accanto al prezzo trovi il giorno in cui è stato segnalato oppure, quando il TCS non lo indica, il giorno in cui lo abbiamo letto. Le stazioni del Ticino con un prezzo hanno una pagina propria, con la mappa, il confronto con la zona e lo storico.`,
+    frontaliereContext: `Per chi attraversa il confine, il confronto utile dipende dal percorso, dal carburante e dalla data del prezzo. Una stazione economica può essere lontana dal tuo valico, e la deviazione ha un costo. Confronta lo stesso carburante nella stessa valuta, con un cambio di cui conosci la data; conta chilometri, pedaggi e tempo in più, e guarda il prezzo esposto prima di fare rifornimento. Per il confronto con i prezzi italiani usa le pagine del Ticino, che considerano le stazioni entro 25 km dai comuni italiani di confine.`,
   };
   if (locale === 'en') return {
-    title: `Swiss ${lower} stations — TCS + OSM snapshot`,
-    description: `National TCS price snapshot and OpenStreetMap physical inventory of ${lower} stations grouped by canton or canton group. Inventory completeness is not verified; missing prices remain visible.`,
-    h1: `Swiss ${lower} stations — TCS + OSM snapshot`,
-    lede: `Every station returned by the national TCS price source or the OpenStreetMap inventory, grouped by canton or canton group and split across browseable pages.`,
-    methodology: `This index combines a TCS provider snapshot collected from the verified Cloud Function with the OpenStreetMap physical inventory, keeping inventory and price observations separate. It keeps every row after stable deduplication. Its contract explicitly says inventoryCompleteness: not-verified: this is not a complete census of Swiss pumps and does not imply that every retail site is present. Petrol and diesel are independent fields: when the ${lower} price is missing, the station remains visible with “Price unavailable for this fuel”. Collection time records when the snapshot was read; TCS does not necessarily provide the time when the pump price changed. Existing Ticino station detail links remain available; other stations are informational rows until a national URL contract exists.`,
-    frontaliereContext: `For cross-border commuters, a useful comparison depends on the actual route, fuel type and observation date. A national price may be far from your crossing and does not include detour costs. Compare the same fuel in one currency with a dated exchange rate, account for extra kilometres, tolls and time, and check the displayed pump price before refuelling. Ticino pages still serve the border comparator: its projection remains limited to stations within 25 km of the monitored Italian municipalities, while this index preserves the combined TCS + OpenStreetMap national view.`,
+    title: `Swiss ${lower} stations: prices by canton`,
+    description: `Swiss ${lower} stations, canton by canton: address, price reported to TCS and its date. In Ticino, one page for each station with a price.`,
+    h1: `Swiss ${lower} stations, canton by canton`,
+    lede: `Address and ${lower} price of Swiss stations, grouped by canton.`,
+    methodology: `Prices come from TCS Benzinpreis, where drivers report what fuel costs at the pump.${hasOpenInventory ? ' Stations that TCS does not list come from OpenStreetMap, the free map kept by volunteers: for these we know the address but not the price.' : ''} The list is not an official census and some stations may be missing. Petrol and diesel are separate: when the ${lower} price is missing, the station stays in the list with “Price unavailable for this fuel”. Next to each price you find the day it was reported or, when TCS does not give it, the day we read it. Ticino stations with a price have their own page, with the map, the comparison with the area and the history.`,
+    frontaliereContext: `For cross-border commuters, a useful comparison depends on the route, the fuel and the date of the price. A cheap station may be far from your crossing, and the detour has a cost. Compare the same fuel in one currency, with an exchange rate whose date you know; count extra kilometres, tolls and time, and look at the displayed price before refuelling. To compare with Italian prices use the Ticino pages, which cover stations within 25 km of the Italian border towns.`,
   };
   if (locale === 'de') return {
-    title: `Schweizer ${lower}-Tankstellen — TCS + OSM`,
-    description: `Nationaler TCS-Preissnapshot und physisches OpenStreetMap-Inventar der ${lower}-Tankstellen, nach Kanton oder Kantonsgruppe gruppiert. Vollständigkeit des Inventars nicht verifiziert; fehlende Preise bleiben sichtbar.`,
-    h1: `Schweizer ${lower}-Tankstellen — TCS + OSM`,
-    lede: `Alle Tankstellen aus der nationalen TCS-Preisquelle oder dem OpenStreetMap-Inventar, nach Kanton oder Kantonsgruppe gruppiert und auf navigierbare Seiten verteilt.`,
-    methodology: `Dieser Index kombiniert einen TCS provider snapshot aus der verifizierten Cloud Function mit dem physischen OpenStreetMap-Inventar und hält Inventar und Preisbeobachtung getrennt. Nach stabiler Deduplizierung bleiben alle Zeilen sichtbar. Der Vertrag nennt ausdrücklich inventoryCompleteness: not-verified: Dies ist keine vollständige Zählung aller Schweizer Zapfsäulen und bedeutet nicht, dass jeder Standort enthalten ist. Benzin und Diesel sind unabhängige Felder: Fehlt der ${lower}-Preis, bleibt die Tankstelle mit dem Status „Preis für diesen Kraftstoff nicht verfügbar“ sichtbar. Die Abrufzeit bezeichnet das Lesen des Snapshots; TCS liefert nicht zwingend den Zeitpunkt der Preisänderung an der Zapfsäule. Bestehende Tessiner Detail-URLs bleiben erhalten; andere Stationen sind Informationszeilen, bis ein nationaler URL-Vertrag besteht.`,
-    frontaliereContext: `Für Grenzgänger hängt ein sinnvoller Vergleich von tatsächlicher Strecke, Kraftstoff und Erhebungsdatum ab. Ein nationaler Preis kann weit vom Übergang entfernt sein und enthält keine Umwegkosten. Vergleichen Sie denselben Kraftstoff in einer Währung mit datiertem Wechselkurs, berücksichtigen Sie zusätzliche Kilometer, Maut und Zeit und prüfen Sie den Preis an der Zapfsäule. Die Tessiner Seiten bleiben der Grenzvergleich: Ihre Projektion umfasst weiterhin nur Stationen innerhalb von 25 km der überwachten italienischen Gemeinden, während dieser Index die kombinierte nationale Sicht von TCS und OpenStreetMap bewahrt.`,
+    title: `${fuelLabel}-Tankstellen in der Schweiz: Preise nach Kanton`,
+    description: `${fuelLabel}-Tankstellen in der Schweiz, Kanton für Kanton: Adresse, beim TCS gemeldeter Preis und Datum. Im Tessin eine Seite pro Tankstelle mit Preis.`,
+    h1: `${fuelLabel}-Tankstellen in der Schweiz, Kanton für Kanton`,
+    lede: `Adresse und ${fuelLabel}preis der Schweizer Tankstellen, nach Kanton gruppiert.`,
+    methodology: `Die Preise stammen von TCS Benzinpreis, wo Autofahrer melden, was der Treibstoff an der Zapfsäule kostet.${hasOpenInventory ? ' Tankstellen, die der TCS nicht aufführt, kommen von OpenStreetMap, der freien Karte von Freiwilligen: Von ihnen kennen wir die Adresse, aber nicht den Preis.' : ''} Die Liste ist keine amtliche Zählung, einzelne Tankstellen können fehlen. Benzin und Diesel sind getrennt: Fehlt der ${fuelLabel}preis, bleibt die Tankstelle mit dem Hinweis „Preis für diesen Kraftstoff nicht verfügbar“ in der Liste. Neben dem Preis steht der Tag der Meldung oder, wenn der TCS ihn nicht angibt, der Tag unseres Abrufs. Tessiner Tankstellen mit Preis haben eine eigene Seite mit Karte, Vergleich in der Zone und Verlauf.`,
+    frontaliereContext: `Für Grenzgänger hängt ein sinnvoller Vergleich von der Strecke, dem Kraftstoff und dem Datum des Preises ab. Eine günstige Tankstelle kann weit von Ihrem Übergang entfernt sein, und der Umweg kostet. Vergleichen Sie denselben Kraftstoff in einer Währung mit einem datierten Wechselkurs; rechnen Sie zusätzliche Kilometer, Maut und Zeit dazu und prüfen Sie vor dem Tanken den angezeigten Preis. Für den Vergleich mit italienischen Preisen nutzen Sie die Tessiner Seiten: Sie umfassen Tankstellen im Umkreis von 25 km der italienischen Grenzgemeinden.`,
   };
   return {
-    title: `Stations ${lower} en Suisse — snapshot TCS + OSM`,
-    description: `Snapshot national des prix TCS et inventaire physique OpenStreetMap des stations ${lower}, groupés par canton ou groupe cantonal. Complétude de l’inventaire non vérifiée ; les prix manquants restent visibles.`,
-    h1: `Stations ${lower} en Suisse — snapshot TCS + OSM`,
-    lede: `Toutes les stations renvoyées par la source nationale de prix TCS ou l’inventaire OpenStreetMap, groupées par canton ou groupe cantonal et réparties sur des pages navigables.`,
-    methodology: `Cet index combine un TCS provider snapshot recueilli par la Cloud Function vérifiée avec l’inventaire physique OpenStreetMap, en gardant séparés inventaire et observation de prix. Toutes les lignes restent visibles après déduplication stable. Le contrat indique explicitement inventoryCompleteness: not-verified : il ne s’agit pas d’un recensement complet des pompes suisses et cela ne signifie pas que chaque site soit présent. L’essence et le diesel sont des champs indépendants : si le prix ${lower} manque, la station reste visible avec le statut « Prix indisponible pour ce carburant ». La date d’acquisition indique quand le snapshot a été lu ; TCS ne fournit pas forcément l’heure du changement à la pompe. Les URL de détail tessinoises existantes restent disponibles ; les autres stations sont des lignes informatives jusqu’à un contrat URL national.`,
-    frontaliereContext: `Pour les frontaliers, une comparaison utile dépend du trajet réel, du carburant et de la date du relevé. Un prix national peut être éloigné du passage et n’inclut pas les frais du détour. Comparez le même carburant dans une devise avec un taux daté, comptez kilomètres, péages et temps supplémentaires et vérifiez le prix affiché à la pompe. Les pages tessinoises restent dédiées au comparateur frontalier : sa projection demeure limitée aux stations dans un rayon de 25 km des communes italiennes suivies, tandis que cet index conserve la vue nationale combinée de TCS et OpenStreetMap.`,
+    title: `Stations ${lower} en Suisse : prix par canton`,
+    description: `Stations ${lower} en Suisse, canton par canton : adresse, prix signalé au TCS et date. Au Tessin, une page pour chaque station avec un prix.`,
+    h1: `Stations ${lower} en Suisse, canton par canton`,
+    lede: `Adresse et prix ${frFuelOf(fuelLabel)} des stations suisses, groupées par canton.`,
+    methodology: `Les prix viennent de TCS Benzinpreis, où les automobilistes signalent ce que coûte le carburant à la pompe.${hasOpenInventory ? ' Les stations que le TCS ne liste pas viennent d’OpenStreetMap, la carte libre tenue par des bénévoles : nous en connaissons l’adresse, mais pas le prix.' : ''} La liste n’est pas un recensement officiel et il peut manquer des stations. L’essence et le diesel sont séparés : si le prix ${frFuelOf(fuelLabel)} manque, la station reste dans la liste avec la mention « Prix indisponible pour ce carburant ». À côté du prix figure le jour où il a été signalé ou, quand le TCS ne l’indique pas, le jour où nous l’avons lu. Les stations du Tessin avec un prix ont leur propre page, avec la carte, la comparaison avec la zone et l’historique.`,
+    frontaliereContext: `Pour les frontaliers, une comparaison utile dépend du trajet, du carburant et de la date du prix. Une station bon marché peut être loin de votre poste-frontière, et le détour a un coût. Comparez le même carburant dans une seule devise, avec un taux de change daté ; comptez les kilomètres, les péages et le temps en plus, et regardez le prix affiché avant de faire le plein. Pour comparer avec les prix italiens, utilisez les pages du Tessin, qui couvrent les stations à moins de 25 km des communes italiennes de la frontière.`,
   };
 }
 
@@ -660,7 +629,7 @@ export function titleFor(
       description: `Indice completo delle stazioni di rifornimento ${lower} monitorate in Ticino, raggruppate per zona (Chiasso, Mendrisio, Lugano, Bellinzona, Locarno). Prezzi segnalati dagli utenti TCS.`,
       h1: `Stazioni ${lower} in Ticino — indice completo`,
       lede: `Sfoglia ogni stazione di rifornimento ${lower} che monitoriamo in Ticino, raggruppata per zona di confine. Ogni voce porta alla pagina giornaliera con il prezzo rilevato, posizione nella classifica della zona e contesto frontaliere.`,
-      methodology: `I prezzi provengono da TCS Benzinpreis (Touring Club Svizzero), che raccoglie prezzi segnalati dagli utenti delle stazioni di rifornimento in Svizzera. La nostra pipeline li mappa per zona ticinese, dedupla le voci con stesso brand e indirizzo, e pubblica una pagina dedicata per ogni stazione monitorata. L'indice qui sotto raggruppa le stazioni per zona di confine così puoi confrontare a colpo d'occhio le opzioni più vicine al tuo valico abituale. Una stazione senza prezzo disponibile per questo carburante non entra nella lista. La data di acquisizione indica quando il dato è stato letto, non quando il gestore ha cambiato prezzo. Rigenerare la pagina non aggiorna il campione: controlla sempre il prezzo alla pompa.`,
+      methodology: `I prezzi provengono da TCS Benzinpreis (Touring Club Svizzero), che raccoglie prezzi segnalati dagli utenti delle stazioni di rifornimento in Svizzera. Assegniamo ogni stazione alla sua zona del Ticino, uniamo le voci doppie con stessa marca e indirizzo e pubblichiamo una pagina dedicata per ogni stazione monitorata. L'indice qui sotto raggruppa le stazioni per zona di confine così puoi confrontare a colpo d'occhio le opzioni più vicine al tuo valico abituale. Una stazione senza prezzo disponibile per questo carburante non entra nella lista. La data di acquisizione indica quando il dato è stato letto, non quando il gestore ha cambiato prezzo. Rigenerare la pagina non aggiorna i prezzi: controlla sempre il prezzo alla pompa.`,
       frontaliereContext: `Per chi attraversa il confine Italia-Svizzera, il carburante è una spesa da confrontare sul percorso reale. Esempio ipotetico: 220 giorni con 60 km al giorno e un consumo di 6 litri ogni 100 km corrispondono a 792 litri annui. Una differenza di 0,10 CHF/litro su quel consumo vale 79,20 CHF, prima di eventuali deviazioni. Non sono medie misurate dei frontalieri né una promessa di risparmio. Per decidere, usa i tuoi chilometri e consumi, confronta lo stesso carburante in una valuta comune con un cambio datato e sottrai carburante, pedaggi e tempo della deviazione. La mappa aiuta a scegliere stazioni vicine al tragitto; indirizzo, modalità di servizio e data del dato restano parte del confronto.`,
     };
     if (locale === 'en') return {
@@ -668,7 +637,7 @@ export function titleFor(
       description: `Complete browseable index of ${lower} stations we monitor in Ticino, grouped by border zone. User-reported TCS prices.`,
       h1: `Swiss ${lower} stations — full Ticino index`,
       lede: `Browse every Swiss ${lower} station we monitor in Ticino, grouped by border zone. Each entry links to the daily page with the observed price, ranking in the zone, and cross-border commuter context.`,
-      methodology: `Prices come from TCS Benzinpreis (Touring Club Suisse), which collects user-reported prices for Swiss stations. Our pipeline maps each station to its Ticino border zone, deduplicates same-brand same-address entries, and publishes one dedicated page per station with the available observations. The index below groups stations by zone so you can compare options near your usual border crossing at a glance. A station without an available price for this fuel is not listed. Collection time indicates when the data was read, not when the operator changed its price. Rebuilding this page does not refresh the sample: always check the price at the pump.`,
+      methodology: `Prices come from TCS Benzinpreis (Touring Club Suisse), which collects user-reported prices for Swiss stations. We assign each station to its Ticino border zone, merge double entries with the same brand and address, and publish one dedicated page per station with the available observations. The index below groups stations by zone so you can compare options near your usual border crossing at a glance. A station without an available price for this fuel is not listed. Collection time indicates when the data was read, not when the operator changed its price. Rebuilding this page does not refresh the prices: always check the price at the pump.`,
       frontaliereContext: `For workers crossing the Italy-Switzerland border, fuel costs should be compared on their actual route. Hypothetical example: 220 days at 60 km per day and 6 litres per 100 km mean 792 litres per year. A CHF 0.10/litre difference over that volume amounts to CHF 79.20 before detour costs. These are assumptions, not measured commuter averages or promised savings. Use your own distance and consumption, compare the same fuel in one currency with a dated exchange rate, and subtract fuel, tolls and time added by the detour. The map helps locate stations along your route; address, service mode and collection date remain part of the comparison.`,
     };
     if (locale === 'de') return {
@@ -676,7 +645,7 @@ export function titleFor(
       description: `Vollständiger Index der von uns überwachten ${lower}-Tankstellen im Tessin, nach Grenzregion gruppiert. Preisangaben von TCS-Nutzern.`,
       h1: `${fuelLabel}-Tankstellen Tessin — vollständiger Index`,
       lede: `Durchsuche jede ${lower}-Tankstelle, die wir im Tessin überwachen, gruppiert nach Grenzregion. Jeder Eintrag verlinkt auf die Seite mit erfasstem Preis, Ranking in der Region und Grenzgänger-Kontext.`,
-      methodology: `Die Preise stammen von TCS Benzinpreis (Touring Club Schweiz), der Preisangaben von Nutzern für Schweizer Tankstellen sammelt. Unsere Pipeline ordnet jede Tankstelle ihrer Tessiner Grenzregion zu, entfernt Duplikate mit derselben Marke und Adresse und veröffentlicht für jede überwachte Station eine eigene Seite mit den verfügbaren Angaben. Der Index unten gruppiert die Stationen nach Region, sodass du auf einen Blick die nächstgelegenen Optionen für deinen Grenzübergang vergleichen kannst. Eine Tankstelle ohne verfügbaren Preis für diesen Kraftstoff wird nicht aufgelistet. Die Abrufzeit bezeichnet das Lesen der Daten, nicht die Preisänderung durch den Betreiber. Ein Neuaufbau der Seite erneuert die Stichprobe nicht: prüfen Sie den Preis an der Zapfsäule.`,
+      methodology: `Die Preise stammen von TCS Benzinpreis (Touring Club Schweiz), der Preisangaben von Nutzern für Schweizer Tankstellen sammelt. Wir ordnen jede Tankstelle ihrer Tessiner Grenzregion zu, führen doppelte Einträge mit derselben Marke und Adresse zusammen und veröffentlichen für jede überwachte Station eine eigene Seite mit den verfügbaren Angaben. Der Index unten gruppiert die Stationen nach Region, sodass du auf einen Blick die nächstgelegenen Optionen für deinen Grenzübergang vergleichen kannst. Eine Tankstelle ohne verfügbaren Preis für diesen Kraftstoff wird nicht aufgelistet. Die Abrufzeit bezeichnet das Lesen der Daten, nicht die Preisänderung durch den Betreiber. Ein Neuaufbau der Seite erneuert die Stichprobe nicht: prüfen Sie den Preis an der Zapfsäule.`,
       frontaliereContext: `Für Grenzgänger sind Treibstoffkosten anhand der tatsächlichen Strecke zu vergleichen. Hypothetisches Beispiel: 220 Tage mit 60 km täglich und 6 Litern je 100 km ergeben 792 Liter im Jahr. Ein Unterschied von CHF 0,10 pro Liter entspricht dabei CHF 79,20 vor Umwegkosten. Das sind Annahmen, keine gemessenen Durchschnittswerte oder Sparversprechen. Verwenden Sie Ihre eigenen Kilometer und Verbrauchswerte, vergleichen Sie denselben Kraftstoff in einer Währung mit datiertem Wechselkurs und ziehen Sie zusätzliche Kosten für Kraftstoff, Maut und Zeit ab. Die Karte zeigt Stationen am Weg; Adresse, Bedienungsart und Abrufdatum gehören ebenfalls zum Vergleich.`,
     };
     return {
@@ -684,7 +653,7 @@ export function titleFor(
       description: `Index complet des stations ${lower} surveillées au Tessin, groupées par zone frontalière. Prix signalés par les utilisateurs TCS.`,
       h1: `Stations ${lower} au Tessin — index complet`,
       lede: `Parcourez chaque station ${lower} que nous surveillons au Tessin, groupée par zone frontalière. Chaque entrée mène à la page quotidienne avec le prix relevé, le classement dans la zone et le contexte frontalier.`,
-      methodology: `Les prix proviennent de TCS Benzinpreis (Touring Club Suisse), qui recueille les prix signalés par les utilisateurs des stations suisses. Notre pipeline associe chaque station à sa zone tessinoise, déduplique les entrées de même marque et adresse, et publie une page dédiée par station avec des données quotidiennes. L'index ci-dessous groupe les stations par zone afin que vous puissiez comparer les options proches de votre passage habituel. Une station sans prix disponible pour ce carburant n’est pas listée. L’acquisition indique quand les données ont été lues, pas quand le gestionnaire a modifié son tarif. La régénération de la page ne renouvelle pas l’échantillon : vérifiez le prix à la pompe.`,
+      methodology: `Les prix proviennent de TCS Benzinpreis (Touring Club Suisse), qui recueille les prix signalés par les utilisateurs des stations suisses. Nous rattachons chaque station à sa zone tessinoise, regroupons les entrées en double de même marque et adresse et publions une page dédiée par station avec des données quotidiennes. L'index ci-dessous groupe les stations par zone afin que vous puissiez comparer les options proches de votre passage habituel. Une station sans prix disponible pour ce carburant n’est pas listée. L’acquisition indique quand les données ont été lues, pas quand le gestionnaire a modifié son tarif. La régénération de la page ne renouvelle pas les prix : vérifiez le prix à la pompe.`,
       frontaliereContext: `Pour les frontaliers, le carburant se compare sur le trajet réel. Exemple hypothétique : 220 jours à 60 km par jour et 6 litres aux 100 km donnent 792 litres par an. Un écart de 0,10 CHF/litre sur ce volume représente 79,20 CHF avant les frais du détour. Ce sont des hypothèses, pas des moyennes mesurées ni une promesse d’économie. Utilisez vos kilomètres et consommations, comparez le même carburant dans une devise commune avec un taux de change daté, puis déduisez le carburant, les péages et le temps supplémentaires. La carte aide à repérer des stations sur le trajet ; adresse, mode de service et date du relevé complètent le calcul.`,
     };
   }
@@ -694,7 +663,7 @@ export function titleFor(
       description: `Indice delle stazioni italiane ${lower} delle città di confine (Como, Varese, Luino, Lavena Ponte Tresa…) con prezzi MIMIT aggiornati ogni giorno.`,
       h1: `Stazioni ${lower} Italia confine — indice completo`,
       lede: `Indice di ogni stazione di rifornimento italiana ${lower} delle città di confine che monitoriamo. Raggruppato per comune così puoi confrontare prima di passare il valico.`,
-      methodology: `I prezzi delle stazioni italiane provengono dal portale "Osservaprezzi Carburanti" del MIMIT (Ministero delle Imprese e del Made in Italy), aggiornato ogni giorno dai gestori. La nostra pipeline filtra le stazioni dei 15 comuni di confine, dedupla per id e pubblica una pagina dedicata per ognuna. La benzina è il taglio carburante con copertura più completa; per il diesel italiano (Gasolio) pubblichiamo le stazioni che riportano un prezzo Gasolio nel feed MIMIT del giorno.`,
+      methodology: `I prezzi delle stazioni italiane provengono dal portale "Osservaprezzi Carburanti" del MIMIT (Ministero delle Imprese e del Made in Italy), aggiornato ogni giorno dai gestori. Teniamo le stazioni dei 15 comuni di confine, contiamo una sola volta ogni impianto e pubblichiamo una pagina dedicata per ognuna. La benzina è il taglio carburante con copertura più completa; per il diesel italiano (Gasolio) pubblichiamo le stazioni che riportano un prezzo Gasolio nel feed MIMIT del giorno.`,
       frontaliereContext: `Se vivi in Italia e lavori in Ticino, scegliere se fare il pieno prima del confine o dopo dipende dallo spread CHF/EUR del giorno. Storicamente il ${lower} svizzero costa di più al litro nominale ma, con il franco forte e i prezzi italiani in linea con la media UE, lo spread si è ristretto. Questo indice ti dà tutte le opzioni delle città di confine in un colpo d'occhio: dalle stazioni vicino al casello di Como Centro alle pompe self-service di Lavena Ponte Tresa che molti frontalieri usano nel ritorno serale. L'indice è diviso in pagine per mantenere leggibili indirizzi e collegamenti: usa la navigazione per esplorare tutte le stazioni disponibili.`,
     };
     if (locale === 'en') return {
@@ -702,7 +671,7 @@ export function titleFor(
       description: `Index of Italian ${lower} stations across border-zone cities (Como, Varese, Luino, Lavena Ponte Tresa…). Daily MIMIT prices.`,
       h1: `Italian ${lower} border stations — full index`,
       lede: `Browse every Italian ${lower} station we track across border-zone cities. Grouped by municipality so you can compare before you cross.`,
-      methodology: `Italian station prices come from the MIMIT "Osservaprezzi Carburanti" portal (Italian Ministry of Enterprises), updated daily by station operators. Our pipeline filters stations across 15 border-zone municipalities, deduplicates by station id, and publishes one dedicated page per station. Petrol (Benzina) has the most complete coverage; for Italian diesel (Gasolio) we publish the stations that report a Gasolio price in the day's MIMIT feed.`,
+      methodology: `Italian station prices come from the MIMIT "Osservaprezzi Carburanti" portal (Italian Ministry of Enterprises), updated daily by station operators. We keep the stations of 15 border-zone municipalities, count each station once and publish one dedicated page per station. Petrol (Benzina) has the most complete coverage; for Italian diesel (Gasolio) we publish the stations that report a Gasolio price in the day's MIMIT feed.`,
       frontaliereContext: `If you live in Italy and work in Ticino, deciding whether to fill up before crossing or after depends on the daily CHF/EUR spread. Swiss ${lower} historically costs more per litre nominally, but with a strong franc and Italian prices tracking the EU average, the spread has tightened. This index lays out every border-city option: stations near the Como Centro toll, self-service pumps in Lavena Ponte Tresa that many commuters use on the evening leg, and everything in between. The index is paginated to keep addresses and links readable; use the navigation to explore every available station.`,
     };
     if (locale === 'de') return {
@@ -711,7 +680,7 @@ export function titleFor(
       description: `Index der italienischen ${lower}-Tankstellen in Grenzstädten (Como, Varese, Luino, Lavena Ponte Tresa…). Tägliche MIMIT-Daten.`,
       h1: `Italienische ${lower}-Tankstellen am Grenzgebiet — Index`,
       lede: `Durchsuche jede italienische ${lower}-Tankstelle, die wir in den Grenzstädten erfassen. Nach Gemeinde gruppiert, damit du vor dem Übergang vergleichen kannst.`,
-      methodology: `Die italienischen Stationspreise stammen vom Portal "Osservaprezzi Carburanti" des MIMIT (italienisches Ministerium für Unternehmen), das die Betreiber täglich aktualisieren. Unsere Pipeline filtert die Stationen der 15 Grenzgemeinden, dedupliziert nach Station-ID und veröffentlicht eine eigene Seite pro Station. Benzin (Benzina) hat die umfassendste Abdeckung; für italienischen Diesel (Gasolio) veröffentlichen wir die Stationen, die im heutigen MIMIT-Feed einen Gasolio-Preis melden.`,
+      methodology: `Die italienischen Stationspreise stammen vom Portal "Osservaprezzi Carburanti" des MIMIT (italienisches Ministerium für Unternehmen), das die Betreiber täglich aktualisieren. Wir wählen die Stationen der 15 Grenzgemeinden aus, zählen jede nur einmal und veröffentlichen eine eigene Seite pro Station. Benzin (Benzina) hat die umfassendste Abdeckung; für italienischen Diesel (Gasolio) veröffentlichen wir die Stationen, die im heutigen MIMIT-Feed einen Gasolio-Preis melden.`,
       frontaliereContext: `Wenn du in Italien wohnst und im Tessin arbeitest, hängt die Entscheidung, vor oder nach der Grenze zu tanken, vom täglichen CHF/EUR-Kurs ab. Schweizer ${lower} kostet pro Liter nominal mehr, aber bei starkem Franken und EU-konformen italienischen Preisen ist der Abstand kleiner geworden. Dieser Index zeigt alle Grenzstadt-Optionen auf einen Blick: von den Stationen am Mautknoten Como Centro bis zu den Self-Service-Pumpen in Lavena Ponte Tresa, die viele Pendler am Abend nutzen. Der Index ist paginiert, damit Adressen und Links lesbar bleiben; über die Navigation findest du alle verfügbaren Tankstellen.`,
     };
     return {
@@ -719,7 +688,7 @@ export function titleFor(
       description: `Index des stations ${lower} italiennes des villes frontalières (Como, Varese, Luino, Lavena Ponte Tresa…). Données MIMIT quotidiennes.`,
       h1: `Stations ${lower} italiennes frontalières — index complet`,
       lede: `Parcourez chaque station ${lower} italienne suivie dans les villes frontalières. Groupée par commune pour comparer avant de passer la frontière.`,
-      methodology: `Les prix des stations italiennes proviennent du portail "Osservaprezzi Carburanti" du MIMIT (Ministère italien des Entreprises), mis à jour quotidiennement par les exploitants. Notre pipeline filtre les stations de 15 communes frontalières, déduplique par identifiant et publie une page dédiée par station. L'essence (Benzina) a la couverture la plus complète ; pour le gazole italien (Gasolio) nous publions les stations qui indiquent un prix Gasolio dans le flux MIMIT du jour.`,
+      methodology: `Les prix des stations italiennes proviennent du portail "Osservaprezzi Carburanti" du MIMIT (Ministère italien des Entreprises), mis à jour quotidiennement par les exploitants. Nous retenons les stations de 15 communes frontalières, comptons chacune une seule fois et publions une page dédiée par station. L'essence (Benzina) a la couverture la plus complète ; pour le gazole italien (Gasolio) nous publions les stations qui indiquent un prix Gasolio dans le flux MIMIT du jour.`,
       frontaliereContext: `Si vous vivez en Italie et travaillez au Tessin, le choix de faire le plein avant ou après la frontière dépend de l'écart CHF/EUR du jour. Le ${lower} suisse coûte historiquement plus par litre nominal, mais avec un franc fort et des prix italiens alignés sur la moyenne UE, l'écart s'est réduit. Cet index présente toutes les options des villes frontalières en un coup d'œil : des stations près du péage de Como Centro aux pompes en self-service de Lavena Ponte Tresa que beaucoup de frontaliers utilisent au retour. Cet index est paginé pour garder les adresses et les liens lisibles ; utilisez la navigation pour parcourir toutes les stations disponibles.`,
     };
   }
@@ -901,31 +870,32 @@ function buildTagline(
   scope: FuelIndexScope = 'ticino',
   hasOpenInventory = true,
 ): string {
-  const fuelLabel = FUEL_TYPE_LABEL[locale][fuel].toLowerCase();
+  // German nouns keep their capital: «Benzin-Tankstellen».
+  const fuelLabel = locale === 'de' ? FUEL_TYPE_LABEL.de[fuel] : FUEL_TYPE_LABEL[locale][fuel].toLowerCase();
   const n = totalAnchors;
   if (locale === 'it') {
     if (kind === 'swissStations') return scope === 'national'
-      ? `${n} stazioni ${fuelLabel} nello snapshot nazionale${hasOpenInventory ? ' prezzi TCS + inventario OpenStreetMap' : ''}, ${totalGroups} gruppi cantonali. Completezza non verificata.`
+      ? `${n} stazioni ${fuelLabel} in questa pagina, divise per cantone. Prezzi segnalati al TCS${hasOpenInventory ? ', indirizzi anche da OpenStreetMap' : ''}.`
       : `${n} stazioni ${fuelLabel} in Ticino, ${totalGroups} zone di confine. Campione TCS.`;
     if (kind === 'italianStations') return `${n} stazioni ${fuelLabel} nelle città italiane di confine. Prezzi MIMIT aggiornati ogni giorno.`;
     return `${n} città italiane di confine seguite ogni giorno con il prezzo medio ${fuelLabel}.`;
   }
   if (locale === 'en') {
     if (kind === 'swissStations') return scope === 'national'
-      ? `${n} Swiss ${fuelLabel} stations in the national snapshot${hasOpenInventory ? ' with TCS prices + OpenStreetMap inventory' : ''}, ${totalGroups} canton groups. Completeness not verified.`
+      ? `${n} Swiss ${fuelLabel} stations on this page, grouped by canton. Prices reported to TCS${hasOpenInventory ? ', addresses also from OpenStreetMap' : ''}.`
       : `${n} Swiss ${fuelLabel} stations across ${totalGroups} border zones. TCS sample.`;
     if (kind === 'italianStations') return `${n} Italian ${fuelLabel} stations across the border-zone cities. MIMIT prices refreshed daily.`;
     return `${n} Italian border cities tracked daily with the average ${fuelLabel} price.`;
   }
   if (locale === 'de') {
     if (kind === 'swissStations') return scope === 'national'
-      ? `${n} Schweizer ${fuelLabel}-Tankstellen im nationalen Snapshot${hasOpenInventory ? ' mit TCS-Preissnapshot + OpenStreetMap-Inventar' : ''}, ${totalGroups} Kantonsgruppen. Vollständigkeit nicht verifiziert.`
+      ? `${n} Schweizer ${fuelLabel}-Tankstellen auf dieser Seite, nach Kanton geordnet. Beim TCS gemeldete Preise${hasOpenInventory ? ', Adressen auch von OpenStreetMap' : ''}.`
       : `${n} Schweizer ${fuelLabel}-Tankstellen in ${totalGroups} Grenzregionen. TCS-Stichprobe.`;
     if (kind === 'italianStations') return `${n} italienische ${fuelLabel}-Tankstellen in den Grenzstädten. MIMIT-Preise, täglich aktualisiert.`;
     return `${n} italienische Grenzstädte mit täglichem Durchschnittspreis für ${fuelLabel}.`;
   }
   if (kind === 'swissStations') return scope === 'national'
-    ? `${n} stations ${fuelLabel} dans le snapshot national${hasOpenInventory ? ' avec les prix TCS et l’inventaire OpenStreetMap' : ''}, ${totalGroups} groupes cantonaux. Complétude non vérifiée.`
+    ? `${n} stations ${fuelLabel} en Suisse sur cette page, classées par canton. Prix signalés au TCS${hasOpenInventory ? ', adresses aussi d’OpenStreetMap' : ''}.`
     : `${n} stations ${fuelLabel} en Suisse sur ${totalGroups} zones frontalières. Échantillon TCS.`;
   if (kind === 'italianStations') return `${n} stations italiennes ${fuelLabel} dans les villes frontalières. Prix MIMIT, mise à jour quotidienne.`;
   return `${n} villes italiennes frontalières suivies chaque jour avec le prix moyen ${frFuelOf(fuelLabel)}.`;
@@ -961,37 +931,21 @@ function renderNationalSnapshotNote(
   snapshot: SwissNationalIndexSnapshot,
 ): string {
   const stationCount = snapshot.stationCount ?? snapshot.stations.length;
-  const status = `${snapshot.provider} · ${snapshot.coverageType} · inventoryCompleteness: ${snapshot.inventoryCompleteness}`;
   const observedAt = validCollectionTime(snapshot.observedAt);
-  const acquisitionNote = observedAt
-    ? ` ${({
-      it: `Acquisizione snapshot: ${formatCollectionDate(locale, observedAt)}`,
-      en: `Snapshot collected: ${formatCollectionDate(locale, observedAt)}`,
-      de: `Snapshot abgerufen: ${formatCollectionDate(locale, observedAt)}`,
-      fr: `Snapshot acquis : ${formatCollectionDate(locale, observedAt)}`,
-    })[locale]}.`
-    : '';
   const inventoryObservedAt = validCollectionTime(snapshot.source?.inventoryObservedAt);
-  const inventoryAcquisitionNote = inventoryObservedAt
-    ? ` ${({
-      it: `Inventario OpenStreetMap acquisito: ${formatCollectionDate(locale, inventoryObservedAt)}`,
-      en: `OpenStreetMap inventory collected: ${formatCollectionDate(locale, inventoryObservedAt)}`,
-      de: `OpenStreetMap-Inventar abgerufen: ${formatCollectionDate(locale, inventoryObservedAt)}`,
-      fr: `Inventaire OpenStreetMap acquis : ${formatCollectionDate(locale, inventoryObservedAt)}`,
-    })[locale]}.`
-    : '';
-  const inventoryAttribution = snapshot.source?.inventoryAttributionUrl
+  const readOn = observedAt ? formatCollectionDate(locale, observedAt) : null;
+  const inventoryOn = inventoryObservedAt ? formatCollectionDate(locale, inventoryObservedAt) : null;
+  const label = { it: 'Fonte dei prezzi', en: 'Price source', de: 'Preisquelle', fr: 'Source des prix' }[locale];
+  const text = {
+    it: `Prezzi: TCS Benzinpreis${readOn ? `, letti il ${readOn}` : ''}.${inventoryOn ? ` Altri indirizzi: OpenStreetMap, letti il ${inventoryOn}.` : ''} In tutto ${stationCount} stazioni: non è un censimento ufficiale. Quelle senza prezzo per questo carburante restano nell’elenco.`,
+    en: `Prices: TCS Benzinpreis${readOn ? `, read on ${readOn}` : ''}.${inventoryOn ? ` Other addresses: OpenStreetMap, read on ${inventoryOn}.` : ''} ${stationCount} stations in all: this is not an official census. Those without a price for this fuel stay in the list.`,
+    de: `Preise: TCS Benzinpreis${readOn ? `, abgerufen am ${readOn}` : ''}.${inventoryOn ? ` Weitere Adressen: OpenStreetMap, abgerufen am ${inventoryOn}.` : ''} Insgesamt ${stationCount} Tankstellen: keine amtliche Zählung. Tankstellen ohne Preis für diesen Kraftstoff bleiben in der Liste.`,
+    fr: `Prix : TCS Benzinpreis${readOn ? `, lus le ${readOn}` : ''}.${inventoryOn ? ` Autres adresses : OpenStreetMap, lues le ${inventoryOn}.` : ''} ${stationCount} stations au total : ce n’est pas un recensement officiel. Celles sans prix pour ce carburant restent dans la liste.`,
+  }[locale];
+  const attributionHtml = snapshot.source?.inventoryAttributionUrl
     ? ` <a href="${esc(snapshot.source.inventoryAttributionUrl)}" rel="noopener noreferrer" target="_blank">${esc(snapshot.source.inventoryAttribution || snapshot.source.inventoryProvider || 'OpenStreetMap contributors')}</a>${snapshot.source.inventoryLicense ? ` · ${esc(snapshot.source.inventoryLicense)}` : ''}.`
     : '';
-  const text = {
-    it: `Fonte: ${status}. ${stationCount} righe dello snapshot nazionale; non è un censimento completo.${acquisitionNote}${inventoryAcquisitionNote} Le stazioni senza prezzo per questo carburante restano visibili come non disponibili.${inventoryAttribution}`,
-    en: `Source: ${status}. ${stationCount} rows from the national snapshot; this is not a complete census.${acquisitionNote}${inventoryAcquisitionNote} Stations without this fuel price remain visible as unavailable.${inventoryAttribution}`,
-    de: `Quelle: ${status}. ${stationCount} Zeilen aus dem nationalen Snapshot; dies ist keine vollständige Erhebung.${acquisitionNote}${inventoryAcquisitionNote} Tankstellen ohne diesen Kraftstoffpreis bleiben als nicht verfügbar sichtbar.${inventoryAttribution}`,
-    fr: `Source : ${status}. ${stationCount} lignes du snapshot national ; il ne s’agit pas d’un recensement complet.${acquisitionNote}${inventoryAcquisitionNote} Les stations sans prix pour ce carburant restent visibles comme indisponibles.${inventoryAttribution}`,
-  }[locale];
-  const attributionHtml = snapshot.source?.inventoryAttributionUrl ? inventoryAttribution : '';
-  const cleanText = attributionHtml ? text.replace(inventoryAttribution, '') : text;
-  return `<aside class="fuel-index-source-note" data-fuel-national-source data-inventory-completeness="${esc(snapshot.inventoryCompleteness)}" aria-label="${esc(status)}"><strong>${esc(cleanText)}</strong>${attributionHtml}</aside>`;
+  return `<aside class="fuel-index-source-note" data-fuel-national-source data-inventory-completeness="${esc(snapshot.inventoryCompleteness)}" aria-label="${esc(label)}"><strong>${esc(text)}</strong>${attributionHtml}</aside>`;
 }
 
 /** Render the "Consiglio frontaliere" advice banner (always present). */
@@ -1172,17 +1126,22 @@ function formatCollectionDate(locale: FuelDailyLocale, timestamp: string): strin
   }).format(new Date(timestamp));
 }
 
-function stationPriceSummary(
-  locale: FuelDailyLocale,
-  priceChf: number,
-  collectedAt: string | null,
-): string {
-  const amount = new Intl.NumberFormat(`${locale}-CH`, {
+function formatPriceAmount(locale: FuelDailyLocale, priceChf: number): string {
+  return new Intl.NumberFormat(`${locale}-CH`, {
     minimumFractionDigits: 2,
     maximumFractionDigits: 3,
   }).format(priceChf);
+}
+
+function stationPriceSummary(
+  locale: FuelDailyLocale,
+  priceChf: number,
+  priceDate: ReturnType<typeof fuelPriceDate>,
+): string {
   const priceLabel = ({ it: 'Prezzo', en: 'Price', de: 'Preis', fr: 'Prix' })[locale];
-  if (!collectedAt) return `${priceLabel} ${amount} CHF/l`;
+  const price = `${priceLabel} ${formatPriceAmount(locale, priceChf)} CHF/l`;
+  if (!priceDate) return price;
+  if (priceDate.kind === 'reported') return `${price} · ${reportedOn(locale, priceDate.iso)}`;
 
   const observedAt = new Intl.DateTimeFormat(`${locale}-CH`, {
     timeZone: 'Europe/Zurich',
@@ -1190,9 +1149,26 @@ function stationPriceSummary(
     month: '2-digit',
     hour: '2-digit',
     minute: '2-digit',
-  }).format(new Date(collectedAt));
-  const observedLabel = ({ it: 'rilevato', en: 'checked', de: 'abgerufen', fr: 'relevé' })[locale];
-  return `${priceLabel} ${amount} CHF/l · ${observedLabel} ${observedAt}`;
+  }).format(new Date(priceDate.iso));
+  const observedLabel = ({ it: 'letto', en: 'checked', de: 'abgerufen', fr: 'lu' })[locale];
+  return `${price} · ${observedLabel} ${observedAt}`;
+}
+
+function reportedOn(locale: FuelDailyLocale, iso: string): string {
+  return `${({ it: 'segnalato il', en: 'reported on', de: 'gemeldet am', fr: 'signalé le' })[locale]} ${formatFuelDay(iso)}`;
+}
+
+/** A price TCS calls outdated is still the best answer we have, if dated. */
+function lastKnownPriceSummary(
+  locale: FuelDailyLocale,
+  lastKnown: { priceChf: number; updatedAt: string | null },
+): string {
+  const label = ({ it: 'Ultimo prezzo noto', en: 'Last known price', de: 'Letzter bekannter Preis', fr: 'Dernier prix connu' })[locale];
+  // Undated outside Ticino: TCS marks a price outdated after about 16 days.
+  const when = lastKnown.updatedAt ? reportedOn(locale, lastKnown.updatedAt) : ({
+    it: 'segnalato più di due settimane fa', en: 'reported over two weeks ago', de: 'vor mehr als zwei Wochen gemeldet', fr: 'signalé il y a plus de deux semaines',
+  })[locale];
+  return `${label} ${formatPriceAmount(locale, lastKnown.priceChf)} CHF/l · ${when}`;
 }
 
 function priceUnavailableLabel(locale: FuelDailyLocale): string {
@@ -1650,10 +1626,12 @@ export function generateFuelIndexPages(inp: FuelIndexInputs): Record<string, str
           if (list.length === 0) continue;
 
           const anchors = list.map((s) => {
-            const collectedAt = validCollectionTime(fuel === 'diesel'
-              ? s.dieselUpdatedAt ?? s.updatedAt ?? s.observedAt
-              : s.updatedAt ?? s.observedAt);
+            // When the list was read; the date of each price is in its row.
+            const collectedAt = validCollectionTime(s.observedAt
+              ?? (fuel === 'diesel' ? s.dieselUpdatedAt : null)
+              ?? s.updatedAt);
             const price = fuel === 'benzina' ? s.benzinaPriceChf : s.dieselPriceChf;
+            const lastKnown = s.lastKnown?.[fuel];
             const candidateHref = s.zone && s.slug
               ? buildFuelStationPath(locale, fuel, s.zone, s.slug)
               : null;
@@ -1664,8 +1642,10 @@ export function generateFuelIndexPages(inp: FuelIndexInputs): Record<string, str
             const subtitle = [
               s.address,
               typeof price === 'number' && Number.isFinite(price) && price > 0
-                ? stationPriceSummary(locale, price, collectedAt)
-                : priceUnavailableLabel(locale),
+                ? stationPriceSummary(locale, price, fuelPriceDate(s, fuel))
+                : lastKnown
+                  ? lastKnownPriceSummary(locale, lastKnown)
+                  : priceUnavailableLabel(locale),
             ].filter(Boolean).join(' · ');
             const anchor = {
               ...(href ? { href } : {}),

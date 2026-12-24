@@ -313,14 +313,24 @@
       "it": [
         "unterassistent-pj-m-w-d-chirurgie-ameos-einsiedeln",
         "sub-assistante-chirurgia-pj-m-f-d-ameos-schweiz-einsiedeln",
-        "chirurgie-sous-assistante-pj-h-f-d-ameos-schweiz-einsiedeln"
+        "chirurgie-sous-assistante-pj-h-f-d-ameos-schweiz-einsiedeln",
+        "chirurgia-subassista-pj-m-f-d-ameos-schweiz-einsiedeln",
+        "chirurgie-sous-assistante-pj-m-f-d-ameos-schweiz-einsiedeln"
       ],
       "en": [
-        "unterassistent-pj-m-w-d-chirurgie-ameos-einsiedeln"
+        "unterassistent-pj-m-w-d-chirurgie-ameos-einsiedeln",
+        "chirurgia-subassista-pj-m-f-d-ameos-schweiz-einsiedeln",
+        "chirurgie-sous-assistante-pj-m-f-d-ameos-schweiz-einsiedeln"
       ],
       "fr": [
         "chirurgie-sous-assistante-pj-h-f-d-ameos-schweiz-einsiedeln",
-        "unterassistent-pj-m-w-d-chirurgie-ameos-einsiedeln"
+        "unterassistent-pj-m-w-d-chirurgie-ameos-einsiedeln",
+        "chirurgia-subassista-pj-m-f-d-ameos-schweiz-einsiedeln",
+        "chirurgie-sous-assistante-pj-m-f-d-ameos-schweiz-einsiedeln"
+      ],
+      "de": [
+        "chirurgia-subassista-pj-m-f-d-ameos-schweiz-einsiedeln",
+        "chirurgie-sous-assistante-pj-m-f-d-ameos-schweiz-einsiedeln"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -382,13 +392,27 @@
     "previousSlugsByLocale": {
       "it": [
         "unterassistent-pj-m-w-d-innere-medizin-ameos-einsiedeln",
-        "unterassistent-pj-m-w-d-innere-medizin-ameos-schweiz-einsiedeln"
+        "unterassistent-pj-m-w-d-innere-medizin-ameos-schweiz-einsiedeln",
+        "sub-assistante-pj-m-f-d-medicina-interna-ameos-schweiz-einsiedeln",
+        "sub-assistant-pj-m-f-d-internal-medicine-ameos-schweiz-einsiedeln",
+        "sous-assistant-pj-m-f-d-medecine-interne-ameos-schweiz-einsiedeln"
       ],
       "en": [
-        "unterassistent-pj-m-w-d-innere-medizin-ameos-schweiz-einsiedeln"
+        "unterassistent-pj-m-w-d-innere-medizin-ameos-schweiz-einsiedeln",
+        "sub-assistante-pj-m-f-d-medicina-interna-ameos-schweiz-einsiedeln",
+        "sub-assistant-pj-m-f-d-internal-medicine-ameos-schweiz-einsiedeln",
+        "sous-assistant-pj-m-f-d-medecine-interne-ameos-schweiz-einsiedeln"
       ],
       "fr": [
-        "unterassistent-pj-m-w-d-innere-medizin-ameos-schweiz-einsiedeln"
+        "unterassistent-pj-m-w-d-innere-medizin-ameos-schweiz-einsiedeln",
+        "sub-assistante-pj-m-f-d-medicina-interna-ameos-schweiz-einsiedeln",
+        "sub-assistant-pj-m-f-d-internal-medicine-ameos-schweiz-einsiedeln",
+        "sous-assistant-pj-m-f-d-medecine-interne-ameos-schweiz-einsiedeln"
+      ],
+      "de": [
+        "sub-assistante-pj-m-f-d-medicina-interna-ameos-schweiz-einsiedeln",
+        "sub-assistant-pj-m-f-d-internal-medicine-ameos-schweiz-einsiedeln",
+        "sous-assistant-pj-m-f-d-medecine-interne-ameos-schweiz-einsiedeln"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -517,6 +541,9 @@
       "fr": [
         "fachperson-m-w-d-gesundheit-imcu-ameos-einsiedeln-040f98bc",
         "fachperson-m-w-d-gesundheit-imcu-ameos-einsiedeln"
+      ],
+      "de": [
+        "fachperson-m-w-d-gesundheit-imcu-ameos-einsiedeln-040f98bc"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -605,7 +632,8 @@
       "de": [
         "dipl-rettungssanitater-m-w-d-ameos-einsiedeln-c557a747",
         "dipl-rettungssanitater-m-w-d-ameos-einsiedeln-34894d0e",
-        "dipl-rettungssanitater-m-w-d-ameos-einsiedeln-60796331"
+        "dipl-rettungssanitater-m-w-d-ameos-einsiedeln-60796331",
+        "dipl-rettungssanitater-m-w-d-ameos-einsiedeln-310e4e8e"
       ],
       "fr": [
         "dipl-rettungssanitater-m-w-d-ameos-einsiedeln-310e4e8e",
@@ -864,6 +892,9 @@
       "fr": [
         "sozialarbeiter-m-w-d-in-der-klinischen-sozialberatung-ameos-brunnen-31218fe2",
         "sozialarbeiter-m-w-d-in-der-klinischen-sozialberatung-ameos-brunnen"
+      ],
+      "de": [
+        "sozialarbeiter-m-w-d-in-der-klinischen-sozialberatung-ameos-brunnen-31218fe2"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -3597,6 +3628,9 @@
       "fr": [
         "eidgenossisch-anerkannter-psychotherapeut-m-w-d-ameos-brunnen-8f1f9913",
         "eidgenossisch-anerkannter-psychotherapeut-m-w-d-ameos-brunnen"
+      ],
+      "de": [
+        "eidgenossisch-anerkannter-psychotherapeut-m-w-d-ameos-brunnen-8f1f9913"
       ]
     },
     "postalCode": "6440",
@@ -6086,21 +6120,29 @@
         "codice-medico-m-f-d-ameos-schweiz-einsiedeln",
         "medical-coder-m-f-d-ameos-schweiz-einsiedeln",
         "medizinischer-kodierer-m-w-d-ameos-einsiedeln",
-        "codeur-medical-m-f-d-ameos-schweiz-einsiedeln"
+        "codeur-medical-m-f-d-ameos-schweiz-einsiedeln",
+        "projektleiter-m-w-d-ameos-schweiz-einsiedeln-ab4e07",
+        "projektleiter-m-m-j-ameos-schweiz-einsiedeln-ab4e07"
       ],
       "en": [
         "medizinischen-masseur-m-w-d-ameos-einsiedeln",
         "medical-coder-m-f-d-ameos-schweiz-einsiedeln",
-        "medizinischer-kodierer-m-w-d-ameos-einsiedeln"
+        "medizinischer-kodierer-m-w-d-ameos-einsiedeln",
+        "projektleiter-m-w-d-ameos-schweiz-einsiedeln-ab4e07",
+        "projektleiter-m-m-j-ameos-schweiz-einsiedeln-ab4e07"
       ],
       "fr": [
         "medizinischen-masseur-m-w-d-ameos-einsiedeln",
         "masseur-medical-m-f-d-ameos-schweiz-einsiedeln",
         "codeur-medical-m-f-d-ameos-schweiz-einsiedeln",
-        "medizinischer-kodierer-m-w-d-ameos-einsiedeln"
+        "medizinischer-kodierer-m-w-d-ameos-einsiedeln",
+        "projektleiter-m-w-d-ameos-schweiz-einsiedeln-ab4e07",
+        "projektleiter-m-m-j-ameos-schweiz-einsiedeln-ab4e07"
       ],
       "de": [
-        "medizinischer-kodierer-m-w-d-ameos-einsiedeln"
+        "medizinischer-kodierer-m-w-d-ameos-einsiedeln",
+        "projektleiter-m-w-d-ameos-schweiz-einsiedeln-ab4e07",
+        "projektleiter-m-m-j-ameos-schweiz-einsiedeln-ab4e07"
       ]
     },
     "postalCode": "8840",
@@ -6392,16 +6434,20 @@
         "lehrstelle-fur-kaufleute-efz-m-w-d-ameos-einsiedeln",
         "apprenticeship-for-merchants-efz-m-f-d-ameos-schweiz-einsiedeln",
         "apprentissage-des-marchands-efz-m-f-d-ameos-schweiz-einsiedeln",
-        "apprendistato-im-bereich-kv-m-w-d-ameos-schweiz-einsiedeln"
+        "apprendistato-im-bereich-kv-m-w-d-ameos-schweiz-einsiedeln",
+        "apprentissage-par-cv-m-f-d-ameos-schweiz-einsiedeln"
       ],
       "en": [
-        "lehrstelle-fur-kaufleute-efz-m-w-d-ameos-einsiedeln"
+        "lehrstelle-fur-kaufleute-efz-m-w-d-ameos-einsiedeln",
+        "apprentissage-par-cv-m-f-d-ameos-schweiz-einsiedeln"
       ],
       "fr": [
-        "lehrstelle-fur-kaufleute-efz-m-w-d-ameos-einsiedeln"
+        "lehrstelle-fur-kaufleute-efz-m-w-d-ameos-einsiedeln",
+        "apprentissage-par-cv-m-f-d-ameos-schweiz-einsiedeln"
       ],
       "de": [
-        "lehrstelle-im-bereich-kv-m-w-d-ameos-einsiedeln"
+        "lehrstelle-im-bereich-kv-m-w-d-ameos-einsiedeln",
+        "apprentissage-par-cv-m-f-d-ameos-schweiz-einsiedeln"
       ]
     },
     "postalCode": "8840",
@@ -6994,13 +7040,19 @@
     ],
     "previousSlugsByLocale": {
       "it": [
-        "kuchenhilfe-m-w-d-ameos-einsiedeln"
+        "kuchenhilfe-m-w-d-ameos-einsiedeln",
+        "kuchenhilfe-m-w-d-ameos-schweiz-einsiedeln"
       ],
       "en": [
-        "kuchenhilfe-m-w-d-ameos-einsiedeln"
+        "kuchenhilfe-m-w-d-ameos-einsiedeln",
+        "kuchenhilfe-m-w-d-ameos-schweiz-einsiedeln"
       ],
       "fr": [
-        "kuchenhilfe-m-w-d-ameos-einsiedeln"
+        "kuchenhilfe-m-w-d-ameos-einsiedeln",
+        "kuchenhilfe-m-w-d-ameos-schweiz-einsiedeln"
+      ],
+      "de": [
+        "kuchenhilfe-m-w-d-ameos-schweiz-einsiedeln"
       ]
     },
     "postalCode": "8840",

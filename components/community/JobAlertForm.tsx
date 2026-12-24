@@ -10,7 +10,7 @@ import { useTranslation } from '@/services/i18n';
 import type { Locale } from '@/services/i18n';
 import { Bell, BellRing, Trash2, ChevronDown, ChevronUp, Loader2, Pencil } from 'lucide-react';
 import type { JobAlert, JobAlertConfig } from '@/services/jobAlertService';
-import { listCantonOptions, getCantonLabel, CANTON_CODES, type CantonLocale } from '@/services/cantonList';
+import { listCantonOptions, getCantonLabel, frenchCantonNoun, CANTON_CODES, type CantonLocale } from '@/services/cantonList';
 import { ABOVE_MOBILE_NAV_BOTTOM } from '@/components/shared/mobileNavClearance';
 import { consumeJobAlertOpen } from '@/services/jobAlertOpenSignal';
 import {
@@ -395,6 +395,34 @@ export default function JobAlertForm({
   }
   return Array.from(byKey.values());
  }, [initialLocations, selectedLocations]);
+
+ // «mestiere città» in the keyword: the button names both and says what the
+ // sender does with them. The town list is heavy, so it loads with the open form.
+ const [placeOfferModule, setPlaceOfferModule] = useState<typeof import('@/services/jobAlertPlaceOffer') | null>(null);
+ const wantsPlaceOffer = expanded && keyword.trim().length > 0;
+ useEffect(() => {
+  if (!wantsPlaceOffer || placeOfferModule) return;
+  let cancelled = false;
+  import('@/services/jobAlertPlaceOffer')
+   .then((module) => { if (!cancelled) setPlaceOfferModule(module); })
+   .catch(() => { /* the generic button stays */ });
+  return () => { cancelled = true; };
+ }, [wantsPlaceOffer, placeOfferModule]);
+ const placeCopy = useMemo(() => {
+  // A town picked under «Zona» is a hard filter: no «town first» promise then.
+  if (!wantsPlaceOffer || !placeOfferModule || selectedLocations.length > 0) return null;
+  const offer = placeOfferModule.readAlertPlaceOffer(keyword, selectedCantons, typedLocale);
+  if (!offer) return null;
+  const { role, town } = offer;
+  const canton = getCantonLabel(offer.canton, typedLocale);
+  const fit = (text: string) => placeOfferModule.fitPlacePrepositions(typedLocale, text, town);
+  return {
+   cta: fit(t('jobAlert.createForPlace', { role, town })),
+   hint: fit(offer.canton === 'TI'
+    ? t('jobAlert.placeHintTicino', { town })
+    : t('jobAlert.placeHintCanton', { town, canton: typedLocale === 'fr' ? frenchCantonNoun(canton) : canton })),
+  };
+ }, [wantsPlaceOffer, placeOfferModule, selectedLocations, keyword, selectedCantons, typedLocale, t]);
 
  // Issue 10529 — the board's always-available utility card has two view
  // classes. An explicit search keyword is actionable funnel context; the
@@ -840,10 +868,17 @@ export default function JobAlertForm({
  ) : (
  <Bell className="w-4 h-4" />
  )}
- {authUser
+ {placeCopy
+ ? placeCopy.cta
+ : authUser
  ? (t('jobAlert.create') || 'Crea alert')
  : (t('jobAlert.loginRequired') || 'Accedi per creare un alert')}
  </button>
+ {placeCopy && (
+ <p data-testid="job-alert-place-hint" className="text-xs text-subtle">
+ {placeCopy.hint}
+ </p>
+ )}
 
  {/* Issue 9575: the pending intent could not be stored, so no automatic
  replay will happen after sign-in. Say it, keep the typed criteria,

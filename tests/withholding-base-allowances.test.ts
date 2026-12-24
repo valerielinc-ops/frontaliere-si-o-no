@@ -42,23 +42,23 @@ describe('base imponibile = lordo + assegni familiari', () => {
   });
 
   it('PayslipSimulator: aliquota della riga di lordo + 2.580, non del solo lordo', () => {
-    expect(getWithholdingRate(60000, 'single', 1)).toBe(official('U1', 62580));
-    expect(getWithholdingRate(60000, 'single', 1)).not.toBe(official('U1', 60000));
-    expect(getWithholdingRate(60000, 'married', 1)).toBe(official('S1', 62580));
+    expect(getWithholdingRate(60000, 'single', 1, 2026)).toBe(official('U1', 62580));
+    expect(getWithholdingRate(60000, 'single', 1, 2026)).not.toBe(official('U1', 60000));
+    expect(getWithholdingRate(60000, 'married', 1, 2026)).toBe(official('S1', 62580));
   });
 
   it('BonusCalculator: aliquota della riga di lordo + 2.580, non del solo lordo', () => {
-    expect(estimateSwissWithholding(60000, false, 1)).toBe(official('U1', 62580));
-    expect(estimateSwissWithholding(60000, false, 1)).not.toBe(official('U1', 60000));
-    expect(estimateSwissWithholding(60000, true, 1)).toBe(official('S1', 62580));
+    expect(estimateSwissWithholding(60000, false, 1, 2026)).toBe(official('U1', 62580));
+    expect(estimateSwissWithholding(60000, false, 1, 2026)).not.toBe(official('U1', 60000));
+    expect(estimateSwissWithholding(60000, true, 1, 2026)).toBe(official('S1', 62580));
   });
 
   it('senza figli la base e\' il solo lordo e i due calcolatori coincidono col motore', () => {
-    expect(getWithholdingRate(60000, 'single', 0)).toBe(official('R0', 60000));
-    expect(estimateSwissWithholding(60000, false, 0)).toBe(official('R0', 60000));
+    expect(getWithholdingRate(60000, 'single', 0, 2026)).toBe(official('R0', 60000));
+    expect(estimateSwissWithholding(60000, false, 0, 2026)).toBe(official('R0', 60000));
     const r = calculateSimulation({ ...DEFAULT_INPUTS, annualIncomeCHF: 60000, children: 1, maritalStatus: 'SINGLE', spouseWorks: false, frontierWorkerType: 'NEW', distanceZone: 'WITHIN_20KM' } as never);
     const line = r.itResident.breakdown.find((b) => b.label.startsWith('calc.sourceCHPartial|'))!;
-    expect(-line.amount).toBeCloseTo(62580 * getWithholdingRate(60000, 'single', 1), 6);
+    expect(-line.amount).toBeCloseTo(62580 * getWithholdingRate(60000, 'single', 1, 2026), 6);
   });
 });
 
