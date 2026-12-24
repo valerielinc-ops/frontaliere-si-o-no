@@ -3,6 +3,7 @@
  * crawl. scripts/lib/slug-registry-corrections.mjs is the one way to change a
  * pin, and these tests run the real load → merge → harden path on it.
  */
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -78,6 +79,27 @@ describe('applySlugRegistryCorrections', () => {
       for (const slot of slots) expect(wrong.has(slot!.to)).toBe(false);
     }
   });
+});
+
+describe('writers that parse the registry themselves', () => {
+  it('clean-registry-source-copies --apply writes the corrected values back', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'slug-corrections-'));
+    tmpDirs.push(dir);
+    const registryPath = path.join(dir, 'slug-registry.json');
+    const [listed] = SLUG_REGISTRY_CORRECTIONS;
+    const wrong = [listed.locales.it!.from].flat()[0];
+    fs.writeFileSync(registryPath, JSON.stringify({
+      [listed.key]: { canonicalSlug: wrong, slugByLocale: { it: wrong } },
+    }));
+
+    execFileSync(process.execPath, ['scripts/clean-registry-source-copies.mjs', '--apply'], {
+      env: { ...process.env, SLUG_REGISTRY_PATH_OVERRIDE: registryPath },
+      stdio: 'pipe',
+    });
+
+    const saved = JSON.parse(fs.readFileSync(registryPath, 'utf-8'));
+    expect(saved[listed.key].slugByLocale.it).toBe(listed.locales.it!.to);
+  }, 60_000);
 });
 
 describe('a corrected pin through the crawl path', () => {
