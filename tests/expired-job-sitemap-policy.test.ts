@@ -14,6 +14,7 @@ import {
 } from '../build-plugins/shared/expiredJobIndexPolicy';
 import {
   EXPIRED_JOB_SITEMAP_GRACE_DAYS,
+  expiredJobAddressLocales,
   expiredJobCurrentLocales,
   expiredJobListableLocales,
   expiredJobSitemapLocales,
@@ -150,6 +151,34 @@ describe('the current address without an Italian page', () => {
       expect(sorted(expiredJobListableLocales<L>({ itAnchored: false, indexable, candidates, current })))
         .toEqual(sorted(new Set([...indexable].filter((l) => candidates.has(l) && current.has(l)))));
     }
+  });
+});
+
+describe('former addresses of a closed job (owner decision 2026-12-24)', () => {
+  const record = { slug: 'impiegato-acme-lugano', slugByLocale: { en: 'clerk-acme-lugano' } };
+  const listed = (slugs: Record<L, string>, from: typeof record | { slug?: string } | null = record) => {
+    const paths = Object.fromEntries(Object.entries(slugs).map(([locale, slug]) => [locale, `/${locale}/x/${slug}/`])) as Record<L, string>;
+    return sorted(expiredJobAddressLocales<L>(from, ALL, expiredJobCurrentLocales<L>(from, paths)));
+  };
+  const every = (slug: string) => ({ it: slug, en: slug, de: slug, fr: slug });
+
+  it('keeps the address the job has today, language by language', () => {
+    expect(listed({ ...every('impiegato-acme-lugano'), en: 'clerk-acme-lugano' })).toEqual(['de', 'en', 'fr', 'it']);
+  });
+
+  it('leaves out an earlier slug, and in one language the slug of another', () => {
+    expect(listed(every('office-worker-acme-lugano'))).toEqual([]);
+    expect(listed(every('impiegato-acme-lugano'))).toEqual(['de', 'fr', 'it']);
+    expect(listed(every('clerk-acme-lugano'))).toEqual(['en']);
+  });
+
+  it('leaves an address as it was when no record says what the current one is', () => {
+    expect(listed(every('office-worker-acme-lugano'), null)).toEqual(['de', 'en', 'fr', 'it']);
+    expect(listed(every('office-worker-acme-lugano'), {})).toEqual(['de', 'en', 'fr', 'it']);
+  });
+
+  it('never adds a language', () => {
+    expect(sorted(expiredJobAddressLocales<L>(record, new Set<L>(['de']), new Set<L>(['de', 'fr'])))).toEqual(['de']);
   });
 });
 
