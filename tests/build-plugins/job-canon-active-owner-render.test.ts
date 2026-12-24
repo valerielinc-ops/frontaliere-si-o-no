@@ -7,6 +7,7 @@ import { captureJobCanonActiveOwners, jobCanonOwnerHandoff } from '../../build-p
 import { buildCanonicalJobDetailPath } from '../../build-plugins/shared/jobDetailPath';
 import { writeAllKnownJobSlugs } from '../../scripts/lib/all-known-job-slugs-store.mjs';
 import { makeKey, saveWinners } from '../../services/previousSlugWinners';
+import { jobCanonV2ShardKey } from '../../services/jobSlugShards';
 
 vi.mock('../../build-plugins/shared/cantonSection', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../../build-plugins/shared/cantonSection')>();
@@ -114,6 +115,74 @@ it('writes the admitted exact bridge and the exact restored archive in the stock
     expect(archiveHtml).toContain(archived.title);
     expect(archiveHtml).not.toContain(archiveRival.title);
   } finally {
+    vi.unstubAllEnvs();
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+}, 300_000);
+
+it('leaves unwritten exactly the master-slug addresses that the job-canon map redirects', async () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'job-master-redirect-'));
+  const data = path.join(root, 'data');
+  const dist = path.join(root, 'dist');
+  // Neither URL names a single posting, so no physical copy is written at the
+  // master slug. The second master slug names a trade its record no longer has.
+  const careers = (id: string, master: string, current: string) => ({
+    ...preparedJob(id, master, `https://careers.example/open-positions/${id}.pdf`, 'Sachbearbeiter Dossiers'),
+    titleByLocale: { it: 'Impiegato dossier', de: 'Sachbearbeiter Dossiers' },
+    slugByLocale: { it: master, de: current, en: 'en-' + current, fr: 'fr-' + current },
+  });
+  const redirected = careers('careers-dossier', 'impiegato-dossier-bern', 'sachbearbeiter-dossiers-bern');
+  const kept = careers('careers-other', 'contabile-bern', 'sachbearbeiter-archiv-bern');
+  const source = 'a'.repeat(40);
+  const generation = '123456789';
+  try {
+    fs.mkdirSync(data);
+    fs.mkdirSync(dist);
+    fs.symlinkSync(path.resolve('scripts'), path.join(root, 'scripts'), 'dir');
+    fs.copyFileSync(path.resolve('data/canton-url-slugs.json'), path.join(data, 'canton-url-slugs.json'));
+    fs.writeFileSync(path.join(dist, 'index.html'),
+      '<!doctype html><html><head><script type="module" src="/assets/index-test.js"></script></head><body><div id="root"></div></body></html>');
+    fs.writeFileSync(path.join(data, 'jobs.json'), JSON.stringify([redirected, kept]));
+    // The registry still names the Ticino section: the self-heal writes a page
+    // there unless the address is redirected. A registry path in the job's own
+    // canton is already left to the Worker.
+    const registered = (slug: string) => buildCanonicalJobDetailPath('de', 'TI', slug);
+    writeAllKnownJobSlugs({
+      [redirected.slug]: { de: registered(redirected.slug) },
+      [kept.slug]: { de: registered(kept.slug) },
+    }, root);
+    const raw = path.join(root, 'source-fixture.json');
+    fs.writeFileSync(raw, JSON.stringify([redirected, kept]));
+    const snapshot = captureJobCanonActiveOwners([raw], source, generation, 'b'.repeat(40));
+    fs.writeFileSync(path.join(root, jobCanonOwnerHandoff), snapshot);
+    vi.stubEnv('BUILD_LOCALE', '');
+    vi.stubEnv('GITHUB_SHA', source);
+    vi.stubEnv('DEPLOY_BUILD_ID', generation);
+    vi.stubEnv('JOB_CANON_ACTIVE_OWNER_REQUIRED', '1');
+    vi.stubEnv('JOB_CANON_ACTIVE_OWNER_SHA256', createHash('sha256').update(snapshot).digest('hex'));
+    const logs: string[] = [];
+    const log = vi.spyOn(console, 'log').mockImplementation((...args) => { logs.push(args.join(' ')); });
+    const { employerProfilePagesPlugin } = await import('../../build-plugins/employerProfilePagesPlugin');
+    const { localeJobsSplitPlugin } = await import('../../build-plugins/localeJobsSplitPlugin');
+    const { jobsSeoPagesPlugin } = await import('../../build-plugins/jobsSeoPagesPlugin');
+    const { jobCanonRedirectMapPlugin } = await import('../../build-plugins/jobCanonRedirectMapPlugin');
+    await (employerProfilePagesPlugin(root).closeBundle as () => Promise<void>)();
+    (localeJobsSplitPlugin(root).closeBundle as () => void)();
+    await (jobsSeoPagesPlugin(root).closeBundle as () => Promise<void>)();
+    await (jobCanonRedirectMapPlugin(root).closeBundle as () => Promise<void>)();
+    log.mockRestore();
+    const written = (slug: string): boolean => fs.existsSync(path.join(dist, registered(slug), 'index.html'));
+    const published = (slug: string): string | undefined => {
+      const shard = path.join(dist, 'job-canon/v2', jobCanonV2ShardKey(slug) + '.json');
+      return fs.existsSync(shard) ? JSON.parse(fs.readFileSync(shard, 'utf8'))[slug]?.alias?.de : undefined;
+    };
+    expect([written(redirected.slug), published(redirected.slug)]).toEqual([false, route(redirected.slugByLocale.de)]);
+    expect([written(kept.slug), published(kept.slug)]).toEqual([true, undefined]);
+    expect(logs.filter((line) => line.includes('master-slug redirects:'))).toEqual([
+      expect.stringMatching(/planned=3 self-heal stubs skipped=1$/),
+    ]);
+  } finally {
+    vi.restoreAllMocks();
     vi.unstubAllEnvs();
     fs.rmSync(root, { recursive: true, force: true });
   }

@@ -74,7 +74,7 @@ function sameOwner(a: Owner, b: Owner): boolean {
 
 // Owner evidence requires an explicit canton. The rendering resolver also
 // accepts more inputs, but inferred locations and truncated names are not proof.
-function explicitCantonScope(canton: unknown): string | null {
+export function explicitCantonScope(canton: unknown): string | null {
   if (typeof canton !== 'string' || !canton.trim()) return null;
   const scope = resolveCantonGroup(canton);
   return scope && ALL_CANTON_CODES.includes(scope) ? scope : null;

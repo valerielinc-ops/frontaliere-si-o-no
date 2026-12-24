@@ -236,6 +236,7 @@ import {
 import { stableJobId } from './shared/stableJobId.mjs';
 import { bindJobCanonActiveOwnerAdmission, loadJobCanonSourceOwners, type JobCanonAliasAdmission } from './shared/jobCanonActiveOwners';
 import { loadExactVacancyClaims, stampExactVacancyDestination } from './shared/jobCanonExactVacancyPaths';
+import { masterSlugRedirectKey, planMasterSlugRedirects, routePolicySlugs, type MasterSlugRedirect } from './shared/masterSlugRedirects';
 import { filterFastLaneHubInventory } from './shared/fastLaneHubInventory';
 import {
   computeJobsSeoEmitterFingerprints,
@@ -538,7 +539,7 @@ import {
  resolveJobsSeoPagesFlushed,
  shouldAwaitLocaleJobsSplitFlushed,
 } from './shared/buildSignals';
-import { registerJobsSeoPagesProducer, setExpiredOffensiveAliases, setExpiredRoutePrefixes, setPreviousJobAliasAdmission } from './shared/buildSignals';
+import { registerJobsSeoPagesProducer, setExpiredOffensiveAliases, setExpiredRoutePrefixes, setMasterSlugRedirects, setPreviousJobAliasAdmission } from './shared/buildSignals';
 import { createPreviousJobAliasOwnership } from './shared/previousJobAliasOwnership';
 import { getTiHubLatestJobsBlocks, setActiveJobSitemapLocs, setExpiredArchiveRows, setEmittedJobCategoryHubLocs, setHomeNewJobsBlocks, setJobSitemapAllowlist, setTiHubLatestJobsBlocks } from './shared/buildSignals';
 import { renderHomeNewJobsBlock, selectHomeNewJobs } from './shared/homeNewJobs';
@@ -2079,6 +2080,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  let expiredSliceOverflow: ExpiredSliceOverflow<ExpiredArchiveRecordWithIdentity> | undefined;
  // A previous generation's ledger must never reach the job-canon map.
  setExpiredRoutePrefixes(null);
+ setMasterSlugRedirects(null);
  setExpiredOffensiveAliases(null);
  setPreviousJobAliasAdmission();
  try {
@@ -15340,6 +15342,28 @@ ${staticAnalyticsHtml}
    || activeJobPagePathsForManifest.has(route.slice(0, -1)),
  );
 
+ // Old master-slug addresses with no page copy: redirected by the job-canon
+ // map and left unwritten by the self-heal below. Planned before any
+ // BUILD_LOCALE filter, so every shard agrees with the map owner.
+ let masterSlugRedirects = new Map<string, MasterSlugRedirect>();
+ if (!options.fastLane && sourceOwners && activeOwnerAdmission) {
+  const policySlugs = routePolicySlugs(rootDir);
+  masterSlugRedirects = planMasterSlugRedirects(activeBridgeJobs, {
+   admitsPhysicalBridge: sourceOwners.admitsPhysicalBridge,
+   admits: (locale, slug, target) => activeOwnerAdmission(locale, slug, target)
+    && previousAliasOwnership.admitWorkerDestination(locale, slug, target),
+   isRendered: (route) => activeJobPagePathsForManifest.has(route)
+    || activeJobPagePathsForManifest.has(route.slice(0, -1)),
+   isExcluded: (locale, slug) => RESERVED_HUB_SLUGS.has(slug)
+    || isCompanyHubNamespaceSlug(slug, locale)
+    || policySlugs.has(slug)
+    || expiredRouteLedger.has(expiredRouteLedgerKey(locale, slug))
+    || expiredOffensiveAliases.has(expiredRouteLedgerKey(locale, slug)),
+  });
+  setMasterSlugRedirects(masterSlugRedirects);
+ }
+ let masterSlugStubsSkipped = 0;
+
  // Resolve the same active bridge inventory consumed by PR-A before expired
  // soft-landings and self-heal run. Only exact Worker destinations may lose
  // their static output; uncertain paths remain full-content bridges.
@@ -18811,7 +18835,13 @@ ${staticAnalyticsHtml}
  // doesn't own (Fase 1c, same class as the bridge loops above). No-op in the
  // all-locale build (the it/main shard still heals every locale).
  if (!shouldEmitLocale(locale)) continue;
- // Already served from the edge dataset: without this check the loop would
+ // The job-canon map redirects this slug to its live page: a stub here
+// would answer 200 and shadow that redirect.
+if (masterSlugRedirects.has(masterSlugRedirectKey(locale, demandRouteSlug(relPath)))) {
+ masterSlugStubsSkipped++;
+ continue;
+}
+// Already served from the edge dataset: without this check the loop would
  // render over a million archive pages that the writer then drops.
  if (expiredJobEdgeStaticSkipPaths.has(withSlash(relPath))) continue;
  const absFile = np.join(distDir, relPath.replace(/^\//, ''), 'index.html');
@@ -18924,6 +18954,10 @@ ${staticAnalyticsHtml}
  if (skippedUnsafeDistPaths > 0) {
   console.warn(`[jobs-seo-pages] skipped ${skippedUnsafeDistPaths} paths with unsafe dist path segments`);
  }
+ console.log(
+  `[jobs-seo-pages] master-slug redirects: planned=${masterSlugRedirects.size} `
+  + `self-heal stubs skipped=${masterSlugStubsSkipped}`,
+ );
  nativeJobPrefixByLocaleAndSlug.clear();
  // #6134: issue #5864 (run 31798646143) e' morta "right after the self-heal
  // log line" senza un [mem] a dire con quanto heap ci era arrivata. Chiude
