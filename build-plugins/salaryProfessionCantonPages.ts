@@ -12,8 +12,8 @@
  * page (plan §4.3) is the NET-salary estimate (data/swiss-canton-tax-burden.json
  * via cantonNetSalaryBandForCode) and cross-canton context for the same
  * profession — not a re-print of the gross median already shown on the jobs page.
- * The modelled gross reference is `medianTi × cantonSalaryFactor` (same scaling mechanism as
- * salaryStatsChCantonPages), the jobs come from the same corpus aggregation.
+ * The modelled gross reference is `medianTi × cantonSalaryFactor`, the jobs come from the
+ * same corpus aggregation.
  *
  * Below-floor pairs get a noindex,follow bridge to the canton salary-stats hub
  * (renderSalaryStatsBridge) instead of a silent skip / hard 404, and the family

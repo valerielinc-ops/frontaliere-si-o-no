@@ -2,11 +2,11 @@
  * salaryStatsChCantonPages.ts — per-canton salary statistics SEO landings.
  *
  * Emits one static page per (canton, locale) at e.g. `/stipendi-zurigo/`,
- * `/en/salaries-zurich/`, … Each page presents the canton's salary level from
- * the official BFS LSE Grossregion median (data/swiss-canton-salary-index.json,
- * via build-plugins/shared/cantonSalaryIndex) plus sector/net bands scaled to
- * that canton, the canton-aware SEO prose + FAQ, and a CTA to the net-salary
- * calculator.
+ * `/en/salaries-zurich/`, … Every salary figure is a median the BFS publishes
+ * (LSE, Grossregion of the canton; shared/lseWages.generated.ts): total, by
+ * economic division and by professional position. Nothing is scaled or
+ * estimated, and each table names the Grossregion and its cantons. A net figure
+ * appears only for Ticino, from services/calculationService.ts.
  *
  * Plugin contract: apply 'build', enforce 'post', emit in closeBundle(),
  * distDir passed through. Pure/deterministic so output is stable.
@@ -37,8 +37,23 @@ import { resolveCantonSection, type CantonLocale } from './shared/cantonSection'
 import {
   NATIONAL_MEDIAN_MONTHLY,
   cantonMonthlyMedianChf,
-  cantonNetSalaryBandForCode,
+  CANTON_TO_GROSSREGION,
 } from './shared/cantonSalaryIndex';
+import {
+  LSE_WAGES,
+  lseSourceUrl,
+  DIVISION_LABELS,
+  POSITION_LABELS,
+  positionMedians,
+  regionLabel,
+  regionName,
+  isSingleCantonRegion,
+  sectorMedians,
+} from './shared/lseWages';
+import type { LseCell } from './shared/lseWages.generated';
+import { formatUpdatedDate } from './shared/humanDate';
+import { calculateSimulation } from '../services/calculationService';
+import { scenarioToInputs } from './salaryHubScenarios';
 import {
   SALARY_STATS_LOCALES,
   SALARY_STATS_CANTON_KEYS,
@@ -58,6 +73,8 @@ import {
   CARD_CLASS,
   STAT_TILE_LABEL_CLASS,
   STAT_TILE_VALUE_CLASS,
+  TABLE_HEAD_STYLE,
+  TABLE_CELL_STYLE,
   renderStatGrid,
   type StatTileTone,
 } from './shared/seoContentTokens';
@@ -137,134 +154,195 @@ const COMPARISON_COPY: Record<SalaryStatsLocale, ComparisonCopy> = {
 interface Copy {
   eyebrow: string;
   h1: (canton: string) => string;
-  lede: (canton: string, median: string) => string;
+  /** `region` is null when the Grossregion is the canton itself. */
+  lede: (canton: string, median: string, region: string | null) => string;
   tileMedianMonth: string;
   tileMedianYear: string;
   tileVsNational: string;
-  tileProfBand: string;
+  tileNational: string;
   sectorHeading: string;
   sectorCol: string;
-  sectorAnnual: string;
+  positionHeading: string;
+  positionCol: string;
+  monthCol: string;
+  yearCol: string;
+  regionLine: (label: string) => string;
+  basis: string;
+  limited: string;
+  source: (date: string) => string;
   netHeading: string;
-  netSingle: string;
-  netCouple: string;
+  netNew: string;
+  netOld: string;
+  netResident: string;
+  netPerYear: string;
+  netBasis: (gross: string) => string;
+  netUnavailable: (canton: string) => string;
   methodologyHeading: string;
-  methodology: (canton: string) => string;
+  /** `region` is null when the Grossregion is the canton itself. */
+  methodology: (canton: string, region: string | null) => string;
   cta: string;
   breadcrumbHome: string;
   breadcrumbCh: string;
   metaTitle: (canton: string) => string;
-  metaDesc: (canton: string, median: string) => string;
-  sectorIt: string;
-  sectorFinance: string;
-  sectorPharma: string;
-  sectorRetail: string;
+  metaDesc: (canton: string, median: string, wholeRegion: boolean) => string;
 }
 
 const COPY: Record<SalaryStatsLocale, Copy> = {
   it: {
     eyebrow: 'Statistiche salariali',
     h1: (c) => `Stipendi nel Canton ${c}`,
-    lede: (c, m) => `Stipendio mediano lordo in ${c}: ${m}/mese (fonte BFS, rilevazione struttura salari).`,
+    lede: (c, m, r) =>
+      r
+        ? `Stipendio mediano lordo nella grande regione «${r}», di cui fa parte il Canton ${c}: ${m}/mese (UST, rilevazione della struttura dei salari LSE 2024).`
+        : `Stipendio mediano lordo in ${c}: ${m}/mese (UST, rilevazione della struttura dei salari LSE 2024).`,
     tileMedianMonth: 'Mediana lorda / mese',
     tileMedianYear: 'Mediana lorda / anno',
-    tileVsNational: 'vs media svizzera',
-    tileProfBand: 'Ruolo professionale (lordo/anno)',
-    sectorHeading: 'Stipendi per settore (stima per cantone)',
+    tileVsNational: 'vs mediana svizzera',
+    tileNational: 'Mediana svizzera / mese',
+    sectorHeading: 'Stipendi mediani per settore',
     sectorCol: 'Settore',
-    sectorAnnual: 'Lordo annuo indicativo',
-    netHeading: 'Netto mensile stimato',
-    netSingle: 'Single senza figli',
-    netCouple: 'Coppia, due figli',
+    positionHeading: 'Stipendi mediani per posizione professionale',
+    positionCol: 'Posizione',
+    monthCol: 'Lordo al mese',
+    yearCol: 'Lordo all’anno',
+    regionLine: (l) => `Grande regione (non il solo cantone) — ${l}.`,
+    basis: 'Mediane mensili lorde a tempo pieno (40 ore), con un dodicesimo della 13a: l’importo annuo è il mensile per 12, tredicesima inclusa.',
+    limited: 'Tra parentesi: valore con attendibilità statistica limitata secondo l’UST.',
+    source: (d) => `Fonte: UST, LSE 2024, dati estratti il ${d}`,
+    netHeading: 'Netto annuo stimato sulla mediana',
+    netNew: 'Nuovo frontaliere entro 20 km',
+    netOld: 'Vecchio frontaliere',
+    netResident: 'Residente con permesso B',
+    netPerYear: 'all’anno',
+    netBasis: (g) => `Calcolatore di questo sito, tariffe 2026, su ${g} lordi annui: 35 anni, single, senza figli; per il residente premio di cassa malati di 350 CHF al mese. Senza affitto e costo della vita.`,
+    netUnavailable: (c) => `Per il Canton ${c} non pubblichiamo un netto: il calcolatore del sito applica l’imposta alla fonte del Ticino.`,
     methodologyHeading: 'Metodologia e fonti',
-    methodology: (c) => `Le cifre per il Canton ${c} derivano dalla mediana salariale ufficiale della Grossregion BFS (Rilevazione svizzera della struttura dei salari, LSE 2024) a cui appartiene il cantone, scalata sui livelli settoriali. La mediana mensile lorda è standardizzata a tempo pieno (4⅓ settimane). Le stime settoriali e nette sono indicative; il netto reale dipende da imposta alla fonte cantonale, contributi sociali e accordo fiscale Italia-Svizzera 2024.`,
+    methodology: (c, r) => `Le cifre salariali di questa pagina sono mediane pubblicate dall’Ufficio federale di statistica (LSE 2024, settore privato e pubblico) ${r ? `per la grande regione a cui appartiene il Canton ${c} (${r})` : `per il Canton ${c}, che l’UST conta come grande regione a sé`}. Nessuna è stimata o scalata; le righe che l’UST non pubblica non compaiono. Sono mediane: metà dei posti è pagata di più e metà di meno.`,
     cta: 'Calcola il tuo netto frontaliere',
     breadcrumbHome: 'Home',
     breadcrumbCh: 'Svizzera',
     metaTitle: (c) => `Stipendi Canton ${c} 2026 — mediana e settori (dati BFS)`,
-    metaDesc: (c, m) => `Stipendi nel Canton ${c}: mediana lorda ${m}/mese, lordo annuo per settore e netto mensile stimato per frontalieri. Fonte BFS.`,
-    sectorIt: 'IT / Software',
-    sectorFinance: 'Banca / Finanza',
-    sectorPharma: 'Pharma',
-    sectorRetail: 'Commercio',
+    metaDesc: (c, m, region) =>
+      region
+        ? `Stipendi nel Canton ${c}: mediana della grande regione ${m}/mese, per settore e posizione. Dati UST LSE 2024.`
+        : `Stipendi nel Canton ${c}: mediana lorda ${m}/mese, per settore e posizione, e netto del frontaliere. UST LSE 2024.`,
   },
   en: {
     eyebrow: 'Salary statistics',
     h1: (c) => `Salaries in Canton ${c}`,
-    lede: (c, m) => `Median gross salary in ${c}: ${m}/month (source: BFS earnings structure survey).`,
+    lede: (c, m, r) =>
+      r
+        ? `Median gross salary in the «${r}» statistical region, which includes Canton ${c}: ${m}/month (BFS, earnings structure survey 2024).`
+        : `Median gross salary in ${c}: ${m}/month (BFS, earnings structure survey 2024).`,
     tileMedianMonth: 'Median gross / month',
     tileMedianYear: 'Median gross / year',
-    tileVsNational: 'vs Swiss average',
-    tileProfBand: 'Professional role (gross/year)',
-    sectorHeading: 'Salaries by sector (canton estimate)',
+    tileVsNational: 'vs Swiss median',
+    tileNational: 'Swiss median / month',
+    sectorHeading: 'Median salaries by sector',
     sectorCol: 'Sector',
-    sectorAnnual: 'Indicative annual gross',
-    netHeading: 'Estimated monthly net',
-    netSingle: 'Single, no children',
-    netCouple: 'Couple, two children',
+    positionHeading: 'Median salaries by professional position',
+    positionCol: 'Position',
+    monthCol: 'Gross per month',
+    yearCol: 'Gross per year',
+    regionLine: (l) => `Statistical region (not the canton alone) — ${l}.`,
+    basis: 'Gross monthly medians for full-time work (40 hours), including one twelfth of the 13th salary: the annual amount is the monthly one times 12, 13th salary included.',
+    limited: 'In parentheses: a value the BFS marks as of limited statistical reliability.',
+    source: (d) => `Source: BFS, LSE 2024, data extracted on ${d}`,
+    netHeading: 'Estimated annual net on the median',
+    netNew: 'New cross-border worker within 20 km',
+    netOld: 'Old-regime cross-border worker',
+    netResident: 'B-permit resident',
+    netPerYear: 'per year',
+    netBasis: (g) => `This site’s calculator, 2026 tariffs, on ${g} gross a year: age 35, single, no children; for the resident a health premium of CHF 350 a month. Rent and living costs not included.`,
+    netUnavailable: (c) => `We publish no net figure for Canton ${c}: the site calculator applies Ticino’s tax at source.`,
     methodologyHeading: 'Methodology and sources',
-    methodology: (c) => `Figures for Canton ${c} derive from the official BFS Grossregion salary median (Swiss earnings structure survey, LSE 2024) of the region the canton belongs to, scaled across sector levels. The monthly gross median is full-time standardized (4⅓ weeks). Sector and net estimates are indicative; the real net depends on cantonal source tax, social charges and the 2024 Italy-Switzerland tax agreement.`,
+    methodology: (c, r) => `The salary figures on this page are medians published by the Federal Statistical Office (LSE 2024, private and public sector) ${r ? `for the statistical region Canton ${c} belongs to (${r})` : `for Canton ${c}, which the BFS counts as a region of its own`}. None is estimated or scaled; rows the BFS does not publish are left out. They are medians: half of the jobs pay more and half pay less.`,
     cta: 'Calculate your cross-border net',
     breadcrumbHome: 'Home',
     breadcrumbCh: 'Switzerland',
     metaTitle: (c) => `Canton ${c} salaries 2026 — median and sectors (BFS data)`,
-    metaDesc: (c, m) => `Salaries in Canton ${c}: median gross ${m}/month, annual gross by sector and estimated monthly net for cross-border workers. Source BFS.`,
-    sectorIt: 'IT / Software',
-    sectorFinance: 'Banking / Finance',
-    sectorPharma: 'Pharma',
-    sectorRetail: 'Retail',
+    metaDesc: (c, m, region) =>
+      region
+        ? `Salaries in Canton ${c}: regional median ${m}/month, by sector and professional position. BFS LSE 2024 data.`
+        : `Salaries in Canton ${c}: median gross ${m}/month, by sector and position, plus cross-border net. BFS LSE 2024.`,
   },
   de: {
     eyebrow: 'Lohnstatistik',
     h1: (c) => `Löhne im Kanton ${c}`,
-    lede: (c, m) => `Medianlohn brutto im Kanton ${c}: ${m}/Monat (Quelle: BFS-Lohnstrukturerhebung).`,
+    lede: (c, m, r) =>
+      r
+        ? `Medianlohn brutto in der Grossregion «${r}», zu der der Kanton ${c} gehört: ${m}/Monat (BFS, Lohnstrukturerhebung 2024).`
+        : `Medianlohn brutto im Kanton ${c}: ${m}/Monat (BFS, Lohnstrukturerhebung 2024).`,
     tileMedianMonth: 'Median brutto / Monat',
     tileMedianYear: 'Median brutto / Jahr',
-    tileVsNational: 'vs Schweizer Schnitt',
-    tileProfBand: 'Fachrolle (brutto/Jahr)',
-    sectorHeading: 'Löhne nach Branche (Kantonsschätzung)',
+    tileVsNational: 'vs Schweizer Median',
+    tileNational: 'Schweizer Median / Monat',
+    sectorHeading: 'Medianlöhne nach Branche',
     sectorCol: 'Branche',
-    sectorAnnual: 'Indikativer Jahresbruttolohn',
-    netHeading: 'Geschätztes Monatsnetto',
-    netSingle: 'Alleinstehend, keine Kinder',
-    netCouple: 'Paar, zwei Kinder',
+    positionHeading: 'Medianlöhne nach beruflicher Stellung',
+    positionCol: 'Stellung',
+    monthCol: 'Brutto pro Monat',
+    yearCol: 'Brutto pro Jahr',
+    regionLine: (l) => `Grossregion (nicht der Kanton allein) — ${l}.`,
+    basis: 'Monatliche Bruttomediane für Vollzeit (40 Stunden), inklusive eines Zwölftels des 13. Monatslohns: Der Jahreswert ist der Monatswert mal 12, 13. Monatslohn inbegriffen.',
+    limited: 'In Klammern: Wert mit laut BFS eingeschränkter statistischer Aussagekraft.',
+    source: (d) => `Quelle: BFS, LSE 2024, Daten abgerufen am ${d}`,
+    netHeading: 'Geschätztes Jahresnetto beim Medianlohn',
+    netNew: 'Neuer Grenzgänger innerhalb von 20 km',
+    netOld: 'Grenzgänger nach altem Regime',
+    netResident: 'Ansässig mit B-Bewilligung',
+    netPerYear: 'pro Jahr',
+    netBasis: (g) => `Rechner dieser Website, Tarife 2026, bei ${g} brutto pro Jahr: 35 Jahre, ledig, keine Kinder; für Ansässige Krankenkassenprämie von 350 CHF pro Monat. Ohne Miete und Lebenshaltung.`,
+    netUnavailable: (c) => `Für den Kanton ${c} weisen wir kein Netto aus: Der Rechner der Website wendet die Tessiner Quellensteuer an.`,
     methodologyHeading: 'Methodik und Quellen',
-    methodology: (c) => `Die Werte für den Kanton ${c} leiten sich vom offiziellen BFS-Grossregion-Medianlohn (Lohnstrukturerhebung, LSE 2024) der Region ab, der der Kanton angehört, skaliert über die Branchenniveaus. Der monatliche Bruttomedian ist vollzeitstandardisiert (4⅓ Wochen). Branchen- und Nettoschätzungen sind indikativ; das reale Netto hängt von kantonaler Quellensteuer, Sozialabgaben und dem Steuerabkommen Italien-Schweiz 2024 ab.`,
+    methodology: (c, r) => `Die Lohnzahlen dieser Seite sind vom Bundesamt für Statistik veröffentlichte Mediane (LSE 2024, privater und öffentlicher Sektor) ${r ? `für die Grossregion, zu der der Kanton ${c} gehört (${r})` : `für den Kanton ${c}, den das BFS als eigene Grossregion führt`}. Keine ist geschätzt oder hochgerechnet; nicht veröffentlichte Zeilen fehlen. Es sind Mediane: Die Hälfte der Stellen ist höher, die Hälfte tiefer bezahlt.`,
     cta: 'Grenzgänger-Netto berechnen',
     breadcrumbHome: 'Home',
     breadcrumbCh: 'Schweiz',
     metaTitle: (c) => `Löhne Kanton ${c} 2026 — Median und Branchen (BFS-Daten)`,
-    metaDesc: (c, m) => `Löhne im Kanton ${c}: Medianbrutto ${m}/Monat, Jahresbrutto nach Branche und geschätztes Monatsnetto für Grenzgänger. Quelle BFS.`,
-    sectorIt: 'IT / Software',
-    sectorFinance: 'Bank / Finanzen',
-    sectorPharma: 'Pharma',
-    sectorRetail: 'Handel',
+    metaDesc: (c, m, region) =>
+      region
+        ? `Löhne im Kanton ${c}: Median der Grossregion ${m}/Monat, nach Branche und Stellung. BFS-Daten LSE 2024.`
+        : `Löhne im Kanton ${c}: Medianbrutto ${m}/Monat, nach Branche und Stellung, mit Grenzgänger-Netto. BFS LSE 2024.`,
   },
   fr: {
     eyebrow: 'Statistiques salariales',
     h1: (c) => `Salaires – ${c}`,
-    lede: (c, m) => `Salaire médian brut dans ${frenchTheCanton(c)} : ${m}/mois (source : OFS, enquête structure des salaires).`,
+    lede: (c, m, r) =>
+      r
+        ? `Salaire médian brut dans la grande région «${r}», dont fait partie ${frenchTheCanton(c)} : ${m}/mois (OFS, enquête sur la structure des salaires 2024).`
+        : `Salaire médian brut dans ${frenchTheCanton(c)} : ${m}/mois (OFS, enquête sur la structure des salaires 2024).`,
     tileMedianMonth: 'Médian brut / mois',
     tileMedianYear: 'Médian brut / an',
-    tileVsNational: 'vs moyenne suisse',
-    tileProfBand: 'Poste professionnel (brut/an)',
-    sectorHeading: 'Salaires par secteur (estimation cantonale)',
+    tileVsNational: 'vs médiane suisse',
+    tileNational: 'Médiane suisse / mois',
+    sectorHeading: 'Salaires médians par secteur',
     sectorCol: 'Secteur',
-    sectorAnnual: 'Brut annuel indicatif',
-    netHeading: 'Net mensuel estimé',
-    netSingle: 'Célibataire, sans enfants',
-    netCouple: 'Couple, deux enfants',
+    positionHeading: 'Salaires médians par position professionnelle',
+    positionCol: 'Position',
+    monthCol: 'Brut par mois',
+    yearCol: 'Brut par an',
+    regionLine: (l) => `Grande région (pas le seul canton) — ${l}.`,
+    basis: 'Médianes mensuelles brutes à plein temps (40 heures), avec un douzième du 13e salaire : le montant annuel est le mensuel multiplié par 12, 13e compris.',
+    limited: 'Entre parenthèses : valeur dont la fiabilité statistique est limitée selon l’OFS.',
+    source: (d) => `Source : OFS, ESS 2024, données extraites le ${d}`,
+    netHeading: 'Net annuel estimé sur la médiane',
+    netNew: 'Nouveau frontalier à moins de 20 km',
+    netOld: 'Frontalier sous l’ancien régime',
+    netResident: 'Résident avec permis B',
+    netPerYear: 'par an',
+    netBasis: (g) => `Calculateur de ce site, barèmes 2026, sur ${g} bruts par an : 35 ans, célibataire, sans enfant ; pour le résident, prime maladie de 350 CHF par mois. Hors loyer et coût de la vie.`,
+    netUnavailable: (c) => `Nous ne publions pas de net pour ${frenchTheCanton(c)} : le calculateur du site applique l’impôt à la source du Tessin.`,
     methodologyHeading: 'Méthodologie et sources',
-    methodology: (c) => `Les chiffres du ${frenchCantonNoun(c)} dérivent du salaire médian officiel OFS de la grande région (enquête sur la structure des salaires, LSE 2024) à laquelle appartient le canton, mis à l'échelle des niveaux sectoriels. Le médian mensuel brut est standardisé à plein temps (4⅓ semaines). Les estimations sectorielles et nettes sont indicatives ; le net réel dépend de l'impôt à la source cantonal, des charges sociales et de l'accord fiscal Italie-Suisse 2024.`,
+    methodology: (c, r) => `Les salaires de cette page sont des médianes publiées par l’Office fédéral de la statistique (ESS 2024, secteurs privé et public) ${r ? `pour la grande région à laquelle appartient ${frenchTheCanton(c)} (${r})` : `pour ${frenchTheCanton(c)}, que l’OFS traite comme une grande région à part entière`}. Aucune n’est estimée ni extrapolée ; les lignes non publiées par l’OFS sont absentes. Ce sont des médianes : la moitié des postes est payée davantage, l’autre moitié moins.`,
     cta: 'Calculez votre net frontalier',
     breadcrumbHome: 'Accueil',
     breadcrumbCh: 'Suisse',
     metaTitle: (c) => `Salaires canton ${c} 2026 — médian et secteurs (données OFS)`,
-    metaDesc: (c, m) => `Salaires dans ${frenchTheCanton(c)} : médian brut ${m}/mois, brut annuel par secteur et net mensuel estimé pour frontaliers. Source OFS.`,
-    sectorIt: 'IT / Software',
-    sectorFinance: 'Banque / Finance',
-    sectorPharma: 'Pharma',
-    sectorRetail: 'Commerce',
+    metaDesc: (c, m, region) =>
+      region
+        ? `Salaires dans ${frenchTheCanton(c)} : médiane de la grande région ${m}/mois, par secteur et position. OFS 2024.`
+        : `Salaires dans ${frenchTheCanton(c)} : médian brut ${m}/mois, par secteur et position, et net frontalier. OFS 2024.`,
   },
 };
 
@@ -301,27 +379,8 @@ export function renderSalaryStatsPage(opts: {
   const annual = monthly * 12;
   const vsNational = Math.round((monthly / NATIONAL_MEDIAN_MONTHLY) * 100);
   const monthlyStr = `CHF ${fmtChf(monthly, locale)}`;
-
-  // Derive the gross band + sector figures from the SAME region median as
-  // the headline tile (via cantonKey → BFS code → Grossregion), NOT from the
-  // localized display name — the half-canton groups (APPENZELLO/BASILEA) have
-  // no bare display form in the index's display→region table, which would
-  // silently fall back to national figures and make a single page show
-  // inconsistent numbers. Net figures use the real ESTV per-canton
-  // withholding curve via cantonNetSalaryBandForCode (see
-  // cantonSalaryIndex.cantonGrossSalaryBand for the shared formula and
-  // cantonTaxBurdenPct in services/cantonSalary.ts for the SPA-side twin).
-  const natScale = monthly / NATIONAL_MEDIAN_MONTHLY;
-  const r5000 = (n: number) => Math.round((n * natScale) / 5000) * 5000;
-  const r1000 = (n: number) => Math.round((n * natScale) / 1000) * 1000;
-  const grossLow = r5000(85000);
-  const grossHigh = r5000(110000);
-  const band = {
-    grossLow,
-    grossHigh,
-    ...cantonNetSalaryBandForCode(localeFactorCode(cantonKey), grossLow, grossHigh),
-  };
-  const faq = { it: r1000(95000), finance: r1000(110000), pharma: r1000(105000), retail: r1000(55000) };
+  const region = CANTON_TO_GROSSREGION[localeFactorCode(cantonKey)];
+  const wholeRegion = !isSingleCantonRegion(region);
 
   const comparisonKey = SALARY_STATS_COMPARISON_CANTON_KEYS[cantonKey] ?? cantonKey;
   const comparisonCanton = getCantonDisplayName(comparisonKey, locale as CantonDisplayLocale);
@@ -349,7 +408,8 @@ export function renderSalaryStatsPage(opts: {
   // career/profession landings. Replaces the previous unstyled header (the old
   // `class="${H1_STYLE}"` passed a CSS-declaration string into `class=`, which
   // the browser ignored → bare browser-default header).
-  const header = `<header class="sx-hero"><p class="sx-kick text-sm font-semibold text-accent"><span class="lh-emoji" aria-hidden="true">📊</span>${esc(c.eyebrow)} · ${esc(cantonName)}</p><h1 class="text-2xl sm:text-3xl font-display font-bold text-heading mt-2">${esc(c.h1(cantonName))}</h1><p class="text-base text-body mt-2 max-w-prose">${esc(c.lede(cantonName, monthlyStr))}</p></header>`;
+  const lede = c.lede(cantonName, monthlyStr, wholeRegion ? regionName(region, locale) : null);
+  const header = `<header class="sx-hero"><p class="sx-kick text-sm font-semibold text-accent"><span class="lh-emoji" aria-hidden="true">📊</span>${esc(c.eyebrow)} · ${esc(cantonName)}</p><h1 class="text-2xl sm:text-3xl font-display font-bold text-heading mt-2">${esc(c.h1(cantonName))}</h1><p class="text-base text-body mt-2 max-w-prose">${esc(lede)}</p></header>`;
 
   // Headline stat tiles via the shared `renderStatGrid` (styled `s-XENO3U`
   // grid + tone classes — dark-mode safe, and staggered-rise + hover-pop
@@ -361,42 +421,63 @@ export function renderSalaryStatsPage(opts: {
     { label: c.tileMedianMonth, value: monthlyStr, tone: 'accent', href: calcHref },
     { label: c.tileMedianYear, value: `CHF ${fmtChf(annual, locale)}`, tone: 'neutral' },
     { label: c.tileVsNational, value: `${vsNational}%`, tone: vsTone },
-    { label: c.tileProfBand, value: `CHF ${fmtChf(band.grossLow, locale)}–${fmtChf(band.grossHigh, locale)}`, tone: 'neutral' },
+    { label: c.tileNational, value: `CHF ${fmtChf(NATIONAL_MEDIAN_MONTHLY, locale)}`, tone: 'neutral' },
   ]);
 
-  // Sector salaries: a horizontal bar chart (bar width ∝ annual gross, scaled
-  // to the top sector) replaces the flat two-column table — instantly readable
-  // ranking + a "wow" visual. Bars use the `.s-salbar` atoms (accent gradient,
-  // grow-in animation under `cl-fun`) defined in seo-static.css.
-  const sectorRows: ReadonlyArray<readonly [string, number, string]> = [
-    [c.sectorIt, faq.it, '💻'],
-    [c.sectorFinance, faq.finance, '🏦'],
-    [c.sectorPharma, faq.pharma, '💊'],
-    [c.sectorRetail, faq.retail, '🛍️'],
-  ];
-  const sectorMax = Math.max(...sectorRows.map(([, val]) => val));
-  const sectorBars = sectorRows
-    .map(([label, val, emoji]) => {
-      const pct = Math.max(10, Math.round((val / sectorMax) * 100));
-      return `<div class="my-3">
-  <div class="flex items-baseline justify-between gap-3 mb-1"><span class="text-sm font-medium text-body"><span aria-hidden="true">${emoji}</span> ${esc(label)}</span><span class="text-sm font-bold text-heading">CHF ${fmtChf(val, locale)}+</span></div>
-  <div class="s-salbar"><span style="width:${pct}%"></span></div>
-</div>`;
-    })
-    .join('');
+  // Official medians of the canton's Grossregion: by economic division and by
+  // professional position, monthly and ×12.
+  const money = (cell: LseCell, factor: number) => {
+    const value = `CHF ${fmtChf(cell.chf * factor, locale)}`;
+    return cell.limited ? `(${value})` : value;
+  };
+  const table = (firstCol: string, rows: ReadonlyArray<readonly [string, LseCell]>) => {
+    const th = (label: string, right = false) =>
+      `<th style="${TABLE_HEAD_STYLE}${right ? ';text-align:right' : ''}">${esc(label)}</th>`;
+    const td = (value: string, right = false) =>
+      `<td style="${TABLE_CELL_STYLE}${right ? ';text-align:right;white-space:nowrap' : ''}">${esc(value)}</td>`;
+    const body = rows
+      .map(([label, cell]) => `<tr>${td(label)}${td(money(cell, 1), true)}${td(money(cell, 12), true)}</tr>`)
+      .join('');
+    const legend = rows.some(([, cell]) => cell.limited) ? `<p class="text-sm text-subtle">${esc(c.limited)}</p>` : '';
+    return `<div class="${CARD_CLASS}" style="margin:0 0 8px;overflow-x:auto"><table style="width:100%;border-collapse:collapse"><thead><tr>${th(firstCol)}${th(c.monthCol, true)}${th(c.yearCol, true)}</tr></thead><tbody>${body}</tbody></table></div>${legend}`;
+  };
+  const scope = wholeRegion ? `${c.regionLine(regionLabel(region, locale))} ` : '';
+  const regionNote = `<p style="${BODY_STYLE}">${esc(scope + c.basis)}</p>`;
+  const sourceNote = `<p class="text-sm text-subtle">${esc(c.source(formatUpdatedDate(LSE_WAGES.extractedOn, locale)))}: <a href="${lseSourceUrl(locale).sectors}" rel="noopener">${LSE_WAGES.sectorCube}</a>, <a href="${lseSourceUrl(locale).positions}" rel="noopener">${LSE_WAGES.positionCube}</a></p>`;
   const sectorTable = `<h2 style="${H2_STYLE}">${esc(c.sectorHeading)}</h2>
-<div class="${CARD_CLASS}" style="margin:0 0 8px">${sectorBars}</div>`;
+${regionNote}
+${table(c.sectorCol, sectorMedians(region).map(([code, cell]) => [DIVISION_LABELS[code][locale], cell] as const))}`;
+  const positionTable = `<h2 style="${H2_STYLE}">${esc(c.positionHeading)}</h2>
+${scope ? `<p style="${BODY_STYLE}">${esc(scope.trim())}</p>` : ''}
+${table(c.positionCol, positionMedians(region).map(([code, cell]) => [POSITION_LABELS[code][locale], cell] as const))}
+${sourceNote}`;
 
-  // Net salary: two side-by-side metric cards (label + range) instead of a
-  // bare table row pair.
-  const netSuffix = locale === 'de' ? 'Mt.' : locale === 'it' ? 'mese' : locale === 'fr' ? 'mois' : 'mo';
-  const netBlock = `<h2 style="${H2_STYLE}">${esc(c.netHeading)}</h2>
-<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-2">
-  <div class="${CARD_CLASS}"><div class="${STAT_TILE_LABEL_CLASS}"><span aria-hidden="true">👤</span> ${esc(c.netSingle)}</div><div class="${STAT_TILE_VALUE_CLASS}">CHF ${fmtChf(band.netSingleLow, locale)}–${fmtChf(band.netSingleHigh, locale)}<span class="text-sm text-subtle font-semibold">/${netSuffix}</span></div></div>
-  <div class="${CARD_CLASS}"><div class="${STAT_TILE_LABEL_CLASS}"><span aria-hidden="true">👨‍👩‍👧</span> ${esc(c.netCouple)}</div><div class="${STAT_TILE_VALUE_CLASS}">CHF ${fmtChf(band.netCoupleLow, locale)}–${fmtChf(band.netCoupleHigh, locale)}<span class="text-sm text-subtle font-semibold">/${netSuffix}</span></div></div>
-</div>`;
+  // Net pay only where the site calculator applies: it carries Ticino's tax at
+  // source, so no other canton gets a figure.
+  let netBlock = `<p style="${BODY_STYLE}">${esc(c.netUnavailable(cantonName))}</p>`;
+  if (cantonKey === 'TI') {
+    const run = (frontierType: 'NEW' | 'OLD') =>
+      calculateSimulation(
+        scenarioToInputs(
+          { salary: annual, frontierType, maritalStatus: 'SINGLE', children: 0, distanceZone: 'WITHIN_20KM' },
+          2026,
+        ),
+      );
+    const newRegime = run('NEW');
+    const nets: ReadonlyArray<readonly [string, number]> = [
+      [c.netNew, newRegime.itResident.netIncomeAnnual],
+      [c.netOld, run('OLD').itResident.netIncomeAnnual],
+      [c.netResident, newRegime.chResident.netIncomeAnnual],
+    ];
+    const cards = nets
+      .map(([label, net]) => `<div class="${CARD_CLASS}"><div class="${STAT_TILE_LABEL_CLASS}">${esc(label)}</div><div class="${STAT_TILE_VALUE_CLASS}">CHF ${fmtChf(Math.round(net / 100) * 100, locale)}<span class="text-sm text-subtle font-semibold"> ${esc(c.netPerYear)}</span></div></div>`)
+      .join('');
+    netBlock = `<h2 style="${H2_STYLE}">${esc(c.netHeading)}</h2>
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-2">${cards}</div>
+<p style="${BODY_STYLE}">${esc(c.netBasis(`CHF ${fmtChf(annual, locale)}`))}</p>`;
+  }
 
-  const methodology = `<h2 style="${H2_STYLE}">${esc(c.methodologyHeading)}</h2><p style="${BODY_STYLE}">${esc(c.methodology(cantonName))}</p>`;
+  const methodology = `<h2 style="${H2_STYLE}">${esc(c.methodologyHeading)}</h2><p style="${BODY_STYLE}">${esc(c.methodology(cantonName, wholeRegion ? regionLabel(region, locale) : null))}</p>`;
 
   // EEAT (#3515): the methodology paragraph cites BFS/LSE and the 2024 tax
   // agreement textually — link the actual primary sources right below it.
@@ -435,6 +516,7 @@ ${header}
 ${tiles}
 ${DRIVEBY_AD_SNIPPET}
 ${sectorTable}
+${positionTable}
 ${netBlock}
 ${salaryStatsInlineAd}
 ${cta}
@@ -462,13 +544,14 @@ ${prose}</div>`;
     '@context': 'https://schema.org',
     '@type': 'Dataset',
     name: c.metaTitle(cantonName),
-    description: c.metaDesc(cantonName, monthlyStr),
+    description: c.metaDesc(cantonName, monthlyStr, wholeRegion),
     isAccessibleForFree: true,
     license: 'https://www.bfs.admin.ch/de/nutzungsbedingungen',
     creator: { '@type': 'Organization', name: 'Bundesamt für Statistik (BFS)', url: 'https://www.bfs.admin.ch' },
-    spatialCoverage: { '@type': 'Place', name: `${cantonName}, ${c.breadcrumbCh}`, address: { '@type': 'PostalAddress', addressCountry: 'CH' } },
+    spatialCoverage: { '@type': 'Place', name: `${regionName(region, locale)}, ${c.breadcrumbCh}`, address: { '@type': 'PostalAddress', addressCountry: 'CH' } },
     variableMeasured: 'Gross monthly salary (median)',
     measurementTechnique: 'BFS Lohnstrukturerhebung (LSE) 2024, Grossregion median',
+    isBasedOn: [lseSourceUrl(locale).sectors, lseSourceUrl(locale).positions],
     url: `${BASE_URL}${canonicalPath}`,
   };
 
@@ -511,7 +594,7 @@ ${prose}</div>`;
   const html = buildSeoPageHtml({
     locale,
     title: composePlaceTitle(titleCandidates, TITLE_MAX_CHARS, (s) => esc(s).length),
-    description: c.metaDesc(cantonName, monthlyStr),
+    description: c.metaDesc(cantonName, monthlyStr, wholeRegion),
     canonicalUrl: `${BASE_URL}${canonicalPath}`,
     hreflangHtml: renderHreflangTags(hreflangPaths),
     bodyHtml: main,
