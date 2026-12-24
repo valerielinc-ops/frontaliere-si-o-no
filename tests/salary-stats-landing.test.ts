@@ -24,7 +24,7 @@ import {
   GROSSREGION_MEDIAN_MONTHLY,
   NATIONAL_MEDIAN_MONTHLY,
 } from '../build-plugins/shared/cantonSalaryIndex';
-import { LSE_SOURCE_URL, LSE_WAGES } from '../build-plugins/shared/lseWages';
+import { lseSourceUrl, LSE_WAGES } from '../build-plugins/shared/lseWages';
 import { scenarioToInputs } from '../build-plugins/salaryHubScenarios';
 import { calculateSimulation } from '../services/calculationService';
 import { parsePath } from '../services/router';
@@ -250,8 +250,9 @@ describe('salaryStats — every salary figure is a BFS median', () => {
     for (const locale of SALARY_STATS_LOCALES) {
       const html = render(locale, 'VD');
       expect(html).toContain(expected[locale]);
-      expect(html).toContain(LSE_SOURCE_URL.sectors);
-      expect(html).toContain(LSE_SOURCE_URL.positions);
+      expect(html).toContain(lseSourceUrl(locale).sectors);
+      expect(html).toContain(lseSourceUrl(locale).positions);
+      expect(html).toContain(locale === 'fr' ? '/pxweb/fr/px-x-' : '/pxweb/de/px-x-');
     }
   });
 
