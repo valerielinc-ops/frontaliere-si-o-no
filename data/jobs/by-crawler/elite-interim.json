@@ -1,7 +1,7 @@
 {
   "crawlerKey": "elite-interim",
-  "assembledAt": "2026-12-23T21:17:23.471Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:56:36.740Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "elite-interim-3587",
@@ -35,7 +35,7 @@
       "applyUrl": "https://eliteinterim.ch/installateur-electricien-cfc-h-f/",
       "source": "Elite Interim Dedicated Parser (official WordPress detail)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:17:20.639Z",
+      "crawledAt": "2026-12-24T09:56:34.027Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -67,21 +67,21 @@
         ]
       },
       "firstSeenAt": "2026-11-17T21:33:22.913Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 66500,
+      "salaryMax": 107000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 66500,
+          "maxValue": 107000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:17:20.639Z",
+      "validThrough": "2027-02-16T09:56:34.027Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "applyUrl": "https://eliteinterim.ch/electricien-de-montage-cfc-h-f/",
       "source": "Elite Interim Dedicated Parser (official WordPress detail)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:17:20.639Z",
+      "crawledAt": "2026-12-24T09:56:34.027Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -152,21 +152,21 @@
         ]
       },
       "firstSeenAt": "2026-11-17T21:33:22.913Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 66500,
+      "salaryMax": 107000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 66500,
+          "maxValue": 107000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:17:20.639Z",
+      "validThrough": "2027-02-16T09:56:34.027Z",
       "validThroughSource": "last-observed-window"
     }
   ]

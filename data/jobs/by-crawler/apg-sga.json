@@ -1,7 +1,7 @@
 {
   "crawlerKey": "apg-sga",
-  "assembledAt": "2026-12-23T09:28:34.620Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T09:56:02.089Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "apg-sga-56f878368d6b",
@@ -34,7 +34,7 @@
       "url": "https://jobs.apgsga.ch/publication/enterprise-architect-zuerich/yj9l55bo1bdmcbmc4foykxsn2c4aqovopuo84egbfppubz3rpwfhcvw88mtwa2s6",
       "source": "APG|SGA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:27:25.863Z",
+      "crawledAt": "2026-12-24T09:55:58.331Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -67,22 +67,22 @@
         ]
       },
       "firstSeenAt": "2026-12-15T09:31:16.836Z",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 134500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T09:27:25.863Z",
+      "validThrough": "2027-03-07T09:55:58.331Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -116,7 +116,7 @@
       "url": "https://jobs.apgsga.ch/publication/afficheur-in-luzern/d5ghm24fj85etmkmaa5y0gyyr3m8lmndl4jixwib32mmjpejmzq4qw717zzzm3vs",
       "source": "APG|SGA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:27:25.522Z",
+      "crawledAt": "2026-12-24T09:55:57.988Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -135,32 +135,32 @@
       "applyUrl": "https://jobs.apgsga.ch/publication/afficheur-in-luzern/d5ghm24fj85etmkmaa5y0gyyr3m8lmndl4jixwib32mmjpejmzq4qw717zzzm3vs",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-12-22T21:24:57.314Z",
+      "previousSlugs": [
+        "afficheur-in-60-luzern-apg-sga-ch"
+      ],
       "previousSlugsByLocale": {
         "fr": [
           "afficheur-in-60-luzern-apg-sga-ch"
         ]
       },
-      "previousSlugs": [
-        "afficheur-in-60-luzern-apg-sga-ch"
-      ],
-      "salaryMin": 41700,
-      "salaryMax": 63600,
+      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-22T21:24:57.314Z",
+      "salaryMin": 43200,
+      "salaryMax": 64500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 41700,
-          "maxValue": 63600,
+          "minValue": 43200,
+          "maxValue": 64500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T09:27:25.522Z",
+      "validThrough": "2027-03-14T09:55:57.988Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -194,7 +194,7 @@
       "url": "https://jobs.apgsga.ch/publication/afficheur-in-bern/dh7sjqcmf68vaatpsxame0tybkc2pjjooxsvpw6p448dg04dhyulsth2g5fnjpzx",
       "source": "APG|SGA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:27:25.183Z",
+      "crawledAt": "2026-12-24T09:55:57.653Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -213,8 +213,9 @@
       "applyUrl": "https://jobs.apgsga.ch/publication/afficheur-in-bern/dh7sjqcmf68vaatpsxame0tybkc2pjjooxsvpw6p448dg04dhyulsth2g5fnjpzx",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-12-22T21:24:56.977Z",
+      "previousSlugs": [
+        "afficheur-in-60-bern-apg-sga-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "afficheur-in-60-bern-apg-sga-ch"
@@ -223,25 +224,24 @@
           "afficheur-in-60-bern-apg-sga-ch"
         ]
       },
-      "previousSlugs": [
-        "afficheur-in-60-bern-apg-sga-ch"
-      ],
-      "salaryMin": 41100,
-      "salaryMax": 62400,
+      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-22T21:24:56.977Z",
+      "salaryMin": 42300,
+      "salaryMax": 63300,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 41100,
-          "maxValue": 62400,
+          "minValue": 42300,
+          "maxValue": 63300,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T09:27:25.183Z",
+      "validThrough": "2027-03-14T09:55:57.653Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -275,7 +275,7 @@
       "url": "https://jobs.apgsga.ch/publication/business-engineer-in-zuerich/b1obn2krddkn3xy0qgzogtxv31fb5ea6togixmbdc3yvozell7nr12hoyoiqzqz3",
       "source": "APG|SGA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:27:24.837Z",
+      "crawledAt": "2026-12-24T09:55:57.314Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -306,22 +306,22 @@
         ]
       },
       "firstSeenAt": "2026-12-21T09:13:46.921Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T09:27:24.837Z",
+      "validThrough": "2027-03-16T09:55:57.314Z",
       "validThroughSource": "last-observed-window"
     }
   ]

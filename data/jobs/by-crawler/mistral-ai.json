@@ -1,7 +1,7 @@
 {
   "crawlerKey": "mistral-ai",
-  "assembledAt": "2026-12-23T21:49:15.520Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:04:26.286Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "mistral-ai-c24d6a4a84d2",
@@ -34,7 +34,7 @@
       "url": "https://jobs.ashbyhq.com/mistral.ai/19026237-fb3d-480d-a1a3-27204bcb154a",
       "source": "Mistral AI Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:49:12.589Z",
+      "crawledAt": "2026-12-24T09:04:22.995Z",
       "addressLocality": "Zurich | Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -66,23 +66,23 @@
         ]
       },
       "firstSeenAt": "2026-10-29T21:47:54.838Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "addressRegion": "ZH",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T21:49:12.589Z",
+      "validThrough": "2027-01-28T09:04:22.995Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -116,7 +116,7 @@
       "url": "https://jobs.ashbyhq.com/mistral.ai/865fced4-d279-4073-848d-f078c0053155",
       "source": "Mistral AI Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:49:12.586Z",
+      "crawledAt": "2026-12-24T09:04:22.991Z",
       "addressLocality": "Zurich",
       "addressCountry": "CH",
       "country": "CH",
@@ -156,16 +156,16 @@
         "ai-scientist-mistral-ai-ch"
       ],
       "firstSeenAt": "2026-07-14T22:36:36.714Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 80500,
+      "salaryMax": 129500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 80500,
+          "maxValue": 129500,
           "unitText": "YEAR"
         }
       },
@@ -173,7 +173,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:49:12.586Z",
+      "validThrough": "2027-01-23T09:04:22.991Z",
       "validThroughSource": "last-observed-window"
     }
   ]

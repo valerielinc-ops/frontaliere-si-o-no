@@ -1,7 +1,7 @@
 {
   "crawlerKey": "bls",
-  "assembledAt": "2026-12-23T22:24:41.362Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:30:32.963Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "bls-51b460542d68",
@@ -34,7 +34,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/automobilmechatroniker-in/c7029b2b-7cd9-4af7-a3d8-12abd433a6ec",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:24:36.201Z",
+      "crawledAt": "2026-12-24T10:30:27.827Z",
       "addressLocality": "Givisiez",
       "addressCountry": "CH",
       "country": "CH",
@@ -88,16 +88,16 @@
         ]
       },
       "firstSeenAt": "2026-11-27T21:21:32.365Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
@@ -136,7 +136,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/automatiker-in/f4d119f5-398c-4a7a-838e-4c6f00650242",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:24:35.600Z",
+      "crawledAt": "2026-12-24T10:30:27.207Z",
       "addressLocality": "Givisiez",
       "addressCountry": "CH",
       "country": "CH",
@@ -188,16 +188,16 @@
         ]
       },
       "firstSeenAt": "2026-10-08T21:27:54.506Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
@@ -236,7 +236,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/fahrzeugbereitsteller-in/1551113a-17b7-47ef-998b-26edfb135584",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:24:35.027Z",
+      "crawledAt": "2026-12-24T10:30:26.632Z",
       "addressLocality": "Spiez",
       "addressCountry": "CH",
       "country": "CH",
@@ -285,16 +285,16 @@
         ]
       },
       "firstSeenAt": "2026-08-31T17:29:09.774Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 70500,
+      "salaryMax": 105500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 70500,
+          "maxValue": 105500,
           "unitText": "YEAR"
         }
       },
@@ -333,7 +333,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/automobilmechatroniker-in/fd43f484-1b53-4d33-bb30-0e5e2eed029a",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:24:34.431Z",
+      "crawledAt": "2026-12-24T10:30:26.023Z",
       "addressLocality": "Spiez",
       "addressCountry": "CH",
       "country": "CH",
@@ -385,16 +385,16 @@
         ]
       },
       "firstSeenAt": "2026-11-27T21:21:35.108Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
@@ -433,7 +433,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/baumaschinenmechaniker-in/2db798a9-a4ab-4e5a-b0aa-68a9eb566081",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:24:33.835Z",
+      "crawledAt": "2026-12-24T10:30:25.431Z",
       "addressLocality": "Spiez",
       "addressCountry": "CH",
       "country": "CH",
@@ -487,16 +487,16 @@
         ]
       },
       "firstSeenAt": "2026-11-27T21:21:34.403Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
@@ -535,7 +535,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/automatiker-in/0c294731-e3fd-486b-b0cd-1d3145ae20da",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:24:33.224Z",
+      "crawledAt": "2026-12-24T10:30:24.831Z",
       "addressLocality": "Spiez",
       "addressCountry": "CH",
       "country": "CH",
@@ -590,16 +590,16 @@
         ]
       },
       "firstSeenAt": "2026-10-08T21:27:54.506Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
@@ -638,7 +638,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/eisenbahnmechatroniker-in/44c605fc-4cc9-40d7-aff3-3180f0000853",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:24:32.621Z",
+      "crawledAt": "2026-12-24T10:30:24.230Z",
       "addressLocality": "Oberburg",
       "addressCountry": "CH",
       "country": "CH",
@@ -688,16 +688,16 @@
         ]
       },
       "firstSeenAt": "2026-10-08T21:27:55.176Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
@@ -736,7 +736,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/automatiker-in/f5fe3c08-5cb8-4525-a629-e1104e13d9b1",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:24:32.048Z",
+      "crawledAt": "2026-12-24T10:30:23.634Z",
       "addressLocality": "Oberburg",
       "addressCountry": "CH",
       "country": "CH",
@@ -786,16 +786,16 @@
         ]
       },
       "firstSeenAt": "2026-10-08T21:27:54.506Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
@@ -834,7 +834,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/vorarbeiter-in/3e576f40-8d9e-4ae0-ae34-5b730ceefdd6",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:24:31.467Z",
+      "crawledAt": "2026-12-24T10:30:23.037Z",
       "addressLocality": "Hasle bei Burgdorf",
       "addressCountry": "CH",
       "country": "CH",
@@ -889,16 +889,16 @@
         ]
       },
       "firstSeenAt": "2026-10-15T21:24:17.014Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
@@ -938,7 +938,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/elektroinstallateur-in/e5299e61-dc02-4c1c-92cf-0ff8cd6897b0",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:24:30.855Z",
+      "crawledAt": "2026-12-24T10:30:22.434Z",
       "addressLocality": "Spiez",
       "addressCountry": "CH",
       "country": "CH",
@@ -995,16 +995,16 @@
         ]
       },
       "firstSeenAt": "2026-09-09T14:06:15.744Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
@@ -1043,7 +1043,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/it-unternehmensarchitekt-in/438ada8a-ee65-48f3-8e68-897490921dc9",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:24:30.259Z",
+      "crawledAt": "2026-12-24T10:30:21.829Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -1097,16 +1097,16 @@
         "it-unternehmensarchitekt-in-bls-ag-bern"
       ],
       "firstSeenAt": "2026-12-07T21:28:47.146Z",
-      "salaryMin": 73000,
-      "salaryMax": 124500,
+      "salaryMin": 87500,
+      "salaryMax": 151000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
-          "maxValue": 124500,
+          "minValue": 87500,
+          "maxValue": 151000,
           "unitText": "YEAR"
         }
       },
@@ -1145,7 +1145,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/unternehmensenwickler-in-als-lead-project-management-office/24df9236-4688-4707-81fa-5ad75debe9d8",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:24:29.651Z",
+      "crawledAt": "2026-12-24T10:30:21.231Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -1196,7 +1196,7 @@
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-08T21:22:39.185Z",
       "salaryMin": 94500,
-      "salaryMax": 143000,
+      "salaryMax": 141000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1204,7 +1204,7 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 94500,
-          "maxValue": 143000,
+          "maxValue": 141000,
           "unitText": "YEAR"
         }
       },
@@ -1243,7 +1243,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/operator-in-bahntechnik-quereinstieg/1581571d-7bed-44fe-b136-88472ef47950",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:24:29.048Z",
+      "crawledAt": "2026-12-24T10:30:20.602Z",
       "addressLocality": "Spiez",
       "addressCountry": "CH",
       "country": "CH",
@@ -1294,16 +1294,16 @@
         ]
       },
       "firstSeenAt": "2026-06-09T11:01:37.323Z",
-      "salaryMin": 71000,
-      "salaryMax": 95500,
+      "salaryMin": 72500,
+      "salaryMax": 100000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 95500,
+          "minValue": 72500,
+          "maxValue": 100000,
           "unitText": "YEAR"
         }
       },
@@ -1342,7 +1342,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/landerwerber-in/9ffa37cf-e4c5-4e11-8879-adc699c5fc1d",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:24:28.447Z",
+      "crawledAt": "2026-12-24T10:30:20.004Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -1394,16 +1394,16 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T01:43:26.796Z",
-      "salaryMin": 94500,
-      "salaryMax": 143000,
+      "salaryMin": 70500,
+      "salaryMax": 105500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 94500,
-          "maxValue": 143000,
+          "minValue": 70500,
+          "maxValue": 105500,
           "unitText": "YEAR"
         }
       },
@@ -1442,7 +1442,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/hochschulpraktikant-in-customer-experience-management/c4b291dc-0433-4f4b-b672-7ead4a7fa942",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:24:27.845Z",
+      "crawledAt": "2026-12-24T10:30:19.394Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -1539,7 +1539,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/senior-sap-applikations-manager-in-bw/0ffcba57-5497-4386-b9f6-ad7687fe1803",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:24:27.237Z",
+      "crawledAt": "2026-12-24T10:30:18.786Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -1587,7 +1587,7 @@
       },
       "firstSeenAt": "2026-06-25T21:56:35.717Z",
       "salaryMin": 113000,
-      "salaryMax": 192000,
+      "salaryMax": 195000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1595,7 +1595,7 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 113000,
-          "maxValue": 192000,
+          "maxValue": 195000,
           "unitText": "YEAR"
         }
       },
@@ -1634,7 +1634,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/bauingenieur-in-kunstbauten-und-geotechnik/5d8f8e97-bdbe-4772-ad8d-a42a5d828883",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:24:26.631Z",
+      "crawledAt": "2026-12-24T10:30:18.173Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -1684,16 +1684,16 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T01:43:24.962Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
@@ -1732,7 +1732,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/einsatzleiter-in-intervention-feuerwehr-bls/3cddb154-3e16-4106-a25c-f8641910a7ca",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:24:26.034Z",
+      "crawledAt": "2026-12-24T10:30:17.556Z",
       "addressLocality": "Frutigen",
       "addressCountry": "CH",
       "country": "CH",
@@ -1786,7 +1786,7 @@
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T01:43:24.348Z",
       "salaryMin": 94500,
-      "salaryMax": 143000,
+      "salaryMax": 141000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1794,7 +1794,7 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 94500,
-          "maxValue": 143000,
+          "maxValue": 141000,
           "unitText": "YEAR"
         }
       },
@@ -1833,7 +1833,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/diagnostiker-in/6e50f4ee-7301-4fd2-a95b-1950067bf3e6",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:24:25.427Z",
+      "crawledAt": "2026-12-24T10:30:16.950Z",
       "addressLocality": "Bönigen",
       "addressCountry": "CH",
       "country": "CH",
@@ -1889,16 +1889,16 @@
         ]
       },
       "firstSeenAt": "2026-09-26T23:39:56.296Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
@@ -1938,7 +1938,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/projektmanager-in-strategie-steuerung-produktion/c962334c-6466-45a4-87bd-d8ecf29c7f0f",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:24:24.825Z",
+      "crawledAt": "2026-12-24T10:30:16.325Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -1970,36 +1970,36 @@
           "Ausgeprägtes unternehmerisches und analytisches Denken sowie ein gutes Verständnis für übergreifende Zusammenhänge"
         ]
       },
+      "previousSlugs": [
+        "projektmanager-in-strategie-amp-steuerung-produktion-bls-ch",
+        "projektmanager-in-strategie-steuerung-produktion-bls-ag-bern"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "projektmanager-in-strategie-steuerung-produktion-bls-ag-bern"
-        ],
         "it": [
           "projektmanager-in-strategie-amp-steuerung-produktion-bls-ch"
         ],
         "en": [
           "projektmanager-in-strategie-amp-steuerung-produktion-bls-ch"
         ],
+        "de": [
+          "projektmanager-in-strategie-steuerung-produktion-bls-ag-bern"
+        ],
         "fr": [
           "projektmanager-in-strategie-amp-steuerung-produktion-bls-ch"
         ]
       },
-      "previousSlugs": [
-        "projektmanager-in-strategie-amp-steuerung-produktion-bls-ch",
-        "projektmanager-in-strategie-steuerung-produktion-bls-ag-bern"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-22T09:11:00.251Z",
-      "salaryMin": 94500,
-      "salaryMax": 143000,
+      "salaryMin": 70500,
+      "salaryMax": 105500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 94500,
-          "maxValue": 143000,
+          "minValue": 70500,
+          "maxValue": 105500,
           "unitText": "YEAR"
         }
       },
@@ -2038,7 +2038,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/fahrzeugmechaniker-in/72230b1a-f935-4e48-b55c-b803b3b82fe2",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:24:24.225Z",
+      "crawledAt": "2026-12-24T10:30:15.721Z",
       "addressLocality": "Bönigen",
       "addressCountry": "CH",
       "country": "CH",
@@ -2094,16 +2094,16 @@
         ]
       },
       "firstSeenAt": "2026-10-15T09:26:10.450Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
@@ -2116,9 +2116,9 @@
       "id": "bls-d0f1122d0f59",
       "slug": "macchinista-merci-bls-ag-bern",
       "slugByLocale": {
-        "de": "lokfuhrer-in-cargo-bls-ch",
         "it": "macchinista-merci-bls-ag-bern",
         "en": "freight-train-driver-bls-ag-bern",
+        "de": "lokfuhrer-in-cargo-bls-ch",
         "fr": "conducteur-conductrice-de-train-de-marchandises-bls-ag-bern"
       },
       "company": "BLS AG",
@@ -2126,16 +2126,16 @@
       "companyDomain": "bls.ch",
       "title": "Lokführer:in Cargo",
       "titleByLocale": {
-        "de": "Lokführer:in Cargo",
         "it": "Macchinista merci",
         "en": "Freight train driver",
+        "de": "Lokführer:in Cargo",
         "fr": "Conducteur/conductrice de train de marchandises"
       },
       "description": "Schwere Züge, starke Achsen, grosse Verantwortung: Du bewegst Güter durch die Schweiz und über Grenzen hinweg. So hältst du Warenströme zuverlässig in Fahrt und gestaltest einen Güterverkehr mit, der heute bewegt und morgen zählt.\n\nDas wartet auf dich:\n\n• Cargozüge auf Transitachsen durch die Schweiz und ins grenznahe Deutschland steuern\n\n• Im Führerstand Verantwortung übernehmen und auch in anspruchsvollen Situationen den Überblick behalten\n\n• Züge sorgfältig vor- und nachbereiten für reibungslose Fahrten auf der Schiene\n\n• Mit jeder Fahrt Unternehmen verbinden und wichtige Warenströme am Laufen halten\n\n• Nachhaltigen Güterverkehr mitprägen und die Mobilität von morgen voranbringen\n\nDas bringst du mit:\n\n• Schweizer Abschluss als Lokführer:in Kategorie B Cargo Normalspur und Führerausweis der Kategorie B\n\n• ETCS L1 und L2 sowie Grenzverkehr Deutschland oder Bereitschaft für ergänzende Module\n\n• Kundenorientierung, Eigeninitiative und Freude am selbständigen Arbeiten\n\n• Deutsch verhandlungssicher und Französisch A1 + EFR mit telc-, DELF- oder Speexx-Zertifikat\n\n• Italienisch als willkommenes Plus für mögliche Einsätze ab Bellinzona\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Wir fördern eine möglichst flexible Planung deiner Touren und Schichten\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo.\n\n• Du hast Freizeit, wenn andere arbeiten. Für Pensen in der Nacht und am Wochenende gibt es Zuschläge.\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen.\n\n• Finanzielle Unterstützung bei externen Weiterbildungen und ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
       "descriptionByLocale": {
-        "de": "Schwere Züge, starke Achsen, grosse Verantwortung: Du bewegst Güter durch die Schweiz und über Grenzen hinweg. So hältst du Warenströme zuverlässig in Fahrt und gestaltest einen Güterverkehr mit, der heute bewegt und morgen zählt.\n\nDas wartet auf dich:\n\n• Cargozüge auf Transitachsen durch die Schweiz und ins grenznahe Deutschland steuern\n\n• Im Führerstand Verantwortung übernehmen und auch in anspruchsvollen Situationen den Überblick behalten\n\n• Züge sorgfältig vor- und nachbereiten für reibungslose Fahrten auf der Schiene\n\n• Mit jeder Fahrt Unternehmen verbinden und wichtige Warenströme am Laufen halten\n\n• Nachhaltigen Güterverkehr mitprägen und die Mobilität von morgen voranbringen\n\nDas bringst du mit:\n\n• Schweizer Abschluss als Lokführer:in Kategorie B Cargo Normalspur und Führerausweis der Kategorie B\n\n• ETCS L1 und L2 sowie Grenzverkehr Deutschland oder Bereitschaft für ergänzende Module\n\n• Kundenorientierung, Eigeninitiative und Freude am selbständigen Arbeiten\n\n• Deutsch verhandlungssicher und Französisch A1 + EFR mit telc-, DELF- oder Speexx-Zertifikat\n\n• Italienisch als willkommenes Plus für mögliche Einsätze ab Bellinzona\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Wir fördern eine möglichst flexible Planung deiner Touren und Schichten\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo.\n\n• Du hast Freizeit, wenn andere arbeiten. Für Pensen in der Nacht und am Wochenende gibt es Zuschläge.\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen.\n\n• Finanzielle Unterstützung bei externen Weiterbildungen und ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
         "it": "Schwere Züge, starke Achsen, grosse Verantwortung: Du bewegst Güter durch die Schweiz und über Grenzen hinweg. So hältst du Warenströme zuverlässig in Fahrt und gestaltest einen Güterverkehr mit, der heute bewegt und morgen zählt.\n\nDas wartet auf dich:\n\n• Cargozüge auf Transitachsen durch die Schweiz und ins grenznahe Deutschland steuern\n\n• Im Führerstand Verantwortung übernehmen und auch in anspruchsvollen Situationen den Überblick behalten\n\n• Züge sorgfältig vor- und nachbereiten für reibungslose Fahrten auf der Schiene\n\n• Mit jeder Fahrt Unternehmen verbinden und wichtige Warenströme am Laufen halten\n\n• Nachhaltigen Güterverkehr mitprägen und die Mobilität von morgen voranbringen\n\nDas bringst du mit:\n\n• Schweizer Abschluss als Lokführer:in Kategorie B Cargo Normalspur und Führerausweis der Kategorie B\n\n• ETCS L1 und L2 sowie Grenzverkehr Deutschland oder Bereitschaft für ergänzende Module\n\n• Kundenorientierung, Eigeninitiative und Freude am selbständigen Arbeiten\n\n• Deutsch verhandlungssicher und Französisch A1 + EFR mit telc-, DELF- oder Speexx-Zertifikat\n\n• Italienisch als willkommenes Plus für mögliche Einsätze ab Bellinzona\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Wir fördern eine möglichst flexible Planung deiner Touren und Schichten\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo.\n\n• Du hast Freizeit, wenn andere arbeiten. Für Pensen in der Nacht und am Wochenende gibt es Zuschläge.\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen.\n\n• Finanzielle Unterstützung bei externen Weiterbildungen und ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
         "en": "Schwere Züge, starke Achsen, grosse Verantwortung: Du bewegst Güter durch die Schweiz und über Grenzen hinweg. So hältst du Warenströme zuverlässig in Fahrt und gestaltest einen Güterverkehr mit, der heute bewegt und morgen zählt.\n\nDas wartet auf dich:\n\n• Cargozüge auf Transitachsen durch die Schweiz und ins grenznahe Deutschland steuern\n\n• Im Führerstand Verantwortung übernehmen und auch in anspruchsvollen Situationen den Überblick behalten\n\n• Züge sorgfältig vor- und nachbereiten für reibungslose Fahrten auf der Schiene\n\n• Mit jeder Fahrt Unternehmen verbinden und wichtige Warenströme am Laufen halten\n\n• Nachhaltigen Güterverkehr mitprägen und die Mobilität von morgen voranbringen\n\nDas bringst du mit:\n\n• Schweizer Abschluss als Lokführer:in Kategorie B Cargo Normalspur und Führerausweis der Kategorie B\n\n• ETCS L1 und L2 sowie Grenzverkehr Deutschland oder Bereitschaft für ergänzende Module\n\n• Kundenorientierung, Eigeninitiative und Freude am selbständigen Arbeiten\n\n• Deutsch verhandlungssicher und Französisch A1 + EFR mit telc-, DELF- oder Speexx-Zertifikat\n\n• Italienisch als willkommenes Plus für mögliche Einsätze ab Bellinzona\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Wir fördern eine möglichst flexible Planung deiner Touren und Schichten\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo.\n\n• Du hast Freizeit, wenn andere arbeiten. Für Pensen in der Nacht und am Wochenende gibt es Zuschläge.\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen.\n\n• Finanzielle Unterstützung bei externen Weiterbildungen und ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
+        "de": "Schwere Züge, starke Achsen, grosse Verantwortung: Du bewegst Güter durch die Schweiz und über Grenzen hinweg. So hältst du Warenströme zuverlässig in Fahrt und gestaltest einen Güterverkehr mit, der heute bewegt und morgen zählt.\n\nDas wartet auf dich:\n\n• Cargozüge auf Transitachsen durch die Schweiz und ins grenznahe Deutschland steuern\n\n• Im Führerstand Verantwortung übernehmen und auch in anspruchsvollen Situationen den Überblick behalten\n\n• Züge sorgfältig vor- und nachbereiten für reibungslose Fahrten auf der Schiene\n\n• Mit jeder Fahrt Unternehmen verbinden und wichtige Warenströme am Laufen halten\n\n• Nachhaltigen Güterverkehr mitprägen und die Mobilität von morgen voranbringen\n\nDas bringst du mit:\n\n• Schweizer Abschluss als Lokführer:in Kategorie B Cargo Normalspur und Führerausweis der Kategorie B\n\n• ETCS L1 und L2 sowie Grenzverkehr Deutschland oder Bereitschaft für ergänzende Module\n\n• Kundenorientierung, Eigeninitiative und Freude am selbständigen Arbeiten\n\n• Deutsch verhandlungssicher und Französisch A1 + EFR mit telc-, DELF- oder Speexx-Zertifikat\n\n• Italienisch als willkommenes Plus für mögliche Einsätze ab Bellinzona\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Wir fördern eine möglichst flexible Planung deiner Touren und Schichten\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo.\n\n• Du hast Freizeit, wenn andere arbeiten. Für Pensen in der Nacht und am Wochenende gibt es Zuschläge.\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen.\n\n• Finanzielle Unterstützung bei externen Weiterbildungen und ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs.",
         "fr": "Schwere Züge, starke Achsen, grosse Verantwortung: Du bewegst Güter durch die Schweiz und über Grenzen hinweg. So hältst du Warenströme zuverlässig in Fahrt und gestaltest einen Güterverkehr mit, der heute bewegt und morgen zählt.\n\nDas wartet auf dich:\n\n• Cargozüge auf Transitachsen durch die Schweiz und ins grenznahe Deutschland steuern\n\n• Im Führerstand Verantwortung übernehmen und auch in anspruchsvollen Situationen den Überblick behalten\n\n• Züge sorgfältig vor- und nachbereiten für reibungslose Fahrten auf der Schiene\n\n• Mit jeder Fahrt Unternehmen verbinden und wichtige Warenströme am Laufen halten\n\n• Nachhaltigen Güterverkehr mitprägen und die Mobilität von morgen voranbringen\n\nDas bringst du mit:\n\n• Schweizer Abschluss als Lokführer:in Kategorie B Cargo Normalspur und Führerausweis der Kategorie B\n\n• ETCS L1 und L2 sowie Grenzverkehr Deutschland oder Bereitschaft für ergänzende Module\n\n• Kundenorientierung, Eigeninitiative und Freude am selbständigen Arbeiten\n\n• Deutsch verhandlungssicher und Französisch A1 + EFR mit telc-, DELF- oder Speexx-Zertifikat\n\n• Italienisch als willkommenes Plus für mögliche Einsätze ab Bellinzona\n\nDeine Vorteile – darauf kannst du dich freuen:\n\n• Wir fördern eine möglichst flexible Planung deiner Touren und Schichten\n\n• Erhalte ein GA 2. Klasse, ein GA 1. Klasse oder ein Halbtaxabo.\n\n• Du hast Freizeit, wenn andere arbeiten. Für Pensen in der Nacht und am Wochenende gibt es Zuschläge.\n\n• Es besteht die Möglichkeit, fünf bis zehn Ferientage pro Jahr zusätzlich zu kaufen.\n\n• Finanzielle Unterstützung bei externen Weiterbildungen und ein spannendes internes Lern- und Kursangebot stehen dir zur Verfügung.\n\n• Mit saisonalen Events und Kursen unterstützen wir deine Gesundheit\n\nÜber die BLS\n\nMit fast 4000 Mitarbeitenden ist die BLS das zweitgrösste Bahnunternehmen der Schweiz. Mehr noch: Wir sind auch eine Schifffahrtsgesellschaft, eine Immobilienfirma, eine internationale Güterbahn, ein Busunternehmen und transportieren Autos sicher durch den Lötschberg und den Simplon. Was uns dabei verbindet? Der Stolz auf das, was wir jeden Tag tun. Mobilität hat für uns viele Facetten. Und viele spannende Jobs."
       },
       "location": "Bern",
@@ -2143,7 +2143,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/lokfuehrer-in-cargo/b691fd31-0ff3-4aee-8ca8-d2679ff693d3",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:24:23.646Z",
+      "crawledAt": "2026-12-24T10:30:15.124Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -2179,24 +2179,6 @@
           "Italienisch als willkommenes Plus für mögliche Einsätze ab Bellinzona"
         ]
       },
-      "needsRetranslation": true,
-      "salaryMin": 68500,
-      "salaryMax": 104000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "BE",
-      "streetAddressSource": "listing-source",
-      "validThroughSource": "source",
-      "firstSeenAt": "2026-12-23T22:24:23.646Z",
       "previousSlugsByLocale": {
         "it": [
           "lokfuhrer-in-cargo-bls-ch"
@@ -2207,7 +2189,28 @@
         "fr": [
           "lokfuhrer-in-cargo-bls-ch"
         ]
-      }
+      },
+      "previousSlugs": [
+        "lokfuhrer-in-cargo-bls-ch"
+      ],
+      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-23T22:24:23.646Z",
+      "salaryMin": 70500,
+      "salaryMax": 105500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 70500,
+          "maxValue": 105500,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "BE",
+      "streetAddressSource": "listing-source",
+      "validThroughSource": "source"
     },
     {
       "id": "bls-ab5797eae16a",
@@ -2240,7 +2243,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/techniker-in-klimasysteme/6829389f-253a-4d70-a7d7-6c69fb7e508a",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:24:23.048Z",
+      "crawledAt": "2026-12-24T10:30:14.509Z",
       "addressLocality": "Bönigen",
       "addressCountry": "CH",
       "country": "CH",
@@ -2255,7 +2258,7 @@
       "datePosted": "2026-12-21",
       "postedDate": "2026-12-21",
       "postingDateSource": "reported",
-      "validThrough": "2027-03-21T22:24:23.048Z",
+      "validThrough": "2027-03-21T10:30:14.509Z",
       "pensum": "80-100%",
       "salary": "88418",
       "applyUrl": "https://jobs.bls.ch/apply/ats/6829389f-253a-4d70-a7d7-6c69fb7e508a",
@@ -2273,11 +2276,12 @@
           "Begeisterung für die faszinierende Welt der Eisenbahntechnik"
         ]
       },
+      "previousSlugs": [
+        "techniker-in-schienenfahrzeuge-bls-ch",
+        "techniker-in-schienenfahrzeuge-bls-ag-bonigen",
+        "techniker-in-klimasysteme-bls-ch"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "techniker-in-schienenfahrzeuge-bls-ch",
-          "techniker-in-schienenfahrzeuge-bls-ag-bonigen"
-        ],
         "it": [
           "techniker-in-schienenfahrzeuge-bls-ch",
           "techniker-in-schienenfahrzeuge-bls-ag-bonigen",
@@ -2288,29 +2292,28 @@
           "techniker-in-schienenfahrzeuge-bls-ag-bonigen",
           "techniker-in-klimasysteme-bls-ch"
         ],
+        "de": [
+          "techniker-in-schienenfahrzeuge-bls-ch",
+          "techniker-in-schienenfahrzeuge-bls-ag-bonigen"
+        ],
         "fr": [
           "techniker-in-schienenfahrzeuge-bls-ch",
           "techniker-in-schienenfahrzeuge-bls-ag-bonigen",
           "techniker-in-klimasysteme-bls-ch"
         ]
       },
-      "previousSlugs": [
-        "techniker-in-schienenfahrzeuge-bls-ch",
-        "techniker-in-schienenfahrzeuge-bls-ag-bonigen",
-        "techniker-in-klimasysteme-bls-ch"
-      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-22T09:11:00.891Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
@@ -2350,7 +2353,7 @@
       "url": "https://jobs.bls.ch/offene-stellen/berufsbilder-in-automatiker/56257a07-bc72-48bc-92eb-dea9fc243fc5",
       "source": "BLS AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:24:22.448Z",
+      "crawledAt": "2026-12-24T10:30:13.903Z",
       "addressLocality": "Spiez",
       "addressCountry": "CH",
       "country": "CH",
@@ -2402,16 +2405,16 @@
         ]
       },
       "firstSeenAt": "2026-11-27T21:21:37.840Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },

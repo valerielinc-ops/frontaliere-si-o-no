@@ -136,7 +136,7 @@ function uniqueValue(wanted, taken, alternatives) {
 function buildEntry(candidate, previous, others) {
   const { topic, summary, ...record } = candidate;
   const day = dayLabel(candidate.slotDay);
-  const title = candidate.kind === 'border' ? `${topic} (settimana del ${day})` : `${topic} (video)`;
+  const title = candidate.kind === 'border' ? `${topic} (settimana del ${day})` : topic;
   const takenTitles = new Set(others.map((entry) => entry.title));
   const takenDescriptions = new Set(others.map((entry) => entry.description));
   let slug = previous?.slug;
@@ -155,6 +155,9 @@ function buildEntry(candidate, previous, others) {
     description: uniqueValue(summary, takenDescriptions, [`${summary} Video del ${day}.`, `${summary} Video del ${day}: ${slug}.`]),
     videoUrl: `${MEDIA_ORIGIN}/${videoMediaKey(slug, candidate.sha256, 'mp4')}`,
     posterUrl: `${MEDIA_ORIGIN}/${videoMediaKey(slug, candidate.sha256, 'jpg')}`,
+    ...(previous?.socialImageSha256 === candidate.sha256
+      ? { socialImageUrl: previous.socialImageUrl, socialImageSha256: previous.socialImageSha256 }
+      : {}),
     // What is already on R2 for this slug: the publisher moves these forward after each upload.
     ...(previous?.mediaSha256 ? { mediaSha256: previous.mediaSha256 } : {}),
     ...(previous?.pageSha256 ? { pageSha256: previous.pageSha256 } : {}),
@@ -190,7 +193,11 @@ export async function mergeLibrary(library, manifests, { checkSource }) {
   }
   for (const candidate of candidates.sort(byAge)) newest.set(candidate.sourceUrl, candidate);
 
-  const videos = new Map((library?.videos ?? []).map((entry) => [entry.sourceUrl, entry]));
+  // Entries stored before the titles lost their « (video)» suffix.
+  const videos = new Map((library?.videos ?? []).map((entry) => [
+    entry.sourceUrl,
+    { ...entry, title: entry.title.replace(/ \(video\)$/u, '') },
+  ]));
   for (const candidate of [...newest.values()].sort(byAge)) {
     const previous = videos.get(candidate.sourceUrl);
     if (previous && !isNewer(candidate, previous)) continue;

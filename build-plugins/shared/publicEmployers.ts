@@ -95,6 +95,7 @@ export const PUBLIC_EMPLOYERS: Readonly<Record<string, PublicEmployer>> = {
   'stadt-winterthur': single('municipality', 'ZH', 'Stadt Winterthur'),
   'stadt-zug': single('municipality', 'ZG', 'Stadt Zug'),
   'stadt-zuerich': single('municipality', 'ZH', 'Stadt Zürich'),
+  'ville-de-geneve': single('municipality', 'GE', 'Ville de Genève'),
 
   'policelavaux-ch': single('police', 'VD', 'Police Lavaux'),
 

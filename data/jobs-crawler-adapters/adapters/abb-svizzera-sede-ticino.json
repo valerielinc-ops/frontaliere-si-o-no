@@ -27,7 +27,6 @@
     "https://careers.abb/global/en/job/ABB1GLOBALJR00051887EXTERNALENGLOBAL/XMLNAME--80--100---IS-Application---Tools-Lead",
     "https://careers.abb/global/en/job/ABB1GLOBALJR00052494EXTERNALENGLOBAL/Associate-Project-Manager--f-m-d---80---100--_JR00052494-1",
     "https://careers.abb/global/en/job/ABB1GLOBALJR00052932EXTERNALENGLOBAL/Senior-Sales-Engineer---Machinery-OEM-Business-Development--f-m-d---80---100",
-    "https://careers.abb/global/en/job/ABB1GLOBALJR00053287EXTERNALENGLOBAL/Shift-Leader-IPU-Stand-Alone-Collaudo--80---100",
     "https://careers.abb/global/en/job/ABB1GLOBALJR00053415EXTERNALENGLOBAL/Quality-Technician--80-100",
     "https://careers.abb/global/en/job/ABB1GLOBALJR00053510EXTERNALENGLOBAL/Scientist---Power-Electronic-Converters--80-100----All-genders_JR00053510-1",
     "https://careers.abb/global/en/job/ABB1GLOBALJR00053724EXTERNALENGLOBAL/XMLNAME--80---100---Product-Marketing-Specialist--Door-Communication-Systems--Energy-Efficiency-Solutions",
@@ -69,7 +68,7 @@
     "https://careers.abb/global/en/job/ABB1GLOBALJR00057182EXTERNALENGLOBAL/Field-Service-Technician--Region-East-Switzerland--f-m-d--80-100--_JR00057182-1"
   ],
   "notes": "Dedicated ABB crawler seeds from the careers.abb Phenom refineSearch API (country=Switzerland, CH-wide / all cantons), then resolves canonical careers.abb job detail URLs.",
-  "updatedAt": "2026-12-23T21:59:06.293Z",
+  "updatedAt": "2026-12-24T10:12:59.621Z",
   "seedMetaByUrl": {
     "https://careers.abb/global/en/job/ABB1GLOBALJR00054754EXTERNALENGLOBAL/ERP-Business-Program-Manager": {
       "location": "Zurich, Zurich, Switzerland",
@@ -136,14 +135,6 @@
       "contract": "Full-time"
     },
     "https://careers.abb/global/en/job/ABB1GLOBALJR00055711EXTERNALENGLOBAL/Electrical-Safety-Specialist--80---100": {
-      "location": "Quartino, Ticino, Switzerland",
-      "canton": "TI",
-      "country": "CH",
-      "company": "ABB Svizzera (sede Ticino)",
-      "companyDomain": "abb.ch",
-      "contract": "Full-time"
-    },
-    "https://careers.abb/global/en/job/ABB1GLOBALJR00053287EXTERNALENGLOBAL/Shift-Leader-IPU-Stand-Alone-Collaudo--80---100": {
       "location": "Quartino, Ticino, Switzerland",
       "canton": "TI",
       "country": "CH",
@@ -351,7 +342,7 @@
       "companyDomain": "abb.ch",
       "contract": "Full-time"
     },
-    "https://careers.abb/global/en/job/ABB1GLOBALJR00052932EXTERNALENGLOBAL/Senior-Sales-Engineer---Machinery-OEM-Business-Development--f-m-d---80---100": {
+    "https://careers.abb/global/en/job/ABB1GLOBALJR00052494EXTERNALENGLOBAL/Associate-Project-Manager--f-m-d---80---100--_JR00052494-1": {
       "location": "Baden, Aargau, Switzerland",
       "canton": "AG",
       "country": "CH",
@@ -359,7 +350,7 @@
       "companyDomain": "abb.ch",
       "contract": "Full-time"
     },
-    "https://careers.abb/global/en/job/ABB1GLOBALJR00052494EXTERNALENGLOBAL/Associate-Project-Manager--f-m-d---80---100--_JR00052494-1": {
+    "https://careers.abb/global/en/job/ABB1GLOBALJR00052932EXTERNALENGLOBAL/Senior-Sales-Engineer---Machinery-OEM-Business-Development--f-m-d---80---100": {
       "location": "Baden, Aargau, Switzerland",
       "canton": "AG",
       "country": "CH",
@@ -439,7 +430,7 @@
       "companyDomain": "abb.ch",
       "contract": "Full-time"
     },
-    "https://careers.abb/global/en/job/ABB1GLOBALJR00036739EXTERNALENGLOBAL/XMLNAME--Associate--Project-Manager-for-MV-Drives-Field-Service--80---100": {
+    "https://careers.abb/global/en/job/ABB1GLOBALJR00056283EXTERNALENGLOBAL/Senior-Electrical-Engineer--80-100": {
       "location": "Untersiggenthal, Aargau, Switzerland",
       "canton": "AG",
       "country": "CH",
@@ -447,7 +438,7 @@
       "companyDomain": "abb.ch",
       "contract": "Full-time"
     },
-    "https://careers.abb/global/en/job/ABB1GLOBALJR00056283EXTERNALENGLOBAL/Senior-Electrical-Engineer--80-100": {
+    "https://careers.abb/global/en/job/ABB1GLOBALJR00036739EXTERNALENGLOBAL/XMLNAME--Associate--Project-Manager-for-MV-Drives-Field-Service--80---100": {
       "location": "Untersiggenthal, Aargau, Switzerland",
       "canton": "AG",
       "country": "CH",

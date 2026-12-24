@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ferring",
-  "assembledAt": "2026-12-23T21:49:10.515Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:04:21.231Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "ferring-db7fe480f084",
@@ -35,7 +35,7 @@
       "url": "https://ferring.wd3.myworkdayjobs.com/en-US/Ferring/job/St-Prex-Switzerland/Director--Group-Patents_R0038826",
       "source": "Ferring Pharmaceuticals Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:49:07.294Z",
+      "crawledAt": "2026-12-24T09:04:17.848Z",
       "addressLocality": "Saint-Prex",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -69,23 +69,23 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:02:42.851Z",
-      "salaryMin": 83500,
-      "salaryMax": 126500,
+      "salaryMin": 81500,
+      "salaryMax": 122000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83500,
-          "maxValue": 126500,
+          "minValue": 81500,
+          "maxValue": 122000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "1162",
       "streetAddress": "Saint-Prex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:49:07.294Z",
+      "validThrough": "2027-03-01T09:04:17.848Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,7 +120,7 @@
       "url": "https://ferring.wd3.myworkdayjobs.com/en-US/Ferring/job/St-Prex-Switzerland/Senior-IP-Specialist---Brand-IP_R0038870",
       "source": "Ferring Pharmaceuticals Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:49:06.929Z",
+      "crawledAt": "2026-12-24T09:04:17.482Z",
       "addressLocality": "Saint-Prex",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -154,23 +154,23 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:02:42.458Z",
-      "salaryMin": 92000,
-      "salaryMax": 163000,
+      "salaryMin": 93500,
+      "salaryMax": 151000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 92000,
-          "maxValue": 163000,
+          "minValue": 93500,
+          "maxValue": 151000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "1162",
       "streetAddress": "Saint-Prex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:49:06.929Z",
+      "validThrough": "2027-03-02T09:04:17.482Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -204,7 +204,7 @@
       "url": "https://ferring.wd3.myworkdayjobs.com/en-US/Ferring/job/St-Prex-Switzerland/Manufacturing-Cost---Inventory-Financial-Analyst_R0038892-1",
       "source": "Ferring Pharmaceuticals Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:49:06.566Z",
+      "crawledAt": "2026-12-24T09:04:17.112Z",
       "addressLocality": "Saint-Prex",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -238,23 +238,23 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:02:42.080Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "1162",
       "streetAddress": "Saint-Prex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T21:49:06.566Z",
+      "validThrough": "2027-03-11T09:04:17.112Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -289,7 +289,7 @@
       "url": "https://ferring.wd3.myworkdayjobs.com/en-US/Ferring/job/St-Prex-Switzerland/Vice-President--Uro-Oncology-Therapeutic-Area-Head_R0038965",
       "source": "Ferring Pharmaceuticals Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:49:06.203Z",
+      "crawledAt": "2026-12-24T09:04:16.748Z",
       "addressLocality": "Saint-Prex",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -323,23 +323,23 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:02:41.691Z",
-      "salaryMin": 116500,
-      "salaryMax": 162500,
+      "salaryMin": 115500,
+      "salaryMax": 164000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 116500,
-          "maxValue": 162500,
+          "minValue": 115500,
+          "maxValue": 164000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "1162",
       "streetAddress": "Saint-Prex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T21:49:06.203Z",
+      "validThrough": "2027-03-16T09:04:16.748Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -368,12 +368,13 @@
         "de": "Stellenbeschreibung:\nBei Ferring Pharmaceuticals helfen wir Menschen auf der ganzen Welt, Familien aufzubauen und ein besseres Leben zu führen. Wir sind unternehmerisch und innovativ, mit einem globalen Team, das sich auf wissenschaftliche Fortschritte in den Bereichen Reproduktions- und Frauengesundheit, Gastroenterologie und Urologie konzentriert. Fähren + Bei Ihnen geht es darum, zusammenzuarbeiten und Ideen auszutauschen, damit wir die Wissenschaft für Patienten auf der ganzen Welt zum Leben erwecken können.\nJede Person bei Ferring arbeitet zusammen, um Leben zu verändern und Menschen beim Aufbau von Familien zu helfen. Unsere Unternehmensteams bieten kraftvolle, innovative, herausfordernde und lohnende Karrieren - wir sind motiviert, etwas zu bewegen. Um unser volles Potenzial auszuschöpfen, arbeiten wir zusammen und respektieren und schätzen verschiedene Beiträge, damit wir als Organisation und als Profis wachsen können. Gemeinsam können wir die Welt um uns herum beeinflussen, um das Leben und die Arbeit besser zu machen.\n\nFerring+ Sie\nDer EUCAN Business Controller ist der leitende Controller für die zugewiesene Region und arbeitet mit der regionalen Unternehmensführung zusammen, um die finanzielle und operative Leistung in klare Entscheidungen, Prioritäten und Maßnahmen umzusetzen, Geschäftsannahmen in Frage zu stellen und einen konsistenten Leistungsdialog zwischen den Märkten zu fördern.\nDie Rolle bietet lokalen Finanzleitern und anderen zugewiesenen Finanzkollegen eine funktionale und personelle Führung, wodurch eine starke lokale Geschäftspartnerschaft sichergestellt wird und gleichzeitig Planung, Governance und Arbeitsweise mit dem Finance CoE und dem globalen Finanzrahmen abgestimmt werden. Diese Rolle berichtet an den Operations Business Controller.\n\nDiese Position erfordert internationale Reisen bis zu 40%.\n\nIhr Tag bei Ferring\n\n• Führen Sie das Geschäftscontrolling für die zugewiesene Region, einschließlich Budget, Prognose und P&L-Leistung, und eigene wichtige Annahmen und Treiber für Preisgestaltung, Volumen, Mitarbeiterzahl und Betriebsausgaben.\n\n• Übersetzen Sie die Ergebnisse in klare Performance Insights, Risiken, Chancen und empfohlene Maßnahmen für die regionale Führungskraft und das Führungsteam, indem Sie konstruktive Herausforderungen schaffen und vereinbarte Maßnahmen befolgen.\n\n• Handeln Sie als strategischer Partner der regionalen Führung bei kommerziellen und operativen Entscheidungen über Märkte hinweg, gestalten Sie regionale Preis-, Rabatt-, Kunden-, Logistik- und Kundenservicestrategien und führen Sie lokale Finanzleiter bei deren Umsetzung.\n\n• Führen Sie die finanzielle Bewertung von CAPEX, Sachanlagen und anderen Geschäftsfällen, um sicherzustellen, dass entsprechende Genehmigungen eingeholt werden.\n\n• Koordinieren Sie das jährliche Budget und den fortlaufenden Prognosezyklus, stellen Sie Annahmen in Frage und stellen Sie rechtzeitige Einreichungen, qualitativ hochwertige Planungstreiber und klare Managementkommentare sicher.\n\n• Unterstützung von rechtlichen, vertraglichen und regulatorischen Finanzangelegenheiten, eigene interne Kontrollen und Einbeziehung der entsprechenden Stakeholder.\n\n• Führen, entwickeln, engagieren und motivieren Sie ein Team von Fachleuten und bauen Sie ihre Fähigkeiten auf; priorisieren Sie Geschäftsanfragen und koordinieren Sie die Unterstützung von lokalen Finanzleitern, Finanzanalysten und relevanten globalen Finanzakteuren.\n\nSchlüsselschnittstellen\n\n• Regional Leader und Führungsteam\n\n• Local Finance Heads und Führungsteams\n\n• Finanzanalysten\n\n• Regional HR, Legal und benannte Genehmigungsstellen\n\n• Globales FP&A und andere Finanzakteure\n\nErfolgsmessungen\n\n• Prognosegenauigkeit und Qualität der Geschäftsannahmen\n\n• Qualität der Einsicht, konstruktive Herausforderung und unterstützte Entscheidungen\n\n• Zeitnahe Planung, konsistente Prozesse und klare Rechenschaftspflicht im gesamten Finanzierungsmodell\n\n• Einhaltung von Kontrollen und delegierten Entscheidungsrechten; wirksames Management regionaler Risiken\n\n• Vertrauen der Stakeholder und effektive Partnerschaft über das Finanzmodell und marktübergreifende Zusammenarbeit\n\nHinter unserer Innovation... Da bist du\n\n• Master-Abschluss in Finanzen, Business oder Wirtschaft; eine professionelle Controlling- oder Finanzqualifikation wird bevorzugt.\n\n• 10+ Jahre einschlägige Erfahrung in Controlling oder FP & A, einschließlich starker Business-Partnering-Exposure; Erfahrung in Pharmaceuticals, Medical Device oder FMCG wird bevorzugt.\n\n• Starke Finanzanalyse und Business Case-Fähigkeit; starke Beherrschung von Management-Reporting und -Analysen (einschließlich Power BI) und Vertrautheit mit SAP oder vergleichbaren ERP-Systemen.\n\n• Fließendes Englisch, gesprochen und geschrieben sowie zusätzliche Sprachfähigkeiten sind von Vorteil.\n\n• Starker Geschäftssinn und die Fähigkeit, leitende Stakeholder durch klare finanzielle Einblicke zu beeinflussen, herauszufordern und einzubeziehen, komplexe marktübergreifende Probleme zu synthetisieren\n\n• Führen und entwickeln Sie verteilte Teams.\n\n• Fähigkeit, mehrere Standorte oder Länder in einer Matrixumgebung zu unterstützen und gleichzeitig eine starke lokale Nähe der Stakeholder zu wahren.\n\n• Fähigkeit, Veränderungen voranzutreiben und effektiv mit Finance CoE Delivery Partnern zu arbeiten.\n\nDie Leute kommen bei Ferring an erster Stelle\n\n• Lassen Sie sich von unserem Engagement inspirieren, sich für das Recht aller einzusetzen, eine Familie zu gründen, egal wer Sie sind, wo Sie leben oder wen Sie lieben\n\n• Unser inklusives Supportpaket – „Aufbau von Familien bei Ferring – bietet gleiche und zugängliche Richtlinien für alle Mitarbeiter, die ihre Familienreise beginnen möchten, und gewährleistet einen globalen Standard, unabhängig von Standort und Rolle. Vorbehaltlich einer Mindestbeschäftigungsdauer bei Ferring\n\n• Elternurlaub sowohl für geburtnehmende als auch für nichtgeburtliche Eltern\n\n• Erweiterte Unterstützung bei der Familienentwicklung\n\nEinen Unterschied im Leben von Millionen von Menschen zu machen bedeutet, dass wir gemeinsam erfolgreich sind. Unsere vielfältigen Hintergründe, Erfahrungen, Fachkenntnisse und Perspektiven ermöglichen es uns, selbst für die schwierigsten Probleme Lösungen zu finden, und unser Erfolg ist an die Beiträge jedes Teammitglieds gebunden. Stellen Sie sich die Macht Ihrer Karriere vor, wenn es Ferring + Sie ist.\n\nHinter unserem Zweck... Da bist du\nWenn unsere Mission und Ihre Vision übereinstimmen, bewerben Sie sich bitte!\nWir sind bestrebt, einen integrativen und vielfältigen Arbeitsplatz mit gleichen Chancen und gegenseitigem Respekt für alle Mitarbeiter unabhängig von ihrer Herkunft und ihrem sozioökonomischen Status aufzubauen und zu erhalten.\n\nHinweis an Agenturen: Diese Suche wird vom Talent Acquisition Team von Ferring verwaltet. Bitte senden Sie uns keine spontanen Profile.\n\nStandort:\nHQ Schweiz - St-Prex",
         "fr": "Description du travail :\nChez Ferring Pharmaceuticals, nous aidons les gens du monde entier à bâtir des familles et à vivre de meilleures vies. Nous sommes entrepreneurs et innovateurs, avec une équipe mondiale axée sur les progrès scientifiques dans les domaines de la santé génésique et des femmes, de la gastroentérologie et de l'urologie. Ferrage + Il s'agit de travailler ensemble et de partager des idées, afin que nous puissions donner vie à la science pour les patients du monde entier.\nChaque personne de Ferring travaille ensemble pour changer les vies et aider les gens à construire des familles. Nos équipes d'entreprise offrent des carrières stimulantes, innovantes, stimulantes et enrichissantes – nous sommes motivés à faire la différence. Pour réaliser notre plein potentiel, nous collaborons, respectons et valorisons diverses contributions afin de pouvoir grandir en tant qu'organisation et en tant que professionnels. Ensemble, nous pouvons influencer le monde qui nous entoure pour améliorer la vie et le travail.\n\nFerrage+ Toi\nLe contrôleur d'entreprise EUCAN est le chef de file pour la région désignée, s'associant à la direction d'entreprise régionale pour traduire les performances financières et opérationnelles en décisions, priorités et actions claires, remettre en question les hypothèses d'affaires et conduire un dialogue cohérent sur les performances à travers les marchés.\nCe rôle assure un leadership fonctionnel et humain aux chefs des finances locaux et à d'autres collègues chargés des finances, assurant un solide partenariat commercial local tout en alignant la planification, la gouvernance et les façons de travailler avec le Conseil des finances et le cadre financier mondial. Ce rôle relève du contrôleur des opérations.\n\nCe poste nécessitera des voyages internationaux jusqu'à 40 %.\n\nVotre journée à Ferring\n\n• Diriger le contrôle des activités pour la région désignée, y compris le budget, les prévisions et le rendement en matière de P&L, ainsi que ses propres hypothèses et facteurs clés en matière de prix, de volumes, de comptabilisation et de dépenses de fonctionnement.\n\n• Traduire les résultats en aperçus de rendement clairs, en risques, en possibilités et en mesures recommandées pour le chef régional et l'équipe de leadership, en offrant un défi constructif et en suivant les mesures convenues.\n\n• Agir en tant que partenaire stratégique du leadership régional sur les décisions commerciales et opérationnelles à travers les marchés, façonner les prix régionaux, les rabais, les stratégies de clientèle, de logistique et de service à la clientèle et guider les chefs des finances locaux dans leur exécution.\n\n• Diriger l'évaluation financière de CAPEX, des immobilisations et d'autres analyses de rentabilisation, en veillant à obtenir les approbations appropriées.\n\n• Coordonner le budget annuel et le cycle des prévisions glissantes, remettre en question les hypothèses et veiller à ce que les présentations soient présentées en temps opportun, à ce que les facteurs de planification soient de grande qualité et à ce que les commentaires de gestion soient clairs.\n\n• Soutenir les questions juridiques, contractuelles et réglementaires en matière de finances, posséder les contrôles internes applicables et engager les parties prenantes appropriées.\n\n• Diriger, développer, mobiliser et motiver une équipe de professionnels et renforcer leurs capacités; classer les demandes d'affaires par ordre de priorité et coordonner l'appui des chefs locaux des finances, des analystes financiers et des intervenants financiers mondiaux pertinents.\n\nInterfaces clés\n\n• Chef régional et équipe de direction\n\n• Chefs locaux des finances et équipes de direction\n\n• Analystes financiers\n\n• Représentants régionaux des RH, des services juridiques et des services désignés\n\n• Les PC&A mondiaux et les autres intervenants financiers\n\nMesures de succès\n\n• Précision des prévisions et qualité des hypothèses opérationnelles\n\n• Appui à la qualité des connaissances, des défis constructifs et des décisions\n\n• Planification en temps opportun de l'exécution, processus cohérents et responsabilisation claire dans l'ensemble du modèle financier\n\n• Respect des contrôles et des droits de décision délégués; gestion efficace des risques régionaux\n\n• Confiance des intervenants et partenariat efficace dans l'ensemble du modèle des finances et collaboration entre les marchés\n\nDerrière notre innovation... Voilà.\n\n• Maîtrise en finance, commerce ou économie; une qualification professionnelle de contrôle ou de finance est préférée.\n\n• 10 ans et plus d'expérience pertinente en contrôle ou en FP&A, y compris une forte exposition aux partenaires commerciaux; l'expérience en produits pharmaceutiques, en instruments médicaux ou en FMCG est préférée.\n\n• Forte capacité d'analyse financière et d'analyse de rentabilisation; forte maîtrise des rapports de gestion et de l'analyse (y compris Power BI) et connaissance des systèmes SAP ou ERP comparables.\n\n• L'anglais, la langue parlée et écrite et les capacités linguistiques additionnelles sont un avantage.\n\n• Un bon sens des affaires et la capacité d'influencer, de défier et de mobiliser les principaux intervenants grâce à des connaissances financières claires, synthétisent des questions complexes entre les marchés\n\n• Diriger et développer des équipes réparties.\n\n• Capacité de soutenir plusieurs sites ou pays dans un environnement matriciel tout en maintenant une forte proximité des intervenants locaux.\n\n• Capacité de stimuler le changement et capacité de travailler efficacement avec les partenaires d'exécution du CdE des Finances.\n\nLes gens viennent en premier à Ferring\n\n• Inspirez-vous de notre engagement à défendre le droit de chacun de bâtir une famille, peu importe qui vous êtes, où vous vivez ou qui vous aimez\n\n• Notre package de soutien inclusif – « Construire des familles à Ferring » fournit des politiques égales et accessibles à tous les employés qui souhaitent commencer leur voyage familial, en assurant un standard mondial, indépendamment de l'emplacement et du rôle. Sous réserve d'une période minimale d'emploi chez Ferring\n\n• Congé parental pour les parents nés ou non nés\n\n• Soutien étendu au voyage de construction familiale\n\nFaire une différence dans la vie de millions de personnes signifie que nous réussissons en travaillant ensemble. Nos différents horizons, expériences, expertises et perspectives nous permettent de trouver des solutions aux problèmes les plus difficiles, et notre succès est lié aux contributions de chaque membre de l'équipe. Imaginez le pouvoir de votre carrière quand elle est Ferring + You.\n\nDerrière notre but... Voilà.\nSi notre mission et votre vision sont alignées, veuillez postuler!\nNous nous efforçons de créer et de maintenir un milieu de travail inclusif et diversifié, avec des chances égales et un respect mutuel pour tous les employés, peu importe leur passé et leur statut socioéconomique.\n\nNote aux agences : cette recherche est gérée par l'équipe d'acquisition de talents de Ferring. Ne nous envoyez pas de profils spontanés.\n\nLieu:\nSuisse HQ - St-Prex"
       },
+      "needsRetranslation": false,
       "location": "Saint-Prex",
       "canton": "VD",
       "url": "https://ferring.wd3.myworkdayjobs.com/en-US/Ferring/job/St-Prex-Switzerland/EUCAN-Business-Controller_R0038989",
       "source": "Ferring Pharmaceuticals Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:49:05.840Z",
+      "crawledAt": "2026-12-24T09:04:16.382Z",
       "addressLocality": "Saint-Prex",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -404,23 +405,23 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:02:41.305Z",
-      "salaryMin": 104500,
-      "salaryMax": 183500,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 104500,
-          "maxValue": 183500,
+          "minValue": 85000,
+          "maxValue": 180500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "1162",
       "streetAddress": "Saint-Prex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T21:49:05.840Z",
+      "validThrough": "2027-03-17T09:04:16.382Z",
       "validThroughSource": "last-observed-window"
     }
   ]

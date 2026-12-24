@@ -72,6 +72,7 @@ import {
   trailingDigitRunFromLeaf,
 } from './job-url-key.mjs';
 import { recordSlugMutation, capSlugArray } from './slug-history-journal.mjs';
+import { SLUG_REGISTRY_CORRECTIONS } from './slug-registry-corrections.mjs';
 import {
   isAcceptableTranslation,
   hasConcatenatedWords,
@@ -6713,11 +6714,46 @@ function resolveSlugRegistryPath() {
   return override ? path.resolve(override) : SLUG_REGISTRY_PATH;
 }
 
+const CORRECTION_LOCALE_ORDER = ['it', 'en', 'de', 'fr'];
+const isCorrectionTarget = (slug, slot) => Boolean(slot) && [slot.from].flat().includes(slug);
+
+/**
+ * Apply the explicit slug corrections (slug-registry-corrections.mjs) to a
+ * loaded registry, in place. Idempotent: a value that is no longer `from` is not
+ * touched. It changes pins only: the job records keep the outgoing slug through
+ * captureLostSlugs on the next merge.
+ *
+ * @param {Record<string, any>} registry parsed data/slug-registry.json
+ * @param {readonly import('./slug-registry-corrections.mjs').SlugRegistryCorrection[]} [corrections]
+ * @returns {number} slots changed (canonicalSlug counts as one)
+ */
+export function applySlugRegistryCorrections(registry, corrections = SLUG_REGISTRY_CORRECTIONS) {
+  let changed = 0;
+  for (const { key, locales } of corrections) {
+    const entry = registry?.[key];
+    if (!entry || typeof entry !== 'object') continue;
+    const canonicalLocale = CORRECTION_LOCALE_ORDER.find((l) => isCorrectionTarget(entry.canonicalSlug, locales[l]));
+    if (canonicalLocale) {
+      // The canonical slug is the Italian route: take the Italian replacement when there is one.
+      entry.canonicalSlug = (locales.it || locales[canonicalLocale]).to;
+      changed += 1;
+    }
+    for (const [locale, slot] of Object.entries(locales)) {
+      if (!isCorrectionTarget(entry.slugByLocale?.[locale], slot)) continue;
+      entry.slugByLocale[locale] = slot.to;
+      changed += 1;
+    }
+  }
+  return changed;
+}
+
 export function loadSlugRegistry() {
   try {
     const registryPath = resolveSlugRegistryPath();
     if (fs.existsSync(registryPath)) {
-      return JSON.parse(fs.readFileSync(registryPath, 'utf-8'));
+      const registry = JSON.parse(fs.readFileSync(registryPath, 'utf-8'));
+      applySlugRegistryCorrections(registry);
+      return registry;
     }
   } catch { /* ignore malformed file */ }
   return {};
@@ -8613,6 +8649,33 @@ function carryLocaleTextFromSameSourceTitle(fresh, previous) {
 }
 
 /**
+ * Whether the crawl merge keeps the stored slug of a job the registry does not
+ * pin, instead of the one its parser proposes on every crawl.
+ *
+ * A parser derives the source slug its own way (`<title>-<city>-<crawler>-ch`,
+ * `<title>-<requisition>`); the deploy serves `<title>-<company>-<city>`, and
+ * regenerate-slugs-by-locale.mjs stores that served URL (FU-007). isSlugStable
+ * compares the two by text, called them different jobs, and the parser's slug
+ * came back at every crawl, to be replaced again at every regeneration: 509 of
+ * the 575 German returns of 2026-12-23/24. The parser proposes a slug for a NEW
+ * job; an existing one follows the published-slug rule of every other writer
+ * (scripts/lib/published-slug-stability.mjs).
+ *
+ * A posting whose source title drifted beyond recognition is another vacancy on
+ * a reused requisition (#4569): its predecessor's slug is not carried over.
+ */
+function crawlKeepsStoredSlug(old, fresh, locale, storedSlug, titleSrcLang) {
+  const titleOf = (job) => slugify(String(job?.titleByLocale?.[titleSrcLang] || job?.title || ''));
+  const oldTitle = titleOf(old);
+  const freshTitle = titleOf(fresh);
+  if (oldTitle && freshTitle && slugJaccard(oldTitle, freshTitle) < SOURCE_DRIFT_JACCARD_FLOOR) return false;
+  return !mayReplacePublishedSlug(storedSlug, {
+    company: fresh.company || old.company || '',
+    location: fresh.addressLocality || fresh.location || old.addressLocality || old.location || '',
+  }, { job: { ...old, ...fresh, slug: old.slug }, locale });
+}
+
+/**
  * Merge freshly-parsed jobs with existing jobs, preserving locale translations,
  * slugs, previousSlugs, and stable IDs. Used by dedicated crawlers that build
  * fresh job objects on each run and would otherwise lose existing translations.
@@ -8817,10 +8880,10 @@ export function mergePreserveLocaleData(existingJobs, freshJobs, opts = {}) {
           // keeping it would undo the repair on the next crawl.
           const stable = !disambiguatorChanged
             && !slugIsOffensiveForJob(oldSlug, locale, fresh)
-            && isSlugStable(oldSlug, newSlug, {
+            && (isSlugStable(oldSlug, newSlug, {
               existingLocation: old.addressLocality || old.location || '',
               newLocation: fresh.addressLocality || fresh.location || '',
-            });
+            }) || crawlKeepsStoredSlug(old, fresh, locale, oldSlug, titleSrcLang));
           if (stable) {
             fresh.slugByLocale[locale] = oldSlug;
           } else {
@@ -8878,10 +8941,10 @@ export function mergePreserveLocaleData(existingJobs, freshJobs, opts = {}) {
       // A newly persisted disambiguator deliberately changes the active route;
       // capture the old base slug below even when its tokens are contained in
       // the suffixed replacement.
-      const stable = !disambiguatorChanged && isSlugStable(old.slug, fresh.slug, {
+      const stable = !disambiguatorChanged && (isSlugStable(old.slug, fresh.slug, {
         existingLocation: old.addressLocality || old.location || '',
         newLocation: fresh.addressLocality || fresh.location || '',
-      });
+      }) || crawlKeepsStoredSlug(old, fresh, 'it', old.slug, titleSrcLang));
       if (stable) {
         fresh.slug = old.slug;
       } else {

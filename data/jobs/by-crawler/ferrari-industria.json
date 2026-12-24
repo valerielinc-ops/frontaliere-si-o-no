@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ferrari-industria",
-  "assembledAt": "2026-12-23T14:12:21.021Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T10:31:39.452Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "ferrari-industria-ec8c83a912c7fc8f",
@@ -38,11 +38,11 @@
       "applyUrl": "https://www.ferrari-industria.ch/it/lavora-con-noi/?jobid=5b5856345b093f9c#:~:text=Venditore%20%2F%20Consulente%20commerciale",
       "source": "ferrari-industria-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T14:12:16.843Z",
+      "crawledAt": "2026-12-24T10:31:36.342Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-21T14:12:16.843Z",
+      "validThrough": "2027-03-21T10:31:36.342Z",
       "previousSlugsByLocale": {
         "en": [
           "venditore-consulente-commerciale-ferrari-industria-ticino"
@@ -58,7 +58,7 @@
       "category": "sales",
       "experienceLevel": "junior",
       "salaryMin": 59000,
-      "salaryMax": 90500,
+      "salaryMax": 92500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -67,7 +67,7 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 59000,
-          "maxValue": 90500,
+          "maxValue": 92500,
           "unitText": "YEAR"
         }
       },

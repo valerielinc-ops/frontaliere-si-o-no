@@ -1,7 +1,7 @@
 {
   "crawlerKey": "see-spital",
-  "assembledAt": "2026-12-23T22:24:19.572Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:30:11.611Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "see-spital-5c7a070a875d",
@@ -34,7 +34,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/301/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:24:15.343Z",
+      "crawledAt": "2026-12-24T10:30:06.958Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -77,7 +77,7 @@
         ]
       },
       "firstSeenAt": "2026-05-26T14:56:09.180Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -85,7 +85,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
@@ -107,7 +107,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:24:15.343Z",
+      "validThrough": "2027-01-23T10:30:06.958Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -142,7 +142,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-23T22:24:14.467Z",
+      "crawledAt": "2026-12-24T10:30:05.968Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -189,7 +189,7 @@
         ]
       },
       "firstSeenAt": "2026-05-26T14:56:08.177Z",
-      "salaryMin": 54900,
+      "salaryMin": 54300,
       "salaryMax": 76800,
       "salarySource": "estimated",
       "baseSalary": {
@@ -197,7 +197,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 54900,
+          "minValue": 54300,
           "maxValue": 76800,
           "unitText": "YEAR"
         }
@@ -219,7 +219,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:24:14.467Z",
+      "validThrough": "2027-01-23T10:30:05.968Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -254,7 +254,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-23T22:24:13.592Z",
+      "crawledAt": "2026-12-24T10:30:05.039Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -292,7 +292,7 @@
         ]
       },
       "firstSeenAt": "2026-05-26T14:56:07.176Z",
-      "salaryMin": 73200,
+      "salaryMin": 72400,
       "salaryMax": 102400,
       "salarySource": "estimated",
       "baseSalary": {
@@ -300,7 +300,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73200,
+          "minValue": 72400,
           "maxValue": 102400,
           "unitText": "YEAR"
         }
@@ -322,7 +322,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:24:13.592Z",
+      "validThrough": "2027-01-23T10:30:05.039Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -356,7 +356,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/688/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:24:12.765Z",
+      "crawledAt": "2026-12-24T10:30:04.005Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -453,7 +453,7 @@
         ]
       },
       "firstSeenAt": "2026-05-26T14:56:06.182Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -461,7 +461,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
@@ -483,7 +483,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:24:12.765Z",
+      "validThrough": "2027-01-23T10:30:04.005Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -518,7 +518,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-23T22:24:11.894Z",
+      "crawledAt": "2026-12-24T10:30:02.981Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -575,7 +575,7 @@
         ]
       },
       "firstSeenAt": "2026-05-26T14:56:04.181Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -583,7 +583,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
@@ -605,7 +605,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:24:11.894Z",
+      "validThrough": "2027-01-23T10:30:02.981Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -640,7 +640,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-23T22:24:11.052Z",
+      "crawledAt": "2026-12-24T10:30:01.966Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -708,7 +708,7 @@
         ]
       },
       "firstSeenAt": "2026-05-26T14:56:02.178Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -716,7 +716,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
@@ -738,7 +738,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:24:11.052Z",
+      "validThrough": "2027-01-23T10:30:01.966Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -773,7 +773,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-23T22:24:10.192Z",
+      "crawledAt": "2026-12-24T10:30:00.957Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -843,16 +843,16 @@
         ]
       },
       "firstSeenAt": "2026-05-26T14:56:01.176Z",
-      "salaryMin": 95000,
-      "salaryMax": 175500,
+      "salaryMin": 99000,
+      "salaryMax": 159500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 95000,
-          "maxValue": 175500,
+          "minValue": 99000,
+          "maxValue": 159500,
           "unitText": "YEAR"
         }
       },
@@ -873,7 +873,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:24:10.192Z",
+      "validThrough": "2027-01-23T10:30:00.957Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -908,7 +908,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-23T22:24:09.323Z",
+      "crawledAt": "2026-12-24T10:29:59.931Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -971,7 +971,7 @@
         ]
       },
       "firstSeenAt": "2026-05-26T14:55:59.812Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -979,7 +979,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
@@ -1001,7 +1001,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:24:09.323Z",
+      "validThrough": "2027-01-23T10:29:59.931Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1036,7 +1036,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-23T22:24:08.489Z",
+      "crawledAt": "2026-12-24T10:29:58.992Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -1102,7 +1102,7 @@
         ]
       },
       "firstSeenAt": "2026-05-26T14:55:58.768Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1110,7 +1110,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
@@ -1132,7 +1132,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:24:08.489Z",
+      "validThrough": "2027-01-23T10:29:58.992Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1167,7 +1167,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-23T22:24:07.594Z",
+      "crawledAt": "2026-12-24T10:29:57.946Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -1233,7 +1233,7 @@
         "dipl-pflegefachperson-hf-excellence-see-spital-ch"
       ],
       "firstSeenAt": "2026-05-26T14:55:58.325Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1241,7 +1241,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
@@ -1263,7 +1263,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:24:07.594Z",
+      "validThrough": "2027-01-23T10:29:57.946Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1297,7 +1297,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/717/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:24:06.783Z",
+      "crawledAt": "2026-12-24T10:29:56.933Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -1363,7 +1363,7 @@
         ]
       },
       "firstSeenAt": "2026-05-26T14:55:57.138Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1371,7 +1371,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
@@ -1393,7 +1393,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:24:06.783Z",
+      "validThrough": "2027-01-23T10:29:56.933Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1427,7 +1427,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1137/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:24:05.937Z",
+      "crawledAt": "2026-12-24T10:29:55.968Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -1487,7 +1487,7 @@
         ]
       },
       "firstSeenAt": "2026-05-26T14:55:56.535Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1495,7 +1495,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
@@ -1517,7 +1517,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:24:05.937Z",
+      "validThrough": "2027-01-23T10:29:55.968Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1551,7 +1551,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1129/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:24:05.067Z",
+      "crawledAt": "2026-12-24T10:29:55.041Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -1617,7 +1617,7 @@
         ]
       },
       "firstSeenAt": "2026-05-26T14:55:55.950Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1625,7 +1625,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
@@ -1647,7 +1647,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:24:05.067Z",
+      "validThrough": "2027-01-23T10:29:55.041Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1682,7 +1682,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-23T22:24:04.231Z",
+      "crawledAt": "2026-12-24T10:29:54.006Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -1747,7 +1747,7 @@
         ]
       },
       "firstSeenAt": "2026-05-26T14:55:55.490Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1755,7 +1755,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
@@ -1777,7 +1777,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:24:04.231Z",
+      "validThrough": "2027-01-23T10:29:54.006Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1811,7 +1811,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1198/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:24:03.386Z",
+      "crawledAt": "2026-12-24T10:29:52.954Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -1877,7 +1877,7 @@
         ]
       },
       "firstSeenAt": "2026-05-26T14:55:55.019Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1885,7 +1885,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
@@ -1907,7 +1907,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:24:03.386Z",
+      "validThrough": "2027-01-23T10:29:52.954Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1942,7 +1942,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-23T22:24:02.527Z",
+      "crawledAt": "2026-12-24T10:29:51.969Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -2006,7 +2006,7 @@
         ]
       },
       "firstSeenAt": "2026-05-26T14:55:53.834Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2014,7 +2014,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
@@ -2036,7 +2036,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:24:02.527Z",
+      "validThrough": "2027-01-23T10:29:51.969Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2071,7 +2071,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-23T22:24:01.642Z",
+      "crawledAt": "2026-12-24T10:29:50.988Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -2147,7 +2147,7 @@
         ]
       },
       "firstSeenAt": "2026-05-26T14:55:51.108Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2155,7 +2155,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
@@ -2177,7 +2177,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:24:01.642Z",
+      "validThrough": "2027-01-23T10:29:50.988Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2211,7 +2211,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1256/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:24:00.794Z",
+      "crawledAt": "2026-12-24T10:29:47.984Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -2284,7 +2284,7 @@
         ]
       },
       "firstSeenAt": "2026-05-26T14:55:44.131Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2292,7 +2292,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
@@ -2314,7 +2314,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:24:00.794Z",
+      "validThrough": "2027-01-23T10:29:47.984Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2348,7 +2348,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1278/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:23:59.977Z",
+      "crawledAt": "2026-12-24T10:29:44.084Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -2413,7 +2413,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:23:59.977Z",
+      "validThrough": "2027-01-23T10:29:44.084Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2448,7 +2448,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-23T22:23:59.147Z",
+      "crawledAt": "2026-12-24T10:29:40.947Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -2513,7 +2513,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:23:59.147Z",
+      "validThrough": "2027-01-23T10:29:40.947Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2548,7 +2548,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-23T22:23:58.322Z",
+      "crawledAt": "2026-12-24T10:29:37.975Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -2613,7 +2613,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:23:58.322Z",
+      "validThrough": "2027-01-23T10:29:37.975Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2648,7 +2648,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-23T22:23:57.447Z",
+      "crawledAt": "2026-12-24T10:29:35.994Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -2685,16 +2685,16 @@
         ]
       },
       "firstSeenAt": "2026-09-02T13:53:43.195Z",
-      "salaryMin": 124000,
-      "salaryMax": 173000,
+      "salaryMin": 122500,
+      "salaryMax": 174000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 124000,
-          "maxValue": 173000,
+          "minValue": 122500,
+          "maxValue": 174000,
           "unitText": "YEAR"
         }
       },
@@ -2715,7 +2715,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:23:57.447Z",
+      "validThrough": "2027-01-23T10:29:35.994Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2749,7 +2749,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1290/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:23:56.593Z",
+      "crawledAt": "2026-12-24T10:29:34.953Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -2799,7 +2799,7 @@
         ]
       },
       "firstSeenAt": "2026-09-02T13:53:42.146Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2807,7 +2807,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
@@ -2829,7 +2829,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:23:56.593Z",
+      "validThrough": "2027-01-23T10:29:34.953Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2864,7 +2864,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-23T22:23:55.730Z",
+      "crawledAt": "2026-12-24T10:29:34.086Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -2899,7 +2899,7 @@
         ]
       },
       "firstSeenAt": "2026-09-02T13:54:21.467Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2907,7 +2907,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
@@ -2929,7 +2929,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:23:55.730Z",
+      "validThrough": "2027-01-23T10:29:34.086Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2963,7 +2963,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1311/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:23:54.851Z",
+      "crawledAt": "2026-12-24T10:29:33.279Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -3005,7 +3005,7 @@
         ]
       },
       "firstSeenAt": "2026-10-09T21:24:41.157Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -3013,7 +3013,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
@@ -3035,7 +3035,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:23:54.851Z",
+      "validThrough": "2027-01-23T10:29:33.279Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3069,7 +3069,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1312/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:23:53.998Z",
+      "crawledAt": "2026-12-24T10:29:32.494Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -3106,7 +3106,7 @@
         ]
       },
       "firstSeenAt": "2026-10-13T21:18:27.108Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -3114,7 +3114,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
@@ -3136,7 +3136,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:23:53.998Z",
+      "validThrough": "2027-01-23T10:29:32.494Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3171,7 +3171,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-23T22:23:53.131Z",
+      "crawledAt": "2026-12-24T10:29:31.662Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -3206,7 +3206,7 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:29:25.752Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -3214,7 +3214,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
@@ -3236,7 +3236,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-19T22:23:53.131Z",
+      "validThrough": "2027-02-20T10:29:31.662Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3271,7 +3271,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-23T22:23:52.245Z",
+      "crawledAt": "2026-12-24T10:29:30.836Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -3306,7 +3306,7 @@
         ]
       },
       "firstSeenAt": "2026-10-27T21:20:02.513Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -3314,7 +3314,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
@@ -3336,7 +3336,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-25T22:23:52.245Z",
+      "validThrough": "2027-01-26T10:29:30.836Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3370,7 +3370,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1318/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:23:51.404Z",
+      "crawledAt": "2026-12-24T10:29:30.047Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -3407,7 +3407,7 @@
         ]
       },
       "firstSeenAt": "2026-11-04T21:26:46.876Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -3415,7 +3415,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
@@ -3437,7 +3437,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-02T22:23:51.404Z",
+      "validThrough": "2027-02-03T10:29:30.047Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3472,7 +3472,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-23T22:23:50.576Z",
+      "crawledAt": "2026-12-24T10:29:29.208Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -3511,16 +3511,16 @@
         ]
       },
       "firstSeenAt": "2026-11-12T21:55:37.601Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
@@ -3541,7 +3541,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-10T22:23:50.576Z",
+      "validThrough": "2027-02-11T10:29:29.208Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3576,7 +3576,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-23T22:23:49.720Z",
+      "crawledAt": "2026-12-24T10:29:28.361Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -3613,7 +3613,7 @@
         ]
       },
       "firstSeenAt": "2026-11-12T21:55:36.480Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -3621,7 +3621,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
@@ -3643,7 +3643,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-10T22:23:49.720Z",
+      "validThrough": "2027-02-11T10:29:28.361Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3678,7 +3678,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-23T22:23:48.863Z",
+      "crawledAt": "2026-12-24T10:29:27.548Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -3713,16 +3713,16 @@
         ]
       },
       "firstSeenAt": "2026-11-17T09:29:14.531Z",
-      "salaryMin": 124000,
-      "salaryMax": 173000,
+      "salaryMin": 122500,
+      "salaryMax": 174000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 124000,
-          "maxValue": 173000,
+          "minValue": 122500,
+          "maxValue": 174000,
           "unitText": "YEAR"
         }
       },
@@ -3743,7 +3743,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-15T22:23:48.863Z",
+      "validThrough": "2027-02-15T10:29:27.548Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3778,7 +3778,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-23T22:23:47.968Z",
+      "crawledAt": "2026-12-24T10:29:26.732Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -3827,7 +3827,7 @@
         ]
       },
       "firstSeenAt": "2026-11-19T21:22:12.207Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -3835,7 +3835,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
@@ -3857,7 +3857,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-17T22:23:47.968Z",
+      "validThrough": "2027-02-18T10:29:26.732Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3891,7 +3891,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1322/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:23:47.124Z",
+      "crawledAt": "2026-12-24T10:29:25.890Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -3928,16 +3928,16 @@
         ]
       },
       "firstSeenAt": "2026-11-23T21:25:40.623Z",
-      "salaryMin": 124000,
-      "salaryMax": 173000,
+      "salaryMin": 90500,
+      "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 124000,
-          "maxValue": 173000,
+          "minValue": 90500,
+          "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
@@ -3958,7 +3958,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-21T22:23:47.124Z",
+      "validThrough": "2027-02-22T10:29:25.890Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3993,7 +3993,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-23T22:23:46.254Z",
+      "crawledAt": "2026-12-24T10:29:25.038Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -4028,7 +4028,7 @@
         ]
       },
       "firstSeenAt": "2026-12-02T15:00:34.589Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -4036,7 +4036,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
@@ -4058,7 +4058,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-02T22:23:46.254Z",
+      "validThrough": "2027-03-03T10:29:25.038Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4092,7 +4092,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1331/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:23:45.372Z",
+      "crawledAt": "2026-12-24T10:29:24.173Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -4127,7 +4127,7 @@
         ]
       },
       "firstSeenAt": "2026-12-07T21:26:25.420Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -4135,7 +4135,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
@@ -4157,7 +4157,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-07T22:23:45.372Z",
+      "validThrough": "2027-03-08T10:29:24.173Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4192,7 +4192,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-23T22:23:44.508Z",
+      "crawledAt": "2026-12-24T10:29:23.344Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -4227,7 +4227,7 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:43:18.252Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -4235,7 +4235,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
@@ -4257,7 +4257,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T22:23:44.508Z",
+      "validThrough": "2027-03-18T10:29:23.344Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4291,7 +4291,7 @@
       "url": "https://recruitingapp-2939.umantis.com/Vacancies/1300/Description/1",
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:23:43.650Z",
+      "crawledAt": "2026-12-24T10:29:22.491Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -4326,7 +4326,7 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:45:00.316Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -4334,7 +4334,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
@@ -4356,7 +4356,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T22:23:43.650Z",
+      "validThrough": "2027-03-19T10:29:22.491Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4391,7 +4391,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-23T22:23:42.774Z",
+      "crawledAt": "2026-12-24T10:29:21.654Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -4433,7 +4433,7 @@
         ]
       },
       "firstSeenAt": "2026-12-22T09:10:55.990Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -4441,7 +4441,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
@@ -4463,7 +4463,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-22T22:23:42.774Z",
+      "validThrough": "2027-03-22T10:29:21.654Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4498,7 +4498,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-23T22:23:41.945Z",
+      "crawledAt": "2026-12-24T10:29:20.841Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -4540,7 +4540,7 @@
         ]
       },
       "firstSeenAt": "2026-12-22T09:10:55.135Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -4548,7 +4548,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
@@ -4570,7 +4570,7 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-22T22:23:41.945Z",
+      "validThrough": "2027-03-22T10:29:20.841Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4605,7 +4605,7 @@
       "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
       "sourceLang": "de",
       "needsRetranslation": false,
-      "crawledAt": "2026-12-23T22:23:41.042Z",
+      "crawledAt": "2026-12-24T10:29:20.014Z",
       "addressLocality": "Horgen",
       "postalCode": "8810",
       "addressCountry": "CH",
@@ -4640,16 +4640,16 @@
         ]
       },
       "firstSeenAt": "2026-12-22T23:40:57.609Z",
-      "salaryMin": 124000,
-      "salaryMax": 173000,
+      "salaryMin": 122500,
+      "salaryMax": 174000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 124000,
-          "maxValue": 173000,
+          "minValue": 122500,
+          "maxValue": 174000,
           "unitText": "YEAR"
         }
       },
@@ -4670,498 +4670,8 @@
       },
       "streetAddress": "Asylstrasse 19",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-23T22:23:41.042Z",
+      "validThrough": "2027-03-23T10:29:20.014Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "see-spital-23aff0d58641",
-      "slug": "dipl-infermiere-re-notturno-see-spital-horgen",
-      "slugByLocale": {
-        "it": "dipl-infermiere-re-notturno-see-spital-horgen",
-        "en": "dipl-nursing-professional-night-shift-see-spital-horgen",
-        "de": "dipl-pflegefachfrau-mann-hf-im-nachtdienst-see-spital-ch",
-        "fr": "dipl-infirmiere-r-de-nuit-see-spital-horgen"
-      },
-      "company": "See-Spital",
-      "companyKey": "see-spital",
-      "companyDomain": "see-spital.ch",
-      "title": "Dipl. Pflegefachfrau*mann HF im Nachtdienst - Tertianum",
-      "titleByLocale": {
-        "it": "Dipl. Infermiere*re Notturno",
-        "en": "Dipl. Nursing Professional Night Shift",
-        "de": "Dipl. Pflegefachfrau*mann HF im Nachtdienst - Tertianum",
-        "fr": "Dipl. Infirmière*r de Nuit"
-      },
-      "description": "Für unser Team der Akutgeriatrie des See Spitals in der Tertianum Residenz in Horgen suchen wir per sofort eine*n Dipl. Pflegefachfrau*mann HF im Nachtdienst - Tertianum\n20-100%\n\nIhr Aufgabengebiet\n\n• Sie pflegen und betreuen unsere Gäste und Patient*innen kompetent in einem interprofessionellen Behandlungsteam\n• Für Ihre zugeteilten Gäste sowie Patient*innen übernehmen Sie die Verantwortung und Steuerung des Pflegeprozesses\n• Sie übernehmen die Tages- wie auch Fachverantwortung, sind BESA Mitverantwortliche der Pflegeabteilung und sind aktive Bezugsperson für unsere Patient*innen und Gäste\n• Sie arbeiten aktiv in der praktischen Ausbildung von Studierenden und Lernenden Pflege mit\n\nIhr Profil\n\n• Sie verfügen über eine abgeschlossene und in der Schweiz anerkannte Diplomausbildung in der Pflege auf Tertiärniveau (HF / FH) sowie bereits über erste Berufserfahrungen in der Langzeitpflege oder in einem Akutspital in der Schweiz\n• Durch Ihre BESA-Erfahrungen sowie von Vorteil Ihre Wundmanagement-Kenntnisse bereichern Sie unser Team im Tertianum Horgen\n• Sie bringen Bereitschaft zur praktischen Anwendung der Pflegediagnostik mit Hilfe der elektronischen Patientendokumentation mit\n• Sie zeichnen sich durch eine herzliche und humorvolle Grundeinstellung sowie durch Ihre sichere Kommunikation mit unseren Gästen und Patient*innen in der deutschen Sprache (Wort und Schrift) aus\n\nWas das Tertianum Horgen Ihnen bietet\n\n• Gratis Frühstück inkl. Getränk (ohne Süssgetränke)\n• 5 Wochen Ferien, ab dem 60Lj. 6 Wochen Ferien\n• Täglich 15 Minuten bezahlte Pause und die Umkleidezeit gilt bei uns als Arbeitszeit\n• Vergünstigte Mittagessen sowie Übernachtungen in unseren Residenzen im Tessin\n• Gratis Halbtax-Abonnement sowie diverse Flottenrabatte\n• Treueprämie ab 5 Dienstjahr und 13. Monatslohn (Auszahlung Juni & Dezember)\n\nBenefits\nNebst zahlreichen Fringe Benefits (zusätzlichen Leistungen) profitieren Sie bei uns von gezielter Förderung und Weiterbildungsangeboten auf allen Stufen. Moderne Anstellungsbedingungen\n• 42 Stunden-Woche (Ärzte 50)\n• Überstunden werden i.d.R. durch Freizeit von gleicher Dauer entschädigt\n• 5 Wochen Ferien, ab 50. Altersjahr 6 Woche\n• Täglich 20 min bezahlte Pause\n• Umkleidezeit gilt als Arbeitszeit\n• Möglichkeit für Home Office\n\nLaufende Weiterbildungen\n• Interne Weiterbildungen für Mitarbeitende\n• Kosten- und Arbeitszeitbeteiligung für Fort- und Weiterbildungen durch Arbeitgeberin\n• Als Aus- und Weiterbildungsspital bieten wir diverse Praktikums- und Ausbildungsplätze\n• Führungsentwicklung Seminare\n\nRabatte und Konditionen\n• Vergünstigte Ernährungsberatung und Massage\n• Jährlich kostenlose Grippeimpfung\n• Spitalboot zum Mieten\n• Gratis Verpflegung für Nachtarbeitende\n• In Horgen und Umgebung gewähren verschiedene ausgewählte Unternehmen mindestens 10 % Rabatt beim Vorzeigen des Personalausweises (z.B. Gratis Zoo Zürich Jahreskarten, 15 % Rabatt im Alpamare, Brack.ch bis 25 % uvm.)\n• Flottenrabatte bei amag Partnern (Audi, VW, Seat, Skoda), BWM und Mini sowie Mercedes und Smart\n\nWeitreichende Versicherungen\n• Das See-Spital bietet 16 Wochen Mutterschaftsurlaub zu 100% Lohnfortzahlung statt der gesetzlich vorgeschriebenen 14 Wochen zu 80%\n• Prämie für Unfall-Zusatzversicherung (Privat) zulasten Arbeitgeberin\n\nWork-Life-Balance\n• Möglichkeit von Teilzeit- und Stundenlohnanstellung (auf Abruf)\n• Flexible Arbeitszeiten (Jahresarbeitszeit)\n• Möglichkeit für unbezahlten Urlaub\n\nBetriebliches Gesundheitsmanagement\n• Arbeitssicherheit und Gesundheitsschutz\n• Team- und spitalweite Aktivitäten (Sommerfest, Weihnachtsapéro)\n• Präsenzmanagement\n• Externes Case Management\n• Generationenmanagement\n\nSonstige Leistungen\n• Treueprämie ab 10 Dienstjahren alle 5 Jahre (Ferien oder Lohn)\n• 13. Monatslohn (Auszahlung Juni und Dezember)\n• Personalzimmer und -wohnungen in Horgen und Kilchberg\n• Personalkommission\n• Günstige Verpflegungsmöglichkeit im Personalrestaurant",
-      "descriptionByLocale": {
-        "it": "Per il nostro team del dipartimento di cura acuta del See Spital nel Residence Tertianum di Horgen stiamo cercando un Dipl. Infermieristica professionale HF sul servizio notturno - Tertianum\n20-100%\n\nLe tue responsabilità\n\n• Si preoccupano per i nostri ospiti e pazienti competenti in un team di trattamento interprofessionale\n• Prendersi cura dei vostri ospiti e pazienti assegnati Si assume la responsabilità e il controllo del processo di cura\n• Voi assumete la responsabilità quotidiana e professionale, siete co-responsabili della BESA per il reparto di cura e siete un referente attivo per i nostri pazienti e ospiti.\n• Sei attivamente coinvolto nella formazione pratica degli studenti e della cura degli studenti\n\nIl tuo profilo\n\n• Hai un diploma completo e riconosciuto in assistenza terziaria (HF / FH) così come l'esperienza professionale iniziale in assistenza a lungo termine o in un ospedale di cura acuta in Svizzera\n• Arricchi la tua esperienza BESA e le tue capacità di gestione delle ferite\n• Essi portano prontezza per l'applicazione pratica della diagnostica di allattamento con l'aiuto della documentazione elettronica dei pazienti\n• Siete caratterizzati da un atteggiamento di base caldo e divertente e dalla comunicazione sicura con i nostri ospiti e pazienti nella lingua tedesca (parola e scrittura).\n\nChe cosa offre Tertianum Horgen\n\n• Colazione gratuita incl. Bevande (escluse bevande dolci)\n• 5 settimane di vacanza, dal 60lj. 6 settimane di vacanza\n• Quotidiano 15 minuti di pausa pagata e il tempo di cambiamento è considerato il tempo di lavoro con noi\n• Pranzo scontato e pernottamento nelle nostre residenze in Ticino\n• Abbonamento gratuito a mezza quota e vari sconti della flotta\n• Bonus fedeltà da 5 anni di servizio e 13. Wage mensile (Pagamento giugno & dicembre)\n\nVantaggi\nOltre ai numerosi vantaggi di Fringe (servizi aggiuntivi), si beneficiano di promozioni mirate e ulteriori offerte di istruzione a tutti i livelli. Condizioni di lavoro moderne\n• 42 ore settimanali (docenti 50)\n• Gli straordinari sono solitamente compensati dal tempo libero della stessa durata\n• 5 settimane di vacanza, a partire da 50 anni 6 settimane\n• Quotidiano 20 min\n• Il tempo di cambio è considerato come orario di lavoro\n• Possibilità di Home Office\n\nFormazione continua\n• Formazione interna per i dipendenti\n• Partecipazione ai costi e all'orario di lavoro per un'ulteriore formazione e formazione da parte del datore di lavoro\n• Come ospedale per l'istruzione e la formazione, offriamo vari stage e apprendisti\n• Seminari di sviluppo della leadership\n\nRiduzioni e condizioni\n• Consigli nutrizionali ridotti e massaggio\n• Vaccinazione annuale di libero scambio\n• Barca Ospedale in affitto\n• Pasti gratuiti per i lavoratori notturni\n• In Horgen e nella zona circostante, diverse aziende selezionate concedono almeno il 10% di sconto per presentare la carta d'identità (ad esempio i biglietti annuali Free Zoo Zurich, 15% di sconto in Alpamare, Brack.ch fino al 25% e più).\n• Sconti delle pulci presso i partner di amag (Audi, VW, Seat, Skoda), BWM e Mini e Mercedes e Smart\n\nAssicurazione estesa\n• See-Spital offre 16 settimane di congedo di maternità al 100% di prosecuzione salariale invece della legalmente richiesto 14 settimane all'80%\n• Premio per l'assicurazione complementare contro gli infortuni (privato) a spese del datore di lavoro\n\nBilancia della vita lavorativa\n• Possibilità di impiego parziale e oraria (su richiesta)\n• Ore lavorative flessibili (ore lavorative annuali)\n• Opportunità per congedo non pagato\n\nGestione della salute sul lavoro\n• Salute e sicurezza sul lavoro\n• Team e attività ospedaliere (Summer Festival, Christmas Apéro)\n• Gestione della presenza\n• Gestione dei casi esterni\n• Gestione generazionale\n\nAltri vantaggi\n• Bonus fedeltà da 10 anni di servizio ogni 5 anni (vacanze o salari)\n• 13. Salari mensili (pagamento giugno e dicembre)\n• Camere e appartamenti del personale a Horgen e Kilchberg\n• Comitato del personale\n• Opzioni di cibo economiche nel ristorante del personale",
-        "en": "For our team of the acute care department of the See Spital in the Tertianum Residence in Horgen we are looking for a Dipl. Nursing professional HF on night service - Tertianum\n20-100%\n\nYour responsibilities\n\n• They care for our guests and patients competently in an interprofessional treatment team\n• Take care of your assigned guests and patients You take responsibility and control of the care process\n• You take on day-to-day as well as professional responsibility, are BESA co-responsible for the nursing department and are an active reference person for our patients and guests.\n• You are actively involved in the practical training of students and learners care\n\nYour profile\n\n• You have a completed and recognized diploma in tertiary care (HF / FH) as well as initial professional experience in long-term care or in an acute care hospital in Switzerland\n• Enrich your BESA experience and your wound management skills Join our team at Tertianum Horgen\n• They bring readiness for the practical application of nursing diagnostics with the help of electronic patient documentation\n• You are characterized by a warm and humorous basic attitude as well as by your secure communication with our guests and patients in the German language (word and writing).\n\nWhat the Tertianum Horgen offers you\n\n• Free breakfast incl. Beverage (excluding sweet drinks)\n• 5 weeks holiday, from the 60lj. 6 weeks holiday\n• Daily 15 minutes paid break and the changing time is considered working time with us\n• Discounted lunches and overnight stays in our residences in Ticino\n• Free half-tax subscription and various fleet discounts\n• Loyalty bonus from 5 years of service and 13. Monthly Wage (Payment June & December)\n\nBenefits\nIn addition to numerous Fringe Benefits (additional services), you benefit from targeted promotion and further education offers at all levels. Modern employment conditions\n• 42 hour week (Doctors 50)\n• Overtime is usually compensated by free time of the same duration\n• 5 weeks holiday, from 50 years of age 6 week\n• Daily 20 min paid break\n• Changing time is considered as working time\n• Possibility for Home Office\n\nOngoing training\n• Internal training for employees\n• Participation in costs and working time for further education and training by employer\n• As an education and training hospital, we offer various internships and apprenticeships\n• Leadership Development Seminars\n\nRebates and conditions\n• Reduced nutrition advice and massage\n• Annual free flu vaccination\n• Hospital boat for rent\n• Free meals for night workers\n• In Horgen and the surrounding area, various selected companies grant at least 10% discount when presenting the identity card (e.g. Free Zoo Zurich annual tickets, 15% discount in the Alpamare, Brack.ch up to 25% and more).\n• Fleet discounts at amag partners (Audi, VW, Seat, Skoda), BWM and Mini as well as Mercedes and Smart\n\nExtensive insurance\n• See-Spital offers 16 weeks of maternity leave at 100% wage continuation instead of the legally required 14 weeks at 80%\n• Premium for accident supplementary insurance (private) at the expense of the employer\n\nWork-life balance\n• Possibility of part-time and hourly employment (on demand)\n• Flexible working hours (annual working hours)\n• Opportunity for unpaid leave\n\nOccupational health management\n• Occupational health and safety\n• Team and hospital-wide activities (Summer Festival, Christmas Apéro)\n• Presence management\n• External case management\n• Generational management\n\nOther benefits\n• Loyalty bonus from 10 years of service every 5 years (vacations or wages)\n• 13. Monthly wage (disbursement June and December)\n• Staff rooms and apartments in Horgen and Kilchberg\n• Staff Committee\n• Cheap food options in the staff restaurant",
-        "de": "Für unser Team der Akutgeriatrie des See Spitals in der Tertianum Residenz in Horgen suchen wir per sofort eine*n Dipl. Pflegefachfrau*mann HF im Nachtdienst - Tertianum\n20-100%\n\nIhr Aufgabengebiet\n\n• Sie pflegen und betreuen unsere Gäste und Patient*innen kompetent in einem interprofessionellen Behandlungsteam\n• Für Ihre zugeteilten Gäste sowie Patient*innen übernehmen Sie die Verantwortung und Steuerung des Pflegeprozesses\n• Sie übernehmen die Tages- wie auch Fachverantwortung, sind BESA Mitverantwortliche der Pflegeabteilung und sind aktive Bezugsperson für unsere Patient*innen und Gäste\n• Sie arbeiten aktiv in der praktischen Ausbildung von Studierenden und Lernenden Pflege mit\n\nIhr Profil\n\n• Sie verfügen über eine abgeschlossene und in der Schweiz anerkannte Diplomausbildung in der Pflege auf Tertiärniveau (HF / FH) sowie bereits über erste Berufserfahrungen in der Langzeitpflege oder in einem Akutspital in der Schweiz\n• Durch Ihre BESA-Erfahrungen sowie von Vorteil Ihre Wundmanagement-Kenntnisse bereichern Sie unser Team im Tertianum Horgen\n• Sie bringen Bereitschaft zur praktischen Anwendung der Pflegediagnostik mit Hilfe der elektronischen Patientendokumentation mit\n• Sie zeichnen sich durch eine herzliche und humorvolle Grundeinstellung sowie durch Ihre sichere Kommunikation mit unseren Gästen und Patient*innen in der deutschen Sprache (Wort und Schrift) aus\n\nWas das Tertianum Horgen Ihnen bietet\n\n• Gratis Frühstück inkl. Getränk (ohne Süssgetränke)\n• 5 Wochen Ferien, ab dem 60Lj. 6 Wochen Ferien\n• Täglich 15 Minuten bezahlte Pause und die Umkleidezeit gilt bei uns als Arbeitszeit\n• Vergünstigte Mittagessen sowie Übernachtungen in unseren Residenzen im Tessin\n• Gratis Halbtax-Abonnement sowie diverse Flottenrabatte\n• Treueprämie ab 5 Dienstjahr und 13. Monatslohn (Auszahlung Juni & Dezember)\n\nBenefits\nNebst zahlreichen Fringe Benefits (zusätzlichen Leistungen) profitieren Sie bei uns von gezielter Förderung und Weiterbildungsangeboten auf allen Stufen. Moderne Anstellungsbedingungen\n• 42 Stunden-Woche (Ärzte 50)\n• Überstunden werden i.d.R. durch Freizeit von gleicher Dauer entschädigt\n• 5 Wochen Ferien, ab 50. Altersjahr 6 Woche\n• Täglich 20 min bezahlte Pause\n• Umkleidezeit gilt als Arbeitszeit\n• Möglichkeit für Home Office\n\nLaufende Weiterbildungen\n• Interne Weiterbildungen für Mitarbeitende\n• Kosten- und Arbeitszeitbeteiligung für Fort- und Weiterbildungen durch Arbeitgeberin\n• Als Aus- und Weiterbildungsspital bieten wir diverse Praktikums- und Ausbildungsplätze\n• Führungsentwicklung Seminare\n\nRabatte und Konditionen\n• Vergünstigte Ernährungsberatung und Massage\n• Jährlich kostenlose Grippeimpfung\n• Spitalboot zum Mieten\n• Gratis Verpflegung für Nachtarbeitende\n• In Horgen und Umgebung gewähren verschiedene ausgewählte Unternehmen mindestens 10 % Rabatt beim Vorzeigen des Personalausweises (z.B. Gratis Zoo Zürich Jahreskarten, 15 % Rabatt im Alpamare, Brack.ch bis 25 % uvm.)\n• Flottenrabatte bei amag Partnern (Audi, VW, Seat, Skoda), BWM und Mini sowie Mercedes und Smart\n\nWeitreichende Versicherungen\n• Das See-Spital bietet 16 Wochen Mutterschaftsurlaub zu 100% Lohnfortzahlung statt der gesetzlich vorgeschriebenen 14 Wochen zu 80%\n• Prämie für Unfall-Zusatzversicherung (Privat) zulasten Arbeitgeberin\n\nWork-Life-Balance\n• Möglichkeit von Teilzeit- und Stundenlohnanstellung (auf Abruf)\n• Flexible Arbeitszeiten (Jahresarbeitszeit)\n• Möglichkeit für unbezahlten Urlaub\n\nBetriebliches Gesundheitsmanagement\n• Arbeitssicherheit und Gesundheitsschutz\n• Team- und spitalweite Aktivitäten (Sommerfest, Weihnachtsapéro)\n• Präsenzmanagement\n• Externes Case Management\n• Generationenmanagement\n\nSonstige Leistungen\n• Treueprämie ab 10 Dienstjahren alle 5 Jahre (Ferien oder Lohn)\n• 13. Monatslohn (Auszahlung Juni und Dezember)\n• Personalzimmer und -wohnungen in Horgen und Kilchberg\n• Personalkommission\n• Günstige Verpflegungsmöglichkeit im Personalrestaurant",
-        "fr": "Pour notre équipe du service de soins actifs du See Spital dans la résidence Tertianum à Horgen, nous recherchons un Dipl. Soins infirmiers professionnels en service de nuit - Tertianum\n20-100%\n\nVos responsabilités\n\n• Ils s'occupent de nos clients et patients avec compétence dans une équipe de traitement interprofessionnelle\n• Prenez soin de vos invités et patients Vous prenez la responsabilité et le contrôle du processus de soins\n• Vous assumez le quotidien ainsi que la responsabilité professionnelle, êtes co-responsable du BESA pour le service de soins infirmiers et êtes une personne de référence active pour nos patients et clients.\n• Vous participez activement à la formation pratique des étudiants et des apprenants\n\nVotre profil\n\n• Vous avez obtenu un diplôme en soins tertiaires (HF / FH) et une expérience professionnelle initiale en soins de longue durée ou dans un hôpital de soins actifs en Suisse\n• Enrichissez votre expérience BESA et vos compétences en gestion des blessures Rejoignez notre équipe chez Tertianum Horgen\n• Ils apportent une préparation à l'application pratique des diagnostics infirmiers avec l'aide de la documentation électronique du patient\n• Vous êtes caractérisé par une attitude de base chaleureuse et humoristique ainsi que par votre communication sécurisée avec nos invités et patients en langue allemande (mot et écriture).\n\nCe que le Tertianum Horgen vous offre\n\n• Petit déjeuner gratuit inclus. Boissons (sauf boissons sucrées)\n• 5 semaines de vacances, à partir de 60lj. 6 semaines de vacances\n• Pause quotidienne de 15 minutes payée et le temps de changement est considéré comme du temps de travail avec nous\n• Déjeuners et nuitées à rabais dans nos résidences au Tessin\n• Abonnement gratuit à la demi-taxe et rabais sur la flotte\n• Prime de fidélité à partir de 5 ans de service et 13. Salaire mensuel (paiement juin et décembre)\n\nAvantages\nEn plus de nombreux Fringe Benefits (services supplémentaires), vous bénéficiez d'offres ciblées de promotion et de formation continue à tous les niveaux. Conditions d'emploi modernes\n• Semaine de 42 heures (Doctors 50)\n• Les heures supplémentaires sont généralement compensées par un temps libre de même durée\n• 5 semaines de vacances, à partir de 50 ans 6 semaines\n• Pause quotidienne payée de 20 min\n• Le changement de temps est considéré comme du temps de travail\n• Possibilité pour le Home Office\n\nFormation continue\n• Formation interne des salariés\n• Participation des employeurs aux coûts et au temps de travail pour la formation continue\n• En tant qu'hôpital d'éducation et de formation, nous proposons divers stages et apprentissages\n• Séminaires de perfectionnement en leadership\n\nRemboursements et conditions\n• Conseils nutritionnels et massages réduits\n• Vaccination annuelle gratuite contre la grippe\n• Bateau hospitalier à louer\n• Repas gratuits pour les travailleurs de nuit\n• À Horgen et dans les environs, diverses entreprises sélectionnées accordent au moins 10% de réduction lors de la présentation de la carte d'identité (par exemple, les billets annuels du Zoo gratuit de Zurich, 15% de réduction dans l'Alpamare, Brack.ch jusqu'à 25% et plus).\n• Réductions de flotte chez les partenaires amag (Audi, VW, Seat, Skoda), BWM et Mini ainsi que Mercedes et Smart\n\nAssurance étendue\n• See-Spital offre 16 semaines de congé de maternité à 100% de maintien du salaire au lieu des 14 semaines légalement requises à 80%\n• Prime pour assurance complémentaire accident (privée) aux frais de l'employeur\n\nÉquilibre travail-vie privée\n• Possibilité d'emploi à temps partiel et horaire (sur demande)\n• Temps de travail flexible (heures de travail annuelles)\n• Possibilité de congé non rémunéré\n\nGestion de la santé au travail\n• Santé et sécurité au travail\n• Activités en équipe et à l'échelle de l'hôpital (Festival d'été, Apéro de Noël)\n• Gestion de la présence\n• Gestion externe des dossiers\n• Gestion des générations\n\nAutres prestations\n• Prime de fidélité à partir de 10 ans de service tous les 5 ans (vacances ou salaires)\n• 13. Salaire mensuel (dépenses de juin et décembre)\n• Chambres du personnel et appartements à Horgen et Kilchberg\n• Comité du personnel\n• Options de restauration pas cher dans le restaurant du personnel"
-      },
-      "location": "Horgen",
-      "canton": "ZH",
-      "url": "https://recruitingapp-2939.umantis.com/Vacancies/851/Description/1",
-      "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:41:28.611Z",
-      "addressLocality": "Horgen",
-      "postalCode": "8810",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://recruitingapp-2939.umantis.com/Vacancies/851/Application/CheckLogin/1",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Formazione di diploma riconosciuta in Svizzera in infermieristica di livello terziario (HF / FH)",
-          "Esperienza professionale nella cura a lungo termine o in un ospedale acuto in Svizzera",
-          "Esperienze BESA e conoscenze in gestione delle ferite",
-          "Pronta a mettere in pratica la diagnosi infermieristica con documentazione elettronica dei pazienti",
-          "Atteggiamento gentile e umoristico",
-          "Comunicazione sicura in tedesco (verbale e scritto) con ospiti e pazienti"
-        ],
-        "en": [
-          "Completed and recognized diploma in nursing at tertiary level (HF / FH) in Switzerland",
-          "First professional experiences in long-term care or in an acute hospital in Switzerland",
-          "BESA experiences and wound management knowledge",
-          "Ready to apply nursing diagnostics with electronic patient documentation",
-          "Friendly and humorous basic attitude",
-          "Secure communication in German (spoken and written) with guests and patients"
-        ],
-        "fr": [
-          "Diplôme reconnu en Suisse en soins infirmiers de niveau tertiaire (HF / FH)",
-          "Premières expériences professionnelles en soins de longue durée ou dans un hôpital aigu en Suisse",
-          "Expériences BESA et connaissances en gestion des plaies",
-          "Prêt à appliquer la diagnostic infirmier avec la documentation électronique des patients",
-          "Attitude amicale et humoristique",
-          "Communication sécurisée en allemand (oral et écrit) avec les hôtes et patients"
-        ]
-      },
-      "department": "See-Spital",
-      "contractDuration": "permanent",
-      "previousSlugs": [
-        "dipl-pflegefachfrau-mann-hf-im-nachtdienst-see-spital-ch",
-        "dipl-pflegefachfrau-mann-hf-im-nachtdienst-tertianum-see-spital-ch",
-        "dipl-pflegefachfrau-mann-hf-excellence-uberwiegend-im-nachtdienst-see-spital-horgen",
-        "dipl-care-specialist-mann-hf-excellence-mainly-in-night-service-see-spital-horgen",
-        "dipl-pflegefachfrau-mann-hf-excellence-uberwiegend-im-nachtdienst-see-spital-ch",
-        "dipl-specialiste-des-soins-mann-hf-excellence-principalement-en-service-de-nuit-see-spital-horgen",
-        "dipl-specialista-di-cura-mann-hf-excellence-principalmente-in-servizio-notturno-see-spital-horgen",
-        "dipl-pflegefachfrau-mann-hf-gynakologie-e-wochenbett-see-spital-horgen",
-        "dipl-career-mann-hf-gynecology-and-weekbed-see-spital-horgen",
-        "dipl-pflegefachfrau-mann-hf-gynakologie-und-wochenbett-see-spital-ch",
-        "dipl-carriere-mann-hf-gynecologie-see-spital-horgen",
-        "dipl-carriera-mann-hf-ginecologia-e-letto-settimanale-see-spital-horgen"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "dipl-pflegefachfrau-mann-hf-im-nachtdienst-see-spital-ch",
-          "dipl-pflegefachfrau-mann-hf-im-nachtdienst-tertianum-see-spital-ch",
-          "dipl-pflegefachfrau-mann-hf-excellence-uberwiegend-im-nachtdienst-see-spital-horgen",
-          "dipl-care-specialist-mann-hf-excellence-mainly-in-night-service-see-spital-horgen",
-          "dipl-pflegefachfrau-mann-hf-excellence-uberwiegend-im-nachtdienst-see-spital-ch",
-          "dipl-specialiste-des-soins-mann-hf-excellence-principalement-en-service-de-nuit-see-spital-horgen",
-          "dipl-specialista-di-cura-mann-hf-excellence-principalmente-in-servizio-notturno-see-spital-horgen",
-          "dipl-pflegefachfrau-mann-hf-gynakologie-e-wochenbett-see-spital-horgen",
-          "dipl-career-mann-hf-gynecology-and-weekbed-see-spital-horgen",
-          "dipl-pflegefachfrau-mann-hf-gynakologie-und-wochenbett-see-spital-ch",
-          "dipl-carriere-mann-hf-gynecologie-see-spital-horgen",
-          "dipl-carriera-mann-hf-ginecologia-e-letto-settimanale-see-spital-horgen"
-        ],
-        "en": [
-          "dipl-care-specialist-mann-hf-excellence-mainly-in-night-service-see-spital-horgen",
-          "dipl-career-mann-hf-gynecology-and-weekbed-see-spital-horgen",
-          "dipl-pflegefachfrau-mann-hf-im-nachtdienst-tertianum-see-spital-ch"
-        ],
-        "de": [
-          "dipl-pflegefachfrau-mann-hf-excellence-uberwiegend-im-nachtdienst-see-spital-ch",
-          "dipl-pflegefachfrau-mann-hf-gynakologie-und-wochenbett-see-spital-ch",
-          "dipl-pflegefachfrau-mann-hf-im-nachtdienst-tertianum-see-spital-ch"
-        ],
-        "fr": [
-          "dipl-specialiste-des-soins-mann-hf-excellence-principalement-en-service-de-nuit-see-spital-horgen",
-          "dipl-carriere-mann-hf-gynecologie-see-spital-horgen",
-          "dipl-pflegefachfrau-mann-hf-im-nachtdienst-tertianum-see-spital-ch"
-        ]
-      },
-      "firstSeenAt": "2026-05-26T14:56:05.177Z",
-      "salaryMin": 91500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 91500,
-          "maxValue": 128000,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "ZH",
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "See-Spital",
-        "streetAddress": "Asylstrasse 19",
-        "postalCode": "8810",
-        "registeredName": "See-Spital",
-        "matchType": "exact",
-        "streetAddressSource": "zefix-registry",
-        "jobPostalCode": "8810",
-        "addressLocality": "Horgen",
-        "addressRegion": "ZH",
-        "checkedAt": "2026-11-09T15:43:28.819Z"
-      },
-      "streetAddress": "Asylstrasse 19",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:41:28.611Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T14:10:31.123Z"
-    },
-    {
-      "id": "see-spital-edb543d4b531",
-      "slug": "vice-direttore-di-sezione-di-geriatria-acuta-see-spital-horgen",
-      "slugByLocale": {
-        "it": "vice-direttore-di-sezione-di-geriatria-acuta-see-spital-horgen",
-        "en": "deputy-head-of-acute-geriatrics-see-spital-horgen",
-        "de": "stellvertretung-stationsleitung-akutgeriatrie-see-spital-ch",
-        "fr": "vice-directeur-de-la-section-de-gerontologie-aigue-see-spital-horgen"
-      },
-      "company": "See-Spital",
-      "companyKey": "see-spital",
-      "companyDomain": "see-spital.ch",
-      "title": "Stellvertretung Stationsleitung Akutgeriatrie - Tertianum",
-      "titleByLocale": {
-        "it": "Vice Direttore di Sezione di Geriatria Acuta",
-        "en": "Deputy Head of Acute Geriatrics",
-        "de": "Stellvertretung Stationsleitung Akutgeriatrie - Tertianum",
-        "fr": "Gériatriques aiguës de gestion de station - Tertianum"
-      },
-      "description": "Wir suchen für unser Team auf der Akutgeriatrie in der Tertianum Residenz Horgen per sofort oder nach Vereinbarung eine*n Stellvertretung Stationsleitung Akutgeriatrie - Tertianum\n100%\n\nIhre Aufgaben:\n\n• Gewährleistung der Organisation, Koordination und Führung der Akutgeriatrie\n• Mitverantwortlich für die Personalführung, -entwicklung und -planung\n• Mitverantwortlich für das Weiterbildungs-, Personal- und Betriebsbudget und deren Einhaltung\n• Sie pflegen und betreuen unsere Patient*innen kompetent in einem interprofessionellen Behandlungsteam\n• Für Ihre zugeteilten Patient*innen übernehmen Sie die Verantwortung und Steuerung des Pflegeprozesses\n• Sie übernehmen die Tages- wie auch Fachverantwortung, sind aktive Bezugsperson für unsere Patient*innen\n• Sie arbeiten aktiv in der praktischen Ausbildung von Studierenden und Lernenden Pflege mit\n\nIhr Profil:\n\n• Sie verfügen über eine abgeschlossene und in der Schweiz anerkannte Diplomausbildung in der Pflege auf Tertiärniveau (HF / FH) sowie bereits über erste Berufserfahrungen in einem Akutspital in der Schweiz\n• Sie bringen Bereitschaft zur praktischen Anwendung der Pflegediagnostik mit Hilfe der elektronischen Patientendokumentation mit\n• Sie zeichnen sich durch eine herzliche und humorvolle Grundeinstellung sowie durch Ihre sichere Kommunikation mit unseren Patient*innen in der deutschen Sprache (Wort und Schrift) aus\n\nWas wir Ihnen bieten:\n\n• Gratis Frühstück inkl. Getränk (ohne Süssgetränke)\n• 5 Wochen Ferien, ab dem 60Lj. 6 Wochen Ferien\n• Täglich 15 Minuten bezahlte Pause und die Umkleidezeit gilt bei uns als Arbeitszeit\n• Vergünstigte Mittagessen sowie Übernachtungen in unseren Residenzen im Tessin\n• Gratis Halbtax-Abonnement sowie diverse Flottenrabatte\n• Treueprämie ab 5 Dienstjahr und 13. Monatslohn (Auszahlung Juni & Dezember) Unser Team freut sich auf tatkräftige und charismatische Mitgestalter. Erkennen Sie sich? So freuen wir uns, Sie persönlich kennenzulernen! Für Fragen steht Ihnen Tenzin Choesang Thoding, Leitung Pflege & Betreuung , unter der Telefonnummer 043 244 16 05 gerne zur Verfügung.\n\nBenefits\nNebst zahlreichen Fringe Benefits (zusätzlichen Leistungen) profitieren Sie bei uns von gezielter Förderung und Weiterbildungsangeboten auf allen Stufen. Moderne Anstellungsbedingungen\n• 42 Stunden-Woche (Ärzte 50)\n• Überstunden werden i.d.R. durch Freizeit von gleicher Dauer entschädigt\n• 5 Wochen Ferien, ab 50. Altersjahr 6 Woche\n• Täglich 20 min bezahlte Pause\n• Umkleidezeit gilt als Arbeitszeit\n• Möglichkeit für Home Office\n\nLaufende Weiterbildungen\n• Interne Weiterbildungen für Mitarbeitende\n• Kosten- und Arbeitszeitbeteiligung für Fort- und Weiterbildungen durch Arbeitgeberin\n• Als Aus- und Weiterbildungsspital bieten wir diverse Praktikums- und Ausbildungsplätze\n• Führungsentwicklung Seminare\n\nRabatte und Konditionen\n• Vergünstigte Ernährungsberatung und Massage\n• Jährlich kostenlose Grippeimpfung\n• Spitalboot zum Mieten\n• Gratis Verpflegung für Nachtarbeitende\n• In Horgen und Umgebung gewähren verschiedene ausgewählte Unternehmen mindestens 10 % Rabatt beim Vorzeigen des Personalausweises (z.B. Gratis Zoo Zürich Jahreskarten, 15 % Rabatt im Alpamare, Brack.ch bis 25 % uvm.)\n• Flottenrabatte bei amag Partnern (Audi, VW, Seat, Skoda), BWM und Mini sowie Mercedes und Smart\n\nWeitreichende Versicherungen\n• Das See-Spital bietet 16 Wochen Mutterschaftsurlaub zu 100% Lohnfortzahlung statt der gesetzlich vorgeschriebenen 14 Wochen zu 80%\n• Prämie für Unfall-Zusatzversicherung (Privat) zulasten Arbeitgeberin\n\nWork-Life-Balance\n• Möglichkeit von Teilzeit- und Stundenlohnanstellung (auf Abruf)\n• Flexible Arbeitszeiten (Jahresarbeitszeit)\n• Möglichkeit für unbezahlten Urlaub\n\nBetriebliches Gesundheitsmanagement\n• Arbeitssicherheit und Gesundheitsschutz\n• Team- und spitalweite Aktivitäten (Sommerfest, Weihnachtsapéro)\n• Präsenzmanagement\n• Externes Case Management\n• Generationenmanagement\n\nSonstige Leistungen\n• Treueprämie ab 10 Dienstjahren alle 5 Jahre (Ferien oder Lohn)\n• 13. Monatslohn (Auszahlung Juni und Dezember)\n• Personalzimmer und -wohnungen in Horgen und Kilchberg\n• Personalkommission\n• Günstige Verpflegungsmöglichkeit im Personalrestaurant",
-      "descriptionByLocale": {
-        "it": "Siamo alla ricerca di un vice direttore della stazione per il nostro team all'ospedale di cura acuto nel Tertianum Residenz Horgen\n100%\n\nI loro compiti:\n\n• Garantire l'organizzazione, il coordinamento e la gestione dei servizi di assistenza acuta\n• Co-responsabile per la gestione del personale, lo sviluppo e la pianificazione\n• Responsabile della formazione, del personale e del bilancio operativo e della loro conformità\n• Essi si preoccupano e cura per i nostri pazienti competenti in un team di trattamento interprofessionale\n• Prenditi cura dei tuoi pazienti assegnati Si assume la responsabilità e il controllo del processo di cura\n• Si prende il giorno per giorno e la responsabilità professionale, sono un caregiver attivo per i nostri pazienti\n• Sei attivamente coinvolto nella formazione pratica degli studenti e nell'apprendimento dell'allattamento\n\nIl tuo profilo:\n\n• Hai un diploma completo e riconosciuto in assistenza terziaria (HF / FH) e l'esperienza professionale iniziale in un ospedale acuto in Svizzera\n• Essi portano prontezza per l'applicazione pratica della diagnostica di allattamento con l'aiuto della documentazione elettronica dei pazienti\n• Siete caratterizzati da un atteggiamento di base caldo e divertente e dalla comunicazione sicura con i nostri pazienti nella lingua tedesca (parola e scrittura).\n\nCosa ti offriamo:\n\n• Colazione gratuita incl. Bevande (escluse bevande dolci)\n• 5 settimane di vacanza, dal 60lj. 6 settimane di vacanza\n• Quotidiano 15 minuti di pausa pagata e il tempo di cambiamento è considerato il tempo di lavoro con noi\n• Pranzo scontato e pernottamento nelle nostre residenze in Ticino\n• Abbonamento gratuito a mezza quota e vari sconti della flotta\n• Bonus fedeltà da 5 anni di servizio e 13. Wage mensile (Pagamento giugno & dicembre) Il nostro team è impaziente di co-creatori attivi e carismatici. Ti riconosci? Quindi non vediamo l'ora di incontrarvi personalmente! Per qualsiasi domanda, Tenzin Choesang Thoding, Head of Care & Assistance, è a vostra disposizione al numero di telefono 043 244 16 05.\n\nVantaggi\nOltre ai numerosi vantaggi di Fringe (servizi aggiuntivi), si beneficiano di promozioni mirate e ulteriori offerte di istruzione a tutti i livelli. Condizioni di lavoro moderne\n• 42 ore settimanali (docenti 50)\n• Gli straordinari sono solitamente compensati dal tempo libero della stessa durata\n• 5 settimane di vacanza, a partire da 50 anni 6 settimane\n• Quotidiano 20 min\n• Il tempo di cambio è considerato come orario di lavoro\n• Possibilità di Home Office\n\nFormazione continua\n• Formazione interna per i dipendenti\n• Partecipazione ai costi e alle ore di lavoro per un'ulteriore formazione e formazione da parte del datore di lavoro\n• Come ospedale per l'istruzione e la formazione, offriamo vari stage e apprendisti\n• Seminari di sviluppo della leadership\n\nRiduzioni e condizioni\n• Consigli nutrizionali ridotti e massaggio\n• Vaccinazione annuale di libero scambio\n• Barca Ospedale in affitto\n• Pasti gratuiti per i lavoratori notturni\n• In Horgen e nella zona circostante, diverse aziende selezionate concedono almeno il 10% di sconto per presentare la carta d'identità (ad esempio i biglietti annuali Free Zoo Zurich, 15% di sconto in Alpamare, Brack.ch fino al 25% e più).\n• Sconti delle pulci presso i partner di amag (Audi, VW, Seat, Skoda), BWM e Mini e Mercedes e Smart\n\nAssicurazione estesa\n• See-Spital offre 16 settimane di congedo di maternità al 100% di prosecuzione salariale invece della legalmente richiesto 14 settimane all'80%\n• Premio per l'assicurazione complementare contro gli infortuni (privato) a spese del datore di lavoro\n\nBilancia della vita lavorativa\n• Possibilità di impiego parziale e oraria (su richiesta)\n• Ore lavorative flessibili (ore lavorative annuali)\n• Opportunità per congedo non pagato\n\nGestione della salute sul lavoro\n• Salute e sicurezza sul lavoro\n• Team e attività ospedaliere (Summer Festival, Christmas Apéro)\n• Gestione della presenza\n• Gestione dei casi esterni\n• Gestione generazionale\n\nAltri vantaggi\n• Bonus fedeltà da 10 anni di servizio ogni 5 anni (vacanze o salari)\n• 13. Scommessa mensile (sbordo giugno e dicembre)\n• Camere e appartamenti del personale a Horgen e Kilchberg\n• Comitato del personale\n• Opzioni di cibo economiche nel ristorante del personale",
-        "en": "We are looking for a deputy station management for our team at the acute care hospital in the Tertianum Residenz Horgen\n100%\n\nTheir tasks:\n\n• Ensuring the organisation, coordination and management of acute-care services\n• Co-responsible for personnel management, development and planning\n• Co-responsible for the training, personnel and operating budget and their compliance\n• They care for and care for our patients competently in an interprofessional treatment team\n• Take care of your assigned patients You take responsibility and control of the care process\n• You take on day-to-day as well as professional responsibility, are an active caregiver for our patients\n• You are actively involved in the practical training of students and learning nursing\n\nYour profile:\n\n• You have a completed and recognized diploma in tertiary care (HF / FH) as well as initial professional experience in an acute care hospital in Switzerland\n• They bring readiness for the practical application of nursing diagnostics with the help of electronic patient documentation\n• You are characterized by a warm and humorous basic attitude as well as by your secure communication with our patients in the German language (word and writing).\n\nWhat we offer you:\n\n• Free breakfast incl. Beverage (excluding sweet drinks)\n• 5 weeks holiday, from the 60lj. 6 weeks holiday\n• Daily 15 minutes paid break and the changing time is considered working time with us\n• Discounted lunches and overnight stays in our residences in Ticino\n• Free half-tax subscription and various fleet discounts\n• Loyalty bonus from 5 years of service and 13. Monthly Wage (Payment June & December) Our team is looking forward to active and charismatic co-creators. Do you recognize yourself? So we look forward to meeting you personally! For any questions, Tenzin Choesang Thoding, Head of Care & Assistance, is at your disposal at the telephone number 043 244 16 05.\n\nBenefits\nIn addition to numerous Fringe Benefits (additional services), you benefit from targeted promotion and further education offers at all levels. Modern employment conditions\n• 42 hour week (Doctors 50)\n• Overtime is usually compensated by free time of the same duration\n• 5 weeks of holiday, from 50 years of age 6 week\n• Daily 20 min paid break\n• Changing time is considered as working time\n• Possibility for Home Office\n\nOngoing training\n• Internal training for employees\n• Participation in costs and working hours for further education and training by employer\n• As an education and training hospital, we offer various internships and apprenticeships\n• Leadership Development Seminars\n\nRebates and conditions\n• Reduced nutrition advice and massage\n• Annual free flu vaccination\n• Hospital boat for rent\n• Free meals for night workers\n• In Horgen and the surrounding area, various selected companies grant at least 10% discount when presenting the identity card (e.g. Free Zoo Zurich annual tickets, 15% discount in the Alpamare, Brack.ch up to 25% and more).\n• Fleet discounts at amag partners (Audi, VW, Seat, Skoda), BWM and Mini as well as Mercedes and Smart\n\nExtensive insurance\n• See-Spital offers 16 weeks of maternity leave at 100% wage continuation instead of the legally required 14 weeks at 80%\n• Premium for accident supplementary insurance (private) at the expense of the employer\n\nWork-life balance\n• Possibility of part-time and hourly employment (on demand)\n• Flexible working hours (annual working hours)\n• Opportunity for unpaid leave\n\nOccupational health management\n• Occupational health and safety\n• Team and hospital-wide activities (Summer Festival, Christmas Apéro)\n• Presence management\n• External case management\n• Generational management\n\nOther benefits\n• Loyalty bonus from 10 years of service every 5 years (vacations or wages)\n• 13. Monthly wage (disbursement June and December)\n• Staff rooms and apartments in Horgen and Kilchberg\n• Staff Committee\n• Cheap food options in the staff restaurant",
-        "de": "Wir suchen für unser Team auf der Akutgeriatrie in der Tertianum Residenz Horgen per sofort oder nach Vereinbarung eine*n Stellvertretung Stationsleitung Akutgeriatrie - Tertianum\n100%\n\nIhre Aufgaben:\n\n• Gewährleistung der Organisation, Koordination und Führung der Akutgeriatrie\n• Mitverantwortlich für die Personalführung, -entwicklung und -planung\n• Mitverantwortlich für das Weiterbildungs-, Personal- und Betriebsbudget und deren Einhaltung\n• Sie pflegen und betreuen unsere Patient*innen kompetent in einem interprofessionellen Behandlungsteam\n• Für Ihre zugeteilten Patient*innen übernehmen Sie die Verantwortung und Steuerung des Pflegeprozesses\n• Sie übernehmen die Tages- wie auch Fachverantwortung, sind aktive Bezugsperson für unsere Patient*innen\n• Sie arbeiten aktiv in der praktischen Ausbildung von Studierenden und Lernenden Pflege mit\n\nIhr Profil:\n\n• Sie verfügen über eine abgeschlossene und in der Schweiz anerkannte Diplomausbildung in der Pflege auf Tertiärniveau (HF / FH) sowie bereits über erste Berufserfahrungen in einem Akutspital in der Schweiz\n• Sie bringen Bereitschaft zur praktischen Anwendung der Pflegediagnostik mit Hilfe der elektronischen Patientendokumentation mit\n• Sie zeichnen sich durch eine herzliche und humorvolle Grundeinstellung sowie durch Ihre sichere Kommunikation mit unseren Patient*innen in der deutschen Sprache (Wort und Schrift) aus\n\nWas wir Ihnen bieten:\n\n• Gratis Frühstück inkl. Getränk (ohne Süssgetränke)\n• 5 Wochen Ferien, ab dem 60Lj. 6 Wochen Ferien\n• Täglich 15 Minuten bezahlte Pause und die Umkleidezeit gilt bei uns als Arbeitszeit\n• Vergünstigte Mittagessen sowie Übernachtungen in unseren Residenzen im Tessin\n• Gratis Halbtax-Abonnement sowie diverse Flottenrabatte\n• Treueprämie ab 5 Dienstjahr und 13. Monatslohn (Auszahlung Juni & Dezember) Unser Team freut sich auf tatkräftige und charismatische Mitgestalter. Erkennen Sie sich? So freuen wir uns, Sie persönlich kennenzulernen! Für Fragen steht Ihnen Tenzin Choesang Thoding, Leitung Pflege & Betreuung , unter der Telefonnummer 043 244 16 05 gerne zur Verfügung.\n\nBenefits\nNebst zahlreichen Fringe Benefits (zusätzlichen Leistungen) profitieren Sie bei uns von gezielter Förderung und Weiterbildungsangeboten auf allen Stufen. Moderne Anstellungsbedingungen\n• 42 Stunden-Woche (Ärzte 50)\n• Überstunden werden i.d.R. durch Freizeit von gleicher Dauer entschädigt\n• 5 Wochen Ferien, ab 50. Altersjahr 6 Woche\n• Täglich 20 min bezahlte Pause\n• Umkleidezeit gilt als Arbeitszeit\n• Möglichkeit für Home Office\n\nLaufende Weiterbildungen\n• Interne Weiterbildungen für Mitarbeitende\n• Kosten- und Arbeitszeitbeteiligung für Fort- und Weiterbildungen durch Arbeitgeberin\n• Als Aus- und Weiterbildungsspital bieten wir diverse Praktikums- und Ausbildungsplätze\n• Führungsentwicklung Seminare\n\nRabatte und Konditionen\n• Vergünstigte Ernährungsberatung und Massage\n• Jährlich kostenlose Grippeimpfung\n• Spitalboot zum Mieten\n• Gratis Verpflegung für Nachtarbeitende\n• In Horgen und Umgebung gewähren verschiedene ausgewählte Unternehmen mindestens 10 % Rabatt beim Vorzeigen des Personalausweises (z.B. Gratis Zoo Zürich Jahreskarten, 15 % Rabatt im Alpamare, Brack.ch bis 25 % uvm.)\n• Flottenrabatte bei amag Partnern (Audi, VW, Seat, Skoda), BWM und Mini sowie Mercedes und Smart\n\nWeitreichende Versicherungen\n• Das See-Spital bietet 16 Wochen Mutterschaftsurlaub zu 100% Lohnfortzahlung statt der gesetzlich vorgeschriebenen 14 Wochen zu 80%\n• Prämie für Unfall-Zusatzversicherung (Privat) zulasten Arbeitgeberin\n\nWork-Life-Balance\n• Möglichkeit von Teilzeit- und Stundenlohnanstellung (auf Abruf)\n• Flexible Arbeitszeiten (Jahresarbeitszeit)\n• Möglichkeit für unbezahlten Urlaub\n\nBetriebliches Gesundheitsmanagement\n• Arbeitssicherheit und Gesundheitsschutz\n• Team- und spitalweite Aktivitäten (Sommerfest, Weihnachtsapéro)\n• Präsenzmanagement\n• Externes Case Management\n• Generationenmanagement\n\nSonstige Leistungen\n• Treueprämie ab 10 Dienstjahren alle 5 Jahre (Ferien oder Lohn)\n• 13. Monatslohn (Auszahlung Juni und Dezember)\n• Personalzimmer und -wohnungen in Horgen und Kilchberg\n• Personalkommission\n• Günstige Verpflegungsmöglichkeit im Personalrestaurant",
-        "fr": "Nous recherchons une direction adjointe pour notre équipe à l'hôpital de soins actifs de Tertianum Residenz Horgen\n100%\n\nLeurs tâches:\n\n• Assurer l'organisation, la coordination et la gestion des services de soins actifs\n• Coresponsabilité en matière de gestion, de perfectionnement et de planification du personnel\n• Co-responsable de la formation, du personnel et du budget de fonctionnement et de leur conformité\n• Ils s'occupent de nos patients avec compétence dans une équipe de traitement interprofessionnelle\n• Prenez soin de vos patients Vous prenez la responsabilité et le contrôle du processus de soins\n• Vous prenez au jour le jour ainsi que la responsabilité professionnelle, sont un soignant actif pour nos patients\n• Vous participez activement à la formation pratique des étudiants et à l'apprentissage des sciences infirmières\n\nVotre profil:\n\n• Vous avez obtenu un diplôme en soins tertiaires (HF / FH) et une expérience professionnelle initiale dans un hôpital de soins actifs en Suisse\n• Ils apportent une préparation à l'application pratique des diagnostics infirmiers avec l'aide de la documentation électronique des patients\n• Vous êtes caractérisé par une attitude de base chaleureuse et humoristique ainsi que par votre communication sécurisée avec nos patients en langue allemande (mot et écriture).\n\nCe que nous vous offrons:\n\n• Petit déjeuner gratuit inclus. Boissons (sauf boissons sucrées)\n• 5 semaines de vacances, à partir de 60lj. 6 semaines de vacances\n• Pause quotidienne de 15 minutes payée et le temps de changement est considéré comme du temps de travail avec nous\n• Déjeuners et nuitées à rabais dans nos résidences au Tessin\n• Abonnement gratuit à la demi-taxe et rabais sur la flotte\n• Prime de fidélité à partir de 5 ans de service et 13. Salaire mensuel (paiement juin et décembre) Notre équipe attend avec impatience les co-créateurs actifs et charismatiques. Vous vous reconnaissez ? Nous avons donc hâte de vous rencontrer personnellement! Pour toute question, Tenzin Choesang Thoding, Chef des Soins & Assistance, est à votre disposition au numéro de téléphone 043 244 16 05.\n\nAvantages\nEn plus de nombreux Fringe Benefits (services supplémentaires), vous bénéficiez d'offres ciblées de promotion et de formation continue à tous les niveaux. Conditions d'emploi modernes\n• Semaine de 42 heures (Doctors 50)\n• Les heures supplémentaires sont généralement compensées par un temps libre de même durée\n• 5 semaines de vacances, à partir de 50 ans 6 semaines\n• Pause quotidienne payée de 20 min\n• L'évolution du temps est considérée comme du temps de travail\n• Possibilité pour le Home Office\n\nFormation continue\n• Formation interne des salariés\n• Participation des employeurs aux coûts et aux heures de travail de la formation continue\n• En tant qu'hôpital d'éducation et de formation, nous proposons divers stages et apprentissages\n• Séminaires de perfectionnement en leadership\n\nRemboursements et conditions\n• Conseils nutritionnels et massages réduits\n• Vaccination annuelle gratuite contre la grippe\n• Bateau hospitalier à louer\n• Repas gratuits pour les travailleurs de nuit\n• À Horgen et dans les environs, diverses entreprises sélectionnées accordent au moins 10% de réduction lors de la présentation de la carte d'identité (par exemple, les billets annuels du Zoo gratuit de Zurich, 15% de réduction dans l'Alpamare, Brack.ch jusqu'à 25% et plus).\n• Réductions de flotte chez les partenaires amag (Audi, VW, Seat, Skoda), BWM et Mini ainsi que Mercedes et Smart\n\nAssurance étendue\n• See-Spital offre 16 semaines de congé de maternité à 100% de maintien du salaire au lieu des 14 semaines légalement requises à 80%\n• Prime pour assurance complémentaire accident (privée) aux frais de l'employeur\n\nÉquilibre travail-vie privée\n• Possibilité d'emploi à temps partiel et horaire (sur demande)\n• Heures de travail flexibles (heures de travail annuelles)\n• Possibilité de congé non rémunéré\n\nGestion de la santé au travail\n• Santé et sécurité au travail\n• Activités en équipe et à l'échelle de l'hôpital (Festival d'été, Apéro de Noël)\n• Gestion de la présence\n• Gestion externe des dossiers\n• Gestion des générations\n\nAutres prestations\n• Prime de fidélité à partir de 10 ans de service tous les 5 ans (vacances ou salaires)\n• 13. Salaire mensuel (dépenses de juin et décembre)\n• Chambres du personnel et appartements à Horgen et Kilchberg\n• Comité du personnel\n• Options de restauration pas cher dans le restaurant du personnel"
-      },
-      "location": "Horgen",
-      "canton": "ZH",
-      "url": "https://recruitingapp-2939.umantis.com/Vacancies/1058/Description/1",
-      "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
-      "sourceLang": "de",
-      "needsRetranslation": false,
-      "crawledAt": "2026-12-22T23:41:24.604Z",
-      "addressLocality": "Horgen",
-      "postalCode": "8810",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://recruitingapp-2939.umantis.com/Vacancies/1058/Application/CheckLogin/1",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Formazione di diploma riconosciuta in Svizzera in infermieristica di livello terziario (HF / FH)",
-          "Esperienza professionale in un ospedale acuto in Svizzera",
-          "Disponibilità a mettere in pratica la diagnosi infermieristica con la documentazione elettronica dei pazienti",
-          "Atteggiamento caloroso e umoristico",
-          "Comunicazione sicura con i pazienti in tedesco (parlato e scritto)"
-        ],
-        "en": [
-          "Recognized diploma in Switzerland in nursing at tertiary level (HF / FH)",
-          "First professional experiences in an acute hospital in Switzerland",
-          "Willingness to apply nursing diagnostics practically with electronic patient documentation",
-          "Warm and humorous basic attitude",
-          "Secure communication with patients in German (spoken and written)"
-        ],
-        "fr": [
-          "Diplôme reconnu en Suisse en soins infirmiers de niveau tertiaire (HF / FH)",
-          "Premières expériences professionnelles dans un hôpital aigu en Suisse",
-          "Prêt à appliquer la diagnostic infirmier de manière pratique avec la documentation électronique des patients",
-          "Attitude chaleureuse et humoristique",
-          "Communication sécurisée avec les patients en allemand (parlé et écrit)"
-        ]
-      },
-      "department": "See-Spital",
-      "contractDuration": "permanent",
-      "previousSlugs": [
-        "stellvertretung-stationsleitung-akutgeriatrie-see-spital-ch",
-        "stellvertretung-stationsleitung-akutgeriatrie-tertianum-see-spital-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "stellvertretung-stationsleitung-akutgeriatrie-see-spital-ch",
-          "stellvertretung-stationsleitung-akutgeriatrie-tertianum-see-spital-ch"
-        ],
-        "en": [
-          "stellvertretung-stationsleitung-akutgeriatrie-tertianum-see-spital-ch"
-        ],
-        "de": [
-          "stellvertretung-stationsleitung-akutgeriatrie-tertianum-see-spital-ch"
-        ],
-        "fr": [
-          "stellvertretung-stationsleitung-akutgeriatrie-tertianum-see-spital-ch"
-        ]
-      },
-      "firstSeenAt": "2026-05-26T14:55:59.370Z",
-      "salaryMin": 124000,
-      "salaryMax": 173000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 124000,
-          "maxValue": 173000,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "ZH",
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "See-Spital",
-        "streetAddress": "Asylstrasse 19",
-        "postalCode": "8810",
-        "registeredName": "See-Spital",
-        "matchType": "exact",
-        "streetAddressSource": "zefix-registry",
-        "jobPostalCode": "8810",
-        "addressLocality": "Horgen",
-        "addressRegion": "ZH",
-        "checkedAt": "2026-11-09T15:43:28.819Z"
-      },
-      "streetAddress": "Asylstrasse 19",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:41:24.604Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T14:10:31.123Z"
-    },
-    {
-      "id": "see-spital-8c4ca6d078ca",
-      "slug": "team-leader-acute-career-tertianum-see-spital-horgen",
-      "slugByLocale": {
-        "it": "team-leader-acute-career-tertianum-see-spital-horgen",
-        "en": "team-leader-acute-career-tertianum-see-spital-horgen",
-        "de": "teamleiter-in-akutgeriatrie-tertianum-see-spital-ch",
-        "fr": "carriere-aigue-de-chef-d-equipe-tertianum-see-spital-horgen"
-      },
-      "company": "See-Spital",
-      "companyKey": "see-spital",
-      "companyDomain": "see-spital.ch",
-      "title": "Teamleiter*in Akutgeriatrie - Tertianum",
-      "titleByLocale": {
-        "it": "Team Leader Acute Career - Tertianum",
-        "en": "Team Leader Acute Career - Tertianum",
-        "de": "Teamleiter*in Akutgeriatrie - Tertianum",
-        "fr": "Carrière aiguë de chef d'équipe - Tertianum"
-      },
-      "description": "Für die Tertianum Residenz Horgen auf der Akutgeriatrie in der Zusammenarbeit mit dem SeeSpital Horgen in der Region Zürich suchen wir per sofort oder nach Vereinbarung eine*n Teamleiter*in Akutgeriatrie - Tertianum\n100%\n\nIhre Aufgaben\n\n• Gewährleistung der Organisation, Koordination und Führung der Akutgeriatrie\n• Verantwortlich für die Personalführung, -entwicklung und -planung\n• Verantwortlich für das Weiterbildungs-, Personal- und Betriebsbudget und deren Einhaltung\n• Sie pflegen und betreuen unsere Patient*innen kompetent in einem interprofessionellen Behandlungsteam\n• Für Ihre zugeteilten Patient*innen übernehmen Sie die Verantwortung und Steuerung des Pflegeprozesses\n• Sie übernehmen die Tages- wie auch Fachverantwortung, sind aktive Bezugsperson für unsere Patient*innen\n• Sie arbeiten aktiv in der praktischen Ausbildung von Studierenden und Lernenden Pflege mit\n\nIhr Profil\n\n• Sie verfügen über eine abgeschlossene und in der Schweiz anerkannte Diplomausbildung in der Pflege auf Tertiärniveau (HF / FH) sowie bereits über erste Berufserfahrungen in einem Akutspital in der Schweiz\n• Sie bringen Bereitschaft zur praktischen Anwendung der Pflegediagnostik mit Hilfe der elektronischen Patientendokumentation mit\n• Sie zeichnen sich durch eine herzliche und humorvolle Grundeinstellung sowie durch Ihre sichere Kommunikation mit unseren Patient*innen in der deutschen Sprache (Wort und Schrift) aus\n• Führungserfahrung in der Akutpflege von Vorteil\n\nWarum Tertianum?\nUns ist wichtig, dass unsere Mitarbeitenden Beruf und Privatleben gut miteinander vereinbaren können. Dazu gehört ein vielfältiges Angebot an unterschiedlichen Benefits, z.B.:\n• Interne und externe Weiterbildungsmöglichkeiten\n• Zusätzlicher freier Tag im Geburtstagsmonat\n• Tägliches Mittagessen für CHF 10\n• Vergünstigte Mobile- und Internet-Abos bei Sunrise\n• Rabatte auf ausgewählte Krankenkassen-Zusatzversicherungen\n• SBB-Halbtaxabonnement\n• Diverse Flottenrabatte Sind Sie interessiert? Wir bieten Ihnen eine spannende Perspektive: Bei uns können Sie Ihre Fähigkeiten und Ihr Fachwissen in einem motivierten und flexiblen Team einsetzen. Sie übernehmen Verantwortung und helfen mit, die Zukunft von Tertianum zu gestalten. Bewerben Sie sich jetzt und werden Sie Teil unseres Teams.\n\nBenefits\nNebst zahlreichen Fringe Benefits (zusätzlichen Leistungen) profitieren Sie bei uns von gezielter Förderung und Weiterbildungsangeboten auf allen Stufen. Moderne Anstellungsbedingungen\n• 42 Stunden-Woche (Ärzte 50)\n• Überstunden werden i.d.R. durch Freizeit von gleicher Dauer entschädigt\n• 5 Wochen Ferien, ab 50. Altersjahr 6 Woche\n• Täglich 20 min bezahlte Pause\n• Umkleidezeit gilt als Arbeitszeit\n• Möglichkeit für Home Office\n\nLaufende Weiterbildungen\n• Interne Weiterbildungen für Mitarbeitende\n• Kosten- und Arbeitszeitbeteiligung für Fort- und Weiterbildungen durch Arbeitgeberin\n• Als Aus- und Weiterbildungsspital bieten wir diverse Praktikums- und Ausbildungsplätze\n• Führungsentwicklung Seminare\n\nRabatte und Konditionen\n• Vergünstigte Ernährungsberatung und Massage\n• Jährlich kostenlose Grippeimpfung\n• Spitalboot zum Mieten\n• Gratis Verpflegung für Nachtarbeitende\n• In Horgen und Umgebung gewähren verschiedene ausgewählte Unternehmen mindestens 10 % Rabatt beim Vorzeigen des Personalausweises (z.B. Gratis Zoo Zürich Jahreskarten, 15 % Rabatt im Alpamare, Brack.ch bis 25 % uvm.)\n• Flottenrabatte bei amag Partnern (Audi, VW, Seat, Skoda), BWM und Mini sowie Mercedes und Smart\n\nWeitreichende Versicherungen\n• Das See-Spital bietet 16 Wochen Mutterschaftsurlaub zu 100% Lohnfortzahlung statt der gesetzlich vorgeschriebenen 14 Wochen zu 80%\n• Prämie für Unfall-Zusatzversicherung (Privat) zulasten Arbeitgeberin\n\nWork-Life-Balance\n• Möglichkeit von Teilzeit- und Stundenlohnanstellung (auf Abruf)\n• Flexible Arbeitszeiten (Jahresarbeitszeit)\n• Möglichkeit für unbezahlten Urlaub\n\nBetriebliches Gesundheitsmanagement\n• Arbeitssicherheit und Gesundheitsschutz\n• Team- und spitalweite Aktivitäten (Sommerfest, Weihnachtsapéro)\n• Präsenzmanagement\n• Externes Case Management\n• Generationenmanagement\n\nSonstige Leistungen\n• Treueprämie ab 10 Dienstjahren alle 5 Jahre (Ferien oder Lohn)\n• 13. Monatslohn (Auszahlung Juni und Dezember)\n• Personalzimmer und -wohnungen in Horgen und Kilchberg\n• Personalkommission\n• Günstige Verpflegungsmöglichkeit im Personalrestaurant",
-      "descriptionByLocale": {
-        "it": "Per il Tertianum Residenz Horgen sulla medicina per la cura acuta in collaborazione con il SeeSpital Horgen nella regione di Zurigo, stiamo cercando un team leader per la medicina acuta - Tertianum\n100%\n\nI loro compiti\n\n• Garantire l'organizzazione, il coordinamento e la gestione dei servizi di assistenza acuta\n• Responsabile per la gestione, lo sviluppo e la pianificazione del personale\n• Responsabile della formazione, del personale e del bilancio operativo e della loro conformità\n• Essi si preoccupano e cura per i nostri pazienti competenti in un team di trattamento interprofessionale\n• Prenditi cura dei tuoi pazienti assegnati Si assume la responsabilità e il controllo del processo di cura\n• Si assume la responsabilità quotidiana e professionale, sono un caregiver attivo per i nostri pazienti\n• Sei attivamente coinvolto nella formazione pratica degli studenti e della cura degli studenti\n\nIl tuo profilo\n\n• Hai un diploma completo e riconosciuto in assistenza terziaria (HF / FH) e l'esperienza professionale iniziale in un ospedale acuto in Svizzera\n• Essi portano prontezza per l'applicazione pratica della diagnostica di allattamento con l'aiuto della documentazione elettronica dei pazienti\n• Siete caratterizzati da un atteggiamento di base caldo e divertente e dalla comunicazione sicura con i nostri pazienti nella lingua tedesca (parola e scrittura).\n• L'esperienza di leadership nella cura acuta è utile\n\nPerché Tertianum?\nÈ importante per noi che i nostri dipendenti possano conciliare bene il lavoro e la vita privata. Questo include una vasta gamma di diversi vantaggi, come:\n• Opportunità di formazione interna ed esterna\n• Ulteriore giorno libero nel mese di compleanno\n• Pranzo giornaliero di CHF 10\n• Abbonamenti Mobile e Internet ridotti a Sunrise\n• Sconti su assicurazione malattia selezionata assicurazione integrativa\n• Abbonamento FFS a metà ax\n• Vari sconti della flotta Sei interessato? Vi offriamo una prospettiva emozionante: con noi, è possibile utilizzare le vostre competenze e competenze in un team motivato e flessibile. Si prendono la responsabilità e aiutano a plasmare il futuro di Tertianum. Applicare ora e diventare parte della nostra squadra.\n\nVantaggi\nOltre ai numerosi vantaggi di Fringe (servizi aggiuntivi), si beneficiano di promozioni mirate e ulteriori offerte di istruzione a tutti i livelli. Condizioni di lavoro moderne\n• 42 ore settimanali (docenti 50)\n• Gli straordinari sono solitamente compensati dal tempo libero della stessa durata\n• 5 settimane di vacanza, a partire da 50 anni 6 settimane\n• Quotidiano 20 min\n• Il tempo di cambio è considerato come orario di lavoro\n• Possibilità di Home Office\n\nFormazione continua\n• Formazione interna per i dipendenti\n• Partecipazione ai costi e all'orario di lavoro per un'ulteriore formazione e formazione da parte del datore di lavoro\n• Come ospedale per l'istruzione e la formazione, offriamo vari stage e apprendisti\n• Seminari di sviluppo della leadership\n\nRiduzioni e condizioni\n• Consigli nutrizionali ridotti e massaggio\n• Vaccinazione annuale di libero scambio\n• Barca Ospedale in affitto\n• Pasti gratuiti per i lavoratori notturni\n• In Horgen e nella zona circostante, diverse aziende selezionate concedono almeno il 10% di sconto per presentare la carta d'identità (ad esempio i biglietti annuali Free Zoo Zurich, 15% di sconto in Alpamare, Brack.ch fino al 25% e più).\n• Sconti delle pulci presso i partner di amag (Audi, VW, Seat, Skoda), BWM e Mini e Mercedes e Smart\n\nAssicurazione estesa\n• See-Spital offre 16 settimane di congedo di maternità al 100% di prosecuzione salariale invece della legalmente richiesto 14 settimane all'80%\n• Premio per l'assicurazione complementare contro gli infortuni (privato) a spese del datore di lavoro\n\nBilancia della vita lavorativa\n• Possibilità di impiego parziale e oraria (su richiesta)\n• Ore lavorative flessibili (ore lavorative annuali)\n• Opportunità per congedo non pagato\n\nGestione della salute sul lavoro\n• Salute e sicurezza sul lavoro\n• Team e attività ospedaliere (Summer Festival, Christmas Apéro)\n• Gestione della presenza\n• Gestione dei casi esterni\n• Gestione generazionale\n\nAltri vantaggi\n• Bonus fedeltà da 10 anni di servizio ogni 5 anni (vacanze o salari)\n• 13. Salari mensili (pagamento giugno e dicembre)\n• Camere e appartamenti del personale a Horgen e Kilchberg\n• Comitato del personale\n• Opzioni di cibo economiche nel ristorante del personale",
-        "en": "For the Tertianum Residenz Horgen on the acute care medicine in cooperation with the SeeSpital Horgen in the Zurich region, we are looking for a team leader for acute care medicine - Tertianum\n100%\n\nTheir tasks\n\n• Ensuring the organisation, coordination and management of acute-care services\n• Responsible for personnel management, development and planning\n• Responsible for the training, personnel and operating budget and their compliance\n• They care for and care for our patients competently in an interprofessional treatment team\n• Take care of your assigned patients You take responsibility and control of the care process\n• You take on day-to-day and professional responsibility, are an active caregiver for our patients\n• You are actively involved in the practical training of students and learners care\n\nYour profile\n\n• You have a completed and recognized diploma in tertiary care (HF / FH) as well as initial professional experience in an acute care hospital in Switzerland\n• They bring readiness for the practical application of nursing diagnostics with the help of electronic patient documentation\n• You are characterized by a warm and humorous basic attitude as well as by your secure communication with our patients in the German language (word and writing).\n• Leadership experience in acute care is beneficial\n\nWhy Tertianum?\nIt is important to us that our employees can reconcile work and private life well. This includes a diverse range of different benefits, such as:\n• Internal and external training opportunities\n• Additional free day in the birthday month\n• Daily lunch for CHF 10\n• Reduced Mobile and Internet Subscriptions at Sunrise\n• Discounts on selected health insurance supplementary insurance\n• SBB half-ax subscription\n• Various fleet discounts Are you interested? We offer you an exciting perspective: With us, you can use your skills and expertise in a motivated and flexible team. They take responsibility and help shape the future of Tertianum. Apply now and become part of our team.\n\nBenefits\nIn addition to numerous Fringe Benefits (additional services), you benefit from targeted promotion and further education offers at all levels. Modern employment conditions\n• 42 hour week (Doctors 50)\n• Overtime is usually compensated by free time of the same duration\n• 5 weeks holiday, from 50 years of age 6 week\n• Daily 20 min paid break\n• Changing time is considered as working time\n• Possibility for Home Office\n\nOngoing training\n• Internal training for employees\n• Participation in costs and working time for further education and training by employer\n• As an education and training hospital, we offer various internships and apprenticeships\n• Leadership Development Seminars\n\nRebates and conditions\n• Reduced nutrition advice and massage\n• Annual free flu vaccination\n• Hospital boat for rent\n• Free meals for night workers\n• In Horgen and the surrounding area, various selected companies grant at least 10% discount when presenting the identity card (e.g. Free Zoo Zurich annual tickets, 15% discount in the Alpamare, Brack.ch up to 25% and more).\n• Fleet discounts at amag partners (Audi, VW, Seat, Skoda), BWM and Mini as well as Mercedes and Smart\n\nExtensive insurance\n• See-Spital offers 16 weeks of maternity leave at 100% wage continuation instead of the legally required 14 weeks at 80%\n• Premium for accident supplementary insurance (private) at the expense of the employer\n\nWork-life balance\n• Possibility of part-time and hourly employment (on demand)\n• Flexible working hours (annual working hours)\n• Opportunity for unpaid leave\n\nOccupational health management\n• Occupational health and safety\n• Team and hospital-wide activities (Summer Festival, Christmas Apéro)\n• Presence management\n• External case management\n• Generational management\n\nOther benefits\n• Loyalty bonus from 10 years of service every 5 years (vacations or wages)\n• 13. Monthly wage (disbursement June and December)\n• Staff rooms and apartments in Horgen and Kilchberg\n• Staff Committee\n• Cheap food options in the staff restaurant",
-        "de": "Für die Tertianum Residenz Horgen auf der Akutgeriatrie in der Zusammenarbeit mit dem SeeSpital Horgen in der Region Zürich suchen wir per sofort oder nach Vereinbarung eine*n Teamleiter*in Akutgeriatrie - Tertianum\n100%\n\nIhre Aufgaben\n\n• Gewährleistung der Organisation, Koordination und Führung der Akutgeriatrie\n• Verantwortlich für die Personalführung, -entwicklung und -planung\n• Verantwortlich für das Weiterbildungs-, Personal- und Betriebsbudget und deren Einhaltung\n• Sie pflegen und betreuen unsere Patient*innen kompetent in einem interprofessionellen Behandlungsteam\n• Für Ihre zugeteilten Patient*innen übernehmen Sie die Verantwortung und Steuerung des Pflegeprozesses\n• Sie übernehmen die Tages- wie auch Fachverantwortung, sind aktive Bezugsperson für unsere Patient*innen\n• Sie arbeiten aktiv in der praktischen Ausbildung von Studierenden und Lernenden Pflege mit\n\nIhr Profil\n\n• Sie verfügen über eine abgeschlossene und in der Schweiz anerkannte Diplomausbildung in der Pflege auf Tertiärniveau (HF / FH) sowie bereits über erste Berufserfahrungen in einem Akutspital in der Schweiz\n• Sie bringen Bereitschaft zur praktischen Anwendung der Pflegediagnostik mit Hilfe der elektronischen Patientendokumentation mit\n• Sie zeichnen sich durch eine herzliche und humorvolle Grundeinstellung sowie durch Ihre sichere Kommunikation mit unseren Patient*innen in der deutschen Sprache (Wort und Schrift) aus\n• Führungserfahrung in der Akutpflege von Vorteil\n\nWarum Tertianum?\nUns ist wichtig, dass unsere Mitarbeitenden Beruf und Privatleben gut miteinander vereinbaren können. Dazu gehört ein vielfältiges Angebot an unterschiedlichen Benefits, z.B.:\n• Interne und externe Weiterbildungsmöglichkeiten\n• Zusätzlicher freier Tag im Geburtstagsmonat\n• Tägliches Mittagessen für CHF 10\n• Vergünstigte Mobile- und Internet-Abos bei Sunrise\n• Rabatte auf ausgewählte Krankenkassen-Zusatzversicherungen\n• SBB-Halbtaxabonnement\n• Diverse Flottenrabatte Sind Sie interessiert? Wir bieten Ihnen eine spannende Perspektive: Bei uns können Sie Ihre Fähigkeiten und Ihr Fachwissen in einem motivierten und flexiblen Team einsetzen. Sie übernehmen Verantwortung und helfen mit, die Zukunft von Tertianum zu gestalten. Bewerben Sie sich jetzt und werden Sie Teil unseres Teams.\n\nBenefits\nNebst zahlreichen Fringe Benefits (zusätzlichen Leistungen) profitieren Sie bei uns von gezielter Förderung und Weiterbildungsangeboten auf allen Stufen. Moderne Anstellungsbedingungen\n• 42 Stunden-Woche (Ärzte 50)\n• Überstunden werden i.d.R. durch Freizeit von gleicher Dauer entschädigt\n• 5 Wochen Ferien, ab 50. Altersjahr 6 Woche\n• Täglich 20 min bezahlte Pause\n• Umkleidezeit gilt als Arbeitszeit\n• Möglichkeit für Home Office\n\nLaufende Weiterbildungen\n• Interne Weiterbildungen für Mitarbeitende\n• Kosten- und Arbeitszeitbeteiligung für Fort- und Weiterbildungen durch Arbeitgeberin\n• Als Aus- und Weiterbildungsspital bieten wir diverse Praktikums- und Ausbildungsplätze\n• Führungsentwicklung Seminare\n\nRabatte und Konditionen\n• Vergünstigte Ernährungsberatung und Massage\n• Jährlich kostenlose Grippeimpfung\n• Spitalboot zum Mieten\n• Gratis Verpflegung für Nachtarbeitende\n• In Horgen und Umgebung gewähren verschiedene ausgewählte Unternehmen mindestens 10 % Rabatt beim Vorzeigen des Personalausweises (z.B. Gratis Zoo Zürich Jahreskarten, 15 % Rabatt im Alpamare, Brack.ch bis 25 % uvm.)\n• Flottenrabatte bei amag Partnern (Audi, VW, Seat, Skoda), BWM und Mini sowie Mercedes und Smart\n\nWeitreichende Versicherungen\n• Das See-Spital bietet 16 Wochen Mutterschaftsurlaub zu 100% Lohnfortzahlung statt der gesetzlich vorgeschriebenen 14 Wochen zu 80%\n• Prämie für Unfall-Zusatzversicherung (Privat) zulasten Arbeitgeberin\n\nWork-Life-Balance\n• Möglichkeit von Teilzeit- und Stundenlohnanstellung (auf Abruf)\n• Flexible Arbeitszeiten (Jahresarbeitszeit)\n• Möglichkeit für unbezahlten Urlaub\n\nBetriebliches Gesundheitsmanagement\n• Arbeitssicherheit und Gesundheitsschutz\n• Team- und spitalweite Aktivitäten (Sommerfest, Weihnachtsapéro)\n• Präsenzmanagement\n• Externes Case Management\n• Generationenmanagement\n\nSonstige Leistungen\n• Treueprämie ab 10 Dienstjahren alle 5 Jahre (Ferien oder Lohn)\n• 13. Monatslohn (Auszahlung Juni und Dezember)\n• Personalzimmer und -wohnungen in Horgen und Kilchberg\n• Personalkommission\n• Günstige Verpflegungsmöglichkeit im Personalrestaurant",
-        "fr": "Pour le Tertianum Residenz Horgen sur la médecine aiguë en coopération avec le SeeSpital Horgen dans la région de Zurich, nous recherchons un chef d'équipe pour la médecine aiguë - Tertianum\n100%\n\nLeurs tâches\n\n• Assurer l'organisation, la coordination et la gestion des services de soins actifs\n• Responsable de la gestion, du perfectionnement et de la planification du personnel\n• Responsable de la formation, du personnel et du budget de fonctionnement et de leur conformité\n• Ils s'occupent de nos patients avec compétence dans une équipe de traitement interprofessionnelle\n• Prenez soin de vos patients Vous prenez la responsabilité et le contrôle du processus de soins\n• Vous assumez la responsabilité quotidienne et professionnelle, êtes un soignant actif pour nos patients\n• Vous participez activement à la formation pratique des étudiants et des apprenants\n\nVotre profil\n\n• Vous avez obtenu un diplôme en soins tertiaires (HF / FH) et une expérience professionnelle initiale dans un hôpital de soins actifs en Suisse\n• Ils apportent une préparation à l'application pratique des diagnostics infirmiers avec l'aide de la documentation électronique du patient\n• Vous êtes caractérisé par une attitude de base chaleureuse et humoristique ainsi que par votre communication sécurisée avec nos patients en langue allemande (mot et écriture).\n• L'expérience de leadership en soins actifs est bénéfique\n\nPourquoi Tertianum ?\nIl est important pour nous que nos employés puissent bien concilier le travail et la vie privée. Cela comprend une gamme variée d'avantages, tels que:\n• Possibilités de formation internes et externes\n• Jour gratuit supplémentaire dans le mois d'anniversaire\n• Déjeuner quotidien pour CHF 10\n• Réduction des abonnements mobiles et Internet à Sunrise\n• Réductions sur certaines assurances complémentaires\n• Abonnement demi-axe CFF\n• Divers rabais sur la flotte Ça t'intéresse ? Nous vous offrons une perspective passionnante: Avec nous, vous pouvez utiliser vos compétences et votre expertise dans une équipe motivée et flexible. Ils prennent la responsabilité et aident à façonner l'avenir de Tertianum. Postulez maintenant et faites partie de notre équipe.\n\nAvantages\nEn plus de nombreux Fringe Benefits (services supplémentaires), vous bénéficiez d'offres ciblées de promotion et de formation continue à tous les niveaux. Conditions d'emploi modernes\n• Semaine de 42 heures (Doctors 50)\n• Les heures supplémentaires sont généralement compensées par un temps libre de même durée\n• 5 semaines de vacances, à partir de 50 ans 6 semaines\n• Pause quotidienne payée de 20 min\n• Le changement de temps est considéré comme du temps de travail\n• Possibilité pour le Home Office\n\nFormation continue\n• Formation interne des salariés\n• Participation des employeurs aux coûts et au temps de travail pour la formation continue\n• En tant qu'hôpital d'éducation et de formation, nous proposons divers stages et apprentissages\n• Séminaires de perfectionnement en leadership\n\nRemboursements et conditions\n• Conseils nutritionnels et massages réduits\n• Vaccination annuelle gratuite contre la grippe\n• Bateau hospitalier à louer\n• Repas gratuits pour les travailleurs de nuit\n• À Horgen et dans les environs, diverses entreprises sélectionnées accordent au moins 10% de réduction lors de la présentation de la carte d'identité (par exemple, les billets annuels du Zoo gratuit de Zurich, 15% de réduction dans l'Alpamare, Brack.ch jusqu'à 25% et plus).\n• Réductions de flotte chez les partenaires amag (Audi, VW, Seat, Skoda), BWM et Mini ainsi que Mercedes et Smart\n\nAssurance étendue\n• See-Spital offre 16 semaines de congé de maternité à 100% de maintien du salaire au lieu des 14 semaines légalement requises à 80%\n• Prime pour assurance complémentaire accident (privée) aux frais de l'employeur\n\nÉquilibre travail-vie privée\n• Possibilité d'emploi à temps partiel et horaire (sur demande)\n• Temps de travail flexible (heures de travail annuelles)\n• Possibilité de congé non rémunéré\n\nGestion de la santé au travail\n• Santé et sécurité au travail\n• Activités en équipe et à l'échelle de l'hôpital (Festival d'été, Apéro de Noël)\n• Gestion de la présence\n• Gestion externe des dossiers\n• Gestion des générations\n\nAutres prestations\n• Prime de fidélité à partir de 10 ans de service tous les 5 ans (vacances ou salaires)\n• 13. Salaire mensuel (dépenses de juin et décembre)\n• Chambres du personnel et appartements à Horgen et Kilchberg\n• Comité du personnel\n• Options de restauration pas cher dans le restaurant du personnel"
-      },
-      "location": "Horgen",
-      "canton": "ZH",
-      "url": "https://recruitingapp-2939.umantis.com/Vacancies/1299/Description/1",
-      "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
-      "sourceLang": "de",
-      "needsRetranslation": false,
-      "crawledAt": "2026-12-22T23:41:12.222Z",
-      "addressLocality": "Horgen",
-      "postalCode": "8810",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://recruitingapp-2939.umantis.com/Vacancies/1299/Application/CheckLogin/1",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "See-Spital",
-      "contractDuration": "permanent",
-      "previousSlugs": [
-        "teamleiter-in-akutgeriatrie-tertianum-see-spital-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "teamleiter-in-akutgeriatrie-tertianum-see-spital-ch"
-        ],
-        "en": [
-          "teamleiter-in-akutgeriatrie-tertianum-see-spital-ch"
-        ],
-        "fr": [
-          "teamleiter-in-akutgeriatrie-tertianum-see-spital-ch"
-        ]
-      },
-      "firstSeenAt": "2026-09-19T23:11:52.279Z",
-      "salaryMin": 91500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 91500,
-          "maxValue": 128000,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "ZH",
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "See-Spital",
-        "streetAddress": "Asylstrasse 19",
-        "postalCode": "8810",
-        "registeredName": "See-Spital",
-        "matchType": "exact",
-        "streetAddressSource": "zefix-registry",
-        "jobPostalCode": "8810",
-        "addressLocality": "Horgen",
-        "addressRegion": "ZH",
-        "checkedAt": "2026-11-09T15:43:28.819Z"
-      },
-      "streetAddress": "Asylstrasse 19",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:41:12.222Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T14:10:31.123Z"
-    },
-    {
-      "id": "see-spital-1304bd1b4cf0",
-      "slug": "addetto-a-alla-fatturazione-pazienti-see-spital-horgen",
-      "slugByLocale": {
-        "it": "addetto-a-alla-fatturazione-pazienti-see-spital-horgen",
-        "en": "patient-invoicing-administrator-see-spital-horgen",
-        "de": "sachbearbeiter-in-patient-innenfakturierung-see-spital-ch",
-        "fr": "gestionnaire-de-la-facturation-des-patient-e-s-see-spital-horgen"
-      },
-      "company": "See-Spital",
-      "companyKey": "see-spital",
-      "companyDomain": "see-spital.ch",
-      "title": "Sachbearbeiter*in Patient*innenfakturierung",
-      "titleByLocale": {
-        "it": "Addetto/a alla fatturazione pazienti",
-        "en": "Patient Invoicing Administrator",
-        "de": "Sachbearbeiter*in Patient*innenfakturierung",
-        "fr": "Gestionnaire de la facturation des patient(e)s"
-      },
-      "description": "Per Februar 2027 oder nach Vereinbarung suchen wir eine*n Sachbearbeiter*in Patient*innenfakturierung\n50 - 60%\n\nIhr Aufgabengebiet:\n\n• Sie sind für die Abrechnung aller im Spital erfassten Leistungen an Garanten und Patient*innen verantwortlich\n• Sie kontrollieren und ergänzen bei Bedarf die im Spital erfassten Leistungen\n• Sie pflegen eine aktive und bereichsübergreifende Zusammenarbeit mit verschiedenen internen Stellen\n• Der telefonische und schriftliche Kontakt mit Versicherungen, Ärzt*innen und Patient*innen in Zusammenhang mit der Patient*innenfakturierung runden das Aufgabengebiet ab\n\nIhr Profil:\n\n• Sie verfügen über eine abgeschlossene kaufmännische Ausbildung sowie über Erfahrung im Gesundheits- und/oder Versicherungswesen\n• Sie haben ein Flair für Zahlen\n• Durch Ihre sehr guten PC-Kenntnisse finden Sie sich schnell in neuen Aufgaben zurecht\n• Sie zeichnen sich durch exaktes Arbeiten, Engagement, Flexibilität, Belastbarkeit, Teamfähigkeit sowie durch ein freundliches Auftreten aus\n• Gute mündliche Englischkenntnisse, weitere Fremdsprachenkenntnisse sind von Vorteil\n\nWas wir Ihnen bieten:\n\n• Eigenverantwortliches Arbeiten in einem motivierten und kollegialen Team, das sich gegenseitig unterstützt.\n• Ein Arbeitsort mit bester Anbindung an den öffentlichen Verkehr, sowie kostengünstige Personalparkplätze.\n• Moderne Infrastruktur und eine Arbeitsumgebung, in der Sie sich wohlfühlen können – Seeblick inklusive.\n• Vielfältige Benefits – von tollen Mitarbeitendenrabatten bis hin zu Weiterbildungsangeboten.\n• Ein angenehmes Arbeitsklima in einem attraktiven Standort nahe Zürich, der Ihnen sowohl beruflich als auch privat viel zu bieten hat. Physische Bewerbungen können nicht berücksichtigt oder retourniert werden.\n\nBenefits\nNebst zahlreichen Fringe Benefits (zusätzlichen Leistungen) profitieren Sie bei uns von gezielter Förderung und Weiterbildungsangeboten auf allen Stufen. Moderne Anstellungsbedingungen\n• 42 Stunden-Woche (Ärzte 50)\n• Überstunden werden i.d.R. durch Freizeit von gleicher Dauer entschädigt\n• 5 Wochen Ferien, ab 50. Altersjahr 6 Woche\n• Täglich 20 min bezahlte Pause\n• Umkleidezeit gilt als Arbeitszeit\n• Möglichkeit für Home Office\n\nLaufende Weiterbildungen\n• Interne Weiterbildungen für Mitarbeitende\n• Kosten- und Arbeitszeitbeteiligung für Fort- und Weiterbildungen durch Arbeitgeberin\n• Als Aus- und Weiterbildungsspital bieten wir diverse Praktikums- und Ausbildungsplätze\n• Führungsentwicklung Seminare\n\nRabatte und Konditionen\n• Vergünstigte Ernährungsberatung und Massage\n• Jährlich kostenlose Grippeimpfung\n• Spitalboot zum Mieten\n• Gratis Verpflegung für Nachtarbeitende\n• In Horgen und Umgebung gewähren verschiedene ausgewählte Unternehmen mindestens 10 % Rabatt beim Vorzeigen des Personalausweises (z.B. Gratis Zoo Zürich Jahreskarten, 15 % Rabatt im Alpamare, Brack.ch bis 25 % uvm.)\n• Flottenrabatte bei amag Partnern (Audi, VW, Seat, Skoda), BWM und Mini sowie Mercedes und Smart\n\nWeitreichende Versicherungen\n• Das See-Spital bietet 16 Wochen Mutterschaftsurlaub zu 100% Lohnfortzahlung statt der gesetzlich vorgeschriebenen 14 Wochen zu 80%\n• Prämie für Unfall-Zusatzversicherung (Privat) zulasten Arbeitgeberin\n\nWork-Life-Balance\n• Möglichkeit von Teilzeit- und Stundenlohnanstellung (auf Abruf)\n• Flexible Arbeitszeiten (Jahresarbeitszeit)\n• Möglichkeit für unbezahlten Urlaub\n\nBetriebliches Gesundheitsmanagement\n• Arbeitssicherheit und Gesundheitsschutz\n• Team- und spitalweite Aktivitäten (Sommerfest, Weihnachtsapéro)\n• Präsenzmanagement\n• Externes Case Management\n• Generationenmanagement\n\nSonstige Leistungen\n• Treueprämie ab 10 Dienstjahren alle 5 Jahre (Ferien oder Lohn)\n• 13. Monatslohn (Auszahlung Juni und Dezember)\n• Personalzimmer und -wohnungen in Horgen und Kilchberg\n• Personalkommission\n• Günstige Verpflegungsmöglichkeit im Personalrestaurant",
-      "descriptionByLocale": {
-        "it": "A partire dal febbraio 2027 o da accordo stiamo cercando un impiegato della fattura del paziente.\n50 - 60%\n\nLa vostra area di responsabilità:\n\n• Sei responsabile della fatturazione di tutti i servizi ospedalieri a guarantors e pazienti\n• Controllano e completano i servizi registrati in ospedale se necessario\n• Essi mantengono una cooperazione attiva e trasversale con vari organismi interni\n• Il telefono e il contatto scritto con compagnie di assicurazione, medici e pazienti in relazione alla fatturazione del paziente completano l'area di responsabilità\n\nIl tuo profilo:\n\n• Hai completato la formazione commerciale e l'esperienza in salute e/o assicurazione\n• Hai un tocco per i numeri\n• Attraverso la vostra conoscenza PC molto buona, troverete rapidamente il vostro senso intorno a nuove attività\n• Sono caratterizzati da lavoro esatto, impegno, flessibilità, resilienza, lavoro di squadra e un aspetto amichevole\n• Buone competenze in inglese orale, ulteriori competenze linguistiche straniere sono utili\n\nCosa ti offriamo:\n\n• Lavorare in modo indipendente in un team motivato e collegiale che si sostiene a vicenda.\n• Un luogo di lavoro con la migliore connessione ai trasporti pubblici, così come i posti di parcheggio del personale economicamente vantaggiosi.\n• Infrastrutture moderne e un ambiente di lavoro in cui si può sentire a proprio agio – vista lago inclusa.\n• Vantaggi diversi – da grandi sconti per i dipendenti a ulteriori offerte di istruzione.\n• Un ambiente di lavoro piacevole in una posizione attraente vicino a Zurigo, che ha molto da offrire sia professionalmente che privatamente. Le applicazioni fisiche non possono essere considerate o restituite.\n\nVantaggi\nOltre a numerosi vantaggi di Fringe (servizi aggiuntivi), si beneficiano di promozioni mirate e ulteriori offerte di istruzione a tutti i livelli. Condizioni di lavoro moderne\n• 42 ore settimanali (docenti 50)\n• Gli straordinari sono solitamente compensati dal tempo libero della stessa durata\n• 5 settimane di vacanza, a partire da 50 anni 6 settimane\n• Quotidiano 20 min\n• Il tempo di cambio è considerato come orario di lavoro\n• Possibilità di Home Office\n\nFormazione continua\n• Formazione interna per i dipendenti\n• Partecipazione ai costi e alle ore di lavoro per un'ulteriore formazione e formazione da parte del datore di lavoro\n• Come ospedale per l'istruzione e la formazione, offriamo vari luoghi di tirocinio e apprendistato\n• Seminari di sviluppo della leadership\n\nRiduzioni e condizioni\n• Consigli nutrizionali ridotti e massaggio\n• Vaccinazione annua libera dell'influenza\n• Barca Ospedale in affitto\n• Pasti gratuiti per i lavoratori notturni\n• In Horgen e dintorni, diverse aziende selezionate concedono almeno il 10% di sconto per presentare la carta d'identità (ad esempio i biglietti annuali dello Zoo di Zurigo, 15% di sconto in Alpamare, Brack.ch fino al 25% e più).\n• Sconti delle pulci presso i partner di amag (Audi, VW, Seat, Skoda), BWM e Mini e Mercedes e Smart\n\nAssicurazione estesa\n• See-Spital offre 16 settimane di congedo di maternità al 100% di prosecuzione salariale invece della legalmente richiesto 14 settimane all'80%\n• Premio per l'assicurazione complementare contro gli infortuni (privato) a spese del datore di lavoro\n\nBilancia della vita lavorativa\n• Possibilità di impiego parziale e oraria (su richiesta)\n• Ore lavorative flessibili (ore lavorative annuali)\n• Opportunità per congedo non pagato\n\nGestione della salute sul lavoro\n• Salute e sicurezza sul lavoro\n• Team e attività ospedaliere (Summer Festival, Christmas Apéro)\n• Gestione della presenza\n• Gestione dei casi esterni\n• Gestione generazionale\n\nAltri vantaggi\n• Bonus fedeltà da 10 anni di servizio ogni 5 anni (vacanze o salari)\n• 13. Scommessa mensile (sbordo giugno e dicembre)\n• Camere e appartamenti del personale a Horgen e Kilchberg\n• Comitato del personale\n• Opzioni di cibo economiche nel ristorante del personale",
-        "en": "As of February 2027 or by agreement we are looking for a patient invoice clerk.\n50 - 60%\n\nYour area of responsibility:\n\n• You are responsible for billing all hospital services to guarantors and patients\n• They check and supplement the services recorded in the hospital if necessary\n• They maintain active and cross-sectoral cooperation with various internal bodies\n• The telephone and written contact with insurance companies, doctors and patients in connection with patient invoicing round off the area of responsibility\n\nYour profile:\n\n• You have completed commercial training and experience in health and/or insurance\n• You have a flair for numbers\n• Through your very good PC knowledge, you will quickly find your way around new tasks\n• They are characterized by exact work, commitment, flexibility, resilience, teamwork as well as a friendly appearance\n• Good oral English skills, further foreign language skills are beneficial\n\nWhat we offer you:\n\n• Working independently in a motivated and collegial team that supports each other.\n• A place of work with the best connection to public transport, as well as cost-effective staff parking spaces.\n• Modern infrastructure and a working environment in which you can feel comfortable – lake views included.\n• Diverse benefits – from great employee discounts to further education offers.\n• A pleasant working atmosphere in an attractive location near Zurich, which has a lot to offer you both professionally and privately. Physical applications cannot be considered or returned.\n\nBenefits\nIn addition to numerous Fringe Benefits (additional services), you benefit from targeted promotion and further education offers at all levels. Modern employment conditions\n• 42 hour week (Doctors 50)\n• Overtime is usually compensated by free time of the same duration\n• 5 weeks holiday, from 50 years of age 6 week\n• Daily 20 min paid break\n• Changing time is considered as working time\n• Possibility for Home Office\n\nOngoing training\n• Internal training for employees\n• Participation in costs and working hours for further education and training by employer\n• As an education and training hospital, we offer various internship and apprenticeship places\n• Leadership Development Seminars\n\nRebates and conditions\n• Reduced nutrition advice and massage\n• Annually free flu vaccination\n• Hospital boat for rent\n• Free meals for night workers\n• In Horgen and the surrounding area, various selected companies grant at least 10% discount when presenting the identity card (e.g. Free Zoo Zurich annual tickets, 15% discount in the Alpamare, Brack.ch up to 25% and more).\n• Fleet discounts at amag partners (Audi, VW, Seat, Skoda), BWM and Mini as well as Mercedes and Smart\n\nExtensive insurance\n• See-Spital offers 16 weeks of maternity leave at 100% wage continuation instead of the legally required 14 weeks at 80%\n• Premium for accident supplementary insurance (private) at the expense of the employer\n\nWork-life balance\n• Possibility of part-time and hourly employment (on demand)\n• Flexible working hours (annual working hours)\n• Opportunity for unpaid leave\n\nOccupational health management\n• Occupational health and safety\n• Team and hospital-wide activities (Summer Festival, Christmas Apéro)\n• Presence management\n• External case management\n• Generational management\n\nOther benefits\n• Loyalty bonus from 10 years of service every 5 years (vacations or wages)\n• 13. Monthly wage (disbursement June and December)\n• Staff rooms and apartments in Horgen and Kilchberg\n• Staff Committee\n• Cheap food options in the staff restaurant",
-        "de": "Per Februar 2027 oder nach Vereinbarung suchen wir eine*n Sachbearbeiter*in Patient*innenfakturierung\n50 - 60%\n\nIhr Aufgabengebiet:\n\n• Sie sind für die Abrechnung aller im Spital erfassten Leistungen an Garanten und Patient*innen verantwortlich\n• Sie kontrollieren und ergänzen bei Bedarf die im Spital erfassten Leistungen\n• Sie pflegen eine aktive und bereichsübergreifende Zusammenarbeit mit verschiedenen internen Stellen\n• Der telefonische und schriftliche Kontakt mit Versicherungen, Ärzt*innen und Patient*innen in Zusammenhang mit der Patient*innenfakturierung runden das Aufgabengebiet ab\n\nIhr Profil:\n\n• Sie verfügen über eine abgeschlossene kaufmännische Ausbildung sowie über Erfahrung im Gesundheits- und/oder Versicherungswesen\n• Sie haben ein Flair für Zahlen\n• Durch Ihre sehr guten PC-Kenntnisse finden Sie sich schnell in neuen Aufgaben zurecht\n• Sie zeichnen sich durch exaktes Arbeiten, Engagement, Flexibilität, Belastbarkeit, Teamfähigkeit sowie durch ein freundliches Auftreten aus\n• Gute mündliche Englischkenntnisse, weitere Fremdsprachenkenntnisse sind von Vorteil\n\nWas wir Ihnen bieten:\n\n• Eigenverantwortliches Arbeiten in einem motivierten und kollegialen Team, das sich gegenseitig unterstützt.\n• Ein Arbeitsort mit bester Anbindung an den öffentlichen Verkehr, sowie kostengünstige Personalparkplätze.\n• Moderne Infrastruktur und eine Arbeitsumgebung, in der Sie sich wohlfühlen können – Seeblick inklusive.\n• Vielfältige Benefits – von tollen Mitarbeitendenrabatten bis hin zu Weiterbildungsangeboten.\n• Ein angenehmes Arbeitsklima in einem attraktiven Standort nahe Zürich, der Ihnen sowohl beruflich als auch privat viel zu bieten hat. Physische Bewerbungen können nicht berücksichtigt oder retourniert werden.\n\nBenefits\nNebst zahlreichen Fringe Benefits (zusätzlichen Leistungen) profitieren Sie bei uns von gezielter Förderung und Weiterbildungsangeboten auf allen Stufen. Moderne Anstellungsbedingungen\n• 42 Stunden-Woche (Ärzte 50)\n• Überstunden werden i.d.R. durch Freizeit von gleicher Dauer entschädigt\n• 5 Wochen Ferien, ab 50. Altersjahr 6 Woche\n• Täglich 20 min bezahlte Pause\n• Umkleidezeit gilt als Arbeitszeit\n• Möglichkeit für Home Office\n\nLaufende Weiterbildungen\n• Interne Weiterbildungen für Mitarbeitende\n• Kosten- und Arbeitszeitbeteiligung für Fort- und Weiterbildungen durch Arbeitgeberin\n• Als Aus- und Weiterbildungsspital bieten wir diverse Praktikums- und Ausbildungsplätze\n• Führungsentwicklung Seminare\n\nRabatte und Konditionen\n• Vergünstigte Ernährungsberatung und Massage\n• Jährlich kostenlose Grippeimpfung\n• Spitalboot zum Mieten\n• Gratis Verpflegung für Nachtarbeitende\n• In Horgen und Umgebung gewähren verschiedene ausgewählte Unternehmen mindestens 10 % Rabatt beim Vorzeigen des Personalausweises (z.B. Gratis Zoo Zürich Jahreskarten, 15 % Rabatt im Alpamare, Brack.ch bis 25 % uvm.)\n• Flottenrabatte bei amag Partnern (Audi, VW, Seat, Skoda), BWM und Mini sowie Mercedes und Smart\n\nWeitreichende Versicherungen\n• Das See-Spital bietet 16 Wochen Mutterschaftsurlaub zu 100% Lohnfortzahlung statt der gesetzlich vorgeschriebenen 14 Wochen zu 80%\n• Prämie für Unfall-Zusatzversicherung (Privat) zulasten Arbeitgeberin\n\nWork-Life-Balance\n• Möglichkeit von Teilzeit- und Stundenlohnanstellung (auf Abruf)\n• Flexible Arbeitszeiten (Jahresarbeitszeit)\n• Möglichkeit für unbezahlten Urlaub\n\nBetriebliches Gesundheitsmanagement\n• Arbeitssicherheit und Gesundheitsschutz\n• Team- und spitalweite Aktivitäten (Sommerfest, Weihnachtsapéro)\n• Präsenzmanagement\n• Externes Case Management\n• Generationenmanagement\n\nSonstige Leistungen\n• Treueprämie ab 10 Dienstjahren alle 5 Jahre (Ferien oder Lohn)\n• 13. Monatslohn (Auszahlung Juni und Dezember)\n• Personalzimmer und -wohnungen in Horgen und Kilchberg\n• Personalkommission\n• Günstige Verpflegungsmöglichkeit im Personalrestaurant",
-        "fr": "En février 2027 ou d'un commun accord, nous cherchons un commis aux factures patient.\n50 - 60%\n\nVotre domaine de responsabilité :\n\n• Vous êtes responsable de facturer tous les services hospitaliers aux garants et aux patients\n• Ils vérifient et complètent les services enregistrés à l'hôpital si nécessaire\n• Ils maintiennent une coopération active et intersectorielle avec divers organes internes\n• Les contacts téléphoniques et écrits avec les compagnies d'assurance, les médecins et les patients en relation avec la facturation des patients complètent la zone de responsabilité\n\nVotre profil:\n\n• Vous avez suivi une formation commerciale et une expérience en santé ou en assurance\n• Vous avez un flair pour les chiffres\n• Grâce à vos très bonnes connaissances PC, vous trouverez rapidement votre chemin autour de nouvelles tâches\n• Ils se caractérisent par un travail exact, un engagement, une flexibilité, une résilience, un travail d'équipe et une apparence amicale.\n• Bonnes compétences en anglais oral, d'autres compétences en langues étrangères sont bénéfiques\n\nCe que nous vous offrons:\n\n• Travailler de façon indépendante dans une équipe motivée et collégiale qui se soutient mutuellement.\n• Un lieu de travail avec la meilleure connexion aux transports en commun, ainsi que des places de stationnement économiques pour le personnel.\n• Infrastructure moderne et environnement de travail dans lequel vous pouvez vous sentir à l'aise – vue sur le lac inclus.\n• Avantages divers – de grandes réductions pour les employés aux offres de formation continue.\n• Une ambiance de travail agréable dans un endroit attrayant près de Zurich, qui a beaucoup à vous offrir à la fois professionnellement et en privé. Les applications physiques ne peuvent être considérées ou retournées.\n\nAvantages\nEn plus de nombreux Fringe Benefits (services supplémentaires), vous bénéficiez d'offres ciblées de promotion et de formation continue à tous les niveaux. Conditions d'emploi modernes\n• 42 heures par semaine (Doctors 50)\n• Les heures supplémentaires sont généralement compensées par un temps libre de même durée\n• 5 semaines de vacances, à partir de 50 ans 6 semaines\n• Pause quotidienne payée de 20 min\n• L'évolution du temps est considérée comme du temps de travail\n• Possibilité pour le Home Office\n\nFormation continue\n• Formation interne des salariés\n• Participation des employeurs aux coûts et aux heures de travail pour la formation continue\n• En tant qu'hôpital d'éducation et de formation, nous offrons divers stages et places d'apprentissage\n• Séminaires de perfectionnement en leadership\n\nRemboursements et conditions\n• Conseils nutritionnels et massages réduits\n• Vaccination antigrippale gratuite chaque année\n• Bateau hospitalier à louer\n• Repas gratuits pour les travailleurs de nuit\n• À Horgen et dans les environs, diverses entreprises sélectionnées accordent au moins 10% de réduction lors de la présentation de la carte d'identité (par exemple les billets annuels du Zoo gratuit de Zurich, 15% de réduction dans l'Alpamare, Brack.ch jusqu'à 25% et plus).\n• Réductions de flotte chez les partenaires amag (Audi, VW, Seat, Skoda), BWM et Mini ainsi que Mercedes et Smart\n\nAssurance étendue\n• See-Spital offre 16 semaines de congé de maternité à 100% de maintien du salaire au lieu des 14 semaines légalement requises à 80%\n• Prime pour assurance complémentaire accident (privée) aux frais de l'employeur\n\nÉquilibre travail-vie privée\n• Possibilité d'emploi à temps partiel et horaire (sur demande)\n• Temps de travail flexible (heures de travail annuelles)\n• Possibilité de congé non rémunéré\n\nGestion de la santé au travail\n• Santé et sécurité au travail\n• Activités en équipe et à l'échelle de l'hôpital (Festival d'été, Noël Apéro)\n• Gestion de la présence\n• Gestion externe des dossiers\n• Gestion des générations\n\nAutres prestations\n• Prime de fidélité à partir de 10 ans de service tous les 5 ans (vacances ou salaires)\n• 13. Salaire mensuel (dépenses de juin et décembre)\n• Chambres du personnel et appartements à Horgen et Kilchberg\n• Comité du personnel\n• Options alimentaires bon marché dans le restaurant du personnel"
-      },
-      "location": "Horgen",
-      "canton": "ZH",
-      "url": "https://recruitingapp-2939.umantis.com/Vacancies/1329/Description/1",
-      "source": "See-Spital Dedicated Parser (Umantis tenant 2939)",
-      "sourceLang": "de",
-      "needsRetranslation": false,
-      "crawledAt": "2026-12-22T23:41:01.748Z",
-      "addressLocality": "Horgen",
-      "postalCode": "8810",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://recruitingapp-2939.umantis.com/Vacancies/1329/Application/CheckLogin/1",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "See-Spital",
-      "contractDuration": "permanent",
-      "previousSlugs": [
-        "sachbearbeiter-in-patient-innenfakturierung-see-spital-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "sachbearbeiter-in-patient-innenfakturierung-see-spital-ch"
-        ],
-        "en": [
-          "sachbearbeiter-in-patient-innenfakturierung-see-spital-ch"
-        ],
-        "fr": [
-          "sachbearbeiter-in-patient-innenfakturierung-see-spital-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-18T01:43:19.128Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "ZH",
-      "companyRegisteredAddress": {
-        "status": "matched",
-        "source": "zefix-lindas",
-        "companyName": "See-Spital",
-        "streetAddress": "Asylstrasse 19",
-        "postalCode": "8810",
-        "registeredName": "See-Spital",
-        "matchType": "exact",
-        "streetAddressSource": "zefix-registry",
-        "jobPostalCode": "8810",
-        "addressLocality": "Horgen",
-        "addressRegion": "ZH",
-        "checkedAt": "2026-11-09T15:43:28.819Z"
-      },
-      "streetAddress": "Asylstrasse 19",
-      "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T23:41:01.748Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T14:10:31.123Z"
     }
   ]
 }

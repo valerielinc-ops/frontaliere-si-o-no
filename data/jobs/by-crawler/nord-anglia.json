@@ -1,7 +1,7 @@
 {
   "crawlerKey": "nord-anglia",
-  "assembledAt": "2026-12-23T22:20:06.051Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:25:51.407Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "nord-anglia-d72a0f43e761",
@@ -34,7 +34,7 @@
       "url": "https://careers.nordanglia.com/job/Aubonne-After-School-Care-Assistant/1461698833/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:19:54.255Z",
+      "crawledAt": "2026-12-24T10:25:37.531Z",
       "addressLocality": "Aubonne",
       "addressRegion": "VD",
       "streetAddress": "Aubonne",
@@ -67,21 +67,21 @@
         ]
       },
       "firstSeenAt": "2026-12-02T14:59:12.361Z",
-      "salaryMin": 51000,
-      "salaryMax": 94500,
+      "salaryMin": 54500,
+      "salaryMax": 87500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51000,
-          "maxValue": 94500,
+          "minValue": 54500,
+          "maxValue": 87500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T22:19:54.255Z",
+      "validThrough": "2027-03-03T10:25:37.531Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -115,7 +115,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-Infirmier-%C3%A8re-scolaire-80/1462049933/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:19:54.244Z",
+      "crawledAt": "2026-12-24T10:25:37.523Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -151,21 +151,21 @@
         ]
       },
       "firstSeenAt": "2026-12-02T14:59:12.355Z",
-      "salaryMin": 69200,
-      "salaryMax": 96400,
+      "salaryMin": 68000,
+      "salaryMax": 96800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69200,
-          "maxValue": 96400,
+          "minValue": 68000,
+          "maxValue": 96800,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T22:19:54.244Z",
+      "validThrough": "2027-03-03T10:25:37.523Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -199,7 +199,7 @@
       "url": "https://careers.nordanglia.com/job/Aubonne-Learning-Support-Assistants/1079699301/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:19:54.232Z",
+      "crawledAt": "2026-12-24T10:25:37.516Z",
       "addressLocality": "Aubonne",
       "addressRegion": "VD",
       "streetAddress": "Aubonne",
@@ -232,21 +232,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T22:53:13.924Z",
-      "salaryMin": 51000,
-      "salaryMax": 94500,
+      "salaryMin": 54500,
+      "salaryMax": 87500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51000,
-          "maxValue": 94500,
+          "minValue": 54500,
+          "maxValue": 87500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:19:54.232Z",
+      "validThrough": "2027-01-23T10:25:37.516Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -280,7 +280,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-MoniteursMonitrices-SkiSnowboard/1443646733/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:19:54.221Z",
+      "crawledAt": "2026-12-24T10:25:37.509Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -313,21 +313,21 @@
         ]
       },
       "firstSeenAt": "2026-10-02T09:22:59.223Z",
-      "salaryMin": 51000,
-      "salaryMax": 94500,
+      "salaryMin": 54500,
+      "salaryMax": 87500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51000,
-          "maxValue": 94500,
+          "minValue": 54500,
+          "maxValue": 87500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:19:54.221Z",
+      "validThrough": "2027-01-23T10:25:37.509Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -361,7 +361,7 @@
       "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-IT-Service-Technician-80/1462981833/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:19:54.211Z",
+      "crawledAt": "2026-12-24T10:25:37.500Z",
       "addressLocality": "Villars-sur-Ollon",
       "addressRegion": "VD",
       "streetAddress": "Villars-sur-Ollon",
@@ -397,21 +397,21 @@
         ]
       },
       "firstSeenAt": "2026-12-21T09:47:13.630Z",
-      "salaryMin": 40800,
-      "salaryMax": 75600,
+      "salaryMin": 43600,
+      "salaryMax": 70000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 40800,
-          "maxValue": 75600,
+          "minValue": 43600,
+          "maxValue": 70000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:19:54.211Z",
+      "validThrough": "2027-03-21T10:25:37.500Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -445,7 +445,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-Summer-Leadership-Camp-Internship-6-months/1029039901/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:19:54.193Z",
+      "crawledAt": "2026-12-24T10:25:37.485Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -495,7 +495,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T22:19:54.193Z",
+      "validThrough": "2027-03-04T10:25:37.485Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -529,7 +529,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-Enseignants-es-Primaire/1145233801/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:19:54.183Z",
+      "crawledAt": "2026-12-24T10:25:37.477Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -568,21 +568,21 @@
         "primary-teachers-nord-anglia-education-switzerland-pully"
       ],
       "firstSeenAt": "2026-09-19T22:53:24.102Z",
-      "salaryMin": 51000,
-      "salaryMax": 94500,
+      "salaryMin": 54500,
+      "salaryMax": 87500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51000,
-          "maxValue": 94500,
+          "minValue": 54500,
+          "maxValue": 87500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:19:54.183Z",
+      "validThrough": "2027-01-23T10:25:37.477Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -616,7 +616,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-Teachers-Primary/1145234101/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:19:54.175Z",
+      "crawledAt": "2026-12-24T10:25:37.470Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -652,21 +652,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T22:53:24.772Z",
-      "salaryMin": 51000,
-      "salaryMax": 94500,
+      "salaryMin": 54500,
+      "salaryMax": 87500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51000,
-          "maxValue": 94500,
+          "minValue": 54500,
+          "maxValue": 87500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:19:54.175Z",
+      "validThrough": "2027-01-23T10:25:37.470Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -676,7 +676,7 @@
         "it": "coordinatore-tecnico-nord-anglia-education-switzerland-geneve",
         "en": "technical-coordinator-nord-anglia-education-switzerland-geneve",
         "de": "technischer-koordinator-nord-anglia-education-switzerland-geneve",
-        "fr": "coordinateur-technique-nord-anglia-education-switzerland-geneve"
+        "fr": "coordinateur-technique-nord-anglia-geneva"
       },
       "company": "Nord Anglia Education Switzerland",
       "companyKey": "nord-anglia",
@@ -700,7 +700,7 @@
       "url": "https://careers.nordanglia.com/job/Geneva-Coordinateur-Technique/1464784733/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:19:54.166Z",
+      "crawledAt": "2026-12-24T10:25:37.462Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -732,7 +732,7 @@
       },
       "previousSlugsByLocale": {
         "fr": [
-          "coordinateur-technique-nord-anglia-geneva"
+          "coordinateur-technique-nord-anglia-education-switzerland-geneve"
         ],
         "it": [
           "coordinateur-technique-nord-anglia-geneva"
@@ -745,24 +745,25 @@
         ]
       },
       "previousSlugs": [
-        "coordinateur-technique-nord-anglia-geneva"
+        "coordinateur-technique-nord-anglia-geneva",
+        "coordinateur-technique-nord-anglia-education-switzerland-geneve"
       ],
       "firstSeenAt": "2026-12-15T10:34:42.827Z",
-      "salaryMin": 51100,
-      "salaryMax": 94500,
+      "salaryMin": 54500,
+      "salaryMax": 87500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51100,
-          "maxValue": 94500,
+          "minValue": 54500,
+          "maxValue": 87500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:19:54.166Z",
+      "validThrough": "2027-03-16T10:25:37.462Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -770,7 +771,7 @@
       "slug": "docente-a-tempo-determinato-di-storia-e-o-sociologia-nord-anglia-education-switzerland-geneve",
       "slugByLocale": {
         "it": "docente-a-tempo-determinato-di-storia-e-o-sociologia-nord-anglia-education-switzerland-geneve",
-        "en": "temporary-history-and-or-sociology-teacher-nord-anglia-education-switzerland-geneve",
+        "en": "temporary-history-and-or-sociology-teacher-nord-anglia-geneva",
         "de": "aushilfslehrer-fur-geschichte-und-oder-soziologie-nord-anglia-education-switzerland-geneve",
         "fr": "professeur-temporaire-d-histoire-et-ou-de-sociologie-nord-anglia-education-switzerland-geneve"
       },
@@ -796,7 +797,7 @@
       "url": "https://careers.nordanglia.com/job/Geneva-Temporary-History-andor-Sociology-Teacher/1464801233/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:19:54.163Z",
+      "crawledAt": "2026-12-24T10:25:37.459Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -828,7 +829,7 @@
       },
       "previousSlugsByLocale": {
         "en": [
-          "temporary-history-and-or-sociology-teacher-nord-anglia-geneva"
+          "temporary-history-and-or-sociology-teacher-nord-anglia-education-switzerland-geneve"
         ],
         "it": [
           "temporary-history-and-or-sociology-teacher-nord-anglia-geneva"
@@ -841,24 +842,25 @@
         ]
       },
       "previousSlugs": [
-        "temporary-history-and-or-sociology-teacher-nord-anglia-geneva"
+        "temporary-history-and-or-sociology-teacher-nord-anglia-geneva",
+        "temporary-history-and-or-sociology-teacher-nord-anglia-education-switzerland-geneve"
       ],
       "firstSeenAt": "2026-12-15T10:34:42.836Z",
-      "salaryMin": 51100,
-      "salaryMax": 94500,
+      "salaryMin": 54500,
+      "salaryMax": 87500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51100,
-          "maxValue": 94500,
+          "minValue": 54500,
+          "maxValue": 87500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:19:54.163Z",
+      "validThrough": "2027-03-16T10:25:37.459Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -892,7 +894,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-IB-Teachers/1142314801/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:19:54.159Z",
+      "crawledAt": "2026-12-24T10:25:37.456Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -928,21 +930,298 @@
         ]
       },
       "firstSeenAt": "2026-09-19T22:53:23.422Z",
-      "salaryMin": 51000,
-      "salaryMax": 94500,
+      "salaryMin": 54500,
+      "salaryMax": 87500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51000,
-          "maxValue": 94500,
+          "minValue": 54500,
+          "maxValue": 87500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:19:54.159Z",
+      "validThrough": "2027-01-23T10:25:37.456Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "nord-anglia-c10f8babe3d8",
+      "slug": "responsabile-del-campo-estivo-residenziale-nord-anglia-education-switzerland-villars-sur-ollon",
+      "slugByLocale": {
+        "it": "responsabile-del-campo-estivo-residenziale-nord-anglia-education-switzerland-villars-sur-ollon",
+        "en": "summer-camp-head-of-residential-nord-anglia-villars-sur-ollon",
+        "de": "leiter-des-sommercamps-nord-anglia-education-switzerland-villars-sur-ollon",
+        "fr": "responsable-du-camp-d-ete-nord-anglia-education-switzerland-villars-sur-ollon"
+      },
+      "company": "Nord Anglia Education Switzerland",
+      "companyKey": "nord-anglia",
+      "companyDomain": "nordangliaeducation.com",
+      "title": "Summer Camp Head of Residential",
+      "titleByLocale": {
+        "it": "Responsabile del campo estivo residenziale",
+        "en": "Summer Camp Head of Residential",
+        "de": "Leiter des Sommercamps",
+        "fr": "Responsable du camp d'été"
+      },
+      "description": "Night Shift · 6 nights per week\n\nFrom 24th June to 9th August 2027\n\nAt Beau Soleil, our Summer Camp is huge fun! We welcome children aged 8 to 17 from around the world to an exceptional environment where they are challenged, encouraged and supported through a wide range of activities and experiences. Beau Soleil Summer Camp is the experience of a lifetime where international friendships are born and participant’s self-confidence is developed. Key to our success are the people we employ!\n\nYOUR MISSION\n\nJoin us in the Swiss Alps as Head of Residential and help campers from around the world feel at home at Beau Soleil Summer Camp. This on-site role involves night shifts from 20:00 to 08:00. You’ll oversee the boarding houses, help campers settle in and respond to welfare or behaviour concerns. You’ll work alongside the camp monitors and managers on duty, taking charge on campus from 22:00 and acting as the first point of contact until morning.\n\nYOUR RESPONSABILITIES\n\n• From 20:00 , work alongside the rest of the management team including the Heads of Camp and Heads of Sections to support evening operations and administration\n\n• From 22:00 to 08:00 , take charge on campus. Coordinate the response to overnight issues with the staff on duty and escalate emergencies to the designated Head or Deputy Head of Camp\n\n• Supervise the night nurse and liaise with them in medical emergencies\n\n• Oversee camper welfare and behaviour in the boarding houses, following the camp’s safeguarding procedures\n\n• Record significant incidents and hand over any follow-up to camp leadership\n\n• Plan room allocations with the Head of Hospitality and coordinate any room changes\n\nYOUR PROFILE\n\n• Minimum age of 25, with EU citizenship or Swiss residency\n\n• Prior experience in boarding, a residential summer camp or a similar setting\n\n• Enjoys working with children and teenagers and builds rapport in a warm, approachable way\n\n• Well organised, adaptable and comfortable working independently\n\n• Exercises sound judgement and stays calm under pressure\n\n• Communicates clearly in spoken and written English. Additional languages and experience in a multicultural setting are an advantage\n\nHOW TO APPLY\n\nPlease send us your complete application (CV, covering letter, diplomas and certificates) via our website https://www.beausoleil.ch/careers .\n\nThe closing date is 15 January 2027 . Interviews will take place via Teams.\n\nCollege Alpin Beau Soleil is committed to safeguarding and promoting the welfare of children and young people. Police check is required prior to appointment.",
+      "descriptionByLocale": {
+        "it": "Turno notturno · 6 notti a settimana\n\nDal 24 giugno al 9 agosto 2027\n\nA Beau Soleil, il nostro campo estivo è molto divertente! Diamo il benvenuto a bambini dagli 8 ai 17 anni provenienti da tutto il mondo in un ambiente eccezionale dove vengono sfidati, incoraggiati e supportati attraverso una vasta gamma di attività ed esperienze. Il Beau Soleil Summer Camp è l’esperienza di una vita in cui nascono amicizie internazionali e si sviluppa la fiducia in se stessi dei partecipanti. La chiave del nostro successo sono le persone che impieghiamo!\n\nLA TUA MISSIONE\n\nUnisciti a noi nelle Alpi svizzere come responsabile del settore residenziale e aiuta i campeggiatori di tutto il mondo a sentirsi a casa al campo estivo Beau Soleil. Questo ruolo in loco prevede turni notturni dalle 20:00 alle 08:00. Supervisionerai le pensioni, aiuterai i campeggiatori a sistemarsi e risponderai a problemi di benessere o comportamento. Lavorerai a fianco dei monitori e dei manager del campo in servizio, assumendo la responsabilità del campus dalle 22:00 e fungendo da primo punto di contatto fino al mattino.\n\nLE VOSTRE RESPONSABILITÀ\n\n• Dalle 20:00, collabora con il resto del team di gestione, compresi i capi campo e i capi sezione, per supportare le operazioni serali e l'amministrazione\n\n• Dalle 22:00 alle 08:00, prendi il controllo del campus. Coordinare la risposta ai problemi notturni con il personale in servizio e inoltrare le emergenze al capo o vice capo del campo designato\n\n• Supervisionare l'infermiera notturna e collaborare con loro in caso di emergenze mediche\n\n• Supervisionare il benessere e il comportamento dei campeggiatori nelle pensioni, seguendo le procedure di salvaguardia del campeggio\n\n• Registrare gli incidenti significativi e affidare qualsiasi follow-up alla leadership del campo\n\n• Pianifica l'assegnazione delle camere con il responsabile dell'ospitalità e coordina eventuali modifiche alle camere\n\nIL TUO PROFILO\n\n• Età minima 25 anni, con cittadinanza UE o residenza svizzera\n\n• Esperienza precedente in collegio, campo estivo residenziale o ambiente simile\n\n• Ama lavorare con bambini e adolescenti e costruisce un rapporto in modo caloroso e accessibile\n\n• Ben organizzato, adattabile e a suo agio nel lavorare in modo indipendente\n\n• Esercita un buon giudizio e mantiene la calma sotto pressione\n\n• Comunica chiaramente in inglese parlato e scritto. Lingue aggiuntive e l'esperienza in un contesto multiculturale rappresentano un vantaggio\n\nCOME CANDIDARSI\n\nVi preghiamo di inviarci la vostra candidatura completa (CV, lettera di presentazione, diplomi e certificati) tramite il nostro sito web https://www.beausoleil.ch/careers.\n\nLa data di chiusura è il 15 gennaio 2027. I colloqui si svolgeranno tramite Teams.\n\nIl College Alpin Beau Soleil si impegna a salvaguardare e promuovere il benessere dei bambini e dei giovani. Prima dell'appuntamento è richiesto il controllo della polizia.",
+        "en": "Night Shift · 6 nights per week\n\nFrom 24th June to 9th August 2027\n\nAt Beau Soleil, our Summer Camp is huge fun! We welcome children aged 8 to 17 from around the world to an exceptional environment where they are challenged, encouraged and supported through a wide range of activities and experiences. Beau Soleil Summer Camp is the experience of a lifetime where international friendships are born and participant’s self-confidence is developed. Key to our success are the people we employ!\n\nYOUR MISSION\n\nJoin us in the Swiss Alps as Head of Residential and help campers from around the world feel at home at Beau Soleil Summer Camp. This on-site role involves night shifts from 20:00 to 08:00. You’ll oversee the boarding houses, help campers settle in and respond to welfare or behaviour concerns. You’ll work alongside the camp monitors and managers on duty, taking charge on campus from 22:00 and acting as the first point of contact until morning.\n\nYOUR RESPONSABILITIES\n\n• From 20:00 , work alongside the rest of the management team including the Heads of Camp and Heads of Sections to support evening operations and administration\n\n• From 22:00 to 08:00 , take charge on campus. Coordinate the response to overnight issues with the staff on duty and escalate emergencies to the designated Head or Deputy Head of Camp\n\n• Supervise the night nurse and liaise with them in medical emergencies\n\n• Oversee camper welfare and behaviour in the boarding houses, following the camp’s safeguarding procedures\n\n• Record significant incidents and hand over any follow-up to camp leadership\n\n• Plan room allocations with the Head of Hospitality and coordinate any room changes\n\nYOUR PROFILE\n\n• Minimum age of 25, with EU citizenship or Swiss residency\n\n• Prior experience in boarding, a residential summer camp or a similar setting\n\n• Enjoys working with children and teenagers and builds rapport in a warm, approachable way\n\n• Well organised, adaptable and comfortable working independently\n\n• Exercises sound judgement and stays calm under pressure\n\n• Communicates clearly in spoken and written English. Additional languages and experience in a multicultural setting are an advantage\n\nHOW TO APPLY\n\nPlease send us your complete application (CV, covering letter, diplomas and certificates) via our website https://www.beausoleil.ch/careers .\n\nThe closing date is 15 January 2027 . Interviews will take place via Teams.\n\nCollege Alpin Beau Soleil is committed to safeguarding and promoting the welfare of children and young people. Police check is required prior to appointment.",
+        "de": "Nachtschicht · 6 Nächte pro Woche\n\nVom 24. Juni bis 9. August 2027\n\nBei Beau Soleil macht unser Sommercamp riesigen Spaß! Wir heißen Kinder im Alter von 8 bis 17 Jahren aus der ganzen Welt in einer außergewöhnlichen Umgebung willkommen, in der sie durch eine breite Palette von Aktivitäten und Erfahrungen herausgefordert, ermutigt und unterstützt werden. Das Beau Soleil Summer Camp ist die Erfahrung Ihres Lebens, bei der internationale Freundschaften entstehen und das Selbstvertrauen der Teilnehmer gestärkt wird. Der Schlüssel zu unserem Erfolg sind die Menschen, die wir beschäftigen!\n\nIHRE MISSION\n\nBegleiten Sie uns als Head of Residential in den Schweizer Alpen und helfen Sie Campern aus der ganzen Welt, sich im Beau Soleil Summer Camp wie zu Hause zu fühlen. Diese Tätigkeit vor Ort umfasst Nachtschichten von 20:00 bis 08:00 Uhr. Du beaufsichtigst die Pensionen, hilfst den Campern bei der Eingewöhnung und reagierst auf Wohlfahrts- oder Verhaltensprobleme. Du arbeitest mit den diensthabenden Camp-Aufsehern und Managern zusammen, übernimmst ab 22:00 Uhr die Leitung auf dem Campus und bist bis zum Morgen der erste Ansprechpartner.\n\nIHRE VERANTWORTLICHKEITEN\n\n• Arbeiten Sie ab 20:00 Uhr mit dem Rest des Managementteams, einschließlich der Camp- und Sektionsleiter, zusammen, um den Abendbetrieb und die Verwaltung zu unterstützen\n\n• Übernehmen Sie von 22:00 bis 08:00 Uhr die Leitung auf dem Campus. Koordinieren Sie die Reaktion auf nächtliche Probleme mit dem diensthabenden Personal und eskalieren Sie Notfälle an den designierten Leiter oder stellvertretenden Leiter des Lagers\n\n• Beaufsichtigen Sie die Nachtschwester und nehmen Sie bei medizinischen Notfällen Kontakt mit ihr auf\n\n• Überwachen Sie das Wohlergehen und Verhalten der Camper in den Pensionen und befolgen Sie dabei die Sicherheitsmaßnahmen des Camps\n\n• Erfassen Sie wichtige Vorfälle und übergeben Sie etwaige Folgemaßnahmen an die Lagerleitung\n\n• Planen Sie die Zimmerzuteilung mit dem Leiter der Hotelabteilung und koordinieren Sie etwaige Zimmeränderungen\n\nIHR PROFIL\n\n• Mindestalter 25 Jahre, EU-Staatsbürgerschaft oder Wohnsitz in der Schweiz\n\n• Vorkenntnisse im Internat, einem Sommercamp oder einem ähnlichen Umfeld\n\n• Arbeitet gerne mit Kindern und Jugendlichen und baut auf warme, zugängliche Weise eine Beziehung auf\n\n• Gut organisiert, anpassungsfähig und komfortabel bei der eigenständigen Arbeit\n\n• Übt gesundes Urteilsvermögen und bleibt unter Druck ruhig\n\n• Kommuniziert klar in gesprochenem und geschriebenem Englisch. Zusätzliche Sprachen und Erfahrung in einem multikulturellen Umfeld sind ein Vorteil\n\nWIE MAN SICH BEWIRBT\n\nBitte senden Sie uns Ihren vollständigen Antrag (Lebenslauf, Anschreiben, Diplome und Zertifikate) über unsere Website https://www.beausoleil.ch/careers.\n\nEinsendeschluss ist der 15. Januar 2027. Vorstellungsgespräche finden über Teams statt.\n\nDas College Alpin Beau Soleil setzt sich für den Schutz und die Förderung des Wohlergehens von Kindern und Jugendlichen ein. Vor der Terminvereinbarung ist eine polizeiliche Kontrolle erforderlich.",
+        "fr": "Quart de nuit · 6 nuits par semaine\n\nDu 24 juin au 9 août 2027\n\nÀ Beau Soleil, notre camp d'été est très amusant ! Nous accueillons les enfants âgés de 8 à 17 ans du monde entier dans un environnement exceptionnel où ils sont mis au défi, encouragés et soutenus à travers un large éventail d'activités et d'expériences. Le Camp d’été Beau Soleil est l’expérience d’une vie où naissent des amitiés internationales et où la confiance en soi des participants se développe. La clé de notre succès réside dans les personnes que nous employons !\n\nVOTRE MISSION\n\nRejoignez-nous dans les Alpes suisses en tant que responsable du résidentiel et aidez les campeurs du monde entier à se sentir chez eux au Beau Soleil Summer Camp. Ce rôle sur site implique des quarts de nuit de 20h00 à 08h00. Vous superviserez les pensions, aiderez les campeurs à s’installer et répondrez aux problèmes de bien-être ou de comportement. Vous travaillerez aux côtés des moniteurs et des gestionnaires du camp en service, prenant en charge le campus à partir de 22h00 et agissant comme premier point de contact jusqu'au matin.\n\nVOS RESPONSABILITÉS\n\n• À partir de 20h00, travaillez aux côtés du reste de l'équipe de direction, y compris les chefs de camp et les chefs de section, pour soutenir les opérations et l'administration du soir.\n\n• De 22h00 à 08h00, prenez en charge sur le campus. Coordonner la réponse aux problèmes nocturnes avec le personnel en service et transmettre les urgences au chef désigné ou au chef adjoint du camp.\n\n• Superviser l'infirmière de nuit et assurer la liaison avec elle en cas d'urgence médicale\n\n• Veiller au bien-être et au comportement des campeurs dans les pensions, en suivant les procédures de sécurité du camp\n\n• Enregistrez les incidents importants et confiez tout suivi à la direction du camp.\n\n• Planifier l'attribution des chambres avec le chef de l'accueil et coordonner tout changement de chambre\n\nVOTRE PROFIL\n\n• Âge minimum de 25 ans, avec citoyenneté de l'UE ou résidence en Suisse\n\n• Expérience préalable en pension, dans un camp d'été résidentiel ou dans un cadre similaire\n\n• Aime travailler avec des enfants et des adolescents et établit des relations chaleureuses et accessibles\n\n• Bien organisé, adaptable et à l'aise pour travailler de manière indépendante\n\n• Exerce son jugement sain et reste calme sous pression\n\n• Communique clairement en anglais oral et écrit. Des langues supplémentaires et une expérience dans un environnement multiculturel constituent un avantage\n\nCOMMENT POSTULER\n\nMerci de nous adresser votre candidature complète (CV, lettre de motivation, diplômes et certificats) via notre site internet https://www.beausoleil.ch/careers .\n\nLa date de clôture est le 15 janvier 2027 . Les entretiens se dérouleront via Teams.\n\nLe Collège Alpin Beau Soleil s'engage à sauvegarder et promouvoir le bien-être des enfants et des jeunes. Un contrôle de police est requis avant le rendez-vous."
+      },
+      "location": "Villars-sur-Ollon",
+      "canton": "VD",
+      "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Summer-Camp-Head-of-Residential/1465915233/",
+      "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-24T10:25:37.446Z",
+      "addressLocality": "Villars-sur-Ollon",
+      "addressRegion": "VD",
+      "streetAddress": "Villars-sur-Ollon",
+      "postalCode": "1884",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Direzione",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "senior",
+      "sector": "Istruzione / Scuole internazionali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Summer-Camp-Head-of-Residential/1465915233/",
+      "jobReqId": "1465915233",
+      "requirements": [],
+      "requirementsByLocale": {
+        "it": [
+          "Esperienza precedente in collegio, campo estivo residenziale o ambiente simile"
+        ]
+      },
+      "previousSlugs": [
+        "summer-camp-head-of-residential-nord-anglia-villars-sur-ollon"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "summer-camp-head-of-residential-nord-anglia-villars-sur-ollon"
+        ],
+        "de": [
+          "summer-camp-head-of-residential-nord-anglia-villars-sur-ollon"
+        ],
+        "fr": [
+          "summer-camp-head-of-residential-nord-anglia-villars-sur-ollon"
+        ]
+      },
+      "firstSeenAt": "2026-12-15T10:34:42.740Z",
+      "salaryMin": 91500,
+      "salaryMax": 147500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 91500,
+          "maxValue": 147500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-16T10:25:37.446Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "nord-anglia-1e45d48c1162",
+      "slug": "coordinatore-dell-animazione-del-campo-estivo-nord-anglia-education-switzerland-villars-sur-ollon",
+      "slugByLocale": {
+        "it": "coordinatore-dell-animazione-del-campo-estivo-nord-anglia-education-switzerland-villars-sur-ollon",
+        "en": "summer-camp-entertainment-coordinator-nord-anglia-villars-sur-ollon",
+        "de": "koordinator-fur-sommercamp-unterhaltung-nord-anglia-education-switzerland-villars-sur-ollon",
+        "fr": "coordinateur-des-divertissements-du-camp-d-ete-nord-anglia-education-switzerland-villars-sur-ollon"
+      },
+      "company": "Nord Anglia Education Switzerland",
+      "companyKey": "nord-anglia",
+      "companyDomain": "nordangliaeducation.com",
+      "title": "Summer Camp Entertainment Coordinator",
+      "titleByLocale": {
+        "it": "Coordinatore dell'animazione del campo estivo",
+        "en": "Summer Camp Entertainment Coordinator",
+        "de": "Koordinator für Sommercamp-Unterhaltung",
+        "fr": "Coordinateur des divertissements du camp d'été"
+      },
+      "description": "From 28th June to 09 August 2027\n\nAt Beau Soleil, our Summer Camp is huge fun! We welcome children aged 8 to 17 from around the world to an exceptional environment where they are challenged, encouraged and supported through a wide range of activities and experiences. Beau Soleil Summer Camp is the experience of a lifetime where international friendships are born and participant’s self-confidence is developed. Key to our success are the people we employ!\n\nYOUR MISSION\n\nAre you ready to bring energy and creativity to this summer? As an Entertainment Coordinator, you will play a key role in supporting the Head and Deputy Head of Entertainment in delivering engaging evening activities and Sunday games for campers aged 8 to 17.\n In this dynamic position, you’ll help prepare and run a variety of fun events, lead activities with enthusiasm, and contribute fresh ideas to the entertainment programme. Your involvement will help create a lively, positive atmosphere that makes every moment on campus unforgettable. If you’re excited to inspire joy, teamwork, and memorable experiences, we’d love to hear from you!\n\nYOUR RESPONSABILITIES\n\n• Support the Entertainment leadership in planning and running evening activities, free-time events, and Sunday games\n\n• Help set up, organise, and ensure smooth, safe execution of all entertainement events\n\n• Actively lead and animate events, encouraging participation and creating a fun atmosphere\n\n• Contribute creative ideas and assist with logistics (materials, setup, timing, transitions)\n\n• Collaborate with the Entertainment team and monitors, to ensure communication and coordination, maintaining a positive and inclusive environment\n\n• Help manage minor issues and keep all entertainment areas safe and tidy\n\nYOUR PROFILE\n\n• Minimum age 18, with EU citizenship or Swiss residency\n\n• Fluent in English; other languages are a plus\n\n• Experience in camps, youth work, entertainment leadership, or activity facilitation is an asset\n\n• Energetic, creative, and enthusiastic about working with children and teenagers\n\n• Strong team player with solid communication skills\n\n• Well-organized, reliable, and able to manage time efficiently while staying positive and adaptable in a fast-paced environment\n\n• Comfortable leading groups, taking initiative, and contributing creative ideas\n\n• Experience in multicultural environments is appreciated\n\nHOW TO APPLY\n\nPlease send us your complete application (CV, covering letter, diplomas and certificates) via our website https://www.beausoleil.ch/careers .\n\nThe closing date is 31 January 2027 . Interviews will take place via Teams.\n\nCollege Alpin Beau Soleil is committed to safeguarding and promoting the welfare of children and young people. Police check is required prior to appointment.",
+      "descriptionByLocale": {
+        "it": "Dal 28 giugno al 09 agosto 2027\n\nA Beau Soleil, il nostro Summer Camp è davvero divertente! Accogliamo bambini dagli 8 ai 17 anni provenienti da tutto il mondo in un ambiente eccezionale in cui vengono messi alla prova, incoraggiati e supportati attraverso un'ampia gamma di attività ed esperienze. Il Beau Soleil Summer Camp è un'esperienza unica in cui nascono amicizie internazionali e si sviluppa la fiducia in sé dei partecipanti. La chiave del nostro successo sono le persone che impieghiamo!\n\nLA TUA MISSIONE\n\nSei pronto a portare energia e creatività in quest'estate? Come Coordinatore dell'Intrattenimento, svolgerai un ruolo chiave nel supportare il Capo e il Vice Responsabile dell'Intrattenimento, nell'organizzazione di attività serali coinvolgenti e giochi domenicali per i campeggiatori dagli 8 ai 17 anni.\nIn questa posizione dinamica, aiuterai a preparare e gestire una varietà di eventi divertenti, condurre le attività con entusiasmo e contribuire con idee fresche al programma di intrattenimento. Il tuo coinvolgimento contribuirà a creare un'atmosfera vivace e positiva che renderà ogni momento nel campus indimenticabile. Se sei entusiasta di ispirare gioia, lavoro di squadra ed esperienze memorabili, ci farebbe piacere sentirti!\n\nLE VOSTRE RESPONSABILITÀ\n\n• Supporta la leadership dell'intrattenimento nell'organizzazione e nell'organizzazione di attività serali, eventi per il tempo libero e partite domenicali\n\n• Aiuta a organizzare, organizzare e garantire un'esecuzione fluida e sicura di tutti gli eventi di intrattenimento\n\n• Guida e anima attivamente gli eventi, incoraggiando la partecipazione e creando un'atmosfera divertente\n\n• Contribuire con idee creative e aiutare con la logistica (materiali, allestimento, tempistiche, transizioni)\n\n• Collaborare con il team di animazione e i monitor, per garantire comunicazione e coordinamento, mantenendo un ambiente positivo e inclusivo\n\n• Aiuta a gestire problemi minori e a mantenere tutte le aree di intrattenimento sicure e ordinate\n\nIL TUO PROFILO\n\n• Età minima 18 anni, con cittadinanza UE o residenza svizzera\n\n• Ottima conoscenza dell'inglese; altre lingue sono un vantaggio\n\n• L'esperienza nei campi escampati, nel lavoro giovanile, nella leadership nell'intrattenimento o nella facilitazione di attività è un punto di forza\n\n• Energico, creativo ed entusiasta nel lavorare con bambini e adolescenti\n\n• Forte giocatore di squadra con solide capacità di comunicazione\n\n• Ben organizzato, affidabile e in grado di gestire il tempo in modo efficiente pur rimanendo positivo e adattabile in un ambiente frenetico\n\n• A suo agio nel guidare gruppi, prendere l'iniziativa e contribuire con idee creative\n\n• L'esperienza in ambienti multiculturali è apprezzata\n\nCOME CANDIDARSI\n\nVi preghiamo di inviarci la vostra candidatura completa (CV, lettera di presentazione, diplomi e certificati) tramite il nostro sito web https://www.beausoleil.ch/careers.\n\nLa data di chiusura è il 31 gennaio 2027. I colloqui si svolgeranno tramite Teams.\n\nIl College Alpin Beau Soleil si impegna a salvaguardare e promuovere il benessere dei bambini e dei giovani. Prima dell'appuntamento è richiesto il controllo della polizia.",
+        "en": "From 28th June to 09 August 2027\n\nAt Beau Soleil, our Summer Camp is huge fun! We welcome children aged 8 to 17 from around the world to an exceptional environment where they are challenged, encouraged and supported through a wide range of activities and experiences. Beau Soleil Summer Camp is the experience of a lifetime where international friendships are born and participant’s self-confidence is developed. Key to our success are the people we employ!\n\nYOUR MISSION\n\nAre you ready to bring energy and creativity to this summer? As an Entertainment Coordinator, you will play a key role in supporting the Head and Deputy Head of Entertainment in delivering engaging evening activities and Sunday games for campers aged 8 to 17.\nIn this dynamic position, you’ll help prepare and run a variety of fun events, lead activities with enthusiasm, and contribute fresh ideas to the entertainment programme. Your involvement will help create a lively, positive atmosphere that makes every moment on campus unforgettable. If you’re excited to inspire joy, teamwork, and memorable experiences, we’d love to hear from you!\n\nYOUR RESPONSABILITIES\n\n• Support the Entertainment leadership in planning and running evening activities, free-time events, and Sunday games\n\n• Help set up, organise, and ensure smooth, safe execution of all entertainement events\n\n• Actively lead and animate events, encouraging participation and creating a fun atmosphere\n\n• Contribute creative ideas and assist with logistics (materials, setup, timing, transitions)\n\n• Collaborate with the Entertainment team and monitors, to ensure communication and coordination, maintaining a positive and inclusive environment\n\n• Help manage minor issues and keep all entertainment areas safe and tidy\n\nYOUR PROFILE\n\n• Minimum age 18, with EU citizenship or Swiss residency\n\n• Fluent in English; other languages are a plus\n\n• Experience in camps, youth work, entertainment leadership, or activity facilitation is an asset\n\n• Energetic, creative, and enthusiastic about working with children and teenagers\n\n• Strong team player with solid communication skills\n\n• Well-organized, reliable, and able to manage time efficiently while staying positive and adaptable in a fast-paced environment\n\n• Comfortable leading groups, taking initiative, and contributing creative ideas\n\n• Experience in multicultural environments is appreciated\n\nHOW TO APPLY\n\nPlease send us your complete application (CV, covering letter, diplomas and certificates) via our website https://www.beausoleil.ch/careers .\n\nThe closing date is 31 January 2027 . Interviews will take place via Teams.\n\nCollege Alpin Beau Soleil is committed to safeguarding and promoting the welfare of children and young people. Police check is required prior to appointment.",
+        "de": "Vom 28. Juni bis 9. August 2027\n\nBei Beau Soleil macht unser Sommercamp riesigen Spaß! Wir begrüßen Kinder im Alter von 8 bis 17 Jahren aus aller Welt in einer außergewöhnlichen Umgebung, in der sie durch eine Vielzahl von Aktivitäten und Erfahrungen herausgefordert, ermutigt und unterstützt werden. Das Beau Soleil Summer Camp ist das Erlebnis ihres Lebens, in dem internationale Freundschaften entstehen und das Selbstvertrauen der Teilnehmer gewachsen ist. Der Schlüssel zu unserem Erfolg sind die Menschen, die wir beschäftigen!\n\nDEINE MISSION\n\nSind Sie bereit, Energie und Kreativität in diesen Sommer einzubringen? Als Entertainment-Koordinator werden Sie eine Schlüsselrolle dabei spielen, den Leiter und den stellvertretenden Leiter der Unterhaltung bei der Durchführung spannender Abendaktivitäten und Sonntagsspiele für Camper im Alter von 8 bis 17 Jahren zu unterstützen.\nIn dieser dynamischen Position helfen Sie bei der Vorbereitung und Durchführung einer Vielzahl unterhaltsamer Veranstaltungen, leiten Aktivitäten mit Begeisterung und bringen frische Ideen zum Unterhaltungsprogramm bei. Ihr Engagement wird dazu beitragen, eine lebendige, positive Atmosphäre zu schaffen, die jeden Moment auf dem Campus unvergesslich macht. Wenn Sie sich darauf freuen, Freude, Teamarbeit und unvergessliche Erfahrungen zu inspirieren, würden wir uns freuen, von Ihnen zu hören!\n\nIHRE VERANTWORTUNG\n\n• Unterstützen Sie die Führung von Entertainment bei der Planung und Durchführung von Abendaktivitäten, Freizeitveranstaltungen und Sonntagsspielen\n\n• Hilf bei der Einrichtung, Organisation und sicheren reibungslosen und sicheren Durchführung aller Unterhaltungsveranstaltungen\n\n• Führen und animieren Sie aktiv Veranstaltungen, fördern Sie die Teilnahme und schaffen Sie eine unterhaltsame Atmosphäre\n\n• Bringen Sie kreative Ideen ein und helfen Sie bei der Logistik (Materialien, Einrichtung, Zeitplanung, Übergänge)\n\n• Arbeiten Sie mit dem Unterhaltungsteam und den Monitoren zusammen, um Kommunikation und Koordination sicherzustellen und ein positives und integratives Umfeld aufrechtzuerhalten\n\n• Helfen Sie bei der Bewältigung kleinerer Probleme und sorgen Sie für Sicherheit und Ordnung in allen Unterhaltungsbereichen\n\nIHR PROFIL\n\n• Mindestalter 18 Jahre, EU-Staatsbürgerschaft oder Wohnsitz in der Schweiz\n\n• Fließend Englisch; Weitere Sprachen sind von Vorteil\n\n• Erfahrung in Camps, Jugendarbeit, Unterhaltungsleitung oder Aktivitätsleitung ist ein großer Vorteil\n\n• Energiegeladen, kreativ und begeistert von der Arbeit mit Kindern und Jugendlichen\n\n• Starker Teamplayer mit soliden Kommunikationsfähigkeiten\n\n• Gut organisiert, zuverlässig und in der Lage, die Zeit effizient zu verwalten und gleichzeitig in einem schnelllebigen Umfeld positiv und anpassungsfähig zu bleiben\n\n• Fühlt sich wohl, Gruppen zu leiten, Initiative zu ergreifen und kreative Ideen einzubringen\n\n• Erfahrung in multikulturellen Umgebungen wird geschätzt\n\nSo bewerben Sie sich\n\nBitte senden Sie uns Ihre vollständige Bewerbung (Lebenslauf, Anschreiben, Diplome und Zertifikate) über unsere Website https://www.beausoleil.ch/careers.\n\nEinsendeschluss ist der 31. Januar 2027. Vorstellungsgespräche finden über Teams statt.\n\nDas College Alpin Beau Soleil setzt sich für den Schutz und die Förderung des Wohlergehens von Kindern und Jugendlichen ein. Vor der Terminvereinbarung ist eine polizeiliche Kontrolle erforderlich.",
+        "fr": "Du 28 juin au 9 août 2027\n\nÀ Beau Soleil, notre camp d'été est un immense divertissement ! Nous accueillons des enfants de 8 à 17 ans du monde entier dans un environnement exceptionnel où ils sont mis au défi, encouragés et soutenus à travers une large gamme d'activités et d'expériences. Le camp d'été Beau Soleil est une expérience unique dans la vie où naissent des amitiés internationales et où la confiance en soi des participants se développe. La clé de notre réussite réside dans les personnes que nous employons !\n\nVOTRE MISSION\n\nÊtes-vous prêt à apporter énergie et créativité à cet été? En tant que coordinatrice du divertissement, vous jouerez un rôle clé en soutenant le directeur et le directeur adjoint du service divertissement à la réalisation d'activités du soir captivantes et de jeux du dimanche pour les campeurs âgés de 8 à 17 ans.\nDans ce poste dynamique, vous aiderez à préparer et organiser une variété d'événements amusants, animerez les activités avec enthousiasme et apporterez des idées nouvelles au programme de divertissement. Votre implication contribuera à créer une atmosphère dynamique et positive qui rendra chaque moment sur le campus inoubliable. Si vous êtes enthousiaste à l'idée d'inspirer la joie, le travail d'équipe et des expériences mémorables, nous serions ravis de vous entendre !\n\nVOS RESPONSABILITÉS\n\n• Soutenez la direction du secteur du divertissement dans la planification et l'organisation des activités du soir, des événements pour le temps libre et des matchs du dimanche\n\n• Aider à organiser, organiser et garantir une exécution fluide et sécurisée de tous les événements de divertissement\n\n• Dirigez et animez activement les événements, encourageant la participation et créant une ambiance conviviale\n\n• Apportez des idées créatives et aidez à la logistique (matériaux, mise en place, timing, transitions)\n\n• Collaborer avec l'équipe d'animation et les moniteurs, pour assurer la communication et la coordination, en maintenant un environnement positif et inclusif.\n\n• Aidez à gérer les problèmes mineurs et à garder toutes les zones de divertissement sûres et bien rangées\n\nVOTRE PROFIL\n\n• Âge minimum de 18 ans, avec citoyenneté de l'UE ou résidence en Suisse\n\n• Anglais courant ; d'autres langues sont un plus\n\n• L'expérience dans les camps, le travail auprès des jeunes, le leadership dans le divertissement ou la facilitation d'activités est un atout\n\n• Énergique, créatif et enthousiaste à l'idée de travailler avec les enfants et les adolescents\n\n• Un bon joueur d'équipe avec de solides compétences en communication\n\n• Bien organisé, fiable et capable de gérer son temps efficacement tout en restant positif et adaptable dans un environnement en évolution rapide\n\n• À l'aise à diriger des groupes, à prendre des initiatives et à apporter des idées créatives\n\n• L'expérience dans des environnements multiculturels est appréciée\n\nCOMMENT POSTULER\n\nMerci de nous adresser votre candidature complète (CV, lettre de motivation, diplômes et certificats) via notre site internet https://www.beausoleil.ch/careers .\n\nLa date de clôture est le 31 janvier 2027 . Les entretiens se dérouleront via Teams.\n\nLe Collège Alpin Beau Soleil s'engage à sauvegarder et promouvoir le bien-être des enfants et des jeunes. Un contrôle de police est requis avant le rendez-vous."
+      },
+      "location": "Villars-sur-Ollon",
+      "canton": "VD",
+      "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Summer-Camp-Entertainment-Coordinator/1465918833/",
+      "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-24T10:25:37.427Z",
+      "addressLocality": "Villars-sur-Ollon",
+      "addressRegion": "VD",
+      "streetAddress": "Villars-sur-Ollon",
+      "postalCode": "1884",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Istruzione",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Istruzione / Scuole internazionali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Summer-Camp-Entertainment-Coordinator/1465918833/",
+      "jobReqId": "1465918833",
+      "requirements": [],
+      "requirementsByLocale": {
+        "fr": [
+          "Un bon joueur d'équipe avec de solides compétences en communication"
+        ]
+      },
+      "previousSlugs": [
+        "summer-camp-entertainment-coordinator-nord-anglia-villars-sur-ollon"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "summer-camp-entertainment-coordinator-nord-anglia-villars-sur-ollon"
+        ],
+        "de": [
+          "summer-camp-entertainment-coordinator-nord-anglia-villars-sur-ollon"
+        ],
+        "fr": [
+          "summer-camp-entertainment-coordinator-nord-anglia-villars-sur-ollon"
+        ]
+      },
+      "firstSeenAt": "2026-12-15T10:34:42.789Z",
+      "salaryMin": 54500,
+      "salaryMax": 87500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 54500,
+          "maxValue": 87500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-16T10:25:37.427Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "nord-anglia-14f7875a4de8",
+      "slug": "genitore-domestico-part-time-nord-anglia-education-switzerland-geneve",
+      "slugByLocale": {
+        "it": "genitore-domestico-part-time-nord-anglia-education-switzerland-geneve",
+        "en": "part-time-house-parent-nord-anglia-geneva",
+        "de": "teilzeit-hauselternteil-nord-anglia-education-switzerland-geneve",
+        "fr": "parent-a-domicile-a-temps-partiel-nord-anglia-education-switzerland-geneve"
+      },
+      "company": "Nord Anglia Education Switzerland",
+      "companyKey": "nord-anglia",
+      "companyDomain": "nordangliaeducation.com",
+      "title": "Part Time House Parent",
+      "titleByLocale": {
+        "it": "Genitore domestico part-time",
+        "en": "Part Time House Parent",
+        "de": "Teilzeit-Hauselternteil",
+        "fr": "Parent à domicile à temps partiel"
+      },
+      "description": "Location: Geneva, Switzerland\n\nStart date: Janv. 26\n\nReport to: Heads of House\n\nMAIN PURPOSE OF THE ROLE\n\nHouse Parents are at the heart of our boarding community, combining warmth, flexibility, and initiative to foster a nurturing and inspiring environment. They are mentors, role models, and leaders who ensure students feel secure and supported while embracing opportunities for personal growth.\n\nThis dynamic role requires a proactive and positive approach, as House Parents lead by example—whether through participating in activities, encouraging students to discover their passions, or helping manage day-to-day operations of the boarding house. By setting the standard in enthusiasm and resilience, House Parents inspire students to thrive in all aspects of their lives.\n\nKEY RESPONSIBILITIES\n\n• Pastoral Care: Act “in loco parentis” to ensure students’ emotional, social, and physical well-being. Collaborate with the Counselling team and Health Centre to address individual needs ​​ . Staying overnight in the boarding House when on duty is an expectation.\n\n• Academic Tracking: Monitor students’ academic progress, providing guidance and support to help them achieve their goals. Liaise with teachers to address concerns and celebrate achievements ​​ .\n\n• Community Leadership: Encourage teamwork, respect, and responsibility among boarders, instilling core values and promoting a positive house culture ​​ .\n\n• Activity Involvement: Actively engage in student activities to lead by example, inspiring students to pursue their interests and develop a balanced, passionate approach to life ​​ .\n\n• Operational Support: Oversee daily logistics such as dining supervision, weekend activities, and occasional transportation, including driving students when required ​​ .\n\n• Communication: Maintain regular and open communication with parents, providing updates on their child’s well-being, academic progress, and personal development ​​ .\n\n• Crisis Management: Respond to maintenance issues, medical emergencies, or missing students using established protocols ​​​ .\n\n• Administrative Duties: Maintain accurate records and ensure all administrative tasks are handled efficiently for the smooth running of the House ​​ .\n\n• Role Modeling: Exhibit empathy, patience, and cultural sensitivity to help students from diverse backgrounds integrate and thrive ​​ .\n\nCANDIDATE PROFILE\n\n• Previous experience working with children or young people.\n\n• A proactive and positive mindset, demonstrating resilience and adaptability in a dynamic environment.\n\n• Strong organizational skills with the ability to manage administrative tasks and maintain accurate records.\n\n• Excellent interpersonal and communication skills in English. Knowledge of French is a significant asset, as it facilitates communication in a bilingual environment.\n\n• A genuine enthusiasm for boarding life, including leading and participating in student activities.\n\n• A collaborative spirit and ability to build meaningful relationships within a diverse team and student body.\n\n• A valid driving license, as occasional transportation of students is expected.\n\n• A proactive attitude toward personal and professional development.\n\nYou are an energetic, enthusiastic, team player, but also resistant to pressure and well organised. You have a good sense of humour and believe in positive and respectful relationships. You have excellent interpersonal skills, especially with students. Your level of English is excellent. Experience in working with children and young people is a prerequisite. You will be exhausted at the end of the day, but the rewards will be extraordinary!\n\nWHY JOIN US?\n\nBe part of a vibrant international community in a stunning location.\n\nEnjoy access to a wide range of professional development opportunities and cultural activities.\n\nBenefit from on-campus accommodation and amenities.\n\nMake a lasting impact on students’ lives while advancing your career in an environment that values positivity, initiative, and care.\n\nTERM AND CONDITION\n\nAs a Part-time House Parent, you work one day per week and one weekend every other week. Accommodation and meals in a Boarding House will be provided when on duty. You need to have your own accommodation for your days off. Please note that applications are open to European citizens or holders of a Swiss work permit.\n\nESSENTIAL INFORMATION\n\nIt is important that the post holder is always aware of Child Protection guidelines and observes a professional distance from students whilst still developing effective working and caring relationships.\n\nYou understand and embrace the importance of diversity and inclusion and stand against discrimination in any form. Background investigations and reference checks for the past ten years will be conducted during the selection process.\n\nWHO WE ARE\n\nCollège du Léman is one of Switzerland’s most prestigious international day and boarding schools, located on the edge of Lake Geneva in view of the Swiss Alps. Collège du Léman is a member of the Nord Anglia family of more than 80 schools worldwide.\n\nAt Collège du Léman, we shape generations that harness differences, changing our world for the better, and are proud of our “RISE” (Respect, Internationalism, Spirit and Excellence) values.\n\nWe are a truly international community of more than 120 different nationalities. These come together on a green, village-like campus covering 8 hectares. Students follow national and international curricula, with English, French and Bilingual programmes offered.",
+      "descriptionByLocale": {
+        "it": "Luogo: Ginevra, Svizzera\n\nData di inizio: gennaio. 26\n\nRiportare a: Capi Camera\n\nSCOPO PRINCIPALE DEL RUOLO\n\nGli House Parents sono il cuore della nostra comunità, unendo calore, flessibilità e iniziativa per promuovere un ambiente stimolante e stimolante. Sono mentori, modelli di ruolo e leader che garantiscono che gli studenti si sentano sicuri e supportati mentre colgono opportunità di crescita personale.\n\nQuesto ruolo dinamico richiede un approccio proattivo e positivo, poiché gli House Parents danno l'esempio, sia attraverso la partecipazione alle attività, incoraggiando gli studenti a scoprire le loro passioni o aiutando a gestire le operazioni quotidiane della pensione. Definendo lo standard di entusiasmo e resilienza, House Parents ispira gli studenti a prosperare in tutti gli aspetti della loro vita.\n\nRESPONSABILITÀ CHIAVE\n\n• Cura pastorale: agire “in loco parentis” per garantire il benessere emotivo, sociale e fisico degli studenti. Collaborare con il team di consulenza e il Centro sanitario per affrontare le esigenze individuali. Pernottamento in pensione durante il servizio è un'aspettativa.\n\n• Monitoraggio accademico: monitora i progressi accademici degli studenti, fornendo guida e supporto per aiutarli a raggiungere i loro obiettivi. Collaborare con gli insegnanti per affrontare le preoccupazioni e celebrare i risultati.\n\n• Leadership della comunità: incoraggiare il lavoro di squadra, il rispetto e la responsabilità tra i pensionanti, instillando valori fondamentali e promuovendo una cultura domestica positiva.\n\n• Coinvolgimento nelle attività: impegnarsi attivamente nelle attività degli studenti per dare l'esempio, ispirando gli studenti a perseguire i propri interessi e sviluppare un approccio equilibrato e appassionato alla vita.\n\n• Supporto operativo: supervisionare la logistica quotidiana come la supervisione dei pasti, le attività del fine settimana e i trasporti occasionali, inclusa la guida degli studenti quando richiesto.\n\n• Comunicazione: mantenere una comunicazione regolare e aperta con i genitori, fornendo aggiornamenti sul benessere dei propri figli, sui progressi accademici e sullo sviluppo personale.\n\n• Gestione delle crisi: rispondi a problemi di manutenzione, emergenze mediche o studenti dispersi utilizzando protocolli consolidati.\n\n• Doveri amministrativi: mantenere registri accurati e garantire che tutte le attività amministrative siano gestite in modo efficiente per il buon funzionamento della Camera.\n\n• Modellazione dei ruoli: mostrare empatia, pazienza e sensibilità culturale per aiutare gli studenti provenienti da contesti diversi a integrarsi e prosperare.\n\nPROFILO DEL CANDIDATO\n\n• Precedenti esperienze di lavoro con bambini o giovani.\n\n• Una mentalità proattiva e positiva, che dimostra resilienza e adattabilità in un ambiente dinamico.\n\n• Forti capacità organizzative con la capacità di gestire attività amministrative e mantenere registri accurati.\n\n• Eccellenti capacità interpersonali e comunicative in inglese. La conoscenza del francese è una risorsa significativa, poiché facilita la comunicazione in un ambiente bilingue.\n\n• Un autentico entusiasmo per la vita in convitto, compreso guidare e partecipare alle attività studentesche.\n\n• Uno spirito collaborativo e la capacità di costruire relazioni significative all'interno di un team e di un corpo studentesco diversificato.\n\n• Una patente di guida valida, poiché ci si aspetta il trasporto occasionale degli studenti.\n\n• Un atteggiamento proattivo verso lo sviluppo personale e professionale.\n\nSei una persona energica, entusiasta, impegnata in squadra, ma anche resistente alla pressione e ben organizzata. Hai un buon senso dell'umorismo e credi in relazioni positive e rispettose. Hai ottime capacità interpersonali, soprattutto con gli studenti. Il tuo livello di inglese è eccellente. L'esperienza nel lavorare con bambini e giovani è un prerequisito. Alla fine della giornata sarai esausto, ma le ricompense saranno straordinarie!\n\nPERCHÉ UNIRSI A NOI?\n\nFai parte di una vivace comunità internazionale in una location splendida.\n\nGoditi l'accesso a un'ampia gamma di opportunità di sviluppo professionale e attività culturali.\n\nBeneficia di alloggi e servizi all'interno del campus.\n\nOttieni un impatto duraturo sulla vita degli studenti mentre fai avanzare la tua carriera in un ambiente che valorizza la positività, l'iniziativa e l'attenzione.\n\nTERMINE E CONDIZIONI\n\nIn qualità di genitore domestico part-time, lavori un giorno alla settimana e un fine settimana a settimane alterne. Durante il servizio verranno forniti vitto e alloggio in una pensione. Devi avere il tuo alloggio per i tuoi giorni liberi. Si prega di notare che le candidature sono aperte ai cittadini europei o titolari di un permesso di lavoro svizzero.\n\nINFORMAZIONI ESSENZIALI\n\nÈ importante che il titolare del posto sia sempre a conoscenza delle linee guida sulla protezione dell'infanzia e osservi una distanza professionale dagli studenti pur sviluppando rapporti di lavoro e di assistenza efficaci.\n\nComprendi e accetti l'importanza della diversità e dell'inclusione e ti opponi alla discriminazione in qualsiasi forma. Durante il processo di selezione verranno condotte indagini di background e controlli delle referenze degli ultimi dieci anni.\n\nCHI SIAMO\n\nIl Collège du Léman è uno dei collegi e dei collegi internazionali più prestigiosi della Svizzera, situato sulle rive del Lago di Ginevra in vista delle Alpi svizzere. Il Collège du Léman è membro della famiglia Nord Anglia di oltre 80 scuole in tutto il mondo.\n\nAl Collège du Léman formiamo generazioni che sfruttano le differenze, cambiando il nostro mondo in meglio, e siamo orgogliosi dei nostri valori \"RISE\" (Rispetto, Internazionalismo, Spirito ed Eccellenza).\n\nSiamo una comunità davvero internazionale composta da oltre 120 nazionalità diverse. Questi si riuniscono in un campus verde, simile a un villaggio, che copre 8 ettari. Gli studenti seguono curricula nazionali e internazionali, con programmi offerti in inglese, francese e bilingue.",
+        "en": "Location: Geneva, Switzerland\n\nStart date: Janv. 26\n\nReport to: Heads of House\n\nMAIN PURPOSE OF THE ROLE\n\nHouse Parents are at the heart of our boarding community, combining warmth, flexibility, and initiative to foster a nurturing and inspiring environment. They are mentors, role models, and leaders who ensure students feel secure and supported while embracing opportunities for personal growth.\n\nThis dynamic role requires a proactive and positive approach, as House Parents lead by example—whether through participating in activities, encouraging students to discover their passions, or helping manage day-to-day operations of the boarding house. By setting the standard in enthusiasm and resilience, House Parents inspire students to thrive in all aspects of their lives.\n\nKEY RESPONSIBILITIES\n\n• Pastoral Care: Act “in loco parentis” to ensure students’ emotional, social, and physical well-being. Collaborate with the Counselling team and Health Centre to address individual needs ​​ . Staying overnight in the boarding House when on duty is an expectation.\n\n• Academic Tracking: Monitor students’ academic progress, providing guidance and support to help them achieve their goals. Liaise with teachers to address concerns and celebrate achievements ​​ .\n\n• Community Leadership: Encourage teamwork, respect, and responsibility among boarders, instilling core values and promoting a positive house culture ​​ .\n\n• Activity Involvement: Actively engage in student activities to lead by example, inspiring students to pursue their interests and develop a balanced, passionate approach to life ​​ .\n\n• Operational Support: Oversee daily logistics such as dining supervision, weekend activities, and occasional transportation, including driving students when required ​​ .\n\n• Communication: Maintain regular and open communication with parents, providing updates on their child’s well-being, academic progress, and personal development ​​ .\n\n• Crisis Management: Respond to maintenance issues, medical emergencies, or missing students using established protocols ​​​ .\n\n• Administrative Duties: Maintain accurate records and ensure all administrative tasks are handled efficiently for the smooth running of the House ​​ .\n\n• Role Modeling: Exhibit empathy, patience, and cultural sensitivity to help students from diverse backgrounds integrate and thrive ​​ .\n\nCANDIDATE PROFILE\n\n• Previous experience working with children or young people.\n\n• A proactive and positive mindset, demonstrating resilience and adaptability in a dynamic environment.\n\n• Strong organizational skills with the ability to manage administrative tasks and maintain accurate records.\n\n• Excellent interpersonal and communication skills in English. Knowledge of French is a significant asset, as it facilitates communication in a bilingual environment.\n\n• A genuine enthusiasm for boarding life, including leading and participating in student activities.\n\n• A collaborative spirit and ability to build meaningful relationships within a diverse team and student body.\n\n• A valid driving license, as occasional transportation of students is expected.\n\n• A proactive attitude toward personal and professional development.\n\nYou are an energetic, enthusiastic, team player, but also resistant to pressure and well organised. You have a good sense of humour and believe in positive and respectful relationships. You have excellent interpersonal skills, especially with students. Your level of English is excellent. Experience in working with children and young people is a prerequisite. You will be exhausted at the end of the day, but the rewards will be extraordinary!\n\nWHY JOIN US?\n\nBe part of a vibrant international community in a stunning location.\n\nEnjoy access to a wide range of professional development opportunities and cultural activities.\n\nBenefit from on-campus accommodation and amenities.\n\nMake a lasting impact on students’ lives while advancing your career in an environment that values positivity, initiative, and care.\n\nTERM AND CONDITION\n\nAs a Part-time House Parent, you work one day per week and one weekend every other week. Accommodation and meals in a Boarding House will be provided when on duty. You need to have your own accommodation for your days off. Please note that applications are open to European citizens or holders of a Swiss work permit.\n\nESSENTIAL INFORMATION\n\nIt is important that the post holder is always aware of Child Protection guidelines and observes a professional distance from students whilst still developing effective working and caring relationships.\n\nYou understand and embrace the importance of diversity and inclusion and stand against discrimination in any form. Background investigations and reference checks for the past ten years will be conducted during the selection process.\n\nWHO WE ARE\n\nCollège du Léman is one of Switzerland’s most prestigious international day and boarding schools, located on the edge of Lake Geneva in view of the Swiss Alps. Collège du Léman is a member of the Nord Anglia family of more than 80 schools worldwide.\n\nAt Collège du Léman, we shape generations that harness differences, changing our world for the better, and are proud of our “RISE” (Respect, Internationalism, Spirit and Excellence) values.\n\nWe are a truly international community of more than 120 different nationalities. These come together on a green, village-like campus covering 8 hectares. Students follow national and international curricula, with English, French and Bilingual programmes offered.",
+        "de": "Ort: Genf, Schweiz\n\nStartdatum: Janv. 26\n\nBericht an: Hausoberhäupter\n\nHAUPTZWECK DER ROLLE\n\nHauseltern sind das Herzstück unserer Internatsgemeinschaft und vereinen Herzlichkeit, Flexibilität und Initiative, um ein fürsorgliches und inspirierendes Umfeld zu schaffen. Sie sind Mentoren, Vorbilder und Führungskräfte, die dafür sorgen, dass sich die Schüler sicher und unterstützt fühlen und gleichzeitig Möglichkeiten für persönliches Wachstum nutzen.\n\nDiese dynamische Rolle erfordert einen proaktiven und positiven Ansatz, da die Hauseltern mit gutem Beispiel vorangehen – sei es durch die Teilnahme an Aktivitäten, die Ermutigung der Schüler, ihre Leidenschaften zu entdecken, oder durch die Unterstützung bei der Bewältigung des täglichen Betriebs der Pension. Indem sie Maßstäbe in Sachen Begeisterung und Belastbarkeit setzen, inspirieren Hauseltern ihre Schüler dazu, in allen Aspekten ihres Lebens erfolgreich zu sein.\n\nSCHLÜSSELVERANTWORTLICHKEITEN\n\n• Seelsorge: Handeln Sie „in loco parentis“, um das emotionale, soziale und körperliche Wohlbefinden der Schüler sicherzustellen. Arbeiten Sie mit dem Beratungsteam und dem Gesundheitszentrum zusammen, um auf individuelle Bedürfnisse einzugehen. Eine Übernachtung im Boarding House während der Dienstzeit ist eine Selbstverständlichkeit.\n\n• Akademische Verfolgung: Überwachen Sie den akademischen Fortschritt der Studierenden und bieten Sie ihnen Anleitung und Unterstützung, um ihnen beim Erreichen ihrer Ziele zu helfen. Nehmen Sie Kontakt zu Lehrern auf, um Bedenken anzusprechen und Erfolge zu feiern.\n\n• Gemeinschaftsführung: Fördern Sie Teamarbeit, Respekt und Verantwortung unter den Mietern, vermitteln Sie Grundwerte und fördern Sie eine positive Hauskultur.\n\n• Einbindung von Aktivitäten: Beteiligen Sie sich aktiv an Aktivitäten der Schüler, um mit gutem Beispiel voranzugehen und die Schüler dazu zu inspirieren, ihre Interessen zu verfolgen und eine ausgewogene, leidenschaftliche Einstellung zum Leben zu entwickeln.\n\n• Operative Unterstützung: Überwachen Sie die tägliche Logistik, wie z. B. die Aufsicht über das Essen, Wochenendaktivitäten und gelegentliche Transporte, bei Bedarf auch das Fahren von Schülern.\n\n• Kommunikation: Pflege regelmäßigen und offenen Kontakt mit den Eltern und geben Sie Updates über das Wohlbefinden, den schulischen Fortschritt und die persönliche Entwicklung ihres Kindes.\n\n• Krisenmanagement: Reagieren Sie auf Wartungsprobleme, medizinische Notfälle oder fehlende Studierende nach etablierten Protokollen.\n\n• Verwaltungsaufgaben: Führen Sie genaue Aufzeichnungen und stellen Sie sicher, dass alle administrativen Aufgaben effizient erledigt werden, um den reibungslosen Betrieb des Hauses zu gewährleisten.\n\n• Vorbild: Zeige Empathie, Geduld und kulturelle Sensibilität, um Schülerinnen und Schüler aus unterschiedlichen Hintergründen zu helfen, sich zu integrieren und zu gedeihen.\n\nKANDIDATENPROFIL\n\n• Vorkenntnisse in der Arbeit mit Kindern oder Jugendlichen.\n\n• Eine proaktive und positive Denkweise, die in einem dynamischen Umfeld Belastbarkeit und Anpassungsfähigkeit unter Beweis stellt.\n\n• Starke organisatorische Fähigkeiten mit der Fähigkeit, Verwaltungsaufgaben zu verwalten und genaue Aufzeichnungen zu führen.\n\n• Ausgezeichnete zwischenmenschliche und kommunikative Fähigkeiten in Englisch. Französischkenntnisse sind von großem Vorteil, da sie die Kommunikation in einem zweisprachigen Umfeld erleichtern.\n\n• Eine echte Begeisterung für das Leben im Internat, einschließlich der Leitung und Teilnahme an studentischen Aktivitäten.\n\n• Ein kooperativer Geist und die Fähigkeit, bedeutungsvolle Beziehungen innerhalb eines vielfältigen Teams und einer vielfältigen Studierendenschaft aufzubauen.\n\n• Ein gültiger Führerschein, da gelegentlicher Transport von Schülern erwartet wird.\n\n• Eine proaktive Haltung zur persönlichen und beruflichen Entwicklung.\n\nDu bist ein energiegeladener, enthusiastischer Teamplayer, aber auch widerstandsfähig gegen Druck und gut organisiert. Du hast einen guten Sinn für Humor und glaubst an positive und respektvolle Beziehungen. Du hast ausgezeichnete zwischenmenschliche Fähigkeiten, besonders im Umgang mit Schülern. Dein Englischniveau ist ausgezeichnet. Erfahrung im Umgang mit Kindern und Jugendlichen ist eine Voraussetzung. Am Ende des Tages wirst du erschöpft sein, aber die Belohnungen werden außergewöhnlich sein!\n\nWARUM DICH UNS ANSCHLIEẞEN?\n\nWerden Sie Teil einer lebendigen internationalen Gemeinschaft an einer atemberaubenden Lage.\n\nGenießen Sie Zugang zu einer Vielzahl von Möglichkeiten zur beruflichen Weiterbildung und kulturellen Aktivitäten.\n\nProfitieren Sie von Unterkünften und Annehmlichkeiten auf dem Campus.\n\nMachen Sie einen nachhaltigen Einfluss auf das Leben der Studierenden und bringen Sie Ihre Karriere in einem Umfeld voran, das Positivität, Initiative und Fürsorge wertschätzt.\n\nDAUER UND BEDINGUNG\n\nAls Teilzeit-Hauselternteil arbeiten Sie einen Tag pro Woche und ein Wochenende alle zwei Wochen. Unterkunft und Mahlzeiten in einem Boarding House werden während des Dienstes bereitgestellt. Für Ihre freien Tage benötigen Sie eine eigene Unterkunft. Bitte beachten Sie, dass Anträge für europäische Staatsbürger oder Inhaber einer Schweizer Arbeitserlaubnis offenstehen.\n\nWESENTLICHE INFORMATIONEN\n\nEs ist wichtig, dass sich der Stelleninhaber stets über die Richtlinien zum Schutz von Kindern im Klaren ist und eine professionelle Distanz zu den Studierenden wahrt, während er gleichzeitig effektive Arbeits- und Fürsorgebeziehungen aufbaut.\n\nSie verstehen und akzeptieren die Bedeutung von Vielfalt und Inklusion und stellen sich gegen Diskriminierung in jeglicher Form. Im Rahmen des Auswahlverfahrens werden Hintergrundrecherchen und Referenzprüfungen der letzten zehn Jahre durchgeführt.\n\nWER WIR SIND\n\nDas Collège du Léman ist eine der renommiertesten internationalen Tages- und Internatsschulen der Schweiz und liegt am Rande des Genfersees mit Blick auf die Schweizer Alpen. Das Collège du Léman ist Mitglied der Nord Anglia-Familie von mehr als 80 Schulen weltweit.\n\nAm Collège du Léman prägen wir Generationen, die Unterschiede nutzen, unsere Welt zum Besseren verändern und sind stolz auf unsere „RISE“-Werte (Respekt, Internationalismus, Geist und Exzellenz).\n\nWir sind eine wirklich internationale Gemeinschaft mit mehr als 120 verschiedenen Nationalitäten. Diese vereinen sich auf einem grünen, dörflichen Campus von 8 Hektar. Die Studierenden folgen nationalen und internationalen Lehrplänen, wobei Englisch, Französisch und zweisprachige Programme angeboten werden.",
+        "fr": "Lieu : Genève, Suisse\n\nDate de début : janvier. 26\n\nRendre compte aux : chefs de maison\n\nOBJECTIF PRINCIPAL DU RÔLE\n\nLes House Parents sont au cœur de notre communauté d'internat, alliant chaleur, flexibilité et initiative pour favoriser un environnement stimulant et inspirant. Ce sont des mentors, des modèles et des leaders qui veillent à ce que les étudiants se sentent en sécurité et soutenus tout en saisissant les opportunités de croissance personnelle.\n\nCe rôle dynamique nécessite une approche proactive et positive, dans la mesure où les House Parents montrent l'exemple, que ce soit en participant à des activités, en encourageant les étudiants à découvrir leurs passions ou en aidant à gérer les opérations quotidiennes de la pension. En établissant la norme en matière d'enthousiasme et de résilience, les House Parents inspirent les étudiants à s'épanouir dans tous les aspects de leur vie.\n\nPRINCIPALES RESPONSABILITÉS\n\n• Pastorale : Agir « in loco parentis » pour assurer le bien-être émotionnel, social et physique des élèves. Collaborer avec l'équipe de conseil et le centre de santé pour répondre aux besoins individuels. Passer la nuit à la pension pendant le service est une attente.\n\n• Suivi académique : suivez les progrès académiques des étudiants, en leur fournissant des conseils et un soutien pour les aider à atteindre leurs objectifs. Assurer la liaison avec les enseignants pour répondre aux préoccupations et célébrer les réalisations.\n\n• Leadership communautaire : encourager le travail d'équipe, le respect et la responsabilité parmi les pensionnaires, en inculquant des valeurs fondamentales et en promouvant une culture d'entreprise positive.\n\n• Implication dans les activités : Participer activement aux activités des étudiants pour montrer l'exemple, en inspirant les étudiants à poursuivre leurs intérêts et à développer une approche équilibrée et passionnée de la vie.\n\n• Soutien opérationnel : Superviser la logistique quotidienne telle que la supervision des repas, les activités du week-end et le transport occasionnel, y compris conduire les étudiants lorsque cela est nécessaire.\n\n• Communication : Maintenez une communication régulière et ouverte avec les parents, en leur fournissant des mises à jour sur le bien-être de leur enfant, ses progrès scolaires et son développement personnel.\n\n• Gestion de crise : Intervenir en cas de maintenance, d'urgences médicales ou d'élèves disparus selon les protocoles établis.\n\n• Tâches administratives : Tenir des registres précis et veiller à ce que toutes les tâches administratives soient gérées efficacement pour assurer le bon fonctionnement de la Chambre.\n\n• Modèle de rôle : faites preuve d'empathie, de patience et de sensibilité culturelle pour aider les étudiants issus de divers horizons à s'intégrer et à s'épanouir.\n\nPROFIL DU CANDIDAT\n\n• Expérience préalable de travail avec des enfants ou des jeunes.\n\n• Un état d'esprit proactif et positif, faisant preuve de résilience et d'adaptabilité dans un environnement dynamique.\n\n• Solides compétences organisationnelles avec la capacité de gérer des tâches administratives et de tenir des registres précis.\n\n• Excellentes compétences interpersonnelles et de communication en anglais. La connaissance du français est un atout majeur, car elle facilite la communication dans un environnement bilingue.\n\n• Un véritable enthousiasme pour la vie en internat, y compris la direction et la participation aux activités étudiantes.\n\n• Un esprit de collaboration et la capacité à construire des relations significatives au sein d'une équipe et d'un corps étudiant diversifié.\n\n• Un permis de conduire valide, car le transport occasionnel des élèves est attendu.\n\n• Une attitude proactive envers le développement personnel et professionnel.\n\nVous êtes une personne énergique, enthousiaste, travailleur d'équipe, mais aussi résistante à la pression et bien organisée. Vous avez un bon sens de l'humour et croyez en des relations positives et respectueuses. Vous avez d'excellentes compétences interpersonnelles, surtout avec les élèves. Votre niveau d'anglais est excellent. L'expérience de travail avec les enfants et les jeunes est une condition préalable. Vous serez épuisé à la fin de la journée, mais les récompenses seront extraordinaires !\n\nPOURQUOI NOUS REJOINDRE?\n\nFaites partie d'une communauté internationale dynamique dans un lieu magnifique.\n\nProfitez d'un large éventail d'opportunités de développement professionnel et d'activités culturelles.\n\nProfitez de l'hébergement et des équipements sur le campus.\n\nLaissez un impact durable sur la vie des étudiants tout en faisant progresser votre carrière dans un environnement qui valorise la positivité, l'initiative et l'attention.\n\nTERME ET CONDITION\n\nEn tant que parent au foyer à temps partiel, vous travaillez un jour par semaine et un week-end toutes les deux semaines. L'hébergement et les repas dans une pension seront fournis pendant le service. Vous devez disposer de votre propre logement pour vos jours de congé. Veuillez noter que les candidatures sont ouvertes aux citoyens européens ou aux titulaires d'un permis de travail suisse.\n\nINFORMATIONS ESSENTIELLES\n\nIl est important que le titulaire du poste soit toujours au courant des directives de protection de l'enfance et observe une distance professionnelle avec les étudiants tout en développant des relations de travail et d'attention efficaces.\n\nVous comprenez et acceptez l’importance de la diversité et de l’inclusion et vous vous opposez à toute forme de discrimination. Des enquêtes sur les antécédents et des vérifications des références des dix dernières années seront effectuées au cours du processus de sélection.\n\nQUI NOUS SOMMES\n\nLe Collège du Léman est l’un des externats et internats internationaux les plus prestigieux de Suisse, situé au bord du lac Léman avec vue sur les Alpes suisses. Le Collège du Léman est membre de la famille Nord Anglia qui compte plus de 80 écoles dans le monde.\n\nAu Collège du Léman, nous façonnons des générations qui exploitent les différences, changeant notre monde pour le meilleur, et sommes fiers de nos valeurs « RISE » (Respect, Internationalisme, Esprit et Excellence).\n\nNous sommes une communauté véritablement internationale de plus de 120 nationalités différentes. Ces programmes se réunissent sur un campus vert, semblable à un village, couvrant 8 hectares. Les étudiants suivent des programmes nationaux et internationaux, avec des programmes en anglais, français et bilingues proposés."
+      },
+      "location": "Geneva",
+      "canton": "GE",
+      "url": "https://careers.nordanglia.com/job/Geneva-Part-Time-House-Parent/1465990133/",
+      "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-24T10:25:37.408Z",
+      "addressLocality": "Genève",
+      "addressRegion": "GE",
+      "streetAddress": "Rue de l'Hôtel-de-Ville 2",
+      "postalCode": "1201",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Istruzione",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Istruzione / Scuole internazionali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://careers.nordanglia.com/job/Geneva-Part-Time-House-Parent/1465990133/",
+      "jobReqId": "1465990133",
+      "requirements": [],
+      "requirementsByLocale": {
+        "it": [
+          "La conoscenza del francese è una risorsa significativa, poiché facilita la comunicazione in un ambiente bilingue.",
+          "L'esperienza nel lavorare con bambini e giovani è un prerequisito.",
+          "Gli studenti seguono curricula nazionali e internazionali, con programmi offerti in inglese, francese e bilingue."
+        ],
+        "fr": [
+          "Communication :",
+          "Excellentes compétences interpersonnelles et de communication en anglais.",
+          "La connaissance du français est un atout majeur, car elle facilite la communication dans un environnement bilingue.",
+          "Vous avez d'excellentes compétences interpersonnelles, surtout avec les élèves.",
+          "Votre niveau d'anglais est excellent."
+        ]
+      },
+      "previousSlugsByLocale": {
+        "en": [
+          "part-time-house-parent-nord-anglia-education-switzerland-geneve"
+        ],
+        "it": [
+          "part-time-house-parent-nord-anglia-geneva"
+        ],
+        "de": [
+          "part-time-house-parent-nord-anglia-geneva"
+        ],
+        "fr": [
+          "part-time-house-parent-nord-anglia-geneva"
+        ]
+      },
+      "previousSlugs": [
+        "part-time-house-parent-nord-anglia-geneva",
+        "part-time-house-parent-nord-anglia-education-switzerland-geneve"
+      ],
+      "firstSeenAt": "2026-12-15T10:34:42.811Z",
+      "salaryMin": 54500,
+      "salaryMax": 87500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 54500,
+          "maxValue": 87500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-16T10:25:37.408Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -976,7 +1255,7 @@
       "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Maintenance-Manager/1465907133/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:19:54.150Z",
+      "crawledAt": "2026-12-24T10:25:37.404Z",
       "addressLocality": "Villars-sur-Ollon",
       "addressRegion": "VD",
       "streetAddress": "Villars-sur-Ollon",
@@ -1010,110 +1289,21 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-21T09:47:13.452Z",
-      "salaryMin": 97500,
-      "salaryMax": 148000,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 148000,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:19:54.150Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "nord-anglia-1285a3d982fa",
-      "slug": "osservatore-del-campo-estivo-nord-anglia-education-switzerland-villars-sur-ollon",
-      "slugByLocale": {
-        "it": "osservatore-del-campo-estivo-nord-anglia-education-switzerland-villars-sur-ollon",
-        "en": "summer-camp-monitor-nord-anglia-villars-sur-ollon",
-        "de": "sommercamp-monitor-nord-anglia-education-switzerland-villars-sur-ollon",
-        "fr": "moniteur-du-camp-d-ete-nord-anglia-education-switzerland-villars-sur-ollon"
-      },
-      "company": "Nord Anglia Education Switzerland",
-      "companyKey": "nord-anglia",
-      "companyDomain": "nordangliaeducation.com",
-      "title": "Summer Camp Monitor",
-      "titleByLocale": {
-        "it": "Osservatore del campo estivo",
-        "en": "Summer Camp Monitor",
-        "de": "Sommercamp-Monitor",
-        "fr": "Moniteur du camp d'été"
-      },
-      "description": "From 28th June to 1st August 2027\n\nAt Beau Soleil, our Summer Camp is huge fun! We welcome children aged 8 to 17 from around the world to an exceptional environment where they are challenged, encouraged and supported through a wide range of activities and experiences. Beau Soleil Summer Camp is the experience of a lifetime where international friendships are born and participant’s self-confidence is developed. Key to our success are the people we employ!\n\nYOUR MISSION\n\nOur summer camp staff are enthusiastic, happy, motivated and above all, have a desire to share their spirit of fun with the children at camp. Monitors lead and share with children a huge variety of fun activities, all set in the spectacular surroundings of the Swiss Alps. Our monitors are role models for our campers, creating a friendly, warm and safe environment at camp and contributing their energy and sense of fun to ensure a happy and energetic atmosphere.\n\nYOUR RESPONSABILITIES\n\n• Ensure campers’ safety and well-being during activities\n\n• Take full responsibility for 10-12 campers, ensuring their safety and well-being\n\n• Plan and lead recreational, on-campus, and offcampus activities\n\n• Provide 24/7 care, emotional support, and guidance for campers\n\n• Assist campers, resolve conflicts, and promote positive interactions\n\n• Enforce camp rules and safety guidelines\n\n• Act as the main contact for families, addressing concerns directly\n\n• Communicate with campers, parents, and staff about schedules and concerns\n\n• Respond calmly and effectively in emergencies\n\nYOUR PROFILE\n\n• Minimum age of 20, with EU citizenship or Swiss residency\n\n• At least 2 years of experience supervising and entertaining children/teens (8-17 years old)\n\n• Fluent in English, with additional language skills as a plus\n\n• Skilled in leading activities such as sports, arts, drama, dance, and leadership programs\n\n• Demonstrates leadership, a positive attitude, and the ability to remain calm under stress\n\n• Creative, flexible, and a strong team player with a high workload capacity\n\n• Experience working in multicultural environments\n\n• Comfortable performing on stage or in front of groups\n\nHOW TO APPLY\n\nPlease send us your complete application (CV, covering letter, diplomas and certificates) via our website https://www.beausoleil.ch/careers .\n\nThe closing date is 1 March 2027 . Interviews will take place via Teams.\n\nCollege Alpin Beau Soleil is committed to safeguarding and promoting the welfare of children and young people. Police check is required prior to appointment.",
-      "descriptionByLocale": {
-        "it": "Dal 28 giugno al 1° agosto 2027\n\nA Beau Soleil, il nostro Summer Camp è davvero divertente! Accogliamo bambini dagli 8 ai 17 anni provenienti da tutto il mondo in un ambiente eccezionale in cui vengono messi alla prova, incoraggiati e supportati attraverso un'ampia gamma di attività ed esperienze. Il Beau Soleil Summer Camp è un'esperienza unica in cui nascono amicizie internazionali e si sviluppa la fiducia in sé dei partecipanti. La chiave del nostro successo sono le persone che impieghiamo!\n\nLA TUA MISSIONE\n\nIl personale del nostro campo estivo è entusiasta, felice, motivato e, soprattutto, ha il desiderio di condividere il proprio spirito di divertimento con i bambini al campo. I monitor guidano e condividono con i bambini un'enorme varietà di attività divertenti, tutte ambientate negli ambienti spettacolari delle Alpi svizzere. I nostri monitor sono modelli di riferimento per i nostri campeggiatori, creando un ambiente amichevole, caldo e sicuro al campo e mettendo a disposizione la loro energia e il loro senso del divertimento per garantire un'atmosfera allegra ed energica.\n\nLE VOSTRE RESPONSABILITÀ\n\n• Garantire la sicurezza e il benessere dei campeggiatori durante le attività\n\n• Assumiti la piena responsabilità per i 10-12 campeggiatori, garantendo la loro sicurezza e il loro benessere\n\n• Pianificare e condurre attività ricreative, all'interno e all'esterno del campus\n\n• Fornire assistenza 24 ore su 24, 7 giorni su 7, supporto emotivo e guida ai campeggiatori\n\n• Assistere i campeggiatori, risolvere i conflitti e promuovere interazioni positive\n\n• Applicare le regole del campo e le linee guida sulla sicurezza\n\n• Agire come contatto principale per le famiglie, affrontando direttamente le preoccupazioni\n\n• Comunicare con i campeggiatori, i genitori e il personale in merito a orari e preoccupazioni\n\n• Rispondere con calma ed efficacia alle emergenze\n\nIL TUO PROFILO\n\n• Età minima di 20 anni, con cittadinanza UE o residenza svizzera\n\n• Almeno 2 anni di esperienza nella supervisione e nell'intrattenimento di bambini/ragazzi (8-17 anni)\n\n• Ottima conoscenza dell'inglese, con ulteriori competenze linguistiche come plus\n\n• Abile nella conduzione di attività quali sport, arte, teatro, danza e programmi di leadership\n\n• Dimostra leadership, un atteggiamento positivo e la capacità di mantenere la calma sotto stress\n\n• Creativo, flessibile e un forte giocatore di squadra con un'elevata capacità di carico di lavoro\n\n• Esperienza di lavoro in ambienti multiculturali\n\n• Comoda esibizione sul palco o davanti a gruppi\n\nCOME CANDIDARSI\n\nVi preghiamo di inviarci la vostra candidatura completa (CV, lettera di presentazione, diplomi e certificati) tramite il nostro sito web https://www.beausoleil.ch/careers.\n\nLa data di chiusura è il 1 marzo 2027. I colloqui si svolgeranno tramite Teams.\n\nIl College Alpin Beau Soleil si impegna a salvaguardare e promuovere il benessere dei bambini e dei giovani. Prima dell'appuntamento è richiesto il controllo della polizia.",
-        "en": "From 28th June to 1st August 2027\n\nAt Beau Soleil, our Summer Camp is huge fun! We welcome children aged 8 to 17 from around the world to an exceptional environment where they are challenged, encouraged and supported through a wide range of activities and experiences. Beau Soleil Summer Camp is the experience of a lifetime where international friendships are born and participant’s self-confidence is developed. Key to our success are the people we employ!\n\nYOUR MISSION\n\nOur summer camp staff are enthusiastic, happy, motivated and above all, have a desire to share their spirit of fun with the children at camp. Monitors lead and share with children a huge variety of fun activities, all set in the spectacular surroundings of the Swiss Alps. Our monitors are role models for our campers, creating a friendly, warm and safe environment at camp and contributing their energy and sense of fun to ensure a happy and energetic atmosphere.\n\nYOUR RESPONSABILITIES\n\n• Ensure campers’ safety and well-being during activities\n\n• Take full responsibility for 10-12 campers, ensuring their safety and well-being\n\n• Plan and lead recreational, on-campus, and offcampus activities\n\n• Provide 24/7 care, emotional support, and guidance for campers\n\n• Assist campers, resolve conflicts, and promote positive interactions\n\n• Enforce camp rules and safety guidelines\n\n• Act as the main contact for families, addressing concerns directly\n\n• Communicate with campers, parents, and staff about schedules and concerns\n\n• Respond calmly and effectively in emergencies\n\nYOUR PROFILE\n\n• Minimum age of 20, with EU citizenship or Swiss residency\n\n• At least 2 years of experience supervising and entertaining children/teens (8-17 years old)\n\n• Fluent in English, with additional language skills as a plus\n\n• Skilled in leading activities such as sports, arts, drama, dance, and leadership programs\n\n• Demonstrates leadership, a positive attitude, and the ability to remain calm under stress\n\n• Creative, flexible, and a strong team player with a high workload capacity\n\n• Experience working in multicultural environments\n\n• Comfortable performing on stage or in front of groups\n\nHOW TO APPLY\n\nPlease send us your complete application (CV, covering letter, diplomas and certificates) via our website https://www.beausoleil.ch/careers .\n\nThe closing date is 1 March 2027 . Interviews will take place via Teams.\n\nCollege Alpin Beau Soleil is committed to safeguarding and promoting the welfare of children and young people. Police check is required prior to appointment.",
-        "de": "Vom 28. Juni bis 1. August 2027\n\nBei Beau Soleil macht unser Sommercamp riesigen Spaß! Wir begrüßen Kinder im Alter von 8 bis 17 Jahren aus aller Welt in einer außergewöhnlichen Umgebung, in der sie durch eine Vielzahl von Aktivitäten und Erfahrungen herausgefordert, ermutigt und unterstützt werden. Das Beau Soleil Summer Camp ist das Erlebnis ihres Lebens, in dem internationale Freundschaften entstehen und das Selbstvertrauen der Teilnehmer gewachsen ist. Der Schlüssel zu unserem Erfolg sind die Menschen, die wir beschäftigen!\n\nDEINE MISSION\n\nUnser Personal im Sommercamp ist begeistert, glücklich, motiviert und vor allem das Bedürfnis, ihren Spaßgeist mit den Kindern im Camp zu teilen. Wachmannen leiten und teilen mit Kindern eine große Vielfalt an spaßigen Aktivitäten, die alle in der spektakulären Umgebung der Schweizer Alpen stattfinden. Unsere Monitore sind Vorbilder für unsere Camper, schaffen eine freundliche, warme und sichere Umgebung im Camp und bringen ihre Energie und ihren Spaß ein, um eine fröhliche und energiegeladene Atmosphäre zu gewährleisten.\n\nIHRE VERANTWORTUNG\n\n• Sicherstellen Sie die Sicherheit und das Wohlbefinden der Camper während der Aktivitäten\n\n• Übernimm die volle Verantwortung für 10–12 Camper und sichere deren Sicherheit und ihr Wohlbefinden\n\n• Planen und leiten Sie Freizeitaktivitäten sowie Aktivitäten auf dem Campus und außerhalb des Campus\n\n• Bieten Sie Campern rund um die Uhr Betreuung, emotionale Unterstützung und Anleitung\n\n• Unterstützen Sie Camper, lösen Sie Konflikte und fördern Sie positive Interaktionen\n\n• Setzen Sie die Campregeln und Sicherheitsrichtlinien durch\n\n• Als Hauptansprechpartner für Familien fungieren und Anliegen direkt ansprechen\n\n• Kommunizieren Sie mit Campern, Eltern und Mitarbeitern über Zeitpläne und Bedenken\n\n• Reagieren Sie in Notfällen ruhig und effektiv\n\nIHR PROFIL\n\n• Mindestalter 20 Jahre, EU-Staatsbürgerschaft oder Schweizer Wohnsitz\n\n• Mindestens 2 Jahre Erfahrung in der Betreuung und Unterhaltung von Kindern/Jugendlichen (8–17 Jahre)\n\n• Fließende Englischkenntnisse, zusätzliche Sprachkenntnisse von Vorteil\n\n• Erfahren in der Leitung von Aktivitäten wie Sport, Kunst, Theater, Tanz und Führungsprogrammen\n\n• Zeigt Führungsqualitäten, eine positive Einstellung und die Fähigkeit, unter Stress ruhig zu bleiben\n\n• Kreativ, flexibel und ein starker Teamplayer mit hoher Arbeitsbelastung\n\n• Erfahrung in der Arbeit in multikulturellen Umgebungen\n\n• Bequemes Auftreten auf der Bühne oder vor Gruppen\n\nSo bewerben Sie sich\n\nBitte senden Sie uns Ihre vollständige Bewerbung (Lebenslauf, Anschreiben, Diplome und Zertifikate) über unsere Website https://www.beausoleil.ch/careers.\n\nEinsendeschluss ist der 1. März 2027. Vorstellungsgespräche finden über Teams statt.\n\nDas College Alpin Beau Soleil setzt sich dafür ein, das Wohlergehen von Kindern und Jugendlichen zu schützen und zu fördern. Eine polizeiliche Überprüfung ist vor der Terminvereinbarung erforderlich.",
-        "fr": "Du 28 juin au 1er août 2027\n\nÀ Beau Soleil, notre camp d'été est un immense divertissement ! Nous accueillons des enfants de 8 à 17 ans du monde entier dans un environnement exceptionnel où ils sont mis au défi, encouragés et soutenus à travers une large gamme d'activités et d'expériences. Le camp d'été Beau Soleil est une expérience unique dans la vie où naissent des amitiés internationales et où la confiance en soi des participants se développe. La clé de notre réussite réside dans les personnes que nous employons !\n\nVOTRE MISSION\n\nLe personnel de notre camp d'été est enthousiaste, heureux, motivé et, surtout, désireux de partager son esprit de plaisir avec les enfants du camp. Les moniteurs dirigent et partagent avec les enfants une grande variété d'activités ludiques, le tout dans le cadre spectaculaire des Alpes suisses. Nos moniteurs sont des modèles pour nos campeurs, créant un environnement convivial, chaleureux et sûr au camp et apportant leur énergie et leur sens du plaisir pour garantir une atmosphère heureuse et énergique.\n\nVOS RESPONSABILITÉS\n\n• Assurer la sécurité et le bien-être des campeurs pendant les activités\n\n• Assumez l'entière responsabilité des 10 à 12 campeurs, en veillant à leur sécurité et à leur bien-être\n\n• Planifier et diriger des activités récréatives, sur le campus et hors campus\n\n• Fournir des soins 24h/24 et 7j/7, un soutien émotionnel et des conseils aux campeurs\n\n• Aider les campeurs, résoudre les conflits et promouvoir les interactions positives\n\n• Appliquer les règles du camp et les consignes de sécurité\n\n• Agir en tant que contact principal pour les familles, en répondant directement aux préoccupations\n\n• Communiquer avec les campeurs, les parents et le personnel au sujet des horaires et des préoccupations\n\n• Répondre calmement et efficacement aux situations d’urgence\n\nVOTRE PROFIL\n\n• Âge minimum de 20 ans, avec citoyenneté européenne ou résidence suisse\n\n• Au moins 2 ans d'expérience dans l'encadrement et le divertissement d'enfants/adolescents (8-17 ans)\n\n• Fluent en anglais, avec des compétences linguistiques supplémentaires en plus\n\n• Compétent dans la direction d'activités telles que les sports, les arts, le théâtre, la danse et les programmes de leadership\n\n• Fait preuve de leadership, d’une attitude positive et de la capacité à rester calme sous le stress\n\n• Créatif, flexible et fort esprit d'équipe avec une capacité de charge de travail élevée\n\n• Expérience de travail dans des environnements multiculturels\n\n• À l’aise sur scène ou devant des groupes\n\nCOMMENT POSTULER\n\nMerci de nous adresser votre candidature complète (CV, lettre de motivation, diplômes et certificats) via notre site internet https://www.beausoleil.ch/careers .\n\nLa date de clôture est le 1er mars 2027 . Les entretiens se dérouleront via Teams.\n\nLe Collège Alpin Beau Soleil s'engage à sauvegarder et promouvoir le bien-être des enfants et des jeunes. Un contrôle de police est requis avant le rendez-vous."
-      },
-      "location": "Villars-sur-Ollon",
-      "canton": "VD",
-      "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Summer-Camp-Monitor/1465919533/",
-      "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:19:54.134Z",
-      "addressLocality": "Villars-sur-Ollon",
-      "addressRegion": "VD",
-      "streetAddress": "Villars-sur-Ollon",
-      "postalCode": "1884",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Istruzione",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Istruzione / Scuole internazionali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Summer-Camp-Monitor/1465919533/",
-      "jobReqId": "1465919533",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Almeno 2 anni di esperienza nella supervisione e nell'intrattenimento di bambini/ragazzi (8-17 anni)",
-          "Esperienza di lavoro in ambienti multiculturali"
-        ]
-      },
-      "previousSlugs": [
-        "summer-camp-monitor-nord-anglia-villars-sur-ollon"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "summer-camp-monitor-nord-anglia-villars-sur-ollon"
-        ],
-        "de": [
-          "summer-camp-monitor-nord-anglia-villars-sur-ollon"
-        ],
-        "fr": [
-          "summer-camp-monitor-nord-anglia-villars-sur-ollon"
-        ]
-      },
-      "firstSeenAt": "2026-12-15T10:34:42.765Z",
-      "salaryMin": 51000,
-      "salaryMax": 94500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 51000,
-          "maxValue": 94500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:19:54.134Z",
+      "validThrough": "2027-03-21T10:25:37.404Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1147,7 +1337,7 @@
       "url": "https://careers.nordanglia.com/job/Pully-Assistant-e-Administration-et-Communications/1465976633/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:19:54.118Z",
+      "crawledAt": "2026-12-24T10:25:37.380Z",
       "addressLocality": "Pully",
       "addressRegion": "VD",
       "streetAddress": "Pully",
@@ -1190,55 +1380,55 @@
         ]
       },
       "firstSeenAt": "2026-12-15T10:34:42.805Z",
-      "salaryMin": 51000,
-      "salaryMax": 94500,
+      "salaryMin": 54500,
+      "salaryMax": 87500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51000,
-          "maxValue": 94500,
+          "minValue": 54500,
+          "maxValue": 87500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:19:54.118Z",
+      "validThrough": "2027-03-16T10:25:37.380Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "nord-anglia-1e45d48c1162",
-      "slug": "coordinatore-dell-animazione-del-campo-estivo-nord-anglia-education-switzerland-villars-sur-ollon",
+      "id": "nord-anglia-1285a3d982fa",
+      "slug": "osservatore-del-campo-estivo-nord-anglia-education-switzerland-villars-sur-ollon",
       "slugByLocale": {
-        "it": "coordinatore-dell-animazione-del-campo-estivo-nord-anglia-education-switzerland-villars-sur-ollon",
-        "en": "summer-camp-entertainment-coordinator-nord-anglia-villars-sur-ollon",
-        "de": "koordinator-fur-sommercamp-unterhaltung-nord-anglia-education-switzerland-villars-sur-ollon",
-        "fr": "coordinateur-des-divertissements-du-camp-d-ete-nord-anglia-education-switzerland-villars-sur-ollon"
+        "it": "osservatore-del-campo-estivo-nord-anglia-education-switzerland-villars-sur-ollon",
+        "en": "summer-camp-monitor-nord-anglia-villars-sur-ollon",
+        "de": "sommercamp-monitor-nord-anglia-education-switzerland-villars-sur-ollon",
+        "fr": "moniteur-du-camp-d-ete-nord-anglia-education-switzerland-villars-sur-ollon"
       },
       "company": "Nord Anglia Education Switzerland",
       "companyKey": "nord-anglia",
       "companyDomain": "nordangliaeducation.com",
-      "title": "Summer Camp Entertainment Coordinator",
+      "title": "Summer Camp Monitor",
       "titleByLocale": {
-        "it": "Coordinatore dell'animazione del campo estivo",
-        "en": "Summer Camp Entertainment Coordinator",
-        "de": "Koordinator für Sommercamp-Unterhaltung",
-        "fr": "Coordinateur des divertissements du camp d'été"
+        "it": "Osservatore del campo estivo",
+        "en": "Summer Camp Monitor",
+        "de": "Sommercamp-Monitor",
+        "fr": "Moniteur du camp d'été"
       },
-      "description": "From 28th June to 09 August 2027\n\nAt Beau Soleil, our Summer Camp is huge fun! We welcome children aged 8 to 17 from around the world to an exceptional environment where they are challenged, encouraged and supported through a wide range of activities and experiences. Beau Soleil Summer Camp is the experience of a lifetime where international friendships are born and participant’s self-confidence is developed. Key to our success are the people we employ!\n\nYOUR MISSION\n\nAre you ready to bring energy and creativity to this summer? As an Entertainment Coordinator, you will play a key role in supporting the Head and Deputy Head of Entertainment in delivering engaging evening activities and Sunday games for campers aged 8 to 17.\n In this dynamic position, you’ll help prepare and run a variety of fun events, lead activities with enthusiasm, and contribute fresh ideas to the entertainment programme. Your involvement will help create a lively, positive atmosphere that makes every moment on campus unforgettable. If you’re excited to inspire joy, teamwork, and memorable experiences, we’d love to hear from you!\n\nYOUR RESPONSABILITIES\n\n• Support the Entertainment leadership in planning and running evening activities, free-time events, and Sunday games\n\n• Help set up, organise, and ensure smooth, safe execution of all entertainement events\n\n• Actively lead and animate events, encouraging participation and creating a fun atmosphere\n\n• Contribute creative ideas and assist with logistics (materials, setup, timing, transitions)\n\n• Collaborate with the Entertainment team and monitors, to ensure communication and coordination, maintaining a positive and inclusive environment\n\n• Help manage minor issues and keep all entertainment areas safe and tidy\n\nYOUR PROFILE\n\n• Minimum age 18, with EU citizenship or Swiss residency\n\n• Fluent in English; other languages are a plus\n\n• Experience in camps, youth work, entertainment leadership, or activity facilitation is an asset\n\n• Energetic, creative, and enthusiastic about working with children and teenagers\n\n• Strong team player with solid communication skills\n\n• Well-organized, reliable, and able to manage time efficiently while staying positive and adaptable in a fast-paced environment\n\n• Comfortable leading groups, taking initiative, and contributing creative ideas\n\n• Experience in multicultural environments is appreciated\n\nHOW TO APPLY\n\nPlease send us your complete application (CV, covering letter, diplomas and certificates) via our website https://www.beausoleil.ch/careers .\n\nThe closing date is 31 January 2027 . Interviews will take place via Teams.\n\nCollege Alpin Beau Soleil is committed to safeguarding and promoting the welfare of children and young people. Police check is required prior to appointment.",
+      "description": "From 28th June to 1st August 2027\n\nAt Beau Soleil, our Summer Camp is huge fun! We welcome children aged 8 to 17 from around the world to an exceptional environment where they are challenged, encouraged and supported through a wide range of activities and experiences. Beau Soleil Summer Camp is the experience of a lifetime where international friendships are born and participant’s self-confidence is developed. Key to our success are the people we employ!\n\nYOUR MISSION\n\nOur summer camp staff are enthusiastic, happy, motivated and above all, have a desire to share their spirit of fun with the children at camp. Monitors lead and share with children a huge variety of fun activities, all set in the spectacular surroundings of the Swiss Alps. Our monitors are role models for our campers, creating a friendly, warm and safe environment at camp and contributing their energy and sense of fun to ensure a happy and energetic atmosphere.\n\nYOUR RESPONSABILITIES\n\n• Ensure campers’ safety and well-being during activities\n\n• Take full responsibility for 10-12 campers, ensuring their safety and well-being\n\n• Plan and lead recreational, on-campus, and offcampus activities\n\n• Provide 24/7 care, emotional support, and guidance for campers\n\n• Assist campers, resolve conflicts, and promote positive interactions\n\n• Enforce camp rules and safety guidelines\n\n• Act as the main contact for families, addressing concerns directly\n\n• Communicate with campers, parents, and staff about schedules and concerns\n\n• Respond calmly and effectively in emergencies\n\nYOUR PROFILE\n\n• Minimum age of 20, with EU citizenship or Swiss residency\n\n• At least 2 years of experience supervising and entertaining children/teens (8-17 years old)\n\n• Fluent in English, with additional language skills as a plus\n\n• Skilled in leading activities such as sports, arts, drama, dance, and leadership programs\n\n• Demonstrates leadership, a positive attitude, and the ability to remain calm under stress\n\n• Creative, flexible, and a strong team player with a high workload capacity\n\n• Experience working in multicultural environments\n\n• Comfortable performing on stage or in front of groups\n\nHOW TO APPLY\n\nPlease send us your complete application (CV, covering letter, diplomas and certificates) via our website https://www.beausoleil.ch/careers .\n\nThe closing date is 1 March 2027 . Interviews will take place via Teams.\n\nCollege Alpin Beau Soleil is committed to safeguarding and promoting the welfare of children and young people. Police check is required prior to appointment.",
       "descriptionByLocale": {
-        "it": "Dal 28 giugno al 09 agosto 2027\n\nA Beau Soleil, il nostro Summer Camp è davvero divertente! Accogliamo bambini dagli 8 ai 17 anni provenienti da tutto il mondo in un ambiente eccezionale in cui vengono messi alla prova, incoraggiati e supportati attraverso un'ampia gamma di attività ed esperienze. Il Beau Soleil Summer Camp è un'esperienza unica in cui nascono amicizie internazionali e si sviluppa la fiducia in sé dei partecipanti. La chiave del nostro successo sono le persone che impieghiamo!\n\nLA TUA MISSIONE\n\nSei pronto a portare energia e creatività in quest'estate? Come Coordinatore dell'Intrattenimento, svolgerai un ruolo chiave nel supportare il Capo e il Vice Responsabile dell'Intrattenimento, nell'organizzazione di attività serali coinvolgenti e giochi domenicali per i campeggiatori dagli 8 ai 17 anni.\nIn questa posizione dinamica, aiuterai a preparare e gestire una varietà di eventi divertenti, condurre le attività con entusiasmo e contribuire con idee fresche al programma di intrattenimento. Il tuo coinvolgimento contribuirà a creare un'atmosfera vivace e positiva che renderà ogni momento nel campus indimenticabile. Se sei entusiasta di ispirare gioia, lavoro di squadra ed esperienze memorabili, ci farebbe piacere sentirti!\n\nLE VOSTRE RESPONSABILITÀ\n\n• Supporta la leadership dell'intrattenimento nell'organizzazione e nell'organizzazione di attività serali, eventi per il tempo libero e partite domenicali\n\n• Aiuta a organizzare, organizzare e garantire un'esecuzione fluida e sicura di tutti gli eventi di intrattenimento\n\n• Guida e anima attivamente gli eventi, incoraggiando la partecipazione e creando un'atmosfera divertente\n\n• Contribuire con idee creative e aiutare con la logistica (materiali, allestimento, tempistiche, transizioni)\n\n• Collaborare con il team di animazione e i monitor, per garantire comunicazione e coordinamento, mantenendo un ambiente positivo e inclusivo\n\n• Aiuta a gestire problemi minori e a mantenere tutte le aree di intrattenimento sicure e ordinate\n\nIL TUO PROFILO\n\n• Età minima 18 anni, con cittadinanza UE o residenza svizzera\n\n• Ottima conoscenza dell'inglese; altre lingue sono un vantaggio\n\n• L'esperienza nei campi escampati, nel lavoro giovanile, nella leadership nell'intrattenimento o nella facilitazione di attività è un punto di forza\n\n• Energico, creativo ed entusiasta nel lavorare con bambini e adolescenti\n\n• Forte giocatore di squadra con solide capacità di comunicazione\n\n• Ben organizzato, affidabile e in grado di gestire il tempo in modo efficiente pur rimanendo positivo e adattabile in un ambiente frenetico\n\n• A suo agio nel guidare gruppi, prendere l'iniziativa e contribuire con idee creative\n\n• L'esperienza in ambienti multiculturali è apprezzata\n\nCOME CANDIDARSI\n\nVi preghiamo di inviarci la vostra candidatura completa (CV, lettera di presentazione, diplomi e certificati) tramite il nostro sito web https://www.beausoleil.ch/careers.\n\nLa data di chiusura è il 31 gennaio 2027. I colloqui si svolgeranno tramite Teams.\n\nIl College Alpin Beau Soleil si impegna a salvaguardare e promuovere il benessere dei bambini e dei giovani. Prima dell'appuntamento è richiesto il controllo della polizia.",
-        "en": "From 28th June to 09 August 2027\n\nAt Beau Soleil, our Summer Camp is huge fun! We welcome children aged 8 to 17 from around the world to an exceptional environment where they are challenged, encouraged and supported through a wide range of activities and experiences. Beau Soleil Summer Camp is the experience of a lifetime where international friendships are born and participant’s self-confidence is developed. Key to our success are the people we employ!\n\nYOUR MISSION\n\nAre you ready to bring energy and creativity to this summer? As an Entertainment Coordinator, you will play a key role in supporting the Head and Deputy Head of Entertainment in delivering engaging evening activities and Sunday games for campers aged 8 to 17.\nIn this dynamic position, you’ll help prepare and run a variety of fun events, lead activities with enthusiasm, and contribute fresh ideas to the entertainment programme. Your involvement will help create a lively, positive atmosphere that makes every moment on campus unforgettable. If you’re excited to inspire joy, teamwork, and memorable experiences, we’d love to hear from you!\n\nYOUR RESPONSABILITIES\n\n• Support the Entertainment leadership in planning and running evening activities, free-time events, and Sunday games\n\n• Help set up, organise, and ensure smooth, safe execution of all entertainement events\n\n• Actively lead and animate events, encouraging participation and creating a fun atmosphere\n\n• Contribute creative ideas and assist with logistics (materials, setup, timing, transitions)\n\n• Collaborate with the Entertainment team and monitors, to ensure communication and coordination, maintaining a positive and inclusive environment\n\n• Help manage minor issues and keep all entertainment areas safe and tidy\n\nYOUR PROFILE\n\n• Minimum age 18, with EU citizenship or Swiss residency\n\n• Fluent in English; other languages are a plus\n\n• Experience in camps, youth work, entertainment leadership, or activity facilitation is an asset\n\n• Energetic, creative, and enthusiastic about working with children and teenagers\n\n• Strong team player with solid communication skills\n\n• Well-organized, reliable, and able to manage time efficiently while staying positive and adaptable in a fast-paced environment\n\n• Comfortable leading groups, taking initiative, and contributing creative ideas\n\n• Experience in multicultural environments is appreciated\n\nHOW TO APPLY\n\nPlease send us your complete application (CV, covering letter, diplomas and certificates) via our website https://www.beausoleil.ch/careers .\n\nThe closing date is 31 January 2027 . Interviews will take place via Teams.\n\nCollege Alpin Beau Soleil is committed to safeguarding and promoting the welfare of children and young people. Police check is required prior to appointment.",
-        "de": "Vom 28. Juni bis 9. August 2027\n\nBei Beau Soleil macht unser Sommercamp riesigen Spaß! Wir begrüßen Kinder im Alter von 8 bis 17 Jahren aus aller Welt in einer außergewöhnlichen Umgebung, in der sie durch eine Vielzahl von Aktivitäten und Erfahrungen herausgefordert, ermutigt und unterstützt werden. Das Beau Soleil Summer Camp ist das Erlebnis ihres Lebens, in dem internationale Freundschaften entstehen und das Selbstvertrauen der Teilnehmer gewachsen ist. Der Schlüssel zu unserem Erfolg sind die Menschen, die wir beschäftigen!\n\nDEINE MISSION\n\nSind Sie bereit, Energie und Kreativität in diesen Sommer einzubringen? Als Entertainment-Koordinator werden Sie eine Schlüsselrolle dabei spielen, den Leiter und den stellvertretenden Leiter der Unterhaltung bei der Durchführung spannender Abendaktivitäten und Sonntagsspiele für Camper im Alter von 8 bis 17 Jahren zu unterstützen.\nIn dieser dynamischen Position helfen Sie bei der Vorbereitung und Durchführung einer Vielzahl unterhaltsamer Veranstaltungen, leiten Aktivitäten mit Begeisterung und bringen frische Ideen zum Unterhaltungsprogramm bei. Ihr Engagement wird dazu beitragen, eine lebendige, positive Atmosphäre zu schaffen, die jeden Moment auf dem Campus unvergesslich macht. Wenn Sie sich darauf freuen, Freude, Teamarbeit und unvergessliche Erfahrungen zu inspirieren, würden wir uns freuen, von Ihnen zu hören!\n\nIHRE VERANTWORTUNG\n\n• Unterstützen Sie die Führung von Entertainment bei der Planung und Durchführung von Abendaktivitäten, Freizeitveranstaltungen und Sonntagsspielen\n\n• Hilf bei der Einrichtung, Organisation und sicheren reibungslosen und sicheren Durchführung aller Unterhaltungsveranstaltungen\n\n• Führen und animieren Sie aktiv Veranstaltungen, fördern Sie die Teilnahme und schaffen Sie eine unterhaltsame Atmosphäre\n\n• Bringen Sie kreative Ideen ein und helfen Sie bei der Logistik (Materialien, Einrichtung, Zeitplanung, Übergänge)\n\n• Arbeiten Sie mit dem Unterhaltungsteam und den Monitoren zusammen, um Kommunikation und Koordination sicherzustellen und ein positives und integratives Umfeld aufrechtzuerhalten\n\n• Helfen Sie bei der Bewältigung kleinerer Probleme und sorgen Sie für Sicherheit und Ordnung in allen Unterhaltungsbereichen\n\nIHR PROFIL\n\n• Mindestalter 18 Jahre, EU-Staatsbürgerschaft oder Wohnsitz in der Schweiz\n\n• Fließend Englisch; Weitere Sprachen sind von Vorteil\n\n• Erfahrung in Camps, Jugendarbeit, Unterhaltungsleitung oder Aktivitätsleitung ist ein großer Vorteil\n\n• Energiegeladen, kreativ und begeistert von der Arbeit mit Kindern und Jugendlichen\n\n• Starker Teamplayer mit soliden Kommunikationsfähigkeiten\n\n• Gut organisiert, zuverlässig und in der Lage, die Zeit effizient zu verwalten und gleichzeitig in einem schnelllebigen Umfeld positiv und anpassungsfähig zu bleiben\n\n• Fühlt sich wohl, Gruppen zu leiten, Initiative zu ergreifen und kreative Ideen einzubringen\n\n• Erfahrung in multikulturellen Umgebungen wird geschätzt\n\nSo bewerben Sie sich\n\nBitte senden Sie uns Ihre vollständige Bewerbung (Lebenslauf, Anschreiben, Diplome und Zertifikate) über unsere Website https://www.beausoleil.ch/careers.\n\nEinsendeschluss ist der 31. Januar 2027. Vorstellungsgespräche finden über Teams statt.\n\nDas College Alpin Beau Soleil setzt sich für den Schutz und die Förderung des Wohlergehens von Kindern und Jugendlichen ein. Vor der Terminvereinbarung ist eine polizeiliche Kontrolle erforderlich.",
-        "fr": "Du 28 juin au 9 août 2027\n\nÀ Beau Soleil, notre camp d'été est un immense divertissement ! Nous accueillons des enfants de 8 à 17 ans du monde entier dans un environnement exceptionnel où ils sont mis au défi, encouragés et soutenus à travers une large gamme d'activités et d'expériences. Le camp d'été Beau Soleil est une expérience unique dans la vie où naissent des amitiés internationales et où la confiance en soi des participants se développe. La clé de notre réussite réside dans les personnes que nous employons !\n\nVOTRE MISSION\n\nÊtes-vous prêt à apporter énergie et créativité à cet été? En tant que coordinatrice du divertissement, vous jouerez un rôle clé en soutenant le directeur et le directeur adjoint du service divertissement à la réalisation d'activités du soir captivantes et de jeux du dimanche pour les campeurs âgés de 8 à 17 ans.\nDans ce poste dynamique, vous aiderez à préparer et organiser une variété d'événements amusants, animerez les activités avec enthousiasme et apporterez des idées nouvelles au programme de divertissement. Votre implication contribuera à créer une atmosphère dynamique et positive qui rendra chaque moment sur le campus inoubliable. Si vous êtes enthousiaste à l'idée d'inspirer la joie, le travail d'équipe et des expériences mémorables, nous serions ravis de vous entendre !\n\nVOS RESPONSABILITÉS\n\n• Soutenez la direction du secteur du divertissement dans la planification et l'organisation des activités du soir, des événements pour le temps libre et des matchs du dimanche\n\n• Aider à organiser, organiser et garantir une exécution fluide et sécurisée de tous les événements de divertissement\n\n• Dirigez et animez activement les événements, encourageant la participation et créant une ambiance conviviale\n\n• Apportez des idées créatives et aidez à la logistique (matériaux, mise en place, timing, transitions)\n\n• Collaborer avec l'équipe d'animation et les moniteurs, pour assurer la communication et la coordination, en maintenant un environnement positif et inclusif.\n\n• Aidez à gérer les problèmes mineurs et à garder toutes les zones de divertissement sûres et bien rangées\n\nVOTRE PROFIL\n\n• Âge minimum de 18 ans, avec citoyenneté de l'UE ou résidence en Suisse\n\n• Anglais courant ; d'autres langues sont un plus\n\n• L'expérience dans les camps, le travail auprès des jeunes, le leadership dans le divertissement ou la facilitation d'activités est un atout\n\n• Énergique, créatif et enthousiaste à l'idée de travailler avec les enfants et les adolescents\n\n• Un bon joueur d'équipe avec de solides compétences en communication\n\n• Bien organisé, fiable et capable de gérer son temps efficacement tout en restant positif et adaptable dans un environnement en évolution rapide\n\n• À l'aise à diriger des groupes, à prendre des initiatives et à apporter des idées créatives\n\n• L'expérience dans des environnements multiculturels est appréciée\n\nCOMMENT POSTULER\n\nMerci de nous adresser votre candidature complète (CV, lettre de motivation, diplômes et certificats) via notre site internet https://www.beausoleil.ch/careers .\n\nLa date de clôture est le 31 janvier 2027 . Les entretiens se dérouleront via Teams.\n\nLe Collège Alpin Beau Soleil s'engage à sauvegarder et promouvoir le bien-être des enfants et des jeunes. Un contrôle de police est requis avant le rendez-vous."
+        "it": "Dal 28 giugno al 1° agosto 2027\n\nA Beau Soleil, il nostro Summer Camp è davvero divertente! Accogliamo bambini dagli 8 ai 17 anni provenienti da tutto il mondo in un ambiente eccezionale in cui vengono messi alla prova, incoraggiati e supportati attraverso un'ampia gamma di attività ed esperienze. Il Beau Soleil Summer Camp è un'esperienza unica in cui nascono amicizie internazionali e si sviluppa la fiducia in sé dei partecipanti. La chiave del nostro successo sono le persone che impieghiamo!\n\nLA TUA MISSIONE\n\nIl personale del nostro campo estivo è entusiasta, felice, motivato e, soprattutto, ha il desiderio di condividere il proprio spirito di divertimento con i bambini al campo. I monitor guidano e condividono con i bambini un'enorme varietà di attività divertenti, tutte ambientate negli ambienti spettacolari delle Alpi svizzere. I nostri monitor sono modelli di riferimento per i nostri campeggiatori, creando un ambiente amichevole, caldo e sicuro al campo e mettendo a disposizione la loro energia e il loro senso del divertimento per garantire un'atmosfera allegra ed energica.\n\nLE VOSTRE RESPONSABILITÀ\n\n• Garantire la sicurezza e il benessere dei campeggiatori durante le attività\n\n• Assumiti la piena responsabilità per i 10-12 campeggiatori, garantendo la loro sicurezza e il loro benessere\n\n• Pianificare e condurre attività ricreative, all'interno e all'esterno del campus\n\n• Fornire assistenza 24 ore su 24, 7 giorni su 7, supporto emotivo e guida ai campeggiatori\n\n• Assistere i campeggiatori, risolvere i conflitti e promuovere interazioni positive\n\n• Applicare le regole del campo e le linee guida sulla sicurezza\n\n• Agire come contatto principale per le famiglie, affrontando direttamente le preoccupazioni\n\n• Comunicare con i campeggiatori, i genitori e il personale in merito a orari e preoccupazioni\n\n• Rispondere con calma ed efficacia alle emergenze\n\nIL TUO PROFILO\n\n• Età minima di 20 anni, con cittadinanza UE o residenza svizzera\n\n• Almeno 2 anni di esperienza nella supervisione e nell'intrattenimento di bambini/ragazzi (8-17 anni)\n\n• Ottima conoscenza dell'inglese, con ulteriori competenze linguistiche come plus\n\n• Abile nella conduzione di attività quali sport, arte, teatro, danza e programmi di leadership\n\n• Dimostra leadership, un atteggiamento positivo e la capacità di mantenere la calma sotto stress\n\n• Creativo, flessibile e un forte giocatore di squadra con un'elevata capacità di carico di lavoro\n\n• Esperienza di lavoro in ambienti multiculturali\n\n• Comoda esibizione sul palco o davanti a gruppi\n\nCOME CANDIDARSI\n\nVi preghiamo di inviarci la vostra candidatura completa (CV, lettera di presentazione, diplomi e certificati) tramite il nostro sito web https://www.beausoleil.ch/careers.\n\nLa data di chiusura è il 1 marzo 2027. I colloqui si svolgeranno tramite Teams.\n\nIl College Alpin Beau Soleil si impegna a salvaguardare e promuovere il benessere dei bambini e dei giovani. Prima dell'appuntamento è richiesto il controllo della polizia.",
+        "en": "From 28th June to 1st August 2027\n\nAt Beau Soleil, our Summer Camp is huge fun! We welcome children aged 8 to 17 from around the world to an exceptional environment where they are challenged, encouraged and supported through a wide range of activities and experiences. Beau Soleil Summer Camp is the experience of a lifetime where international friendships are born and participant’s self-confidence is developed. Key to our success are the people we employ!\n\nYOUR MISSION\n\nOur summer camp staff are enthusiastic, happy, motivated and above all, have a desire to share their spirit of fun with the children at camp. Monitors lead and share with children a huge variety of fun activities, all set in the spectacular surroundings of the Swiss Alps. Our monitors are role models for our campers, creating a friendly, warm and safe environment at camp and contributing their energy and sense of fun to ensure a happy and energetic atmosphere.\n\nYOUR RESPONSABILITIES\n\n• Ensure campers’ safety and well-being during activities\n\n• Take full responsibility for 10-12 campers, ensuring their safety and well-being\n\n• Plan and lead recreational, on-campus, and offcampus activities\n\n• Provide 24/7 care, emotional support, and guidance for campers\n\n• Assist campers, resolve conflicts, and promote positive interactions\n\n• Enforce camp rules and safety guidelines\n\n• Act as the main contact for families, addressing concerns directly\n\n• Communicate with campers, parents, and staff about schedules and concerns\n\n• Respond calmly and effectively in emergencies\n\nYOUR PROFILE\n\n• Minimum age of 20, with EU citizenship or Swiss residency\n\n• At least 2 years of experience supervising and entertaining children/teens (8-17 years old)\n\n• Fluent in English, with additional language skills as a plus\n\n• Skilled in leading activities such as sports, arts, drama, dance, and leadership programs\n\n• Demonstrates leadership, a positive attitude, and the ability to remain calm under stress\n\n• Creative, flexible, and a strong team player with a high workload capacity\n\n• Experience working in multicultural environments\n\n• Comfortable performing on stage or in front of groups\n\nHOW TO APPLY\n\nPlease send us your complete application (CV, covering letter, diplomas and certificates) via our website https://www.beausoleil.ch/careers .\n\nThe closing date is 1 March 2027 . Interviews will take place via Teams.\n\nCollege Alpin Beau Soleil is committed to safeguarding and promoting the welfare of children and young people. Police check is required prior to appointment.",
+        "de": "Vom 28. Juni bis 1. August 2027\n\nBei Beau Soleil macht unser Sommercamp riesigen Spaß! Wir begrüßen Kinder im Alter von 8 bis 17 Jahren aus aller Welt in einer außergewöhnlichen Umgebung, in der sie durch eine Vielzahl von Aktivitäten und Erfahrungen herausgefordert, ermutigt und unterstützt werden. Das Beau Soleil Summer Camp ist das Erlebnis ihres Lebens, in dem internationale Freundschaften entstehen und das Selbstvertrauen der Teilnehmer gewachsen ist. Der Schlüssel zu unserem Erfolg sind die Menschen, die wir beschäftigen!\n\nDEINE MISSION\n\nUnser Personal im Sommercamp ist begeistert, glücklich, motiviert und vor allem das Bedürfnis, ihren Spaßgeist mit den Kindern im Camp zu teilen. Wachmannen leiten und teilen mit Kindern eine große Vielfalt an spaßigen Aktivitäten, die alle in der spektakulären Umgebung der Schweizer Alpen stattfinden. Unsere Monitore sind Vorbilder für unsere Camper, schaffen eine freundliche, warme und sichere Umgebung im Camp und bringen ihre Energie und ihren Spaß ein, um eine fröhliche und energiegeladene Atmosphäre zu gewährleisten.\n\nIHRE VERANTWORTUNG\n\n• Sicherstellen Sie die Sicherheit und das Wohlbefinden der Camper während der Aktivitäten\n\n• Übernimm die volle Verantwortung für 10–12 Camper und sichere deren Sicherheit und ihr Wohlbefinden\n\n• Planen und leiten Sie Freizeitaktivitäten sowie Aktivitäten auf dem Campus und außerhalb des Campus\n\n• Bieten Sie Campern rund um die Uhr Betreuung, emotionale Unterstützung und Anleitung\n\n• Unterstützen Sie Camper, lösen Sie Konflikte und fördern Sie positive Interaktionen\n\n• Setzen Sie die Campregeln und Sicherheitsrichtlinien durch\n\n• Als Hauptansprechpartner für Familien fungieren und Anliegen direkt ansprechen\n\n• Kommunizieren Sie mit Campern, Eltern und Mitarbeitern über Zeitpläne und Bedenken\n\n• Reagieren Sie in Notfällen ruhig und effektiv\n\nIHR PROFIL\n\n• Mindestalter 20 Jahre, EU-Staatsbürgerschaft oder Schweizer Wohnsitz\n\n• Mindestens 2 Jahre Erfahrung in der Betreuung und Unterhaltung von Kindern/Jugendlichen (8–17 Jahre)\n\n• Fließende Englischkenntnisse, zusätzliche Sprachkenntnisse von Vorteil\n\n• Erfahren in der Leitung von Aktivitäten wie Sport, Kunst, Theater, Tanz und Führungsprogrammen\n\n• Zeigt Führungsqualitäten, eine positive Einstellung und die Fähigkeit, unter Stress ruhig zu bleiben\n\n• Kreativ, flexibel und ein starker Teamplayer mit hoher Arbeitsbelastung\n\n• Erfahrung in der Arbeit in multikulturellen Umgebungen\n\n• Bequemes Auftreten auf der Bühne oder vor Gruppen\n\nSo bewerben Sie sich\n\nBitte senden Sie uns Ihre vollständige Bewerbung (Lebenslauf, Anschreiben, Diplome und Zertifikate) über unsere Website https://www.beausoleil.ch/careers.\n\nEinsendeschluss ist der 1. März 2027. Vorstellungsgespräche finden über Teams statt.\n\nDas College Alpin Beau Soleil setzt sich dafür ein, das Wohlergehen von Kindern und Jugendlichen zu schützen und zu fördern. Eine polizeiliche Überprüfung ist vor der Terminvereinbarung erforderlich.",
+        "fr": "Du 28 juin au 1er août 2027\n\nÀ Beau Soleil, notre camp d'été est un immense divertissement ! Nous accueillons des enfants de 8 à 17 ans du monde entier dans un environnement exceptionnel où ils sont mis au défi, encouragés et soutenus à travers une large gamme d'activités et d'expériences. Le camp d'été Beau Soleil est une expérience unique dans la vie où naissent des amitiés internationales et où la confiance en soi des participants se développe. La clé de notre réussite réside dans les personnes que nous employons !\n\nVOTRE MISSION\n\nLe personnel de notre camp d'été est enthousiaste, heureux, motivé et, surtout, désireux de partager son esprit de plaisir avec les enfants du camp. Les moniteurs dirigent et partagent avec les enfants une grande variété d'activités ludiques, le tout dans le cadre spectaculaire des Alpes suisses. Nos moniteurs sont des modèles pour nos campeurs, créant un environnement convivial, chaleureux et sûr au camp et apportant leur énergie et leur sens du plaisir pour garantir une atmosphère heureuse et énergique.\n\nVOS RESPONSABILITÉS\n\n• Assurer la sécurité et le bien-être des campeurs pendant les activités\n\n• Assumez l'entière responsabilité des 10 à 12 campeurs, en veillant à leur sécurité et à leur bien-être\n\n• Planifier et diriger des activités récréatives, sur le campus et hors campus\n\n• Fournir des soins 24h/24 et 7j/7, un soutien émotionnel et des conseils aux campeurs\n\n• Aider les campeurs, résoudre les conflits et promouvoir les interactions positives\n\n• Appliquer les règles du camp et les consignes de sécurité\n\n• Agir en tant que contact principal pour les familles, en répondant directement aux préoccupations\n\n• Communiquer avec les campeurs, les parents et le personnel au sujet des horaires et des préoccupations\n\n• Répondre calmement et efficacement aux situations d’urgence\n\nVOTRE PROFIL\n\n• Âge minimum de 20 ans, avec citoyenneté européenne ou résidence suisse\n\n• Au moins 2 ans d'expérience dans l'encadrement et le divertissement d'enfants/adolescents (8-17 ans)\n\n• Fluent en anglais, avec des compétences linguistiques supplémentaires en plus\n\n• Compétent dans la direction d'activités telles que les sports, les arts, le théâtre, la danse et les programmes de leadership\n\n• Fait preuve de leadership, d’une attitude positive et de la capacité à rester calme sous le stress\n\n• Créatif, flexible et fort esprit d'équipe avec une capacité de charge de travail élevée\n\n• Expérience de travail dans des environnements multiculturels\n\n• À l’aise sur scène ou devant des groupes\n\nCOMMENT POSTULER\n\nMerci de nous adresser votre candidature complète (CV, lettre de motivation, diplômes et certificats) via notre site internet https://www.beausoleil.ch/careers .\n\nLa date de clôture est le 1er mars 2027 . Les entretiens se dérouleront via Teams.\n\nLe Collège Alpin Beau Soleil s'engage à sauvegarder et promouvoir le bien-être des enfants et des jeunes. Un contrôle de police est requis avant le rendez-vous."
       },
       "location": "Villars-sur-Ollon",
       "canton": "VD",
-      "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Summer-Camp-Entertainment-Coordinator/1465918833/",
+      "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Summer-Camp-Monitor/1465919533/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:19:54.110Z",
+      "crawledAt": "2026-12-24T10:25:37.367Z",
       "addressLocality": "Villars-sur-Ollon",
       "addressRegion": "VD",
       "streetAddress": "Villars-sur-Ollon",
@@ -1255,232 +1445,45 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "applyUrl": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Summer-Camp-Entertainment-Coordinator/1465918833/",
-      "jobReqId": "1465918833",
+      "applyUrl": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Summer-Camp-Monitor/1465919533/",
+      "jobReqId": "1465919533",
       "requirements": [],
       "requirementsByLocale": {
-        "fr": [
-          "Un bon joueur d'équipe avec de solides compétences en communication"
+        "it": [
+          "Almeno 2 anni di esperienza nella supervisione e nell'intrattenimento di bambini/ragazzi (8-17 anni)",
+          "Esperienza di lavoro in ambienti multiculturali"
         ]
       },
       "previousSlugs": [
-        "summer-camp-entertainment-coordinator-nord-anglia-villars-sur-ollon"
+        "summer-camp-monitor-nord-anglia-villars-sur-ollon"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "summer-camp-entertainment-coordinator-nord-anglia-villars-sur-ollon"
+          "summer-camp-monitor-nord-anglia-villars-sur-ollon"
         ],
         "de": [
-          "summer-camp-entertainment-coordinator-nord-anglia-villars-sur-ollon"
+          "summer-camp-monitor-nord-anglia-villars-sur-ollon"
         ],
         "fr": [
-          "summer-camp-entertainment-coordinator-nord-anglia-villars-sur-ollon"
+          "summer-camp-monitor-nord-anglia-villars-sur-ollon"
         ]
       },
-      "firstSeenAt": "2026-12-15T10:34:42.789Z",
-      "salaryMin": 51000,
-      "salaryMax": 94500,
+      "firstSeenAt": "2026-12-15T10:34:42.765Z",
+      "salaryMin": 54500,
+      "salaryMax": 87500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51000,
-          "maxValue": 94500,
+          "minValue": 54500,
+          "maxValue": 87500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:19:54.110Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "nord-anglia-14f7875a4de8",
-      "slug": "genitore-domestico-part-time-nord-anglia-education-switzerland-geneve",
-      "slugByLocale": {
-        "it": "genitore-domestico-part-time-nord-anglia-education-switzerland-geneve",
-        "en": "part-time-house-parent-nord-anglia-education-switzerland-geneve",
-        "de": "teilzeit-hauselternteil-nord-anglia-education-switzerland-geneve",
-        "fr": "parent-a-domicile-a-temps-partiel-nord-anglia-education-switzerland-geneve"
-      },
-      "company": "Nord Anglia Education Switzerland",
-      "companyKey": "nord-anglia",
-      "companyDomain": "nordangliaeducation.com",
-      "title": "Part Time House Parent",
-      "titleByLocale": {
-        "it": "Genitore domestico part-time",
-        "en": "Part Time House Parent",
-        "de": "Teilzeit-Hauselternteil",
-        "fr": "Parent à domicile à temps partiel"
-      },
-      "description": "Location: Geneva, Switzerland\n\nStart date: Janv. 26\n\nReport to: Heads of House\n\nMAIN PURPOSE OF THE ROLE\n\nHouse Parents are at the heart of our boarding community, combining warmth, flexibility, and initiative to foster a nurturing and inspiring environment. They are mentors, role models, and leaders who ensure students feel secure and supported while embracing opportunities for personal growth.\n\nThis dynamic role requires a proactive and positive approach, as House Parents lead by example—whether through participating in activities, encouraging students to discover their passions, or helping manage day-to-day operations of the boarding house. By setting the standard in enthusiasm and resilience, House Parents inspire students to thrive in all aspects of their lives.\n\nKEY RESPONSIBILITIES\n\n• Pastoral Care: Act “in loco parentis” to ensure students’ emotional, social, and physical well-being. Collaborate with the Counselling team and Health Centre to address individual needs ​​ . Staying overnight in the boarding House when on duty is an expectation.\n\n• Academic Tracking: Monitor students’ academic progress, providing guidance and support to help them achieve their goals. Liaise with teachers to address concerns and celebrate achievements ​​ .\n\n• Community Leadership: Encourage teamwork, respect, and responsibility among boarders, instilling core values and promoting a positive house culture ​​ .\n\n• Activity Involvement: Actively engage in student activities to lead by example, inspiring students to pursue their interests and develop a balanced, passionate approach to life ​​ .\n\n• Operational Support: Oversee daily logistics such as dining supervision, weekend activities, and occasional transportation, including driving students when required ​​ .\n\n• Communication: Maintain regular and open communication with parents, providing updates on their child’s well-being, academic progress, and personal development ​​ .\n\n• Crisis Management: Respond to maintenance issues, medical emergencies, or missing students using established protocols ​​​ .\n\n• Administrative Duties: Maintain accurate records and ensure all administrative tasks are handled efficiently for the smooth running of the House ​​ .\n\n• Role Modeling: Exhibit empathy, patience, and cultural sensitivity to help students from diverse backgrounds integrate and thrive ​​ .\n\nCANDIDATE PROFILE\n\n• Previous experience working with children or young people.\n\n• A proactive and positive mindset, demonstrating resilience and adaptability in a dynamic environment.\n\n• Strong organizational skills with the ability to manage administrative tasks and maintain accurate records.\n\n• Excellent interpersonal and communication skills in English. Knowledge of French is a significant asset, as it facilitates communication in a bilingual environment.\n\n• A genuine enthusiasm for boarding life, including leading and participating in student activities.\n\n• A collaborative spirit and ability to build meaningful relationships within a diverse team and student body.\n\n• A valid driving license, as occasional transportation of students is expected.\n\n• A proactive attitude toward personal and professional development.\n\nYou are an energetic, enthusiastic, team player, but also resistant to pressure and well organised. You have a good sense of humour and believe in positive and respectful relationships. You have excellent interpersonal skills, especially with students. Your level of English is excellent. Experience in working with children and young people is a prerequisite. You will be exhausted at the end of the day, but the rewards will be extraordinary!\n\nWHY JOIN US?\n\nBe part of a vibrant international community in a stunning location.\n\nEnjoy access to a wide range of professional development opportunities and cultural activities.\n\nBenefit from on-campus accommodation and amenities.\n\nMake a lasting impact on students’ lives while advancing your career in an environment that values positivity, initiative, and care.\n\nTERM AND CONDITION\n\nAs a Part-time House Parent, you work one day per week and one weekend every other week. Accommodation and meals in a Boarding House will be provided when on duty. You need to have your own accommodation for your days off. Please note that applications are open to European citizens or holders of a Swiss work permit.\n\nESSENTIAL INFORMATION\n\nIt is important that the post holder is always aware of Child Protection guidelines and observes a professional distance from students whilst still developing effective working and caring relationships.\n\nYou understand and embrace the importance of diversity and inclusion and stand against discrimination in any form. Background investigations and reference checks for the past ten years will be conducted during the selection process.\n\nWHO WE ARE\n\nCollège du Léman is one of Switzerland’s most prestigious international day and boarding schools, located on the edge of Lake Geneva in view of the Swiss Alps. Collège du Léman is a member of the Nord Anglia family of more than 80 schools worldwide.\n\nAt Collège du Léman, we shape generations that harness differences, changing our world for the better, and are proud of our “RISE” (Respect, Internationalism, Spirit and Excellence) values.\n\nWe are a truly international community of more than 120 different nationalities. These come together on a green, village-like campus covering 8 hectares. Students follow national and international curricula, with English, French and Bilingual programmes offered.",
-      "descriptionByLocale": {
-        "it": "Luogo: Ginevra, Svizzera\n\nData di inizio: gennaio. 26\n\nRiportare a: Capi Camera\n\nSCOPO PRINCIPALE DEL RUOLO\n\nGli House Parents sono il cuore della nostra comunità, unendo calore, flessibilità e iniziativa per promuovere un ambiente stimolante e stimolante. Sono mentori, modelli di ruolo e leader che garantiscono che gli studenti si sentano sicuri e supportati mentre colgono opportunità di crescita personale.\n\nQuesto ruolo dinamico richiede un approccio proattivo e positivo, poiché gli House Parents danno l'esempio, sia attraverso la partecipazione alle attività, incoraggiando gli studenti a scoprire le loro passioni o aiutando a gestire le operazioni quotidiane della pensione. Definendo lo standard di entusiasmo e resilienza, House Parents ispira gli studenti a prosperare in tutti gli aspetti della loro vita.\n\nRESPONSABILITÀ CHIAVE\n\n• Cura pastorale: agire “in loco parentis” per garantire il benessere emotivo, sociale e fisico degli studenti. Collaborare con il team di consulenza e il Centro sanitario per affrontare le esigenze individuali. Pernottamento in pensione durante il servizio è un'aspettativa.\n\n• Monitoraggio accademico: monitora i progressi accademici degli studenti, fornendo guida e supporto per aiutarli a raggiungere i loro obiettivi. Collaborare con gli insegnanti per affrontare le preoccupazioni e celebrare i risultati.\n\n• Leadership della comunità: incoraggiare il lavoro di squadra, il rispetto e la responsabilità tra i pensionanti, instillando valori fondamentali e promuovendo una cultura domestica positiva.\n\n• Coinvolgimento nelle attività: impegnarsi attivamente nelle attività degli studenti per dare l'esempio, ispirando gli studenti a perseguire i propri interessi e sviluppare un approccio equilibrato e appassionato alla vita.\n\n• Supporto operativo: supervisionare la logistica quotidiana come la supervisione dei pasti, le attività del fine settimana e i trasporti occasionali, inclusa la guida degli studenti quando richiesto.\n\n• Comunicazione: mantenere una comunicazione regolare e aperta con i genitori, fornendo aggiornamenti sul benessere dei propri figli, sui progressi accademici e sullo sviluppo personale.\n\n• Gestione delle crisi: rispondi a problemi di manutenzione, emergenze mediche o studenti dispersi utilizzando protocolli consolidati.\n\n• Doveri amministrativi: mantenere registri accurati e garantire che tutte le attività amministrative siano gestite in modo efficiente per il buon funzionamento della Camera.\n\n• Modellazione dei ruoli: mostrare empatia, pazienza e sensibilità culturale per aiutare gli studenti provenienti da contesti diversi a integrarsi e prosperare.\n\nPROFILO DEL CANDIDATO\n\n• Precedenti esperienze di lavoro con bambini o giovani.\n\n• Una mentalità proattiva e positiva, che dimostra resilienza e adattabilità in un ambiente dinamico.\n\n• Forti capacità organizzative con la capacità di gestire attività amministrative e mantenere registri accurati.\n\n• Eccellenti capacità interpersonali e comunicative in inglese. La conoscenza del francese è una risorsa significativa, poiché facilita la comunicazione in un ambiente bilingue.\n\n• Un autentico entusiasmo per la vita in convitto, compreso guidare e partecipare alle attività studentesche.\n\n• Uno spirito collaborativo e la capacità di costruire relazioni significative all'interno di un team e di un corpo studentesco diversificato.\n\n• Una patente di guida valida, poiché ci si aspetta il trasporto occasionale degli studenti.\n\n• Un atteggiamento proattivo verso lo sviluppo personale e professionale.\n\nSei una persona energica, entusiasta, impegnata in squadra, ma anche resistente alla pressione e ben organizzata. Hai un buon senso dell'umorismo e credi in relazioni positive e rispettose. Hai ottime capacità interpersonali, soprattutto con gli studenti. Il tuo livello di inglese è eccellente. L'esperienza nel lavorare con bambini e giovani è un prerequisito. Alla fine della giornata sarai esausto, ma le ricompense saranno straordinarie!\n\nPERCHÉ UNIRSI A NOI?\n\nFai parte di una vivace comunità internazionale in una location splendida.\n\nGoditi l'accesso a un'ampia gamma di opportunità di sviluppo professionale e attività culturali.\n\nBeneficia di alloggi e servizi all'interno del campus.\n\nOttieni un impatto duraturo sulla vita degli studenti mentre fai avanzare la tua carriera in un ambiente che valorizza la positività, l'iniziativa e l'attenzione.\n\nTERMINE E CONDIZIONI\n\nIn qualità di genitore domestico part-time, lavori un giorno alla settimana e un fine settimana a settimane alterne. Durante il servizio verranno forniti vitto e alloggio in una pensione. Devi avere il tuo alloggio per i tuoi giorni liberi. Si prega di notare che le candidature sono aperte ai cittadini europei o titolari di un permesso di lavoro svizzero.\n\nINFORMAZIONI ESSENZIALI\n\nÈ importante che il titolare del posto sia sempre a conoscenza delle linee guida sulla protezione dell'infanzia e osservi una distanza professionale dagli studenti pur sviluppando rapporti di lavoro e di assistenza efficaci.\n\nComprendi e accetti l'importanza della diversità e dell'inclusione e ti opponi alla discriminazione in qualsiasi forma. Durante il processo di selezione verranno condotte indagini di background e controlli delle referenze degli ultimi dieci anni.\n\nCHI SIAMO\n\nIl Collège du Léman è uno dei collegi e dei collegi internazionali più prestigiosi della Svizzera, situato sulle rive del Lago di Ginevra in vista delle Alpi svizzere. Il Collège du Léman è membro della famiglia Nord Anglia di oltre 80 scuole in tutto il mondo.\n\nAl Collège du Léman formiamo generazioni che sfruttano le differenze, cambiando il nostro mondo in meglio, e siamo orgogliosi dei nostri valori \"RISE\" (Rispetto, Internazionalismo, Spirito ed Eccellenza).\n\nSiamo una comunità davvero internazionale composta da oltre 120 nazionalità diverse. Questi si riuniscono in un campus verde, simile a un villaggio, che copre 8 ettari. Gli studenti seguono curricula nazionali e internazionali, con programmi offerti in inglese, francese e bilingue.",
-        "en": "Location: Geneva, Switzerland\n\nStart date: Janv. 26\n\nReport to: Heads of House\n\nMAIN PURPOSE OF THE ROLE\n\nHouse Parents are at the heart of our boarding community, combining warmth, flexibility, and initiative to foster a nurturing and inspiring environment. They are mentors, role models, and leaders who ensure students feel secure and supported while embracing opportunities for personal growth.\n\nThis dynamic role requires a proactive and positive approach, as House Parents lead by example—whether through participating in activities, encouraging students to discover their passions, or helping manage day-to-day operations of the boarding house. By setting the standard in enthusiasm and resilience, House Parents inspire students to thrive in all aspects of their lives.\n\nKEY RESPONSIBILITIES\n\n• Pastoral Care: Act “in loco parentis” to ensure students’ emotional, social, and physical well-being. Collaborate with the Counselling team and Health Centre to address individual needs ​​ . Staying overnight in the boarding House when on duty is an expectation.\n\n• Academic Tracking: Monitor students’ academic progress, providing guidance and support to help them achieve their goals. Liaise with teachers to address concerns and celebrate achievements ​​ .\n\n• Community Leadership: Encourage teamwork, respect, and responsibility among boarders, instilling core values and promoting a positive house culture ​​ .\n\n• Activity Involvement: Actively engage in student activities to lead by example, inspiring students to pursue their interests and develop a balanced, passionate approach to life ​​ .\n\n• Operational Support: Oversee daily logistics such as dining supervision, weekend activities, and occasional transportation, including driving students when required ​​ .\n\n• Communication: Maintain regular and open communication with parents, providing updates on their child’s well-being, academic progress, and personal development ​​ .\n\n• Crisis Management: Respond to maintenance issues, medical emergencies, or missing students using established protocols ​​​ .\n\n• Administrative Duties: Maintain accurate records and ensure all administrative tasks are handled efficiently for the smooth running of the House ​​ .\n\n• Role Modeling: Exhibit empathy, patience, and cultural sensitivity to help students from diverse backgrounds integrate and thrive ​​ .\n\nCANDIDATE PROFILE\n\n• Previous experience working with children or young people.\n\n• A proactive and positive mindset, demonstrating resilience and adaptability in a dynamic environment.\n\n• Strong organizational skills with the ability to manage administrative tasks and maintain accurate records.\n\n• Excellent interpersonal and communication skills in English. Knowledge of French is a significant asset, as it facilitates communication in a bilingual environment.\n\n• A genuine enthusiasm for boarding life, including leading and participating in student activities.\n\n• A collaborative spirit and ability to build meaningful relationships within a diverse team and student body.\n\n• A valid driving license, as occasional transportation of students is expected.\n\n• A proactive attitude toward personal and professional development.\n\nYou are an energetic, enthusiastic, team player, but also resistant to pressure and well organised. You have a good sense of humour and believe in positive and respectful relationships. You have excellent interpersonal skills, especially with students. Your level of English is excellent. Experience in working with children and young people is a prerequisite. You will be exhausted at the end of the day, but the rewards will be extraordinary!\n\nWHY JOIN US?\n\nBe part of a vibrant international community in a stunning location.\n\nEnjoy access to a wide range of professional development opportunities and cultural activities.\n\nBenefit from on-campus accommodation and amenities.\n\nMake a lasting impact on students’ lives while advancing your career in an environment that values positivity, initiative, and care.\n\nTERM AND CONDITION\n\nAs a Part-time House Parent, you work one day per week and one weekend every other week. Accommodation and meals in a Boarding House will be provided when on duty. You need to have your own accommodation for your days off. Please note that applications are open to European citizens or holders of a Swiss work permit.\n\nESSENTIAL INFORMATION\n\nIt is important that the post holder is always aware of Child Protection guidelines and observes a professional distance from students whilst still developing effective working and caring relationships.\n\nYou understand and embrace the importance of diversity and inclusion and stand against discrimination in any form. Background investigations and reference checks for the past ten years will be conducted during the selection process.\n\nWHO WE ARE\n\nCollège du Léman is one of Switzerland’s most prestigious international day and boarding schools, located on the edge of Lake Geneva in view of the Swiss Alps. Collège du Léman is a member of the Nord Anglia family of more than 80 schools worldwide.\n\nAt Collège du Léman, we shape generations that harness differences, changing our world for the better, and are proud of our “RISE” (Respect, Internationalism, Spirit and Excellence) values.\n\nWe are a truly international community of more than 120 different nationalities. These come together on a green, village-like campus covering 8 hectares. Students follow national and international curricula, with English, French and Bilingual programmes offered.",
-        "de": "Ort: Genf, Schweiz\n\nStartdatum: Janv. 26\n\nBericht an: Hausoberhäupter\n\nHAUPTZWECK DER ROLLE\n\nHauseltern sind das Herzstück unserer Internatsgemeinschaft und vereinen Herzlichkeit, Flexibilität und Initiative, um ein fürsorgliches und inspirierendes Umfeld zu schaffen. Sie sind Mentoren, Vorbilder und Führungskräfte, die dafür sorgen, dass sich die Schüler sicher und unterstützt fühlen und gleichzeitig Möglichkeiten für persönliches Wachstum nutzen.\n\nDiese dynamische Rolle erfordert einen proaktiven und positiven Ansatz, da die Hauseltern mit gutem Beispiel vorangehen – sei es durch die Teilnahme an Aktivitäten, die Ermutigung der Schüler, ihre Leidenschaften zu entdecken, oder durch die Unterstützung bei der Bewältigung des täglichen Betriebs der Pension. Indem sie Maßstäbe in Sachen Begeisterung und Belastbarkeit setzen, inspirieren Hauseltern ihre Schüler dazu, in allen Aspekten ihres Lebens erfolgreich zu sein.\n\nSCHLÜSSELVERANTWORTLICHKEITEN\n\n• Seelsorge: Handeln Sie „in loco parentis“, um das emotionale, soziale und körperliche Wohlbefinden der Schüler sicherzustellen. Arbeiten Sie mit dem Beratungsteam und dem Gesundheitszentrum zusammen, um auf individuelle Bedürfnisse einzugehen. Eine Übernachtung im Boarding House während der Dienstzeit ist eine Selbstverständlichkeit.\n\n• Akademische Verfolgung: Überwachen Sie den akademischen Fortschritt der Studierenden und bieten Sie ihnen Anleitung und Unterstützung, um ihnen beim Erreichen ihrer Ziele zu helfen. Nehmen Sie Kontakt zu Lehrern auf, um Bedenken anzusprechen und Erfolge zu feiern.\n\n• Gemeinschaftsführung: Fördern Sie Teamarbeit, Respekt und Verantwortung unter den Mietern, vermitteln Sie Grundwerte und fördern Sie eine positive Hauskultur.\n\n• Einbindung von Aktivitäten: Beteiligen Sie sich aktiv an Aktivitäten der Schüler, um mit gutem Beispiel voranzugehen und die Schüler dazu zu inspirieren, ihre Interessen zu verfolgen und eine ausgewogene, leidenschaftliche Einstellung zum Leben zu entwickeln.\n\n• Operative Unterstützung: Überwachen Sie die tägliche Logistik, wie z. B. die Aufsicht über das Essen, Wochenendaktivitäten und gelegentliche Transporte, bei Bedarf auch das Fahren von Schülern.\n\n• Kommunikation: Pflege regelmäßigen und offenen Kontakt mit den Eltern und geben Sie Updates über das Wohlbefinden, den schulischen Fortschritt und die persönliche Entwicklung ihres Kindes.\n\n• Krisenmanagement: Reagieren Sie auf Wartungsprobleme, medizinische Notfälle oder fehlende Studierende nach etablierten Protokollen.\n\n• Verwaltungsaufgaben: Führen Sie genaue Aufzeichnungen und stellen Sie sicher, dass alle administrativen Aufgaben effizient erledigt werden, um den reibungslosen Betrieb des Hauses zu gewährleisten.\n\n• Vorbild: Zeige Empathie, Geduld und kulturelle Sensibilität, um Schülerinnen und Schüler aus unterschiedlichen Hintergründen zu helfen, sich zu integrieren und zu gedeihen.\n\nKANDIDATENPROFIL\n\n• Vorkenntnisse in der Arbeit mit Kindern oder Jugendlichen.\n\n• Eine proaktive und positive Denkweise, die in einem dynamischen Umfeld Belastbarkeit und Anpassungsfähigkeit unter Beweis stellt.\n\n• Starke organisatorische Fähigkeiten mit der Fähigkeit, Verwaltungsaufgaben zu verwalten und genaue Aufzeichnungen zu führen.\n\n• Ausgezeichnete zwischenmenschliche und kommunikative Fähigkeiten in Englisch. Französischkenntnisse sind von großem Vorteil, da sie die Kommunikation in einem zweisprachigen Umfeld erleichtern.\n\n• Eine echte Begeisterung für das Leben im Internat, einschließlich der Leitung und Teilnahme an studentischen Aktivitäten.\n\n• Ein kooperativer Geist und die Fähigkeit, bedeutungsvolle Beziehungen innerhalb eines vielfältigen Teams und einer vielfältigen Studierendenschaft aufzubauen.\n\n• Ein gültiger Führerschein, da gelegentlicher Transport von Schülern erwartet wird.\n\n• Eine proaktive Haltung zur persönlichen und beruflichen Entwicklung.\n\nDu bist ein energiegeladener, enthusiastischer Teamplayer, aber auch widerstandsfähig gegen Druck und gut organisiert. Du hast einen guten Sinn für Humor und glaubst an positive und respektvolle Beziehungen. Du hast ausgezeichnete zwischenmenschliche Fähigkeiten, besonders im Umgang mit Schülern. Dein Englischniveau ist ausgezeichnet. Erfahrung im Umgang mit Kindern und Jugendlichen ist eine Voraussetzung. Am Ende des Tages wirst du erschöpft sein, aber die Belohnungen werden außergewöhnlich sein!\n\nWARUM DICH UNS ANSCHLIEẞEN?\n\nWerden Sie Teil einer lebendigen internationalen Gemeinschaft an einer atemberaubenden Lage.\n\nGenießen Sie Zugang zu einer Vielzahl von Möglichkeiten zur beruflichen Weiterbildung und kulturellen Aktivitäten.\n\nProfitieren Sie von Unterkünften und Annehmlichkeiten auf dem Campus.\n\nMachen Sie einen nachhaltigen Einfluss auf das Leben der Studierenden und bringen Sie Ihre Karriere in einem Umfeld voran, das Positivität, Initiative und Fürsorge wertschätzt.\n\nDAUER UND BEDINGUNG\n\nAls Teilzeit-Hauselternteil arbeiten Sie einen Tag pro Woche und ein Wochenende alle zwei Wochen. Unterkunft und Mahlzeiten in einem Boarding House werden während des Dienstes bereitgestellt. Für Ihre freien Tage benötigen Sie eine eigene Unterkunft. Bitte beachten Sie, dass Anträge für europäische Staatsbürger oder Inhaber einer Schweizer Arbeitserlaubnis offenstehen.\n\nWESENTLICHE INFORMATIONEN\n\nEs ist wichtig, dass sich der Stelleninhaber stets über die Richtlinien zum Schutz von Kindern im Klaren ist und eine professionelle Distanz zu den Studierenden wahrt, während er gleichzeitig effektive Arbeits- und Fürsorgebeziehungen aufbaut.\n\nSie verstehen und akzeptieren die Bedeutung von Vielfalt und Inklusion und stellen sich gegen Diskriminierung in jeglicher Form. Im Rahmen des Auswahlverfahrens werden Hintergrundrecherchen und Referenzprüfungen der letzten zehn Jahre durchgeführt.\n\nWER WIR SIND\n\nDas Collège du Léman ist eine der renommiertesten internationalen Tages- und Internatsschulen der Schweiz und liegt am Rande des Genfersees mit Blick auf die Schweizer Alpen. Das Collège du Léman ist Mitglied der Nord Anglia-Familie von mehr als 80 Schulen weltweit.\n\nAm Collège du Léman prägen wir Generationen, die Unterschiede nutzen, unsere Welt zum Besseren verändern und sind stolz auf unsere „RISE“-Werte (Respekt, Internationalismus, Geist und Exzellenz).\n\nWir sind eine wirklich internationale Gemeinschaft mit mehr als 120 verschiedenen Nationalitäten. Diese vereinen sich auf einem grünen, dörflichen Campus von 8 Hektar. Die Studierenden folgen nationalen und internationalen Lehrplänen, wobei Englisch, Französisch und zweisprachige Programme angeboten werden.",
-        "fr": "Lieu : Genève, Suisse\n\nDate de début : janvier. 26\n\nRendre compte aux : chefs de maison\n\nOBJECTIF PRINCIPAL DU RÔLE\n\nLes House Parents sont au cœur de notre communauté d'internat, alliant chaleur, flexibilité et initiative pour favoriser un environnement stimulant et inspirant. Ce sont des mentors, des modèles et des leaders qui veillent à ce que les étudiants se sentent en sécurité et soutenus tout en saisissant les opportunités de croissance personnelle.\n\nCe rôle dynamique nécessite une approche proactive et positive, dans la mesure où les House Parents montrent l'exemple, que ce soit en participant à des activités, en encourageant les étudiants à découvrir leurs passions ou en aidant à gérer les opérations quotidiennes de la pension. En établissant la norme en matière d'enthousiasme et de résilience, les House Parents inspirent les étudiants à s'épanouir dans tous les aspects de leur vie.\n\nPRINCIPALES RESPONSABILITÉS\n\n• Pastorale : Agir « in loco parentis » pour assurer le bien-être émotionnel, social et physique des élèves. Collaborer avec l'équipe de conseil et le centre de santé pour répondre aux besoins individuels. Passer la nuit à la pension pendant le service est une attente.\n\n• Suivi académique : suivez les progrès académiques des étudiants, en leur fournissant des conseils et un soutien pour les aider à atteindre leurs objectifs. Assurer la liaison avec les enseignants pour répondre aux préoccupations et célébrer les réalisations.\n\n• Leadership communautaire : encourager le travail d'équipe, le respect et la responsabilité parmi les pensionnaires, en inculquant des valeurs fondamentales et en promouvant une culture d'entreprise positive.\n\n• Implication dans les activités : Participer activement aux activités des étudiants pour montrer l'exemple, en inspirant les étudiants à poursuivre leurs intérêts et à développer une approche équilibrée et passionnée de la vie.\n\n• Soutien opérationnel : Superviser la logistique quotidienne telle que la supervision des repas, les activités du week-end et le transport occasionnel, y compris conduire les étudiants lorsque cela est nécessaire.\n\n• Communication : Maintenez une communication régulière et ouverte avec les parents, en leur fournissant des mises à jour sur le bien-être de leur enfant, ses progrès scolaires et son développement personnel.\n\n• Gestion de crise : Intervenir en cas de maintenance, d'urgences médicales ou d'élèves disparus selon les protocoles établis.\n\n• Tâches administratives : Tenir des registres précis et veiller à ce que toutes les tâches administratives soient gérées efficacement pour assurer le bon fonctionnement de la Chambre.\n\n• Modèle de rôle : faites preuve d'empathie, de patience et de sensibilité culturelle pour aider les étudiants issus de divers horizons à s'intégrer et à s'épanouir.\n\nPROFIL DU CANDIDAT\n\n• Expérience préalable de travail avec des enfants ou des jeunes.\n\n• Un état d'esprit proactif et positif, faisant preuve de résilience et d'adaptabilité dans un environnement dynamique.\n\n• Solides compétences organisationnelles avec la capacité de gérer des tâches administratives et de tenir des registres précis.\n\n• Excellentes compétences interpersonnelles et de communication en anglais. La connaissance du français est un atout majeur, car elle facilite la communication dans un environnement bilingue.\n\n• Un véritable enthousiasme pour la vie en internat, y compris la direction et la participation aux activités étudiantes.\n\n• Un esprit de collaboration et la capacité à construire des relations significatives au sein d'une équipe et d'un corps étudiant diversifié.\n\n• Un permis de conduire valide, car le transport occasionnel des élèves est attendu.\n\n• Une attitude proactive envers le développement personnel et professionnel.\n\nVous êtes une personne énergique, enthousiaste, travailleur d'équipe, mais aussi résistante à la pression et bien organisée. Vous avez un bon sens de l'humour et croyez en des relations positives et respectueuses. Vous avez d'excellentes compétences interpersonnelles, surtout avec les élèves. Votre niveau d'anglais est excellent. L'expérience de travail avec les enfants et les jeunes est une condition préalable. Vous serez épuisé à la fin de la journée, mais les récompenses seront extraordinaires !\n\nPOURQUOI NOUS REJOINDRE?\n\nFaites partie d'une communauté internationale dynamique dans un lieu magnifique.\n\nProfitez d'un large éventail d'opportunités de développement professionnel et d'activités culturelles.\n\nProfitez de l'hébergement et des équipements sur le campus.\n\nLaissez un impact durable sur la vie des étudiants tout en faisant progresser votre carrière dans un environnement qui valorise la positivité, l'initiative et l'attention.\n\nTERME ET CONDITION\n\nEn tant que parent au foyer à temps partiel, vous travaillez un jour par semaine et un week-end toutes les deux semaines. L'hébergement et les repas dans une pension seront fournis pendant le service. Vous devez disposer de votre propre logement pour vos jours de congé. Veuillez noter que les candidatures sont ouvertes aux citoyens européens ou aux titulaires d'un permis de travail suisse.\n\nINFORMATIONS ESSENTIELLES\n\nIl est important que le titulaire du poste soit toujours au courant des directives de protection de l'enfance et observe une distance professionnelle avec les étudiants tout en développant des relations de travail et d'attention efficaces.\n\nVous comprenez et acceptez l’importance de la diversité et de l’inclusion et vous vous opposez à toute forme de discrimination. Des enquêtes sur les antécédents et des vérifications des références des dix dernières années seront effectuées au cours du processus de sélection.\n\nQUI NOUS SOMMES\n\nLe Collège du Léman est l’un des externats et internats internationaux les plus prestigieux de Suisse, situé au bord du lac Léman avec vue sur les Alpes suisses. Le Collège du Léman est membre de la famille Nord Anglia qui compte plus de 80 écoles dans le monde.\n\nAu Collège du Léman, nous façonnons des générations qui exploitent les différences, changeant notre monde pour le meilleur, et sommes fiers de nos valeurs « RISE » (Respect, Internationalisme, Esprit et Excellence).\n\nNous sommes une communauté véritablement internationale de plus de 120 nationalités différentes. Ces programmes se réunissent sur un campus vert, semblable à un village, couvrant 8 hectares. Les étudiants suivent des programmes nationaux et internationaux, avec des programmes en anglais, français et bilingues proposés."
-      },
-      "location": "Geneva",
-      "canton": "GE",
-      "url": "https://careers.nordanglia.com/job/Geneva-Part-Time-House-Parent/1465990133/",
-      "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:19:54.094Z",
-      "addressLocality": "Genève",
-      "addressRegion": "GE",
-      "streetAddress": "Rue de l'Hôtel-de-Ville 2",
-      "postalCode": "1201",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Istruzione",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Istruzione / Scuole internazionali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://careers.nordanglia.com/job/Geneva-Part-Time-House-Parent/1465990133/",
-      "jobReqId": "1465990133",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "La conoscenza del francese è una risorsa significativa, poiché facilita la comunicazione in un ambiente bilingue.",
-          "L'esperienza nel lavorare con bambini e giovani è un prerequisito.",
-          "Gli studenti seguono curricula nazionali e internazionali, con programmi offerti in inglese, francese e bilingue."
-        ],
-        "fr": [
-          "Communication :",
-          "Excellentes compétences interpersonnelles et de communication en anglais.",
-          "La connaissance du français est un atout majeur, car elle facilite la communication dans un environnement bilingue.",
-          "Vous avez d'excellentes compétences interpersonnelles, surtout avec les élèves.",
-          "Votre niveau d'anglais est excellent."
-        ]
-      },
-      "previousSlugsByLocale": {
-        "en": [
-          "part-time-house-parent-nord-anglia-geneva"
-        ],
-        "it": [
-          "part-time-house-parent-nord-anglia-geneva"
-        ],
-        "de": [
-          "part-time-house-parent-nord-anglia-geneva"
-        ],
-        "fr": [
-          "part-time-house-parent-nord-anglia-geneva"
-        ]
-      },
-      "previousSlugs": [
-        "part-time-house-parent-nord-anglia-geneva"
-      ],
-      "firstSeenAt": "2026-12-15T10:34:42.811Z",
-      "salaryMin": 51100,
-      "salaryMax": 94500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 51100,
-          "maxValue": 94500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:19:54.094Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "nord-anglia-c10f8babe3d8",
-      "slug": "responsabile-del-campo-estivo-residenziale-nord-anglia-education-switzerland-villars-sur-ollon",
-      "slugByLocale": {
-        "it": "responsabile-del-campo-estivo-residenziale-nord-anglia-education-switzerland-villars-sur-ollon",
-        "en": "summer-camp-head-of-residential-nord-anglia-villars-sur-ollon",
-        "de": "leiter-des-sommercamps-nord-anglia-education-switzerland-villars-sur-ollon",
-        "fr": "responsable-du-camp-d-ete-nord-anglia-education-switzerland-villars-sur-ollon"
-      },
-      "company": "Nord Anglia Education Switzerland",
-      "companyKey": "nord-anglia",
-      "companyDomain": "nordangliaeducation.com",
-      "title": "Summer Camp Head of Residential",
-      "titleByLocale": {
-        "it": "Responsabile del campo estivo residenziale",
-        "en": "Summer Camp Head of Residential",
-        "de": "Leiter des Sommercamps",
-        "fr": "Responsable du camp d'été"
-      },
-      "description": "Night Shift · 6 nights per week\n\nFrom 24th June to 9th August 2027\n\nAt Beau Soleil, our Summer Camp is huge fun! We welcome children aged 8 to 17 from around the world to an exceptional environment where they are challenged, encouraged and supported through a wide range of activities and experiences. Beau Soleil Summer Camp is the experience of a lifetime where international friendships are born and participant’s self-confidence is developed. Key to our success are the people we employ!\n\nYOUR MISSION\n\nJoin us in the Swiss Alps as Head of Residential and help campers from around the world feel at home at Beau Soleil Summer Camp. This on-site role involves night shifts from 20:00 to 08:00. You’ll oversee the boarding houses, help campers settle in and respond to welfare or behaviour concerns. You’ll work alongside the camp monitors and managers on duty, taking charge on campus from 22:00 and acting as the first point of contact until morning.\n\nYOUR RESPONSABILITIES\n\n• From 20:00 , work alongside the rest of the management team including the Heads of Camp and Heads of Sections to support evening operations and administration\n\n• From 22:00 to 08:00 , take charge on campus. Coordinate the response to overnight issues with the staff on duty and escalate emergencies to the designated Head or Deputy Head of Camp\n\n• Supervise the night nurse and liaise with them in medical emergencies\n\n• Oversee camper welfare and behaviour in the boarding houses, following the camp’s safeguarding procedures\n\n• Record significant incidents and hand over any follow-up to camp leadership\n\n• Plan room allocations with the Head of Hospitality and coordinate any room changes\n\nYOUR PROFILE\n\n• Minimum age of 25, with EU citizenship or Swiss residency\n\n• Prior experience in boarding, a residential summer camp or a similar setting\n\n• Enjoys working with children and teenagers and builds rapport in a warm, approachable way\n\n• Well organised, adaptable and comfortable working independently\n\n• Exercises sound judgement and stays calm under pressure\n\n• Communicates clearly in spoken and written English. Additional languages and experience in a multicultural setting are an advantage\n\nHOW TO APPLY\n\nPlease send us your complete application (CV, covering letter, diplomas and certificates) via our website https://www.beausoleil.ch/careers .\n\nThe closing date is 15 January 2027 . Interviews will take place via Teams.\n\nCollege Alpin Beau Soleil is committed to safeguarding and promoting the welfare of children and young people. Police check is required prior to appointment.",
-      "descriptionByLocale": {
-        "it": "Turno notturno · 6 notti a settimana\n\nDal 24 giugno al 9 agosto 2027\n\nA Beau Soleil, il nostro campo estivo è molto divertente! Diamo il benvenuto a bambini dagli 8 ai 17 anni provenienti da tutto il mondo in un ambiente eccezionale dove vengono sfidati, incoraggiati e supportati attraverso una vasta gamma di attività ed esperienze. Il Beau Soleil Summer Camp è l’esperienza di una vita in cui nascono amicizie internazionali e si sviluppa la fiducia in se stessi dei partecipanti. La chiave del nostro successo sono le persone che impieghiamo!\n\nLA TUA MISSIONE\n\nUnisciti a noi nelle Alpi svizzere come responsabile del settore residenziale e aiuta i campeggiatori di tutto il mondo a sentirsi a casa al campo estivo Beau Soleil. Questo ruolo in loco prevede turni notturni dalle 20:00 alle 08:00. Supervisionerai le pensioni, aiuterai i campeggiatori a sistemarsi e risponderai a problemi di benessere o comportamento. Lavorerai a fianco dei monitori e dei manager del campo in servizio, assumendo la responsabilità del campus dalle 22:00 e fungendo da primo punto di contatto fino al mattino.\n\nLE VOSTRE RESPONSABILITÀ\n\n• Dalle 20:00, collabora con il resto del team di gestione, compresi i capi campo e i capi sezione, per supportare le operazioni serali e l'amministrazione\n\n• Dalle 22:00 alle 08:00, prendi il controllo del campus. Coordinare la risposta ai problemi notturni con il personale in servizio e inoltrare le emergenze al capo o vice capo del campo designato\n\n• Supervisionare l'infermiera notturna e collaborare con loro in caso di emergenze mediche\n\n• Supervisionare il benessere e il comportamento dei campeggiatori nelle pensioni, seguendo le procedure di salvaguardia del campeggio\n\n• Registrare gli incidenti significativi e affidare qualsiasi follow-up alla leadership del campo\n\n• Pianifica l'assegnazione delle camere con il responsabile dell'ospitalità e coordina eventuali modifiche alle camere\n\nIL TUO PROFILO\n\n• Età minima 25 anni, con cittadinanza UE o residenza svizzera\n\n• Esperienza precedente in collegio, campo estivo residenziale o ambiente simile\n\n• Ama lavorare con bambini e adolescenti e costruisce un rapporto in modo caloroso e accessibile\n\n• Ben organizzato, adattabile e a suo agio nel lavorare in modo indipendente\n\n• Esercita un buon giudizio e mantiene la calma sotto pressione\n\n• Comunica chiaramente in inglese parlato e scritto. Lingue aggiuntive e l'esperienza in un contesto multiculturale rappresentano un vantaggio\n\nCOME CANDIDARSI\n\nVi preghiamo di inviarci la vostra candidatura completa (CV, lettera di presentazione, diplomi e certificati) tramite il nostro sito web https://www.beausoleil.ch/careers.\n\nLa data di chiusura è il 15 gennaio 2027. I colloqui si svolgeranno tramite Teams.\n\nIl College Alpin Beau Soleil si impegna a salvaguardare e promuovere il benessere dei bambini e dei giovani. Prima dell'appuntamento è richiesto il controllo della polizia.",
-        "en": "Night Shift · 6 nights per week\n\nFrom 24th June to 9th August 2027\n\nAt Beau Soleil, our Summer Camp is huge fun! We welcome children aged 8 to 17 from around the world to an exceptional environment where they are challenged, encouraged and supported through a wide range of activities and experiences. Beau Soleil Summer Camp is the experience of a lifetime where international friendships are born and participant’s self-confidence is developed. Key to our success are the people we employ!\n\nYOUR MISSION\n\nJoin us in the Swiss Alps as Head of Residential and help campers from around the world feel at home at Beau Soleil Summer Camp. This on-site role involves night shifts from 20:00 to 08:00. You’ll oversee the boarding houses, help campers settle in and respond to welfare or behaviour concerns. You’ll work alongside the camp monitors and managers on duty, taking charge on campus from 22:00 and acting as the first point of contact until morning.\n\nYOUR RESPONSABILITIES\n\n• From 20:00 , work alongside the rest of the management team including the Heads of Camp and Heads of Sections to support evening operations and administration\n\n• From 22:00 to 08:00 , take charge on campus. Coordinate the response to overnight issues with the staff on duty and escalate emergencies to the designated Head or Deputy Head of Camp\n\n• Supervise the night nurse and liaise with them in medical emergencies\n\n• Oversee camper welfare and behaviour in the boarding houses, following the camp’s safeguarding procedures\n\n• Record significant incidents and hand over any follow-up to camp leadership\n\n• Plan room allocations with the Head of Hospitality and coordinate any room changes\n\nYOUR PROFILE\n\n• Minimum age of 25, with EU citizenship or Swiss residency\n\n• Prior experience in boarding, a residential summer camp or a similar setting\n\n• Enjoys working with children and teenagers and builds rapport in a warm, approachable way\n\n• Well organised, adaptable and comfortable working independently\n\n• Exercises sound judgement and stays calm under pressure\n\n• Communicates clearly in spoken and written English. Additional languages and experience in a multicultural setting are an advantage\n\nHOW TO APPLY\n\nPlease send us your complete application (CV, covering letter, diplomas and certificates) via our website https://www.beausoleil.ch/careers .\n\nThe closing date is 15 January 2027 . Interviews will take place via Teams.\n\nCollege Alpin Beau Soleil is committed to safeguarding and promoting the welfare of children and young people. Police check is required prior to appointment.",
-        "de": "Nachtschicht · 6 Nächte pro Woche\n\nVom 24. Juni bis 9. August 2027\n\nBei Beau Soleil macht unser Sommercamp riesigen Spaß! Wir heißen Kinder im Alter von 8 bis 17 Jahren aus der ganzen Welt in einer außergewöhnlichen Umgebung willkommen, in der sie durch eine breite Palette von Aktivitäten und Erfahrungen herausgefordert, ermutigt und unterstützt werden. Das Beau Soleil Summer Camp ist die Erfahrung Ihres Lebens, bei der internationale Freundschaften entstehen und das Selbstvertrauen der Teilnehmer gestärkt wird. Der Schlüssel zu unserem Erfolg sind die Menschen, die wir beschäftigen!\n\nIHRE MISSION\n\nBegleiten Sie uns als Head of Residential in den Schweizer Alpen und helfen Sie Campern aus der ganzen Welt, sich im Beau Soleil Summer Camp wie zu Hause zu fühlen. Diese Tätigkeit vor Ort umfasst Nachtschichten von 20:00 bis 08:00 Uhr. Du beaufsichtigst die Pensionen, hilfst den Campern bei der Eingewöhnung und reagierst auf Wohlfahrts- oder Verhaltensprobleme. Du arbeitest mit den diensthabenden Camp-Aufsehern und Managern zusammen, übernimmst ab 22:00 Uhr die Leitung auf dem Campus und bist bis zum Morgen der erste Ansprechpartner.\n\nIHRE VERANTWORTLICHKEITEN\n\n• Arbeiten Sie ab 20:00 Uhr mit dem Rest des Managementteams, einschließlich der Camp- und Sektionsleiter, zusammen, um den Abendbetrieb und die Verwaltung zu unterstützen\n\n• Übernehmen Sie von 22:00 bis 08:00 Uhr die Leitung auf dem Campus. Koordinieren Sie die Reaktion auf nächtliche Probleme mit dem diensthabenden Personal und eskalieren Sie Notfälle an den designierten Leiter oder stellvertretenden Leiter des Lagers\n\n• Beaufsichtigen Sie die Nachtschwester und nehmen Sie bei medizinischen Notfällen Kontakt mit ihr auf\n\n• Überwachen Sie das Wohlergehen und Verhalten der Camper in den Pensionen und befolgen Sie dabei die Sicherheitsmaßnahmen des Camps\n\n• Erfassen Sie wichtige Vorfälle und übergeben Sie etwaige Folgemaßnahmen an die Lagerleitung\n\n• Planen Sie die Zimmerzuteilung mit dem Leiter der Hotelabteilung und koordinieren Sie etwaige Zimmeränderungen\n\nIHR PROFIL\n\n• Mindestalter 25 Jahre, EU-Staatsbürgerschaft oder Wohnsitz in der Schweiz\n\n• Vorkenntnisse im Internat, einem Sommercamp oder einem ähnlichen Umfeld\n\n• Arbeitet gerne mit Kindern und Jugendlichen und baut auf warme, zugängliche Weise eine Beziehung auf\n\n• Gut organisiert, anpassungsfähig und komfortabel bei der eigenständigen Arbeit\n\n• Übt gesundes Urteilsvermögen und bleibt unter Druck ruhig\n\n• Kommuniziert klar in gesprochenem und geschriebenem Englisch. Zusätzliche Sprachen und Erfahrung in einem multikulturellen Umfeld sind ein Vorteil\n\nWIE MAN SICH BEWIRBT\n\nBitte senden Sie uns Ihren vollständigen Antrag (Lebenslauf, Anschreiben, Diplome und Zertifikate) über unsere Website https://www.beausoleil.ch/careers.\n\nEinsendeschluss ist der 15. Januar 2027. Vorstellungsgespräche finden über Teams statt.\n\nDas College Alpin Beau Soleil setzt sich für den Schutz und die Förderung des Wohlergehens von Kindern und Jugendlichen ein. Vor der Terminvereinbarung ist eine polizeiliche Kontrolle erforderlich.",
-        "fr": "Quart de nuit · 6 nuits par semaine\n\nDu 24 juin au 9 août 2027\n\nÀ Beau Soleil, notre camp d'été est très amusant ! Nous accueillons les enfants âgés de 8 à 17 ans du monde entier dans un environnement exceptionnel où ils sont mis au défi, encouragés et soutenus à travers un large éventail d'activités et d'expériences. Le Camp d’été Beau Soleil est l’expérience d’une vie où naissent des amitiés internationales et où la confiance en soi des participants se développe. La clé de notre succès réside dans les personnes que nous employons !\n\nVOTRE MISSION\n\nRejoignez-nous dans les Alpes suisses en tant que responsable du résidentiel et aidez les campeurs du monde entier à se sentir chez eux au Beau Soleil Summer Camp. Ce rôle sur site implique des quarts de nuit de 20h00 à 08h00. Vous superviserez les pensions, aiderez les campeurs à s’installer et répondrez aux problèmes de bien-être ou de comportement. Vous travaillerez aux côtés des moniteurs et des gestionnaires du camp en service, prenant en charge le campus à partir de 22h00 et agissant comme premier point de contact jusqu'au matin.\n\nVOS RESPONSABILITÉS\n\n• À partir de 20h00, travaillez aux côtés du reste de l'équipe de direction, y compris les chefs de camp et les chefs de section, pour soutenir les opérations et l'administration du soir.\n\n• De 22h00 à 08h00, prenez en charge sur le campus. Coordonner la réponse aux problèmes nocturnes avec le personnel en service et transmettre les urgences au chef désigné ou au chef adjoint du camp.\n\n• Superviser l'infirmière de nuit et assurer la liaison avec elle en cas d'urgence médicale\n\n• Veiller au bien-être et au comportement des campeurs dans les pensions, en suivant les procédures de sécurité du camp\n\n• Enregistrez les incidents importants et confiez tout suivi à la direction du camp.\n\n• Planifier l'attribution des chambres avec le chef de l'accueil et coordonner tout changement de chambre\n\nVOTRE PROFIL\n\n• Âge minimum de 25 ans, avec citoyenneté de l'UE ou résidence en Suisse\n\n• Expérience préalable en pension, dans un camp d'été résidentiel ou dans un cadre similaire\n\n• Aime travailler avec des enfants et des adolescents et établit des relations chaleureuses et accessibles\n\n• Bien organisé, adaptable et à l'aise pour travailler de manière indépendante\n\n• Exerce son jugement sain et reste calme sous pression\n\n• Communique clairement en anglais oral et écrit. Des langues supplémentaires et une expérience dans un environnement multiculturel constituent un avantage\n\nCOMMENT POSTULER\n\nMerci de nous adresser votre candidature complète (CV, lettre de motivation, diplômes et certificats) via notre site internet https://www.beausoleil.ch/careers .\n\nLa date de clôture est le 15 janvier 2027 . Les entretiens se dérouleront via Teams.\n\nLe Collège Alpin Beau Soleil s'engage à sauvegarder et promouvoir le bien-être des enfants et des jeunes. Un contrôle de police est requis avant le rendez-vous."
-      },
-      "location": "Villars-sur-Ollon",
-      "canton": "VD",
-      "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Summer-Camp-Head-of-Residential/1465915233/",
-      "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:19:54.091Z",
-      "addressLocality": "Villars-sur-Ollon",
-      "addressRegion": "VD",
-      "streetAddress": "Villars-sur-Ollon",
-      "postalCode": "1884",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Direzione",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "senior",
-      "sector": "Istruzione / Scuole internazionali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://careers.nordanglia.com/job/Villars-sur-Ollon-Summer-Camp-Head-of-Residential/1465915233/",
-      "jobReqId": "1465915233",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Esperienza precedente in collegio, campo estivo residenziale o ambiente simile"
-        ]
-      },
-      "previousSlugs": [
-        "summer-camp-head-of-residential-nord-anglia-villars-sur-ollon"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "summer-camp-head-of-residential-nord-anglia-villars-sur-ollon"
-        ],
-        "de": [
-          "summer-camp-head-of-residential-nord-anglia-villars-sur-ollon"
-        ],
-        "fr": [
-          "summer-camp-head-of-residential-nord-anglia-villars-sur-ollon"
-        ]
-      },
-      "firstSeenAt": "2026-12-15T10:34:42.740Z",
-      "salaryMin": 83500,
-      "salaryMax": 126500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 83500,
-          "maxValue": 126500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:19:54.091Z",
+      "validThrough": "2027-03-16T10:25:37.367Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1488,7 +1491,7 @@
       "slug": "assistente-aggiunto-nord-anglia-education-switzerland-geneve",
       "slugByLocale": {
         "it": "assistente-aggiunto-nord-anglia-education-switzerland-geneve",
-        "en": "administrative-assistant-50-nord-anglia-education-switzerland-geneve",
+        "en": "administrative-assistant-50-nord-anglia-geneva",
         "de": "administrative-assistent-50-nord-anglia-education-switzerland-geneva",
         "fr": "assistante-administrative-nord-anglia-education-switzerland-geneva"
       },
@@ -1514,7 +1517,7 @@
       "url": "https://careers.nordanglia.com/job/Geneva-Administrative-Assistant-50/1466344533/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:19:54.073Z",
+      "crawledAt": "2026-12-24T10:25:37.344Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -1537,7 +1540,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "administrative-assistant-50-nord-anglia-geneva"
+          "administrative-assistant-50-nord-anglia-education-switzerland-geneve"
         ],
         "it": [
           "administrative-assistant-50-nord-anglia-geneva",
@@ -1552,24 +1555,25 @@
       },
       "previousSlugs": [
         "administrative-assistant-50-nord-anglia-geneva",
-        "assistente-aggiunto-nord-anglia-education-switzerland-geneva"
+        "assistente-aggiunto-nord-anglia-education-switzerland-geneva",
+        "administrative-assistant-50-nord-anglia-education-switzerland-geneve"
       ],
       "firstSeenAt": "2026-12-18T14:42:26.544Z",
-      "salaryMin": 25600,
-      "salaryMax": 47300,
+      "salaryMin": 27300,
+      "salaryMax": 43800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 25600,
-          "maxValue": 47300,
+          "minValue": 27300,
+          "maxValue": 43800,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:19:54.073Z",
+      "validThrough": "2027-03-19T10:25:37.344Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1577,7 +1581,7 @@
       "slug": "responsabile-delle-attivita-a-disposizione-nord-anglia-education-switzerland-geneve",
       "slugByLocale": {
         "it": "responsabile-delle-attivita-a-disposizione-nord-anglia-education-switzerland-geneve",
-        "en": "activity-leader-on-call-nord-anglia-education-switzerland-geneve",
+        "en": "activity-leader-on-call-nord-anglia-geneva",
         "de": "aktivitatsleiter-auf-abruf-nord-anglia-education-switzerland-geneva",
         "fr": "responsable-d-activite-de-garde-nord-anglia-education-switzerland-geneva"
       },
@@ -1603,7 +1607,7 @@
       "url": "https://careers.nordanglia.com/job/Geneva-Activity-Leader-on-call/1466739233/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:19:54.065Z",
+      "crawledAt": "2026-12-24T10:25:37.336Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue de l'Hôtel-de-Ville 2",
@@ -1626,7 +1630,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "activity-leader-on-call-nord-anglia-geneva"
+          "activity-leader-on-call-nord-anglia-education-switzerland-geneve"
         ],
         "it": [
           "activity-leader-on-call-nord-anglia-geneva",
@@ -1641,24 +1645,25 @@
       },
       "previousSlugs": [
         "activity-leader-on-call-nord-anglia-geneva",
-        "responsabile-delle-attivita-a-disposizione-nord-anglia-education-switzerland-geneva"
+        "responsabile-delle-attivita-a-disposizione-nord-anglia-education-switzerland-geneva",
+        "activity-leader-on-call-nord-anglia-education-switzerland-geneve"
       ],
       "firstSeenAt": "2026-12-18T14:42:26.524Z",
-      "salaryMin": 77500,
-      "salaryMax": 142500,
+      "salaryMin": 54500,
+      "salaryMax": 87500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77500,
-          "maxValue": 142500,
+          "minValue": 54500,
+          "maxValue": 87500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:19:54.065Z",
+      "validThrough": "2027-03-19T10:25:37.336Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1692,7 +1697,7 @@
       "url": "https://careers.nordanglia.com/job/Villars-sur-Ollon-EHL-Administrative-Intern/1450843433/",
       "source": "Nord Anglia Education Switzerland Dedicated Parser (jobs2web RSS)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:19:54.058Z",
+      "crawledAt": "2026-12-24T10:25:37.325Z",
       "addressLocality": "Villars-sur-Ollon",
       "addressRegion": "VD",
       "streetAddress": "Villars-sur-Ollon",
@@ -1742,7 +1747,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:19:54.058Z",
+      "validThrough": "2027-01-23T10:25:37.325Z",
       "validThroughSource": "last-observed-window"
     }
   ]
