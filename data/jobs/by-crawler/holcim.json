@@ -1,7 +1,7 @@
 {
   "crawlerKey": "holcim",
-  "assembledAt": "2026-12-24T09:51:23.790Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-24T21:07:12.973Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
       "id": "holcim-f1377451b442",
@@ -34,7 +34,7 @@
       "url": "https://careers.holcimgroup.com/holcim_switzerland/job/Oberdorf-Koordinatorin-ArbeitssicherheitGesundheitsschutz-Kies&Beton-80-100-NW-6370/1358872357/",
       "source": "Holcim Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:51:19.076Z",
+      "crawledAt": "2026-12-24T21:07:01.970Z",
       "addressLocality": "Oberdorf",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -75,11 +75,16 @@
         ],
         "en": [
           "koordinator-in-arbeitssicherheit-gesundheitsschutz-kies-beton-80-100-holcim-group-oberdorf",
-          "koordinator-in-arbeitssicherheit-gesundheitsschutz-kies-amp-beton-80-100-holcim-ch"
+          "koordinator-in-arbeitssicherheit-gesundheitsschutz-kies-amp-beton-80-100-holcim-ch",
+          "coordinatore-trice-sicurezza-sul-lavoro-protezione-della-salute-kies-beton-80-100-holcim-group-oberdorf"
         ],
         "fr": [
           "koordinator-in-arbeitssicherheit-gesundheitsschutz-kies-beton-80-100-holcim-group-oberdorf",
-          "koordinator-in-arbeitssicherheit-gesundheitsschutz-kies-amp-beton-80-100-holcim-ch"
+          "koordinator-in-arbeitssicherheit-gesundheitsschutz-kies-amp-beton-80-100-holcim-ch",
+          "coordinatore-trice-sicurezza-sul-lavoro-protezione-della-salute-kies-beton-80-100-holcim-group-oberdorf"
+        ],
+        "de": [
+          "coordinatore-trice-sicurezza-sul-lavoro-protezione-della-salute-kies-beton-80-100-holcim-group-oberdorf"
         ]
       },
       "firstSeenAt": "2026-07-08T22:25:40.260Z",
@@ -99,7 +104,7 @@
       "postalCode": "6370",
       "streetAddress": "Oberdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:51:19.076Z",
+      "validThrough": "2027-01-23T21:07:01.970Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -133,7 +138,7 @@
       "url": "https://careers.holcimgroup.com/holcim_switzerland/job/Schaffhausen-Lastwagenf%C3%BChrerin-Beton-Shaf-8207/1364150157/",
       "source": "Holcim Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:51:18.660Z",
+      "crawledAt": "2026-12-24T21:07:01.609Z",
       "addressLocality": "Schaffhausen",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -186,7 +191,7 @@
       "postalCode": "8200",
       "streetAddress": "Schaffhausen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:51:18.660Z",
+      "validThrough": "2027-01-23T21:07:01.609Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -220,7 +225,7 @@
       "url": "https://careers.holcimgroup.com/holcim_switzerland/job/Ingenbohl-Brunnen-Lastwagenf%C3%BChrerin-AGG-SZ-6440/1379160057/",
       "source": "Holcim Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:51:18.304Z",
+      "crawledAt": "2026-12-24T21:07:01.245Z",
       "addressLocality": "Ingenbohl-Brunnen",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -269,7 +274,7 @@
       "postalCode": "6440",
       "streetAddress": "Ingenbohl-Brunnen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T09:51:18.304Z",
+      "validThrough": "2027-03-03T21:07:01.245Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -303,7 +308,7 @@
       "url": "https://careers.holcimgroup.com/holcim_switzerland/job/Untervaz-Baumaschinenf%C3%BChrerin-im-Steinbruch-80-100-GR-7204/1368625757/",
       "source": "Holcim Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:51:17.915Z",
+      "crawledAt": "2026-12-24T21:07:00.830Z",
       "addressLocality": "Untervaz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -352,7 +357,7 @@
       "postalCode": "7204",
       "streetAddress": "Untervaz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-29T09:51:17.915Z",
+      "validThrough": "2027-01-29T21:07:00.830Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -386,7 +391,7 @@
       "url": "https://careers.holcimgroup.com/holcim_switzerland/job/Kehrsiten-KieswerkmaschinistinAllrounderin-NW-6365/1373604957/",
       "source": "Holcim Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:51:17.522Z",
+      "crawledAt": "2026-12-24T21:07:00.463Z",
       "addressLocality": "Kehrsiten",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -435,7 +440,7 @@
       "postalCode": "6365",
       "streetAddress": "Kehrsiten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:51:17.522Z",
+      "validThrough": "2027-01-23T21:07:00.463Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -469,7 +474,7 @@
       "url": "https://careers.holcimgroup.com/holcim_switzerland/job/W%C3%BCrenlingen-Mechanikerin-AG-5303/1373278357/",
       "source": "Holcim Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:51:17.146Z",
+      "crawledAt": "2026-12-24T21:07:00.097Z",
       "addressLocality": "Würenlingen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -522,7 +527,7 @@
       "postalCode": "5303",
       "streetAddress": "Würenlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:51:17.146Z",
+      "validThrough": "2027-01-23T21:07:00.097Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -556,7 +561,7 @@
       "url": "https://careers.holcimgroup.com/holcim_switzerland/job/Zurich-Adoption-&-Operation-Expert-Logistik-CH-%C2%AD8050/1379092157/",
       "source": "Holcim Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:51:16.780Z",
+      "crawledAt": "2026-12-24T21:06:59.741Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -582,10 +587,15 @@
           "adoption-amp-operation-expert-logistik-holcim-ch"
         ],
         "en": [
-          "adoption-amp-operation-expert-logistik-holcim-ch"
+          "adoption-amp-operation-expert-logistik-holcim-ch",
+          "adozione-e-gestione-della-logistica-degli-esperti-holcim-group-zurich"
         ],
         "fr": [
-          "adoption-amp-operation-expert-logistik-holcim-ch"
+          "adoption-amp-operation-expert-logistik-holcim-ch",
+          "adozione-e-gestione-della-logistica-degli-esperti-holcim-group-zurich"
+        ],
+        "de": [
+          "adozione-e-gestione-della-logistica-degli-esperti-holcim-group-zurich"
         ]
       },
       "firstSeenAt": "2026-12-02T15:03:12.963Z",
@@ -605,7 +615,7 @@
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T09:51:16.780Z",
+      "validThrough": "2027-03-02T21:06:59.741Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -639,7 +649,7 @@
       "url": "https://careers.holcimgroup.com/holcim_switzerland/job/M%C3%BClligen-Sachbearbeiterin-Customer-&-Sales-Support-%28M%C3%BClligen%29-AG-5243/1374161257/",
       "source": "Holcim Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:51:16.393Z",
+      "crawledAt": "2026-12-24T21:06:59.378Z",
       "addressLocality": "Mülligen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -670,14 +680,17 @@
         ],
         "en": [
           "sachbearbeiter-in-customer-sales-support-holcim-group-mulligen",
-          "sachbearbeiter-in-customer-amp-sales-support-mulligen-holcim-ch"
+          "sachbearbeiter-in-customer-amp-sales-support-mulligen-holcim-ch",
+          "impiegato-clienti-e-supporto-vendite-holcim-group-mulligen"
         ],
         "de": [
-          "sachbearbeiter-in-customer-amp-sales-support-mulligen-holcim-ch"
+          "sachbearbeiter-in-customer-amp-sales-support-mulligen-holcim-ch",
+          "impiegato-clienti-e-supporto-vendite-holcim-group-mulligen"
         ],
         "fr": [
           "sachbearbeiter-in-customer-sales-support-holcim-group-mulligen",
-          "sachbearbeiter-in-customer-amp-sales-support-mulligen-holcim-ch"
+          "sachbearbeiter-in-customer-amp-sales-support-mulligen-holcim-ch",
+          "impiegato-clienti-e-supporto-vendite-holcim-group-mulligen"
         ]
       },
       "firstSeenAt": "2026-10-07T09:37:20.491Z",
@@ -697,7 +710,7 @@
       "postalCode": "5243",
       "streetAddress": "Mülligen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:51:16.393Z",
+      "validThrough": "2027-01-23T21:06:59.378Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -731,7 +744,7 @@
       "url": "https://careers.holcimgroup.com/holcim_switzerland/job/Oberdorf-Mechanikerin-bevorzugt-Bau-Landmaschinen-LKW-Mechanikerin-NW-6370/1373927057/",
       "source": "Holcim Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:51:16.000Z",
+      "crawledAt": "2026-12-24T21:06:59.016Z",
       "addressLocality": "Oberdorf",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -787,7 +800,7 @@
       "postalCode": "6370",
       "streetAddress": "Oberdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:51:16.000Z",
+      "validThrough": "2027-01-23T21:06:59.016Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -821,7 +834,7 @@
       "url": "https://careers.holcimgroup.com/holcim_switzerland/job/Untervaz-Technikerin-Automation-GR-7204/1369828857/",
       "source": "Holcim Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:51:15.548Z",
+      "crawledAt": "2026-12-24T21:06:58.644Z",
       "addressLocality": "Untervaz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -870,7 +883,7 @@
       "postalCode": "7204",
       "streetAddress": "Untervaz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:51:15.548Z",
+      "validThrough": "2027-01-23T21:06:58.644Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -904,7 +917,7 @@
       "url": "https://careers.holcimgroup.com/holcim_switzerland/job/W%C3%BCrenlingen-Projektleiterin-80-100-AG-5303/1363974657/",
       "source": "Holcim Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:51:15.178Z",
+      "crawledAt": "2026-12-24T21:06:58.289Z",
       "addressLocality": "Würenlingen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -953,7 +966,7 @@
       "postalCode": "5303",
       "streetAddress": "Würenlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:51:15.178Z",
+      "validThrough": "2027-01-23T21:06:58.289Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -987,7 +1000,7 @@
       "url": "https://careers.holcimgroup.com/holcim_switzerland/job/B%C3%BCrglen-Lastwagenf%C3%BChrerin-TG-8575/1377235157/",
       "source": "Holcim Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:51:14.795Z",
+      "crawledAt": "2026-12-24T21:06:57.919Z",
       "addressLocality": "Bürglen",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -1036,7 +1049,7 @@
       "postalCode": "8575",
       "streetAddress": "Bürglen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:51:14.795Z",
+      "validThrough": "2027-02-09T21:06:57.919Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1070,7 +1083,7 @@
       "url": "https://careers.holcimgroup.com/holcim_switzerland/job/W%C3%BCrenlingen-Planerin-elektrische-Instandhaltung-AG-5303/1377921657/",
       "source": "Holcim Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:51:14.419Z",
+      "crawledAt": "2026-12-24T21:06:57.493Z",
       "addressLocality": "Würenlingen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1119,7 +1132,7 @@
       "postalCode": "5303",
       "streetAddress": "Würenlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T09:51:14.419Z",
+      "validThrough": "2027-02-17T21:06:57.493Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1153,7 +1166,7 @@
       "url": "https://careers.holcimgroup.com/holcim_switzerland/job/W%C3%BCrenlingen-Plant-OT-Engineer-OT-Ingenieurin-Werk-AG-5303/1377137357/",
       "source": "Holcim Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:51:14.042Z",
+      "crawledAt": "2026-12-24T21:06:57.105Z",
       "addressLocality": "Würenlingen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1199,7 +1212,7 @@
       "postalCode": "5303",
       "streetAddress": "Würenlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T09:51:14.042Z",
+      "validThrough": "2027-02-08T21:06:57.105Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1233,7 +1246,7 @@
       "url": "https://careers.holcimgroup.com/holcim_switzerland/job/Zurich-Sachbearbeitung-Disposition-Kreislaufwirtschaft-CH-%C2%AD8050/1373927257/",
       "source": "Holcim Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:51:13.653Z",
+      "crawledAt": "2026-12-24T21:06:56.744Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1282,7 +1295,7 @@
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:51:13.653Z",
+      "validThrough": "2027-01-23T21:06:56.744Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1316,7 +1329,7 @@
       "url": "https://careers.holcimgroup.com/holcim_switzerland/job/M%C3%BClligen-Mechanikerin-AG-5243/1377248757/",
       "source": "Holcim Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:51:13.288Z",
+      "crawledAt": "2026-12-24T21:06:56.385Z",
       "addressLocality": "Mülligen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1365,7 +1378,7 @@
       "postalCode": "5243",
       "streetAddress": "Mülligen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:51:13.288Z",
+      "validThrough": "2027-02-09T21:06:56.385Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1399,7 +1412,7 @@
       "url": "https://careers.holcimgroup.com/holcim_switzerland/job/W%C3%BCrenlingen-RMX-Quality-Excellence-Manager-AG-5303/1376518757/",
       "source": "Holcim Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:51:12.904Z",
+      "crawledAt": "2026-12-24T21:06:56.012Z",
       "addressLocality": "Würenlingen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1474,7 +1487,7 @@
       "postalCode": "5303",
       "streetAddress": "Würenlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T09:51:12.904Z",
+      "validThrough": "2027-02-01T21:06:56.012Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1508,7 +1521,7 @@
       "url": "https://careers.holcimgroup.com/holcim_switzerland/job/H%C3%BCntwangen-Baumaschinenf%C3%BChrerin-Allrounderin-Zuri-8194/1372320657/",
       "source": "Holcim Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:51:12.530Z",
+      "crawledAt": "2026-12-24T21:06:55.647Z",
       "addressLocality": "Hüntwangen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1561,7 +1574,7 @@
       "postalCode": "8194",
       "streetAddress": "Hüntwangen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:51:12.530Z",
+      "validThrough": "2027-01-23T21:06:55.647Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1595,7 +1608,7 @@
       "url": "https://careers.holcimgroup.com/holcim_switzerland/job/Untervaz-Mitarbeiterin-Instandhaltung-GR-7204/1377675057/",
       "source": "Holcim Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:51:12.154Z",
+      "crawledAt": "2026-12-24T21:06:55.280Z",
       "addressLocality": "Untervaz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -1644,7 +1657,7 @@
       "postalCode": "7204",
       "streetAddress": "Untervaz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T09:51:12.154Z",
+      "validThrough": "2027-02-15T21:06:55.280Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1678,7 +1691,7 @@
       "url": "https://careers.holcimgroup.com/holcim_switzerland/job/Untervaz-Technikerin-HF-im-Bereich-Elektrotechnik-oder-Systemtechnik-GR-7204/1327558657/",
       "source": "Holcim Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:51:11.788Z",
+      "crawledAt": "2026-12-24T21:06:54.927Z",
       "addressLocality": "Untervaz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -1728,7 +1741,7 @@
       "postalCode": "7204",
       "streetAddress": "Untervaz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:51:11.788Z",
+      "validThrough": "2027-01-23T21:06:54.927Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1762,7 +1775,7 @@
       "url": "https://careers.holcimgroup.com/holcim_switzerland/job/W%C3%BCrenlingen-Laborantin-Bindemitteltechnologie-80-100-AG-5303/1359795357/",
       "source": "Holcim Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:51:11.421Z",
+      "crawledAt": "2026-12-24T21:06:54.555Z",
       "addressLocality": "Würenlingen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1811,7 +1824,7 @@
       "postalCode": "5303",
       "streetAddress": "Würenlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:51:11.421Z",
+      "validThrough": "2027-01-23T21:06:54.555Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1845,7 +1858,7 @@
       "url": "https://careers.holcimgroup.com/holcim_switzerland/job/Marin-Epagnier-M%C3%A9canicien%C2%B7ne-en-machines-de-chantier%2C-agricoles-ou-navales-2074/1380953157/",
       "source": "Holcim Group Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T09:51:11.033Z",
+      "crawledAt": "2026-12-24T21:06:54.177Z",
       "addressLocality": "Marin-Epagnier",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1863,6 +1876,9 @@
       "applyUrl": "https://careers.holcimgroup.com/holcim_switzerland/job/Marin-Epagnier-M%C3%A9canicien%C2%B7ne-en-machines-de-chantier%2C-agricoles-ou-navales-2074/1380953157/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "mecanicien-ne-en-machines-de-chantier-agricoles-ou-navales-holcim-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "mecanicien-ne-en-machines-de-chantier-agricoles-ou-navales-holcim-ch"
@@ -1874,9 +1890,6 @@
           "mecanicien-ne-en-machines-de-chantier-agricoles-ou-navales-holcim-ch"
         ]
       },
-      "previousSlugs": [
-        "mecanicien-ne-en-machines-de-chantier-agricoles-ou-navales-holcim-ch"
-      ],
       "firstSeenAt": "2026-12-23T21:06:34.267Z",
       "salaryMin": 68500,
       "salaryMax": 100000,
@@ -1894,7 +1907,7 @@
       "postalCode": "2074",
       "streetAddress": "Marin-Epagnier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T09:51:11.033Z",
+      "validThrough": "2027-03-23T21:06:54.177Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1928,7 +1941,7 @@
       "url": "https://careers.holcimgroup.com/holcim_switzerland/job/Stansstad-Schiffsf%C3%BChrerin-NW-6362/1373927957/",
       "source": "Holcim Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:51:10.652Z",
+      "crawledAt": "2026-12-24T21:06:53.806Z",
       "addressLocality": "Stansstad",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -1977,7 +1990,7 @@
       "postalCode": "6362",
       "streetAddress": "Stansstad",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:51:10.652Z",
+      "validThrough": "2027-01-23T21:06:53.806Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2011,7 +2024,7 @@
       "url": "https://careers.holcimgroup.com/holcim_switzerland/job/Manno-Autista-di-autobetoniera-a-chiamata-TI-6928/1370811157/",
       "source": "Holcim Group Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-24T09:51:10.230Z",
+      "crawledAt": "2026-12-24T21:06:53.445Z",
       "addressLocality": "Manno",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -2046,7 +2059,7 @@
       "postalCode": "6928",
       "streetAddress": "Manno",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:51:10.230Z",
+      "validThrough": "2027-01-23T21:06:53.445Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2080,7 +2093,7 @@
       "url": "https://careers.holcimgroup.com/holcim_switzerland/job/Ecl%C3%A9pens-Installateur%C2%B7trice-%C3%A9lectricien%C2%B7ne-80-100-VD-1312/1351942457/",
       "source": "Holcim Group Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T09:51:09.859Z",
+      "crawledAt": "2026-12-24T21:06:53.072Z",
       "addressLocality": "Eclépens",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2098,14 +2111,14 @@
       "applyUrl": "https://careers.holcimgroup.com/holcim_switzerland/job/Ecl%C3%A9pens-Installateur%C2%B7trice-%C3%A9lectricien%C2%B7ne-80-100-VD-1312/1351942457/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "installateur-trice-electricien-ne-80-100-holcim-ch"
+      ],
       "previousSlugsByLocale": {
         "fr": [
           "installateur-trice-electricien-ne-80-100-holcim-ch"
         ]
       },
-      "previousSlugs": [
-        "installateur-trice-electricien-ne-80-100-holcim-ch"
-      ],
       "firstSeenAt": "2026-07-08T22:25:49.237Z",
       "salaryMin": 69000,
       "salaryMax": 101000,
@@ -2123,7 +2136,7 @@
       "postalCode": "1312",
       "streetAddress": "Eclépens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:51:09.859Z",
+      "validThrough": "2027-01-23T21:06:53.072Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2157,7 +2170,7 @@
       "url": "https://careers.holcimgroup.com/holcim_switzerland/job/W%C3%BCrenlingen-ExperteExpertin-in-Automations-und-Steuerungstechnik-80-100-AG-5303/1367844357/",
       "source": "Holcim Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:51:09.470Z",
+      "crawledAt": "2026-12-24T21:06:52.705Z",
       "addressLocality": "Würenlingen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2206,7 +2219,7 @@
       "postalCode": "5303",
       "streetAddress": "Würenlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:51:09.470Z",
+      "validThrough": "2027-01-23T21:06:52.705Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2240,7 +2253,7 @@
       "url": "https://careers.holcimgroup.com/holcim_switzerland/job/Birsfelden-Sachbearbeiterin-Customer-&-Sales-Support-%28Birsfelden%29-BL-4127/1374984657/",
       "source": "Holcim Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:51:09.112Z",
+      "crawledAt": "2026-12-24T21:06:52.336Z",
       "addressLocality": "Birsfelden",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2269,7 +2282,11 @@
           "sachbearbeiter-in-customer-amp-sales-support-birsfelden-holcim-ch"
         ],
         "fr": [
-          "sachbearbeiter-in-customer-amp-sales-support-birsfelden-holcim-ch"
+          "sachbearbeiter-in-customer-amp-sales-support-birsfelden-holcim-ch",
+          "sachbearbeiter-in-customer-sales-support-birsfelden-holcim-group-birsfelden"
+        ],
+        "de": [
+          "sachbearbeiter-in-customer-sales-support-birsfelden-holcim-group-birsfelden"
         ]
       },
       "firstSeenAt": "2026-10-15T21:22:28.696Z",
@@ -2289,7 +2306,7 @@
       "postalCode": "4127",
       "streetAddress": "Birsfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:51:09.112Z",
+      "validThrough": "2027-01-23T21:06:52.336Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2323,7 +2340,7 @@
       "url": "https://careers.holcimgroup.com/holcim_switzerland/job/Birsfelden-Leiterin-Produktion-BL-4127/1374984857/",
       "source": "Holcim Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:51:08.732Z",
+      "crawledAt": "2026-12-24T21:06:51.976Z",
       "addressLocality": "Birsfelden",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2372,7 +2389,7 @@
       "postalCode": "4127",
       "streetAddress": "Birsfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:51:08.732Z",
+      "validThrough": "2027-01-23T21:06:51.976Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2406,7 +2423,7 @@
       "url": "https://careers.holcimgroup.com/holcim_switzerland/job/Avenches-Responsable-de-Maintenance-R%C3%A9gion-Fribourg-VD-1580/1380956757/",
       "source": "Holcim Group Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T09:51:08.292Z",
+      "crawledAt": "2026-12-24T21:06:51.608Z",
       "addressLocality": "Avenches",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -2424,6 +2441,9 @@
       "applyUrl": "https://careers.holcimgroup.com/holcim_switzerland/job/Avenches-Responsable-de-Maintenance-R%C3%A9gion-Fribourg-VD-1580/1380956757/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "responsable-de-maintenance-region-fribourg-holcim-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "responsable-de-maintenance-region-fribourg-holcim-ch"
@@ -2432,9 +2452,6 @@
           "responsable-de-maintenance-region-fribourg-holcim-ch"
         ]
       },
-      "previousSlugs": [
-        "responsable-de-maintenance-region-fribourg-holcim-ch"
-      ],
       "firstSeenAt": "2026-12-23T21:06:33.746Z",
       "salaryMin": 69000,
       "salaryMax": 101000,
@@ -2452,7 +2469,7 @@
       "postalCode": "1580",
       "streetAddress": "Avenches",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T09:51:08.292Z",
+      "validThrough": "2027-03-23T21:06:51.608Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2486,7 +2503,7 @@
       "url": "https://careers.holcimgroup.com/holcim_switzerland/job/Luzern-Lastwagenf%C3%BChrerin-6074/1374160657/",
       "source": "Holcim Group Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:51:07.938Z",
+      "crawledAt": "2026-12-24T21:06:51.228Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2535,7 +2552,7 @@
       "postalCode": "6003",
       "streetAddress": "Luzern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:51:07.938Z",
+      "validThrough": "2027-01-23T21:06:51.228Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2569,7 +2586,7 @@
       "url": "https://careers.holcimgroup.com/job/Zug-Intern-Analyst-6300/1373504257/",
       "source": "Holcim Group Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:51:07.549Z",
+      "crawledAt": "2026-12-24T21:06:50.851Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -2618,7 +2635,7 @@
       "postalCode": "6300",
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T09:51:07.549Z",
+      "validThrough": "2027-03-16T21:06:50.851Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2652,7 +2669,7 @@
       "url": "https://careers.holcimgroup.com/job/Zug-International-Mobility-Manager-6300/1380638057/",
       "source": "Holcim Group Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:51:07.105Z",
+      "crawledAt": "2026-12-24T21:06:50.486Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -2700,7 +2717,7 @@
       "postalCode": "6300",
       "streetAddress": "Zug",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T09:51:07.105Z",
+      "validThrough": "2027-03-18T21:06:50.486Z",
       "validThroughSource": "last-observed-window"
     }
   ]
