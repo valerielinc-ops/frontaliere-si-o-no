@@ -659,6 +659,10 @@ export async function runGroup({
   }
   // Primo commit coi membri che hanno finito; il commit di fine gruppo porta solo i rimasti. Un fallimento qui
   // non boccia il gruppo: i descrittori tornano al loro posto e il commit finale porta tutto.
+  // Gira senza `flock /tmp/crawler-group-git.lock`, di proposito: il commit di gruppo scrive un indice privato
+  // e il passo differito dei membri non scrive quello condiviso, mentre qui l'attesa del lease puo' durare
+  // un'ora e i membri rimasti, fermi sul lock dentro il loro watchdog, verrebbero uccisi. Una collisione su
+  // `.git/config` fa fallire solo questo commit (le scritture dei membri sono `|| true`).
   async function commitFinishedMembers() {
     if (mode !== 'commit' || !commitDir) return null;
     const finished = await waitForEarlyMembers({ members: activeMembers, memberStateDir });

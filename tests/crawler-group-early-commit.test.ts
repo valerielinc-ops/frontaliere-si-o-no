@@ -192,6 +192,7 @@ describe('commit intermedio di gruppo al 90% dei membri', () => {
 
   it('un membro appeso non blocca gli altri; il suo dato arriva dopo, una volta sola, e nessun dato vecchio torna', async () => {
     const f = fixture({ size: 10, hung: ['m10'] });
+    const sharedIndex = f.git(f.repo, 'ls-files', '--stage');
     const run = f.start();
     let settled = false;
     void run.finally(() => { settled = true; });
@@ -201,6 +202,10 @@ describe('commit intermedio di gruppo al 90% dei membri', () => {
     const [first] = f.newCommits();
     expect(f.changed(first)).toEqual(f.ids.slice(0, 9).map(slice));
     expect(f.published('main', 'm10')).toEqual([]);
+    // Con un membro ancora al lavoro il commit non tocca l'indice condiviso ne' HEAD: per questo non
+    // prende il lock dei commit dei membri.
+    expect(f.git(f.repo, 'ls-files', '--stage')).toBe(sharedIndex);
+    expect(f.git(f.repo, 'rev-parse', 'HEAD')).toBe(f.base);
 
     // Un altro scrittore aggiorna un membro gia' consegnato prima che il gruppo finisca.
     f.git(f.root, 'clone', '-q', f.origin, f.other);
