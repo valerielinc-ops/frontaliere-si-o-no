@@ -2229,7 +2229,7 @@ export const Analytics = {
  });
  },
 
- /** `ad_exp` user property of the navigation tests (services/navExperiment.ts). */
+ /** `ad_exp` user property of the ad tests (services/navExperiment.ts, services/jobListEndExperiment.ts). */
  setAdExperiment: (value: string) => setProps({ ad_exp: value }),
 
  /** False while events still wait in memory for Firebase: a page load now would drop them. */

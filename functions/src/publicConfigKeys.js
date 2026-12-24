@@ -15,6 +15,10 @@ export const PUBLIC_CONFIG_KEYS = [
   'ADS_CONSENT_REPROMPT',
   'ADS_CONSENT_REPROMPT_FIRST_HOURS',
   'ADS_CONSENT_REPROMPT_REPEAT_HOURS',
+  // listend-v1: which ad unit closes a job list (services/jobListEndExperiment.ts). Off by default.
+  'ADS_JOBLIST_END_EXPERIMENT_ARMS',
+  'ADS_JOBLIST_END_EXPERIMENT_ENABLED',
+  'ADS_JOBLIST_END_EXPERIMENT_FORCE',
   // nav-v1: phone test of how a job ad opens (services/navExperiment.ts). Off by default.
   'ADS_NAV_EXPERIMENT_ARMS',
   'ADS_NAV_EXPERIMENT_ENABLED',
