@@ -274,12 +274,12 @@
     },
     {
       "id": "holcim-6197ca938c8c",
-      "slug": "mecanicien-ne-en-machines-de-chantier-agricoles-ou-navales-holcim-ch",
+      "slug": "meccanica-in-macchine-edili-agricole-o-navali-holcim-group-marin-epagnier",
       "slugByLocale": {
         "fr": "mecanicien-ne-en-machines-de-chantier-agricoles-ou-navales-holcim-ch",
-        "it": "mecanicien-ne-en-machines-de-chantier-agricoles-ou-navales-holcim-ch",
-        "en": "mecanicien-ne-en-machines-de-chantier-agricoles-ou-navales-holcim-ch",
-        "de": "mecanicien-ne-en-machines-de-chantier-agricoles-ou-navales-holcim-ch"
+        "it": "meccanica-in-macchine-edili-agricole-o-navali-holcim-group-marin-epagnier",
+        "en": "mechanic-in-construction-machinery-agricultural-or-naval-holcim-group-marin-epagnier",
+        "de": "maschinen-apparate-und-gerate-fur-den-bau-die-landwirtschaft-oder-die-schifffahrt-holcim-group-marin-epagnier"
       },
       "company": "Holcim Group",
       "companyKey": "holcim",
@@ -341,16 +341,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T21:06:34.267Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:06:34.267Z"
+      "firstSeenAt": "2026-12-23T21:06:34.267Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "mecanicien-ne-en-machines-de-chantier-agricoles-ou-navales-holcim-ch"
+        ],
+        "en": [
+          "mecanicien-ne-en-machines-de-chantier-agricoles-ou-navales-holcim-ch"
+        ],
+        "de": [
+          "mecanicien-ne-en-machines-de-chantier-agricoles-ou-navales-holcim-ch"
+        ]
+      }
     },
     {
       "id": "holcim-f48670918ac2",
-      "slug": "responsable-de-maintenance-region-fribourg-holcim-ch",
+      "slug": "responsabile-manutenzione-regione-fribourg-holcim-group-avenches",
       "slugByLocale": {
         "fr": "responsable-de-maintenance-region-fribourg-holcim-ch",
-        "it": "responsable-de-maintenance-region-fribourg-holcim-ch",
+        "it": "responsabile-manutenzione-regione-fribourg-holcim-group-avenches",
         "en": "responsable-de-maintenance-region-fribourg-holcim-ch",
-        "de": "responsable-de-maintenance-region-fribourg-holcim-ch"
+        "de": "verantwortlich-fur-instandhaltung-region-freiburg-holcim-group-avenches"
       },
       "company": "Holcim Group",
       "companyKey": "holcim",
@@ -412,7 +423,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T21:06:33.746Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:06:33.746Z"
+      "firstSeenAt": "2026-12-23T21:06:33.746Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-de-maintenance-region-fribourg-holcim-ch"
+        ],
+        "de": [
+          "responsable-de-maintenance-region-fribourg-holcim-ch"
+        ]
+      }
     },
     {
       "id": "holcim-b7ca418e6d0a",

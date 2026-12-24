@@ -9527,9 +9527,9 @@
       },
       "slugByLocale": {
         "it": "ferraiolo-pemsa-locarno-572a1c3f7b",
-        "en": "ferraiolo-pemsa-locarno-ew0266",
-        "de": "ferraiolo-pemsa-locarno-ew0266",
-        "fr": "ferraiolo-pemsa-locarno-ew0266"
+        "en": "ferraiolo-pemsa-locarno",
+        "de": "ferraiolo-pemsa-locarno",
+        "fr": "ferraiolo-pemsa-locarno"
       },
       "id": "pemsa-3dfd38ef651e",
       "previousSlugsByLocale": {
@@ -9540,17 +9540,17 @@
         "en": [
           "ironworker-pemsa-locarno",
           "ferraiolo-pemsa-locarno-572a1c3f7b",
-          "ferraiolo-pemsa-locarno"
+          "ferraiolo-pemsa-locarno-ew0266"
         ],
         "de": [
           "eisenflechter-pemsa-locarno",
           "ferraiolo-pemsa-locarno-572a1c3f7b",
-          "ferraiolo-pemsa-locarno"
+          "ferraiolo-pemsa-locarno-ew0266"
         ],
         "fr": [
           "ferrailleur-pemsa-locarno",
           "ferraiolo-pemsa-locarno-572a1c3f7b",
-          "ferraiolo-pemsa-locarno"
+          "ferraiolo-pemsa-locarno-ew0266"
         ]
       },
       "previousSlugs": [
@@ -22094,7 +22094,25 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-23T21:56:00.636Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/costruttore-di-casseforme-2685526"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/costruttore-di-casseforme-2685526",
+      "previousSlugsByLocale": {
+        "it": [
+          "schalungsbauer-in-pemsa-fribourg",
+          "coffreur-boiseur-pemsa-fribourg"
+        ],
+        "en": [
+          "schalungsbauer-in-pemsa-fribourg",
+          "coffreur-boiseur-pemsa-fribourg"
+        ],
+        "de": [
+          "schalungsbauer-in-pemsa-fribourg",
+          "coffreur-boiseur-pemsa-fribourg"
+        ],
+        "fr": [
+          "schalungsbauer-in-pemsa-fribourg",
+          "coffreur-boiseur-pemsa-fribourg"
+        ]
+      }
     },
     {
       "title": "Carpentiere con grande esperienza",
@@ -22228,7 +22246,29 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-23T21:56:00.636Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/montatore-di-ponteggi-2685374"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/montatore-di-ponteggi-2685374",
+      "previousSlugsByLocale": {
+        "it": [
+          "scaffolder-pemsa-fribourg",
+          "gerustbauer-pemsa-fribourg",
+          "monteur-d-echafaudages-pemsa-fribourg"
+        ],
+        "en": [
+          "scaffolder-pemsa-fribourg",
+          "gerustbauer-pemsa-fribourg",
+          "monteur-d-echafaudages-pemsa-fribourg"
+        ],
+        "de": [
+          "scaffolder-pemsa-fribourg",
+          "gerustbauer-pemsa-fribourg",
+          "monteur-d-echafaudages-pemsa-fribourg"
+        ],
+        "fr": [
+          "scaffolder-pemsa-fribourg",
+          "gerustbauer-pemsa-fribourg",
+          "monteur-d-echafaudages-pemsa-fribourg"
+        ]
+      }
     },
     {
       "title": "Responsabile di squadra – Infrastrutture industriali / Linee elettriche ferroviarie",
@@ -23205,10 +23245,18 @@
       "postingDateSource": "reported",
       "previousSlugsByLocale": {
         "de": [
-          "industrieelektriker-pemsa-montreux"
+          "industrieelektriker-pemsa-montreux",
+          "industriemonteur-elektriker-pemsa-montreux"
         ],
         "fr": [
-          "electricien-industriel-pemsa-montreux"
+          "electricien-industriel-pemsa-montreux",
+          "industriemonteur-elektriker-pemsa-montreux"
+        ],
+        "it": [
+          "industriemonteur-elektriker-pemsa-montreux"
+        ],
+        "en": [
+          "industriemonteur-elektriker-pemsa-montreux"
         ]
       },
       "previousSlugs": [
@@ -23288,7 +23336,29 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-23T21:56:00.636Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/posatore-di-pavimentazione-2684912"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/posatore-di-pavimentazione-2684912",
+      "previousSlugsByLocale": {
+        "it": [
+          "flooring-installer-pemsa-fribourg",
+          "bodenleger-in-pemsa-fribourg",
+          "poseur-de-revetements-de-sol-pemsa-fribourg"
+        ],
+        "en": [
+          "flooring-installer-pemsa-fribourg",
+          "bodenleger-in-pemsa-fribourg",
+          "poseur-de-revetements-de-sol-pemsa-fribourg"
+        ],
+        "de": [
+          "flooring-installer-pemsa-fribourg",
+          "bodenleger-in-pemsa-fribourg",
+          "poseur-de-revetements-de-sol-pemsa-fribourg"
+        ],
+        "fr": [
+          "flooring-installer-pemsa-fribourg",
+          "bodenleger-in-pemsa-fribourg",
+          "poseur-de-revetements-de-sol-pemsa-fribourg"
+        ]
+      }
     },
     {
       "title": "Operario addetto alla gru a torre",
@@ -23572,7 +23642,21 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-23T21:56:00.636Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/muratore-cat-b-2684156"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/muratore-cat-b-2684156",
+      "previousSlugsByLocale": {
+        "it": [
+          "mauerer-cat-b-pemsa-fribourg"
+        ],
+        "en": [
+          "mauerer-cat-b-pemsa-fribourg"
+        ],
+        "de": [
+          "mauerer-cat-b-pemsa-fribourg"
+        ],
+        "fr": [
+          "mauerer-cat-b-pemsa-fribourg"
+        ]
+      }
     },
     {
       "title": "Muratore (Cat. A)",
@@ -23639,7 +23723,21 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-23T21:56:00.636Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/muratore-cat-a-2684146"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/muratore-cat-a-2684146",
+      "previousSlugsByLocale": {
+        "it": [
+          "mauerer-kategorie-a-pemsa-fribourg"
+        ],
+        "en": [
+          "mauerer-kategorie-a-pemsa-fribourg"
+        ],
+        "de": [
+          "mauerer-kategorie-a-pemsa-fribourg"
+        ],
+        "fr": [
+          "mauerer-kategorie-a-pemsa-fribourg"
+        ]
+      }
     },
     {
       "title": "Aiuto carpentiere",
@@ -23706,7 +23804,45 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-23T21:56:00.636Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/aiuto-carpentiere-2684143"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/aiuto-carpentiere-2684143",
+      "previousSlugsByLocale": {
+        "it": [
+          "carpenter-assistant-pemsa-fribourg",
+          "assistant-charpentier-pemsa-fribourg",
+          "carpenter-s-assistant-pemsa-fribourg",
+          "aide-charpentier-pemsa-fribourg",
+          "assistant-carpenter-pemsa-fribourg",
+          "aide-maitre-charpentier-pemsa-fribourg",
+          "aide-carpentiere-pemsa-fribourg"
+        ],
+        "en": [
+          "carpenter-assistant-pemsa-fribourg",
+          "assistant-charpentier-pemsa-fribourg",
+          "carpenter-s-assistant-pemsa-fribourg",
+          "aide-charpentier-pemsa-fribourg",
+          "assistant-carpenter-pemsa-fribourg",
+          "aide-maitre-charpentier-pemsa-fribourg",
+          "aide-carpentiere-pemsa-fribourg"
+        ],
+        "de": [
+          "carpenter-assistant-pemsa-fribourg",
+          "assistant-charpentier-pemsa-fribourg",
+          "carpenter-s-assistant-pemsa-fribourg",
+          "aide-charpentier-pemsa-fribourg",
+          "assistant-carpenter-pemsa-fribourg",
+          "aide-maitre-charpentier-pemsa-fribourg",
+          "aide-carpentiere-pemsa-fribourg"
+        ],
+        "fr": [
+          "carpenter-assistant-pemsa-fribourg",
+          "assistant-charpentier-pemsa-fribourg",
+          "carpenter-s-assistant-pemsa-fribourg",
+          "aide-charpentier-pemsa-fribourg",
+          "assistant-carpenter-pemsa-fribourg",
+          "aide-maitre-charpentier-pemsa-fribourg",
+          "aide-carpentiere-pemsa-fribourg"
+        ]
+      }
     },
     {
       "title": "Rottamatore",
@@ -23773,7 +23909,29 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-23T21:56:00.636Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/rottamatore-2683963"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/rottamatore-2683963",
+      "previousSlugsByLocale": {
+        "it": [
+          "steel-fixer-pemsa-bulle",
+          "eisenleger-pemsa-bulle",
+          "ferrailleur-pemsa-bulle"
+        ],
+        "en": [
+          "steel-fixer-pemsa-bulle",
+          "eisenleger-pemsa-bulle",
+          "ferrailleur-pemsa-bulle"
+        ],
+        "de": [
+          "steel-fixer-pemsa-bulle",
+          "eisenleger-pemsa-bulle",
+          "ferrailleur-pemsa-bulle"
+        ],
+        "fr": [
+          "steel-fixer-pemsa-bulle",
+          "eisenleger-pemsa-bulle",
+          "ferrailleur-pemsa-bulle"
+        ]
+      }
     },
     {
       "title": "Manovra della nave",
@@ -23901,7 +24059,17 @@
       "firstSeenAt": "2026-09-02T13:42:58.107Z",
       "previousSlugsByLocale": {
         "de": [
-          "floor-pavimentist-floor-dispenser-pemsa-fribourg"
+          "floor-pavimentist-floor-dispenser-pemsa-fribourg",
+          "poseur-de-plancher-installateur-de-parquet-pemsa-fribourg"
+        ],
+        "it": [
+          "poseur-de-plancher-installateur-de-parquet-pemsa-fribourg"
+        ],
+        "en": [
+          "poseur-de-plancher-installateur-de-parquet-pemsa-fribourg"
+        ],
+        "fr": [
+          "poseur-de-plancher-installateur-de-parquet-pemsa-fribourg"
         ]
       },
       "previousSlugs": [
@@ -23979,16 +24147,20 @@
           "piastrellista-con-esperienza-pemsa-fribourg",
           "tiler-with-experience-pemsa-fribourg",
           "tiler-mit-erfahrung-pemsa-fribourg",
-          "tiler-avec-experience-pemsa-fribourg"
+          "tiler-avec-experience-pemsa-fribourg",
+          "farbenmaler-mit-erfahrung-pemsa-fribourg"
         ],
         "en": [
-          "tiler-with-experience-pemsa-fribourg"
+          "tiler-with-experience-pemsa-fribourg",
+          "farbenmaler-mit-erfahrung-pemsa-fribourg"
         ],
         "de": [
-          "tiler-mit-erfahrung-pemsa-fribourg"
+          "tiler-mit-erfahrung-pemsa-fribourg",
+          "farbenmaler-mit-erfahrung-pemsa-fribourg"
         ],
         "fr": [
-          "tiler-avec-experience-pemsa-fribourg"
+          "tiler-avec-experience-pemsa-fribourg",
+          "farbenmaler-mit-erfahrung-pemsa-fribourg"
         ]
       },
       "previousSlugs": [
@@ -24072,7 +24244,21 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-23T21:56:00.636Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/tettoio-2683332"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/tettoio-2683332",
+      "previousSlugsByLocale": {
+        "it": [
+          "dachdecker-in-pemsa-fribourg"
+        ],
+        "en": [
+          "dachdecker-in-pemsa-fribourg"
+        ],
+        "de": [
+          "dachdecker-in-pemsa-fribourg"
+        ],
+        "fr": [
+          "dachdecker-in-pemsa-fribourg"
+        ]
+      }
     },
     {
       "title": "Operatore M1 – Piccole macchine",
@@ -24139,7 +24325,21 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-23T21:56:00.636Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/operatore-m1-piccole-macchine-2683236"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/operatore-m1-piccole-macchine-2683236",
+      "previousSlugsByLocale": {
+        "it": [
+          "m1-maschinenfuhrer-kleinmaschinen-pemsa-fribourg"
+        ],
+        "en": [
+          "m1-maschinenfuhrer-kleinmaschinen-pemsa-fribourg"
+        ],
+        "de": [
+          "m1-maschinenfuhrer-kleinmaschinen-pemsa-fribourg"
+        ],
+        "fr": [
+          "m1-maschinenfuhrer-kleinmaschinen-pemsa-fribourg"
+        ]
+      }
     },
     {
       "title": "Macchinista M2",
@@ -24206,7 +24406,29 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-23T21:56:00.636Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/macchinista-m2-2683233"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/macchinista-m2-2683233",
+      "previousSlugsByLocale": {
+        "it": [
+          "machine-operator-m2-pemsa-fribourg",
+          "maschinenfuhrer-m2-pemsa-fribourg",
+          "operateur-machine-m2-pemsa-fribourg"
+        ],
+        "en": [
+          "machine-operator-m2-pemsa-fribourg",
+          "maschinenfuhrer-m2-pemsa-fribourg",
+          "operateur-machine-m2-pemsa-fribourg"
+        ],
+        "de": [
+          "machine-operator-m2-pemsa-fribourg",
+          "maschinenfuhrer-m2-pemsa-fribourg",
+          "operateur-machine-m2-pemsa-fribourg"
+        ],
+        "fr": [
+          "machine-operator-m2-pemsa-fribourg",
+          "maschinenfuhrer-m2-pemsa-fribourg",
+          "operateur-machine-m2-pemsa-fribourg"
+        ]
+      }
     },
     {
       "title": "Subacqueo esperto",
@@ -24268,7 +24490,21 @@
       "previousSlugsByLocale": {
         "de": [
           "sachverstandigengruppe-pemsa-lausanne",
-          "erfahrener-tauchexperte-pemsa-lausanne"
+          "erfahrener-tauchexperte-pemsa-lausanne",
+          "tiefseetaucher-experte-pemsa-lausanne",
+          "subaquatischer-experte-pemsa-lausanne"
+        ],
+        "it": [
+          "tiefseetaucher-experte-pemsa-lausanne",
+          "subaquatischer-experte-pemsa-lausanne"
+        ],
+        "en": [
+          "tiefseetaucher-experte-pemsa-lausanne",
+          "subaquatischer-experte-pemsa-lausanne"
+        ],
+        "fr": [
+          "tiefseetaucher-experte-pemsa-lausanne",
+          "subaquatischer-experte-pemsa-lausanne"
         ]
       },
       "previousSlugs": [
@@ -25012,7 +25248,21 @@
       "validThroughSource": "source",
       "crawledAt": "2026-12-23T21:56:00.636Z",
       "crawledAtSource": "slice-writer",
-      "sourceIdentity": "url:https://www.pemsa.ch/it/job/caposquadra-montatore-di-ponteggi-2682583"
+      "sourceIdentity": "url:https://www.pemsa.ch/it/job/caposquadra-montatore-di-ponteggi-2682583",
+      "previousSlugsByLocale": {
+        "it": [
+          "gerustbauleiter-pemsa-lausanne"
+        ],
+        "en": [
+          "gerustbauleiter-pemsa-lausanne"
+        ],
+        "de": [
+          "gerustbauleiter-pemsa-lausanne"
+        ],
+        "fr": [
+          "gerustbauleiter-pemsa-lausanne"
+        ]
+      }
     },
     {
       "title": "Tecnico specializzato in impermeabilizzazione con bitume",

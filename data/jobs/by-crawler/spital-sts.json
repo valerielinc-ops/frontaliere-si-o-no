@@ -5114,12 +5114,12 @@
     },
     {
       "id": "spital-sts-2ac4746cc2df",
-      "slug": "med-sekretar-in-gastroenterologie-01-04-27-befristet-bis-ende-2027-spital-sts-thun",
+      "slug": "segretario-medico-gastroenterologia-01-04-27-limitato-fino-alla-fine-del-2027-spital-sts-thun",
       "slugByLocale": {
         "de": "med-sekretar-in-gastroenterologie-01-04-27-befristet-bis-ende-2027-spital-sts-thun",
-        "it": "med-sekretar-in-gastroenterologie-01-04-27-befristet-bis-ende-2027-spital-sts-thun",
-        "en": "med-sekretar-in-gastroenterologie-01-04-27-befristet-bis-ende-2027-spital-sts-thun",
-        "fr": "med-sekretar-in-gastroenterologie-01-04-27-befristet-bis-ende-2027-spital-sts-thun"
+        "it": "segretario-medico-gastroenterologia-01-04-27-limitato-fino-alla-fine-del-2027-spital-sts-thun",
+        "en": "medical-secretary-gastroenterology-01-04-27-limited-until-the-end-of-2027-spital-sts-thun",
+        "fr": "secretaire-medical-gastroenterologie-01-04-27-limite-jusqu-a-fin-2027-spital-sts-thun"
       },
       "company": "Spital STS",
       "companyKey": "spital-sts",
@@ -5195,7 +5195,18 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-23T21:40:32.530Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:40:32.530Z"
+      "firstSeenAt": "2026-12-23T21:40:32.530Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "med-sekretar-in-gastroenterologie-01-04-27-befristet-bis-ende-2027-spital-sts-thun"
+        ],
+        "en": [
+          "med-sekretar-in-gastroenterologie-01-04-27-befristet-bis-ende-2027-spital-sts-thun"
+        ],
+        "fr": [
+          "med-sekretar-in-gastroenterologie-01-04-27-befristet-bis-ende-2027-spital-sts-thun"
+        ]
+      }
     },
     {
       "id": "spital-sts-ce6291055b79",

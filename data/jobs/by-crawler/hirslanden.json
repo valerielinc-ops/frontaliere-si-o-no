@@ -27459,8 +27459,8 @@
       "slugByLocale": {
         "de": "bereichsleitung-a-op-interventionsbereiche-ambulant-und-stationar-klinik-im-park-80-100",
         "it": "bereichsleitung-a-op-interventionsbereiche-ambulant-e-stationar-klinik-im-park-80-100-hirslanden-klinik-im-park",
-        "en": "bereichsleitung-a-op-interventionsbereiche-ambulant-und-stationar-klinik-im-park-80-100",
-        "fr": "bereichsleitung-a-op-interventionsbereiche-ambulant-und-stationar-klinik-im-park-80-100"
+        "en": "area-management-a-op-intervention-areas-ambulatory-and-stationary-clinic-in-the-park-80-100-hirslanden-klinik-hirslanden",
+        "fr": "gestion-de-la-zone-a-zones-op-et-d-intervention-clinique-ambulatoire-et-stationnaire-dans-le-parc-80-100-hirslanden"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -27509,6 +27509,12 @@
       "previousSlugsByLocale": {
         "it": [
           "bereichsleitung-a-op-interventionsbereiche-ambulant-und-stationar-klinik-im-park-80-100"
+        ],
+        "en": [
+          "bereichsleitung-a-op-interventionsbereiche-ambulant-und-stationar-klinik-im-park-80-100"
+        ],
+        "fr": [
+          "bereichsleitung-a-op-interventionsbereiche-ambulant-und-stationar-klinik-im-park-80-100"
         ]
       },
       "previousSlugs": [
@@ -27536,12 +27542,12 @@
     {
       "id": "hirslanden-805a512819a4",
       "externalId": "1382185455",
-      "slug": "physiotherapeute-a-100-hirslanden-hirslanden-clinique-cecil",
+      "slug": "100-fisioterapista-hirslanden-klinik-hirslanden-clinique-cecil",
       "slugByLocale": {
         "fr": "physiotherapeute-a-100-hirslanden-hirslanden-clinique-cecil",
-        "it": "physiotherapeute-a-100-hirslanden-hirslanden-clinique-cecil",
-        "en": "physiotherapeute-a-100-hirslanden-hirslanden-clinique-cecil",
-        "de": "physiotherapeute-a-100-hirslanden-hirslanden-clinique-cecil"
+        "it": "100-fisioterapista-hirslanden-klinik-hirslanden-clinique-cecil",
+        "en": "100-physiotherapist-hirslanden-klinik-hirslanden-clinique-cecil",
+        "de": "100-physiotherapeut-hirslanden-klinik-hirslanden-clinique-cecil"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -27603,17 +27609,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T21:40:17.069Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-06-11T12:50:03.758Z"
+      "firstSeenAt": "2026-06-11T12:50:03.758Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "physiotherapeute-a-100-hirslanden-hirslanden-clinique-cecil"
+        ],
+        "en": [
+          "physiotherapeute-a-100-hirslanden-hirslanden-clinique-cecil"
+        ],
+        "de": [
+          "physiotherapeute-a-100-hirslanden-hirslanden-clinique-cecil"
+        ]
+      }
     },
     {
       "id": "hirslanden-c3966dca3918",
       "externalId": "1382209155",
-      "slug": "coordinateur-trice-parcours-patient-premium-a-60-80-flexible-hirslanden-hirslanden",
+      "slug": "coordinatore-del-percorso-paziente-premium-al-60-80-flessibile-hirslanden-klinik-hirslanden-clinique-cecil",
       "slugByLocale": {
         "fr": "coordinateur-trice-parcours-patient-premium-a-60-80-flexible-hirslanden-hirslanden",
-        "it": "coordinateur-trice-parcours-patient-premium-a-60-80-flexible-hirslanden-hirslanden",
-        "en": "coordinateur-trice-parcours-patient-premium-a-60-80-flexible-hirslanden-hirslanden",
-        "de": "coordinateur-trice-parcours-patient-premium-a-60-80-flexible-hirslanden-hirslanden"
+        "it": "coordinatore-del-percorso-paziente-premium-al-60-80-flessibile-hirslanden-klinik-hirslanden-clinique-cecil",
+        "en": "premium-patient-path-coordinator-at-60-80-flexible-hirslanden-klinik-hirslanden-clinique-cecil",
+        "de": "premium-patientenpfadkoordinator-bei-60-80-flexibel-hirslanden-klinik-hirslanden-clinique-cecil"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -27675,17 +27692,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T21:40:16.513Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:40:16.513Z"
+      "firstSeenAt": "2026-12-23T21:40:16.513Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "coordinateur-trice-parcours-patient-premium-a-60-80-flexible-hirslanden-hirslanden"
+        ],
+        "en": [
+          "coordinateur-trice-parcours-patient-premium-a-60-80-flexible-hirslanden-hirslanden"
+        ],
+        "de": [
+          "coordinateur-trice-parcours-patient-premium-a-60-80-flexible-hirslanden-hirslanden"
+        ]
+      }
     },
     {
       "id": "hirslanden-0cc0528bba89",
       "externalId": "1382174255",
-      "slug": "administrative-leitung-brust-zentrum-a-50-hirslanden-hirslanden-klinik-aarau",
+      "slug": "gestione-amministrativa-centro-del-seno-a-50-hirslanden-klinik-hirslanden-klinik-aarau",
       "slugByLocale": {
         "de": "administrative-leitung-brust-zentrum-a-50-hirslanden-hirslanden-klinik-aarau",
-        "it": "administrative-leitung-brust-zentrum-a-50-hirslanden-hirslanden-klinik-aarau",
-        "en": "administrative-leitung-brust-zentrum-a-50-hirslanden-hirslanden-klinik-aarau",
-        "fr": "administrative-leitung-brust-zentrum-a-50-hirslanden-hirslanden-klinik-aarau"
+        "it": "gestione-amministrativa-centro-del-seno-a-50-hirslanden-klinik-hirslanden-klinik-aarau",
+        "en": "administrative-management-breast-center-a-50-hirslanden-klinik-hirslanden-klinik-aarau",
+        "fr": "gestion-administrative-centre-mammaire-a-50-hirslanden-klinik-hirslanden-klinik-aarau"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -27747,17 +27775,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T21:40:15.967Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:40:15.967Z"
+      "firstSeenAt": "2026-12-23T21:40:15.967Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "administrative-leitung-brust-zentrum-a-50-hirslanden-hirslanden-klinik-aarau"
+        ],
+        "en": [
+          "administrative-leitung-brust-zentrum-a-50-hirslanden-hirslanden-klinik-aarau"
+        ],
+        "fr": [
+          "administrative-leitung-brust-zentrum-a-50-hirslanden-hirslanden-klinik-aarau"
+        ]
+      }
     },
     {
       "id": "hirslanden-654e1f47da05",
       "externalId": "1382172355",
-      "slug": "mitarbeiterin-collaboratore-trice-leistungserfassung-controlling-a-80-90-hirslanden-klinik-hirslanden-salem-spital",
+      "slug": "registrazione-controllo-delle-prestazioni-dei-dipendenti-a-80-90-hirslanden-klinik-hirslanden-salem-spital",
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-leistungserfassung-controlling-a-80-90-hirslanden-hirslanden",
-        "it": "mitarbeiterin-collaboratore-trice-leistungserfassung-controlling-a-80-90-hirslanden-klinik-hirslanden-salem-spital",
-        "en": "mitarbeiterin-mitarbeiter-leistungserfassung-controlling-a-80-90-hirslanden-hirslanden",
-        "fr": "mitarbeiterin-mitarbeiter-leistungserfassung-controlling-a-80-90-hirslanden-hirslanden"
+        "it": "registrazione-controllo-delle-prestazioni-dei-dipendenti-a-80-90-hirslanden-klinik-hirslanden-salem-spital",
+        "en": "employee-employee-performance-recording-controlling-a-80-90-hirslanden-klinik-hirslanden-salem-spital",
+        "fr": "employe-employe-enregistrement-controle-du-rendement-a-80-90-hirslanden-klinik-hirslanden-salem-spital"
       },
       "company": "Hirslanden Klinik",
       "companyKey": "hirslanden",
@@ -27804,10 +27843,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-leistungserfassung-controlling-a-80-90-hirslanden-hirslanden",
+          "mitarbeiterin-collaboratore-trice-leistungserfassung-controlling-a-80-90-hirslanden-klinik-hirslanden-salem-spital"
+        ],
+        "en": [
+          "mitarbeiterin-collaboratore-trice-leistungserfassung-controlling-a-80-90-hirslanden-klinik-hirslanden-salem-spital",
           "mitarbeiterin-mitarbeiter-leistungserfassung-controlling-a-80-90-hirslanden-hirslanden"
+        ],
+        "fr": [
+          "mitarbeiterin-collaboratore-trice-leistungserfassung-controlling-a-80-90-hirslanden-klinik-hirslanden-salem-spital",
+          "mitarbeiterin-mitarbeiter-leistungserfassung-controlling-a-80-90-hirslanden-hirslanden"
+        ],
+        "de": [
+          "mitarbeiterin-collaboratore-trice-leistungserfassung-controlling-a-80-90-hirslanden-klinik-hirslanden-salem-spital"
         ]
       },
       "previousSlugs": [
+        "mitarbeiterin-collaboratore-trice-leistungserfassung-controlling-a-80-90-hirslanden-klinik-hirslanden-salem-spital",
         "mitarbeiterin-mitarbeiter-leistungserfassung-controlling-a-80-90-hirslanden-hirslanden"
       ],
       "salaryMin": 61700,

@@ -3432,7 +3432,7 @@
       "slugByLocale": {
         "it": "psicologo-m-f-d-60-80-luzerner-psychiatrie-lups-hochdorf",
         "en": "psychologist-m-f-d-60-80-luzerner-psychiatrie-lups-hochdorf",
-        "de": "psychologe-m-w-d-60-80-lups-hochdorf",
+        "de": "psychologe-m-w-d-60-80-luzerner-psychiatrie-lups-hochdorf",
         "fr": "psychologue-h-f-d-60-80-luzerner-psychiatrie-lups-hochdorf"
       },
       "company": "Luzerner Psychiatrie (LUPS)",
@@ -3478,7 +3478,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "psychologe-m-w-d-60-80-luzerner-psychiatrie-lups-hochdorf"
+          "psychologe-m-w-d-60-80-lups-hochdorf"
         ],
         "it": [
           "psychologe-m-w-d-60-80-lups-hochdorf"
@@ -3491,8 +3491,7 @@
         ]
       },
       "previousSlugs": [
-        "psychologe-m-w-d-60-80-lups-hochdorf",
-        "psychologe-m-w-d-60-80-luzerner-psychiatrie-lups-hochdorf"
+        "psychologe-m-w-d-60-80-lups-hochdorf"
       ],
       "firstSeenAt": "2026-12-22T21:27:52.551Z",
       "salaryMin": 69200,
@@ -3586,12 +3585,12 @@
     },
     {
       "id": "lups-f4dd04ab1b08",
-      "slug": "sozialarbeiterin-w-m-d-60-80-luzerner-psychiatrie-lups-st-urban",
+      "slug": "lavoratore-sociale-m-f-d-60-80-luzerner-psychiatrie-lups-st-urban",
       "slugByLocale": {
         "de": "sozialarbeiterin-w-m-d-60-80-lups-st-urban",
-        "it": "sozialarbeiterin-w-m-d-60-80-luzerner-psychiatrie-lups-st-urban",
-        "en": "sozialarbeiterin-w-m-d-60-80-luzerner-psychiatrie-lups-st-urban",
-        "fr": "sozialarbeiterin-w-m-d-60-80-luzerner-psychiatrie-lups-st-urban"
+        "it": "lavoratore-sociale-m-f-d-60-80-luzerner-psychiatrie-lups-st-urban",
+        "en": "social-worker-m-f-d-60-80-luzerner-psychiatrie-lups-st-urban",
+        "fr": "travailleur-social-h-f-d-60-80-luzerner-psychiatrie-lups-st-urban"
       },
       "company": "Luzerner Psychiatrie (LUPS)",
       "companyKey": "lups",
@@ -3638,16 +3637,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "sozialarbeiterin-w-m-d-60-80-lups-st-urban"
+          "sozialarbeiterin-w-m-d-60-80-lups-st-urban",
+          "sozialarbeiterin-w-m-d-60-80-luzerner-psychiatrie-lups-st-urban"
         ],
         "en": [
-          "sozialarbeiterin-w-m-d-60-80-lups-st-urban"
+          "sozialarbeiterin-w-m-d-60-80-lups-st-urban",
+          "sozialarbeiterin-w-m-d-60-80-luzerner-psychiatrie-lups-st-urban"
         ],
         "fr": [
-          "sozialarbeiterin-w-m-d-60-80-lups-st-urban"
+          "sozialarbeiterin-w-m-d-60-80-lups-st-urban",
+          "sozialarbeiterin-w-m-d-60-80-luzerner-psychiatrie-lups-st-urban"
+        ],
+        "de": [
+          "sozialarbeiterin-w-m-d-60-80-luzerner-psychiatrie-lups-st-urban"
         ]
       },
       "previousSlugs": [
+        "sozialarbeiterin-w-m-d-60-80-luzerner-psychiatrie-lups-st-urban",
         "sozialarbeiterin-w-m-d-60-80-lups-st-urban"
       ],
       "salaryMin": 69200,
@@ -3841,7 +3847,25 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "zivildiensteinsatz-als-betreuungsassistent-100-lups-luzern"
+          "zivildiensteinsatz-als-betreuungsassistent-100-lups-luzern",
+          "servizio-civile-100-luzerner-psychiatrie-lups-luzern",
+          "civil-service-100-luzerner-psychiatrie-lups-luzern",
+          "fonction-publique-100-luzerner-psychiatrie-lups-luzern"
+        ],
+        "en": [
+          "servizio-civile-100-luzerner-psychiatrie-lups-luzern",
+          "civil-service-100-luzerner-psychiatrie-lups-luzern",
+          "fonction-publique-100-luzerner-psychiatrie-lups-luzern"
+        ],
+        "de": [
+          "servizio-civile-100-luzerner-psychiatrie-lups-luzern",
+          "civil-service-100-luzerner-psychiatrie-lups-luzern",
+          "fonction-publique-100-luzerner-psychiatrie-lups-luzern"
+        ],
+        "fr": [
+          "servizio-civile-100-luzerner-psychiatrie-lups-luzern",
+          "civil-service-100-luzerner-psychiatrie-lups-luzern",
+          "fonction-publique-100-luzerner-psychiatrie-lups-luzern"
         ]
       },
       "firstSeenAt": "2026-05-19T13:04:16.814Z",

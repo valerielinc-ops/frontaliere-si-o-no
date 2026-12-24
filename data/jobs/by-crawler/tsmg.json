@@ -1729,17 +1729,25 @@
       "previousSlugsByLocale": {
         "de": [
           "autonomous-vehicle-operations-lead-avos-operations-lead-autonome-fahrzeuge-tsmg-geneva-f52679ba",
-          "autonoma-veicolo-operazioni-piombo-avos-operazioni-piombo-autonome-fahrzeuge-tsmg-geneva-f52679ba"
+          "autonoma-veicolo-operazioni-piombo-avos-operazioni-piombo-autonome-fahrzeuge-tsmg-geneva-f52679ba",
+          "autonoma-veicolo-operazioni-piombo-avos-operazioni-piombo-veicoli-autonomi-tsmg-geneva-f52679ba",
+          "exploitation-autonome-des-vehicules-plomb-avos-exploitation-plomb-des-vehicules-autonomes-tsmg-geneva-f52679ba"
         ],
         "fr": [
           "autonomous-vehicle-operations-lead-avos-operations-lead-autonome-fahrzeuge-tsmg-geneva-f52679ba",
-          "autonoma-veicolo-operazioni-piombo-avos-operazioni-piombo-autonome-fahrzeuge-tsmg-geneva-f52679ba"
+          "autonoma-veicolo-operazioni-piombo-avos-operazioni-piombo-autonome-fahrzeuge-tsmg-geneva-f52679ba",
+          "autonoma-veicolo-operazioni-piombo-avos-operazioni-piombo-veicoli-autonomi-tsmg-geneva-f52679ba",
+          "exploitation-autonome-des-vehicules-plomb-avos-exploitation-plomb-des-vehicules-autonomes-tsmg-geneva-f52679ba"
         ],
         "en": [
-          "autonoma-veicolo-operazioni-piombo-avos-operazioni-piombo-autonome-fahrzeuge-tsmg-geneva-f52679ba"
+          "autonoma-veicolo-operazioni-piombo-avos-operazioni-piombo-autonome-fahrzeuge-tsmg-geneva-f52679ba",
+          "autonoma-veicolo-operazioni-piombo-avos-operazioni-piombo-veicoli-autonomi-tsmg-geneva-f52679ba",
+          "exploitation-autonome-des-vehicules-plomb-avos-exploitation-plomb-des-vehicules-autonomes-tsmg-geneva-f52679ba"
         ],
         "it": [
-          "autonomous-vehicle-operations-lead-avos-operations-lead-autonome-fahrzeuge-tsmg-geneva-f52679ba"
+          "autonomous-vehicle-operations-lead-avos-operations-lead-autonome-fahrzeuge-tsmg-geneva-f52679ba",
+          "autonoma-veicolo-operazioni-piombo-avos-operazioni-piombo-veicoli-autonomi-tsmg-geneva-f52679ba",
+          "exploitation-autonome-des-vehicules-plomb-avos-exploitation-plomb-des-vehicules-autonomes-tsmg-geneva-f52679ba"
         ]
       },
       "previousSlugs": [
@@ -2678,17 +2686,29 @@
       "previousSlugsByLocale": {
         "fr": [
           "depot-specialist-robotaxi-fleet-operations-depotmitarbeiter-autonome-fahrzeuge-tsmg-geneva-3bf907e0",
-          "specialista-del-deposito-operazioni-della-flotta-di-robotaxi-addetto-al-deposito-per-veicoli-autonomi-tsmg-3bf907e0"
+          "specialista-del-deposito-operazioni-della-flotta-di-robotaxi-addetto-al-deposito-per-veicoli-autonomi-tsmg-3bf907e0",
+          "depot-specialist-robotaxi-fleet-operations-depot-veicoli-autonomi-dipendenti-tsmg-geneva-3bf907e0",
+          "specialiste-du-depot-exploitation-de-la-flotte-de-robotaxi-vehicules-autonomes-employes-au-depot-tsmg-geneva-3bf907e0",
+          "depot-specialist-robotaxi-fleet-operations-depot-employee-autonomous-vehicles-tsmg-geneva-3bf907e0"
         ],
         "de": [
           "depot-specialist-robotaxi-fleet-operations-depotmitarbeiter-autonome-fahrzeuge-tsmg-geneva-3bf907e0",
-          "specialista-del-deposito-operazioni-della-flotta-di-robotaxi-addetto-al-deposito-per-veicoli-autonomi-tsmg-3bf907e0"
+          "specialista-del-deposito-operazioni-della-flotta-di-robotaxi-addetto-al-deposito-per-veicoli-autonomi-tsmg-3bf907e0",
+          "depot-specialist-robotaxi-fleet-operations-depot-veicoli-autonomi-dipendenti-tsmg-geneva-3bf907e0",
+          "specialiste-du-depot-exploitation-de-la-flotte-de-robotaxi-vehicules-autonomes-employes-au-depot-tsmg-geneva-3bf907e0",
+          "depot-specialist-robotaxi-fleet-operations-depot-employee-autonomous-vehicles-tsmg-geneva-3bf907e0"
         ],
         "en": [
-          "specialista-del-deposito-operazioni-della-flotta-di-robotaxi-addetto-al-deposito-per-veicoli-autonomi-tsmg-3bf907e0"
+          "specialista-del-deposito-operazioni-della-flotta-di-robotaxi-addetto-al-deposito-per-veicoli-autonomi-tsmg-3bf907e0",
+          "depot-specialist-robotaxi-fleet-operations-depot-veicoli-autonomi-dipendenti-tsmg-geneva-3bf907e0",
+          "specialiste-du-depot-exploitation-de-la-flotte-de-robotaxi-vehicules-autonomes-employes-au-depot-tsmg-geneva-3bf907e0",
+          "depot-specialist-robotaxi-fleet-operations-depot-employee-autonomous-vehicles-tsmg-geneva-3bf907e0"
         ],
         "it": [
-          "depot-specialist-robotaxi-fleet-operations-depotmitarbeiter-autonome-fahrzeuge-tsmg-geneva-3bf907e0"
+          "depot-specialist-robotaxi-fleet-operations-depotmitarbeiter-autonome-fahrzeuge-tsmg-geneva-3bf907e0",
+          "depot-specialist-robotaxi-fleet-operations-depot-veicoli-autonomi-dipendenti-tsmg-geneva-3bf907e0",
+          "specialiste-du-depot-exploitation-de-la-flotte-de-robotaxi-vehicules-autonomes-employes-au-depot-tsmg-geneva-3bf907e0",
+          "depot-specialist-robotaxi-fleet-operations-depot-employee-autonomous-vehicles-tsmg-geneva-3bf907e0"
         ]
       },
       "previousSlugs": [
@@ -5382,7 +5402,29 @@
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://jobs.lever.co/tsmg/a46cd81a-81a0-4f74-85af-31b395641c47"
+      "sourceIdentity": "url:https://jobs.lever.co/tsmg/a46cd81a-81a0-4f74-85af-31b395641c47",
+      "previousSlugsByLocale": {
+        "it": [
+          "driver-di-sicurezza-tsmg-geneva-a46cd81a",
+          "safety-driver-tsmg-geneva-a46cd81a",
+          "sicherheitsfahrer-tsmg-geneva-a46cd81a"
+        ],
+        "en": [
+          "driver-di-sicurezza-tsmg-geneva-a46cd81a",
+          "safety-driver-tsmg-geneva-a46cd81a",
+          "sicherheitsfahrer-tsmg-geneva-a46cd81a"
+        ],
+        "de": [
+          "driver-di-sicurezza-tsmg-geneva-a46cd81a",
+          "safety-driver-tsmg-geneva-a46cd81a",
+          "sicherheitsfahrer-tsmg-geneva-a46cd81a"
+        ],
+        "fr": [
+          "driver-di-sicurezza-tsmg-geneva-a46cd81a",
+          "safety-driver-tsmg-geneva-a46cd81a",
+          "sicherheitsfahrer-tsmg-geneva-a46cd81a"
+        ]
+      }
     },
     {
       "title": "Opérateur de sécurité véhicule autonome (Safety Driver)",
@@ -5894,17 +5936,29 @@
       "previousSlugsByLocale": {
         "fr": [
           "responsable-des-operations-vehicules-autonomes-avos-autonomous-vehicle-operations-lead-tsmg-geneva-aed62f25",
-          "responsable-des-operations-vehicules-autonomes-avos-responsabile-operazioni-veicoli-autonomi-tsmg-geneva-aed62f25"
+          "responsable-des-operations-vehicules-autonomes-avos-responsabile-operazioni-veicoli-autonomi-tsmg-geneva-aed62f25",
+          "capo-delle-operazioni-di-veicoli-autonomi-avos-tsmg-geneva-aed62f25",
+          "leiter-des-geschaftsbereichs-autonome-fahrzeuge-avos-tsmg-geneva-aed62f25",
+          "head-of-autonomous-vehicle-operations-avos-tsmg-geneva-aed62f25"
         ],
         "de": [
           "responsable-des-operations-vehicules-autonomes-avos-autonomous-vehicle-operations-lead-tsmg-geneva-aed62f25",
-          "responsable-des-operations-vehicules-autonomes-avos-responsabile-operazioni-veicoli-autonomi-tsmg-geneva-aed62f25"
+          "responsable-des-operations-vehicules-autonomes-avos-responsabile-operazioni-veicoli-autonomi-tsmg-geneva-aed62f25",
+          "capo-delle-operazioni-di-veicoli-autonomi-avos-tsmg-geneva-aed62f25",
+          "leiter-des-geschaftsbereichs-autonome-fahrzeuge-avos-tsmg-geneva-aed62f25",
+          "head-of-autonomous-vehicle-operations-avos-tsmg-geneva-aed62f25"
         ],
         "en": [
-          "responsable-des-operations-vehicules-autonomes-avos-responsabile-operazioni-veicoli-autonomi-tsmg-geneva-aed62f25"
+          "responsable-des-operations-vehicules-autonomes-avos-responsabile-operazioni-veicoli-autonomi-tsmg-geneva-aed62f25",
+          "capo-delle-operazioni-di-veicoli-autonomi-avos-tsmg-geneva-aed62f25",
+          "leiter-des-geschaftsbereichs-autonome-fahrzeuge-avos-tsmg-geneva-aed62f25",
+          "head-of-autonomous-vehicle-operations-avos-tsmg-geneva-aed62f25"
         ],
         "it": [
-          "responsable-des-operations-vehicules-autonomes-avos-autonomous-vehicle-operations-lead-tsmg-geneva-aed62f25"
+          "responsable-des-operations-vehicules-autonomes-avos-autonomous-vehicle-operations-lead-tsmg-geneva-aed62f25",
+          "capo-delle-operazioni-di-veicoli-autonomi-avos-tsmg-geneva-aed62f25",
+          "leiter-des-geschaftsbereichs-autonome-fahrzeuge-avos-tsmg-geneva-aed62f25",
+          "head-of-autonomous-vehicle-operations-avos-tsmg-geneva-aed62f25"
         ]
       },
       "previousSlugs": [
@@ -6846,17 +6900,25 @@
       "previousSlugsByLocale": {
         "de": [
           "self-driving-systems-specialist-sds-specialist-autonomous-vehicle-diagnostics-calibration-tsmg-geneva-a44805ef",
-          "specialista-dei-sistemi-di-guida-autonoma-specialista-sds-diagnostica-e-calibrazione-di-veicoli-autonomi-tsmg-a44805ef"
+          "specialista-dei-sistemi-di-guida-autonoma-specialista-sds-diagnostica-e-calibrazione-di-veicoli-autonomi-tsmg-a44805ef",
+          "auto-driving-systems-specialist-sds-specialist-diagnostica-e-calibrazione-autonome-del-veicolo-tsmg-geneva-a44805ef",
+          "specialiste-des-systemes-autonomes-sds-diagnostic-et-etalonnage-des-vehicules-autonomes-tsmg-geneva-a44805ef"
         ],
         "fr": [
           "self-driving-systems-specialist-sds-specialist-autonomous-vehicle-diagnostics-calibration-tsmg-geneva-a44805ef",
-          "specialista-dei-sistemi-di-guida-autonoma-specialista-sds-diagnostica-e-calibrazione-di-veicoli-autonomi-tsmg-a44805ef"
+          "specialista-dei-sistemi-di-guida-autonoma-specialista-sds-diagnostica-e-calibrazione-di-veicoli-autonomi-tsmg-a44805ef",
+          "auto-driving-systems-specialist-sds-specialist-diagnostica-e-calibrazione-autonome-del-veicolo-tsmg-geneva-a44805ef",
+          "specialiste-des-systemes-autonomes-sds-diagnostic-et-etalonnage-des-vehicules-autonomes-tsmg-geneva-a44805ef"
         ],
         "en": [
-          "specialista-dei-sistemi-di-guida-autonoma-specialista-sds-diagnostica-e-calibrazione-di-veicoli-autonomi-tsmg-a44805ef"
+          "specialista-dei-sistemi-di-guida-autonoma-specialista-sds-diagnostica-e-calibrazione-di-veicoli-autonomi-tsmg-a44805ef",
+          "auto-driving-systems-specialist-sds-specialist-diagnostica-e-calibrazione-autonome-del-veicolo-tsmg-geneva-a44805ef",
+          "specialiste-des-systemes-autonomes-sds-diagnostic-et-etalonnage-des-vehicules-autonomes-tsmg-geneva-a44805ef"
         ],
         "it": [
-          "self-driving-systems-specialist-sds-specialist-autonomous-vehicle-diagnostics-calibration-tsmg-geneva-a44805ef"
+          "self-driving-systems-specialist-sds-specialist-autonomous-vehicle-diagnostics-calibration-tsmg-geneva-a44805ef",
+          "auto-driving-systems-specialist-sds-specialist-diagnostica-e-calibrazione-autonome-del-veicolo-tsmg-geneva-a44805ef",
+          "specialiste-des-systemes-autonomes-sds-diagnostic-et-etalonnage-des-vehicules-autonomes-tsmg-geneva-a44805ef"
         ]
       },
       "previousSlugs": [
@@ -7109,17 +7171,21 @@
       "previousSlugsByLocale": {
         "de": [
           "senior-autonomous-vehicle-technician-robotaxi-fleet-maintenance-technical-operations-tsmg-geneva-18f316bf",
-          "tecnico-veicolo-autonomo-senior-manutenzione-robotaxi-fleet-operazioni-tecniche-tsmg-geneva-18f316bf"
+          "tecnico-veicolo-autonomo-senior-manutenzione-robotaxi-fleet-operazioni-tecniche-tsmg-geneva-18f316bf",
+          "technicien-autonome-principal-de-vehicules-robotaxi-fleet-maintenance-operations-techniques-tsmg-geneva-18f316bf"
         ],
         "fr": [
           "senior-autonomous-vehicle-technician-robotaxi-fleet-maintenance-technical-operations-tsmg-geneva-18f316bf",
-          "tecnico-veicolo-autonomo-senior-manutenzione-robotaxi-fleet-operazioni-tecniche-tsmg-geneva-18f316bf"
+          "tecnico-veicolo-autonomo-senior-manutenzione-robotaxi-fleet-operazioni-tecniche-tsmg-geneva-18f316bf",
+          "technicien-autonome-principal-de-vehicules-robotaxi-fleet-maintenance-operations-techniques-tsmg-geneva-18f316bf"
         ],
         "en": [
-          "tecnico-veicolo-autonomo-senior-manutenzione-robotaxi-fleet-operazioni-tecniche-tsmg-geneva-18f316bf"
+          "tecnico-veicolo-autonomo-senior-manutenzione-robotaxi-fleet-operazioni-tecniche-tsmg-geneva-18f316bf",
+          "technicien-autonome-principal-de-vehicules-robotaxi-fleet-maintenance-operations-techniques-tsmg-geneva-18f316bf"
         ],
         "it": [
-          "senior-autonomous-vehicle-technician-robotaxi-fleet-maintenance-technical-operations-tsmg-geneva-18f316bf"
+          "senior-autonomous-vehicle-technician-robotaxi-fleet-maintenance-technical-operations-tsmg-geneva-18f316bf",
+          "technicien-autonome-principal-de-vehicules-robotaxi-fleet-maintenance-operations-techniques-tsmg-geneva-18f316bf"
         ]
       },
       "previousSlugs": [
@@ -8851,17 +8917,29 @@
       "sourceIdentity": "url:https://jobs.lever.co/tsmg/fb58b102-1fbf-4ee1-807c-05a08e02ee13",
       "previousSlugsByLocale": {
         "en": [
-          "specialiste-depot-operazioni-flotta-robotaxi-tsmg-geneva-fb58b102"
+          "specialiste-depot-operazioni-flotta-robotaxi-tsmg-geneva-fb58b102",
+          "deposito-specialistico-robotaxi-fleet-operations-tsmg-geneva-fb58b102",
+          "specialist-deposit-robotaxi-fleet-operations-tsmg-geneva-fb58b102",
+          "speziallager-robotaxi-fleet-operations-tsmg-geneva-fb58b102"
         ],
         "de": [
           "specialiste-depot-operazioni-flotta-robotaxi-tsmg-geneva-fb58b102",
-          "specialiste-depot-robotaxi-fleet-operations-tsmg-geneva-fb58b102"
+          "specialiste-depot-robotaxi-fleet-operations-tsmg-geneva-fb58b102",
+          "deposito-specialistico-robotaxi-fleet-operations-tsmg-geneva-fb58b102",
+          "specialist-deposit-robotaxi-fleet-operations-tsmg-geneva-fb58b102",
+          "speziallager-robotaxi-fleet-operations-tsmg-geneva-fb58b102"
         ],
         "fr": [
-          "specialiste-depot-operazioni-flotta-robotaxi-tsmg-geneva-fb58b102"
+          "specialiste-depot-operazioni-flotta-robotaxi-tsmg-geneva-fb58b102",
+          "deposito-specialistico-robotaxi-fleet-operations-tsmg-geneva-fb58b102",
+          "specialist-deposit-robotaxi-fleet-operations-tsmg-geneva-fb58b102",
+          "speziallager-robotaxi-fleet-operations-tsmg-geneva-fb58b102"
         ],
         "it": [
-          "specialiste-depot-robotaxi-fleet-operations-tsmg-geneva-fb58b102"
+          "specialiste-depot-robotaxi-fleet-operations-tsmg-geneva-fb58b102",
+          "deposito-specialistico-robotaxi-fleet-operations-tsmg-geneva-fb58b102",
+          "specialist-deposit-robotaxi-fleet-operations-tsmg-geneva-fb58b102",
+          "speziallager-robotaxi-fleet-operations-tsmg-geneva-fb58b102"
         ]
       },
       "previousSlugs": [
@@ -9113,17 +9191,29 @@
       "previousSlugsByLocale": {
         "de": [
           "specialiste-systemes-de-conduite-autonome-sds-specialist-autonomous-vehicle-diagnostics-calibration-tsmg-geneva-62c18ec4",
-          "specialista-dei-sistemi-di-guida-autonoma-specialista-sds-diagnostica-e-calibrazione-dei-veicoli-autonomi-tsmg-62c18ec4"
+          "specialista-dei-sistemi-di-guida-autonoma-specialista-sds-diagnostica-e-calibrazione-dei-veicoli-autonomi-tsmg-62c18ec4",
+          "specialista-di-sistemi-di-guida-autonomi-sds-specialist-diagnostica-e-calibrazione-autonome-del-veicolo-tsmg-62c18ec4",
+          "autonomous-driving-systems-specialist-sds-specialist-autonomous-vehicle-diagnostics-calibration-tsmg-geneva-62c18ec4",
+          "spezialist-fur-autonome-fahrsysteme-sds-spezialist-autonome-fahrzeugdiagnose-kalibrierung-tsmg-geneva-62c18ec4"
         ],
         "en": [
           "specialiste-systemes-de-conduite-autonome-sds-specialist-autonomous-vehicle-diagnostics-calibration-tsmg-geneva-62c18ec4",
-          "specialista-dei-sistemi-di-guida-autonoma-specialista-sds-diagnostica-e-calibrazione-dei-veicoli-autonomi-tsmg-62c18ec4"
+          "specialista-dei-sistemi-di-guida-autonoma-specialista-sds-diagnostica-e-calibrazione-dei-veicoli-autonomi-tsmg-62c18ec4",
+          "specialista-di-sistemi-di-guida-autonomi-sds-specialist-diagnostica-e-calibrazione-autonome-del-veicolo-tsmg-62c18ec4",
+          "autonomous-driving-systems-specialist-sds-specialist-autonomous-vehicle-diagnostics-calibration-tsmg-geneva-62c18ec4",
+          "spezialist-fur-autonome-fahrsysteme-sds-spezialist-autonome-fahrzeugdiagnose-kalibrierung-tsmg-geneva-62c18ec4"
         ],
         "fr": [
-          "specialista-dei-sistemi-di-guida-autonoma-specialista-sds-diagnostica-e-calibrazione-dei-veicoli-autonomi-tsmg-62c18ec4"
+          "specialista-dei-sistemi-di-guida-autonoma-specialista-sds-diagnostica-e-calibrazione-dei-veicoli-autonomi-tsmg-62c18ec4",
+          "specialista-di-sistemi-di-guida-autonomi-sds-specialist-diagnostica-e-calibrazione-autonome-del-veicolo-tsmg-62c18ec4",
+          "autonomous-driving-systems-specialist-sds-specialist-autonomous-vehicle-diagnostics-calibration-tsmg-geneva-62c18ec4",
+          "spezialist-fur-autonome-fahrsysteme-sds-spezialist-autonome-fahrzeugdiagnose-kalibrierung-tsmg-geneva-62c18ec4"
         ],
         "it": [
-          "specialiste-systemes-de-conduite-autonome-sds-specialist-autonomous-vehicle-diagnostics-calibration-tsmg-geneva-62c18ec4"
+          "specialiste-systemes-de-conduite-autonome-sds-specialist-autonomous-vehicle-diagnostics-calibration-tsmg-geneva-62c18ec4",
+          "specialista-di-sistemi-di-guida-autonomi-sds-specialist-diagnostica-e-calibrazione-autonome-del-veicolo-tsmg-62c18ec4",
+          "autonomous-driving-systems-specialist-sds-specialist-autonomous-vehicle-diagnostics-calibration-tsmg-geneva-62c18ec4",
+          "spezialist-fur-autonome-fahrsysteme-sds-spezialist-autonome-fahrzeugdiagnose-kalibrierung-tsmg-geneva-62c18ec4"
         ]
       },
       "previousSlugs": [
@@ -9376,7 +9466,29 @@
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "sourceIdentity": "url:https://jobs.lever.co/tsmg/4e5d6cdd-e727-4ab2-93d1-3a7513879e24"
+      "sourceIdentity": "url:https://jobs.lever.co/tsmg/4e5d6cdd-e727-4ab2-93d1-3a7513879e24",
+      "previousSlugsByLocale": {
+        "it": [
+          "tecnico-veicolo-autonomo-senior-manutenzione-robotaxi-fleet-operazioni-tecniche-tsmg-geneva-4e5d6cdd",
+          "senior-autonomous-vehicle-technician-robotaxi-fleet-maintenance-technical-operations-tsmg-geneva-4e5d6cdd",
+          "senior-autonomer-fahrzeugtechniker-robotaxi-fleet-maintenance-technical-operations-tsmg-geneva-4e5d6cdd"
+        ],
+        "en": [
+          "tecnico-veicolo-autonomo-senior-manutenzione-robotaxi-fleet-operazioni-tecniche-tsmg-geneva-4e5d6cdd",
+          "senior-autonomous-vehicle-technician-robotaxi-fleet-maintenance-technical-operations-tsmg-geneva-4e5d6cdd",
+          "senior-autonomer-fahrzeugtechniker-robotaxi-fleet-maintenance-technical-operations-tsmg-geneva-4e5d6cdd"
+        ],
+        "de": [
+          "tecnico-veicolo-autonomo-senior-manutenzione-robotaxi-fleet-operazioni-tecniche-tsmg-geneva-4e5d6cdd",
+          "senior-autonomous-vehicle-technician-robotaxi-fleet-maintenance-technical-operations-tsmg-geneva-4e5d6cdd",
+          "senior-autonomer-fahrzeugtechniker-robotaxi-fleet-maintenance-technical-operations-tsmg-geneva-4e5d6cdd"
+        ],
+        "fr": [
+          "tecnico-veicolo-autonomo-senior-manutenzione-robotaxi-fleet-operazioni-tecniche-tsmg-geneva-4e5d6cdd",
+          "senior-autonomous-vehicle-technician-robotaxi-fleet-maintenance-technical-operations-tsmg-geneva-4e5d6cdd",
+          "senior-autonomer-fahrzeugtechniker-robotaxi-fleet-maintenance-technical-operations-tsmg-geneva-4e5d6cdd"
+        ]
+      }
     },
     {
       "title": "Technicien senior véhicules autonomes - Robotaxi Fleet Maintenance & Technical Operations",

@@ -178,7 +178,7 @@
         "de": "logistiker-logistikerin-efz-spitallogistik-diverses-spital-zollikerberg-zollikerberg",
         "it": "logistiker-logistikerin-cfc-spitallogistik-diverses-spital-zollikerberg",
         "en": "logistiker-logistikerin-efz-spitallogistik-diverses-spital-zollikerberg-zollikerberg",
-        "fr": "logistiker-logistikerin-efz-spitallogistik-diverses-spital-zollikerberg-zollikerberg"
+        "fr": "logisticien-logicien-efz-spitallogistik-diverses-spital-zollikerberg-zollikerberg"
       },
       "company": "Spital Zollikerberg",
       "companyKey": "spital-zollikerberg",
@@ -226,6 +226,9 @@
       "previousSlugsByLocale": {
         "it": [
           "logistiker-logistikerin-efz-spitallogistik-diverses-spital-zollikerberg-zollikerberg"
+        ],
+        "fr": [
+          "logistiker-logistikerin-efz-spitallogistik-diverses-spital-zollikerberg-zollikerberg"
         ]
       },
       "previousSlugs": [
@@ -252,12 +255,12 @@
     },
     {
       "id": "spital-zollikerberg-dd054789fc3e",
-      "slug": "dipl-pflegefachfrau-dipl-pflegefachmann-onkologie-mit-geregelten-arbeitszeiten-spital",
+      "slug": "infermiere-a-diplomato-a-in-oncologia-con-orari-di-lavoro-regolamentati-spital-zollikerberg-zollikerberg",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-dipl-pflegefachmann-onkologie-mit-geregelten-arbeitszeiten-spital",
-        "it": "dipl-pflegefachfrau-dipl-pflegefachmann-onkologie-mit-geregelten-arbeitszeiten-spital",
-        "en": "dipl-pflegefachfrau-dipl-pflegefachmann-onkologie-mit-geregelten-arbeitszeiten-spital",
-        "fr": "dipl-pflegefachfrau-dipl-pflegefachmann-onkologie-mit-geregelten-arbeitszeiten-spital"
+        "it": "infermiere-a-diplomato-a-in-oncologia-con-orari-di-lavoro-regolamentati-spital-zollikerberg-zollikerberg",
+        "en": "dipl-nursing-professional-dipl-nursing-specialist-oncology-with-regulated-working-hours-spital-zollikerberg-zollikerberg",
+        "fr": "dipl-professionnels-des-soins-infirmiers-dipl-specialiste-en-oncologie-avec-horaires-de-travail-reglementes-spital"
       },
       "company": "Spital Zollikerberg",
       "companyKey": "spital-zollikerberg",
@@ -319,7 +322,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-05T21:01:58.110Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-06T21:16:21.450Z"
+      "firstSeenAt": "2026-11-06T21:16:21.450Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-dipl-pflegefachmann-onkologie-mit-geregelten-arbeitszeiten-spital"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-dipl-pflegefachmann-onkologie-mit-geregelten-arbeitszeiten-spital"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-dipl-pflegefachmann-onkologie-mit-geregelten-arbeitszeiten-spital"
+        ]
+      }
     },
     {
       "id": "spital-zollikerberg-bd2a3638fd65",
@@ -396,12 +410,12 @@
     },
     {
       "id": "spital-zollikerberg-cd65e077659e",
-      "slug": "dipl-pflegefachfrau-dipl-pflegefachmann-privatstation-spital-zollikerberg-zollikerberg",
+      "slug": "dipl-infermieristica-professionale-dipl-infermieristica-stazione-privata-professionale-spital-zollikerberg-zollikerberg",
       "slugByLocale": {
         "de": "dipl-pflegefachfrau-dipl-pflegefachmann-privatstation-spital-zollikerberg-zollikerberg",
-        "it": "dipl-pflegefachfrau-dipl-pflegefachmann-privatstation-spital-zollikerberg-zollikerberg",
-        "en": "dipl-pflegefachfrau-dipl-pflegefachmann-privatstation-spital-zollikerberg-zollikerberg",
-        "fr": "dipl-pflegefachfrau-dipl-pflegefachmann-privatstation-spital-zollikerberg-zollikerberg"
+        "it": "dipl-infermieristica-professionale-dipl-infermieristica-stazione-privata-professionale-spital-zollikerberg-zollikerberg",
+        "en": "dipl-nursing-professional-dipl-nursing-professional-private-station-spital-zollikerberg-zollikerberg",
+        "fr": "dipl-professionnels-des-soins-infirmiers-dipl-poste-prive-professionnel-de-soins-infirmiers-spital-zollikerberg"
       },
       "company": "Spital Zollikerberg",
       "companyKey": "spital-zollikerberg",
@@ -463,7 +477,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T21:01:58.106Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:01:58.106Z"
+      "firstSeenAt": "2026-12-23T21:01:58.106Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-dipl-pflegefachmann-privatstation-spital-zollikerberg-zollikerberg"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-dipl-pflegefachmann-privatstation-spital-zollikerberg-zollikerberg"
+        ],
+        "fr": [
+          "dipl-pflegefachfrau-dipl-pflegefachmann-privatstation-spital-zollikerberg-zollikerberg"
+        ]
+      }
     },
     {
       "id": "spital-zollikerberg-e78ad1998831",

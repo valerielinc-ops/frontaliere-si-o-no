@@ -664,13 +664,19 @@
     ],
     "previousSlugsByLocale": {
       "it": [
-        "customer-service-representative-50-lausanne-emil-frey-lausanne"
+        "customer-service-representative-50-lausanne-emil-frey-lausanne",
+        "representant-du-service-client-50-lausanne-emil-frey-lausanne"
       ],
       "en": [
-        "customer-service-representative-50-lausanne-emil-frey-lausanne"
+        "customer-service-representative-50-lausanne-emil-frey-lausanne",
+        "representant-du-service-client-50-lausanne-emil-frey-lausanne"
       ],
       "de": [
-        "kundendienst-representative-50-lausanne-emil-frey-lausanne"
+        "kundendienst-representative-50-lausanne-emil-frey-lausanne",
+        "representant-du-service-client-50-lausanne-emil-frey-lausanne"
+      ],
+      "fr": [
+        "representant-du-service-client-50-lausanne-emil-frey-lausanne"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -895,7 +901,8 @@
         "logisticista-high-bay-magazzino-emil-frey-safenwil",
         "logistiker-in-hochregallager-emil-frey-safenwil",
         "logisticien-logisticienne-sortie-marchandises-emil-frey-safenwil",
-        "logistics-coordinator-emil-frey-safenwil"
+        "logistics-coordinator-emil-frey-safenwil",
+        "logistique-emil-frey-safenwil"
       ],
       "en": [
         "logistician-outgoing-goods-emil-frey-safenwil",
@@ -906,14 +913,16 @@
         "logistiker-in-hochregallager-emil-frey-safenwil",
         "impiegato-a-in-logistica-warenausgang-emil-frey-safenwil",
         "logistiker-in-warenausgang-emil-frey-safenwil",
-        "logisticien-logisticienne-sortie-marchandises-emil-frey-safenwil"
+        "logisticien-logisticienne-sortie-marchandises-emil-frey-safenwil",
+        "logistique-emil-frey-safenwil"
       ],
       "de": [
         "abteilungsleiter-in-warenausgang-emil-frey-safenwil",
         "logistiker-in-hochregallager-emil-frey-safenwil",
         "impiegato-a-in-logistica-warenausgang-emil-frey-safenwil",
         "logisticien-logisticienne-sortie-marchandises-emil-frey-safenwil",
-        "logistics-coordinator-emil-frey-safenwil"
+        "logistics-coordinator-emil-frey-safenwil",
+        "logistique-emil-frey-safenwil"
       ],
       "fr": [
         "chef-de-service-biens-de-sortie-emil-frey-safenwil",
@@ -922,7 +931,8 @@
         "logistiker-in-hochregallager-emil-frey-safenwil",
         "impiegato-a-in-logistica-warenausgang-emil-frey-safenwil",
         "logistiker-in-warenausgang-emil-frey-safenwil",
-        "logistics-coordinator-emil-frey-safenwil"
+        "logistics-coordinator-emil-frey-safenwil",
+        "logistique-emil-frey-safenwil"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -11260,13 +11270,27 @@
     ],
     "previousSlugsByLocale": {
       "it": [
-        "mecatronicien-d-automobiles-emil-frey-les-acacias"
+        "mecatronicien-d-automobiles-emil-frey-les-acacias",
+        "mecatronico-automobilistico-emil-frey-les-acacias",
+        "automotive-mechatronics-engineer-emil-frey-les-acacias",
+        "automobilmechatroniker-emil-frey-les-acacias"
       ],
       "en": [
-        "mecatronicien-d-automobiles-emil-frey-les-acacias"
+        "mecatronicien-d-automobiles-emil-frey-les-acacias",
+        "mecatronico-automobilistico-emil-frey-les-acacias",
+        "automotive-mechatronics-engineer-emil-frey-les-acacias",
+        "automobilmechatroniker-emil-frey-les-acacias"
       ],
       "de": [
-        "mecatronicien-d-automobiles-emil-frey-les-acacias"
+        "mecatronicien-d-automobiles-emil-frey-les-acacias",
+        "mecatronico-automobilistico-emil-frey-les-acacias",
+        "automotive-mechatronics-engineer-emil-frey-les-acacias",
+        "automobilmechatroniker-emil-frey-les-acacias"
+      ],
+      "fr": [
+        "mecatronico-automobilistico-emil-frey-les-acacias",
+        "automotive-mechatronics-engineer-emil-frey-les-acacias",
+        "automobilmechatroniker-emil-frey-les-acacias"
       ]
     },
     "postalCode": "1227",
@@ -12034,13 +12058,17 @@
         "automobil-mechatroniker-in-efz-emil-frey-au-wadenswil-e84d1c5c",
         "automobil-mechatroniker-in-efz-emil-frey-au-wadenswil-b38c95d1",
         "automobil-mechatroniker-in-efz-emil-frey-au-wadenswil",
-        "meccatronico-a-di-automobili-afc-emil-frey-au-wadenswil"
+        "meccatronico-a-di-automobili-afc-emil-frey-au-wadenswil",
+        "specialista-automobilistico-afc-emil-frey-au-wadenswil",
+        "professionnel-de-l-automobile-cfc-emil-frey-au-wadenswil"
       ],
       "en": [
         "automobil-fachmann-frau-efz-emil-frey-au-wadenswil",
         "automotive-mechatronics-specialist-efz-emil-frey-au-wadenswil",
         "automobil-mechatroniker-in-efz-emil-frey-au-wadenswil",
-        "efz-as-automotive-mechatronics-technician-emil-frey-au-wadenswil"
+        "efz-as-automotive-mechatronics-technician-emil-frey-au-wadenswil",
+        "specialista-automobilistico-afc-emil-frey-au-wadenswil",
+        "professionnel-de-l-automobile-cfc-emil-frey-au-wadenswil"
       ],
       "de": [
         "automobil-fachmann-frau-efz-emil-frey-au-wadenswil",
@@ -12094,13 +12122,17 @@
         "automobil-mechatroniker-in-efz-emil-frey-au-wadenswil-7c326977",
         "automobil-mechatroniker-in-efz-emil-frey-au-wadenswil-38ba62cf",
         "automobil-mechatroniker-in-efz-emil-frey-au-wadenswil-377c56aa",
-        "automobil-mechatroniker-in-efz-emil-frey-au-wadenswil"
+        "automobil-mechatroniker-in-efz-emil-frey-au-wadenswil",
+        "specialista-automobilistico-afc-emil-frey-au-wadenswil",
+        "professionnel-de-l-automobile-cfc-emil-frey-au-wadenswil"
       ],
       "fr": [
         "automobil-fachmann-frau-efz-emil-frey-au-wadenswil",
         "mecatronique-automobile-specialiste-efz-emil-frey-au-wadenswil",
         "automobil-mechatroniker-in-efz-emil-frey-au-wadenswil",
-        "mecatronicien-ne-automobile-cfc-emil-frey-au-wadenswil"
+        "mecatronicien-ne-automobile-cfc-emil-frey-au-wadenswil",
+        "specialista-automobilistico-afc-emil-frey-au-wadenswil",
+        "professionnel-de-l-automobile-cfc-emil-frey-au-wadenswil"
       ]
     },
     "postalCode": "8804",

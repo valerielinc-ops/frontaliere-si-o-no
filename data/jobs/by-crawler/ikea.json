@@ -2582,13 +2582,19 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-in-administration-fur-haustechnik-und-instandhaltung-schwerpunkt-elektrik-100"
+          "mitarbeiter-in-administration-fur-haustechnik-und-instandhaltung-schwerpunkt-elektrik-100",
+          "mitarbeiter-in-administration-fur-haustechnik-und-instandhaltung-schwerpunkt-elektrik-100-7d87799e"
         ],
         "en": [
-          "mitarbeiter-in-administration-fur-haustechnik-und-instandhaltung-schwerpunkt-elektrik-100"
+          "mitarbeiter-in-administration-fur-haustechnik-und-instandhaltung-schwerpunkt-elektrik-100",
+          "mitarbeiter-in-administration-fur-haustechnik-und-instandhaltung-schwerpunkt-elektrik-100-7d87799e"
         ],
         "fr": [
-          "mitarbeiter-in-administration-fur-haustechnik-und-instandhaltung-schwerpunkt-elektrik-100"
+          "mitarbeiter-in-administration-fur-haustechnik-und-instandhaltung-schwerpunkt-elektrik-100",
+          "mitarbeiter-in-administration-fur-haustechnik-und-instandhaltung-schwerpunkt-elektrik-100-7d87799e"
+        ],
+        "de": [
+          "mitarbeiter-in-administration-fur-haustechnik-und-instandhaltung-schwerpunkt-elektrik-100-7d87799e"
         ]
       },
       "firstSeenAt": "2026-09-08T23:17:11.358Z",
@@ -2714,12 +2720,12 @@
     },
     {
       "id": "ikea-e05ccc299534",
-      "slug": "collaborateur-trice-de-vente-50-ikea-ch",
+      "slug": "partner-seller-50-ikea-aubonne-vaud",
       "slugByLocale": {
         "fr": "collaborateur-trice-de-vente-50-ikea-ch",
-        "it": "collaborateur-trice-de-vente-50-ikea-ch",
+        "it": "partner-seller-50-ikea-aubonne-vaud",
         "en": "collaborateur-trice-de-vente-50-ikea-ch",
-        "de": "collaborateur-trice-de-vente-50-ikea-ch"
+        "de": "partner-verkaufer-50-ikea-aubonne-vaud"
       },
       "company": "IKEA",
       "companyKey": "ikea",
@@ -2781,7 +2787,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T21:02:58.686Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:02:58.686Z"
+      "firstSeenAt": "2026-12-23T21:02:58.686Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "collaborateur-trice-de-vente-50-ikea-ch"
+        ],
+        "de": [
+          "collaborateur-trice-de-vente-50-ikea-ch"
+        ]
+      }
     },
     {
       "id": "ikea-2727d184b934",
