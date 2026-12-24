@@ -40,7 +40,8 @@ const jobCount = (slice) => (Array.isArray(slice) ? slice : slice?.jobs)?.length
 /** Annunci letti dalla fonte secondo un riepilogo: `parsed`, o `total` per chi non lo scrive. */
 const observedCount = (summary) => [summary?.parsed, summary?.total].find((value) => Number.isFinite(value)) ?? null;
 
-const dataFiles = (member, workDir) => {
+/** Riepilogo e slice di un membro nel checkout. */
+export const memberDataFiles = (member, workDir) => {
   const id = member.crawlerId ?? member.slug;
   return {
     summary: path.join(workDir, 'data', 'jobs-crawler-summaries', 'by-crawler', `${id}.json`),
@@ -60,7 +61,7 @@ const memberStatus = (member, memberStateDir) => readText(path.join(memberStateD
  * resta ignoto (`null`), altrimenti (watchdog, crash) il membro non ha letto niente.
  */
 function observedThisRun(member, { memberStateDir, workDir, before }) {
-  const summary = readJson(dataFiles(member, workDir).summary);
+  const summary = readJson(memberDataFiles(member, workDir).summary);
   const rewritten = summary !== null && (summary.generatedAt ?? null) !== before?.generatedAt;
   return rewritten ? observedCount(summary) : memberStatus(member, memberStateDir) === '0' ? null : 0;
 }
@@ -68,7 +69,7 @@ function observedThisRun(member, { memberStateDir, workDir, before }) {
 /** Da chiamare PRIMA di lanciare i membri: i crawler riscrivono riepilogo e slice sul posto. */
 export function snapshotBaselines(members, workDir) {
   return new Map(members.map((member) => {
-    const files = dataFiles(member, workDir);
+    const files = memberDataFiles(member, workDir);
     const summary = readJson(files.summary);
     return [member.slug, { generatedAt: summary?.generatedAt ?? null, observed: observedCount(summary), published: jobCount(readJson(files.slice)) }];
   }));
@@ -77,7 +78,7 @@ export function snapshotBaselines(members, workDir) {
 /** @returns {{slug: string, count: number, refused: boolean}[]} `slug` e' quello che `CRAWLER_RUNNER_ONLY_MEMBERS` accetta */
 export function egressSuspects({ members, memberStateDir, workDir, baselines }) {
   return members.flatMap((member) => {
-    const files = dataFiles(member, workDir);
+    const files = memberDataFiles(member, workDir);
     const status = memberStatus(member, memberStateDir);
     const summary = readJson(files.summary);
     const before = baselines.get(member.slug);
@@ -125,7 +126,7 @@ const SOURCE_TROUBLE_RE = /HTTP (?:429|5\d\d)\b/u;
  */
 function cleanRead(member, { memberStateDir, workDir, before }) {
   if (memberStatus(member, memberStateDir) !== '0') return null;
-  const summary = readJson(dataFiles(member, workDir).summary);
+  const summary = readJson(memberDataFiles(member, workDir).summary);
   if (summary === null || (summary.generatedAt ?? null) === before?.generatedAt) return null;
   if (CRAWLER_FETCH_FAILURE_OUTCOMES.has(summary.lastFetchOutcome)) return null;
   const log = readText(path.join(memberStateDir, `${member.slug}.log`));

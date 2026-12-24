@@ -33,13 +33,16 @@ Job `crawler-wave`: 25 task, un gruppo per task (`GROUP = CLOUD_RUN_TASK_INDEX +
 5. `crawler-group-launcher.mjs run`: esegue i passi del workflow generato (stessi `run:`,
    stessi `env:`), relay spento, e in modo `commit` filtra le slice "solo timestamp"
    (`crawler-wave-diff.mjs`, battito 24 h / 72 h / 5 giorni), poi
-   `git-commit-data.sh --group-batch`, finalizzatore e ledger.
+   `git-commit-data.sh --group-batch`, finalizzatore e ledger. Le consegne di un gruppo sono al massimo due:
+   la prima quando ha finito il 90% dei membri (per eccesso; sotto i 10 membri coincide col gruppo), la
+   seconda alla fine coi soli rimasti. Se la prima fallisce, la seconda porta tutto; finalizzatore e ledger
+   restano uno per gruppo.
 
 ## Modi
 - `WAVE_MODE=shadow` (default): niente PAT, niente lease, niente push. Le uscite vanno in
   `gs://frontaliere-ticino-crawler/shadow/<execution>/<NN>/` (`data.tgz`, `state.tgz`, `result.json`).
 - `WAVE_MODE=commit`: PAT del sito da Remote Config, lease `ci_leases/crawler-group-live-NN`
-  (TTL 6 h), un commit di gruppo con le guardie di sempre.
+  (TTL 6 h), uno o due commit di gruppo con le guardie di sempre.
 
 ## Chiamante e token
 `cloud-run:frontaliere-ticino/crawler-wave`; `callerRunId` = secondi epoch della creazione dell'ondata seguiti
