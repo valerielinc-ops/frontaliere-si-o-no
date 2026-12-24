@@ -2669,19 +2669,19 @@ export const SECTION_EDITORIAL: SectionEditorialMap = {
  // ───── Vita: nursery comparison ─────────────────────────────
  '/vivere-in-ticino/confronta-asili-nido': {
  en: [
- 'The nursery comparison tool provides a detailed side-by-side analysis of childcare options in Swiss Canton Ticino and the Italian border provinces (Como, Varese, VCO). It compares monthly fees, opening hours, inclusion criteria, and available subsidies on both sides of the border.',
- 'In Ticino, nursery costs depend on the municipality and family income, with subsidies for lower incomes. In Italy, municipal nursery fees depend on the municipality and the ISEE, and eligible families can apply to INPS for the Bonus Asilo Nido.',
- 'For cross-border families, the choice between Italian and Swiss childcare involves trade-offs: Italian nurseries are often cheaper but may not match Swiss working hours, while Ticino nurseries are closer to the workplace.',
+ 'The nursery comparator lists 10 sample facilities in Canton Ticino (municipal, private and company nurseries) in Lugano, Bellinzona, Locarno, Mendrisio, Chiasso and Manno, with monthly fee range, ages, opening hours and waiting list. It includes no Italian nurseries. The values are indicative, with no official source for each facility: ask every nursery for its current fees, hours and places.',
+ 'For subsidised facilities the estimate places the fee within the range according to the monthly gross salary you enter, multiplied by 12: the minimum up to CHF 40,000 a year, the maximum from CHF 140,000. For the others it uses the top of the range. It then subtracts the family allowance for each child. This is our own simplification, not the rule of any municipality or nursery.',
+ 'In Italy municipal nursery fees depend on the municipality and the ISEE, and eligible families can apply to INPS for the Bonus Asilo Nido.',
  ],
  de: [
- 'Das Kita-Vergleichstool bietet eine detaillierte Gegenüberstellung von Kinderbetreuungsoptionen im Schweizer Kanton Tessin und den italienischen Grenzprovinzen (Como, Varese, VCO). Es vergleicht Monatsgebühren, Öffnungszeiten, Aufnahmekriterien und verfügbare Zuschüsse beiderseits der Grenze.',
- 'Im Tessin hängen die Kita-Kosten von der Gemeinde und vom Familieneinkommen ab, mit Subventionen für tiefere Einkommen. In Italien richten sich die Tarife der kommunalen Kitas nach Gemeinde und ISEE; berechtigte Familien können beim INPS den Bonus Asilo Nido beantragen.',
- 'Für Grenzgängerfamilien beinhaltet die Wahl zwischen italienischer und Schweizer Kinderbetreuung Abwägungen: Italienische Kitas sind oft günstiger, passen aber nicht immer zu Schweizer Arbeitszeiten, während Tessiner Kitas näher am Arbeitsplatz liegen.',
+ 'Der Kita-Vergleich führt 10 Beispiel-Einrichtungen im Kanton Tessin auf (kommunale, private und betriebliche Kitas) in Lugano, Bellinzona, Locarno, Mendrisio, Chiasso und Manno, mit monatlicher Tarifspanne, Alter, Öffnungszeiten und Warteliste. Italienische Kitas sind nicht enthalten. Die Werte sind Richtwerte ohne amtliche Quelle je Einrichtung: Fragen Sie jede Kita nach aktuellen Tarifen, Zeiten und Plätzen.',
+ 'Bei subventionierten Einrichtungen ordnet die Schätzung den Tarif nach dem eingegebenen monatlichen Bruttolohn (mal 12) in die Spanne ein: das Minimum bis CHF 40’000 im Jahr, das Maximum ab CHF 140’000. Bei den übrigen gilt der obere Wert. Anschliessend wird die Familienzulage je Kind abgezogen. Das ist unsere eigene Vereinfachung, nicht die Regel einer Gemeinde oder Kita.',
+ 'In Italien richten sich die Tarife der kommunalen Kitas nach Gemeinde und ISEE; berechtigte Familien können beim INPS den Bonus Asilo Nido beantragen.',
  ],
  fr: [
- 'L\'outil de comparaison des crèches fournit une analyse détaillée côte à côte des options de garde d\'enfants au Canton du Tessin et dans les provinces frontalières italiennes (Côme, Varèse, VCO). Il compare les tarifs mensuels, les horaires d\'ouverture, les critères d\'admission et les subventions disponibles des deux côtés de la frontière.',
- 'Au Tessin, les frais de crèche dépendent de la commune et du revenu familial, avec des subventions pour les revenus plus modestes. En Italie, les tarifs des crèches municipales dépendent de la commune et de l\'ISEE, et les familles éligibles peuvent demander à l\'INPS le Bonus Asilo Nido.',
- 'Pour les familles frontalières, le choix entre garde italienne et suisse implique des compromis : les crèches italiennes sont souvent moins chères mais leurs horaires ne suivent pas toujours les horaires de travail suisses, tandis que les crèches tessinoises sont plus proches du lieu de travail.',
+ 'Le comparateur de crèches présente 10 structures témoins au Tessin (communales, privées et d’entreprise) à Lugano, Bellinzone, Locarno, Mendrisio, Chiasso et Manno, avec fourchette mensuelle, âges, horaires et liste d’attente. Il ne contient aucune crèche italienne. Les valeurs sont indicatives, sans source officielle pour chaque structure : demandez à chaque crèche ses tarifs, horaires et places à jour.',
+ 'Pour les structures subventionnées, l’estimation place le tarif dans la fourchette selon le salaire brut mensuel saisi, multiplié par 12 : le minimum jusqu’à CHF 40 000 par an, le maximum dès CHF 140 000. Pour les autres, elle retient le haut de la fourchette. Elle soustrait ensuite l’allocation familiale par enfant. C’est notre propre simplification, pas la règle d’une commune ou d’une crèche.',
+ 'En Italie, les tarifs des crèches communales dépendent de la commune et de l’ISEE, et les familles éligibles peuvent demander à l’INPS le Bonus Asilo Nido.',
  ],
  },
 

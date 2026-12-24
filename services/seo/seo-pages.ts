@@ -4131,7 +4131,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@context": "https://schema.org",
  "@type": "ItemList",
  "name": "Asili Nido nel Canton Ticino",
- "description": "Elenco degli asili nido nel Canton Ticino con costi, orari e disponibilità",
+ "description": "Campione di asili nido nel Canton Ticino con fasce di retta indicative",
  "numberOfItems": 10,
  "itemListElement": [
  { "@type": "ListItem", "position": 1, "item": { "@type": "ChildCare", "name": "Nido Comunale Lugano", "address": { "@type": "PostalAddress", "addressLocality": "Lugano", "addressRegion": "Ticino", "addressCountry": "CH" }, "priceRange": "CHF 400-2200/mese" } },

@@ -29,7 +29,7 @@ describe('titoli che seguono l’anno della tariffa', () => {
 
   it('le pagine di stipendio spostano titolo e ogTitle, non le cifre scritte per il 2026', () => {
     const followers = Object.values(LANDING_SEO).filter((meta) => headlineFollowsTariffYear(meta.canonicalPath));
-    expect(followers.length).toBeGreaterThanOrEqual(15);
+    expect(followers.length).toBeGreaterThanOrEqual(12);
     for (const meta of followers) {
       const dated = seoEntryForTariffYear(meta, 2027);
       expect(`${dated.title} ${dated.ogTitle ?? ''}`).not.toContain('2026');
@@ -38,6 +38,12 @@ describe('titoli che seguono l’anno della tariffa', () => {
       // L'indirizzo è un nome, non un anno: non cambia mai.
       expect(dated.canonicalPath).toBe(meta.canonicalPath);
     }
+  });
+
+  it('«Nuovo frontaliere 2026» è il nome del regime e resta', () => {
+    const regime = Object.values(LANDING_SEO).filter((meta) => meta.canonicalPath?.includes('nuovo-frontaliere-2026'));
+    expect(regime.length).toBe(3);
+    for (const meta of regime) expect(seoEntryForTariffYear(meta, 2027)).toEqual(meta);
   });
 
   it('i confronti 2025-2026 tengono i loro anni', () => {
