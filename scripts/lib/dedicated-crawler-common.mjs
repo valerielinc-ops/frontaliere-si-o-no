@@ -6614,10 +6614,9 @@ export function fingerprintJob(job, { wholeOpaqueIds = true } = {}) {
 /**
  * The fingerprint as it was while opaque ids were cut at their first letter.
  *
- * Two readers need it: the registry fallback in `getRegisteredSlug`, and the
- * values already published that are hashed from it (`stableSlugHash` is a URL
- * suffix, `buildStableId` a job id), which must not move. Not an identity: do
- * not merge or deduplicate on it.
+ * Two readers need it: the registry fallback in `getRegisteredSlug`, and
+ * `stableSlugHash`, a suffix of published URLs, which must not move. Not an
+ * identity: do not merge or deduplicate on it.
  */
 export function legacyFingerprintJob(job) {
   return fingerprintJob(job, { wholeOpaqueIds: false });
@@ -7507,8 +7506,10 @@ export function appendSlugDisambiguator(slug, disambiguator, maxLen = MAX_SLUG_L
 }
 
 export function buildStableId(job) {
-  // Legacy on purpose: stored job ids must not move under the merge.
-  const s = legacyFingerprintJob(job);
+  // The CURRENT fingerprint: the id is a key downstream, and two ads the merge
+  // now keeps apart must not get the same one. A stored id wins over this
+  // (`raw.id`, `prev.id`), and no stored record hashed a truncated key (24-12).
+  const s = fingerprintJob(job);
   let hash = 0;
   for (let i = 0; i < s.length; i += 1) {
     hash = ((hash << 5) - hash) + s.charCodeAt(i);

@@ -78,10 +78,22 @@ describe('opaque ids in job URLs', () => {
     expect(merged.map((j: { id: string }) => j.id).sort()).toEqual(['id-0', 'id-1']);
   });
 
-  it('leaves the published hash and job id where they were', () => {
-    // Both are derived from the truncated key, so two such ads still share them.
+  it('leaves the published slug hash where it was', () => {
+    // Derived from the truncated key, so two such ads still share it.
     expect(stableSlugHash(cook)).toBe(stableSlugHash(care));
-    expect(buildStableId(cook)).toBe(buildStableId(care));
+  });
+
+  it('gives two ads without an id two ids, and keeps a stored one', () => {
+    expect(buildStableId(cook)).not.toBe(buildStableId(care));
+
+    // The admission gate is not what is under test here.
+    const opts = { localizeExistingOnly: true };
+    const fresh = mergeAndDeduplicate([], [cook, care], {}, opts).merged;
+    expect(new Set(fresh.map((j: { id: string }) => j.id)).size).toBe(2);
+
+    const stored = { ...cook, id: 'company-stored', crawledAt: '2026-12-01T00:00:00Z' };
+    const again = mergeAndDeduplicate([stored], [cook], {}, opts).merged;
+    expect(again.map((j: { id: string }) => j.id)).toEqual(['company-stored']);
   });
 });
 
