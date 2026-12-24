@@ -1,7 +1,7 @@
 {
   "key": "deillon-delley-architectes",
   "label": "Deillon Delley Architectes SA",
-  "generatedAt": "2026-12-23T23:16:38.242Z",
+  "generatedAt": "2026-12-24T11:19:52.452Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 2,
   "removedCount": 0,
-  "unchangedCount": 2,
-  "durationMs": 5375,
-  "avgDurationMs": 5375,
+  "unchangedCount": 0,
+  "durationMs": 3913,
+  "avgDurationMs": 3913,
   "durationHistory": [
-    5375
+    3913
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "deillon-delley-architectes-1106213010e9",
       "slug": "senior-development-architetto-deillon-delley-architectes-sa-bulle",
@@ -55,13 +53,13 @@
       "applyUrl": "https://deillondelley.ch/emplois/details-emplois/#:~:text=Architecte%20d%C3%A9veloppement%20senior",
       "source": "Deillon Delley Architectes SA Dedicated Parser (official site)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:16:34.393Z",
+      "crawledAt": "2026-12-24T11:19:49.994Z",
       "firstSeenAt": "2026-10-15T21:26:50.037Z",
-      "salaryMin": 105500,
-      "salaryMax": 160000,
+      "salaryMin": 128000,
+      "salaryMax": 187500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:16:34.393Z",
+      "validThrough": "2027-01-23T11:19:49.994Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -100,13 +98,13 @@
       "applyUrl": "https://deillondelley.ch/emplois/details-emplois/#:~:text=Architecte%20d%C3%A9veloppement%20junior",
       "source": "Deillon Delley Architectes SA Dedicated Parser (official site)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:16:34.392Z",
+      "crawledAt": "2026-12-24T11:19:49.993Z",
       "firstSeenAt": "2026-10-15T21:26:50.037Z",
-      "salaryMin": 53000,
-      "salaryMax": 80500,
+      "salaryMin": 54000,
+      "salaryMax": 79500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:16:34.392Z",
+      "validThrough": "2027-01-23T11:19:49.993Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -117,5 +115,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }
