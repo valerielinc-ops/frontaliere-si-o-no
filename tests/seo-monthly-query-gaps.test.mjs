@@ -363,7 +363,8 @@ test('the local launcher skips network work for a complete month, sanitizes fail
   const run = (...options) => promisify(execFile)('/bin/bash', [shell, base,
     ...(options.length ? options : ['--automatic', '2026-12-26'])], { env: { ...process.env, HOME: base } });
   await assert.rejects(run(), error => error.code === 4 && !error.stdout && !error.stderr);
-  assert.match(await readFile(join(state, 'status-scheduled.txt'), 'utf8'), /^retryable_runner \d{4}-\d{2}-\d{2}T[0-9:]+Z\n$/);
+  assert.match(await readFile(join(state, 'status-scheduled.txt'), 'utf8'),
+    /^retryable_runner \d{4}-\d{2}-\d{2}T[0-9:]+Z git_fetch_main_failed\n$/);
 
   const lock = spawn('python3', ['-u', '-c', "import fcntl,sys; f=open(sys.argv[1]); fcntl.flock(f,fcntl.LOCK_EX); print('locked'); sys.stdin.read()", join(state, '.lock')]);
   const closed = once(lock, 'close');
@@ -387,6 +388,7 @@ test('the local launcher skips network work for a complete month, sanitizes fail
   const receiptPath = join(state, month + '-ricevuta.json');
   await writeFile(receiptPath, JSON.stringify({ month, timestamp, commentId: '42' }), { mode: 0o600 });
   await run();
+  // Guards the `|| exit 1` only where /bin/bash is 3.2 (macOS): bash 5 in CI exits on the failed `[[ ]]` by itself.
   await assert.rejects(run('--scheduled', 'not-a-date'), { code: 1 });
   await run('--scheduled', '2026-12-29');
   assert.equal(await readFile(statusPath, 'utf8'), complete);
@@ -505,4 +507,43 @@ test('launcher names the file it could not find, since its output goes to /dev/n
     new RegExp(`^retryable_runner \\S+ missing_file ${revision}:${absent}\n$`));
   await assert.rejects(readFile(join(base, 'ran.json')), { code: 'ENOENT' });
   assert.deepEqual((await readdir(state)).filter(name => name.startsWith('runtime.')), []);
+});
+
+test('launcher names the step that failed in the status file', async t => {
+  const listed = { ...runnerFixture, [runtimeManifest]: runnerList.join('\n') + '\n' };
+  // $HOME/.local/bin leads the launcher PATH: this git fails on `marker` and hands everything else to the real one.
+  const failGit = (base, marker) => writeFile(join(base, '.local', 'bin', 'git'),
+    `#!/bin/sh\ncase " $* " in *" ${marker} "*) exit 128 ;; esac\nPATH=\${PATH#*:}\nexec git "$@"\n`, { mode: 0o700 });
+  const failCatFile = path => async ({ base, origin, git }) => failGit(base, `cat-file blob ${await git(origin, 'rev-parse', `main:${path}`)}`);
+  const cases = [
+    { name: 'manifest absent from main', files: runnerFixture,
+      detail: revision => `git_show_failed ${revision}:${runtimeManifest}` },
+    { name: 'path outside the runtime', files: { ...listed, [runtimeManifest]: 'scripts/seo-monthly-query-gaps.mjs\n../x\n' },
+      detail: revision => `invalid_path ${revision} line 2` },
+    { name: 'ls-tree fails', files: listed, arrange: ({ base }) => failGit(base, 'ls-tree'),
+      detail: revision => `git_ls_tree_failed ${revision}` },
+    { name: 'listed blob gone from the remote', files: listed,
+      arrange: async ({ origin, git }) => {
+        const blob = await git(origin, 'rev-parse', 'main:shared/sibling.mjs');
+        await rm(join(origin, '.git', 'objects', blob.slice(0, 2), blob.slice(2)));
+      },
+      detail: revision => `git_fetch_blobs_failed ${revision}` },
+    { name: 'cat-file fails on a file', files: listed, arrange: failCatFile('shared/sibling.mjs'),
+      detail: revision => `git_cat_file_failed ${revision}:shared/sibling.mjs` },
+    { name: 'cat-file fails on a symlink', files: listed, arrange: failCatFile('scripts/lib/linked.mjs'),
+      detail: revision => `git_cat_file_failed ${revision}:scripts/lib/linked.mjs` },
+  ];
+  for (const { name, files, arrange, detail } of cases) {
+    await t.test(name, async sub => {
+      const clone = await partialClone(sub, files, runnerLinks);
+      const revision = await clone.git(clone.origin, 'rev-parse', 'main');
+      await arrange?.(clone);
+      await assert.rejects(clone.run());
+      const status = await readFile(join(clone.state, 'status-dry.txt'), 'utf8');
+      assert.match(status, /^retryable_runner \S+ /);
+      assert.equal(status.split(' ').slice(2).join(' '), `${detail(revision)}\n`);
+      await assert.rejects(readFile(join(clone.base, 'ran.json')), { code: 'ENOENT' });
+      assert.deepEqual((await readdir(clone.state)).filter(entry => entry.startsWith('runtime.')), []);
+    });
+  }
 });

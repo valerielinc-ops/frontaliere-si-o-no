@@ -109,8 +109,10 @@ finish() {
 trap finish EXIT
 
 repo="$workspace/frontaliere-si-o-no"
+detail=git_fetch_main_failed
 git -C "$repo" fetch --no-tags --no-write-fetch-head origin refs/heads/main:refs/seo-monthly/main
 revision="$(git -C "$repo" rev-parse 'refs/seo-monthly/main^{commit}')"
+detail=''
 runtime="$(mktemp -d "$state/runtime.XXXXXXXX")"
 # `git archive` on a blob:none clone downloads every blob it packs. Read the list of runtime files from the
 # merged ref, ask the remote for those blobs in a single fetch, then write them out without further network.
@@ -119,8 +121,10 @@ manifest=scripts/seo-monthly-query-gaps.files
 detail="git_show_failed $revision:$manifest"
 files="$(git -C "$repo" show "$revision:$manifest")"
 paths=()
+line=0
 while IFS= read -r file; do
-  detail="invalid_path $revision:$manifest"
+  line=$((line + 1))
+  detail="invalid_path $revision line $line"
   [[ "$file" =~ ^[A-Za-z0-9_][A-Za-z0-9_./-]*$ && "$file" != *..* ]] || exit 1
   paths+=("$file")
 done <<< "$files"
@@ -144,7 +148,9 @@ for index in "${!paths[@]}"; do
   detail="git_cat_file_failed $revision:$file"
   mkdir -p "$(dirname "$runtime/$file")"
   if [[ "${modes[$index]}" == 120000 ]]; then
-    ln -s "$(GIT_NO_LAZY_FETCH=1 git -C "$repo" cat-file blob "${blobs[$index]}")" "$runtime/$file"
+    # Read the target first: a failure inside an argument of `ln` would not stop the script.
+    target="$(GIT_NO_LAZY_FETCH=1 git -C "$repo" cat-file blob "${blobs[$index]}")" || exit 1
+    ln -s -- "$target" "$runtime/$file"
   else
     GIT_NO_LAZY_FETCH=1 git -C "$repo" cat-file blob "${blobs[$index]}" > "$runtime/$file"
   fi
