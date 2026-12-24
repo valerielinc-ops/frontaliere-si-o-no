@@ -157,6 +157,8 @@ interface ProfessionMatcher {
   readonly title: RegExp;
   /** Further variants, OR-ed with `title`. Written with the `u` flag. */
   readonly also?: RegExp;
+  /** Cut out of the title before `title` reads it. */
+  readonly ignore?: RegExp;
   /**
    * Optional negative regex — when it matches, the job is rejected even if
    * `title` would have matched. Lets us strip cross-category false positives
@@ -413,7 +415,8 @@ function jobMatchesProfession(job: JobRecord, m: ProfessionMatcher): boolean {
 
 /** `title` in NFC: some sources send decomposed accents. */
 function titleMatchesProfession(title: string, m: ProfessionMatcher): boolean {
-  return (m.title.test(title) || !!m.also?.test(title)) && !m.exclude?.test(title);
+  const read = m.ignore ? title.replace(m.ignore, ' ') : title;
+  return (m.title.test(read) || !!m.also?.test(title)) && !m.exclude?.test(title);
 }
 
 function toFeatured(job: JobRecord, now: number): FeaturedJob | null {

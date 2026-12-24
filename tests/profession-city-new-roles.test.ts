@@ -63,8 +63,10 @@ function rawJob(n: number | string, title: string, over: Record<string, unknown>
   };
 }
 
-const matches = (id: CityOnlyProfessionId, title: string): boolean =>
-  CITY_ONLY_ROLES[id].title.test(title) && !CITY_ONLY_ROLES[id].exclude?.test(title);
+const matches = (id: CityOnlyProfessionId, title: string): boolean => {
+  const { ignore, title: pattern, exclude } = CITY_ONLY_ROLES[id];
+  return pattern.test(ignore ? title.replace(ignore, ' ') : title) && !exclude?.test(title);
+};
 
 describe('city-only professions: slugs and names', () => {
   it('gives every profession its own slug in every locale', () => {
