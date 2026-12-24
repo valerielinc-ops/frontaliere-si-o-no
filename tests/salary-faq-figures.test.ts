@@ -1,11 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 
+import { CAREER_LANDING_COPY } from '@/build-plugins/careerLandingsCopy';
 import { SECTION_EDITORIAL } from '@/build-plugins/editorialContent';
+import { FRONTALIERE_PILLAR_COPY } from '@/build-plugins/frontalierePillarCopy';
 import { CLINICS, ROCA } from '@/build-plugins/nursingPayFigures';
 import { regionWageSentence } from '@/build-plugins/shared/lseSentences';
 import { LSE_WAGES } from '@/build-plugins/shared/lseWages.generated';
-import { getTicinoTaxRate } from '@/services/calculationService';
+import { DEFAULT_INPUTS } from '@/constants';
+import { calculateSimulation, getTicinoTaxRate } from '@/services/calculationService';
+import { EMPLOYER_BRANDS } from '@/services/employerBrands';
 import { FAQ_TRANSLATIONS } from '@/services/seo/faq-translations';
 
 /**
@@ -130,5 +134,65 @@ describe('fasce salariali nelle pagine generate', () => {
     expect(regionWageSentence('ZH', 'en')).toContain(`CHF ${grouped(LSE_WAGES.regions.zurich.total, 'en')}`);
     expect(regionWageSentence('BASILEA', 'de')).toContain(`CHF ${grouped(LSE_WAGES.regions.nordwest.total, 'de')}`);
     expect(regionWageSentence('??', 'fr')).toContain(`CHF ${grouped(LSE_WAGES.regions.switzerland.total, 'fr')} (Suisse)`);
+  });
+});
+
+describe('«quanto guadagna in media un frontaliere»', () => {
+  const gross = ticino.total * 12;
+  const yearly = (type: 'NEW' | 'OLD') => Math.round(calculateSimulation({ ...DEFAULT_INPUTS, annualIncomeCHF: gross, frontierWorkerType: type, expensesIT: [], expensesCH: [], ticinoWithholdingTaxYear: 2026 }).itResident.netIncomeAnnual / 1000) * 1000;
+
+  it('mediana UST e netti del calcolatore, in quattro lingue', () => {
+    const article = readFileSync('packages/articles/content/seo/seo-blog-3.ts', 'utf8');
+    const italianText = /"name": "Quanto guadagna in media un frontaliere\?"[^\n]*?"text": "([^"]*)"/.exec(article)![1];
+    const texts = [italianText, ...(['en', 'de', 'fr'] as const).map((l) => FAQ_TRANSLATIONS['Quanto guadagna in media un frontaliere?'][l].a)];
+    const monthly = (value: number) => Math.round(value / 12 / 100) * 100;
+    for (const text of texts) {
+      expect(amounts(text)).toEqual([ticino.total, gross, yearly('NEW'), monthly(yearly('NEW')), yearly('OLD'), monthly(yearly('OLD'))]);
+    }
+  });
+});
+
+describe('schede delle aziende', () => {
+  const allowed: Record<string, number[]> = {
+    'eoc-ente-ospedaliero-cantonale': [sector('86')],
+    lidl: [4650, 4700, 4750],
+    'aldi-suisse': [4760],
+    'mcdonald-s-switzerland': [sector('56')],
+    'lis-lugano-istituti-sociali': [sector('87')],
+    'manor-ag': [sector('47')],
+    'medacta-international-sa': [ticino.total],
+  };
+
+  it.each(Object.keys(EMPLOYER_BRANDS))('%s: solo cifre con una fonte, in ogni lingua', (key) => {
+    for (const locale of LOCALES) {
+      const answers = EMPLOYER_BRANDS[key].copy[locale].faqs.map((f) => f.a).join(' ');
+      expect([...new Set(amounts(answers))], `${key} ${locale}`).toEqual(allowed[key]);
+      expect(answers).not.toMatch(/\d ?(mila|kCHF|Tsd|k)\b/);
+    }
+  });
+});
+
+describe('concorsi cantonali, pagina pilastro e hub', () => {
+  it('la scala degli stipendi è quella ufficiale 2026, senza forbici di stage', () => {
+    const text = JSON.stringify(CAREER_LANDING_COPY);
+    expect(text).not.toMatch(/25[- ]?(classi|class salary|Klassen|classes)|3[.,]500-5[.,]000/);
+    for (const value of [41834, 228534, 63297, 99178]) {
+      expect(text).toContain(`CHF ${grouped(value, 'it')}`);
+      expect(text).toContain(`CHF ${grouped(value, 'en')}`);
+    }
+  });
+
+  it('la pagina pilastro cita le mediane UST', () => {
+    for (const locale of LOCALES) {
+      const text = JSON.stringify(FRONTALIERE_PILLAR_COPY[locale]);
+      expect(text).toContain(`CHF ${grouped(ticino.total, locale)}`);
+      expect(text).not.toMatch(/54[.,' \\]{0,2}000/);
+    }
+  });
+
+  it('gli hub non ripartono i frontalieri per branca senza una tabella', () => {
+    const hubs = readFileSync('build-plugins/seoHubsPlugin.ts', 'utf8');
+    expect(hubs).not.toMatch(/\(22 ?%|13[.,'\\]{0,2}500 (datori|distinct|verschiedene|employeurs)/);
+    expect(hubs).toContain('79.384');
   });
 });

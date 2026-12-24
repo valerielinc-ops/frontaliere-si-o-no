@@ -19,6 +19,7 @@ import type { ProfessionId } from './professionLandingsData';
 // buried the hub's 103 entries at BFS depth 5 (issue #5428).
 import { buildFaqHubPath } from '../data/faq-hub/routes';
 import { GUIDE_HUB_HREF } from './shared/pillarGuideHrefs';
+import { ticinoPositionMedian, ticinoSectorMedian } from './shared/lseSentences';
 
 export interface FrontalierePillarCopy {
   readonly title: string;
@@ -120,7 +121,7 @@ const IT: FrontalierePillarCopy = {
     {
       question: 'Quanto guadagna in media un frontaliere in Ticino?',
       answer:
-        'Dipende dal ruolo: le mediane degli annunci vanno da circa 54.000 CHF lordi/anno per le professioni di cura di base a oltre 90.000 CHF per farmacisti e profili ingegneristici. Il calcolatore stima il netto reale per cantone e stato civile.',
+        `Dipende da ramo e funzione. Nel 2024 la mediana lorda mensile a tempo pieno in Ticino, tredicesima compresa per un dodicesimo, è di ${ticinoSectorMedian('total', 'it')} (rilevazione UST); per funzione va da ${ticinoPositionMedian('5', 'it')} senza funzione di quadro a ${ticinoPositionMedian('0', 'it')} per i quadri superiori e medi. Il calcolatore stima il netto per cantone e stato civile.`,
     },
     {
       question: 'Che differenza c\'è tra vecchi e nuovi frontalieri per le tasse?',
@@ -223,7 +224,7 @@ const EN: FrontalierePillarCopy = {
     {
       question: 'How much does a cross-border worker earn in Ticino?',
       answer:
-        'It depends on the role: posting medians range from about CHF 54,000 gross/year for basic care roles to over CHF 90,000 for pharmacists and engineering profiles. The calculator estimates the real net amount.',
+        `It depends on industry and position. In 2024 the full-time gross monthly median in Ticino, including one twelfth of the 13th salary, is ${ticinoSectorMedian('total', 'en')} (Federal Statistical Office survey); by position it runs from ${ticinoPositionMedian('5', 'en')} without a management function to ${ticinoPositionMedian('0', 'en')} for upper and middle management. The calculator estimates take-home pay by canton and marital status.`,
     },
     {
       question: 'What changed with the 2023 tax agreement?',
@@ -325,7 +326,7 @@ const DE: FrontalierePillarCopy = {
     {
       question: 'Wie viel verdient ein Grenzgänger im Tessin?',
       answer:
-        'Je nach Beruf: die Median-Inserate reichen von rund CHF 54\'000 brutto/Jahr in der Grundpflege bis über CHF 90\'000 für Apotheker und Ingenieurprofile. Der Rechner schätzt den echten Nettolohn.',
+        `Das hängt von Branche und Stellung ab. 2024 beträgt der Bruttomedian pro Monat bei Vollzeit im Tessin, inklusive eines Zwölftels des 13. Monatslohns, ${ticinoSectorMedian('total', 'de')} (Erhebung des Bundesamts für Statistik); nach Stellung reicht er von ${ticinoPositionMedian('5', 'de')} ohne Kaderfunktion bis ${ticinoPositionMedian('0', 'de')} im oberen und mittleren Kader. Der Rechner schätzt den Nettolohn nach Kanton und Zivilstand.`,
     },
     {
       question: 'Was änderte das Steuerabkommen 2023?',
@@ -427,7 +428,7 @@ const FR: FrontalierePillarCopy = {
     {
       question: 'Combien gagne un frontalier au Tessin ?',
       answer:
-        'Selon le métier : les médianes des annonces vont d\'environ 54 000 CHF bruts/an pour les soins de base à plus de 90 000 CHF pour les pharmaciens et profils d\'ingénierie. Le calculateur estime le net réel.',
+        `Cela dépend de la branche et de la position. En 2024, la médiane brute mensuelle à plein temps au Tessin, un douzième du 13e salaire compris, est de ${ticinoSectorMedian('total', 'fr')} (enquête de l\'Office fédéral de la statistique) ; selon la position, elle va de ${ticinoPositionMedian('5', 'fr')} sans fonction de cadre à ${ticinoPositionMedian('0', 'fr')} pour les cadres supérieurs et moyens. Le calculateur estime le net selon le canton et l\'état civil.`,
     },
     {
       question: 'Qu\'a changé l\'accord fiscal de 2023 ?',

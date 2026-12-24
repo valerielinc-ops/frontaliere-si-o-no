@@ -3884,15 +3884,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Quanto guadagna in media un frontaliere?": {
  en: {
  q: "How much does a cross-border worker earn on average?",
- a: "The median salary in Canton Ticino is about CHF 5,400/month gross (BFS 2024). After social deductions (AVS 5.3%, unemployment 1.1%, LAA, BVG) and withholding tax (8–15%), the net is about CHF 3,800–4,500 for a single person."
+ a: "In 2024 the full-time gross monthly median in Ticino is CHF 5,708, including one twelfth of the 13th salary (Federal Statistical Office earnings survey). On CHF 68,496 gross a year the calculator estimates that a single new cross-border worker without children, aged 30, living within 20 km of the border keeps about CHF 44,000 a year (about CHF 3,700 a month) after contributions, withholding tax and Italian IRPEF; under the old cross-border regime about CHF 55,000 (about CHF 4,600 a month)."
  },
  de: {
  q: "Wie viel verdient ein Grenzgaenger durchschnittlich?",
- a: "Der Medianlohn im Kanton Tessin liegt bei rund CHF 5.400/Monat brutto (BFS 2024). Nach Sozialabgaben (AHV 5,3 %, ALV 1,1 %, UVG, BVG) und Quellensteuer (8–15 %) betraegt der Nettolohn fuer Alleinstehende rund CHF 3.800–4.500."
+ a: "2024 beträgt der Bruttomedian pro Monat bei Vollzeit im Tessin CHF 5.708, inklusive eines Zwölftels des 13. Monatslohns (Lohnstrukturerhebung des Bundesamts für Statistik). Bei CHF 68.496 brutto im Jahr schätzt der Rechner, dass einem ledigen neuen Grenzgänger ohne Kinder, 30 Jahre alt, mit Wohnsitz innert 20 km zur Grenze nach Beiträgen, Quellensteuer und italienischer IRPEF rund CHF 44.000 im Jahr bleiben (rund CHF 3.700 pro Monat); im Regime der alten Grenzgänger rund CHF 55.000 (rund CHF 4.600 pro Monat)."
  },
  fr: {
  q: "Combien gagne en moyenne un frontalier ?",
- a: "Le salaire median au Tessin est d'environ CHF 5 400/mois brut (OFS 2024). Apres deductions sociales (AVS 5,3 %, AC 1,1 %, LAA, LPP) et impot a la source (8 a 15 %), le net se situe autour de CHF 3 800–4 500 pour un celibataire."
+ a: "En 2024, la médiane brute mensuelle à plein temps au Tessin est de CHF 5 708, un douzième du 13e salaire compris (enquête de l'Office fédéral de la statistique sur la structure des salaires). Sur CHF 68 496 bruts par an, le calculateur estime qu'un nouveau frontalier célibataire sans enfant, âgé de 30 ans et habitant à moins de 20 km de la frontière, conserve environ CHF 44 000 par an (environ CHF 3 700 par mois) après cotisations, impôt à la source et IRPEF italien ; dans le régime des anciens frontaliers, environ CHF 55 000 (environ CHF 4 600 par mois)."
  }
  },
 
