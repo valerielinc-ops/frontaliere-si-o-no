@@ -71,7 +71,7 @@ import { freeTranslateWithRetry } from './lib/free-translate.mjs';
 import { hasUsableTitle, isAcceptableTranslation } from './lib/translation-quality.mjs';
 import { inferAnyCanton, isTargetSwissLocation } from './lib/target-swiss-locations.mjs';
 import { parseSbbDetailPage, extractSbbBodyLocation, extractSbbJsonLd, MIN_SBB_DESC_LENGTH } from './lib/sbb-job-parser.mjs';
-import { getCompanyDefaults, getCantonDisplayName, isTargetCanton } from './lib/crawler-location-config.mjs';
+import { getCantonDisplayName, isTargetCanton } from './lib/crawler-location-config.mjs';
 import { detectLanguage } from './lib/detect-language.mjs';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { crawlerScratchPathFor } from './lib/crawler-scratch-path.mjs';
@@ -93,7 +93,6 @@ const SBB_KEY = 'ffs-officine-ferrovie-federali';
 // scratch path so it can no longer race with siblings.
 const DATA_JOBS = crawlerScratchPathFor(SBB_KEY);
 const PUBLIC_DATA_JOBS = `${DATA_JOBS}.public.json`;
-const DEFAULT_CANTON = getCompanyDefaults(SBB_KEY)?.canton || 'TI';
 /**
  * SBB AEM JSON API endpoint.
  * Returns a flat JSON array of ALL open positions across Switzerland.
@@ -1043,7 +1042,7 @@ export async function fetchSbbJobDetailUrls(options = {}) {
     // Region-empty / unresolved → require the CITY attribute to resolve to a
     // Swiss canton before keeping (mirror the confederazione/coop/manor
     // drop-unresolved gate). Never let a non-resolving posting fall through to
-    // the DEFAULT_CANTON='TI' + addressCountry:'CH' defaults downstream.
+    // the employer-seat canton + addressCountry:'CH' defaults downstream.
     const cities = job?.attributes?.['100'] || [];
     return cities.some((c) => Boolean(inferAnyCanton(c)));
   });
@@ -1308,6 +1307,16 @@ function cantonFromSbbRegion(regionLabel = '') {
   return inferAnyCanton(String(regionLabel).replace(/\([^)]*\)/g, '')) || '';
 }
 
+// Canton: prefer the concrete city, else the region label's PRIMARY canton
+// (cantonFromSbbRegion avoids the parens-code mis-match). With neither, the
+// employer's seat: SBB is a national railway headquartered in Bern, so the
+// company default (Bellinzona, the Officine) must not turn it into Ticino.
+const SBB_HQ_CANTON = 'BE';
+
+export function resolveSbbCanton(location = '', regionLabel = '') {
+  return (location ? inferAnyCanton(location) : '') || cantonFromSbbRegion(regionLabel) || SBB_HQ_CANTON;
+}
+
 function inferCategory(title = '', description = '', apiMeta = null) {
   const text = normalize(`${title} ${description} ${apiMeta?.profession || ''}`);
   if (/(software|developer|data|cyber|informat|it\b|digital)/.test(text)) return 'tech';
@@ -1515,13 +1524,7 @@ async function parseSbbJobFromDetailUrl(detailUrl, apiMetaByUrl, apiMetaByTitle 
     identity: postingIdentity,
     apiMeta,
   });
-  // Canton: prefer the concrete city, else the region label's PRIMARY canton
-  // (cantonFromSbbRegion avoids the parens-code mis-match), else the default.
-  // location is '' for city-less postings so it can't force a regional default.
-  const canton =
-    (location ? inferAnyCanton(location) : '') ||
-    cantonFromSbbRegion(apiMeta?.region || '') ||
-    DEFAULT_CANTON;
+  const canton = resolveSbbCanton(location, apiMeta?.region || '');
   // City-less posting → use the (localized) canton display name as the locality
   // instead of leaving it empty or emitting a misleading regional literal.
   if (!location) location = getCantonDisplayName(canton, 'it');
