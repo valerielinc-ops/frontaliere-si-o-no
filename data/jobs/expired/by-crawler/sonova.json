@@ -1708,13 +1708,19 @@
     "previousSlugsByLocale": {
       "it": [
         "responsabile-degli-appalti-npi-sonova-staefa",
-        "procurement-manager-npi-sonova-ch"
+        "procurement-manager-npi-sonova-ch",
+        "responsabile-degli-approvvigionamenti-npi-sonova-staefa-switzerland"
       ],
       "de": [
-        "beschaffungsmanager-npi-sonova-staefa"
+        "beschaffungsmanager-npi-sonova-staefa",
+        "responsabile-degli-approvvigionamenti-npi-sonova-staefa-switzerland"
       ],
       "fr": [
-        "gestionnaire-des-achats-sonova-staefa"
+        "gestionnaire-des-achats-sonova-staefa",
+        "responsabile-degli-approvvigionamenti-npi-sonova-staefa-switzerland"
+      ],
+      "en": [
+        "responsabile-degli-approvvigionamenti-npi-sonova-staefa-switzerland"
       ]
     },
     "postalCode": "8001",
@@ -1889,15 +1895,29 @@
       "it": [
         "werkzeugmacher-im-bereich-montage-wzb-m-w-d-sonova-ch",
         "macchine-utensili-nella-zona-di-montaggio-wzb-m-w-d-sonova-staefa-switzerland",
-        "utensile-nel-campo-dell-assemblaggio-wzb-m-f-d-sonova-staefa"
+        "utensile-nel-campo-dell-assemblaggio-wzb-m-f-d-sonova-staefa",
+        "utensile-nel-campo-dell-assemblaggio-wzb-m-f-d-sonova-staefa-switzerland",
+        "toolmakers-in-the-area-of-assembly-wzb-m-w-d-sonova-staefa-switzerland",
+        "outils-dans-la-zone-de-montage-wzb-m-w-d-sonova-staefa-switzerland"
       ],
       "en": [
         "werkzeugmacher-im-bereich-montage-wzb-m-w-d-sonova-ch",
-        "toolmakers-in-the-field-of-assembly-wzb-m-w-d-sonova-staefa"
+        "toolmakers-in-the-field-of-assembly-wzb-m-w-d-sonova-staefa",
+        "utensile-nel-campo-dell-assemblaggio-wzb-m-f-d-sonova-staefa-switzerland",
+        "toolmakers-in-the-area-of-assembly-wzb-m-w-d-sonova-staefa-switzerland",
+        "outils-dans-la-zone-de-montage-wzb-m-w-d-sonova-staefa-switzerland"
       ],
       "fr": [
         "werkzeugmacher-im-bereich-montage-wzb-m-w-d-sonova-ch",
-        "fabricant-d-outils-dans-le-domaine-de-l-assemblage-wzb-f-f-d-sonova-staefa"
+        "fabricant-d-outils-dans-le-domaine-de-l-assemblage-wzb-f-f-d-sonova-staefa",
+        "utensile-nel-campo-dell-assemblaggio-wzb-m-f-d-sonova-staefa-switzerland",
+        "toolmakers-in-the-area-of-assembly-wzb-m-w-d-sonova-staefa-switzerland",
+        "outils-dans-la-zone-de-montage-wzb-m-w-d-sonova-staefa-switzerland"
+      ],
+      "de": [
+        "utensile-nel-campo-dell-assemblaggio-wzb-m-f-d-sonova-staefa-switzerland",
+        "toolmakers-in-the-area-of-assembly-wzb-m-w-d-sonova-staefa-switzerland",
+        "outils-dans-la-zone-de-montage-wzb-m-w-d-sonova-staefa-switzerland"
       ]
     },
     "postalCode": "8001",
@@ -2571,18 +2591,22 @@
       "it": [
         "interaction-designer-sonova-ch",
         "designer-di-interazione-sonova-staefa",
-        "designer-dell-interazione-sonova-staefa"
+        "designer-dell-interazione-sonova-staefa",
+        "interaktionsdesigner-sonova-staefa-switzerland"
       ],
       "en": [
-        "interaction-designer-sonova-staefa"
+        "interaction-designer-sonova-staefa",
+        "interaktionsdesigner-sonova-staefa-switzerland"
       ],
       "fr": [
         "interaction-designer-sonova-ch",
         "conception-de-l-interaction-sonova-staefa",
-        "designer-d-interaction-sonova-staefa"
+        "designer-d-interaction-sonova-staefa",
+        "interaktionsdesigner-sonova-staefa-switzerland"
       ],
       "de": [
-        "interaktionsdesigner-sonova-staefa"
+        "interaktionsdesigner-sonova-staefa",
+        "interaktionsdesigner-sonova-staefa-switzerland"
       ]
     },
     "postalCode": "8001",
@@ -2671,15 +2695,21 @@
     ],
     "previousSlugsByLocale": {
       "it": [
-        "data-scientist-m-f-d-sonova-ch"
+        "data-scientist-m-f-d-sonova-ch",
+        "data-scientist-m-f-d-sonova-staefa"
       ],
       "de": [
         "data-scientist-m-f-d-sonova-ch",
-        "data-scientist-m-w-d-sonova-staefa"
+        "data-scientist-m-w-d-sonova-staefa",
+        "data-scientist-m-f-d-sonova-staefa"
       ],
       "fr": [
         "data-scientist-m-f-d-sonova-ch",
-        "scientifique-des-donnees-m-f-d-sonova-staefa-switzerland"
+        "scientifique-des-donnees-m-f-d-sonova-staefa-switzerland",
+        "data-scientist-m-f-d-sonova-staefa"
+      ],
+      "en": [
+        "data-scientist-m-f-d-sonova-staefa"
       ]
     },
     "salaryMin": 73500,

@@ -1097,13 +1097,19 @@
     ],
     "previousSlugsByLocale": {
       "it": [
-        "mitarbeiter-in-produktionsplanung-steuerung-stadler-rail-ch"
+        "mitarbeiter-in-produktionsplanung-steuerung-stadler-rail-ch",
+        "collaboratore-trice-produktionsplanung-steuerung-stadler-rail-st-margrethen"
       ],
       "en": [
-        "associate-produktionsplanung-steuerung-stadler-rail-st-margrethen"
+        "associate-produktionsplanung-steuerung-stadler-rail-st-margrethen",
+        "collaboratore-trice-produktionsplanung-steuerung-stadler-rail-st-margrethen"
       ],
       "fr": [
-        "collaborateur-trice-produktionsplanung-steuerung-stadler-rail-st-margrethen"
+        "collaborateur-trice-produktionsplanung-steuerung-stadler-rail-st-margrethen",
+        "collaboratore-trice-produktionsplanung-steuerung-stadler-rail-st-margrethen"
+      ],
+      "de": [
+        "collaboratore-trice-produktionsplanung-steuerung-stadler-rail-st-margrethen"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -4727,13 +4733,19 @@
     ],
     "previousSlugsByLocale": {
       "it": [
-        "mechaniker-in-im-servicebereich-stadler-rail-ch"
+        "mechaniker-in-im-servicebereich-stadler-rail-ch",
+        "mechanic-in-the-service-area-stadler-rail-frauenfeld"
       ],
       "en": [
-        "mechaniker-in-im-servicebereich-stadler-rail-frauenfeld"
+        "mechaniker-in-im-servicebereich-stadler-rail-frauenfeld",
+        "mechanic-in-the-service-area-stadler-rail-frauenfeld"
       ],
       "fr": [
-        "mechaniker-in-im-servicebereich-stadler-rail-frauenfeld"
+        "mechaniker-in-im-servicebereich-stadler-rail-frauenfeld",
+        "mechanic-in-the-service-area-stadler-rail-frauenfeld"
+      ],
+      "de": [
+        "mechanic-in-the-service-area-stadler-rail-frauenfeld"
       ]
     },
     "postalCode": "8500",
@@ -6813,24 +6825,28 @@
         "aluminiumschweisser-in-stadler-rail-altenrhein-dde5aa2a",
         "aluminiumschweisser-in-stadler-rail-ch",
         "saldatori-in-alluminio-stadler-rail-altenrhein",
-        "aluminiumschweisser-in-stadler-rail-altenrhein"
+        "aluminiumschweisser-in-stadler-rail-altenrhein",
+        "saldatrice-in-alluminio-stadler-rail-bussnang"
       ],
       "en": [
         "aluminiumschweisser-in-stadler-rail-bussnang",
         "aluminium-welders-stadler-rail-altenrhein-1a5c77c0",
         "aluminiumschweisser-in-stadler-rail-altenrhein-dde5aa2a",
         "aluminium-welders-stadler-rail-altenrhein",
-        "aluminiumschweisser-in-stadler-rail-altenrhein"
+        "aluminiumschweisser-in-stadler-rail-altenrhein",
+        "saldatrice-in-alluminio-stadler-rail-bussnang"
       ],
       "fr": [
         "aluminiumschweisser-in-stadler-rail-bussnang",
         "soudeurs-en-aluminium-stadler-rail-altenrhein-b0ebfee7",
         "aluminiumschweisser-in-stadler-rail-altenrhein-dde5aa2a",
         "soudeurs-en-aluminium-stadler-rail-altenrhein",
-        "aluminiumschweisser-in-stadler-rail-altenrhein"
+        "aluminiumschweisser-in-stadler-rail-altenrhein",
+        "saldatrice-in-alluminio-stadler-rail-bussnang"
       ],
       "de": [
-        "aluminiumschweisser-in-stadler-rail-ch"
+        "aluminiumschweisser-in-stadler-rail-ch",
+        "saldatrice-in-alluminio-stadler-rail-bussnang"
       ]
     },
     "postalCode": "9565",
@@ -12861,17 +12877,25 @@
     "previousSlugsByLocale": {
       "it": [
         "lackierer-in-stadler-rail-ch-51e0bc28",
-        "lackierer-in-stadler-rail-ch"
+        "lackierer-in-stadler-rail-ch",
+        "verniciatore-stadler-rail-altenrhein",
+        "painter-stadler-rail-altenrhein"
       ],
       "en": [
         "lackierer-in-stadler-rail-ch",
-        "painters-stadler-rail-altenrhein"
+        "painters-stadler-rail-altenrhein",
+        "verniciatore-stadler-rail-altenrhein",
+        "painter-stadler-rail-altenrhein"
       ],
       "fr": [
-        "lackierer-in-stadler-rail-ch"
+        "lackierer-in-stadler-rail-ch",
+        "verniciatore-stadler-rail-altenrhein",
+        "painter-stadler-rail-altenrhein"
       ],
       "de": [
-        "lackierer-in-stadler-rail-ch"
+        "lackierer-in-stadler-rail-ch",
+        "verniciatore-stadler-rail-altenrhein",
+        "painter-stadler-rail-altenrhein"
       ]
     },
     "postalCode": "9423",
@@ -18222,5 +18246,77 @@
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://careers.stadlerrail.com/job/bussnang-bid-engineer-ramlcc-tg-t-9565/1359463555",
     "firstSeenAt": "2026-07-06T15:08:16.399Z"
+  },
+  {
+    "id": "stadler-rail-b0df4492e916",
+    "slug": "responsabile-di-progetto-engineering-stadler-rail-bussnang",
+    "title": "Projektleiter:in Engineering",
+    "titleByLocale": {
+      "it": "Responsabile di progetto Engineering",
+      "en": "Project Manager Engineering",
+      "de": "Projektleiter:in Engineering",
+      "fr": "Chef de projet : ingénierie"
+    },
+    "company": "Stadler Rail",
+    "companyKey": "stadler-rail",
+    "location": "Bussnang",
+    "canton": "TG",
+    "addressLocality": "Bussnang",
+    "descriptionByLocale": {
+      "it": "PROFIL\n• Studi completi come ingegnere meccanico o elettrico o una formazione comparabile\n• Almeno 5 anni di esperienza professionale nella costruzione di veicoli o impianti, idealmente veicoli ferroviari\n• Si lavora strutturato, orientato verso l'obiettivo e convincere come un forte giocatore di squadra di comunicazione. Sei una persona imprenditoriale che ama assumersi la responsabilità La conoscenza anti-negoziazione di tedesco e inglese è obbligatoria, francese o italiano sono grandi più punti TASKS\n• Esecuzione tempestiva dei vostri pacchetti di lavoro in progetti di costruzione di veicoli ferroviari impegnati\n• Supporto del project manager tecnico generale nell'attuazione del progetto\n• Deputato del project manager tecnico generale\n• Gestione indipendente dei patti di lavoro in materie come concetti, specifiche, test di tipo e documenti di documentazione e formazione •",
+      "en": "PROFIL\n• Completed studies as a mechanical or electrical engineer or a comparable training\n• At least 5 years of professional experience in vehicle or plant construction, ideally rail vehicles\n• You work structured, goal-oriented and convince as a strong communication team player. You are an entrepreneurial person who likes to take responsibility Negotiation-proof knowledge of German and English is mandatory, French or Italian are big plus points TASKS\n• Timely implementation of your work packages in demanding rail vehicle construction projects\n• Support of the overall technical project manager in the implementation of the project\n• Deputy of the overall technical project manager\n• Independent handling of work pacts in matters such as concepts, specifications, type test as well as documentation or training documents\n• Turntable functions between different specialist areas and external bodies",
+      "de": "PROFIL\n\n• Abgeschlossenes Studium als Maschinen- oder Elektroingenieur oder eine vergleichbare Ausbildung\n\n• Mindestens 5 Jahre Berufserfahrung im Fahrzeug- oder Anlagenbau, idealerweise Schienenfahrzeuge\n\n• Du arbeitest strukturiert, zielorientiert und überzeugst als kommunikationsstarker Teamplayer\n\n• Du bist eine unternehmerisch denkende Person, die gerne Verantwortung übernimmt\n\n• Verhandlungssichere Deutsch- und Englischkenntnisse sind zwingend, Französisch oder Italienisch sind grosse Pluspunkte\n\nAUFGABEN\n\n• Termingerechte Umsetzung deiner Arbeitspakete in anspruchsvollen Schienenfahrzeugbauprojekten\n\n• Unterstützung des technischen Gesamtprojektleiter bei der Umsetzung des Projekts\n\n• Stellvertretung des technischen Gesamtprojektleiters\n\n• Selbständigen Abwicklung von Arbeitspakten in Belangen wie Konzepte, Spezifikationen, Typentest sowie Dokumentationen oder Schulungsunterlagen\n\n• Drehscheibenfunktionen zwischen verschiedenen Fachbereichen und externen Stellen",
+      "fr": "PROFIL\n• Diplôme en génie mécanique ou électrique ou une formation comparable\n• Au moins 5 ans d'expérience professionnelle en ingénierie des véhicules ou des installations, idéalement en véhicules ferroviaires\n• Vous travaillez de manière structurée, orientée vers des objectifs et vous persuadez en tant que joueur d'équipe avec de solides compétences en communication\n• Vous êtes une personne entrepreneuriale qui aime assumer des responsabilités\n• Maîtriser l'allemand et l'anglais sont obligatoires, français ou italien sont parfaits TÂCHES\n• Mise en œuvre ponctuelle de vos dossiers de travail dans des projets de construction de véhicules ferroviaires exigeants\n• Soutien du chef de projet technique global dans la mise en œuvre du projet\n• Adjoint du chef de projet technique global\n• Gestion indépendante des packages de travail tels que concepts, spécifications, tests de type ainsi que documents ou documents de formation\n• Fonctions de hub entre différents départements et organismes externes"
+    },
+    "slugByLocale": {
+      "it": "responsabile-di-progetto-engineering-stadler-rail-bussnang",
+      "en": "project-manager-engineering-stadler-rail-bussnang",
+      "de": "projektleiter-in-engineering-stadler-rail-ch",
+      "fr": "chef-de-projet-ingenierie-stadler-rail-bussnang"
+    },
+    "sector": "Rail vehicle manufacturing",
+    "expiredAt": "2026-09-02T23:24:05.385Z",
+    "postalCode": "9565",
+    "salaryMin": 92000,
+    "salaryMax": 140000,
+    "salaryCurrency": "CHF",
+    "sourceIdentity": "url:https://careers.stadlerrail.com/job/bussnang-projektleiterin-engineering-tg-t-9565/1349521155",
+    "firstSeenAt": "2026-06-10T07:53:20.363Z"
+  },
+  {
+    "id": "stadler-rail-7933578b1a3d",
+    "slug": "collaboratore-trice-elektrovormontage-pruffeld-stadler-rail-st-margrethen",
+    "title": "Mitarbeiter:in Elektrovormontage Prüffeld",
+    "titleByLocale": {
+      "it": "Dipendenti: nel campo di test preassembly elettrico",
+      "en": "Associate Elektrovormontage Prüffeld",
+      "de": "Mitarbeiter:in Elektrovormontage Prüffeld",
+      "fr": "Employés: dans le champ de préassemblage électrique"
+    },
+    "company": "Stadler Rail",
+    "companyKey": "stadler-rail",
+    "location": "St. Margrethen",
+    "canton": "SG",
+    "addressLocality": "St. Margrethen",
+    "descriptionByLocale": {
+      "it": "PROFIL\n• Formazione completa come tecnico dell'automobile elettrica: in o qualifica comparabile\n• Conoscenza di programmazione (programmazione lingua C), nonché comprensione tecnica di interrelazioni complesse per la creazione di un vantaggio di programmazione\n• comprensione logica e alta comprensione per la lettura di documenti schematici\n• Affidabilità e flessibilità\n• Prontezza per incarichi singolari all'estero (primi esami di campione presso i fornitori) TASKS\n• Testing programmi di sistemi di switchgear",
+      "en": "PROFIL\n• Completed training as an electric car technician: in or comparable qualification\n• Programming knowledge (programming language C), as well as technical understanding of complex interrelationships for programming creation of advantage\n• Logical understanding as well as high comprehension for reading schematic documents\n• Reliability and flexibility\n• Readiness for singular assignments abroad (first sample examinations at suppliers) TASKS\n• Testing of switchgear systems, wiring harnesses with technical documents such as drawings, material lists and diagrams\n• Testing with test computer with sequentially running test programs\n• Creation and adaptation of test programs\n• Defect searching or Resolving the occurring errors\n• Feedback of errors to the responsible specialist departments",
+      "de": "PROFIL\n\n• Abgeschlossene Ausbildung als Elektroautomatiker:in oder vergleichbare Qualifikation\n\n• Programmierkenntnisse (Programmiersprache C), sowie technisches Verständnis für komplexe Zusammenhänge zur Programmerstellung von Vorteil\n\n• Logisches Verständnis sowie hohe Auffassungsgabe für das Lesen schematischer Unterlagen\n\n• Zuverlässigkeit und Flexibilität\n\n• Bereitschaft für vereinzelnde Auslandseinsätze (Erstmusterprüfungen bei Lieferanten)\n\nAUFGABEN\n\n• Prüfen der Schaltanlagen, Kabelbäume mit technischen Unterlagen wie Zeichnungen, Materiallisten und Schema\n\n• Prüfen mit Prüfcomputer mit sequentiell ablaufenden Prüfprogrammen\n\n• Erstellung und Anpassung von Prüfprogrammen\n\n• Fehlersuche bzw. Behebung der auftretenden Fehler\n\n• Rückmelden von Fehlern an die zuständige Fachabteilungen",
+      "fr": "PROFIL\n• Formation complète en tant que technicien de voiture électrique: dans ou une qualification comparable\n• Connaissance de la programmation (langue de programmation C), ainsi que compréhension technique des interrelations complexes pour la programmation création d'avantage\n• Compréhension logique ainsi qu'une compréhension élevée pour la lecture de documents schématiques\n• Fiabilité et flexibilité\n• Disponibilité pour les affectations singulières à l'étranger (premiers examens d'échantillons chez les fournisseurs) TASKS\n• Test des systèmes de commutation, faisceaux de câblage avec documents techniques tels que dessins, listes de matériaux et diagrammes\n• Test avec ordinateur d'essai avec programmes d'essai en cours d'exécution\n• Création et adaptation de programmes d'essai\n• Défaut de recherche ou résolution des erreurs en cours\n• Réaction des erreurs aux services spécialisés responsables"
+    },
+    "slugByLocale": {
+      "it": "collaboratore-trice-elektrovormontage-pruffeld-stadler-rail-st-margrethen",
+      "en": "associate-elektrovormontage-pruffeld-stadler-rail-st-margrethen",
+      "de": "mitarbeiter-in-elektrovormontage-pruffeld-stadler-rail-ch",
+      "fr": "employes-dans-le-champ-de-preassemblage-electrique-stadler-rail-st-margrethen"
+    },
+    "sector": "Rail vehicle manufacturing",
+    "expiredAt": "2026-09-02T23:23:20.391Z",
+    "postalCode": "9430",
+    "salaryMin": 67000,
+    "salaryMax": 102000,
+    "salaryCurrency": "CHF",
+    "sourceIdentity": "url:https://careers.stadlerrail.com/job/st_-margrethen-mitarbeiterin-elektrovormontage-pr%c3%bcffeld-sg-s-9430/1348155455",
+    "firstSeenAt": "2026-06-10T07:52:19.266Z"
   }
 ]

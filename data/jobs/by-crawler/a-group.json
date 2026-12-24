@@ -320,7 +320,21 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "last-observed-window",
       "crawledAt": "2026-12-23T14:09:38.856Z",
-      "crawledAtSource": "slice-writer"
+      "crawledAtSource": "slice-writer",
+      "previousSlugsByLocale": {
+        "it": [
+          "hospitalit-manager-a-group-massagno"
+        ],
+        "en": [
+          "hospitalit-manager-a-group-massagno"
+        ],
+        "de": [
+          "hospitalit-manager-a-group-massagno"
+        ],
+        "fr": [
+          "hospitalit-manager-a-group-massagno"
+        ]
+      }
     },
     {
       "title": "Real Estate Project Manager & Property Manager/Gestore Immobiliare 100%",

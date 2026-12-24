@@ -1367,7 +1367,21 @@
       "streetAddress": "Chur",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-16T21:27:21.748Z"
+      "firstSeenAt": "2026-10-16T21:27:21.748Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "controller-in-80-100-stadt-chur-chur"
+        ],
+        "en": [
+          "controller-in-80-100-stadt-chur-chur"
+        ],
+        "de": [
+          "controller-in-80-100-stadt-chur-chur"
+        ],
+        "fr": [
+          "controller-in-80-100-stadt-chur-chur"
+        ]
+      }
     },
     {
       "title": "Polizeiaspirantinnen und Polizeiaspiranten",
