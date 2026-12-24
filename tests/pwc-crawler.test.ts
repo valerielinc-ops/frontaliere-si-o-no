@@ -672,3 +672,39 @@ describe('PwC publication provenance', () => {
     });
   }
 });
+
+describe('PwC vacancy page temporarily unreadable', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+  });
+
+  it('keeps the stored page description through a 503 instead of the listing text', async () => {
+    let detailStatus = 200;
+    vi.stubGlobal('fetch', vi.fn(async (url: string) => {
+      if (String(url).startsWith('https://ohws.prospective.ch/public/v1/medium/')) {
+        const listing = { total: 1, jobs: [pwcListingRow(101, 'tax-101', PWC_URL, ['Lugano'])] };
+        return new Response(JSON.stringify(listing), { status: 200, headers: { 'Content-Type': 'application/json' } });
+      }
+      return new Response(detailStatus === 200 ? PWC_PAGE : '', { status: detailStatus, headers: { 'Content-Type': 'text/html' } });
+    }));
+    vi.stubEnv('JOBS_CRAWLER_RETRIES', '0');
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const [stored]: any[] = (await fetchAllPwcJobs())!;
+    expect(stored.description).toContain('Your Benefits');
+
+    detailStatus = 503;
+    const [fresh]: any[] = (await fetchAllPwcJobs())!;
+    expect(fresh.description).not.toContain('Your Benefits');
+
+    mergeMocks.readExistingCrawlerJobs.mockReset().mockReturnValue([stored]);
+    mergeMocks.writeJsonAtomic.mockReset();
+    mergeJobs([fresh]);
+
+    const [merged] = mergeMocks.writeJsonAtomic.mock.calls[0][1] as Array<Record<string, any>>;
+    expect(merged.description).toBe(stored.description);
+    expect(merged.descriptionByLocale[merged.sourceLang]).toBe(stored.description);
+  });
+});

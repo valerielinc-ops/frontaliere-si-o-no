@@ -179,6 +179,7 @@ import {
   deriveLocalizedSlug,
 } from './dedicated-crawler-common.mjs';
 import { mergeJobIdentity } from './job-match-key.mjs';
+import { restoreDeferredDetailBodies } from './deferred-detail-body.mjs';
 import { stepTiming } from './step-timing.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { selectRetiredSourceProof } from './retired-source-proof.mjs';
@@ -1402,6 +1403,10 @@ export async function runStandardCrawlerPipeline(config) {
     ? (prepareExistingJobs(companyExisting) || companyExisting)
     : companyExisting;
   const sourceBodyMatchKey = matchKey || mergeJobIdentity;
+  const deferredBodies = restoreDeferredDetailBodies(visibleCandidates, mergeExisting, sourceBodyMatchKey);
+  if (deferredBodies > 0) {
+    console.log(`  🕒 ${companyLabel}: ${deferredBodies} job(s) keep their stored description (vacancy page temporarily unreadable).`);
+  }
   const sourceBodyJobs = keepStoredSourceBodiesByKey(
     visibleCandidates,
     mergeExisting,
