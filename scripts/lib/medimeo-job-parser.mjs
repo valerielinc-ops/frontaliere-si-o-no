@@ -170,7 +170,7 @@ export function cantonOfMedimeoLocationLine(line = '') {
 
 // Sentences that say where the practice is, not what is near it ("Zürich in an
 // hour" names no workplace).
-const WORKPLACE_PHRASE_RE = /\b[Ii]m (Kanton (?:St\. Gallen|[A-ZÄÖÜ][a-zäöü]+)|Thurgau|St\. Galler Rheintal)(?![\p{L}])/gu;
+const WORKPLACE_PHRASE_RE = /\b[Ii]m (Kanton (?:St\. Gallen|[A-ZÄÖÜ][\p{L}-]*(?: (?:Ausserrhoden|Innerrhoden))?)|Thurgau|St\. Galler Rheintal)(?![\p{L}])/gu;
 
 /** The one workplace the ad's own text states, or null for none or two cantons. */
 function statedMedimeoWorkplace(text = '') {

@@ -282,6 +282,12 @@ describe('Medimeo AG crawler parser', () => {
         .toMatchObject({ canton: 'TG', location: 'Kanton Thurgau' });
       expect(geography('Ostschweiz / Liechtenstein', 'Dreiländereck CH-AT-DE', 'Im St. Galler Rheintal arbeiten Sie.'))
         .toMatchObject({ canton: 'SG', location: 'Kanton St. Gallen' });
+      // a compound canton name is read whole, not by its first word
+      for (const [name, canton] of [['Basel-Landschaft', 'BL'], ['Appenzell Ausserrhoden', 'AR'], ['Appenzell Innerrhoden', 'AI'], ['Graubünden', 'GR']]) {
+        expect(extractMedimeoDetailFields(
+          page('Ostschweiz', 'Ostschweiz', `Eine Praxis im Kanton ${name}.`), 'https://medimeo.ch/job/beispiel/', {},
+        ), name).toMatchObject({ addressRegion: canton });
+      }
       // a town that is merely reachable, or two cantons, place nothing
       expect(geography('Zentralschweiz', 'Zentralschweiz', 'Luzern und Zürich erreichen Sie in einer Stunde.')).toBeNull();
       expect(geography('Zentralschweiz', 'Zentralschweiz', 'im Kanton Zug oder im Kanton Schwyz')).toBeNull();
