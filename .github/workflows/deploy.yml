@@ -1993,7 +1993,9 @@ jobs:
       # workflow. The barrier remains fail-closed and checks the same run/attempt.
       - name: Hreflang index manifest (pre-barrier, no rewrite)
         id: hreflang-index-manifest-pre
-        timeout-minutes: 30
+        # The parallel scan falls back to the single-threaded one when a worker
+        # fails, so the step must have room for both.
+        timeout-minutes: 45
         env:
           UV_THREADPOOL_SIZE: '16'
           NODE_OPTIONS: --max-old-space-size=6144
