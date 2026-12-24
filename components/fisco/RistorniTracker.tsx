@@ -2,6 +2,9 @@ import React, { useState, useMemo, Suspense } from 'react';
 import { useTranslation } from '@/services/i18n';
 import { Coins, Info, Calculator, ChevronDown, ChevronUp, AlertCircle } from 'lucide-react';
 import { lazyRetry } from '@/services/lazyRetry';
+import { getTicinoTaxRate } from '@/services/calculationService';
+import { ticinoSourceTaxableIncomeCHF } from '@/services/withholdingTariffTi';
+import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
 
 const RelatedTools = lazyRetry(() => import('@/components/shared/RelatedTools'));
 
@@ -10,23 +13,30 @@ const RelatedTools = lazyRetry(() => import('@/components/shared/RelatedTools'))
 // versate non sono verificate: qui non si mostra alcun importo annuo o per comune.
 const COMPENSATION_RATE_ART9 = 0.4;
 
+/**
+ * Vecchio frontaliere, persona sola senza figli: imposta alla fonte con la
+ * tariffa A0 Ticino del calcolatore su 12 mensilità, e il 40% che ne va all'Italia.
+ */
+export function ristorniEstimate(grossMonthlyCHF: number) {
+ const year = defaultTicinoCalculatorTaxYear();
+ const taxableCHF = ticinoSourceTaxableIncomeCHF(Math.max(0, grossMonthlyCHF) * 12, 0);
+ const { rate } = getTicinoTaxRate(taxableCHF, 'SINGLE', 0, false, false, year, false);
+ const swissTax = taxableCHF * rate;
+ const ristorni = swissTax * COMPENSATION_RATE_ART9;
+ return {
+  year,
+  annualSwissTax: Math.round(swissTax),
+  ristorniToItaly: Math.round(ristorni),
+  monthlyEquivalent: Math.round(ristorni / 12),
+ };
+}
+
 const RistorniTracker: React.FC = () => {
  const { t } = useTranslation();
  const [grossMonthlyCHF, setGrossMonthlyCHF] = useState(6000);
  const [expandedSection, setExpandedSection] = useState<string | null>('calculator');
 
- // Estimate personal ristorni contribution
- const estimate = useMemo(() => {
- const annualGross = grossMonthlyCHF * 12;
- // Approximate Swiss withholding (7% average for a typical frontaliere)
- const estimatedSwissTax = annualGross * 0.07;
- const ristorniContribution = estimatedSwissTax * COMPENSATION_RATE_ART9;
- return {
- annualSwissTax: Math.round(estimatedSwissTax),
- ristorniToItaly: Math.round(ristorniContribution),
- monthlyEquivalent: Math.round(ristorniContribution / 12),
- };
- }, [grossMonthlyCHF]);
+ const estimate = useMemo(() => ristorniEstimate(grossMonthlyCHF), [grossMonthlyCHF]);
 
  const toggleSection = (key: string) => {
  setExpandedSection(expandedSection === key ? null : key);
@@ -102,7 +112,7 @@ const RistorniTracker: React.FC = () => {
  </div>
  <div className="bg-warning-subtle rounded-xl p-3 text-xs text-warning flex items-start gap-2">
  <AlertCircle size={14} className="shrink-0 mt-0.5" />
- <p>{t('ristorni.disclaimer')}</p>
+ <p>{t('ristorni.disclaimer').replace('{year}', String(estimate.year))}</p>
  </div>
  </div>
  )}

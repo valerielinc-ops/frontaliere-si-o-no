@@ -602,14 +602,14 @@ const translations: Record<string, string> = {
  'ristorni.monthlySalary': 'Stipendio mensile lordo (CHF)',
  'ristorni.annualSwissTax': 'Imposta alla fonte annua stimata',
  'ristorni.ristorniToMunicipality': 'Quota compensazione stimata',
- 'ristorni.yourContribution': 'Il tuo contributo annuo',
+ 'ristorni.yourContribution': 'Quota legata alla tua imposta',
  'ristorni.monthlyEquivalent': 'Equivalente mensile',
  'ristorni.month': 'mese',
  'ristorni.oldAgreement': 'Vecchio Accordo',
  'ristorni.oldAgreementDesc': 'Compensazione del 40% dell\'imposta lorda all\'Italia, fino all\'anno fiscale 2033.',
  'ristorni.newAgreement': 'Nuovo Accordo',
  'ristorni.newAgreementDesc': 'Per i nuovi frontalieri non è prevista compensazione: l\'Italia tassa il reddito con credito per l\'imposta svizzera.',
- 'ristorni.disclaimer': 'Stima indicativa: usa un\'imposta alla fonte media del 7% e il 40% dell\'Accordo. Non è un importo versato al tuo comune e non riguarda i nuovi frontalieri.',
+ 'ristorni.disclaimer': 'Calcolo con la tariffa A0 Ticino {year} del calcolatore (persona sola senza figli, stipendio mensile per 12). Il 40% riguarda l\'imposta dei vecchi frontalieri, fino all\'anno fiscale 2033: il Cantone lo versa all\'Italia, che lo destina ai Comuni di confine, non al lavoratore. Per i nuovi frontalieri non c\'è ristorno.',
 
  // ── NurseryComparator dynamic keys ──
 
@@ -652,6 +652,7 @@ const translations: Record<string, string> = {
  'taxCredit.foreignIncomeRatio': 'Rapporto reddito estero',
  'taxCredit.italianTaxOnForeign': 'Imposta italiana su reddito estero',
  'taxCredit.explanation': 'Il credito è il minore tra due importi: l\'imposta svizzera, ridotta in proporzione alla parte di reddito che entra nell\'imponibile italiano (franchigia e contributi restano fuori), e la quota di IRPEF netta che riguarda il reddito estero (art. 165, commi 1 e 10, TUIR).',
+ 'taxCredit.source': 'Fonte: circolare 25/E del 2023 dell\'Agenzia delle Entrate',
  'taxCredit.age': 'Età',
  'taxCredit.maritalStatus': 'Stato civile',
  'taxCredit.single': 'Celibe/Nubile',

@@ -68,7 +68,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  {
  icon: 'users',
  title: 'Credito d\'imposta anti-doppia imposizione',
- body: 'Per evitare di pagare due volte, l\'imposta alla fonte svizzera viene detratta dall\'IRPEF italiana tramite il credito d\'imposta (Art. 165 TUIR). Il credito si riduce in proporzione alla parte di reddito tassata in Italia e non può superare la quota di IRPEF relativa al reddito estero.',
+ body: 'Per evitare di pagare due volte, l\'imposta alla fonte svizzera viene detratta dall\'IRPEF italiana tramite il credito d\'imposta (Art. 165 TUIR). Il credito si riduce in proporzione alla parte di reddito tassata in Italia (art. 165, comma 10, TUIR; circolare dell\'Agenzia delle Entrate 25/E del 2023) e non può superare la quota di IRPEF relativa al reddito estero.',
  },
  {
  icon: 'calculator',
@@ -159,7 +159,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  {
  icon: 'users',
  title: 'Tax credit to avoid double taxation',
- body: 'To prevent paying twice, Swiss withholding tax is deducted from Italian IRPEF through the foreign tax credit (Art. 165 TUIR). The credit is reduced in proportion to the share of income taxed in Italy and cannot exceed the IRPEF share attributable to foreign income.',
+ body: 'To prevent paying twice, Swiss withholding tax is deducted from Italian IRPEF through the foreign tax credit (Art. 165 TUIR). The credit is reduced in proportion to the share of income taxed in Italy (Art. 165, paragraph 10, TUIR; Agenzia delle Entrate circular 25/E of 2023) and cannot exceed the IRPEF share attributable to foreign income.',
  },
  {
  icon: 'calculator',
@@ -250,7 +250,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  {
  icon: 'users',
  title: 'Steuergutschrift gegen Doppelbesteuerung',
- body: 'Um doppelte Zahlung zu vermeiden, wird die Schweizer Quellensteuer von der italienischen IRPEF über die Steuergutschrift (Art. 165 TUIR) abgezogen. Die Gutschrift wird im Verhältnis zum in Italien besteuerten Einkommensteil gekürzt und darf den IRPEF-Anteil des ausländischen Einkommens nicht übersteigen.',
+ body: 'Um doppelte Zahlung zu vermeiden, wird die Schweizer Quellensteuer von der italienischen IRPEF über die Steuergutschrift (Art. 165 TUIR) abgezogen. Die Gutschrift wird im Verhältnis zum in Italien besteuerten Einkommensteil gekürzt (Art. 165 Abs. 10 TUIR; Rundschreiben 25/E von 2023 der Agenzia delle Entrate) und darf den IRPEF-Anteil des ausländischen Einkommens nicht übersteigen.',
  },
  {
  icon: 'calculator',
@@ -341,7 +341,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  {
  icon: 'users',
  title: 'Crédit d\'impôt anti-double imposition',
- body: 'Pour éviter de payer deux fois, l\'impôt à la source suisse est déduit de l\'IRPEF italienne via le crédit d\'impôt (Art. 165 TUIR). Le crédit est réduit en proportion de la part du revenu imposée en Italie et ne peut pas dépasser la part d\'IRPEF relative au revenu étranger.',
+ body: 'Pour éviter de payer deux fois, l\'impôt à la source suisse est déduit de l\'IRPEF italienne via le crédit d\'impôt (Art. 165 TUIR). Le crédit est réduit en proportion de la part du revenu imposée en Italie (art. 165, alinéa 10, TUIR ; circulaire 25/E de 2023 de l\'Agenzia delle Entrate) et ne peut pas dépasser la part d\'IRPEF relative au revenu étranger.',
  },
  {
  icon: 'calculator',

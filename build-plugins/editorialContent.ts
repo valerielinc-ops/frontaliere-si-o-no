@@ -1082,17 +1082,17 @@ export const SECTION_EDITORIAL: SectionEditorialMap = {
  '/tasse-e-pensione/credito-imposta': {
  en: [
  'The tax credit calculator determines the foreign tax credit (Art. 165 TUIR) applicable in the Italian tax return, avoiding double taxation on Swiss employment income.',
- 'Under the 2020 Agreement, applied since 2024, Italy taxes new cross-border workers\' income with an EUR 10,000 franchise and recognises a credit for Swiss withholding tax paid, reduced in proportion to the share of income taxed in Italy and up to the Italian tax due on that income.',
+ 'Under the 2020 Agreement, applied since 2024, Italy taxes new cross-border workers\' income with an EUR 10,000 franchise and recognises a credit for Swiss withholding tax paid, reduced in proportion to the share of income taxed in Italy and up to the Italian tax due on that income (Art. 165, paragraph 10, TUIR; Agenzia delle Entrate circular 25/E of 2023: https://www.agenziaentrate.gov.it/portale/documents/20143/5476618/Circolare+Smart+working+e+Frontalieri+18+ago+2023.pdf/988122df-912b-afd1-8942-c2b20f0ab64c ).',
  'Old cross-border workers are taxed on that salary only in Switzerland, so there is nothing to credit in Italy. The calculator gives an estimate for people who declare the salary in Italy; it does not replace the calculation made in the tax return.',
  ],
  de: [
  'Der Steuergutschrift-Rechner ermittelt die Anrechnung ausländischer Steuern (Art. 165 TUIR) für die italienische Steuererklärung und vermeidet so die Doppelbesteuerung auf Schweizer Arbeitseinkommen.',
- 'Nach dem seit 2024 angewendeten Abkommen von 2020 besteuert Italien das Einkommen neuer Grenzgänger mit einer Franchise von EUR 10.000 und erkennt eine Gutschrift für die gezahlte Schweizer Quellensteuer an, anteilig gekürzt auf den in Italien besteuerten Einkommensteil und höchstens bis zur italienischen Steuer auf dieses Einkommen.',
+ 'Nach dem seit 2024 angewendeten Abkommen von 2020 besteuert Italien das Einkommen neuer Grenzgänger mit einer Franchise von EUR 10.000 und erkennt eine Gutschrift für die gezahlte Schweizer Quellensteuer an, anteilig gekürzt auf den in Italien besteuerten Einkommensteil und höchstens bis zur italienischen Steuer auf dieses Einkommen (Art. 165 Abs. 10 TUIR; Rundschreiben 25/E von 2023 der Agenzia delle Entrate: https://www.agenziaentrate.gov.it/portale/documents/20143/5476618/Circolare+Smart+working+e+Frontalieri+18+ago+2023.pdf/988122df-912b-afd1-8942-c2b20f0ab64c ).',
  'Alte Grenzgänger werden für diesen Lohn nur in der Schweiz besteuert, in Italien ist also nichts anzurechnen. Der Rechner liefert eine Schätzung für Personen, die den Lohn in Italien deklarieren; er ersetzt die Berechnung in der Steuererklärung nicht.',
  ],
  fr: [
  'Le calculateur de crédit d\'impôt détermine le crédit pour impôts payés à l\'étranger (Art. 165 TUIR) applicable dans la déclaration fiscale italienne, évitant la double imposition sur le revenu de travail suisse.',
- 'Avec l\'Accord de 2020, appliqué depuis 2024, l\'Italie impose le revenu des nouveaux frontaliers avec une franchise de 10 000 EUR et reconnaît un crédit pour l\'impôt à la source suisse payé, réduit en proportion de la part du revenu imposée en Italie et dans la limite de l\'impôt italien dû sur ce revenu.',
+ 'Avec l\'Accord de 2020, appliqué depuis 2024, l\'Italie impose le revenu des nouveaux frontaliers avec une franchise de 10 000 EUR et reconnaît un crédit pour l\'impôt à la source suisse payé, réduit en proportion de la part du revenu imposée en Italie et dans la limite de l\'impôt italien dû sur ce revenu (art. 165, alinéa 10, TUIR ; circulaire 25/E de 2023 de l\'Agenzia delle Entrate : https://www.agenziaentrate.gov.it/portale/documents/20143/5476618/Circolare+Smart+working+e+Frontalieri+18+ago+2023.pdf/988122df-912b-afd1-8942-c2b20f0ab64c ).',
  'Les anciens frontaliers sont imposés sur ce salaire uniquement en Suisse : il n\'y a donc rien à imputer en Italie. Le calculateur donne une estimation pour les personnes qui déclarent ce salaire en Italie ; il ne remplace pas le calcul fait dans la déclaration.',
  ],
  },
