@@ -94,16 +94,17 @@ function scenarioGrid(scenarios: SalaryHubScenario[], locale: Locale): string {
     newer: string;
     married: string;
     single: string;
+    child: string;
     children: string;
     noChildren: string;
     within: string;
     over: string;
     outside: string;
   }> = {
-    it: { caption: 'Casi di esempio: apri una riga per vedere la simulazione completa.', gross: 'Lordo annuo', regime: 'Regime', family: 'Famiglia', distance: 'Distanza', open: 'Apri il caso', old: 'Vecchio frontaliere', newer: 'Nuovo frontaliere', married: 'Sposato', single: 'Single', children: 'figli', noChildren: 'Nessun figlio', within: 'Entro 20 km', over: 'Oltre 20 km', outside: 'Non frontaliere ai sensi dell’Accordo' },
-    en: { caption: 'Example cases: open a row to see the full simulation.', gross: 'Annual gross', regime: 'Regime', family: 'Family', distance: 'Distance', open: 'Open case', old: 'Old cross-border worker', newer: 'New cross-border worker', married: 'Married', single: 'Single', children: 'children', noChildren: 'No children', within: 'Within 20 km', over: 'Over 20 km', outside: 'Not a cross-border worker under the Agreement' },
-    de: { caption: 'Beispielfälle: Öffnen Sie eine Zeile für die vollständige Simulation.', gross: 'Jahresbrutto', regime: 'Regime', family: 'Familie', distance: 'Entfernung', open: 'Fall öffnen', old: 'Alter Grenzgänger', newer: 'Neuer Grenzgänger', married: 'Verheiratet', single: 'Ledig', children: 'Kinder', noChildren: 'Keine Kinder', within: 'Innerhalb 20 km', over: 'Über 20 km', outside: 'Kein Grenzgänger im Sinne des Abkommens' },
-    fr: { caption: 'Exemples : ouvrez une ligne pour consulter la simulation complète.', gross: 'Brut annuel', regime: 'Régime', family: 'Foyer', distance: 'Distance', open: 'Voir le cas', old: 'Ancien frontalier', newer: 'Nouveau frontalier', married: 'Marié', single: 'Célibataire', children: 'enfants', noChildren: 'Sans enfant', within: 'Jusqu’à 20 km', over: 'Plus de 20 km', outside: 'Non frontalier au sens de l’Accord' },
+    it: { caption: 'Casi di esempio: apri una riga per vedere la simulazione completa.', gross: 'Lordo annuo', regime: 'Regime', family: 'Famiglia', distance: 'Distanza', open: 'Apri il caso', old: 'Vecchio frontaliere', newer: 'Nuovo frontaliere', married: 'Sposato', single: 'Single', child: 'figlio', children: 'figli', noChildren: 'Nessun figlio', within: 'Entro 20 km', over: 'Oltre 20 km', outside: 'Non frontaliere ai sensi dell’Accordo' },
+    en: { caption: 'Example cases: open a row to see the full simulation.', gross: 'Annual gross', regime: 'Regime', family: 'Family', distance: 'Distance', open: 'Open case', old: 'Old cross-border worker', newer: 'New cross-border worker', married: 'Married', single: 'Single', child: 'child', children: 'children', noChildren: 'No children', within: 'Within 20 km', over: 'Over 20 km', outside: 'Not a cross-border worker under the Agreement' },
+    de: { caption: 'Beispielfälle: Öffnen Sie eine Zeile für die vollständige Simulation.', gross: 'Jahresbrutto', regime: 'Regime', family: 'Familie', distance: 'Entfernung', open: 'Fall öffnen', old: 'Alter Grenzgänger', newer: 'Neuer Grenzgänger', married: 'Verheiratet', single: 'Ledig', child: 'Kind', children: 'Kinder', noChildren: 'Keine Kinder', within: 'Innerhalb 20 km', over: 'Über 20 km', outside: 'Kein Grenzgänger im Sinne des Abkommens' },
+    fr: { caption: 'Exemples : ouvrez une ligne pour consulter la simulation complète.', gross: 'Brut annuel', regime: 'Régime', family: 'Foyer', distance: 'Distance', open: 'Voir le cas', old: 'Ancien frontalier', newer: 'Nouveau frontalier', married: 'Marié', single: 'Célibataire', child: 'enfant', children: 'enfants', noChildren: 'Sans enfant', within: 'Jusqu’à 20 km', over: 'Plus de 20 km', outside: 'Non frontalier au sens de l’Accord' },
   };
   const copy = labels[locale];
   const rows = scenarios.slice(0, 8).map(s => {
@@ -112,7 +113,7 @@ function scenarioGrid(scenarios: SalaryHubScenario[], locale: Locale): string {
     // né vecchi né nuovi: la riga non può attribuire un regime.
     const regime = s.distanceZone === 'OVER_20KM' ? copy.outside : s.frontierType === 'OLD' ? copy.old : copy.newer;
     const familyStatus = s.maritalStatus === 'MARRIED' ? copy.married : copy.single;
-    const family = s.children > 0 ? `${familyStatus}, ${s.children} ${copy.children}` : `${familyStatus}, ${copy.noChildren}`;
+    const family = s.children > 0 ? `${familyStatus}, ${s.children} ${s.children === 1 ? copy.child : copy.children}` : `${familyStatus}, ${copy.noChildren}`;
     const distance = s.distanceZone === 'OVER_20KM' ? copy.over : copy.within;
     return `<tr><td>CHF ${fmtCHF(s.salary)}</td><td>${regime}</td><td>${family}</td><td>${distance}</td><td><a href="${path}">${copy.open}</a></td></tr>`;
   });
@@ -878,17 +879,17 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
       fr: 'Frontalier à moins ou plus de 20 km: ce qui change vraiment',
     },
     descriptions: {
-      it: 'La distanza del domicilio dal confine svizzero (entro o oltre 20 km) influisce sulla tassazione dei nuovi frontalieri. Ecco come e quando conta.',
-      en: 'The distance of your home from the Swiss border (within or over 20 km) affects new cross-border worker taxation. Here\'s how and when it matters.',
-      de: 'Die Entfernung des Wohnorts von der Schweizer Grenze (innerhalb oder über 20 km) beeinflusst die Besteuerung neuer Grenzgänger.',
-      fr: 'La distance du domicile par rapport à la frontière suisse (moins ou plus de 20 km) affecte l\'imposition des nouveaux frontaliers.',
+      it: 'La distanza dal confine (entro o oltre 20 km) decide se chi inizia ora in Svizzera rientra nell’Accordo frontalieri. Come e quando conta.',
+      en: 'Living within or over 20 km of the Swiss border decides whether a new worker falls under the cross-border Agreement. How and when it matters.',
+      de: 'Ob der Wohnort bis oder über 20 km von der Schweizer Grenze liegt, entscheidet, ob für Neuangestellte das Grenzgängerabkommen gilt.',
+      fr: 'Habiter à moins ou à plus de 20 km de la frontière suisse décide si l’accord sur les frontaliers s’applique aux nouveaux arrivants.',
     },
     body: (locale, data) => {
       const within80 = getNetForScenario(data, 80_000, 'NEW', 'SINGLE', 0);
       const findOver = data.scenarios.find(sc => sc.salary === 80_000 && sc.frontierType === 'NEW' && sc.maritalStatus === 'SINGLE' && sc.children === 0 && sc.distanceZone === 'OVER_20KM');
       const over80 = findOver ? fmtCHF(data.results.get(findOver)?.itResident.netIncomeAnnual ?? 0) : '—';
       if (locale === 'it') return `
-        <p>Con l'accordo fiscale Italia-Svizzera del 2020, applicato dal 2024, la distanza del domicilio dal confine svizzero è diventata un fattore determinante per i nuovi frontalieri. La soglia dei 20 km traccia una linea netta tra due trattamenti fiscali diversi.</p>
+        <p>Con l'accordo fiscale Italia-Svizzera del 2020, applicato dal 2024, la distanza del domicilio dal confine svizzero è diventata un fattore determinante per chi non è vecchio frontaliere. La soglia dei 20 km traccia una linea netta tra due trattamenti fiscali diversi.</p>
         <h2>Frontalieri entro 20 km dal confine</h2>
         <p>I nuovi frontalieri che risiedono entro 20 km dal confine svizzero beneficiano del regime standard: imposta alla fonte ridotta all'80% in Svizzera e tassazione concorrente IRPEF in Italia con franchigia di EUR 10'000 e credito d'imposta proporzionale. Con CHF 80'000 lordi, il netto annuo è circa CHF ${within80}.</p>
         <h2>Frontalieri oltre 20 km dal confine</h2>
@@ -896,7 +897,7 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
         <h2>Come si misura la distanza</h2>
         <p>Non serve misurare la distanza: fa fede l'elenco ufficiale dei Comuni allegato all'accordo amichevole del 22 dicembre 2023. Basta che il territorio comunale ricada anche solo parzialmente nella zona di 20 km. Non conta la distanza dal luogo di lavoro né il percorso stradale.</p>`;
       return `
-        <p>Under the 2020 Italy-Switzerland tax agreement, applied since 2024, the distance from the Swiss border has become a determining factor for new cross-border workers. The 20 km threshold draws a clear line between two different tax treatments.</p>
+        <p>Under the 2020 Italy-Switzerland tax agreement, applied since 2024, the distance from the Swiss border has become a determining factor for anyone who is not an old cross-border worker. The 20 km threshold draws a clear line between two different tax treatments.</p>
         <h2>Cross-border workers within 20 km</h2>
         <p>New cross-border workers residing within 20 km of the Swiss border benefit from the standard regime: 80% withholding tax in Switzerland and concurrent IRPEF taxation in Italy with EUR 10,000 allowance. With CHF 80,000 gross, annual net is approximately CHF ${within80}.</p>
         <h2>Cross-border workers over 20 km</h2>

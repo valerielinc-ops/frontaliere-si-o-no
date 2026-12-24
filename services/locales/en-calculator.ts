@@ -356,6 +356,7 @@ const enCalculator: Record<string, string> = {
  'calc.regime.oldFrontier': 'Old Frontier Worker',
  'calc.regime.oldFrontierOver20km': 'Old cross-border worker, municipality not listed',
  'calc.regime.newFrontier': 'New Frontier Worker',
+ 'calc.regime.outsideAgreement': 'Outside the Agreement: municipality not listed',
  'calc.notes.standardRates': 'Tax at source: Ticino tariff {year}',
  'calc.notes.taxTable': 'Tax Table',
  'calc.notes.exclusiveTax': 'Exclusive taxation in Switzerland (1974 Agreement)',

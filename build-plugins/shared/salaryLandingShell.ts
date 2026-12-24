@@ -500,7 +500,7 @@ function buildSeasonalNaspiHubData(): SalaryLandingData {
 const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingData>>> = {
   'nuovi-frontalieri-oltre-20-km': {
     it: {
-      eyebrow: 'Nuovo Accordo 2024 · Oltre 20 km',
+      eyebrow: 'Oltre 20 km · Fuori dall’Accordo del 2020',
       tagline: 'Vivi oltre 20 km dal confine? Paghi tasse in entrambi i paesi — qui sotto quanto ti costa, per RAL.',
       tiles: [
         { label: 'Imposta alla fonte CH', value: '100%', tone: 'accent' },
@@ -519,7 +519,7 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
       ],
     },
     en: {
-      eyebrow: 'New Agreement 2024 · Over 20 km',
+      eyebrow: 'Over 20 km · Outside the 2020 Agreement',
       tagline: 'Live more than 20 km from the border? You\'re taxed in both countries — here\'s exactly how much, by salary.',
       tiles: [
         { label: 'Swiss withholding', value: '100%', tone: 'accent' },
@@ -538,7 +538,7 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
       ],
     },
     de: {
-      eyebrow: 'Neues Abkommen 2024 · Über 20 km',
+      eyebrow: 'Über 20 km · Ausserhalb des Abkommens von 2020',
       tagline: 'Wohnen Sie über 20 km von der Grenze? Sie werden in beiden Ländern besteuert — hier sehen Sie genau, was es kostet.',
       tiles: [
         { label: 'Schweizer Quellensteuer', value: '100%', tone: 'accent' },
@@ -557,7 +557,7 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
       ],
     },
     fr: {
-      eyebrow: 'Nouvel Accord 2024 · Plus de 20 km',
+      eyebrow: 'Plus de 20 km · Hors Accord de 2020',
       tagline: 'Vous habitez à plus de 20 km de la frontière ? Vous payez dans les deux pays — voici combien, par salaire.',
       tiles: [
         { label: 'Impôt à la source CH', value: '100%', tone: 'accent' },

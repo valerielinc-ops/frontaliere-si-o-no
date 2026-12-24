@@ -168,7 +168,7 @@ describe('salaryLandingShell · buildSalaryLandingBody', () => {
       navHtml: '<a href="/">Home</a>',
     });
     expect(html).toContain('aria-label="breadcrumb"');
-    expect(html).toContain('Nuovo Accordo 2024');
+    expect(html).toContain('Fuori dall’Accordo del 2020');
     expect(html).toContain('Calcolo Tasse Frontalieri Oltre 20 km');
     expect(html).toContain('oltre 20 km dal confine');
     expect(html).toContain('Imposta alla fonte CH');

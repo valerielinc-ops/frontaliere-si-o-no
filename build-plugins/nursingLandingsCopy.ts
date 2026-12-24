@@ -315,7 +315,7 @@ const IT_NURSES: NursingLandingCopy = {
       title: 'Permesso G vs permesso B: cosa scegliere da infermiere',
       paragraphs: [
         'La scelta fra permesso G (frontaliere, residenza in Italia, rientro settimanale) e permesso B (residente in Svizzera) incide direttamente su stipendio netto, contributi e stile di vita. Con il permesso G si paga l\'imposta alla fonte in Svizzera (accordo 2020 per i nuovi frontalieri) e si presenta la dichiarazione in Italia; con il permesso B si è residenti fiscali in Svizzera a tutti gli effetti e non c\'è doppia imposizione.',
-        'Per un infermiere a 85.000 CHF lordi il netto da nuovo frontaliere con residenza a oltre 20 km dal confine è simile a quello di un residente B, ma con accesso ad altri benefici: tariffe LAMal/malattia evitate (perché il frontaliere può optare per l\'assicurazione italiana), franchigie più flessibili, deducibilità di alcune spese in Italia. Al contrario, il permesso B apre alla 2° pilastro (LPP), al contributo datoriale pieno e all\'accesso facilitato a mutui svizzeri: un infermiere senior con aspirazioni di acquisto casa a Lugano trova più vantaggi nel permesso B.',
+        'Per un infermiere a 85.000 CHF lordi il netto di chi abita a oltre 20 km dal confine, fuori dall’Accordo del 2020, è simile a quello di un residente B, ma con accesso ad altri benefici: tariffe LAMal/malattia evitate (perché il frontaliere può optare per l\'assicurazione italiana), franchigie più flessibili, deducibilità di alcune spese in Italia. Al contrario, il permesso B apre alla 2° pilastro (LPP), al contributo datoriale pieno e all\'accesso facilitato a mutui svizzeri: un infermiere senior con aspirazioni di acquisto casa a Lugano trova più vantaggi nel permesso B.',
       ],
     },
     {
@@ -454,7 +454,7 @@ const IT_OSS: NursingLandingCopy = {
     {
       title: 'Permesso G, fiscalità e valore netto per un OSS',
       paragraphs: [
-        'Per un OSS frontaliere con stipendio 60.000 CHF lordi, il netto stimato con nuovo accordo 2020 e residenza oltre 20 km dal confine si aggira tra 46.000 e 50.000 CHF all\'anno, considerando ritenuta alla fonte e dichiarazione in Italia. È significativamente più alto del netto medio di un OSS italiano (~17.000-20.000 euro per 13 mensilità).',
+        'Per un OSS frontaliere con stipendio 60.000 CHF lordi, il netto stimato con residenza oltre 20 km dal confine, quindi fuori dall’Accordo del 2020, si aggira tra 46.000 e 50.000 CHF all\'anno, considerando ritenuta alla fonte e dichiarazione in Italia. È significativamente più alto del netto medio di un OSS italiano (~17.000-20.000 euro per 13 mensilità).',
         'La scelta del permesso B ha senso se si valuta un trasferimento stabile: in quel caso si accede alla 2° pilastro LPP e si evita la doppia dichiarazione, ma bisogna pagare l\'assicurazione malattia LAMal (5.000-6.000 CHF/anno per un adulto, a seconda del Cantone). Il nostro calcolatore stipendio simula entrambi gli scenari con i parametri del contratto specifico.',
       ],
     },

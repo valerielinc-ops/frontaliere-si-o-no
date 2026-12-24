@@ -300,7 +300,7 @@ function calculateSalaryComparison(inputs: SimulationTaxInputs, transitionalWith
 
  const taxPercentage = normalizeFrontierSsnRate(ssnHealthTaxPercentage ?? 3);
  let franchigiaUsed = 0;
- const concurrentRegime = frontierWorkerType === 'OLD' ? 'calc.regime.oldFrontierOver20km' : 'calc.regime.newFrontier';
+ const concurrentRegime = frontierWorkerType === 'OLD' ? 'calc.regime.oldFrontierOver20km' : outsideAgreement ? 'calc.regime.outsideAgreement' : 'calc.regime.newFrontier';
  let irpefDetails = undefined;
 
  // Vecchio frontaliere: l'imposizione esclusiva in Svizzera (art. 1 Accordo 1974,
