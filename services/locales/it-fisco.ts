@@ -171,7 +171,7 @@ const translations: Record<string, string> = {
  'pillar3.longContract': 'Vincolo contrattuale lungo',
  'pillar3.hiddenCosts': 'Costi nascosti elevati',
  'pillar3.earlyPenalties': 'Penali in caso di riscatto anticipato',
- 'pillar3.exampleBanks': 'Esempio: UBS, Credit Suisse, PostFinance, banche cantonali',
+ 'pillar3.exampleBanks': 'Esempio: UBS, PostFinance, banche cantonali',
  'pillar3.exampleFunds': 'Esempio: VIAC, frankly (ZKB), finpension, Selma',
  'pillar3.exampleInsurance': 'Esempio: Swiss Life, AXA, Helvetia, Zurich',
  'pillar3.provider': 'Fornitore',
