@@ -1507,9 +1507,9 @@ export async function runStandardCrawlerPipeline(config) {
     ...mergePreserveLocaleData(listing.mergeable, sourceBodyJobs, mergeOpts),
     ...listing.retained,
   ];
-  const slugsPutBack = keepSlugsUnique({ stored: mergeBaseline, merged, keyOf: sourceBodyMatchKey });
-  if (slugsPutBack > 0) {
-    console.log(`  🔒 ${companyLabel}: ${slugsPutBack} slug(s) kept, the new one was already another job's.`);
+  const slugsKeptApart = keepSlugsUnique({ stored: mergeBaseline, merged, keyOf: sourceBodyMatchKey });
+  if (slugsKeptApart > 0) {
+    console.log(`  🔒 ${companyLabel}: ${slugsKeptApart} slug(s) kept apart, the merge had given them another job's.`);
   }
   const slugStableMergeWithSpontaneous = preserveExistingSlugs
     ? restoreExistingSlugIdentity(companyExisting, merged).jobs

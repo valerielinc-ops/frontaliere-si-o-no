@@ -211,6 +211,31 @@ describe('keepSlugsUnique', () => {
     expect(merged[0].previousSlugsByLocale.de).toEqual([]);
   });
 
+  it('suffixes from the id when the new slug and the old one are both taken', () => {
+    const stored = [posting(1, 'x'), posting(2, 'x-holder'), posting(3, 'z'), posting(4, 'z-holder')];
+    stored[1].slugByLocale.de = 'x';
+    stored[3].slugByLocale.de = 'z';
+    const merged = [posting(1, 'y', ['x']), posting(2, 'x'), posting(3, 'y', ['z']), posting(4, 'z')];
+    keepSlugsUnique({ stored, merged, keyOf });
+    const slugs = merged.map((row) => row.slugByLocale.de);
+    expect(new Set(slugs).size).toBe(4);
+    expect(slugs[0]).toMatch(/^y-[0-9a-f]{8}$/);
+    expect(slugs.slice(1)).toEqual(['x', 'y', 'z']);
+    expect(merged[0].slug).toBe(slugs[0]);
+  });
+
+  it('does not freeze a slug printed from a program value', () => {
+    const stored = [posting(1, 'stelle-object-object')];
+    const merged = [
+      posting(1, 'stelle-luzern'),
+      posting(2, 'stelle-luzern'),
+    ];
+    keepSlugsUnique({ stored, merged, keyOf });
+    expect(merged[0].slugByLocale.de).toMatch(/^stelle-luzern-[0-9a-f]{8}$/);
+    expect(merged[0].previousSlugsByLocale.de).toContain('stelle-object-object');
+    expect(merged[1].slugByLocale.de).toBe('stelle-luzern');
+  });
+
   it('lets a slug change that collides with nothing', () => {
     const merged = [posting(1, 'stelle-ostschweiz', ['stelle-luzern'])];
     expect(keepSlugsUnique({ stored: [posting(1, 'stelle-luzern')], merged, keyOf })).toBe(0);
