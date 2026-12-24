@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 
 import { SECTION_EDITORIAL } from '@/build-plugins/editorialContent';
+import { CLINICS, ROCA } from '@/build-plugins/nursingPayFigures';
 import { regionWageSentence } from '@/build-plugins/shared/lseSentences';
 import { LSE_WAGES } from '@/build-plugins/shared/lseWages.generated';
 import { getTicinoTaxRate } from '@/services/calculationService';
@@ -35,15 +36,15 @@ const answer = (question: string, locale: Locale): string =>
 const amounts = (text: string): number[] =>
   [...text.matchAll(/CHF (\d{1,3}(?:[.,  ]\d{3})*)/g)].map((m) => Number(m[1].replace(/\D/g, '')));
 
-describe('FAQ sugli stipendi: le cifre sono quelle della rilevazione UST', () => {
+describe('FAQ sugli stipendi: le cifre vengono dalla rilevazione UST o dalle scale dei contratti collettivi', () => {
   it.each<[string, number[]]>([
     ['Quali sono i vantaggi di lavorare come frontaliere in Svizzera?', [ticino.total]],
     ['Quali sono gli stipendi medi in Ticino nel 2026?', [ticino.total, position('5'), position('0'), sector('26'), sector('64')]],
     ['Quanto guadagna un informatico frontaliere in Svizzera?', [sector('62')]],
     ['Quali settori pagano di più in Ticino?', [sector('64'), sector('85'), sector('65'), sector('84'), sector('62')]],
     ['Quanti frontalieri lavorano in Canton Ticino e quanto guadagnano?', [ticino.total]],
-    ['Qual è lo stipendio di un OSS in Svizzera?', [sector('86'), sector('87')]],
-    ['Quali sono le differenze tra OSS, ASSC e infermiere in Ticino?', [sector('86'), sector('87')]],
+    ['Qual è lo stipendio di un OSS in Svizzera?', [ROCA.oss.min.chf, ROCA.oss.max.chf, CLINICS.oss.min.chf, CLINICS.oss.max.chf]],
+    ['Quali sono le differenze tra OSS, ASSC e infermiere in Ticino?', [ROCA.oss.min.chf, ROCA.oss.max.chf, ROCA.nurse.min.chf, ROCA.nurse.max.chf]],
   ])('%s', (question, expected) => {
     for (const locale of LOCALES) {
       const text = answer(question, locale);
@@ -97,13 +98,13 @@ describe('FAQ sugli stipendi: le cifre sono quelle della rilevazione UST', () =>
     }
   });
 
-  it('la guida di Lugano e la pagina ASSC stampano le mediane del Ticino', () => {
+  it('la guida di Lugano stampa le mediane del Ticino e la pagina ASSC le scale pubblicate', () => {
     for (const locale of LOCALES) {
       const lugano = SECTION_EDITORIAL['/vita-in-ticino/lavoro-a-lugano'][locale].join('\n');
       expect(amounts(lugano)).toEqual([...['64', '65', '62', '86', '71', '49', '47'].map(sector), ticino.total]);
       expect(lugano).toContain(`CHF ${grouped(sector('64'), locale)}`);
       const assc = SECTION_EDITORIAL['/vita-in-ticino/oss-svizzera'][locale].join('\n');
-      expect(amounts(assc).slice(0, 2)).toEqual([sector('86'), sector('87')]);
+      expect(amounts(assc).slice(0, 4)).toEqual([ROCA.oss.min.chf, ROCA.oss.max.chf, CLINICS.oss.min.chf, CLINICS.oss.max.chf]);
       expect(assc).not.toMatch(/55[.,' ]000|65[.,' ]000|2\.900-3\.400|2,900-3,400/);
     }
   });
