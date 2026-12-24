@@ -1,21 +1,19 @@
 {
   "key": "ermenegildo-zegna-logistica",
   "label": "Zegna",
-  "generatedAt": "2026-12-23T21:41:22.987Z",
+  "generatedAt": "2026-12-24T11:10:22.738Z",
   "total": 1,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 7648,
-  "avgDurationMs": 7648,
+  "unchangedCount": 0,
+  "durationMs": 9089,
+  "avgDurationMs": 9089,
   "durationHistory": [
-    7648
+    9089
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "url": "https://careers.zegnagroup.com/jobs/job-details?JobID=280476573&Team=231361275",
       "applyUrl": "https://careers.zegnagroup.com/jobs/job-details?JobID=280476573&Team=231361275",
@@ -34,7 +32,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-23T21:41:18.037Z",
+      "crawledAt": "2026-12-24T11:10:16.798Z",
       "source": "zegna-careers-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "mid",
@@ -47,14 +45,14 @@
       },
       "sourceLang": "en",
       "id": "ermenegildo-zegna-logistica-8a7241cc6f7a",
-      "salaryMin": 49500,
-      "salaryMax": 75000,
+      "salaryMin": 54500,
+      "salaryMax": 87500,
       "currency": "CHF",
       "salarySource": "estimated",
       "streetAddress": "Via Lugano 13",
       "postalCode": "6855",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T21:41:18.037Z",
+      "validThrough": "2027-02-22T11:10:16.798Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-23T21:17:56.973Z",
       "sourceIdentity": "url:https://careers.zegnagroup.com/jobs/job-details?jobid=280476573&team=231361275",
@@ -67,5 +65,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

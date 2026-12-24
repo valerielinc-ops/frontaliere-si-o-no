@@ -1,7 +1,7 @@
 {
   "crawlerKey": "spinelli",
-  "assembledAt": "2026-12-23T21:43:23.489Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T11:12:27.914Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "spinelli-e75f215881a1b753",
@@ -38,15 +38,15 @@
       "applyUrl": "https://www.spinelli.ch/chi-siamo/lavora-con-noi/?jobid=d44c65e36aac68f8#:~:text=Ingegnere%20Elettrotecnico%20o%20Maestro%20Elettricista",
       "source": "spinelli-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T21:43:20.467Z",
+      "crawledAt": "2026-12-24T11:12:24.404Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T21:43:20.467Z",
+      "validThrough": "2027-03-20T11:12:24.404Z",
       "firstSeenAt": "2026-12-20T09:24:25.526Z",
       "category": "engineering",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -54,8 +54,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 88000,
+          "minValue": 56000,
+          "maxValue": 82000,
           "unitText": "YEAR"
         }
       },

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "concordia",
-  "assembledAt": "2026-12-23T21:42:07.618Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T11:11:06.436Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "concordia-0003cd275673",
@@ -35,7 +35,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/specialiste-en-prestations-f-h-nb-80-a-lausanne/0afd7385-8aa0-43b5-9127-189da99a6382",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:41:57.177Z",
+      "crawledAt": "2026-12-24T11:10:53.290Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -70,21 +70,21 @@
         ]
       },
       "firstSeenAt": "2026-11-26T09:28:43.150Z",
-      "salaryMin": 65500,
-      "salaryMax": 109000,
+      "salaryMin": 70500,
+      "salaryMax": 127500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 65500,
-          "maxValue": 109000,
+          "minValue": 70500,
+          "maxValue": 127500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T21:41:57.177Z",
+      "validThrough": "2027-03-01T11:10:53.290Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -119,7 +119,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-in-horw/e0fd5ac7-fd8a-49ef-94c2-d8ff535c5f92",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:56.836Z",
+      "crawledAt": "2026-12-24T11:10:52.932Z",
       "addressLocality": "Horw",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -154,21 +154,21 @@
         ]
       },
       "firstSeenAt": "2026-12-06T21:18:49.044Z",
-      "salaryMin": 47400,
-      "salaryMax": 72900,
+      "salaryMin": 47700,
+      "salaryMax": 74400,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 47400,
-          "maxValue": 72900,
+          "minValue": 47700,
+          "maxValue": 74400,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:41:56.836Z",
+      "validThrough": "2027-03-02T11:10:52.932Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -203,7 +203,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/devops-client-engineer-w-m-d-80/09b3e48b-787b-42f7-99e3-ac2ee9b0dbf3",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:56.487Z",
+      "crawledAt": "2026-12-24T11:10:52.575Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -232,21 +232,21 @@
         ]
       },
       "firstSeenAt": "2026-11-23T09:19:06.403Z",
-      "salaryMin": 74500,
-      "salaryMax": 127000,
+      "salaryMin": 89000,
+      "salaryMax": 153500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 74500,
-          "maxValue": 127000,
+          "minValue": 89000,
+          "maxValue": 153500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:41:56.487Z",
+      "validThrough": "2027-03-02T11:10:52.575Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -281,7 +281,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/conseiller-ou-conseillere-a-la-clientele-temporaire-f-m-nb-a-sion/8ac4c2b7-e408-464c-a44d-34ca36a0f70c",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:41:56.090Z",
+      "crawledAt": "2026-12-24T11:10:52.152Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -320,21 +320,21 @@
         ]
       },
       "firstSeenAt": "2026-12-06T21:18:49.457Z",
-      "salaryMin": 72000,
-      "salaryMax": 111000,
+      "salaryMin": 72500,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72000,
-          "maxValue": 111000,
+          "minValue": 72500,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:41:56.090Z",
+      "validThrough": "2027-03-02T11:10:52.152Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -369,7 +369,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-geschaeftsstelle-in-eich/00c6f690-e5b3-472b-b4c7-92d4e59b2fa2",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:55.724Z",
+      "crawledAt": "2026-12-24T11:10:51.773Z",
       "addressLocality": "Eich",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -406,21 +406,21 @@
         ]
       },
       "firstSeenAt": "2026-11-02T09:44:59.231Z",
-      "salaryMin": 39500,
-      "salaryMax": 60800,
+      "salaryMin": 39800,
+      "salaryMax": 62000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 39500,
-          "maxValue": 60800,
+          "minValue": 39800,
+          "maxValue": 62000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:41:55.724Z",
+      "validThrough": "2027-03-02T11:10:51.773Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -455,7 +455,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/senior-sql-dwh-engineer-w-m-d-80/ffd4ea29-22ad-42b1-be53-832cd114f62f",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:55.359Z",
+      "crawledAt": "2026-12-24T11:10:51.419Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -477,7 +477,7 @@
       "requirementsByLocale": {},
       "firstSeenAt": "2026-10-23T09:40:16.068Z",
       "salaryMin": 114500,
-      "salaryMax": 195000,
+      "salaryMax": 198000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -485,12 +485,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 114500,
-          "maxValue": 195000,
+          "maxValue": 198000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:41:55.359Z",
+      "validThrough": "2027-03-02T11:10:51.419Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -525,7 +525,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/versicherungsberater-in-in-littau-reussbuehl/b6d141d2-e64c-4530-a7d0-cd039e5042bb",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:54.954Z",
+      "crawledAt": "2026-12-24T11:10:51.021Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -563,21 +563,21 @@
       "localeMismatchSuppressedLen": 3251,
       "retranslationAttempts": 6,
       "firstSeenAt": "2026-10-19T09:19:15.251Z",
-      "salaryMin": 74500,
-      "salaryMax": 123500,
+      "salaryMin": 80000,
+      "salaryMax": 144500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 74500,
-          "maxValue": 123500,
+          "minValue": 80000,
+          "maxValue": 144500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:41:54.954Z",
+      "validThrough": "2027-03-02T11:10:51.021Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -611,7 +611,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-in-graenichen/8e7c70bd-2f93-4a3d-80c7-4b0537c1aad1",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:54.591Z",
+      "crawledAt": "2026-12-24T11:10:50.642Z",
       "addressLocality": "Gränichen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -648,21 +648,21 @@
         ]
       },
       "firstSeenAt": "2026-11-24T09:25:05.889Z",
-      "salaryMin": 74000,
-      "salaryMax": 113500,
+      "salaryMin": 74500,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 74000,
-          "maxValue": 113500,
+          "minValue": 74500,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:41:54.591Z",
+      "validThrough": "2027-03-02T11:10:50.642Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -697,7 +697,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/it-application-manager-in-crm-80/5fe08cf5-fe02-469f-a195-4af320a129e8",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:54.245Z",
+      "crawledAt": "2026-12-24T11:10:50.241Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -729,21 +729,21 @@
         ]
       },
       "firstSeenAt": "2026-09-23T23:41:36.621Z",
-      "salaryMin": 114500,
-      "salaryMax": 195000,
+      "salaryMin": 89000,
+      "salaryMax": 153500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 114500,
-          "maxValue": 195000,
+          "minValue": 89000,
+          "maxValue": 153500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:41:54.245Z",
+      "validThrough": "2027-03-02T11:10:50.241Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -777,7 +777,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/versicherungsberater-in-in-luzern/b820e465-cd9e-4284-9fda-ac5df9d5ea26",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:53.844Z",
+      "crawledAt": "2026-12-24T11:10:49.828Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -812,21 +812,21 @@
         ]
       },
       "firstSeenAt": "2026-09-02T23:09:05.742Z",
-      "salaryMin": 74500,
-      "salaryMax": 123500,
+      "salaryMin": 80000,
+      "salaryMax": 144500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 74500,
-          "maxValue": 123500,
+          "minValue": 80000,
+          "maxValue": 144500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:41:53.844Z",
+      "validThrough": "2027-03-02T11:10:49.828Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -861,7 +861,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-geschaeftsstelle-in-alpnach/abfc75bd-b679-4d00-b2d5-87f93332a5f4",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:53.445Z",
+      "crawledAt": "2026-12-24T11:10:49.416Z",
       "addressLocality": "Alpnach",
       "addressRegion": "OW",
       "addressCountry": "CH",
@@ -896,21 +896,21 @@
         ]
       },
       "firstSeenAt": "2026-08-31T22:33:37.542Z",
-      "salaryMin": 79000,
-      "salaryMax": 121500,
+      "salaryMin": 79500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 121500,
+          "minValue": 79500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:41:53.445Z",
+      "validThrough": "2027-03-02T11:10:49.416Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -945,7 +945,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/versicherungsberater-in-in-baar/ba6c7de3-bc3e-4d48-8dd5-805ba46cb990",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:53.044Z",
+      "crawledAt": "2026-12-24T11:10:49.005Z",
       "addressLocality": "Baar",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -980,21 +980,21 @@
         ]
       },
       "firstSeenAt": "2026-09-10T23:10:37.948Z",
-      "salaryMin": 74500,
-      "salaryMax": 123500,
+      "salaryMin": 80000,
+      "salaryMax": 144500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 74500,
-          "maxValue": 123500,
+          "minValue": 80000,
+          "maxValue": 144500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:41:53.044Z",
+      "validThrough": "2027-03-02T11:10:49.005Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1029,7 +1029,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/senior-client-engineer-w-m-d-80/0b2cb00e-00ef-4909-8206-f897cb25d869",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:52.646Z",
+      "crawledAt": "2026-12-24T11:10:48.564Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1051,7 +1051,7 @@
       "requirementsByLocale": {},
       "firstSeenAt": "2026-09-19T22:53:52.908Z",
       "salaryMin": 114500,
-      "salaryMax": 195000,
+      "salaryMax": 198000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1059,12 +1059,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 114500,
-          "maxValue": 195000,
+          "maxValue": 198000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:41:52.646Z",
+      "validThrough": "2027-03-02T11:10:48.564Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1098,7 +1098,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/assistent-in-vertrauensaerztlicher-dienst-80/a21db705-7bd4-43dd-acaf-6ca66bdd845a",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:52.229Z",
+      "crawledAt": "2026-12-24T11:10:48.138Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1133,21 +1133,21 @@
         ]
       },
       "firstSeenAt": "2026-12-06T21:18:43.462Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 72000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 72000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:41:52.229Z",
+      "validThrough": "2027-03-02T11:10:48.138Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1181,7 +1181,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/apprentissage-d-employe-de-commerce-f-h-nb-avec-cfc-d-assurances-maladie-et-sociale-agence-de-geneve/55c27e6d-1e26-489b-a1f1-e4831d792d3a",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:41:51.891Z",
+      "crawledAt": "2026-12-24T11:10:47.784Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1232,7 +1232,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T21:41:51.891Z",
+      "validThrough": "2027-03-03T11:10:47.784Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1267,7 +1267,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/teamleiter-in-kundenberatung-in-aarau/71ed6177-ef0f-4a1f-955a-00f9b82c95be",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:51.492Z",
+      "crawledAt": "2026-12-24T11:10:47.412Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1304,21 +1304,21 @@
         ]
       },
       "firstSeenAt": "2026-10-30T21:21:56.981Z",
-      "salaryMin": 103500,
-      "salaryMax": 159500,
+      "salaryMin": 74500,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 103500,
-          "maxValue": 159500,
+          "minValue": 74500,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T21:41:51.492Z",
+      "validThrough": "2027-03-03T11:10:47.412Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1353,7 +1353,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-80-in-buchs-sg/57fdccf4-3f8e-48dd-af96-7dc8febfa5a3",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:51.097Z",
+      "crawledAt": "2026-12-24T11:10:47.002Z",
       "addressLocality": "Buchs",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1388,21 +1388,21 @@
         ]
       },
       "firstSeenAt": "2026-12-06T21:18:41.328Z",
-      "salaryMin": 68500,
-      "salaryMax": 105000,
+      "salaryMin": 69000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 105000,
+          "minValue": 69000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T21:41:51.097Z",
+      "validThrough": "2027-03-03T11:10:47.002Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1437,7 +1437,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-80-in-pfaeffikon-und-einsiedeln/9e5096ee-4773-4dd9-bdec-bb84a4875207",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:50.730Z",
+      "crawledAt": "2026-12-24T11:10:46.602Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -1474,21 +1474,21 @@
         ]
       },
       "firstSeenAt": "2026-11-05T09:20:05.801Z",
-      "salaryMin": 79000,
-      "salaryMax": 121500,
+      "salaryMin": 79500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 121500,
+          "minValue": 79500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T21:41:50.730Z",
+      "validThrough": "2027-03-03T11:10:46.602Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1523,7 +1523,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/gesundheitsberater-in-telemedizin-dipl-pflegefachperson-hf-60-bei-monvia/1079f4be-f520-4744-a271-1ac9fb842bff",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:50.356Z",
+      "crawledAt": "2026-12-24T11:10:46.180Z",
       "addressLocality": "Olten",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1560,21 +1560,21 @@
         ]
       },
       "firstSeenAt": "2026-10-29T14:56:22.552Z",
-      "salaryMin": 53600,
-      "salaryMax": 88800,
+      "salaryMin": 57600,
+      "salaryMax": 104000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 53600,
-          "maxValue": 88800,
+          "minValue": 57600,
+          "maxValue": 104000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T21:41:50.356Z",
+      "validThrough": "2027-03-03T11:10:46.180Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1609,7 +1609,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/versicherungsberater-in-in-zug/125de359-1d54-4f2b-ab8f-20aa4cfa046d",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:50.013Z",
+      "crawledAt": "2026-12-24T11:10:45.797Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -1638,21 +1638,21 @@
         ]
       },
       "firstSeenAt": "2026-08-31T17:10:08.441Z",
-      "salaryMin": 74500,
-      "salaryMax": 123500,
+      "salaryMin": 80000,
+      "salaryMax": 144500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 74500,
-          "maxValue": 123500,
+          "minValue": 80000,
+          "maxValue": 144500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T21:41:50.013Z",
+      "validThrough": "2027-03-03T11:10:45.797Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1687,7 +1687,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-geschaeftsstelle-in-laufen/345ccf55-c1dc-4977-a3ed-e149af17de09",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:49.607Z",
+      "crawledAt": "2026-12-24T11:10:45.360Z",
       "addressLocality": "Laufen",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1722,21 +1722,21 @@
         ]
       },
       "firstSeenAt": "2026-09-23T23:41:35.872Z",
-      "salaryMin": 59200,
-      "salaryMax": 90800,
+      "salaryMin": 59600,
+      "salaryMax": 92800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 59200,
-          "maxValue": 90800,
+          "minValue": 59600,
+          "maxValue": 92800,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T21:41:49.607Z",
+      "validThrough": "2027-03-03T11:10:45.360Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1771,7 +1771,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/leistungsspezialist-in-leistungspruefung/b417d799-105a-442d-b7aa-3ddcc07c850c",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:49.249Z",
+      "crawledAt": "2026-12-24T11:10:44.953Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1810,21 +1810,21 @@
         ]
       },
       "firstSeenAt": "2026-10-22T21:25:15.195Z",
-      "salaryMin": 74500,
-      "salaryMax": 123500,
+      "salaryMin": 80000,
+      "salaryMax": 144500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 74500,
-          "maxValue": 123500,
+          "minValue": 80000,
+          "maxValue": 144500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T21:41:49.249Z",
+      "validThrough": "2027-03-03T11:10:44.953Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1859,7 +1859,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/versicherungsberater-in-80-in-bern/beda264c-f915-44c1-8528-b28e56b23d88",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:48.848Z",
+      "crawledAt": "2026-12-24T11:10:44.560Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1896,21 +1896,21 @@
         ]
       },
       "firstSeenAt": "2026-09-10T23:10:38.803Z",
-      "salaryMin": 73000,
-      "salaryMax": 121500,
+      "salaryMin": 79000,
+      "salaryMax": 142000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
-          "maxValue": 121500,
+          "minValue": 79000,
+          "maxValue": 142000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T21:41:48.848Z",
+      "validThrough": "2027-03-03T11:10:44.560Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1945,7 +1945,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/agenturleiter-in-in-biel/b30e64b9-de97-4d4d-830e-238888b6cc7a",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:48.471Z",
+      "crawledAt": "2026-12-24T11:10:44.155Z",
       "addressLocality": "Biel",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1976,21 +1976,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T22:53:53.300Z",
-      "salaryMin": 109000,
-      "salaryMax": 167000,
+      "salaryMin": 77500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 109000,
-          "maxValue": 167000,
+          "minValue": 77500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T21:41:48.471Z",
+      "validThrough": "2027-03-03T11:10:44.155Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2025,7 +2025,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-temporaer-in-affoltern-am-albis/f771c927-e391-42c6-8024-360735f50d4c",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:48.096Z",
+      "crawledAt": "2026-12-24T11:10:43.737Z",
       "addressLocality": "Affoltern am Albis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2060,21 +2060,21 @@
         ]
       },
       "firstSeenAt": "2026-10-15T09:14:12.019Z",
-      "salaryMin": 83000,
-      "salaryMax": 127500,
+      "salaryMin": 84000,
+      "salaryMax": 131000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127500,
+          "minValue": 84000,
+          "maxValue": 131000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T21:41:48.096Z",
+      "validThrough": "2027-03-03T11:10:43.737Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2109,7 +2109,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/leistungsspezialist-in-leistungspruefung-mit-franzoesisch-oder-italienischkenntnissen/3841f3ad-e692-47a7-858e-5d2acceb6634",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:47.719Z",
+      "crawledAt": "2026-12-24T11:10:43.348Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2144,21 +2144,21 @@
         ]
       },
       "firstSeenAt": "2026-10-28T09:14:07.628Z",
-      "salaryMin": 74500,
-      "salaryMax": 127000,
+      "salaryMin": 89000,
+      "salaryMax": 153500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 74500,
-          "maxValue": 127000,
+          "minValue": 89000,
+          "maxValue": 153500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T21:41:47.719Z",
+      "validThrough": "2027-03-04T11:10:43.348Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2193,7 +2193,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-geschaeftsstelle-ca-in-grosswangen/9570d248-e5c7-4365-9eb7-e1e47b5d5c3b",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:47.282Z",
+      "crawledAt": "2026-12-24T11:10:42.902Z",
       "addressLocality": "Grosswangen",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2230,21 +2230,21 @@
         ]
       },
       "firstSeenAt": "2026-09-11T13:39:25.610Z",
-      "salaryMin": 68700,
-      "salaryMax": 105700,
+      "salaryMin": 69200,
+      "salaryMax": 107900,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68700,
-          "maxValue": 105700,
+          "minValue": 69200,
+          "maxValue": 107900,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T21:41:47.282Z",
+      "validThrough": "2027-03-04T11:10:42.902Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2279,7 +2279,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/agenturleiter-in-in-kloten/a071e134-76d7-4690-8059-28612de76dbf",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:46.909Z",
+      "crawledAt": "2026-12-24T11:10:42.497Z",
       "addressLocality": "Kloten",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2314,21 +2314,21 @@
         ]
       },
       "firstSeenAt": "2026-10-27T21:22:33.254Z",
-      "salaryMin": 117000,
-      "salaryMax": 180000,
+      "salaryMin": 84000,
+      "salaryMax": 131000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 180000,
+          "minValue": 84000,
+          "maxValue": 131000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T21:41:46.909Z",
+      "validThrough": "2027-03-04T11:10:42.497Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2363,7 +2363,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-in-frick/7a5e3aa1-309c-4439-9e11-646730c2f6f9",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:46.518Z",
+      "crawledAt": "2026-12-24T11:10:42.058Z",
       "addressLocality": "Frick",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2398,21 +2398,21 @@
         ]
       },
       "firstSeenAt": "2026-10-28T09:14:05.760Z",
-      "salaryMin": 74000,
-      "salaryMax": 113500,
+      "salaryMin": 74500,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 74000,
-          "maxValue": 113500,
+          "minValue": 74500,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T21:41:46.518Z",
+      "validThrough": "2027-03-04T11:10:42.058Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2447,7 +2447,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/versicherungsberater-in-in-lenzburg/d15dcf3c-5402-42c2-95bc-b76134bb99df",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:46.144Z",
+      "crawledAt": "2026-12-24T11:10:41.651Z",
       "addressLocality": "Lenzburg",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2482,21 +2482,21 @@
         ]
       },
       "firstSeenAt": "2026-10-28T09:14:05.245Z",
-      "salaryMin": 67000,
-      "salaryMax": 111000,
+      "salaryMin": 72000,
+      "salaryMax": 130000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 111000,
+          "minValue": 72000,
+          "maxValue": 130000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T21:41:46.144Z",
+      "validThrough": "2027-03-04T11:10:41.651Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2531,7 +2531,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/drg-tarifspezialist-in-mit-schwerpunkt-digitale-entwicklung-80/bb7f2c64-b9df-405b-b253-849e5295a883",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:45.724Z",
+      "crawledAt": "2026-12-24T11:10:41.256Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2568,21 +2568,21 @@
         ]
       },
       "firstSeenAt": "2026-11-05T09:20:06.695Z",
-      "salaryMin": 74500,
-      "salaryMax": 123500,
+      "salaryMin": 80000,
+      "salaryMax": 144500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 74500,
-          "maxValue": 123500,
+          "minValue": 80000,
+          "maxValue": 144500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T21:41:45.724Z",
+      "validThrough": "2027-03-04T11:10:41.256Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2617,7 +2617,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/fachexpert-in-fachfuehrung-leistungen-80/61d6e2d5-c132-430e-9eac-4b07efa2635f",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:45.348Z",
+      "crawledAt": "2026-12-24T11:10:40.869Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2652,21 +2652,21 @@
         ]
       },
       "firstSeenAt": "2026-12-07T21:25:03.517Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 72000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 72000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T21:41:45.348Z",
+      "validThrough": "2027-03-07T11:10:40.869Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2701,7 +2701,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-80-in-biel/b0c22e4f-cce0-44cb-b0a9-c80d47b821fd",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:44.951Z",
+      "crawledAt": "2026-12-24T11:10:40.412Z",
       "addressLocality": "Biel",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2731,7 +2731,7 @@
       },
       "firstSeenAt": "2026-07-06T22:33:33.272Z",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -2739,12 +2739,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T21:41:44.951Z",
+      "validThrough": "2027-03-09T11:10:40.412Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2779,7 +2779,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-60-in-thun/2fea5977-a7c2-4294-b6d2-c763e5ae5cf3",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:44.590Z",
+      "crawledAt": "2026-12-24T11:10:39.996Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2815,7 +2815,7 @@
       },
       "firstSeenAt": "2026-12-18T02:07:30.184Z",
       "salaryMin": 62000,
-      "salaryMax": 94800,
+      "salaryMax": 96800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -2823,12 +2823,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 62000,
-          "maxValue": 94800,
+          "maxValue": 96800,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T21:41:44.590Z",
+      "validThrough": "2027-03-09T11:10:39.996Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2862,7 +2862,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-agenturgebiet-duedingen/143fe683-e09f-4832-b1c1-19620cda5c2b",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:44.245Z",
+      "crawledAt": "2026-12-24T11:10:39.570Z",
       "addressLocality": "Düdingen",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -2896,7 +2896,7 @@
       },
       "firstSeenAt": "2026-10-13T09:17:26.336Z",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -2904,12 +2904,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T21:41:44.245Z",
+      "validThrough": "2027-03-10T11:10:39.570Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2943,7 +2943,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/versicherungsberater-in-agenturgebiet-duedingen/6b25be5b-6d69-475c-98bf-1ca31f07ebf9",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:43.844Z",
+      "crawledAt": "2026-12-24T11:10:39.153Z",
       "addressLocality": "Düdingen",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -2978,21 +2978,21 @@
         ]
       },
       "firstSeenAt": "2026-12-18T02:07:28.842Z",
-      "salaryMin": 73000,
-      "salaryMax": 121500,
+      "salaryMin": 79000,
+      "salaryMax": 142000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
-          "maxValue": 121500,
+          "minValue": 79000,
+          "maxValue": 142000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T21:41:43.844Z",
+      "validThrough": "2027-03-10T11:10:39.153Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3027,7 +3027,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/cloud-platform-engineer-azure-kubernetes-w-m-d-80/02a88ead-4af0-4d15-bffd-6a609eba9f3a",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:43.489Z",
+      "crawledAt": "2026-12-24T11:10:38.786Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3062,21 +3062,21 @@
       "localeMismatchSuppressedLen": 4539,
       "retranslationAttempts": 5,
       "firstSeenAt": "2026-12-19T00:13:42.722Z",
-      "salaryMin": 74500,
-      "salaryMax": 127000,
+      "salaryMin": 89000,
+      "salaryMax": 153500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 74500,
-          "maxValue": 127000,
+          "minValue": 89000,
+          "maxValue": 153500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:41:43.489Z",
+      "validThrough": "2027-03-18T11:10:38.786Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3111,7 +3111,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-60-in-kloten/eca05b5a-888f-49ee-862b-bf2a07bdd04c",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:43.085Z",
+      "crawledAt": "2026-12-24T11:10:38.394Z",
       "addressLocality": "Kloten",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3146,21 +3146,21 @@
         ]
       },
       "firstSeenAt": "2026-12-19T00:13:42.298Z",
-      "salaryMin": 58100,
-      "salaryMax": 89300,
+      "salaryMin": 58800,
+      "salaryMax": 91700,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58100,
-          "maxValue": 89300,
+          "minValue": 58800,
+          "maxValue": 91700,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:41:43.085Z",
+      "validThrough": "2027-03-18T11:10:38.394Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3195,7 +3195,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-in-hochdorf/0e236965-fffd-425d-bdb2-3149dca7a1ef",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:42.693Z",
+      "crawledAt": "2026-12-24T11:10:38.005Z",
       "addressLocality": "Hochdorf",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3230,21 +3230,21 @@
         ]
       },
       "firstSeenAt": "2026-12-19T00:13:41.769Z",
-      "salaryMin": 63200,
-      "salaryMax": 97200,
+      "salaryMin": 63600,
+      "salaryMax": 99200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 63200,
-          "maxValue": 97200,
+          "minValue": 63600,
+          "maxValue": 99200,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:41:42.693Z",
+      "validThrough": "2027-03-18T11:10:38.005Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3279,7 +3279,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-geschaeftsstelle-in-rain/77fbb928-c3d4-433e-b0c6-7209f7502622",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:42.294Z",
+      "crawledAt": "2026-12-24T11:10:37.549Z",
       "addressLocality": "Rain",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3314,21 +3314,21 @@
         ]
       },
       "firstSeenAt": "2026-12-21T10:28:22.958Z",
-      "salaryMin": 51400,
-      "salaryMax": 79000,
+      "salaryMin": 51700,
+      "salaryMax": 80600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51400,
-          "maxValue": 79000,
+          "minValue": 51700,
+          "maxValue": 80600,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T21:41:42.294Z",
+      "validThrough": "2027-03-21T11:10:37.549Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3363,7 +3363,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/linux-system-engineer-w-m-d-60/7f615913-3bf5-437a-b7c6-ca2005057188",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:41.874Z",
+      "crawledAt": "2026-12-24T11:10:37.137Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3384,21 +3384,21 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-12-21T10:28:22.520Z",
-      "salaryMin": 74500,
-      "salaryMax": 127000,
+      "salaryMin": 89000,
+      "salaryMax": 153500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 74500,
-          "maxValue": 127000,
+          "minValue": 89000,
+          "maxValue": 153500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T21:41:41.874Z",
+      "validThrough": "2027-03-21T11:10:37.137Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3433,7 +3433,7 @@
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-in-wil-sg/11bcb225-8698-40b4-94e0-19061bb67c71",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:41.460Z",
+      "crawledAt": "2026-12-24T11:10:36.742Z",
       "addressLocality": "Wil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -3468,30 +3468,30 @@
         ]
       },
       "firstSeenAt": "2026-12-21T23:18:44.035Z",
-      "salaryMin": 41100,
-      "salaryMax": 63000,
+      "salaryMin": 41400,
+      "salaryMax": 64500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 41100,
-          "maxValue": 63000,
+          "minValue": 41400,
+          "maxValue": 64500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T21:41:41.460Z",
+      "validThrough": "2027-03-22T11:10:36.742Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "concordia-b3007b0959a6",
       "slug": "consulente-alla-clientela-60-100-a-langenthal-concordia-langenthal",
       "slugByLocale": {
-        "de": "kundenberater-in-60-100-in-langenthal-concordia-langenthal",
         "it": "consulente-alla-clientela-60-100-a-langenthal-concordia-langenthal",
         "en": "customer-advisor-60-100-in-langenthal-concordia-langenthal",
+        "de": "kundenberater-in-60-100-in-langenthal-concordia-langenthal",
         "fr": "conseiller-conseillere-clientele-60-100-a-langenthal-concordia-langenthal"
       },
       "company": "Concordia",
@@ -3499,24 +3499,25 @@
       "companyDomain": "concordia.ch",
       "title": "Kundenberater:in, 60–100 % in Langenthal",
       "titleByLocale": {
-        "de": "Kundenberater:in, 60–100 % in Langenthal",
         "it": "Consulente alla clientela, 60–100% a Langenthal",
         "en": "Customer Advisor, 60–100% in Langenthal",
+        "de": "Kundenberater:in, 60–100 % in Langenthal",
         "fr": "Conseiller/conseillère clientèle, 60–100 % à Langenthal"
       },
       "description": "Unsere Vielfalt ist unser Kapital: Die CONCORDIA vereint Menschen aus verschiedenen Kulturen, Berufen und Aufgabengebieten. Bereicherst auch du bald unser Team? Für unsere Agentur in Langenthal suchen wir eine vielseitige und aufgeschlossene Persönlichkeit wie dich.\n\n## Das erwartet dich\n• Du akquirierst Neukunden und verkaufst bedarfsgerechte Krankenversicherungs- und Vorsorgelösungen.\n• Bestehende Versicherte betreust du eigenständig und pflegst den täglichen Kundenkontakt.\n• Du erstellst Offerten, führst administrative Arbeiten aus und vereinbarst proaktiv Termine.\n• An Messe- und Standaktionen arbeitest du mit und vertrittst die CONCORDIA vor Ort.\n\n## Das bringst du mit\n• Du verfügst über eine abgeschlossene Berufsausbildung in einem dienstleistungs- oder verkaufsorientierten Umfeld.\n• Kundenkontakt, Verkauf und Beratung sind deine Leidenschaft und administrative Fähigkeiten runden dein Profil ab.\n• Du verfügst über sehr gute Deutschkenntnisse, jede weitere Sprache ist von Vorteil.\n• Die VBV-Ausbildung hast du abgeschlossen oder du bist bereit, diese zu absolvieren - wir unterstützen dich dabei.\n\n## Deine Vorteile\n• Aus- und Weiterbildung Wir unterstützen dich bei internen und externen Weiterbildungen und begleiten dich bei deiner Karriereplanung.\n• Pensionskasse Du profitierst von attraktiven Leistungen und überdurchschnittlichen Arbeitgeberbeiträgen.\n• Krankenversicherungs­prämien Du und deine Familie profitieren von reduzierten Prämien und ausgewählten Rabatten.\n• Versicherungen Wir übernehmen deine Prämien für die Lohnausfallversicherungen bei Krankheit und Unfall.\n• Ferien Geniesse mindestens fünf Wochen Ferien pro Jahr. Du kannst bis zwei Wochen zusätzliche Ferien pro Jahr einkaufen.\n• Quereinsteigende willkommen Dein Werdegang darf ungewöhnlich sein. Alles, was es braucht, um durchzustarten, lernst du bei uns.\nMöchtest du aktiv zu unserem Erfolg beitragen? Dann bewirb dich gleich online.\nBrauihof 20, 4900 Langenthal\nSich auf die Arbeit freuen: 100 % gesund\nDas erwartet dich\nDas bringst du mit\n\n## Deine Vorteile\nAus- und Weiterbildung\nWir unterstützen dich bei internen und externen Weiterbildungen und begleiten dich bei deiner Karriereplanung.\nPensionskasse\nDu profitierst von attraktiven Leistungen und überdurchschnittlichen Arbeitgeberbeiträgen.\nKrankenversicherungs­prämien\nDu und deine Familie profitieren von reduzierten Prämien und ausgewählten Rabatten.\nVersicherungen\nWir übernehmen deine Prämien für die Lohnausfallversicherungen bei Krankheit und Unfall.\nFerien\nGeniesse mindestens fünf Wochen Ferien pro Jahr. Du kannst bis zwei Wochen zusätzliche Ferien pro Jahr einkaufen.\nQuereinsteigende willkommen\nDein Werdegang darf ungewöhnlich sein. Alles, was es braucht, um durchzustarten, lernst du bei uns.\nAlle Vorteile entdecken\n\n## Darum CONCORDIA\nAls Expertin für Gesundheit setzt sich die CONCORDIA für ein Arbeitsumfeld ein, in dem sich Mitarbeitende wohlfühlen und verwirklichen können. Es ist geprägt von abwechslungsreichen Aufgaben, vielseitigen Teams und einem familiären Umgang. Zudem motivieren wir unsere Mitarbeitenden, sich weiterzuentwickeln und voranzukommen. Menschen, die Spass an der Arbeit haben und beruflich vorwärtskommen wollen, finden bei uns, was sie suchen: Jobs, die zu 100 % gesund sind.",
       "descriptionByLocale": {
-        "de": "Unsere Vielfalt ist unser Kapital: Die CONCORDIA vereint Menschen aus verschiedenen Kulturen, Berufen und Aufgabengebieten. Bereicherst auch du bald unser Team? Für unsere Agentur in Langenthal suchen wir eine vielseitige und aufgeschlossene Persönlichkeit wie dich.\n\n## Das erwartet dich\n• Du akquirierst Neukunden und verkaufst bedarfsgerechte Krankenversicherungs- und Vorsorgelösungen.\n• Bestehende Versicherte betreust du eigenständig und pflegst den täglichen Kundenkontakt.\n• Du erstellst Offerten, führst administrative Arbeiten aus und vereinbarst proaktiv Termine.\n• An Messe- und Standaktionen arbeitest du mit und vertrittst die CONCORDIA vor Ort.\n\n## Das bringst du mit\n• Du verfügst über eine abgeschlossene Berufsausbildung in einem dienstleistungs- oder verkaufsorientierten Umfeld.\n• Kundenkontakt, Verkauf und Beratung sind deine Leidenschaft und administrative Fähigkeiten runden dein Profil ab.\n• Du verfügst über sehr gute Deutschkenntnisse, jede weitere Sprache ist von Vorteil.\n• Die VBV-Ausbildung hast du abgeschlossen oder du bist bereit, diese zu absolvieren - wir unterstützen dich dabei.\n\n## Deine Vorteile\n• Aus- und Weiterbildung Wir unterstützen dich bei internen und externen Weiterbildungen und begleiten dich bei deiner Karriereplanung.\n• Pensionskasse Du profitierst von attraktiven Leistungen und überdurchschnittlichen Arbeitgeberbeiträgen.\n• Krankenversicherungs­prämien Du und deine Familie profitieren von reduzierten Prämien und ausgewählten Rabatten.\n• Versicherungen Wir übernehmen deine Prämien für die Lohnausfallversicherungen bei Krankheit und Unfall.\n• Ferien Geniesse mindestens fünf Wochen Ferien pro Jahr. Du kannst bis zwei Wochen zusätzliche Ferien pro Jahr einkaufen.\n• Quereinsteigende willkommen Dein Werdegang darf ungewöhnlich sein. Alles, was es braucht, um durchzustarten, lernst du bei uns.\nMöchtest du aktiv zu unserem Erfolg beitragen? Dann bewirb dich gleich online.\nBrauihof 20, 4900 Langenthal\nSich auf die Arbeit freuen: 100 % gesund\nDas erwartet dich\nDas bringst du mit\n\n## Deine Vorteile\nAus- und Weiterbildung\nWir unterstützen dich bei internen und externen Weiterbildungen und begleiten dich bei deiner Karriereplanung.\nPensionskasse\nDu profitierst von attraktiven Leistungen und überdurchschnittlichen Arbeitgeberbeiträgen.\nKrankenversicherungs­prämien\nDu und deine Familie profitieren von reduzierten Prämien und ausgewählten Rabatten.\nVersicherungen\nWir übernehmen deine Prämien für die Lohnausfallversicherungen bei Krankheit und Unfall.\nFerien\nGeniesse mindestens fünf Wochen Ferien pro Jahr. Du kannst bis zwei Wochen zusätzliche Ferien pro Jahr einkaufen.\nQuereinsteigende willkommen\nDein Werdegang darf ungewöhnlich sein. Alles, was es braucht, um durchzustarten, lernst du bei uns.\nAlle Vorteile entdecken\n\n## Darum CONCORDIA\nAls Expertin für Gesundheit setzt sich die CONCORDIA für ein Arbeitsumfeld ein, in dem sich Mitarbeitende wohlfühlen und verwirklichen können. Es ist geprägt von abwechslungsreichen Aufgaben, vielseitigen Teams und einem familiären Umgang. Zudem motivieren wir unsere Mitarbeitenden, sich weiterzuentwickeln und voranzukommen. Menschen, die Spass an der Arbeit haben und beruflich vorwärtskommen wollen, finden bei uns, was sie suchen: Jobs, die zu 100 % gesund sind.",
         "it": "La nostra diversità è la nostra capitale: CONCORDIA riunisce persone provenienti da diverse culture, professioni e settori di responsabilità. Potrai anche arricchire il nostro team presto? Per la nostra agenzia a Langenthal cerchiamo una personalità versatile e aperta come te.\n\n## Questo è ciò che vi aspetta\n• Acquisire nuovi clienti e vendere soluzioni di assicurazione sanitaria e pensione basate sulle esigenze.\n• Si prende in considerazione in modo indipendente le persone assicurate esistenti e mantenere il contatto quotidiano del cliente.\n• Si crea offerte, eseguire il lavoro amministrativo e programmare proattivamente appuntamenti.\n• Si lavora su fiere e stand azioni e rappresentano CONCORDIA in loco.\n\n## Lo porti con te.\n• Hai completato la formazione professionale in un ambiente di servizio o di vendita.\n• Il contatto con i clienti, le vendite e la consulenza sono la vostra passione e competenze amministrative completano il vostro profilo.\n• Hai una buona conoscenza del tedesco, ogni altra lingua è un vantaggio.\n• Hai completato l'allenamento VBV o sei pronto a completarlo - ti supportiamo.\n\n## I vantaggi\n• Vi sosteniamo nell'istruzione superiore interna ed esterna e vi sosteniamo nella vostra pianificazione di carriera.\n• Lei beneficia di benefici attraenti e contributi del datore di lavoro superiore alla media.\n• Tu e la tua famiglia beneficiate di premi ridotti e sconti selezionati.\n• Copriamo i vostri premi per l'assicurazione sulla perdita di salario in caso di malattia e incidente.\n• Vacanze Godetevi almeno cinque settimane di vacanze all'anno. È possibile acquistare fino a due settimane di vacanze extra all'anno.\n• Benvenuto di cross-entry La tua carriera potrebbe essere insolita. Tutto quello che serve per iniziare, impari con noi.\nVuoi contribuire attivamente al nostro successo? Quindi applicare online subito.\nBrauihof 20, 4900 Langenthal\nIn attesa di lavorare: 100% sano\nQuesto è ciò che vi aspetta\nLo porti con te.\n\n## I vantaggi\nIstruzione e formazione\nVi sosteniamo nell'istruzione superiore interna ed esterna e vi accompagniamo nella vostra pianificazione di carriera.\nFondo pensioni\nLei beneficia di servizi attraenti e contributi datore di lavoro sopra la media.\nPremi di assicurazione sanitaria\nTu e la tua famiglia beneficiate di premi ridotti e sconti selezionati.\nAssicurazione\nCopriremo i vostri premi per l'assicurazione non salariale per malattia e incidente.\nVacanze\nGodetevi almeno cinque settimane di vacanza all'anno. È possibile acquistare fino a due settimane di vacanze extra all'anno.\nInsegnanti benvenuti\nLa tua carriera potrebbe essere insolita. Tutto quello che serve per iniziare, impari con noi.\nScopri tutti i vantaggi\n\n## Pertanto CONCORDIA\nCome esperto di salute, CONCORDIA si impegna in un ambiente di lavoro in cui i dipendenti si sentono a proprio agio e possono realizzare. È caratterizzato da varie attività, squadre versatili e una relazione familiare. Inoltre motivamo i nostri dipendenti a sviluppare e andare avanti. Le persone che si divertono al lavoro e vogliono progredire professionalmente troveranno quello che stanno cercando: posti di lavoro che sono 100% sani.",
         "en": "Our diversity is our capital: CONCORDIA brings together people from different cultures, professions and areas of responsibility. Will you also enrich our team soon? For our agency in Langenthal we are looking for a versatile and open-minded personality like you.\n\n## This is what awaits you\n• You acquire new customers and sell needs-based health insurance and pension solutions.\n• You independently look after existing insured persons and maintain daily customer contact.\n• You create offers, carry out administrative work and proactively schedule appointments.\n• You work on trade fairs and stand actions and represent CONCORDIA on site.\n\n## You bring that with you\n• You have completed vocational training in a service or sales-oriented environment.\n• Customer contact, sales and consulting are your passion and administrative skills round off your profile.\n• You have very good knowledge of German, every other language is an advantage.\n• You have completed the VBV training or you are ready to complete it - we support you.\n\n## Your advantages\n• We support you in internal and external further education and support you in your career planning.\n• You benefit from attractive benefits and above-average employer contributions.\n• You and your family benefit from reduced premiums and selected discounts.\n• We cover your premiums for the wage loss insurance in case of illness and accident.\n• Holidays Enjoy at least five weeks of holidays per year. You can buy up to two weeks extra holidays per year.\n• Cross-entry welcome Your career may be unusual. Everything it takes to get started, you learn with us.\nDo you want to actively contribute to our success? Then apply online right away.\nBrauihof 20, 4900 Langenthal\nLooking forward to work: 100% healthy\nThis is what awaits you\nYou bring that with you\n\n## Your advantages\nEducation and training\nWe support you in internal and external further education and accompany you in your career planning.\nPension Fund\nYou benefit from attractive services and above-average employer contributions.\nHealth insurance premiums\nYou and your family benefit from reduced premiums and selected discounts.\nInsurance\nWe will cover your premiums for non-wage insurance for illness and accident.\nHolidays\nEnjoy at least five weeks of vacation per year. You can buy up to two weeks extra holidays per year.\nReachers welcome\nYour career may be unusual. Everything it takes to get started, you learn with us.\nDiscover all the benefits\n\n## Therefore CONCORDIA\nAs an expert in health, CONCORDIA is committed to a working environment in which employees feel comfortable and can realize. It is characterized by varied tasks, versatile teams and a family relationship. We also motivate our employees to develop and move forward. People who have fun at work and want to progress professionally will find what they are looking for: jobs that are 100% healthy.",
+        "de": "Unsere Vielfalt ist unser Kapital: Die CONCORDIA vereint Menschen aus verschiedenen Kulturen, Berufen und Aufgabengebieten. Bereicherst auch du bald unser Team? Für unsere Agentur in Langenthal suchen wir eine vielseitige und aufgeschlossene Persönlichkeit wie dich.\n\n## Das erwartet dich\n• Du akquirierst Neukunden und verkaufst bedarfsgerechte Krankenversicherungs- und Vorsorgelösungen.\n• Bestehende Versicherte betreust du eigenständig und pflegst den täglichen Kundenkontakt.\n• Du erstellst Offerten, führst administrative Arbeiten aus und vereinbarst proaktiv Termine.\n• An Messe- und Standaktionen arbeitest du mit und vertrittst die CONCORDIA vor Ort.\n\n## Das bringst du mit\n• Du verfügst über eine abgeschlossene Berufsausbildung in einem dienstleistungs- oder verkaufsorientierten Umfeld.\n• Kundenkontakt, Verkauf und Beratung sind deine Leidenschaft und administrative Fähigkeiten runden dein Profil ab.\n• Du verfügst über sehr gute Deutschkenntnisse, jede weitere Sprache ist von Vorteil.\n• Die VBV-Ausbildung hast du abgeschlossen oder du bist bereit, diese zu absolvieren - wir unterstützen dich dabei.\n\n## Deine Vorteile\n• Aus- und Weiterbildung Wir unterstützen dich bei internen und externen Weiterbildungen und begleiten dich bei deiner Karriereplanung.\n• Pensionskasse Du profitierst von attraktiven Leistungen und überdurchschnittlichen Arbeitgeberbeiträgen.\n• Krankenversicherungs­prämien Du und deine Familie profitieren von reduzierten Prämien und ausgewählten Rabatten.\n• Versicherungen Wir übernehmen deine Prämien für die Lohnausfallversicherungen bei Krankheit und Unfall.\n• Ferien Geniesse mindestens fünf Wochen Ferien pro Jahr. Du kannst bis zwei Wochen zusätzliche Ferien pro Jahr einkaufen.\n• Quereinsteigende willkommen Dein Werdegang darf ungewöhnlich sein. Alles, was es braucht, um durchzustarten, lernst du bei uns.\nMöchtest du aktiv zu unserem Erfolg beitragen? Dann bewirb dich gleich online.\nBrauihof 20, 4900 Langenthal\nSich auf die Arbeit freuen: 100 % gesund\nDas erwartet dich\nDas bringst du mit\n\n## Deine Vorteile\nAus- und Weiterbildung\nWir unterstützen dich bei internen und externen Weiterbildungen und begleiten dich bei deiner Karriereplanung.\nPensionskasse\nDu profitierst von attraktiven Leistungen und überdurchschnittlichen Arbeitgeberbeiträgen.\nKrankenversicherungs­prämien\nDu und deine Familie profitieren von reduzierten Prämien und ausgewählten Rabatten.\nVersicherungen\nWir übernehmen deine Prämien für die Lohnausfallversicherungen bei Krankheit und Unfall.\nFerien\nGeniesse mindestens fünf Wochen Ferien pro Jahr. Du kannst bis zwei Wochen zusätzliche Ferien pro Jahr einkaufen.\nQuereinsteigende willkommen\nDein Werdegang darf ungewöhnlich sein. Alles, was es braucht, um durchzustarten, lernst du bei uns.\nAlle Vorteile entdecken\n\n## Darum CONCORDIA\nAls Expertin für Gesundheit setzt sich die CONCORDIA für ein Arbeitsumfeld ein, in dem sich Mitarbeitende wohlfühlen und verwirklichen können. Es ist geprägt von abwechslungsreichen Aufgaben, vielseitigen Teams und einem familiären Umgang. Zudem motivieren wir unsere Mitarbeitenden, sich weiterzuentwickeln und voranzukommen. Menschen, die Spass an der Arbeit haben und beruflich vorwärtskommen wollen, finden bei uns, was sie suchen: Jobs, die zu 100 % gesund sind.",
         "fr": "Notre diversité est notre capitale : la CONCORDIE réunit des personnes de différentes cultures, professions et domaines de responsabilité. Vous enrichirez notre équipe bientôt ? Pour notre agence à Langenthal, nous recherchons une personnalité polyvalente et ouverte comme vous.\n\n## C'est ce qui vous attend.\n• Vous achetez de nouveaux clients et vendez des solutions d'assurance-maladie et de retraite basées sur les besoins.\n• Vous vous occupez indépendamment des assurés existants et gardez le contact quotidien avec le client.\n• Vous créez des offres, effectuez des travaux administratifs et planifiez des rendez-vous proactifs.\n• Vous travaillez sur des salons et des stand actions et représentez CONCORDIA sur place.\n\n## Apporte ça avec toi.\n• Vous avez suivi une formation professionnelle dans un environnement de service ou de vente.\n• Le contact client, les ventes et les conseils sont votre passion et vos compétences administratives complètent votre profil.\n• Vous avez une très bonne connaissance de l'allemand, toute autre langue est un avantage.\n• Vous avez terminé la formation VBV ou vous êtes prêt à la terminer - nous vous soutenons.\n\n## Vos avantages\n• Nous vous accompagnons dans la formation continue interne et externe et vous accompagnons dans votre planification de carrière.\n• Vous bénéficiez de prestations attrayantes et de cotisations d'employeur supérieures à la moyenne.\n• Vous et votre famille bénéficiez de primes réduites et de rabais sélectionnés.\n• Nous couvrons vos primes pour l'assurance perte de salaire en cas de maladie et d'accident.\n• Vacances Profitez d'au moins cinq semaines de vacances par an. Vous pouvez acheter jusqu'à deux semaines de vacances supplémentaires par an.\n• Bienvenue croisée Votre carrière peut être inhabituelle. Tout ce qu'il faut pour commencer, tu apprends avec nous.\nVoulez-vous contribuer activement à notre succès? Puis appliquez immédiatement en ligne.\nBrauihof 20, 4900 Langenthal\nEnvie de travailler : 100% en bonne santé\nC'est ce qui vous attend.\nApporte ça avec toi.\n\n## Vos avantages\nÉducation et formation\nNous vous accompagnons dans la formation continue interne et externe et vous accompagnons dans votre planification de carrière.\nCaisse des pensions\nVous bénéficiez de services attrayants et de cotisations d'employeur supérieures à la moyenne.\nPrimes d'assurance maladie\nVous et votre famille bénéficiez de primes réduites et de rabais sélectionnés.\nAssurances\nNous couvrirons vos primes d'assurance non salariale pour maladie et accident.\nVacances\nProfitez d'au moins cinq semaines de vacances par année. Vous pouvez acheter jusqu'à deux semaines de vacances supplémentaires par an.\nAccueil\nVotre carrière peut être inhabituelle. Tout ce qu'il faut pour commencer, tu apprends avec nous.\nDécouvrez tous les avantages\n\n## Par conséquent, CONCORDIE\nEn tant qu'expert en santé, CONCORDIA est engagée dans un environnement de travail dans lequel les employés se sentent à l'aise et peuvent se réaliser. Elle se caractérise par des tâches variées, des équipes polyvalentes et une relation familiale. Nous encourageons également nos employés à se développer et à aller de l'avant. Les gens qui s'amusent au travail et veulent progresser professionnellement trouveront ce qu'ils recherchent : des emplois 100% sains."
       },
+      "needsRetranslation": false,
       "location": "Langenthal",
       "canton": "BE",
       "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-60-in-langenthal/f0a0dbbe-c0d3-40e9-a97a-dc694f5dc9d3",
       "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:41:41.029Z",
+      "crawledAt": "2026-12-24T11:10:36.315Z",
       "addressLocality": "Langenthal",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3535,26 +3536,7 @@
       "postingDateSource": "reported",
       "applyUrl": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-60-in-langenthal/f0a0dbbe-c0d3-40e9-a97a-dc694f5dc9d3",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
-      "salaryMin": 77500,
-      "salaryMax": 118500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 77500,
-          "maxValue": 118500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T21:41:41.029Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-19T22:53:53.670Z",
+      "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "it": [
           "kundenberater-in-60-100-in-langenthal-concordia-langenthal"
@@ -3565,7 +3547,99 @@
         "fr": [
           "kundenberater-in-60-100-in-langenthal-concordia-langenthal"
         ]
-      }
+      },
+      "previousSlugs": [
+        "kundenberater-in-60-100-in-langenthal-concordia-langenthal"
+      ],
+      "firstSeenAt": "2026-09-19T22:53:53.670Z",
+      "salaryMin": 77500,
+      "salaryMax": 121000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 77500,
+          "maxValue": 121000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-23T11:10:36.315Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "concordia-daddd0789eed",
+      "slug": "kundenberater-in-100-in-thalwil-concordia-thalwil",
+      "slugByLocale": {
+        "de": "kundenberater-in-100-in-thalwil-concordia-thalwil",
+        "it": "kundenberater-in-100-in-thalwil-concordia-thalwil",
+        "en": "kundenberater-in-100-in-thalwil-concordia-thalwil",
+        "fr": "kundenberater-in-100-in-thalwil-concordia-thalwil"
+      },
+      "company": "Concordia",
+      "companyKey": "concordia",
+      "companyDomain": "concordia.ch",
+      "title": "Kundenberater:in, 100 % in Thalwil",
+      "titleByLocale": {
+        "de": "Kundenberater:in, 100 % in Thalwil",
+        "it": "Kundenberater:in, 100 % in Thalwil",
+        "en": "Kundenberater:in, 100 % in Thalwil",
+        "fr": "Kundenberater:in, 100 % in Thalwil"
+      },
+      "description": "Unsere Vielfalt ist unser Kapital: Die CONCORDIA vereint Menschen aus verschiedenen Kulturen, Berufen und Aufgabengebieten. Bereicherst auch du bald unser Team? Wir verstärken unseren Bereich XY und suchen vielseitige und aufgeschlossene Menschen wie dich.\n\n## Das erwartet dich\n• Du akquirierst Neukunden und verkaufst bedarfsgerechte Krankenversicherungs- und Vorsorgelösungen.\n• Bestehende Versicherte betreust du eigenständig und pflegst den täglichen Kundenkontakt.\n• Du erstellst Offerten, führst administrative Arbeiten aus und vereinbarst proaktiv Termine.\n• An Messe- und Standaktionen arbeitest du mit und vertrittst die CONCORDIA vor Ort\n\n## Das bringst du mit\n• Du verfügst über eine abgeschlossene Berufsausbildung in einem dienstleistungs- oder verkaufsorientierten Umfeld.\n• Kundenkontakt, Verkauf und Beratung sind deine Leidenschaft und administrative Fähigkeiten runden dein Profil ab.\n• Du verfügst über sehr gute Deutschkenntnisse, jede weitere Sprache ist von Vorteil.\n• Die VBV-Ausbildung hast du abgeschlossen oder du bist bereit, diese zu absolvieren - wir unterstützen dich dabei.\n\n## Deine Vorteile\n• Aus- und Weiterbildung Wir unterstützen dich bei internen und externen Weiterbildungen und begleiten dich bei deiner Karriereplanung.\n• Pensionskasse Du profitierst von attraktiven Leistungen und überdurchschnittlichen Arbeitgeberbeiträgen.\n• Krankenversicherungs­prämien Du und deine Familie profitieren von reduzierten Prämien und ausgewählten Rabatten.\n• Ferien Geniesse mindestens fünf Wochen Ferien pro Jahr. Du kannst bis zwei Wochen zusätzliche Ferien pro Jahr einkaufen.\n• Dienstaltersgeschenk Deine Treue zählt: Ab fünf Dienstjahren bedanken wir uns alle fünf Jahre mit einem Dienstaltersgeschenk.\n• Quereinsteigende willkommen Dein Werdegang darf ungewöhnlich sein. Alles, was es braucht, um durchzustarten, lernst du bei uns.\nMöchtest du aktiv zu unserem Erfolg beitragen? Dann bewirb dich gleich online.\nGotthardstrasse 52, 8800 Thalwil\nVielfalt bei der Arbeit: 100 % gesund\nDas erwartet dich\nDas bringst du mit\n\n## Deine Vorteile\nAus- und Weiterbildung\nWir unterstützen dich bei internen und externen Weiterbildungen und begleiten dich bei deiner Karriereplanung.\nPensionskasse\nDu profitierst von attraktiven Leistungen und überdurchschnittlichen Arbeitgeberbeiträgen.\nKrankenversicherungs­prämien\nDu und deine Familie profitieren von reduzierten Prämien und ausgewählten Rabatten.\nFerien\nGeniesse mindestens fünf Wochen Ferien pro Jahr. Du kannst bis zwei Wochen zusätzliche Ferien pro Jahr einkaufen.\nDienstaltersgeschenk\nDeine Treue zählt: Ab fünf Dienstjahren bedanken wir uns alle fünf Jahre mit einem Dienstaltersgeschenk.\nQuereinsteigende willkommen\nDein Werdegang darf ungewöhnlich sein. Alles, was es braucht, um durchzustarten, lernst du bei uns.\nAlle Vorteile entdecken\n\n## Darum CONCORDIA\nAls Expertin für Gesundheit setzt sich die CONCORDIA für ein Arbeitsumfeld ein, in dem sich Mitarbeitende wohlfühlen und verwirklichen können. Es ist geprägt von abwechslungsreichen Aufgaben, vielseitigen Teams und einem familiären Umgang. Zudem motivieren wir unsere Mitarbeitenden, sich weiterzuentwickeln und voranzukommen. Menschen, die Spass an der Arbeit haben und beruflich vorwärtskommen wollen, finden bei uns, was sie suchen: Jobs, die zu 100 % gesund sind.",
+      "descriptionByLocale": {
+        "de": "Unsere Vielfalt ist unser Kapital: Die CONCORDIA vereint Menschen aus verschiedenen Kulturen, Berufen und Aufgabengebieten. Bereicherst auch du bald unser Team? Wir verstärken unseren Bereich XY und suchen vielseitige und aufgeschlossene Menschen wie dich.\n\n## Das erwartet dich\n• Du akquirierst Neukunden und verkaufst bedarfsgerechte Krankenversicherungs- und Vorsorgelösungen.\n• Bestehende Versicherte betreust du eigenständig und pflegst den täglichen Kundenkontakt.\n• Du erstellst Offerten, führst administrative Arbeiten aus und vereinbarst proaktiv Termine.\n• An Messe- und Standaktionen arbeitest du mit und vertrittst die CONCORDIA vor Ort\n\n## Das bringst du mit\n• Du verfügst über eine abgeschlossene Berufsausbildung in einem dienstleistungs- oder verkaufsorientierten Umfeld.\n• Kundenkontakt, Verkauf und Beratung sind deine Leidenschaft und administrative Fähigkeiten runden dein Profil ab.\n• Du verfügst über sehr gute Deutschkenntnisse, jede weitere Sprache ist von Vorteil.\n• Die VBV-Ausbildung hast du abgeschlossen oder du bist bereit, diese zu absolvieren - wir unterstützen dich dabei.\n\n## Deine Vorteile\n• Aus- und Weiterbildung Wir unterstützen dich bei internen und externen Weiterbildungen und begleiten dich bei deiner Karriereplanung.\n• Pensionskasse Du profitierst von attraktiven Leistungen und überdurchschnittlichen Arbeitgeberbeiträgen.\n• Krankenversicherungs­prämien Du und deine Familie profitieren von reduzierten Prämien und ausgewählten Rabatten.\n• Ferien Geniesse mindestens fünf Wochen Ferien pro Jahr. Du kannst bis zwei Wochen zusätzliche Ferien pro Jahr einkaufen.\n• Dienstaltersgeschenk Deine Treue zählt: Ab fünf Dienstjahren bedanken wir uns alle fünf Jahre mit einem Dienstaltersgeschenk.\n• Quereinsteigende willkommen Dein Werdegang darf ungewöhnlich sein. Alles, was es braucht, um durchzustarten, lernst du bei uns.\nMöchtest du aktiv zu unserem Erfolg beitragen? Dann bewirb dich gleich online.\nGotthardstrasse 52, 8800 Thalwil\nVielfalt bei der Arbeit: 100 % gesund\nDas erwartet dich\nDas bringst du mit\n\n## Deine Vorteile\nAus- und Weiterbildung\nWir unterstützen dich bei internen und externen Weiterbildungen und begleiten dich bei deiner Karriereplanung.\nPensionskasse\nDu profitierst von attraktiven Leistungen und überdurchschnittlichen Arbeitgeberbeiträgen.\nKrankenversicherungs­prämien\nDu und deine Familie profitieren von reduzierten Prämien und ausgewählten Rabatten.\nFerien\nGeniesse mindestens fünf Wochen Ferien pro Jahr. Du kannst bis zwei Wochen zusätzliche Ferien pro Jahr einkaufen.\nDienstaltersgeschenk\nDeine Treue zählt: Ab fünf Dienstjahren bedanken wir uns alle fünf Jahre mit einem Dienstaltersgeschenk.\nQuereinsteigende willkommen\nDein Werdegang darf ungewöhnlich sein. Alles, was es braucht, um durchzustarten, lernst du bei uns.\nAlle Vorteile entdecken\n\n## Darum CONCORDIA\nAls Expertin für Gesundheit setzt sich die CONCORDIA für ein Arbeitsumfeld ein, in dem sich Mitarbeitende wohlfühlen und verwirklichen können. Es ist geprägt von abwechslungsreichen Aufgaben, vielseitigen Teams und einem familiären Umgang. Zudem motivieren wir unsere Mitarbeitenden, sich weiterzuentwickeln und voranzukommen. Menschen, die Spass an der Arbeit haben und beruflich vorwärtskommen wollen, finden bei uns, was sie suchen: Jobs, die zu 100 % gesund sind.",
+        "it": "Unsere Vielfalt ist unser Kapital: Die CONCORDIA vereint Menschen aus verschiedenen Kulturen, Berufen und Aufgabengebieten. Bereicherst auch du bald unser Team? Wir verstärken unseren Bereich XY und suchen vielseitige und aufgeschlossene Menschen wie dich.\n\n## Das erwartet dich\n• Du akquirierst Neukunden und verkaufst bedarfsgerechte Krankenversicherungs- und Vorsorgelösungen.\n• Bestehende Versicherte betreust du eigenständig und pflegst den täglichen Kundenkontakt.\n• Du erstellst Offerten, führst administrative Arbeiten aus und vereinbarst proaktiv Termine.\n• An Messe- und Standaktionen arbeitest du mit und vertrittst die CONCORDIA vor Ort\n\n## Das bringst du mit\n• Du verfügst über eine abgeschlossene Berufsausbildung in einem dienstleistungs- oder verkaufsorientierten Umfeld.\n• Kundenkontakt, Verkauf und Beratung sind deine Leidenschaft und administrative Fähigkeiten runden dein Profil ab.\n• Du verfügst über sehr gute Deutschkenntnisse, jede weitere Sprache ist von Vorteil.\n• Die VBV-Ausbildung hast du abgeschlossen oder du bist bereit, diese zu absolvieren - wir unterstützen dich dabei.\n\n## Deine Vorteile\n• Aus- und Weiterbildung Wir unterstützen dich bei internen und externen Weiterbildungen und begleiten dich bei deiner Karriereplanung.\n• Pensionskasse Du profitierst von attraktiven Leistungen und überdurchschnittlichen Arbeitgeberbeiträgen.\n• Krankenversicherungs­prämien Du und deine Familie profitieren von reduzierten Prämien und ausgewählten Rabatten.\n• Ferien Geniesse mindestens fünf Wochen Ferien pro Jahr. Du kannst bis zwei Wochen zusätzliche Ferien pro Jahr einkaufen.\n• Dienstaltersgeschenk Deine Treue zählt: Ab fünf Dienstjahren bedanken wir uns alle fünf Jahre mit einem Dienstaltersgeschenk.\n• Quereinsteigende willkommen Dein Werdegang darf ungewöhnlich sein. Alles, was es braucht, um durchzustarten, lernst du bei uns.\nMöchtest du aktiv zu unserem Erfolg beitragen? Dann bewirb dich gleich online.\nGotthardstrasse 52, 8800 Thalwil\nVielfalt bei der Arbeit: 100 % gesund\nDas erwartet dich\nDas bringst du mit\n\n## Deine Vorteile\nAus- und Weiterbildung\nWir unterstützen dich bei internen und externen Weiterbildungen und begleiten dich bei deiner Karriereplanung.\nPensionskasse\nDu profitierst von attraktiven Leistungen und überdurchschnittlichen Arbeitgeberbeiträgen.\nKrankenversicherungs­prämien\nDu und deine Familie profitieren von reduzierten Prämien und ausgewählten Rabatten.\nFerien\nGeniesse mindestens fünf Wochen Ferien pro Jahr. Du kannst bis zwei Wochen zusätzliche Ferien pro Jahr einkaufen.\nDienstaltersgeschenk\nDeine Treue zählt: Ab fünf Dienstjahren bedanken wir uns alle fünf Jahre mit einem Dienstaltersgeschenk.\nQuereinsteigende willkommen\nDein Werdegang darf ungewöhnlich sein. Alles, was es braucht, um durchzustarten, lernst du bei uns.\nAlle Vorteile entdecken\n\n## Darum CONCORDIA\nAls Expertin für Gesundheit setzt sich die CONCORDIA für ein Arbeitsumfeld ein, in dem sich Mitarbeitende wohlfühlen und verwirklichen können. Es ist geprägt von abwechslungsreichen Aufgaben, vielseitigen Teams und einem familiären Umgang. Zudem motivieren wir unsere Mitarbeitenden, sich weiterzuentwickeln und voranzukommen. Menschen, die Spass an der Arbeit haben und beruflich vorwärtskommen wollen, finden bei uns, was sie suchen: Jobs, die zu 100 % gesund sind.",
+        "en": "Unsere Vielfalt ist unser Kapital: Die CONCORDIA vereint Menschen aus verschiedenen Kulturen, Berufen und Aufgabengebieten. Bereicherst auch du bald unser Team? Wir verstärken unseren Bereich XY und suchen vielseitige und aufgeschlossene Menschen wie dich.\n\n## Das erwartet dich\n• Du akquirierst Neukunden und verkaufst bedarfsgerechte Krankenversicherungs- und Vorsorgelösungen.\n• Bestehende Versicherte betreust du eigenständig und pflegst den täglichen Kundenkontakt.\n• Du erstellst Offerten, führst administrative Arbeiten aus und vereinbarst proaktiv Termine.\n• An Messe- und Standaktionen arbeitest du mit und vertrittst die CONCORDIA vor Ort\n\n## Das bringst du mit\n• Du verfügst über eine abgeschlossene Berufsausbildung in einem dienstleistungs- oder verkaufsorientierten Umfeld.\n• Kundenkontakt, Verkauf und Beratung sind deine Leidenschaft und administrative Fähigkeiten runden dein Profil ab.\n• Du verfügst über sehr gute Deutschkenntnisse, jede weitere Sprache ist von Vorteil.\n• Die VBV-Ausbildung hast du abgeschlossen oder du bist bereit, diese zu absolvieren - wir unterstützen dich dabei.\n\n## Deine Vorteile\n• Aus- und Weiterbildung Wir unterstützen dich bei internen und externen Weiterbildungen und begleiten dich bei deiner Karriereplanung.\n• Pensionskasse Du profitierst von attraktiven Leistungen und überdurchschnittlichen Arbeitgeberbeiträgen.\n• Krankenversicherungs­prämien Du und deine Familie profitieren von reduzierten Prämien und ausgewählten Rabatten.\n• Ferien Geniesse mindestens fünf Wochen Ferien pro Jahr. Du kannst bis zwei Wochen zusätzliche Ferien pro Jahr einkaufen.\n• Dienstaltersgeschenk Deine Treue zählt: Ab fünf Dienstjahren bedanken wir uns alle fünf Jahre mit einem Dienstaltersgeschenk.\n• Quereinsteigende willkommen Dein Werdegang darf ungewöhnlich sein. Alles, was es braucht, um durchzustarten, lernst du bei uns.\nMöchtest du aktiv zu unserem Erfolg beitragen? Dann bewirb dich gleich online.\nGotthardstrasse 52, 8800 Thalwil\nVielfalt bei der Arbeit: 100 % gesund\nDas erwartet dich\nDas bringst du mit\n\n## Deine Vorteile\nAus- und Weiterbildung\nWir unterstützen dich bei internen und externen Weiterbildungen und begleiten dich bei deiner Karriereplanung.\nPensionskasse\nDu profitierst von attraktiven Leistungen und überdurchschnittlichen Arbeitgeberbeiträgen.\nKrankenversicherungs­prämien\nDu und deine Familie profitieren von reduzierten Prämien und ausgewählten Rabatten.\nFerien\nGeniesse mindestens fünf Wochen Ferien pro Jahr. Du kannst bis zwei Wochen zusätzliche Ferien pro Jahr einkaufen.\nDienstaltersgeschenk\nDeine Treue zählt: Ab fünf Dienstjahren bedanken wir uns alle fünf Jahre mit einem Dienstaltersgeschenk.\nQuereinsteigende willkommen\nDein Werdegang darf ungewöhnlich sein. Alles, was es braucht, um durchzustarten, lernst du bei uns.\nAlle Vorteile entdecken\n\n## Darum CONCORDIA\nAls Expertin für Gesundheit setzt sich die CONCORDIA für ein Arbeitsumfeld ein, in dem sich Mitarbeitende wohlfühlen und verwirklichen können. Es ist geprägt von abwechslungsreichen Aufgaben, vielseitigen Teams und einem familiären Umgang. Zudem motivieren wir unsere Mitarbeitenden, sich weiterzuentwickeln und voranzukommen. Menschen, die Spass an der Arbeit haben und beruflich vorwärtskommen wollen, finden bei uns, was sie suchen: Jobs, die zu 100 % gesund sind.",
+        "fr": "Unsere Vielfalt ist unser Kapital: Die CONCORDIA vereint Menschen aus verschiedenen Kulturen, Berufen und Aufgabengebieten. Bereicherst auch du bald unser Team? Wir verstärken unseren Bereich XY und suchen vielseitige und aufgeschlossene Menschen wie dich.\n\n## Das erwartet dich\n• Du akquirierst Neukunden und verkaufst bedarfsgerechte Krankenversicherungs- und Vorsorgelösungen.\n• Bestehende Versicherte betreust du eigenständig und pflegst den täglichen Kundenkontakt.\n• Du erstellst Offerten, führst administrative Arbeiten aus und vereinbarst proaktiv Termine.\n• An Messe- und Standaktionen arbeitest du mit und vertrittst die CONCORDIA vor Ort\n\n## Das bringst du mit\n• Du verfügst über eine abgeschlossene Berufsausbildung in einem dienstleistungs- oder verkaufsorientierten Umfeld.\n• Kundenkontakt, Verkauf und Beratung sind deine Leidenschaft und administrative Fähigkeiten runden dein Profil ab.\n• Du verfügst über sehr gute Deutschkenntnisse, jede weitere Sprache ist von Vorteil.\n• Die VBV-Ausbildung hast du abgeschlossen oder du bist bereit, diese zu absolvieren - wir unterstützen dich dabei.\n\n## Deine Vorteile\n• Aus- und Weiterbildung Wir unterstützen dich bei internen und externen Weiterbildungen und begleiten dich bei deiner Karriereplanung.\n• Pensionskasse Du profitierst von attraktiven Leistungen und überdurchschnittlichen Arbeitgeberbeiträgen.\n• Krankenversicherungs­prämien Du und deine Familie profitieren von reduzierten Prämien und ausgewählten Rabatten.\n• Ferien Geniesse mindestens fünf Wochen Ferien pro Jahr. Du kannst bis zwei Wochen zusätzliche Ferien pro Jahr einkaufen.\n• Dienstaltersgeschenk Deine Treue zählt: Ab fünf Dienstjahren bedanken wir uns alle fünf Jahre mit einem Dienstaltersgeschenk.\n• Quereinsteigende willkommen Dein Werdegang darf ungewöhnlich sein. Alles, was es braucht, um durchzustarten, lernst du bei uns.\nMöchtest du aktiv zu unserem Erfolg beitragen? Dann bewirb dich gleich online.\nGotthardstrasse 52, 8800 Thalwil\nVielfalt bei der Arbeit: 100 % gesund\nDas erwartet dich\nDas bringst du mit\n\n## Deine Vorteile\nAus- und Weiterbildung\nWir unterstützen dich bei internen und externen Weiterbildungen und begleiten dich bei deiner Karriereplanung.\nPensionskasse\nDu profitierst von attraktiven Leistungen und überdurchschnittlichen Arbeitgeberbeiträgen.\nKrankenversicherungs­prämien\nDu und deine Familie profitieren von reduzierten Prämien und ausgewählten Rabatten.\nFerien\nGeniesse mindestens fünf Wochen Ferien pro Jahr. Du kannst bis zwei Wochen zusätzliche Ferien pro Jahr einkaufen.\nDienstaltersgeschenk\nDeine Treue zählt: Ab fünf Dienstjahren bedanken wir uns alle fünf Jahre mit einem Dienstaltersgeschenk.\nQuereinsteigende willkommen\nDein Werdegang darf ungewöhnlich sein. Alles, was es braucht, um durchzustarten, lernst du bei uns.\nAlle Vorteile entdecken\n\n## Darum CONCORDIA\nAls Expertin für Gesundheit setzt sich die CONCORDIA für ein Arbeitsumfeld ein, in dem sich Mitarbeitende wohlfühlen und verwirklichen können. Es ist geprägt von abwechslungsreichen Aufgaben, vielseitigen Teams und einem familiären Umgang. Zudem motivieren wir unsere Mitarbeitenden, sich weiterzuentwickeln und voranzukommen. Menschen, die Spass an der Arbeit haben und beruflich vorwärtskommen wollen, finden bei uns, was sie suchen: Jobs, die zu 100 % gesund sind."
+      },
+      "needsRetranslation": true,
+      "location": "Thalwil",
+      "canton": "ZH",
+      "url": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-in-thalwil/73f0a2e9-4e0d-4924-b795-726703aebed7",
+      "source": "Concordia Dedicated Parser (jobs.concordia.ch JSON-LD)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T11:10:35.864Z",
+      "addressLocality": "Thalwil",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "8800",
+      "streetAddress": "Gotthardstrasse 52",
+      "category": "Commerciale",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Assicurazioni",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-24",
+      "postedDate": "2026-12-24",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.concordia.ch/offene-stellen/kundenberater-in-in-thalwil/73f0a2e9-4e0d-4924-b795-726703aebed7",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "salaryMin": 84000,
+      "salaryMax": 131000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 84000,
+          "maxValue": 131000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-24T11:10:35.864Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-24T11:10:35.864Z"
     }
   ]
 }

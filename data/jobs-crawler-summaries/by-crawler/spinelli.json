@@ -1,7 +1,7 @@
 {
   "key": "spinelli",
   "label": "Spinelli",
-  "generatedAt": "2026-12-23T21:43:23.633Z",
+  "generatedAt": "2026-12-24T11:12:28.230Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 5858,
-  "avgDurationMs": 5858,
+  "unchangedCount": 0,
+  "durationMs": 6067,
+  "avgDurationMs": 6067,
   "durationHistory": [
-    5858
+    6067
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "spinelli-e75f215881a1b753",
       "slug": "ingegnere-elettrotecnico-o-maestro-elettricista-spinelli-massagno",
@@ -42,15 +40,15 @@
       "applyUrl": "https://www.spinelli.ch/chi-siamo/lavora-con-noi/?jobid=d44c65e36aac68f8#:~:text=Ingegnere%20Elettrotecnico%20o%20Maestro%20Elettricista",
       "source": "spinelli-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T21:43:20.467Z",
+      "crawledAt": "2026-12-24T11:12:24.404Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T21:43:20.467Z",
+      "validThrough": "2027-03-20T11:12:24.404Z",
       "firstSeenAt": "2026-12-20T09:24:25.526Z",
       "category": "engineering",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "currency": "CHF",
       "salarySource": "estimated",
       "employmentType": "FULL_TIME",
@@ -68,5 +66,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

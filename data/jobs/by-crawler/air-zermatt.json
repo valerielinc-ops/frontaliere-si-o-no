@@ -1,7 +1,7 @@
 {
   "crawlerKey": "air-zermatt",
-  "assembledAt": "2026-12-23T21:42:21.867Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T11:11:33.725Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "air-zermatt-dfbbe85d1afb",
@@ -49,7 +49,7 @@
       "applyUrl": "https://www.air-zermatt.ch/de/service/offene-stellen/stipendium-atc-amp-swiss-sherpa-foundation-442",
       "source": "Air Zermatt Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:42:19.385Z",
+      "crawledAt": "2026-12-24T11:11:31.307Z",
       "previousSlugs": [
         "stipendium-atc-swiss-sherpa-foundation-raron-air-zermatt",
         "borsa-di-studio-atc-swiss-sherpa-foundation-air-zermatt-ag-raron-1c66ed752c"
@@ -67,8 +67,8 @@
         ]
       },
       "firstSeenAt": "2026-04-13T09:52:19.659Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 67000,
+      "salaryMax": 107500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -76,14 +76,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 67000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Raron",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:42:19.385Z",
+      "validThrough": "2027-01-23T11:11:31.307Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -132,7 +132,7 @@
       "applyUrl": "https://www.air-zermatt.ch/de/service/offene-stellen/flughelferin-saisonnier-100--641",
       "source": "Air Zermatt Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:42:19.244Z",
+      "crawledAt": "2026-12-24T11:11:31.180Z",
       "previousSlugs": [
         "flughelfer-in-saisonnier-100-raron-air-zermatt"
       ],
@@ -148,8 +148,8 @@
         ]
       },
       "firstSeenAt": "2026-12-04T09:25:07.007Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 67000,
+      "salaryMax": 107500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -157,14 +157,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 67000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Raron",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:42:19.244Z",
+      "validThrough": "2027-03-04T11:11:31.180Z",
       "validThroughSource": "last-observed-window"
     }
   ]
