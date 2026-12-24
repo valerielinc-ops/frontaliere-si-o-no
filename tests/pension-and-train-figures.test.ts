@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { ARCOBALENO_ANNUAL_FROM_COMO_CHF, ARCOBALENO_FARES_VALID_FROM, ARCOBALENO_LUGANO_COMO } from '../services/arcobalenoFares';
+import { ARCOBALENO_ANNUAL_FROM_COMO_CHF, ARCOBALENO_ANNUAL_ZONES_CHF, ARCOBALENO_COMPANY_PASS, ARCOBALENO_FARES_VALID_FROM, ARCOBALENO_LUGANO_COMO } from '../services/arcobalenoFares';
+import { ALL_FAQ_HUB } from '../data/faq-hub';
 import { AVS_FULL_CONTRIBUTION_YEARS, AVS_MAX_MONTHLY_CHF } from '../services/pensionParameters';
 import SEO_PAGES_METADATA from '../services/seo/seo-pages';
 import { formatInteger } from '../services/seo/simulationFaq';
@@ -48,6 +49,29 @@ describe('prezzo dell’abbonamento transfrontaliero', () => {
     expect(answer).toContain(`CHF ${ARCOBALENO_ANNUAL_FROM_COMO_CHF.chiassoOrMendrisio} `);
     expect(answer).toContain(`${day}.${month}.${year}`);
     expect(answer).not.toMatch(/2[.,’ ]500|abzugsfähig|[Dd]educ|Déductible/);
+  });
+
+  it('fissa le cifre dell’abbonamento annuale a zone e di quello aziendale', () => {
+    expect(ARCOBALENO_ANNUAL_ZONES_CHF).toEqual({
+      adult: { one: 504, two: 751, allFromEight: 2299 },
+      youth: { one: 285, allFromEight: 1290 },
+    });
+    expect(ARCOBALENO_COMPANY_PASS).toEqual({ employerMinPercent: 15, networkPercent: 15, minPasses: 5 });
+  });
+
+  it.each(['it', 'en', 'de', 'fr'] as const)('usa il listino nella domanda sull’abbonamento Arcobaleno (%s)', (locale) => {
+    const answer = spaces(ALL_FAQ_HUB.find(({ id }) => id === 'trasporti-arcobaleno-abbonamento-ticino')!.answer[locale]);
+    const { adult, youth } = ARCOBALENO_ANNUAL_ZONES_CHF;
+    for (const fare of [adult.one, adult.two, adult.allFromEight, youth.one, youth.allFromEight, ARCOBALENO_ANNUAL_FROM_COMO_CHF.chiassoOrMendrisio, ARCOBALENO_LUGANO_COMO.annualCHF]) {
+      expect(answer).toContain(`CHF ${spaces(formatInteger(fare, locale))} `);
+    }
+    expect(answer).toContain(ARCOBALENO_FARES_VALID_FROM.split('-').reverse().join('.'));
+  });
+
+  it('non ripete in nessuna risposta le tariffe 2025 né la tessera di cui non c’è fonte', () => {
+    for (const { id, answer } of ALL_FAQ_HUB) {
+      expect(Object.values(answer).join(' '), id).not.toMatch(/Binario 7|2[.,’' \u00a0]545|Tessera Mobilità|Mobility Card|Mobilitätskarte|Carte mobilité/i);
+    }
   });
 
   it('usa il listino nel confronto tra offerte di lavoro e il netto torna con le voci', async () => {

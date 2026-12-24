@@ -60,6 +60,8 @@ const enComparatori: Record<string, string> = {
  'currency.fee_currency': "Fee currency",
  'currency.optional_fee': "Optional fee",
  'currency.reference_snapshot': "Snapshot dated {date} · Source: {source}",
+ 'currency.source_market': "TwelveData mid-market rate (ECB if unavailable)",
+ 'currency.source_ecb': "ECB reference rates",
  'currency.subtitle': "Convert CHF to EUR and estimate the result using the fee you enter.",
  'currency.tab_compare': "Calculator",
  'currency.tab_statistics': '📊 Statistics & Analysis',

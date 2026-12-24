@@ -626,7 +626,7 @@ const translations: Record<string, string> = {
  'fuelPrices.sourceSwitzerland': 'Dati Svizzera',
  'fuelPrices.sourceMemory': 'cache locale',
  'fuelPrices.sourceStatic': 'snapshot statico',
- 'fuelPrices.sourceFirestore': 'Firestore',
+ 'fuelPrices.sourceFirestore': 'archivio online',
  'fuelPrices.statusCurrent': 'Dati correnti',
  'fuelPrices.statusStale': 'Dati non aggiornati',
  'fuelPrices.statusError': 'Aggiornamento non riuscito; ultimo dato disponibile',

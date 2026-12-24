@@ -23,6 +23,7 @@ import {
 } from '@/services/exchangePartners';
 import { resolveGoHref, partnerDisclosureKey, type AffiliateLinkAttribution } from '@/services/affiliateService';
 import { ToolTitle } from '@/components/shared/StaticPageFrame';
+import ExchangeComparison from '@/components/comparators/ExchangeComparison';
 
 // Lazy-load Recharts to avoid 386KB vendor-charts blocking main thread (TBT fix)
 const LazyExchangeChart = lazyRetry(() =>
@@ -126,12 +127,6 @@ const providers: ExchangeProvider[] = [
  name: 'UBS',
  slug: 'ubs',
  color: 'from-danger-strong to-danger-strong',
- type: 'traditional'
- },
- {
- name: 'Credit Suisse',
- slug: 'credit-suisse',
- color: 'from-surface-muted to-surface-muted-hover',
  type: 'traditional'
  },
  {
@@ -248,7 +243,9 @@ const CurrencyExchange: React.FC = () => {
   ? feeCurrency === 'CHF' ? (amountChf - feeValue) * realRate : referenceEur - feeValue
   : null;
  const euro = new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' });
- const sourceLabel = exchangeReferenceSource === 'frankfurter' ? 'Frankfurter' : 'Firestore';
+ // `source` nello snapshot dice da dove l'abbiamo letto noi (il nostro archivio):
+ // chi legge vuole sapere chi pubblica il cambio.
+ const sourceLabel = t(exchangeReferenceSource === 'frankfurter' ? 'currency.source_ecb' : 'currency.source_market');
 
  return (
  <div className="max-w-7xl mx-auto space-y-6">
@@ -495,6 +492,8 @@ const CurrencyExchange: React.FC = () => {
 
  {/* Inline ad between comparison and educational section */}
  <Suspense fallback={<div style={{ ['--ad-mh']: `${AD_SLOTS.ARTICLE_INLINE_MOBILE.placeholderMinHeight}px` } as React.CSSProperties} className="my-6 min-h-[var(--ad-mh)] [contain:content]" />}><AdSenseBanner adSlot={AD_SLOTS.ARTICLE_INLINE_MOBILE.slot} adFormat={AD_SLOTS.ARTICLE_INLINE_MOBILE.format} adLayout={AD_SLOTS.ARTICLE_INLINE_MOBILE.layout} fullWidthResponsive={false} className="my-6" /></Suspense>
+
+ <ExchangeComparison />
 
  {/* Educational Section */}
  <div className="bg-gradient-to-br from-success-subtle to-info-subtle rounded-2xl border border-success-border p-6">

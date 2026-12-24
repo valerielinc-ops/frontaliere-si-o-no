@@ -1,5 +1,5 @@
 /**
- * I tre confronti (permesso G/B, disoccupazione, treno/auto) stanno a schermo una volta
+ * I confronti (permesso G/B, disoccupazione, treno/auto, cambio) stanno a schermo una volta
  * sola: nel testo della pagina servita per chi arriva da fuori, disegnati dalla SPA con
  * gli stessi verdetti e le stesse tabelle dopo una navigazione interna.
  */
@@ -13,6 +13,9 @@ import { StaticPageBody, StaticPageFrameProvider } from '@/components/shared/Sta
 import FrontierGuide from '@/components/guide/FrontierGuide';
 import PermitCompare from '@/components/guide/PermitCompare';
 import TransportCalculator from '@/components/vita/TransportCalculator';
+import CurrencyExchange from '@/components/comparators/CurrencyExchange';
+import { SECTION_EDITORIAL } from '@/build-plugins/editorialContent';
+import { EXCHANGE_COMPARISON_PATH, EXCHANGE_COMPARISON_TABLE_ID } from '@/build-plugins/comparisons/exchangeComparison';
 import { renderPermitComparison, PERMIT_COMPARISON_PATH } from '@/build-plugins/comparisons/permitComparison';
 import { renderTransportComparison } from '@/build-plugins/comparisons/transportCarFuel';
 import { TRANSPORT_COMPARISON_PATH } from '@/build-plugins/comparisons/transportComparison';
@@ -68,6 +71,12 @@ const CASES = [
     tableId: 'transport-comparison',
     element: <TransportCalculator />,
     served: (locale: Locale) => withDataset((rootDir) => renderTransportComparison(TRANSPORT_COMPARISON_PATH, locale, rootDir)!),
+  },
+  {
+    name: 'commissioni sul cambio',
+    tableId: EXCHANGE_COMPARISON_TABLE_ID,
+    element: <CurrencyExchange />,
+    served: (locale: Locale) => SECTION_EDITORIAL[EXCHANGE_COMPARISON_PATH][locale],
   },
 ];
 

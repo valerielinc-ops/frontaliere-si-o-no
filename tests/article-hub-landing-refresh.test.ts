@@ -12,6 +12,7 @@ import {
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { refreshArticleHubLandings, stripCloudflareJsDetection } from '../scripts/lib/refresh-article-hub-landings.mjs';
+import { ARTICLE_HUB_LANDING_HEAD } from '../packages/articles/engine/shared/articleHubLandingHead';
 
 const LOCALES = ['it', 'en', 'de', 'fr'] as const;
 
@@ -230,6 +231,7 @@ describe('refreshArticleHubLandings', () => {
         expect(html).not.toContain('href="https://www.agenziaentrate.gov.it"');
         expect(html).not.toContain('href="https://www.bfs.admin.ch"');
         expect(html).toContain('<nav class="s-eazYqN">nav</nav>');
+        expect(html).toContain(`<h1>${ARTICLE_HUB_LANDING_HEAD.frontaliere[locale].h1}</h1>`);
       }
     } finally {
       rmSync(root, { recursive: true, force: true });

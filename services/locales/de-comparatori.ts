@@ -60,6 +60,8 @@ const deComparatori: Record<string, string> = {
  'currency.fee_currency': "Gebührenwährung",
  'currency.optional_fee': "Optionale Gebühr",
  'currency.reference_snapshot': "Datenstand {date} · Quelle: {source}",
+ 'currency.source_market': "Interbankenkurs von TwelveData (EZB bei Ausfall)",
+ 'currency.source_ecb': "EZB-Referenzkurse",
  'currency.subtitle': "Rechnen Sie CHF in EUR um und schätzen Sie den Betrag mit Ihrer eingegebenen Gebühr.",
  'currency.tab_compare': "Rechner",
  'currency.tab_statistics': '📊 Statistiken & Analyse',

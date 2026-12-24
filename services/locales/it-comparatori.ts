@@ -65,6 +65,8 @@ const translations: Record<string, string> = {
  'currency.fee_currency': "Valuta della commissione",
  'currency.optional_fee': "Commissione facoltativa",
  'currency.reference_snapshot': "Snapshot del {date} · Fonte: {source}",
+ 'currency.source_market': "tasso interbancario TwelveData (BCE se non disponibile)",
+ 'currency.source_ecb': "tassi di riferimento BCE",
  'currency.subtitle': "Converti CHF in EUR e stima il risultato con il costo che inserisci.",
  'currency.tab_compare': "Calcolatore",
  'currency.tab_statistics': '📊 Statistiche & Analisi',

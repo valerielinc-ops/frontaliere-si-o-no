@@ -60,6 +60,8 @@ const frComparatori: Record<string, string> = {
  'currency.fee_currency': "Devise des frais",
  'currency.optional_fee': "Frais facultatifs",
  'currency.reference_snapshot': "Données du {date} · Source : {source}",
+ 'currency.source_market': "taux interbancaire TwelveData (BCE si indisponible)",
+ 'currency.source_ecb': "taux de référence de la BCE",
  'currency.subtitle': "Convertissez des CHF en EUR et estimez le résultat avec les frais que vous saisissez.",
  'currency.tab_compare': "Calculateur",
  'currency.tab_statistics': '📊 Statistiques & Analyse',

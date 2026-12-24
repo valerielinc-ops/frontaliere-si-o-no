@@ -4,7 +4,9 @@
 // path. The root landing pages are different: their editorial shell is owned
 // by the site, while the article grid is owned by the corpus. Keeping those
 // responsibilities separate lets this repair preserve the shell and replace
-// only the data-dependent grid.
+// only the data-dependent grid, plus the title, H1 and descriptions: those come
+// from the shared copy, because a shell that is only ever copied from itself
+// keeps an old headline forever.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -33,6 +35,7 @@ import {
   hasBlogImageLeak,
   rewriteBlogImageRefs,
 } from '../../packages/articles/engine/blogImageCdnFinalize.ts';
+import { applyArticleHubLandingHead } from '../../packages/articles/engine/shared/articleHubLandingHead.ts';
 import { buildTwitterCardMetaTags } from '../../packages/articles/engine/shared/twitterCardMeta.ts';
 import { compareArticleSourceDates } from '../../services/articleSourceDates.ts';
 import { localizeOfficialSourceRootLinks } from '../../build-plugins/shared/officialSourceRootLinks.ts';
@@ -321,7 +324,8 @@ export async function refreshArticleHubLandings(opts) {
     // same final-URL normalization at this boundary so a fast refresh cannot
     // re-publish known official-source redirects from the preserved shell.
     const localized = localizeOfficialSourceRootLinks(refreshed, locale);
-    const withTwitterCard = ensureTwitterCardMeta(localized, {
+    const withHead = applyArticleHubLandingHead(localized, section, locale);
+    const withTwitterCard = ensureTwitterCardMeta(withHead, {
       locale,
       siteBase: normalizedSiteBase,
     });
