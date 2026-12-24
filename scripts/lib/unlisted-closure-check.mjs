@@ -1,5 +1,6 @@
 /**
- * An ad that left the listing is not closed until its own page says so.
+ * Leaving the listing is the closure signal; the ad's own page can only grant
+ * an extension, with proof (not «retired only with proof of closure»).
  *
  * Some sources rotate or truncate their listing, so «not listed in this run»
  * retires open vacancies once the miss grace is over. Before the merge result
@@ -11,13 +12,23 @@
  *            structured data at all, shows its title over an apply control:
  *            the job stays;
  *   unknown  an error, a block, or a page that does not say: the job stays and
- *            is read again after CRAWLER_MISS_MIN_INTERVAL_HOURS, at most
- *            CLOSURE_CHECK_MAX_ATTEMPTS times.
+ *            is read again after CRAWLER_MISS_MIN_INTERVAL_HOURS. After
+ *            CLOSURE_CHECK_MAX_ATTEMPTS readings without proof it retires. A
+ *            page that answered 403 is never requested again: the following
+ *            runs count it as unknown without reading it.
+ *
+ * A source whose page cannot show that a vacancy closed (pages kept for good,
+ * no notice) turns the check off in its spec:
+ * `"closureCheck": { "enabled": false, "reason": "…" }`.
  *
  * No job outlives UNLISTED_MAX_DAYS outside the listing. A job that the run
  * publishes again under another address is not read: keeping it would show the
  * same vacancy twice.
  */
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
 import { CRAWLER_MISS_MIN_INTERVAL_HOURS } from './crawler-miss-accounting.mjs';
 import { decodeHtmlEntities } from './decode-html-entities.mjs';
@@ -31,12 +42,23 @@ export const UNLISTED_MAX_DAYS = 60;
 export const CLOSURE_CHECK_REQUEST_GAP_MS = 500;
 export const CLOSURE_CHECK_TIME_BUDGET_MS = 3 * 60 * 1000;
 
+const SPEC_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../data/prospector/crawlers');
 const HOUR_MS = 60 * 60 * 1000;
 const sleep = (ms) => new Promise((resolve) => { setTimeout(resolve, ms); });
 
-/** `CRAWLER_CLOSURE_CHECK=0` turns the check off (test runs, offline replays). */
-export function closureCheckEnabled(env = process.env) {
-  return env.CRAWLER_CLOSURE_CHECK !== '0';
+/**
+ * `CRAWLER_CLOSURE_CHECK=0` turns the check off (test runs, offline replays);
+ * a spec turns it off for its own source (`closureCheck.enabled: false`).
+ */
+export function closureCheckEnabled(companyKey = '', { env = process.env, specDir = SPEC_DIR } = {}) {
+  if (env.CRAWLER_CLOSURE_CHECK === '0') return false;
+  if (!/^[a-z0-9][a-z0-9-]*$/i.test(companyKey)) return true;
+  try {
+    const spec = JSON.parse(fs.readFileSync(path.join(specDir, `${companyKey}.json`), 'utf8'));
+    return spec?.closureCheck?.enabled !== false;
+  } catch {
+    return true; // no spec file: nothing declared
+  }
 }
 
 const textKey = (value) => decodeHtmlEntities(String(value || ''))
@@ -86,7 +108,10 @@ export async function probeVacancyPage(job, { now = Date.now(), validate = valid
 
 /** Drop the fields of this check: the source lists the job again. */
 export function withoutClosureState(job) {
-  const { crawlerUnlistedSince: _since, crawlerClosureCheckedAt: _at, crawlerClosureChecks: _count, ...rest } = job;
+  const {
+    crawlerUnlistedSince: _since, crawlerClosureCheckedAt: _at, crawlerClosureChecks: _count,
+    crawlerClosureForbidden: _forbidden, ...rest
+  } = job;
   return rest;
 }
 
@@ -133,15 +158,21 @@ export async function keepUnlistedStillOpen({
     }
     const checked = Date.parse(job.crawlerClosureCheckedAt || '');
     const tooSoon = now - checked < CRAWLER_MISS_MIN_INTERVAL_HOURS * HOUR_MS;
-    if (tooSoon || requests >= CLOSURE_CHECK_MAX_PER_RUN || clock() - started >= CLOSURE_CHECK_TIME_BUDGET_MS) {
+    const forbidden = job.crawlerClosureForbidden === true;
+    if (tooSoon || (!forbidden
+      && (requests >= CLOSURE_CHECK_MAX_PER_RUN || clock() - started >= CLOSURE_CHECK_TIME_BUDGET_MS))) {
       // Not read this time: unchanged, with the miss grace held off.
       result.retained.push(job.crawlerMissStreak ? { ...job, crawlerMissAt: nowIso } : job);
       result.deferred += 1;
       continue;
     }
-    if (requests > 0) await wait(CLOSURE_CHECK_REQUEST_GAP_MS);
-    requests += 1;
-    const { state } = await probe(job, { now });
+    let verdict = { state: 'unknown', reason: 'blocked-403' };
+    if (!forbidden) {
+      if (requests > 0) await wait(CLOSURE_CHECK_REQUEST_GAP_MS);
+      requests += 1;
+      verdict = await probe(job, { now });
+    }
+    const { state, reason } = verdict;
     if (state === 'closed') {
       result.closed += 1;
       continue;
@@ -158,6 +189,7 @@ export async function keepUnlistedStillOpen({
         crawlerMissStreak: Number(job.crawlerMissStreak) || 1,
         crawlerMissAt: nowIso,
         crawlerClosureChecks: attempts + 1,
+        ...(reason === 'blocked-403' ? { crawlerClosureForbidden: true } : {}),
       });
     }
   }

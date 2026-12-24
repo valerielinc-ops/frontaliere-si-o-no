@@ -20,5 +20,9 @@
   ],
   "canton": "AG",
   "sourceLang": "de",
-  "learnedAt": "2026-09-15T06:44:59.944Z"
+  "learnedAt": "2026-09-15T06:44:59.944Z",
+  "closureCheck": {
+    "enabled": false,
+    "reason": "Nessun annuncio uscito dall'API era disponibile per verificare che la pagina di un posto chiuso sparisca; l'elenco dell'API è completo (24-12)."
+  }
 }

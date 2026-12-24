@@ -1511,7 +1511,7 @@ export async function runStandardCrawlerPipeline(config) {
   // A job the merge is about to drop only because the listing no longer has it
   // is read on its own page first (unlisted-closure-check.mjs). A crawler that
   // proved its snapshot complete needs no second opinion.
-  if (!authoritativeSnapshotVerified && !projectsAttribution && closureCheckEnabled()) {
+  if (!authoritativeSnapshotVerified && !projectsAttribution && closureCheckEnabled(companyKey)) {
     const unlisted = await keepUnlistedStillOpen({
       stored: listing.mergeable,
       fresh: sourceBodyJobs,

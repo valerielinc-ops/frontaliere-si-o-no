@@ -18,5 +18,9 @@
   ],
   "canton": "TI",
   "sourceLang": "de",
-  "learnedAt": "2026-08-21T10:02:21.988Z"
+  "learnedAt": "2026-08-21T10:02:21.988Z",
+  "closureCheck": {
+    "enabled": false,
+    "reason": "L'elenco mostra solo gli annunci degli ultimi 30 giorni e le pagine restano online con il modulo di candidatura, senza validThrough: la pagina non dimostra che il posto è aperto (misura del 24-12)."
+  }
 }

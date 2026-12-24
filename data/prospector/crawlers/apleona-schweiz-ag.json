@@ -20,5 +20,9 @@
   "learnedAt": "2026-08-22T04:29:01.493Z",
   "pagination": {
     "nextHrefAttribute": "data-pagination-next-href"
+  },
+  "closureCheck": {
+    "enabled": false,
+    "reason": "Un annuncio uscito dalla tabella da ottobre accetta ancora candidature senza avvisi, e le pagine più vecchie rispondono 403: la pagina non dimostra che il posto è aperto (misura del 24-12)."
   }
 }

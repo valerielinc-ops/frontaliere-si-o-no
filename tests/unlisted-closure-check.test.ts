@@ -12,6 +12,7 @@ import {
   closureCheckEnabled,
   keepUnlistedStillOpen,
   probeVacancyPage,
+  withoutClosureState,
 } from '../scripts/lib/unlisted-closure-check.mjs';
 
 const HOUR = 60 * 60 * 1000;
@@ -133,8 +134,27 @@ describe('keepUnlistedStillOpen', () => {
     expect(result.retained.every((row: { crawlerClosureChecks?: number }) => !row.crawlerClosureChecks)).toBe(true);
   });
 
-  it('can be turned off', () => {
-    expect(closureCheckEnabled({ CRAWLER_CLOSURE_CHECK: '0' })).toBe(false);
-    expect(closureCheckEnabled({})).toBe(true);
+  it('never requests again a page that answered 403, and retires it after the same count', async () => {
+    const forbidden = vi.fn(async () => ({ state: 'unknown', reason: 'blocked-403' }));
+    let [stored] = (await run([job(1)], 'unknown', { probe: forbidden })).retained;
+    expect(stored).toMatchObject({ crawlerClosureForbidden: true, crawlerClosureChecks: 1 });
+    for (let attempt = 2; attempt <= CLOSURE_CHECK_MAX_ATTEMPTS; attempt += 1) {
+      const next = await run([{ ...stored, crawlerClosureCheckedAt: ago(30) }], 'open', { probe: forbidden });
+      [stored] = next.retained;
+      expect(next).toMatchObject({ unknown: 1, open: 0 });
+      expect(stored.crawlerClosureChecks).toBe(attempt);
+    }
+    expect((await run([{ ...stored, crawlerClosureCheckedAt: ago(30) }], 'open', { probe: forbidden })).retained).toEqual([]);
+    expect(forbidden).toHaveBeenCalledTimes(1);
+    expect(withoutClosureState(stored)).not.toHaveProperty('crawlerClosureForbidden');
+  });
+
+  it('can be turned off, for a run or for a source that cannot show a closure', () => {
+    expect(closureCheckEnabled('spitex-ch', { env: { CRAWLER_CLOSURE_CHECK: '0' } })).toBe(false);
+    expect(closureCheckEnabled('spitex-ch', { env: {} })).toBe(true);
+    expect(closureCheckEnabled('no-spec-crawler', { env: {} })).toBe(true);
+    for (const key of ['anker-swiss', 'apleona-schweiz-ag', 'seiro']) {
+      expect(closureCheckEnabled(key, { env: {} }), key).toBe(false);
+    }
   });
 });
