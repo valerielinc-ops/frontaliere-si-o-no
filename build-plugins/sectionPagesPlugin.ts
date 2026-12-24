@@ -199,7 +199,7 @@ const SECTIONS: Record<SectionId, SectionConfig> = {
         title: 'Fisco frontalieri Italia-Svizzera: novità e guide',
         h1: 'Fisco frontalieri Italia-Svizzera',
         description:
-          'Ultime novità fiscali per i frontalieri Italia-Svizzera: nuovo accordo 2026, ristorni, IRPEF, dichiarazione dei redditi, CU e tasse comunali.',
+          'Ultime novità fiscali per i frontalieri Italia-Svizzera: nuovo accordo fiscale, ristorni, IRPEF, dichiarazione dei redditi, CU e tasse comunali.',
         lede:
           'Tutto ciò che un frontaliere deve sapere sulle tasse italiane e svizzere: nuovo accordo, ristorni, dichiarazione dei redditi e novità del fisco aggiornate.',
         context:
@@ -213,7 +213,7 @@ const SECTIONS: Record<SectionId, SectionConfig> = {
         title: 'Cross-border tax (Italy-Switzerland): news and guides',
         h1: 'Italy–Switzerland cross-border taxation',
         description:
-          'Latest tax news for Italy–Switzerland cross-border workers: 2026 agreement, tax restitutions, IRPEF, annual return, CU form and municipal taxes.',
+          'Latest tax news for Italy–Switzerland cross-border workers: new tax agreement, tax restitutions, IRPEF, annual return, CU form and municipal taxes.',
         lede:
           'Everything a cross-border worker needs to know about Italian and Swiss taxes: the new agreement, restitutions, annual return and tax news, updated regularly.',
         context:
@@ -227,7 +227,7 @@ const SECTIONS: Record<SectionId, SectionConfig> = {
         title: 'Steuern Grenzgänger Italien-Schweiz: News und Ratgeber',
         h1: 'Steuern für Grenzgänger Italien–Schweiz',
         description:
-          'Aktuelle Steuer-News für Grenzgänger Italien-Schweiz: Abkommen 2026, Steuerrückerstattungen, IRPEF, Steuererklärung, CU-Formular und Gemeindesteuern.',
+          'Aktuelle Steuer-News für Grenzgänger Italien-Schweiz: neues Steuerabkommen, Steuerrückerstattungen, IRPEF, Steuererklärung, CU-Formular und Gemeindesteuern.',
         lede:
           'Alles, was Grenzgänger über italienische und Schweizer Steuern wissen müssen: das neue Abkommen, Rückerstattungen, Steuererklärung und aktuelle Neuigkeiten.',
         context:
@@ -241,7 +241,7 @@ const SECTIONS: Record<SectionId, SectionConfig> = {
         title: 'Fiscalité frontaliers Italie-Suisse : actualités et guides',
         h1: 'Fiscalité des frontaliers Italie–Suisse',
         description:
-          'Dernières actualités fiscales pour les frontaliers Italie-Suisse : accord 2026, ristournes, IRPEF, déclaration de revenus, CU et taxes communales.',
+          'Dernières actualités fiscales pour les frontaliers Italie-Suisse : nouvel accord fiscal, ristournes, IRPEF, déclaration de revenus, CU et taxes communales.',
         lede:
           'Tout ce qu’un frontalier doit savoir sur les impôts italiens et suisses : nouvel accord, ristournes, déclaration et actualités fiscales mises à jour.',
         context:

@@ -33,9 +33,9 @@ const REMOVED: Array<[string, RegExp]> = [
   // Tabella B è di chi è sposato con un solo reddito; gli assegni familiari contano per l'imposta.
   ['services/seo/seo-pages.ts', /B per single con figli|non soggetti a trattenute sociali e imposta alla fonte|circa 1 punto percentuale/],
   ['services/seo/faq-translations.ts', /B for singles with children|B fuer Alleinstehende mit|B pour les celibataires avec|not subject to social deductions and withholding tax|1-2 percentage points|1-2 Prozentpunkte|1 à 2 points/],
-  // L'Accordo è del 23.12.2020 (in vigore dal 2023, applicato dal 2024): il 2024 non è il suo nome. I 10.000 € sono una franchigia.
-  ['build-plugins/editorialContent.ts', /Nuovo Accordo (fiscale )?202[34]|202[34] New (Fiscal )?Agreement|Abkommen 202[34]|Accord (fiscal )?202[34]|deduzione (italiana )?di 10\.000|Abzug von 10\.000|déduction de 10 000|€10,000 deduction/],
-  ['build-plugins/staticPagesPlugin.ts', /Nuovo Accordo (fiscale )?202[34]|202[34] New (Fiscal )?Agreement|Abkommen 202[34]|Accord (fiscal )?202[34]/],
+  // I 10.000 € sono una franchigia, non una deduzione.
+  ['build-plugins/editorialContent.ts', /deduzione (italiana )?di 10\.000|Abzug von 10\.000|déduction de 10 000|€10,000 deduction/],
+  ['services/seo/seo-pages.ts', /[Dd]eduzione (italiana )?(fino a |di )10\.000|La deduzione si applica al reddito qualificato/],
 ];
 
 describe('testi statici: le frasi smentite non tornano', () => {
@@ -51,6 +51,39 @@ describe('testi statici: le frasi smentite non tornano', () => {
     'components/shared/leadMagnetChecklists.ts',
   ])('%s passa le regole fiscali condivise', (rel) => {
     expect(findFiscalFactIssues(read(rel))).toEqual([]);
+  });
+});
+
+// L'Accordo è del 23.12.2020 (in vigore dal 2023, applicato dal 2024): né il 2024 né
+// il 2026 sono il suo nome. «Nel 2026», «applicato dal 2024» restano corretti.
+const YEAR_AS_AGREEMENT_NAME = new RegExp([
+  '[Aa]ccordo(?: fiscale)?(?: frontalieri)? 202[3-6]\\b',
+  '[Aa]bkommens? 202[3-6]\\b',
+  '[Aa]ccord(?: fiscal)?(?: frontaliers)? 202[3-6]\\b',
+  '[Aa]ccordo(?: fiscale)? (?:del )?(?:22|23)/12/2023',
+  '\\b202[3-6] (?:[Nn]ew )?(?:[Cc]ross-[Bb]order (?:[Ww]orker |tax )?|[Bb]ilateral tax |[Ff]iscal |tax )?[Aa]greement\\b',
+  '[Aa]greement(?: in)? 202[3-6]\\b',
+  '(?:agreement|Abkommen|Accord|accord)[^.]{0,25}(?:of|vom|du) 23\\.? (?:December|Dezember|d[eé]cembre) 2023',
+].join('|'));
+
+describe('testi statici: l’Accordo non prende il nome di un anno sbagliato', () => {
+  it.each([
+    'build-plugins/editorialContent.ts',
+    'build-plugins/staticPagesPlugin.ts',
+    'build-plugins/sectionPagesPlugin.ts',
+    'build-plugins/faqHubPlugin.ts',
+    'build-plugins/salaryHubArticles.ts',
+    'data/faq-hub/category-fisco.ts',
+    'services/seo/faq-translations.ts',
+    'services/seo/seo-pages.ts',
+  ])('%s', (rel) => {
+    // Restano fuori le parole che la gente cerca (keywords) e i titoli degli
+    // articoli del blog elencati così come sono pubblicati.
+    const text = read(rel)
+      .split('\n')
+      .filter((line) => !/^\s*"?keywords"?\s*:|"@type": "ListItem"/.test(line))
+      .join('\n');
+    expect(text.match(new RegExp(YEAR_AS_AGREEMENT_NAME, 'g')) ?? []).toEqual([]);
   });
 });
 

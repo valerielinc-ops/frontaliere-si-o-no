@@ -3,7 +3,7 @@ import type { FaqHubEntry } from './types';
 /**
  * FAQ hub — category "fisco" (AE-5).
  *
- * Scope: imposta alla fonte, nuova legge fiscale 2026 (Accordo CH-IT
+ * Scope: imposta alla fonte, regime fiscale 2026 (Accordo CH-IT
  * 17/07/2023 + LF 13 giugno 2023 n. 83), dichiarazione in Italia,
  * ritenute, deduzioni, ristorni ai comuni di confine. Entries 11-13
  * (added for issue #3653) internal-link to the tax-guide pillar pages

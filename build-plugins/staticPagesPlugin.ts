@@ -842,26 +842,26 @@ const HOMEPAGE_SEO_META: Record<HpSeoLocale, {
 }> = {
  it: {
   title: HOMEPAGE_SEO_TITLES.it,
-  description: 'Calcola il netto come frontaliere in Svizzera 2026: simulatore per nuovi e vecchi frontalieri. Imposta alla fonte Ticino, IRPEF, AVS/LPP. Accordo 2026 incluso.',
+  description: 'Calcola il netto come frontaliere in Svizzera 2026: simulatore per nuovi e vecchi frontalieri. Imposta alla fonte Ticino, IRPEF, AVS/LPP. Nuovo accordo fiscale incluso.',
   ogDescription: 'Calcola il tuo stipendio netto come frontaliere in Svizzera 2026: simulatore per nuovi e vecchi frontalieri, imposta alla fonte Ticino, IRPEF Italia, AVS/LPP.',
   ogLocale: 'it_CH',
  },
  en: {
   title: HOMEPAGE_SEO_TITLES.en,
   description: 'Calculate your 2026 Swiss net salary as a cross-border worker: source tax, AVS/LPP, Italian IRPEF and the new agreement.',
-  ogDescription: 'Estimate your Swiss take-home pay: source tax, AVS/LPP, Italian IRPEF and the 2026 agreement for cross-border workers.',
+  ogDescription: 'Estimate your Swiss take-home pay: source tax, AVS/LPP, Italian IRPEF and the new tax agreement for cross-border workers.',
   ogLocale: 'en_CH',
  },
  de: {
   title: HOMEPAGE_SEO_TITLES.de,
   description: 'Berechnen Sie Ihren Nettolohn in der Schweiz 2026: Quellensteuer, AHV/BVG, italienische IRPEF, Krankenkasse und das neue Abkommen.',
-  ogDescription: 'Schätzen Sie Ihren Schweizer Nettolohn als Grenzgänger: Quellensteuer, AHV/BVG, italienische IRPEF und das Abkommen 2026.',
+  ogDescription: 'Schätzen Sie Ihren Schweizer Nettolohn als Grenzgänger: Quellensteuer, AHV/BVG, italienische IRPEF und das neue Steuerabkommen.',
   ogLocale: 'de_CH',
  },
  fr: {
   title: HOMEPAGE_SEO_TITLES.fr,
   description: 'Calculez votre salaire net suisse 2026 : impôt à la source, AVS/LPP, IRPEF italienne, assurance maladie et nouvel accord.',
-  ogDescription: 'Estimez votre revenu net suisse de frontalier : impôt à la source, AVS/LPP, IRPEF italienne et accord fiscal 2026.',
+  ogDescription: 'Estimez votre revenu net suisse de frontalier : impôt à la source, AVS/LPP, IRPEF italienne et nouvel accord fiscal.',
   ogLocale: 'fr_CH',
  },
 };
@@ -3770,28 +3770,28 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  // net-comparison-2025-2026 — within 20 km
  '/en/calculate-salary/net-comparison-2025-2026-within-20km': {
  title: 'Net Comparison 2025 vs 2026 (within 20 km) | Frontaliere Ticino',
- desc: 'Compare the annual net pay for cross-border workers living within 20 km of the border under the 2025 regime vs the 2026 New Agreement: side-by-side simulation, updated tables, EUR/CHF conversion.',
+ desc: 'Compare the annual net pay for cross-border workers living within 20 km of the border in 2025 vs 2026 under the new tax agreement: side-by-side simulation, updated tables, EUR/CHF conversion.',
  },
  '/de/gehalt-berechnen/nettovergleich-2025-2026-bis-20km': {
  title: 'Nettovergleich 2025 vs 2026 (bis 20 km) | Frontaliere Ticino',
- desc: 'Vergleichen Sie den jährlichen Nettolohn für Grenzgänger mit Wohnsitz bis 20 km von der Grenze unter dem Regime 2025 vs. dem Neuen Abkommen 2026: parallele Simulation, aktualisierte Tabellen, EUR/CHF-Umrechnung.',
+ desc: 'Vergleichen Sie den jährlichen Nettolohn für Grenzgänger mit Wohnsitz bis 20 km von der Grenze 2025 vs. 2026 nach dem neuen Steuerabkommen: parallele Simulation, aktualisierte Tabellen, EUR/CHF-Umrechnung.',
  },
  '/fr/calculer-salaire/comparaison-net-2025-2026-moins-20km': {
  title: 'Comparaison du net 2025 vs 2026 (moins de 20 km)',
- desc: 'Comparez le salaire net annuel des frontaliers résidant à moins de 20 km de la frontière sous le régime 2025 vs le Nouvel Accord 2026 : simulation côte à côte, barèmes à jour, conversion EUR/CHF.',
+ desc: 'Comparez le salaire net annuel des frontaliers résidant à moins de 20 km de la frontière en 2025 vs 2026 selon le nouvel accord fiscal : simulation côte à côte, barèmes à jour, conversion EUR/CHF.',
  },
  // net-comparison-2025-2026 — over 20 km
  '/en/calculate-salary/net-comparison-2025-2026-over-20km': {
  title: 'Net Comparison 2025 vs 2026 (over 20 km) | Frontaliere Ticino',
- desc: 'Compare the annual net pay for cross-border workers living beyond 20 km of the border under the 2025 regime vs the 2026 New Agreement: side-by-side simulation, updated tables, EUR/CHF conversion.',
+ desc: 'Compare the annual net pay for cross-border workers living beyond 20 km of the border in 2025 vs 2026 under the new tax agreement: side-by-side simulation, updated tables, EUR/CHF conversion.',
  },
  '/de/gehalt-berechnen/nettovergleich-2025-2026-ueber-20km': {
  title: 'Nettovergleich 2025 vs 2026 (über 20 km) | Frontaliere Ticino',
- desc: 'Vergleichen Sie den jährlichen Nettolohn für Grenzgänger mit Wohnsitz über 20 km von der Grenze unter dem Regime 2025 vs. dem Neuen Abkommen 2026: parallele Simulation, aktualisierte Tabellen, EUR/CHF-Umrechnung.',
+ desc: 'Vergleichen Sie den jährlichen Nettolohn für Grenzgänger mit Wohnsitz über 20 km von der Grenze 2025 vs. 2026 nach dem neuen Steuerabkommen: parallele Simulation, aktualisierte Tabellen, EUR/CHF-Umrechnung.',
  },
  '/fr/calculer-salaire/comparaison-net-2025-2026-plus-20km': {
  title: 'Comparaison du net 2025 vs 2026 (plus de 20 km)',
- desc: 'Comparez le salaire net annuel des frontaliers résidant à plus de 20 km de la frontière sous le régime 2025 vs le Nouvel Accord 2026 : simulation côte à côte, barèmes à jour, conversion EUR/CHF.',
+ desc: 'Comparez le salaire net annuel des frontaliers résidant à plus de 20 km de la frontière en 2025 vs 2026 selon le nouvel accord fiscal : simulation côte à côte, barèmes à jour, conversion EUR/CHF.',
  },
  // permit G vs B — within 20 km
  '/en/calculate-salary/permit-g-vs-b-comparison-within-20km': {
@@ -4419,7 +4419,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  } else if (canonicalPath.startsWith('/calcola-stipendio/quiz-stipendio')) {
  editorialBlocks.push(
  `<h2 class="s-o3IET6">Quiz fiscale per frontalieri</h2>`,
- `Il quiz sullo stipendio ti permette di testare la tua conoscenza sulle regole fiscali e contributive che determinano il netto di un frontaliere: deduzioni sociali, imposta alla fonte, franchigia e Nuovo Accordo fiscale 2026.`,
+ `Il quiz sullo stipendio ti permette di testare la tua conoscenza sulle regole fiscali e contributive che determinano il netto di un frontaliere: deduzioni sociali, imposta alla fonte, franchigia e nuovo accordo fiscale.`,
  `Ogni domanda è accompagnata da una spiegazione dettagliata che chiarisce il meccanismo sottostante, così il quiz diventa anche uno strumento formativo per chi si avvicina per la prima volta al lavoro transfrontaliero.`,
  );
  } else if (canonicalPath.startsWith('/calcola-stipendio/nuovi-frontalieri-oltre-20-km')) {
@@ -4491,7 +4491,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `<h2 class="s-o3IET6">Bonus ristrutturazione per frontalieri</h2>`,
  `Il calcolatore del bonus ristrutturazione aiuta i frontalieri proprietari di immobili in Italia a stimare il costo netto degli interventi edilizi dopo l'applicazione degli incentivi fiscali italiani: detrazione ristrutturazione 50 % (Bonus Ristrutturazione), Ecobonus 65 % per efficienza energetica, Superbonus per cappotto termico e serramenti qualificati, e Bonus Mobili 36 % per arredi acquistati post-ristrutturazione.`,
  `<h2 class="s-o3IET6">Detraibilit&agrave; e IRPEF frontaliere</h2>`,
- `Lo strumento calcola la ripartizione della detrazione in 10 rate annuali uguali, il risparmio fiscale totale nel periodo di recupero e il costo netto effettivo dell'intervento. Tiene conto della franchigia di 10.000 EUR prevista per i nuovi frontalieri dall'Accordo 2026 per determinare quanta parte dell'IRPEF dovuta può assorbire la detrazione.`,
+ `Lo strumento calcola la ripartizione della detrazione in 10 rate annuali uguali, il risparmio fiscale totale nel periodo di recupero e il costo netto effettivo dell'intervento. Tiene conto della franchigia di 10.000 EUR prevista per i nuovi frontalieri dall'Accordo del 2020 per determinare quanta parte dell'IRPEF dovuta può assorbire la detrazione.`,
  `Per i frontalieri, la detraibilità è condizionata al livello di imposta italiana dovuta: se l'IRPEF netta è bassa grazie al credito per le imposte svizzere già pagate, il bonus si può recuperare solo parzialmente. Il calcolatore mostra il punto di pareggio e suggerisce se massimizzare il bonus è ottimale rispetto ad altri investimenti data la tua specifica posizione fiscale italo-svizzera.`,
  `<h2 class="s-o3IET6">Requisiti e documenti per il bonus 2026</h2>`,
  `Per accedere al Bonus Ristrutturazione 2026 servono: CILA o SCIA depositata al Comune, fatture con bonifico parlante (causale specifica con riferimento alla norma), e comunicazione all'ENEA per gli interventi di efficienza energetica. I frontalieri devono inoltre presentare il Modello 730 o Redditi PF con il quadro E compilato, indicando il codice fiscale e la documentazione delle imposte pagate in Svizzera per il calcolo del credito d'imposta.`,
@@ -4628,7 +4628,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `Il permesso G UE/AELS dura cinque anni per un contratto a tempo indeterminato o superiore a un anno. Per un contratto inferiore a un anno ma superiore a tre mesi, la validità segue la durata dell’impiego; per attività fino a tre mesi si applica in generale la procedura di notifica. Rinnovo, documenti e avvio dell’attività vanno verificati presso il cantone: non sono garantiti dal semplice invio della domanda. <a href="https://www.sem.admin.ch/sem/it/home/themen/aufenthalt/eu_efta/ausweis_g_eu_efta.html">Fonte SEM</a>.`,
  `Consulta la procedura ufficiale del cantone per la lista dei documenti e conserva la prova del rapporto di lavoro e della residenza. In Ticino il rilascio e il rinnovo per cittadini UE/AELS maggiorenni costano CHF 75; altre categorie e pratiche hanno tariffe diverse. La tariffa del permesso e lo status fiscale sono questioni separate. <a href="https://www4.ti.ch/di/spop/stranieri/richiesta-nuovo-g/">Fonte SPOP Ticino</a>.`,
 
- // Block 3: Regime Fiscale 2026 (Nuovo Accordo)
+ // Block 3: Regime Fiscale (Accordo del 2020)
  `<h2>Regime fiscale 2026: vecchio e nuovo accordo a confronto</h2>`,
  `Il regime dei vecchi frontalieri dell’articolo 9 mantiene l’imposizione esclusiva in Svizzera sul salario interessato, senza scadenza automatica nel 2033 o 2034. Occorre avere lavorato come frontaliere fiscale in Ticino, Grigioni o Vallese tra il 31 dicembre 2018 e il 17 luglio 2023 e soddisfare i requisiti, fra cui il comune nella fascia di confine e il rientro in linea di principio quotidiano. Per i nuovi frontalieri fiscali la ritenuta svizzera è pari all’80% dell’aliquota ordinaria e l’Italia applica la propria imposizione con credito per l’imposta svizzera. Il 2033 è l’ultimo anno fiscale della compensazione del 40% versata dalla Svizzera all’Italia, non una scadenza dello status individuale. <a href="https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf">Fonte ESTV</a>`,
  `I nuovi frontalieri fiscali soddisfano la definizione dell’accordo ma non rientrano nel regime dell’articolo 9: pagano in Svizzera l’80% dell’aliquota ordinaria e sono imponibili anche in Italia. La riduzione svizzera all’80% non si estende automaticamente a chi risiede fuori dalla fascia prevista dall’accordo. In Italia dichiarano il reddito svizzero nel Modello 730 o Redditi PF e pagano l'IRPEF, con due importanti agevolazioni: una franchigia di 10.000 EUR (i primi 10.000 EUR del reddito svizzero convertito sono esenti da IRPEF) e un credito d'imposta pari alle imposte già versate in Svizzera, fino a concorrenza dell'IRPEF dovuta sulla quota di reddito estero.`,
@@ -5743,7 +5743,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `<h2 class="s-o3IET6">How to Reach Us</h2>`,
  `The best way to contact us is via email at info@frontaliereticino.ch. We also monitor social media channels for questions and feedback. For urgent technical issues with the calculators or job search, please include a screenshot and the browser you are using so we can diagnose the problem efficiently.`,
  `<h2 class="s-o3IET6">Common Questions We Can Help With</h2>`,
- `Our team regularly assists with questions about: understanding your Swiss payslip deductions (AVS, AC, LAA, IJM, LPP), choosing between LAMal and Italian SSN health insurance, calculating the impact of the 2026 bilateral tax agreement on your take-home pay, interpreting your Italian income tax return for Swiss-sourced income, comparing the financial implications of Permit B versus Permit G, and navigating the pension system across both countries.`,
+ `Our team regularly assists with questions about: understanding your Swiss payslip deductions (AVS, AC, LAA, IJM, LPP), choosing between LAMal and Italian SSN health insurance, calculating the impact of the 2020 tax agreement on your take-home pay, interpreting your Italian income tax return for Swiss-sourced income, comparing the financial implications of Permit B versus Permit G, and navigating the pension system across both countries.`,
  `<h2 class="s-o3IET6">Personal Tax Advice</h2>`,
  `<p>Our free tools and answers do not replace a licensed adviser. Tax return preparation, optimisation and scenarios involving several jurisdictions or family situations need a licensed tax adviser or an Italian patronato. Learn more on our <a href="/en/about-us/">about page</a> or review our <a href="/en/privacy/">privacy policy</a>.</p>`,
  `<p class="s-tTvoK-">Sources: <a href="${estvHomeUrl}" rel="noopener">FTA</a> · <a href="https://www.agenziaentrate.gov.it/portale/" rel="noopener">Agenzia delle Entrate</a> · <a href="${secoHomeUrl}" rel="noopener">SECO</a></p>`,
@@ -5787,7 +5787,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
 
  editorialBlocks.push(
  `<h2 class="s-o3IET6">${esc(leafLabel)} per frontalieri Ticino</h2>`,
- `Questa pagina ${esc(leafLabel.toLowerCase())} fa parte della sezione ${esc(sectionLabel)} di Frontaliere Ticino, la piattaforma di riferimento per chi lavora in Canton Ticino e mantiene la residenza in un comune italiano della zona di frontiera. I contenuti aiutano a prendere decisioni concrete su tassazione, previdenza, costi del pendolarismo e procedure amministrative legate al lavoro transfrontaliero, applicando le regole del Nuovo Accordo Fiscale 2026 e i parametri retributivi aggiornati al cantone.`,
+ `Questa pagina ${esc(leafLabel.toLowerCase())} fa parte della sezione ${esc(sectionLabel)} di Frontaliere Ticino, la piattaforma di riferimento per chi lavora in Canton Ticino e mantiene la residenza in un comune italiano della zona di frontiera. I contenuti aiutano a prendere decisioni concrete su tassazione, previdenza, costi del pendolarismo e procedure amministrative legate al lavoro transfrontaliero, applicando le regole del nuovo accordo fiscale e i parametri retributivi aggiornati al cantone.`,
  `<h2 class="s-o3IET6">Cosa puoi fare da qui</h2>`,
  `Da questa pagina puoi muoverti rapidamente verso gli strumenti più rilevanti per la sezione ${esc(sectionLabel)}: ${crossRefsHtml}. Ogni strumento è gratuito, non richiede registrazione e calcola i risultati nel browser per garantire la massima privacy dei dati finanziari personali. I valori sono presentati sia in franchi svizzeri che in euro al cambio attuale, con la possibilità di forzare un cambio personalizzato per simulare scenari di volatilità.`,
  `<h2 class="s-o3IET6">Come applicare queste informazioni alla tua situazione</h2>`,
