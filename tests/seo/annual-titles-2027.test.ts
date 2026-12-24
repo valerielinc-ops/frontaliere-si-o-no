@@ -65,7 +65,7 @@ describe('titoli annuali 2027 (#22629, R1)', () => {
     const calculator = byPath('/calcola-stipendio/');
     expect(byPath('/').title).toContain(String(TI_WITHHOLDING_TARIFF_YEAR));
     expect(calculator.title).toBe(`Calcolo stipendio netto Svizzera ${TI_WITHHOLDING_TARIFF_YEAR}`);
-    const question = 'Il calcolatore è aggiornato al 2026?';
+    const question = 'Quale tariffa usa il calcolatore?';
     expect(faqs(calculator.structuredData).find(({ q }) => q === question)!.a).toMatch(/dal 1° gennaio 2027 passa da solo a quella 2027/);
     expect(getFaqTranslation(question, 'en')!.a).toMatch(/from 1 January 2027 it switches to the 2027 tariff/);
     expect(getFaqTranslation(question, 'de')!.a).toMatch(/ab dem 1\. Januar 2027 wechselt er von selbst zum Tarif 2027/);
