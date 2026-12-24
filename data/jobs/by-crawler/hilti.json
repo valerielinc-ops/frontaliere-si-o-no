@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hilti",
-  "assembledAt": "2026-12-23T21:04:34.622Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:04:48.597Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "hilti-16758-en",
@@ -34,7 +34,7 @@
       "url": "https://careers.hilti.group/en/jobs/16758-en/intern-quality-management-technical-analysis-data-scientist-m-f-x/",
       "source": "Hilti Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:04:22.647Z",
+      "crawledAt": "2026-12-24T09:04:42.612Z",
       "addressLocality": "Buchs",
       "postalCode": "9470",
       "addressRegion": "SG",
@@ -83,7 +83,7 @@
       },
       "streetAddress": "Buchs",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:04:22.647Z",
+      "validThrough": "2027-01-23T09:04:42.612Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://careers.hilti.group/en/jobs/19175-en/intern-it-controlling-m-f-x/",
       "source": "Hilti Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:04:22.646Z",
+      "crawledAt": "2026-12-24T09:04:42.611Z",
       "addressLocality": "Buchs",
       "postalCode": "9470",
       "addressRegion": "SG",
@@ -166,7 +166,7 @@
       },
       "streetAddress": "Buchs",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:04:22.646Z",
+      "validThrough": "2027-01-23T09:04:42.611Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -200,7 +200,7 @@
       "url": "https://careers.hilti.group/en/jobs/19799-en/intern-cybersecurity-m-f-x/",
       "source": "Hilti Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:04:22.645Z",
+      "crawledAt": "2026-12-24T09:04:42.609Z",
       "addressLocality": "Buchs",
       "postalCode": "9470",
       "addressRegion": "SG",
@@ -220,11 +220,19 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "intern-cybersecurity-m-f-x-hilti-ch"
+        "intern-cybersecurity-m-f-x-hilti-ch",
+        "tirocinante-cybersecurity-m-f-x-hilti-buchs-st-gallen-switzerland",
+        "praktikant-cybersecurity-m-f-x-hilti-buchs-st-gallen-switzerland",
+        "stagiaire-cybersecurity-m-f-x-hilti-buchs-st-gallen-switzerland"
       ],
       "previousSlugsByLocale": {
         "it": [
           "intern-cybersecurity-m-f-x-hilti-ch",
+          "tirocinante-cybersecurity-m-f-x-hilti-buchs-st-gallen-switzerland",
+          "praktikant-cybersecurity-m-f-x-hilti-buchs-st-gallen-switzerland",
+          "stagiaire-cybersecurity-m-f-x-hilti-buchs-st-gallen-switzerland"
+        ],
+        "en": [
           "tirocinante-cybersecurity-m-f-x-hilti-buchs-st-gallen-switzerland",
           "praktikant-cybersecurity-m-f-x-hilti-buchs-st-gallen-switzerland",
           "stagiaire-cybersecurity-m-f-x-hilti-buchs-st-gallen-switzerland"
@@ -237,11 +245,6 @@
         ],
         "fr": [
           "intern-cybersecurity-m-f-x-hilti-ch",
-          "tirocinante-cybersecurity-m-f-x-hilti-buchs-st-gallen-switzerland",
-          "praktikant-cybersecurity-m-f-x-hilti-buchs-st-gallen-switzerland",
-          "stagiaire-cybersecurity-m-f-x-hilti-buchs-st-gallen-switzerland"
-        ],
-        "en": [
           "tirocinante-cybersecurity-m-f-x-hilti-buchs-st-gallen-switzerland",
           "praktikant-cybersecurity-m-f-x-hilti-buchs-st-gallen-switzerland",
           "stagiaire-cybersecurity-m-f-x-hilti-buchs-st-gallen-switzerland"
@@ -263,7 +266,7 @@
       },
       "streetAddress": "Buchs",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:04:22.645Z",
+      "validThrough": "2027-01-23T09:04:42.609Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -297,7 +300,7 @@
       "url": "https://careers.hilti.group/en/jobs/14822-en/intern-data-ai-product-owner-m-f-x/",
       "source": "Hilti Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:04:22.644Z",
+      "crawledAt": "2026-12-24T09:04:42.608Z",
       "addressLocality": "Buchs",
       "postalCode": "9470",
       "addressRegion": "SG",
@@ -346,7 +349,7 @@
       },
       "streetAddress": "Buchs",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:04:22.644Z",
+      "validThrough": "2027-01-23T09:04:42.608Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -380,7 +383,7 @@
       "url": "https://careers.hilti.group/en/jobs/19408-en/solution-owner-ai-analytics-m-f-x/",
       "source": "Hilti Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:04:22.642Z",
+      "crawledAt": "2026-12-24T09:04:42.606Z",
       "addressLocality": "Buchs",
       "postalCode": "9470",
       "addressRegion": "SG",
@@ -411,22 +414,22 @@
         ]
       },
       "firstSeenAt": "2026-07-16T22:46:28.114Z",
-      "salaryMin": 60000,
-      "salaryMax": 102000,
+      "salaryMin": 71500,
+      "salaryMax": 123500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60000,
-          "maxValue": 102000,
+          "minValue": 71500,
+          "maxValue": 123500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Buchs",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:04:22.642Z",
+      "validThrough": "2027-01-23T09:04:42.606Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -460,7 +463,7 @@
       "url": "https://careers.hilti.group/en/jobs/21354-de/verkaufsberater-im-aussendienst-baubranche-80-100-m-w-d/",
       "source": "Hilti Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:04:22.641Z",
+      "crawledAt": "2026-12-24T09:04:42.604Z",
       "addressLocality": "Visp",
       "postalCode": "3930",
       "addressRegion": "VS",
@@ -550,22 +553,22 @@
         ]
       },
       "firstSeenAt": "2026-12-15T07:25:05.667Z",
-      "salaryMin": 72000,
-      "salaryMax": 111000,
+      "salaryMin": 72500,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72000,
-          "maxValue": 111000,
+          "minValue": 72500,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:04:22.641Z",
+      "validThrough": "2027-01-23T09:04:42.604Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -599,7 +602,7 @@
       "url": "https://careers.hilti.group/en/jobs/21636-en/it-product-owner-subscription-selling-m-f-x/",
       "source": "Hilti Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:04:22.639Z",
+      "crawledAt": "2026-12-24T09:04:42.603Z",
       "addressLocality": "Buchs",
       "postalCode": "9470",
       "addressRegion": "SG",
@@ -633,22 +636,22 @@
         ]
       },
       "firstSeenAt": "2026-10-20T15:08:12.700Z",
-      "salaryMin": 60000,
-      "salaryMax": 102000,
+      "salaryMin": 71500,
+      "salaryMax": 123500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60000,
-          "maxValue": 102000,
+          "minValue": 71500,
+          "maxValue": 123500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Buchs",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:04:22.639Z",
+      "validThrough": "2027-01-23T09:04:42.603Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -682,7 +685,7 @@
       "url": "https://careers.hilti.group/en/jobs/21637-en/red-team-specialist/",
       "source": "Hilti Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:04:22.638Z",
+      "crawledAt": "2026-12-24T09:04:42.600Z",
       "addressLocality": "Buchs",
       "postalCode": "9470",
       "addressRegion": "SG",
@@ -716,22 +719,22 @@
         ]
       },
       "firstSeenAt": "2026-10-23T21:23:41.770Z",
-      "salaryMin": 60000,
-      "salaryMax": 102000,
+      "salaryMin": 71500,
+      "salaryMax": 123500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60000,
-          "maxValue": 102000,
+          "minValue": 71500,
+          "maxValue": 123500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Buchs",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:04:22.638Z",
+      "validThrough": "2027-01-23T09:04:42.600Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -765,7 +768,7 @@
       "url": "https://careers.hilti.group/en/jobs/22371-fr/conseiller-de-vente-externe-construction-metallique/",
       "source": "Hilti Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:04:22.637Z",
+      "crawledAt": "2026-12-24T09:04:42.598Z",
       "addressLocality": "Fribourg",
       "postalCode": "1700",
       "addressRegion": "FR",
@@ -800,7 +803,7 @@
       },
       "firstSeenAt": "2026-11-17T21:26:18.136Z",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -808,13 +811,13 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:04:22.637Z",
+      "validThrough": "2027-02-16T09:04:42.598Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -848,7 +851,7 @@
       "url": "https://careers.hilti.group/en/jobs/22501-en/head-of-it-architecture-security-quality-m-f-x/",
       "source": "Hilti Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:04:22.636Z",
+      "crawledAt": "2026-12-24T09:04:42.597Z",
       "addressLocality": "Buchs",
       "postalCode": "9470",
       "addressRegion": "SG",
@@ -882,22 +885,22 @@
         ]
       },
       "firstSeenAt": "2026-11-19T09:25:24.915Z",
-      "salaryMin": 79000,
-      "salaryMax": 120000,
+      "salaryMin": 87000,
+      "salaryMax": 140000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 120000,
+          "minValue": 87000,
+          "maxValue": 140000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Buchs",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T21:04:22.636Z",
+      "validThrough": "2027-02-17T09:04:42.597Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -931,7 +934,7 @@
       "url": "https://careers.hilti.group/en/jobs/22747-de/reparaturmechaniker-tool-service-technician-m-w-d/",
       "source": "Hilti Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:04:22.635Z",
+      "crawledAt": "2026-12-24T09:04:42.595Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressRegion": "ZH",
@@ -965,22 +968,22 @@
         ]
       },
       "firstSeenAt": "2026-12-03T21:26:23.101Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:04:22.635Z",
+      "validThrough": "2027-03-04T09:04:42.595Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1014,7 +1017,7 @@
       "url": "https://careers.hilti.group/en/jobs/23165-en/global-outperformer-development-program-finance-track/",
       "source": "Hilti Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:04:22.634Z",
+      "crawledAt": "2026-12-24T09:04:42.593Z",
       "addressLocality": "Zurich",
       "postalCode": "8001",
       "addressRegion": "ZH",
@@ -1048,22 +1051,22 @@
         ]
       },
       "firstSeenAt": "2026-12-04T21:24:49.144Z",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 134500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T21:04:22.634Z",
+      "validThrough": "2027-03-05T09:04:42.593Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1097,7 +1100,7 @@
       "url": "https://careers.hilti.group/en/jobs/23138-de/team-lead-hr-operations-m-w-d/",
       "source": "Hilti Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:04:22.633Z",
+      "crawledAt": "2026-12-24T09:04:42.591Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressRegion": "ZH",
@@ -1173,22 +1176,22 @@
         ]
       },
       "firstSeenAt": "2026-12-15T07:25:05.646Z",
-      "salaryMin": 134000,
-      "salaryMax": 180500,
+      "salaryMin": 107000,
+      "salaryMax": 147000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 134000,
-          "maxValue": 180500,
+          "minValue": 107000,
+          "maxValue": 147000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T21:04:22.633Z",
+      "validThrough": "2027-03-09T09:04:42.591Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1222,7 +1225,7 @@
       "url": "https://careers.hilti.group/en/jobs/23272-de/verkaufsberater-im-aussendienst-baubranche-m-w-d/",
       "source": "Hilti Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:04:22.632Z",
+      "crawledAt": "2026-12-24T09:04:42.589Z",
       "addressLocality": "Glarus",
       "postalCode": "8750",
       "addressRegion": "GL",
@@ -1282,22 +1285,22 @@
         ]
       },
       "firstSeenAt": "2026-10-23T21:23:41.784Z",
-      "salaryMin": 73500,
-      "salaryMax": 113000,
+      "salaryMin": 74000,
+      "salaryMax": 115500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 113000,
+          "minValue": 74000,
+          "maxValue": 115500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Glarus",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T21:04:22.632Z",
+      "validThrough": "2027-03-11T09:04:42.589Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1331,7 +1334,7 @@
       "url": "https://careers.hilti.group/en/jobs/23253-de/verkaufsleiter-baubranche-diamanttechnik-m-w-d/",
       "source": "Hilti Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:04:22.631Z",
+      "crawledAt": "2026-12-24T09:04:42.588Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressRegion": "ZH",
@@ -1365,22 +1368,22 @@
         ]
       },
       "firstSeenAt": "2026-12-17T23:10:51.711Z",
-      "salaryMin": 117000,
-      "salaryMax": 180000,
+      "salaryMin": 84000,
+      "salaryMax": 131000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 180000,
+          "minValue": 84000,
+          "maxValue": 131000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T21:04:22.631Z",
+      "validThrough": "2027-03-17T09:04:42.588Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1414,7 +1417,7 @@
       "url": "https://careers.hilti.group/en/jobs/23437-de/werkstudent-talent-acquisition-60-m-w-d/",
       "source": "Hilti Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:04:22.630Z",
+      "crawledAt": "2026-12-24T09:04:42.586Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressRegion": "ZH",
@@ -1463,7 +1466,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T21:04:22.630Z",
+      "validThrough": "2027-03-17T09:04:42.586Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1497,7 +1500,7 @@
       "url": "https://careers.hilti.group/en/jobs/23467-de/verkaufsberater-im-aussendienst-baubranche-m-w-d/",
       "source": "Hilti Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:04:22.628Z",
+      "crawledAt": "2026-12-24T09:04:42.584Z",
       "addressLocality": "Aarau",
       "postalCode": "5000",
       "addressRegion": "AG",
@@ -1534,22 +1537,22 @@
         ]
       },
       "firstSeenAt": "2026-10-23T21:23:41.784Z",
-      "salaryMin": 74000,
-      "salaryMax": 113500,
+      "salaryMin": 74500,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 74000,
-          "maxValue": 113500,
+          "minValue": 74500,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:04:22.628Z",
+      "validThrough": "2027-03-19T09:04:42.584Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1583,7 +1586,7 @@
       "url": "https://careers.hilti.group/en/jobs/23135-en/business-analyst-win-m-f-x/",
       "source": "Hilti Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:04:22.627Z",
+      "crawledAt": "2026-12-24T09:04:42.583Z",
       "addressLocality": "Buchs",
       "postalCode": "9470",
       "addressRegion": "SG",
@@ -1614,22 +1617,22 @@
         ]
       },
       "firstSeenAt": "2026-12-19T02:12:33.206Z",
-      "salaryMin": 60000,
-      "salaryMax": 102000,
+      "salaryMin": 71500,
+      "salaryMax": 123500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60000,
-          "maxValue": 102000,
+          "minValue": 71500,
+          "maxValue": 123500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Buchs",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:04:22.627Z",
+      "validThrough": "2027-03-19T09:04:42.583Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1663,7 +1666,7 @@
       "url": "https://careers.hilti.group/en/jobs/23463-en/it-product-owner-finance-services-m-f-x/",
       "source": "Hilti Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:04:22.625Z",
+      "crawledAt": "2026-12-24T09:04:42.580Z",
       "addressLocality": "Buchs",
       "postalCode": "9470",
       "addressRegion": "SG",
@@ -1682,37 +1685,37 @@
       "applyUrl": "https://careers.hilti.group/en/jobs/23463-en/it-product-owner-finance-services-m-f-x/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "it-product-owner-finance-services-m-f-x-hilti-ch"
+      ],
       "previousSlugsByLocale": {
-        "fr": [
-          "it-product-owner-finance-services-m-f-x-hilti-ch"
-        ],
         "it": [
           "it-product-owner-finance-services-m-f-x-hilti-ch"
         ],
         "de": [
           "it-product-owner-finance-services-m-f-x-hilti-ch"
+        ],
+        "fr": [
+          "it-product-owner-finance-services-m-f-x-hilti-ch"
         ]
       },
-      "previousSlugs": [
-        "it-product-owner-finance-services-m-f-x-hilti-ch"
-      ],
       "firstSeenAt": "2026-12-23T13:48:01.215Z",
-      "salaryMin": 60000,
-      "salaryMax": 102000,
+      "salaryMin": 71500,
+      "salaryMax": 123500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60000,
-          "maxValue": 102000,
+          "minValue": 71500,
+          "maxValue": 123500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Buchs",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T21:04:22.625Z",
+      "validThrough": "2027-03-23T09:04:42.580Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1746,7 +1749,7 @@
       "url": "https://careers.hilti.group/en/jobs/23461-en/it-business-analyst-finance-services-m-f-x/",
       "source": "Hilti Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:04:22.622Z",
+      "crawledAt": "2026-12-24T09:04:42.576Z",
       "addressLocality": "Buchs",
       "postalCode": "9470",
       "addressRegion": "SG",
@@ -1765,6 +1768,9 @@
       "applyUrl": "https://careers.hilti.group/en/jobs/23461-en/it-business-analyst-finance-services-m-f-x/",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "it-business-analyst-finance-services-m-f-x-hilti-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "it-business-analyst-finance-services-m-f-x-hilti-ch"
@@ -1776,26 +1782,23 @@
           "it-business-analyst-finance-services-m-f-x-hilti-ch"
         ]
       },
-      "previousSlugs": [
-        "it-business-analyst-finance-services-m-f-x-hilti-ch"
-      ],
       "firstSeenAt": "2026-12-23T13:48:01.207Z",
-      "salaryMin": 60000,
-      "salaryMax": 102000,
+      "salaryMin": 71500,
+      "salaryMax": 123500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60000,
-          "maxValue": 102000,
+          "minValue": 71500,
+          "maxValue": 123500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Buchs",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T21:04:22.622Z",
+      "validThrough": "2027-03-24T09:04:42.576Z",
       "validThroughSource": "last-observed-window"
     }
   ]

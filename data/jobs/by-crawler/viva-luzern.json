@@ -1,7 +1,7 @@
 {
   "crawlerKey": "viva-luzern",
-  "assembledAt": "2026-12-23T21:10:07.772Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:07:48.169Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "viva-luzern-5b65d7a19c0c",
@@ -35,7 +35,7 @@
       "url": "https://jobs.vivaluzern.ch/offene-stellen/fachfrau-mann-gesundheit-oder-betreuung-efz/c09e6e2b-540c-4320-91c5-cb956ab6c7e5",
       "source": "Viva Luzern Dedicated Parser (Prospective medium 1002590)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:31.003Z",
+      "crawledAt": "2026-12-24T09:01:23.447Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -103,16 +103,16 @@
         ]
       },
       "firstSeenAt": "2026-05-19T18:25:39.380Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -131,7 +131,7 @@
         "checkedAt": "2026-11-09T15:43:05.500Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:01:31.003Z",
+      "validThrough": "2027-01-23T09:01:23.447Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -166,7 +166,7 @@
       "url": "https://jobs.vivaluzern.ch/offene-stellen/pflegefachfrau-mann-hf/cc1bce20-e58d-4ae3-9c1a-713f5237ccaa",
       "source": "Viva Luzern Dedicated Parser (Prospective medium 1002590)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:31.002Z",
+      "crawledAt": "2026-12-24T09:01:23.446Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -246,16 +246,16 @@
         ]
       },
       "firstSeenAt": "2026-07-06T15:43:44.088Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -274,7 +274,7 @@
         "checkedAt": "2026-11-09T15:43:05.500Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:01:31.002Z",
+      "validThrough": "2027-01-23T09:01:23.446Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -309,7 +309,7 @@
       "url": "https://jobs.vivaluzern.ch/offene-stellen/stv-teamleiter-in-betreuung-und-pflege/ce7584af-db46-4488-9fd9-e5e1f2192316",
       "source": "Viva Luzern Dedicated Parser (Prospective medium 1002590)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:31.001Z",
+      "crawledAt": "2026-12-24T09:01:23.445Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -367,16 +367,16 @@
         ]
       },
       "firstSeenAt": "2026-06-16T14:51:25.702Z",
-      "salaryMin": 117000,
-      "salaryMax": 163000,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 163000,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -395,7 +395,7 @@
         "checkedAt": "2026-11-09T15:43:05.500Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:31.001Z",
+      "validThrough": "2027-01-23T09:01:23.445Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -429,7 +429,7 @@
       "url": "https://jobs.vivaluzern.ch/offene-stellen/assistent-in-gesundheit-und-soziales-oder-pflegehelfer-in-srk/f3addf97-defe-43c8-a9d0-85e9c3d28690",
       "source": "Viva Luzern Dedicated Parser (Prospective medium 1002590)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:30.999Z",
+      "crawledAt": "2026-12-24T09:01:23.443Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -466,16 +466,16 @@
         ]
       },
       "firstSeenAt": "2026-06-16T14:51:25.698Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -494,7 +494,7 @@
         "checkedAt": "2026-11-09T15:43:05.500Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:30.999Z",
+      "validThrough": "2027-01-23T09:01:23.443Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -529,7 +529,7 @@
       "url": "https://jobs.vivaluzern.ch/offene-stellen/pflegefachfrau-mann-hf-keine-geteilten-dienste-im-bereich-pflege/5370ba7d-fad9-45a2-aa75-5af7fdd17642",
       "source": "Viva Luzern Dedicated Parser (Prospective medium 1002590)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:30.998Z",
+      "crawledAt": "2026-12-24T09:01:23.440Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -566,16 +566,16 @@
         ]
       },
       "firstSeenAt": "2026-07-02T23:17:19.767Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -594,7 +594,7 @@
         "checkedAt": "2026-11-09T15:43:05.500Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:30.998Z",
+      "validThrough": "2027-01-23T09:01:23.440Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -628,7 +628,7 @@
       "url": "https://jobs.vivaluzern.ch/offene-stellen/fachfrau-mann-gesundheit-efz-keine-geteilten-dienste-im-bereich-pflege/1f23ea8f-dc96-4500-87b5-d5e710d52714",
       "source": "Viva Luzern Dedicated Parser (Prospective medium 1002590)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:30.997Z",
+      "crawledAt": "2026-12-24T09:01:23.439Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -665,16 +665,16 @@
         ]
       },
       "firstSeenAt": "2026-07-02T23:17:19.766Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -693,7 +693,7 @@
         "checkedAt": "2026-11-09T15:43:05.500Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:30.997Z",
+      "validThrough": "2027-01-23T09:01:23.439Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -727,7 +727,7 @@
       "url": "https://jobs.vivaluzern.ch/offene-stellen/assistent-in-gesundheit-und-soziales-oder-pflegehelfer-in-srk-keine-geteilten-dienste-im-bereich-pflege/3d38778e-14ab-41a7-9b3d-ce2bddf702b2",
       "source": "Viva Luzern Dedicated Parser (Prospective medium 1002590)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:30.996Z",
+      "crawledAt": "2026-12-24T09:01:23.437Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -762,16 +762,16 @@
         ]
       },
       "firstSeenAt": "2026-07-02T23:17:19.765Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -790,7 +790,7 @@
         "checkedAt": "2026-11-09T15:43:05.500Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:30.996Z",
+      "validThrough": "2027-01-23T09:01:23.437Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -825,7 +825,7 @@
       "url": "https://jobs.vivaluzern.ch/offene-stellen/pflegefachfrau-mann-hf-fuer-wohnbereich-mit-teils-gerontopsychiatrischer-fachrichtung/b56e0936-9a9e-485d-8d35-cd286dd309a9",
       "source": "Viva Luzern Dedicated Parser (Prospective medium 1002590)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:30.994Z",
+      "crawledAt": "2026-12-24T09:01:23.436Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -860,16 +860,16 @@
         ]
       },
       "firstSeenAt": "2026-07-30T11:16:53.007Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -888,7 +888,7 @@
         "checkedAt": "2026-11-09T15:43:05.500Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:30.994Z",
+      "validThrough": "2027-01-23T09:01:23.436Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -910,11 +910,11 @@
         "de": "Teamleitung Nacht – Betreuung und Pflege",
         "fr": "Soirée de gestion d'équipe – soins et soins"
       },
-      "description": "Aufgaben:\n• Fachliche, personelle und organisatorische Führung des Nachtteams\n\n• Sicherstellung einer qualitativ hochwertigen Pflege und Betreuung während der Nacht\n\n• Förderung, Begleitung und Weiterentwicklung der Mitarbeitenden\n\n• Verantwortung für den Pflegeprozess sowie die elektronische Pflegedokumentation (CareCoach, RAI)\n\n• Interprofessionelle Zusammenarbeit mit internen und externen Fachpersonen\n\n• Mitgestaltung und Weiterentwicklung der Pflegequalität sowie der Abläufe im Nachtdienst\n\nAnforderungen:\n• Wertschätzender Umgang mit Bewohnenden, Angehörigen und Mitarbeitenden\n\n• Diplom als Pflegefachperson HF/FH oder gleichwertige Ausbildung\n\n• Berufs- und Führungserfahrung in der Langzeitpflege\n\n• Freude daran, Mitarbeitende zu führen, zu fördern und zu begleiten\n\n• Führungsausbildung oder Bereitschaft, diese zu absolvieren\n\n• Organisationsgeschick sowie eine strukturierte und verantwortungsbewusste Arbeitsweise\n\n• Hohe Sozialkompetenz, Belastbarkeit und Teamorientierung\n\nWir bieten:\n• Grosszügige Beteiligung an externen Aus- und Weiterbildungen\n\n• Umfangreiches internes Weiterbildungsangebot\n\n• Individuelle Beratung bei der Laufbahnplanung",
+      "description": "access_time 80-100%\nplace Viva Luzern Staffelnhof\ncalendar_today Ab sofort oder nach Vereinbarung\n\n## Deine Hauptaufgaben sind\n• Fachliche, personelle und organisatorische Führung des Nachtteams\n• Sicherstellung einer qualitativ hochwertigen Pflege und Betreuung während der Nacht\n• Förderung, Begleitung und Weiterentwicklung der Mitarbeitenden\n• Verantwortung für den Pflegeprozess sowie die elektronische Pflegedokumentation (CareCoach, RAI)\n• Interprofessionelle Zusammenarbeit mit internen und externen Fachpersonen\n• Mitgestaltung und Weiterentwicklung der Pflegequalität sowie der Abläufe im Nachtdienst\n\n## Du verfügst über\n• Wertschätzender Umgang mit Bewohnenden, Angehörigen und Mitarbeitenden\n• Diplom als Pflegefachperson HF/FH oder gleichwertige Ausbildung\n• Berufs- und Führungserfahrung in der Langzeitpflege\n• Freude daran, Mitarbeitende zu führen, zu fördern und zu begleiten\n• Führungsausbildung oder Bereitschaft, diese zu absolvieren\n• Organisationsgeschick sowie eine strukturierte und verantwortungsbewusste Arbeitsweise\n• Hohe Sozialkompetenz, Belastbarkeit und Teamorientierung\nWir bieten dir\n\n## Bestens ausgebildet sein\n• Grosszügige Beteiligung an externen Aus- und Weiterbildungen\n• Umfangreiches internes Weiterbildungsangebot\n• Individuelle Beratung bei der Laufbahnplanung\n\n## Freizeit geniessen\n• Mindestens 25 Tage Ferien (ab 50 Jahren 30 und ab 60 Jahren 33 Tage)\n• 15 bezahlte Feiertage\n• 30 Minuten bezahlte Pause pro ganzen Arbeitstag\n• Für Mitarbeitende in Berufskleidung 15 Minuten bezahlte Umkleidezeit pro Arbeitstag\n• Dienstplan ist mind. vier Wochen im Voraus bekannt\n• Möglichkeit deinen Dienstplan als Mitarbeitende Personalpool selbst zu gestalten\n• 20 Arbeitstage bezahlter Vaterschaftsurlaub bzw. für anderen Elternteil oder bei Adoption\n• Möglichkeit unbezahlter Urlaub\n• Zusätzliche Ferientage ab 10 Dienstjahren alle 5 Jahre\n\n## Gesund bleiben\n• Gezielte Aktivitäten zur Gesundheitsförderung, der Arbeitssicherheit und dem Gesundheitsschutz\n• Kostenlose Beratung bei finanziellen, sozialen, persönlichen oder anderen Schwierigkeiten\n\n## Gut versichert sein\n• Bei Unfall und Krankheit 100% Lohnfortzahlung bis zu 730 Tagen\n• Überdurchschnittliche Leistungen in der beruflichen Vorsorge\n• 16 Wochen bezahlten Mutterschaftsurlaub\n\n## Mehr im Portemonnaie haben\n• Du profitierst von einem branchenüblichen Bruttolohn\n• Tiefe Versicherungsabzüge: Viva Luzern übernimmt einen Grossteil des Pensionskassen-Beitrags und die Krankentaggeld-Versicherung\n• 30% Vergünstigung auf das Essen in den Restaurants von Viva Luzern\n• Ein kostenloses Heissgetränk pro Tag\n• Zulagen für Nacht-, Wochenend- und Feiertagsarbeit\n• Besondere Familienzulage von CHF 300 pro Monat\n• CHF 1'000 für eine erfolgreiche Job-Vermittlung\n• Lernende und Studierende erhalten CHF 200.00 für den Kauf eines Laptops\n\n## Von Sonderkonditionen profitieren\nBei Viva Luzern profitierst du von über 300 Vergünstigungen und...\n• fährst günstiger in die Ferien\n• bezahlst weniger für Kleider und Schuhe\n• beziehst bekannte Markenartikel zu Vorzugskonditionen\n• geniesst unzählige Freizeitangebote zu besten Preisen\n\n## Viva Luzern Staffelnhof\nAn sonnenverwöhnter Lage im quirligen Wohnquartier Reussbühl liegt Viva Luzern Staffelnhof. Hier spielen Farben eine wichtige Rolle. Sie stehen symbolisch für Individualität, Energie und Lebensfreude. Die grosszügigen Zimmer erlauben viel Privatsphäre.\nErfahre mehr über Viva Luzern Staffelnhof\n\n## Viva Luzern AG\nLebensfreude ist keine Frage des Alters, sondern der Lebensqualität. Genau das bietet Viva Luzern ihren 850 Bewohnenden in den sechs Alterszentren und bei Wohnen mit Dienstleistungen in der Stadt Luzern. Viva Luzern ist die führende Anbieterin von Langzeitpflege in der Zentralschweiz.",
       "descriptionByLocale": {
         "it": "tempo di accesso 80-100 %\nLuogo Viva Lucerna Staffelnhof\ncalendario oggi Ora o per accordo\n\n## I vostri compiti principali sono:\n• Gestione professionale, personale e organizzativa del team notturno\n• Assicurare la cura e la cura della qualità durante la notte\n• Promozione, sostegno e sviluppo dei dipendenti\n• Responsabilità per il processo di cura e la documentazione di assistenza elettronica (CareCoach, RAI)\n• Cooperazione interprofessionale con specialisti interni ed esterni\n• Co-creazione e sviluppo della qualità della cura e dei processi nel servizio notturno\n\n## Hai finito\n• Trattamento favorevole di residenti, parenti e dipendenti\n• Diploma come infermiera HF/FH o formazione equivalente\n• Esperienza professionale e leadership nella cura a lungo termine\n• Gioia nella guida, nella promozione e nell'accompagnamento dei dipendenti\n• Formazione di leadership o volontà di completarlo\n• Capacità organizzative e un modo di lavoro strutturato e responsabile\n• Alta capacità sociale, resilienza e orientamento di squadra\nVi offriamo\n\n## Essere ben addestrato\n• Partecipazione genetica all'istruzione e alla formazione esterna\n• Ampia offerta di formazione interna\n• Consigli di pianificazione della carriera individuale\n\n## Godetevi il tempo libero\n• Almeno 25 giorni di vacanza (da 50 anni di età 30 e da 60 anni 33 giorni)\n• 15 giorni\n• 30 minuti di pausa pagata per giorno lavorativo completo\n• Per i dipendenti in abbigliamento professionale 15 minuti pagati che cambiano tempo al giorno lavorativo\n• L'orario è min. Quattro settimane di anticipo\n• Possibilità di progettare il vostro roster voi stessi come un pool di personale dipendente\n• 20 giorni lavorativi di congedo di paternità pagato o per altri genitori o adozione\n• Possibilità di congedo non retribuito\n• congedo supplementare da 10 anni di servizio ogni 5 anni\n\n## Rimani sano\n• Attività di promozione della salute, di sicurezza e di protezione della salute sul lavoro\n• Consulenza gratuita per difficoltà finanziarie, sociali, personali o altre\n\n## Ben assicurati\n• In caso di incidente e malattia prosecuzione salariale al 100% fino a 730 giorni\n• Prestazioni previdenziali\n• 16 settimane di congedo di maternità retribuito\n\n## Avere di più nel portafoglio\n• Lei beneficia di uno standard industriale salario lordo\n• Detrazioni assicurative profonde: Viva Lucerne occupa gran parte del contributo del fondo pensionistico e dell'assicurazione malattia\n• 30% di sconto sul cibo nei ristoranti di Viva Lucerne\n• Una bevanda calda gratuita al giorno\n• Notte, fine settimana e ferie pubbliche\n• Indennità speciale di CHF 300 al mese\n• CHF 1'000 per un posto di lavoro di successo\n• Gli studenti e gli studenti ricevono CHF 200.00 per l'acquisto di un laptop\n\n## Vantaggio delle condizioni speciali\nA Viva Lucerne si beneficiano di oltre 300 perks e...\n• Più economico per le vacanze\n• Pagare meno per vestiti e scarpe\n• acquisti ben noti prodotti di marca su termini preferenziali\n• Godetevi innumerevoli offerte per il tempo libero ai migliori prezzi\n\n## Viva Lucerna Staffelnhof\nIn posizione soleggiata nel vivace quartiere residenziale di Reussbühl si trova Viva Lucerna Staffelnhof. I colori giocano un ruolo importante qui. Sono simboli di individualità, energia e joie de vivre. Le camere spaziose permettono un sacco di privacy.\nScopri di più su Viva Lucerne Staffelnhof\n\n## Viva Luzern AG\nLa gioia della vita non è una questione di età, ma di qualità della vita. Questo è esattamente ciò che Viva Lucerne offre ai suoi 850 residenti nei sei centri di età e a vivere con servizi nella città di Lucerna. Viva Lucerna è il fornitore leader di cure a lungo termine nella Svizzera centrale.",
         "en": "access time 80-100 %\nplace Viva Lucerne Staffelnhof\ncalendar today Now or by agreement\n\n## Your main tasks are\n• Professional, personnel and organisational management of the night team\n• Ensuring quality care and care during the night\n• Promotion, support and further development of employees\n• Responsibility for the care process and electronic care documentation (CareCoach, RAI)\n• Interprofessional cooperation with internal and external specialists\n• Co-creation and further development of the quality of care and processes in night service\n\n## You have over\n• Appreciative treatment of residents, relatives and employees\n• Diploma as nurse HF/FH or equivalent training\n• Professional and leadership experience in long-term care\n• Joy in leading, promoting and accompanying employees\n• Leadership training or willingness to complete it\n• Organizational skills and a structured and responsible way of working\n• High social skills, resilience and team orientation\nWe offer you\n\n## Be well trained\n• Generous participation in external education and training\n• Extensive internal training offer\n• Individual career planning advice\n\n## Enjoy free time\n• At least 25 days of holiday (from 50 years of age 30 and from 60 years of age 33 days)\n• 15 paid holidays\n• 30 minutes paid break per full working day\n• For employees in professional clothing 15 minutes paid changing time per working day\n• Schedule is min. Four weeks in advance\n• Possibility to design your roster yourself as an employee staff pool\n• 20 working days of paid paternity leave or for other parents or adoption\n• Possibility of unpaid leave\n• Additional leave from 10 years of service every 5 years\n\n## Stay healthy\n• Targeted health promotion, occupational safety and health protection activities\n• Free advice for financial, social, personal or other difficulties\n\n## Well-insured\n• In case of accident and illness 100% wage continuation up to 730 days\n• Above-average occupational pension benefits\n• 16 weeks of paid maternity leave\n\n## Have more in your wallet\n• You benefit from an industry standard gross wage\n• Deep insurance deductions: Viva Lucerne takes over a large part of the pension fund contribution and the sickness allowance insurance\n• 30% discount on food in the restaurants of Viva Lucerne\n• One free hot drink per day\n• Night, weekend and public holiday allowances\n• Special family allowance of CHF 300 per month\n• CHF 1'000 for a successful job placement\n• Learners and students receive CHF 200.00 for the purchase of a laptop\n\n## Benefit from special conditions\nAt Viva Lucerne you benefit from over 300 perks and...\n• Get cheaper on holidays\n• Pay less for clothes and shoes\n• purchases well-known branded products on preferential terms\n• Enjoy countless leisure offers at the best prices\n\n## Viva Lucerne Staffelnhof\nOn a sun-drenched location in the lively residential district of Reussbühl is Viva Lucerne Staffelnhof. Colors play an important role here. They are symbolic of individuality, energy and joie de vivre. The spacious rooms allow a lot of privacy.\nLearn more about Viva Lucerne Staffelnhof\n\n## Viva Luzern AG\nThe joy of life is not a question of age, but of quality of life. This is exactly what Viva Lucerne offers its 850 residents in the six age centers and in living with services in the city of Lucerne. Viva Lucerne is the leading provider of long-term care in Central Switzerland.",
-        "de": "Aufgaben:\n• Fachliche, personelle und organisatorische Führung des Nachtteams\n\n• Sicherstellung einer qualitativ hochwertigen Pflege und Betreuung während der Nacht\n\n• Förderung, Begleitung und Weiterentwicklung der Mitarbeitenden\n\n• Verantwortung für den Pflegeprozess sowie die elektronische Pflegedokumentation (CareCoach, RAI)\n\n• Interprofessionelle Zusammenarbeit mit internen und externen Fachpersonen\n\n• Mitgestaltung und Weiterentwicklung der Pflegequalität sowie der Abläufe im Nachtdienst\n\nAnforderungen:\n• Wertschätzender Umgang mit Bewohnenden, Angehörigen und Mitarbeitenden\n\n• Diplom als Pflegefachperson HF/FH oder gleichwertige Ausbildung\n\n• Berufs- und Führungserfahrung in der Langzeitpflege\n\n• Freude daran, Mitarbeitende zu führen, zu fördern und zu begleiten\n\n• Führungsausbildung oder Bereitschaft, diese zu absolvieren\n\n• Organisationsgeschick sowie eine strukturierte und verantwortungsbewusste Arbeitsweise\n\n• Hohe Sozialkompetenz, Belastbarkeit und Teamorientierung\n\nWir bieten:\n• Grosszügige Beteiligung an externen Aus- und Weiterbildungen\n\n• Umfangreiches internes Weiterbildungsangebot\n\n• Individuelle Beratung bei der Laufbahnplanung",
+        "de": "access_time 80-100%\nplace Viva Luzern Staffelnhof\ncalendar_today Ab sofort oder nach Vereinbarung\n\n## Deine Hauptaufgaben sind\n• Fachliche, personelle und organisatorische Führung des Nachtteams\n• Sicherstellung einer qualitativ hochwertigen Pflege und Betreuung während der Nacht\n• Förderung, Begleitung und Weiterentwicklung der Mitarbeitenden\n• Verantwortung für den Pflegeprozess sowie die elektronische Pflegedokumentation (CareCoach, RAI)\n• Interprofessionelle Zusammenarbeit mit internen und externen Fachpersonen\n• Mitgestaltung und Weiterentwicklung der Pflegequalität sowie der Abläufe im Nachtdienst\n\n## Du verfügst über\n• Wertschätzender Umgang mit Bewohnenden, Angehörigen und Mitarbeitenden\n• Diplom als Pflegefachperson HF/FH oder gleichwertige Ausbildung\n• Berufs- und Führungserfahrung in der Langzeitpflege\n• Freude daran, Mitarbeitende zu führen, zu fördern und zu begleiten\n• Führungsausbildung oder Bereitschaft, diese zu absolvieren\n• Organisationsgeschick sowie eine strukturierte und verantwortungsbewusste Arbeitsweise\n• Hohe Sozialkompetenz, Belastbarkeit und Teamorientierung\nWir bieten dir\n\n## Bestens ausgebildet sein\n• Grosszügige Beteiligung an externen Aus- und Weiterbildungen\n• Umfangreiches internes Weiterbildungsangebot\n• Individuelle Beratung bei der Laufbahnplanung\n\n## Freizeit geniessen\n• Mindestens 25 Tage Ferien (ab 50 Jahren 30 und ab 60 Jahren 33 Tage)\n• 15 bezahlte Feiertage\n• 30 Minuten bezahlte Pause pro ganzen Arbeitstag\n• Für Mitarbeitende in Berufskleidung 15 Minuten bezahlte Umkleidezeit pro Arbeitstag\n• Dienstplan ist mind. vier Wochen im Voraus bekannt\n• Möglichkeit deinen Dienstplan als Mitarbeitende Personalpool selbst zu gestalten\n• 20 Arbeitstage bezahlter Vaterschaftsurlaub bzw. für anderen Elternteil oder bei Adoption\n• Möglichkeit unbezahlter Urlaub\n• Zusätzliche Ferientage ab 10 Dienstjahren alle 5 Jahre\n\n## Gesund bleiben\n• Gezielte Aktivitäten zur Gesundheitsförderung, der Arbeitssicherheit und dem Gesundheitsschutz\n• Kostenlose Beratung bei finanziellen, sozialen, persönlichen oder anderen Schwierigkeiten\n\n## Gut versichert sein\n• Bei Unfall und Krankheit 100% Lohnfortzahlung bis zu 730 Tagen\n• Überdurchschnittliche Leistungen in der beruflichen Vorsorge\n• 16 Wochen bezahlten Mutterschaftsurlaub\n\n## Mehr im Portemonnaie haben\n• Du profitierst von einem branchenüblichen Bruttolohn\n• Tiefe Versicherungsabzüge: Viva Luzern übernimmt einen Grossteil des Pensionskassen-Beitrags und die Krankentaggeld-Versicherung\n• 30% Vergünstigung auf das Essen in den Restaurants von Viva Luzern\n• Ein kostenloses Heissgetränk pro Tag\n• Zulagen für Nacht-, Wochenend- und Feiertagsarbeit\n• Besondere Familienzulage von CHF 300 pro Monat\n• CHF 1'000 für eine erfolgreiche Job-Vermittlung\n• Lernende und Studierende erhalten CHF 200.00 für den Kauf eines Laptops\n\n## Von Sonderkonditionen profitieren\nBei Viva Luzern profitierst du von über 300 Vergünstigungen und...\n• fährst günstiger in die Ferien\n• bezahlst weniger für Kleider und Schuhe\n• beziehst bekannte Markenartikel zu Vorzugskonditionen\n• geniesst unzählige Freizeitangebote zu besten Preisen\n\n## Viva Luzern Staffelnhof\nAn sonnenverwöhnter Lage im quirligen Wohnquartier Reussbühl liegt Viva Luzern Staffelnhof. Hier spielen Farben eine wichtige Rolle. Sie stehen symbolisch für Individualität, Energie und Lebensfreude. Die grosszügigen Zimmer erlauben viel Privatsphäre.\nErfahre mehr über Viva Luzern Staffelnhof\n\n## Viva Luzern AG\nLebensfreude ist keine Frage des Alters, sondern der Lebensqualität. Genau das bietet Viva Luzern ihren 850 Bewohnenden in den sechs Alterszentren und bei Wohnen mit Dienstleistungen in der Stadt Luzern. Viva Luzern ist die führende Anbieterin von Langzeitpflege in der Zentralschweiz.",
         "fr": "temps d'accès 80-100 %\nlieu Viva Lucerne Staffelnhof\ncalendrier aujourd'hui Maintenant ou par accord\n\n## Vos principales tâches sont :\n• Gestion professionnelle, du personnel et organisationnelle de l'équipe de nuit\n• Assurer des soins de qualité pendant la nuit\n• Promotion, soutien et perfectionnement des employés\n• Responsabilité du processus de soins et de la documentation de soins électroniques (CareCoach, RAI)\n• Coopération interprofessionnelle avec des spécialistes internes et externes\n• Co-création et développement de la qualité des soins et des processus dans le service de nuit\n\n## Vous avez fini\n• Traitement apprécié des résidents, des parents et des employés\n• Diplôme d'infirmière HF/FH ou formation équivalente\n• Expérience professionnelle et de leadership en soins de longue durée\n• Joy à diriger, promouvoir et accompagner les employés\n• Formation au leadership ou volonté de le compléter\n• Compétences organisationnelles et mode de travail structuré et responsable\n• Compétences sociales élevées, résilience et orientation de l'équipe\nNous vous offrons\n\n## Être bien entraîné\n• Participation généreuse à l'éducation et à la formation externes\n• Une vaste offre de formation interne\n• Conseils individuels en matière de planification de carrière\n\n## Profitez du temps libre\n• Au moins 25 jours de vacances (à partir de 50 ans 30 et à partir de 60 ans 33 jours)\n• 15 jours fériés payés\n• 30 minutes de pause rémunérée par journée de travail complète\n• Pour les employés en vêtements professionnels 15 minutes rémunéré temps de changement par jour ouvrable\n• L'horaire est min. Quatre semaines à l'avance\n• Possibilité de concevoir votre équipe comme un bassin d'employés\n• 20 jours ouvrables de congé de paternité payé ou pour les autres parents ou adoption\n• Possibilité de congé non rémunéré\n• Congé supplémentaire de 10 ans de service tous les 5 ans\n\n## Restez en bonne santé\n• Promotion de la santé ciblée, sécurité au travail et protection de la santé\n• Conseil gratuit pour les difficultés financières, sociales, personnelles ou autres\n\n## Bien assuré\n• En cas d'accident et de maladie 100% salaire continu jusqu'à 730 jours\n• Prestations professionnelles supérieures à la moyenne\n• 16 semaines de congé de maternité payé\n\n## Ayez plus dans votre portefeuille\n• Vous bénéficiez d'un salaire brut standard de l'industrie\n• Déductions d'assurance importantes: Viva Lucerne reprend une grande partie de la cotisation de la caisse de retraite et de l'assurance maladie\n• 30% de réduction sur la nourriture dans les restaurants de Viva Lucerne\n• Une boisson chaude gratuite par jour\n• Indemnités de nuit, de week-end et de jours fériés\n• Allocation familiale spéciale de CHF 300 par mois\n• CHF 1'000 pour un placement réussi\n• Les apprenants et les étudiants reçoivent CHF 200,00 pour l'achat d'un ordinateur portable\n\n## Bénéficiez de conditions spéciales\nChez Viva Lucerne vous bénéficiez de plus de 300 avantages et...\n• Obtenez moins cher pendant les vacances\n• Payez moins pour les vêtements et les chaussures\n• achète des produits de marque bien connus à des conditions préférentielles\n• Profitez d'innombrables offres de loisirs aux meilleurs prix\n\n## Viva Lucerne Staffelnhof\nSur un emplacement ensoleillé dans le quartier résidentiel animé de Reussbühl est Viva Lucerne Staffelnhof. Les couleurs jouent ici un rôle important. Elles sont symboliques de l'individualité, de l'énergie et de la joie de vivre. Les chambres spacieuses permettent beaucoup d'intimité.\nEn savoir plus sur Viva Lucerne Staffelnhof\n\n## Viva Luzern AG\nLa joie de vivre n'est pas une question d'âge, mais de qualité de vie. C'est exactement ce que Viva Lucerne offre à ses 850 résidents dans les centres de six ans et en vivant avec des services dans la ville de Lucerne. Viva Lucerne est la principale prestataire de soins de longue durée en Suisse centrale."
       },
       "needsRetranslation": false,
@@ -923,7 +923,7 @@
       "url": "https://jobs.vivaluzern.ch/offene-stellen/teamleitung-nacht-betreuung-und-pflege/f6cf51cf-3352-4ed9-ad4f-e53831f95338",
       "source": "Viva Luzern Dedicated Parser (Prospective medium 1002590)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:30.992Z",
+      "crawledAt": "2026-12-24T09:01:23.434Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -971,16 +971,16 @@
         ]
       },
       "firstSeenAt": "2026-08-11T22:11:10.817Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -999,7 +999,7 @@
         "checkedAt": "2026-11-09T15:43:05.500Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:30.992Z",
+      "validThrough": "2027-01-23T09:01:23.434Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1034,7 +1034,7 @@
       "url": "https://jobs.vivaluzern.ch/offene-stellen/teamleiter-in-betreuung-und-pflege/913e4859-1c5d-4545-ace6-4e596a948f0e",
       "source": "Viva Luzern Dedicated Parser (Prospective medium 1002590)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:30.989Z",
+      "crawledAt": "2026-12-24T09:01:23.432Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1069,16 +1069,16 @@
         ]
       },
       "firstSeenAt": "2026-09-14T16:01:47.374Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -1097,7 +1097,7 @@
         "checkedAt": "2026-11-09T15:43:05.500Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:30.989Z",
+      "validThrough": "2027-01-23T09:01:23.432Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1131,7 +1131,7 @@
       "url": "https://jobs.vivaluzern.ch/offene-stellen/pflegefachfrau-mann-hf/3329bce2-ce82-4fbc-a21f-2e9461eced23",
       "source": "Viva Luzern Dedicated Parser (Prospective medium 1002590)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:30.987Z",
+      "crawledAt": "2026-12-24T09:01:23.430Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1175,16 +1175,16 @@
         ]
       },
       "firstSeenAt": "2026-07-06T15:43:44.088Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -1203,7 +1203,7 @@
         "checkedAt": "2026-11-09T15:43:05.500Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:30.987Z",
+      "validThrough": "2027-01-23T09:01:23.430Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1225,19 +1225,20 @@
         "de": "Fachfrau/-mann Gesundheit EFZ",
         "fr": "Santé professionnelle EFZ"
       },
-      "description": "access_time 80-100%\nplace Viva Luzern Eichhof\ncalendar_today unbefristet\n\n## Deine Hauptaufgaben sind\n• Sicherstellen einer fachgerechten Pflege und Betreuung für die Bewohnenden\n• Erkennen der individuellen Bedürfnisse der Bewohnenden und Mitarbeit beim Pflegeprozesses\n• Ansprechperson für die Bewohnerinnen und Bewohner und deren Angehörige sein\n• Dokumentation der erbrachten pflegerischen Leistungen\n• Durchführen von medizinaltechnischen Verrichtungen gemäss Verordnung und auf Delegation der Fachperson HF\n• Fachliche Begleitung, Unterstützung und Beratung von Studierenden und Lernenden\n\n## Du verfügst über\n• Abgeschlossene Ausbildung als Fachfrau/-mann Gesundheit EFZ\n• Dienstleistungs- und Kundenorientierung\n• Erfahrung in der Langzeitpflege und die Bereitschaft, dich spezifisch weiterzubilden\n• Lösungsorientierte und prozessbezogene Arbeitsweise\n• Belastbarkeit und Flexibilität\nWir bieten dir\n\n## Bestens ausgebildet sein\n• Grosszügige Beteiligung an externen Aus- und Weiterbildungen\n• Umfangreiches internes Weiterbildungsangebot\n• Individuelle Beratung bei der Laufbahnplanung\n\n## Freizeit geniessen\n• Mindestens 25 Tage Ferien (ab 50 Jahren 30 und ab 60 Jahren 33 Tage)\n• 15 bezahlte Feiertage\n• 30 Minuten bezahlte Pause pro ganzen Arbeitstag\n• Für Mitarbeitende in Berufskleidung 15 Minuten bezahlte Umkleidezeit pro Arbeitstag\n• Dienstplan ist mind. vier Wochen im Voraus bekannt\n• Möglichkeit deinen Dienstplan als Mitarbeitende Personalpool selbst zu gestalten\n• 20 Arbeitstage bezahlter Vaterschaftsurlaub bzw. für anderen Elternteil oder bei Adoption\n• Möglichkeit unbezahlter Urlaub\n• Zusätzliche Ferientage ab 10 Dienstjahren alle 5 Jahre\n\n## Gesund bleiben\n• Gezielte Aktivitäten zur Gesundheitsförderung, der Arbeitssicherheit und dem Gesundheitsschutz\n• Kostenlose Beratung bei finanziellen, sozialen, persönlichen oder anderen Schwierigkeiten\n\n## Gut versichert sein\n• Bei Unfall und Krankheit 100% Lohnfortzahlung bis zu 730 Tagen\n• Überdurchschnittliche Leistungen in der beruflichen Vorsorge\n• 16 Wochen bezahlten Mutterschaftsurlaub\n\n## Mehr im Portemonnaie haben\n• Du profitierst von einem branchenüblichen Bruttolohn\n• Tiefe Versicherungsabzüge: Viva Luzern übernimmt einen Grossteil des Pensionskassen-Beitrags und die Krankentaggeld-Versicherung\n• 30% Vergünstigung auf das Essen in den Restaurants von Viva Luzern\n• Ein kostenloses Heissgetränk pro Tag\n• Zulagen für Nacht-, Wochenend- und Feiertagsarbeit\n• Besondere Familienzulage von CHF 300 pro Monat\n• CHF 1'000 für eine erfolgreiche Job-Vermittlung\n• Lernende und Studierende erhalten CHF 200.00 für den Kauf eines Laptops\n\n## Von Sonderkonditionen profitieren\nBei Viva Luzern profitierst du von über 300 Vergünstigungen und...\n• fährst günstiger in die Ferien\n• bezahlst weniger für Kleider und Schuhe\n• beziehst bekannte Markenartikel zu Vorzugskonditionen\n• geniesst unzählige Freizeitangebote zu besten Preisen\n\n## Viva Luzern Eichhof\nDrei Häuser am Fuss des Sonnenbergs bieten Wohn- und Lebensraum für rund 190 Bewohnerinnen und Bewohner. Eingebettet in eine grosszügige Parklandschaft mit Blumen und Kleintierzoo, ist der Viva Luzern Eichhof ein zentrumsnaher Ort der Begegnung fernab städtischer Hektik.\nErfahre mehr über Viva Luzern Eichhof\n\n## Viva Luzern AG\nLebensfreude ist keine Frage des Alters, sondern der Lebensqualität. Genau das bietet Viva Luzern ihren 850 Bewohnenden in den sechs Alterszentren und bei Wohnen mit Dienstleistungen in der Stadt Luzern. Viva Luzern ist die führende Anbieterin von Langzeitpflege in der Zentralschweiz.",
+      "description": "Aufgaben:\n• Sicherstellen einer fachgerechten Pflege und Betreuung für die Bewohnenden\n\n• Erkennen der individuellen Bedürfnisse der Bewohnenden und Mitarbeit beim Pflegeprozesses\n\n• Ansprechperson für die Bewohnerinnen und Bewohner und deren Angehörige sein\n\n• Dokumentation der erbrachten pflegerischen Leistungen\n\n• Durchführen von medizinaltechnischen Verrichtungen gemäss Verordnung und auf Delegation der Fachperson HF\n\n• Fachliche Begleitung, Unterstützung und Beratung von Studierenden und Lernenden\n\nAnforderungen:\n• Abgeschlossene Ausbildung als Fachfrau/-mann Gesundheit EFZ\n\n• Dienstleistungs- und Kundenorientierung\n\n• Erfahrung in der Langzeitpflege und die Bereitschaft, dich spezifisch weiterzubilden\n\n• Lösungsorientierte und prozessbezogene Arbeitsweise\n\n• Belastbarkeit und Flexibilität\n\nWir bieten:\n• Grosszügige Beteiligung an externen Aus- und Weiterbildungen\n\n• Umfangreiches internes Weiterbildungsangebot\n\n• Individuelle Beratung bei der Laufbahnplanung",
       "descriptionByLocale": {
         "it": "tempo di accesso 80-100 %\nLuogo Viva Luzern Eichhof\ncalendario oggi perpetuo\n\n## I vostri compiti principali sono:\n• Assicurare una corretta cura e cura per i residenti\n• Riconoscere le esigenze individuali dei residenti e partecipare al processo di cura\n• Responsabile dei residenti e dei loro parenti\n• Documentazione dei servizi di allattamento\n• Esecuzione di procedure mediche-tecniche secondo la regolamentazione e sulla delegazione dello specialista HF\n• Supporto professionale, supporto e consulenza per studenti e studenti\n\n## Hai finito\n• Formazione completa come specialista in salute EFZ\n• Servizio e orientamento al cliente\n• Esperienza nella cura a lungo termine e la volontà di sviluppare specificamente\n• Metodi di lavoro orientati alla soluzione e legati al processo\n• Resilienza e flessibilità\nVi offriamo\n\n## Essere ben addestrato\n• Partecipazione genetica all'istruzione e alla formazione esterna\n• Ampia offerta di formazione interna\n• Consigli di pianificazione della carriera individuale\n\n## Godetevi il tempo libero\n• Almeno 25 giorni di vacanza (da 50 anni di età 30 e da 60 anni 33 giorni)\n• 15 giorni\n• 30 minuti di pausa pagata per giorno lavorativo completo\n• Per i dipendenti in abbigliamento professionale 15 minuti pagati che cambiano tempo al giorno lavorativo\n• L'orario è min. Quattro settimane di anticipo\n• Possibilità di progettare il vostro roster voi stessi come un pool di personale dipendente\n• 20 giorni lavorativi di congedo di paternità pagato o per altri genitori o adozione\n• Possibilità di congedo non retribuito\n• congedo supplementare da 10 anni di servizio ogni 5 anni\n\n## Rimani sano\n• Attività di promozione della salute, di sicurezza e di protezione della salute sul lavoro\n• Consulenza gratuita per difficoltà finanziarie, sociali, personali o altre\n\n## Ben assicurati\n• In caso di incidente e malattia prosecuzione salariale al 100% fino a 730 giorni\n• Prestazioni previdenziali\n• 16 settimane di congedo di maternità retribuito\n\n## Avere di più nel portafoglio\n• Lei beneficia di uno standard industriale salario lordo\n• Detrazioni assicurative profonde: Viva Lucerna occupa una gran parte del contributo del fondo pensionistico e dell'assicurazione malattia\n• 30% di sconto sul cibo nei ristoranti di Viva Lucerne\n• Una bevanda calda gratuita al giorno\n• Notte, fine settimana e ferie pubbliche\n• Indennità speciale di CHF 300 al mese\n• CHF 1.000 per un posto di lavoro di successo\n• Gli studenti e gli studenti ricevono CHF 200.00 per l'acquisto di un laptop\n\n## Vantaggio di condizioni speciali\nA Viva Lucerne si beneficiano di oltre 300 perks e...\n• Più economico per le vacanze\n• Pagare meno per vestiti e scarpe\n• acquisti ben noti prodotti di marca su termini preferenziali\n• Godetevi innumerevoli offerte per il tempo libero ai migliori prezzi\n\n## Viva Luzern Eichhof\nTre case ai piedi del Sonnenberg offrono spazio vitale per circa 190 residenti. Immerso in un ampio parco con fiori e piccolo zoo di animali, il Viva Lucerna Eichhof è un luogo centrale di incontro lontano dal trambusto urbano.\nScopri di più su Viva Lucerne Eichhof\n\n## Viva Luzern AG\nLa gioia della vita non è una questione di età, ma di qualità della vita. Questo è esattamente ciò che Viva Lucerne offre ai suoi 850 residenti nei sei centri di età e a vivere con servizi nella città di Lucerna. Viva Lucerna è il fornitore leader di cure a lungo termine nella Svizzera centrale.",
         "en": "access time 80-100 %\nplace Viva Luzern Eichhof\ncalendar today perpetual\n\n## Your main tasks are\n• Ensure proper care and care for residents\n• Recognizing the individual needs of residents and participating in the care process\n• Responsible for the residents and their relatives\n• Documentation of nursing services provided\n• Performing medical-technical procedures according to regulation and on delegation of the specialist HF\n• Professional support, support and advice for students and learners\n\n## You have over\n• Completed training as a specialist in health EFZ\n• Service and customer orientation\n• Experience in long-term care and the willingness to develop specifically\n• Solution-oriented and process-related working methods\n• Resilience and flexibility\nWe offer you\n\n## Be well trained\n• Generous participation in external education and training\n• Extensive internal training offer\n• Individual career planning advice\n\n## Enjoy free time\n• At least 25 days of holiday (from 50 years of age 30 and from 60 years of age 33 days)\n• 15 paid holidays\n• 30 minutes paid break per full working day\n• For employees in professional clothing 15 minutes paid changing time per working day\n• Schedule is min. Four weeks in advance\n• Possibility to design your roster yourself as an employee staff pool\n• 20 working days of paid paternity leave or for other parents or adoption\n• Possibility of unpaid leave\n• Additional leave from 10 years of service every 5 years\n\n## Stay healthy\n• Targeted health promotion, occupational safety and health protection activities\n• Free advice for financial, social, personal or other difficulties\n\n## Well-insured\n• In case of accident and illness 100% wage continuation up to 730 days\n• Above-average occupational pension benefits\n• 16 weeks of paid maternity leave\n\n## Have more in your wallet\n• You benefit from an industry standard gross wage\n• Deep insurance deductions: Viva Lucerne takes over a large part of the pension fund contribution and the sickness allowance insurance\n• 30% discount on food in the restaurants of Viva Lucerne\n• One free hot drink per day\n• Night, weekend and public holiday allowances\n• Special family allowance of CHF 300 per month\n• CHF 1,000 for a successful job placement\n• Learners and students receive CHF 200.00 for the purchase of a laptop\n\n## Benefit from special conditions\nAt Viva Lucerne you benefit from over 300 perks and...\n• Get cheaper on holidays\n• Pay less for clothes and shoes\n• purchases well-known branded products on preferential terms\n• Enjoy countless leisure offers at the best prices\n\n## Viva Luzern Eichhof\nThree houses at the foot of the Sonnenberg offer living space for around 190 residents. Nestled in a spacious parkland with flowers and small animal zoo, the Viva Lucerne Eichhof is a central place of encounter far away from urban hustle and bustle.\nLearn more about Viva Lucerne Eichhof\n\n## Viva Luzern AG\nThe joy of life is not a question of age, but of quality of life. This is exactly what Viva Lucerne offers its 850 residents in the six age centers and in living with services in the city of Lucerne. Viva Lucerne is the leading provider of long-term care in Central Switzerland.",
-        "de": "access_time 80-100%\nplace Viva Luzern Eichhof\ncalendar_today unbefristet\n\n## Deine Hauptaufgaben sind\n• Sicherstellen einer fachgerechten Pflege und Betreuung für die Bewohnenden\n• Erkennen der individuellen Bedürfnisse der Bewohnenden und Mitarbeit beim Pflegeprozesses\n• Ansprechperson für die Bewohnerinnen und Bewohner und deren Angehörige sein\n• Dokumentation der erbrachten pflegerischen Leistungen\n• Durchführen von medizinaltechnischen Verrichtungen gemäss Verordnung und auf Delegation der Fachperson HF\n• Fachliche Begleitung, Unterstützung und Beratung von Studierenden und Lernenden\n\n## Du verfügst über\n• Abgeschlossene Ausbildung als Fachfrau/-mann Gesundheit EFZ\n• Dienstleistungs- und Kundenorientierung\n• Erfahrung in der Langzeitpflege und die Bereitschaft, dich spezifisch weiterzubilden\n• Lösungsorientierte und prozessbezogene Arbeitsweise\n• Belastbarkeit und Flexibilität\nWir bieten dir\n\n## Bestens ausgebildet sein\n• Grosszügige Beteiligung an externen Aus- und Weiterbildungen\n• Umfangreiches internes Weiterbildungsangebot\n• Individuelle Beratung bei der Laufbahnplanung\n\n## Freizeit geniessen\n• Mindestens 25 Tage Ferien (ab 50 Jahren 30 und ab 60 Jahren 33 Tage)\n• 15 bezahlte Feiertage\n• 30 Minuten bezahlte Pause pro ganzen Arbeitstag\n• Für Mitarbeitende in Berufskleidung 15 Minuten bezahlte Umkleidezeit pro Arbeitstag\n• Dienstplan ist mind. vier Wochen im Voraus bekannt\n• Möglichkeit deinen Dienstplan als Mitarbeitende Personalpool selbst zu gestalten\n• 20 Arbeitstage bezahlter Vaterschaftsurlaub bzw. für anderen Elternteil oder bei Adoption\n• Möglichkeit unbezahlter Urlaub\n• Zusätzliche Ferientage ab 10 Dienstjahren alle 5 Jahre\n\n## Gesund bleiben\n• Gezielte Aktivitäten zur Gesundheitsförderung, der Arbeitssicherheit und dem Gesundheitsschutz\n• Kostenlose Beratung bei finanziellen, sozialen, persönlichen oder anderen Schwierigkeiten\n\n## Gut versichert sein\n• Bei Unfall und Krankheit 100% Lohnfortzahlung bis zu 730 Tagen\n• Überdurchschnittliche Leistungen in der beruflichen Vorsorge\n• 16 Wochen bezahlten Mutterschaftsurlaub\n\n## Mehr im Portemonnaie haben\n• Du profitierst von einem branchenüblichen Bruttolohn\n• Tiefe Versicherungsabzüge: Viva Luzern übernimmt einen Grossteil des Pensionskassen-Beitrags und die Krankentaggeld-Versicherung\n• 30% Vergünstigung auf das Essen in den Restaurants von Viva Luzern\n• Ein kostenloses Heissgetränk pro Tag\n• Zulagen für Nacht-, Wochenend- und Feiertagsarbeit\n• Besondere Familienzulage von CHF 300 pro Monat\n• CHF 1'000 für eine erfolgreiche Job-Vermittlung\n• Lernende und Studierende erhalten CHF 200.00 für den Kauf eines Laptops\n\n## Von Sonderkonditionen profitieren\nBei Viva Luzern profitierst du von über 300 Vergünstigungen und...\n• fährst günstiger in die Ferien\n• bezahlst weniger für Kleider und Schuhe\n• beziehst bekannte Markenartikel zu Vorzugskonditionen\n• geniesst unzählige Freizeitangebote zu besten Preisen\n\n## Viva Luzern Eichhof\nDrei Häuser am Fuss des Sonnenbergs bieten Wohn- und Lebensraum für rund 190 Bewohnerinnen und Bewohner. Eingebettet in eine grosszügige Parklandschaft mit Blumen und Kleintierzoo, ist der Viva Luzern Eichhof ein zentrumsnaher Ort der Begegnung fernab städtischer Hektik.\nErfahre mehr über Viva Luzern Eichhof\n\n## Viva Luzern AG\nLebensfreude ist keine Frage des Alters, sondern der Lebensqualität. Genau das bietet Viva Luzern ihren 850 Bewohnenden in den sechs Alterszentren und bei Wohnen mit Dienstleistungen in der Stadt Luzern. Viva Luzern ist die führende Anbieterin von Langzeitpflege in der Zentralschweiz.",
+        "de": "Aufgaben:\n• Sicherstellen einer fachgerechten Pflege und Betreuung für die Bewohnenden\n\n• Erkennen der individuellen Bedürfnisse der Bewohnenden und Mitarbeit beim Pflegeprozesses\n\n• Ansprechperson für die Bewohnerinnen und Bewohner und deren Angehörige sein\n\n• Dokumentation der erbrachten pflegerischen Leistungen\n\n• Durchführen von medizinaltechnischen Verrichtungen gemäss Verordnung und auf Delegation der Fachperson HF\n\n• Fachliche Begleitung, Unterstützung und Beratung von Studierenden und Lernenden\n\nAnforderungen:\n• Abgeschlossene Ausbildung als Fachfrau/-mann Gesundheit EFZ\n\n• Dienstleistungs- und Kundenorientierung\n\n• Erfahrung in der Langzeitpflege und die Bereitschaft, dich spezifisch weiterzubilden\n\n• Lösungsorientierte und prozessbezogene Arbeitsweise\n\n• Belastbarkeit und Flexibilität\n\nWir bieten:\n• Grosszügige Beteiligung an externen Aus- und Weiterbildungen\n\n• Umfangreiches internes Weiterbildungsangebot\n\n• Individuelle Beratung bei der Laufbahnplanung",
         "fr": "temps d'accès 80-100 %\nlieu Viva Luzern Eichhof\ncalendrier aujourd'hui perpétuel\n\n## Vos principales tâches sont :\n• Assurer des soins appropriés aux résidents\n• Reconnaître les besoins individuels des résidents et participer au processus de prise en charge\n• Responsable des résidents et de leurs proches\n• Documentation des services infirmiers fournis\n• Effectuer des procédures médico-techniques conformément à la réglementation et à la délégation du spécialiste HF\n• Soutien professionnel, soutien et conseils aux étudiants et aux apprenants\n\n## Vous avez fini\n• Formation complète en tant que spécialiste de la santé EFZ\n• Service et orientation client\n• Expérience des soins de longue durée et volonté de se développer\n• Méthodes de travail axées sur les solutions et les processus\n• Résilience et flexibilité\nNous vous offrons\n\n## Être bien entraîné\n• Participation généreuse à l'éducation et à la formation externes\n• Une vaste offre de formation interne\n• Conseils individuels en matière de planification de carrière\n\n## Profitez du temps libre\n• Au moins 25 jours de vacances (à partir de 50 ans 30 et à partir de 60 ans 33 jours)\n• 15 jours fériés payés\n• 30 minutes de pause rémunérée par journée de travail complète\n• Pour les employés en vêtements professionnels 15 minutes rémunérées temps de changement par jour ouvrable\n• L'horaire est min. Quatre semaines à l'avance\n• Possibilité de concevoir votre équipe comme un bassin d'employés\n• 20 jours ouvrables de congé de paternité payé ou pour les autres parents ou adoption\n• Possibilité de congé non rémunéré\n• Congé supplémentaire de 10 ans de service tous les 5 ans\n\n## Restez en bonne santé\n• Promotion de la santé ciblée, sécurité au travail et protection de la santé\n• Conseil gratuit pour les difficultés financières, sociales, personnelles ou autres\n\n## Bien assuré\n• En cas d'accident et de maladie 100% salaire continu jusqu'à 730 jours\n• Prestations professionnelles supérieures à la moyenne\n• 16 semaines de congé de maternité payé\n\n## Ayez plus dans votre portefeuille\n• Vous bénéficiez d'un salaire brut standard de l'industrie\n• Déductions d'assurance importantes: Viva Lucerne reprend une grande partie de la cotisation de la caisse de retraite et de l'assurance maladie\n• 30% de réduction sur la nourriture dans les restaurants de Viva Lucerne\n• Une boisson chaude gratuite par jour\n• Indemnités de nuit, de week-end et de jours fériés\n• Allocation familiale spéciale de CHF 300 par mois\n• 1 000 CHF pour un placement réussi\n• Les apprenants et les étudiants reçoivent CHF 200,00 pour l'achat d'un ordinateur portable\n\n## Bénéficiez de conditions spéciales\nChez Viva Lucerne vous bénéficiez de plus de 300 avantages et...\n• Obtenez moins cher pendant les vacances\n• Payez moins pour les vêtements et les chaussures\n• achète des produits de marque bien connus à des conditions préférentielles\n• Profitez d'innombrables offres de loisirs aux meilleurs prix\n\n## Viva Luzern Eichhof\nTrois maisons au pied du Sonnenberg offrent un espace de vie à environ 190 résidents. Niché dans un parc spacieux avec des fleurs et un petit zoo animalier, le Viva Lucerne Eichhof est un endroit central de rencontre loin de l'agitation urbaine.\nEn savoir plus sur Viva Lucerne Eichhof\n\n## Viva Luzern AG\nLa joie de vivre n'est pas une question d'âge, mais de qualité de vie. C'est exactement ce que Viva Lucerne offre à ses 850 résidents dans les centres de six ans et en vivant avec des services dans la ville de Lucerne. Viva Lucerne est la principale prestataire de soins de longue durée en Suisse centrale."
       },
+      "needsRetranslation": true,
       "location": "Luzern",
       "canton": "LU",
       "url": "https://jobs.vivaluzern.ch/offene-stellen/fachfrau-mann-gesundheit-efz/e190e5d0-e970-4a27-92e4-c8a53f587b03",
       "source": "Viva Luzern Dedicated Parser (Prospective medium 1002590)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:30.986Z",
+      "crawledAt": "2026-12-24T09:01:23.429Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1272,16 +1273,16 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:37:40.021Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -1300,7 +1301,7 @@
         "checkedAt": "2026-11-09T15:43:05.500Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-20T21:01:30.986Z",
+      "validThrough": "2027-02-20T09:01:23.429Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1335,7 +1336,7 @@
       "url": "https://jobs.vivaluzern.ch/offene-stellen/mitarbeiter-in-wohnbereichsgastronomie-im-abendservice/62868e15-4bc9-4a9d-bd54-0b9083540e27",
       "source": "Viva Luzern Dedicated Parser (Prospective medium 1002590)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:30.984Z",
+      "crawledAt": "2026-12-24T09:01:23.427Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1370,16 +1371,16 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:37:40.018Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -1398,7 +1399,7 @@
         "checkedAt": "2026-11-09T15:43:05.500Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-20T21:01:30.984Z",
+      "validThrough": "2027-02-20T09:01:23.427Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1433,7 +1434,7 @@
       "url": "https://jobs.vivaluzern.ch/offene-stellen/pflegefachfrau-mann-hf-oder-fachfrau-mann-gesundheit-efz-im-nachtdienst/6d0fe6ae-81a5-4704-9267-25382f53ca73",
       "source": "Viva Luzern Dedicated Parser (Prospective medium 1002590)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:30.983Z",
+      "crawledAt": "2026-12-24T09:01:23.425Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1468,16 +1469,16 @@
         ]
       },
       "firstSeenAt": "2026-10-05T09:16:58.486Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -1496,7 +1497,7 @@
         "checkedAt": "2026-11-09T15:43:05.500Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:30.983Z",
+      "validThrough": "2027-01-23T09:01:23.425Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1518,11 +1519,11 @@
         "de": "Teamleiter/in Betreuung und Pflege 100%",
         "fr": "Chef d'équipe Soins et soins infirmiers à 100 %"
       },
-      "description": "Aufgaben:\n• Führung des Pflegeteams mit 36 Bewohnenden\n\n• Professionelle wie auch herzliche Betreuung und Pflege der Bewohnenden mit Einbezug der Angehörigen\n\n• Interprofessionelle Zusammenarbeit mit allen in der Betreuung und Pflege eingebundenen Stellen\n\n• Verantwortung für den Pflegeprozess\n\n• Fachliche Unterstützung und Beratung der Mitarbeitenden, Lernenden und Studierenden\n\nAnforderungen:\n• Ausbildung als Pflegefachfrau/-mann HF (DN II, AKP)\n\n• Berufs- und Führungserfahrung in der Langzeitpflege\n\n• Selbständige, kreative, lösungsorientierte und prozessbezogene Arbeitsweise\n\n• Freude an der Arbeit mit Menschen mit unterschiedlichem Pflege- und Betreuungsbedarf\n\n• Hohe Sozialkompetenz, Geduld und Empathie\n\nWir bieten:\n• Grosszügige Beteiligung an externen Aus- und Weiterbildungen\n\n• Umfangreiches internes Weiterbildungsangebot\n\n• Individuelle Beratung bei der Laufbahnplanung",
+      "description": "access_time 100%\nplace Viva Luzern Dreilinden\ncalendar_today Unbefristet\n\n## Deine Hauptaufgaben sind\n• Führung des Pflegeteams mit 36 Bewohnenden\n• Professionelle wie auch herzliche Betreuung und Pflege der Bewohnenden mit Einbezug der Angehörigen\n• Interprofessionelle Zusammenarbeit mit allen in der Betreuung und Pflege eingebundenen Stellen\n• Verantwortung für den Pflegeprozess\n• Fachliche Unterstützung und Beratung der Mitarbeitenden, Lernenden und Studierenden\n\n## Du verfügst über\n• Ausbildung als Pflegefachfrau/-mann HF (DN II, AKP)\n• Berufs- und Führungserfahrung in der Langzeitpflege\n• Selbständige, kreative, lösungsorientierte und prozessbezogene Arbeitsweise\n• Freude an der Arbeit mit Menschen mit unterschiedlichem Pflege- und Betreuungsbedarf\n• Hohe Sozialkompetenz, Geduld und Empathie\nWir bieten dir\n\n## Bestens ausgebildet sein\n• Grosszügige Beteiligung an externen Aus- und Weiterbildungen\n• Umfangreiches internes Weiterbildungsangebot\n• Individuelle Beratung bei der Laufbahnplanung\n\n## Freizeit geniessen\n• Mindestens 25 Tage Ferien (ab 50 Jahren 30 und ab 60 Jahren 33 Tage)\n• 15 bezahlte Feiertage\n• 30 Minuten bezahlte Pause pro ganzen Arbeitstag\n• Für Mitarbeitende in Berufskleidung 15 Minuten bezahlte Umkleidezeit pro Arbeitstag\n• Dienstplan ist mind. vier Wochen im Voraus bekannt\n• Möglichkeit deinen Dienstplan als Mitarbeitende Personalpool selbst zu gestalten\n• 20 Arbeitstage bezahlter Vaterschaftsurlaub bzw. für anderen Elternteil oder bei Adoption\n• Möglichkeit unbezahlter Urlaub\n• Zusätzliche Ferientage ab 10 Dienstjahren alle 5 Jahre\n\n## Gesund bleiben\n• Gezielte Aktivitäten zur Gesundheitsförderung, der Arbeitssicherheit und dem Gesundheitsschutz\n• Kostenlose Beratung bei finanziellen, sozialen, persönlichen oder anderen Schwierigkeiten\n\n## Gut versichert sein\n• Bei Unfall und Krankheit 100% Lohnfortzahlung bis zu 730 Tagen\n• Überdurchschnittliche Leistungen in der beruflichen Vorsorge\n• 16 Wochen bezahlten Mutterschaftsurlaub\n\n## Mehr im Portemonnaie haben\n• Du profitierst von einem branchenüblichen Bruttolohn\n• Tiefe Versicherungsabzüge: Viva Luzern übernimmt einen Grossteil des Pensionskassen-Beitrags und die Krankentaggeld-Versicherung\n• 30% Vergünstigung auf das Essen in den Restaurants von Viva Luzern\n• Ein kostenloses Heissgetränk pro Tag\n• Zulagen für Nacht-, Wochenend- und Feiertagsarbeit\n• Besondere Familienzulage von CHF 300 pro Monat\n• CHF 1'000 für eine erfolgreiche Job-Vermittlung\n• Lernende und Studierende erhalten CHF 200.00 für den Kauf eines Laptops\n\n## Von Sonderkonditionen profitieren\nBei Viva Luzern profitierst du von über 300 Vergünstigungen und...\n• fährst günstiger in die Ferien\n• bezahlst weniger für Kleider und Schuhe\n• beziehst bekannte Markenartikel zu Vorzugskonditionen\n• geniesst unzählige Freizeitangebote zu besten Preisen\n\n## Viva Luzern Dreilinden\nVier Häuser mit prachtvollem Blick auf See und Berge bieten ein vielseitiges Wohnangebot für 202 Bewohnerinnen. Abwechslungsreiche Veranstaltungen, eine vielfältige Gastronomie und eine herzliche Atmosphäre zeichnen den Ort im ruhigen Wohnquartier aus.\nErfahre mehr über Viva Luzern Dreilinden\n\n## Viva Luzern AG\nLebensfreude ist keine Frage des Alters, sondern der Lebensqualität. Genau das bietet Viva Luzern ihren 850 Bewohnenden in den sechs Alterszentren und bei Wohnen mit Dienstleistungen in der Stadt Luzern. Viva Luzern ist die führende Anbieterin von Langzeitpflege in der Zentralschweiz.",
       "descriptionByLocale": {
         "it": "tempo di accesso 100%\nLuogo Viva Lucerna Dreilinden\ncalendario oggi illimitato\n\n## I vostri compiti principali sono:\n• Leadership del team di assistenza con 36 residenti\n• Professionale così come la cura sentita e la cura dei residenti con il coinvolgimento dei parenti\n• Cooperazione interprofessionale con tutti gli organismi coinvolti nella cura e nel sostegno\n• Responsabilità per il processo di cura\n• Supporto professionale e consulenza per dipendenti, studenti e studenti\n\n## Hai finito\n• Formazione come infermiera HF (DN II, AKP)\n• Esperienza professionale e manageriale nella cura a lungo termine\n• Metodi di lavoro indipendenti, creativi, orientati alla soluzione e legati al processo\n• Godetevi il lavoro con persone con diverse esigenze di cura e cura\n• Alta capacità sociale, pazienza ed empatia\nVi offriamo\n\n## Essere ben addestrato\n• Partecipazione genetica all'istruzione e alla formazione esterna\n• Ampia offerta di formazione interna\n• Consigli di pianificazione della carriera individuale\n\n## Godetevi il tempo libero\n• Almeno 25 giorni di vacanza (da 50 anni di età 30 e da 60 anni 33 giorni)\n• 15 giorni\n• 30 minuti di pausa pagata per giorno lavorativo completo\n• Per i dipendenti in abbigliamento professionale 15 minuti pagati che cambiano tempo al giorno lavorativo\n• L'orario è min. Quattro settimane di anticipo\n• Possibilità di progettare il vostro roster voi stessi come un pool di personale dipendente\n• 20 giorni lavorativi di congedo di paternità pagato o per altri genitori o adozione\n• Possibilità di congedo non retribuito\n• congedo supplementare da 10 anni di servizio ogni 5 anni\n\n## Soggiornare sano\n• Attività di promozione della salute, sicurezza e protezione della salute\n• Consulenza gratuita per difficoltà finanziarie, sociali, personali o altre\n\n## Ben assicurati\n• In caso di incidente e malattia prosecuzione salariale al 100% fino a 730 giorni\n• Prestazioni previdenziali\n• 16 settimane di congedo di maternità retribuito\n\n## Di più nel portafoglio\n• Lei beneficia di uno standard industriale salario lordo\n• Detrazioni assicurative profonde: Viva Lucerna occupa una gran parte del contributo del fondo pensione e dell'assicurazione malattia\n• 30% di sconto sul cibo nei ristoranti di Viva Lucerne\n• Una bevanda calda gratuita al giorno\n• Notte, fine settimana e ferie pubbliche\n• Assegno familiare speciale di CHF 300 al mese\n• CHF 1'000 per un posto di lavoro di successo\n• Gli studenti e gli studenti ricevono CHF 200.00 per l'acquisto di un laptop\n\n## Vantaggio di condizioni speciali\nA Viva Lucerne si beneficia di oltre 300 perks e...\n• Più economico per le vacanze\n• Pagare meno per vestiti e scarpe\n• acquisti ben noti prodotti di marca su termini preferenziali\n• Godetevi innumerevoli offerte per il tempo libero ai migliori prezzi\n\n## Viva Lucerna Dreilinden\nQuattro case con magnifica vista sul lago e sulle montagne offrono una vasta gamma di opzioni residenziali per 202 residenti. Vari eventi, una gastronomia e un'atmosfera calda caratterizzano il luogo nel tranquillo quartiere residenziale.\nScopri di più su Viva Lucerne Dreilinden\n\n## Viva Luzern AG\nLa gioia della vita non è una questione di età, ma di qualità della vita. Questo è esattamente ciò che Viva Lucerne offre ai suoi 850 residenti nei sei centri di età e a vivere con servizi nella città di Lucerna. Viva Lucerna è il fornitore leader di cure a lungo termine nella Svizzera centrale.",
         "en": "access time 100%\nplace Viva Lucerne Dreilinden\ncalendar today Unlimited\n\n## Your main tasks are\n• Leadership of the care team with 36 residents\n• Professional as well as heartfelt care and care of residents with the involvement of relatives\n• Interprofessional cooperation with all bodies involved in care and support\n• Responsibility for the care process\n• Professional support and advice for employees, learners and students\n\n## You have over\n• Training as a nurse HF (DN II, AKP)\n• Professional and managerial experience in long-term care\n• Independent, creative, solution-oriented and process-related working methods\n• Enjoy working with people with different care and care needs\n• High social skills, patience and empathy\nWe offer you\n\n## Be well trained\n• Generous participation in external education and training\n• Extensive internal training offer\n• Individual career planning advice\n\n## Enjoy free time\n• At least 25 days of holiday (from 50 years of age 30 and from 60 years of age 33 days)\n• 15 paid holidays\n• 30 minutes paid break per full working day\n• For employees in professional clothing 15 minutes paid changing time per working day\n• Schedule is min. Four weeks in advance\n• Possibility to design your roster yourself as an employee staff pool\n• 20 working days of paid paternity leave or for other parents or adoption\n• Possibility of unpaid leave\n• Additional leave from 10 years of service every 5 years\n\n## Staying healthy\n• Targeted health promotion, occupational safety and health protection activities\n• Free advice for financial, social, personal or other difficulties\n\n## Well-insured\n• In case of accident and illness 100% wage continuation up to 730 days\n• Above-average occupational pension benefits\n• 16 weeks of paid maternity leave\n\n## Have more in your wallet\n• You benefit from an industry standard gross wage\n• Deep insurance deductions: Viva Lucerne takes over a large part of the pension fund contribution and the sickness allowance insurance\n• 30% discount on food in the restaurants of Viva Lucerne\n• One free hot drink per day\n• Night, weekend and public holiday allowances\n• Special family allowance of CHF 300 per month\n• CHF 1'000 for a successful job placement\n• Learners and students receive CHF 200.00 for the purchase of a laptop\n\n## Benefit from special conditions\nAt Viva Lucerne you benefit from over 300 perks and...\n• Get cheaper on holidays\n• Pay less for clothes and shoes\n• purchases well-known branded products on preferential terms\n• Enjoy countless leisure offers at the best prices\n\n## Viva Lucerne Dreilinden\nFour houses with magnificent views of the lake and mountains offer a wide range of residential options for 202 residents. Varied events, a diverse gastronomy and a warm atmosphere characterize the place in the quiet residential quarter.\nLearn more about Viva Lucerne Dreilinden\n\n## Viva Luzern AG\nThe joy of life is not a question of age, but of quality of life. This is exactly what Viva Lucerne offers its 850 residents in the six age centers and in living with services in the city of Lucerne. Viva Lucerne is the leading provider of long-term care in Central Switzerland.",
-        "de": "Aufgaben:\n• Führung des Pflegeteams mit 36 Bewohnenden\n\n• Professionelle wie auch herzliche Betreuung und Pflege der Bewohnenden mit Einbezug der Angehörigen\n\n• Interprofessionelle Zusammenarbeit mit allen in der Betreuung und Pflege eingebundenen Stellen\n\n• Verantwortung für den Pflegeprozess\n\n• Fachliche Unterstützung und Beratung der Mitarbeitenden, Lernenden und Studierenden\n\nAnforderungen:\n• Ausbildung als Pflegefachfrau/-mann HF (DN II, AKP)\n\n• Berufs- und Führungserfahrung in der Langzeitpflege\n\n• Selbständige, kreative, lösungsorientierte und prozessbezogene Arbeitsweise\n\n• Freude an der Arbeit mit Menschen mit unterschiedlichem Pflege- und Betreuungsbedarf\n\n• Hohe Sozialkompetenz, Geduld und Empathie\n\nWir bieten:\n• Grosszügige Beteiligung an externen Aus- und Weiterbildungen\n\n• Umfangreiches internes Weiterbildungsangebot\n\n• Individuelle Beratung bei der Laufbahnplanung",
+        "de": "access_time 100%\nplace Viva Luzern Dreilinden\ncalendar_today Unbefristet\n\n## Deine Hauptaufgaben sind\n• Führung des Pflegeteams mit 36 Bewohnenden\n• Professionelle wie auch herzliche Betreuung und Pflege der Bewohnenden mit Einbezug der Angehörigen\n• Interprofessionelle Zusammenarbeit mit allen in der Betreuung und Pflege eingebundenen Stellen\n• Verantwortung für den Pflegeprozess\n• Fachliche Unterstützung und Beratung der Mitarbeitenden, Lernenden und Studierenden\n\n## Du verfügst über\n• Ausbildung als Pflegefachfrau/-mann HF (DN II, AKP)\n• Berufs- und Führungserfahrung in der Langzeitpflege\n• Selbständige, kreative, lösungsorientierte und prozessbezogene Arbeitsweise\n• Freude an der Arbeit mit Menschen mit unterschiedlichem Pflege- und Betreuungsbedarf\n• Hohe Sozialkompetenz, Geduld und Empathie\nWir bieten dir\n\n## Bestens ausgebildet sein\n• Grosszügige Beteiligung an externen Aus- und Weiterbildungen\n• Umfangreiches internes Weiterbildungsangebot\n• Individuelle Beratung bei der Laufbahnplanung\n\n## Freizeit geniessen\n• Mindestens 25 Tage Ferien (ab 50 Jahren 30 und ab 60 Jahren 33 Tage)\n• 15 bezahlte Feiertage\n• 30 Minuten bezahlte Pause pro ganzen Arbeitstag\n• Für Mitarbeitende in Berufskleidung 15 Minuten bezahlte Umkleidezeit pro Arbeitstag\n• Dienstplan ist mind. vier Wochen im Voraus bekannt\n• Möglichkeit deinen Dienstplan als Mitarbeitende Personalpool selbst zu gestalten\n• 20 Arbeitstage bezahlter Vaterschaftsurlaub bzw. für anderen Elternteil oder bei Adoption\n• Möglichkeit unbezahlter Urlaub\n• Zusätzliche Ferientage ab 10 Dienstjahren alle 5 Jahre\n\n## Gesund bleiben\n• Gezielte Aktivitäten zur Gesundheitsförderung, der Arbeitssicherheit und dem Gesundheitsschutz\n• Kostenlose Beratung bei finanziellen, sozialen, persönlichen oder anderen Schwierigkeiten\n\n## Gut versichert sein\n• Bei Unfall und Krankheit 100% Lohnfortzahlung bis zu 730 Tagen\n• Überdurchschnittliche Leistungen in der beruflichen Vorsorge\n• 16 Wochen bezahlten Mutterschaftsurlaub\n\n## Mehr im Portemonnaie haben\n• Du profitierst von einem branchenüblichen Bruttolohn\n• Tiefe Versicherungsabzüge: Viva Luzern übernimmt einen Grossteil des Pensionskassen-Beitrags und die Krankentaggeld-Versicherung\n• 30% Vergünstigung auf das Essen in den Restaurants von Viva Luzern\n• Ein kostenloses Heissgetränk pro Tag\n• Zulagen für Nacht-, Wochenend- und Feiertagsarbeit\n• Besondere Familienzulage von CHF 300 pro Monat\n• CHF 1'000 für eine erfolgreiche Job-Vermittlung\n• Lernende und Studierende erhalten CHF 200.00 für den Kauf eines Laptops\n\n## Von Sonderkonditionen profitieren\nBei Viva Luzern profitierst du von über 300 Vergünstigungen und...\n• fährst günstiger in die Ferien\n• bezahlst weniger für Kleider und Schuhe\n• beziehst bekannte Markenartikel zu Vorzugskonditionen\n• geniesst unzählige Freizeitangebote zu besten Preisen\n\n## Viva Luzern Dreilinden\nVier Häuser mit prachtvollem Blick auf See und Berge bieten ein vielseitiges Wohnangebot für 202 Bewohnerinnen. Abwechslungsreiche Veranstaltungen, eine vielfältige Gastronomie und eine herzliche Atmosphäre zeichnen den Ort im ruhigen Wohnquartier aus.\nErfahre mehr über Viva Luzern Dreilinden\n\n## Viva Luzern AG\nLebensfreude ist keine Frage des Alters, sondern der Lebensqualität. Genau das bietet Viva Luzern ihren 850 Bewohnenden in den sechs Alterszentren und bei Wohnen mit Dienstleistungen in der Stadt Luzern. Viva Luzern ist die führende Anbieterin von Langzeitpflege in der Zentralschweiz.",
         "fr": "temps d'accès 100%\nlieu Viva Lucerne Dreilinden\ncalendrier aujourd'hui Illimité\n\n## Vos principales tâches sont :\n• Leadership de l'équipe de soins avec 36 résidents\n• Soins professionnels et sincères des résidents avec la participation de parents\n• Coopération interprofessionnelle avec tous les organismes impliqués dans les soins et le soutien\n• Responsabilité du processus de prise en charge\n• Soutien et conseils professionnels aux employés, aux apprenants et aux étudiants\n\n## C'est fini\n• Formation comme infirmière HF (DN II, AKP)\n• Expérience professionnelle et de gestion en soins de longue durée\n• Méthodes de travail indépendantes, créatives, axées sur les solutions et liées aux processus\n• Profitez de travailler avec des personnes ayant différents besoins de soins et de soins\n• Compétences sociales élevées, patience et empathie\nNous vous offrons\n\n## Être bien formé\n• Participation généreuse à l'éducation et à la formation externes\n• Une vaste offre de formation interne\n• Conseils individuels en matière de planification de carrière\n\n## Profitez du temps libre\n• Au moins 25 jours de vacances (à partir de 50 ans 30 et à partir de 60 ans 33 jours)\n• 15 jours fériés payés\n• 30 minutes de pause rémunérée par journée de travail complète\n• Pour les employés en vêtements professionnels 15 minutes rémunéré temps de changement par jour ouvrable\n• L'horaire est min. Quatre semaines à l'avance\n• Possibilité de concevoir votre liste comme un bassin d'employés\n• 20 jours ouvrables de congé de paternité payé ou pour d'autres parents ou adoption\n• Possibilité de congé sans solde\n• Congé supplémentaire de 10 ans de service tous les 5 ans\n\n## Rester en bonne santé\n• Promotion de la santé ciblée, sécurité au travail et protection de la santé\n• Conseil gratuit pour les difficultés financières, sociales, personnelles ou autres\n\n## Bien assuré\n• En cas d'accident et de maladie 100% salaire continu jusqu'à 730 jours\n• Prestations professionnelles supérieures à la moyenne\n• 16 semaines de congé de maternité payé\n\n## Ayez plus dans votre portefeuille\n• Vous bénéficiez d'un salaire brut standard de l'industrie\n• Déductions importantes au titre de l'assurance: Viva Lucerne prend en charge une grande partie de la cotisation de la caisse de retraite et de l'assurance maladie\n• 30% de réduction sur la nourriture dans les restaurants de Viva Lucerne\n• Une boisson chaude gratuite par jour\n• Indemnités de nuit, de week-end et de jours fériés\n• Allocation familiale spéciale de CHF 300 par mois\n• CHF 1'000 pour un placement réussi\n• Les apprenants et les étudiants reçoivent CHF 200,00 pour l'achat d'un ordinateur portable\n\n## Bénéficiez de conditions particulières\nChez Viva Lucerne, vous bénéficiez de plus de 300 avantages et...\n• Obtenez moins cher pendant les vacances\n• Payez moins pour les vêtements et les chaussures\n• achète des produits de marque bien connus à des conditions préférentielles\n• Profitez d'innombrables offres de loisirs aux meilleurs prix\n\n## Viva Lucerne Dreilinden\nQuatre maisons avec une vue magnifique sur le lac et les montagnes offrent un large éventail d'options résidentielles pour 202 résidents. Des événements variés, une gastronomie diversifiée et une ambiance chaleureuse caractérisent l'endroit dans le quartier résidentiel calme.\nEn savoir plus sur Viva Lucerne Dreilinden\n\n## Viva Luzern AG\nLa joie de vivre n'est pas une question d'âge, mais de qualité de vie. C'est exactement ce que Viva Lucerne offre à ses 850 résidents dans les centres de six ans et en vivant avec des services dans la ville de Lucerne. Viva Lucerne est la principale prestataire de soins de longue durée en Suisse centrale."
       },
       "needsRetranslation": false,
@@ -1531,7 +1532,7 @@
       "url": "https://jobs.vivaluzern.ch/offene-stellen/teamleiter-in-betreuung-und-pflege/fd8f79b8-ca1f-4e5e-952b-63da72aac07f",
       "source": "Viva Luzern Dedicated Parser (Prospective medium 1002590)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:30.980Z",
+      "crawledAt": "2026-12-24T09:01:23.424Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1566,16 +1567,16 @@
         ]
       },
       "firstSeenAt": "2026-10-05T09:16:58.475Z",
-      "salaryMin": 117000,
-      "salaryMax": 163000,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 163000,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -1594,7 +1595,7 @@
         "checkedAt": "2026-11-09T15:43:05.500Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:30.980Z",
+      "validThrough": "2027-01-23T09:01:23.424Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1616,19 +1617,20 @@
         "de": "Pflegefachfrau/-mann HF Nacht",
         "fr": "Infirmière/infirmier de nuit ES"
       },
-      "description": "Aufgaben:\n• Betreuung und Pflege von Bewohnenden gemäss Pflegeprozess während der Nacht\n\n• Hauptverantwortung im Nachtdienst\n\n• Aktive Mitwirkung bei der interdisziplinären Zusammenarbeit mit allen in der Betreuung und Pflege eingebundenen Stellen\n\n• Dokumentieren und interpretieren der erbrachten pflegerischen Leistungen\n\nAnforderungen:\n• Ausbildung als Pflegefachfrau/-mann HF (DN II, AKP)\n\n• Erfahrung in der Langzeit- oder Demenzpflege und die Bereitschaft, sich spezifisch weiterzubilden\n\n• Belastbarkeit und Flexibilität an ganzen oder halben Tagen zu arbeiten\n\n• Gute Deutschkenntnisse in Wort und Schrift\n\nWir bieten:\n• Grosszügige Beteiligung an externen Aus- und Weiterbildungen\n\n• Umfangreiches internes Weiterbildungsangebot\n\n• Individuelle Beratung bei der Laufbahnplanung",
+      "description": "access_time 50-100%\nplace Viva Luzern Staffelnhof\ncalendar_today befristet bis Juni 2027\n\n## Deine Hauptaufgaben sind\n• Betreuung und Pflege von Bewohnenden gemäss Pflegeprozess während der Nacht\n• Hauptverantwortung im Nachtdienst\n• Aktive Mitwirkung bei der interdisziplinären Zusammenarbeit mit allen in der Betreuung und Pflege eingebundenen Stellen\n• Dokumentieren und interpretieren der erbrachten pflegerischen Leistungen\n\n## Du verfügst über\n• Ausbildung als Pflegefachfrau/-mann HF (DN II, AKP)\n• Erfahrung in der Langzeit- oder Demenzpflege und die Bereitschaft, sich spezifisch weiterzubilden\n• Belastbarkeit und Flexibilität an ganzen oder halben Tagen zu arbeiten\n• Gute Deutschkenntnisse in Wort und Schrift\nWir bieten dir\n\n## Bestens ausgebildet sein\n• Grosszügige Beteiligung an externen Aus- und Weiterbildungen\n• Umfangreiches internes Weiterbildungsangebot\n• Individuelle Beratung bei der Laufbahnplanung\n\n## Freizeit geniessen\n• Mindestens 25 Tage Ferien (ab 50 Jahren 30 und ab 60 Jahren 33 Tage)\n• 15 bezahlte Feiertage\n• 30 Minuten bezahlte Pause pro ganzen Arbeitstag\n• Für Mitarbeitende in Berufskleidung 15 Minuten bezahlte Umkleidezeit pro Arbeitstag\n• Dienstplan ist mind. vier Wochen im Voraus bekannt\n• Möglichkeit deinen Dienstplan als Mitarbeitende Personalpool selbst zu gestalten\n• 20 Arbeitstage bezahlter Vaterschaftsurlaub bzw. für anderen Elternteil oder bei Adoption\n• Möglichkeit unbezahlter Urlaub\n• Zusätzliche Ferientage ab 10 Dienstjahren alle 5 Jahre\n\n## Gesund bleiben\n• Gezielte Aktivitäten zur Gesundheitsförderung, der Arbeitssicherheit und dem Gesundheitsschutz\n• Kostenlose Beratung bei finanziellen, sozialen, persönlichen oder anderen Schwierigkeiten\n\n## Gut versichert sein\n• Bei Unfall und Krankheit 100% Lohnfortzahlung bis zu 730 Tagen\n• Überdurchschnittliche Leistungen in der beruflichen Vorsorge\n• 16 Wochen bezahlten Mutterschaftsurlaub\n\n## Mehr im Portemonnaie haben\n• Du profitierst von einem branchenüblichen Bruttolohn\n• Tiefe Versicherungsabzüge: Viva Luzern übernimmt einen Grossteil des Pensionskassen-Beitrags und die Krankentaggeld-Versicherung\n• 30% Vergünstigung auf das Essen in den Restaurants von Viva Luzern\n• Ein kostenloses Heissgetränk pro Tag\n• Zulagen für Nacht-, Wochenend- und Feiertagsarbeit\n• Besondere Familienzulage von CHF 300 pro Monat\n• CHF 1'000 für eine erfolgreiche Job-Vermittlung\n• Lernende und Studierende erhalten CHF 200.00 für den Kauf eines Laptops\n\n## Von Sonderkonditionen profitieren\nBei Viva Luzern profitierst du von über 300 Vergünstigungen und...\n• fährst günstiger in die Ferien\n• bezahlst weniger für Kleider und Schuhe\n• beziehst bekannte Markenartikel zu Vorzugskonditionen\n• geniesst unzählige Freizeitangebote zu besten Preisen\n\n## Viva Luzern Staffelnhof\nAn sonnenverwöhnter Lage im quirligen Wohnquartier Reussbühl liegt Viva Luzern Staffelnhof. Hier spielen Farben eine wichtige Rolle. Sie stehen symbolisch für Individualität, Energie und Lebensfreude. Die grosszügigen Zimmer erlauben viel Privatsphäre.\nErfahre mehr über Viva Luzern Staffelnhof\n\n## Viva Luzern AG\nLebensfreude ist keine Frage des Alters, sondern der Lebensqualität. Genau das bietet Viva Luzern ihren 850 Bewohnenden in den sechs Alterszentren und bei Wohnen mit Dienstleistungen in der Stadt Luzern. Viva Luzern ist die führende Anbieterin von Langzeitpflege in der Zentralschweiz.",
       "descriptionByLocale": {
         "it": "tempo di accesso 50-100 %\nLuogo Viva Lucerna Staffelnhof\ncalendario oggi di accordo\n\n## I vostri compiti principali sono:\n• Cura e cura dei residenti secondo il processo di cura durante la notte\n• Principale responsabilità per il servizio notturno\n• Partecipazione attiva alla cooperazione interdisciplinare con tutti gli organismi coinvolti nella cura e nel sostegno\n• Documentazione e interpretariato dei servizi di cura forniti\n\n## Hai finito\n• Formazione come infermiera HF (DN II, AKP)\n• Esperienza nella cura a lungo termine o demenza e la volontà di sviluppare specificamente\n• Resilienza e flessibilità di lavoro per interi o mezzo giorni\n• Buona conoscenza del tedesco nelle parole e nella scrittura\nVi offriamo\n\n## Essere ben addestrato\n• Partecipazione genetica all'istruzione esterna e alla formazione\n• Ampia offerta di formazione interna\n• Consigli di pianificazione della carriera individuale\n\n## Godetevi il tempo libero\n• Almeno 25 giorni di vacanza (da 50 anni di età 30 e da 60 anni 33 giorni)\n• 15 giorni\n• 30 minuti di pausa pagata per giorno lavorativo completo\n• Per i dipendenti in abbigliamento professionale 15 minuti pagati che cambiano tempo al giorno lavorativo\n• L'orario è min. Quattro settimane di anticipo\n• Possibilità di progettare il vostro roster voi stessi come un pool di personale dipendente\n• 20 giorni lavorativi di congedo di paternità pagato o per altri genitori o adozione\n• Possibilità di congedo non retribuito\n• congedo supplementare da 10 anni di servizio ogni 5 anni\n\n## Soggiornare sano\n• Attività di promozione della salute, sicurezza e protezione della salute\n• Consulenza gratuita per difficoltà finanziarie, sociali, personali o altre\n\n## Ben assicurati\n• In caso di incidente e malattia prosecuzione salariale al 100% fino a 730 giorni\n• Prestazioni previdenziali\n• 16 settimane di congedo di maternità retribuito\n\n## Di più nel portafoglio\n• Lei beneficia di uno standard industriale salario lordo\n• Detrazioni assicurative profonde: Viva Lucerna occupa una gran parte del contributo del fondo pensione e dell'assicurazione malattia\n• 30% di sconto sul cibo nei ristoranti di Viva Lucerne\n• Una bevanda calda gratuita al giorno\n• Notte, fine settimana e ferie pubbliche\n• Indennità speciale di CHF 300 al mese\n• CHF 1'000 per un posto di lavoro di successo\n• Gli studenti e gli studenti ricevono CHF 200.00 per l'acquisto di un laptop\n\n## Vantaggio di condizioni speciali\nA Viva Lucerna si beneficia di oltre 300 perks e...\n• Più economico per le vacanze\n• Pagare meno per vestiti e scarpe\n• acquisti ben noti prodotti di marca su termini preferenziali\n• Godetevi innumerevoli offerte per il tempo libero ai migliori prezzi\n\n## Viva Lucerna Staffelnhof\nIn posizione soleggiata nel vivace quartiere residenziale di Reussbühl si trova Viva Lucerna Staffelnhof. I colori giocano un ruolo importante qui. Sono simboli di individualità, energia e joie de vivre. Le camere spaziose permettono un sacco di privacy.\nScopri di più su Viva Lucerne Staffelnhof\n\n## Viva Luzern AG\nLa gioia della vita non è una questione di età, ma di qualità della vita. Questo è esattamente ciò che Viva Lucerne offre ai suoi 850 residenti nei sei centri di età e a vivere con servizi nella città di Lucerna. Viva Lucerna è il fornitore leader di cure a lungo termine nella Svizzera centrale.",
         "en": "access time 50-100 %\nplace Viva Lucerne Staffelnhof\ncalendar today by agreement\n\n## Your main tasks are\n• Care and care of residents according to the care process during the night\n• Main responsibility for night service\n• Active participation in interdisciplinary cooperation with all bodies involved in care and support\n• Documenting and interpreting the nursing services provided\n\n## You have over\n• Training as a nurse HF (DN II, AKP)\n• Experience in long-term or dementia care and the willingness to develop specifically\n• Resilience and flexibility to work on whole or half days\n• Good knowledge of German in words and writing\nWe offer you\n\n## Be well trained\n• Generous participation in external education and training\n• Extensive internal training offer\n• Individual career planning advice\n\n## Enjoy free time\n• At least 25 days of holiday (from 50 years of age 30 and from 60 years of age 33 days)\n• 15 paid holidays\n• 30 minutes paid break per full working day\n• For employees in professional clothing 15 minutes paid changing time per working day\n• Schedule is min. Four weeks in advance\n• Possibility to design your roster yourself as an employee staff pool\n• 20 working days of paid paternity leave or for other parents or adoption\n• Possibility of unpaid leave\n• Additional leave from 10 years of service every 5 years\n\n## Staying healthy\n• Targeted health promotion, occupational safety and health protection activities\n• Free advice for financial, social, personal or other difficulties\n\n## Well-insured\n• In case of accident and illness 100% wage continuation up to 730 days\n• Above-average occupational pension benefits\n• 16 weeks of paid maternity leave\n\n## Have more in your wallet\n• You benefit from an industry standard gross wage\n• Deep insurance deductions: Viva Lucerne takes over a large part of the pension fund contribution and the sickness allowance insurance\n• 30% discount on food in the restaurants of Viva Lucerne\n• One free hot drink per day\n• Night, weekend and public holiday allowances\n• Special family allowance of CHF 300 per month\n• CHF 1'000 for a successful job placement\n• Learners and students receive CHF 200.00 for the purchase of a laptop\n\n## Benefit from special conditions\nAt Viva Lucerne you benefit from over 300 perks and...\n• Get cheaper on holidays\n• Pay less for clothes and shoes\n• purchases well-known branded products on preferential terms\n• Enjoy countless leisure offers at the best prices\n\n## Viva Lucerne Staffelnhof\nOn a sun-drenched location in the lively residential district of Reussbühl is Viva Lucerne Staffelnhof. Colors play an important role here. They are symbolic of individuality, energy and joie de vivre. The spacious rooms allow a lot of privacy.\nLearn more about Viva Lucerne Staffelnhof\n\n## Viva Luzern AG\nThe joy of life is not a question of age, but of quality of life. This is exactly what Viva Lucerne offers its 850 residents in the six age centers and in living with services in the city of Lucerne. Viva Lucerne is the leading provider of long-term care in Central Switzerland.",
-        "de": "Aufgaben:\n• Betreuung und Pflege von Bewohnenden gemäss Pflegeprozess während der Nacht\n\n• Hauptverantwortung im Nachtdienst\n\n• Aktive Mitwirkung bei der interdisziplinären Zusammenarbeit mit allen in der Betreuung und Pflege eingebundenen Stellen\n\n• Dokumentieren und interpretieren der erbrachten pflegerischen Leistungen\n\nAnforderungen:\n• Ausbildung als Pflegefachfrau/-mann HF (DN II, AKP)\n\n• Erfahrung in der Langzeit- oder Demenzpflege und die Bereitschaft, sich spezifisch weiterzubilden\n\n• Belastbarkeit und Flexibilität an ganzen oder halben Tagen zu arbeiten\n\n• Gute Deutschkenntnisse in Wort und Schrift\n\nWir bieten:\n• Grosszügige Beteiligung an externen Aus- und Weiterbildungen\n\n• Umfangreiches internes Weiterbildungsangebot\n\n• Individuelle Beratung bei der Laufbahnplanung",
+        "de": "access_time 50-100%\nplace Viva Luzern Staffelnhof\ncalendar_today befristet bis Juni 2027\n\n## Deine Hauptaufgaben sind\n• Betreuung und Pflege von Bewohnenden gemäss Pflegeprozess während der Nacht\n• Hauptverantwortung im Nachtdienst\n• Aktive Mitwirkung bei der interdisziplinären Zusammenarbeit mit allen in der Betreuung und Pflege eingebundenen Stellen\n• Dokumentieren und interpretieren der erbrachten pflegerischen Leistungen\n\n## Du verfügst über\n• Ausbildung als Pflegefachfrau/-mann HF (DN II, AKP)\n• Erfahrung in der Langzeit- oder Demenzpflege und die Bereitschaft, sich spezifisch weiterzubilden\n• Belastbarkeit und Flexibilität an ganzen oder halben Tagen zu arbeiten\n• Gute Deutschkenntnisse in Wort und Schrift\nWir bieten dir\n\n## Bestens ausgebildet sein\n• Grosszügige Beteiligung an externen Aus- und Weiterbildungen\n• Umfangreiches internes Weiterbildungsangebot\n• Individuelle Beratung bei der Laufbahnplanung\n\n## Freizeit geniessen\n• Mindestens 25 Tage Ferien (ab 50 Jahren 30 und ab 60 Jahren 33 Tage)\n• 15 bezahlte Feiertage\n• 30 Minuten bezahlte Pause pro ganzen Arbeitstag\n• Für Mitarbeitende in Berufskleidung 15 Minuten bezahlte Umkleidezeit pro Arbeitstag\n• Dienstplan ist mind. vier Wochen im Voraus bekannt\n• Möglichkeit deinen Dienstplan als Mitarbeitende Personalpool selbst zu gestalten\n• 20 Arbeitstage bezahlter Vaterschaftsurlaub bzw. für anderen Elternteil oder bei Adoption\n• Möglichkeit unbezahlter Urlaub\n• Zusätzliche Ferientage ab 10 Dienstjahren alle 5 Jahre\n\n## Gesund bleiben\n• Gezielte Aktivitäten zur Gesundheitsförderung, der Arbeitssicherheit und dem Gesundheitsschutz\n• Kostenlose Beratung bei finanziellen, sozialen, persönlichen oder anderen Schwierigkeiten\n\n## Gut versichert sein\n• Bei Unfall und Krankheit 100% Lohnfortzahlung bis zu 730 Tagen\n• Überdurchschnittliche Leistungen in der beruflichen Vorsorge\n• 16 Wochen bezahlten Mutterschaftsurlaub\n\n## Mehr im Portemonnaie haben\n• Du profitierst von einem branchenüblichen Bruttolohn\n• Tiefe Versicherungsabzüge: Viva Luzern übernimmt einen Grossteil des Pensionskassen-Beitrags und die Krankentaggeld-Versicherung\n• 30% Vergünstigung auf das Essen in den Restaurants von Viva Luzern\n• Ein kostenloses Heissgetränk pro Tag\n• Zulagen für Nacht-, Wochenend- und Feiertagsarbeit\n• Besondere Familienzulage von CHF 300 pro Monat\n• CHF 1'000 für eine erfolgreiche Job-Vermittlung\n• Lernende und Studierende erhalten CHF 200.00 für den Kauf eines Laptops\n\n## Von Sonderkonditionen profitieren\nBei Viva Luzern profitierst du von über 300 Vergünstigungen und...\n• fährst günstiger in die Ferien\n• bezahlst weniger für Kleider und Schuhe\n• beziehst bekannte Markenartikel zu Vorzugskonditionen\n• geniesst unzählige Freizeitangebote zu besten Preisen\n\n## Viva Luzern Staffelnhof\nAn sonnenverwöhnter Lage im quirligen Wohnquartier Reussbühl liegt Viva Luzern Staffelnhof. Hier spielen Farben eine wichtige Rolle. Sie stehen symbolisch für Individualität, Energie und Lebensfreude. Die grosszügigen Zimmer erlauben viel Privatsphäre.\nErfahre mehr über Viva Luzern Staffelnhof\n\n## Viva Luzern AG\nLebensfreude ist keine Frage des Alters, sondern der Lebensqualität. Genau das bietet Viva Luzern ihren 850 Bewohnenden in den sechs Alterszentren und bei Wohnen mit Dienstleistungen in der Stadt Luzern. Viva Luzern ist die führende Anbieterin von Langzeitpflege in der Zentralschweiz.",
         "fr": "temps d'accès 50-100 %\nlieu Viva Lucerne Staffelnhof\ncalendrier aujourd'hui par accord\n\n## Vos principales tâches sont :\n• Soins et soins aux résidents selon le processus de soins pendant la nuit\n• Responsabilité principale du service de nuit\n• Participation active à la coopération interdisciplinaire avec tous les organismes impliqués dans les soins et le soutien\n• Documentation et interprétation des services infirmiers fournis\n\n## C'est fini\n• Formation comme infirmière HF (DN II, AKP)\n• Expérience en soins de longue durée ou en démence et volonté de se développer spécifiquement\n• Résilience et flexibilité pour travailler pendant des jours entiers ou demi\n• Bonne connaissance de l'allemand en paroles et en écriture\nNous vous offrons\n\n## Être bien formé\n• Participation généreuse à l'éducation et à la formation externes\n• Une vaste offre de formation interne\n• Conseils individuels en matière de planification de carrière\n\n## Profitez du temps libre\n• Au moins 25 jours de vacances (à partir de 50 ans 30 et à partir de 60 ans 33 jours)\n• 15 jours fériés payés\n• 30 minutes de pause rémunérée par journée de travail complète\n• Pour les salariés en vêtements professionnels 15 minutes rémunérées temps de changement par jour ouvrable\n• L'horaire est min. Quatre semaines à l'avance\n• Possibilité de concevoir votre liste comme un bassin d'employés\n• 20 jours ouvrables de congé de paternité payé ou pour les autres parents ou adoption\n• Possibilité de congé sans solde\n• Congé supplémentaire de 10 ans de service tous les 5 ans\n\n## Rester en bonne santé\n• Promotion de la santé ciblée, sécurité au travail et protection de la santé\n• Conseil gratuit pour les difficultés financières, sociales, personnelles ou autres\n\n## Bien assuré\n• En cas d'accident et de maladie 100% salaire continu jusqu'à 730 jours\n• Prestations professionnelles supérieures à la moyenne\n• 16 semaines de congé de maternité payé\n\n## Ayez plus dans votre portefeuille\n• Vous bénéficiez d'un salaire brut standard de l'industrie\n• Déductions importantes au titre de l'assurance: Viva Lucerne prend en charge une grande partie de la cotisation de la caisse de retraite et de l'assurance maladie\n• 30% de réduction sur la nourriture dans les restaurants de Viva Lucerne\n• Une boisson chaude gratuite par jour\n• Indemnités de nuit, de week-end et de jours fériés\n• Allocation familiale spéciale de CHF 300 par mois\n• CHF 1'000 pour un placement réussi\n• Les apprenants et les étudiants reçoivent CHF 200,00 pour l'achat d'un ordinateur portable\n\n## Bénéficiez de conditions particulières\nChez Viva Lucerne, vous bénéficiez de plus de 300 avantages et...\n• Obtenez moins cher pendant les vacances\n• Payez moins pour les vêtements et les chaussures\n• achète des produits de marque bien connus à des conditions préférentielles\n• Profitez d'innombrables offres de loisirs aux meilleurs prix\n\n## Viva Lucerne Staffelnhof\nSur un emplacement ensoleillé dans le quartier résidentiel animé de Reussbühl est Viva Lucerne Staffelnhof. Les couleurs jouent ici un rôle important. Elles sont symboliques de l'individualité, de l'énergie et de la joie de vivre. Les chambres spacieuses permettent beaucoup d'intimité.\nEn savoir plus sur Viva Lucerne Staffelnhof\n\n## Viva Luzern AG\nLa joie de vivre n'est pas une question d'âge, mais de qualité de vie. C'est exactement ce que Viva Lucerne offre à ses 850 résidents dans les centres de six ans et en vivant avec des services dans la ville de Lucerne. Viva Lucerne est la principale prestataire de soins de longue durée en Suisse centrale."
       },
+      "needsRetranslation": true,
       "location": "Luzern",
       "canton": "LU",
       "url": "https://jobs.vivaluzern.ch/offene-stellen/pflegefachfrau-mann-hf-nacht/988c4417-e9cb-4ff3-acae-35d2e6c4c5dc",
       "source": "Viva Luzern Dedicated Parser (Prospective medium 1002590)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:30.979Z",
+      "crawledAt": "2026-12-24T09:01:23.423Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1672,16 +1674,16 @@
         ]
       },
       "firstSeenAt": "2026-10-23T21:19:28.593Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -1700,7 +1702,7 @@
         "checkedAt": "2026-11-09T15:43:05.500Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:30.979Z",
+      "validThrough": "2027-01-23T09:01:23.423Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1734,7 +1736,7 @@
       "url": "https://jobs.vivaluzern.ch/offene-stellen/koechin-koch-efz/9e8626b7-942b-4f39-9f74-7ed25728c1b7",
       "source": "Viva Luzern Dedicated Parser (Prospective medium 1002590)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:30.977Z",
+      "crawledAt": "2026-12-24T09:01:23.421Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1769,7 +1771,7 @@
         ]
       },
       "firstSeenAt": "2026-11-07T09:24:28.114Z",
-      "salaryMin": 69000,
+      "salaryMin": 69500,
       "salaryMax": 86500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1777,7 +1779,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69000,
+          "minValue": 69500,
           "maxValue": 86500,
           "unitText": "YEAR"
         }
@@ -1797,7 +1799,7 @@
         "checkedAt": "2026-11-09T15:43:05.500Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-05T21:01:30.977Z",
+      "validThrough": "2027-02-06T09:01:23.421Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1832,7 +1834,7 @@
       "url": "https://jobs.vivaluzern.ch/offene-stellen/stv-leitung-betreuung-und-pflege/a624b939-13ad-4672-92bf-dc09ea216580",
       "source": "Viva Luzern Dedicated Parser (Prospective medium 1002590)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:30.976Z",
+      "crawledAt": "2026-12-24T09:01:23.420Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1869,16 +1871,16 @@
         ]
       },
       "firstSeenAt": "2026-11-13T09:15:18.378Z",
-      "salaryMin": 117000,
-      "salaryMax": 163000,
+      "salaryMin": 116000,
+      "salaryMax": 164500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 163000,
+          "minValue": 116000,
+          "maxValue": 164500,
           "unitText": "YEAR"
         }
       },
@@ -1897,7 +1899,7 @@
         "checkedAt": "2026-11-09T15:43:05.500Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T21:01:30.976Z",
+      "validThrough": "2027-02-12T09:01:23.420Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1932,7 +1934,7 @@
       "url": "https://jobs.vivaluzern.ch/offene-stellen/stellvertretung-teamleitung-pflege/8b8ed62a-f953-49a4-b30b-d2e6fd0a8a0c",
       "source": "Viva Luzern Dedicated Parser (Prospective medium 1002590)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:30.974Z",
+      "crawledAt": "2026-12-24T09:01:23.418Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1969,16 +1971,16 @@
         ]
       },
       "firstSeenAt": "2026-10-07T09:18:39.676Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -1997,7 +1999,7 @@
         "checkedAt": "2026-11-09T15:43:05.500Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:01:30.974Z",
+      "validThrough": "2027-01-23T09:01:23.418Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2031,7 +2033,7 @@
       "url": "https://jobs.vivaluzern.ch/offene-stellen/fachfrau-mann-gesundheit-efz/dc4011a4-bd88-478c-9151-5c039fd1092a",
       "source": "Viva Luzern Dedicated Parser (Prospective medium 1002590)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:30.972Z",
+      "crawledAt": "2026-12-24T09:01:23.415Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2068,16 +2070,16 @@
         ]
       },
       "firstSeenAt": "2026-11-17T09:22:19.549Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -2096,7 +2098,7 @@
         "checkedAt": "2026-11-09T15:43:05.500Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-15T21:01:30.972Z",
+      "validThrough": "2027-02-16T09:01:23.415Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2131,7 +2133,7 @@
       "url": "https://jobs.vivaluzern.ch/offene-stellen/aerztin-arzt-mit-erfahrung-in-allgemeiner-medizin-innerer-medizin-geriatrie-rehabilitativer-medizin-psychiatrie-oder-hausarztmedizin/ab2e1acf-41ad-4205-96a5-f0ee2b629f5d",
       "source": "Viva Luzern Dedicated Parser (Prospective medium 1002590)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:30.970Z",
+      "crawledAt": "2026-12-24T09:01:23.413Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2166,16 +2168,16 @@
         ]
       },
       "firstSeenAt": "2026-12-02T14:57:00.826Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -2194,7 +2196,7 @@
         "checkedAt": "2026-11-09T15:43:05.500Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:01:30.970Z",
+      "validThrough": "2027-03-03T09:01:23.413Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2229,7 +2231,7 @@
       "url": "https://jobs.vivaluzern.ch/offene-stellen/pflegefachfrau-mann-hf-rubin-3-west-palliative-care/bee6f2c6-38ee-41c8-92a2-8aff1c773409",
       "source": "Viva Luzern Dedicated Parser (Prospective medium 1002590)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:30.951Z",
+      "crawledAt": "2026-12-24T09:01:23.396Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -2266,16 +2268,16 @@
         ]
       },
       "firstSeenAt": "2026-12-03T09:19:43.239Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
@@ -2294,7 +2296,7 @@
         "checkedAt": "2026-11-09T15:43:05.500Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T21:01:30.951Z",
+      "validThrough": "2027-03-04T09:01:23.396Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2366,16 +2368,16 @@
         ]
       },
       "firstSeenAt": "2026-10-15T09:17:33.083Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },

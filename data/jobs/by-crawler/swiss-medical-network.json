@@ -1,7 +1,7 @@
 {
   "crawlerKey": "swiss-medical-network",
-  "assembledAt": "2026-12-23T21:03:33.873Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:03:21.832Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "url": "https://jobs.smartrecruiters.com/SwissMedicalNetwork1/744000168745129-medecin-pediatre-h-f-",
@@ -36,12 +36,12 @@
         "de": "medico-pediatrico-m-f-swiss-medical-network-saint-imier-5b55a431d9",
         "fr": "medecin-pediatre-h-f-swiss-medical-network"
       },
-      "slug": "medico-pediatrico-m-f-swiss-medical-network-saint-imier-5b55a431d9",
+      "slug": "medecin-pediatre-h-f-swiss-medical-network",
       "category": "medical",
       "datePosted": "2026-12-23T13:27:29.180Z",
       "postedDate": "2026-12-23T13:27:29.180Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.596Z",
+      "crawledAt": "2026-12-24T09:03:07.366Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "PART_TIME",
       "experienceLevel": "MID",
@@ -64,8 +64,7 @@
         "it": [
           "medico-pediatrico-m-f-swiss-medical-network-saint-imier-7e96ad2645",
           "medico-pediatrico-m-f-swiss-medical-network-saint-imier",
-          "medico-pediatrico-m-f-swiss-medical-network-saint-imier-be4ef3580d",
-          "medecin-pediatre-h-f-swiss-medical-network"
+          "medico-pediatrico-m-f-swiss-medical-network-saint-imier-be4ef3580d"
         ],
         "en": [
           "medecin-pediatre-h-f-swiss-medical-network",
@@ -87,9 +86,9 @@
       },
       "firstSeenAt": "2026-09-26T13:56:03.166Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T21:03:21.596Z",
+      "validThrough": "2027-03-24T09:03:07.366Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "currency": "CHF",
       "salarySource": "estimated",
@@ -98,7 +97,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
@@ -137,12 +136,12 @@
         "de": "ergotherapist-haupt-m-w-swiss-medical-network-genolier",
         "fr": "ergotherapeute-main-h-f-swiss-medical-network"
       },
-      "slug": "ergoterapist-main-m-f-swiss-medical-network-genolier",
+      "slug": "ergotherapeute-main-h-f-swiss-medical-network",
       "category": "healthcare",
       "datePosted": "2026-12-23T13:04:17.154Z",
       "postedDate": "2026-12-23T13:04:17.154Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.598Z",
+      "crawledAt": "2026-12-24T09:03:07.367Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -152,6 +151,10 @@
         "location": "Genolier"
       },
       "sourceLang": "fr",
+      "previousSlugs": [
+        "ergotherapeute-main-h-f-swiss-medical-network",
+        "ergoterapist-main-m-f-swiss-medical-network-genolier"
+      ],
       "previousSlugsByLocale": {
         "en": [
           "ergoterapist-main-m-f-swiss-medical-network-genolier",
@@ -163,15 +166,8 @@
         ],
         "fr": [
           "ergoterapist-main-m-f-swiss-medical-network-genolier"
-        ],
-        "it": [
-          "ergotherapeute-main-h-f-swiss-medical-network"
         ]
       },
-      "previousSlugs": [
-        "ergotherapeute-main-h-f-swiss-medical-network",
-        "ergoterapist-main-m-f-swiss-medical-network-genolier"
-      ],
       "firstSeenAt": "2026-12-23T13:44:55.820Z",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -188,10 +184,10 @@
         "checkedAt": "2026-11-09T15:44:55.341Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T21:03:21.598Z",
+      "validThrough": "2027-03-24T09:03:07.367Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -199,8 +195,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85000,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       }
@@ -243,7 +239,7 @@
       "datePosted": "2026-12-23T13:02:01.733Z",
       "postedDate": "2026-12-23T13:02:01.733Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.601Z",
+      "crawledAt": "2026-12-24T09:03:07.369Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -285,10 +281,10 @@
       },
       "firstSeenAt": "2026-12-15T06:50:22.814Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T21:03:21.601Z",
+      "validThrough": "2027-03-24T09:03:07.369Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -296,8 +292,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       }
@@ -335,12 +331,12 @@
         "de": "physiotherapeut-in-40-60-swiss-medical-network",
         "fr": "physiotherapeute-40-60-swiss-medical-network-ostermundigen"
       },
-      "slug": "fisioterapista-40-60-swiss-medical-network-ostermundigen",
+      "slug": "physiotherapeut-in-40-60-swiss-medical-network",
       "category": "physiotherapy",
       "datePosted": "2026-12-23T12:40:29.052Z",
       "postedDate": "2026-12-23T12:40:29.052Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.612Z",
+      "crawledAt": "2026-12-24T09:03:07.370Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "PART_TIME",
       "experienceLevel": "MID",
@@ -350,31 +346,28 @@
         "location": "Ostermundigen"
       },
       "sourceLang": "de",
+      "previousSlugs": [
+        "physiotherapeut-in-40-60-swiss-medical-network",
+        "fisioterapista-40-60-swiss-medical-network-ostermundigen"
+      ],
       "previousSlugsByLocale": {
         "en": [
-          "fisioterapista-40-60-swiss-medical-network-ostermundigen",
-          "physiotherapeut-in-40-60-swiss-medical-network"
-        ],
-        "fr": [
           "fisioterapista-40-60-swiss-medical-network-ostermundigen",
           "physiotherapeut-in-40-60-swiss-medical-network"
         ],
         "de": [
           "fisioterapista-40-60-swiss-medical-network-ostermundigen"
         ],
-        "it": [
+        "fr": [
+          "fisioterapista-40-60-swiss-medical-network-ostermundigen",
           "physiotherapeut-in-40-60-swiss-medical-network"
         ]
       },
-      "previousSlugs": [
-        "physiotherapeut-in-40-60-swiss-medical-network",
-        "fisioterapista-40-60-swiss-medical-network-ostermundigen"
-      ],
       "firstSeenAt": "2026-12-23T13:44:55.825Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T21:03:21.612Z",
+      "validThrough": "2027-03-24T09:03:07.370Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 51000,
+      "salaryMin": 50400,
       "salaryMax": 71400,
       "currency": "CHF",
       "salarySource": "estimated",
@@ -383,7 +376,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51000,
+          "minValue": 50400,
           "maxValue": 71400,
           "unitText": "YEAR"
         }
@@ -422,12 +415,12 @@
         "de": "medico-cardiologo-m-f-swiss-medical-network-saint-imier-2beb6692c5",
         "fr": "medecin-cardiologue-h-f-swiss-medical-network"
       },
-      "slug": "medico-cardiologo-m-f-swiss-medical-network-saint-imier-2beb6692c5",
+      "slug": "medecin-cardiologue-h-f-swiss-medical-network",
       "category": "medical",
       "datePosted": "2026-12-22T15:23:01.526Z",
       "postedDate": "2026-12-22T15:23:01.526Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.618Z",
+      "crawledAt": "2026-12-24T09:03:07.377Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "PART_TIME",
       "experienceLevel": "MID",
@@ -448,8 +441,7 @@
       "previousSlugsByLocale": {
         "it": [
           "medico-cardiologo-m-f-swiss-medical-network-saint-imier",
-          "medico-cardiologo-m-f-swiss-medical-network-saint-imier-38afd85522",
-          "medecin-cardiologue-h-f-swiss-medical-network"
+          "medico-cardiologo-m-f-swiss-medical-network-saint-imier-38afd85522"
         ],
         "en": [
           "medecin-cardiologue-h-f-swiss-medical-network",
@@ -471,9 +463,9 @@
       },
       "firstSeenAt": "2026-11-19T09:24:37.346Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T21:03:21.618Z",
+      "validThrough": "2027-03-23T09:03:07.377Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "currency": "CHF",
       "salarySource": "estimated",
@@ -482,7 +474,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
@@ -521,12 +513,12 @@
         "de": "allgemeinmediziner-in-50-bis-100-swiss-medical-network",
         "fr": "professionisti-generali-50-100-swiss-medical-network-ittigen-c63060d23d"
       },
-      "slug": "professionisti-generali-50-100-swiss-medical-network-ittigen-c63060d23d",
+      "slug": "allgemeinmediziner-in-50-bis-100-swiss-medical-network",
       "category": "healthcare",
       "datePosted": "2026-12-22T11:28:57.395Z",
       "postedDate": "2026-12-22T11:28:57.395Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.620Z",
+      "crawledAt": "2026-12-24T09:03:07.384Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "PART_TIME",
       "experienceLevel": "MID",
@@ -547,8 +539,7 @@
       "previousSlugsByLocale": {
         "it": [
           "professionisti-generali-50-100-swiss-medical-network-ittigen-4fcc4b6f90",
-          "professionisti-generali-50-100-swiss-medical-network-ittigen-fbee759494",
-          "allgemeinmediziner-in-50-bis-100-swiss-medical-network"
+          "professionisti-generali-50-100-swiss-medical-network-ittigen-fbee759494"
         ],
         "en": [
           "allgemeinmediziner-in-50-bis-100-swiss-medical-network",
@@ -567,9 +558,9 @@
       },
       "firstSeenAt": "2026-09-14T16:03:09.215Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T21:03:21.620Z",
+      "validThrough": "2027-03-23T09:03:07.384Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "currency": "CHF",
       "salarySource": "estimated",
@@ -578,7 +569,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
@@ -622,7 +613,7 @@
       "datePosted": "2026-12-21T13:00:50.826Z",
       "postedDate": "2026-12-21T13:00:50.826Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.620Z",
+      "crawledAt": "2026-12-24T09:03:07.384Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "SENIOR",
@@ -648,10 +639,10 @@
       },
       "firstSeenAt": "2026-12-21T21:04:17.285Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T21:03:21.620Z",
+      "validThrough": "2027-03-22T09:03:07.384Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 95000,
-      "salaryMax": 132500,
+      "salaryMin": 94000,
+      "salaryMax": 133500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -659,8 +650,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 95000,
-          "maxValue": 132500,
+          "minValue": 94000,
+          "maxValue": 133500,
           "unitText": "YEAR"
         }
       }
@@ -698,12 +689,12 @@
         "de": "psychologe-psychologin-mit-eidgenossisch-anerkanntem-weiterbildungstitel-in-psychotherapie-m-w-d-80-100-swiss-medical-network",
         "fr": "psychologue-ayant-une-formation-continue-reconnue-par-le-gouvernement-federal-en-psychotherapie-h-f-d-80-100-swiss"
       },
-      "slug": "psicologo-con-l-educazione-permanente-riconosciuta-federale-nella-psicoterapia-m-f-d-80-100-swiss-medical-network-biel",
+      "slug": "psychologe-psychologin-mit-eidgenossisch-anerkanntem-weiterbildungstitel-in-psychotherapie-m-w-d-80-100-swiss-medical-network",
       "category": "psychology",
       "datePosted": "2026-12-17T12:49:39.425Z",
       "postedDate": "2026-12-17T12:49:39.425Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.621Z",
+      "crawledAt": "2026-12-24T09:03:07.385Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "CONTRACTOR",
       "experienceLevel": "MID",
@@ -720,8 +711,7 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "psicologo-con-l-educazione-permanente-riconosciuta-federale-nella-psicoterapia-m-f-d-80-100-swiss-medical-network-biel-9866d7f85a",
-          "psychologe-psychologin-mit-eidgenossisch-anerkanntem-weiterbildungstitel-in-psychotherapie-m-w-d-80-100-swiss-medical-network"
+          "psicologo-con-l-educazione-permanente-riconosciuta-federale-nella-psicoterapia-m-f-d-80-100-swiss-medical-network-biel-9866d7f85a"
         ],
         "en": [
           "psicologo-con-l-educazione-permanente-riconosciuta-federale-nella-psicoterapia-m-f-d-80-100-swiss-medical-network-biel",
@@ -737,10 +727,10 @@
       },
       "firstSeenAt": "2026-12-08T21:20:03.185Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:03:21.621Z",
+      "validThrough": "2027-02-16T09:03:07.385Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 75000,
+      "salaryMax": 120500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -748,8 +738,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 75000,
+          "maxValue": 120500,
           "unitText": "YEAR"
         }
       }
@@ -786,12 +776,12 @@
         "de": "hr-administration-agent-swiss-medical-network",
         "fr": "agent-administratif-des-rh-swiss-medical-network-zurich"
       },
-      "slug": "agente-di-amministrazione-hr-swiss-medical-network-zurich",
+      "slug": "hr-administration-agent-swiss-medical-network",
       "category": "admin",
       "datePosted": "2026-12-17T10:00:53.760Z",
       "postedDate": "2026-12-17T10:00:53.760Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.622Z",
+      "crawledAt": "2026-12-24T09:03:07.386Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -808,11 +798,10 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "agente-di-amministrazione-hr-swiss-medical-network-zurich-f45faeabbf",
-          "hr-administration-agent-swiss-medical-network"
+          "agente-di-amministrazione-hr-swiss-medical-network-zurich-f45faeabbf"
         ],
         "en": [
-          "hr-administration-agent-swiss-medical-network"
+          "agente-di-amministrazione-hr-swiss-medical-network-zurich"
         ],
         "de": [
           "agente-di-amministrazione-hr-swiss-medical-network-zurich"
@@ -828,10 +817,10 @@
       "retranslationAttempts": 15,
       "firstSeenAt": "2026-12-02T14:57:05.985Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T21:03:21.622Z",
+      "validThrough": "2027-03-18T09:03:07.386Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -839,8 +828,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       }
@@ -878,12 +867,12 @@
         "de": "technischer-assistent-im-operationssaal-swiss-medical-network-neuchatel",
         "fr": "assistant-e-technique-bloc-operatoire-swiss-medical-network"
       },
-      "slug": "assistente-tecnico-di-sala-operatoria-swiss-medical-network-neuchatel",
+      "slug": "assistant-e-technique-bloc-operatoire-swiss-medical-network",
       "category": "admin",
       "datePosted": "2026-12-17T08:25:50.297Z",
       "postedDate": "2026-12-17T08:25:50.297Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.623Z",
+      "crawledAt": "2026-12-24T09:03:07.387Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "ENTRY",
@@ -908,17 +897,14 @@
         ],
         "fr": [
           "assistente-tecnico-di-sala-operatoria-swiss-medical-network-neuchatel"
-        ],
-        "it": [
-          "assistant-e-technique-bloc-operatoire-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-12-17T23:00:54.318Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T21:03:21.623Z",
+      "validThrough": "2027-03-17T09:03:07.387Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 61000,
+      "salaryMax": 91000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -926,8 +912,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 61000,
+          "maxValue": 91000,
           "unitText": "YEAR"
         }
       }
@@ -965,12 +951,12 @@
         "de": "dipl-pflegefachperson-als-dauernachtwache-swiss-medical-network",
         "fr": "dipl-professionnel-de-soins-comme-une-veille-de-nuit-permanente-swiss-medical-network-rapperswil-jona"
       },
-      "slug": "dipl-cura-professionale-come-un-guardia-notturna-permanente-swiss-medical-network-rapperswil-jona",
+      "slug": "dipl-pflegefachperson-als-dauernachtwache-swiss-medical-network",
       "category": "nursing",
       "datePosted": "2026-12-16T16:29:09.787Z",
       "postedDate": "2026-12-16T16:29:09.787Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.624Z",
+      "crawledAt": "2026-12-24T09:03:07.388Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "PART_TIME",
       "experienceLevel": "MID",
@@ -995,17 +981,14 @@
         "fr": [
           "dipl-cura-professionale-come-un-guardia-notturna-permanente-swiss-medical-network-rapperswil-jona",
           "dipl-pflegefachperson-als-dauernachtwache-swiss-medical-network"
-        ],
-        "it": [
-          "dipl-pflegefachperson-als-dauernachtwache-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-11-02T21:26:37.833Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T21:03:21.624Z",
+      "validThrough": "2027-03-17T09:03:07.388Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -1013,8 +996,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       }
@@ -1052,12 +1035,12 @@
         "de": "assistenzarztin-assistenzarzt-innere-medizin-kompetenzzentrum-fur-ernahrung-essstorung-und-adipositas-keea-50-100-swiss-medical-network",
         "fr": "medecin-adjoint-centre-de-medecine-interne-competence-pour-la-nutrition-les-troubles-de-l-alimentation-et-l-obesite-keea"
       },
-      "slug": "assistente-medico-medicina-interna-centro-di-competenza-per-nutrizione-mangiare-disturbo-e-obesita-keea-50-100-swiss",
+      "slug": "assistenzarztin-assistenzarzt-innere-medizin-kompetenzzentrum-fur-ernahrung-essstorung-und-adipositas-keea-50-100-swiss-medical-network",
       "category": "medical",
       "datePosted": "2026-12-16T15:34:10.769Z",
       "postedDate": "2026-12-16T15:34:10.769Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.624Z",
+      "crawledAt": "2026-12-24T09:03:07.388Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "PART_TIME",
       "experienceLevel": "MID",
@@ -1082,17 +1065,14 @@
         "fr": [
           "assistente-medico-medicina-interna-centro-di-competenza-per-nutrizione-mangiare-disturbo-e-obesita-keea-50-100-swiss",
           "assistenzarztin-assistenzarzt-innere-medizin-kompetenzzentrum-fur-ernahrung-essstorung-und-adipositas-keea-50-100-swiss-medical-network"
-        ],
-        "it": [
-          "assistenzarztin-assistenzarzt-innere-medizin-kompetenzzentrum-fur-ernahrung-essstorung-und-adipositas-keea-50-100-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-12-16T22:52:43.709Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T21:03:21.624Z",
+      "validThrough": "2027-03-17T09:03:07.388Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -1100,8 +1080,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       }
@@ -1139,12 +1119,12 @@
         "de": "sachbearbeiter-in-empfang-patientenaufnahme-50-90-swiss-medical-network",
         "fr": "reception-accueil-patient-50-90-swiss-medical-network-zofingen"
       },
-      "slug": "accoglienza-paziente-50-90-swiss-medical-network-zofingen",
+      "slug": "sachbearbeiter-in-empfang-patientenaufnahme-50-90-swiss-medical-network",
       "category": "admin",
       "datePosted": "2026-12-16T15:32:58.231Z",
       "postedDate": "2026-12-16T15:32:58.231Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.624Z",
+      "crawledAt": "2026-12-24T09:03:07.388Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "PART_TIME",
       "experienceLevel": "MID",
@@ -1169,17 +1149,14 @@
         "fr": [
           "accoglienza-paziente-50-90-swiss-medical-network-zofingen",
           "sachbearbeiter-in-empfang-patientenaufnahme-50-90-swiss-medical-network"
-        ],
-        "it": [
-          "sachbearbeiter-in-empfang-patientenaufnahme-50-90-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-12-16T22:52:43.968Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T21:03:21.624Z",
+      "validThrough": "2027-03-17T09:03:07.388Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 55800,
-      "salaryMax": 84600,
+      "salaryMin": 56300,
+      "salaryMax": 84200,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -1187,8 +1164,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 55800,
-          "maxValue": 84600,
+          "minValue": 56300,
+          "maxValue": 84200,
           "unitText": "YEAR"
         }
       }
@@ -1226,12 +1203,12 @@
         "de": "product-owner-klinische-applikationen-swiss-medical-network",
         "fr": "applications-cliniques-du-proprietaire-du-produit-swiss-medical-network-zofingen"
       },
-      "slug": "applicazioni-cliniche-del-proprietario-del-prodotto-swiss-medical-network-zofingen",
+      "slug": "product-owner-klinische-applikationen-swiss-medical-network",
       "category": "healthcare",
       "datePosted": "2026-12-16T13:07:50.374Z",
       "postedDate": "2026-12-16T13:07:50.374Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.625Z",
+      "crawledAt": "2026-12-24T09:03:07.389Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -1256,17 +1233,14 @@
         "fr": [
           "applicazioni-cliniche-del-proprietario-del-prodotto-swiss-medical-network-zofingen",
           "product-owner-klinische-applikationen-swiss-medical-network"
-        ],
-        "it": [
-          "product-owner-klinische-applikationen-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-07-15T11:00:08.075Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T21:03:21.625Z",
+      "validThrough": "2027-03-17T09:03:07.389Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -1274,8 +1248,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       }
@@ -1313,12 +1287,12 @@
         "de": "arztsekretar-in-mpa-radiologie-und-imc-swiss-medical-network",
         "fr": "arztsekretar-in-mpa-radiologie-und-imc-swiss-medical-network"
       },
-      "slug": "segretario-medico-radiologia-mpa-e-imc-swiss-medical-network-basel",
+      "slug": "arztsekretar-in-mpa-radiologie-und-imc-swiss-medical-network",
       "category": "medical",
       "datePosted": "2026-12-16T07:42:30.166Z",
       "postedDate": "2026-12-16T07:42:30.166Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.625Z",
+      "crawledAt": "2026-12-24T09:03:07.390Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "PART_TIME",
       "experienceLevel": "MID",
@@ -1342,17 +1316,14 @@
         ],
         "fr": [
           "segretario-medico-radiologia-mpa-e-imc-swiss-medical-network-basel"
-        ],
-        "it": [
-          "arztsekretar-in-mpa-radiologie-und-imc-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-12-16T22:52:44.779Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T21:03:21.625Z",
+      "validThrough": "2027-03-16T09:03:07.390Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -1360,8 +1331,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       }
@@ -1404,7 +1375,7 @@
       "datePosted": "2026-12-14T15:44:00.791Z",
       "postedDate": "2026-12-14T15:44:00.791Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.626Z",
+      "crawledAt": "2026-12-24T09:03:07.390Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "PART_TIME",
       "experienceLevel": "MID",
@@ -1424,10 +1395,10 @@
       },
       "firstSeenAt": "2026-12-15T06:50:16.702Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T21:03:21.626Z",
+      "validThrough": "2027-03-15T09:03:07.390Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 77000,
-      "salaryMax": 116600,
+      "salaryMin": 61700,
+      "salaryMax": 99500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -1435,8 +1406,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116600,
+          "minValue": 61700,
+          "maxValue": 99500,
           "unitText": "YEAR"
         }
       }
@@ -1474,12 +1445,12 @@
         "de": "leiter-des-rechnungswesens-swiss-medical-network-neuchatel",
         "fr": "responsable-du-service-facturation-swiss-medical-network"
       },
-      "slug": "responsabile-del-servizio-di-fatturazione-swiss-medical-network-neuchatel",
+      "slug": "responsable-du-service-facturation-swiss-medical-network",
       "category": "healthcare",
       "datePosted": "2026-12-14T13:18:31.533Z",
       "postedDate": "2026-12-14T13:18:31.533Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.626Z",
+      "crawledAt": "2026-12-24T09:03:07.391Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -1504,17 +1475,14 @@
         ],
         "fr": [
           "responsabile-del-servizio-di-fatturazione-swiss-medical-network-neuchatel"
-        ],
-        "it": [
-          "responsable-du-service-facturation-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-12-15T06:50:17.266Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T21:03:21.626Z",
+      "validThrough": "2027-03-15T09:03:07.391Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 116000,
-      "salaryMax": 162000,
+      "salaryMin": 115000,
+      "salaryMax": 163000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -1522,8 +1490,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 116000,
-          "maxValue": 162000,
+          "minValue": 115000,
+          "maxValue": 163000,
           "unitText": "YEAR"
         }
       }
@@ -1561,12 +1529,12 @@
         "de": "it-onsite-mittelland-swiss-medical-network",
         "fr": "it-sur-place-mittelland-swiss-medical-network-bern"
       },
-      "slug": "it-in-loco-mittelland-swiss-medical-network-bern",
+      "slug": "it-onsite-mittelland-swiss-medical-network",
       "category": "technology",
       "datePosted": "2026-12-14T10:35:40.182Z",
       "postedDate": "2026-12-14T10:35:40.182Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.627Z",
+      "crawledAt": "2026-12-24T09:03:07.392Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -1591,17 +1559,14 @@
         "fr": [
           "it-in-loco-mittelland-swiss-medical-network-bern",
           "it-onsite-mittelland-swiss-medical-network"
-        ],
-        "it": [
-          "it-onsite-mittelland-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-12-15T06:50:17.520Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T21:03:21.627Z",
+      "validThrough": "2027-03-15T09:03:07.392Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 73000,
-      "salaryMax": 124500,
+      "salaryMin": 87500,
+      "salaryMax": 151000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -1609,8 +1574,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
-          "maxValue": 124500,
+          "minValue": 87500,
+          "maxValue": 151000,
           "unitText": "YEAR"
         }
       }
@@ -1648,12 +1613,12 @@
         "de": "produkt-owner-informationssysteme-der-ambulanten-zentren-swiss-medical-network",
         "fr": "proprietaire-du-produit-systemes-d-information-des-centres-ambulatoires-swiss-medical-network-opfikon"
       },
-      "slug": "proprietario-del-prodotto-sistemi-informativi-dei-centri-ambulatoriali-swiss-medical-network-opfikon",
+      "slug": "produkt-owner-informationssysteme-der-ambulanten-zentren-swiss-medical-network",
       "category": "technology",
       "datePosted": "2026-12-12T12:10:15.782Z",
       "postedDate": "2026-12-12T12:10:15.782Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.628Z",
+      "crawledAt": "2026-12-24T09:03:07.393Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -1678,17 +1643,14 @@
         "fr": [
           "proprietario-del-prodotto-sistemi-informativi-dei-centri-ambulatoriali-swiss-medical-network-opfikon",
           "produkt-owner-informationssysteme-der-ambulanten-zentren-swiss-medical-network"
-        ],
-        "it": [
-          "produkt-owner-informationssysteme-der-ambulanten-zentren-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-12-15T06:50:18.004Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-12T21:03:21.628Z",
+      "validThrough": "2027-03-13T09:03:07.393Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -1696,8 +1658,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 134500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       }
@@ -1735,12 +1697,12 @@
         "de": "medizintechnik-ingenieur-spezialisiert-auf-medizinische-bildgebung-swiss-medical-network",
         "fr": "ingenieur-en-genie-medical-specialise-en-imagerie-medicale-swiss-medical-network-zurich"
       },
-      "slug": "ingegnere-medico-specializzato-in-imaging-medico-swiss-medical-network-zurich",
+      "slug": "medizintechnik-ingenieur-spezialisiert-auf-medizinische-bildgebung-swiss-medical-network",
       "category": "technical",
       "datePosted": "2026-12-12T12:08:59.964Z",
       "postedDate": "2026-12-12T12:08:59.964Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.628Z",
+      "crawledAt": "2026-12-24T09:03:07.393Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -1765,17 +1727,14 @@
         "fr": [
           "ingegnere-medico-specializzato-in-imaging-medico-swiss-medical-network-zurich",
           "medizintechnik-ingenieur-spezialisiert-auf-medizinische-bildgebung-swiss-medical-network"
-        ],
-        "it": [
-          "medizintechnik-ingenieur-spezialisiert-auf-medizinische-bildgebung-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-08-28T05:21:42.686Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-12T21:03:21.628Z",
+      "validThrough": "2027-03-13T09:03:07.393Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 80500,
+      "salaryMax": 129500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -1783,8 +1742,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 80500,
+          "maxValue": 129500,
           "unitText": "YEAR"
         }
       }
@@ -1822,12 +1781,12 @@
         "de": "dipl-pflegefachperson-tagesklinik-imc-70-100-geregelte-arbeitszeiten-swiss-medical-network",
         "fr": "dipl-clinique-de-jour-des-infirmieres-imc-70-100-heures-de-travail-regulieres-swiss-medical-network-basel"
       },
-      "slug": "dipl-clinica-diurna-imc-70-100-ore-lavorative-regolari-swiss-medical-network-basel",
+      "slug": "dipl-pflegefachperson-tagesklinik-imc-70-100-geregelte-arbeitszeiten-swiss-medical-network",
       "category": "nursing",
       "datePosted": "2026-12-11T13:54:18.356Z",
       "postedDate": "2026-12-11T13:54:18.356Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.629Z",
+      "crawledAt": "2026-12-24T09:03:07.394Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "PART_TIME",
       "experienceLevel": "MID",
@@ -1852,17 +1811,14 @@
         "fr": [
           "dipl-clinica-diurna-imc-70-100-ore-lavorative-regolari-swiss-medical-network-basel",
           "dipl-pflegefachperson-tagesklinik-imc-70-100-geregelte-arbeitszeiten-swiss-medical-network"
-        ],
-        "it": [
-          "dipl-pflegefachperson-tagesklinik-imc-70-100-geregelte-arbeitszeiten-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-11-20T09:26:08.993Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T21:03:21.629Z",
+      "validThrough": "2027-03-12T09:03:07.394Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -1870,8 +1826,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       }
@@ -1909,12 +1865,12 @@
         "de": "oberarztin-oberarzt-innere-medizin-60-100-swiss-medical-network",
         "fr": "medecin-superieur-medecin-superieur-medecine-interne-60-100-swiss-medical-network-zofingen"
       },
-      "slug": "medico-senior-medico-senior-medicina-interna-60-100-swiss-medical-network-zofingen",
+      "slug": "oberarztin-oberarzt-innere-medizin-60-100-swiss-medical-network",
       "category": "medical",
       "datePosted": "2026-12-11T09:53:19.949Z",
       "postedDate": "2026-12-11T09:53:19.949Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.629Z",
+      "crawledAt": "2026-12-24T09:03:07.394Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "PART_TIME",
       "experienceLevel": "MID",
@@ -1939,17 +1895,14 @@
         "fr": [
           "medico-senior-medico-senior-medicina-interna-60-100-swiss-medical-network-zofingen",
           "oberarztin-oberarzt-innere-medizin-60-100-swiss-medical-network"
-        ],
-        "it": [
-          "oberarztin-oberarzt-innere-medizin-60-100-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-12-15T06:50:18.769Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T21:03:21.629Z",
+      "validThrough": "2027-03-12T09:03:07.394Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -1957,8 +1910,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       }
@@ -1996,12 +1949,12 @@
         "de": "oberarztin-oberarzt-notfall-60-100-swiss-medical-network",
         "fr": "medecin-aine-urgence-60-100-swiss-medical-network-zofingen"
       },
-      "slug": "medico-senior-emergenza-60-100-swiss-medical-network-zofingen",
+      "slug": "oberarztin-oberarzt-notfall-60-100-swiss-medical-network",
       "category": "medical",
       "datePosted": "2026-12-11T09:50:16.646Z",
       "postedDate": "2026-12-11T09:50:16.646Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.629Z",
+      "crawledAt": "2026-12-24T09:03:07.395Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -2026,17 +1979,14 @@
         "fr": [
           "medico-senior-emergenza-60-100-swiss-medical-network-zofingen",
           "oberarztin-oberarzt-notfall-60-100-swiss-medical-network"
-        ],
-        "it": [
-          "oberarztin-oberarzt-notfall-60-100-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-12-15T06:50:19.039Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T21:03:21.629Z",
+      "validThrough": "2027-03-12T09:03:07.395Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -2044,8 +1994,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       }
@@ -2083,12 +2033,12 @@
         "de": "oberarztin-oberarzt-akutgeriatrie-60-100-swiss-medical-network",
         "fr": "medecin-superieur-medecin-superieur-geriatrie-aigue-60-100-swiss-medical-network-zofingen"
       },
-      "slug": "medico-senior-medico-senior-geriatria-acuta-60-100-swiss-medical-network-zofingen",
+      "slug": "oberarztin-oberarzt-akutgeriatrie-60-100-swiss-medical-network",
       "category": "medical",
       "datePosted": "2026-12-11T09:46:29.857Z",
       "postedDate": "2026-12-11T09:46:29.857Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.630Z",
+      "crawledAt": "2026-12-24T09:03:07.395Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "PART_TIME",
       "experienceLevel": "MID",
@@ -2113,17 +2063,14 @@
         "fr": [
           "medico-senior-medico-senior-geriatria-acuta-60-100-swiss-medical-network-zofingen",
           "oberarztin-oberarzt-akutgeriatrie-60-100-swiss-medical-network"
-        ],
-        "it": [
-          "oberarztin-oberarzt-akutgeriatrie-60-100-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-12-15T06:50:19.295Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T21:03:21.630Z",
+      "validThrough": "2027-03-12T09:03:07.395Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -2131,8 +2078,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       }
@@ -2170,12 +2117,12 @@
         "de": "leitende-r-arztin-arzt-oder-oberarztin-oberarzt-gastroenterologie-swiss-medical-network",
         "fr": "medecin-medecin-principal-medecin-medecin-superieur-gastroenterologie-swiss-medical-network-zofingen"
       },
-      "slug": "professionista-senior-fisico-fisico-superiore-professionista-gastroenterologia-swiss-medical-network-zofingen",
+      "slug": "leitende-r-arztin-arzt-oder-oberarztin-oberarzt-gastroenterologie-swiss-medical-network",
       "category": "medical",
       "datePosted": "2026-12-11T09:44:27.251Z",
       "postedDate": "2026-12-11T09:44:27.251Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.630Z",
+      "crawledAt": "2026-12-24T09:03:07.395Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -2200,17 +2147,14 @@
         "fr": [
           "professionista-senior-fisico-fisico-superiore-professionista-gastroenterologia-swiss-medical-network-zofingen",
           "leitende-r-arztin-arzt-oder-oberarztin-oberarzt-gastroenterologie-swiss-medical-network"
-        ],
-        "it": [
-          "leitende-r-arztin-arzt-oder-oberarztin-oberarzt-gastroenterologie-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-12-15T06:50:19.614Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T21:03:21.630Z",
+      "validThrough": "2027-03-12T09:03:07.395Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -2218,8 +2162,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       }
@@ -2257,12 +2201,12 @@
         "de": "medizinische-praxisassistenz-gastroenterologie-swiss-medical-network",
         "fr": "assistant-de-pratique-medicale-gastroenterologie-swiss-medical-network-zofingen"
       },
-      "slug": "assistente-di-pratica-medica-gastroente-swiss-medical-network-zofingen",
+      "slug": "medizinische-praxisassistenz-gastroenterologie-swiss-medical-network",
       "category": "healthcare",
       "datePosted": "2026-12-11T09:39:08.481Z",
       "postedDate": "2026-12-11T09:39:08.481Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.630Z",
+      "crawledAt": "2026-12-24T09:03:07.395Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -2287,17 +2231,14 @@
         "fr": [
           "assistente-di-pratica-medica-gastroente-swiss-medical-network-zofingen",
           "medizinische-praxisassistenz-gastroenterologie-swiss-medical-network"
-        ],
-        "it": [
-          "medizinische-praxisassistenz-gastroenterologie-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-12-15T06:50:19.864Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T21:03:21.630Z",
+      "validThrough": "2027-03-12T09:03:07.395Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -2305,8 +2246,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       }
@@ -2344,12 +2285,12 @@
         "de": "leitung-empfang-patientenaufnahme-swiss-medical-network",
         "fr": "ligne-accueil-admission-des-patients-swiss-medical-network-zofingen"
       },
-      "slug": "linea-di-ammissione-reception-paziente-swiss-medical-network-zofingen",
+      "slug": "leitung-empfang-patientenaufnahme-swiss-medical-network",
       "category": "healthcare",
       "datePosted": "2026-12-11T09:32:21.871Z",
       "postedDate": "2026-12-11T09:32:21.871Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.630Z",
+      "crawledAt": "2026-12-24T09:03:07.396Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -2374,17 +2315,14 @@
         "fr": [
           "linea-di-ammissione-reception-paziente-swiss-medical-network-zofingen",
           "leitung-empfang-patientenaufnahme-swiss-medical-network"
-        ],
-        "it": [
-          "leitung-empfang-patientenaufnahme-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-12-15T06:50:20.233Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T21:03:21.630Z",
+      "validThrough": "2027-03-12T09:03:07.396Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -2392,8 +2330,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       }
@@ -2431,12 +2369,12 @@
         "de": "leitende-arztin-leitender-arzt-akutgeriatrie-60-100-swiss-medical-network",
         "fr": "medecin-principal-medecin-principal-geriatrique-aigue-60-100-swiss-medical-network-zofingen"
       },
-      "slug": "principal-doctor-principal-doctor-acute-geriatrics-60-100-swiss-medical-network-zofingen",
+      "slug": "leitende-arztin-leitender-arzt-akutgeriatrie-60-100-swiss-medical-network",
       "category": "medical",
       "datePosted": "2026-12-11T08:47:17.680Z",
       "postedDate": "2026-12-11T08:47:17.680Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.631Z",
+      "crawledAt": "2026-12-24T09:03:07.396Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -2460,17 +2398,14 @@
         "fr": [
           "principal-doctor-principal-doctor-acute-geriatrics-60-100-swiss-medical-network-zofingen",
           "leitende-arztin-leitender-arzt-akutgeriatrie-60-100-swiss-medical-network"
-        ],
-        "it": [
-          "leitende-arztin-leitender-arzt-akutgeriatrie-60-100-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-12-15T06:50:20.470Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T21:03:21.631Z",
+      "validThrough": "2027-03-11T09:03:07.396Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -2478,8 +2413,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       }
@@ -2517,12 +2452,12 @@
         "de": "hdp-infirmier-ere-instrumentiste-swiss-medical-network",
         "fr": "hdp-infirmier-ere-instrumentiste-swiss-medical-network"
       },
-      "slug": "hdp-infermiera-strumentale-swiss-medical-network-neuchatel",
+      "slug": "hdp-infirmier-ere-instrumentiste-swiss-medical-network",
       "category": "healthcare",
       "datePosted": "2026-12-10T17:46:20.819Z",
       "postedDate": "2026-12-10T17:46:20.819Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.631Z",
+      "crawledAt": "2026-12-24T09:03:07.397Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -2546,16 +2481,13 @@
         ],
         "fr": [
           "hdp-infermiera-strumentale-swiss-medical-network-neuchatel"
-        ],
-        "it": [
-          "hdp-infirmier-ere-instrumentiste-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-12-15T06:50:20.727Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T21:03:21.631Z",
+      "validThrough": "2027-03-11T09:03:07.397Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 86000,
+      "salaryMin": 84500,
       "salaryMax": 120000,
       "currency": "CHF",
       "salarySource": "estimated",
@@ -2564,7 +2496,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86000,
+          "minValue": 84500,
           "maxValue": 120000,
           "unitText": "YEAR"
         }
@@ -2603,12 +2535,12 @@
         "de": "dipl-fachperson-operationstechnik-hf-swiss-medical-network",
         "fr": "dipl-technique-chirurgicale-specialisee-hf-swiss-medical-network-zofingen"
       },
-      "slug": "dipl-tecnica-chirurgica-specialistica-hf-swiss-medical-network-zofingen",
+      "slug": "dipl-fachperson-operationstechnik-hf-swiss-medical-network",
       "category": "technical",
       "datePosted": "2026-12-10T10:44:17.937Z",
       "postedDate": "2026-12-10T10:44:17.937Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.632Z",
+      "crawledAt": "2026-12-24T09:03:07.397Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "PART_TIME",
       "experienceLevel": "MID",
@@ -2633,17 +2565,14 @@
         "fr": [
           "dipl-tecnica-chirurgica-specialistica-hf-swiss-medical-network-zofingen",
           "dipl-fachperson-operationstechnik-hf-swiss-medical-network"
-        ],
-        "it": [
-          "dipl-fachperson-operationstechnik-hf-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-12-15T06:50:21.540Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T21:03:21.632Z",
+      "validThrough": "2027-03-11T09:03:07.397Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 68500,
+      "salaryMax": 110500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -2651,8 +2580,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 68500,
+          "maxValue": 110500,
           "unitText": "YEAR"
         }
       }
@@ -2690,12 +2619,12 @@
         "de": "dipl-pflegefachperson-hf-fh-50-100-komplexbehandlungen-akutgeriatrie-abteilung-142-swiss-medical-network",
         "fr": "infirmiere-diplomee-hf-fh-50-100-traitements-complexes-geriatrique-aigue-departement-142-swiss-medical-network-zofingen"
       },
-      "slug": "infermiera-hf-fh-50-100-trattamenti-complessi-geriatria-acuta-dipartimento-142-swiss-medical-network-zofingen",
+      "slug": "dipl-pflegefachperson-hf-fh-50-100-komplexbehandlungen-akutgeriatrie-abteilung-142-swiss-medical-network",
       "category": "nursing",
       "datePosted": "2026-12-10T09:38:14.003Z",
       "postedDate": "2026-12-10T09:38:14.003Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.632Z",
+      "crawledAt": "2026-12-24T09:03:07.397Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -2720,17 +2649,14 @@
         "fr": [
           "infermiera-hf-fh-50-100-trattamenti-complessi-geriatria-acuta-dipartimento-142-swiss-medical-network-zofingen",
           "dipl-pflegefachperson-hf-fh-50-100-komplexbehandlungen-akutgeriatrie-abteilung-142-swiss-medical-network"
-        ],
-        "it": [
-          "dipl-pflegefachperson-hf-fh-50-100-komplexbehandlungen-akutgeriatrie-abteilung-142-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-12-15T06:50:22.043Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T21:03:21.632Z",
+      "validThrough": "2027-03-11T09:03:07.397Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -2738,8 +2664,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       }
@@ -2777,12 +2703,12 @@
         "de": "studierende-r-ernahrungsberatung-zusatzmodul-b-c-60-100-swiss-medical-network",
         "fr": "module-complementaire-b-c-60-100-swiss-medical-network-zofingen"
       },
-      "slug": "consulenza-studenti-nutrizione-modulo-aggiuntivo-b-c-60-100-swiss-medical-network-zofingen",
+      "slug": "studierende-r-ernahrungsberatung-zusatzmodul-b-c-60-100-swiss-medical-network",
       "category": "hr",
       "datePosted": "2026-12-09T10:51:53.994Z",
       "postedDate": "2026-12-09T10:51:53.994Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.632Z",
+      "crawledAt": "2026-12-24T09:03:07.397Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -2807,17 +2733,14 @@
         "fr": [
           "consulenza-studenti-nutrizione-modulo-aggiuntivo-b-c-60-100-swiss-medical-network-zofingen",
           "studierende-r-ernahrungsberatung-zusatzmodul-b-c-60-100-swiss-medical-network"
-        ],
-        "it": [
-          "studierende-r-ernahrungsberatung-zusatzmodul-b-c-60-100-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-12-15T06:50:22.588Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T21:03:21.632Z",
+      "validThrough": "2027-03-10T09:03:07.397Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 62500,
+      "salaryMax": 93500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -2825,8 +2748,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 62500,
+          "maxValue": 93500,
           "unitText": "YEAR"
         }
       }
@@ -2864,12 +2787,12 @@
         "de": "dipl-ergotherapeut-in-palliative-care-pflegezentrum-mit-koordinationsverantwortung-swiss-medical-network",
         "fr": "dipl-therapie-professionnelle-centre-de-soins-palliatifs-avec-responsabilite-de-coordination-swiss-medical-network"
       },
-      "slug": "dipl-terapista-occupazionale-centro-di-cura-e-cura-palliative-con-responsabilita-coordinamento-swiss-medical-network",
+      "slug": "dipl-ergotherapeut-in-palliative-care-pflegezentrum-mit-koordinationsverantwortung-swiss-medical-network",
       "category": "nursing",
       "datePosted": "2026-12-09T10:51:03.089Z",
       "postedDate": "2026-12-09T10:51:03.089Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.633Z",
+      "crawledAt": "2026-12-24T09:03:07.398Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -2894,17 +2817,14 @@
         "fr": [
           "dipl-terapista-occupazionale-centro-di-cura-e-cura-palliative-con-responsabilita-coordinamento-swiss-medical-network",
           "dipl-ergotherapeut-in-palliative-care-pflegezentrum-mit-koordinationsverantwortung-swiss-medical-network"
-        ],
-        "it": [
-          "dipl-ergotherapeut-in-palliative-care-pflegezentrum-mit-koordinationsverantwortung-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-12-15T06:50:23.072Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T21:03:21.633Z",
+      "validThrough": "2027-03-10T09:03:07.398Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -2912,8 +2832,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       }
@@ -2951,12 +2871,12 @@
         "de": "dipl-physiotherapeut-in-palliativstation-swiss-medical-network",
         "fr": "dipl-physiotherapeute-unite-palliative-swiss-medical-network-zofingen"
       },
-      "slug": "dipl-fisioterapista-unita-palliativa-swiss-medical-network-zofingen",
+      "slug": "dipl-physiotherapeut-in-palliativstation-swiss-medical-network",
       "category": "physiotherapy",
       "datePosted": "2026-12-09T10:50:01.994Z",
       "postedDate": "2026-12-09T10:50:01.994Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.633Z",
+      "crawledAt": "2026-12-24T09:03:07.398Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -2981,17 +2901,14 @@
         "fr": [
           "dipl-fisioterapista-unita-palliativa-swiss-medical-network-zofingen",
           "dipl-physiotherapeut-in-palliativstation-swiss-medical-network"
-        ],
-        "it": [
-          "dipl-physiotherapeut-in-palliativstation-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-12-15T06:50:23.306Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T21:03:21.633Z",
+      "validThrough": "2027-03-10T09:03:07.398Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -2999,8 +2916,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       }
@@ -3038,12 +2955,12 @@
         "de": "physiotherapeut-in-swiss-medical-network",
         "fr": "physiotherapeutes-swiss-medical-network-zofingen"
       },
-      "slug": "fisioterapisti-swiss-medical-network-zofingen",
+      "slug": "physiotherapeut-in-swiss-medical-network",
       "category": "physiotherapy",
       "datePosted": "2026-12-09T10:49:33.113Z",
       "postedDate": "2026-12-09T10:49:33.113Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.633Z",
+      "crawledAt": "2026-12-24T09:03:07.398Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -3068,17 +2985,14 @@
         "fr": [
           "fisioterapisti-swiss-medical-network-zofingen",
           "physiotherapeut-in-swiss-medical-network"
-        ],
-        "it": [
-          "physiotherapeut-in-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-12-15T06:50:23.601Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T21:03:21.633Z",
+      "validThrough": "2027-03-10T09:03:07.398Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -3086,8 +3000,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       }
@@ -3125,12 +3039,12 @@
         "de": "ausbildung-zur-dipl-pflegefachperson-hf-pflegezentrum-akutspital-swiss-medical-network",
         "fr": "formation-pour-dipl-nursing-professional-hf-centre-de-soins-infirmiers-et-hopital-aigu-swiss-medical-network-zofingen"
       },
-      "slug": "formazione-per-dipl-infermieristica-professionale-hf-centro-di-allattamento-e-ospedale-acute-swiss-medical-network",
+      "slug": "ausbildung-zur-dipl-pflegefachperson-hf-pflegezentrum-akutspital-swiss-medical-network",
       "category": "nursing",
       "datePosted": "2026-12-08T15:57:36.686Z",
       "postedDate": "2026-12-08T15:57:36.686Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.633Z",
+      "crawledAt": "2026-12-24T09:03:07.398Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -3155,17 +3069,14 @@
         "fr": [
           "formazione-per-dipl-infermieristica-professionale-hf-centro-di-allattamento-e-ospedale-acute-swiss-medical-network",
           "ausbildung-zur-dipl-pflegefachperson-hf-pflegezentrum-akutspital-swiss-medical-network"
-        ],
-        "it": [
-          "ausbildung-zur-dipl-pflegefachperson-hf-pflegezentrum-akutspital-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-12-08T21:19:59.320Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T21:03:21.633Z",
+      "validThrough": "2027-03-09T09:03:07.398Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -3173,8 +3084,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       }
@@ -3212,12 +3123,12 @@
         "de": "praktikantin-praktikant-fur-pflegezentrum-einsatz-6-12-monate-pflegezentrum-swiss-medical-network",
         "fr": "stagiaire-interne-pour-centre-de-soins-infirmiers-utiliser-6-a-12-mois-centre-de-soins-infirmiers-swiss-medical-network"
       },
-      "slug": "interno-interno-per-il-centro-di-cura-uso-6-12-mesi-centro-di-allattamento-swiss-medical-network-zofingen",
+      "slug": "praktikantin-praktikant-fur-pflegezentrum-einsatz-6-12-monate-pflegezentrum-swiss-medical-network",
       "category": "nursing",
       "datePosted": "2026-12-08T15:57:08.869Z",
       "postedDate": "2026-12-08T15:57:08.869Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.634Z",
+      "crawledAt": "2026-12-24T09:03:07.399Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -3242,14 +3153,11 @@
         "fr": [
           "interno-interno-per-il-centro-di-cura-uso-6-12-mesi-centro-di-allattamento-swiss-medical-network-zofingen",
           "praktikantin-praktikant-fur-pflegezentrum-einsatz-6-12-monate-pflegezentrum-swiss-medical-network"
-        ],
-        "it": [
-          "praktikantin-praktikant-fur-pflegezentrum-einsatz-6-12-monate-pflegezentrum-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-12-08T21:19:59.677Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T21:03:21.634Z",
+      "validThrough": "2027-03-09T09:03:07.399Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 25100,
       "salaryMax": 30100,
@@ -3299,12 +3207,12 @@
         "de": "dipl-pflegefachperson-hf-fh-10-und-mehr-flexibel-pflegepool-swiss-medical-network",
         "fr": "dipl-soins-professionnels-hf-fh-10-et-plus-flexible-pool-de-soins-swiss-medical-network-zofingen"
       },
-      "slug": "dipl-professionista-hf-fh-10-e-altro-flessibile-piscina-di-cura-swiss-medical-network-zofingen",
+      "slug": "dipl-pflegefachperson-hf-fh-10-und-mehr-flexibel-pflegepool-swiss-medical-network",
       "category": "nursing",
       "datePosted": "2026-12-08T15:30:33.856Z",
       "postedDate": "2026-12-08T15:30:33.856Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.634Z",
+      "crawledAt": "2026-12-24T09:03:07.399Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "PART_TIME",
       "experienceLevel": "MID",
@@ -3329,17 +3237,14 @@
         "fr": [
           "dipl-professionista-hf-fh-10-e-altro-flessibile-piscina-di-cura-swiss-medical-network-zofingen",
           "dipl-pflegefachperson-hf-fh-10-und-mehr-flexibel-pflegepool-swiss-medical-network"
-        ],
-        "it": [
-          "dipl-pflegefachperson-hf-fh-10-und-mehr-flexibel-pflegepool-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-12-08T21:20:00.064Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T21:03:21.634Z",
+      "validThrough": "2027-03-09T09:03:07.399Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 8800,
-      "salaryMax": 12300,
+      "salaryMax": 12400,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -3348,7 +3253,7 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 8800,
-          "maxValue": 12300,
+          "maxValue": 12400,
           "unitText": "YEAR"
         }
       }
@@ -3386,12 +3291,12 @@
         "de": "dipl-pflegefachperson-hf-fh-60-100-palliative-care-swiss-medical-network",
         "fr": "dipl-hf-fh-60-100-soins-palliatifs-swiss-medical-network-zofingen"
       },
-      "slug": "dipl-hf-fh-60-100-cura-pallitiva-swiss-medical-network-zofingen",
+      "slug": "dipl-pflegefachperson-hf-fh-60-100-palliative-care-swiss-medical-network",
       "category": "nursing",
       "datePosted": "2026-12-08T15:18:36.157Z",
       "postedDate": "2026-12-08T15:18:36.157Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.634Z",
+      "crawledAt": "2026-12-24T09:03:07.404Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -3415,17 +3320,14 @@
         "fr": [
           "dipl-hf-fh-60-100-cura-pallitiva-swiss-medical-network-zofingen",
           "dipl-pflegefachperson-hf-fh-60-100-palliative-care-swiss-medical-network"
-        ],
-        "it": [
-          "dipl-pflegefachperson-hf-fh-60-100-palliative-care-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-12-08T21:20:00.437Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T21:03:21.634Z",
+      "validThrough": "2027-03-09T09:03:07.404Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -3433,8 +3335,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       }
@@ -3472,12 +3374,12 @@
         "de": "fachfrau-fachmann-gesundheit-50-100-palliative-care-swiss-medical-network",
         "fr": "sante-professionnelle-50-100-soins-palliatifs-swiss-medical-network-zofingen"
       },
-      "slug": "salute-professionale-50-100-cura-pallitiva-swiss-medical-network-zofingen",
+      "slug": "fachfrau-fachmann-gesundheit-50-100-palliative-care-swiss-medical-network",
       "category": "technology",
       "datePosted": "2026-12-08T15:13:33.059Z",
       "postedDate": "2026-12-08T15:13:33.059Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.634Z",
+      "crawledAt": "2026-12-24T09:03:07.404Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -3502,17 +3404,14 @@
         "fr": [
           "salute-professionale-50-100-cura-pallitiva-swiss-medical-network-zofingen",
           "fachfrau-fachmann-gesundheit-50-100-palliative-care-swiss-medical-network"
-        ],
-        "it": [
-          "fachfrau-fachmann-gesundheit-50-100-palliative-care-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-12-08T21:20:00.835Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T21:03:21.634Z",
+      "validThrough": "2027-03-09T09:03:07.404Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 64500,
-      "salaryMax": 110000,
+      "salaryMin": 77500,
+      "salaryMax": 133500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -3520,8 +3419,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 64500,
-          "maxValue": 110000,
+          "minValue": 77500,
+          "maxValue": 133500,
           "unitText": "YEAR"
         }
       }
@@ -3559,12 +3458,12 @@
         "de": "dipl-pflegefachperson-hf-fh-50-100-abteilung-112-swiss-medical-network",
         "fr": "dipl-infirmiere-hf-fh-50-a-100-ministere-112-swiss-medical-network-zofingen"
       },
-      "slug": "dipl-infermiera-hf-fh-50-100-dipartimento-112-swiss-medical-network-zofingen",
+      "slug": "dipl-pflegefachperson-hf-fh-50-100-abteilung-112-swiss-medical-network",
       "category": "nursing",
       "datePosted": "2026-12-08T15:00:29.491Z",
       "postedDate": "2026-12-08T15:00:29.491Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.635Z",
+      "crawledAt": "2026-12-24T09:03:07.404Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -3589,17 +3488,14 @@
         "fr": [
           "dipl-infermiera-hf-fh-50-100-dipartimento-112-swiss-medical-network-zofingen",
           "dipl-pflegefachperson-hf-fh-50-100-abteilung-112-swiss-medical-network"
-        ],
-        "it": [
-          "dipl-pflegefachperson-hf-fh-50-100-abteilung-112-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-12-08T21:20:01.679Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T21:03:21.635Z",
+      "validThrough": "2027-03-09T09:03:07.404Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -3607,8 +3503,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       }
@@ -3646,12 +3542,12 @@
         "de": "dipl-pflegefachperson-hf-fh-50-100-abteilung-132-swiss-medical-network",
         "fr": "infirmiere-diplomee-hf-fh-50-100-ministere-132-swiss-medical-network-zofingen"
       },
-      "slug": "infermiera-hf-fh-50-100-dipartimento-132-swiss-medical-network-zofingen",
+      "slug": "dipl-pflegefachperson-hf-fh-50-100-abteilung-132-swiss-medical-network",
       "category": "nursing",
       "datePosted": "2026-12-08T14:42:09.785Z",
       "postedDate": "2026-12-08T14:42:09.785Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.635Z",
+      "crawledAt": "2026-12-24T09:03:07.405Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -3676,17 +3572,14 @@
         "fr": [
           "infermiera-hf-fh-50-100-dipartimento-132-swiss-medical-network-zofingen",
           "dipl-pflegefachperson-hf-fh-50-100-abteilung-132-swiss-medical-network"
-        ],
-        "it": [
-          "dipl-pflegefachperson-hf-fh-50-100-abteilung-132-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-12-08T21:20:02.059Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T21:03:21.635Z",
+      "validThrough": "2027-03-09T09:03:07.405Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -3694,8 +3587,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       }
@@ -3733,12 +3626,12 @@
         "de": "dipl-pflegefachperson-hf-fh-mit-zusatzfunktion-als-berufsbildung-abteilung-142-swiss-medical-network",
         "fr": "dipl-infirmiere-hf-fh-ayant-une-fonction-supplementaire-de-formation-professionnelle-departement-142-swiss-medical"
       },
-      "slug": "dipl-infermiera-hf-fh-con-funzione-aggiuntiva-di-formazione-professionale-dipartimento-142-swiss-medical-network",
+      "slug": "dipl-pflegefachperson-hf-fh-mit-zusatzfunktion-als-berufsbildung-abteilung-142-swiss-medical-network",
       "category": "nursing",
       "datePosted": "2026-12-08T14:30:16.331Z",
       "postedDate": "2026-12-08T14:30:16.331Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.635Z",
+      "crawledAt": "2026-12-24T09:03:07.405Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -3763,17 +3656,14 @@
         "fr": [
           "dipl-infermiera-hf-fh-con-funzione-aggiuntiva-di-formazione-professionale-dipartimento-142-swiss-medical-network",
           "dipl-pflegefachperson-hf-fh-mit-zusatzfunktion-als-berufsbildung-abteilung-142-swiss-medical-network"
-        ],
-        "it": [
-          "dipl-pflegefachperson-hf-fh-mit-zusatzfunktion-als-berufsbildung-abteilung-142-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-12-08T21:20:02.433Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T21:03:21.635Z",
+      "validThrough": "2027-03-09T09:03:07.405Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -3781,8 +3671,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       }
@@ -3820,12 +3710,12 @@
         "de": "assc-assistant-e-en-soins-et-sante-communautaire-swiss-medical-network",
         "fr": "assc-assistant-e-en-soins-et-sante-communautaire-swiss-medical-network"
       },
-      "slug": "assc-assistente-per-la-salute-e-la-cura-della-comunita-swiss-medical-network-st-imier",
+      "slug": "assc-assistant-e-en-soins-et-sante-communautaire-swiss-medical-network",
       "category": "admin",
       "datePosted": "2026-12-07T07:05:23.613Z",
       "postedDate": "2026-12-07T07:05:23.613Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.663Z",
+      "crawledAt": "2026-12-24T09:03:07.428Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "ENTRY",
@@ -3849,17 +3739,14 @@
         ],
         "fr": [
           "assc-assistente-per-la-salute-e-la-cura-della-comunita-swiss-medical-network-st-imier"
-        ],
-        "it": [
-          "assc-assistant-e-en-soins-et-sante-communautaire-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-11-17T09:22:24.089Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T21:03:21.663Z",
+      "validThrough": "2027-03-07T09:03:07.428Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 49500,
-      "salaryMax": 75000,
+      "salaryMax": 74500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -3868,7 +3755,7 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 49500,
-          "maxValue": 75000,
+          "maxValue": 74500,
           "unitText": "YEAR"
         }
       }
@@ -3906,12 +3793,12 @@
         "de": "psychologin-psychotherapie-mit-dem-titel-m-w-d-80-100-swiss-medical-network-biel",
         "fr": "psychologue-psychotherapeute-titre-e-h-f-d-80-100-swiss-medical-network"
       },
-      "slug": "psicologo-psicoterapia-m-f-d-80-100-swiss-medical-network-biel",
+      "slug": "psychologue-psychotherapeute-titre-e-h-f-d-80-100-swiss-medical-network",
       "category": "psychology",
       "datePosted": "2026-12-01T13:27:51.229Z",
       "postedDate": "2026-12-01T13:27:51.229Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.664Z",
+      "crawledAt": "2026-12-24T09:03:07.429Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "OTHER",
       "experienceLevel": "MID",
@@ -3934,8 +3821,7 @@
         "it": [
           "psicologo-psicoterapia-m-f-d-80-100-swiss-medical-network-saint-imier",
           "psicologo-psicoterapia-m-f-d-80-100-swiss-medical-network-saint-imier-dd254de10d",
-          "psychologue-psychotherapeute-titre-e-h-f-d-80-100-swiss-medical-network-biel-0c40934b5c",
-          "psychologue-psychotherapeute-titre-e-h-f-d-80-100-swiss-medical-network"
+          "psychologue-psychotherapeute-titre-e-h-f-d-80-100-swiss-medical-network-biel-0c40934b5c"
         ],
         "en": [
           "psicologo-psicoterapia-m-f-d-80-100-swiss-medical-network-biel",
@@ -3955,10 +3841,10 @@
       },
       "firstSeenAt": "2026-10-22T21:22:32.207Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:03:21.664Z",
+      "validThrough": "2027-03-02T09:03:07.429Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 75000,
+      "salaryMax": 120500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -3966,8 +3852,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 75000,
+          "maxValue": 120500,
           "unitText": "YEAR"
         }
       }
@@ -4005,12 +3891,12 @@
         "de": "instrumentale-krankenschwester-swiss-medical-network-saint-imier",
         "fr": "infirmier-ere-instrumentiste-swiss-medical-network"
       },
-      "slug": "infermiere-strumentali-swiss-medical-network-saint-imier",
+      "slug": "infirmier-ere-instrumentiste-swiss-medical-network",
       "category": "healthcare",
       "datePosted": "2026-12-01T08:33:08.164Z",
       "postedDate": "2026-12-01T08:33:08.164Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.666Z",
+      "crawledAt": "2026-12-24T09:03:07.430Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -4035,16 +3921,13 @@
         ],
         "fr": [
           "infermiere-strumentali-swiss-medical-network-saint-imier"
-        ],
-        "it": [
-          "infirmier-ere-instrumentiste-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-08-24T21:40:26.997Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T21:03:21.666Z",
+      "validThrough": "2027-03-01T09:03:07.430Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "currency": "CHF",
       "salarySource": "estimated",
@@ -4053,7 +3936,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
@@ -4092,12 +3975,12 @@
         "de": "optometrist-orthopist-swiss-medical-network-fribourg",
         "fr": "optometriste-orthoptiste-swiss-medical-network"
       },
-      "slug": "optometrista-ortopotista-swiss-medical-network-fribourg",
+      "slug": "optometriste-orthoptiste-swiss-medical-network",
       "category": "healthcare",
       "datePosted": "2026-11-27T08:24:32.482Z",
       "postedDate": "2026-11-27T08:24:32.482Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.667Z",
+      "crawledAt": "2026-12-24T09:03:07.431Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "PART_TIME",
       "experienceLevel": "MID",
@@ -4122,16 +4005,13 @@
         ],
         "fr": [
           "optometrista-ortopotista-swiss-medical-network-fribourg"
-        ],
-        "it": [
-          "optometriste-orthoptiste-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-11-27T09:17:28.239Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T21:03:21.667Z",
+      "validThrough": "2027-02-25T09:03:07.431Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "currency": "CHF",
       "salarySource": "estimated",
@@ -4140,7 +4020,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
@@ -4179,12 +4059,12 @@
         "de": "optometriker-swiss-medical-network-lausanne",
         "fr": "optometriste-swiss-medical-network"
       },
-      "slug": "optometria-swiss-medical-network-lausanne",
+      "slug": "optometriste-swiss-medical-network",
       "category": "healthcare",
       "datePosted": "2026-11-27T07:39:29.554Z",
       "postedDate": "2026-11-27T07:39:29.554Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.668Z",
+      "crawledAt": "2026-12-24T09:03:07.431Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -4203,8 +4083,7 @@
       "previousSlugsByLocale": {
         "it": [
           "optometriste-swiss-medical-network-lausanne-7252f4ec42",
-          "optometriste-swiss-medical-network-lausanne-5ce430c595",
-          "optometriste-swiss-medical-network"
+          "optometriste-swiss-medical-network-lausanne-5ce430c595"
         ],
         "en": [
           "optometria-swiss-medical-network-lausanne",
@@ -4225,10 +4104,10 @@
       },
       "firstSeenAt": "2026-11-27T09:17:28.957Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T21:03:21.668Z",
+      "validThrough": "2027-02-25T09:03:07.431Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -4236,8 +4115,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85000,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       }
@@ -4280,7 +4159,7 @@
       "datePosted": "2026-11-27T07:38:52.294Z",
       "postedDate": "2026-11-27T07:38:52.294Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.668Z",
+      "crawledAt": "2026-12-24T09:03:07.431Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -4325,10 +4204,10 @@
       },
       "firstSeenAt": "2026-11-27T09:17:28.957Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T21:03:21.668Z",
+      "validThrough": "2027-02-25T09:03:07.431Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -4336,8 +4215,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85000,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       }
@@ -4375,12 +4254,12 @@
         "de": "doktor-ambulanter-assistent-in-der-padopsychiatrie-100-80-swiss-medical-network-saint-imier",
         "fr": "medecin-assistant-ambulatoire-en-pedopsychiatrie-a-100-80-swiss-medical-network"
       },
-      "slug": "dottor-ambulatory-assistant-in-pedopsichiatria-100-80-swiss-medical-network-saint-imier",
+      "slug": "medecin-assistant-ambulatoire-en-pedopsychiatrie-a-100-80-swiss-medical-network",
       "category": "medical",
       "datePosted": "2026-11-26T13:54:24.649Z",
       "postedDate": "2026-11-26T13:54:24.649Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.670Z",
+      "crawledAt": "2026-12-24T09:03:07.433Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "OTHER",
       "experienceLevel": "ENTRY",
@@ -4405,16 +4284,13 @@
         ],
         "fr": [
           "dottor-ambulatory-assistant-in-pedopsichiatria-100-80-swiss-medical-network-saint-imier"
-        ],
-        "it": [
-          "medecin-assistant-ambulatoire-en-pedopsychiatrie-a-100-80-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-11-26T21:16:27.905Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T21:03:21.670Z",
+      "validThrough": "2027-02-25T09:03:07.433Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "currency": "CHF",
       "salarySource": "estimated",
@@ -4423,7 +4299,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
@@ -4467,7 +4343,7 @@
       "datePosted": "2026-11-25T09:09:50.446Z",
       "postedDate": "2026-11-25T09:09:50.446Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.670Z",
+      "crawledAt": "2026-12-24T09:03:07.434Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "SENIOR",
@@ -4493,10 +4369,10 @@
       },
       "firstSeenAt": "2026-11-25T09:16:04.006Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-23T21:03:21.670Z",
+      "validThrough": "2027-02-24T09:03:07.434Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 95000,
-      "salaryMax": 132500,
+      "salaryMin": 94000,
+      "salaryMax": 133500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -4504,8 +4380,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 95000,
-          "maxValue": 132500,
+          "minValue": 94000,
+          "maxValue": 133500,
           "unitText": "YEAR"
         }
       }
@@ -4543,12 +4419,12 @@
         "de": "medizinische-praxisassistenz-fur-allgemeine-innere-medizin-m-w-d-60-100-swiss-medical-network",
         "fr": "assistance-medicale-pour-la-medecine-interne-generale-h-f-d-60-100-swiss-medical-network-reinach"
       },
-      "slug": "assistenza-medica-per-medicina-generale-interna-m-f-d-60-100-swiss-medical-network-reinach",
+      "slug": "medizinische-praxisassistenz-fur-allgemeine-innere-medizin-m-w-d-60-100-swiss-medical-network",
       "category": "healthcare",
       "datePosted": "2026-11-24T13:52:57.973Z",
       "postedDate": "2026-11-24T13:52:57.973Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.671Z",
+      "crawledAt": "2026-12-24T09:03:07.434Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "PART_TIME",
       "experienceLevel": "MID",
@@ -4573,17 +4449,14 @@
         "fr": [
           "assistenza-medica-per-medicina-generale-interna-m-f-d-60-100-swiss-medical-network-reinach",
           "medizinische-praxisassistenz-fur-allgemeine-innere-medizin-m-w-d-60-100-swiss-medical-network"
-        ],
-        "it": [
-          "medizinische-praxisassistenz-fur-allgemeine-innere-medizin-m-w-d-60-100-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-11-24T21:19:21.783Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T21:03:21.671Z",
+      "validThrough": "2027-02-23T09:03:07.434Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -4591,8 +4464,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       }
@@ -4630,12 +4503,12 @@
         "de": "medizinische-r-praxisassistent-in-swiss-medical-network",
         "fr": "assistant-medical-et-professionnel-swiss-medical-network-egerkingen"
       },
-      "slug": "assistente-medico-pratico-swiss-medical-network-egerkingen",
+      "slug": "medizinische-r-praxisassistent-in-swiss-medical-network",
       "category": "healthcare",
       "datePosted": "2026-11-23T13:44:49.059Z",
       "postedDate": "2026-11-23T13:44:49.059Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.679Z",
+      "crawledAt": "2026-12-24T09:03:07.448Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -4660,16 +4533,13 @@
         "fr": [
           "assistente-medico-pratico-swiss-medical-network-egerkingen",
           "medizinische-r-praxisassistent-in-swiss-medical-network"
-        ],
-        "it": [
-          "medizinische-r-praxisassistent-in-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-10-14T09:19:37.006Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T21:03:21.679Z",
+      "validThrough": "2027-02-22T09:03:07.448Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "currency": "CHF",
       "salarySource": "estimated",
@@ -4678,7 +4548,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
@@ -4722,7 +4592,7 @@
       "datePosted": "2026-11-23T13:43:32.721Z",
       "postedDate": "2026-11-23T13:43:32.721Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.680Z",
+      "crawledAt": "2026-12-24T09:03:07.451Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -4742,9 +4612,9 @@
       },
       "firstSeenAt": "2026-09-19T22:52:22.648Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T21:03:21.680Z",
+      "validThrough": "2027-02-22T09:03:07.451Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "currency": "CHF",
       "salarySource": "estimated",
@@ -4753,7 +4623,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
@@ -4792,12 +4662,12 @@
         "de": "dipl-pflegefachperson-hf-mit-nds-ips-anasthesiepflege-oder-ndk-imc-swiss-medical-network",
         "fr": "dipl-soins-professionnels-hf-avec-nds-ips-anesthesie-ou-ndk-imc-swiss-medical-network-schaffhausen"
       },
-      "slug": "dipl-cura-professionale-hf-con-nds-ips-cura-anestesia-o-ndk-imc-swiss-medical-network-schaffhausen",
+      "slug": "dipl-pflegefachperson-hf-mit-nds-ips-anasthesiepflege-oder-ndk-imc-swiss-medical-network",
       "category": "nursing",
       "datePosted": "2026-11-23T11:01:33.323Z",
       "postedDate": "2026-11-23T11:01:33.323Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.681Z",
+      "crawledAt": "2026-12-24T09:03:07.452Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "PART_TIME",
       "experienceLevel": "MID",
@@ -4822,17 +4692,14 @@
         "fr": [
           "dipl-cura-professionale-hf-con-nds-ips-cura-anestesia-o-ndk-imc-swiss-medical-network-schaffhausen",
           "dipl-pflegefachperson-hf-mit-nds-ips-anasthesiepflege-oder-ndk-imc-swiss-medical-network"
-        ],
-        "it": [
-          "dipl-pflegefachperson-hf-mit-nds-ips-anasthesiepflege-oder-ndk-imc-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-11-23T21:23:14.287Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T21:03:21.681Z",
+      "validThrough": "2027-02-22T09:03:07.452Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -4840,8 +4707,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       }
@@ -4884,7 +4751,7 @@
       "datePosted": "2026-11-23T11:01:11.645Z",
       "postedDate": "2026-11-23T11:01:11.645Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.682Z",
+      "crawledAt": "2026-12-24T09:03:07.453Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "PART_TIME",
       "experienceLevel": "MID",
@@ -4904,10 +4771,10 @@
       },
       "firstSeenAt": "2026-11-05T21:18:38.690Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T21:03:21.682Z",
+      "validThrough": "2027-02-22T09:03:07.453Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 63000,
+      "salaryMax": 102000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -4915,8 +4782,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 63000,
+          "maxValue": 102000,
           "unitText": "YEAR"
         }
       }
@@ -4954,12 +4821,12 @@
         "de": "medizinische-praxisassistentin-efz-notfall-walk-in-clinic-w-m-d-swiss-medical-network",
         "fr": "assistant-a-la-pratique-medicale-efz-clinique-d-urgence-en-marche-h-f-d-swiss-medical-network-biel"
       },
-      "slug": "assistente-di-pratica-medica-efz-clinica-di-emergenza-a-piedi-m-f-d-swiss-medical-network-biel",
+      "slug": "medizinische-praxisassistentin-efz-notfall-walk-in-clinic-w-m-d-swiss-medical-network",
       "category": "healthcare",
       "datePosted": "2026-11-23T09:46:05.479Z",
       "postedDate": "2026-11-23T09:46:05.479Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.682Z",
+      "crawledAt": "2026-12-24T09:03:07.454Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "PART_TIME",
       "experienceLevel": "MID",
@@ -4984,16 +4851,13 @@
         "fr": [
           "assistente-di-pratica-medica-efz-clinica-di-emergenza-a-piedi-m-f-d-swiss-medical-network-biel",
           "medizinische-praxisassistentin-efz-notfall-walk-in-clinic-w-m-d-swiss-medical-network"
-        ],
-        "it": [
-          "medizinische-praxisassistentin-efz-notfall-walk-in-clinic-w-m-d-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-11-23T21:23:15.460Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T21:03:21.682Z",
+      "validThrough": "2027-02-22T09:03:07.454Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "currency": "CHF",
       "salarySource": "estimated",
@@ -5002,7 +4866,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
@@ -5041,12 +4905,12 @@
         "de": "apn-nurse-practitioner-40-60-arztezentrum-ittigen-swiss-medical-network",
         "fr": "apn-infirmiere-praticienne-40-60-centre-medical-ittigen-swiss-medical-network-ittigen"
       },
-      "slug": "apn-infermiera-practitioner-40-60-medical-center-ittigen-swiss-medical-network-ittigen",
+      "slug": "apn-nurse-practitioner-40-60-arztezentrum-ittigen-swiss-medical-network",
       "category": "nursing",
       "datePosted": "2026-11-23T06:24:59.765Z",
       "postedDate": "2026-11-23T06:24:59.765Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.684Z",
+      "crawledAt": "2026-12-24T09:03:07.457Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -5070,16 +4934,13 @@
         "fr": [
           "apn-infermiera-practitioner-40-60-medical-center-ittigen-swiss-medical-network-ittigen",
           "apn-nurse-practitioner-40-60-arztezentrum-ittigen-swiss-medical-network"
-        ],
-        "it": [
-          "apn-nurse-practitioner-40-60-arztezentrum-ittigen-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-11-23T09:22:54.220Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T21:03:21.684Z",
+      "validThrough": "2027-02-21T09:03:07.457Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 51000,
+      "salaryMin": 50400,
       "salaryMax": 71400,
       "currency": "CHF",
       "salarySource": "estimated",
@@ -5088,7 +4949,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51000,
+          "minValue": 50400,
           "maxValue": 71400,
           "unitText": "YEAR"
         }
@@ -5127,12 +4988,12 @@
         "de": "cfc-medical-assistant-walk-in-klinik-m-w-d-notfall-swiss-medical-network-biel",
         "fr": "assistante-medicale-cfc-urgences-walk-in-clinic-f-m-d-swiss-medical-network"
       },
-      "slug": "assistente-medico-cfc-clinica-walk-in-m-f-d-emergenza-swiss-medical-network-biel",
+      "slug": "assistante-medicale-cfc-urgences-walk-in-clinic-f-m-d-swiss-medical-network",
       "category": "admin",
       "datePosted": "2026-11-20T09:14:51.025Z",
       "postedDate": "2026-11-20T09:14:51.025Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.684Z",
+      "crawledAt": "2026-12-24T09:03:07.458Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "ENTRY",
@@ -5157,17 +5018,14 @@
         ],
         "fr": [
           "assistente-medico-cfc-clinica-walk-in-m-f-d-emergenza-swiss-medical-network-biel"
-        ],
-        "it": [
-          "assistante-medicale-cfc-urgences-walk-in-clinic-f-m-d-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-11-20T09:26:08.445Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-18T21:03:21.684Z",
+      "validThrough": "2027-02-19T09:03:07.458Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 70500,
+      "salaryMax": 105500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -5175,8 +5033,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 70500,
+          "maxValue": 105500,
           "unitText": "YEAR"
         }
       }
@@ -5213,12 +5071,12 @@
         "de": "team-lead-hr-administration-payroll-de-swiss-medical-network",
         "fr": "chef-d-equipe-administration-des-rh-et-paie-de-swiss-medical-network-zurich"
       },
-      "slug": "responsabile-del-team-amministrazione-hr-e-payroll-de-swiss-medical-network-zurich",
+      "slug": "team-lead-hr-administration-payroll-de-swiss-medical-network",
       "category": "admin",
       "datePosted": "2026-11-19T11:05:19.693Z",
       "postedDate": "2026-11-19T11:05:19.693Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.685Z",
+      "crawledAt": "2026-12-24T09:03:07.458Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "SENIOR",
@@ -5239,12 +5097,11 @@
         "it": [
           "amministrazione-e-retribuzione-delle-risorse-umane-del-team-di-guida-it-swiss-medical-network-zurich-6aada63fd9",
           "amministrazione-e-retribuzione-delle-risorse-umane-del-team-di-guida-it-swiss-medical-network-zurich-94d73a9c10",
-          "amministrazione-e-retribuzione-delle-risorse-umane-del-team-di-guida-it-swiss-medical-network-zurich",
-          "team-lead-hr-administration-payroll-de-swiss-medical-network"
+          "amministrazione-e-retribuzione-delle-risorse-umane-del-team-di-guida-it-swiss-medical-network-zurich"
         ],
         "en": [
-          "amministrazione-e-retribuzione-delle-risorse-umane-del-team-di-guida-it-swiss-medical-network-zurich-6aada63fd9",
-          "team-lead-hr-administration-payroll-de-swiss-medical-network"
+          "responsabile-del-team-amministrazione-hr-e-payroll-de-swiss-medical-network-zurich",
+          "amministrazione-e-retribuzione-delle-risorse-umane-del-team-di-guida-it-swiss-medical-network-zurich-6aada63fd9"
         ],
         "de": [
           "responsabile-del-team-amministrazione-hr-e-payroll-de-swiss-medical-network-zurich"
@@ -5261,10 +5118,10 @@
       "retranslationAttempts": 15,
       "firstSeenAt": "2026-10-08T09:16:14.363Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-17T21:03:21.685Z",
+      "validThrough": "2027-02-18T09:03:07.458Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 101500,
-      "salaryMax": 154000,
+      "salaryMax": 152000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -5273,7 +5130,7 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 101500,
-          "maxValue": 154000,
+          "maxValue": 152000,
           "unitText": "YEAR"
         }
       }
@@ -5316,7 +5173,7 @@
       "datePosted": "2026-11-19T11:03:21.999Z",
       "postedDate": "2026-11-19T11:03:21.999Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.685Z",
+      "crawledAt": "2026-12-24T09:03:07.459Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "SENIOR",
@@ -5339,10 +5196,10 @@
       "retranslationAttempts": 103,
       "firstSeenAt": "2026-11-19T21:25:53.861Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T21:03:21.685Z",
+      "validThrough": "2027-02-18T09:03:07.459Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 68000,
-      "salaryMax": 103000,
+      "salaryMin": 66500,
+      "salaryMax": 99500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -5350,8 +5207,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68000,
-          "maxValue": 103000,
+          "minValue": 66500,
+          "maxValue": 99500,
           "unitText": "YEAR"
         }
       }
@@ -5388,12 +5245,12 @@
         "de": "team-lead-hr-administration-payroll-it-swiss-medical-network",
         "fr": "chef-d-equipe-administration-des-rh-et-remuneration-ti-swiss-medical-network-chiasso"
       },
-      "slug": "responsabile-del-team-amministrazione-hr-e-payroll-it-swiss-medical-network-chiasso",
+      "slug": "team-lead-hr-administration-payroll-it-swiss-medical-network",
       "category": "admin",
       "datePosted": "2026-11-19T10:57:36.150Z",
       "postedDate": "2026-11-19T10:57:36.150Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.685Z",
+      "crawledAt": "2026-12-24T09:03:07.459Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "SENIOR",
@@ -5409,16 +5266,13 @@
       ],
       "previousSlugsByLocale": {
         "en": [
-          "team-lead-hr-administration-payroll-it-swiss-medical-network"
+          "responsabile-del-team-amministrazione-hr-e-payroll-it-swiss-medical-network-chiasso"
         ],
         "de": [
           "responsabile-del-team-amministrazione-hr-e-payroll-it-swiss-medical-network-chiasso"
         ],
         "fr": [
           "responsabile-del-team-amministrazione-hr-e-payroll-it-swiss-medical-network-chiasso",
-          "team-lead-hr-administration-payroll-it-swiss-medical-network"
-        ],
-        "it": [
           "team-lead-hr-administration-payroll-it-swiss-medical-network"
         ]
       },
@@ -5428,10 +5282,10 @@
       "retranslationAttempts": 15,
       "firstSeenAt": "2026-11-11T21:22:44.865Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T21:03:21.685Z",
+      "validThrough": "2027-02-18T09:03:07.459Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 68000,
-      "salaryMax": 103000,
+      "salaryMin": 66500,
+      "salaryMax": 99500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -5439,8 +5293,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68000,
-          "maxValue": 103000,
+          "minValue": 66500,
+          "maxValue": 99500,
           "unitText": "YEAR"
         }
       }
@@ -5478,12 +5332,12 @@
         "de": "auszubildender-cfc-saint-imier-swiss-medical-network-saint-imier",
         "fr": "apprenti-e-cuisinier-ere-cfc-saint-imier-swiss-medical-network"
       },
-      "slug": "apprentice-cfc-saint-imier-swiss-medical-network-saint-imier",
+      "slug": "apprenti-e-cuisinier-ere-cfc-saint-imier-swiss-medical-network",
       "category": "healthcare",
       "datePosted": "2026-11-19T10:38:02.134Z",
       "postedDate": "2026-11-19T10:38:02.134Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.686Z",
+      "crawledAt": "2026-12-24T09:03:07.460Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "OTHER",
       "experienceLevel": "ENTRY",
@@ -5502,8 +5356,7 @@
       "previousSlugsByLocale": {
         "it": [
           "apprentice-cfc-saint-imier-swiss-medical-network-saint-imier-e8faaf86ba",
-          "apprentice-cfc-saint-imier-swiss-medical-network-saint-imier-8d0d5fcbbf",
-          "apprenti-e-cuisinier-ere-cfc-saint-imier-swiss-medical-network"
+          "apprentice-cfc-saint-imier-swiss-medical-network-saint-imier-8d0d5fcbbf"
         ],
         "en": [
           "apprentice-cfc-saint-imier-swiss-medical-network-saint-imier",
@@ -5519,7 +5372,7 @@
       },
       "firstSeenAt": "2026-09-07T15:10:33.665Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-17T21:03:21.686Z",
+      "validThrough": "2027-02-18T09:03:07.460Z",
       "validThroughSource": "last-observed-window",
       "salaryMin": 12200,
       "salaryMax": 18600,
@@ -5569,12 +5422,12 @@
         "de": "assistenzarzt-padopsychiater-fmh-m-w-swiss-medical-network-saint-imier",
         "fr": "medecin-adjoint-pedopsychiatre-fmh-h-f-swiss-medical-network"
       },
-      "slug": "assistente-medico-pedopsychiatrist-fmh-m-f-swiss-medical-network-saint-imier",
+      "slug": "medecin-adjoint-pedopsychiatre-fmh-h-f-swiss-medical-network",
       "category": "medical",
       "datePosted": "2026-11-19T09:23:34.088Z",
       "postedDate": "2026-11-19T09:23:34.088Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.688Z",
+      "crawledAt": "2026-12-24T09:03:07.462Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -5591,8 +5444,7 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "assistente-medico-pedopsychiatrist-fmh-m-f-swiss-medical-network-saint-imier-3ca71b2474",
-          "medecin-adjoint-pedopsychiatre-fmh-h-f-swiss-medical-network"
+          "assistente-medico-pedopsychiatrist-fmh-m-f-swiss-medical-network-saint-imier-3ca71b2474"
         ],
         "en": [
           "assistente-medico-pedopsychiatrist-fmh-m-f-swiss-medical-network-saint-imier",
@@ -5608,9 +5460,9 @@
       },
       "firstSeenAt": "2026-09-26T13:56:03.166Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T21:03:21.688Z",
+      "validThrough": "2027-02-18T09:03:07.462Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "currency": "CHF",
       "salarySource": "estimated",
@@ -5619,7 +5471,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
@@ -5658,12 +5510,12 @@
         "de": "facharztin-facharzt-fur-allgemeine-innere-medizin-60-100-swiss-medical-network",
         "fr": "specialista-specialista-in-medicina-interna-generale-60-100-swiss-medical-network-escholzmatt-marbach-46e3b50122"
       },
-      "slug": "specialista-specialista-in-medicina-interna-generale-60-100-swiss-medical-network-escholzmatt-marbach-46e3b50122",
+      "slug": "facharztin-facharzt-fur-allgemeine-innere-medizin-60-100-swiss-medical-network",
       "category": "medical",
       "datePosted": "2026-11-17T13:32:45.621Z",
       "postedDate": "2026-11-17T13:32:45.621Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.688Z",
+      "crawledAt": "2026-12-24T09:03:07.462Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "PART_TIME",
       "experienceLevel": "MID",
@@ -5684,8 +5536,7 @@
       "previousSlugsByLocale": {
         "it": [
           "specialista-specialista-in-medicina-interna-generale-60-100-swiss-medical-network-escholzmatt-marbach",
-          "specialista-specialista-in-medicina-interna-generale-60-100-swiss-medical-network-escholzmatt-marbach-ca3791d764",
-          "facharztin-facharzt-fur-allgemeine-innere-medizin-60-100-swiss-medical-network"
+          "specialista-specialista-in-medicina-interna-generale-60-100-swiss-medical-network-escholzmatt-marbach-ca3791d764"
         ],
         "en": [
           "facharztin-facharzt-fur-allgemeine-innere-medizin-60-100-swiss-medical-network",
@@ -5701,10 +5552,10 @@
       },
       "firstSeenAt": "2026-10-29T09:26:15.800Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-15T21:03:21.688Z",
+      "validThrough": "2027-02-16T09:03:07.462Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -5712,8 +5563,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       }
@@ -5751,12 +5602,12 @@
         "de": "dipl-pflegefachperson-hf-swiss-medical-network",
         "fr": "dipl-soins-professionnels-hf-swiss-medical-network-schaffhausen"
       },
-      "slug": "dipl-professionista-hf-swiss-medical-network-schaffhausen",
+      "slug": "dipl-pflegefachperson-hf-swiss-medical-network",
       "category": "nursing",
       "datePosted": "2026-11-17T08:40:30.695Z",
       "postedDate": "2026-11-17T08:40:30.695Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.689Z",
+      "crawledAt": "2026-12-24T09:03:07.463Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -5781,17 +5632,14 @@
         "fr": [
           "dipl-professionista-hf-swiss-medical-network-schaffhausen",
           "dipl-pflegefachperson-hf-swiss-medical-network"
-        ],
-        "it": [
-          "dipl-pflegefachperson-hf-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-11-17T09:22:23.523Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-15T21:03:21.689Z",
+      "validThrough": "2027-02-15T09:03:07.463Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -5799,8 +5647,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       }
@@ -5838,12 +5686,12 @@
         "de": "medizinische-r-praxisassistent-in-40-60-swiss-medical-network",
         "fr": "assistant-medical-40-60-swiss-medical-network-bern"
       },
-      "slug": "assistente-medico-40-60-swiss-medical-network-bern",
+      "slug": "medizinische-r-praxisassistent-in-40-60-swiss-medical-network",
       "category": "healthcare",
       "datePosted": "2026-11-16T13:30:50.709Z",
       "postedDate": "2026-11-16T13:30:50.709Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.690Z",
+      "crawledAt": "2026-12-24T09:03:07.464Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "PART_TIME",
       "experienceLevel": "MID",
@@ -5868,16 +5716,13 @@
         "fr": [
           "assistente-medico-40-60-swiss-medical-network-bern",
           "medizinische-r-praxisassistent-in-40-60-swiss-medical-network"
-        ],
-        "it": [
-          "medizinische-r-praxisassistent-in-40-60-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-11-17T09:22:24.627Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-14T21:03:21.690Z",
+      "validThrough": "2027-02-15T09:03:07.464Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 51000,
+      "salaryMin": 50400,
       "salaryMax": 71400,
       "currency": "CHF",
       "salarySource": "estimated",
@@ -5886,7 +5731,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51000,
+          "minValue": 50400,
           "maxValue": 71400,
           "unitText": "YEAR"
         }
@@ -5930,7 +5775,7 @@
       "datePosted": "2026-11-03T09:53:08.641Z",
       "postedDate": "2026-11-03T09:53:08.641Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.690Z",
+      "crawledAt": "2026-12-24T09:03:07.464Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -5942,10 +5787,10 @@
       "sourceLang": "it",
       "firstSeenAt": "2026-11-04T09:23:19.736Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-01T21:03:21.690Z",
+      "validThrough": "2027-02-02T09:03:07.464Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 70500,
-      "salaryMax": 98500,
+      "salaryMin": 69500,
+      "salaryMax": 99000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -5953,8 +5798,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 70500,
-          "maxValue": 98500,
+          "minValue": 69500,
+          "maxValue": 99000,
           "unitText": "YEAR"
         }
       }
@@ -5997,7 +5842,7 @@
       "datePosted": "2026-10-07T12:20:07.268Z",
       "postedDate": "2026-10-07T12:20:07.268Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.691Z",
+      "crawledAt": "2026-12-24T09:03:07.464Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -6009,10 +5854,10 @@
       "sourceLang": "it",
       "firstSeenAt": "2026-10-08T09:16:13.736Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:03:21.691Z",
+      "validThrough": "2027-01-23T09:03:07.464Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 70500,
-      "salaryMax": 98500,
+      "salaryMin": 69500,
+      "salaryMax": 99000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -6020,8 +5865,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 70500,
-          "maxValue": 98500,
+          "minValue": 69500,
+          "maxValue": 99000,
           "unitText": "YEAR"
         }
       }
@@ -6059,12 +5904,12 @@
         "de": "dipl-fachfrau-mann-operationstechnik-hf-swiss-medical-network",
         "fr": "oui-technique-chirurgicale-professionnelle-hf-swiss-medical-network-zurich"
       },
-      "slug": "dipl-tecnica-chirurgica-professionale-hf-swiss-medical-network-zurich",
+      "slug": "dipl-fachfrau-mann-operationstechnik-hf-swiss-medical-network",
       "category": "technical",
       "datePosted": "2026-10-01T10:42:51.493Z",
       "postedDate": "2026-10-01T10:42:51.493Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.692Z",
+      "crawledAt": "2026-12-24T09:03:07.465Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -6089,17 +5934,14 @@
         "fr": [
           "dipl-tecnica-chirurgica-professionale-hf-swiss-medical-network-zurich",
           "dipl-fachfrau-mann-operationstechnik-hf-swiss-medical-network"
-        ],
-        "it": [
-          "dipl-fachfrau-mann-operationstechnik-hf-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-10-01T21:22:00.523Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:03:21.692Z",
+      "validThrough": "2027-01-23T09:03:07.465Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 80500,
+      "salaryMax": 129500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -6107,8 +5949,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 80500,
+          "maxValue": 129500,
           "unitText": "YEAR"
         }
       }
@@ -6146,12 +5988,12 @@
         "de": "teamleitung-radiologie-dipl-radiologiefachperson-swiss-medical-network",
         "fr": "chef-d-equipe-radiologie-dipl-specialiste-de-radiologie-swiss-medical-network-ostermundigen"
       },
-      "slug": "team-leader-radiology-dipl-specialista-di-radiologia-swiss-medical-network-ostermundigen",
+      "slug": "teamleitung-radiologie-dipl-radiologiefachperson-swiss-medical-network",
       "category": "healthcare",
       "datePosted": "2026-09-23T13:53:06.061Z",
       "postedDate": "2026-09-23T13:53:06.061Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.693Z",
+      "crawledAt": "2026-12-24T09:03:07.466Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "PART_TIME",
       "experienceLevel": "MID",
@@ -6176,16 +6018,13 @@
         "fr": [
           "team-leader-radiology-dipl-specialista-di-radiologia-swiss-medical-network-ostermundigen",
           "teamleitung-radiologie-dipl-radiologiefachperson-swiss-medical-network"
-        ],
-        "it": [
-          "teamleitung-radiologie-dipl-radiologiefachperson-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-09-23T23:43:24.352Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:03:21.693Z",
+      "validThrough": "2027-01-23T09:03:07.466Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "currency": "CHF",
       "salarySource": "estimated",
@@ -6194,7 +6033,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
@@ -6233,12 +6072,12 @@
         "de": "dipl-radiologiefachperson-swiss-medical-network",
         "fr": "dipl-specialiste-de-radiologie-swiss-medical-network-ostermundigen"
       },
-      "slug": "dipl-specialista-della-radiologia-swiss-medical-network-ostermundigen",
+      "slug": "dipl-radiologiefachperson-swiss-medical-network",
       "category": "healthcare",
       "datePosted": "2026-09-21T05:54:58.360Z",
       "postedDate": "2026-09-21T05:54:58.360Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.694Z",
+      "crawledAt": "2026-12-24T09:03:07.467Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "PART_TIME",
       "experienceLevel": "MID",
@@ -6263,16 +6102,13 @@
         "fr": [
           "dipl-specialista-della-radiologia-swiss-medical-network-ostermundigen",
           "dipl-radiologiefachperson-swiss-medical-network"
-        ],
-        "it": [
-          "dipl-radiologiefachperson-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-09-21T16:00:24.550Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:03:21.694Z",
+      "validThrough": "2027-01-23T09:03:07.467Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "currency": "CHF",
       "salarySource": "estimated",
@@ -6281,7 +6117,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
@@ -6320,12 +6156,12 @@
         "de": "facharzt-in-fur-allgemeine-innere-medizin-swiss-medical-network",
         "fr": "specialiste-en-medecine-interne-generale-swiss-medical-network-solothurn"
       },
-      "slug": "specialista-in-medicina-interna-generale-swiss-medical-network-solothurn",
+      "slug": "facharzt-in-fur-allgemeine-innere-medizin-swiss-medical-network",
       "category": "healthcare",
       "datePosted": "2026-09-01T07:19:52.992Z",
       "postedDate": "2026-09-01T07:19:52.992Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.695Z",
+      "crawledAt": "2026-12-24T09:03:07.469Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "PART_TIME",
       "experienceLevel": "MID",
@@ -6350,16 +6186,13 @@
         "fr": [
           "specialista-in-medicina-interna-generale-swiss-medical-network-solothurn",
           "facharzt-in-fur-allgemeine-innere-medizin-swiss-medical-network"
-        ],
-        "it": [
-          "facharzt-in-fur-allgemeine-innere-medizin-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-09-01T07:21:56.807Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:03:21.695Z",
+      "validThrough": "2027-01-23T09:03:07.469Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "currency": "CHF",
       "salarySource": "estimated",
@@ -6368,7 +6201,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
@@ -6407,12 +6240,12 @@
         "de": "assistenzarzt-in-bilingualer-psychiatrie-deutsch-franzosisch-swiss-medical-network-biel",
         "fr": "medecin-adjoint-e-en-psychiatrie-bilingue-allemand-francais-swiss-medical-network"
       },
-      "slug": "assistente-dottore-in-psichiatria-bilingue-tedesco-francese-swiss-medical-network-biel",
+      "slug": "medecin-adjoint-e-en-psychiatrie-bilingue-allemand-francais-swiss-medical-network",
       "category": "medical",
       "datePosted": "2026-08-25T13:53:45.953Z",
       "postedDate": "2026-08-25T13:53:45.953Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.697Z",
+      "crawledAt": "2026-12-24T09:03:07.470Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "PART_TIME",
       "experienceLevel": "MID",
@@ -6437,16 +6270,13 @@
         ],
         "fr": [
           "assistente-dottore-in-psichiatria-bilingue-tedesco-francese-swiss-medical-network-biel"
-        ],
-        "it": [
-          "medecin-adjoint-e-en-psychiatrie-bilingue-allemand-francais-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-08-25T21:40:01.046Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:03:21.697Z",
+      "validThrough": "2027-01-23T09:03:07.470Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "currency": "CHF",
       "salarySource": "estimated",
@@ -6455,7 +6285,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
@@ -6494,12 +6324,12 @@
         "de": "assistenzarzt-in-in-der-ambulanten-psychiatrie-swiss-medical-network",
         "fr": "assistant-medecin-en-psychiatrie-ambulatoire-swiss-medical-network-biel"
       },
-      "slug": "assistente-medico-in-psichiatria-ambulatoria-swiss-medical-network-biel",
+      "slug": "assistenzarzt-in-in-der-ambulanten-psychiatrie-swiss-medical-network",
       "category": "healthcare",
       "datePosted": "2026-08-18T13:05:26.054Z",
       "postedDate": "2026-08-18T13:05:26.054Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.697Z",
+      "crawledAt": "2026-12-24T09:03:07.471Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -6516,8 +6346,7 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "assistenzarzt-in-in-der-ambulanten-psychiatrie-swiss-medical-network-biel",
-          "assistenzarzt-in-in-der-ambulanten-psychiatrie-swiss-medical-network"
+          "assistenzarzt-in-in-der-ambulanten-psychiatrie-swiss-medical-network-biel"
         ],
         "en": [
           "assistente-medico-in-psichiatria-ambulatoria-swiss-medical-network-biel",
@@ -6533,9 +6362,9 @@
       },
       "firstSeenAt": "2026-08-18T21:35:49.117Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:03:21.697Z",
+      "validThrough": "2027-01-23T09:03:07.471Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "currency": "CHF",
       "salarySource": "estimated",
@@ -6544,7 +6373,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
@@ -6583,12 +6412,12 @@
         "de": "allgemeinmediziner-in-40-bis-100-swiss-medical-network",
         "fr": "medecin-general-40-a-100-swiss-medical-network-ittigen"
       },
-      "slug": "professionista-generale-40-100-swiss-medical-network-ittigen",
+      "slug": "allgemeinmediziner-in-40-bis-100-swiss-medical-network",
       "category": "healthcare",
       "datePosted": "2026-08-17T13:47:01.278Z",
       "postedDate": "2026-08-17T13:47:01.278Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.699Z",
+      "crawledAt": "2026-12-24T09:03:07.473Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -6605,8 +6434,7 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "allgemeinmediziner-in-40-bis-100-swiss-medical-network-ittigen",
-          "allgemeinmediziner-in-40-bis-100-swiss-medical-network"
+          "allgemeinmediziner-in-40-bis-100-swiss-medical-network-ittigen"
         ],
         "en": [
           "professionista-generale-40-100-swiss-medical-network-ittigen",
@@ -6622,9 +6450,9 @@
       },
       "firstSeenAt": "2026-08-17T21:31:00.265Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:03:21.699Z",
+      "validThrough": "2027-01-23T09:03:07.473Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "currency": "CHF",
       "salarySource": "estimated",
@@ -6633,7 +6461,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
@@ -6672,12 +6500,12 @@
         "de": "arzt-spezialist-fur-handchirurgie-swiss-medical-network-saint-imier",
         "fr": "medecin-specialiste-en-chirurgie-de-la-main-swiss-medical-network"
       },
-      "slug": "specialista-in-chirurgia-a-mano-swiss-medical-network-saint-imier",
+      "slug": "medecin-specialiste-en-chirurgie-de-la-main-swiss-medical-network",
       "category": "medical",
       "datePosted": "2026-08-10T10:51:34.293Z",
       "postedDate": "2026-08-10T10:51:34.293Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.700Z",
+      "crawledAt": "2026-12-24T09:03:07.474Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -6702,16 +6530,13 @@
         ],
         "fr": [
           "specialista-in-chirurgia-a-mano-swiss-medical-network-saint-imier"
-        ],
-        "it": [
-          "medecin-specialiste-en-chirurgie-de-la-main-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-08-10T21:46:34.680Z",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:03:21.700Z",
+      "validThrough": "2027-01-23T09:03:07.474Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "currency": "CHF",
       "salarySource": "estimated",
@@ -6720,7 +6545,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
@@ -6759,12 +6584,12 @@
         "de": "angiologe-h-f-swiss-medical-network-st-imier",
         "fr": "medecin-angiologue-h-f-swiss-medical-network"
       },
-      "slug": "angiologo-h-f-swiss-medical-network-st-imier",
+      "slug": "medecin-angiologue-h-f-swiss-medical-network",
       "category": "medical",
       "datePosted": "2026-07-27T07:38:55.991Z",
       "postedDate": "2026-07-27T07:38:55.991Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.711Z",
+      "crawledAt": "2026-12-24T09:03:07.486Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "PART_TIME",
       "experienceLevel": "MID",
@@ -6789,17 +6614,14 @@
         ],
         "fr": [
           "angiologo-h-f-swiss-medical-network-st-imier"
-        ],
-        "it": [
-          "medecin-angiologue-h-f-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-07-27T12:39:27.880Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:03:21.711Z",
+      "validThrough": "2027-01-23T09:03:07.486Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 70500,
-      "salaryMax": 98500,
+      "salaryMin": 69500,
+      "salaryMax": 99000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -6807,8 +6629,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 70500,
-          "maxValue": 98500,
+          "minValue": 69500,
+          "maxValue": 99000,
           "unitText": "YEAR"
         }
       }
@@ -6846,12 +6668,12 @@
         "de": "fur-die-einheit-zustandiger-arzt-swiss-medical-network-montreux",
         "fr": "medecin-responsable-d-unite-swiss-medical-network"
       },
-      "slug": "dottore-responsabile-dell-unita-swiss-medical-network-montreux",
+      "slug": "medecin-responsable-d-unite-swiss-medical-network",
       "category": "medical",
       "datePosted": "2026-07-20T13:59:58.265Z",
       "postedDate": "2026-07-20T13:59:58.265Z",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T21:03:21.712Z",
+      "crawledAt": "2026-12-24T09:03:07.487Z",
       "source": "swiss-medical-public-board-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -6876,17 +6698,14 @@
         ],
         "fr": [
           "dottore-responsabile-dell-unita-swiss-medical-network-montreux"
-        ],
-        "it": [
-          "medecin-responsable-d-unite-swiss-medical-network"
         ]
       },
       "firstSeenAt": "2026-07-20T22:04:14.349Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:03:21.712Z",
+      "validThrough": "2027-01-23T09:03:07.487Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 116500,
-      "salaryMax": 162500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -6894,8 +6713,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 116500,
-          "maxValue": 162500,
+          "minValue": 85000,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       }
@@ -6973,8 +6792,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-22T22:02:05.062Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -6982,8 +6801,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -7067,8 +6886,8 @@
       "streetAddressSource": "zefix-registry",
       "validThrough": "2027-03-21T22:02:05.116Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -7076,8 +6895,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85000,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
@@ -7156,8 +6975,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T13:44:55.874Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 69200,
-      "salaryMax": 96400,
+      "salaryMin": 68000,
+      "salaryMax": 96800,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -7165,8 +6984,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69200,
-          "maxValue": 96400,
+          "minValue": 68000,
+          "maxValue": 96800,
           "unitText": "YEAR"
         }
       },
@@ -7254,7 +7073,7 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-17T22:02:05.122Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "currency": "CHF",
       "salarySource": "estimated",
@@ -7263,7 +7082,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
@@ -7348,8 +7167,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T22:02:05.154Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 62500,
+      "salaryMax": 93500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -7357,8 +7176,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 62500,
+          "maxValue": 93500,
           "unitText": "YEAR"
         }
       },
@@ -7447,7 +7266,7 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-23T13:44:55.989Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "currency": "CHF",
       "salarySource": "estimated",
@@ -7456,7 +7275,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
@@ -7524,8 +7343,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-22T13:44:56.064Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -7533,8 +7352,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -7592,8 +7411,8 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T13:44:55.816Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 62500,
+      "salaryMax": 93500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -7601,8 +7420,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 62500,
+          "maxValue": 93500,
           "unitText": "YEAR"
         }
       },

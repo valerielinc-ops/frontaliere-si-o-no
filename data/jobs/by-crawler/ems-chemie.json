@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ems-chemie",
-  "assembledAt": "2026-12-23T13:48:59.706Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T09:04:30.834Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "title": "Leiter Verkauf Schweiz (m/w/d) 100%",
@@ -29,7 +29,7 @@
       "datePosted": "2026-12-18",
       "postedDate": "2026-12-18",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T13:48:58.944Z",
+      "crawledAt": "2026-12-24T09:04:30.402Z",
       "source": "company-website",
       "slug": "leiter-vendita-schweiz-m-w-d-100-ems-chemie-ag-domat-ems",
       "slugByLocale": {
@@ -46,8 +46,8 @@
       },
       "experienceLevel": "senior",
       "id": "ems-chemie-eb32b1a8509f",
-      "salaryMin": 118000,
-      "salaryMax": 196000,
+      "salaryMin": 95500,
+      "salaryMax": 161000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -55,14 +55,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 118000,
-          "maxValue": 196000,
+          "minValue": 95500,
+          "maxValue": 161000,
           "unitText": "YEAR"
         }
       },
       "applyUrl": "https://jobs.ems-group.com/offene-stellen/leiter-verkauf-schweiz-m-w-d/3f1c447d-33b8-4402-899e-5ddf49e7996f",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T13:48:58.944Z",
+      "validThrough": "2027-03-18T09:04:30.402Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-11-02T11:29:39.710Z",
       "previousSlugCantonByLocale": {
@@ -115,7 +115,7 @@
       "datePosted": "2026-12-16",
       "postedDate": "2026-12-16",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T13:48:58.944Z",
+      "crawledAt": "2026-12-24T09:04:30.402Z",
       "source": "company-website",
       "slug": "ingegnere-di-calcolo-cae-m-f-d-100-ems-chemie-ag-domat-ems",
       "slugByLocale": {
@@ -132,8 +132,8 @@
       },
       "experienceLevel": "mid",
       "id": "ems-chemie-fb35c0900667",
-      "salaryMin": 77000,
-      "salaryMax": 127500,
+      "salaryMin": 74500,
+      "salaryMax": 125500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -141,14 +141,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 127500,
+          "minValue": 74500,
+          "maxValue": 125500,
           "unitText": "YEAR"
         }
       },
       "applyUrl": "https://jobs.ems-group.com/offene-stellen/cae-berechnungsingenieur-m-w-d/b8fd87d8-a465-4610-9970-9f0b865188cc",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T13:48:58.944Z",
+      "validThrough": "2027-03-16T09:04:30.402Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T14:44:07.674Z",
       "previousSlugsByLocale": {
@@ -196,7 +196,7 @@
       "datePosted": "2026-12-15",
       "postedDate": "2026-12-15",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T13:48:58.944Z",
+      "crawledAt": "2026-12-24T09:04:30.402Z",
       "source": "company-website",
       "slug": "collaboratore-trice-sanitatsstelle-m-w-d-70-80-ems-chemie-ag-domat-ems",
       "slugByLocale": {
@@ -232,8 +232,8 @@
         "mitarbeiter-sanitatsstelle-m-w-d-70-80-ems-chemie-domat-ems",
         "collaboratore-trice-sanitatsstelle-m-w-d-70-80-ems-chemie-ag-domat-ems"
       ],
-      "salaryMin": 51600,
-      "salaryMax": 69600,
+      "salaryMin": 52400,
+      "salaryMax": 72000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -241,14 +241,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51600,
-          "maxValue": 69600,
+          "minValue": 52400,
+          "maxValue": 72000,
           "unitText": "YEAR"
         }
       },
       "applyUrl": "https://jobs.ems-group.com/offene-stellen/mitarbeiter-sanitaetsstelle-m-w-d/d6991e2d-178a-4ea3-b650-5ed992c79c18",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T13:48:58.944Z",
+      "validThrough": "2027-03-15T09:04:30.402Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-12-18T14:44:07.674Z",
       "previousSlugCantonByLocale": {
@@ -257,118 +257,6 @@
         }
       },
       "experienceLevel": "junior"
-    },
-    {
-      "title": "Event- & Kommunikationsmanager (m/w/d) 100%",
-      "company": "EMS-Chemie AG",
-      "companyKey": "ems-chemie",
-      "url": "https://jobs.ems-group.com/offene-stellen/event-kommunikationsmanager-m-w-d/9a7a60d3-534b-40b9-887e-1a36aec484b6",
-      "location": "Domat/Ems",
-      "canton": "GR",
-      "country": "CH",
-      "postalCode": "7013",
-      "streetAddress": "Via Innovativa 1",
-      "addressLocality": "Domat/Ems",
-      "addressRegion": "GR",
-      "addressCountry": "CH",
-      "employmentType": "FULL_TIME",
-      "category": "manufacturing",
-      "description": "Was erwartet Sie\n\n• Eigenverantwortliche Planung, Organisation und Durchführung von internen und externen Events sowie Messeauftritten inklusive Leitung eigener Projekte und Teilprojekte\n\n• Selbständige Konzeption und Umsetzung von Veranstaltungen im Bereich Berufsbildung\n\n• Koordination der Gestaltung sowie Organisation und Beschaffung von Werbemitteln\n\n• Planung, Gestaltung und Betreuung unserer Social-Media-Kanäle unter aktivem Einbezug der Mediamatik-Lernenden\n\n• Aktive Mitwirkung bei der Ausbildung und Förderung unserer Mediamatik-Lernenden\n\n• Enge Zusammenarbeit mit der Leiterin Kommunikation/Events sowie Übernahme ihrer Stellvertretung\n\nWas bringen Sie mit\n\n• Kaufmännische Grundausbildung, Berufserfahrung oder Weiterbildung im Bereich Marketing/ Kommunikation/ Eventmanagement\n\n• Teamplayer/-in mit strukturierter Arbeitsweise\n\n• Organisationsstark, flexibel, belastbar und kreativ\n\n• Stilsicheres Deutsch in Wort und Schrift sowie Englischsprachkenntnisse\n\n• Routinierte Anwendung von MS-Office-Programmen, Adobe-Software-Kenntnisse von Vorteil\n\n• Führerschein Kategorie B\n\nDarauf können Sie sich freuen\n\n• Arbeiten inmitten schöner Natur- und Erholungsgebiete\n\n• Spannende Aufgaben im internationalen Umfeld mit kurzen Entscheidungswegen\n\n• Viel Eigenverantwortung und attraktive Führungspositionen\n\n• Marktgerechte Entlöhnung, fortschrittliche Sozialleistungen und eigene Pensionskasse mit guten Leistungen\n\n• Personalrestaurant, Gratisparkplätze\n\nÜber uns\n\nEMS hat 25 Produktionsstandorte in 16 Ländern, beschäftigt weltweit rund 3'000 Mitarbeiter und ist mit rund 140 Lernenden der grösste Berufsbildner im Kanton und Träger des Nationalen Bildungspreises.\n\nEMS-SERVICES ist für den Betrieb des Werkplatzes mit weiteren angesiedelten Unternehmen verantwortlich und stellt seine Dienstleistungen in den Bereichen Engineering, Energiebereitstellung, Unterhalt, Logistik, Immobilien, Informations-Technologie, Personalmanagement, Rechnungswesen und Controlling sowie Umweltschutz und Sicherheit zur Verfügung.",
-      "descriptionByLocale": {
-        "it": "Cosa vi aspetta\n\n- Pianificazione, organizzazione ed esecuzione in autonomia di eventi interni ed esterni e di partecipazioni a fiere, inclusa la gestione di progetti e sottoprogetti propri\n- Concezione ed esecuzione autonome di eventi nell'ambito della formazione professionale\n- Coordinamento della realizzazione grafica nonché organizzazione e approvvigionamento di materiali pubblicitari\n- Pianificazione, realizzazione e gestione dei nostri canali di social media con il coinvolgimento attivo delle persone in formazione Mediamatik\n- Collaborazione attiva nella formazione e nella promozione delle persone in formazione Mediamatik\n- Stretta collaborazione con la responsabile Comunicazione/Eventi e assunzione della sua sostituzione\n\nCosa portate con voi\n\n- Formazione commerciale di base, esperienza professionale o formazione continua negli ambiti marketing/comunicazione/event management\n- Spirito di squadra con un modo di lavorare strutturato\n- Forte senso dell'organizzazione, flessibilità, resistenza allo stress e creatività\n- Tedesco eccellente nel parlato e nello scritto, nonché conoscenze di inglese\n- Utilizzo routinario dei programmi MS Office; conoscenze dei software Adobe sono un vantaggio\n- Patente di guida categoria B\n\nSu cosa potete contare\n\n- Lavorare in mezzo a bellissime zone naturali e di svago\n- Attività interessanti in un contesto internazionale con brevi percorsi decisionali\n- Grande responsabilità personale e posizioni dirigenziali interessanti\n- Retribuzione conforme al mercato, prestazioni sociali avanzate e cassa pensione propria con buone prestazioni\n- Mensa aziendale, parcheggi gratuiti\n\nSu di noi\n\nEMS ha 25 siti produttivi in 16 paesi, impiega circa 3'000 dipendenti in tutto il mondo ed è, con circa 140 persone in formazione, il maggior formatore del Cantone dei Grigioni e titolare del Premio nazionale d'istruzione.\n\nEMS-SERVICES è responsabile dell'esercizio del sito industriale insieme alle altre aziende ivi insediate e mette a disposizione i suoi servizi negli ambiti ingegneria, fornitura di energia, manutenzione, logistica, immobili, tecnologia dell'informazione, gestione del personale, contabilità e controllo, nonché protezione dell'ambiente e sicurezza.",
-        "en": "What awaits you\n\n- Independent planning, organisation and implementation of internal and external events and trade fair appearances, including the management of your own projects and sub-projects\n- Independent conception and implementation of events in the field of vocational education and training\n- Coordination of design as well as organisation and procurement of promotional materials\n- Planning, design and management of our social media channels with the active involvement of our Mediamatik apprentices\n- Active contribution to the training and development of our Mediamatik apprentices\n- Close cooperation with the Head of Communications/Events and taking over her deputy role\n\nWhat you bring\n\n- Commercial basic education, professional experience or further training in the field of marketing/communications/event management\n- Team player with a structured way of working\n- Strong organisational skills, flexible, resilient and creative\n- Excellent German, spoken and written, as well as English language skills\n- Routine use of MS Office programs; knowledge of Adobe software is a plus\n- Driving licence category B\n\nWhat you can look forward to\n\n- Working in the middle of beautiful natural areas and recreation zones\n- Exciting tasks in an international environment with short decision-making paths\n- A great deal of personal responsibility and attractive management positions\n- Market-standard pay, advanced social benefits and a company pension fund with good benefits\n- Staff restaurant, free parking spaces\n\nAbout us\n\nEMS has 25 production sites in 16 countries, employs around 3,000 people worldwide and, with around 140 apprentices, is the largest vocational training provider in the canton and the holder of the National Education Award.\n\nEMS-SERVICES is responsible for operating the industrial site together with the other companies located there and provides its services in the fields of engineering, energy supply, maintenance, logistics, real estate, information technology, human resources, accounting and controlling, as well as environmental protection and safety.",
-        "de": "Was erwartet Sie\n\n• Eigenverantwortliche Planung, Organisation und Durchführung von internen und externen Events sowie Messeauftritten inklusive Leitung eigener Projekte und Teilprojekte\n\n• Selbständige Konzeption und Umsetzung von Veranstaltungen im Bereich Berufsbildung\n\n• Koordination der Gestaltung sowie Organisation und Beschaffung von Werbemitteln\n\n• Planung, Gestaltung und Betreuung unserer Social-Media-Kanäle unter aktivem Einbezug der Mediamatik-Lernenden\n\n• Aktive Mitwirkung bei der Ausbildung und Förderung unserer Mediamatik-Lernenden\n\n• Enge Zusammenarbeit mit der Leiterin Kommunikation/Events sowie Übernahme ihrer Stellvertretung\n\nWas bringen Sie mit\n\n• Kaufmännische Grundausbildung, Berufserfahrung oder Weiterbildung im Bereich Marketing/ Kommunikation/ Eventmanagement\n\n• Teamplayer/-in mit strukturierter Arbeitsweise\n\n• Organisationsstark, flexibel, belastbar und kreativ\n\n• Stilsicheres Deutsch in Wort und Schrift sowie Englischsprachkenntnisse\n\n• Routinierte Anwendung von MS-Office-Programmen, Adobe-Software-Kenntnisse von Vorteil\n\n• Führerschein Kategorie B\n\nDarauf können Sie sich freuen\n\n• Arbeiten inmitten schöner Natur- und Erholungsgebiete\n\n• Spannende Aufgaben im internationalen Umfeld mit kurzen Entscheidungswegen\n\n• Viel Eigenverantwortung und attraktive Führungspositionen\n\n• Marktgerechte Entlöhnung, fortschrittliche Sozialleistungen und eigene Pensionskasse mit guten Leistungen\n\n• Personalrestaurant, Gratisparkplätze\n\nÜber uns\n\nEMS hat 25 Produktionsstandorte in 16 Ländern, beschäftigt weltweit rund 3'000 Mitarbeiter und ist mit rund 140 Lernenden der grösste Berufsbildner im Kanton und Träger des Nationalen Bildungspreises.\n\nEMS-SERVICES ist für den Betrieb des Werkplatzes mit weiteren angesiedelten Unternehmen verantwortlich und stellt seine Dienstleistungen in den Bereichen Engineering, Energiebereitstellung, Unterhalt, Logistik, Immobilien, Informations-Technologie, Personalmanagement, Rechnungswesen und Controlling sowie Umweltschutz und Sicherheit zur Verfügung.",
-        "fr": "Ce qui vous attend\n\n- Planification, organisation et réalisation en toute autonomie d'événements internes et externes ainsi que de participations à salons, incluant la direction de projets et sous-projets propres\n- Conception et réalisation autonomes d'événements dans le domaine de la formation professionnelle\n- Coordination de la conception graphique ainsi qu'organisation et approvisionnement de supports publicitaires\n- Planification, conception et gestion de nos chaînes de médias sociaux avec l'implication active des apprentis Mediamatik\n- Contribution active à la formation et à l'épanouissement de nos apprentis Mediamatik\n- Étroite collaboration avec la responsable Communication/Événements et reprise de sa fonction de suppléante\n\nCe que vous apportez\n\n- Formation de base commerciale, expérience professionnelle ou formation continue dans les domaines marketing/communication/management d'événements\n- Esprit d'équipe avec une méthode de travail structurée\n- Grande sensibilité organisationnelle, flexibilité, résistance au stress et créativité\n- Allemand impeccable, à l'oral comme à l'écrit, ainsi que des connaissances en anglais\n- Utilisation courante des programmes MS Office ; les connaissances des logiciels Adobe sont un atout\n- Permis de conduire catégorie B\n\nCe à quoi vous pouvez vous attendre\n\n- Travailler au cœur de beaux sites naturels et de zones de détente\n- Des tâches passionnantes dans un environnement international avec des chemins de décision courts\n- Beaucoup d'autonomie et des postes de direction attrayants\n- Rémunération conforme au marché, prestations sociales avancées et caisse de pension propre avec de bonnes prestations\n- Restaurant d'entreprise, places de parking gratuites\n\nÀ propos de nous\n\nEMS dispose de 25 sites de production dans 16 pays, emploie environ 3'000 collaborateurs dans le monde et, avec environ 140 apprentis, est le plus grand organisme de formation professionnelle du canton des Grisons et lauréat du Prix national de la formation.\n\nEMS-SERVICES est responsable de l'exploitation du site industriel avec les autres entreprises y implantées et met à disposition ses services dans les domaines de l'ingénierie, de la fourniture d'énergie, de la maintenance, de la logistique, de l'immobilier, des technologies de l'information, de la gestion du personnel, de la comptabilité et du contrôle, ainsi que de la protection de l'environnement et de la sécurité."
-      },
-      "sourceLang": "de",
-      "datePosted": "2026-12-15",
-      "postedDate": "2026-12-15",
-      "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T13:48:58.944Z",
-      "source": "company-website",
-      "slug": "manager-eventi-e-comunicazione-h-f-d-100-ems-chemie-ag-domat-ems",
-      "slugByLocale": {
-        "it": "manager-eventi-e-comunicazione-h-f-d-100-ems-chemie-ag-domat-ems",
-        "en": "event-kommunikationsmanager-m-w-d-100-ems-chemie-domat-ems",
-        "de": "event-kommunikationsmanager-m-w-d-100-ems-chemie-domat-ems",
-        "fr": "event-kommunikationsmanager-m-w-d-100-ems-chemie-domat-ems"
-      },
-      "titleByLocale": {
-        "it": "Manager eventi e comunicazione (h/f/d) 100%",
-        "en": "Event & Communications Manager (m/f/d) 100%",
-        "de": "Event- & Kommunikationsmanager (m/w/d) 100%",
-        "fr": "Manager événements et communication (h/f/d) 100%"
-      },
-      "requirementsByLocale": {
-        "it": [
-          "Formazione commerciale di base, esperienza o formazione continua in marketing/comunicazione/event management",
-          "Spirito di squadra e modo di lavorare strutturato",
-          "Organizzazione, flessibilità, resistenza allo stress e creatività",
-          "Tedesco eccellente parlato e scritto e conoscenze di inglese",
-          "Utilizzo routinario di MS Office; conoscenze Adobe sono un vantaggio",
-          "Patente di guida categoria B"
-        ],
-        "en": [
-          "Commercial basic education, professional experience or further training in marketing/communications/event management",
-          "Team player with a structured way of working",
-          "Well organised, flexible, resilient and creative",
-          "Excellent German, spoken and written, plus English skills",
-          "Routine use of MS Office; knowledge of Adobe software is a plus",
-          "Driving licence category B"
-        ],
-        "fr": [
-          "Esprit d'équipe avec une méthode de travail structurée",
-          "Bien organisé, flexible, résistant au stress et créatif",
-          "Allemand impeccable, à l'oral comme à l'écrit, et connaissances en anglais",
-          "Utilisation courante de MS Office ; connaissances des logiciels Adobe sont un atout",
-          "Permis de conduire catégorie B"
-        ]
-      },
-      "id": "ems-chemie-85c6fc7d991d",
-      "previousSlugsByLocale": {
-        "en": [
-          "event-communications-manager-m-f-d-100-ems-chemie-ag-domat-ems",
-          "manager-eventi-e-comunicazione-h-f-d-100-ems-chemie-ag-domat-ems"
-        ],
-        "de": [
-          "manager-eventi-e-comunicazione-h-f-d-100-ems-chemie-ag-domat-ems"
-        ],
-        "fr": [
-          "manager-eventi-e-comunicazione-h-f-d-100-ems-chemie-ag-domat-ems"
-        ],
-        "it": [
-          "event-kommunikationsmanager-m-w-d-100-ems-chemie-domat-ems"
-        ]
-      },
-      "previousSlugs": [
-        "event-communications-manager-m-f-d-100-ems-chemie-ag-domat-ems",
-        "manager-eventi-e-comunicazione-h-f-d-100-ems-chemie-ag-domat-ems",
-        "event-kommunikationsmanager-m-w-d-100-ems-chemie-domat-ems"
-      ],
-      "salaryMin": 113500,
-      "salaryMax": 153000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 113500,
-          "maxValue": 153000,
-          "unitText": "YEAR"
-        }
-      },
-      "applyUrl": "https://jobs.ems-group.com/offene-stellen/event-kommunikationsmanager-m-w-d/9a7a60d3-534b-40b9-887e-1a36aec484b6",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T13:48:58.944Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugCantonByLocale": {
-        "it": {
-          "event-kommunikationsmanager-m-w-d-100-ems-chemie-domat-ems": "GR"
-        }
-      },
-      "experienceLevel": "mid"
     },
     {
       "title": "Projektleiter Kunststoffanwendungen Industrie & Consumer (m/w/d) 100%",
@@ -396,7 +284,7 @@
       "datePosted": "2026-12-07",
       "postedDate": "2026-12-07",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T13:48:58.944Z",
+      "crawledAt": "2026-12-24T09:04:30.402Z",
       "source": "company-website",
       "slug": "project-manager-applicazioni-plastiche-industria-consumer-m-w-d-100-ems-chemie-ag-domat-ems",
       "slugByLocale": {
@@ -447,7 +335,7 @@
       },
       "applyUrl": "https://jobs.ems-group.com/offene-stellen/projektleiter-kunststoffanwendungen-industrie-consumer-m-w-d/53db7e13-9ae3-48b2-a224-a1fa2f79f526",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T13:48:58.944Z",
+      "validThrough": "2027-03-07T09:04:30.402Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-09-03T13:34:33.172Z"
     },
@@ -477,7 +365,7 @@
       "datePosted": "2026-12-04",
       "postedDate": "2026-12-04",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T13:48:58.944Z",
+      "crawledAt": "2026-12-24T09:04:30.402Z",
       "source": "company-website",
       "slug": "testa-di-tecnologia-m-f-d-100-ems-chemie-ag-domat-ems",
       "slugByLocale": {
@@ -512,8 +400,8 @@
       ],
       "experienceLevel": "senior",
       "id": "ems-chemie-72c3a12ee796",
-      "salaryMin": 118000,
-      "salaryMax": 196000,
+      "salaryMin": 95500,
+      "salaryMax": 161000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -521,14 +409,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 118000,
-          "maxValue": 196000,
+          "minValue": 95500,
+          "maxValue": 161000,
           "unitText": "YEAR"
         }
       },
       "applyUrl": "https://jobs.ems-group.com/offene-stellen/leiter-technik-m-w-d/d6aee723-c684-4b01-8f0b-9cb81160e2e8",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T13:48:58.944Z",
+      "validThrough": "2027-03-04T09:04:30.402Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -557,7 +445,7 @@
       "datePosted": "2026-12-03",
       "postedDate": "2026-12-03",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T13:48:58.944Z",
+      "crawledAt": "2026-12-24T09:04:30.402Z",
       "source": "company-website",
       "slug": "project-manager-applicazioni-di-plastica-automotive-m-w-d-100-ems-chemie-ag-domat-ems",
       "slugByLocale": {
@@ -612,7 +500,7 @@
       },
       "applyUrl": "https://jobs.ems-group.com/offene-stellen/projektleiter-kunststoffanwendungen-automobil-m-w-d/3e7b3b79-a587-4c14-8d86-8cc60ee541dc",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T13:48:58.944Z",
+      "validThrough": "2027-03-03T09:04:30.402Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -641,7 +529,7 @@
       "datePosted": "2026-12-01",
       "postedDate": "2026-12-01",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T13:48:58.944Z",
+      "crawledAt": "2026-12-24T09:04:30.402Z",
       "source": "company-website",
       "slug": "responsabile-del-controllo-di-produzione-m-f-d-100-ems-chemie-ag-domat-ems",
       "slugByLocale": {
@@ -678,8 +566,8 @@
       ],
       "experienceLevel": "senior",
       "id": "ems-chemie-628e1dab715e",
-      "salaryMin": 118000,
-      "salaryMax": 196000,
+      "salaryMin": 95500,
+      "salaryMax": 161000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -687,14 +575,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 118000,
-          "maxValue": 196000,
+          "minValue": 95500,
+          "maxValue": 161000,
           "unitText": "YEAR"
         }
       },
       "applyUrl": "https://jobs.ems-group.com/offene-stellen/leiter-produktionscontrolling-m-w-d/ae3f9c25-1a84-4b64-bc3a-56d5fa7cb5e9",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T13:48:58.944Z",
+      "validThrough": "2027-03-01T09:04:30.402Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -723,7 +611,7 @@
       "datePosted": "2026-11-26",
       "postedDate": "2026-11-26",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T13:48:58.944Z",
+      "crawledAt": "2026-12-24T09:04:30.402Z",
       "source": "company-website",
       "slug": "produktionscontroller-m-w-d-100-ems-chemie-domat-ems",
       "slugByLocale": {
@@ -739,8 +627,8 @@
         "fr": "Contrôleur de production (h/f/d) 100%"
       },
       "id": "ems-chemie-e3758a912e03",
-      "salaryMin": 77000,
-      "salaryMax": 127500,
+      "salaryMin": 74500,
+      "salaryMax": 125500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -748,14 +636,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 127500,
+          "minValue": 74500,
+          "maxValue": 125500,
           "unitText": "YEAR"
         }
       },
       "applyUrl": "https://jobs.ems-group.com/offene-stellen/produktionscontroller-m-w-d/96401527-53ac-44e5-ad05-96e24faaad59",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T13:48:58.944Z",
+      "validThrough": "2027-02-24T09:04:30.402Z",
       "validThroughSource": "last-observed-window",
       "firstSeenAt": "2026-10-27T09:27:51.959Z",
       "sourceIdentity": "url:https://jobs.ems-group.com/offene-stellen/produktionscontroller-m-w-d/96401527-53ac-44e5-ad05-96e24faaad59",
@@ -776,90 +664,6 @@
         "controleur-de-production-h-f-d-100-ems-chemie-ag-domat-ems"
       ],
       "experienceLevel": "mid"
-    },
-    {
-      "title": "Berufsbildner/in kaufmännische Grundbildung (m/w/d) 80-100%",
-      "company": "EMS-Chemie AG",
-      "companyKey": "ems-chemie",
-      "url": "https://jobs.ems-group.com/offene-stellen/berufsbildner-in-kaufmaennische-grundbildung-m-w-d/548330ce-6362-43ee-a3d1-37b0c0888506",
-      "location": "Domat/Ems",
-      "canton": "GR",
-      "country": "CH",
-      "postalCode": "7013",
-      "streetAddress": "Via Innovativa 1",
-      "addressLocality": "Domat/Ems",
-      "addressRegion": "GR",
-      "addressCountry": "CH",
-      "employmentType": "PART_TIME",
-      "category": "manufacturing",
-      "description": "Was erwartet Sie\n\n• Selbstständige Koordination der Berufsbildungsadministration, Pflege der Ausbildungsunterlagen und Optimierung der administrativen Abläufe\n\n• Planung und Organisation interner Aus- und Weiterbildungskurse sowie der überbetrieblichen Kurse (ÜK) für die emax inklusive Anmeldung, Terminplanung und Verrechnung\n\n• Administrative Unterstützung bei der Lernendenrekrutierung, Bewirtschaftung der Bewerbungen über Yousty und Organisation von Schnupperlehren\n\n• Mitarbeit bei Berufsbildungsmessen und Veranstaltungen sowie Koordination des Informationsaustauschs mit internen und externen Ansprechpartnern\n\n• Ergänzende Betreuung der KV-Lernenden sowie Unterstützung bei der Planung der Ausbildungsstationen und beim Erreichen der Ausbildungsziele\n\n• Durchführung von Ausbildungs- und Standortgesprächen, Erstellung von Bildungsberichten und Unterstützung bei der Vorbereitung auf das Qualifikationsverfahren\n\nWas bringen Sie mit\n\n• Abgeschlossene kaufmännische Grundausbildung EFZ und mehrjährige Erfahrung in der Administration oder Organisation, idealerweise in der Berufsbildung oder im Personalwesen\n\n• Absolvierter Berufsbildnerkurs von Vorteil oder Bereitschaft, diesen zu absolvieren\n\n• Sehr gute MS-Office-Kenntnisse und Freude am Umgang mit digitalen Anwendungen\n\n• Ausgeprägtes Organisationstalent und vernetztes Denken sowie eine strukturierte, effiziente und selbstständige Arbeitsweise\n\n• Hohes Verantwortungsbewusstsein sowie eine zuverlässige und sorgfältige Arbeitsweise\n\n• Kommunikationsstärke, Kontaktfreude und Dienstleistungsorientierung sowie Freude an der Zusammenarbeit mit Lernenden und unterschiedlichen Ansprechpartnern\n\n• Erfahrung in der Umsetzung der aktuellen KV-Reform von Vorteil\n\nDarauf können Sie sich freuen\n\n• Arbeiten inmitten schöner Natur- und Erholungsgebiete\n\n• Spannende Aufgaben im internationalen Umfeld mit kurzen Entscheidungswegen\n\n• Viel Eigenverantwortung und attraktive Führungspositionen\n\n• Marktgerechte Entlöhnung, fortschrittliche Sozialleistungen und eigene Pensionskasse mit guten Leistungen\n\n• Personalrestaurant, Gratisparkplätze\n\nÜber uns\n\nEMS hat 25 Produktionsstandorte in 16 Ländern, beschäftigt weltweit rund 3'000 Mitarbeiter und ist mit rund 140 Lernenden der grösste Berufsbildner im Kanton und Träger des Nationalen Bildungspreises.\n\nEMS-SERVICES ist für den Betrieb des Werkplatzes mit weiteren angesiedelten Unternehmen verantwortlich und stellt seine Dienstleistungen in den Bereichen Engineering, Energiebereitstellung, Unterhalt, Logistik, Immobilien, Informations-Technologie, Personalmanagement, Rechnungswesen und Controlling sowie Umweltschutz und Sicherheit zur Verfügung.",
-      "descriptionByLocale": {
-        "it": "Cosa aspettarsi\n\n• Coordinamento indipendente dell'amministrazione della formazione professionale, mantenimento dei documenti di formazione e ottimizzazione dei processi amministrativi\n\n• Pianificazione e organizzazione di corsi di formazione interna e di formazione continua, nonché dei corsi intercompany (CE) per emax, compresa la registrazione, la programmazione e la fatturazione\n\n• Supporto amministrativo per l'assunzione di studenti, la gestione delle domande tramite Yousty e l'organizzazione di apprendisti di prova\n\n• Cooperazione nel settore della formazione professionale, nonché coordinamento dello scambio di informazioni con i contatti interni ed esterni\n\n• Sostegno complementare agli studenti del CV e sostegno alla pianificazione delle stazioni di formazione e al raggiungimento degli obiettivi di formazione\n\n• Condurre colloqui di formazione e localizzazione, preparare rapporti educativi e assistere in preparazione al processo di qualificazione\n\nCosa porti con te\n\n• Formazione commerciale di base EFZ e diversi anni di esperienza nell'amministrazione o nell'organizzazione, idealmente nella formazione professionale o nelle risorse umane\n\n• Corso di formazione professionale di vantaggio o di volontà di completarlo\n\n• Conoscenza e piacere di MS-Office molto buone nel trattare le applicazioni digitali\n\n• Forte talento organizzativo e pensiero in rete così come un metodo di lavoro strutturato, efficiente e indipendente\n\n• Alto senso di responsabilità e un metodo di lavoro affidabile e attento\n\n• Forza di comunicazione, orientamento di contatto e di servizio, nonché il piacere di lavorare con gli studenti e contatti diversi\n\n• L'esperienza nell'attuazione dell'attuale riforma KV è utile\n\nNon vedo l'ora.\n\n• Lavorare al centro di belle aree naturali e ricreative\n\n• Attività emozionanti in un ambiente internazionale con brevi percorsi decisionali\n\n• Un sacco di responsabilità personale e posizioni di gestione attraenti\n\n• Retribuzioni orientate al mercato, benefici sociali progressivi e fondi pensione propri con buone prestazioni\n\n• Staff ristorante, parcheggio gratuito\n\nInformazioni su di noi\n\nLo SME ha 25 siti di produzione in 16 paesi, impiega circa 3.000 persone in tutto il mondo e, con circa 140 apprendisti, è il più grande formatore professionale del cantone e vincitore del National Education Award.\n\nEMS-SERVICES è responsabile del funzionamento del workshop con altre aziende locali e fornisce i suoi servizi nei settori dell'ingegneria, dell'approvvigionamento energetico, della manutenzione, della logistica, dell'immobiliare, della tecnologia dell'informazione, della gestione del personale, della contabilità e del controllo, nonché della protezione ambientale e della sicurezza.",
-        "en": "What to expect\n\n• Independent coordination of the vocational training administration, maintenance of training documents and optimization of administrative processes\n\n• Planning and organization of internal training and further education courses as well as the intercompany courses (EC) for emax including registration, scheduling and billing\n\n• Administrative support in recruiting learners, managing applications via Yousty and organising trial apprentices\n\n• Cooperation in vocational training fairs and events as well as coordination of information exchange with internal and external contacts\n\n• Complementary support for CV learners as well as support in the planning of training stations and in achieving the training objectives\n\n• Conducting training and location interviews, preparing educational reports and assisting in preparation for the qualification process\n\nWhat do you bring with you\n\n• Completed basic commercial training EFZ and several years of experience in administration or organisation, ideally in vocational training or human resources\n\n• Vocational training course of advantage or willingness to complete it\n\n• Very good MS-Office knowledge and pleasure in dealing with digital applications\n\n• Strong organisational talent and networked thinking as well as a structured, efficient and independent working method\n\n• High sense of responsibility and a reliable and careful working method\n\n• Communication strength, contact and service orientation as well as pleasure in working with learners and different contacts\n\n• Experience in the implementation of the current KV reform is beneficial\n\nYou can look forward to that.\n\n• Working in the middle of beautiful natural and recreational areas\n\n• Exciting tasks in an international environment with short decision paths\n\n• Lots of personal responsibility and attractive management positions\n\n• Market-oriented remuneration, progressive social benefits and own pension fund with good benefits\n\n• Staff restaurant, free parking\n\nAbout us\n\nEMS has 25 production sites in 16 countries, employs around 3,000 people worldwide and, with around 140 apprentices, is the largest vocational trainer in the canton and winner of the National Education Award.\n\nEMS-SERVICES is responsible for the operation of the workshop with other local companies and provides its services in the areas of engineering, energy provision, maintenance, logistics, real estate, information technology, personnel management, accounting and controlling as well as environmental protection and security.",
-        "de": "Was erwartet Sie\n\n• Selbstständige Koordination der Berufsbildungsadministration, Pflege der Ausbildungsunterlagen und Optimierung der administrativen Abläufe\n\n• Planung und Organisation interner Aus- und Weiterbildungskurse sowie der überbetrieblichen Kurse (ÜK) für die emax inklusive Anmeldung, Terminplanung und Verrechnung\n\n• Administrative Unterstützung bei der Lernendenrekrutierung, Bewirtschaftung der Bewerbungen über Yousty und Organisation von Schnupperlehren\n\n• Mitarbeit bei Berufsbildungsmessen und Veranstaltungen sowie Koordination des Informationsaustauschs mit internen und externen Ansprechpartnern\n\n• Ergänzende Betreuung der KV-Lernenden sowie Unterstützung bei der Planung der Ausbildungsstationen und beim Erreichen der Ausbildungsziele\n\n• Durchführung von Ausbildungs- und Standortgesprächen, Erstellung von Bildungsberichten und Unterstützung bei der Vorbereitung auf das Qualifikationsverfahren\n\nWas bringen Sie mit\n\n• Abgeschlossene kaufmännische Grundausbildung EFZ und mehrjährige Erfahrung in der Administration oder Organisation, idealerweise in der Berufsbildung oder im Personalwesen\n\n• Absolvierter Berufsbildnerkurs von Vorteil oder Bereitschaft, diesen zu absolvieren\n\n• Sehr gute MS-Office-Kenntnisse und Freude am Umgang mit digitalen Anwendungen\n\n• Ausgeprägtes Organisationstalent und vernetztes Denken sowie eine strukturierte, effiziente und selbstständige Arbeitsweise\n\n• Hohes Verantwortungsbewusstsein sowie eine zuverlässige und sorgfältige Arbeitsweise\n\n• Kommunikationsstärke, Kontaktfreude und Dienstleistungsorientierung sowie Freude an der Zusammenarbeit mit Lernenden und unterschiedlichen Ansprechpartnern\n\n• Erfahrung in der Umsetzung der aktuellen KV-Reform von Vorteil\n\nDarauf können Sie sich freuen\n\n• Arbeiten inmitten schöner Natur- und Erholungsgebiete\n\n• Spannende Aufgaben im internationalen Umfeld mit kurzen Entscheidungswegen\n\n• Viel Eigenverantwortung und attraktive Führungspositionen\n\n• Marktgerechte Entlöhnung, fortschrittliche Sozialleistungen und eigene Pensionskasse mit guten Leistungen\n\n• Personalrestaurant, Gratisparkplätze\n\nÜber uns\n\nEMS hat 25 Produktionsstandorte in 16 Ländern, beschäftigt weltweit rund 3'000 Mitarbeiter und ist mit rund 140 Lernenden der grösste Berufsbildner im Kanton und Träger des Nationalen Bildungspreises.\n\nEMS-SERVICES ist für den Betrieb des Werkplatzes mit weiteren angesiedelten Unternehmen verantwortlich und stellt seine Dienstleistungen in den Bereichen Engineering, Energiebereitstellung, Unterhalt, Logistik, Immobilien, Informations-Technologie, Personalmanagement, Rechnungswesen und Controlling sowie Umweltschutz und Sicherheit zur Verfügung.",
-        "fr": "À quoi s'attendre\n\n• Coordination indépendante de l'administration de la formation professionnelle, tenue à jour des documents de formation et optimisation des processus administratifs\n\n• Planification et organisation de cours internes de formation et de perfectionnement ainsi que de cours interentreprises (CE) pour emax, y compris l'inscription, l'horaire et la facturation\n\n• Soutien administratif au recrutement des apprenants, gestion des candidatures via Yousty et organisation d'apprentis d'essai\n\n• Coopération dans les foires et manifestations de formation professionnelle et coordination de l'échange d'informations avec les contacts internes et externes\n\n• Soutien complémentaire aux apprenants du CV et soutien à la planification des postes de formation et à la réalisation des objectifs de formation\n\n• Mener des entretiens de formation et de localisation, préparer des rapports éducatifs et aider à préparer le processus de qualification\n\nQu'apportez-vous ?\n\n• Formation commerciale de base terminée EFZ et plusieurs années d'expérience en administration ou en organisation, idéalement en formation professionnelle ou en ressources humaines\n\n• Formation professionnelle\n\n• Très bonne connaissance MS-Office et plaisir dans le traitement des applications numériques\n\n• Un talent organisationnel fort et une pensée en réseau ainsi qu'une méthode de travail structurée, efficace et indépendante\n\n• Un haut sens des responsabilités et une méthode de travail fiable et prudente\n\n• La force de communication, le contact et l'orientation du service ainsi que le plaisir de travailler avec les apprenants et les différents contacts\n\n• L'expérience acquise dans la mise en œuvre de la réforme actuelle de la KV est bénéfique\n\nVous pouvez attendre avec impatience.\n\n• Travailler au milieu de belles zones naturelles et récréatives\n\n• Tâches passionnantes dans un environnement international à courte échéance\n\n• Beaucoup de responsabilités personnelles et de postes de direction attrayants\n\n• Rémunération axée sur le marché, prestations sociales progressives et fonds de pension propre avec de bons avantages\n\n• Restaurant du personnel, parking gratuit\n\nÀ propos de nous\n\nEMS compte 25 sites de production dans 16 pays, emploie environ 3 000 personnes dans le monde et, avec environ 140 apprentis, est le plus grand formateur professionnel du canton et lauréat du Prix national de l'éducation.\n\nEMS-SERVICES est responsable du fonctionnement de l'atelier avec d'autres entreprises locales et fournit ses services dans les domaines de l'ingénierie, de la fourniture d'énergie, de l'entretien, de la logistique, de l'immobilier, des technologies de l'information, de la gestion du personnel, de la comptabilité et du contrôle ainsi que de la protection et de la sécurité de l'environnement."
-      },
-      "sourceLang": "de",
-      "datePosted": "2026-11-24",
-      "postedDate": "2026-11-24",
-      "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T13:48:58.944Z",
-      "source": "company-website",
-      "slug": "impiegato-alla-formazione-professionale-con-funzione-di-formazione-professionale-kv-80-100-ems-chemie-ag-domat-ems",
-      "slugByLocale": {
-        "it": "impiegato-alla-formazione-professionale-con-funzione-di-formazione-professionale-kv-80-100-ems-chemie-ag-domat-ems",
-        "en": "vocational-training-clerk-with-vocational-training-function-kv-80-100-ems-chemie-ag-domat-ems",
-        "de": "sachbearbeiter-in-berufsbildung-mit-berufsbildnerfunktion-kv-80-100-ems-chemie-domat-ems",
-        "fr": "employe-de-formation-professionnelle-avec-fonction-de-formation-professionnelle-kv-80-100-ems-chemie-ag-domat-ems"
-      },
-      "titleByLocale": {
-        "it": "Formatore professionale con istruzione commerciale di base (m/f/d) 80-100%",
-        "en": "Vocational trainer with basic commercial education (m/f/d) 80-100%",
-        "de": "Berufsbildner/in kaufmännische Grundbildung (m/w/d) 80-100%",
-        "fr": "Formateur professionnel avec formation commerciale de base (h/f/d) 80-100 %"
-      },
-      "previousSlugsByLocale": {
-        "en": [
-          "berufsbildner-in-kaufmannische-grundbildung-m-w-d-80-100-ems-chemie-domat-ems",
-          "impiegato-alla-formazione-professionale-con-funzione-di-formazione-professionale-kv-80-100-ems-chemie-ag-domat-ems"
-        ],
-        "de": [
-          "berufsbildner-in-kaufmannische-grundbildung-m-w-d-80-100-ems-chemie-domat-ems",
-          "impiegato-alla-formazione-professionale-con-funzione-di-formazione-professionale-kv-80-100-ems-chemie-ag-domat-ems"
-        ],
-        "fr": [
-          "berufsbildner-in-kaufmannische-grundbildung-m-w-d-80-100-ems-chemie-domat-ems",
-          "impiegato-alla-formazione-professionale-con-funzione-di-formazione-professionale-kv-80-100-ems-chemie-ag-domat-ems"
-        ],
-        "it": [
-          "berufsbildner-in-kaufmannische-grundbildung-m-w-d-80-100-ems-chemie-domat-ems"
-        ]
-      },
-      "previousSlugs": [
-        "berufsbildner-in-kaufmannische-grundbildung-m-w-d-80-100-ems-chemie-domat-ems",
-        "impiegato-alla-formazione-professionale-con-funzione-di-formazione-professionale-kv-80-100-ems-chemie-ag-domat-ems"
-      ],
-      "experienceLevel": "mid",
-      "id": "ems-chemie-aaa43ee5989c",
-      "salaryMin": 64500,
-      "salaryMax": 87000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 64500,
-          "maxValue": 87000,
-          "unitText": "YEAR"
-        }
-      },
-      "applyUrl": "https://jobs.ems-group.com/offene-stellen/berufsbildner-in-kaufmaennische-grundbildung-m-w-d/548330ce-6362-43ee-a3d1-37b0c0888506",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T13:48:58.944Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-21T09:56:25.478Z"
     }
   ]
 }
