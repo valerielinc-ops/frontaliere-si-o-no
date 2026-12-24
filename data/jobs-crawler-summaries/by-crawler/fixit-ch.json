@@ -1,7 +1,7 @@
 {
   "key": "fixit-ch",
   "label": "Fixit AG",
-  "generatedAt": "2026-12-23T23:02:01.707Z",
+  "generatedAt": "2026-12-24T10:31:49.909Z",
   "total": 0,
   "discovered": null,
   "parsed": 0,
@@ -22,6 +22,6 @@
   "earlyExit": true,
   "exitCode": 0,
   "failureStage": "locale_index",
-  "failureKind": "missing_partition",
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "failureKind": "unexpected_xml_root",
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

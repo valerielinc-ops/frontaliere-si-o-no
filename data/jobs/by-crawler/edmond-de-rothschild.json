@@ -1,7 +1,7 @@
 {
   "crawlerKey": "edmond-de-rothschild",
-  "assembledAt": "2026-12-23T13:11:40.848Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T10:30:40.530Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "edmond-de-rothschild-ce0d8d776e8a",
@@ -34,7 +34,7 @@
       "url": "https://evht.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_7001/job/3038",
       "source": "Edmond de Rothschild Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:11:26.714Z",
+      "crawledAt": "2026-12-24T10:30:37.055Z",
       "addressLocality": "Switzerland",
       "addressRegion": "GE",
       "streetAddress": "Switzerland",
@@ -56,21 +56,21 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-11-04T21:29:34.374Z",
-      "salaryMin": 174500,
-      "salaryMax": 306000,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 174500,
-          "maxValue": 306000,
+          "minValue": 85000,
+          "maxValue": 180500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T13:11:26.714Z",
+      "validThrough": "2027-02-02T10:30:37.055Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -104,7 +104,7 @@
       "url": "https://evht.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_7001/job/3131",
       "source": "Edmond de Rothschild Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:11:26.216Z",
+      "crawledAt": "2026-12-24T10:30:36.637Z",
       "addressLocality": "Switzerland",
       "addressRegion": "GE",
       "streetAddress": "Switzerland",
@@ -140,21 +140,21 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:28:25.069Z",
-      "salaryMin": 174500,
-      "salaryMax": 306000,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 174500,
-          "maxValue": 306000,
+          "minValue": 85000,
+          "maxValue": 180500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T13:11:26.216Z",
+      "validThrough": "2027-03-09T10:30:36.637Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -188,7 +188,7 @@
       "url": "https://evht.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_7001/job/3147",
       "source": "Edmond de Rothschild Dedicated Parser (Oracle HCM)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:11:25.731Z",
+      "crawledAt": "2026-12-24T10:30:36.201Z",
       "addressLocality": "Switzerland",
       "addressRegion": "GE",
       "streetAddress": "Switzerland",
@@ -224,21 +224,21 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:28:24.556Z",
-      "salaryMin": 104500,
-      "salaryMax": 183500,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 104500,
-          "maxValue": 183500,
+          "minValue": 85000,
+          "maxValue": 180500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T13:11:25.731Z",
+      "validThrough": "2027-03-10T10:30:36.201Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -273,7 +273,7 @@
       "url": "https://evht.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_7001/job/3165",
       "source": "Edmond de Rothschild Dedicated Parser (Oracle HCM)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:11:25.113Z",
+      "crawledAt": "2026-12-24T10:30:35.770Z",
       "addressLocality": "Switzerland",
       "addressRegion": "GE",
       "streetAddress": "Switzerland",
@@ -309,21 +309,21 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:28:22.701Z",
-      "salaryMin": 104500,
-      "salaryMax": 183500,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 104500,
-          "maxValue": 183500,
+          "minValue": 85000,
+          "maxValue": 180500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T13:11:25.113Z",
+      "validThrough": "2027-03-16T10:30:35.770Z",
       "validThroughSource": "last-observed-window"
     }
   ]

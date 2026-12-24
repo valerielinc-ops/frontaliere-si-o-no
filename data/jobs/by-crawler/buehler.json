@@ -1,7 +1,7 @@
 {
   "crawlerKey": "buehler",
-  "assembledAt": "2026-12-23T22:42:42.678Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:31:09.149Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "buehler-a037706e7c7b",
@@ -34,7 +34,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/lehre-als-industrielackierer-in-efz/55cb4bc5-649a-4f85-b5f0-aa3372f6245e",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:33.356Z",
+      "crawledAt": "2026-12-24T10:31:04.207Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -86,7 +86,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:42:33.356Z",
+      "validThrough": "2027-01-23T10:31:04.207Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/solution-architect-sap-c4c-v2/f4d0350e-0c77-48e8-9d25-9af7c77e60fd",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:42:33.267Z",
+      "crawledAt": "2026-12-24T10:31:04.121Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -156,21 +156,21 @@
         ]
       },
       "firstSeenAt": "2026-07-02T21:32:07.699Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:42:33.267Z",
+      "validThrough": "2027-01-23T10:31:04.121Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -205,7 +205,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/complaint-officer-spezialist-in-beschwerdemanagement/4d026bb7-a22d-4f8a-a56d-371088f8cd5a",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:33.175Z",
+      "crawledAt": "2026-12-24T10:31:04.016Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -244,21 +244,21 @@
         ]
       },
       "firstSeenAt": "2026-11-05T09:22:21.668Z",
-      "salaryMin": 110500,
-      "salaryMax": 154000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 110500,
-          "maxValue": 154000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-03T22:42:33.175Z",
+      "validThrough": "2027-02-03T10:31:04.016Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -292,7 +292,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/team-lead-for-project-directors/b3888007-cb11-4e91-a503-25b37bddfae8",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:42:33.164Z",
+      "crawledAt": "2026-12-24T10:31:04.004Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -327,21 +327,21 @@
         ]
       },
       "firstSeenAt": "2026-11-11T09:29:15.526Z",
-      "salaryMin": 110500,
-      "salaryMax": 154000,
+      "salaryMin": 109000,
+      "salaryMax": 155000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 110500,
-          "maxValue": 154000,
+          "minValue": 109000,
+          "maxValue": 155000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T22:42:33.164Z",
+      "validThrough": "2027-02-09T10:31:04.004Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -375,7 +375,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/solution-architect-customer-service-systems/54fa09f0-053b-4161-b472-5940e89039c7",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:42:33.143Z",
+      "crawledAt": "2026-12-24T10:31:03.984Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -416,21 +416,21 @@
         ]
       },
       "firstSeenAt": "2026-06-23T11:09:06.180Z",
-      "salaryMin": 60000,
-      "salaryMax": 102000,
+      "salaryMin": 71500,
+      "salaryMax": 123500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60000,
-          "maxValue": 102000,
+          "minValue": 71500,
+          "maxValue": 123500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:42:33.143Z",
+      "validThrough": "2027-01-23T10:31:03.984Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -464,7 +464,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/process-engineer-wheat-rye/0b172876-6452-4bee-8d6c-f8dd73fb6926",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:42:33.138Z",
+      "crawledAt": "2026-12-24T10:31:03.978Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -505,21 +505,21 @@
         ]
       },
       "firstSeenAt": "2026-11-23T09:26:10.860Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T22:42:33.138Z",
+      "validThrough": "2027-02-21T10:31:03.978Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -553,7 +553,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/process-commissioning-engineer-wheat-rye/bd996559-3042-4d4c-bfb1-9cd9d55b7fd3",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:42:33.136Z",
+      "crawledAt": "2026-12-24T10:31:03.976Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -594,21 +594,21 @@
         ]
       },
       "firstSeenAt": "2026-11-23T09:26:10.843Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T22:42:33.136Z",
+      "validThrough": "2027-02-21T10:31:03.976Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -643,7 +643,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/muellereitechnolog-in-getreidemuellerei/1a9c7cd0-b9b3-4881-a602-881580a9e039",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:33.132Z",
+      "crawledAt": "2026-12-24T10:31:03.974Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -687,21 +687,21 @@
         "tecnico-a-molitorio-a-molitura-di-cereali-buhler-group-uzwil-3688a34dfa"
       ],
       "firstSeenAt": "2026-11-23T09:26:10.860Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T22:42:33.132Z",
+      "validThrough": "2027-02-21T10:31:03.974Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -735,7 +735,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/getreidemueller-in/f1862e52-897d-4b6f-9b7c-fb44b3b701cc",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:33.130Z",
+      "crawledAt": "2026-12-24T10:31:03.972Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -779,21 +779,21 @@
         "molini-di-cereali-buhler-group-uzwil-7237884e85"
       ],
       "firstSeenAt": "2026-11-23T09:26:10.843Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T22:42:33.130Z",
+      "validThrough": "2027-02-21T10:31:03.972Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -827,7 +827,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/business-risk-advisor-internal-audit/54798928-4428-43ac-9995-95aa558f3f4c",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:42:33.094Z",
+      "crawledAt": "2026-12-24T10:31:03.939Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -862,21 +862,21 @@
         ]
       },
       "firstSeenAt": "2026-12-02T14:57:00.126Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T22:42:33.094Z",
+      "validThrough": "2027-03-03T10:31:03.939Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -910,7 +910,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/automation-engineer-r-d/9b323f51-c393-4edd-81e6-fa19c66a562f",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:33.085Z",
+      "crawledAt": "2026-12-24T10:31:03.929Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -942,21 +942,21 @@
         ]
       },
       "firstSeenAt": "2026-12-02T14:57:00.117Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T22:42:33.085Z",
+      "validThrough": "2027-03-03T10:31:03.929Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -991,7 +991,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/senior-installation-supervisor/06d9b391-fd2d-4d74-9093-a8866cc21c0f",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:42:33.077Z",
+      "crawledAt": "2026-12-24T10:31:03.919Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1028,21 +1028,21 @@
         ]
       },
       "firstSeenAt": "2026-11-02T21:23:45.547Z",
-      "salaryMin": 110500,
-      "salaryMax": 154000,
+      "salaryMin": 109000,
+      "salaryMax": 155000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 110500,
-          "maxValue": 154000,
+          "minValue": 109000,
+          "maxValue": 155000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-31T22:42:33.077Z",
+      "validThrough": "2027-02-01T10:31:03.919Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1077,7 +1077,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/senior-automation-engineer/1355233a-01d3-4c1a-b070-75d56c8ec88d",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:33.075Z",
+      "crawledAt": "2026-12-24T10:31:03.916Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1117,21 +1117,21 @@
       "localeMismatchSuppressedLen": 3389,
       "retranslationAttempts": 7,
       "firstSeenAt": "2026-11-18T21:18:54.099Z",
-      "salaryMin": 110500,
-      "salaryMax": 154000,
+      "salaryMin": 109000,
+      "salaryMax": 155000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 110500,
-          "maxValue": 154000,
+          "minValue": 109000,
+          "maxValue": 155000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-16T22:42:33.075Z",
+      "validThrough": "2027-02-17T10:31:03.916Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1165,7 +1165,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/assistant-to-the-r-d-management-team/365d8565-df57-4d4f-963b-ff49aff4170d",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:42:33.063Z",
+      "crawledAt": "2026-12-24T10:31:03.901Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1203,21 +1203,21 @@
         "assistant-to-the-r-amp-d-management-team-buehler-uzwil"
       ],
       "firstSeenAt": "2026-12-04T09:29:16.070Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T22:42:33.063Z",
+      "validThrough": "2027-03-04T10:31:03.901Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1252,7 +1252,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/elektroplaner-in-automatisierungstechnik-hardware-engineer-automation/644fdefb-efe7-44f8-9324-f9ed575fc92c",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:33.061Z",
+      "crawledAt": "2026-12-24T10:31:03.898Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1293,21 +1293,21 @@
         "elektroplaner-in-automatisierungstechnik-hardware-engineer-automation-buhler-group-uzwil"
       ],
       "firstSeenAt": "2026-12-04T09:29:16.063Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T22:42:33.061Z",
+      "validThrough": "2027-03-04T10:31:03.898Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1342,7 +1342,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/scrum-master/2b7b2ad3-de01-4b40-91cb-9400d67da85d",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:42:33.038Z",
+      "crawledAt": "2026-12-24T10:31:03.867Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1377,21 +1377,21 @@
         "scrum-master-buehler-uzwil"
       ],
       "firstSeenAt": "2026-12-07T22:00:56.345Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:42:33.038Z",
+      "validThrough": "2027-03-08T10:31:03.867Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1425,7 +1425,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/head-of-business-development-advanced-materials/0111ca20-1f18-467b-82ee-d4f951c5f760",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:42:32.945Z",
+      "crawledAt": "2026-12-24T10:31:03.767Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1461,7 +1461,7 @@
       },
       "firstSeenAt": "2026-12-18T01:28:59.350Z",
       "salaryMin": 92000,
-      "salaryMax": 156500,
+      "salaryMax": 159000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1469,12 +1469,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 92000,
-          "maxValue": 156500,
+          "maxValue": 159000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:42:32.945Z",
+      "validThrough": "2027-03-18T10:31:03.767Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1509,7 +1509,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/senior-team-coach-scrum-master/dda1d96a-6082-4df7-9b90-5b95788493c5",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:42:32.911Z",
+      "crawledAt": "2026-12-24T10:31:03.730Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1544,21 +1544,21 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:09:37.859Z",
-      "salaryMin": 110500,
-      "salaryMax": 154000,
+      "salaryMin": 109000,
+      "salaryMax": 155000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 110500,
-          "maxValue": 154000,
+          "minValue": 109000,
+          "maxValue": 155000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T22:42:32.911Z",
+      "validThrough": "2027-03-19T10:31:03.730Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1592,7 +1592,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/team-architect-net-c-angular/c28aa94c-0e09-474f-8487-8fe5ac9d0679",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:42:32.909Z",
+      "crawledAt": "2026-12-24T10:31:03.728Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1627,21 +1627,21 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:09:37.849Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T22:42:32.909Z",
+      "validThrough": "2027-03-19T10:31:03.728Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1675,7 +1675,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/shipping-specialist/55e7273c-4cec-47ff-8d59-fa612cafc66a",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:32.907Z",
+      "crawledAt": "2026-12-24T10:31:03.725Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1710,21 +1710,21 @@
         ]
       },
       "firstSeenAt": "2026-08-03T12:46:25.663Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:42:32.907Z",
+      "validThrough": "2027-01-23T10:31:03.725Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1759,7 +1759,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/industrielackierer-in/0b9db333-ec32-4dc5-8638-f46c9249472a",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:32.904Z",
+      "crawledAt": "2026-12-24T10:31:03.723Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1794,21 +1794,21 @@
         ]
       },
       "firstSeenAt": "2026-12-21T10:08:58.598Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:42:32.904Z",
+      "validThrough": "2027-03-21T10:31:03.723Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1842,7 +1842,7 @@
       "url": "https://jobs.buhlergroup.com/job-vacancies/life-cycle-manager-r-d/c27c9f2d-b930-4d9a-a931-f8c678787cce",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:42:32.902Z",
+      "crawledAt": "2026-12-24T10:31:03.719Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1877,21 +1877,21 @@
         ]
       },
       "firstSeenAt": "2026-12-21T10:08:58.592Z",
-      "salaryMin": 110500,
-      "salaryMax": 154000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 110500,
-          "maxValue": 154000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:42:32.902Z",
+      "validThrough": "2027-03-21T10:31:03.719Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1926,7 +1926,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/project-manager-grinding-dispersing/e7fc5c56-12f7-490f-9a8d-8a3bb91794a6",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:32.899Z",
+      "crawledAt": "2026-12-24T10:31:03.717Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1958,21 +1958,21 @@
         ]
       },
       "firstSeenAt": "2026-10-26T21:45:02.818Z",
-      "salaryMin": 110500,
-      "salaryMax": 154000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 110500,
-          "maxValue": 154000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-24T22:42:32.899Z",
+      "validThrough": "2027-01-25T10:31:03.717Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2007,7 +2007,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/team-manager-field-service/98a54706-1655-4146-9326-1ef03f5a6b97",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:32.888Z",
+      "crawledAt": "2026-12-24T10:31:03.706Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2039,21 +2039,21 @@
         ]
       },
       "firstSeenAt": "2026-12-21T21:30:43.136Z",
-      "salaryMin": 110500,
-      "salaryMax": 154000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 110500,
-          "maxValue": 154000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T22:42:32.888Z",
+      "validThrough": "2027-03-22T10:31:03.706Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2088,7 +2088,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/sachbearbeiter-in-auftragsabwicklung-customer-service/c3340dbd-ee69-4c19-8aba-0fb3eb916c75",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:32.810Z",
+      "crawledAt": "2026-12-24T10:31:03.625Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2123,21 +2123,21 @@
         ]
       },
       "firstSeenAt": "2026-12-22T21:09:43.604Z",
-      "salaryMin": 46000,
-      "salaryMax": 69600,
+      "salaryMin": 46400,
+      "salaryMax": 69200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 46000,
-          "maxValue": 69600,
+          "minValue": 46400,
+          "maxValue": 69200,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T22:42:32.810Z",
+      "validThrough": "2027-03-23T10:31:03.625Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2171,7 +2171,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/intern-software-development-ai-6-monate/feb98a72-4628-4a62-8f08-3f209b2ea920",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:32.806Z",
+      "crawledAt": "2026-12-24T10:31:03.621Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2191,20 +2191,20 @@
       "applyUrl": "https://jobs.buhlergroup.com/successfactors/DC74_PROD/buhlergroup/de/apply?id=3970",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "intern-software-development-ai-6-monate-buehler-uzwil"
+      ],
       "previousSlugsByLocale": {
-        "en": [
+        "it": [
           "intern-software-development-ai-6-monate-buehler-uzwil"
         ],
-        "it": [
+        "en": [
           "intern-software-development-ai-6-monate-buehler-uzwil"
         ],
         "fr": [
           "intern-software-development-ai-6-monate-buehler-uzwil"
         ]
       },
-      "previousSlugs": [
-        "intern-software-development-ai-6-monate-buehler-uzwil"
-      ],
       "firstSeenAt": "2026-12-23T13:12:58.801Z",
       "salaryMin": 34500,
       "salaryMax": 54000,
@@ -2220,7 +2220,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:42:32.806Z",
+      "validThrough": "2027-03-24T10:31:03.621Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2255,7 +2255,7 @@
       "url": "https://jobs.buhlergroup.com/offene-stellen/senior-process-engineer-die-casting/e9a28721-0d61-4772-88ec-99c4f8f018df",
       "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:42:32.798Z",
+      "crawledAt": "2026-12-24T10:31:03.613Z",
       "addressLocality": "Uzwil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2297,114 +2297,22 @@
       "localeMismatchSuppressedLen": 3535,
       "retranslationAttempts": 5,
       "firstSeenAt": "2026-10-22T09:41:51.925Z",
-      "salaryMin": 110500,
-      "salaryMax": 154000,
+      "salaryMin": 109000,
+      "salaryMax": 155000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 110500,
-          "maxValue": 154000,
+          "minValue": 109000,
+          "maxValue": 155000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:42:32.798Z",
+      "validThrough": "2027-01-23T10:31:03.613Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "buehler-996b27cca86e",
-      "slug": "responsabile-delle-applicazioni-e-dei-processi-aziendali-sap-le-tm-buhler-group-uzwil",
-      "slugByLocale": {
-        "it": "responsabile-delle-applicazioni-e-dei-processi-aziendali-sap-le-tm-buhler-group-uzwil",
-        "en": "sap-application-business-process-manager-le-tm-buhler-group-uzwil",
-        "de": "sap-anwendungs-und-geschaftsprozessmanager-le-tm-buhler-group-uzwil",
-        "fr": "gestionnaire-d-applications-et-de-processus-operationnels-sap-le-tm-buhler-group-uzwil"
-      },
-      "company": "Bühler Group",
-      "companyKey": "buehler",
-      "companyDomain": "buhlergroup.com",
-      "title": "SAP Logistics Application / Business Process Manager",
-      "titleByLocale": {
-        "it": "Responsabile delle applicazioni e dei processi aziendali SAP (LE/TM)",
-        "en": "SAP Logistics Application / Business Process Manager",
-        "de": "SAP-Anwendungs- und Geschäftsprozessmanager (LE/TM)",
-        "fr": "Gestionnaire d'applications et de processus opérationnels SAP (LE/TM)"
-      },
-      "description": "To strengthen our IT department, we are looking for a SAP Logistics Application / Business Process Manager to shape the end-to-end outbound logistics and transportation processes of our global organisation. In this role, you own the business processes and the corresponding SAP solutions along the outbound value chain, from delivery and shipment execution to transport management and the adjacent trade and customs interfaces. Working closely with business functions, Product Owners, development partners and Key Users worldwide, you translate business requirements into standardised, scalable process and system solutions and roll them out across our international sites.\n\nAufgaben:\n• You manage, support and continuously develop business and SAP processes in Logistics Outbound and Transport Management\n\n• You take ownership of end-to-end process analysis, standardisation, documentation and monitoring\n\n• You capture, assess and prioritise business requirements and translate them into robust functional solution concepts\n\n• You steer development orders with internal and external partners and ensure successful implementation in the relevant applications\n\n• You run tests, deliver trainings, support global roll-outs and coordinate Process Managers, Key Users and Super Users worldwide\n\nAnforderungen:\n• Strong functional knowledge either in SAP LE or TM; SAP GTS, SD or PS as an advantage\n\n• Several years of experience in IT, Logistics, Supply Chain Management or Freight Forwarding\n\n• Degree in Business Administration, Business Informatics, Logistics or an equivalent qualification with relevant further training\n\n• Comprehensive understanding of end-to-end logistics and supply chain processes, including adjacent areas such as Customer Project, Customer Service and Procurement and willingness to familiarize yourself with adjacent topics such as Trade Affairs, customs and export control (SAP GTS)\n\n• Project leadership experience, strong analytical and conceptual skills, confident stakeholder communication, business-fluent English and intercultural competence in a global environment\n\nWir bieten:\nAttractive vacation entitlement\nEnough time for relaxation and personal interests - we offer from 25 to 30 days of vacation per year depending on age.\n\nAttractive mobility concept\nWe offer an OSTWIND ZVV / Z-Pass + half-fare travelcard for CHF 365 + CHF 400 public transport credit as well as an attractive first-class travelcard or free parking.\n\nVIVA Restaurant\nWe offer our employees a daily fitness menu from 9, 00 CHF.\n\nEmployer-funded pension plan\nThe Bühler Pension Fund offers Bühler employees an independent pension fund that ensures reliable financial security in retirement: www.pk-buhler.ch\n\nHealth-Port\nWe are committed to preventive health care through laboratory analyses, massages, nutritional advice, physiotherapy, group courses and a company doctor.\n\nSports activities\nWe promote physical activity through self-organized circuit training and running groups as well as vouchers for Update and Activ Fitness.\n\nTwo billion people eat food every day that was produced with Bühler equipment. One billion people drive vehicles whose parts were manufactured with our machines.\nBühler aims to balance humanity, nature, and the economy in every decision as it develops solutions that unlock sustainable business opportunities in the global food, feed, and mobility industries.\nWe strive to create innovations for a better world, with a special focus on healthy, safe, and sustainable solutions. Therefore, we team up with customers, start-ups, multinationals, and academia to accelerate impact together.",
-      "descriptionByLocale": {
-        "it": "Per rafforzare il nostro reparto IT, siamo alla ricerca di un SAP Application & Business Process Manager (LE/TM) per modellare i processi logistici e di trasporto in uscita end-to-end della nostra organizzazione globale. In questo ruolo, si possiede i processi aziendali e le soluzioni SAP corrispondenti lungo la catena del valore in uscita, dalla consegna e l'esecuzione della spedizione alla gestione dei trasporti e le interfacce commerciali e doganali adiacenti. Lavorando a stretto contatto con le funzioni aziendali, i proprietari di prodotti, i partner di sviluppo e gli utenti chiave in tutto il mondo, traduci i requisiti aziendali in soluzioni di processo e di sistema standardizzate e scalabili e li distribuisci attraverso i nostri siti internazionali.\n\nAufgaben:\n• Gestisci, supporti e sviluppi continuamente processi aziendali e SAP in Logistics Outbound e Transport Management\n\n• Si prende possesso di analisi, standardizzazione, documentazione e monitoraggio del processo end-to-end\n\n• Acquisire, valutare e dare priorità ai requisiti aziendali e tradurli in robusti concetti di soluzione funzionale\n\n• Gestisci gli ordini di sviluppo con partner interni ed esterni e garantisci una corretta attuazione nelle applicazioni pertinenti\n\n• Eseguire test, fornire formazione, supportare roll-out globali e coordinare Process Manager, Utenti chiave e Super utenti in tutto il mondo\n\nAnforderungen:\n• Forte conoscenza funzionale sia in SAP LE che TM; SAP GTS, SD o PS come vantaggio\n\n• Diversi anni di esperienza in IT, Logistica, Gestione della Supply Chain o Inoltro di Freight\n\n• Laurea in Business Administration, Business Informatics, Logistica o una qualifica equivalente con relativo ulteriore formazione\n\n• Comprensione completa dei processi di logistica end-to-end e supply chain, comprese le aree adiacenti come Customer Project, Customer Service e Procurement e la disponibilità a familiarizzare con argomenti adiacenti come Trade Affairs, Dogana e Controllo delle esportazioni (SAP GTS)\n\n• Esperienza di leadership del progetto, forti competenze analitiche e concettuali, comunicazione degli stakeholder fiduciosa, competenza inglese e interculturale in un ambiente globale\n\nWir bieten:\nAttraente diritto di vacanza\nAbbastanza tempo per il relax e gli interessi personali - offriamo da 25 a 30 giorni di vacanza all'anno a seconda dell'età.\n\nConcetto di mobilità attraente\nOffriamo una tessera di viaggio OSTWIND ZV/Z-Pass + mezza strada per CHF 365 + CHF 400 credito di trasporto pubblico, nonché una attraente carta di viaggio di prima classe o un parcheggio gratuito.\n\nRistorante VIVA\nOffriamo ai nostri dipendenti un menu di fitness giornaliero da 9, 00 CHF.\n\nPiano pensionistico finanziato dal datore di lavoro\nIl Bühler Pension Fund offre ai dipendenti Bühler un fondo pensione indipendente che garantisce una sicurezza finanziaria affidabile in pensione: www.pk-buhler.ch\n\nSalute-Porto\nCi impegniamo nell'assistenza sanitaria preventiva attraverso analisi di laboratorio, massaggi, consigli nutrizionali, fisioterapia, corsi di gruppo e un medico aziendale.\n\nAttività sportive\nPromuoviamo l'attività fisica attraverso la formazione di circuiti auto-organizzati e gruppi in esecuzione, nonché buoni per l'aggiornamento e l'attivazione di fitness.\n\nDue miliardi di persone mangiano cibo ogni giorno che è stato prodotto con attrezzature Bühler. Un miliardo di persone guidano veicoli le cui parti sono state prodotte con le nostre macchine.\nBühler si propone di bilanciare l'umanità, la natura e l'economia in ogni decisione, sviluppando soluzioni che sbloccano opportunità di business sostenibili nei settori alimentare, alimentare e della mobilità globale.\nCi sforziamo di creare innovazioni per un mondo migliore, con un focus speciale su soluzioni sane, sicure e sostenibili. Pertanto, ci impegniamo con clienti, start-up, multinazionali e accademia per accelerare l'impatto insieme.",
-        "en": "To strengthen our IT department, we are looking for a SAP Logistics Application / Business Process Manager to shape the end-to-end outbound logistics and transportation processes of our global organisation. In this role, you own the business processes and the corresponding SAP solutions along the outbound value chain, from delivery and shipment execution to transport management and the adjacent trade and customs interfaces. Working closely with business functions, Product Owners, development partners and Key Users worldwide, you translate business requirements into standardised, scalable process and system solutions and roll them out across our international sites.\n\nAufgaben:\n• You manage, support and continuously develop business and SAP processes in Logistics Outbound and Transport Management\n\n• You take ownership of end-to-end process analysis, standardisation, documentation and monitoring\n\n• You capture, assess and prioritise business requirements and translate them into robust functional solution concepts\n\n• You steer development orders with internal and external partners and ensure successful implementation in the relevant applications\n\n• You run tests, deliver trainings, support global roll-outs and coordinate Process Managers, Key Users and Super Users worldwide\n\nAnforderungen:\n• Strong functional knowledge either in SAP LE or TM; SAP GTS, SD or PS as an advantage\n\n• Several years of experience in IT, Logistics, Supply Chain Management or Freight Forwarding\n\n• Degree in Business Administration, Business Informatics, Logistics or an equivalent qualification with relevant further training\n\n• Comprehensive understanding of end-to-end logistics and supply chain processes, including adjacent areas such as Customer Project, Customer Service and Procurement and willingness to familiarize yourself with adjacent topics such as Trade Affairs, customs and export control (SAP GTS)\n\n• Project leadership experience, strong analytical and conceptual skills, confident stakeholder communication, business-fluent English and intercultural competence in a global environment\n\nWir bieten:\nAttractive vacation entitlement\nEnough time for relaxation and personal interests - we offer from 25 to 30 days of vacation per year depending on age.\n\nAttractive mobility concept\nWe offer an OSTWIND ZVV / Z-Pass + half-fare travelcard for CHF 365 + CHF 400 public transport credit as well as an attractive first-class travelcard or free parking.\n\nVIVA Restaurant\nWe offer our employees a daily fitness menu from 9, 00 CHF.\n\nEmployer-funded pension plan\nThe Bühler Pension Fund offers Bühler employees an independent pension fund that ensures reliable financial security in retirement: www.pk-buhler.ch\n\nHealth-Port\nWe are committed to preventive health care through laboratory analyses, massages, nutritional advice, physiotherapy, group courses and a company doctor.\n\nSports activities\nWe promote physical activity through self-organized circuit training and running groups as well as vouchers for Update and Activ Fitness.\n\nTwo billion people eat food every day that was produced with Bühler equipment. One billion people drive vehicles whose parts were manufactured with our machines.\nBühler aims to balance humanity, nature, and the economy in every decision as it develops solutions that unlock sustainable business opportunities in the global food, feed, and mobility industries.\nWe strive to create innovations for a better world, with a special focus on healthy, safe, and sustainable solutions. Therefore, we team up with customers, start-ups, multinationals, and academia to accelerate impact together.",
-        "de": "Zur Stärkung unserer IT-Abteilung suchen wir einen SAP Application & Business Process Manager (LE/TM), der die End-to-End-Outbound-Logistik- und Transportprozesse unserer globalen Organisation gestaltet. In dieser Funktion besitzen Sie die Geschäftsprozesse und die entsprechenden SAP-Lösungen entlang der Outbound-Wertschöpfungskette, von der Lieferung und Versandabwicklung über das Transportmanagement bis hin zu den angrenzenden Handels- und Zollschnittstellen. In enger Zusammenarbeit mit Geschäftsfunktionen, Product Ownern, Entwicklungspartnern und Key Usern weltweit übersetzen Sie Geschäftsanforderungen in standardisierte, skalierbare Prozess- und Systemlösungen und rollen diese an unseren internationalen Standorten aus.\n\nAufgaben:\n• Sie managen, unterstützen und entwickeln kontinuierlich Geschäfts- und SAP-Prozesse im Logistik Outbound und Transport Management\n\n• Sie übernehmen die Verantwortung für End-to-End-Prozessanalyse, Standardisierung, Dokumentation und Überwachung\n\n• Sie erfassen, bewerten und priorisieren Geschäftsanforderungen und übersetzen diese in robuste funktionale Lösungskonzepte\n\n• Sie steuern Entwicklungsaufträge mit internen und externen Partnern und sorgen für eine erfolgreiche Umsetzung in den jeweiligen Anwendungen\n\n• Sie führen Tests durch, liefern Schulungen, unterstützen globale Rollouts und koordinieren Prozessmanager, Key User und Super User weltweit\n\nAnforderungen:\n• Starke Funktionskenntnisse entweder in SAP LE oder TM; SAP GTS, SD oder PS als Vorteil\n\n• Mehrjährige Erfahrung in IT, Logistik, Supply Chain Management oder Spedition\n\n• Abschluss in Betriebswirtschaftslehre, Betriebswirtschaftsinformatik, Logistik oder einer gleichwertigen Qualifikation mit entsprechender Weiterbildung\n\n• Umfassendes Verständnis von End-to-End-Logistik- und Supply-Chain-Prozessen, einschließlich angrenzender Bereiche wie Customer Project, Customer Service und Procurement sowie Bereitschaft, sich mit angrenzenden Themen wie Trade Affairs, Customs and Export Control (SAP GTS) vertraut zu machen\n\n• Erfahrung in der Projektleitung, starke analytische und konzeptionelle Fähigkeiten, vertrauensvolle Stakeholder-Kommunikation, betriebswirtschaftliches Englisch und interkulturelle Kompetenz in einem globalen Umfeld\n\nWir bieten:\nAttraktive Urlaubsberechtigung\nGenug Zeit für Entspannung und persönliche Interessen - wir bieten von 25 bis 30 Tagen Urlaub pro Jahr je nach Alter.\n\nAttraktives Mobilitätskonzept\nWir bieten eine OSTWIND ZVV / Z-Pass + Halbtax-Fahrkarte für CHF 365 + CHF 400 öffentlicher Nahverkehrsguthaben sowie eine attraktive First-Class-Fahrkarte oder kostenlose Parkplätze an.\n\nVIVA Restaurant\nWir bieten unseren Mitarbeitern ein tägliches Fitnessmenü ab 9.00 CHF.\n\nArbeitgeberfinanzierte Altersversorgung\nDie Bühler Pensionskasse bietet Bühler Mitarbeitern eine unabhängige Pensionskasse, die eine zuverlässige finanzielle Absicherung im Ruhestand gewährleistet: www.pk-buhler.ch\n\nGesundheitshafen\nWir engagieren uns für die präventive Gesundheitsversorgung durch Laboranalysen, Massagen, Ernährungsberatung, Physiotherapie, Gruppenkurse und einen Betriebsarzt.\n\nSportarten\nWir fördern körperliche Aktivität durch selbstorganisiertes Zirkeltraining und Laufgruppen sowie Gutscheine für Update und Activ Fitness.\n\nZwei Milliarden Menschen essen täglich Lebensmittel, die mit Bühler-Geräten hergestellt wurden. Eine Milliarde Menschen fahren Fahrzeuge, deren Teile mit unseren Maschinen hergestellt wurden.\nBühler zielt darauf ab, Mensch, Natur und Wirtschaft bei jeder Entscheidung in Einklang zu bringen, indem es Lösungen entwickelt, die nachhaltige Geschäftsmöglichkeiten in der globalen Lebensmittel-, Futtermittel- und Mobilitätsbranche eröffnen.\nWir bemühen uns, Innovationen für eine bessere Welt zu schaffen, mit besonderem Fokus auf gesunde, sichere und nachhaltige Lösungen. Daher arbeiten wir mit Kunden, Start-ups, multinationalen Unternehmen und der akademischen Welt zusammen, um die Wirkung gemeinsam zu beschleunigen.",
-        "fr": "Pour renforcer notre service informatique, nous recherchons un gestionnaire d'applications et de processus d'affaires SAP (LE/TM) pour façonner les processus de logistique et de transport de bout en bout de notre organisation mondiale. Dans ce rôle, vous possédez les processus d'affaires et les solutions SAP correspondantes le long de la chaîne de valeur sortante, de l'exécution de livraison et d'expédition à la gestion des transports et aux interfaces commerciales et douanières adjacentes. Travaillant en étroite collaboration avec les fonctions commerciales, les propriétaires de produits, les partenaires de développement et les utilisateurs clés du monde entier, vous traduisez les exigences commerciales en solutions de processus et systèmes standardisées et évolutives et les déployez sur nos sites internationaux.\n\nAufgaben:\n• Vous gérez, supportez et développez en permanence les processus d'affaires et SAP dans Logistics Outbound et Transport Management\n\n• Vous vous appropriez l'analyse de bout en bout, la normalisation, la documentation et le suivi\n\n• Vous saisissez, évaluez et priorisez les besoins des entreprises et les traduisez en concepts de solutions fonctionnelles robustes\n\n• Vous dirigez les ordres de développement avec des partenaires internes et externes et assurez la mise en œuvre réussie dans les applications pertinentes\n\n• Vous exécutez des tests, offrez des formations, supportez les déploiements mondiaux et coordonnez les gestionnaires de processus, les utilisateurs clés et les super utilisateurs dans le monde entier\n\n- C'est pas vrai.\n• Forte connaissance fonctionnelle en SAP LE ou TM; SAP GTS, SD ou PS comme avantage\n\n• Plusieurs années d'expérience en TI, logistique, gestion de la chaîne d'approvisionnement ou transit de fret\n\n• Diplôme en administration des affaires, informatique des affaires, logistique ou une qualification équivalente avec formation complémentaire pertinente\n\n• Compréhension complète des processus de logistique et de chaîne d'approvisionnement de bout en bout, y compris les domaines adjacents tels que le projet client, le service à la clientèle et l'approvisionnement, et volonté de se familiariser avec les sujets adjacents tels que les affaires commerciales, les douanes et le contrôle des exportations (SAP GTS)\n\n• Expérience en leadership de projet, compétences analytiques et conceptuelles solides, communication avec les parties prenantes confiantes, compétence en anglais et en culture dans un environnement mondial\n\n- Oui.\nIndemnités de vacances attrayantes\nAssez de temps pour la détente et les intérêts personnels - nous offrons de 25 à 30 jours de vacances par année selon l'âge.\n\nConcept de mobilité attractive\nNous offrons une carte de voyage OSTWIND ZVV / Z-Pass + demi-tarif pour CHF 365 + CHF 400, ainsi qu'une carte de voyage de première classe attrayante ou un parking gratuit.\n\nRestaurant VIVA\nNous offrons à nos employés un menu de fitness quotidien à partir de 9, 00 CHF.\n\nRégime de retraite financé par l'employeur\nLa Caisse de retraite Bühler offre aux salariés de Bühler une caisse de retraite indépendante qui assure une sécurité financière fiable à la retraite : www.pk-buhler.ch\n\nSanté-Port\nNous nous engageons dans les soins de santé préventifs par des analyses de laboratoire, des massages, des conseils nutritionnels, la physiothérapie, des cours de groupe et un médecin d'entreprise.\n\nActivités sportives\nNous faisons la promotion de l'activité physique par l'entremise de groupes auto-organisés d'entraînement en circuit et de course ainsi que de bons de mise à jour et de fitness Activ.\n\nDeux milliards de personnes mangent chaque jour de la nourriture produite avec des équipements Bühler. Un milliard de personnes conduisent des véhicules dont les pièces ont été fabriquées avec nos machines.\nBühler vise à équilibrer l'humanité, la nature et l'économie dans chaque décision en développant des solutions qui ouvrent des opportunités commerciales durables dans les industries mondiales de l'alimentation humaine, de l'alimentation animale et de la mobilité.\nNous nous efforçons de créer des innovations pour un monde meilleur, en mettant l'accent sur des solutions saines, sûres et durables. Par conséquent, nous faisons équipe avec les clients, les start-up, les multinationales et les universités pour accélérer l'impact ensemble."
-      },
-      "needsRetranslation": false,
-      "location": "Uzwil",
-      "canton": "SG",
-      "url": "https://jobs.buhlergroup.com/job-vacancies/sap-logistics-application-business-process-manager/f62e87ca-0eaa-486e-8c9f-582d3542bce8",
-      "source": "Bühler Group Dedicated Parser (Prospective medium 1008005)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-22T21:09:44.863Z",
-      "addressLocality": "Uzwil",
-      "addressRegion": "SG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "9240",
-      "streetAddress": "Gupfenstrasse 5",
-      "category": "Logistica",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.buhlergroup.com/successfactors/DC74_PROD/buhlergroup/en/apply?id=3503",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "en": [
-          "sap-logistics-application-business-process-manager-buehler-uzwil"
-        ],
-        "it": [
-          "sap-application-amp-business-process-manager-le-tm-buehler-uzwil",
-          "sap-logistics-application-business-process-manager-buehler-uzwil"
-        ],
-        "de": [
-          "sap-application-amp-business-process-manager-le-tm-buehler-uzwil",
-          "sap-logistics-application-business-process-manager-buehler-uzwil"
-        ],
-        "fr": [
-          "sap-logistics-application-business-process-manager-buehler-uzwil"
-        ]
-      },
-      "previousSlugs": [
-        "sap-application-amp-business-process-manager-le-tm-buehler-uzwil",
-        "sap-logistics-application-business-process-manager-buehler-uzwil"
-      ],
-      "firstSeenAt": "2026-08-31T17:13:42.304Z",
-      "salaryMin": 79000,
-      "salaryMax": 120000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 120000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T21:09:44.863Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T13:13:02.494Z"
     }
   ]
 }

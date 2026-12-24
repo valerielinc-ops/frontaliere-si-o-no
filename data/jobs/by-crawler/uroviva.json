@@ -1,7 +1,7 @@
 {
   "crawlerKey": "uroviva",
-  "assembledAt": "2026-12-23T22:39:38.312Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:28:03.152Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "uroviva-bdbaaf4351ae",
@@ -34,7 +34,7 @@
       "url": "https://jobs.dualoo.com/portal/nthmjmb4/20133170-ae4e-4cb2-b60f-d6c8333665d5/detail?lang=DE",
       "source": "Uroviva Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:39:34.417Z",
+      "crawledAt": "2026-12-24T10:27:58.778Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -101,7 +101,7 @@
         ]
       },
       "firstSeenAt": "2026-05-19T20:46:15.618Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -109,14 +109,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:39:34.417Z",
+      "validThrough": "2027-01-23T10:27:58.778Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -151,7 +151,7 @@
       "url": "https://jobs.dualoo.com/portal/nthmjmb4/da237626-4539-48f9-9d1d-de012a6ac6cb/detail?lang=DE",
       "source": "Uroviva Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:39:34.082Z",
+      "crawledAt": "2026-12-24T10:27:58.442Z",
       "addressLocality": "Bülach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -185,16 +185,16 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:27:42.866Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
@@ -214,7 +214,7 @@
       },
       "streetAddress": "Zürichstrasse 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-18T22:39:34.082Z",
+      "validThrough": "2027-02-19T10:27:58.442Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -249,7 +249,7 @@
       "url": "https://jobs.dualoo.com/portal/nthmjmb4/06fdbd93-61d1-4cc9-975b-83199c70acbc/detail?lang=DE",
       "source": "Uroviva Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:39:33.738Z",
+      "crawledAt": "2026-12-24T10:27:58.112Z",
       "addressLocality": "Bülach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -283,16 +283,16 @@
         ]
       },
       "firstSeenAt": "2026-10-12T09:21:36.340Z",
-      "salaryMin": 82000,
-      "salaryMax": 114500,
+      "salaryMin": 78500,
+      "salaryMax": 111500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 82000,
-          "maxValue": 114500,
+          "minValue": 78500,
+          "maxValue": 111500,
           "unitText": "YEAR"
         }
       },
@@ -312,7 +312,7 @@
       },
       "streetAddress": "Zürichstrasse 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:39:33.738Z",
+      "validThrough": "2027-01-23T10:27:58.112Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -346,7 +346,7 @@
       "url": "https://jobs.dualoo.com/portal/nthmjmb4/bee37769-ff26-49ab-a4c9-e1ac46b4a2fd/detail?lang=DE",
       "source": "Uroviva Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:39:33.397Z",
+      "crawledAt": "2026-12-24T10:27:57.780Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -427,7 +427,7 @@
         ]
       },
       "firstSeenAt": "2026-05-19T20:46:15.118Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -435,14 +435,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:39:33.397Z",
+      "validThrough": "2027-01-23T10:27:57.780Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -476,7 +476,7 @@
       "url": "https://jobs.dualoo.com/portal/nthmjmb4/2ec36081-c098-4777-a118-fc9fc5cdd3f3/detail?lang=DE",
       "source": "Uroviva Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:39:33.063Z",
+      "crawledAt": "2026-12-24T10:27:57.448Z",
       "addressLocality": "Männedorf",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -510,7 +510,7 @@
         ]
       },
       "firstSeenAt": "2026-07-31T22:12:18.897Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -518,14 +518,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Männedorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:39:33.063Z",
+      "validThrough": "2027-01-23T10:27:57.448Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -560,7 +560,7 @@
       "url": "https://jobs.dualoo.com/portal/nthmjmb4/7863aa76-ca18-4918-971b-0353b13fe86b/detail?lang=DE",
       "source": "Uroviva Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:39:32.706Z",
+      "crawledAt": "2026-12-24T10:27:57.110Z",
       "addressLocality": "Bülach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -625,7 +625,7 @@
       },
       "streetAddress": "Zürichstrasse 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:39:32.706Z",
+      "validThrough": "2027-01-23T10:27:57.110Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -660,7 +660,7 @@
       "url": "https://jobs.dualoo.com/portal/nthmjmb4/a26771c2-059b-45e6-9f1c-c4e4c9e19e21/detail?lang=DE",
       "source": "Uroviva Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:39:32.350Z",
+      "crawledAt": "2026-12-24T10:27:56.763Z",
       "addressLocality": "Bülach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -699,7 +699,7 @@
         "pflegefachperson-hf-fh-uroviva-bulach"
       ],
       "firstSeenAt": "2026-07-08T22:10:54.234Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -707,7 +707,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
@@ -728,7 +728,7 @@
       },
       "streetAddress": "Zürichstrasse 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:39:32.350Z",
+      "validThrough": "2027-01-23T10:27:56.763Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -762,7 +762,7 @@
       "url": "https://jobs.dualoo.com/portal/nthmjmb4/8c136fcb-7a73-4464-b4ae-f876fa701216/detail?lang=DE",
       "source": "Uroviva Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:39:31.993Z",
+      "crawledAt": "2026-12-24T10:27:56.430Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -795,7 +795,7 @@
           "arztsekretar-in-uroviva-schlieren"
         ]
       },
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -803,14 +803,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Schlieren",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T22:39:31.993Z",
+      "validThrough": "2027-02-25T10:27:56.430Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -844,7 +844,7 @@
       "url": "https://jobs.dualoo.com/portal/nthmjmb4/ff161124-54a4-45c7-8bee-5cc9d59ebf14/detail?lang=DE",
       "source": "Uroviva Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:39:31.651Z",
+      "crawledAt": "2026-12-24T10:27:56.063Z",
       "addressLocality": "Bülach",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -880,7 +880,7 @@
         ]
       },
       "firstSeenAt": "2026-11-13T21:19:07.392Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -888,7 +888,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
@@ -909,7 +909,7 @@
       },
       "streetAddress": "Zürichstrasse 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-11T22:39:31.651Z",
+      "validThrough": "2027-02-12T10:27:56.063Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -944,7 +944,7 @@
       "url": "https://jobs.dualoo.com/portal/nthmjmb4/d6152a11-3ea2-475d-9ae4-2c275e3fccb5/detail?lang=DE",
       "source": "Uroviva Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:39:31.307Z",
+      "crawledAt": "2026-12-24T10:27:55.730Z",
       "addressLocality": "Stadelhofen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -996,22 +996,22 @@
         ]
       },
       "firstSeenAt": "2026-10-15T21:18:42.714Z",
-      "salaryMin": 124000,
-      "salaryMax": 173000,
+      "salaryMin": 122500,
+      "salaryMax": 174000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 124000,
-          "maxValue": 173000,
+          "minValue": 122500,
+          "maxValue": 174000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Stadelhofen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:39:31.307Z",
+      "validThrough": "2027-01-23T10:27:55.730Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1045,7 +1045,7 @@
       "url": "https://jobs.dualoo.com/portal/nthmjmb4/7a7528ec-8534-4efd-8b36-b52b6002e2ff/detail?lang=DE",
       "source": "Uroviva Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:39:30.962Z",
+      "crawledAt": "2026-12-24T10:27:55.393Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1082,22 +1082,22 @@
         ]
       },
       "firstSeenAt": "2026-10-15T21:18:42.714Z",
-      "salaryMin": 124000,
-      "salaryMax": 173000,
+      "salaryMin": 122500,
+      "salaryMax": 174000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 124000,
-          "maxValue": 173000,
+          "minValue": 122500,
+          "maxValue": 174000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T22:39:30.962Z",
+      "validThrough": "2027-02-09T10:27:55.393Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1131,7 +1131,7 @@
       "url": "https://jobs.dualoo.com/portal/nthmjmb4/e5a9d449-45d8-43fa-98df-b757d470f416/detail?lang=DE",
       "source": "Uroviva Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:39:30.622Z",
+      "crawledAt": "2026-12-24T10:27:55.059Z",
       "addressLocality": "Horgen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1172,7 +1172,7 @@
         ]
       },
       "firstSeenAt": "2026-10-08T22:16:55.504Z",
-      "salaryMin": 73200,
+      "salaryMin": 72400,
       "salaryMax": 102400,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1180,14 +1180,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73200,
+          "minValue": 72400,
           "maxValue": 102400,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Horgen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:39:30.622Z",
+      "validThrough": "2027-01-23T10:27:55.059Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1222,7 +1222,7 @@
       "url": "https://jobs.dualoo.com/portal/nthmjmb4/94489ca8-dd82-4f64-b473-750a177f8ed5/detail?lang=DE",
       "source": "Uroviva Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:39:30.271Z",
+      "crawledAt": "2026-12-24T10:27:54.721Z",
       "addressLocality": "Stadelhofen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1295,7 +1295,7 @@
         ]
       },
       "firstSeenAt": "2026-05-19T20:46:12.128Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1303,14 +1303,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Stadelhofen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:39:30.271Z",
+      "validThrough": "2027-01-23T10:27:54.721Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1344,7 +1344,7 @@
       "url": "https://jobs.dualoo.com/portal/nthmjmb4/1249bc1e-c20a-4b76-b1d1-b0e4d1c1c623/detail?lang=DE",
       "source": "Uroviva Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:39:29.579Z",
+      "crawledAt": "2026-12-24T10:27:54.044Z",
       "addressLocality": "Kantonen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1387,7 +1387,7 @@
         ]
       },
       "firstSeenAt": "2026-10-15T21:18:39.792Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1395,131 +1395,15 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Kantonen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:39:29.579Z",
+      "validThrough": "2027-01-23T10:27:54.044Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "uroviva-99d5e9e7767d",
-      "slug": "assistente-medico-di-studio-uroviva-stadelhofen",
-      "slugByLocale": {
-        "it": "assistente-medico-di-studio-uroviva-stadelhofen",
-        "en": "medical-practice-assistant-uroviva-stadelhofen",
-        "de": "medizinische-r-praxisassistent-in-uroviva-stadelhofen",
-        "fr": "assistant-e-medical-e-de-cabinet-uroviva-stadelhofen"
-      },
-      "company": "Uroviva",
-      "companyKey": "uroviva",
-      "companyDomain": "uroviva.ch",
-      "title": "Medizinische/r Praxisassistent/in",
-      "titleByLocale": {
-        "it": "Assistente medico di studio",
-        "en": "Medical Practice Assistant",
-        "de": "Medizinische/r Praxisassistent/in",
-        "fr": "Assistant(e) médical(e) de cabinet"
-      },
-      "description": "Uroviva steht für ein modern geführtes medizinisches Netzwerk und umfasst eine Spezialklinik für Urologie, elf urologische Praxen sowie ein Andrologiezentrum. Mit jährlich rund 70'000 Konsultationen in Grund-, Spezial- und Notfallversorgung und über 5'000 Operationen aller Schweregrade ist Uroviva eine bedeutende Anbieterin urologischer Dienstleistungen in der Schweiz.\nFür unsere lebhafte Praxis am Bahnhof Stadelhofen suchen wir per sofort oder nach Vereinbarung eine*n\nMedizinische/r Praxisassistent/in (80 - 100%)\n\nIhre Aufgaben:\n• Planung, Organisation und Vorbereitung von Sprechstunden\n• Betreuung der Patientinnen und Patienten während den Untersuchungen\n• Selbständige Durchführung von Blutentnahmen, Urinanalysen und Injektionen\n• Vorbereiten von urologischen Untersuchungen und Assistenz bei Untersuchungen und kleineren Eingriffen (Zystoskopie, Prostatabiopsie, Vasektomie etc.)\n• Fachgerechte, hygienische und einwandfreie Pflege der Untersuchungszimmer\n• Empfangsarbeiten wie Terminvereinbarungen, Aufnahme der Patienten, Bedienen vom Telefon, etc.\n• Bewirtschaftung von Verbrauchsmaterialien\n\nIhr Profil:\n• Abgeschlossene Ausbildung medizinische/r Praxisassistent/in EFZ oder Fachfrau/-mann Gesundheit EFZ\n• Berufserfahrung als MPA\n• Freundliche, zuverlässige und kompetente Persönlichkeit, die sich durch eine hohe Belastbarkeit und grosse Motivation auszeichnet\n• Freude am regen Patientenkontakt\n• Gepflegtes Erscheinungsbild\n• Gute MS-Office-Anwenderkenntnisse\n• Erfahrungen mit dem Betriebssystem Axenita von Vorteil (nicht zwingend)\n\nWir bieten:\n• Liegt Ihnen der herzliche Umgang mit Menschen am Herzen? Dann freuen wir uns, Ihnen nebst einer abwechslungsreichen und verantwortungsvollen Tätigkeit Folgendes anzubieten:\n• Je nach Alter 5-6 Wochen Ferien\n• Attraktive, zeitgemässe Sozialleistungen\n• Umkleidezeit wird zeitlich oder finanziell abgegolten (nach Wunsch)\n• Private, weltweite Unfallversicherung\n• Kurze Entscheidungswege, flache Hierarchen, Möglichkeit eigene Ideen einzubringen\n• Sind Sie eine motivierte, dienstleistungsorientierte Persönlichkeit und können sich die Mitarbeit in einem stetig wachsenden Unternehmen vorstellen? Dann freuen wir uns auf Ihre elektronische Bewerbung, vorzugsweise via unser Rekrutierungstool.\nFür Fragen oder weitere Informationen stehen wir auch gerne unkompliziert via WhatsApp zur Verfügung: 077 502 43 51.\n\nStandort: Uroviva AG - Stadelhofen\n\nEintritt: ab sofort\n\nUroviva — Schweizer Spezialist für Urologie mit Sitz in Bülach.",
-      "descriptionByLocale": {
-        "it": "Uroviva è sinonimo di una rete medica gestita in modo moderno e comprende una clinica specializzata in urologia, undici studi urologici e un centro di andrologia. Con circa 70'000 visite all'anno nell'ambito dell'assistenza di base, specialistica e d'urgenza e oltre 5'000 interventi chirurgici di tutti i gradi di gravità, Uroviva è un importante fornitore di servizi urologici in Svizzera.\n\nPer il nostro vivace studio presso la stazione di Stadelhofen, cerchiamo da subito o secondo accordo un/una\n\nAssistente medico/a (80 - 100%)\n\nI tuoi compiti\n\n- Pianificazione, organizzazione e preparazione degli orari di ricevimento\n- Assistenza alle pazienti e ai pazienti durante gli esami\n- Esecuzione autonoma di prelievi ematici, analisi delle urine e iniezioni\n- Preparazione degli esami urologici e assistenza durante gli esami e gli interventi minori (cistoscopia, biopsia prostatica, vasectomia, ecc.)\n- Cura professionale, igienica e impeccabile degli ambulatori\n- Attività di accoglienza come fissare appuntamenti, accogliere i pazienti, rispondere al telefono, ecc.\n- Gestione dei materiali di consumo\n\nIl profilo richiesto\n\n- Formazione conclusa come assistente medico/a AFC o operatore/operatrice socio-sanitario/a AFC\n- Esperienza professionale come assistente medico\n- Personalità cordiale, affidabile e competente, caratterizzata da un'elevata capacità di sopportare lo stress e da una grande motivazione\n- Piacere nel contatto frequente con i pazienti\n- Aspetto pulito\n- Buona conoscenza di MS Office a livello utente\n- Esperienza con il sistema operativo Axenita costituisce titolo preferenziale (non obbligatorio)\n\nOffriamo\n\n- Per Lei è importante interagire con le persone in modo cordiale? Allora saremo lieti di offrirLe, oltre a un lavoro vario e di responsabilità, quanto segue:\n- A seconda dell'età, 5-6 settimane di ferie\n- Prestazioni sociali interessanti e moderne\n- Il tempo dedicato al cambio degli indumenti viene compensato in termini di tempo o di denaro (a scelta)\n- Assicurazione infortuni privata, valida in tutto il mondo\n- Processi decisionali brevi, gerarchie piatte, possibilità di contribuire con le proprie idee\n- È una persona motivata, orientata ai servizi e si immagina a lavorare in un'azienda in costante crescita? Allora saremo lieti di ricevere la Sua candidatura per via elettronica, preferibilmente tramite il nostro strumento di reclutamento.\n\nPer domande o ulteriori informazioni, siamo volentieri a disposizione anche tramite WhatsApp: 077 502 43 51.\n\nSede: Uroviva AG - Stadelhofen\n\nInizio: da subito\n\nUroviva — Specialista svizzero in urologia con sede a Bülach.",
-        "en": "Uroviva stands for a modernly managed medical network and comprises a specialist clinic for urology, eleven urology practices and an andrology centre. With around 70,000 consultations per year in primary, specialist and emergency care and over 5,000 operations of all levels of severity, Uroviva is a major provider of urological services in Switzerland.\n\nFor our lively practice at Stadelhofen station, we are looking for a\n\nMedical Practice Assistant (80–100%)\n\nYour responsibilities\n\n- Planning, organising and preparing consultation hours\n- Caring for patients during examinations\n- Independent performance of blood samples, urine analyses and injections\n- Preparing urological examinations and assisting with examinations and minor procedures (cystoscopy, prostate biopsy, vasectomy, etc.)\n- Professional, hygienic and flawless maintenance of the examination rooms\n- Reception work such as making appointments, admitting patients, answering the phone, etc.\n- Management of consumables\n\nYour profile\n\n- Completed training as a medical practice assistant with a Federal Certificate of Proficiency (EFZ) or as a health professional with a Federal Certificate of Proficiency (EFZ)\n- Professional experience as an MPA\n- Friendly, reliable and competent personality, characterised by a high level of resilience and great motivation\n- Enjoys frequent contact with patients\n- Well-groomed appearance\n- MS Office user knowledge\n- Experience with the Axenita operating system is an advantage (not essential)\n\nWhat we offer\n\n- Do you care about interacting with people in a friendly way? Then, in addition to a varied and responsible job, we are pleased to offer you the following:\n- 5–6 weeks of holiday, depending on age\n- Attractive, contemporary employee benefits\n- Time spent changing clothes is compensated for in terms of time or money (as desired)\n- Private, worldwide accident insurance\n- Short decision-making processes, flat hierarchies, opportunity to contribute your own ideas\n- Are you a motivated, service-oriented individual who can imagine working for a company that is constantly growing? Then we look forward to receiving your application electronically, preferably via our recruitment tool.\n\nIf you have any questions or would like further information, please do not hesitate to contact us via WhatsApp: 077 502 43 51.\n\nLocation: Uroviva AG – Stadelhofen\n\nStart date: immediately\n\nUroviva – Swiss specialist in urology based in Bülach.",
-        "de": "Uroviva steht für ein modern geführtes medizinisches Netzwerk und umfasst eine Spezialklinik für Urologie, elf urologische Praxen sowie ein Andrologiezentrum. Mit jährlich rund 70'000 Konsultationen in Grund-, Spezial- und Notfallversorgung und über 5'000 Operationen aller Schweregrade ist Uroviva eine bedeutende Anbieterin urologischer Dienstleistungen in der Schweiz.\nFür unsere lebhafte Praxis am Bahnhof Stadelhofen suchen wir per sofort oder nach Vereinbarung eine*n\nMedizinische/r Praxisassistent/in (80 - 100%)\n\nIhre Aufgaben:\n• Planung, Organisation und Vorbereitung von Sprechstunden\n• Betreuung der Patientinnen und Patienten während den Untersuchungen\n• Selbständige Durchführung von Blutentnahmen, Urinanalysen und Injektionen\n• Vorbereiten von urologischen Untersuchungen und Assistenz bei Untersuchungen und kleineren Eingriffen (Zystoskopie, Prostatabiopsie, Vasektomie etc.)\n• Fachgerechte, hygienische und einwandfreie Pflege der Untersuchungszimmer\n• Empfangsarbeiten wie Terminvereinbarungen, Aufnahme der Patienten, Bedienen vom Telefon, etc.\n• Bewirtschaftung von Verbrauchsmaterialien\n\nIhr Profil:\n• Abgeschlossene Ausbildung medizinische/r Praxisassistent/in EFZ oder Fachfrau/-mann Gesundheit EFZ\n• Berufserfahrung als MPA\n• Freundliche, zuverlässige und kompetente Persönlichkeit, die sich durch eine hohe Belastbarkeit und grosse Motivation auszeichnet\n• Freude am regen Patientenkontakt\n• Gepflegtes Erscheinungsbild\n• Gute MS-Office-Anwenderkenntnisse\n• Erfahrungen mit dem Betriebssystem Axenita von Vorteil (nicht zwingend)\n\nWir bieten:\n• Liegt Ihnen der herzliche Umgang mit Menschen am Herzen? Dann freuen wir uns, Ihnen nebst einer abwechslungsreichen und verantwortungsvollen Tätigkeit Folgendes anzubieten:\n• Je nach Alter 5-6 Wochen Ferien\n• Attraktive, zeitgemässe Sozialleistungen\n• Umkleidezeit wird zeitlich oder finanziell abgegolten (nach Wunsch)\n• Private, weltweite Unfallversicherung\n• Kurze Entscheidungswege, flache Hierarchen, Möglichkeit eigene Ideen einzubringen\n• Sind Sie eine motivierte, dienstleistungsorientierte Persönlichkeit und können sich die Mitarbeit in einem stetig wachsenden Unternehmen vorstellen? Dann freuen wir uns auf Ihre elektronische Bewerbung, vorzugsweise via unser Rekrutierungstool.\nFür Fragen oder weitere Informationen stehen wir auch gerne unkompliziert via WhatsApp zur Verfügung: 077 502 43 51.\n\nStandort: Uroviva AG - Stadelhofen\n\nEintritt: ab sofort\n\nUroviva — Schweizer Spezialist für Urologie mit Sitz in Bülach.",
-        "fr": "Uroviva est synonyme de réseau médical géré de manière moderne et comprend une clinique spécialisée en urologie, onze cabinets d’urologie ainsi qu’un centre d’andrologie. Avec environ 70 000 consultations par an dans les domaines des soins de base, des soins spécialisés et des soins d’urgence, et plus de 5 000 interventions chirurgicales de tous niveaux de gravité, Uroviva est un prestataire majeur de services urologiques en Suisse.\n\nPour notre cabinet dynamique situé à la gare de Stadelhofen, nous recherchons, pour un début immédiat ou à convenir, un/une\n\nAssistant(e) médical(e) (80 - 100 %)\n\nVos missions\n\n- Planification, organisation et préparation des consultations\n- Prise en charge des patientes et des patients pendant les examens\n- Prélèvements sanguins, analyses d’urine et injections effectués de manière autonome\n- Préparation des examens urologiques et assistance lors des examens et des interventions mineures (cystoscopie, biopsie de la prostate, vasectomie, etc.)\n- Entretien professionnel, hygiénique et irréprochable des salles d’examen\n- Tâches d’accueil telles que la prise de rendez-vous, l’admission des patients, la gestion du téléphone, etc.\n- Gestion des consommables\n\nVotre profil\n\n- Formation d’assistant(e) médical(e) CFC ou d’agent(e) socio-éducatif(ve) CFC achevée\n- Expérience professionnelle en tant qu’AMV\n- Personnalité aimable, fiable et compétente, qui se distingue par une grande résistance au stress et une forte motivation\n- Plaisir d’avoir des contacts fréquents avec les patients\n- une apparence sobre et soignée.\n- Bonnes connaissances pratiques de MS Office\n- Une expérience avec le système d’exploitation Axenita est un atout (mais pas obligatoire)\n\nNous vous offrons\n\n- Avoir des relations chaleureuses avec les gens vous tient-il à cœur ? Alors, nous serons ravis de vous proposer, en plus d’un travail varié et responsabilisant, ce qui suit :\n- 5 à 6 semaines de vacances selon l’âge\n- Prestations sociales attractives et modernes\n- Le temps d’habillage est compensé en temps ou financièrement (selon les souhaits)\n- Assurance-accidents privée, mondiale\n- Processus de décision courts, hiérarchie horizontale, possibilité d’apporter ses propres idées\n- Êtes-vous une personne motivée, orientée vers le service et pouvez-vous vous imaginer travailler dans une entreprise en croissance constante ? Dans ce cas, nous nous réjouissons de recevoir votre candidature par voie électronique, de préférence via notre outil de recrutement.\n\nPour toute question ou pour de plus amples informations, n’hésitez pas à nous contacter facilement via WhatsApp : 077 502 43 51.\n\nSite : Uroviva AG - Stadelhofen\n\nPrise de poste : immédiate\n\nUroviva — Spécialiste suisse en urologie basé à Bülach."
-      },
-      "location": "Stadelhofen",
-      "canton": "ZH",
-      "url": "https://jobs.dualoo.com/portal/nthmjmb4/ae328927-1a4e-4335-9027-51da4f6c166c/detail?lang=DE",
-      "source": "Uroviva Dedicated Parser (Dualoo)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-22T10:48:44.239Z",
-      "addressLocality": "Stadelhofen",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8001",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "junior",
-      "sector": "Sanità / Ospedali",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-11T08:11:20Z",
-      "postedDate": "2026-12-11T08:11:20Z",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.dualoo.com/portal/nthmjmb4/ae328927-1a4e-4335-9027-51da4f6c166c/detail?lang=DE",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Formazione conclusa di assistente medico di studio CFC o di specialist(a) in scienze della salute CFC",
-          "Esperienza professionale come assistente medico (MPA)",
-          "Personalità cordiale, affidabile e competente, con elevata resistenza allo stress e grande motivazione",
-          "Piacere per il contatto costante con i pazienti",
-          "Aspetto curato",
-          "Buone conoscenze di MS Office",
-          "Esperienza con il sistema operativo Axenita è un vantaggio (non obbligatoria)",
-          "Per domande o ulteriori informazioni, siamo volentieri a disposizione anche tramite WhatsApp:"
-        ],
-        "en": [
-          "Completed training as a medical practice assistant EFZ or health care specialist EFZ",
-          "Professional experience as a medical practice assistant (MPA)",
-          "Friendly, reliable and competent personality with high resilience and great motivation",
-          "Enjoyment of frequent patient contact",
-          "Neat, well-kept appearance",
-          "Good MS Office user skills",
-          "Experience with the Axenita operating system is a plus (not essential)",
-          "If you have any questions or would like further information, please do not hesitate to contact us via WhatsApp:"
-        ],
-        "fr": [
-          "Formation achevée d'assistant(e) médical(e) de cabinet CFC ou d'experte/expert en sciences de la santé CFC",
-          "Expérience professionnelle en tant qu'assistant(e) médical(e) (MPA)",
-          "Personne sympathique, fiable et compétente, faisant preuve d'une grande résistance au stress et d'une forte motivation",
-          "Le contact fréquent avec les patients vous fait plaisir",
-          "Allure soignée",
-          "Bonnes connaissances en MS Office",
-          "Les connaissances du système d'exploitation Axenita sont un atout (non obligatoire)",
-          "Pour toute question ou pour de plus amples informations, n’hésitez pas à nous contacter facilement via WhatsApp :"
-        ]
-      },
-      "previousSlugs": [
-        "medizinische-r-praxisassistent-in-uroviva-stadelhofen"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "medizinische-r-praxisassistent-in-uroviva-stadelhofen"
-        ],
-        "en": [
-          "medizinische-r-praxisassistent-in-uroviva-stadelhofen"
-        ],
-        "fr": [
-          "medizinische-r-praxisassistent-in-uroviva-stadelhofen"
-        ]
-      },
-      "firstSeenAt": "2026-12-15T09:08:29.985Z",
-      "salaryMin": 91500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 91500,
-          "maxValue": 128000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Stadelhofen",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T10:48:44.239Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T13:02:57.970Z"
     }
   ]
 }
