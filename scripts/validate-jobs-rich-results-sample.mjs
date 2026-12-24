@@ -16,6 +16,7 @@ import {
   resolveActiveJobPostingDeadline,
   resolveJobPostingStreetAddress,
 } from './lib/jobposting-field-enrichment.mjs';
+import { foreignWorkSite } from './lib/foreign-work-sites.mjs';
 
 const ROOT = process.cwd();
 const DIST = path.join(ROOT, 'dist');
@@ -272,6 +273,17 @@ function validateFieldProvenance(jobPosting, job) {
   }
 
   const address = jobPosting?.jobLocation?.address || {};
+  // A listed work site abroad is checked against that site, not against the
+  // Swiss fallbacks the record may still carry.
+  const abroad = foreignWorkSite(job?.addressLocality || job?.location);
+  if (abroad) {
+    const companySlug = String(job?.companyKey || job?.companySlug || '').trim().toLowerCase();
+    const street = abroad.streetAddressByCompany[companySlug] || abroad.addressLocality;
+    if (address.streetAddress !== street) errors.push('streetAddress:source_level_mismatch');
+    if (address.postalCode !== abroad.postalCode) errors.push('postalCode:source_value_not_preserved');
+    if (address.addressCountry !== abroad.addressCountry) errors.push('addressCountry:foreign_site_mismatch');
+    return errors;
+  }
   const hq = COMPANY_HQ_ADDRESSES[String(job?.companyKey || '').toLowerCase().trim()] || null;
   const sourceLocality = address.addressLocality || job?.addressLocality || job?.location;
   const expectedStreet = resolveJobPostingStreetAddress(job, {

@@ -5041,7 +5041,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  // Hoisted: this runs once per related card, per job page, per locale — the
  // hottest string path in the SSG walk. Calling the formatter twice to test
  // and then to print it would double that for no reason.
- const rLocation = formatJobLocation(r.location, r.canton);
+ const rLocation = formatJobLocation(r.location, r.canton, locale);
  // Let the browser derive the link name from the visible title, company,
  // location, salary and logo alt text. An explicit aria-label would override
  // those descendants and can omit a fragment of the visible label (WCAG 2.5.3).
@@ -5392,7 +5392,7 @@ ${staticAnalyticsHtml}
  <section class="hero">
  <h1 class="hero-title">${esc(composeJobPageH1(localizedTitle, String(job.company || '')))}</h1>
  <!-- jobs-seo-reuse:hero-badges:start -->${renderHeroBadges({ job, locale, salaryMin, salaryText, esc, now: jobsSeoReuseBuildNow })}<!-- jobs-seo-reuse:hero-badges:end -->
- <div class="hero-sub">${esc(job.company)} · ${esc(formatJobLocation(job.location, job.canton || DEFAULT_CANTON))}</div>
+ <div class="hero-sub">${esc(job.company)} · ${esc(formatJobLocation(job.location, job.canton || DEFAULT_CANTON, locale))}</div>
  <div class="hero-meta">
  <span>${esc(`${JOB_META_LABELS[jobMetaLocale(locale)].category}: ${JOB_CATEGORY_LABELS[String(job.category || 'other')]?.[jobMetaLocale(locale)] ?? String(job.category || 'other')}`)}</span>
  <span>${esc(`${JOB_META_LABELS[jobMetaLocale(locale)].contract}: ${formatJobEmploymentTypes(perJob_employmentTypesFor(locale), locale)}`)}</span>
