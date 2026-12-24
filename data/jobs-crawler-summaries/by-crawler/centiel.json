@@ -1,19 +1,21 @@
 {
   "key": "centiel",
   "label": "centiel",
-  "generatedAt": "2026-12-24T09:05:18.098Z",
+  "generatedAt": "2026-12-24T21:05:35.628Z",
   "total": 8,
   "newCount": 0,
-  "updatedCount": 6,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 2,
-  "durationMs": 5837,
-  "avgDurationMs": 5837,
+  "unchangedCount": 8,
+  "durationMs": 5356,
+  "avgDurationMs": 5356,
   "durationHistory": [
-    5837
+    5356
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "title": "Product Manager – Critical Power",
       "slug": "responsabile-prodotto-potenza-critica-centiel-cadro-lugano",
@@ -35,7 +37,7 @@
       "postedDate": "",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-23T09:05:17.421Z",
+      "validThrough": "2027-01-23T21:05:34.980Z",
       "id": "centiel-5b2ad723a13f",
       "salaryMin": 49500,
       "salaryMax": 74500,
@@ -49,7 +51,7 @@
       "postingDateSource": "unknown",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-24T09:05:17.421Z",
+      "crawledAt": "2026-12-24T21:05:34.980Z",
       "crawledAtSource": "slice-writer",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -80,7 +82,7 @@
       "postedDate": "",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-23T09:05:17.421Z",
+      "validThrough": "2027-01-23T21:05:34.980Z",
       "id": "centiel-6c09b1f01934",
       "salaryMin": 49500,
       "salaryMax": 74500,
@@ -94,7 +96,7 @@
       "postingDateSource": "unknown",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-24T09:05:17.421Z",
+      "crawledAt": "2026-12-24T21:05:34.980Z",
       "crawledAtSource": "slice-writer",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -125,7 +127,7 @@
       "postedDate": "",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-23T09:05:17.421Z",
+      "validThrough": "2027-01-23T21:05:34.980Z",
       "id": "centiel-5d6623fa2ed6",
       "salaryMin": 49500,
       "salaryMax": 74500,
@@ -139,7 +141,7 @@
       "postingDateSource": "unknown",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-24T09:05:17.421Z",
+      "crawledAt": "2026-12-24T21:05:34.980Z",
       "crawledAtSource": "slice-writer",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -170,7 +172,7 @@
       "postedDate": "",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-23T09:05:17.421Z",
+      "validThrough": "2027-01-23T21:05:34.980Z",
       "id": "centiel-807453cca7cd",
       "salaryMin": 49500,
       "salaryMax": 74500,
@@ -184,7 +186,7 @@
       "postingDateSource": "unknown",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-24T09:05:17.421Z",
+      "crawledAt": "2026-12-24T21:05:34.980Z",
       "crawledAtSource": "slice-writer",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -215,7 +217,7 @@
       "postedDate": "",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-23T09:05:17.421Z",
+      "validThrough": "2027-01-23T21:05:34.980Z",
       "id": "centiel-53535134c4ae",
       "salaryMin": 49500,
       "salaryMax": 74500,
@@ -229,7 +231,7 @@
       "postingDateSource": "unknown",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-24T09:05:17.421Z",
+      "crawledAt": "2026-12-24T21:05:34.980Z",
       "crawledAtSource": "slice-writer",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -260,7 +262,7 @@
       "postedDate": "",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-23T09:05:17.421Z",
+      "validThrough": "2027-01-23T21:05:34.980Z",
       "id": "centiel-bcf08d3b0c73",
       "salaryMin": 56000,
       "salaryMax": 82000,
@@ -274,7 +276,7 @@
       "postingDateSource": "unknown",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-24T09:05:17.421Z",
+      "crawledAt": "2026-12-24T21:05:34.980Z",
       "crawledAtSource": "slice-writer",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -283,10 +285,7 @@
         "translation": 25,
         "completeness": 23
       }
-    }
-  ],
-  "removedJobs": [],
-  "unchangedJobs": [
+    },
     {
       "title": "Research & Development Engineer",
       "slug": "ricerca-development-ingegnere-centiel-lugano",
@@ -308,7 +307,7 @@
       "postedDate": "",
       "employmentType": "100%",
       "contractType": "full-time",
-      "validThrough": "2027-01-23T09:05:17.421Z",
+      "validThrough": "2027-01-23T21:05:34.980Z",
       "salaryMin": 72000,
       "salaryMax": 97000,
       "currency": "CHF",
@@ -322,7 +321,7 @@
       "postingDateSource": "unknown",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-24T09:05:17.421Z",
+      "crawledAt": "2026-12-24T21:05:34.980Z",
       "crawledAtSource": "slice-writer",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -353,7 +352,7 @@
       "postedDate": "",
       "employmentType": "full-time",
       "contractType": "full-time",
-      "validThrough": "2027-01-23T09:05:17.421Z",
+      "validThrough": "2027-01-23T21:05:34.980Z",
       "salaryMin": 54000,
       "salaryMax": 73000,
       "currency": "CHF",
@@ -367,7 +366,7 @@
       "postingDateSource": "unknown",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-24T09:05:17.421Z",
+      "crawledAt": "2026-12-24T21:05:34.980Z",
       "crawledAtSource": "slice-writer",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -378,5 +377,5 @@
       }
     }
   ],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
 }

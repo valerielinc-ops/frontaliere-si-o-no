@@ -1,19 +1,21 @@
 {
   "key": "debiopharm",
   "label": "Debiopharm",
-  "generatedAt": "2026-12-24T09:07:46.756Z",
+  "generatedAt": "2026-12-24T21:08:18.656Z",
   "total": 5,
   "newCount": 0,
-  "updatedCount": 3,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 2,
-  "durationMs": 2574,
-  "avgDurationMs": 2574,
+  "unchangedCount": 5,
+  "durationMs": 2339,
+  "avgDurationMs": 2339,
   "durationHistory": [
-    2574
+    2339
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "title": "P2622 - Audit & CAPA Lead",
       "slug": "p2622-responsabilita-audit-e-capa-debiopharm-lausanne",
@@ -35,7 +37,7 @@
       "source": "debiopharm-dedicated-crawler",
       "sourceLang": "en",
       "postedDate": "2026-09-07T00:00:00.000Z",
-      "validThrough": "2027-01-23T09:07:46.081Z",
+      "validThrough": "2027-01-23T21:08:18.000Z",
       "benefits": [
         "Being part of a company where innovation, collaboration, and impact aren’t just values — they’re how we work every day",
         "Partner with teams across disciplines, at the forefront of oncology and anti-infective development",
@@ -56,7 +58,7 @@
       "postingDateSource": "reported",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-24T09:07:46.081Z",
+      "crawledAt": "2026-12-24T21:08:18.000Z",
       "crawledAtSource": "slice-writer",
       "_qualityScore": 100,
       "_qualityBreakdown": {
@@ -87,7 +89,7 @@
       "source": "debiopharm-dedicated-crawler",
       "sourceLang": "en",
       "postedDate": "2026-09-07T00:00:00.000Z",
-      "validThrough": "2027-01-23T09:07:46.081Z",
+      "validThrough": "2027-01-23T21:08:18.000Z",
       "benefits": [
         "International, highly dynamic environment with a long-term vision.",
         "Cross-functional collaboration at the forefront of the most advanced scientific developments in oncology and anti-bacterial industry",
@@ -109,7 +111,7 @@
       "postingDateSource": "reported",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-24T09:07:46.081Z",
+      "crawledAt": "2026-12-24T21:08:18.000Z",
       "crawledAtSource": "slice-writer",
       "_qualityScore": 100,
       "_qualityBreakdown": {
@@ -140,7 +142,7 @@
       "source": "debiopharm-dedicated-crawler",
       "sourceLang": "en",
       "postedDate": "2026-09-07T00:00:00.000Z",
-      "validThrough": "2027-01-23T09:07:46.081Z",
+      "validThrough": "2027-01-23T21:08:18.000Z",
       "benefits": [],
       "id": "debiopharm-60b50584043a",
       "salaryMin": 85000,
@@ -155,7 +157,7 @@
       "postingDateSource": "reported",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-24T09:07:46.081Z",
+      "crawledAt": "2026-12-24T21:08:18.000Z",
       "crawledAtSource": "slice-writer",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -164,10 +166,7 @@
         "translation": 25,
         "completeness": 25
       }
-    }
-  ],
-  "removedJobs": [],
-  "unchangedJobs": [
+    },
     {
       "title": "P2612 - Senior Manager Statistical Programming",
       "slug": "p2612-programmazione-statistica-senior-manager-debiopharm-lausanne",
@@ -189,7 +188,7 @@
       "source": "debiopharm-dedicated-crawler",
       "sourceLang": "en",
       "postedDate": "2026-09-07T00:00:00.000Z",
-      "validThrough": "2027-01-23T09:07:46.081Z",
+      "validThrough": "2027-01-23T21:08:18.000Z",
       "benefits": [],
       "id": "debiopharm-da23c8b1f25f",
       "salaryMin": 68000,
@@ -204,7 +203,7 @@
       "postingDateSource": "reported",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-24T09:07:46.081Z",
+      "crawledAt": "2026-12-24T21:08:18.000Z",
       "crawledAtSource": "slice-writer",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -235,7 +234,7 @@
       "source": "debiopharm-dedicated-crawler",
       "sourceLang": "en",
       "postedDate": "2026-09-07T00:00:00.000Z",
-      "validThrough": "2027-01-23T09:07:46.081Z",
+      "validThrough": "2027-01-23T21:08:18.000Z",
       "benefits": [
         "Being part of a company where innovation, collaboration, and impact aren’t just values — they’re how we work every day",
         "Partner with teams across disciplines, at the forefront of oncology and anti-infective development",
@@ -256,7 +255,7 @@
       "postingDateSource": "reported",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-24T09:07:46.081Z",
+      "crawledAt": "2026-12-24T21:08:18.000Z",
       "crawledAtSource": "slice-writer",
       "_qualityScore": 100,
       "_qualityBreakdown": {
@@ -267,5 +266,5 @@
       }
     }
   ],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
 }
