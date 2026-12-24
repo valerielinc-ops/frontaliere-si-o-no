@@ -1767,16 +1767,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-ex-sede-banca-ditalia-vendita-varese': {
-    title: 'Ex sede Banca d\'Italia in vendita a Varese: quanto costa e perché non si vende',
+    title: 'Ex sede Banca d’Italia a Varese in vendita: perché non si vende',
     description: 'L\'ex sede della Banca d\'Italia a Varese è in vendita da anni. Scopriamo il prezzo e i motivi per cui non trova acquirenti.',
     keywords: 'frontalieri, ticino, svizzera, italia, sede, banca, vendita, varese',
-    ogTitle: 'Ex sede Banca d\'Italia in vendita a Varese: quanto costa e perché non si vende',
+    ogTitle: 'Ex sede Banca d’Italia a Varese in vendita: perché non si vende',
     ogDescription: 'L\'ex sede della Banca d\'Italia a Varese è in vendita da anni. Scopriamo il prezzo e i motivi per cui non trova acquirenti.',
     canonicalPath: '/articoli-frontaliere/ex-sede-banca-ditalia-vendita-varese/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Ex sede Banca d'Italia in vendita a Varese: quanto costa e perché non si vende",
+      "headline": "Ex sede Banca d’Italia a Varese in vendita: perché non si vende",
       "description": "L'ex sede della Banca d'Italia a Varese è in vendita da anni. Scopriamo il prezzo e i motivi per cui non trova acquirenti.",
       "image": {
         "@type": "ImageObject", "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "copyrightNotice": "© 2024–2026 Frontaliere Ticino. Tutti i diritti riservati.", "license": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "creator": { "@type": "NewsMediaOrganization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" }, "creditText": "Frontaliere Ticino", "url": `${BASE_URL}/images/blog/ex-sede-banca-ditalia-vendita-varese.webp`,
@@ -1785,7 +1785,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Veduta aerea dell'ex sede della Banca d'Italia a Varese, Italia, con particolare attenzione ai dettagli architettonici e al paesaggio urbano circostante."
       },
       "datePublished": "2026-04-28T12:46:47+00:00",
-      "dateModified": "2026-04-28T12:46:47+00:00",
+      "dateModified": "2026-12-24T01:00:00+00:00",
       "inLanguage": "it",
       "author": {"@id": "https://frontaliereticino.ch/#organization"},
       "publisher": {"@id": "https://frontaliereticino.ch/#organization"},
