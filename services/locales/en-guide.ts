@@ -323,7 +323,7 @@ const enGuide: Record<string, string> = {
  'guide.costs.milk': 'Milk (1L)',
  'guide.costs.pasta': 'Pasta (500g)',
  'guide.costs.meat': 'Meat (1 kg)',
- 'guide.costs.foodTip': 'Many cross-border workers shop in Italy to save 30-40%',
+ 'guide.costs.foodTip': 'Food is on average cheaper in Italy than in Switzerland (Eurostat index 2024, national figure)',
  'guide.costs.housingTitle': 'Housing Costs',
  'guide.costs.monthlyRent': 'Monthly Rent (3.5 rooms)',
  'guide.costs.housePurchase': 'House Purchase (price/m²)',

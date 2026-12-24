@@ -334,7 +334,7 @@ const translations: Record<string, string> = {
  'guide.costs.milk': 'Latte (1L)',
  'guide.costs.pasta': 'Pasta (500g)',
  'guide.costs.meat': 'Carne (1 kg)',
- 'guide.costs.foodTip': 'Molti frontalieri fanno spesa in Italia per risparmiare 30-40%',
+ 'guide.costs.foodTip': 'Gli alimentari costano in media meno in Italia che in Svizzera (indice Eurostat 2024, dato nazionale)',
  'guide.costs.housingTitle': 'Costi Abitazione',
  'guide.costs.monthlyRent': 'Affitto Mensile (3.5 locali)',
  'guide.costs.housePurchase': 'Acquisto Casa (prezzo/m²)',

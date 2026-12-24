@@ -323,7 +323,7 @@ const frGuide: Record<string, string> = {
  'guide.costs.milk': 'Lait (1L)',
  'guide.costs.pasta': 'Pâtes (500g)',
  'guide.costs.meat': 'Viande (1 kg)',
- 'guide.costs.foodTip': 'De nombreux frontaliers font leurs courses en Italie pour économiser 30-40%',
+ 'guide.costs.foodTip': 'L’alimentation est en moyenne moins chère en Italie qu’en Suisse (indice Eurostat 2024, chiffre national)',
  'guide.costs.housingTitle': 'Coûts du logement',
  'guide.costs.monthlyRent': 'Loyer mensuel (3.5 pièces)',
  'guide.costs.housePurchase': 'Achat maison (prix/m²)',
