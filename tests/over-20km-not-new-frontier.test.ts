@@ -4,6 +4,7 @@
  */
 import { describe, expect, it, vi } from 'vitest';
 import { generatePageHtml } from '@/build-plugins/salaryHubContent';
+import { buildScenarioIndexHtml } from '@/build-plugins/salaryHubIndex';
 import { generateAllScenarios, scenarioToInputs } from '@/build-plugins/salaryHubScenarios';
 import { calculateSimulation } from '@/services/calculationService';
 import { DEFAULT_INPUTS } from '@/constants';
@@ -35,6 +36,15 @@ describe('oltre 20 km non è «nuovo frontaliere»', () => {
     ].join(' ');
     expect(head).not.toMatch(/\bnuovo\b|\bnew\b|\bneuer\b|\bnouveau\b/i);
     expect(html).not.toMatch(NEW_WORKER[locale]);
+  });
+
+  it.each(['it', 'en', 'de', 'fr'] as const)('indice degli scenari %s: le voci oltre 20 km dicono solo la zona', (locale) => {
+    const scenarios = generateAllScenarios().filter((s) => s.salary === 80_000);
+    const html = buildScenarioIndexHtml({ locale, allScenarios: scenarios });
+    const items = [...html.matchAll(/<li><a href="[^"]*">([^<]*)<\/a><\/li>/g)].map((m) => m[1]);
+    const beyond = items.filter((label) => /(oltre|over|über|plus de) 20 km/i.test(label));
+    expect(beyond.length).toBeGreaterThan(0);
+    for (const label of beyond) expect(label).not.toMatch(NEW_WORKER[locale]);
   });
 
   it('il regime del calcolo è «fuori dall’Accordo», tradotto in quattro lingue', () => {

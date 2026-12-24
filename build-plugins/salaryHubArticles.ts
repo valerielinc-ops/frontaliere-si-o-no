@@ -94,16 +94,17 @@ function scenarioGrid(scenarios: SalaryHubScenario[], locale: Locale): string {
     newer: string;
     married: string;
     single: string;
+    child: string;
     children: string;
     noChildren: string;
     within: string;
     over: string;
     outside: string;
   }> = {
-    it: { caption: 'Casi di esempio: apri una riga per vedere la simulazione completa.', gross: 'Lordo annuo', regime: 'Regime', family: 'Famiglia', distance: 'Distanza', open: 'Apri il caso', old: 'Vecchio frontaliere', newer: 'Nuovo frontaliere', married: 'Sposato', single: 'Single', children: 'figli', noChildren: 'Nessun figlio', within: 'Entro 20 km', over: 'Oltre 20 km', outside: 'Non frontaliere ai sensi dell’Accordo' },
-    en: { caption: 'Example cases: open a row to see the full simulation.', gross: 'Annual gross', regime: 'Regime', family: 'Family', distance: 'Distance', open: 'Open case', old: 'Old cross-border worker', newer: 'New cross-border worker', married: 'Married', single: 'Single', children: 'children', noChildren: 'No children', within: 'Within 20 km', over: 'Over 20 km', outside: 'Not a cross-border worker under the Agreement' },
-    de: { caption: 'Beispielfälle: Öffnen Sie eine Zeile für die vollständige Simulation.', gross: 'Jahresbrutto', regime: 'Regime', family: 'Familie', distance: 'Entfernung', open: 'Fall öffnen', old: 'Alter Grenzgänger', newer: 'Neuer Grenzgänger', married: 'Verheiratet', single: 'Ledig', children: 'Kinder', noChildren: 'Keine Kinder', within: 'Innerhalb 20 km', over: 'Über 20 km', outside: 'Kein Grenzgänger im Sinne des Abkommens' },
-    fr: { caption: 'Exemples : ouvrez une ligne pour consulter la simulation complète.', gross: 'Brut annuel', regime: 'Régime', family: 'Foyer', distance: 'Distance', open: 'Voir le cas', old: 'Ancien frontalier', newer: 'Nouveau frontalier', married: 'Marié', single: 'Célibataire', children: 'enfants', noChildren: 'Sans enfant', within: 'Jusqu’à 20 km', over: 'Plus de 20 km', outside: 'Non frontalier au sens de l’Accord' },
+    it: { caption: 'Casi di esempio: apri una riga per vedere la simulazione completa.', gross: 'Lordo annuo', regime: 'Regime', family: 'Famiglia', distance: 'Distanza', open: 'Apri il caso', old: 'Vecchio frontaliere', newer: 'Nuovo frontaliere', married: 'Sposato', single: 'Single', child: 'figlio', children: 'figli', noChildren: 'Nessun figlio', within: 'Entro 20 km', over: 'Oltre 20 km', outside: 'Non frontaliere ai sensi dell’Accordo' },
+    en: { caption: 'Example cases: open a row to see the full simulation.', gross: 'Annual gross', regime: 'Regime', family: 'Family', distance: 'Distance', open: 'Open case', old: 'Old cross-border worker', newer: 'New cross-border worker', married: 'Married', single: 'Single', child: 'child', children: 'children', noChildren: 'No children', within: 'Within 20 km', over: 'Over 20 km', outside: 'Not a cross-border worker under the Agreement' },
+    de: { caption: 'Beispielfälle: Öffnen Sie eine Zeile für die vollständige Simulation.', gross: 'Jahresbrutto', regime: 'Regime', family: 'Familie', distance: 'Entfernung', open: 'Fall öffnen', old: 'Alter Grenzgänger', newer: 'Neuer Grenzgänger', married: 'Verheiratet', single: 'Ledig', child: 'Kind', children: 'Kinder', noChildren: 'Keine Kinder', within: 'Innerhalb 20 km', over: 'Über 20 km', outside: 'Kein Grenzgänger im Sinne des Abkommens' },
+    fr: { caption: 'Exemples : ouvrez une ligne pour consulter la simulation complète.', gross: 'Brut annuel', regime: 'Régime', family: 'Foyer', distance: 'Distance', open: 'Voir le cas', old: 'Ancien frontalier', newer: 'Nouveau frontalier', married: 'Marié', single: 'Célibataire', child: 'enfant', children: 'enfants', noChildren: 'Sans enfant', within: 'Jusqu’à 20 km', over: 'Plus de 20 km', outside: 'Non frontalier au sens de l’Accord' },
   };
   const copy = labels[locale];
   const rows = scenarios.slice(0, 8).map(s => {
@@ -112,7 +113,7 @@ function scenarioGrid(scenarios: SalaryHubScenario[], locale: Locale): string {
     // né vecchi né nuovi: la riga non può attribuire un regime.
     const regime = s.distanceZone === 'OVER_20KM' ? copy.outside : s.frontierType === 'OLD' ? copy.old : copy.newer;
     const familyStatus = s.maritalStatus === 'MARRIED' ? copy.married : copy.single;
-    const family = s.children > 0 ? `${familyStatus}, ${s.children} ${copy.children}` : `${familyStatus}, ${copy.noChildren}`;
+    const family = s.children > 0 ? `${familyStatus}, ${s.children} ${s.children === 1 ? copy.child : copy.children}` : `${familyStatus}, ${copy.noChildren}`;
     const distance = s.distanceZone === 'OVER_20KM' ? copy.over : copy.within;
     return `<tr><td>CHF ${fmtCHF(s.salary)}</td><td>${regime}</td><td>${family}</td><td>${distance}</td><td><a href="${path}">${copy.open}</a></td></tr>`;
   });

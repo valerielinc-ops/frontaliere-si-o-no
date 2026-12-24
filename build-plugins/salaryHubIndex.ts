@@ -153,7 +153,9 @@ const LABELS: Record<Locale, IndexLabels> = {
       const parts: string[] = [];
       parts.push(s.maritalStatus === 'MARRIED' ? 'sposato/a' : 'single');
       if (s.children > 0) parts.push(s.children === 1 ? '1 figlio' : `${s.children} figli`);
-      parts.push(s.frontierType === 'OLD' ? 'vecchio frontaliere' : 'nuovo frontaliere');
+      // Oltre 20 km non si è «nuovo frontaliere»: resta la sola zona.
+      if (s.frontierType === 'OLD') parts.push('vecchio frontaliere');
+      else if (s.distanceZone === 'WITHIN_20KM') parts.push('nuovo frontaliere');
       parts.push(s.distanceZone === 'WITHIN_20KM' ? 'entro 20 km' : 'oltre 20 km');
       return parts.join(', ');
     },
@@ -207,7 +209,9 @@ const LABELS: Record<Locale, IndexLabels> = {
       const parts: string[] = [];
       parts.push(s.maritalStatus === 'MARRIED' ? 'married' : 'single');
       if (s.children > 0) parts.push(s.children === 1 ? '1 child' : `${s.children} children`);
-      parts.push(s.frontierType === 'OLD' ? 'old cross-border worker' : 'new cross-border worker');
+      // Oltre 20 km non si è «nuovo frontaliere»: resta la sola zona.
+      if (s.frontierType === 'OLD') parts.push('old cross-border worker');
+      else if (s.distanceZone === 'WITHIN_20KM') parts.push('new cross-border worker');
       parts.push(s.distanceZone === 'WITHIN_20KM' ? 'within 20 km' : 'over 20 km');
       return parts.join(', ');
     },
@@ -261,7 +265,9 @@ const LABELS: Record<Locale, IndexLabels> = {
       const parts: string[] = [];
       parts.push(s.maritalStatus === 'MARRIED' ? 'verheiratet' : 'ledig');
       if (s.children > 0) parts.push(s.children === 1 ? '1 Kind' : `${s.children} Kinder`);
-      parts.push(s.frontierType === 'OLD' ? 'alter Grenzg\u00e4nger' : 'neuer Grenzg\u00e4nger');
+      // Oltre 20 km non si è «nuovo frontaliere»: resta la sola zona.
+      if (s.frontierType === 'OLD') parts.push('alter Grenzg\u00e4nger');
+      else if (s.distanceZone === 'WITHIN_20KM') parts.push('neuer Grenzg\u00e4nger');
       parts.push(s.distanceZone === 'WITHIN_20KM' ? 'innerhalb 20 km' : '\u00fcber 20 km');
       return parts.join(', ');
     },
@@ -315,7 +321,9 @@ const LABELS: Record<Locale, IndexLabels> = {
       const parts: string[] = [];
       parts.push(s.maritalStatus === 'MARRIED' ? 'mari\u00e9(e)' : 'c\u00e9libataire');
       if (s.children > 0) parts.push(s.children === 1 ? '1 enfant' : `${s.children} enfants`);
-      parts.push(s.frontierType === 'OLD' ? 'ancien frontalier' : 'nouveau frontalier');
+      // Oltre 20 km non si è «nuovo frontaliere»: resta la sola zona.
+      if (s.frontierType === 'OLD') parts.push('ancien frontalier');
+      else if (s.distanceZone === 'WITHIN_20KM') parts.push('nouveau frontalier');
       parts.push(s.distanceZone === 'WITHIN_20KM' ? 'moins de 20 km' : 'plus de 20 km');
       return parts.join(', ');
     },
