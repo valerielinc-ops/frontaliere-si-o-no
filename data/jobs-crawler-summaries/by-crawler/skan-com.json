@@ -1,10 +1,10 @@
 {
   "key": "skan-com",
   "label": "SKAN AG",
-  "generatedAt": "2026-12-24T11:07:42.192Z",
-  "total": 10,
-  "discovered": 10,
-  "parsed": 10,
+  "generatedAt": "2026-12-24T22:39:36.284Z",
+  "total": 11,
+  "discovered": 11,
+  "parsed": 11,
   "lastFetchOutcome": null,
   "fetchReceipt": {
     "specKey": "skan-com",
@@ -12,7 +12,7 @@
       "https://jobs.skan.com/go/Jobs-in-Allschwil-%28Switzerland%29/9780357/"
     ],
     "phase": "detail",
-    "pages": 11,
+    "pages": 12,
     "httpStatuses": [
       {
         "status": 200,
@@ -25,6 +25,10 @@
       {
         "status": 200,
         "url": "https://jobs.skan.com/job/Allschwil-Process-Validation-Engineer/1348986457/"
+      },
+      {
+        "status": 200,
+        "url": "https://jobs.skan.com/job/Allschwil-Service-&-Qualification-Technician-based-around-Zurich/1381013057/"
       },
       {
         "status": 200,
@@ -67,44 +71,43 @@
   },
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "written": 10,
-  "detailCandidates": 10,
+  "written": 11,
+  "detailCandidates": 11,
   "detailGone": 0,
   "detailRejected": 0,
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 0,
-  "updatedCount": 10,
+  "newCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 15182,
-  "avgDurationMs": 15182,
+  "unchangedCount": 10,
+  "durationMs": 31390,
+  "avgDurationMs": 31390,
   "durationHistory": [
-    15182
+    31390
   ],
-  "newJobs": [],
-  "updatedJobs": [
+  "newJobs": [
     {
-      "id": "skan-com-a85a162a22b7",
-      "slug": "commissioning-qualification-ingegnere-inhouse-onsite-skan-ag-allschwil",
+      "id": "skan-com-28a85d05bf7a",
+      "slug": "service-qualification-technician-based-around-zurich-allschwil-skan-com-ch",
       "company": "SKAN AG",
       "companyKey": "skan-com",
       "companyDomain": "jobs.skan.com",
-      "title": "Commissioning & Qualification Engineer (inhouse & onsite)",
+      "title": "Service & Qualification Technician based around Zurich",
       "location": "Allschwil",
       "canton": "BL",
-      "url": "https://jobs.skan.com/job/allschwil-commissioning-&-qualification-engineer-%28inhouse-&-onsite%29/1369906157",
+      "url": "https://jobs.skan.com/job/allschwil-service-&-qualification-technician-based-around-zurich/1381013057",
       "source": "SKAN AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T11:07:38.414Z",
+      "crawledAt": "2026-12-24T22:39:16.981Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "4123",
       "streetAddress": "Kreuzstrasse 5",
-      "category": "Ingegneria",
+      "category": "Tecnica",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -114,8 +117,8 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.skan.com/job/allschwil-commissioning-&-qualification-engineer-%28inhouse-&-onsite%29/1369906157",
-      "firstSeenAt": "2026-11-23T21:49:36.199Z",
+      "applyUrl": "https://jobs.skan.com/job/allschwil-service-&-qualification-technician-based-around-zurich/1381013057",
+      "needsRetranslation": true,
       "salaryMin": 70000,
       "salaryMax": 102500,
       "salarySource": "estimated",
@@ -134,16 +137,21 @@
         "checkedAt": "2026-11-09T15:43:20.118Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-22T11:07:38.414Z",
+      "validThrough": "2027-03-24T22:39:16.981Z",
       "validThroughSource": "last-observed-window",
-      "_qualityScore": 95,
+      "firstSeenAt": "2026-12-24T22:39:16.981Z",
+      "_qualityScore": 91,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 22,
-        "translation": 25,
+        "translation": 21,
         "completeness": 23
       }
-    },
+    }
+  ],
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "skan-com-9c391bcfe16b",
       "slug": "convalida-del-processo-di-testa-microbiologia-m-f-d-skan-ag-allschwil",
@@ -156,7 +164,7 @@
       "url": "https://jobs.skan.com/job/allschwil-head-process-validation-microbiology-%28mwd%29/1378841257",
       "source": "SKAN AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T11:07:38.412Z",
+      "crawledAt": "2026-12-24T22:39:16.989Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -193,12 +201,71 @@
         "checkedAt": "2026-11-09T15:43:20.118Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T11:07:38.412Z",
+      "validThrough": "2027-03-02T22:39:16.989Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 24,
+        "translation": 25,
+        "completeness": 23
+      }
+    },
+    {
+      "id": "skan-com-a85a162a22b7",
+      "slug": "commissioning-qualification-ingegnere-inhouse-onsite-skan-ag-allschwil",
+      "company": "SKAN AG",
+      "companyKey": "skan-com",
+      "companyDomain": "jobs.skan.com",
+      "title": "Commissioning & Qualification Engineer (inhouse & onsite)",
+      "location": "Allschwil",
+      "canton": "BL",
+      "url": "https://jobs.skan.com/job/allschwil-commissioning-&-qualification-engineer-%28inhouse-&-onsite%29/1369906157",
+      "source": "SKAN AG Dedicated Parser",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-24T22:39:16.989Z",
+      "addressLocality": "Allschwil",
+      "addressRegion": "BL",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "4123",
+      "streetAddress": "Kreuzstrasse 5",
+      "category": "Ingegneria",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.skan.com/job/allschwil-commissioning-&-qualification-engineer-%28inhouse-&-onsite%29/1369906157",
+      "firstSeenAt": "2026-11-23T21:49:36.199Z",
+      "salaryMin": 70000,
+      "salaryMax": 102500,
+      "salarySource": "estimated",
+      "companyRegisteredAddress": {
+        "status": "matched",
+        "source": "zefix-lindas",
+        "companyName": "SKAN AG",
+        "streetAddress": "Kreuzstrasse 5",
+        "postalCode": "4123",
+        "registeredName": "Skan AG",
+        "matchType": "exact",
+        "streetAddressSource": "zefix-registry",
+        "jobPostalCode": "4123",
+        "addressLocality": "Allschwil",
+        "addressRegion": "BL",
+        "checkedAt": "2026-11-09T15:43:20.118Z"
+      },
+      "streetAddressSource": "zefix-registry",
+      "validThrough": "2027-02-21T22:39:16.989Z",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 95,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 22,
         "translation": 25,
         "completeness": 23
       }
@@ -215,7 +282,7 @@
       "url": "https://jobs.skan.com/job/allschwil-technical-complaint-manager-80-100/1378888457",
       "source": "SKAN AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T11:07:38.411Z",
+      "crawledAt": "2026-12-24T22:39:16.988Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -252,7 +319,7 @@
         "checkedAt": "2026-11-09T15:43:20.118Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T11:07:38.411Z",
+      "validThrough": "2027-03-02T22:39:16.988Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -274,7 +341,7 @@
       "url": "https://jobs.skan.com/job/allschwil-quality-controller/829322202",
       "source": "SKAN AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T11:07:38.410Z",
+      "crawledAt": "2026-12-24T22:39:16.987Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -311,7 +378,7 @@
         "checkedAt": "2026-11-09T15:43:20.118Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T11:07:38.410Z",
+      "validThrough": "2027-03-15T22:39:16.987Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -333,7 +400,7 @@
       "url": "https://jobs.skan.com/job/allschwil-team-lead-ict-engineering-&-operations/1361640957",
       "source": "SKAN AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T11:07:38.409Z",
+      "crawledAt": "2026-12-24T22:39:16.986Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -370,7 +437,7 @@
         "checkedAt": "2026-11-09T15:43:20.118Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-07T11:07:38.409Z",
+      "validThrough": "2027-02-07T22:39:16.986Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -392,7 +459,7 @@
       "url": "https://jobs.skan.com/job/allschwil-head-facility-management/1366581857",
       "source": "SKAN AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T11:07:38.408Z",
+      "crawledAt": "2026-12-24T22:39:16.985Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -429,7 +496,7 @@
         "checkedAt": "2026-11-09T15:43:20.118Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T11:07:38.408Z",
+      "validThrough": "2027-03-15T22:39:16.985Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -451,7 +518,7 @@
       "url": "https://jobs.skan.com/job/allschwil-senior-ict-system-engineer-technical-project-lead-%28mwd%29/1370336957",
       "source": "SKAN AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T11:07:38.407Z",
+      "crawledAt": "2026-12-24T22:39:16.984Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -488,7 +555,7 @@
         "checkedAt": "2026-11-09T15:43:20.118Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-07T11:07:38.407Z",
+      "validThrough": "2027-02-07T22:39:16.984Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -510,7 +577,7 @@
       "url": "https://jobs.skan.com/job/allschwil-marketing-&-communications-specialist-pure-solutions-&-services-100/1380854657",
       "source": "SKAN AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T11:07:38.405Z",
+      "crawledAt": "2026-12-24T22:39:16.982Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -547,7 +614,7 @@
         "checkedAt": "2026-11-09T15:43:20.118Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-23T11:07:38.405Z",
+      "validThrough": "2027-03-23T22:39:16.982Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -569,7 +636,7 @@
       "url": "https://jobs.skan.com/job/allschwil-process-validation-engineer/1348986457",
       "source": "SKAN AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T11:07:38.403Z",
+      "crawledAt": "2026-12-24T22:39:16.976Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -606,7 +673,7 @@
         "checkedAt": "2026-11-09T15:43:20.118Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-15T11:07:38.403Z",
+      "validThrough": "2027-02-14T22:39:16.976Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -628,7 +695,7 @@
       "url": "https://jobs.skan.com/job/allschwil-field-engineer/1374656857",
       "source": "SKAN AG Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T11:07:38.402Z",
+      "crawledAt": "2026-12-24T22:39:16.974Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -665,7 +732,7 @@
         "checkedAt": "2026-11-09T15:43:20.118Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-23T11:07:38.402Z",
+      "validThrough": "2027-02-22T22:39:16.974Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -676,7 +743,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
 }

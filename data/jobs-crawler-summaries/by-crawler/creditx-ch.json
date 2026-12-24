@@ -1,7 +1,7 @@
 {
   "key": "creditx-ch",
   "label": "CreditX Sàrl",
-  "generatedAt": "2026-12-24T11:08:32.838Z",
+  "generatedAt": "2026-12-24T22:40:24.888Z",
   "total": 2,
   "discovered": 2,
   "parsed": 2,
@@ -51,16 +51,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 2,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 17155,
-  "avgDurationMs": 17155,
+  "unchangedCount": 2,
+  "durationMs": 27194,
+  "avgDurationMs": 27194,
   "durationHistory": [
-    17155
+    27194
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "creditx-ch-52825786a669",
       "slug": "responsabile-relazioni-senior-creditx-sarl-sion-vs",
@@ -73,7 +75,7 @@
       "url": "https://www.creditx.ch/careers/relationship-manager-senior-sion",
       "source": "CreditX Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:08:28.381Z",
+      "crawledAt": "2026-12-24T22:40:09.442Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -110,7 +112,7 @@
       },
       "streetAddress": "Place de l'Aubade 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T11:08:28.381Z",
+      "validThrough": "2027-01-23T22:40:09.442Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -132,7 +134,7 @@
       "url": "https://www.creditx.ch/careers/relationship-manager-junior-sion",
       "source": "CreditX Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:08:28.378Z",
+      "crawledAt": "2026-12-24T22:40:09.439Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -169,7 +171,7 @@
       },
       "streetAddress": "Place de l'Aubade 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-28T11:08:28.378Z",
+      "validThrough": "2027-01-28T22:40:09.439Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -180,7 +182,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
 }

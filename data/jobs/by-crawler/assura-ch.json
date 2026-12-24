@@ -1,7 +1,7 @@
 {
   "crawlerKey": "assura-ch",
-  "assembledAt": "2026-12-24T11:08:33.607Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-24T22:40:40.765Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
       "id": "assura-ch-61a711846da3",
@@ -34,7 +34,7 @@
       "url": "https://www.assura.ch/fr/carriere/postes-a-pourvoir/infirmier-conseil-psy-ma",
       "source": "Assura, l’assicurazione malattie al suo fianco Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:08:30.013Z",
+      "crawledAt": "2026-12-24T22:40:24.063Z",
       "addressLocality": "Le Mont-sur-Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
       "postalCode": "1052",
       "streetAddress": "Le Mont-sur-Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-06T11:08:30.013Z",
+      "validThrough": "2027-02-06T22:40:24.063Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -153,16 +153,16 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-11-08T09:38:59.311Z",
-      "salaryMin": 104500,
-      "salaryMax": 183500,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 104500,
-          "maxValue": 183500,
+          "minValue": 85000,
+          "maxValue": 180500,
           "unitText": "YEAR"
         }
       },
@@ -171,7 +171,9 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-02-06T23:58:36.549Z",
       "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 2
+      "retranslationAttempts": 2,
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-24T22:40:24.086Z"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "caisse-des-medecins-ch",
-  "assembledAt": "2026-12-24T11:08:05.228Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-24T22:40:10.316Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
       "id": "caisse-des-medecins-ch-04bfdad46a12",
@@ -34,7 +34,7 @@
       "url": "https://caisse-des-medecins.ch/job/senior-software-engineer-m-w-100/",
       "source": "Caisse des médecins Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T11:08:01.999Z",
+      "crawledAt": "2026-12-24T22:39:53.583Z",
       "addressLocality": "Thônex",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -83,8 +83,80 @@
       "postalCode": "1226",
       "streetAddress": "Thônex",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T11:08:01.999Z",
+      "validThrough": "2027-02-02T22:39:53.583Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "caisse-des-medecins-ch-3bc662d15643",
+      "slug": "agent-support-service-desk-1er-niveau-h-f-a-100-cdd-10-mois-thonex-ge-caisse-des-medecins",
+      "slugByLocale": {
+        "fr": "agent-support-service-desk-1er-niveau-h-f-a-100-cdd-10-mois-thonex-ge-caisse-des-medecins",
+        "it": "agent-support-service-desk-1er-niveau-h-f-a-100-cdd-10-mois-thonex-ge-caisse-des-medecins",
+        "en": "agent-support-service-desk-1er-niveau-h-f-a-100-cdd-10-mois-thonex-ge-caisse-des-medecins",
+        "de": "agent-support-service-desk-1er-niveau-h-f-a-100-cdd-10-mois-thonex-ge-caisse-des-medecins"
+      },
+      "company": "Caisse des médecins",
+      "companyKey": "caisse-des-medecins-ch",
+      "companyDomain": "caisse-des-medecins.ch",
+      "title": "Agent support service desk 1er niveau (H/F) à 100% (CDD 10 mois)",
+      "titleByLocale": {
+        "fr": "Agent support service desk 1er niveau (H/F) à 100% (CDD 10 mois)",
+        "it": "Agent support service desk 1er niveau (H/F) à 100% (CDD 10 mois)",
+        "en": "Agent support service desk 1er niveau (H/F) à 100% (CDD 10 mois)",
+        "de": "Agent support service desk 1er niveau (H/F) à 100% (CDD 10 mois)"
+      },
+      "description": "Postes à pourvoir\nAgent support service desk 1er niveau (H/F) à 100% (CDD 10 mois)\nTaux d'occupation\n100%\nDébut\ndu 1er février 2027 au 30 novembre 2027\nDurée\nCDD 10 mois\nLieu de travail\nThônex (GE)\nCoopérative active depuis plus de 60 ans dans le domaine de la facturation et la gestion de cabinets médicaux, nous comptons une dizaine d’agences et employons 400 collaborateurs au niveau national. Notre principale clientèle est constituée aussi bien de médecins, spécialistes, collaborateurs paramédicaux que de cliniques et hôpitaux.\nNotre Service Desk recherche aujourd’hui pour un remplacement.\nVotre mission :\nVous aurez pour tâche principale d’assurer une assistance téléphonique technique et métier sur les produits fournis par la Caisse des Médecins. Vous interviendrez sur toutes les tâches occupant le service desk 1er niveau et en assurerez le suivi ou escaladerez si besoin au niveau 2. De manière générale, vous répondrez à toutes les demandes des utilisateurs.\nExigences du poste :\n- Aisance relationnelle et sens du service avec une attitude positive et motivée.\n- Compétences informatiques indispensables.\n- Organisation rigoureuse et maîtrise du français aussi bien à l’oral qu’à l’écrit.\n- Capacité à analyser et à résoudre les problèmes rapidement.\n- Connaissances des processus ITIL un plus.\n- Anglais A2-B1 (allemand un atout)\n- Des connaissances de facturation médicale ou une expérience dans un service desk constituent de gros avantages pour le poste.\nVous en avez assez des prises de sang, des radiographies et des pansements ? Secrétaires et assistant(e)s médical(e)s, ce job s’adresse aussi à vous :\nVous êtes vraiment à l’aise avec les outils informatiques ? Votre connaissance des processus des pratiques médicales, votre expérience des logiciels de facturation seront un atout dans ce poste.\nNous offrons :\nUne formation dans le domaine de la facturation médicale ainsi que sur nos logiciels métiers. Un emploi motivant au sein d’une équipe dynamique.\nInformations complémentaires :\nLieu de travail: Thônex (GE)\nEntrée en service : du 1er février 2027 au 30 novembre 2027\nTaux d’activité : 100%\nSuisse ou permis valable\nPour postuler cet emploi\nMerci d’envoyer votre dossier complet en français (CV, certificats et lettre de motivation) à l’adresse [email protected] à l’attention de Véronique Yvrait.\nPour la bonne prise en charge de votre dossier veuillez SVP renseigner vos prétentions salariales.\nNous nous réjouissons de recevoir votre candidature. Merci",
+      "descriptionByLocale": {
+        "fr": "Postes à pourvoir\nAgent support service desk 1er niveau (H/F) à 100% (CDD 10 mois)\nTaux d'occupation\n100%\nDébut\ndu 1er février 2027 au 30 novembre 2027\nDurée\nCDD 10 mois\nLieu de travail\nThônex (GE)\nCoopérative active depuis plus de 60 ans dans le domaine de la facturation et la gestion de cabinets médicaux, nous comptons une dizaine d’agences et employons 400 collaborateurs au niveau national. Notre principale clientèle est constituée aussi bien de médecins, spécialistes, collaborateurs paramédicaux que de cliniques et hôpitaux.\nNotre Service Desk recherche aujourd’hui pour un remplacement.\nVotre mission :\nVous aurez pour tâche principale d’assurer une assistance téléphonique technique et métier sur les produits fournis par la Caisse des Médecins. Vous interviendrez sur toutes les tâches occupant le service desk 1er niveau et en assurerez le suivi ou escaladerez si besoin au niveau 2. De manière générale, vous répondrez à toutes les demandes des utilisateurs.\nExigences du poste :\n- Aisance relationnelle et sens du service avec une attitude positive et motivée.\n- Compétences informatiques indispensables.\n- Organisation rigoureuse et maîtrise du français aussi bien à l’oral qu’à l’écrit.\n- Capacité à analyser et à résoudre les problèmes rapidement.\n- Connaissances des processus ITIL un plus.\n- Anglais A2-B1 (allemand un atout)\n- Des connaissances de facturation médicale ou une expérience dans un service desk constituent de gros avantages pour le poste.\nVous en avez assez des prises de sang, des radiographies et des pansements ? Secrétaires et assistant(e)s médical(e)s, ce job s’adresse aussi à vous :\nVous êtes vraiment à l’aise avec les outils informatiques ? Votre connaissance des processus des pratiques médicales, votre expérience des logiciels de facturation seront un atout dans ce poste.\nNous offrons :\nUne formation dans le domaine de la facturation médicale ainsi que sur nos logiciels métiers. Un emploi motivant au sein d’une équipe dynamique.\nInformations complémentaires :\nLieu de travail: Thônex (GE)\nEntrée en service : du 1er février 2027 au 30 novembre 2027\nTaux d’activité : 100%\nSuisse ou permis valable\nPour postuler cet emploi\nMerci d’envoyer votre dossier complet en français (CV, certificats et lettre de motivation) à l’adresse [email protected] à l’attention de Véronique Yvrait.\nPour la bonne prise en charge de votre dossier veuillez SVP renseigner vos prétentions salariales.\nNous nous réjouissons de recevoir votre candidature. Merci",
+        "it": "Postes à pourvoir\nAgent support service desk 1er niveau (H/F) à 100% (CDD 10 mois)\nTaux d'occupation\n100%\nDébut\ndu 1er février 2027 au 30 novembre 2027\nDurée\nCDD 10 mois\nLieu de travail\nThônex (GE)\nCoopérative active depuis plus de 60 ans dans le domaine de la facturation et la gestion de cabinets médicaux, nous comptons une dizaine d’agences et employons 400 collaborateurs au niveau national. Notre principale clientèle est constituée aussi bien de médecins, spécialistes, collaborateurs paramédicaux que de cliniques et hôpitaux.\nNotre Service Desk recherche aujourd’hui pour un remplacement.\nVotre mission :\nVous aurez pour tâche principale d’assurer une assistance téléphonique technique et métier sur les produits fournis par la Caisse des Médecins. Vous interviendrez sur toutes les tâches occupant le service desk 1er niveau et en assurerez le suivi ou escaladerez si besoin au niveau 2. De manière générale, vous répondrez à toutes les demandes des utilisateurs.\nExigences du poste :\n- Aisance relationnelle et sens du service avec une attitude positive et motivée.\n- Compétences informatiques indispensables.\n- Organisation rigoureuse et maîtrise du français aussi bien à l’oral qu’à l’écrit.\n- Capacité à analyser et à résoudre les problèmes rapidement.\n- Connaissances des processus ITIL un plus.\n- Anglais A2-B1 (allemand un atout)\n- Des connaissances de facturation médicale ou une expérience dans un service desk constituent de gros avantages pour le poste.\nVous en avez assez des prises de sang, des radiographies et des pansements ? Secrétaires et assistant(e)s médical(e)s, ce job s’adresse aussi à vous :\nVous êtes vraiment à l’aise avec les outils informatiques ? Votre connaissance des processus des pratiques médicales, votre expérience des logiciels de facturation seront un atout dans ce poste.\nNous offrons :\nUne formation dans le domaine de la facturation médicale ainsi que sur nos logiciels métiers. Un emploi motivant au sein d’une équipe dynamique.\nInformations complémentaires :\nLieu de travail: Thônex (GE)\nEntrée en service : du 1er février 2027 au 30 novembre 2027\nTaux d’activité : 100%\nSuisse ou permis valable\nPour postuler cet emploi\nMerci d’envoyer votre dossier complet en français (CV, certificats et lettre de motivation) à l’adresse [email protected] à l’attention de Véronique Yvrait.\nPour la bonne prise en charge de votre dossier veuillez SVP renseigner vos prétentions salariales.\nNous nous réjouissons de recevoir votre candidature. Merci",
+        "en": "Postes à pourvoir\nAgent support service desk 1er niveau (H/F) à 100% (CDD 10 mois)\nTaux d'occupation\n100%\nDébut\ndu 1er février 2027 au 30 novembre 2027\nDurée\nCDD 10 mois\nLieu de travail\nThônex (GE)\nCoopérative active depuis plus de 60 ans dans le domaine de la facturation et la gestion de cabinets médicaux, nous comptons une dizaine d’agences et employons 400 collaborateurs au niveau national. Notre principale clientèle est constituée aussi bien de médecins, spécialistes, collaborateurs paramédicaux que de cliniques et hôpitaux.\nNotre Service Desk recherche aujourd’hui pour un remplacement.\nVotre mission :\nVous aurez pour tâche principale d’assurer une assistance téléphonique technique et métier sur les produits fournis par la Caisse des Médecins. Vous interviendrez sur toutes les tâches occupant le service desk 1er niveau et en assurerez le suivi ou escaladerez si besoin au niveau 2. De manière générale, vous répondrez à toutes les demandes des utilisateurs.\nExigences du poste :\n- Aisance relationnelle et sens du service avec une attitude positive et motivée.\n- Compétences informatiques indispensables.\n- Organisation rigoureuse et maîtrise du français aussi bien à l’oral qu’à l’écrit.\n- Capacité à analyser et à résoudre les problèmes rapidement.\n- Connaissances des processus ITIL un plus.\n- Anglais A2-B1 (allemand un atout)\n- Des connaissances de facturation médicale ou une expérience dans un service desk constituent de gros avantages pour le poste.\nVous en avez assez des prises de sang, des radiographies et des pansements ? Secrétaires et assistant(e)s médical(e)s, ce job s’adresse aussi à vous :\nVous êtes vraiment à l’aise avec les outils informatiques ? Votre connaissance des processus des pratiques médicales, votre expérience des logiciels de facturation seront un atout dans ce poste.\nNous offrons :\nUne formation dans le domaine de la facturation médicale ainsi que sur nos logiciels métiers. Un emploi motivant au sein d’une équipe dynamique.\nInformations complémentaires :\nLieu de travail: Thônex (GE)\nEntrée en service : du 1er février 2027 au 30 novembre 2027\nTaux d’activité : 100%\nSuisse ou permis valable\nPour postuler cet emploi\nMerci d’envoyer votre dossier complet en français (CV, certificats et lettre de motivation) à l’adresse [email protected] à l’attention de Véronique Yvrait.\nPour la bonne prise en charge de votre dossier veuillez SVP renseigner vos prétentions salariales.\nNous nous réjouissons de recevoir votre candidature. Merci",
+        "de": "Postes à pourvoir\nAgent support service desk 1er niveau (H/F) à 100% (CDD 10 mois)\nTaux d'occupation\n100%\nDébut\ndu 1er février 2027 au 30 novembre 2027\nDurée\nCDD 10 mois\nLieu de travail\nThônex (GE)\nCoopérative active depuis plus de 60 ans dans le domaine de la facturation et la gestion de cabinets médicaux, nous comptons une dizaine d’agences et employons 400 collaborateurs au niveau national. Notre principale clientèle est constituée aussi bien de médecins, spécialistes, collaborateurs paramédicaux que de cliniques et hôpitaux.\nNotre Service Desk recherche aujourd’hui pour un remplacement.\nVotre mission :\nVous aurez pour tâche principale d’assurer une assistance téléphonique technique et métier sur les produits fournis par la Caisse des Médecins. Vous interviendrez sur toutes les tâches occupant le service desk 1er niveau et en assurerez le suivi ou escaladerez si besoin au niveau 2. De manière générale, vous répondrez à toutes les demandes des utilisateurs.\nExigences du poste :\n- Aisance relationnelle et sens du service avec une attitude positive et motivée.\n- Compétences informatiques indispensables.\n- Organisation rigoureuse et maîtrise du français aussi bien à l’oral qu’à l’écrit.\n- Capacité à analyser et à résoudre les problèmes rapidement.\n- Connaissances des processus ITIL un plus.\n- Anglais A2-B1 (allemand un atout)\n- Des connaissances de facturation médicale ou une expérience dans un service desk constituent de gros avantages pour le poste.\nVous en avez assez des prises de sang, des radiographies et des pansements ? Secrétaires et assistant(e)s médical(e)s, ce job s’adresse aussi à vous :\nVous êtes vraiment à l’aise avec les outils informatiques ? Votre connaissance des processus des pratiques médicales, votre expérience des logiciels de facturation seront un atout dans ce poste.\nNous offrons :\nUne formation dans le domaine de la facturation médicale ainsi que sur nos logiciels métiers. Un emploi motivant au sein d’une équipe dynamique.\nInformations complémentaires :\nLieu de travail: Thônex (GE)\nEntrée en service : du 1er février 2027 au 30 novembre 2027\nTaux d’activité : 100%\nSuisse ou permis valable\nPour postuler cet emploi\nMerci d’envoyer votre dossier complet en français (CV, certificats et lettre de motivation) à l’adresse [email protected] à l’attention de Véronique Yvrait.\nPour la bonne prise en charge de votre dossier veuillez SVP renseigner vos prétentions salariales.\nNous nous réjouissons de recevoir votre candidature. Merci"
+      },
+      "location": "Thônex (GE)",
+      "canton": "GE",
+      "url": "https://caisse-des-medecins.ch/job/agent-support-service-desk-1er-niveau-h-f-a-100-cdd-10-mois/",
+      "source": "Caisse des médecins Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-24T22:39:53.581Z",
+      "addressLocality": "Thônex (GE)",
+      "addressRegion": "GE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "tech",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://caisse-des-medecins.ch/job/agent-support-service-desk-1er-niveau-h-f-a-100-cdd-10-mois/",
+      "requirements": [],
+      "requirementsByLocale": {
+        "fr": []
+      },
+      "needsRetranslation": true,
+      "salaryMin": 75500,
+      "salaryMax": 130500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 75500,
+          "maxValue": 130500,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "1226",
+      "streetAddress": "Thônex (GE)",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-24T22:39:53.581Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-24T22:39:53.581Z"
     }
   ]
 }
