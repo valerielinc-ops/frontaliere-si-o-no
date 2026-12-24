@@ -98,8 +98,8 @@ if [ ! -d "$dist_dir/$sub" ]; then
   exit 0
 fi
 
-# Delete each file while printing it and count that stream, then add the tally
-# to a per-locale accumulator marker. push-locale-shard.sh reads it so
+# Take the subtree out of dist, count its files, then add the tally to a
+# per-locale accumulator marker. push-locale-shard.sh reads it so
 # its >50% shrink guard can reconstruct the BUILT (pre-strip) shard size and
 # NOT mistake this PLANNED section split for a partial-build regression. This
 # strip only runs after BOTH gates above (section shard LIVE + push ok-marker),
@@ -108,10 +108,38 @@ fi
 # main-shard push refuses the (correctly) smaller shard and the locale freezes
 # stale (incident jul20: en/fr main shards stuck when svizzera+zurigo went live
 # — 403338→186096 read as a >50% regression).
-n_stripped="$(find "${dist_dir:?}/$sub" -type f -print -delete 2>/dev/null | wc -l | tr -d ' ')"
-[[ "$n_stripped" =~ ^[0-9]+$ ]] || n_stripped=0
-# Guarded `${dist_dir:?}` so an unset var can never expand `rm -rf /$sub`.
-rm -rf "${dist_dir:?}/$sub"
+n_stripped=''
+# Deleting ~2 million files took 450 s of the `en` tail (publish run
+# 51608154898) on a runner that is thrown away minutes later. With
+# SECTION_STRIP_MOVE_MIN_FREE_GIB set and at least that much space left, the
+# subtree is renamed out of dist instead: same dist, same count, no unlink.
+# The target is outside RUNNER_TEMP, which the runner empties before it ends
+# the job: a rename in there would only postpone the same unlinks. Anything
+# short of that (little space, unreadable df, another filesystem, a failed
+# rename) takes the delete below, as before.
+move_min_gib="${SECTION_STRIP_MOVE_MIN_FREE_GIB:-0}"
+if [[ "$move_min_gib" =~ ^[1-9][0-9]*$ ]] && [ -d "${RUNNER_WORKSPACE:-}" ]; then
+  moved_root="$RUNNER_WORKSPACE/stripped-subtrees-$loc"
+  mkdir -p "$moved_root"
+  dist_fs="$(df -Pk "${dist_dir:?}/$sub" 2>/dev/null | awk 'NR == 2 { print $1 }')"
+  read -r moved_fs avail_kb < <(df -Pk "$moved_root" 2>/dev/null | awk 'NR == 2 { print $1, $4 }') || true
+  if [ -n "$dist_fs" ] && [ "$dist_fs" = "${moved_fs:-}" ] && [ ! -e "$moved_root/$section" ] \
+    && [[ "${avail_kb:-}" =~ ^[0-9]+$ ]] && [ "$avail_kb" -ge $((move_min_gib * 1048576)) ]; then
+    n_moved="$(find "${dist_dir:?}/$sub" -type f 2>/dev/null | wc -l | tr -d ' ')"
+    if [[ "$n_moved" =~ ^[0-9]+$ ]] && mv "${dist_dir:?}/$sub" "$moved_root/$section" 2>/dev/null; then
+      n_stripped="$n_moved"
+      echo "[strip] $sub renamed out of dist ($((avail_kb / 1048576)) GiB free)"
+    fi
+  else
+    echo "[strip] $sub deleted: ${avail_kb:-unknown} KiB free, $move_min_gib GiB needed to rename it instead"
+  fi
+fi
+if [ -z "$n_stripped" ]; then
+  n_stripped="$(find "${dist_dir:?}/$sub" -type f -print -delete 2>/dev/null | wc -l | tr -d ' ')"
+  [[ "$n_stripped" =~ ^[0-9]+$ ]] || n_stripped=0
+  # Guarded `${dist_dir:?}` so an unset var can never expand `rm -rf /$sub`.
+  rm -rf "${dist_dir:?}/$sub"
+fi
 # Per-section tally file, NOT a read-modify-write of the shared accumulator.
 # deploy.yml fans this script out over the sections, so `read $acc; write
 # $acc+n` would lose updates and UNDER-report the total — and this total is
