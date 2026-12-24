@@ -814,6 +814,7 @@ describe('runHreflangIndexManifest is byte-identical to the two-pass reference',
     for (const workers of [1, 3]) {
       const scanned = await prepass(dist, `m${workers}`, owned, workers);
       expect(scanned.summary.phaseMs).toHaveProperty('scan');
+      expect(scanned.summary.scanDetail.fallback).toBeNull();
       expect(scanned.manifests).toEqual(single.manifests);
       expect(scanned.records).toEqual(single.records);
       for (const key of ['pagesScanned', 'pagesByReason', 'pagesWithHreflang', 'manifestCounts'] as const) {
@@ -837,6 +838,9 @@ describe('runHreflangIndexManifest is byte-identical to the two-pass reference',
     fs.writeFileSync(path.join(dist, 'linked.html'), page('/linked', null, { canonical: '/linked' }));
     const single = await prepass(dist, 'm0', ['it'], 0);
     const scanned = await prepass(dist, 'm3', ['it'], 3);
+    expect(scanned.summary.scanDetail).toMatchObject({ workers: 3, fallback: null });
+    expect(scanned.summary.scanDetail.maxPausedListings).toBeGreaterThanOrEqual(1);
+    expect(scanned.summary.scanDetail.maxPausedListings).toBeLessThanOrEqual(3);
     expect(single.summary.pagesScanned).toBeGreaterThan(3 * PER_SECTION);
     expect(scanned.summary.pagesScanned).toBe(single.summary.pagesScanned);
     expect(JSON.parse(single.manifests[0]).entries).toHaveProperty('/linked');

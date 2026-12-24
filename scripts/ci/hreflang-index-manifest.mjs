@@ -31,7 +31,10 @@
  *   - One summary line `[hreflang-index-manifest] {...}` with every counter,
  *     `pagesDeferred` (heads read a second time), `phaseMs` (walk and pass1, or
  *     scan when workers do both; pass2, write, manifest), `writeDetail` (write
- *     workers and the time summed over them in stage, commit and cleanup) and
+ *     workers and the time summed over them in stage, commit and cleanup),
+ *     `scanDetail` (scan workers and the heap limit V8 gave them, the most
+ *     listings paused and directories waiting at once, and why the scan fell
+ *     back to one thread, if it did) and
  *     `memoryMB` at the end of the run.
  *
  * Reads: each owned page head is read ONCE per run of this CLI. With a reused
@@ -65,6 +68,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import v8 from 'node:v8';
 import { createHash } from 'node:crypto';
 import { once } from 'node:events';
 import { performance } from 'node:perf_hooks';
@@ -111,14 +115,17 @@ const SCAN_WORKER_ROLE = 'hreflang-scan';
 const SCAN_BATCH_DIRS = 64;
 /**
  * Subdirectories or pages after which a scan worker answers and pauses where
- * it is, and the directories waiting in this thread below which it goes on. A
- * section holds hundreds of thousands of page directories: read whole, a list
- * of 400k left 570 MB in the worker's heap and its copy in this thread.
+ * it is. A section holds hundreds of thousands of page directories: read
+ * whole, a list of 400k left 570 MB in the worker's heap and its copy in this
+ * thread.
  */
 const SCAN_CHUNK_ENTRIES = 4_096;
+/** Directories waiting in this thread above which a paused listing waits too. */
+const SCAN_PENDING_DIRS = 16_384;
 /**
  * A scan worker lives on about 15 MB; the parent's --max-old-space-size (6 GB
- * in deploy.yml) must not become the ceiling of each of them.
+ * in deploy.yml) must not become the ceiling of each of them. While that flag
+ * is set V8 ignores these limits, so scanInWorkers clears it first.
  */
 const SCAN_WORKER_LIMITS = { maxOldGenerationSizeMb: 256, maxYoungGenerationSizeMb: 16 };
 const HREFLANG_PREPASS_CACHE_VERSION = 3;
@@ -615,7 +622,13 @@ function normaliseWorkers(value, fallback) {
  * asked to the filesystem, with the same rule.
  */
 function* streamHtmlDirectories(dirs) {
-  const lstat = (file) => fs.lstatSync(file, { throwIfNoEntry: false });
+  const lstat = (file) => {
+    try {
+      return fs.lstatSync(file);
+    } catch {
+      return null; // No directory index: the flat file is the primary document.
+    }
+  };
   for (const dir of dirs) {
     let handle = null;
     const next = () => {
@@ -646,17 +659,20 @@ function* streamHtmlDirectories(dirs) {
 
 /**
  * Walk and pass 1 of the --manifest-only run, one chunk at a time. `dirs` are
- * directories to start on; null goes on with the last ones paused. `paused`
- * holds the unfinished listings, innermost last.
+ * directories to start on; null goes on with the paused listing, the only one
+ * a worker may have. Any error is the worker's failure: the serial scan that
+ * follows is the one that says which files cannot be read.
  */
-function scanChunkSync({ distDir, baseUrl, owned, paused }, dirs) {
-  const result = { dirs: [], paused: 0, pagesScanned: 0, pagesByReason: {}, entries: [], withHreflang: [], shadowed: [], unreadable: [] };
-  if (dirs !== null) paused.push(streamHtmlDirectories(dirs));
-  const listing = paused.at(-1);
+function scanChunkSync(context, dirs) {
+  const { distDir, baseUrl, owned } = context;
+  if ((dirs === null) !== (context.listing !== null)) throw new Error('a scan worker finishes its paused listing before new directories');
+  context.listing ??= streamHtmlDirectories(dirs);
+  const result = { heapLimit: v8.getHeapStatistics().heap_size_limit, dirs: [], paused: true, pagesScanned: 0, pagesByReason: {}, entries: [], withHreflang: [], shadowed: [] };
   while (result.dirs.length < SCAN_CHUNK_ENTRIES && result.pagesScanned < SCAN_CHUNK_ENTRIES) {
-    const { done, value: entry } = listing.next();
+    const { done, value: entry } = context.listing.next();
     if (done) {
-      paused.pop();
+      context.listing = null;
+      result.paused = false;
       break;
     }
     if (entry.directory) {
@@ -667,14 +683,7 @@ function scanChunkSync({ distDir, baseUrl, owned, paused }, dirs) {
     const urlPath = distFileToUrlPath(file, distDir);
     if (urlPath === null || !owned.has(localeOfPath(urlPath))) continue;
     result.pagesScanned++;
-    let head;
-    try {
-      head = readHeadOrAllSync(file);
-    } catch {
-      result.unreadable.push(file);
-      continue;
-    }
-    const page = classifyHreflangPage(head, urlPath, { baseUrl });
+    const page = classifyHreflangPage(readHeadOrAllSync(file), urlPath, { baseUrl });
     bump(result.pagesByReason, page.reason);
     if (page.eligible && !entry.shadowed) result.entries.push([urlPath, page.clusterKey]);
     if (!page.hasHreflang) continue;
@@ -682,12 +691,11 @@ function scanChunkSync({ distDir, baseUrl, owned, paused }, dirs) {
     result.withHreflang.push({ file, urlPath, pageOnlyStrip });
     if (entry.shadowed) result.shadowed.push(file);
   }
-  result.paused = paused.length;
   return result;
 }
 
 function serveScanWorker({ distDir, baseUrl, ownedLocales }) {
-  const context = { distDir, baseUrl, owned: new Set(ownedLocales), paused: [] };
+  const context = { distDir, baseUrl, owned: new Set(ownedLocales), listing: null };
   parentPort.on('message', (dirs) => {
     try {
       parentPort.postMessage({ result: scanChunkSync(context, dirs) });
@@ -698,14 +706,25 @@ function serveScanWorker({ distDir, baseUrl, ownedLocales }) {
 }
 
 /**
- * Scan `distDir` with `workers` threads, handing each chunk to `onResult`.
- * Directories still to read are taken from the END of the list, and a paused
- * listing goes on only when the list runs low: the list holds a few chunks,
- * never a whole section. No page list is kept.
+ * Scan `distDir` with `workers` threads and return what they found; a failed
+ * worker rejects and nothing of the scan is kept. Directories still to read are
+ * taken from the END of the list. A worker with a paused listing gets nothing
+ * else until it is over, so it has one directory open at most, and it waits
+ * while the list is long unless no other worker is busy.
  */
-async function scanInWorkers({ distDir, baseUrl, ownedLocales, workers, onResult }) {
+async function scanInWorkers({ distDir, baseUrl, ownedLocales, workers, detail }) {
+  const found = {
+    current: new Map(MANIFEST_LOCALES.map((l) => [l, new Map()])),
+    pagesScanned: 0,
+    pagesByReason: {},
+    withHreflang: [],
+    shadowed: [],
+  };
+  // Read when an isolate starts: this thread keeps the heap it already has.
+  v8.setFlagsFromString('--max-old-space-size=0');
   const pending = [distDir];
   let inFlight = 0;
+  let pausedListings = 0;
   let failure = null;
   let wake = [];
   const wakeAll = () => {
@@ -715,27 +734,41 @@ async function scanInWorkers({ distDir, baseUrl, ownedLocales, workers, onResult
   };
   const lane = async () => {
     let worker = null;
-    let paused = 0;
+    let paused = false;
     try {
       while (failure === null) {
-        const resume = paused > 0 && pending.length < SCAN_CHUNK_ENTRIES;
-        if (!resume && pending.length === 0) {
-          if (inFlight === 0) return;
+        if (inFlight === 0 && pending.length === 0 && !paused) return;
+        if (paused ? pending.length >= SCAN_PENDING_DIRS && inFlight > 0 : pending.length === 0) {
           await new Promise((resolve) => wake.push(resolve));
           continue;
         }
-        const batch = resume ? null : pending.splice(-SCAN_BATCH_DIRS);
+        const batch = paused ? null : pending.splice(-SCAN_BATCH_DIRS);
         inFlight++;
         try {
-          worker ??= new Worker(new URL(import.meta.url), {
-            execArgv: [],
-            resourceLimits: SCAN_WORKER_LIMITS,
-            workerData: { role: SCAN_WORKER_ROLE, distDir, baseUrl, ownedLocales },
-          });
+          if (worker === null) {
+            worker = new Worker(new URL(import.meta.url), {
+              execArgv: [],
+              resourceLimits: SCAN_WORKER_LIMITS,
+              workerData: { role: SCAN_WORKER_ROLE, distDir, baseUrl, ownedLocales },
+            });
+            // Also heard between two batches, when runInWorker is not listening.
+            worker.on('error', (error) => {
+              failure ??= { error };
+              wakeAll();
+            });
+          }
           const result = await runInWorker(worker, batch);
+          pausedListings += Number(result.paused) - Number(paused);
           paused = result.paused;
           for (const dir of result.dirs) pending.push(dir);
-          onResult(result);
+          detail.workerHeapLimitMB = Math.max(detail.workerHeapLimitMB, Math.round(result.heapLimit / 1024 / 1024));
+          detail.maxPausedListings = Math.max(detail.maxPausedListings, pausedListings);
+          detail.maxPendingDirs = Math.max(detail.maxPendingDirs, pending.length);
+          found.pagesScanned += result.pagesScanned;
+          for (const [reason, count] of Object.entries(result.pagesByReason)) bump(found.pagesByReason, reason, count);
+          for (const [urlPath, clusterKey] of result.entries) found.current.get(localeOfPath(urlPath)).set(urlPath, clusterKey);
+          for (const item of result.withHreflang) found.withHreflang.push(item);
+          for (const file of result.shadowed) found.shadowed.push(file);
         } finally {
           inFlight--;
         }
@@ -750,6 +783,7 @@ async function scanInWorkers({ distDir, baseUrl, ownedLocales, workers, onResult
   };
   await Promise.all(Array.from({ length: workers }, lane));
   if (failure !== null) throw failure.error;
+  return found;
 }
 
 /**
@@ -895,25 +929,21 @@ export async function runHreflangIndexManifest({
   // Pages whose block cannot be decided in pass 1 and are read again in pass 2.
   let deferred = [];
   const parallelScan = manifestOnly && prepassCache !== 'reused' ? normaliseWorkers(scanWorkers, HREFLANG_SCAN_WORKERS) : 0;
+  let scanDetail = null;
+  let scanned = null;
   if (parallelScan > 0) {
-    await scanInWorkers({
-      distDir,
-      baseUrl,
-      ownedLocales: [...owned],
-      workers: parallelScan,
-      onResult: (result) => {
-        pagesScanned += result.pagesScanned;
-        for (const [reason, count] of Object.entries(result.pagesByReason)) bump(pagesByReason, reason, count);
-        for (const [urlPath, clusterKey] of result.entries) current.get(localeOfPath(urlPath)).set(urlPath, clusterKey);
-        for (const item of result.withHreflang) withHreflang.push(item);
-        for (const file of result.shadowed) shadowed.add(file);
-        for (const file of result.unreadable) readFailures.push(file);
-      },
-    });
-    if (readFailures.length > 0) {
-      throw new Error(`${readFailures.length} HTML file(s) unreadable, first: ${readFailures[0]}`);
+    scanDetail = { workers: parallelScan, workerHeapLimitMB: 0, maxPausedListings: 0, maxPendingDirs: 0, fallback: null };
+    try {
+      scanned = await scanInWorkers({ distDir, baseUrl, ownedLocales: [...owned], workers: parallelScan, detail: scanDetail });
+    } catch (error) {
+      scanDetail.fallback = (error instanceof Error ? error.message : String(error)).replace(/\s+/g, ' ');
+      log(`::warning title=hreflang scan workers failed::${scanDetail.fallback}; scanning dist again on one thread`);
     }
     phaseMs.scan = elapsed();
+  }
+  if (scanned !== null) {
+    ({ current, pagesScanned, pagesByReason, withHreflang } = scanned);
+    for (const file of scanned.shadowed) shadowed.add(file);
   } else if (prepassCache !== 'reused') {
     files = [];
     for (const file of walkHtml(distDir, shadowed)) {
@@ -1077,6 +1107,7 @@ export async function runHreflangIndexManifest({
     },
     phaseMs,
     writeDetail,
+    scanDetail,
     memoryMB: { heapUsed: Math.round(memory.heapUsed / 1048576), rss: Math.round(memory.rss / 1048576) },
   };
   log(`[hreflang-index-manifest] ${JSON.stringify(summary)}`);
