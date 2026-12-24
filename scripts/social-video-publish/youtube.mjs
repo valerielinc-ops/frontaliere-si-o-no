@@ -116,8 +116,10 @@ export function youtubeShorts({ token, checkpointKey, fetchImpl = fetch, wait = 
       if (![200, 201].includes(result.status)) break;
       const video = await result.json().catch(() => null);
       if (!VIDEO_ID.test(video?.id ?? '')) break;
-      // The API leaves the field out when it is false (seen on 2026-12-24): absent means «not synthetic».
-      const disclosureVerified = (video.status?.containsSyntheticMedia ?? false) === caption.status.containsSyntheticMedia;
+      // The API leaves the field out when it is false (seen on 2026-12-24): absent means «not synthetic», but only
+      // inside a status block — a response without it confirms nothing.
+      const disclosureVerified = typeof video.status === 'object' && video.status !== null
+        && (video.status.containsSyntheticMedia ?? false) === caption.status.containsSyntheticMedia;
       const proof = { nativePostId: video.id, disclosureVerified, youtubeMetadataHash: metadataHash(caption.snippet) };
       await checkpoint({ ...proof, youtubeSession: null }, { stage: 'publication-started' });
       return reconcile(proof);

@@ -102,6 +102,24 @@ describe('Shorts', () => {
     expect(fetchImpl.mock.calls[3][1]?.redirect).toBe('manual');
   });
 
+  it('non dà per verificata la disclosure se la risposta non ha il blocco status', async () => {
+    const fetchImpl = fetchSequence(channel(), insert(), new Response(null, { status: 503 }),
+      new Response(null, { status: 308, headers: { range: 'bytes=0-1', location } }), Response.json({ id: videoId }, { status: 201 }), listed());
+    const checkpoint = vi.fn();
+    const adapter = youtubeShorts({ token: 'fixture', checkpointKey, fetchImpl, wait: async () => {} });
+    await expect(adapter.create({ mode: 'live', bytes, caption, checkpoint, video }))
+      .rejects.toThrow('da verificare in Studio');
+    expect(fetchImpl.mock.calls.slice(2, 5).map(([url, init]) => [
+      String(url), (init?.headers as Record<string, string>)['Content-Range'],
+    ])).toEqual([[location, 'bytes 0-4/5'], [location, 'bytes */5'], [location, 'bytes 2-4/5']]);
+    const saved = checkpoint.mock.calls[0][0];
+    expect(saved).toMatchObject({ stage: 'youtube-upload-prepared', youtubeSession: { alg: 'aes-256-gcm' } });
+    expect(JSON.stringify(saved)).not.toContain(location);
+    expect(checkpoint.mock.calls[1]).toEqual([{ stage: 'publication-started' }, { stage: 'youtube-upload-prepared' }]);
+    expect(checkpoint.mock.calls[2][0]).toMatchObject({ nativePostId: videoId, disclosureVerified: false, youtubeSession: null });
+    expect(fetchImpl.mock.calls[3][1]?.redirect).toBe('manual');
+  });
+
   it('se perde la sessione, il tentativo successivo non apre un altro insert', async () => {
     const fetchImpl = fetchSequence(channel(), insert(), new Response(null, { status: 404 }), channel(), new Response(null, { status: 404 }));
     const adapter = youtubeShorts({ token: 'fixture', checkpointKey, fetchImpl });
