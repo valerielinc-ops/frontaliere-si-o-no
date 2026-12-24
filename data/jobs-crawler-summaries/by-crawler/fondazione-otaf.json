@@ -1,7 +1,7 @@
 {
   "key": "fondazione-otaf",
   "label": "Fondazione OTAF",
-  "generatedAt": "2026-12-23T21:57:19.657Z",
+  "generatedAt": "2026-12-24T09:15:11.347Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 10921,
-  "avgDurationMs": 10921,
+  "unchangedCount": 0,
+  "durationMs": 10833,
+  "avgDurationMs": 10833,
   "durationHistory": [
-    10921
+    10833
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "fondazione-otaf-e78b4a6183734b79",
       "slug": "educatore-trice-per-il-laboratorio-di-falegnameria-di-sorengo-fondazione-otaf-sorengo",
@@ -42,7 +40,7 @@
       "applyUrl": "https://www.otaf.ch/images/pdf/Annuncio_educatore_falegnameria_2.pdf",
       "source": "fondazione-otaf-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T21:57:10.598Z",
+      "crawledAt": "2026-12-24T09:15:02.513Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
@@ -50,7 +48,7 @@
       "firstSeenAt": "2026-12-19T09:24:04.462Z",
       "experienceLevel": "mid",
       "salaryMin": 49500,
-      "salaryMax": 75000,
+      "salaryMax": 74500,
       "currency": "CHF",
       "salarySource": "estimated",
       "employmentType": "FULL_TIME",
@@ -68,5 +66,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }
