@@ -12547,11 +12547,10 @@ const JobBoard: React.FC<JobBoardProps> = ({
 
  return (
  <div className="space-y-6">
- {/* Breadcrumb + top leaderboard share one row, as on the static page: the
-     trail keeps its natural width (its canton level goes back to the list),
-     the desktop banner fills the rest of the row. Banner is lg+ only; on
-     mobile the row collapses to just the trail. Auto Ads stay untouched —
-     additional manual display unit. */}
+ {/* Breadcrumb on its own row, as on the static page (its canton level goes
+     back to the list); the desktop top leaderboard takes the full row below.
+     Banner is lg+ only; on mobile only the trail shows. Auto Ads stay
+     untouched — additional manual display unit. */}
  <JobDetailBreadcrumbs locale={locale} job={selectedJob} title={selectedJobTitle} onSectionClick={backToList}>
  {isDesktopLg && (
  <AdSenseBanner

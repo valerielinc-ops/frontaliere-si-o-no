@@ -42,6 +42,24 @@ describe('JobDetailBreadcrumbs', () => {
     expect(onSectionClick).toHaveBeenCalledTimes(1);
   });
 
+  // The top banner is an ad slot: the trail must never take width from it.
+  it('gives the banner a row of its own, in the app and on the static page', () => {
+    render(
+      <JobDetailBreadcrumbs locale="it" job={{ canton: 'TI', location: 'Mendrisio' }} title="x" onSectionClick={() => {}}>
+        <div data-testid="banner" />
+      </JobDetailBreadcrumbs>,
+    );
+    const nav = screen.getByRole('navigation', { name: 'breadcrumb' });
+    const bannerRow = screen.getByTestId('banner').parentElement!;
+    expect(nav.nextElementSibling).toBe(bannerRow);
+    expect(bannerRow.contains(nav)).toBe(false);
+    for (const file of ['index.css', 'build-plugins/shared/criticalCss.ts']) {
+      const css = fs.readFileSync(file, 'utf-8');
+      expect(css, file).toMatch(/\.job-detail-top-row\s*\{[^}]*flex-direction:\s*column/);
+      expect(css, file).not.toMatch(/\.job-detail-top-row \.bn\s*\{[^}]*max-width/);
+    }
+  });
+
   // The generator's own lines, run as they are: a change there turns this red.
   it('builds the trail of the static page for every canton and language', () => {
     const source = fs.readFileSync('build-plugins/jobsSeoPagesPlugin.ts', 'utf-8');

@@ -8,13 +8,14 @@ interface JobDetailBreadcrumbsProps {
  title: string;
  /** In-app navigation for the canton section level (the way back to the list). */
  onSectionClick: () => void;
- /** Fills the rest of the row; defaults to the space the static page keeps there. */
+ /** The banner row under the trail; defaults to the space the static page keeps there. */
  children?: ReactNode;
 }
 
 /**
- * Top row of the job detail: the same trail, markup and row geometry as the
- * static page (`jobsSeoPagesPlugin`), so taking over the page moves nothing.
+ * Top of the job detail: the trail on its own row, the banner row below at full
+ * width, with the markup and styles of the static page (`jobsSeoPagesPlugin`),
+ * so taking over the page moves nothing.
  */
 export function JobDetailBreadcrumbs({ locale, job, title, onSectionClick, children }: JobDetailBreadcrumbsProps) {
  const openSection = (e: MouseEvent<HTMLAnchorElement>) => {
@@ -34,7 +35,7 @@ export function JobDetailBreadcrumbs({ locale, job, title, onSectionClick, child
     ))}
     <span aria-current="page">{title}</span>
    </nav>
-   {children || <div className="job-detail-top-banner-reserve" aria-hidden="true" />}
+   {children ? <div className="flex">{children}</div> : <div className="job-detail-top-banner-reserve" aria-hidden="true" />}
   </div>
  );
 }
