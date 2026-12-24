@@ -1,7 +1,7 @@
 {
   "crawlerKey": "cseb",
-  "assembledAt": "2026-12-24T09:26:52.567Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-24T21:45:38.250Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
       "id": "cseb-bf1218661cbc",
@@ -34,7 +34,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/87fe3b9c-6d4b-d181-24b6-1f94f6336e07",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.612Z",
+      "crawledAt": "2026-12-24T21:45:24.535Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -57,23 +57,23 @@
       "pensumMax": 100,
       "pensum": "80 - 100%",
       "contactPerson": "Corsina Feuerstein Betschart",
+      "previousSlugs": [
+        "direktor-in-bogn-engiadina-80-100-cseb-ch"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "direktor-in-bogn-engiadina-80-100-cseb-ch"
-        ],
         "it": [
           "direktor-in-bogn-engiadina-80-100-cseb-ch"
         ],
         "en": [
           "direktor-in-bogn-engiadina-80-100-cseb-ch"
         ],
+        "de": [
+          "direktor-in-bogn-engiadina-80-100-cseb-ch"
+        ],
         "fr": [
           "direktor-in-bogn-engiadina-80-100-cseb-ch"
         ]
       },
-      "previousSlugs": [
-        "direktor-in-bogn-engiadina-80-100-cseb-ch"
-      ],
       "firstSeenAt": "2026-12-21T23:38:14.098Z",
       "salaryMin": 109000,
       "salaryMax": 155000,
@@ -90,7 +90,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T09:26:46.612Z",
+      "validThrough": "2027-03-21T21:45:24.535Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -124,7 +124,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/dcf0d698-623e-3497-c50c-dc4a51ca5cad",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.609Z",
+      "crawledAt": "2026-12-24T21:45:24.533Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -177,10 +177,12 @@
       "pensumMax": 60,
       "pensum": "40 - 60%",
       "contactPerson": "Corsina Feuerstein Betschart",
+      "previousSlugs": [
+        "mitarbeiter-in-haushilfe-in-der-spitex-40-60-cseb-ch",
+        "personale-domestico-presso-spitex-40-60-center-da-sanadad-engiadina-bassa-scuol",
+        "home-care-assistant-in-spitex-40-60-center-da-sanadad-engiadina-bassa-scuol"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "mitarbeiter-in-haushilfe-in-der-spitex-40-60-cseb-ch"
-        ],
         "it": [
           "mitarbeiter-in-haushilfe-in-der-spitex-40-60-cseb-ch",
           "personale-domestico-presso-spitex-40-60-center-da-sanadad-engiadina-bassa-scuol"
@@ -189,15 +191,13 @@
           "home-care-assistant-in-spitex-40-60-center-da-sanadad-engiadina-bassa-scuol",
           "mitarbeiter-in-haushilfe-in-der-spitex-40-60-cseb-ch"
         ],
+        "de": [
+          "mitarbeiter-in-haushilfe-in-der-spitex-40-60-cseb-ch"
+        ],
         "fr": [
           "mitarbeiter-in-haushilfe-in-der-spitex-40-60-cseb-ch"
         ]
       },
-      "previousSlugs": [
-        "mitarbeiter-in-haushilfe-in-der-spitex-40-60-cseb-ch",
-        "personale-domestico-presso-spitex-40-60-center-da-sanadad-engiadina-bassa-scuol",
-        "home-care-assistant-in-spitex-40-60-center-da-sanadad-engiadina-bassa-scuol"
-      ],
       "firstSeenAt": "2026-12-15T11:05:46.233Z",
       "salaryMin": 48600,
       "salaryMax": 68700,
@@ -214,7 +214,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T09:26:46.609Z",
+      "validThrough": "2027-03-14T21:45:24.533Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -248,7 +248,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/4bff1817-4362-0a50-8aac-290f65c2c29a",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.608Z",
+      "crawledAt": "2026-12-24T21:45:24.531Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -302,23 +302,23 @@
       "pensumMax": 70,
       "pensum": "70%",
       "contactPerson": "Corsina Feuerstein Betschart",
+      "previousSlugs": [
+        "psychologen-in-70-clinica-curativa-cseb-ch"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "psychologen-in-70-clinica-curativa-cseb-ch"
-        ],
         "it": [
           "psychologen-in-70-clinica-curativa-cseb-ch"
         ],
         "en": [
           "psychologen-in-70-clinica-curativa-cseb-ch"
         ],
+        "de": [
+          "psychologen-in-70-clinica-curativa-cseb-ch"
+        ],
         "fr": [
           "psychologen-in-70-clinica-curativa-cseb-ch"
         ]
       },
-      "previousSlugs": [
-        "psychologen-in-70-clinica-curativa-cseb-ch"
-      ],
       "firstSeenAt": "2026-12-15T11:05:46.230Z",
       "salaryMin": 56700,
       "salaryMax": 80200,
@@ -335,7 +335,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T09:26:46.608Z",
+      "validThrough": "2027-03-11T21:45:24.531Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -369,7 +369,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/83d87eb4-3acc-86af-0636-ef3cdee84024",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.606Z",
+      "crawledAt": "2026-12-24T21:45:24.530Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -431,7 +431,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T09:26:46.606Z",
+      "validThrough": "2027-01-28T21:45:24.530Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -465,7 +465,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/a9ca581b-8d0a-0482-de04-bf3dc66b811a",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.604Z",
+      "crawledAt": "2026-12-24T21:45:24.528Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -525,7 +525,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:26:46.604Z",
+      "validThrough": "2027-01-23T21:45:24.528Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -559,7 +559,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/483a1989-909c-f906-1dee-ab44b41e4e1a",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.602Z",
+      "crawledAt": "2026-12-24T21:45:24.527Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -612,7 +612,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:26:46.602Z",
+      "validThrough": "2027-01-23T21:45:24.527Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -646,7 +646,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/0cff7fb9-949b-90f2-ec4e-0c777297d67b",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.600Z",
+      "crawledAt": "2026-12-24T21:45:24.525Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -699,7 +699,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:26:46.600Z",
+      "validThrough": "2027-01-23T21:45:24.525Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -733,7 +733,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/503105ab-ee65-b500-19e8-988c5592f6c5",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.599Z",
+      "crawledAt": "2026-12-24T21:45:24.524Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -795,7 +795,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:26:46.599Z",
+      "validThrough": "2027-01-23T21:45:24.524Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -829,7 +829,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/439cb41c-0371-94c9-6c59-909203c12844",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.597Z",
+      "crawledAt": "2026-12-24T21:45:24.522Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -889,7 +889,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:26:46.597Z",
+      "validThrough": "2027-01-23T21:45:24.522Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -923,7 +923,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/08090cea-a5af-e391-1b01-d1e40cf402a3",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.595Z",
+      "crawledAt": "2026-12-24T21:45:24.521Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -988,7 +988,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:26:46.595Z",
+      "validThrough": "2027-01-23T21:45:24.521Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1022,7 +1022,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/0aae7b8e-6401-ca9e-3f64-552a05cd547d",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.593Z",
+      "crawledAt": "2026-12-24T21:45:24.519Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -1170,7 +1170,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:26:46.593Z",
+      "validThrough": "2027-01-23T21:45:24.519Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1204,7 +1204,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/18e63da7-2e49-eb9c-601d-b22238e3ef49",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.592Z",
+      "crawledAt": "2026-12-24T21:45:24.517Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -1354,7 +1354,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:26:46.592Z",
+      "validThrough": "2027-01-23T21:45:24.517Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1388,7 +1388,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/14b338b2-6622-bade-427a-7760f0bba7f7",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.590Z",
+      "crawledAt": "2026-12-24T21:45:24.516Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -1492,8 +1492,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "assistent-in-gesundheit-und-soziales-pflegehelfer-in-srk-oder-sozialbetreuer-in-50-90-cseb",
-          "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-center-da-sanadad-engiadina-bassa-4553dd59",
           "apprendistato-come-impiegata-impiegato-di-commercio-cfp-center-da-sanadad-engiadina-bassa-scuol-8e51cce4",
           "assistente-sanitario-pj-anno-center-da-sanadad-engiadina-bassa-scuol-5f9c81e2",
           "medico-ginecologo-e-ostetrico-senior-25-50-center-da-sanadad-engiadina-bassa-scuol-0c6721ac",
@@ -1511,7 +1509,9 @@
           "candidatura-spontanea-per-professioni-infermieristiche-assistenza-a-lungo-termine-center-d-2ff53524",
           "analista-biomedico-in-hf-med-techn-assistente-di-laboratorio-in-mtla-80-100-center-da-sanadad-engiadina-bassa-15d99a50",
           "assistente-sanitaria-e-sociale-assistente-infermieristico-srk-o-assistente-sociale-50-90-center-da-sanadad-2216afb0",
-          "assistente-sanitaria-e-sociale-assistente-infermieristico-srk-o-assistente-sociale-50-90-center-da-sanadad-e741f2c6"
+          "assistente-sanitaria-e-sociale-assistente-infermieristico-srk-o-assistente-sociale-50-90-center-da-sanadad-e741f2c6",
+          "assistent-in-gesundheit-und-soziales-pflegehelfer-in-srk-oder-sozialbetreuer-in-50-90-cseb",
+          "biomedizinische-analytiker-in-hf-med-techn-laborassistent-in-mtla-80-100-center-da-sanadad-engiadina-bassa-4553dd59"
         ],
         "en": [
           "assistent-in-gesundheit-und-soziales-pflegehelfer-in-srk-oder-sozialbetreuer-in-50-90-cseb"
@@ -1540,7 +1540,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:26:46.590Z",
+      "validThrough": "2027-01-23T21:45:24.516Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1574,7 +1574,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/a356d4be-f8e0-8a97-0c2c-121cd5f89c14",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.588Z",
+      "crawledAt": "2026-12-24T21:45:24.514Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -1728,7 +1728,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:26:46.588Z",
+      "validThrough": "2027-01-23T21:45:24.514Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1762,7 +1762,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/9789088f-9f3e-b7a4-bf69-6d9c765dbea3",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.586Z",
+      "crawledAt": "2026-12-24T21:45:24.512Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -1912,7 +1912,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:26:46.586Z",
+      "validThrough": "2027-01-23T21:45:24.512Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1946,7 +1946,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/4fd73428-f73e-6f49-2855-8204b00cbdc0",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.583Z",
+      "crawledAt": "2026-12-24T21:45:24.510Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -2095,7 +2095,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:26:46.583Z",
+      "validThrough": "2027-01-23T21:45:24.510Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2129,7 +2129,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/1ef3689c-79c6-eae7-139e-1ad10eb84ac7",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.581Z",
+      "crawledAt": "2026-12-24T21:45:24.509Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -2279,7 +2279,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:26:46.581Z",
+      "validThrough": "2027-01-23T21:45:24.509Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2313,7 +2313,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/e9f51ab1-b60e-a609-9b43-ea1cde468af8",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.579Z",
+      "crawledAt": "2026-12-24T21:45:24.507Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -2465,7 +2465,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:26:46.579Z",
+      "validThrough": "2027-01-23T21:45:24.507Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2499,7 +2499,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/9b888521-c84d-59c9-4222-e9cc2d551af6",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.577Z",
+      "crawledAt": "2026-12-24T21:45:24.505Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -2653,7 +2653,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:26:46.577Z",
+      "validThrough": "2027-01-23T21:45:24.505Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2687,7 +2687,7 @@
       "url": "https://jobs.cseb.ch/job-advertisement/d9c5a048-f665-4e64-a2c7-cdd8231bac77/b572e71d-482e-bc3a-6aef-b24595f38cb4",
       "source": "Center da Sanadad Engiadina Bassa Dedicated Parser (Abacus Job Portal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:26:46.575Z",
+      "crawledAt": "2026-12-24T21:45:24.503Z",
       "addressLocality": "Scuol",
       "postalCode": "7550",
       "addressCountry": "CH",
@@ -2840,7 +2840,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:26:46.575Z",
+      "validThrough": "2027-01-23T21:45:24.503Z",
       "validThroughSource": "last-observed-window"
     }
   ]

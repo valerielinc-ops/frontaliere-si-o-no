@@ -1,19 +1,21 @@
 {
   "key": "rapelli",
   "label": "Rapelli",
-  "generatedAt": "2026-12-24T09:22:09.363Z",
+  "generatedAt": "2026-12-24T21:41:03.496Z",
   "total": 8,
   "newCount": 0,
-  "updatedCount": 8,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 4564,
-  "avgDurationMs": 4564,
+  "unchangedCount": 8,
+  "durationMs": 3789,
+  "avgDurationMs": 3789,
   "durationHistory": [
-    4564
+    3789
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "rapelli-87fe81bd50f8",
       "slug": "key-account-manager-retail-100-rapelli-stabio",
@@ -35,7 +37,7 @@
       "applyUrl": "https://careers.orior.ch/job/Stabio-Key-Account-Manager-Retail-%28100%29-TI/1452134233/",
       "source": "Rapelli Dedicated Parser (ORIOR Careers)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-24T09:22:05.207Z",
+      "crawledAt": "2026-12-24T21:41:00.047Z",
       "datePosted": "",
       "postingDateSource": "unknown",
       "firstSeenAt": "2026-10-28T20:25:33.795Z",
@@ -46,7 +48,7 @@
       "addressRegion": "TI",
       "streetAddress": "Stabio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T09:22:05.207Z",
+      "validThrough": "2027-01-26T21:41:00.047Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -77,7 +79,7 @@
       "applyUrl": "https://careers.orior.ch/job/Stabio-Collaboratricecollaboratore-Spedizione-%28100%29-TI/1390401733/",
       "source": "Rapelli Dedicated Parser (ORIOR Careers)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-24T09:22:05.113Z",
+      "crawledAt": "2026-12-24T21:40:59.923Z",
       "datePosted": "",
       "postingDateSource": "unknown",
       "firstSeenAt": "2026-10-28T20:25:36.250Z",
@@ -89,7 +91,7 @@
       "addressRegion": "TI",
       "streetAddress": "Stabio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T09:22:05.113Z",
+      "validThrough": "2027-01-26T21:40:59.923Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -120,7 +122,7 @@
       "applyUrl": "https://careers.orior.ch/job/Stabio-Tecnologo-Alimentare-%28100%29-TI/1375846933/",
       "source": "Rapelli Dedicated Parser (ORIOR Careers)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-24T09:22:04.957Z",
+      "crawledAt": "2026-12-24T21:40:59.817Z",
       "datePosted": "",
       "postingDateSource": "unknown",
       "firstSeenAt": "2026-10-28T20:25:35.901Z",
@@ -132,7 +134,7 @@
       "addressRegion": "TI",
       "streetAddress": "Stabio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T09:22:04.957Z",
+      "validThrough": "2027-01-26T21:40:59.817Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -163,7 +165,7 @@
       "applyUrl": "https://careers.orior.ch/job/Stabio-Digital-Order-&-EDI-Specialist-%2850-80%29-TI/1389772533/",
       "source": "Rapelli Dedicated Parser (ORIOR Careers)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-24T09:22:04.873Z",
+      "crawledAt": "2026-12-24T21:40:59.728Z",
       "datePosted": "",
       "postingDateSource": "unknown",
       "firstSeenAt": "2026-09-08T23:33:45.493Z",
@@ -175,7 +177,7 @@
       "addressRegion": "TI",
       "streetAddress": "Stabio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:22:04.873Z",
+      "validThrough": "2027-01-23T21:40:59.728Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -206,7 +208,7 @@
       "applyUrl": "https://careers.orior.ch/job/Stabio-Collaboratore-Pulizia-%28100%29-TI/1375847433/",
       "source": "Rapelli Dedicated Parser (ORIOR Careers)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-24T09:22:04.761Z",
+      "crawledAt": "2026-12-24T21:40:59.624Z",
       "datePosted": "",
       "postingDateSource": "unknown",
       "firstSeenAt": "2026-10-05T21:44:40.325Z",
@@ -218,7 +220,7 @@
       "addressRegion": "TI",
       "streetAddress": "Stabio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:22:04.761Z",
+      "validThrough": "2027-01-23T21:40:59.624Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -249,7 +251,7 @@
       "applyUrl": "https://careers.orior.ch/job/Stabio-ManutentoreMaintenance-Technician-%28100%29-TI/1375847133/",
       "source": "Rapelli Dedicated Parser (ORIOR Careers)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-24T09:22:04.676Z",
+      "crawledAt": "2026-12-24T21:40:59.524Z",
       "datePosted": "",
       "postingDateSource": "unknown",
       "firstSeenAt": "2026-10-05T21:44:40.025Z",
@@ -261,7 +263,7 @@
       "addressRegion": "TI",
       "streetAddress": "Stabio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:22:04.676Z",
+      "validThrough": "2027-01-23T21:40:59.524Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -292,7 +294,7 @@
       "applyUrl": "https://careers.orior.ch/job/Stabio-Collaboratore-Confezionamento-Crudi-%28100%29-TI/1408373633/",
       "source": "Rapelli Dedicated Parser (ORIOR Careers)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-24T09:22:04.517Z",
+      "crawledAt": "2026-12-24T21:40:59.431Z",
       "datePosted": "",
       "postingDateSource": "unknown",
       "firstSeenAt": "2026-09-19T23:17:53.063Z",
@@ -304,7 +306,7 @@
       "addressRegion": "TI",
       "streetAddress": "Stabio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:22:04.517Z",
+      "validThrough": "2027-01-23T21:40:59.431Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -335,7 +337,7 @@
       "applyUrl": "https://careers.orior.ch/job/Stabio-Head-of-Logistics-&-Shipping-%28100%29-TI/1441755033/",
       "source": "Rapelli Dedicated Parser (ORIOR Careers)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-24T09:22:04.420Z",
+      "crawledAt": "2026-12-24T21:40:59.345Z",
       "datePosted": "",
       "postingDateSource": "unknown",
       "firstSeenAt": "2026-09-28T21:24:44.993Z",
@@ -347,7 +349,7 @@
       "addressRegion": "TI",
       "streetAddress": "Stabio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:22:04.420Z",
+      "validThrough": "2027-01-23T21:40:59.345Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -358,7 +360,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
 }
