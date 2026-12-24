@@ -8,6 +8,7 @@ import { META_DESCRIPTION_MAX_CHARS, TITLE_MAX_CHARS } from '@/build-plugins/sha
 import { ITALIAN_TAX_DEADLINES, TAX_CALENDAR_YEARS, formatDeadline } from '@/services/italianTaxDeadlines';
 import { getFaqTranslation } from '@/services/seo/faq-translations';
 import { HOWTO_TRANSLATIONS } from '@/services/seo/howto-translations';
+import { ARTICLE_TRANSLATIONS } from '@/services/seo/article-translations';
 import SEO_PAGES_METADATA from '@/services/seo/seo-pages';
 import { emitStaticPages } from './utils/emitStaticPages';
 
@@ -51,6 +52,17 @@ describe('scadenze fiscali: gli anni del calendario nei testi della pagina', () 
   });
 });
 
+describe('scadenze fiscali: titolo dei dati strutturati', () => {
+  it('ha una traduzione: la chiave è il titolo italiano di seo-pages, non quello di un articolo del corpus', () => {
+    const article = ([SEO_PAGES_METADATA.calendar.structuredData].flat() as { '@type'?: string; headline?: string }[])
+      .find((node) => node['@type'] === 'Article')!;
+    const translations = ARTICLE_TRANSLATIONS[article.headline!];
+    for (const headline of [article.headline!, translations?.en.headline, translations?.de.headline, translations?.fr.headline]) {
+      for (const year of TAX_CALENDAR_YEARS) expect(headline).toContain(String(year));
+    }
+  });
+});
+
 describe('guida alla dichiarazione: modello e date nelle traduzioni', () => {
   const GUIDES = ['Compilare la Dichiarazione dei Redditi da Frontaliere', 'Compilare la Dichiarazione dei Redditi in Italia da Frontaliere'];
 
@@ -61,6 +73,19 @@ describe('guida alla dichiarazione: modello e date nelle traduzioni', () => {
       expect(text, locale).toContain('G4');
       for (const date of [modello730, redditiPF]) expect(text, locale).toContain(formatDeadline(date, locale).replace(' 2026', ''));
       expect(text, locale).not.toMatch(/30[/.]0[69]|3[ .,]200 ?EUR|EUR 3,200/);
+    }
+  });
+
+  it.each(GUIDES)('%s: il passo sulla compilazione non rimanda al quadro RW, in quattro lingue', (guide) => {
+    type Step = { text: string };
+    const italian = Object.values(SEO_PAGES_METADATA)
+      .flatMap((page) => [page.structuredData ?? []].flat() as { '@type'?: string; name?: string; step?: Step[] }[])
+      .find((node) => node['@type'] === 'HowTo' && node.name === guide)!.step!;
+    const guides = [italian, ...(['en', 'de', 'fr'] as const).map((locale) => HOWTO_TRANSLATIONS[guide][locale].steps)];
+    for (const steps of guides) {
+      const last = steps.at(-1)!.text;
+      expect(last).toMatch(/\bRC\b.*\bCE\b/);
+      expect(last).not.toMatch(/\bRW\b/);
     }
   });
 

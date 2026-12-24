@@ -141,7 +141,7 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  { name: "Gather documents", text: "Gather the documents you need: Swiss salary certificate (Lohnausweis), pension fund certificate, pillar 3a certificate, receipts for medical expenses, transport pass, health insurance certificate and Certificazione Unica." },
  { name: "Calculate deductions", text: "Keep the Italian return and the Swiss procedure apart. Check which deductions apply to your status and which documents you need. Cross-border workers under the Agreement cannot use subsequent ordinary assessment to deduct pillar 3a." },
  { name: "2026 tax deadlines", text: "Deadlines in 2026: Certificazione Unica by 16 March, pre-filled return online from 30 April, form 730 by 30 September, form Redditi Persone fisiche by 2 November, second IRPEF advance by 30 November." },
- { name: "Complete and submit", text: "In form 730, enter the salary in section C with code 4 and the credit for Swiss tax in line G4. In form Redditi Persone fisiche, use section RC, section CE and, if you have to declare the Swiss account, section RW." }
+ { name: "Complete and submit", text: "In form 730, enter the salary in section C with code 4 and the credit for Swiss tax in line G4. In form Redditi Persone fisiche, use sections RC and CE." }
  ]
  },
  de: {
@@ -152,7 +152,7 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  { name: "Unterlagen sammeln", text: "Sammeln Sie die nötigen Unterlagen: Lohnausweis, Pensionskassenausweis, Bescheinigung der Säule 3a, Belege für Arztkosten, Abonnement für den Arbeitsweg, Krankenversicherungsnachweis und Certificazione Unica." },
  { name: "Abzüge berechnen", text: "Trennen Sie die italienische Erklärung vom Schweizer Verfahren. Prüfen Sie, welche Abzüge für Ihren Status gelten und welche Belege nötig sind. Grenzgänger im Sinne des Abkommens können keine nachträgliche ordentliche Veranlagung beantragen, um die Säule 3a abzuziehen." },
  { name: "Steuerfristen 2026", text: "Fristen 2026: Certificazione Unica bis 16. März, vorausgefüllte Erklärung online ab 30. April, Formular 730 bis 30. September, Formular Redditi Persone fisiche bis 2. November, zweite IRPEF-Vorauszahlung bis 30. November." },
- { name: "Ausfüllen und einreichen", text: "Im Formular 730 tragen Sie den Lohn in Abschnitt C mit Code 4 und die Anrechnung der Schweizer Steuer in Zeile G4 ein. Im Formular Redditi Persone fisiche nutzen Sie die Abschnitte RC und CE und, falls Sie das Schweizer Konto deklarieren müssen, RW." }
+ { name: "Ausfüllen und einreichen", text: "Im Formular 730 tragen Sie den Lohn in Abschnitt C mit Code 4 und die Anrechnung der Schweizer Steuer in Zeile G4 ein. Im Formular Redditi Persone fisiche nutzen Sie die Abschnitte RC und CE." }
  ]
  },
  fr: {
@@ -163,7 +163,7 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  { name: "Rassembler les documents", text: "Rassemblez les documents nécessaires : certificat de salaire suisse (Lohnausweis), certificat de la caisse de pension, attestation du pilier 3a, justificatifs de frais médicaux, abonnement de transport, attestation d'assurance maladie et Certificazione Unica." },
  { name: "Calculer les déductions", text: "Distinguez la déclaration italienne de la procédure suisse. Vérifiez les déductions admises pour votre statut et les documents demandés. Les frontaliers au sens de l'Accord ne peuvent pas déduire le pilier 3a par la taxation ordinaire ultérieure." },
  { name: "Délais fiscaux 2026", text: "Échéances de 2026 : Certificazione Unica jusqu'au 16 mars, déclaration préremplie en ligne dès le 30 avril, formulaire 730 jusqu'au 30 septembre, formulaire Redditi Persone fisiche jusqu'au 2 novembre, deuxième acompte IRPEF jusqu'au 30 novembre." },
- { name: "Remplir et envoyer", text: "Dans le formulaire 730, indiquez le salaire dans le cadre C avec le code 4 et le crédit pour l'impôt suisse à la ligne G4. Dans le formulaire Redditi Persone fisiche, utilisez les cadres RC et CE et, si vous devez déclarer le compte suisse, le cadre RW." }
+ { name: "Remplir et envoyer", text: "Dans le formulaire 730, indiquez le salaire dans le cadre C avec le code 4 et le crédit pour l'impôt suisse à la ligne G4. Dans le formulaire Redditi Persone fisiche, utilisez les cadres RC et CE." }
  ]
  }
  },
@@ -177,7 +177,7 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  { name: "Check your tax regime", text: "Check the transitional regime in Article 9 of the 2020 Agreement and, separately, the Italian €10,000 allowance in Article 4 of Law 83/2023. The hiring date alone does not decide the regime." },
  { name: "Gather documents", text: "Swiss salary certificate (Lohnausweis), Certificazione Unica, pension fund certificate, receipts for medical and transport expenses." },
  { name: "Calculate deductions", text: "Use the instructions for the Italian form to check which contributions and expenses you can deduct. Do not carry the Swiss deduction limits over into the Italian return." },
- { name: "Complete and submit", text: "In form 730 use section C and line G4; in form Redditi Persone fisiche use sections RC, CE and, if needed, RW. In 2026 form 730 was due by 30 September and form Redditi by 2 November." }
+ { name: "Complete and submit", text: "In form 730 use section C and line G4; in form Redditi Persone fisiche use sections RC and CE. In 2026 form 730 was due by 30 September and form Redditi by 2 November." }
  ]
  },
  de: {
@@ -187,7 +187,7 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  { name: "Steuerstatus prüfen", text: "Prüfen Sie die Übergangsregelung in Artikel 9 des Abkommens von 2020 und getrennt davon den italienischen Freibetrag von 10'000 Euro in Artikel 4 des Gesetzes 83/2023. Das Einstellungsdatum allein entscheidet nicht." },
  { name: "Unterlagen sammeln", text: "Lohnausweis, Certificazione Unica, Pensionskassenausweis, Belege für Arzt- und Fahrkosten." },
  { name: "Abzüge berechnen", text: "Prüfen Sie anhand der Anleitung zum italienischen Formular, welche Beiträge und Ausgaben abziehbar sind. Übernehmen Sie die Schweizer Höchstbeträge nicht in die italienische Erklärung." },
- { name: "Ausfüllen und einreichen", text: "Im Formular 730 nutzen Sie Abschnitt C und Zeile G4, im Formular Redditi Persone fisiche die Abschnitte RC, CE und bei Bedarf RW. 2026 war das Formular 730 bis 30. September fällig, das Formular Redditi bis 2. November." }
+ { name: "Ausfüllen und einreichen", text: "Im Formular 730 nutzen Sie Abschnitt C und Zeile G4, im Formular Redditi Persone fisiche die Abschnitte RC und CE. 2026 war das Formular 730 bis 30. September fällig, das Formular Redditi bis 2. November." }
  ]
  },
  fr: {
@@ -197,7 +197,7 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  { name: "Vérifier le régime fiscal", text: "Vérifiez le régime transitoire de l'article 9 de l'Accord de 2020 et, séparément, l'abattement italien de 10 000 euros prévu par l'article 4 de la loi 83/2023. La date d'embauche ne détermine pas à elle seule le régime." },
  { name: "Rassembler les documents", text: "Certificat de salaire suisse (Lohnausweis), Certificazione Unica, certificat de la caisse de pension, justificatifs de frais médicaux et de transport." },
  { name: "Calculer les déductions", text: "Vérifiez dans les instructions du formulaire italien quelles cotisations et dépenses sont déductibles. Ne reportez pas dans la déclaration italienne les plafonds de déduction suisses." },
- { name: "Remplir et envoyer", text: "Dans le formulaire 730, utilisez le cadre C et la ligne G4 ; dans le formulaire Redditi Persone fisiche, les cadres RC, CE et, si nécessaire, RW. En 2026, le 730 était à envoyer jusqu'au 30 septembre et le formulaire Redditi jusqu'au 2 novembre." }
+ { name: "Remplir et envoyer", text: "Dans le formulaire 730, utilisez le cadre C et la ligne G4 ; dans le formulaire Redditi Persone fisiche, les cadres RC et CE. En 2026, le 730 était à envoyer jusqu'au 30 septembre et le formulaire Redditi jusqu'au 2 novembre." }
  ]
  }
  },

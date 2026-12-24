@@ -3909,7 +3909,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "HowToStep",
  "position": 5,
  "name": "Compilazione e invio",
- "text": "Nel modello 730 indica lo stipendio nel quadro C con il codice 4 e il credito per l'imposta svizzera nel rigo G4. Nel modello Redditi Persone fisiche usa il quadro RC, il quadro CE e, se devi dichiarare il conto svizzero, il quadro RW.",
+ "text": "Nel modello 730 indica lo stipendio nel quadro C con il codice 4 e il credito per l'imposta svizzera nel rigo G4. Nel modello Redditi Persone fisiche usa i quadri RC e CE.",
  "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi/`
  }
  ]
@@ -3983,7 +3983,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  { "@type": "HowToStep", "position": 1, "name": "Verifica regime fiscale", "text": "Controlla il regime transitorio previsto dall'articolo 9 dell'accordo del 2020 e, separatamente, l'eventuale deduzione italiana di 10.000 € prevista dall'articolo 4 della legge 83/2023. La data di assunzione da sola non determina il regime.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-italia/` },
  { "@type": "HowToStep", "position": 2, "name": "Raccogli documenti", "text": "Lohnausweis, CU, attestato LPP, ricevute spese mediche e trasporti.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-italia/` },
  { "@type": "HowToStep", "position": 3, "name": "Calcola deduzioni", "text": "Verifica con le istruzioni del modello italiano quali contributi e spese sono deducibili o detraibili. Non trasferire nella dichiarazione italiana i limiti di deduzione svizzeri.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-italia/` },
- { "@type": "HowToStep", "position": 4, "name": "Compila e invia", "text": "Nel modello 730 usa il quadro C e il rigo G4; nel modello Redditi Persone fisiche i quadri RC, CE e, se serve, RW. Nel 2026 il 730 scadeva il 30 settembre, il modello Redditi il 2 novembre.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-italia/` }
+ { "@type": "HowToStep", "position": 4, "name": "Compila e invia", "text": "Nel modello 730 usa il quadro C e il rigo G4; nel modello Redditi Persone fisiche i quadri RC e CE. Nel 2026 il 730 scadeva il 30 settembre, il modello Redditi il 2 novembre.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-italia/` }
  ]
  },
  {
