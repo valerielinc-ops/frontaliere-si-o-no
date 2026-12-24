@@ -1,165 +1,84 @@
 import { useState, useMemo } from 'react';
 import { useTranslation } from '@/services/i18n';
-import { DEFAULT_EXCHANGE_RATE } from '@/constants';
+import { DEFAULT_INPUTS } from '@/constants';
+import { calculateSimulation } from '@/services/calculationService';
+import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
 import { Briefcase, TrendingUp, MapPin, Share2, ChevronRight, RotateCcw, Award } from 'lucide-react';
 import { unlockAchievement, addXp } from '@/services/gamificationService';
 
-/* ─── Salary data by sector, experience, and region (CHF gross/month) ─── */
+/* ─── Wages: official survey, never hand-written ranges ─── */
 
-interface SalaryRange {
+/**
+ * Gross monthly standardised wage, private sector, Ticino, 2024, all employees:
+ * USTAT cube `cubi_RSS_02` (Swiss Earnings Structure Survey, FSO), data version
+ * 25.11.2025. Standardised = full time, one twelfth of the 13th salary included.
+ * `uncertain`: USTAT marks a coefficient of variation above 5%.
+ */
+export const RSS_SOURCE_URL =
+ 'https://www3.ti.ch/DFE/DR/USTAT/index.php?fuseaction=definizioni.fonti&tema=35&id=64&proID=178';
+
+interface SectorWages {
+ icon: string;
+ /** NOGA 2008 division, or 'total' for the whole private sector. */
+ noga: string;
  p25: number;
- median: number;
+ p50: number;
  p75: number;
+ p90: number;
+ uncertain?: boolean;
 }
 
-const SECTORS: Record<string, { icon: string; ranges: Record<string, SalaryRange> }> = {
- it_software: {
- icon: '💻',
- ranges: {
- junior: { p25: 5200, median: 5800, p75: 6500 },
- mid: { p25: 6500, median: 7400, p75: 8500 },
- senior: { p25: 8000, median: 9200, p75: 10800 },
- expert: { p25: 9500, median: 11000, p75: 13500 },
- },
- },
- pharma_biotech: {
- icon: '🧬',
- ranges: {
- junior: { p25: 5500, median: 6200, p75: 7000 },
- mid: { p25: 7000, median: 7900, p75: 8800 },
- senior: { p25: 8500, median: 9800, p75: 11200 },
- expert: { p25: 10000, median: 11800, p75: 14000 },
- },
- },
- finance_banking: {
- icon: '🏦',
- ranges: {
- junior: { p25: 5800, median: 6500, p75: 7200 },
- mid: { p25: 7200, median: 8200, p75: 9500 },
- senior: { p25: 9000, median: 10500, p75: 12500 },
- expert: { p25: 11000, median: 13000, p75: 16000 },
- },
- },
- engineering: {
- icon: '⚙️',
- ranges: {
- junior: { p25: 5000, median: 5600, p75: 6300 },
- mid: { p25: 6200, median: 7100, p75: 8100 },
- senior: { p25: 7800, median: 9000, p75: 10500 },
- expert: { p25: 9200, median: 10800, p75: 12500 },
- },
- },
- consulting: {
- icon: '📊',
- ranges: {
- junior: { p25: 5300, median: 6000, p75: 6800 },
- mid: { p25: 6800, median: 7600, p75: 8700 },
- senior: { p25: 8200, median: 9500, p75: 11000 },
- expert: { p25: 10000, median: 12000, p75: 14500 },
- },
- },
- healthcare: {
- icon: '🏥',
- ranges: {
- junior: { p25: 4800, median: 5400, p75: 6100 },
- mid: { p25: 6000, median: 6800, p75: 7600 },
- senior: { p25: 7200, median: 8200, p75: 9500 },
- expert: { p25: 8500, median: 9800, p75: 11500 },
- },
- },
- education: {
- icon: '📚',
- ranges: {
- junior: { p25: 4500, median: 5000, p75: 5600 },
- mid: { p25: 5500, median: 6200, p75: 7000 },
- senior: { p25: 6800, median: 7600, p75: 8500 },
- expert: { p25: 7800, median: 8800, p75: 10000 },
- },
- },
- hospitality: {
- icon: '🍽️',
- ranges: {
- junior: { p25: 3800, median: 4200, p75: 4700 },
- mid: { p25: 4500, median: 5100, p75: 5700 },
- senior: { p25: 5400, median: 6200, p75: 7000 },
- expert: { p25: 6200, median: 7200, p75: 8200 },
- },
- },
- construction: {
- icon: '🏗️',
- ranges: {
- junior: { p25: 4200, median: 4800, p75: 5400 },
- mid: { p25: 5200, median: 5900, p75: 6600 },
- senior: { p25: 6200, median: 7100, p75: 8100 },
- expert: { p25: 7200, median: 8200, p75: 9500 },
- },
- },
- retail: {
- icon: '🛒',
- ranges: {
- junior: { p25: 3600, median: 4000, p75: 4500 },
- mid: { p25: 4300, median: 4900, p75: 5500 },
- senior: { p25: 5200, median: 5900, p75: 6700 },
- expert: { p25: 6000, median: 6900, p75: 7800 },
- },
- },
- logistics: {
- icon: '🚛',
- ranges: {
- junior: { p25: 4000, median: 4500, p75: 5100 },
- mid: { p25: 5000, median: 5700, p75: 6400 },
- senior: { p25: 6000, median: 6800, p75: 7800 },
- expert: { p25: 7000, median: 8000, p75: 9200 },
- },
- },
- other: {
- icon: '💼',
- ranges: {
- junior: { p25: 4000, median: 4600, p75: 5200 },
- mid: { p25: 5200, median: 5900, p75: 6700 },
- senior: { p25: 6400, median: 7300, p75: 8400 },
- expert: { p25: 7500, median: 8600, p75: 10000 },
- },
- },
+export const SECTORS: Record<string, SectorWages> = {
+ it_software: { icon: '💻', noga: '62', p25: 5429, p50: 7083, p75: 9298, p90: 12128 },
+ pharma_biotech: { icon: '🧬', noga: '21', p25: 4455, p50: 5369, p75: 7149, p90: 10188 },
+ finance_banking: { icon: '🏦', noga: '64', p25: 6589, p50: 8431, p75: 11577, p90: 17087 },
+ engineering: { icon: '⚙️', noga: '71', p25: 5181, p50: 6320, p75: 8199, p90: 10720 },
+ consulting: { icon: '📊', noga: '70', p25: 4597, p50: 6192, p75: 10222, p90: 15701, uncertain: true },
+ healthcare: { icon: '🏥', noga: '86', p25: 5091, p50: 5878, p75: 7144, p90: 8776 },
+ education: { icon: '📚', noga: '85', p25: 4160, p50: 5410, p75: 7706, p90: 9081, uncertain: true },
+ hospitality: { icon: '🍽️', noga: '56', p25: 3748, p50: 4066, p75: 4600, p90: 5233 },
+ construction: { icon: '🏗️', noga: '43', p25: 5087, p50: 5653, p75: 6568, p90: 8029 },
+ retail: { icon: '🛒', noga: '47', p25: 4181, p50: 4736, p75: 5638, p90: 7756 },
+ logistics: { icon: '🚛', noga: '52', p25: 3911, p50: 4557, p75: 6601, p90: 8736, uncertain: true },
+ other: { icon: '💼', noga: 'total', p25: 4310, p50: 5393, p75: 6973, p90: 9620 },
 };
 
 const EXPERIENCE_LEVELS = ['junior', 'mid', 'senior', 'expert'] as const;
 
-/* Province multiplier (Ticino proximity affects salary) */
-const PROVINCE_MULT: Record<string, number> = {
- como: 1.0,
- varese: 1.0,
- verbania: 0.95,
- sondrio: 0.93,
- milano: 1.05,
- lecco: 0.97,
- novara: 0.96,
+/**
+ * The survey does not measure years of experience. This is our own, declared
+ * reference point inside the sector's distribution.
+ */
+const EXPERIENCE_POINT: Record<(typeof EXPERIENCE_LEVELS)[number], 'p25' | 'p50' | 'p75' | 'p90'> = {
+ junior: 'p25',
+ mid: 'p50',
+ senior: 'p75',
+ expert: 'p90',
 };
 
-/* ─── Swiss deductions for net calculation ─── */
-function estimateNet(grossCHF: number): { netCHF: number; netEUR: number } {
- // Social deductions (employee share)
- const avs = grossCHF * 0.053; // AVS/AI/APG 5.3%
- const ac = grossCHF * 0.011; // AC 1.1%
- const laa = grossCHF * 0.007; // LAA 0.7%
- const ijm = grossCHF * 0.008; // IJM 0.8%
- const lpp = grossCHF * 0.06; // LPP ~6% average
- const totalSocial = avs + ac + laa + ijm + lpp;
- 
- // Imposta alla fonte (approximate for single, no children)
- const annual = grossCHF * 12;
- let taxRate: number;
- if (annual < 30000) taxRate = 0.02;
- else if (annual < 50000) taxRate = 0.05;
- else if (annual < 80000) taxRate = 0.08;
- else if (annual < 120000) taxRate = 0.11;
- else if (annual < 160000) taxRate = 0.13;
- else taxRate = 0.15;
- 
- const tax = grossCHF * taxRate;
- const netCHF = grossCHF - totalSocial - tax;
- const netEUR = netCHF * DEFAULT_EXCHANGE_RATE;
- return { netCHF: Math.round(netCHF), netEUR: Math.round(netEUR) };
+/** The province only keeps the three-step path: it changes neither gross nor tax. */
+const PROVINCES = ['como', 'varese', 'verbania', 'sondrio', 'milano', 'lecco', 'novara'] as const;
+
+/** Same engine and same defaults as the calculator, for both frontier regimes. */
+export function quizEstimate(sector: string, experience: string) {
+ const wages = SECTORS[sector];
+ const point = EXPERIENCE_POINT[experience as (typeof EXPERIENCE_LEVELS)[number]];
+ if (!wages || !point) return null;
+ const grossMonthly = wages[point];
+ const net = (frontierWorkerType: 'NEW' | 'OLD') => {
+ const simulation = calculateSimulation({
+ ...DEFAULT_INPUTS,
+ annualIncomeCHF: grossMonthly * 12,
+ monthsBasis: 12,
+ frontierWorkerType,
+ expensesCH: [],
+ expensesIT: [],
+ ticinoWithholdingTaxYear: defaultTicinoCalculatorTaxYear(),
+ });
+ const chf = simulation.itResident.netIncomeAnnual / 12;
+ return { chf: Math.round(chf), eur: Math.round(chf * simulation.exchangeRate) };
+ };
+ return { grossMonthly, point, medianGross: wages.p50, newWorker: net('NEW'), oldWorker: net('OLD') };
 }
 
 type Step = 'sector' | 'experience' | 'province' | 'result';
@@ -174,17 +93,10 @@ export default function SalaryQuiz() {
 
  const result = useMemo(() => {
  if (!sector || !experience || !province) return null;
- const sectorData = SECTORS[sector];
- if (!sectorData) return null;
- const range = sectorData.ranges[experience];
- if (!range) return null;
- const mult = PROVINCE_MULT[province] ?? 1.0;
- const medianGross = Math.round(range.median * mult);
- const p25Gross = Math.round(range.p25 * mult);
- const p75Gross = Math.round(range.p75 * mult);
- const net = estimateNet(medianGross);
- const percentile = Math.round(30 + Math.random() * 40); // simulated
- return { medianGross, p25Gross, p75Gross, ...net, percentile, sectorIcon: sectorData.icon };
+ const estimate = quizEstimate(sector, experience);
+ if (!estimate) return null;
+ const wages = SECTORS[sector];
+ return { ...estimate, p25Gross: wages.p25, p75Gross: wages.p75, uncertain: Boolean(wages.uncertain), sectorIcon: wages.icon };
  }, [sector, experience, province]);
 
  const handleSectorSelect = (s: string) => { setSector(s); setStep('experience'); };
@@ -196,7 +108,7 @@ export default function SalaryQuiz() {
  };
 
  const shareText = result
- ? t('salaryQuiz.shareText', { sector: t(`salaryQuiz.sector.${sector}`), net: result.netEUR.toLocaleString() })
+ ? t('salaryQuiz.shareText', { sector: t(`salaryQuiz.sector.${sector}`), net: result.newWorker.eur.toLocaleString() })
  : '';
 
  const handleShare = async (platform: 'whatsapp' | 'facebook' | 'copy') => {
@@ -292,7 +204,7 @@ export default function SalaryQuiz() {
  {t('salaryQuiz.step3')}
  </h3>
  <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
- {Object.keys(PROVINCE_MULT).map(prov => (
+ {PROVINCES.map(prov => (
  <button
  key={prov}
  onClick={() => handleProvinceSelect(prov)}
@@ -316,14 +228,25 @@ export default function SalaryQuiz() {
  <div className="text-center mb-6">
  <p className="text-on-accent/80 text-sm mb-1">{t('salaryQuiz.resultSubtitle')}</p>
  <div className="text-4xl sm:text-5xl font-bold mb-1">
- CHF {result.medianGross.toLocaleString()}
+ CHF {result.grossMonthly.toLocaleString()}
  </div>
  <p className="text-on-accent/80 text-sm">{t('salaryQuiz.grossPerMonth')}</p>
+ <p className="text-sm text-on-accent mt-3">{t(`salaryQuiz.band.${result.point}`)}</p>
+ <p className="text-sm text-on-accent mt-1 font-semibold">{t('salaryQuiz.sectorMedian')} CHF {result.medianGross.toLocaleString()}</p>
+ <p className="text-xs text-on-accent/80 mt-2">
+ {t('salaryQuiz.experienceNote')} {t('salaryQuiz.provinceNote')}{result.uncertain ? ` ${t('salaryQuiz.uncertain')}` : ''}{' '}
+ <a className="underline" href={RSS_SOURCE_URL} target="_blank" rel="noopener noreferrer">{t('salaryQuiz.source')}</a>
+ </p>
  </div>
 
- <div className="flex flex-wrap items-center gap-x-6 gap-y-2 mb-6">
- <div><span className="text-lg font-semibold">CHF {result.netCHF.toLocaleString()}</span> <span className="text-sm text-on-accent/80">{t('salaryQuiz.netCHF')}</span></div>
- <div><span className="text-lg font-semibold">€{result.netEUR.toLocaleString()}</span> <span className="text-sm text-on-accent/80">{t('salaryQuiz.netEUR')}</span></div>
+ <div className="space-y-2 mb-6">
+ {([['salaryQuiz.newWorker', result.newWorker], ['salaryQuiz.oldWorker', result.oldWorker]] as const).map(([labelKey, net]) => (
+ <div key={labelKey} className="flex flex-wrap items-center gap-x-4 gap-y-1">
+ <span className="text-sm text-on-accent/80">{t(labelKey)}</span>
+ <div><span className="text-lg font-semibold">CHF {net.chf.toLocaleString()}</span> <span className="text-sm text-on-accent/80">{t('salaryQuiz.netCHF')}</span></div>
+ <div><span className="text-lg font-semibold">€{net.eur.toLocaleString()}</span> <span className="text-sm text-on-accent/80">{t('salaryQuiz.netEUR')}</span></div>
+ </div>
+ ))}
  </div>
 
  {/* Salary range bar */}
@@ -382,6 +305,9 @@ export default function SalaryQuiz() {
  <div className="bg-warning-subtle border border-warning-border rounded-xl p-4">
  <p className="text-sm text-warning">
  {t('salaryQuiz.disclaimer')}
+ </p>
+ <p className="text-sm text-warning mt-2">
+ {t('salaryQuiz.assumptions')}
  </p>
  </div>
 
