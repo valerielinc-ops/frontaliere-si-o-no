@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
 import { functionWordLanguage } from '../scripts/lib/function-word-language.mjs';
+import {
+  REFRESH_TEXT_REJECTIONS,
+  recordRefreshAttempt,
+  refreshAttemptState,
+  refreshWorkerFailures,
+  storedRefreshAttempts,
+} from '../scripts/lib/language-refresh-attempts.mjs';
 import { languageRefreshSlots, writtenSourceLang } from '../scripts/lib/translation-language-refresh.mjs';
 import { isIncomplete } from '../scripts/lib/translation-incomplete.mjs';
 import { classifyMopupStructure, queueLanguageRefresh } from '../scripts/local-mt-mopup.mjs';
@@ -134,5 +141,73 @@ describe('the free queue', () => {
       popularity: {}, maxSlots: 0, targets: new Map(), negativeCache: { entries: {} }, now: Date.now(),
     });
     expect(queued).toMatchObject({ requests: [], deferred: 1 });
+  });
+});
+
+describe('attempts of a refresh slot', () => {
+  const HOUR = 60 * 60 * 1000;
+  const request = (id: string, to = 'fr') => ({ id, from: 'it', to });
+  // `m…` are the ordinary requests of the queue, `r…` the refresh ones at its end.
+  const failures = (requests: Array<{ id: string; from: string; to: string }>, answered: string[], translated: string[], timedOut = false) =>
+    refreshWorkerFailures({
+      requests,
+      answered: new Set(answered),
+      translated: new Set(translated),
+      timedOut,
+      isRefresh: (id: string) => id.startsWith('r'),
+    });
+
+  it('counts an empty answer, waits longer each time and stops after three', () => {
+    expect(failures([request('m1'), request('r1')], ['m1', 'r1'], ['m1'])).toEqual([{ id: 'r1', reason: 'empty' }]);
+    const cache = { entries: {} };
+    const start = Date.now();
+    recordRefreshAttempt(cache, 'k', 'empty', start);
+    expect(refreshAttemptState(cache, 'k', start + 11 * HOUR)).toBe('waiting');
+    expect(refreshAttemptState(cache, 'k', start + 13 * HOUR)).toBe('ready');
+    recordRefreshAttempt(cache, 'k', 'empty', start);
+    expect(refreshAttemptState(cache, 'k', start + 47 * HOUR)).toBe('waiting');
+    expect(refreshAttemptState(cache, 'k', start + 49 * HOUR)).toBe('ready');
+    recordRefreshAttempt(cache, 'k', 'empty', start);
+    expect(refreshAttemptState(cache, 'k', start + 10_000 * HOUR)).toBe('exhausted');
+    // the counts survive the rewrite of the cache file
+    expect(storedRefreshAttempts(JSON.parse(JSON.stringify(cache)))).toEqual({ attempts: cache.attempts });
+    expect(storedRefreshAttempts({ entries: {} })).toEqual({});
+  });
+
+  it('on a timeout charges only the request the worker was on', () => {
+    const requests = [request('m1'), request('r1'), request('r2')];
+    expect(failures(requests, ['m1'], ['m1'], true)).toEqual([{ id: 'r1', reason: 'timeout' }]);
+    // the kill caught an ordinary request: no refresh slot was reached
+    expect(failures([request('m1'), request('m2'), request('r1')], ['m1'], ['m1'], true)).toEqual([]);
+  });
+
+  it('charges nothing for a failure of the service', () => {
+    const requests = [request('m1'), request('r1'), request('r2', 'de')];
+    expect(failures(requests, ['m1', 'r1', 'r2'], [])).toEqual([]);
+    // no translation at all in that direction
+    expect(failures(requests, ['m1', 'r1', 'r2'], ['m1'])).toEqual([{ id: 'r1', reason: 'empty' }]);
+    expect(REFRESH_TEXT_REJECTIONS.has('skip:semantic-unavailable')).toBe(false);
+    expect(REFRESH_TEXT_REJECTIONS.has('skip:semantic-rollback')).toBe(false);
+  });
+
+  it('keeps the slot as it is once given up, until its source text changes', () => {
+    const now = Date.now();
+    const cache: { entries: object; attempts?: object } = { entries: {} };
+    const ask = (row: ReturnType<typeof job>) => {
+      const targets = new Map<string, any>();
+      const queued = queueLanguageRefresh({
+        candidates: [{ file: 'sample.json', jobIdx: 0, job: row, slots: languageRefreshSlots(row) }],
+        popularity: {}, maxSlots: 10, targets, negativeCache: cache, now,
+      });
+      return { queued, keys: [...targets.values()].map((target) => target.negativeCacheKey) };
+    };
+    const stale = job({ descriptionByLocale: { it: IT, en: IT_AGAIN, de: DE, fr: FR } });
+    const { keys } = ask(stale);
+    expect(keys).toHaveLength(1);
+    for (let i = 0; i < 3; i += 1) recordRefreshAttempt(cache, keys[0], 'empty', now);
+    expect(ask(stale).queued).toMatchObject({ requests: [], exhausted: 1, waiting: 0 });
+    const edited = `${IT} La sede di lavoro è cambiata.`;
+    const changed = job({ description: edited, descriptionByLocale: { it: edited, en: IT_AGAIN, de: DE, fr: FR } });
+    expect(ask(changed).queued.requests).toHaveLength(1);
   });
 });

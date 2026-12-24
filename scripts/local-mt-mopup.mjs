@@ -61,6 +61,14 @@ import { fileURLToPath } from 'node:url';
 import { descriptionSlotDefect, getRetranslationLocales } from './lib/translation-incomplete.mjs';
 import { functionWordLanguage } from './lib/function-word-language.mjs';
 import { languageRefreshSlots } from './lib/translation-language-refresh.mjs';
+import {
+  REFRESH_TEXT_REJECTIONS,
+  clearRefreshAttempt,
+  recordRefreshAttempt,
+  refreshAttemptState,
+  refreshWorkerFailures,
+  storedRefreshAttempts,
+} from './lib/language-refresh-attempts.mjs';
 import { hasMojibake, repairMojibakeText } from './lib/repair-mojibake.mjs';
 import { isIncomplete, reconcileRetranslationState } from './relocalize-pending-jobs.mjs';
 import {
@@ -276,6 +284,7 @@ function readNegativeCache() {
   return {
     version: NEGATIVE_CACHE_VERSION,
     entries: value.entries && typeof value.entries === 'object' ? value.entries : {},
+    ...storedRefreshAttempts(value),
   };
 }
 
@@ -711,6 +720,8 @@ export function queueLanguageRefresh({ candidates, popularity, maxSlots, targets
   const jobs = [];
   let id = nextId;
   let deferred = maxSlots > 0 ? 0 : candidates.reduce((sum, candidate) => sum + candidate.slots.length, 0);
+  let waiting = 0;
+  let exhausted = 0;
   for (const job of ordered) {
     const { file, jobIdx, slots } = byJob.get(job);
     for (const { locale, field, sourceLang } of slots) {
@@ -724,6 +735,9 @@ export function queueLanguageRefresh({ candidates, popularity, maxSlots, targets
         field,
         existing: String(job.descriptionByLocale?.[locale] || '').trim(),
       });
+      const attempts = refreshAttemptState(negativeCache, negativeCacheKey, now);
+      if (attempts === 'exhausted') { exhausted += 1; continue; }
+      if (attempts === 'waiting') { waiting += 1; continue; }
       if (negativeCacheHas(negativeCache, negativeCacheKey, now)) continue;
       if (requests.length >= maxSlots) {
         deferred += 1;
@@ -739,7 +753,7 @@ export function queueLanguageRefresh({ candidates, popularity, maxSlots, targets
       jobs.push({ file, jobIdx });
     }
   }
-  return { requests, jobs, deferred };
+  return { requests, jobs, deferred, waiting, exhausted };
 }
 
 /**
@@ -1860,7 +1874,7 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
     const key = `${file}#${jobIdx}`;
     if (!jobSeen.has(key)) { jobSeen.add(key); jobsInScope.push({ file, jobIdx }); }
   }
-  console.log(`   🌐 Language refresh: ${refreshCandidates.length} job(s) with a body in the wrong language · ${refresh.requests.length} slot(s) queued last, ${refresh.deferred} for a later pass.`);
+  console.log(`   🌐 Language refresh: ${refreshCandidates.length} job(s) with a body in the wrong language · ${refresh.requests.length} slot(s) queued last, ${refresh.deferred} for a later pass, ${refresh.waiting} waiting for a retry, ${refresh.exhausted} given up after repeated failures.`);
 
   console.log(`📊 [local-mt] Scanned ${scannedJobs} jobs across ${sliceFiles.length} slices · ${candidates.length} candidates in the queue.`);
   if (unsupportedSourceFallbacks > 0) {
@@ -1946,6 +1960,7 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
 
   // Parse JSONL responses.
   const results = new Map(); // id -> translated text
+  const answered = new Set();
   let okCount = 0;
   let errCount = 0;
   for (const line of (proc.stdout || '').split('\n')) {
@@ -1953,6 +1968,7 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
     if (!trimmed) continue;
     let res;
     try { res = JSON.parse(trimmed); } catch { continue; }
+    if (res?.id) answered.add(res.id);
     if (res && res.id && typeof res.text === 'string' && res.text.trim()) {
       results.set(res.id, res.text);
       okCount++;
@@ -1965,6 +1981,21 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
   // translations this step still exits 0 and leaves the slices untouched, so the
   // run would stay green. Record the verdict inputs for the job's final step.
   recordOutcome({ requests: requests.length, ok: okCount, failed: errCount, reason: timedOut ? 'timeout' : 'completed' });
+
+  // A refresh slot that failed on its own text costs it one of its attempts.
+  // Output cut by the buffer limit says nothing about any single text.
+  if (!bufOverflow) {
+    for (const { id, reason } of refreshWorkerFailures({
+      requests: orderedRequests,
+      answered,
+      translated: new Set(results.keys()),
+      timedOut,
+      isRefresh: (requestId) => targets.get(requestId)?.languageRefresh === true,
+    })) {
+      recordRefreshAttempt(negativeCache, targets.get(id).negativeCacheKey, reason);
+      negativeCacheChanged = true;
+    }
+  }
 
   if (okCount === 0) {
     console.log('⚠️  [local-mt] Zero successful translations — leaving slices untouched.');
@@ -2090,6 +2121,9 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
           finalCandidate.decision,
         );
         negativeCacheChanged = true;
+        if (languageRefresh && finalCandidate.decision !== 'skip:no-op') {
+          recordRefreshAttempt(negativeCache, negativeCacheKey, finalCandidate.decision);
+        }
       }
       if (!shouldApplyMopupWrite({
         decision: finalCandidate.decision,
@@ -2144,7 +2178,10 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
       // bootstrap value and the overwrite cutoff rests on a small synthetic
       // dataset, so a cached verdict would park the slot for a week on a
       // provisional number.
-      semanticCandidates.push({ job, jobIdx, locale, field, candidate: finalCandidate, languageDriven });
+      semanticCandidates.push({
+        job, jobIdx, locale, field, candidate: finalCandidate, languageDriven,
+        refreshKey: languageRefresh ? negativeCacheKey : null,
+      });
     }
 
     for (const semanticBlock of semanticCandidateBlocks(semanticCandidates)) {
@@ -2163,7 +2200,7 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
         console.warn(`⚠️  [local-mt] Semantic embedding warm-up unavailable (${error?.message || 'unknown error'}); falling back to one-text judge calls.`);
       }
 
-      for (const { job, jobIdx, locale, field, candidate, languageDriven } of semanticBlock) {
+      for (const { job, jobIdx, locale, field, candidate, languageDriven, refreshKey } of semanticBlock) {
         const committed = await commitMopupCandidate({
           job,
           locale,
@@ -2183,7 +2220,12 @@ async function runMopup({ dryRun, maxJobs, rollout, candidateRecorder = null }) 
           written: committed.written,
         });
         if (candidateEntry) candidateRecorder?.record(candidateEntry);
+        if (refreshKey && REFRESH_TEXT_REJECTIONS.has(committed.decision)) {
+          recordRefreshAttempt(negativeCache, refreshKey, committed.decision);
+          negativeCacheChanged = true;
+        }
         if (!committed.written) continue;
+        if (refreshKey && clearRefreshAttempt(negativeCache, refreshKey)) negativeCacheChanged = true;
 
         fileChanged = true;
         fieldsFilled++;
