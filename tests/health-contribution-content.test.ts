@@ -70,10 +70,10 @@ it('calculator static FAQ does not promise a flat SSN premium', () => {
 // Chamber dossier on the 2027 bill (A.C. 3174-bis-A/R, vol. II, pp. 156-161).
 describe('tassa salute: chi paga e chi no', () => {
   const excluded = {
-    it: ['Non pagano i nuovi frontalieri', '17 luglio 2023', 'comuni elencati dalla legge', 'retroattiva', '100%', 'non è prevista', 'aprile 2027'],
-    en: ['do not pay', '17 July 2023', 'municipalities listed by law', 'retroactively', '100%', 'not currently planned', 'April 2027'],
-    de: ['zahlen nicht', '17. Juli 2023', 'gesetzlich aufgeführten Gemeinden', 'rückwirkende', '100 %', 'nicht vorgesehen', 'April 2027'],
-    fr: ['ne paient pas', '17 juillet 2023', 'communes énumérées par la loi', 'rétroactive', '100 %', 'pas prévue', 'avril 2027'],
+    it: ['Non pagano i nuovi frontalieri', '17 luglio 2023', 'comuni elencati dalla legge', 'retroattiva', '100%', 'non è prevista', 'aprile 2027', '50,2 milioni', 'rsi.ch/s/4327111'],
+    en: ['do not pay', '17 July 2023', 'municipalities listed by law', 'retroactively', '100%', 'not currently planned', 'April 2027', 'CHF 50.2 million', 'rsi.ch/s/4327111'],
+    de: ['zahlen nicht', '17. Juli 2023', 'gesetzlich aufgeführten Gemeinden', 'rückwirkende', '100 %', 'nicht vorgesehen', 'April 2027', '50,2 Millionen', 'rsi.ch/s/4327111'],
+    fr: ['ne paient pas', '17 juillet 2023', 'communes énumérées par la loi', 'rétroactive', '100 %', 'pas prévue', 'avril 2027', '50,2 millions', 'rsi.ch/s/4327111'],
   } as const;
 
   it.each(['it', 'en', 'de', 'fr'] as const)('%s states the exclusions, the 2027 penalty and the latest regional positions', (locale) => {
