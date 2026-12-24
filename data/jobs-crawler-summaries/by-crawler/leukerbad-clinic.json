@@ -1,7 +1,7 @@
 {
   "key": "leukerbad-clinic",
   "label": "Leukerbad Clinic",
-  "generatedAt": "2026-12-24T11:13:26.413Z",
+  "generatedAt": "2026-12-24T22:25:19.658Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 2,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 4030,
-  "avgDurationMs": 4030,
+  "unchangedCount": 2,
+  "durationMs": 12763,
+  "avgDurationMs": 12763,
   "durationHistory": [
-    4030
+    12763
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "leukerbad-clinic-da2b5a07f962",
       "slug": "specialista-finanziario-80-100-leukerbad-clinic-leukerbad",
@@ -52,7 +54,7 @@
       "applyUrl": "https://leukerbadclinic.ch/fr/carriere/candidature-spontanee?offre=specialiste-finances-80-100",
       "source": "Leukerbad Clinic Dedicated Parser (official Astro HTML)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:13:22.289Z",
+      "crawledAt": "2026-12-24T22:25:06.675Z",
       "needsRetranslation": false,
       "sourceConditions": "80–100 % · Durée indéterminée · De suite ou à convenir",
       "firstSeenAt": "2026-12-19T01:59:14.758Z",
@@ -72,7 +74,7 @@
       },
       "streetAddress": "Willy-Spühler-Strasse 2",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T11:13:22.289Z",
+      "validThrough": "2027-03-19T22:25:06.675Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -110,7 +112,7 @@
       "applyUrl": "https://leukerbadclinic.ch/de/karriere/initiativbewerbung?offre=specialiste-finances-80-100",
       "source": "Leukerbad Clinic Dedicated Parser (official Astro HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:13:22.272Z",
+      "crawledAt": "2026-12-24T22:25:06.656Z",
       "needsRetranslation": false,
       "sourceConditions": "80–100 % · Unbefristet · Ab sofort oder nach Vereinbarung",
       "firstSeenAt": "2026-12-19T01:59:14.745Z",
@@ -130,7 +132,7 @@
       },
       "streetAddress": "Willy-Spühler-Strasse 2",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T11:13:22.272Z",
+      "validThrough": "2027-03-19T22:25:06.656Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -141,7 +143,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
 }
