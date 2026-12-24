@@ -137,7 +137,8 @@ describe('data page: three series and their CSV', () => {
       const [header, ...rows] = linesOf(root, DATA_CSV[series]);
       const metadata = JSON.parse(fs.readFileSync(path.join(root, 'dist/data', DATA_CSV_METADATA[series]), 'utf8'));
       expect(metadata.url).toBe(DATA_CSV[series]);
-      expect(metadata['dc:license']).toContain('creativecommons.org/licenses/by/4.0');
+      // Only the ads file holds nothing but the site's own figures.
+      expect(metadata['dc:license']).toContain(series === 'ads' ? 'creativecommons.org/licenses/by/4.0' : '/termini-di-servizio/#licenza-dati');
       expect(metadata['dc:source']).toContain('/report/frontalieri-2026/');
       expect(header).toBe(metadata.tableSchema.columns.map((c: { name: string }) => c.name).join(','));
       for (const row of rows) expect(row.split(',')).toHaveLength(metadata.tableSchema.columns.length);

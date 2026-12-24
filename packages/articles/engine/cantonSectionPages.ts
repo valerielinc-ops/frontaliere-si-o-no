@@ -840,7 +840,10 @@ export function renderCantonTopicHub(input: CantonTopicHubInput): CantonSectionP
       url: pageUrl,
       inLanguage: locale,
       dateModified: updatedAt,
-      license: 'https://creativecommons.org/licenses/by/4.0/',
+      // Third-party sources keep their own terms: CC BY covers only the site's figures.
+      license: sources.some((u) => !absUrl(u).startsWith(baseUrl))
+        ? `${baseUrl}/termini-di-servizio/#licenza-dati`
+        : 'https://creativecommons.org/licenses/by/4.0/',
       isAccessibleForFree: true,
       spatialCoverage: { '@type': 'Place', name: cantonDisplayName(section, locale) },
       // Dataset creator is the same publisher entity used by every other

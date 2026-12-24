@@ -532,7 +532,8 @@ function renderPage(opts: {
     description: copy.salaryDatasetDescription,
     url: canonicalUrl,
     inLanguage: locale,
-    license: 'https://creativecommons.org/licenses/by/4.0/',
+    // The CSV carries official FSO/Ustat medians next to the site estimate.
+    license: `${BASE_URL}/termini-di-servizio/#licenza-dati`,
     creator: { '@type': 'Organization', '@id': `${BASE_URL}/#organization`, name: 'Frontaliere Ticino', url: `${BASE_URL}/` },
     distribution: [
       {

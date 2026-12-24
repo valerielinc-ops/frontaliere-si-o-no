@@ -9,6 +9,7 @@ type Dataset = {
   name: string;
   license: string;
   creator: { name: string; url: string };
+  isBasedOn?: unknown;
 };
 
 const datasets: Dataset[] = [];
@@ -27,21 +28,19 @@ describe('licenza dei Dataset delle pagine SEO', () => {
     expect(JSON.stringify(datasets)).not.toContain('by-nc');
   });
 
-  it('dà CC BY 4.0 ai dati elaborati dal sito', () => {
-    const ours = datasets.filter((d) => d.license === BY);
-    expect(ours).toHaveLength(6);
-    for (const dataset of ours) expect(dataset.creator.name, dataset.name).toBe('Frontaliere Ticino');
+  it('dà CC BY 4.0 solo ai dati che il sito misura da sé', () => {
+    expect(datasets.filter((d) => d.license === BY).map((d) => d.name)).toEqual(['Osservatorio stipendi e lavori in Ticino']);
   });
 
-  it('lascia ai dati di terzi le condizioni della fonte', () => {
+  it('dove le cifre sono di terzi rimanda alla fonte o alla sezione 3.3', () => {
     const external = datasets.filter((d) => new URL(d.creator.url).hostname !== 'frontaliereticino.ch');
     expect(external.map((d) => d.license).sort()).toEqual([
       'https://opendata.swiss/terms-of-use',
       'https://www.arbeit.swiss/it/avvertenze-giuridiche',
     ]);
-    // Prezzi di MIMIT e TCS confrontati dal sito: nessuna licenza nostra sulle cifre altrui.
-    const fuel = datasets.find((d) => d.name === 'Prezzi benzina al confine Italia-Svizzera');
-    expect(fuel?.license).toBe('https://frontaliereticino.ch/termini-di-servizio/#licenza-dati');
+    const mixed = datasets.filter((d) => d.license === 'https://frontaliereticino.ch/termini-di-servizio/#licenza-dati');
+    expect(mixed).toHaveLength(6);
+    for (const dataset of mixed) expect(dataset.isBasedOn, dataset.name).toBeTruthy();
   });
 
   it.each(['it', 'en', 'de', 'fr'] as const)('i termini in %s dicono la licenza e come citare', (locale) => {

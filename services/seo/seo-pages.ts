@@ -1439,7 +1439,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Statistiche frontalieri e osservatorio offerte lavoro Ticino 2026",
  "description": "Dati statistici sui frontalieri svizzeri-italiani e osservatorio del job board Ticino: numero permessi G, aziende attive, localities, trend offerte e statistiche BFS 2026.",
  "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" },
- "license": "https://creativecommons.org/licenses/by/4.0/",
+ "license": `${BASE_URL}/termini-di-servizio/#licenza-dati`,
  "isBasedOn": [{ "@type": "CreativeWork", "name": "Grenzgängerstatistik (UST/BFS)", "url": "https://statistik.admin.ch/de/daten-statistiken-verstehen/erhebungen/ggs" }, { "@type": "CreativeWork", "name": "Ufficio di statistica del Cantone Ticino (USTAT)", "url": "https://www4.ti.ch/dfe/dr/ustat/" }],
  "temporalCoverage": "2024/2026",
  "variableMeasured": [
@@ -4252,7 +4252,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Confronto Stipendi Frontalieri Svizzera-Italia 2026",
  "url": `${BASE_URL}/statistiche/confronta-stipendi/`,
  "description": "Database salariale con 60 professioni in 15 settori: range min-mediano-max per livello junior, mid e senior. Dati Svizzera (CHF) e Italia (EUR) per lavoratori frontalieri.",
- "license": "https://creativecommons.org/licenses/by/4.0/",
+ "license": `${BASE_URL}/termini-di-servizio/#licenza-dati`,
+ "isBasedOn": [{ "@type": "CreativeWork", "name": "Ufficio di statistica del Cantone Ticino (USTAT), struttura dei salari", "url": "https://www4.ti.ch/dfe/dr/ustat/" }, { "@type": "CreativeWork", "name": "Ufficio federale di statistica (UST/BFS)", "url": "https://www.bfs.admin.ch/bfs/en/home/statistics/work-income.html" }, { "@type": "CreativeWork", "name": "INPS", "url": "https://www.inps.it/" }, { "@type": "CreativeWork", "name": "ISTAT", "url": "https://www.istat.it/" }],
  "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" },
  "temporalCoverage": "2023/2026",
  "variableMeasured": [
@@ -4291,7 +4292,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Classifica Migliori Comuni di Frontiera 2026",
  "url": `${BASE_URL}/statistiche/migliori-comuni-frontiera/`,
  "description": "Classifica dei migliori comuni italiani di frontiera per qualità della vita, servizi e distanza dalla dogana",
- "license": "https://creativecommons.org/licenses/by/4.0/",
+ "license": `${BASE_URL}/termini-di-servizio/#licenza-dati`,
+ "isBasedOn": [{ "@type": "CreativeWork", "name": "ISTAT", "url": "https://www.istat.it/" }, { "@type": "CreativeWork", "name": "Dipartimento delle finanze (MEF)", "url": "https://www.finanze.gov.it/" }],
  "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" },
  "temporalCoverage": "2024/2026",
  "variableMeasured": [
@@ -4354,7 +4356,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Storico Traffico Dogane Svizzera-Italia",
  "url": `${BASE_URL}/statistiche/storico-traffico-dogane/`,
  "description": "Attese medie misurate ai valichi di frontiera tra Svizzera e Italia, per giorno della settimana e ora svizzera",
- "license": "https://creativecommons.org/licenses/by/4.0/",
+ "license": `${BASE_URL}/termini-di-servizio/#licenza-dati`,
+ "isBasedOn": [{ "@type": "CreativeWork", "name": "TomTom", "url": "https://www.tomtom.com/" }, { "@type": "CreativeWork", "name": "HERE", "url": "https://www.here.com/" }, { "@type": "CreativeWork", "name": "Mapbox", "url": "https://www.mapbox.com/" }],
  "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" },
  "temporalCoverage": "2026/2026",
  "variableMeasured": [
@@ -4479,7 +4482,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Ristorni Fiscali Frontalieri per Comune",
  "url": `${BASE_URL}/tasse-e-pensione/ristorni-fiscali/`,
  "description": "Statistiche sui ristorni fiscali versati ai comuni italiani di frontiera",
- "license": "https://creativecommons.org/licenses/by/4.0/",
+ "license": `${BASE_URL}/termini-di-servizio/#licenza-dati`,
+ "isBasedOn": [{ "@type": "CreativeWork", "name": "Legge n. 83/2023 - Nuovo Accordo Fiscale Italia-Svizzera", "url": "https://www.gazzettaufficiale.it/eli/id/2023/07/10/23G00098/sg" }],
  "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" },
  "temporalCoverage": "2020/2026",
  "variableMeasured": [

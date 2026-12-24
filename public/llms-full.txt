@@ -689,7 +689,7 @@ Frontaliere Ticino publishes a data page on Ticino for cross-border workers: thr
 - **Border waits, last 30 days**: https://cdn.frontaliereticino.ch/data/ticino-border-waits-30d.csv
 - **Wages by sector**: https://cdn.frontaliereticino.ch/data/jobs-salary-aggregate.csv
 - **Format**: each CSV starts with its header row; source, method, licence and column descriptions are in a CSVW file beside it (same name, `-metadata.json`, e.g. https://cdn.frontaliereticino.ch/data/ticino-job-ads-weekly-metadata.json)
-- **Licence**: the site's own data under CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/ ; official figures: cite the Swiss Earnings Structure Survey (FSO), processed by Ustat
+- **Licence**: the site's own data under CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/ ; official figures: cite the Swiss Earnings Structure Survey (FSO), processed by Ustat; border waiting times come from third-party routing services and are not covered
 
 ### Languages
 Available in Italian (primary, https://frontaliereticino.ch/report/frontalieri-2026/), English (`/en/report/cross-border-workers-2026/`), German (`/de/report/grenzgaenger-2026/`), and French (`/fr/report/frontaliers-2026/`).
