@@ -185,6 +185,7 @@ import { restoreDeferredDetailBodies } from './deferred-detail-body.mjs';
 import { stepTiming } from './step-timing.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { selectRetiredSourceProof } from './retired-source-proof.mjs';
+import { closureCheckEnabled, closureCheckSummary, keepUnlistedStillOpen } from './unlisted-closure-check.mjs';
 import {
   buildThinSourceHousekeepingProof,
   buildSourceBodyFailureHousekeepingProof,
@@ -1507,6 +1508,20 @@ export async function runStandardCrawlerPipeline(config) {
     ...mergePreserveLocaleData(listing.mergeable, sourceBodyJobs, mergeOpts),
     ...listing.retained,
   ];
+  // A job the merge is about to drop only because the listing no longer has it
+  // is read on its own page first (unlisted-closure-check.mjs). A crawler that
+  // proved its snapshot complete needs no second opinion.
+  if (!authoritativeSnapshotVerified && !projectsAttribution && closureCheckEnabled()) {
+    const unlisted = await keepUnlistedStillOpen({
+      stored: listing.mergeable,
+      fresh: sourceBodyJobs,
+      merged,
+      keyOf: sourceBodyMatchKey,
+    });
+    merged.push(...unlisted.retained);
+    const summary = closureCheckSummary(companyLabel, unlisted);
+    if (summary) console.log(`  🔎 ${summary}`);
+  }
   const slugsKeptApart = keepSlugsUnique({ stored: mergeBaseline, merged, keyOf: sourceBodyMatchKey });
   if (slugsKeptApart > 0) {
     console.log(`  🔒 ${companyLabel}: ${slugsKeptApart} slug(s) kept apart, the merge had given them another job's.`);

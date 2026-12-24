@@ -177,6 +177,29 @@ describe('a vacancy the source still lists', () => {
   });
 });
 
+describe('a vacancy gone from the listing', () => {
+  afterEach(() => {
+    vi.clearAllMocks();
+    vi.unstubAllGlobals();
+    vi.unstubAllEnvs();
+    fs.rmSync(SCRATCH_PATH, { force: true });
+  });
+
+  it('is read on its own page before it retires', async () => {
+    vi.stubEnv('CRAWLER_CLOSURE_CHECK', '1');
+    const page = `<script type="application/ld+json">{"@type":"JobPosting","title":"Stelle 2"}</script>`;
+    const read = vi.fn(async (input: string) => (String(input) === url(2)
+      ? new Response(page, { status: 200 })
+      : new Response('', { status: 404 })));
+    vi.stubGlobal('fetch', read);
+    const jobs = await written([url(1)]);
+    expect(jobs.map((row) => row.id).sort()).toEqual(['job-1', 'job-2']);
+    expect(jobs.find((row) => row.id === 'job-2')).toMatchObject({ slug: 'stored-job-2', url: url(2) });
+    expect(jobs.find((row) => row.id === 'job-2')).not.toHaveProperty('crawlerMissStreak');
+    expect(read.mock.calls.map(([input]) => String(input)).sort()).toEqual([url(2), url(3)]);
+  });
+});
+
 describe('splitListedUnpublished', () => {
   const keyOf = (row: { url?: string }) => String(row.url || '').replace(/\/$/, '');
 

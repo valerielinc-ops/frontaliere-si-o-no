@@ -12,6 +12,8 @@
  * it, so they still follow the normal retirement.
  */
 
+import { withoutClosureState } from './unlisted-closure-check.mjs';
+
 /** Share of listed vacancies a parser may leave unpublished before the run warns. */
 export const LISTED_UNPUBLISHED_WARNING_RATIO = 0.2;
 
@@ -36,7 +38,7 @@ export function splitListedUnpublished({ stored, fresh, listedUrls, keyOf }) {
     if (key && listed.has(key) && !published.has(key)) {
       // Seen in this run: an earlier miss streak no longer holds.
       const { crawlerMissStreak: _streak, crawlerMissAt: _missAt, ...seen } = job;
-      retained.push(seen);
+      retained.push(withoutClosureState(seen));
     } else {
       mergeable.push(job);
     }

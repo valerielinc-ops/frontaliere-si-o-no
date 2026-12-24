@@ -11,7 +11,8 @@
  *
  * Crawl strategy:
  *
- *   1. GET https://www.spitexjobs.ch/suche/page/{N} — paginated server-
+ *   1. GET https://www.spitexjobs.ch/jobOffer.xml — every offer of the board.
+ *      Fallback: GET https://www.spitexjobs.ch/suche/page/{N} — paginated server-
  *      rendered HTML, ~23-24 jobs per page. Each card has
  *      `data-url="https://www.spitexjobs.ch/job/{slug}/J{jobId}"`. The first
  *      few pages may include sticky/featured jobs that repeat across pages —
@@ -58,6 +59,7 @@ export const SPITEX_CH_COMPANY_DOMAIN = 'spitexjobs.ch';
 const BASE_URL = 'https://www.spitexjobs.ch';
 const DETAIL_DELAY_MS = 200;
 const MAX_LISTING_PAGES = 30;
+const JOB_SITEMAP_PATH = '/jobOffer.xml';
 
 function normalize(s = '') {
   return String(s || '').trim().toLowerCase();
@@ -140,11 +142,17 @@ export function extractSpitexEmployerSectionsHtml(html = '') {
   return parts.join('\n');
 }
 
-export async function fetchAllSpitexChJobs() {
-  console.log(`🏥 Fetching ${SPITEX_CH_COMPANY_NAME} jobs`);
-  console.log(`   Source: ${BASE_URL}/suche (federation home-care board)\n`);
+/**
+ * Every offer of the board. Its result pages repeat the same featured cards
+ * (34 distinct ads out of 180 after twelve pages, 24-12-2026), so the job
+ * sitemap is the listing; the pages are the fallback when it cannot be read.
+ */
+export function parseSpitexJobSitemap(xml = '') {
+  return [...new Set([...String(xml).matchAll(/<loc>\s*(https:\/\/www\.spitexjobs\.ch\/job\/[^<\s]+\/J\d+)\s*<\/loc>/gi)]
+    .map((match) => match[1]))];
+}
 
-  // Step 1 — walk paginated listing
+async function listFromPages() {
   const seenUrls = new Set();
   let total = 0;
   for (let page = 1; page <= MAX_LISTING_PAGES; page += 1) {
@@ -170,6 +178,21 @@ export async function fetchAllSpitexChJobs() {
     if (total > 0 && seenUrls.size >= total) break;
     await new Promise((r) => setTimeout(r, DETAIL_DELAY_MS));
   }
+  return seenUrls;
+}
+
+export async function fetchAllSpitexChJobs() {
+  console.log(`🏥 Fetching ${SPITEX_CH_COMPANY_NAME} jobs`);
+  console.log(`   Source: ${BASE_URL}${JOB_SITEMAP_PATH} (federation home-care board)\n`);
+
+  // Step 1 — the job sitemap, or the result pages
+  let seenUrls = new Set();
+  try {
+    seenUrls = new Set(parseSpitexJobSitemap(await fetchHtml(`${BASE_URL}${JOB_SITEMAP_PATH}`)));
+  } catch (err) {
+    console.warn(`  ⚠️ Job sitemap not readable: ${err?.message || err}`);
+  }
+  if (!seenUrls.size) seenUrls = await listFromPages();
 
   if (!seenUrls.size) {
     console.warn('⚠️ No Spitex job URLs found');
@@ -180,6 +203,7 @@ export async function fetchAllSpitexChJobs() {
   // Step 2 — fetch detail pages
   const locations = createVacancyLocationBatch('spitex-ch');
   const jobs = [];
+  const gone = new Set();
   for (const jobUrl of seenUrls) {
     let posting = null;
     let employerHtml = '';
@@ -188,6 +212,7 @@ export async function fetchAllSpitexChJobs() {
       posting = extractJobPostingJsonLd(detailHtml);
       employerHtml = extractSpitexEmployerSectionsHtml(detailHtml);
     } catch (err) {
+      if (err?.status === 404 || err?.status === 410) gone.add(jobUrl);
       console.warn(`  ⚠️ Detail fetch failed for ${jobUrl}: ${err?.message || err}`);
     }
     if (!posting) continue;
@@ -282,7 +307,10 @@ export async function fetchAllSpitexChJobs() {
     deduped.push(job);
   }
   console.log(`\n📋 Total unique ${SPITEX_CH_COMPANY_NAME} jobs: ${deduped.length}`);
-  return locations.finish(deduped);
+  // Listed and not published (a failed read) is not closed.
+  return Object.assign(locations.finish(deduped), {
+    listedVacancyUrls: [...seenUrls].filter((url) => !gone.has(url)),
+  });
 }
 
 export function isSpitexChJob(job) {
