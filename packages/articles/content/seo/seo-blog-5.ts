@@ -55400,16 +55400,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-cuoco-frontaliere-ticino-guadagno': {
     title: 'Quanto guadagna un cuoco frontaliere in Ticino?',
-    description: 'Il Nuovo Accordo Frontalieri del 23/12/2020 prevede che i frontalieri siano trattati in modo simile ai lavoratori svizzeri. Ecco cosa cambia per i cuochi.',
+    description: 'Stipendio stimato di un cuoco frontaliere in Ticino e regole su imposte, contributi e salute per chi abita in Italia.',
     keywords: 'frontalieri, ticino, svizzera, italia, quanto, guadagna, cuoco, nuovo',
     ogTitle: 'Quanto guadagna un cuoco frontaliere in Ticino?',
-    ogDescription: 'Il Nuovo Accordo Frontalieri del 23/12/2020 prevede che i frontalieri siano trattati in modo simile ai lavoratori svizzeri. Ecco cosa cambia per i cuochi.',
+    ogDescription: 'Stipendio stimato di un cuoco frontaliere in Ticino e regole su imposte, contributi e salute per chi abita in Italia.',
     canonicalPath: '/articoli-frontaliere/cuoco-frontaliere-ticino-guadagno',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Quanto guadagna un cuoco frontaliere in Ticino?",
-      "description": "Il Nuovo Accordo Frontalieri del 23/12/2020 prevede che i frontalieri siano trattati in modo simile ai lavoratori svizzeri. Ecco cosa cambia per i cuochi.",
+      "description": "Stipendio stimato di un cuoco frontaliere in Ticino e regole su imposte, contributi e salute per chi abita in Italia.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -63592,7 +63592,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
     description: 'Perché Bisuschio è una delle migliori opzioni per i frontaliere che lavorano in Ticino e cosa si deve sapere prima di trasferirsi. Dati aggiornati 2026.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, bisuschio, lavorare, perché',
     ogTitle: 'Vivere a Bisuschio e lavorare in Ticino da frontaliere',
-    ogDescription: 'Bisuschio è un comune in Svizzera che offre una qualità della vita alta e un costo della vita moderato.',
+    ogDescription: 'Vivere a Bisuschio, in provincia di Varese, e lavorare in Ticino da frontaliere: che cosa controllare.',
     canonicalPath: '/articoli-frontaliere/vivere-bisuschio-lavorare-ticino',
     structuredData: {
       "@context": "https://schema.org",
@@ -87253,7 +87253,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
     description: 'Chi si trasferisce a San Giacomo Filippo pur mantenendo un\'occupazione nei Grigioni entra in un meccanismo fiscale duplice.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, giacomo, filippo, lavorare',
     ogTitle: 'Vivere a San Giacomo Filippo e lavorare nei Grigioni',
-    ogDescription: 'Scopri come trasferirsi a San Giacomo Filippo e lavorare nei Grigioni: Nuovo Accordo 2024, imposta alla fonte, LAMal, AVS, Permesso G, franchigia CHF 10.000 e guida step-by-step completa.',
+    ogDescription: 'Scopri come trasferirsi a San Giacomo Filippo e lavorare nei Grigioni: Nuovo Accordo 2024, imposta alla fonte, LAMal, AVS, Permesso G e guida step-by-step.',
     canonicalPath: '/articoli-frontaliere/san-giacomo-lavorare-grigioni',
     structuredData: {
       "@context": "https://schema.org",

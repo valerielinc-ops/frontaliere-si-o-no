@@ -8899,7 +8899,7 @@ const blogMetaFr: Record<string, string> = {
     'blog.article.livigno-s-chanf-in-treno.excerpt': 'Une liaison ferroviaire entre Livigno et S-chanf pourrait être réalisée à l\'avenir.',
     'blog.article.livigno-s-chanf-in-treno.imageAlt': 'Une gare ferroviaire en Suisse avec des trains qui relient Livigno et S-chanf.',
     'blog.article.cuoco-frontaliere-ticino-guadagno.title': 'Combien gagne un cuisinier frontalier au Tessin ?',
-    'blog.article.cuoco-frontaliere-ticino-guadagno.excerpt': 'Le nouvel accord frontalier du 23/12/2020 prévoit que les frontaliers sont traités de la même manière que les travailleurs suisses. C\'est ce qui change pour les cuisiniers frontaliers au Tessin.',
+    'blog.article.cuoco-frontaliere-ticino-guadagno.excerpt': 'Salaire estimé d’un cuisinier frontalier au Tessin et règles d’impôt, de cotisations et de santé pour qui habite en Italie.',
     'blog.article.cuoco-frontaliere-ticino-guadagno.imageAlt': 'Vue de Lugano depuis le lac',
     'blog.article.franco-digitale-bns-dice-no.title': 'Franc numérique, la BNS dit non. Qu\'est-ce qui change pour les frontaliers ?',
     'blog.article.franco-digitale-bns-dice-no.excerpt': 'La Banque nationale suisse n\'introduira pas le franc numérique pour le grand public.',

@@ -1493,7 +1493,7 @@ const blogMetaChFr: Record<string, string> = {
     'blog.article.ia-cambia-lavoro-ma-non-sostituisce-persone.excerpt': 'Le président d\'Adecco, Denis Machuel, affirme que l\'intelligence artificielle (IA) ne remplace pas les personnes, mais les aide à mieux travailler.',
     'blog.article.ia-cambia-lavoro-ma-non-sostituisce-persone.imageAlt': 'Un manager parle de l\'IA et du travail en Suisse',
     'blog.article.terzo-pilastro-3a-vantaggi-canton-ginevra.title': 'Troisième pilier 3a : avantages pour le canton de Genève',
-    'blog.article.terzo-pilastro-3a-vantaggi-canton-ginevra.excerpt': 'La nouvelle convention entre la Suisse et l\'Italie pour les frontaliers prévoit la création d\'un régime d\'imposition unique.',
+    'blog.article.terzo-pilastro-3a-vantaggi-canton-ginevra.excerpt': 'Pilier 3a et impôt à la source : quand demander la déduction et pourquoi l’accord Italie–Suisse ne concerne pas Genève.',
     'blog.article.terzo-pilastro-3a-vantaggi-canton-ginevra.imageAlt': 'Genève, capitale du canton de Genève',
     'blog.article.chiude-bachmann-krawatten-zurigo.title': '70 ans après, l\'ultime usine de cravates suisse ferme',
     'blog.article.chiude-bachmann-krawatten-zurigo.excerpt': 'L’entreprise Bachmann Krawatten de Zurich Oerlikon a déclaré faillite laissant les onze employés sans emploi.',

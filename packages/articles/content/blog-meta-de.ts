@@ -8896,7 +8896,7 @@ const blogMetaDe: Record<string, string> = {
     'blog.article.livigno-s-chanf-in-treno.excerpt': 'Eine Bahnverbindung zwischen Livigno und S-chanf könnte in Zukunft realisiert werden.',
     'blog.article.livigno-s-chanf-in-treno.imageAlt': 'Ein Bahnhof in der Schweiz mit Zügen, die Livigno und S-chanf verbinden.',
     'blog.article.cuoco-frontaliere-ticino-guadagno.title': 'Wie viel verdient ein Grenzkoch im Tessin?',
-    'blog.article.cuoco-frontaliere-ticino-guadagno.excerpt': 'Das Neue Grenzgängerabkommen vom 23.12.2020 sieht vor, dass Grenzgänger ähnlich behandelt werden wie Schweizer Arbeitnehmer. Das ändert sich für Grenzköche im Tessin.',
+    'blog.article.cuoco-frontaliere-ticino-guadagno.excerpt': 'Geschätzter Lohn von Grenzgängern in der Küche im Tessin und die Regeln zu Steuern, Beiträgen und Krankenversicherung.',
     'blog.article.cuoco-frontaliere-ticino-guadagno.imageAlt': 'Lugano vom See aus',
     'blog.article.franco-digitale-bns-dice-no.title': 'Digitaler Franken, die SNB sagt Nein. Was ändert sich für Grenzgänger?',
     'blog.article.franco-digitale-bns-dice-no.excerpt': 'Die Schweizerische Nationalbank wird den digitalen Franken für die breite Öffentlichkeit nicht einführen.',
