@@ -34,7 +34,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..', '..');
 
 import { CLOUD_RUN_CALLER_REPOSITORY } from '../lib/crawler-generation-ledger.mjs';
-import { egressSuspects, egressSuspectsLine, parseMilanCounts, recordSwissOutcomes, snapshotBaselines } from '../lib/crawler-egress-suspects.mjs';
+import { egressSuspects, egressSuspectsLine, memberDataFiles, parseMilanCounts, recordSwissOutcomes, snapshotBaselines } from '../lib/crawler-egress-suspects.mjs';
 import { SOURCE_RELAY_URL } from '../../functions/src/sourceRelayConfig.js';
 import { reportGroupOutcome } from './crawler-wave-report.mjs';
 import { crawlerGateWindows } from './crawler-gate-window.mjs';
@@ -441,6 +441,74 @@ export function restrictExpectedCrawlers(envValue, dueCrawlerIds) {
 }
 
 // ---------------------------------------------------------------------------
+// Commit intermedio: con un membro lento il dato degli altri non aspetta la fine del gruppo.
+// ---------------------------------------------------------------------------
+
+/** Membri che devono aver finito per il primo commit: il 90%, per eccesso (sotto i 10 membri coincide col totale). */
+export function earlyCommitThreshold(total) {
+  return Math.ceil((total * 9) / 10);
+}
+
+const DESCRIPTOR_SUFFIXES = ['.json', '.claim.json'];
+
+/** Sposta i descrittori completi (descrittore e claim) dei membri dati; restituisce i crawlerId spostati. */
+export function moveDescriptors(from, to, crawlerIds) {
+  const moved = [];
+  for (const id of crawlerIds) {
+    const names = DESCRIPTOR_SUFFIXES.map((suffix) => `${id}${suffix}`);
+    if (!names.every((name) => fs.existsSync(path.join(from, name)))) continue;
+    fs.mkdirSync(to, { recursive: true });
+    for (const name of names) fs.renameSync(path.join(from, name), path.join(to, name));
+    moved.push(id);
+  }
+  return moved;
+}
+
+function hasStatus(memberStateDir, slug) {
+  try { return fs.statSync(path.join(memberStateDir, `${slug}.status`)).size > 0; } catch { return false; }
+}
+
+function launcherAlive(memberStateDir, slug) {
+  try {
+    const pid = Number.parseInt(fs.readFileSync(path.join(memberStateDir, `${slug}.pid`), 'utf8'), 10);
+    if (!(pid > 0)) return false;
+    process.kill(pid, 0);
+    return true;
+  } catch (error) {
+    return error?.code === 'EPERM';
+  }
+}
+
+/**
+ * Aspetta che abbia finito la soglia dei membri e li restituisce. `null` = un commit solo alla fine: hanno gia'
+ * finito tutti, la soglia non e' piu' raggiungibile (lanciatori morti senza stato) o e' scaduta l'attesa.
+ */
+export async function waitForEarlyMembers({
+  members,
+  memberStateDir,
+  sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms)),
+  pollMs = 1000,
+  maxWaitMs = 340 * 60 * 1000,
+}) {
+  const threshold = earlyCommitThreshold(members.length);
+  if (threshold >= members.length) return null;
+  for (let waitedMs = 0; ; waitedMs += pollMs) {
+    const finished = [];
+    let running = 0;
+    for (const member of members) {
+      // Prima il processo, poi lo stato: chi pubblica ed esce fra le due letture risulta finito.
+      const alive = launcherAlive(memberStateDir, member.slug);
+      if (hasStatus(memberStateDir, member.slug)) finished.push(member);
+      else if (alive) running += 1;
+    }
+    if (finished.length === members.length) return null;
+    if (finished.length >= threshold) return finished;
+    if (finished.length + running < threshold || waitedMs >= maxWaitMs) return null;
+    await sleep(pollMs);
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Execution
 // ---------------------------------------------------------------------------
 
@@ -579,6 +647,44 @@ export async function runGroup({
     isFinished: (member) => fs.existsSync(path.join(memberStateDir, `${member.slug}.status`)),
   });
   if (lptEnabled) log(`crawler group ${groupId}: ordine di lancio LPT (${launchedWindow.launched.slice(0, 5).join(', ')}${launchedWindow.launched.length > 5 ? ', ...' : ''}), finestra ${Number.isInteger(windowSize) ? windowSize : 'assente'}, attesa ${Math.round(launchedWindow.waitedMs / 1000)} s${launchedWindow.timedOut ? `, ${launchedWindow.timedOut} timeout` : ''}`);
+  const commitDir = baseEnv.CRAWLER_GROUP_COMMIT_DIR ? path.resolve(tempDir, baseEnv.CRAWLER_GROUP_COMMIT_DIR) : null;
+  // Lacune dello sparse e filtro dei timestamp, prima di ogni consegna.
+  async function prepareDelivery({ extraEnv = {}, filter = true } = {}) {
+    for (const [phase, hook] of [['gap-check', hooks.gapCheck], ['before-commit', filter ? hooks.beforeCommit : null]]) {
+      if (!hook) continue;
+      const code = await hook({ ...baseEnv, ...extraEnv, GITHUB_OUTPUT: path.join(tempDir, `${phase}-output.txt`) });
+      if (code !== 0) return { phase, code };
+    }
+    return null;
+  }
+  // Primo commit coi membri che hanno finito; il commit di fine gruppo porta solo i rimasti. Un fallimento qui
+  // non boccia il gruppo: i descrittori tornano al loro posto e il commit finale porta tutto.
+  async function commitFinishedMembers() {
+    if (mode !== 'commit' || !commitDir) return null;
+    const finished = await waitForEarlyMembers({ members: activeMembers, memberStateDir });
+    if (!finished) return null;
+    const earlyDir = path.join(commitDir, 'early');
+    const moved = moveDescriptors(commitDir, earlyDir, finished.map((member) => member.crawlerId));
+    if (moved.length === 0) return null;
+    // Il filtro dei timestamp riporta alla base dei file nel worktree, ma i controlli di uscita qui sotto
+    // leggono quelli scritti in questo giro: si conservano e si rimettono.
+    const written = finished.flatMap((member) => Object.values(memberDataFiles(member, workDir)))
+      .flatMap((file) => (fs.existsSync(file) ? [[file, fs.readFileSync(file)]] : []));
+    const extraEnv = { CRAWLER_GROUP_COMMIT_DIR: earlyDir };
+    log(`crawler group ${groupId}: commit intermedio, finiti ${finished.length} membri su ${activeMembers.length}`);
+    const failed = await prepareDelivery({ extraEnv });
+    for (const [file, content] of written) fs.writeFileSync(file, content);
+    const code = failed ? failed.code : await execute(resolved.commit, { id: 'early-commit', extraEnv });
+    if (code !== 0) {
+      moveDescriptors(earlyDir, commitDir, moved);
+      // Il marcatore di riparazione delle ricevute descrive questo commit, non quello finale.
+      fs.rmSync(path.join(tempDir, 'crawler-generation', 'group-receipt-repair.txt'), { force: true });
+      log(`crawler group ${groupId}: commit intermedio non riuscito (exit ${code}): il commit finale porta tutti i membri`);
+    }
+    fs.rmSync(earlyDir, { recursive: true, force: true });
+    return { code, members: moved };
+  }
+  const early = await commitFinishedMembers();
   for (const member of activeMembers) {
     await execute(member.result, { id: `crawler-${member.slug}` });
   }
@@ -600,34 +706,30 @@ export async function runGroup({
   const waitOutcome = stepsContext[STEP.aggregate].outputs.wait_outcome || 'failure';
   const aggregate = { ...stepsContext[STEP.aggregate].outputs };
 
-  const result = { ok: true, group: groupId, mode, aggregate, aggregateExitCode: aggregateCode, executed, commit: null, finalizer: null, ledger: null, failGate: null };
+  const result = { ok: true, group: groupId, mode, aggregate, aggregateExitCode: aggregateCode, executed, earlyCommit: early, commit: null, finalizer: null, ledger: null, failGate: null };
   if (fs.existsSync(summaryFile)) log(fs.readFileSync(summaryFile, 'utf8'));
 
   const dueCrawlerIds = effectiveDue ? activeMembers.map((member) => member.crawlerId) : null;
   if (mode === 'commit' && aggregateCode === 0 && (waitOutcome === 'success' || waitOutcome === 'failure')) {
+    // Dopo il commit intermedio puo' non restare niente (i membri rimasti sono falliti): filtro e commit a
+    // vuoto fallirebbero su una cartella di descrittori vuota.
+    const nothingLeft = early?.code === 0 && !fs.readdirSync(commitDir).some((name) => name.endsWith('.json'));
     // Prima di qualsiasi consegna: una lacuna dello sparse (un input che esiste nel repository ma
     // manca dal checkout) significa che il crawler ha lavorato con dati diversi da quelli di
     // produzione. Con una lacuna non parte nessun commit, nessun finalizzatore, nessun ledger.
-    if (hooks.gapCheck) {
-      const gapCode = await hooks.gapCheck({ ...baseEnv, GITHUB_OUTPUT: path.join(tempDir, 'gap-output.txt') });
-      if (gapCode !== 0) {
-        log(`crawler group ${groupId}: controllo delle lacune fallito (exit ${gapCode}): nessuna consegna`);
-        result.ok = false; result.phase = 'gap-check'; result.exitCode = gapCode;
-        return result;
-      }
+    const failed = await prepareDelivery({ filter: !nothingLeft });
+    if (failed) {
+      if (failed.phase === 'gap-check') log(`crawler group ${groupId}: controllo delle lacune fallito (exit ${failed.code}): nessuna consegna`);
+      result.ok = false; result.phase = failed.phase; result.exitCode = failed.code;
+      return result;
     }
-    if (hooks.beforeCommit) {
-      const hookCode = await hooks.beforeCommit({ ...baseEnv, GITHUB_OUTPUT: path.join(tempDir, 'hook-output.txt') });
-      if (hookCode !== 0) {
-        result.ok = false; result.phase = 'before-commit'; result.exitCode = hookCode;
-        return result;
-      }
-    }
-    result.commit = await execute(resolved.commit, { id: STEP.commit });
+    if (nothingLeft) log(`crawler group ${groupId}: nessun membro da consegnare oltre il commit intermedio`);
+    result.commit = nothingLeft ? 0 : await execute(resolved.commit, { id: STEP.commit });
     stepsContext[STEP.finalizer] = { outcome: 'skipped', outputs: {} };
     const finalizerEnv = {
       CRAWLER_GENERATION_EXPECTED_CRAWLERS: restrictExpectedCrawlers(
         interpolate(resolved.finalizer.env.CRAWLER_GENERATION_EXPECTED_CRAWLERS, context), dueCrawlerIds),
+      ...(early?.code === 0 ? { CRAWLER_GENERATION_EARLY_CRAWLERS: early.members.join(',') } : {}),
     };
     result.finalizer = await execute(resolved.finalizer, { id: STEP.finalizer, extraEnv: finalizerEnv });
     if (result.finalizer === 0) result.ledger = await execute(resolved.ledger, { id: 'ledger' });
