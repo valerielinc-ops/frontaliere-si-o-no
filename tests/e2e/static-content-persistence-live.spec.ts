@@ -53,9 +53,14 @@ function readContent(page: Page, servedHtml?: string): Promise<PageContent> {
     const inBody = (selector: string) => Array.from(source.querySelectorAll<HTMLElement>(selector))
       .filter((node) => node.closest('main') && !node.closest('nav.s-eazYqN'));
     // A closed answer is on the page: its links count in the served HTML, so they
-    // count here too, as long as the answer itself is on screen.
-    const shown = (node: HTMLElement) => !!html
-      || (node.closest<HTMLElement>('details:not([open])') ?? node).checkVisibility();
+    // count here too, as long as the outermost closed answer is on screen.
+    const shown = (node: HTMLElement) => {
+      if (html) return true;
+      let target = node;
+      for (let closed = node.closest<HTMLElement>('details:not([open])'); closed;
+        closed = closed.parentElement?.closest<HTMLElement>('details:not([open])') ?? null) target = closed;
+      return target.checkVisibility();
+    };
     return {
       canonical: source.querySelector('link[rel="canonical"]')?.getAttribute('href') ?? null,
       h1: Array.from(source.querySelectorAll<HTMLElement>('h1'))
@@ -138,7 +143,7 @@ test('the served copy leaves with its page and comes back with it', async ({ pag
   // React hides the old copy at once and drops the hidden node when the code of
   // the next section arrives: on screen there is none from the first moment.
   expect(await page.locator('[data-static-page]:visible').count(), 'served parts shown on the next section').toBe(0);
-  await expect(page.locator('[data-static-page]'), 'served parts left on the next section').toHaveCount(0);
+  await expect(page.locator('[data-static-page]'), 'served parts left on the next section').toHaveCount(0, { timeout: 20_000 });
 
   await page.goBack();
   await expect.poll(async () => (await readContent(page)).h1, 'H1 after going back').toEqual(h1);
