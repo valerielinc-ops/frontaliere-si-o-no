@@ -63009,16 +63009,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-vivere-tronzano-lago-maggiore-lavorare-ticino-da-frontaliere': {
     title: 'Vivere a Tronzano Lago Maggiore e lavorare in Ticino da frontaliere',
-    description: 'Perché i frontalieri italiani che vivono a Tronzano Lago Maggiore possono lavorare in Ticino. Dati aggiornati 2026 per frontalieri in Ticino.',
+    description: 'Abitare a Tronzano Lago Maggiore e lavorare in Ticino: tragitto dal valico di Zenna, permesso G, imposte, contributi e assicurazione malattia.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, tronzano, lago, maggiore',
     ogTitle: 'Vivere a Tronzano Lago Maggiore e lavorare in Ticino da frontaliere',
-    ogDescription: 'Perché i frontalieri italiani che vivono a Tronzano Lago Maggiore possono lavorare in Ticino, grazie al Nuovo Accordo Fiscale tra Italia e Svizzera.',
+    ogDescription: 'Abitare a Tronzano Lago Maggiore e lavorare in Ticino: tragitto dal valico di Zenna, permesso G, imposte, contributi e assicurazione malattia.',
     canonicalPath: '/articoli-frontaliere/vivere-tronzano-lago-maggiore-lavorare-ticino-da-frontaliere',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Vivere a Tronzano Lago Maggiore e lavorare in Ticino da frontaliere",
-      "description": "Perché i frontalieri italiani che vivono a Tronzano Lago Maggiore possono lavorare in Ticino. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "description": "Abitare a Tronzano Lago Maggiore e lavorare in Ticino: tragitto dal valico di Zenna, permesso G, imposte, contributi e assicurazione malattia.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -63032,7 +63032,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Immagine editoriale relativa a: Vivere a Tronzano Lago Maggiore e lavorare in Ticino da frontaliere"
       },
       "datePublished": "2026-08-10T15:51:42+00:00",
-      "dateModified": "2026-08-10T15:51:42+00:00",
+      "dateModified": "2026-12-24T01:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -83193,16 +83193,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-vivere-vilminore-scalve-lavorare-grigioni-frontaliere': {
     title: 'Vivere a Vilminore di Scalve e lavorare in Grigioni da frontaliere',
-    description: 'Scopri i collegamenti, i tempi di percorrenza, il costo della vita e i vantaggi del trasferimento da Vilminore di Scalve ai Grigioni. Dati aggiornati 2026.',
+    description: 'Abitare a Vilminore di Scalve e lavorare nei Grigioni: rientro quotidiano o settimanale, permesso G, imposte, contributi e salute.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, vilminore, scalve, lavorare',
     ogTitle: 'Vivere a Vilminore di Scalve e lavorare in Grigioni da frontaliere',
-    ogDescription: 'Scopri i collegamenti, i tempi di percorrenza, il costo della vita e i vantaggi del trasferimento da Vilminore di Scalve ai Grigioni. Informazioni pratiche e procedure per i frontalieri.',
+    ogDescription: 'Abitare a Vilminore di Scalve e lavorare nei Grigioni: rientro quotidiano o settimanale, permesso G, imposte, contributi e salute.',
     canonicalPath: '/articoli-frontaliere/vivere-vilminore-scalve-lavorare-grigioni-frontaliere',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Vivere a Vilminore di Scalve e lavorare in Grigioni da frontaliere",
-      "description": "Scopri i collegamenti, i tempi di percorrenza, il costo della vita e i vantaggi del trasferimento da Vilminore di Scalve ai Grigioni. Dati aggiornati 2026.",
+      "description": "Abitare a Vilminore di Scalve e lavorare nei Grigioni: rientro quotidiano o settimanale, permesso G, imposte, contributi e salute.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -83216,7 +83216,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Vista panoramica del Lago di Lugano con le montagne svizzere sullo sfondo"
       },
       "datePublished": "2026-09-03T02:32:54+00:00",
-      "dateModified": "2026-09-03T02:32:54+00:00",
+      "dateModified": "2026-12-24T01:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
