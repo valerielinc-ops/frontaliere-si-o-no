@@ -2,11 +2,11 @@ import assert from 'node:assert/strict';
 import { execFile, spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { promisify } from 'node:util';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { setTimeout as delay } from 'node:timers/promises';
-import { chmod, mkdir, lstat, mkdtemp, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises';
+import { chmod, copyFile, mkdir, lstat, mkdtemp, readFile, readdir, readlink, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import test from 'node:test';
 import { auditQueryRows, collectMonthlyQueryGaps, extractCentralText, groupQueryRows } from '../scripts/lib/seo-monthly-query-gaps.mjs';
 import { formatMonthlyComment, nominalMonthlyDate, publishMonthlySummary, runMonthly } from '../scripts/seo-monthly-query-gaps.mjs';
@@ -387,6 +387,7 @@ test('the local launcher skips network work for a complete month, sanitizes fail
   const receiptPath = join(state, month + '-ricevuta.json');
   await writeFile(receiptPath, JSON.stringify({ month, timestamp, commentId: '42' }), { mode: 0o600 });
   await run();
+  await assert.rejects(run('--scheduled', 'not-a-date'), { code: 1 });
   await run('--scheduled', '2026-12-29');
   assert.equal(await readFile(statusPath, 'utf8'), complete);
   await assert.rejects(run('--dry-run', '2026-12-26'), error => error.code === 4 && !error.stdout && !error.stderr);
@@ -404,4 +405,104 @@ test('the local launcher skips network work for a complete month, sanitizes fail
   await writeFile(receiptPath, JSON.stringify({ month, timestamp, commentId: '42' }));
   await chmod(receiptPath, 0o644);
   await assert.rejects(run(), error => error.code === 4 && !error.stdout && !error.stderr);
+});
+
+const runtimeManifest = 'scripts/seo-monthly-query-gaps.files';
+
+test('the runtime manifest holds every file the runner loads', async t => {
+  const runtime = await mkdtemp(join(tmpdir(), 'seo-monthly-runtime-test-'));
+  t.after(() => rm(runtime, { recursive: true, force: true }));
+  const root = fileURLToPath(new URL('..', import.meta.url));
+  const paths = (await readFile(join(root, runtimeManifest), 'utf8')).trim().split('\n');
+  for (const path of paths) {
+    await mkdir(join(runtime, dirname(path)), { recursive: true });
+    if ((await lstat(join(root, path))).isSymbolicLink()) await symlink(await readlink(join(root, path)), join(runtime, path));
+    else await copyFile(join(root, path), join(runtime, path));
+  }
+  // A pull request that only changes one of these files must still run this test.
+  const workflow = await readFile(join(root, '.github/workflows/seo-monthly-query-gaps.yml'), 'utf8');
+  assert.deepEqual(paths.filter(path => !workflow.includes(`'${path}'`) && !path.startsWith('scripts/seo-monthly-')), []);
+  await symlink(join(root, 'node_modules'), join(runtime, 'node_modules'));
+  // A static import or a module-level data read outside the list makes this import fail.
+  await promisify(execFile)(process.execPath, ['--input-type=module', '-e',
+    `await import(${JSON.stringify(pathToFileURL(join(runtime, 'scripts/seo-monthly-query-gaps.mjs')).href)})`]);
+});
+
+/** A real blob:none clone of a repository holding `files`, and the launcher that runs a dry run on it. */
+async function partialClone(t, files, links = {}) {
+  const base = await mkdtemp(join(tmpdir(), 'seo-monthly-partial-'));
+  t.after(() => rm(base, { recursive: true, force: true }));
+  // A hook that runs this test exports GIT_DIR and friends, which would point these commands at the real repository.
+  const env = { ...Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.startsWith('GIT_'))),
+    HOME: base, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_SYSTEM: '/dev/null', GIT_TRACE2_EVENT: join(base, 'trace') };
+  const exec = (command, args) => promisify(execFile)(command, args, { env });
+  const git = async (directory, ...args) => (await exec('git', ['-C', directory, ...args])).stdout.trim();
+
+  const origin = join(base, 'origin');
+  for (const [path, content] of Object.entries(files)) {
+    await mkdir(join(origin, dirname(path)), { recursive: true });
+    await writeFile(join(origin, path), content);
+  }
+  for (const [path, target] of Object.entries(links)) {
+    await mkdir(join(origin, dirname(path)), { recursive: true });
+    await symlink(target, join(origin, path));
+  }
+  await git(origin, 'init', '--quiet', '--initial-branch=main');
+  await git(origin, 'config', 'uploadpack.allowFilter', 'true');
+  await git(origin, 'config', 'uploadpack.allowAnySHA1InWant', 'true');
+  await git(origin, 'add', '.');
+  await git(origin, '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '--quiet', '-m', 'fixture');
+
+  const repo = join(base, 'frontaliere-si-o-no');
+  await exec('git', ['clone', '--quiet', '--no-checkout', '--filter=blob:none', 'file://' + origin, repo]);
+  await mkdir(join(base, '.config', 'frontaliere'), { recursive: true });
+  await mkdir(join(base, '.local', 'bin'), { recursive: true });
+  await symlink(process.execPath, join(base, '.local', 'bin', 'node'));
+  await mkdir(join(base, 'bin'));
+  await writeFile(join(base, 'bin', 'rc-loader-closure.mjs'), '');
+  await writeFile(join(base, 'bin', 'rc-env.sh'), ':\n');
+  const launcher = fileURLToPath(new URL('../scripts/seo-monthly-query-gaps-local.sh', import.meta.url));
+  const state = join(base, '.config', 'frontaliere', 'seo-monthly-query-gaps');
+  return { base, origin, repo, state, git, run: () => exec('/bin/bash', [launcher, base, '--dry-run']) };
+}
+
+const runnerFixture = {
+  'scripts/seo-monthly-query-gaps.mjs': `import { writeFileSync } from 'node:fs';
+import { marker } from './lib/linked.mjs';
+writeFileSync(process.env.HOME + '/ran.json', JSON.stringify({ marker }));
+`,
+  'shared/linked.mjs': "export { marker } from './sibling.mjs';\n",
+  'shared/sibling.mjs': "export const marker = 'from main';\n",
+  'data/unrelated.txt': 'blob che il launcher non deve scaricare',
+};
+const runnerLinks = { 'scripts/lib/linked.mjs': '../../shared/linked.mjs' };
+const runnerList = ['scripts/seo-monthly-query-gaps.mjs', 'scripts/lib/linked.mjs', 'shared/linked.mjs', 'shared/sibling.mjs'];
+
+test('launcher gets the listed files of origin/main in one fetch and leaves every other blob on the remote', async t => {
+  const files = { ...runnerFixture, [runtimeManifest]: runnerList.join('\n') + '\n' };
+  const { base, origin, repo, state, git, run } = await partialClone(t, files, runnerLinks);
+  await run();
+  assert.deepEqual(JSON.parse(await readFile(join(base, 'ran.json'))), { marker: 'from main' });
+  assert.match(await readFile(join(state, 'status-dry.txt'), 'utf8'), /^complete \S+\n$/);
+  assert.deepEqual((await readdir(state)).filter(name => name.startsWith('runtime.')), []);
+  const missing = (await git(repo, 'rev-list', '--objects', '--missing=print', 'origin/main'))
+    .split('\n').filter(line => line.startsWith('?')).map(line => line.slice(1));
+  assert.deepEqual(missing, [await git(origin, 'rev-parse', 'main:data/unrelated.txt')]);
+  // One upload-pack for the ref, one for the manifest and one for all the listed blobs: never one per file.
+  const trace = await readFile(join(base, 'trace'), 'utf8');
+  const fetches = trace.split('\n').filter(line => line.includes('"event":"child_start"') && line.includes('git-upload-pack'));
+  assert.ok(fetches.length <= 4, `too many round trips: ${fetches.length}`);
+});
+
+test('launcher names the file it could not find, since its output goes to /dev/null', async t => {
+  const absent = 'shared/sibling.mjs';
+  const { [absent]: _, ...rest } = runnerFixture;
+  const { base, state, git, origin, run } = await partialClone(t,
+    { ...rest, [runtimeManifest]: runnerList.join('\n') + '\n' }, runnerLinks);
+  await assert.rejects(run());
+  const revision = await git(origin, 'rev-parse', 'main');
+  assert.match(await readFile(join(state, 'status-dry.txt'), 'utf8'),
+    new RegExp(`^retryable_runner \\S+ missing_file ${revision}:${absent}\n$`));
+  await assert.rejects(readFile(join(base, 'ran.json')), { code: 'ENOENT' });
+  assert.deepEqual((await readdir(state)).filter(name => name.startsWith('runtime.')), []);
 });
