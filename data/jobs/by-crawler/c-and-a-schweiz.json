@@ -1,7 +1,7 @@
 {
   "crawlerKey": "c-and-a-schweiz",
-  "assembledAt": "2026-12-23T21:11:53.778Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:53:19.081Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "c-and-a-schweiz-c7ba49c568ff",
@@ -34,7 +34,7 @@
       "url": "https://www.c-and-a.com/ch/de/corporate/company/careers/jobs/store-visual-merchandiser-fmd-60-in-olten-salipark-65540-de-de",
       "source": "C&A Schweiz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:11:49.031Z",
+      "crawledAt": "2026-12-24T09:53:15.090Z",
       "addressLocality": "Olten",
       "postalCode": "4600",
       "addressCountry": "CH",
@@ -69,7 +69,7 @@
       "retranslationAttempts": 5,
       "firstSeenAt": "2026-07-03T21:31:42.735Z",
       "salaryMin": 46500,
-      "salaryMax": 71100,
+      "salaryMax": 72600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -77,14 +77,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 46500,
-          "maxValue": 71100,
+          "maxValue": 72600,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "SO",
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:11:49.031Z",
+      "validThrough": "2027-01-23T09:53:15.090Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://www.c-and-a.com/ch/de/corporate/company/careers/jobs/mitarbeiter-verkauf-mit-schlusselfunktion-mwd-30-fur-emmen-65780-de-de",
       "source": "C&A Schweiz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:11:48.700Z",
+      "crawledAt": "2026-12-24T09:53:14.773Z",
       "addressLocality": "Emmenbrücke",
       "postalCode": "6020",
       "addressCountry": "CH",
@@ -139,7 +139,10 @@
       "previousSlugs": [
         "mitarbeiter-verkauf-mit-schlusselfunktion-m-w-d-30-fur-emmen-c-and-a-schweiz-ch",
         "sales-associate-mit-schlusselfunktion-m-w-d-30-fur-emmen-c-a-schweiz-emmenbrucke",
-        "vendeur-se-mit-schlusselfunktion-m-w-d-30-fur-emmen-c-a-schweiz-emmenbrucke"
+        "vendeur-se-mit-schlusselfunktion-m-w-d-30-fur-emmen-c-a-schweiz-emmenbrucke",
+        "vendita-dipendenti-con-funzione-chiave-m-f-d-30-per-emmen-c-a-schweiz-emmenbrucke-ch",
+        "employee-sale-with-key-function-m-f-d-30-for-emmen-c-a-schweiz-emmenbrucke-ch",
+        "vente-d-employe-avec-fonction-cle-h-f-d-30-pour-emmen-c-a-schweiz-emmenbrucke-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -155,14 +158,14 @@
           "employee-sale-with-key-function-m-f-d-30-for-emmen-c-a-schweiz-emmenbrucke-ch",
           "vente-d-employe-avec-fonction-cle-h-f-d-30-pour-emmen-c-a-schweiz-emmenbrucke-ch"
         ],
-        "fr": [
-          "mitarbeiter-verkauf-mit-schlusselfunktion-m-w-d-30-fur-emmen-c-and-a-schweiz-ch",
-          "vendeur-se-mit-schlusselfunktion-m-w-d-30-fur-emmen-c-a-schweiz-emmenbrucke",
+        "de": [
           "vendita-dipendenti-con-funzione-chiave-m-f-d-30-per-emmen-c-a-schweiz-emmenbrucke-ch",
           "employee-sale-with-key-function-m-f-d-30-for-emmen-c-a-schweiz-emmenbrucke-ch",
           "vente-d-employe-avec-fonction-cle-h-f-d-30-pour-emmen-c-a-schweiz-emmenbrucke-ch"
         ],
-        "de": [
+        "fr": [
+          "mitarbeiter-verkauf-mit-schlusselfunktion-m-w-d-30-fur-emmen-c-and-a-schweiz-ch",
+          "vendeur-se-mit-schlusselfunktion-m-w-d-30-fur-emmen-c-a-schweiz-emmenbrucke",
           "vendita-dipendenti-con-funzione-chiave-m-f-d-30-per-emmen-c-a-schweiz-emmenbrucke-ch",
           "employee-sale-with-key-function-m-f-d-30-for-emmen-c-a-schweiz-emmenbrucke-ch",
           "vente-d-employe-avec-fonction-cle-h-f-d-30-pour-emmen-c-a-schweiz-emmenbrucke-ch"
@@ -170,7 +173,7 @@
       },
       "firstSeenAt": "2026-07-03T21:31:40.478Z",
       "salaryMin": 17700,
-      "salaryMax": 27200,
+      "salaryMax": 27800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -178,13 +181,13 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 17700,
-          "maxValue": 27200,
+          "maxValue": 27800,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Emmenbrücke",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:11:48.700Z",
+      "validThrough": "2027-01-23T09:53:14.773Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -218,7 +221,7 @@
       "url": "https://www.c-and-a.com/ch/de/corporate/company/careers/jobs/mitarbeiter-im-verkauf-wmd-20-fur-bern-66200-de-de",
       "source": "C&A Schweiz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:11:48.321Z",
+      "crawledAt": "2026-12-24T09:53:14.398Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "addressCountry": "CH",
@@ -254,7 +257,7 @@
       },
       "firstSeenAt": "2026-07-03T21:31:36.461Z",
       "salaryMin": 15500,
-      "salaryMax": 23700,
+      "salaryMax": 24200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -262,14 +265,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 15500,
-          "maxValue": 23700,
+          "maxValue": 24200,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:11:48.321Z",
+      "validThrough": "2027-01-23T09:53:14.398Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -303,7 +306,7 @@
       "url": "https://www.c-and-a.com/ch/de/corporate/company/careers/jobs/mitarbeiter-im-verkauf-wmd-30-fur-bern-66089-de-de",
       "source": "C&A Schweiz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:11:47.945Z",
+      "crawledAt": "2026-12-24T09:53:14.069Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "addressCountry": "CH",
@@ -339,7 +342,7 @@
       },
       "firstSeenAt": "2026-07-03T21:31:35.607Z",
       "salaryMin": 23300,
-      "salaryMax": 35600,
+      "salaryMax": 36300,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -347,14 +350,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 23300,
-          "maxValue": 35600,
+          "maxValue": 36300,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:11:47.945Z",
+      "validThrough": "2027-01-23T09:53:14.069Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -388,7 +391,7 @@
       "url": "https://www.c-and-a.com/ch/de/corporate/company/careers/jobs/store-visual-merchandiser-wmd-100-fur-bern-66275-de-de",
       "source": "C&A Schweiz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:11:47.622Z",
+      "crawledAt": "2026-12-24T09:53:13.741Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "addressCountry": "CH",
@@ -419,7 +422,7 @@
       },
       "firstSeenAt": "2026-07-03T21:31:33.787Z",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -427,14 +430,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:11:47.622Z",
+      "validThrough": "2027-01-23T09:53:13.741Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -468,7 +471,7 @@
       "url": "https://www.c-and-a.com/ch/de/corporate/company/careers/jobs/store-visual-merchandiser-mwd-60-in-liestal-66554-de-de",
       "source": "C&A Schweiz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:11:47.296Z",
+      "crawledAt": "2026-12-24T09:53:13.383Z",
       "addressLocality": "Liestal",
       "postalCode": "4410",
       "addressCountry": "CH",
@@ -498,23 +501,23 @@
         ]
       },
       "firstSeenAt": "2026-07-03T21:31:27.487Z",
-      "salaryMin": 44400,
-      "salaryMax": 68100,
+      "salaryMin": 44700,
+      "salaryMax": 69600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 44400,
-          "maxValue": 68100,
+          "minValue": 44700,
+          "maxValue": 69600,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BL",
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:11:47.296Z",
+      "validThrough": "2027-01-23T09:53:13.383Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -548,7 +551,7 @@
       "url": "https://www.c-and-a.com/ch/de/corporate/company/careers/jobs/mitarbeiter-im-verkauf-mit-schlusselfunktion-mwd-100-fur-bern-66760-de-de",
       "source": "C&A Schweiz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:11:46.970Z",
+      "crawledAt": "2026-12-24T09:53:13.065Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "addressCountry": "CH",
@@ -595,7 +598,7 @@
       },
       "firstSeenAt": "2026-07-21T11:23:54.561Z",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -603,14 +606,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:11:46.970Z",
+      "validThrough": "2027-01-23T09:53:13.065Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -644,7 +647,7 @@
       "url": "https://www.c-and-a.com/ch/de/corporate/company/careers/jobs/mitarbeiter-im-verkauf-mit-schlusselfunktion-mwd-25-im-letzipark-66825-de-de",
       "source": "C&A Schweiz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:11:46.641Z",
+      "crawledAt": "2026-12-24T09:53:12.752Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressCountry": "CH",
@@ -681,23 +684,23 @@
       "localeMismatchSuppressedLen": 1389,
       "retranslationAttempts": 5,
       "firstSeenAt": "2026-07-28T22:08:09.251Z",
-      "salaryMin": 20800,
-      "salaryMax": 31900,
+      "salaryMin": 21000,
+      "salaryMax": 32800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 20800,
-          "maxValue": 31900,
+          "minValue": 21000,
+          "maxValue": 32800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:11:46.641Z",
+      "validThrough": "2027-01-23T09:53:12.752Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -731,7 +734,7 @@
       "url": "https://www.c-and-a.com/ch/de/corporate/company/careers/jobs/store-leader-assistant-wmd-80-fur-schaffhausen-herblingen-67045-de-de",
       "source": "C&A Schweiz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:11:46.314Z",
+      "crawledAt": "2026-12-24T09:53:12.429Z",
       "addressLocality": "Schaffhausen",
       "postalCode": "8200",
       "addressCountry": "CH",
@@ -761,23 +764,23 @@
         ]
       },
       "firstSeenAt": "2026-08-20T09:45:19.991Z",
-      "salaryMin": 76800,
-      "salaryMax": 118000,
+      "salaryMin": 55200,
+      "salaryMax": 86000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 76800,
-          "maxValue": 118000,
+          "minValue": 55200,
+          "maxValue": 86000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "SH",
       "streetAddress": "Schaffhausen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:11:46.314Z",
+      "validThrough": "2027-01-23T09:53:12.429Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -811,7 +814,7 @@
       "url": "https://www.c-and-a.com/ch/de/corporate/company/careers/jobs/store-visual-merchandiser-mwd-80-fur-thun-67136-de-de",
       "source": "C&A Schweiz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:11:45.970Z",
+      "crawledAt": "2026-12-24T09:53:12.107Z",
       "addressLocality": "Thun",
       "postalCode": "3600",
       "addressCountry": "CH",
@@ -842,7 +845,7 @@
       },
       "firstSeenAt": "2026-09-25T14:41:31.193Z",
       "salaryMin": 62000,
-      "salaryMax": 94800,
+      "salaryMax": 96800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -850,14 +853,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 62000,
-          "maxValue": 94800,
+          "maxValue": 96800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BE",
       "streetAddress": "Thun",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:11:45.970Z",
+      "validThrough": "2027-01-23T09:53:12.107Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -891,7 +894,7 @@
       "url": "https://www.c-and-a.com/ch/de/corporate/company/careers/jobs/mitarbeiter-im-verkauf-mwd-20-fur-bern-67143-de-de",
       "source": "C&A Schweiz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:11:45.517Z",
+      "crawledAt": "2026-12-24T09:53:11.779Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "addressCountry": "CH",
@@ -927,7 +930,7 @@
       },
       "firstSeenAt": "2026-09-28T03:28:11.970Z",
       "salaryMin": 15500,
-      "salaryMax": 23700,
+      "salaryMax": 24200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -935,14 +938,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 15500,
-          "maxValue": 23700,
+          "maxValue": 24200,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:11:45.517Z",
+      "validThrough": "2027-01-23T09:53:11.779Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -976,7 +979,7 @@
       "url": "https://www.c-and-a.com/ch/de/corporate/company/careers/jobs/mitarbeiter-im-verkauf-mwd-30-fur-bern-67142-de-de",
       "source": "C&A Schweiz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:11:45.190Z",
+      "crawledAt": "2026-12-24T09:53:11.460Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "addressCountry": "CH",
@@ -1012,7 +1015,7 @@
       },
       "firstSeenAt": "2026-09-28T03:28:11.636Z",
       "salaryMin": 23300,
-      "salaryMax": 35600,
+      "salaryMax": 36300,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1020,14 +1023,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 23300,
-          "maxValue": 35600,
+          "maxValue": 36300,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:11:45.190Z",
+      "validThrough": "2027-01-23T09:53:11.460Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1061,7 +1064,7 @@
       "url": "https://www.c-and-a.com/ch/de/corporate/company/careers/jobs/mitarbeiter-im-verkauf-mwd-40-fur-bern-67141-de-de",
       "source": "C&A Schweiz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:11:44.865Z",
+      "crawledAt": "2026-12-24T09:53:11.133Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "addressCountry": "CH",
@@ -1112,7 +1115,7 @@
       },
       "firstSeenAt": "2026-09-11T23:30:31.492Z",
       "salaryMin": 31000,
-      "salaryMax": 47400,
+      "salaryMax": 48400,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1120,14 +1123,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 31000,
-          "maxValue": 47400,
+          "maxValue": 48400,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:11:44.865Z",
+      "validThrough": "2027-01-23T09:53:11.133Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1161,7 +1164,7 @@
       "url": "https://www.c-and-a.com/ch/de/corporate/company/careers/jobs/store-visual-merchandiser-mwd-80-100-fur-emmen-67266-de-de",
       "source": "C&A Schweiz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:11:44.544Z",
+      "crawledAt": "2026-12-24T09:53:10.804Z",
       "addressLocality": "Emmenbrücke",
       "postalCode": "6020",
       "addressCountry": "CH",
@@ -1193,7 +1196,7 @@
       "needsRetranslation": true,
       "firstSeenAt": "2026-09-19T23:11:33.448Z",
       "salaryMin": 59000,
-      "salaryMax": 90500,
+      "salaryMax": 92500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1201,13 +1204,13 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 59000,
-          "maxValue": 90500,
+          "maxValue": 92500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Emmenbrücke",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:11:44.544Z",
+      "validThrough": "2027-01-23T09:53:10.804Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1241,7 +1244,7 @@
       "url": "https://www.c-and-a.com/ch/de/corporate/company/careers/jobs/mitarbeiter-im-verkauf-mit-schlusselfunktion-mwd-50-fur-solothurn-befristet-67487-de-de",
       "source": "C&A Schweiz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:11:44.203Z",
+      "crawledAt": "2026-12-24T09:53:10.472Z",
       "addressLocality": "Solothurn",
       "postalCode": "4500",
       "addressCountry": "CH",
@@ -1275,7 +1278,7 @@
       },
       "firstSeenAt": "2026-09-29T21:20:04.304Z",
       "salaryMin": 38800,
-      "salaryMax": 59300,
+      "salaryMax": 60500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1283,14 +1286,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 38800,
-          "maxValue": 59300,
+          "maxValue": 60500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "SO",
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:11:44.203Z",
+      "validThrough": "2027-01-23T09:53:10.472Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1324,7 +1327,7 @@
       "url": "https://www.c-and-a.com/ch/de/corporate/company/careers/jobs/mitarbeiter-im-verkauf-mit-schlusselfunktion-mwd-50-fur-emmen-67765-de-de",
       "source": "C&A Schweiz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:11:43.873Z",
+      "crawledAt": "2026-12-24T09:53:10.146Z",
       "addressLocality": "Emmenbrücke",
       "postalCode": "6020",
       "addressCountry": "CH",
@@ -1360,7 +1363,7 @@
       },
       "firstSeenAt": "2026-10-21T09:21:08.820Z",
       "salaryMin": 29500,
-      "salaryMax": 45300,
+      "salaryMax": 46300,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1368,13 +1371,13 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 29500,
-          "maxValue": 45300,
+          "maxValue": 46300,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Emmenbrücke",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:11:43.873Z",
+      "validThrough": "2027-01-23T09:53:10.146Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1408,7 +1411,7 @@
       "url": "https://www.c-and-a.com/ch/de/corporate/company/careers/jobs/mitarbeiter-im-verkauf-wmd-50-fur-solothurn-befristet-bis-ende-februar-2027-67841-de-de",
       "source": "C&A Schweiz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:11:43.519Z",
+      "crawledAt": "2026-12-24T09:53:09.816Z",
       "addressLocality": "Solothurn",
       "postalCode": "4500",
       "addressCountry": "CH",
@@ -1444,7 +1447,7 @@
       },
       "firstSeenAt": "2026-10-26T21:41:12.483Z",
       "salaryMin": 38800,
-      "salaryMax": 59300,
+      "salaryMax": 60500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1452,14 +1455,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 38800,
-          "maxValue": 59300,
+          "maxValue": 60500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "SO",
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T21:11:43.519Z",
+      "validThrough": "2027-01-25T09:53:09.816Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1493,7 +1496,7 @@
       "url": "https://www.c-and-a.com/ch/de/corporate/company/careers/jobs/mitarbeiter-im-verkauf-mwd-40-fur-oftringen-perry-center-befristet-bis-ende-februar-2027-68076-de-de",
       "source": "C&A Schweiz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:11:43.179Z",
+      "crawledAt": "2026-12-24T09:53:09.485Z",
       "addressLocality": "Oftringen",
       "postalCode": "4665",
       "addressCountry": "CH",
@@ -1528,23 +1531,23 @@
         ]
       },
       "firstSeenAt": "2026-11-12T21:32:08.960Z",
-      "salaryMin": 29600,
-      "salaryMax": 45400,
+      "salaryMin": 29800,
+      "salaryMax": 46400,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 29600,
-          "maxValue": 45400,
+          "minValue": 29800,
+          "maxValue": 46400,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "AG",
       "streetAddress": "Oftringen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T21:11:43.179Z",
+      "validThrough": "2027-02-11T09:53:09.485Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1578,7 +1581,7 @@
       "url": "https://www.c-and-a.com/ch/de/corporate/company/careers/jobs/mitarbeiter-im-verkauf-mwd-50-fur-schonbuhl-family-68167-de-de",
       "source": "C&A Schweiz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:11:42.842Z",
+      "crawledAt": "2026-12-24T09:53:09.157Z",
       "addressLocality": "Schönbühl",
       "postalCode": "3321",
       "addressCountry": "CH",
@@ -1614,7 +1617,7 @@
       },
       "firstSeenAt": "2026-11-23T21:20:51.952Z",
       "salaryMin": 38800,
-      "salaryMax": 59300,
+      "salaryMax": 60500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1622,14 +1625,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 38800,
-          "maxValue": 59300,
+          "maxValue": 60500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BE",
       "streetAddress": "Schönbühl",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:11:42.842Z",
+      "validThrough": "2027-02-22T09:53:09.157Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1663,7 +1666,7 @@
       "url": "https://www.c-and-a.com/ch/de/corporate/company/careers/jobs/store-leader-assistant-mwd-80-in-lachen-68191-de-de",
       "source": "C&A Schweiz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:11:42.507Z",
+      "crawledAt": "2026-12-24T09:53:08.837Z",
       "addressLocality": "Lachen",
       "postalCode": "8853",
       "addressCountry": "CH",
@@ -1690,23 +1693,23 @@
         ]
       },
       "firstSeenAt": "2026-11-26T21:26:06.714Z",
-      "salaryMin": 63200,
-      "salaryMax": 97200,
+      "salaryMin": 63600,
+      "salaryMax": 99200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 63200,
-          "maxValue": 97200,
+          "minValue": 63600,
+          "maxValue": 99200,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "SZ",
       "streetAddress": "Lachen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T21:11:42.507Z",
+      "validThrough": "2027-02-25T09:53:08.837Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1740,7 +1743,7 @@
       "url": "https://www.c-and-a.com/ch/de/corporate/company/careers/jobs/junior-payroll-administrator-mwd-100-fur-luzern-befristet-bis-ende-dez-2027-68243-de-de",
       "source": "C&A Schweiz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:11:42.165Z",
+      "crawledAt": "2026-12-24T09:53:08.496Z",
       "addressLocality": "Luzern, Luzern",
       "postalCode": "6003",
       "addressCountry": "CH",
@@ -1773,23 +1776,23 @@
         ]
       },
       "firstSeenAt": "2026-12-02T15:00:31.523Z",
-      "salaryMin": 58500,
-      "salaryMax": 89000,
+      "salaryMin": 62500,
+      "salaryMax": 93500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58500,
-          "maxValue": 89000,
+          "minValue": 62500,
+          "maxValue": 93500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "LU",
       "streetAddress": "Luzern, Luzern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:11:42.165Z",
+      "validThrough": "2027-03-03T09:53:08.496Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1823,7 +1826,7 @@
       "url": "https://www.c-and-a.com/ch/de/corporate/company/careers/jobs/store-leader-assistant-mwd-80-in-langenthal-ab-01032027-68285-de-de",
       "source": "C&A Schweiz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:11:41.841Z",
+      "crawledAt": "2026-12-24T09:53:08.167Z",
       "addressLocality": "Langenthal",
       "postalCode": "4900",
       "addressCountry": "CH",
@@ -1853,23 +1856,23 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:03:56.360Z",
-      "salaryMin": 87200,
-      "salaryMax": 133600,
+      "salaryMin": 62000,
+      "salaryMax": 96800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 87200,
-          "maxValue": 133600,
+          "minValue": 62000,
+          "maxValue": 96800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BE",
       "streetAddress": "Langenthal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:11:41.841Z",
+      "validThrough": "2027-03-18T09:53:08.167Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1903,7 +1906,7 @@
       "url": "https://www.c-and-a.com/ch/de/corporate/company/careers/jobs/collaboratrice-de-vente-focus-service-fmd-cdd-50-du-1er-janvier-au-28-fevrier-2027-bienne-68283-en-gb",
       "source": "C&A Schweiz Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:11:41.505Z",
+      "crawledAt": "2026-12-24T09:53:07.850Z",
       "addressLocality": "Biel-Bienne",
       "postalCode": "2502",
       "addressCountry": "CH",
@@ -1935,7 +1938,7 @@
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T01:03:56.029Z",
       "salaryMin": 38800,
-      "salaryMax": 59300,
+      "salaryMax": 60500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1943,14 +1946,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 38800,
-          "maxValue": 59300,
+          "maxValue": 60500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BE",
       "streetAddress": "Biel-Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:11:41.505Z",
+      "validThrough": "2027-03-18T09:53:07.850Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1984,7 +1987,7 @@
       "url": "https://www.c-and-a.com/ch/de/corporate/company/careers/jobs/collaboratrice-de-vente-fmd-porteuse-de-cle-50-cdd-ecubens-68305-en-gb",
       "source": "C&A Schweiz Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:11:41.167Z",
+      "crawledAt": "2026-12-24T09:53:07.503Z",
       "addressLocality": "Ecublens",
       "postalCode": "1024",
       "addressCountry": "CH",
@@ -2014,23 +2017,23 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:03:55.691Z",
-      "salaryMin": 50800,
-      "salaryMax": 78000,
+      "salaryMin": 36300,
+      "salaryMax": 56800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 50800,
-          "maxValue": 78000,
+          "minValue": 36300,
+          "maxValue": 56800,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "VD",
       "streetAddress": "Ecublens",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:11:41.167Z",
+      "validThrough": "2027-03-18T09:53:07.503Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2064,7 +2067,7 @@
       "url": "https://www.c-and-a.com/ch/de/corporate/company/careers/jobs/store-visual-merchandiser-mwd-60-fur-st-jakob-park-20-fur-stucki-68334-de-de",
       "source": "C&A Schweiz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:11:40.789Z",
+      "crawledAt": "2026-12-24T09:53:07.141Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "addressCountry": "CH",
@@ -2095,23 +2098,23 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-18T01:03:55.170Z",
-      "salaryMin": 44400,
-      "salaryMax": 68100,
+      "salaryMin": 44700,
+      "salaryMax": 69600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 44400,
-          "maxValue": 68100,
+          "minValue": 44700,
+          "maxValue": 69600,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BS",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:11:40.789Z",
+      "validThrough": "2027-03-18T09:53:07.141Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2145,7 +2148,7 @@
       "url": "https://www.c-and-a.com/ch/de/corporate/company/careers/jobs/mitarbeiterin-verkauf-mit-schlusselfunktion-mwd-50-in-burgdorf-kids-bis-ende-feb-2027-68295-de-de",
       "source": "C&A Schweiz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:11:40.454Z",
+      "crawledAt": "2026-12-24T09:53:06.810Z",
       "addressLocality": "Burgdorf",
       "postalCode": "3400",
       "addressCountry": "CH",
@@ -2181,7 +2184,7 @@
       },
       "firstSeenAt": "2026-12-18T01:03:54.856Z",
       "salaryMin": 38800,
-      "salaryMax": 59300,
+      "salaryMax": 60500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -2189,14 +2192,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 38800,
-          "maxValue": 59300,
+          "maxValue": 60500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "BE",
       "streetAddress": "Burgdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:11:40.454Z",
+      "validThrough": "2027-03-18T09:53:06.810Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2230,7 +2233,7 @@
       "url": "https://www.c-and-a.com/ch/de/corporate/company/careers/jobs/store-leader-assistant-mwd-100-in-solothurn-68359-de-de",
       "source": "C&A Schweiz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:11:40.108Z",
+      "crawledAt": "2026-12-24T09:53:06.473Z",
       "addressLocality": "Solothurn",
       "postalCode": "4500",
       "addressCountry": "CH",
@@ -2260,23 +2263,23 @@
         ]
       },
       "firstSeenAt": "2026-12-19T00:10:51.954Z",
-      "salaryMin": 109000,
-      "salaryMax": 167000,
+      "salaryMin": 77500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 109000,
-          "maxValue": 167000,
+          "minValue": 77500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "SO",
       "streetAddress": "Solothurn",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T21:11:40.108Z",
+      "validThrough": "2027-03-19T09:53:06.473Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2310,7 +2313,7 @@
       "url": "https://www.c-and-a.com/ch/de/corporate/company/careers/jobs/mitarbeiter-im-verkauf-mwd-205hwoche-befristet-mall-of-switzerland-68366-de-de",
       "source": "C&A Schweiz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:11:39.751Z",
+      "crawledAt": "2026-12-24T09:53:06.112Z",
       "addressLocality": "Ebikon",
       "postalCode": "6030",
       "addressCountry": "CH",
@@ -2350,23 +2353,23 @@
         ]
       },
       "firstSeenAt": "2026-12-22T10:05:41.765Z",
-      "salaryMin": 79000,
-      "salaryMax": 121500,
+      "salaryMin": 79500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 121500,
+          "minValue": 79500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "LU",
       "streetAddress": "Ebikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T21:11:39.751Z",
+      "validThrough": "2027-03-23T09:53:06.112Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2436,7 +2439,7 @@
       },
       "firstSeenAt": "2026-11-04T21:29:58.092Z",
       "salaryMin": 35400,
-      "salaryMax": 54300,
+      "salaryMax": 55500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -2444,7 +2447,7 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 35400,
-          "maxValue": 54300,
+          "maxValue": 55500,
           "unitText": "YEAR"
         }
       },
@@ -2454,89 +2457,6 @@
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
       "crawlerMissAt": "2026-12-23T21:11:49.039Z"
-    },
-    {
-      "id": "c-and-a-schweiz-21721e5a3e5f",
-      "slug": "assistente-store-leader-m-f-d-al-100-presso-volkiland-c-a-schweiz-volketswil",
-      "slugByLocale": {
-        "it": "assistente-store-leader-m-f-d-al-100-presso-volkiland-c-a-schweiz-volketswil",
-        "en": "store-leader-assistant-m-w-d-100-im-volkiland-c-and-a-schweiz-ch",
-        "de": "store-leader-assistant-m-w-d-100-im-volkiland-c-and-a-schweiz-ch",
-        "fr": "chef-de-magasin-assistant-h-f-d-100-dans-le-volkiland-c-a-schweiz-volketswil-ch"
-      },
-      "company": "C&A Schweiz",
-      "companyKey": "c-and-a-schweiz",
-      "companyDomain": "c-and-a.com",
-      "title": "Store Leader Assistant (m/w/d) 100% im Volkiland",
-      "titleByLocale": {
-        "it": "Assistente Store Leader (m/f/d) al 100% presso Volkiland",
-        "en": "Store Leader Assistant (m/f/d) 100% in the Volkiland",
-        "de": "Store Leader Assistant (m/w/d) 100% im Volkiland",
-        "fr": "Chef de magasin Assistant (h/f/d) 100% dans le Volkiland"
-      },
-      "description": "The future looks like you\n\nSeit der Gründung durch die Brüder Clemens und August im Jahr 1841 ist C&A ein Vorreiter in Sachen Mode. Von der Einführung von Konfektionskleidung, als Massanfertigungen noch die Norm waren, über die Popularisierung von Miniröcken in den 60er Jahren, die Einführung des Com-Bi-Kini in den 70er Jahren, Bio-Baumwolle Anfang 2000, bis zum ersten Cradle-to-Cradle Gold-zertifizierten Kleidungsstück im Jahr 2017 - wir sind immer mit der Zeit gegangen und haben stilvolle und hochwertige Kleidung für alle möglich gemacht. Und während sich C&A und die Welt um uns herum im Laufe der Jahrzehnte verändert haben, ist eines gleichgeblieben: unser Engagement, nachhaltige und hochwertige Mode für die ganze Familie anzubieten.\nWir wünschen uns für die Zukunft eine Modeindustrie, die innovativer und nachhaltiger ist; eine, die sich auf eine zirkuläre Zukunft zubewegt und einen Kreislauf aus Nutzung, Wiederverwendung und Wiedergeburt von Kleidung fördert.\nIn der Schweiz ist C&A mit mehr als 90 Stores vertreten und beschäftigt über 1'300 Mitarbeitende.\n\nDeine Aufgaben\n\n• Proaktiver Kundenkontakt\n\n• Professionelle Beratung\n\n• Sicherstellen eines gepflegten Store-Auftritts\n\n• Stellvertretung des Store Leaders\n\n• Botschafter unserer Marke\n\nWas du mitbringst\n\n• Leidenschaft für Mode und Menschen\n\n• Flexibel in Bezug auf Einsatzzeiten\n\n• Sehr gute Kommunikationsfähigkeit\n\n• Eigenverantwortliche und teamfähige Persönlichkeit\n\n• Erste Führungserfahrung als Stellvertretung wünschenswert\n\n• Verkaufserfahrung in der Modebranche von Vorteil\n\nWas wir bieten\n\n• Spannendes und dynamisches Arbeitsumfeld\n\n• 30% Mitarbeiterrabatt in allen unseren Stores\n\n• 20% Mitarbeiterrabatt in unserem Onlineshop\n\n• Vorteilsportal mit Angeboten von Top-Markenanbietern\n\n• Bonus und Kompensierung von Überstunden\n\n• 5 Wochen Ferien\n\n• Feedbackkultur und Entwicklungsmöglichkeiten\n\nWir diskriminieren nicht aufgrund von Alter, Behinderung, Geschlechtsidentität, sexueller Orientierung, ethnischer Herkunft, Hautfarbe, Religion oder Weltanschauung, Elternschaft oder Familienstand oder einer anderen geschützten Eigenschaft. Wir freuen uns über Bewerbungen von Frauen, Männern und nicht-binären Personen aller ethnischen und sozioökonomischen Hintergründe.\nWir ermutigen insbesondere Menschen aus unterrepräsentierten Gruppen, sich zu bewerben.\nAuch wenn Du nicht jede Anforderung erfüllst, aber Dich in der Rolle siehst und einen Beitrag leisten möchtest, bewirb Dich gerne und hilf uns, eine inklusive Gemeinschaft aufzubauen",
-      "descriptionByLocale": {
-        "it": "Il futuro ti assomiglia\n\nFin dalla sua fondazione dei fratelli Clemens e agosto 1841, C&A è stato un pioniere nella moda. Dall'introduzione di abbigliamento made-to-measure, quando la personalizzazione era ancora la norma, alla divulgazione di miniskirts negli anni '60, l'introduzione del com-bi-kini negli anni '70, cotone organico all'inizio del 2000, al primo cradle-to-cradle gold-certified indumento nel 2017 - siamo sempre andati con i tempi e abbiamo reso abbigliamento elegante e di alta qualità possibile per tutti. E mentre C&A e il mondo intorno a noi sono cambiati nel corso dei decenni, una cosa è rimasta la stessa: il nostro impegno a fornire moda sostenibile e di qualità per tutta la famiglia.\nVogliamo per il futuro un'industria della moda più innovativa e sostenibile; Uno che si muove verso un futuro circolare e promuove un ciclo di utilizzo, riutilizzo e rinascita di abbigliamento.\nIn Svizzera, C&A ha più di 90 negozi e impiega oltre 1.300 persone.\n\nI tuoi compiti\n\n• Contatto proattivo del cliente\n\n• Consulenza professionale\n\n• Assicurare una presenza di un negozio ben curato\n\n• Vicedirettore dello Store\n\n• Ambasciatori del nostro marchio\n\nCosa porti\n\n• Passione per la moda e le persone\n\n• Flessibile in termini di tempi operativi\n\n• Molto buone capacità di comunicazione\n\n• Autoresponsabile e squadra capace personalità\n\n• Prima esperienza di gestione come deputato auspicabile\n\n• Esperienza di vendita nel settore della moda è vantaggioso\n\nCosa offriamo\n\n• Ambiente di lavoro emozionante e dinamico\n\n• 30% di sconto sui dipendenti in tutti i nostri negozi\n\n• 20% di sconto sui dipendenti nel nostro negozio online\n\n• Portale Vantaggio con offerte dai migliori fornitori di marchi\n\n• Bonus e compensazione degli straordinari\n\n• 5 settimane di vacanza\n\n• Feedback cultura e opportunità di sviluppo\n\nNon discriviamo in base all'età, alla disabilità, all'identità di genere, all'orientamento sessuale, all'origine etnica, al colore, alla religione o alla fede, allo stato genitore o coniugale o a qualsiasi altra proprietà protetta. Accogliamo con favore le domande di donne, uomini e persone non-binary di tutti i background etnici e socio-economici.\nIncoraggiamo particolarmente le persone provenienti da gruppi sottorappresentati ad applicare.\nAnche se non si soddisfa ogni esigenza, ma si veda nel ruolo e vuole contribuire, applicare e aiutarci a costruire una comunità inclusiva.",
-        "en": "The future looks like you\n\nSince its founding by the brothers Clemens and August in 1841, C&A has been a pioneer in fashion. From the introduction of made-to-measure clothing, when customization was still the norm, to the popularization of miniskirts in the 60s, the introduction of the com-bi-kini in the 70s, organic cotton in early 2000, to the first cradle-to-cradle gold-certified garment in 2017 - we have always gone with the times and made stylish and high-quality clothing possible for everyone. And while C&A and the world around us have changed over the decades, one thing has remained the same: our commitment to providing sustainable and quality fashion for the whole family.\nWe want for the future a fashion industry that is more innovative and sustainable; One that moves toward a circular future and promotes a cycle of use, reuse and rebirth of clothing.\nIn Switzerland, C&A has more than 90 stores and employs more than 1,300 people.\n\nYour tasks\n\n• Proactive customer contact\n\n• Professional advice\n\n• Ensure a well-kept store presence\n\n• Deputy of Store Leader\n\n• Ambassadors of our brand\n\nWhat you bring\n\n• Passion for fashion and people\n\n• Flexible in terms of operating times\n\n• Very good communication skills\n\n• Self-responsible and team capable personality\n\n• First management experience as a deputy desirable\n\n• Sales experience in the fashion industry is beneficial\n\nWhat we offer\n\n• Exciting and dynamic working environment\n\n• 30% employee discount in all our stores\n\n• 20% employee discount in our online shop\n\n• Advantage portal with offers from top brand providers\n\n• Bonus and compensation of overtime\n\n• 5 weeks holiday\n\n• Feedback culture and development opportunities\n\nWe do not discriminate on the basis of age, disability, gender identity, sexual orientation, ethnic origin, colour, religion or belief, parenthood or marital status or any other protected property. We welcome applications from women, men and non-binary persons of all ethnic and socio-economic backgrounds.\nWe particularly encourage people from underrepresented groups to apply.\nEven if you do not meet every requirement, but see yourself in the role and want to contribute, apply and help us build an inclusive community.",
-        "de": "The future looks like you\n\nSeit der Gründung durch die Brüder Clemens und August im Jahr 1841 ist C&A ein Vorreiter in Sachen Mode. Von der Einführung von Konfektionskleidung, als Massanfertigungen noch die Norm waren, über die Popularisierung von Miniröcken in den 60er Jahren, die Einführung des Com-Bi-Kini in den 70er Jahren, Bio-Baumwolle Anfang 2000, bis zum ersten Cradle-to-Cradle Gold-zertifizierten Kleidungsstück im Jahr 2017 - wir sind immer mit der Zeit gegangen und haben stilvolle und hochwertige Kleidung für alle möglich gemacht. Und während sich C&A und die Welt um uns herum im Laufe der Jahrzehnte verändert haben, ist eines gleichgeblieben: unser Engagement, nachhaltige und hochwertige Mode für die ganze Familie anzubieten.\nWir wünschen uns für die Zukunft eine Modeindustrie, die innovativer und nachhaltiger ist; eine, die sich auf eine zirkuläre Zukunft zubewegt und einen Kreislauf aus Nutzung, Wiederverwendung und Wiedergeburt von Kleidung fördert.\nIn der Schweiz ist C&A mit mehr als 90 Stores vertreten und beschäftigt über 1'300 Mitarbeitende.\n\nDeine Aufgaben\n\n• Proaktiver Kundenkontakt\n\n• Professionelle Beratung\n\n• Sicherstellen eines gepflegten Store-Auftritts\n\n• Stellvertretung des Store Leaders\n\n• Botschafter unserer Marke\n\nWas du mitbringst\n\n• Leidenschaft für Mode und Menschen\n\n• Flexibel in Bezug auf Einsatzzeiten\n\n• Sehr gute Kommunikationsfähigkeit\n\n• Eigenverantwortliche und teamfähige Persönlichkeit\n\n• Erste Führungserfahrung als Stellvertretung wünschenswert\n\n• Verkaufserfahrung in der Modebranche von Vorteil\n\nWas wir bieten\n\n• Spannendes und dynamisches Arbeitsumfeld\n\n• 30% Mitarbeiterrabatt in allen unseren Stores\n\n• 20% Mitarbeiterrabatt in unserem Onlineshop\n\n• Vorteilsportal mit Angeboten von Top-Markenanbietern\n\n• Bonus und Kompensierung von Überstunden\n\n• 5 Wochen Ferien\n\n• Feedbackkultur und Entwicklungsmöglichkeiten\n\nWir diskriminieren nicht aufgrund von Alter, Behinderung, Geschlechtsidentität, sexueller Orientierung, ethnischer Herkunft, Hautfarbe, Religion oder Weltanschauung, Elternschaft oder Familienstand oder einer anderen geschützten Eigenschaft. Wir freuen uns über Bewerbungen von Frauen, Männern und nicht-binären Personen aller ethnischen und sozioökonomischen Hintergründe.\nWir ermutigen insbesondere Menschen aus unterrepräsentierten Gruppen, sich zu bewerben.\nAuch wenn Du nicht jede Anforderung erfüllst, aber Dich in der Rolle siehst und einen Beitrag leisten möchtest, bewirb Dich gerne und hilf uns, eine inklusive Gemeinschaft aufzubauen",
-        "fr": "Le futur te ressemble\n\nDepuis sa fondation par les frères Clemens et en août 1841, C&A a été un pionnier de la mode. De l'introduction de vêtements faits sur mesure, lorsque la personnalisation était encore la norme, à la popularisation des minijupes dans les années 60, à l'introduction du com-bi-kini dans les années 70, coton biologique au début de l'an 2000, au premier vêtement certifié or berceau à berceau en 2017 - nous sommes toujours allés avec le temps et avons rendu des vêtements élégants et de haute qualité possible pour tout le monde. Et bien que C&A et le monde qui nous entoure aient changé au fil des décennies, une chose est restée la même : notre engagement à offrir une mode durable et de qualité à toute la famille.\nNous voulons pour l'avenir une industrie de la mode plus innovante et durable; Celui qui se dirige vers un avenir circulaire et favorise un cycle d'utilisation, de réutilisation et de renaissance des vêtements.\nEn Suisse, C&A compte plus de 90 magasins et emploie plus de 1 300 personnes.\n\nVos tâches\n\n• Contact client proactif\n\n• Conseils professionnels\n\n• Assurer une bonne présence dans les magasins\n\n• Député du chef de magasin\n\n• Ambassadeurs de notre marque\n\nCe que vous apportez\n\n• Passion pour la mode et les gens\n\n• Flexible en termes de temps d'exploitation\n\n• Très bonnes compétences en communication\n\n• Personnalité autoresponsable et capable d'équipe\n\n• Première expérience de la gestion en tant que sous-ministre souhaitable\n\n• L'expérience des ventes dans l'industrie de la mode est bénéfique\n\nCe que nous offrons\n\n• Environnement de travail passionnant et dynamique\n\n• 30% de réduction des employés dans tous nos magasins\n\n• 20% de réduction pour les employés dans notre boutique en ligne\n\n• Portail d'avantages avec des offres de fournisseurs haut de gamme\n\n• Prime et rémunération des heures supplémentaires\n\n• 5 semaines de vacances\n\n• Rétroaction sur la culture et les possibilités de développement\n\nNous ne faisons aucune discrimination fondée sur l'âge, le handicap, l'identité de genre, l'orientation sexuelle, l'origine ethnique, la couleur, la religion ou les convictions, la paternité ou l'état matrimonial ou tout autre bien protégé. Nous nous félicitons des candidatures de femmes, d'hommes et de personnes non binaires de toutes origines ethniques et socioéconomiques.\nNous encourageons particulièrement les personnes appartenant à des groupes sous-représentés à présenter leur candidature.\nMême si vous ne répondez pas à toutes les exigences, mais voyez-vous dans le rôle et voulez contribuer, appliquer et nous aider à bâtir une communauté inclusive."
-      },
-      "location": "Volketswil (CH)",
-      "canton": "ZH",
-      "url": "https://www.c-and-a.com/ch/de/corporate/company/careers/jobs/store-leader-assistant-mwd-100-im-volkiland-67691-de-de",
-      "source": "C&A Schweiz Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:18:58.874Z",
-      "addressLocality": "Volketswil",
-      "postalCode": "8604",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "sales",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "senior",
-      "sector": "Commercio al dettaglio",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://career5.successfactors.eu/careers?company=CAProduction&career_job_req_id=67691&career_ns=job_application&lang=de_DE",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "store-leader-assistant-m-w-d-100-im-volkiland-c-and-a-schweiz-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "store-leader-assistant-m-w-d-100-im-volkiland-c-and-a-schweiz-ch"
-        ],
-        "fr": [
-          "store-leader-assistant-m-w-d-100-im-volkiland-c-and-a-schweiz-ch"
-        ]
-      },
-      "needsRetranslation": true,
-      "firstSeenAt": "2026-10-16T21:20:35.968Z",
-      "salaryMin": 83000,
-      "salaryMax": 127500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127500,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "ZH",
-      "streetAddress": "Volketswil",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:18:58.874Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T09:17:54.528Z"
     }
   ]
 }
