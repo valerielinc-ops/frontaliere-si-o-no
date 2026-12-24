@@ -20,6 +20,9 @@
  *     --past=<assembled.json>:<cleaned.json>[,<assembled.json>:<cleaned.json>] \
  *     --deployed-before=<ISO start of the last successful full deploy> [--write]
  *
+ * After a new pay estimator (#23171) both files of the pair are cleaned datasets of
+ * the same commit: the first built with the previous scripts/lib/salary-estimation.mjs.
+ *
  * The assembler can open GitHub issues: run it with a `gh` that fails first in
  * PATH. Without `--write` this script only counts.
  */

@@ -32,7 +32,8 @@ function stateKey(id) {
 // - `validThrough`: every crawl moves it, and the full deploy reprints it on every
 //   active page (its publish key contains the deadline and the build day,
 //   incrementalManifest.mjs);
-// - the slug history: only the full deploy reads it, to emit the bridge pages.
+// - the slug history: only the full deploy reads it, to emit the bridge pages;
+// - the pay band of an offer marked `estimated` (ESTIMATED_PAY_FIELDS).
 // `fastPublishJobFingerprint` still covers them: without them there, entries
 // published before `contentHash` existed could not be recognised.
 const DEADLINE_FIELDS = ["validThrough"];
@@ -42,8 +43,23 @@ const CONTENT_VOLATILE_FIELDS = new Set([
   ...DEADLINE_FIELDS,
   ...SLUG_HISTORY_FIELDS,
 ]);
-// First definition of `contentHash` (#23055), still found in stored entries.
-const FIRST_CONTENT_VOLATILE_FIELDS = new Set([...VOLATILE_FIELDS, ...DEADLINE_FIELDS]);
+// Definitions of `contentHash` still found in stored entries: #23055, #23065.
+const PAST_CONTENT_VOLATILE_FIELDS = [
+  new Set([...VOLATILE_FIELDS, ...DEADLINE_FIELDS]),
+  CONTENT_VOLATILE_FIELDS,
+];
+/**
+ * The assembly computes an estimated band again on every run, from the title, the
+ * category, the canton and the workload, which the fingerprint covers. Alone it
+ * moves only when the estimator does, for almost every offer at once (#23171), and
+ * the full deploy then reprints every page. A change of `salarySource` still counts,
+ * and so does any figure of the employer.
+ */
+const ESTIMATED_PAY_FIELDS = ["salaryMin", "salaryMax", "baseSalary"];
+const ESTIMATED_CONTENT_VOLATILE_FIELDS = new Set([
+  ...CONTENT_VOLATILE_FIELDS,
+  ...ESTIMATED_PAY_FIELDS,
+]);
 
 // Rewritten by crawls too: they must not reset the attempts of a defective offer.
 const HOLD_VOLATILE_FIELDS = new Set([
@@ -97,7 +113,10 @@ export function fastPublishJobFingerprint(job) {
 
 /** Same fingerprint without the fields that change no page of the fast lane. */
 export function fastPublishContentFingerprint(job) {
-  return jobFingerprint(job, CONTENT_VOLATILE_FIELDS);
+  return jobFingerprint(
+    job,
+    job?.salarySource === "estimated" ? ESTIMATED_CONTENT_VOLATILE_FIELDS : CONTENT_VOLATILE_FIELDS,
+  );
 }
 
 /** Identity of the content that failed, for the holds of defective offers. */
@@ -182,14 +201,14 @@ function deadlineRefreshDue(publishedDeadline, currentDeadline, now) {
 /**
  * Was `published` written for the content of this offer? Entries of the previous
  * versions are recognised by the definition they were written with, so an offer
- * already published is not queued again: the first `contentHash`, or the full
+ * already published is not queued again: a past `contentHash`, or the full
  * fingerprint when there is no `contentHash`.
  */
 function isPublishedContent(published, { job, hash, contentHash }) {
   if (!published?.contentHash) return publishedHash(published) === hash;
   return (
     published.contentHash === contentHash ||
-    published.contentHash === jobFingerprint(job, FIRST_CONTENT_VOLATILE_FIELDS)
+    PAST_CONTENT_VOLATILE_FIELDS.some((volatile) => published.contentHash === jobFingerprint(job, volatile))
   );
 }
 

@@ -550,15 +550,21 @@ describe("jobs-fast durable state", () => {
         .not.toBe(offerHoldFingerprint(offer));
     });
 
-    /** `contentHash` as #23055 wrote it: it still covered the slug history. */
-    function toFirstContentHash(db, offer) {
-      const { validThrough, ...content } = offer;
+    /**
+     * `contentHash` as the past versions wrote it. #23055 still covered the slug
+     * history, #23065 (on an offer without one) still covered the estimated pay.
+     */
+    function pastContentHash({ validThrough, ...content }) {
       const sorted = (value) =>
         Array.isArray(value) ? value.map(sorted)
           : value && typeof value === "object"
             ? Object.fromEntries(Object.keys(value).sort().map((key) => [key, sorted(value[key])]))
             : value;
-      const contentHash = createHash("sha256").update(JSON.stringify(sorted(content))).digest("hex");
+      return createHash("sha256").update(JSON.stringify(sorted(content))).digest("hex");
+    }
+
+    function toFirstContentHash(db, offer) {
+      const contentHash = pastContentHash(offer);
       for (const entry of publishedEntries(db)) entry.contentHash = contentHash;
       return contentHash;
     }
@@ -577,6 +583,47 @@ describe("jobs-fast durable state", () => {
         }),
       ]);
       expect(await run(db, [{ ...offer, previousSlugs: [], validThrough: at(31) }])).toEqual([]);
+    });
+
+    describe("a new version of the pay estimator", () => {
+      const pay = (min, max, salarySource = "estimated") => ({
+        salaryMin: min,
+        salaryMax: max,
+        salarySource,
+        currency: "CHF",
+        baseSalary: { currency: "CHF", value: { minValue: min, maxValue: max, unitText: "YEAR" } },
+      });
+      const offer = job("offerta", 1, { validThrough: at(30), category: "insurance", ...pay(60_000, 99_500) });
+      const estimatedAgain = { ...offer, ...pay(81_000, 116_500) };
+
+      it("does not queue a published offer when only its estimated pay changes", async () => {
+        const db = new FakeFirestore();
+        await publish(db, offer);
+        for (const write of [false, true])
+          expect(await run(db, [estimatedAgain], { write })).toEqual([]);
+        expect(await run(db, [{ ...estimatedAgain, title: "Altro titolo" }], { write: false })).toHaveLength(1);
+      });
+
+      it("queues a published offer when the figure of the employer changes", async () => {
+        const db = new FakeFirestore();
+        await publish(db, { ...offer, ...pay(80_000, 90_000, "reported") });
+        expect(await run(db, [{ ...offer, ...pay(85_000, 95_000, "reported") }], { write: false })).toHaveLength(1);
+        // The employer's figure is gone and an estimate takes its place.
+        expect(await run(db, [{ ...offer, ...pay(80_000, 90_000) }], { write: false })).toHaveLength(1);
+      });
+
+      it("migrates entries that still cover the estimate, from the same offer with the old band", async () => {
+        const db = new FakeFirestore();
+        await publish(db, offer);
+        for (const entry of publishedEntries(db)) entry.contentHash = pastContentHash(offer);
+        // Recognised while the band is the published one, queued once it is not.
+        expect(await run(db, [offer], { write: false })).toEqual([]);
+        expect(await run(db, [estimatedAgain], { write: false })).toHaveLength(1);
+        const version = { id: "offerta", published: { job: offer }, prepared: { job: estimatedAgain, paths } };
+        expect(await backfillPublishedContent([version], { db, deployedBeforeMs: Date.now() + day, write: true }))
+          .toMatchObject({ proven: 1, migrated: 1 });
+        expect(await run(db, [estimatedAgain])).toEqual([]);
+      });
     });
 
     describe("migration to the offers the housekeeping step rewrites", () => {
