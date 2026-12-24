@@ -39,7 +39,7 @@ import {
   fetchHtml,
 } from './crawler-template.mjs';
 import { decodeHtmlEntities as decodeNamedEntities, decodeNumericEntities } from './dedicated-crawler-common.mjs';
-import { inferSwissTargetCanton, isCantonRelevant } from './target-swiss-locations.mjs';
+import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { fetchWithRetry, RETRYABLE_STATUS } from './transient-fetch.mjs';
 import { isDetailPageGone } from './crawler-detail-drop.mjs';
 import { isDetailFailureWithinGrace, DETAIL_FAILURE_MAX_RATIO } from './detail-failure-reuse-policy.mjs';
@@ -347,8 +347,7 @@ export async function fetchAllKantonAargauJobs() {
     await new Promise((r) => setTimeout(r, DETAIL_DELAY_MS));
 
     const location = detail?.addressLocality || entry.location || 'Aarau';
-    // A homonym of an Aargau commune («5033 Buchs») stays in the employer's canton.
-    const canton = isCantonRelevant(location, HQ_CANTON) ? HQ_CANTON : inferSwissTargetCanton(location) || HQ_CANTON;
+    const canton = inferSwissTargetCanton(location) || HQ_CANTON;
     const meta = [
       entry.pensum && `• Pensum: ${entry.pensum}`,
       entry.term && `• Anstellung: ${entry.term}`,

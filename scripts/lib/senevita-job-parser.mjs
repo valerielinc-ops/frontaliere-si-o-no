@@ -249,9 +249,23 @@ export function splitSenevitaCantonPrefix(value = '') {
   return match ? { city: match[2], cantonPrefix: match[1] } : { city: String(value).trim(), cantonPrefix: '' };
 }
 
+/**
+ * A published posting keeps the canton and town it was published with: the
+ * canton is part of its URL, so a new reading rule applies to new postings only.
+ */
+export function keepPublishedPlace(jobs = [], existingJobs = []) {
+  const published = new Map(existingJobs.filter((job) => job?.url && job?.canton).map((job) => [job.url, job]));
+  return jobs.map((job) => {
+    const stored = published.get(job.url);
+    if (!stored || stored.canton === job.canton) return job;
+    const { canton, location, addressLocality, addressRegion } = stored;
+    return { ...job, canton, location, addressLocality, addressRegion };
+  });
+}
+
 /* ── Factory-style export ─────────────────────────────────── */
 
-export async function fetchAllSenevitaJobs() {
+export async function fetchAllSenevitaJobs({ existingJobs = [] } = {}) {
   console.log(`🏥 Fetching ${SENEVITA_COMPANY_NAME} jobs`);
   console.log(`   Source: ${BASE_URL}/stellenangebote.html (rexx systems)\n`);
 
@@ -429,7 +443,7 @@ export async function fetchAllSenevitaJobs() {
     deduped.push(job);
   }
   console.log(`\n📋 Total unique ${SENEVITA_COMPANY_NAME} jobs: ${deduped.length}`);
-  return deduped;
+  return keepPublishedPlace(deduped, existingJobs);
 }
 
 export function isSenevitaJob(job) {

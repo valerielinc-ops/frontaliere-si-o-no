@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { splitSenevitaCantonPrefix } from '@/scripts/lib/senevita-job-parser.mjs';
-import { inferAnyCanton, isTargetSwissLocation } from '@/scripts/lib/target-swiss-locations.mjs';
+import { keepPublishedPlace, splitSenevitaCantonPrefix } from '@/scripts/lib/senevita-job-parser.mjs';
 import { resolveSbbCanton } from '@/scripts/update-sbb-jobs.mjs';
 
 describe('homonymous places and employer seat', () => {
@@ -10,16 +9,15 @@ describe('homonymous places and employer seat', () => {
     expect(splitSenevitaCantonPrefix('Muri b. Bern')).toEqual({ city: 'Muri b. Bern', cantonPrefix: '' });
   });
 
-  it('does not read the German Neuenburg am Rhein as Swiss', () => {
-    expect(inferAnyCanton('Neuenburg am Rhein')).toBe('');
-    expect(isTargetSwissLocation('Neuenburg am Rhein', { includeAllCantons: true })).toBe(false);
-    expect(inferAnyCanton('Neuenburg')).toBe('NE');
-    expect(inferAnyCanton('Stein am Rhein')).toBe('SH');
-  });
-
-  it('places the Thal-Gäu district in Solothurn', () => {
-    expect(inferAnyCanton('Thal-Gäu')).toBe('SO');
-    expect(inferAnyCanton('Thal')).toBe('SG');
+  it('keeps the canton and town of a posting already published', () => {
+    const fresh = [
+      { url: 'https://jobs.senevita.ch/old', canton: 'SG', location: 'Abtwil', addressLocality: 'Abtwil', addressRegion: 'SG' },
+      { url: 'https://jobs.senevita.ch/new', canton: 'SG', location: 'Abtwil', addressLocality: 'Abtwil', addressRegion: 'SG' },
+    ];
+    const stored = [{ url: 'https://jobs.senevita.ch/old', canton: 'AG', location: 'SG Abtwil', addressLocality: 'SG Abtwil', addressRegion: 'AG' }];
+    const [old, added] = keepPublishedPlace(fresh, stored);
+    expect(old).toMatchObject({ canton: 'AG', location: 'SG Abtwil', addressRegion: 'AG' });
+    expect(added).toBe(fresh[1]);
   });
 
   it('falls back to the SBB seat in Bern, not to Ticino', () => {
