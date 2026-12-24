@@ -5,6 +5,7 @@ import { afterEach, expect, it, vi } from 'vitest';
 import { buildCanonicalJobDetailPath } from '../../build-plugins/shared/jobDetailPath';
 import { jobCanonTarget } from '../../infra/cloudflare-worker/locale-router.js';
 import { writeAllKnownJobSlugs } from '../../scripts/lib/all-known-job-slugs-store.mjs';
+import { archivedRow } from '../../scripts/recover-unowned-expired-postings';
 import { jobCanonV2ShardKey } from '../../services/jobSlugShards';
 
 // Every address the registry serves must still answer after a posting got its
@@ -208,5 +209,45 @@ it('moves a posting to its own section only where the old address redirects ther
   expect(page(buildCanonicalJobDetailPath('de', 'BE', partly))).toContain('TEILWEISETEXT');
   for (const [canton, slug] of [['BE', shared], ['TI', ticino]] as const) {
     expect(page(buildCanonicalJobDetailPath('de', canton, slug)), slug).toBeNull();
+  }
+}, 300_000);
+
+it('never leaves another language worse off when a recovered row names one alone', async () => {
+  // recover-unowned-expired-postings adds such rows: German gets its posting back,
+  // the slug had no posting in any language before.
+  const here = 'metzgerin-allein-fleisch-beispiel-biel';
+  const elsewhere = 'metzgerin-anderswo-fleisch-beispiel-biel';
+  const registry: Record<string, Partial<Routes>> = {
+    [here]: byLocale((locale) => buildCanonicalJobDetailPath(locale, 'BE', locale === 'de' ? here : slugOf(locale, 'allein'))),
+    [elsewhere]: byLocale((locale) => buildCanonicalJobDetailPath(locale, locale === 'de' ? 'BE' : 'TI', elsewhere)),
+  };
+  const row = (slug: string) => archivedRow(posting(slug, 'ZURUECKTEXT', { de: slug }), new Set([slug]), daysAgo(2))!;
+  const without = await buildSite(registry, []);
+  const withRows = await buildSite(registry, [here, elsewhere].map(row));
+  const { slash } = withRows;
+  const facts = (html: string | null) => html && {
+    title: html.match(/<title>([\s\S]*?)<\/title>/u)?.[1],
+    heading: html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/u)?.[1],
+    robots: html.match(/<meta[^>]*name="?robots"?[^>]*>/u)?.[0],
+    canonical: html.match(/<link[^>]*rel="?canonical"?[^>]*>/u)?.[0],
+  };
+  for (const [slug, routes] of Object.entries(registry)) {
+    for (const locale of LOCALES) {
+      const route = routes[locale]!;
+      const [before, after] = [without.page(route), withRows.page(route)];
+      expect(before, route).not.toBeNull();
+      expect(before, route).not.toContain('ZURUECKTEXT');
+      if (locale === 'de') { expect(after, slug).toContain(`${TITLE.de} ZURUECKTEXT`); continue; }
+      if (slug === here) {
+        expect(facts(after), route).toEqual(facts(before));
+        expect(withRows.redirect(locale, route), route).toEqual(without.redirect(locale, route));
+        continue;
+      }
+      // The site served it in another section than the posting's: one redirect, to the posting.
+      expect(after, route).toBeNull();
+      const target = withRows.redirect(locale, route)!;
+      expect(target, route).toBe(slash(buildCanonicalJobDetailPath(locale, 'BE', elsewhere)));
+      expect(withRows.page(target), target).toContain('ZURUECKTEXT');
+    }
   }
 }, 300_000);
