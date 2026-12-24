@@ -69,6 +69,7 @@ import {
   reconcileAgroscopeDetailLocation,
 } from './lib/agroscope-job-parser.mjs';
 import { enrichProspectiveJobsFromDetailPages } from './lib/prospective-ch-job-parser-common.mjs';
+import { restoreDeferredDetailBodies } from './lib/deferred-detail-body.mjs';
 import { exitCrawlerOnError, fetchJson } from './lib/crawler-template.mjs';
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
 
@@ -242,6 +243,7 @@ function mergeJobs(discoveredJobs) {
   const nonTargetJobs = existing.filter((job) => !isTargetJob(job));
   const targetExisting = existing.filter(isTargetJob);
   const beforeSnapshot = snapshotJobSlugs(targetExisting);
+  restoreDeferredDetailBodies(discoveredJobs, targetExisting, jobMatchKey);
   const existingByKey = new Map(targetExisting.map((job) => [jobMatchKey(job), job]));
 
   let added = 0;
