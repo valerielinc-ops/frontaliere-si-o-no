@@ -20,7 +20,7 @@ const TEXT = {
   fr: 'Dans la succursale vous accueillez la clientèle au comptoir, préparez les commandes et veillez au respect des règles d’hygiène. Vous travaillez en étroite collaboration avec l’équipe, gérez les commandes de marchandise et suivez la formation des apprentis pendant tout leur parcours.',
 };
 
-it('adds the current address of a recently closed job, removes nothing and never lists a noindex page', async () => {
+it('lists a closed job at its current address only: former addresses leave the sitemap, their pages and archive rows stay', async () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'expired-sitemap-address-'));
   const data = path.join(root, 'data');
   const dist = path.join(root, 'dist');
@@ -45,8 +45,9 @@ it('adds the current address of a recently closed job, removes nothing and never
     description: TEXT.de, descriptionByLocale: TEXT,
     datePosted: daysAgo(18), crawledAt: daysAgo(3), expiredAt: daysAgo(2), postingDateSource: 'reported',
   };
-  // `withCurrent: false` hides the current address from the rule: the sitemap as it was before.
-  const build = async (locale: typeof LOCALES[number], withCurrent = true): Promise<Map<string, boolean>> => {
+  // `withFormer: true` switches the former-address rule off: the sitemap as it was before.
+  let archiveRows: unknown = null;
+  const build = async (locale: typeof LOCALES[number], withFormer = false): Promise<Map<string, boolean>> => {
     fs.rmSync(dist, { recursive: true, force: true });
     fs.mkdirSync(dist);
     fs.writeFileSync(path.join(dist, 'index.html'),
@@ -56,7 +57,7 @@ it('adds the current address of a recently closed job, removes nothing and never
     vi.stubEnv('BUILD_LOCALE', locale);
     vi.doMock('../../build-plugins/shared/expiredJobSitemapPolicy', async (importOriginal) => ({
       ...await importOriginal<typeof import('../../build-plugins/shared/expiredJobSitemapPolicy')>(),
-      ...(withCurrent ? {} : { expiredJobCurrentLocales: () => new Set() }),
+      ...(withFormer ? { expiredJobAddressLocales: (_record: unknown, locales: ReadonlySet<string>) => locales } : {}),
     }));
     const { employerProfilePagesPlugin } = await import('../../build-plugins/employerProfilePagesPlugin');
     const { localeJobsSplitPlugin } = await import('../../build-plugins/localeJobsSplitPlugin');
@@ -64,6 +65,8 @@ it('adds the current address of a recently closed job, removes nothing and never
     await (employerProfilePagesPlugin(root).closeBundle as () => Promise<void>)();
     (localeJobsSplitPlugin(root).closeBundle as () => void)();
     await (jobsSeoPagesPlugin(root).closeBundle as () => Promise<void>)();
+    const { getExpiredArchiveRows } = await import('../../build-plugins/shared/buildSignals');
+    archiveRows = structuredClone(getExpiredArchiveRows());
     // Every page of ours this language build wrote: is it indexable?
     return new Map(Object.keys(rows).flatMap((slug) => {
       const address = buildCanonicalJobDetailPath(locale, 'VS', slug);
@@ -95,19 +98,31 @@ it('adds the current address of a recently closed job, removes nothing and never
     const sitemap = () => [...new Set(fs.readdirSync(dist)
       .filter((file) => /^sitemap-jobs-expired.*\.xml$/u.test(file))
       .flatMap((file) => [...fs.readFileSync(path.join(dist, file), 'utf8').matchAll(/<loc>https:\/\/[^/]+([^<]+)<\/loc>/gu)].map((m) => m[1])))].sort();
-    await build('it', false);
+    await build('it', true);
     const before = sitemap();
+    const archiveBefore = archiveRows;
     const indexable = await build('it');
     const listed = sitemap();
+    const currentAddresses = LOCALES.map((locale) => buildCanonicalJobDetailPath(locale, 'VS', current[locale])).sort();
+    // Before: the current addresses, and former ones (the impressed one among them).
     expect(before).toContain(impressed);
-    expect(before.filter((address) => !listed.includes(address))).toEqual([]);
-    expect(listed.filter((address) => !before.includes(address))).toEqual(
-      (['en', 'de', 'fr'] as const).map((locale) => buildCanonicalJobDetailPath(locale, 'VS', current[locale])).sort(),
-    );
+    expect(before).toEqual(expect.arrayContaining(currentAddresses));
+    expect(before.length).toBeGreaterThan(currentAddresses.length);
+    // After: the current ones alone (the Italian `<loc>` is left to the later reconciliation, as before).
+    expect(listed).toEqual(currentAddresses);
+    // Only the sitemap changed: the archive links the same pages as before.
+    expect(archiveRows).toEqual(archiveBefore);
+    expect(JSON.stringify(archiveRows)).toContain(impressed);
+    // No alternate points at an address the sitemap dropped.
+    const alternates = fs.readdirSync(dist)
+      .filter((file) => /^sitemap-jobs-expired.*\.xml$/u.test(file))
+      .flatMap((file) => [...fs.readFileSync(path.join(dist, file), 'utf8').matchAll(/href="https:\/\/[^/]+([^"]+)"/gu)].map((m) => m[1]));
+    for (const address of alternates) expect(listed, address).toContain(address);
 
     // Each language writes its own pages: what the sitemap lists is indexable there.
     for (const locale of ['en', 'de', 'fr'] as const) for (const [address, value] of await build(locale)) indexable.set(address, value);
-    for (const address of listed) expect(indexable.get(address), address).toBe(true);
+    // What left the sitemap is still served and indexable, like what stayed.
+    for (const address of before) expect(indexable.get(address), address).toBe(true);
     const noindex = [...indexable].filter(([, value]) => !value).map(([address]) => address);
     for (const locale of LOCALES) for (const slug of [dormant, unknown]) {
       expect(noindex).toContain(buildCanonicalJobDetailPath(locale, 'VS', slug));

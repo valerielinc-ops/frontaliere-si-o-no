@@ -39,7 +39,8 @@
  * build.
  */
 import type { FeaturedJob, ProfessionCitySnapshots } from './professionJobsAggregate';
-import type { AnyProfessionId, ProfessionLocale } from './professionLandingsData';
+import type { ProfessionLocale } from './professionLandingsData';
+import type { ProfessionCityId } from './professionCityRoles';
 import {
   PROFESSION_CITY_IDS,
   buildProfessionCityPath,
@@ -221,23 +222,23 @@ function renderRankedLinks(rows: readonly Ranked[]): string {
 export function renderProfessionCityInsights(opts: {
   locale: ProfessionLocale;
   cityKey: string;
-  id: AnyProfessionId;
+  id: ProfessionCityId;
   /** Every (city, profession) snapshot of the build: the two peer axes. */
   byCity?: ProfessionCitySnapshots;
   /** Which pairs have a page to link to; by default those with `minJobs` openings. */
-  hasPage?: (cityKey: string, id: AnyProfessionId) => boolean;
+  hasPage?: (cityKey: string, id: ProfessionCityId) => boolean;
   /** Job floor of the emitter (its MIN_JOBS). */
   minJobs: number;
 }): string {
   const { locale, cityKey, id, byCity, minJobs } = opts;
   if (!byCity) return '';
-  const hasPage = opts.hasPage ?? ((city: string, other: AnyProfessionId) => (byCity[city]?.[other]?.liveCount ?? 0) >= minJobs);
+  const hasPage = opts.hasPage ?? ((city: string, other: ProfessionCityId) => (byCity[city]?.[other]?.liveCount ?? 0) >= minJobs);
   const c = COPY[locale];
   const def = getProfessionCityDef(cityKey);
   if (!def) return '';
   const cityDisplay = professionCityName(locale, cityKey, def.display);
   const related: string[] = [];
-  const link = (city: ProfessionCityDef, other: AnyProfessionId, name: string, key: string): Ranked => ({
+  const link = (city: ProfessionCityDef, other: ProfessionCityId, name: string, key: string): Ranked => ({
     key,
     name,
     href: buildProfessionCityPath(locale, city.key, other),

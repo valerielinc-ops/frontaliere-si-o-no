@@ -281,7 +281,8 @@ describe('profession-CITY — il gemello latente resta chiuso', () => {
       sample.length * PROFESSION_CITY_IDS.length * PROFESSION_LOCALES.length,
     );
     expect(dupes).toEqual([]);
-  });
+    // Roughly ten thousand page renders: over the default timeout on a busy runner.
+  }, 90_000);
 });
 
 describe('salary-profession-canton — la TERZA istanza, trovata dal sibling-check', () => {
