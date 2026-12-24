@@ -645,7 +645,28 @@ const LEGAL_FORM_TAIL = /[,\s]+(?:S\.?A\.?|SAGL|Sagl|S\u00c0RL|S\u00e0rl|Sarl|AG
  * one: the leading acronym («LIS – Lugano Istituti Sociali» → «LIS»), otherwise
  * the name without brackets and legal form («Swisscom (Schweiz) AG» → «Swisscom»).
  */
-export function shortEmployerName(company: string): string {
+/**
+ * The expired sweep composes a few million titles from the same employers, towns
+ * and roles. Each helper below is pure, so its result is kept: without this the
+ * composer cost 0.09 ms a call and the Italian build leg hit its 360 minute limit
+ * (run 51454681554). The bound only guards memory; a cleared cache recomputes.
+ */
+function cached<T>(compute: (key: string) => T, limit = 200_000): (key: string) => T {
+  const kept = new Map<string, T>();
+  return (key) => {
+    let value = kept.get(key);
+    if (value === undefined) {
+      value = compute(key);
+      if (kept.size >= limit) kept.clear();
+      kept.set(key, value);
+    }
+    return value;
+  };
+}
+
+export const shortEmployerName: (company: string) => string = cached((company: string): string => shortEmployerNameUncached(company));
+
+function shortEmployerNameUncached(company: string): string {
   const name = String(company || '').replace(/\s+/g, ' ').trim();
   const acronym = /^(\p{Lu}[\p{Lu}\d&]{1,7}) [–—-] \S/u.exec(name)?.[1];
   if (acronym) return acronym;
@@ -653,7 +674,7 @@ export function shortEmployerName(company: string): string {
   return bare.length >= 2 ? bare : name;
 }
 
-const plainWords = (text: string): string[] => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+const plainWords: (text: string) => readonly string[] = cached((text: string) => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').split(/[^\p{L}\p{N}]+/u).filter(Boolean));
 
 /** Does `text` already name the employer, whatever the case, accents, spaces or legal form: «Physioswiss» for «Physio Swiss»? */
 export function namesEmployer(text: string, company: string): boolean {
@@ -704,16 +725,28 @@ function leavesOpen(word: string, previous = ''): boolean {
  * fino a», one lone quote) and without a word said twice in a row («EFZ EFZ»).
  * Every wording of the role passes from here: whole, lean, cut.
  */
-function closedPhrase(text: string): string {
+const closedPhrase: (text: string) => string = cached((text: string): string => closedPhraseUncached(text));
+
+function closedPhraseUncached(text: string): string {
   let out = (text.match(/"/g) ?? []).length % 2 ? text.replace(/"(?=[^"]*$)/, '') : text;
   for (;;) {
     const bare = out.replace(/(?:\s+[/+&*]+|\/+)$/, '').replace(CLAUSE_SEPARATOR_TAIL_RE, '');
-    const [, previous = '', last = ''] = /(?:(\S+)\s+)?(\S+)$/.exec(bare) ?? [];
+    const [previous, last] = lastTwoWords(bare);
     // «à temps partiel/à»: the word before the slash stays.
     const next = last && leavesOpen(last, previous) ? bare.slice(0, -last.length) : bare.replace(/\/(?:à|au|aux|zu|to)$/i, '');
     if (next === out) return dedupeAdjacentTitleWords(out);
     out = next;
   }
+}
+
+/**
+ * The word before the last one and the last one, empty when `text` ends in a
+ * space. Same pair as /(?:(\S+)\s+)?(\S+)$/, which retried from every character.
+ */
+function lastTwoWords(text: string): [string, string] {
+  if (!text || /\s$/.test(text)) return ['', ''];
+  const words = text.split(/\s+/);
+  return [words.length > 1 ? words[words.length - 2] : '', words[words.length - 1]];
 }
 
 /** Swiss qualifications people search by, in the four languages. */
@@ -802,7 +835,9 @@ function withoutSecondGender(role: string): string {
  * full time, the second gender, and brackets, unless they hold a grade, a
  * qualification or a part-time workload.
  */
-function leanRole(role: string): string {
+const leanRole: (role: string) => string = cached((role: string): string => leanRoleUncached(role));
+
+function leanRoleUncached(role: string): string {
   const lean = withoutSecondGender(role
     .replace(/^posto di apprendistato/i, 'Apprendistato')
     .replace(/^place d['’]apprentissage/i, 'Apprentissage')
@@ -931,10 +966,28 @@ function cutWords(role: string, locale: string, fits: (role: string) => boolean)
 
 /** Does `text` say `word` as a word of its own? Case-insensitive. */
 function says(text: string, word: string): boolean {
+  return word !== '' && mayHold(text, word) && saidAsWord(word).test(text);
+}
+
+/** Letters whose case the two sides of the check below treat alike. */
+const PLAIN_LETTERS = /^[\u0000-\u012F\u0132-\u017E\u2010-\u201F]*$/;
+const lowered: (text: string) => string = cached((text: string) => text.toLowerCase());
+
+/**
+ * False only when `text` cannot contain `word` in any case. It spares the
+ * Unicode expressions, the slowest step of the composer, when there is nothing
+ * to find; outside plain letters it always lets them decide.
+ */
+function mayHold(text: string, word: string): boolean {
+  return lowered(text).includes(lowered(word)) || !PLAIN_LETTERS.test(text) || !PLAIN_LETTERS.test(word);
+}
+
+// No `g` or `y` flag: `test` keeps no position, so one instance serves every call.
+const saidAsWord: (word: string) => RegExp = cached((word: string): RegExp => {
   const whole = word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   // Any occurrence: «hf» is inside «Fachfrau» before it stands on its own.
-  return word !== '' && new RegExp(`(?:^|[^\\p{L}\\p{N}])${whole}(?![\\p{L}\\p{N}])`, 'iu').test(text);
-}
+  return new RegExp(`(?:^|[^\\p{L}\\p{N}])${whole}(?![\\p{L}\\p{N}])`, 'iu');
+});
 
 /**
  * An invitation in front of the role: «Wir suchen Sie: Eine Klassenhilfe …»,
@@ -974,7 +1027,9 @@ export function titleNamingRole(title: string, others: readonly unknown[]): stri
 }
 
 /** The role as the employer wrote it, without codes, an invitation in front, zero-width break hints and loose separators at the ends. */
-export function cleanRole(title: string): string {
+export const cleanRole: (title: string) => string = cached((title: string): string => cleanRoleUncached(title));
+
+function cleanRoleUncached(title: string): string {
   const text = String(title || '').replace(/[\u00AD\u200B\u2060\uFEFF]/g, '').replace(/<!\[CDATA\[|\]\]>|<[^<>]*>|\\?u(?:00a0|202f)/gi, ' ').replace(/\s+/g, ' ').trim();
   const role = closedPhrase(stripReferenceCodes(invitedRole(text) || text))
     // A source cut inside a bracket: «open rank (Prof. Ass».
@@ -1000,9 +1055,16 @@ export function fittingRole(title: string, locale: string, fits: (role: string) 
  */
 function withoutSlogan(role: string, city: string, connector: string): string {
   if (!city) return role;
-  const place = city.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  return new RegExp(`^(.{8,}? (?:${connector}|[–—-]) ${place}(?![\\p{L}\\p{N}])[^–—-]{0,20}?) [–—-] .+$`, 'iu').exec(role)?.[1] ?? role;
+  // The expression needs a spaced dash after the town.
+  if (!/ [–—-] ./.test(role) || !mayHold(role, city)) return role;
+  return sloganAfter(`${connector}\u0000${city}`).exec(role)?.[1] ?? role;
 }
+
+const sloganAfter: (key: string) => RegExp = cached((key: string): RegExp => {
+  const [connector, city] = key.split('\u0000');
+  const place = city.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return new RegExp(`^(.{8,}? (?:${connector}|[–—-]) ${place}(?![\\p{L}\\p{N}])[^–—-]{0,20}?) [–—-] .+$`, 'iu');
+});
 
 /** The role without the hours the appended token says: «Assistente medico (80% - 100%)» before «· 80-100%». */
 function withoutHours(role: string, token: string): string {
