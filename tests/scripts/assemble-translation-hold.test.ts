@@ -404,3 +404,75 @@ describe('scrittore degli slice — confronti con il run precedente dopo il seed
     expect(result).toEqual({ written: false, code: 'SHRINK_GUARD_REFUSAL', prior: 40 });
   });
 });
+
+/**
+ * PwC scrive un record per ogni città dello stesso annuncio, con lo stesso URL:
+ * lo slice ne tiene uno e gli altri tornano non tradotti a ogni crawl. Il
+ * collasso degli id doppi passava il loro `needsRetranslation` al record
+ * tenuto, completo e identico al run precedente: 45 riaccensioni in cinque
+ * ondate (21-23 dicembre 2026), sempre sugli stessi annunci.
+ */
+describe('scrittore degli slice — flag ereditato da un doppione collassato', () => {
+  const KEY = 'acme-cities';
+  const pairs = JSON.parse(fs.readFileSync(
+    path.join(REPO_ROOT, 'tests', 'fixtures', 'crawler-retranslation-flag', 'real-pairs.json'),
+    'utf8',
+  )) as { case: string; before: Job }[];
+  const complete = (overrides: Job = {}): Job => {
+    const job = structuredClone(pairs.find((entry) => entry.case === 'source-unchanged')!.before);
+    delete job.needsRetranslation;
+    return { ...job, id: `${KEY}-1`, companyKey: KEY, url: 'https://jobs.example.invalid/cities/551', crawledAt: daysAgo(0), ...overrides };
+  };
+  // The same vacancy in a second city, as the parser emits it: source text in
+  // every title slot, no translated description, crawled a moment earlier.
+  const otherCity = (job: Job): Job => ({
+    ...structuredClone(job),
+    titleByLocale: { it: job.title, en: job.title, de: job.title, fr: job.title },
+    descriptionByLocale: { [job.sourceLang]: job.description },
+    crawledAt: new Date(Date.parse(job.crawledAt) - 1000).toISOString(),
+    needsRetranslation: true,
+  });
+
+  function write(committed: Job[], working: Job[]) {
+    writeJson(`data/jobs/by-crawler/${KEY}.json`, { crawlerKey: KEY, assembledAt: daysAgo(1), jobs: committed });
+    writeJson('cities-fresh.json', working);
+    fs.writeFileSync(path.join(tmpRoot, 'cities-write.mjs'), [
+      "import fs from 'node:fs';",
+      "import { readExistingCrawlerJobs, writeJobsCrawlerSlice } from './scripts/assemble-jobs-dataset.mjs';",
+      `readExistingCrawlerJobs('${KEY}');`,
+      `writeJobsCrawlerSlice('${KEY}', JSON.parse(fs.readFileSync('cities-fresh.json', 'utf8')));`,
+    ].join('\n'));
+    const log = runNode(['cities-write.mjs'], { SKIP_OWNERSHIP_GUARD: '1' });
+    expect(log).toContain('1 duplicate(s) collapsed');
+    const jobs = readJson(`data/jobs/by-crawler/${KEY}.json`).jobs as Job[];
+    expect(jobs).toHaveLength(1);
+    return jobs[0];
+  }
+
+  it('does not re-queue the kept record when it is unchanged and complete', () => {
+    const kept = write([complete({ crawledAt: daysAgo(1) })], [otherCity(complete()), complete()]);
+    expect(kept.titleByLocale).toEqual(complete().titleByLocale);
+    expect(kept.needsRetranslation).toBeUndefined();
+  });
+
+  it('keeps the translated record when both cities were built in the same millisecond', () => {
+    const published = complete();
+    const twin = { ...otherCity(published), crawledAt: published.crawledAt, previousSlugsByLocale: { it: ['vecchio-uno', 'vecchio-due', 'vecchio-tre'] } };
+    const kept = write([complete({ crawledAt: daysAgo(1) })], [twin, published]);
+    expect(kept.titleByLocale).toEqual(published.titleByLocale);
+    expect(kept.needsRetranslation).toBeUndefined();
+  });
+
+  it('keeps the flag when the source text of the kept record changed', () => {
+    const changed = complete();
+    changed.description = `${changed.description}\nNuovo paragrafo: l'annuncio descrive ora anche un turno di notte.`;
+    changed.descriptionByLocale = { ...changed.descriptionByLocale, [changed.sourceLang]: changed.description };
+    const kept = write([complete({ crawledAt: daysAgo(1) })], [otherCity(changed), changed]);
+    expect(kept.needsRetranslation).toBe(true);
+  });
+
+  it('keeps the flag the previous run had already stored', () => {
+    const kept = write([complete({ crawledAt: daysAgo(1), needsRetranslation: true })], [otherCity(complete()), complete()]);
+    expect(kept.needsRetranslation).toBe(true);
+  });
+});

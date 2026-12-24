@@ -47,6 +47,7 @@ PY
 fi
 
 runtime=''
+detail=''
 finish() {
   local result=$? status status_file
   if [[ -n "$runtime" ]]; then rm -rf -- "$runtime" || true; fi
@@ -56,7 +57,7 @@ finish() {
     *) status=retryable_runner ;;
   esac
   status_file="$(mktemp "$state/status.XXXXXXXX")"
-  printf '%s %s\n' "$status" "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" > "$status_file"
+  printf '%s %s%s\n' "$status" "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" "${detail:+ $detail}" > "$status_file"
   mv -f -- "$status_file" "$state/status.txt"
 }
 trap finish EXIT
@@ -65,8 +66,14 @@ repo="$workspace/frontaliere-si-o-no"
 git -C "$repo" fetch --no-tags --no-write-fetch-head origin refs/heads/main:refs/seo-pulse/main
 revision="$(git -C "$repo" rev-parse 'refs/seo-pulse/main^{commit}')"
 runtime="$(mktemp -d "$state/runtime.XXXXXXXX")"
-git -C "$repo" archive "$revision" scripts/seo-pulse-drafts.mjs scripts/seo-pulse-drafts.schema.json \
-  scripts/lib/is-invoked-directly.mjs | tar -xf - -C "$runtime"
+# `git archive` on a blob:none clone downloads the whole tree; `git show` fetches only the blob it prints.
+mkdir -p "$runtime/scripts/lib"
+for file in scripts/seo-pulse-drafts.mjs scripts/seo-pulse-drafts.schema.json scripts/lib/is-invoked-directly.mjs; do
+  # Output goes to /dev/null: the private status file is the only place that can name the file.
+  detail="git_show_failed $revision:$file"
+  git -C "$repo" show "$revision:$file" > "$runtime/$file"
+done
+detail=''
 ln -s "$repo/node_modules" "$runtime/node_modules"
 node "$runtime/scripts/seo-pulse-drafts.mjs" --workspace "$workspace" --directory "$state" \
   --imports "$plan/dati/e3" --dossiers "$state/dossiers"

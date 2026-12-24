@@ -146,7 +146,7 @@ function normalizeArticleNode(record: Record<string, any>): Record<string, any> 
  return record;
 }
 
-const DEFAULT_DATASET_LICENSE = 'https://creativecommons.org/licenses/by-nc/4.0/';
+const DEFAULT_DATASET_LICENSE = 'https://creativecommons.org/licenses/by/4.0/';
 const DEFAULT_APP_CATEGORY = 'FinanceApplication';
 const DEFAULT_OPERATING_SYSTEM = 'Web';
 const DEFAULT_OFFER = {

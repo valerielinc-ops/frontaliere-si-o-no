@@ -6309,7 +6309,14 @@ function textFragmentIdentity(fragment = '') {
   return normalizeSpace(text).toLowerCase();
 }
 
-export function extractJobIdentityFromUrl(rawUrl = '') {
+const OPAQUE_PATH_ID_RE = /\/(?:jobs\/view|job|jobs|positions|vacanc(?:y|ies))\/(\d+[a-z][a-z0-9]*|[0-9a-f]{32})(?=[/?#]|$)/i;
+
+/**
+ * @param {string} rawUrl
+ * @param {{wholeOpaqueIds?: boolean}} [opts] `false` reproduces the identity of
+ *   before opaque ids were read whole; only `legacyFingerprintJob` passes it.
+ */
+export function extractJobIdentityFromUrl(rawUrl = '', { wholeOpaqueIds = true } = {}) {
   let u;
   try {
     u = new URL(rawUrl);
@@ -6434,6 +6441,16 @@ export function extractJobIdentityFromUrl(rawUrl = '') {
   if (LOOSE_UUID_LEAF_RE.test(leafSeg)) {
     return `${registrableDomain(host)}|${leafSeg.toLowerCase()}`;
   }
+
+  // An opaque id is read WHOLE. The numeric rules below have no right boundary,
+  // so `/job/1af8bea8…` gave `1` and `/job/8XR39963` gave `8`: ads of different
+  // employers on one job board shared a fingerprint, hence one slug-registry
+  // entry, and the merge dropped all of them but one. A 32-hex hash starting
+  // with a letter fell to the title segment after it, which is no more an id.
+  // Only a whole segment counts: `7887338-projektleiter` and `17627-fr` keep
+  // their number.
+  const opaqueMatch = wholeOpaqueIds ? full.match(OPAQUE_PATH_ID_RE) : null;
+  if (opaqueMatch) return `${registrableDomain(host)}|${opaqueMatch[1]}`;
 
   // NOTE: no unanchored `/(?:offene-stellen|posti-vacanti)/…` fallback here —
   // that shape is handled exclusively by the anchored `coopPathMatch` above.
@@ -6568,7 +6585,7 @@ export function isLowQualityLocalizedSlug(value = '', opts = {}) {
 
 // ── Job fingerprinting & deduplication ───────────────────────
 
-export function fingerprintJob(job) {
+export function fingerprintJob(job, { wholeOpaqueIds = true } = {}) {
   // The fingerprint is the stable requisition identity. ETA role separation
   // is added only by collision-aware merge contexts below; putting a mutable
   // role stem here would make ordinary title/slug rewrites lose registry and
@@ -6581,7 +6598,7 @@ export function fingerprintJob(job) {
     return `id|${eta[1]}|${eta[2]}`;
   }
 
-  const identity = extractJobIdentityFromUrl(job.url || '');
+  const identity = extractJobIdentityFromUrl(job.url || '', { wholeOpaqueIds });
   if (identity) return `id|${identity}`;
 
   // Keep the existing slug registry fingerprint across the KSML host migration.
@@ -6593,6 +6610,17 @@ export function fingerprintJob(job) {
   const domain = registrableDomain(hostOf(job.url || '')) || normalizeSpace(job.company).toLowerCase();
   const key = `${normalizeSpace(job.title).toLowerCase()}|${normalizeSpace(job.location).toLowerCase()}|${domain}`;
   return `tl|${key.replace(/\s+/g, ' ')}`;
+}
+
+/**
+ * The fingerprint as it was while opaque ids were cut at their first letter.
+ *
+ * Two readers need it: the registry fallback in `getRegisteredSlug`, and
+ * `stableSlugHash`, a suffix of published URLs, which must not move. Not an
+ * identity: do not merge or deduplicate on it.
+ */
+export function legacyFingerprintJob(job) {
+  return fingerprintJob(job, { wholeOpaqueIds: false });
 }
 
 const EOC_UMANTIS_HOST = 'recruitingapp-2761.umantis.com';
@@ -6859,11 +6887,37 @@ function migrateLegacySozjobsRegistryEntry(job, fp, registry) {
   return entry;
 }
 
+/**
+ * Copy to `fp` the entry filed under the truncated id, if it is this job's.
+ *
+ * The truncated key was shared by unrelated ads, so the entry is taken only
+ * when it carries a slug the job serves NOW (`previousSlugs` do not count: a
+ * cross-pinned sibling has the other ad's slug there). Otherwise the job is
+ * registered afresh with its own current slugs. The old entry stays, for the
+ * sibling that owns it and for its old routes.
+ */
+function migrateTruncatedIdRegistryEntry(job, fp, registry) {
+  const legacy = legacyFingerprintJob(job);
+  if (legacy === fp) return null;
+  const entry = registry[legacy];
+  if (!entry || typeof entry !== 'object') return null;
+  const served = new Set();
+  addSlugEvidence(served, job.slug);
+  for (const value of Object.values(job.slugByLocale || {})) addSlugEvidence(served, value);
+  const owned = new Set();
+  addSlugEvidence(owned, entry.canonicalSlug);
+  for (const value of Object.values(entry.slugByLocale || {})) addSlugEvidence(owned, value);
+  if (![...served].some((slug) => owned.has(slug))) return null;
+  registry[fp] = structuredClone(entry);
+  return registry[fp];
+}
+
 export function getRegisteredSlug(job, registry) {
   const fp = fingerprintJob(job);
   if (!fp) return null;
   if (registry[fp]) return registry[fp];
-  return migrateLegacySozjobsRegistryEntry(job, fp, registry);
+  return migrateTruncatedIdRegistryEntry(job, fp, registry)
+    || migrateLegacySozjobsRegistryEntry(job, fp, registry);
 }
 
 /**
@@ -7456,7 +7510,8 @@ export function ensureJobSlug(job) {
 }
 
 export function stableSlugHash(job) {
-  const fp = fingerprintJob(job);
+  // Legacy on purpose: the hash is part of published slugs.
+  const fp = legacyFingerprintJob(job);
   if (!fp || fp.startsWith('tl|')) return null;
   let hash = 0;
   for (const c of fp) hash = ((hash << 5) - hash + c.charCodeAt(0)) | 0;
@@ -7487,6 +7542,9 @@ export function appendSlugDisambiguator(slug, disambiguator, maxLen = MAX_SLUG_L
 }
 
 export function buildStableId(job) {
+  // The CURRENT fingerprint: the id is a key downstream, and two ads the merge
+  // now keeps apart must not get the same one. A stored id wins over this
+  // (`raw.id`, `prev.id`), and no stored record hashed a truncated key (24-12).
   const s = fingerprintJob(job);
   let hash = 0;
   for (let i = 0; i < s.length; i += 1) {

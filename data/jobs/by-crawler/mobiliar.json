@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "mobiliar-dc9fdf1f5a4f",
-      "slug": "partnermanager-cc-fahrzeugschaden-w-m-d-die-mobiliar-bern",
+      "slug": "partner-manager-cc-vehicle-damage-m-f-d-die-mobiliar-bern",
       "slugByLocale": {
         "de": "partnermanager-cc-fahrzeugschaden-w-m-d-mobiliar-ch",
-        "it": "partnermanager-cc-fahrzeugschaden-w-m-d-die-mobiliar-bern",
+        "it": "partner-manager-cc-vehicle-damage-m-f-d-die-mobiliar-bern",
         "en": "partnermanager-cc-fahrzeugschaden-w-m-d-die-mobiliar-bern",
-        "fr": "partnermanager-cc-fahrzeugschaden-w-m-d-die-mobiliar-bern"
+        "fr": "partner-manager-cc-vehicle-damage-h-f-d-die-mobiliar-bern"
       },
       "company": "die Mobiliar",
       "companyKey": "mobiliar",
@@ -73,16 +73,22 @@
       "sfJobId": "1458522374",
       "previousSlugsByLocale": {
         "it": [
-          "partnermanager-cc-fahrzeugschaden-w-m-d-mobiliar-ch"
+          "partnermanager-cc-fahrzeugschaden-w-m-d-mobiliar-ch",
+          "partnermanager-cc-fahrzeugschaden-w-m-d-die-mobiliar-bern"
         ],
         "en": [
           "partnermanager-cc-fahrzeugschaden-w-m-d-mobiliar-ch"
         ],
         "fr": [
-          "partnermanager-cc-fahrzeugschaden-w-m-d-mobiliar-ch"
+          "partnermanager-cc-fahrzeugschaden-w-m-d-mobiliar-ch",
+          "partnermanager-cc-fahrzeugschaden-w-m-d-die-mobiliar-bern"
+        ],
+        "de": [
+          "partnermanager-cc-fahrzeugschaden-w-m-d-die-mobiliar-bern"
         ]
       },
       "previousSlugs": [
+        "partnermanager-cc-fahrzeugschaden-w-m-d-die-mobiliar-bern",
         "partnermanager-cc-fahrzeugschaden-w-m-d-mobiliar-ch"
       ],
       "salaryMin": 105500,

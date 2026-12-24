@@ -464,7 +464,7 @@ ${prose}</div>`;
     name: c.metaTitle(cantonName),
     description: c.metaDesc(cantonName, monthlyStr),
     isAccessibleForFree: true,
-    license: 'https://creativecommons.org/licenses/by/4.0/',
+    license: 'https://www.bfs.admin.ch/de/nutzungsbedingungen',
     creator: { '@type': 'Organization', name: 'Bundesamt für Statistik (BFS)', url: 'https://www.bfs.admin.ch' },
     spatialCoverage: { '@type': 'Place', name: `${cantonName}, ${c.breadcrumbCh}`, address: { '@type': 'PostalAddress', addressCountry: 'CH' } },
     variableMeasured: 'Gross monthly salary (median)',

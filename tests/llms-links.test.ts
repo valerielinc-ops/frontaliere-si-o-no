@@ -10,6 +10,7 @@ import {
 } from '../scripts/lib/llms-evidence.mjs';
 import { ticinoTariffRate } from '../services/withholdingTariffTi';
 import { parsePath } from '../services/router';
+import SEO_PAGES_METADATA from '../services/seo/seo-pages';
 
 const PUBLIC = path.resolve(__dirname, '../public');
 const read = (file: string) => fs.readFileSync(path.join(PUBLIC, file), 'utf8');
@@ -70,6 +71,17 @@ describe('page links of the llms files', () => {
       if (locale !== 'it') expect(parsed.locale, url).toBe(locale);
     }
     expect(content, 'page paths as code cannot be checked: use {{page:…}}').not.toMatch(/ — `\/[a-z]/);
+  });
+});
+
+describe('years in the llms files', () => {
+  // The line that links the tax calendar names every year the page title names.
+  const years = SEO_PAGES_METADATA.calendar.title.match(/20\d\d/g) ?? [];
+
+  it.each(seeds)('$file dates the tax calendar as its page does', ({ content }) => {
+    const lines = content.split('\n').filter((line) => line.includes('/tasse-e-pensione/scadenze-fiscali/'));
+    expect(years.length).toBeGreaterThan(0);
+    for (const line of lines) expect(line.match(/20\d\d/g), line).toEqual(years);
   });
 });
 

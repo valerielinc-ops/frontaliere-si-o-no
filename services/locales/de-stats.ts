@@ -188,7 +188,7 @@ const deStats: Record<string, string> = {
  'glossary.terms.modello730.example': 'Einzureichen bis zum 30. September. Der Lohn wird vollständig angegeben: Den Freibetrag von 10\'000 Euro zieht ab, wer die Steuer berechnet.',
  'glossary.terms.redditiPF.title': 'Modell Redditi PF',
  'glossary.terms.redditiPF.desc': 'Vollständige italienische Steuererklärung (früher Unico), Alternative zum 730. Der Schweizer Lohn gehört in den Abschnitt RC, die Anrechnung der Schweizer Steuer in den Abschnitt CE.',
- 'glossary.terms.redditiPF.example': 'Einzureichen in der Regel bis zum 31. Oktober des Folgejahres. Der Abschnitt RW dient zur Berechnung der IVAFE, wenn das durchschnittliche Guthaben der Schweizer Konten bei derselben Bank 5000 Euro übersteigt.',
+ 'glossary.terms.redditiPF.example': 'Einzureichen in der Regel bis zum 31. Oktober des Folgejahres. Der Abschnitt RW dient zur Berechnung der IVAFE, wenn das durchschnittliche Guthaben der Schweizer Konten beim selben Finanzintermediär 5000 Euro übersteigt.',
  'glossary.terms.avs.title': 'AHV (1. Säule)',
  'glossary.terms.avs.desc': 'Schweizerische Alters- und Hinterlassenenversicherung, erste Vorsorgersäule. Beitrag: 5,3% des Bruttolohns (Arbeitnehmeranteil).',
  'glossary.terms.avs.example': 'Bei CHF 80.000 brutto: AHV-Beitrag Arbeitnehmer = CHF 4.240/Jahr. Maximalrente: CHF 2.520/Monat.',

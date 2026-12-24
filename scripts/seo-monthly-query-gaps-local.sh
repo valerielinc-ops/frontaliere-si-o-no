@@ -8,7 +8,8 @@ exec >/dev/null 2>&1
 
 workspace=${1:?workspace assoluto}
 mode=${2:---dry-run}
-[[ "$workspace" == /* ]]
+# bash 3.2 (macOS /bin/bash) ignores errexit on a failing `[[ ]]`: each check needs its own exit.
+[[ "$workspace" == /* ]] || exit 1
 case "$mode" in
   --automatic)
     created_at=${3:-$(date '+%Y-%m-%d')}
@@ -16,7 +17,7 @@ case "$mode" in
     ;;
   --dry-run|--scheduled)
     created_at=${3:-$(date -u '+%Y-%m-%dT%H:%M:%SZ')}
-    [[ "$created_at" =~ ^[0-9]{4}-(0[1-9]|1[0-2])-[0-9]{2}(T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]{3})?Z)?$ ]]
+    [[ "$created_at" =~ ^[0-9]{4}-(0[1-9]|1[0-2])-[0-9]{2}(T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]{3})?Z)?$ ]] || exit 1
     ;;
   *) exit 1 ;;
 esac
@@ -89,6 +90,7 @@ PY
 fi
 
 runtime=''
+detail=''
 finish() {
   local exit_code=$? status status_file mode_name
   if [[ -n "$runtime" ]]; then rm -rf -- "$runtime" || true; fi
@@ -101,19 +103,64 @@ finish() {
   mode_name=scheduled
   if [[ "$mode" == --dry-run ]]; then mode_name=dry; fi
   status_file="$(mktemp "$state/status.XXXXXXXX")"
-  printf '%s %s\n' "$status" "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" > "$status_file"
+  printf '%s %s%s\n' "$status" "$(date -u '+%Y-%m-%dT%H:%M:%SZ')" "${detail:+ $detail}" > "$status_file"
   mv -f -- "$status_file" "$state/status-$mode_name.txt"
 }
 trap finish EXIT
 
 repo="$workspace/frontaliere-si-o-no"
+detail=git_fetch_main_failed
 git -C "$repo" fetch --no-tags --no-write-fetch-head origin refs/heads/main:refs/seo-monthly/main
 revision="$(git -C "$repo" rev-parse 'refs/seo-monthly/main^{commit}')"
+detail=''
 runtime="$(mktemp -d "$state/runtime.XXXXXXXX")"
-# Export only the runtime dependencies from the merged ref. The shared index and checkout stay untouched.
-git -C "$repo" archive "$revision" scripts/seo-monthly-query-gaps.mjs scripts/lib build-plugins/shared \
-  packages/articles/engine/shared data/canton-url-slugs.json data/canton-municipalities.json \
-  data/profession-landing-routes.json | tar -xf - -C "$runtime"
+# `git archive` on a blob:none clone downloads every blob it packs. Read the list of runtime files from the
+# merged ref, ask the remote for those blobs in a single fetch, then write them out without further network.
+# Output goes to /dev/null: the private status file is the only place that can name what failed.
+manifest=scripts/seo-monthly-query-gaps.files
+detail="git_show_failed $revision:$manifest"
+files="$(git -C "$repo" show "$revision:$manifest")"
+paths=()
+line=0
+while IFS= read -r file; do
+  line=$((line + 1))
+  detail="invalid_path $revision line $line"
+  [[ "$file" =~ ^[A-Za-z0-9_][A-Za-z0-9_./-]*$ && "$file" != *..* ]] || exit 1
+  paths+=("$file")
+done <<< "$files"
+detail="git_ls_tree_failed $revision"
+listing="$(git -C "$repo" ls-tree "$revision" -- "${paths[@]}")"
+modes=()
+blobs=()
+for file in "${paths[@]}"; do
+  detail="missing_file $revision:$file"
+  entry="$(awk -F '\t' -v path="$file" '$2 == path { print $1 }' <<< "$listing")"
+  read -r mode_bits kind blob <<< "$entry"
+  [[ "$kind" == blob ]] || exit 1
+  modes+=("$mode_bits")
+  blobs+=("$blob")
+done
+detail="git_fetch_blobs_failed $revision"
+printf '%s\n' "${blobs[@]}" | git -C "$repo" -c fetch.negotiationAlgorithm=noop fetch --no-tags \
+  --no-write-fetch-head --recurse-submodules=no --stdin origin
+for index in "${!paths[@]}"; do
+  file=${paths[$index]}
+  detail="git_cat_file_failed $revision:$file"
+  mkdir -p "$(dirname "$runtime/$file")"
+  if [[ "${modes[$index]}" == 120000 ]]; then
+    # Read the target first: a failure inside an argument of `ln` would not stop the script.
+    target="$(GIT_NO_LAZY_FETCH=1 git -C "$repo" cat-file blob "${blobs[$index]}")" || exit 1
+    ln -s -- "$target" "$runtime/$file"
+  else
+    GIT_NO_LAZY_FETCH=1 git -C "$repo" cat-file blob "${blobs[$index]}" > "$runtime/$file"
+  fi
+done
+# A symlink whose target is not listed would only fail inside node, without a name.
+for file in "${paths[@]}"; do
+  detail="missing_file $revision:$file"
+  [[ -e "$runtime/$file" ]] || exit 1
+done
+detail=''
 ln -s "$repo/node_modules" "$runtime/node_modules"
 
 export WORKSPACE="$workspace"

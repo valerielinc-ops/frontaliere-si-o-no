@@ -451,12 +451,12 @@
     },
     {
       "id": "hospice-general-76c0f4e7b36c",
-      "slug": "acheteur-specialiste-des-marches-publics-h-f-100-cdi-service-achats-direction-des-finances",
+      "slug": "acquirente-specializzato-in-appalti-m-f-100-cdi-servizio-di-appalti-direzione-finanze-hospice-general-carouge-ge",
       "slugByLocale": {
         "fr": "acheteur-specialiste-des-marches-publics-h-f-100-cdi-service-achats-direction-des-finances",
-        "it": "acheteur-specialiste-des-marches-publics-h-f-100-cdi-service-achats-direction-des-finances",
-        "en": "acheteur-specialiste-des-marches-publics-h-f-100-cdi-service-achats-direction-des-finances",
-        "de": "acheteur-specialiste-des-marches-publics-h-f-100-cdi-service-achats-direction-des-finances"
+        "it": "acquirente-specializzato-in-appalti-m-f-100-cdi-servizio-di-appalti-direzione-finanze-hospice-general-carouge-ge",
+        "en": "procurement-specialist-buyer-m-f-100-cdi-procurement-service-finance-directorate-hospice-general-carouge-ge-switzerland",
+        "de": "beschaffungsfacheinkaufer-m-w-100-cdi-beschaffungsservice-finanzdirektion-hospice-general-carouge-ge-switzerland"
       },
       "company": "Hospice général",
       "companyKey": "hospice-general",
@@ -519,7 +519,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T21:56:06.644Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:56:06.644Z"
+      "firstSeenAt": "2026-12-23T21:56:06.644Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "acheteur-specialiste-des-marches-publics-h-f-100-cdi-service-achats-direction-des-finances"
+        ],
+        "en": [
+          "acheteur-specialiste-des-marches-publics-h-f-100-cdi-service-achats-direction-des-finances"
+        ],
+        "de": [
+          "acheteur-specialiste-des-marches-publics-h-f-100-cdi-service-achats-direction-des-finances"
+        ]
+      }
     },
     {
       "id": "hospice-general-be96bde5268b",
@@ -691,12 +702,12 @@
     },
     {
       "id": "hospice-general-da40f012d307",
-      "slug": "responsable-ressources-humaines-recrutement-h-f-80-cdi-gestion-des-ressources-humaines",
+      "slug": "human-resources-manager-reclutamento-m-f-80-cdi-gestione-delle-risorse-umane-hospice-general-geneve-ge-switzerland",
       "slugByLocale": {
         "fr": "responsable-ressources-humaines-recrutement-h-f-80-cdi-gestion-des-ressources-humaines",
-        "it": "responsable-ressources-humaines-recrutement-h-f-80-cdi-gestion-des-ressources-humaines",
-        "en": "responsable-ressources-humaines-recrutement-h-f-80-cdi-gestion-des-ressources-humaines",
-        "de": "responsable-ressources-humaines-recrutement-h-f-80-cdi-gestion-des-ressources-humaines"
+        "it": "human-resources-manager-reclutamento-m-f-80-cdi-gestione-delle-risorse-umane-hospice-general-geneve-ge-switzerland",
+        "en": "human-resources-manager-recruitment-m-f-80-cdi-human-resources-management-hospice-general-geneve-ge-switzerland",
+        "de": "personalmanager-rekrutierung-m-w-80-cdi-personalmanagement-hospice-general-geneve-ge-switzerland"
       },
       "company": "Hospice général",
       "companyKey": "hospice-general",
@@ -759,7 +770,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T21:56:06.636Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:56:06.636Z"
+      "firstSeenAt": "2026-12-23T21:56:06.636Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "responsable-ressources-humaines-recrutement-h-f-80-cdi-gestion-des-ressources-humaines"
+        ],
+        "en": [
+          "responsable-ressources-humaines-recrutement-h-f-80-cdi-gestion-des-ressources-humaines"
+        ],
+        "de": [
+          "responsable-ressources-humaines-recrutement-h-f-80-cdi-gestion-des-ressources-humaines"
+        ]
+      }
     },
     {
       "id": "hospice-general-e408d13ce57c",
