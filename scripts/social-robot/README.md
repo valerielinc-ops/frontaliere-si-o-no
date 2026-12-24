@@ -168,6 +168,20 @@ pubblica la storia (`lib/instagram-story.mjs`).
   annuncio modale («The Posts and stories tab is now called Content») che il flusso
   non tocca: si legge la lista da sotto.
 
+## Threads (`SOCIAL_THREADS_WEB_MODE`)
+
+La API di Threads chiede un account Meta for Developers che il progetto non ha, quindi il robot
+pubblica da `threads.com` con la sessione del suo profilo (`@frontaliereticino`).
+`SOCIAL_THREADS_WEB_MODE` vale `off` (default), `dry` (compila e scarta) o `live`; se
+`SOCIAL_VIDEO_THREADS_MODE` è `live` (publisher via API) questa strada resta spenta.
+
+- Il video è l'explainer in coda per Instagram o TikTok, didascalia accorciata a 500 caratteri.
+- Al massimo un post al giorno (Europe/Zurich); lo stato è `threads-web.json` nella cartella del robot.
+- «Pubblica» si preme una volta sola: lo stato `pressed` si scrive prima del clic e al giro dopo si
+  guarda il profilo, senza ripremere.
+- Un errore apre la issue «Robot social: pubblicazione Threads non riuscita» e non cambia l'esito
+  degli altri canali.
+
 ## Interruttore (Firebase Remote Config)
 
 `SOCIAL_ROBOT_PUBLISHING_MODE` controlla i poster e i click di pubblicazione:
