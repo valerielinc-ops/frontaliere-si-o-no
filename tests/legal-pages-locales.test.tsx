@@ -44,7 +44,7 @@ describe('complete legal copy shared by static and hydrated pages', () => {
         if (locale !== 'it') expect(href).toMatch(new RegExp(`^/${locale}/`));
         expect(href.split('#')[0]).toMatch(/\/$/);
       }
-      if (page === 'terms') for (const id of ['licenza-immagini', 'software-terze-parti', 'candidatura-assistita']) {
+      if (page === 'terms') for (const id of ['licenza-immagini', 'software-terze-parti', 'licenza-dati', 'candidatura-assistita']) {
         expect(spaDom.getElementById(id)).not.toBeNull();
         expect(staticDom.getElementById(id)).not.toBeNull();
       }

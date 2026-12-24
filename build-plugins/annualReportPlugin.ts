@@ -26,6 +26,7 @@
  */
 
 import path from 'node:path';
+import { dataLicenceUrl } from '../services/legal/types';
 import fs from 'node:fs';
 import type { Plugin } from 'vite';
 import { WriteCollector } from './batchWrite';
@@ -233,7 +234,7 @@ const COPY: Record<Locale, Copy> = {
     csvBorder: 'Scarica le attese ai valichi (CSV)',
     csvSalary: 'Scarica gli stipendi (CSV)',
     csvMetadataLabel: 'Metadati: fonte, metodo e licenza (JSON)',
-    licence: 'I dati del sito sono riutilizzabili con licenza CC BY 4.0, citando la fonte e questa pagina. Le mediane ufficiali restano della loro fonte.',
+    licence: 'I dati del sito sono riutilizzabili con licenza CC BY 4.0, citando la fonte e questa pagina. Le mediane ufficiali restano della loro fonte. Le attese ai valichi, calcolate con servizi di routing di terzi, non sono coperte.',
     citationH3: 'Formato di citazione suggerito',
     relatedH2: 'Approfondimenti correlati',
     relatedLinkReport: 'Report mercato del lavoro frontalieri (volume, aziende, città)',
@@ -285,7 +286,7 @@ const COPY: Record<Locale, Copy> = {
     csvBorder: 'Download the border waits (CSV)',
     csvSalary: 'Download the wages (CSV)',
     csvMetadataLabel: 'Metadata: source, method and licence (JSON)',
-    licence: 'The site’s own data may be reused under CC BY 4.0, crediting the source and this page. Official medians keep the terms of their source.',
+    licence: 'The site’s own data may be reused under CC BY 4.0, crediting the source and this page. Official medians keep the terms of their source. Border waiting times, computed with third-party routing services, are not covered.',
     citationH3: 'Suggested citation format',
     relatedH2: 'Related reading',
     relatedLinkReport: 'Cross-border job market report (volume, employers, cities)',
@@ -337,7 +338,7 @@ const COPY: Record<Locale, Copy> = {
     csvBorder: 'Wartezeiten herunterladen (CSV)',
     csvSalary: 'Löhne herunterladen (CSV)',
     csvMetadataLabel: 'Metadaten: Quelle, Methode und Lizenz (JSON)',
-    licence: 'Die eigenen Daten der Website dürfen unter CC BY 4.0 mit Quellenangabe und Link auf diese Seite weiterverwendet werden. Für amtliche Mediane gelten die Bedingungen ihrer Quelle.',
+    licence: 'Die eigenen Daten der Website dürfen unter CC BY 4.0 mit Quellenangabe und Link auf diese Seite weiterverwendet werden. Für amtliche Mediane gelten die Bedingungen ihrer Quelle. Die Wartezeiten an den Grenzübergängen, berechnet mit Routingdiensten Dritter, sind nicht erfasst.',
     citationH3: 'Empfohlenes Zitierformat',
     relatedH2: 'Weiterführende Informationen',
     relatedLinkReport: 'Grenzgänger-Arbeitsmarkt-Report (Volumen, Arbeitgeber, Städte)',
@@ -389,7 +390,7 @@ const COPY: Record<Locale, Copy> = {
     csvBorder: 'Télécharger les attentes aux douanes (CSV)',
     csvSalary: 'Télécharger les salaires (CSV)',
     csvMetadataLabel: 'Métadonnées : source, méthode et licence (JSON)',
-    licence: 'Les données propres au site sont réutilisables sous licence CC BY 4.0, en citant la source et cette page. Les médianes officielles restent soumises aux conditions de leur source.',
+    licence: 'Les données propres au site sont réutilisables sous licence CC BY 4.0, en citant la source et cette page. Les médianes officielles restent soumises aux conditions de leur source. Les temps d’attente à la frontière, calculés avec des services d’itinéraires de tiers, ne sont pas couverts.',
     citationH3: 'Format de citation suggéré',
     relatedH2: 'À lire aussi',
     relatedLinkReport: 'Rapport marché de l\'emploi frontaliers (volume, employeurs, villes)',
@@ -632,7 +633,8 @@ function renderReport(opts: {
     name: copy.h1,
     description: copy.description,
     url: canonicalUrl,
-    license: 'https://creativecommons.org/licenses/by/4.0/',
+    // Mixed series: each file below says which licence covers it.
+    license: dataLicenceUrl(locale),
     creator: { '@type': 'Organization', '@id': `${BASE_URL}/#organization`, name: 'Frontaliere Ticino', url: `${BASE_URL}/` },
     inLanguage: locale,
     temporalCoverage: `${data.ads[0].date}/${latest.date}`,
@@ -640,12 +642,13 @@ function renderReport(opts: {
     ...(data.wages ? { isBasedOn: data.wages.sourceUrl } : {}),
     variableMeasured: [copy.adsH2, copy.borderH2, copy.salaryH2],
     distribution: ([
-      [DATA_CSV.ads, copy.adsH2],
-      [DATA_CSV.border, copy.borderH2],
-      [DATA_CSV.salaries, copy.salaryH2],
-    ] as const).map(([file, name]) => ({
+      [DATA_CSV.ads, copy.adsH2, 'https://creativecommons.org/licenses/by/4.0/'],
+      [DATA_CSV.border, copy.borderH2, dataLicenceUrl(locale)],
+      [DATA_CSV.salaries, copy.salaryH2, dataLicenceUrl(locale)],
+    ] as const).map(([file, name, license]) => ({
       '@type': 'DataDownload',
       name,
+      license,
       encodingFormat: 'text/csv',
       contentUrl: `${BASE_URL}/data/${file}`,
     })),
