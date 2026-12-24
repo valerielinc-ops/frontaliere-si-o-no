@@ -356,15 +356,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Come si calcola la pensione AVS per un frontaliere?": {
  en: {
  q: "How is the AVS pension calculated for a cross-border worker?",
- a: "The AVS pension is based on contribution years and average career income. A full pension (44 years of contributions) ranges from CHF 1,260 to CHF 2,520/month (2026). Missing years reduce the pension by 1/44 per gap year. Swiss and Italian contribution periods can be totalized under the bilateral agreement. Even a few years of AVS contributions generate pension rights thanks to totalization with INPS periods."
+ a: "The AVS pension is based on contribution years and average career income. A full pension (44 years of contributions) ranges from CHF 1,260 to CHF 2,520/month (2026; CHF 1,280 to 2,560 from 2027), plus a 13th monthly pension from December 2026. Missing years reduce the pension by 1/44 per gap year. Swiss and Italian contribution periods can be totalized under the bilateral agreement. Even a few years of AVS contributions generate pension rights thanks to totalization with INPS periods."
  },
  de: {
  q: "Wie wird die AHV-Rente für einen Grenzgänger berechnet?",
- a: "Die AHV-Rente basiert auf Beitragsjahren und dem durchschnittlichen Karriereeinkommen. Eine Vollrente (44 Beitragsjahre) liegt zwischen CHF 1.260 und CHF 2.520/Monat (2026). Fehlende Jahre reduzieren die Rente um 1/44 pro Lückenjahr. Schweizerische und italienische Beitragszeiten können gemäss dem bilateralen Abkommen zusammengerechnet werden. Selbst wenige Jahre AHV-Beiträge begründen dank der Zusammenrechnung mit INPS-Zeiten einen Rentenanspruch."
+ a: "Die AHV-Rente basiert auf Beitragsjahren und dem durchschnittlichen Karriereeinkommen. Eine Vollrente (44 Beitragsjahre) liegt zwischen CHF 1.260 und CHF 2.520/Monat (2026; ab 2027 CHF 1.280 bis 2.560), dazu ab Dezember 2026 eine 13. Monatsrente. Fehlende Jahre reduzieren die Rente um 1/44 pro Lückenjahr. Schweizerische und italienische Beitragszeiten können gemäss dem bilateralen Abkommen zusammengerechnet werden. Selbst wenige Jahre AHV-Beiträge begründen dank der Zusammenrechnung mit INPS-Zeiten einen Rentenanspruch."
  },
  fr: {
  q: "Comment la rente AVS est-elle calculée pour un frontalier ?",
- a: "La rente AVS est basée sur les années de cotisation et le revenu moyen de carrière. Une rente complète (44 ans de cotisations) varie de CHF 1 260 à CHF 2 520/mois (2026). Les années manquantes réduisent la rente de 1/44 par année lacunaire. Les périodes de cotisation suisses et italiennes peuvent être totalisées en vertu de l'accord bilatéral. Même quelques années de cotisations AVS génèrent un droit à la retraite grâce à la totalisation avec les périodes INPS."
+ a: "La rente AVS est basée sur les années de cotisation et le revenu moyen de carrière. Une rente complète (44 ans de cotisations) varie de CHF 1 260 à CHF 2 520/mois (2026 ; CHF 1 280 à 2 560 dès 2027), plus une 13e rente mensuelle dès décembre 2026. Les années manquantes réduisent la rente de 1/44 par année lacunaire. Les périodes de cotisation suisses et italiennes peuvent être totalisées en vertu de l'accord bilatéral. Même quelques années de cotisations AVS génèrent un droit à la retraite grâce à la totalisation avec les périodes INPS."
  }
  },
 
@@ -1797,15 +1797,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Come si calcola la pensione di un frontaliere?": {
  en: {
  q: "How is a cross-border worker's pension calculated?",
- a: "A cross-border worker's pension has 3 components: Swiss AVS (1st pillar, max CHF 2,520/month with 44 years of contributions), LPP (2nd pillar, depends on accumulated contributions), and Italian INPS (for years worked in Italy). The Swiss and Italian contribution periods can be totalized."
+ a: "A cross-border worker's pension has 3 components: Swiss AVS (1st pillar, max CHF 2,520/month in 2026 and 2,560 from 2027 with 44 years of contributions), LPP (2nd pillar, depends on accumulated contributions), and Italian INPS (for years worked in Italy). The Swiss and Italian contribution periods can be totalized."
  },
  de: {
  q: "Wie wird die Rente eines Grenzgängers berechnet?",
- a: "Die Rente eines Grenzgängers hat 3 Komponenten: Schweizer AHV (1. Säule, max. CHF 2.520/Monat bei 44 Beitragsjahren), BVG (2. Säule, abhängig von den angesammelten Beiträgen) und italienische INPS (für in Italien gearbeitete Jahre). Die Schweizer und italienischen Beitragszeiten können zusammengerechnet werden."
+ a: "Die Rente eines Grenzgängers hat 3 Komponenten: Schweizer AHV (1. Säule, max. CHF 2.520/Monat 2026 und 2.560 ab 2027 bei 44 Beitragsjahren), BVG (2. Säule, abhängig von den angesammelten Beiträgen) und italienische INPS (für in Italien gearbeitete Jahre). Die Schweizer und italienischen Beitragszeiten können zusammengerechnet werden."
  },
  fr: {
  q: "Comment est calculée la retraite d'un frontalier ?",
- a: "La retraite d'un frontalier comporte 3 composantes : l'AVS suisse (1er pilier, max CHF 2 520/mois avec 44 ans de cotisations), la LPP (2e pilier, selon les cotisations accumulées) et l'INPS italienne (pour les années travaillées en Italie). Les périodes de cotisation suisses et italiennes peuvent être totalisées."
+ a: "La retraite d'un frontalier comporte 3 composantes : l'AVS suisse (1er pilier, max CHF 2 520/mois en 2026 et 2 560 dès 2027 avec 44 ans de cotisations), la LPP (2e pilier, selon les cotisations accumulées) et l'INPS italienne (pour les années travaillées en Italie). Les périodes de cotisation suisses et italiennes peuvent être totalisées."
  }
  },
 

@@ -2891,7 +2891,7 @@ Rules:
  'tfr.faq4Q': 'How is Italian TFR calculated?',
  'tfr.faq4A': 'Italian TFR is calculated by dividing the gross annual salary (RAL) by 13.5. The annual accrual is revalued with the formula: 1.5% fixed + 75% of ISTAT inflation. TFR is paid at the end of the employment relationship (resignation, dismissal, retirement).',
  'tfr.faq5Q': 'How does LPP work for cross-border workers?',
- 'tfr.faq5A': 'LPP contributions are calculated on the coordinated salary (gross salary minus the coordination deduction of CHF 26,460, up to a maximum of CHF 90,720). The rate varies with age: 7% (25-34), 10% (35-44), 15% (45-54), 18% (55-65). The contribution is split equally between employer and employee.',
+ 'tfr.faq5A': 'LPP contributions are calculated on the coordinated salary (gross salary minus the coordination deduction of CHF 26,460 (26,880 from 2027), up to a maximum of CHF 90,720 (92,160 from 2027)). The rate varies with age: 7% (25-34), 10% (35-44), 15% (45-54), 18% (55-65). The contribution is split equally between employer and employee.',
  'tfr.relatedTitle': 'Related tools',
  'tfr.linkPension': 'Pension Planner',
  'tfr.linkPillar3': '3rd Pillar Simulator',

@@ -159,7 +159,7 @@ const IT: ComparisonsHubCopy = {
     'Fonte: UFAS/BSV — AVS/AI/IPG 2026 ([ufas.admin.ch](https://www.bsv.admin.ch/it)); LPP — LPP.ch; AD — Ufficio federale SECO; INPS — inps.it (2026); INAIL — inail.it. Percentuali in busta paga sono indicative: variano per classe d\'età, LPP piano cassa e livello retributivo.',
   tBenefitsRows: [
     { area: 'Pensione 1° pilastro', ch: 'AVS 8,70% (metà datore, metà dipendente). Copre vecchiaia + superstiti.', it: 'INPS IVS 33% (23,81% datore + 9,19% dipendente). Gestione separata 24-26% per autonomi.' },
-    { area: 'Pensione 2° pilastro', ch: 'LPP obbligatorio per salari >CHF 22.680. Aliquote 7-18% ripartite a metà datore/dipendente.', it: 'TFR obbligatorio ~6,91%; fondi pensione (es. Cometa, Fondapi) facoltativi con contributo datoriale variabile.' },
+    { area: 'Pensione 2° pilastro', ch: 'LPP obbligatorio per salari >CHF 22.680 (dal 2027: 23.040). Aliquote 7-18% ripartite a metà datore/dipendente.', it: 'TFR obbligatorio ~6,91%; fondi pensione (es. Cometa, Fondapi) facoltativi con contributo datoriale variabile.' },
     { area: 'Disoccupazione', ch: 'AD 2,2% stipendio <CHF 148.200 (metà datore, metà dipendente). Indennità 70-80%, 260-520 giorni.', it: 'NASpI calcolata 75%+25% della retribuzione media, max 24 mesi per soggetti sopra 55 anni. Finanziata via contributo datoriale.' },
     { area: 'Infortunio sul lavoro', ch: 'LAINF 0,75-3,5% (datore). Copertura 80% salario.', it: 'INAIL 0,4-13% (datore) a seconda del rischio. Indennità giornaliera 60-75%.' },
     { area: 'Assegni familiari', ch: 'Assegni cantonali TI: CHF 215 al mese per figlio fino a 16 anni, CHF 268 durante la formazione.', it: 'Assegno unico universale €57-189 per figlio (ISEE-dipendente), fino a 21 anni per studenti.' },
@@ -284,7 +284,7 @@ const EN: ComparisonsHubCopy = {
     'Source: UFAS/BSV — AVS/AI/IPG 2026 ([bsv.admin.ch](https://www.bsv.admin.ch/en)); LPP — LPP.ch; SECO — AD; INPS — inps.it (2026); INAIL — inail.it. Payroll percentages are indicative and vary by age class, LPP plan and salary level.',
   tBenefitsRows: [
     { area: '1st pillar pension', ch: 'AVS 8.70% (50/50 employer/employee). Covers old-age + survivors.', it: 'INPS IVS 33% (23.81% employer + 9.19% employee). Separate scheme 24-26% for self-employed.' },
-    { area: '2nd pillar pension', ch: 'LPP mandatory for salaries >CHF 22,680. Rates 7-18% split 50/50.', it: 'TFR mandatory ~6.91%; private pension funds optional with employer match.' },
+    { area: '2nd pillar pension', ch: 'LPP mandatory for salaries >CHF 22,680 (from 2027: 23,040). Rates 7-18% split 50/50.', it: 'TFR mandatory ~6.91%; private pension funds optional with employer match.' },
     { area: 'Unemployment', ch: 'AD 2.2% for salaries <CHF 148,200 (50/50). Benefits 70-80%, 260-520 days.', it: 'NASpI 75%+25% of average salary, up to 24 months for workers over 55. Employer-funded.' },
     { area: 'Workplace accident', ch: 'LAINF 0.75-3.5% (employer). 80% salary coverage.', it: 'INAIL 0.4-13% (employer) risk-dependent. Daily indemnity 60-75%.' },
     { area: 'Family allowance', ch: 'Cantonal TI: CHF 215 a month per child to age 16, CHF 268 during training.', it: 'Universal allowance €57-189/child (ISEE-dependent), up to age 21 for students.' },
@@ -409,7 +409,7 @@ const DE: ComparisonsHubCopy = {
     'Quelle: BSV — AHV/IV/EO 2026 ([bsv.admin.ch](https://www.bsv.admin.ch/de)); BVG.ch; SECO — ALV; INPS — inps.it; INAIL — inail.it. Lohnprozentsätze sind Richtwerte.',
   tBenefitsRows: [
     { area: '1. Säule Rente', ch: 'AHV 8,70% (hälftig AG/AN). Alter + Hinterlassene.', it: 'INPS IVS 33% (23,81% AG + 9,19% AN).' },
-    { area: '2. Säule Rente', ch: 'BVG ab CHF 22.680. Sätze 7-18% hälftig AG/AN.', it: 'TFR ~6,91%; Pensionsfonds freiwillig.' },
+    { area: '2. Säule Rente', ch: 'BVG ab CHF 22.680 (ab 2027: 23.040). Sätze 7-18% hälftig AG/AN.', it: 'TFR ~6,91%; Pensionsfonds freiwillig.' },
     { area: 'Arbeitslosigkeit', ch: 'ALV 2,2% (<CHF 148.200). Leistung 70-80%, 260-520 Tage.', it: 'NASpI 75%+25%, bis 24 Monate für Ü55.' },
     { area: 'Arbeitsunfall', ch: 'UVG 0,75-3,5% (AG). 80% Lohndeckung.', it: 'INAIL 0,4-13% (AG). Tagegeld 60-75%.' },
     { area: 'Familienzulagen', ch: 'TI-kantonal: CHF 215 pro Kind und Monat bis 16, CHF 268 bei Ausbildung.', it: 'Einheitliche Zulage €57-189/Kind (ISEE-abhängig).' },
@@ -534,7 +534,7 @@ const FR: ComparisonsHubCopy = {
     'Source : OFAS — AVS/AI/APG 2026 ([bsv.admin.ch](https://www.bsv.admin.ch/fr)) ; LPP.ch ; SECO — AC ; INPS — inps.it ; INAIL — inail.it. Taux indicatifs.',
   tBenefitsRows: [
     { area: 'Retraite 1er pilier', ch: 'AVS 8,70% (moitié/moitié). Vieillesse + survivants.', it: 'INPS IVS 33% (23,81% employeur + 9,19% employé).' },
-    { area: 'Retraite 2e pilier', ch: 'LPP obligatoire >CHF 22.680. Taux 7-18% moitié/moitié.', it: 'TFR ~6,91% ; fonds privés facultatifs.' },
+    { area: 'Retraite 2e pilier', ch: 'LPP obligatoire >CHF 22.680 (dès 2027 : 23.040). Taux 7-18% moitié/moitié.', it: 'TFR ~6,91% ; fonds privés facultatifs.' },
     { area: 'Chômage', ch: 'AC 2,2% (<CHF 148.200). Prestation 70-80%, 260-520 jours.', it: 'NASpI 75%+25%, jusqu\'à 24 mois pour 55+.' },
     { area: 'Accident du travail', ch: 'LAA 0,75-3,5% (employeur). Couverture 80%.', it: 'INAIL 0,4-13% (employeur). Indemnité 60-75%.' },
     { area: 'Allocations familiales', ch: 'Cantonal TI : CHF 215 par enfant et par mois jusqu\'à 16 ans, CHF 268 en formation.', it: 'Allocation unique €57-189/enfant (ISEE).' },
