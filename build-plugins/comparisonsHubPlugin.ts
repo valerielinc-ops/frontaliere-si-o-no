@@ -35,6 +35,7 @@ import fs from 'node:fs';
 import np from 'node:path';
 import type { Plugin } from 'vite';
 import { DEFAULT_EXCHANGE_RATE, DEFAULT_EXCHANGE_RATE_DATE } from '../constants';
+import { source as EXCHANGE_RATE_SOURCE } from '../data/exchange-rate-snapshot.json';
 import { BASE_URL, MIN_INDEXABLE_WORDS, countHtmlBodyWords } from './constants';
 import { dataLicenceUrl } from '../services/legal/types';
 import { buildSeoPageHtml } from './shared/seoPageShell';
@@ -368,7 +369,7 @@ function renderPage(opts: {
     ...sourceCopy,
     tCostFooter: sourceCopy.tCostFooter.replace(
       '{{CHF_EUR_EVIDENCE}}',
-      formatExchangeRateEvidence(DEFAULT_EXCHANGE_RATE, DEFAULT_EXCHANGE_RATE_DATE, locale),
+      formatExchangeRateEvidence(DEFAULT_EXCHANGE_RATE, DEFAULT_EXCHANGE_RATE_DATE, locale, EXCHANGE_RATE_SOURCE),
     ),
   };
   const urlPath = buildComparisonsHubPath(locale);

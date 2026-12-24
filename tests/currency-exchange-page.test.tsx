@@ -1,7 +1,7 @@
 /** Pagina del cambio CHF/EUR: fonte vera per ogni provenienza del tasso, e solo operatori che esistono ancora. */
 import React from 'react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render, within } from '@testing-library/react';
+import { cleanup, render, waitFor, within } from '@testing-library/react';
 import CurrencyExchange from '@/components/comparators/CurrencyExchange';
 import { resolveSnapshotRate } from '../scripts/lib/exchange-rate-provider.mjs';
 import itCore from '@/services/locales/it-core';
@@ -17,7 +17,11 @@ const TEXTS = {
   it: { ...itCore, ...itCompare }, en: { ...enCore, ...enCompare },
   de: { ...deCore, ...deCompare }, fr: { ...frCore, ...frCompare },
 } as unknown as Record<string, Record<string, string>>;
-const state = vi.hoisted(() => ({ locale: 'it', source: 'twelvedata' }));
+const state = vi.hoisted(() => ({
+  locale: 'it',
+  source: 'twelvedata',
+  history: [] as Array<{ date: string; rate: number }>,
+}));
 
 vi.mock('@/data/exchange-rate-snapshot.json', () => {
   const snapshot = { currentRate: 1.0777, rateDate: '2026-10-30', get source() { return state.source; } };
@@ -28,7 +32,7 @@ vi.mock('@/data/exchange-rate-snapshot.json', () => {
     default: snapshot,
   };
 });
-vi.mock('@/services/exchangeRateService', () => ({ fetchExchangeHistory: async () => [] }));
+vi.mock('@/services/exchangeRateService', () => ({ fetchExchangeHistory: vi.fn(async () => state.history) }));
 vi.mock('@/services/i18n', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/services/i18n')>()),
   useTranslation: () => ({
@@ -38,7 +42,10 @@ vi.mock('@/services/i18n', async (importOriginal) => ({
   }),
 }));
 
-beforeEach(() => { state.source = 'twelvedata'; });
+beforeEach(() => {
+  state.source = 'twelvedata';
+  state.history = [{ date: '2026-10-29', rate: 1.076 }, { date: '2026-10-30', rate: 1.0777 }];
+});
 afterEach(cleanup);
 
 const PROVIDERS = /TwelveData|Frankfurter|BCE|ECB|EZB|Firestore/;
@@ -73,11 +80,18 @@ describe.each(['it', 'en', 'de', 'fr'])('pagina del cambio (%s)', (locale) => {
     expect(badge).not.toMatch(PROVIDERS);
   });
 
-  it.each(['twelvedata', 'frankfurter', 'firestore'])('serie storica: Frankfurter, qualunque sia il tasso del momento (%s)', (source) => {
-    const history = within(open(source).container).getByTestId('exchange-history-source').textContent!;
+  it.each(['twelvedata', 'frankfurter', 'firestore'])('serie storica: Frankfurter, qualunque sia il tasso del momento (%s)', async (source) => {
+    const history = (await within(open(source).container).findByTestId('exchange-history-source')).textContent!;
     expect(history).toBe(TEXTS[locale]['currency.history_source']);
     expect(history).toContain('Frankfurter');
     expect(history).not.toContain('TwelveData');
+  });
+
+  it('senza punti della serie non attribuisce nessuna serie', async () => {
+    state.history = [];
+    const { container } = open('twelvedata');
+    await waitFor(() => expect(container.textContent).toContain(TEXTS[locale]['currency.no_data_available']));
+    expect(within(container).queryByTestId('exchange-history-source')).toBeNull();
   });
 
   it('non elenca Credit Suisse, acquisita da UBS il 12 giugno 2023', () => {

@@ -21,7 +21,7 @@ function fixture() {
   fs.mkdirSync(publicDir);
   fs.mkdirSync(distDir);
   fs.mkdirSync(path.join(rootDir, 'data'));
-  fs.writeFileSync(path.join(rootDir, 'data', 'exchange-rate-snapshot.json'), JSON.stringify({ currentRate: 1.0874, rateDate: '2026-10-30' }));
+  fs.writeFileSync(path.join(rootDir, 'data', 'exchange-rate-snapshot.json'), JSON.stringify({ currentRate: 1.0874, rateDate: '2026-10-30', source: 'twelvedata' }));
   const sourceDate = new Date(Date.now() - 400 * 86400000);
   const date = sourceDate.toISOString().slice(0, 10);
   const month = sourceDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -88,6 +88,17 @@ describe('AI reference source provenance', () => {
       expect(output).toContain(expected[locale][1]);
       expect(output).not.toContain('{{CHF_EUR_SNAPSHOT}}');
     }
+  });
+
+  it('names no rate provider when the snapshot does not record one', async () => {
+    const f = fixture();
+    fs.writeFileSync(path.join(f.rootDir, 'data', 'exchange-rate-snapshot.json'), JSON.stringify({ currentRate: 1.0874, rateDate: '2026-10-30', source: 'firestore' }));
+    fs.mkdirSync(path.join(f.publicDir, 'en'), { recursive: true });
+    fs.writeFileSync(path.join(f.publicDir, 'en/llms.txt'), '# Seed\n{{CHF_EUR_SNAPSHOT}}\n');
+    await generateLlmsTxtFamily(f);
+    const locale = fs.readFileSync(path.join(f.distDir, 'en/llms.txt'), 'utf8');
+    expect(locale).toContain('1 CHF = 1.0874 EUR · observed 2026-10-30');
+    expect(locale).not.toMatch(/TwelveData|Frankfurter/);
   });
 
   it('does not renew verification dates when the same content is built in a later month', async () => {

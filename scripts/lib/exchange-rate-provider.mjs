@@ -21,3 +21,14 @@ export function resolveSnapshotRate(config, seriesRate, isPlausibleRate) {
   if (!isPlausibleRate(liveRate)) return { currentRate: seriesRate, source: 'frankfurter' };
   return { currentRate: liveRate, source: config.source === 'twelvedata' ? 'twelvedata' : 'firestore' };
 }
+
+/**
+ * The provider a page may name next to the snapshot rate, from the snapshot `source`.
+ * The app, the static exchange pages, the salary tiles and `llms.txt` all ask here.
+ *
+ * @param {string | undefined} source
+ * @returns {'twelvedata' | 'frankfurter' | null} null: not recorded, name nobody.
+ */
+export function snapshotRateProvider(source) {
+  return source === 'twelvedata' || source === 'frankfurter' ? source : null;
+}

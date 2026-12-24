@@ -10,6 +10,7 @@ import RevenueNote from '@/components/shared/RevenueNote';
 import PartnerRecommendations from '@/components/shared/PartnerRecommendations';
 import { DEFAULT_EXCHANGE_RATE, DEFAULT_EXCHANGE_RATE_DATE } from '@/constants';
 import { source as exchangeReferenceSource } from '@/data/exchange-rate-snapshot.json';
+import { snapshotRateProvider } from '@/scripts/lib/exchange-rate-provider.mjs';
 import { buildSpreadExample } from '@/services/spreadExample';
 import { reportCaughtError } from '@/services/errorReporter';
 import { lazyRetry } from '@/services/lazyRetry';
@@ -245,8 +246,10 @@ const CurrencyExchange: React.FC = () => {
  const euro = new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' });
  // `source` dello snapshot dice chi pubblica il tasso di quel giorno. Un valore senza
  // fornitore registrato (`firestore`, il nostro archivio) non ne nomina nessuno.
- const providerKey = ({ twelvedata: 'currency.source_market', frankfurter: 'currency.source_series' } as Record<string, string | undefined>)[exchangeReferenceSource];
- const sourceLabel = providerKey ? t(providerKey) : undefined;
+ const rateProvider = snapshotRateProvider(exchangeReferenceSource);
+ const sourceLabel = rateProvider
+  ? t(rateProvider === 'twelvedata' ? 'currency.source_market' : 'currency.source_series')
+  : undefined;
  const rateDate = DEFAULT_EXCHANGE_RATE_DATE.split('-').reverse().join('/');
 
  return (
@@ -481,7 +484,9 @@ const CurrencyExchange: React.FC = () => {
  </div>
  )}
  {historyData.length <= 1 && <div className="min-h-[20px] mt-3" />}
- <p className="mt-2 text-xs text-muted" data-testid="exchange-history-source">{t('currency.history_source')}</p>
+ {historyData.length > 0 && (
+  <p className="mt-2 text-xs text-muted" data-testid="exchange-history-source">{t('currency.history_source')}</p>
+ )}
  {/* Internal link to the static CHF/EUR SSG hub (epic #4452): plain <a>
      so it is crawlable pre-hydration; trailing slash by construction. */}
  <a
