@@ -58,14 +58,14 @@ describe('per-canton non-TI sector hub is content-first (propagated from PR #111
 
   it('promotes the "view all" link to a primary CTA button above the listings', () => {
     expect(block).toContain('${CTA_PRIMARY_CLASS}');
-    // CTA and stats precede both the own listings and the similar-offers fallback.
+    // CTA and stats precede both the own listings and the similar offers after them.
     const bodyIdx = block.indexOf('const bodyHtml =');
     const composed = block.slice(bodyIdx, block.indexOf('buildSeoPageHtml({', bodyIdx));
     const ctaPos = composed.indexOf('${ctaHtml}');
     const statPos = composed.indexOf('${statGridHtml}');
     const listPos = composed.indexOf('${sectorListingsHtml}');
     expect(block).toContain(
-      `const sectorListingsHtml = listHtml ? '<ul class="s-0WjlyL">' + listHtml + '</ul>' : similarHtml;`,
+      `const sectorListingsHtml = (listHtml ? '<ul class="s-0WjlyL">' + listHtml + '</ul>' : '') + similarHtml;`,
     );
     expect(statPos).toBeGreaterThan(-1);
     expect(ctaPos).toBeGreaterThan(-1);

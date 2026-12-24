@@ -134,21 +134,34 @@ export interface EmittedEmployerProfile {
 
 let employerProfilesSignal = makeValueSignal<readonly EmittedEmployerProfile[]>();
 
-/** Only the attested indexable EOC canonical written by the TI company producer. */
-export interface EmittedEocTicinoHub {
+/**
+ * The jobs page of one employer in one canton (`/{section}/azienda-{slug}/`),
+ * one entry per indexable canonical written by jobsSeoPagesPlugin. Noindex
+ * bridges, stubs, alias copies and company × city hubs are never recorded.
+ */
+export interface EmittedEmployerJobHub {
   readonly locale: EmittedEmployerProfile['locale'];
+  readonly canton: string;
+  /** Canonical company slug, the same one `/aziende/{slug}/` is written under. */
+  readonly slug: string;
   readonly path: string;
+  /** Dominant crawler key of the jobs listed on the hub, never the profile's. */
+  readonly companyKey: string | null;
+  /** The hub lists ads of two different employer keys: possibly two homonyms. */
+  readonly companyKeyMixed?: boolean;
+  /** EOC only: the hub's own jobs carry the employer's domain and no conflict. */
+  readonly attestedEocIdentity?: boolean;
 }
 
-const emittedEocTicinoHubs: EmittedEocTicinoHub[] = [];
+const emittedEmployerJobHubs: EmittedEmployerJobHub[] = [];
 
-export function recordEmittedEocTicinoHub(hub: EmittedEocTicinoHub): void {
-  emittedEocTicinoHubs.push(hub);
+export function recordEmittedEmployerJobHub(hub: EmittedEmployerJobHub): void {
+  emittedEmployerJobHubs.push(hub);
 }
 
 /** Read after the jobs SEO flush. */
-export function getEmittedEocTicinoHubs(): readonly EmittedEocTicinoHub[] {
-  return emittedEocTicinoHubs;
+export function getEmittedEmployerJobHubs(): readonly EmittedEmployerJobHub[] {
+  return emittedEmployerJobHubs;
 }
 const fiscalMunicipalitiesSignal = makeValueSignal<readonly string[]>();
 const frenchBorderMunicipalitiesSignal = makeValueSignal<readonly string[]>();
@@ -240,7 +253,7 @@ export function registerJobsSeoPagesProducer(
   jobsSeoPagesSignal = makeSignal();
   jobsSeoPagesFlushed = jobsSeoPagesSignal.promise;
   jobsSeoPagesProducerRegistered = true;
-  emittedEocTicinoHubs.length = 0;
+  emittedEmployerJobHubs.length = 0;
   jobsSeoPagesActiveManifestExpected = contract.activePageManifest === true;
 }
 
@@ -298,7 +311,7 @@ export function _resetJobsSeoPagesSignalForTests(): void {
   jobsSeoPagesSignal = makeSignal();
   jobsSeoPagesFlushed = jobsSeoPagesSignal.promise;
   jobsSeoPagesProducerRegistered = false;
-  emittedEocTicinoHubs.length = 0;
+  emittedEmployerJobHubs.length = 0;
   jobsSeoPagesActiveManifestExpected = false;
 }
 

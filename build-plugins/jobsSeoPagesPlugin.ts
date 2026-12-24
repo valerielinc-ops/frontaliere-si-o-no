@@ -532,7 +532,7 @@ import { EXPIRED_SWEEP_PHASE, ExpiredSweepClock, startTimer, recordEmit, phaseTi
 import {
  employerProfilesFlushed,
  localeJobsSplitFlushed,
- recordEmittedEocTicinoHub,
+ recordEmittedEmployerJobHub,
  resolveJobsSeoPagesFlushed,
  shouldAwaitLocaleJobsSplitFlushed,
 } from './shared/buildSignals';
@@ -546,6 +546,7 @@ import { listJobsSeoAdapterFiles, listJobsSeoExpiredSliceFiles } from './shared/
 import type { EmittedEmployerProfile } from './shared/buildSignals';
 import { MIN_JOBS_FOR_CANTON_PAGE } from './weeklyEmployersData';
 import { EOC_COMPANY_KEY, hasConflictingEocJobIdentity, isAttestedEocJob } from './employerProfilePagesPlugin';
+import { dominant, hasMixedEmployerKeys } from './shared/employerProfileRecords.mjs';
 import { forceGc } from './shared/forceGc';
 import {
   resolveCantonSection as sharedResolveCantonSection,
@@ -6319,6 +6320,8 @@ ${staticAnalyticsHtml}
  // duplicating umbrella content (brand-dedup main-red #1247 / PR #1274).
  if (isBrandAlias(cSlug)) continue;
  const canAttestEocIdentity = cSlug === EOC_COMPANY_KEY && !companyJobs.some(hasConflictingEocJobIdentity);
+ const hubJobsCompanyKey = dominant(companyJobs, 'companyKey');
+ const companyKeyMixed = hasMixedEmployerKeys(companyJobs);
  for (const locale of localeList) {
   const prefix = companyRoutePrefix[locale];
   const section = sectionByLocale[locale];
@@ -6857,7 +6860,17 @@ ${companyFollowHtml}
  _md(np.dirname(flatFile));
  _qwFlat(flatFile, companyHtml);
  }
- if (eocJobsCopy && !isStubCompany) recordEmittedEocTicinoHub({ locale, path: canonicalPath });
+ if (!isStubCompany) {
+ recordEmittedEmployerJobHub({
+ locale,
+ canton: 'TI',
+ slug: cSlug,
+ path: canonicalPath,
+ companyKey: hubJobsCompanyKey,
+ ...(companyKeyMixed ? { companyKeyMixed: true } : {}),
+ ...(eocJobsCopy ? { attestedEocIdentity: true } : {}),
+ });
+ }
  // Redirect pages for raw slugs that differ from canonical (e.g. lidl-svizzera → lidl).
  // These are non-canonical alternate URLs that exist only so older inbound links
  // and crawler discoveries don't 404. We serve the SAME full canonical HTML at
@@ -10003,9 +10016,9 @@ ${staticAnalyticsHtml}
  for (const locale of localeList) {
  if (!shouldEmitLocale(locale) || !isIndexableLocalePage(locale, allIndexablePageLocales)) continue; // locale-shard render-skip (BUILD_LOCALE) — Fase 1b
  const sJobs = isAggregate ? sJobsByLocale?.get(locale) ?? [] : ownCantonSectorJobs(canton, sector, locale);
- const similar = !isAggregate && !sJobs.length
+ const similar = !isAggregate && sJobs.length < JOB_INTENT_MIN_INDEXABLE_JOBS
    ? findSimilarSectorJobs(canton, sector, (candidate, key) => ownCantonSectorJobs(candidate, key, locale)
-       .filter((job) => activeCanonicalJobHref(job, locale) !== null))
+       .filter((job) => activeCanonicalJobHref(job, locale) !== null), sJobs)
    : undefined;
  const sortSectorJobs = (jobs: typeof validJobs) => sortNewestJobs(jobs);
  const cappedJobs = sortSectorJobs(sJobs).slice(0, SECTOR_JOB_LIST_CAP);
@@ -10149,7 +10162,7 @@ ${staticAnalyticsHtml}
        locale,
      ))
    : '';
- const sectorListingsHtml = listHtml ? '<ul class="s-0WjlyL">' + listHtml + '</ul>' : similarHtml;
+ const sectorListingsHtml = (listHtml ? '<ul class="s-0WjlyL">' + listHtml + '</ul>' : '') + similarHtml;
  // Content-first hero: emoji eyebrow + lively colored stat grid + primary CTA,
  // propagated from the TI sector hubs (PR #1118). The H1/headline keyword stays
  // clean (emoji is aria-hidden, only in the eyebrow). Secondary tiles drop out
@@ -10579,6 +10592,10 @@ ${staticAnalyticsHtml}
  // Keep the live total in the intro, but use one shared payload boundary for
  // cards and ItemList so structured data describes every visible card.
  const cappedJobs = sortedJobs.slice(0, COMPANY_JOB_PAYLOAD_CAP);
+ const hubJobsCompanyKey = dominant(companyJobs, 'companyKey');
+ const companyKeyMixed = hasMixedEmployerKeys(companyJobs);
+ const attestedEocIdentity = cSlug === EOC_COMPANY_KEY
+  && cappedJobs.some(isAttestedEocJob) && !companyJobs.some(hasConflictingEocJobIdentity);
  for (const locale of localeList) {
  if (!isIndexableLocalePage(locale, companyCantonPageLocales) || !shouldEmitLocale(locale)) continue; // locale-shard render-skip (BUILD_LOCALE) — Fase 1b
  const __tCompanyCanton = startTimer();
@@ -10768,6 +10785,15 @@ ${staticAnalyticsHtml}
  _qw(np.join(outDir, 'index.html'), html);
  const flatPath = canonicalPath.replace(/\/+$/, '');
  if (flatPath) { const flatFile = np.join(distDir, flatPath.slice(1) + '.html'); _md(np.dirname(flatFile)); _qwFlat(flatFile, html); }
+ recordEmittedEmployerJobHub({
+ locale,
+ canton,
+ slug: cSlug,
+ path: canonicalPath,
+ companyKey: hubJobsCompanyKey,
+ ...(companyKeyMixed ? { companyKeyMixed: true } : {}),
+ ...(attestedEocIdentity ? { attestedEocIdentity: true } : {}),
+ });
  companyCantonPagesCount++;
  recordEmit('company-canton-hub', __tCompanyCanton);
  await flushHubPageWritesIfNeeded();
