@@ -1,7 +1,7 @@
 {
   "crawlerKey": "vaudoise",
-  "assembledAt": "2026-12-23T22:46:14.873Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:41:49.691Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "vaudoise-9a862ddb45d5",
@@ -34,7 +34,7 @@
       "url": "https://vaudoise.softgarden.io/job/68923121/Chef%C2%B7fe-de-groupe-Testing-80-100-?jobDbPVId=291506756&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:46:04.409Z",
+      "crawledAt": "2026-12-24T10:41:45.213Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -67,16 +67,16 @@
         ]
       },
       "firstSeenAt": "2026-11-24T21:15:49.944Z",
-      "salaryMin": 63000,
-      "salaryMax": 107500,
+      "salaryMin": 75500,
+      "salaryMax": 130500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 63000,
-          "maxValue": 107500,
+          "minValue": 75500,
+          "maxValue": 130500,
           "unitText": "YEAR"
         }
       },
@@ -84,7 +84,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T22:46:04.409Z",
+      "validThrough": "2027-02-23T10:41:45.213Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://vaudoise.softgarden.io/job/68667023/Data-engineer-confirm%C3%A9-h-f-x-100-?jobDbPVId=291724656&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:46:04.246Z",
+      "crawledAt": "2026-12-24T10:41:45.057Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -151,16 +151,16 @@
         ]
       },
       "firstSeenAt": "2026-11-10T21:28:52.806Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
@@ -168,7 +168,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T22:46:04.246Z",
+      "validThrough": "2027-02-09T10:41:45.057Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -202,7 +202,7 @@
       "url": "https://vaudoise.softgarden.io/job/60801417/Sachbearbeiter-in-Leistungen-Krankentaggeld-m-w-d-80-100-?jobDbPVId=291940861&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:04.083Z",
+      "crawledAt": "2026-12-24T10:41:44.897Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -235,16 +235,16 @@
         ]
       },
       "firstSeenAt": "2026-05-18T13:27:27.638Z",
-      "salaryMin": 105500,
-      "salaryMax": 185000,
+      "salaryMin": 98500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 185000,
+          "minValue": 98500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
@@ -252,7 +252,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T22:46:04.083Z",
+      "validThrough": "2027-02-26T10:41:44.897Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -286,7 +286,7 @@
       "url": "https://vaudoise.softgarden.io/job/53100444/Sachbearbeiter-in-Leistungen-Animalia-Hunde-und-Katzenversicherungen-m-w-d-80-100-?jobDbPVId=292123796&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:03.918Z",
+      "crawledAt": "2026-12-24T10:41:44.739Z",
       "addressLocality": "Suisse",
       "addressCountry": "CH",
       "country": "CH",
@@ -320,16 +320,16 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-05-18T13:27:25.678Z",
-      "salaryMin": 104500,
-      "salaryMax": 183500,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 104500,
-          "maxValue": 183500,
+          "minValue": 85000,
+          "maxValue": 180500,
           "unitText": "YEAR"
         }
       },
@@ -337,7 +337,7 @@
       "addressRegion": "VD",
       "streetAddress": "Suisse",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:46:03.918Z",
+      "validThrough": "2027-01-23T10:41:44.739Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -371,7 +371,7 @@
       "url": "https://vaudoise.softgarden.io/job/68932881/Actuaire-Vie-%E2%80%93-Pricing-et-D%C3%A9veloppement-de-Produits-FR-DE-ENG-h-f-x-%E2%80%93100-?jobDbPVId=292199747&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:46:03.751Z",
+      "crawledAt": "2026-12-24T10:41:44.576Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -404,16 +404,16 @@
         ]
       },
       "firstSeenAt": "2026-11-24T21:15:49.628Z",
-      "salaryMin": 104500,
-      "salaryMax": 183500,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 104500,
-          "maxValue": 183500,
+          "minValue": 85000,
+          "maxValue": 180500,
           "unitText": "YEAR"
         }
       },
@@ -421,7 +421,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T22:46:03.751Z",
+      "validThrough": "2027-02-23T10:41:44.576Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -455,7 +455,7 @@
       "url": "https://vaudoise.softgarden.io/job/67087090/Apprenti-employ%C3%A9-de-commerce-en-assurances-priv%C3%A9es-h-f-x-pour-notre-Agence-de-la-Broye-%C3%A0-Payerne?jobDbPVId=292404102&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:46:03.584Z",
+      "crawledAt": "2026-12-24T10:41:44.419Z",
       "addressLocality": "Payerne",
       "addressCountry": "CH",
       "country": "CH",
@@ -505,7 +505,7 @@
       "addressRegion": "VD",
       "streetAddress": "Payerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:46:03.584Z",
+      "validThrough": "2027-01-23T10:41:44.419Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -539,7 +539,7 @@
       "url": "https://vaudoise.softgarden.io/job/67822787/Mitarbeiter-in-Kundensupport-m-w-d-80-?jobDbPVId=292404117&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:03.403Z",
+      "crawledAt": "2026-12-24T10:41:44.247Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -578,16 +578,16 @@
         "mitarbeiter-in-kundensupport-m-w-d-80-vaudoise-assurances-zurich"
       ],
       "firstSeenAt": "2026-10-03T09:10:36.902Z",
-      "salaryMin": 90400,
-      "salaryMax": 158800,
+      "salaryMin": 84800,
+      "salaryMax": 180000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 90400,
-          "maxValue": 158800,
+          "minValue": 84800,
+          "maxValue": 180000,
           "unitText": "YEAR"
         }
       },
@@ -595,7 +595,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:46:03.403Z",
+      "validThrough": "2027-01-23T10:41:44.247Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -629,7 +629,7 @@
       "url": "https://vaudoise.softgarden.io/job/67854862/Business-Analyst-Senior-h-f-x-80-100-?jobDbPVId=292638972&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:46:03.242Z",
+      "crawledAt": "2026-12-24T10:41:44.090Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -657,7 +657,7 @@
       },
       "firstSeenAt": "2026-10-03T09:10:35.181Z",
       "salaryMin": 97500,
-      "salaryMax": 165500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -665,7 +665,7 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 97500,
-          "maxValue": 165500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
@@ -673,7 +673,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:46:03.242Z",
+      "validThrough": "2027-01-23T10:41:44.090Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -707,7 +707,7 @@
       "url": "https://vaudoise.softgarden.io/job/63140024/Sp%C3%A9cialiste-prestations-cas-complexes-LAA-fran%C3%A7ais-allemand-h-f-x-80-?jobDbPVId=292693897&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:46:03.081Z",
+      "crawledAt": "2026-12-24T10:41:43.931Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -740,16 +740,16 @@
         ]
       },
       "firstSeenAt": "2026-05-18T13:27:22.605Z",
-      "salaryMin": 83600,
-      "salaryMax": 146800,
+      "salaryMin": 68000,
+      "salaryMax": 144400,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83600,
-          "maxValue": 146800,
+          "minValue": 68000,
+          "maxValue": 144400,
           "unitText": "YEAR"
         }
       },
@@ -757,7 +757,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:46:03.081Z",
+      "validThrough": "2027-01-23T10:41:43.931Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -791,7 +791,7 @@
       "url": "https://vaudoise.softgarden.io/job/68560997/Comptable-h-f-x-80-100-?jobDbPVId=292694022&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:46:02.920Z",
+      "crawledAt": "2026-12-24T10:41:43.770Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -824,16 +824,16 @@
         ]
       },
       "firstSeenAt": "2026-11-05T09:16:43.982Z",
-      "salaryMin": 104500,
-      "salaryMax": 183500,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 104500,
-          "maxValue": 183500,
+          "minValue": 85000,
+          "maxValue": 180500,
           "unitText": "YEAR"
         }
       },
@@ -841,7 +841,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T22:46:02.920Z",
+      "validThrough": "2027-02-03T10:41:43.770Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -875,7 +875,7 @@
       "url": "https://vaudoise.softgarden.io/job/68834320/Sp%C3%A9cialiste-M%C3%A9tier-Prestations-Accident-Perte-de-gain-maladie-FR-DE-100-?jobDbPVId=292781137&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:46:02.756Z",
+      "crawledAt": "2026-12-24T10:41:43.612Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -915,16 +915,16 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:30:15.338Z",
-      "salaryMin": 104500,
-      "salaryMax": 183500,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 104500,
-          "maxValue": 183500,
+          "minValue": 85000,
+          "maxValue": 180500,
           "unitText": "YEAR"
         }
       },
@@ -932,7 +932,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T22:46:02.756Z",
+      "validThrough": "2027-02-17T10:41:43.612Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -966,7 +966,7 @@
       "url": "https://vaudoise.softgarden.io/job/68201501/Spezialist-in-Leistungen-Krankentaggeld-m-w-d-60-100-?jobDbPVId=292800422&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:02.593Z",
+      "crawledAt": "2026-12-24T10:41:43.455Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -1006,16 +1006,16 @@
         ]
       },
       "firstSeenAt": "2026-10-20T21:16:07.709Z",
-      "salaryMin": 105500,
-      "salaryMax": 185000,
+      "salaryMin": 98500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 185000,
+          "minValue": 98500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
@@ -1023,7 +1023,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:46:02.593Z",
+      "validThrough": "2027-01-23T10:41:43.455Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1048,7 +1048,7 @@
       "description": "Employeur solide et tourné vers l’avenir, la Vaudoise est l’un des assureurs leaders en Suisse. Fidèle à sa nature coopérative et à ses valeurs, elle encourage la création d’un environnement de travail sain, inclusif et inspirant, idéal pour développer votre talent. Rejoignez le domaine Vente et Distribution et développez des solutions stratégiques utilisées au quotidien par nos conseillers, partenaires et clients. Votre travail contribuera directement à l’évolution du parcours de vente et à l’amélioration de l’expérience client. Dans le cadre de notre transformation numérique, nous recherchons un·e développeur·se senior full stack & technical lead pour participer au développement de notre portail interne & Externe mais aussi à nos outils CRM. Vous évoluerez dans un environnement collaboratif, aux côtés d’un Product Owner et de Business Analysts, avec une forte autonomie et un impact concret sur un outil clé pour le développement commercial de la Vaudoise. Les missions qui vous attendent :\n• Concevoir et implémenter des solutions robustes, maintenables et évolutives\n• Prendre des décisions d’architecture et en garantir la cohérence dans le temps\n• Participer activement au développement (backends .NET / frontends Angular)\n• Concevoir et opérer des solutions cloud-native sur Azure\n• Modéliser et Implémenter une couche de sécurité d’accès à la donnée\n• Contribuer à l’amélioration continue des pratiques d’ingénierie : qualité de code, automatisation et d’observabilité\n• Accompagner les équipes dans les bonnes pratiques et le partage de connaissances Votre profil :\n• Solide expérience en développement .NET / C#\n• Bonne maîtrise du frontend avec Angular\n• Excellente maîtrise de l’environnement Azure (App Services, Service Bus, Key Vault, Storage, CI/CD…)\n• Bonne compréhension des architectures modernes (API, event-driven, cloud-native)\n• Maîtrise des principes SOLID et des design patterns\n• Une expérience sur les solutions Dynamics 365 et la Power Platform serait un plus\n• Une première Expérience sur l’implémentation, la validation et la compliance de fonctionnalité IA serait un plus\n• Langues : Français courant, anglais (niveau B2 minimum) Vous faites preuve d’un esprit analytique et d’une grande rigueur technique, appréciez les environnements complexes, collaborez naturellement avec des équipes pluridisciplinaires et aimez transmettre vos connaissances. Nous vous offrons:\n• Un environnement de travail sain au sein d’une entreprise mutualiste certifiée Great Place to Work\n• Des conditions attractives et des avantages sociaux compétitifs\n• Une flexibilité dans l’organisation du travail\n• Un cadre stimulant favorisant le développement des compétences et l’amélioration continue Nous nous réjouissons de recevoir votre dossier de candidature complet par voie digitale (avec curriculum vitae, lettre de motivation, copie des certificats de travail et diplômes), en mettant également en avant ce qui vous motive dans le développement, vos réalisations marquantes ainsi que vos éventuelles contributions personnelles (GitHub, blog, communauté, etc.).",
       "descriptionByLocale": {
         "it": "Descrizione\nDatore di lavoro solido e orientato al futuro, Vaudoise è una delle principali compagnie di assicurazioni in Svizzera. Fedele alla sua natura cooperativa e ai suoi valori, promuove la creazione di un ambiente di lavoro sano, inclusivo e stimolante, ideale per far crescere il tuo talento. Entra a far parte del settore Vendite e Distribuzione e sviluppa soluzioni strategiche utilizzate quotidianamente dai nostri consulenti, partner e clienti. Il tuo lavoro contribuirà direttamente all'evoluzione del percorso di vendita e al miglioramento dell'esperienza del cliente. Nell'ambito della nostra trasformazione digitale, siamo alla ricerca di uno sviluppatore senior full stack & technical lead che partecipi allo sviluppo del nostro portale interno ed esterno, nonché dei nostri strumenti CRM. Lavorerai in un ambiente collaborativo, al fianco di un Product Owner e di Business Analyst, con un elevato grado di autonomia e un impatto concreto su uno strumento chiave per lo sviluppo commerciale de La Vaudoise.\n\nMissioni\n- Progettare e implementare soluzioni robuste, manutenibili e scalabili\n- Prendere decisioni in materia di architettura e garantirne la coerenza nel tempo\n- Partecipare attivamente allo sviluppo (backend .NET / frontend Angular)\n- Progettare e gestire soluzioni cloud-native su Azure\n- Modellare e implementare un livello di sicurezza per l’accesso ai dati\n- Contribuire al miglioramento continuo delle pratiche di ingegneria: qualità del codice, automazione e osservabilità\n- Supportare i team nelle buone pratiche e nella condivisione delle conoscenze\n\nProfilo ricercato\n- Solida esperienza nello sviluppo .NET / C#\n- Buona padronanza del frontend con Angular\n- Ottima padronanza dell'ambiente Azure (App Services, Service Bus, Key Vault, Storage, CI/CD…)\n- Buona conoscenza delle architetture moderne (API, event-driven, cloud-native)\n- Padronanza dei principi SOLID e dei design pattern\n- Costituirebbe un plus l'esperienza con le soluzioni Dynamics 365 e Power Platform\n- Una prima esperienza nell'implementazione, nella convalida e nella conformità delle funzionalità di IA costituirebbe un vantaggio\n- Lingue: francese corrente, inglese (livello minimo B2)\n- Hai una mentalità analitica e un elevato rigore tecnico, apprezzi gli ambienti complessi, collabori naturalmente con team multidisciplinari e ti piace trasmettere le tue conoscenze.\n\nCosa​​offriamo\n- Un ambiente di lavoro sano all'interno di una società mutua certificata Great Place to Work\n- Condizioni attraenti e vantaggi sociali competitivi\n- Flessibilità nell'organizzazione del lavoro\n- Un ambiente stimolante che favorisce lo sviluppo delle competenze e il miglioramento continuo\n\nContatto\nSaremo lieti di ricevere in formato digitale il tuo dossier di candidatura completo (con curriculum vitae, lettera di presentazione, copia di certificati di lavoro e diplomi), evidenziando anche ciò che ti motiva nello sviluppo, i tuoi risultati significativi nonché i tuoi eventuali contributi personali (GitHub, blog, community, ecc.).",
-        "en": "A strong and forward-looking employer, Vaudoise is one of the leading insurers in Switzerland. Trusting in its cooperative nature and values, Vaudoise encourages the creation of a healthy, inclusive and inspiring working environment, ideal for developing your talent. Join the Sales and Distribution sector and develop strategic solutions used daily by our advisors, partners and customers. Your work will contribute directly to the evolution of the sales path and to the improvement of the customer experience.\n\nAs part of our digital transformation, we are looking for a senior developer full-100 & technical-Relt to participate in the development of our internal & external portal and our CRM tools. You will evolve in a collaborative environment, alongside a Product-Tin and Business-Ask, with a strong autonomy and a concrete impact on a key tool for the commercial development of the Vaudoise.\n\nThe missions that await you: • Design and implement robust, sustainable and scalable solutions • Make architectural decisions and ensure consistency over time • Participate actively in development (.NET backends / Angular frontends) • Design and operate cloud-native solutions on Azure • Model and implement a security layer d, access to data • Contribute to continuous improvement of engineering practices: code quality, automation and d,observability • Support teams in good practices and knowledge sharing\n\nYour profile: • Strong experience in development.NET / C# • Good mastery of the frontend with Angular • Excellent mastery of the Azure environment (App Services, Bus Service, Key Vault, Circ, CI/CD...) • Good understanding of modern architectures (API, event-Swiss, cloud-native) • Mastery of SOLID principles and chronical design • An experience on the 365 and Power Platform solutions would be a plus • A first experience on implementation, validation and IA functionality compliance would be a plus • Languages: English, French (minimum B2 level)\n\nYou have an analytical mind and a technical rigor, appreciate complex environments, naturally collaborate with multidisciplinary teams and like to pass on your knowledge.\n\nWe offer you: • A healthy working environment within a company with a Great Place to Work certificate • Anticipated conditions and competitive social benefits • Flexibility in the organisation of work • A stimulating framework for skills development and continuous improvement We look forward to receiving your complete application package by digital means (with curriculum vitae, cover letter, copies of work certificates and diplomas), also highlighting what motivates you in the development, your achievements\n\nand your personal contributions (GitHub, blog, community, etc.).",
+        "en": "A strong and forward-looking employer, Vaudoise is one of the leading insurers in Switzerland. Trusting in its cooperative nature and values, Vaudoise encourages the creation of a healthy, inclusive and inspiring working environment, ideal for developing your talent. Join the Sales and Distribution sector and develop strategic solutions used daily by our advisors, partners and customers. Your work will contribute directly to the evolution of the sales path and to the improvement of the customer experience.\n\nAs part of our digital transformation, we are looking for a senior developer full-100 & technical-Relt to participate in the development of our internal & external portal and our CRM tools. You will evolve in a collaborative environment, alongside a Product-Tin and Business-Ask, with a strong autonomy and a concrete impact on a key tool for the commercial development of the Vaudoise.\n\nThe missions that await you:\n• Design and implement robust, sustainable and scalable solutions\n• Make architectural decisions and ensure consistency over time\n• Participate actively in development (.NET backends / Angular frontends)\n• Design and operate cloud-native solutions on Azure\n• Model and implement a security layer d, access to data\n• Contribute to continuous improvement of engineering practices: code quality, automation and d,observability\n• Support teams in good practices and knowledge sharing\n\nYour profile:\n• Strong experience in development.NET / C#\n• Good mastery of the frontend with Angular\n• Excellent mastery of the Azure environment (App Services, Bus Service, Key Vault, Circ, CI/CD...)\n• Good understanding of modern architectures (API, event-Swiss, cloud-native)\n• Mastery of SOLID principles and chronical design\n• An experience on the 365 and Power Platform solutions would be a plus\n• A first experience on implementation, validation and IA functionality compliance would be a plus\n• Languages: English, French (minimum B2 level)\n\nYou have an analytical mind and a technical rigor, appreciate complex environments, naturally collaborate with multidisciplinary teams and like to pass on your knowledge.\n\nWe offer you:\n• A healthy working environment within a company with a Great Place to Work certificate\n• Anticipated conditions and competitive social benefits\n• Flexibility in the organisation of work\n• A stimulating framework for skills development and continuous improvement We look forward to receiving your complete application package by digital means (with curriculum vitae, cover letter, copies of work certificates and diplomas), also highlighting what motivates you in the development, your achievements\n\nand your personal contributions (GitHub, blog, community, etc.).",
         "de": "Beschreibung\nDie Vaudoise ist ein solider und zukunftsorientierter Arbeitgeber und einer der führenden Versicherer in der Schweiz. Getreu ihrem genossenschaftlichen Charakter und ihren Werten fördert sie die Schaffung eines gesunden, integrativen und inspirierenden Arbeitsumfelds, das ideal ist, um Ihr Talent zu entfalten. Werden Sie Teil des Bereichs Vertrieb und Distribution und entwickeln Sie strategische Lösungen, die von unseren Beratern, Partnern und Kunden täglich genutzt werden. Ihre Arbeit wird direkt zur Weiterentwicklung des Verkaufsprozesses und zur Verbesserung des Kundenerlebnisses beitragen. Im Rahmen unserer digitalen Transformation suchen wir eine·n Senior Full-Stack-Entwickler·in & Technical Lead, der/die an der Entwicklung unseres internen und externen Portals sowie unserer CRM-Tools mitwirkt. Sie werden in einem kollaborativen Umfeld zusammen mit einem Product Owner und Business Analysts arbeiten, mit einem hohen Mass an Eigenverantwortung und konkreter Wirkung auf ein Schlüsselinstrument für die Geschäftsentwicklung der Vaudoise.\n\nAufträge\n- Entwicklung und Implementierung robuster, wartungsfreundlicher und skalierbarer Lösungen\n- Architektur-Entscheidungen treffen und deren Konsistenz im Laufe der Zeit sicherstellen\n- Aktive Beteiligung an der Entwicklung (Backends .NET / Frontends Angular)\n- Cloud-native Lösungen auf Azure entwerfen und betreiben\n- Modellierung und Implementierung einer Sicherheitsstufe für den Datenzugriff\n- Beitrag zur kontinuierlichen Verbesserung der Engineering-Praktiken: Codequalität, Automatisierung und Beobachtbarkeit\n- Begleitung der Teams bei Best Practices und beim Wissensaustausch\n\nAnforderungen???\n- Fundierte Erfahrung in der .NET-/C#-Entwicklung\n- Gute Kenntnisse im Frontend mit Angular\n- Ausgezeichnete Kenntnisse der Azure-Umgebung (App Services, Service Bus, Key Vault, Storage, CI/CD usw.)\n- Gutes Verständnis moderner Architekturen (API, ereignisgesteuert, Cloud-nativ)\n- Beherrschung der SOLID-Prinzipien und Design Patterns\n- Erfahrung mit Dynamics 365-Lösungen und der Power Platform wäre von Vorteil\n- Erste Erfahrungen mit der Implementierung, Validierung und Compliance von KI-Funktionen wären von Vorteil.\n- Sprachen: Fließend Französisch, Englisch (mindestens Niveau B2)\n- Sie verfügen über eine analytische Denkweise und eine hohe technische Präzision, schätzen komplexe Umgebungen, arbeiten auf natürliche Weise mit multidisziplinären Teams zusammen und vermitteln gerne Ihr Wissen.\n\nWas wir bieten\n- Ein gesundes Arbeitsumfeld in einem „Great Place to Work“-zertifizierten Gegenseitigkeitsunternehmen\n- Attraktive Bedingungen und Wettbewerbsvorteile\n- Flexibilität bei der Arbeitsorganisation\n- Ein anregender Rahmen, der die Kompetenzentwicklung und kontinuierliche Verbesserung fördert\n\nKontakt\nWir freuen uns auf Ihre vollständige Bewerbungsmappe in digitaler Form (mit Lebenslauf, Anschreiben, Kopie der Arbeitszeugnisse und Diplome), in der auch hervorgehoben wird, was Sie in der Entwicklung motiviert, welche bedeutenden Erfolge Sie erzielt haben sowie welche möglichen persönlichen Beiträge Sie leisten (GitHub, Blog, Community, etc.).",
         "fr": "Employeur solide et tourné vers l’avenir, la Vaudoise est l’un des assureurs leaders en Suisse. Fidèle à sa nature coopérative et à ses valeurs, elle encourage la création d’un environnement de travail sain, inclusif et inspirant, idéal pour développer votre talent. Rejoignez le domaine Vente et Distribution et développez des solutions stratégiques utilisées au quotidien par nos conseillers, partenaires et clients. Votre travail contribuera directement à l’évolution du parcours de vente et à l’amélioration de l’expérience client. Dans le cadre de notre transformation numérique, nous recherchons un·e développeur·se senior full stack & technical lead pour participer au développement de notre portail interne & Externe mais aussi à nos outils CRM. Vous évoluerez dans un environnement collaboratif, aux côtés d’un Product Owner et de Business Analysts, avec une forte autonomie et un impact concret sur un outil clé pour le développement commercial de la Vaudoise. Les missions qui vous attendent :\n• Concevoir et implémenter des solutions robustes, maintenables et évolutives\n• Prendre des décisions d’architecture et en garantir la cohérence dans le temps\n• Participer activement au développement (backends .NET / frontends Angular)\n• Concevoir et opérer des solutions cloud-native sur Azure\n• Modéliser et Implémenter une couche de sécurité d’accès à la donnée\n• Contribuer à l’amélioration continue des pratiques d’ingénierie : qualité de code, automatisation et d’observabilité\n• Accompagner les équipes dans les bonnes pratiques et le partage de connaissances Votre profil :\n• Solide expérience en développement .NET / C#\n• Bonne maîtrise du frontend avec Angular\n• Excellente maîtrise de l’environnement Azure (App Services, Service Bus, Key Vault, Storage, CI/CD…)\n• Bonne compréhension des architectures modernes (API, event-driven, cloud-native)\n• Maîtrise des principes SOLID et des design patterns\n• Une expérience sur les solutions Dynamics 365 et la Power Platform serait un plus\n• Une première Expérience sur l’implémentation, la validation et la compliance de fonctionnalité IA serait un plus\n• Langues : Français courant, anglais (niveau B2 minimum) Vous faites preuve d’un esprit analytique et d’une grande rigueur technique, appréciez les environnements complexes, collaborez naturellement avec des équipes pluridisciplinaires et aimez transmettre vos connaissances. Nous vous offrons:\n• Un environnement de travail sain au sein d’une entreprise mutualiste certifiée Great Place to Work\n• Des conditions attractives et des avantages sociaux compétitifs\n• Une flexibilité dans l’organisation du travail\n• Un cadre stimulant favorisant le développement des compétences et l’amélioration continue Nous nous réjouissons de recevoir votre dossier de candidature complet par voie digitale (avec curriculum vitae, lettre de motivation, copie des certificats de travail et diplômes), en mettant également en avant ce qui vous motive dans le développement, vos réalisations marquantes ainsi que vos éventuelles contributions personnelles (GitHub, blog, communauté, etc.)."
       },
@@ -1057,7 +1057,7 @@
       "url": "https://vaudoise.softgarden.io/job/67898452/Senior-Full-Stack-Engineer-Technical-Lead-.NET-Angular-Azure-h-f-x-80-100-?jobDbPVId=292815007&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:46:02.428Z",
+      "crawledAt": "2026-12-24T10:41:43.296Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -1119,16 +1119,16 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-10-06T09:15:28.832Z",
-      "salaryMin": 97500,
-      "salaryMax": 148000,
+      "salaryMin": 119500,
+      "salaryMax": 175000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 148000,
+          "minValue": 119500,
+          "maxValue": 175000,
           "unitText": "YEAR"
         }
       },
@@ -1136,9 +1136,8 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:46:02.428Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThrough": "2027-01-23T10:41:43.296Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "vaudoise-4b06614470f4",
@@ -1171,7 +1170,7 @@
       "url": "https://vaudoise.softgarden.io/job/69283247/Mitarbeiter-in-Support-Leistungen-Krankentaggeld-m-w-d-80-100-?jobDbPVId=293064347&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:02.266Z",
+      "crawledAt": "2026-12-24T10:41:43.136Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -1226,16 +1225,16 @@
         ]
       },
       "firstSeenAt": "2026-12-15T05:37:37.993Z",
-      "salaryMin": 105500,
-      "salaryMax": 185000,
+      "salaryMin": 98500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 185000,
+          "minValue": 98500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
@@ -1243,7 +1242,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T22:46:02.266Z",
+      "validThrough": "2027-03-10T10:41:43.136Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1277,7 +1276,7 @@
       "url": "https://vaudoise.softgarden.io/job/65923194/Senior-Sachbearbeiter-in-Leistungen-Unfall-m-w-d-80%E2%80%93100-?jobDbPVId=293179662&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:02.103Z",
+      "crawledAt": "2026-12-24T10:41:42.977Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -1310,16 +1309,16 @@
         ]
       },
       "firstSeenAt": "2026-07-08T11:20:38.856Z",
-      "salaryMin": 175000,
-      "salaryMax": 307500,
+      "salaryMin": 164000,
+      "salaryMax": 348000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 175000,
-          "maxValue": 307500,
+          "minValue": 164000,
+          "maxValue": 348000,
           "unitText": "YEAR"
         }
       },
@@ -1327,7 +1326,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:46:02.103Z",
+      "validThrough": "2027-01-23T10:41:42.977Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1361,7 +1360,7 @@
       "url": "https://vaudoise.softgarden.io/job/56620544/Versicherungs-und-Vorsorgeberater-in-m-w-d-100-?jobDbPVId=293179682&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:01.940Z",
+      "crawledAt": "2026-12-24T10:41:42.819Z",
       "addressLocality": "Zürich",
       "addressCountry": "CH",
       "country": "CH",
@@ -1390,16 +1389,16 @@
         ]
       },
       "firstSeenAt": "2026-08-07T21:45:43.107Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
@@ -1407,7 +1406,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:46:01.940Z",
+      "validThrough": "2027-01-23T10:41:42.819Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1441,7 +1440,7 @@
       "url": "https://vaudoise.softgarden.io/job/68663223/Apprenti-employ%C3%A9-de-commerce-Service-Administration-h-f-x-?jobDbPVId=293281192&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:46:01.776Z",
+      "crawledAt": "2026-12-24T10:41:42.661Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -1491,7 +1490,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T22:46:01.776Z",
+      "validThrough": "2027-02-09T10:41:42.661Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1525,7 +1524,7 @@
       "url": "https://vaudoise.softgarden.io/job/61638467/Conseiller-Conseill%C3%A8re-h-f-x-100-?jobDbPVId=293352637&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:46:01.611Z",
+      "crawledAt": "2026-12-24T10:41:42.501Z",
       "addressLocality": "Fribourg",
       "addressCountry": "CH",
       "country": "CH",
@@ -1562,16 +1561,16 @@
         ]
       },
       "firstSeenAt": "2026-05-18T13:27:19.814Z",
-      "salaryMin": 105500,
-      "salaryMax": 185000,
+      "salaryMin": 98500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 185000,
+          "minValue": 98500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
@@ -1579,7 +1578,7 @@
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:46:01.611Z",
+      "validThrough": "2027-01-23T10:41:42.501Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1613,7 +1612,7 @@
       "url": "https://vaudoise.softgarden.io/job/68148426/Juriste-pr%C3%A9voyance-et-LBA-h-f-x-80-100-?jobDbPVId=293483757&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:46:01.451Z",
+      "crawledAt": "2026-12-24T10:41:42.345Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -1655,16 +1654,16 @@
         "juriste-prevoyance-et-lba-h-f-x-80-100-vaudoise-ch"
       ],
       "firstSeenAt": "2026-10-16T21:19:49.882Z",
-      "salaryMin": 174500,
-      "salaryMax": 306000,
+      "salaryMin": 141500,
+      "salaryMax": 300500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 174500,
-          "maxValue": 306000,
+          "minValue": 141500,
+          "maxValue": 300500,
           "unitText": "YEAR"
         }
       },
@@ -1672,7 +1671,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:46:01.451Z",
+      "validThrough": "2027-01-23T10:41:42.345Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1706,7 +1705,7 @@
       "url": "https://vaudoise.softgarden.io/job/64831661/Gruppenleiter-in-autoexpert-in-Deutschschweiz-m-w-d-80-100-?jobDbPVId=293597858&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:01.286Z",
+      "crawledAt": "2026-12-24T10:41:42.187Z",
       "addressLocality": "Suisse",
       "addressCountry": "CH",
       "country": "CH",
@@ -1739,16 +1738,16 @@
         ]
       },
       "firstSeenAt": "2026-05-21T13:44:40.327Z",
-      "salaryMin": 174500,
-      "salaryMax": 306000,
+      "salaryMin": 141500,
+      "salaryMax": 300500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 174500,
-          "maxValue": 306000,
+          "minValue": 141500,
+          "maxValue": 300500,
           "unitText": "YEAR"
         }
       },
@@ -1756,7 +1755,7 @@
       "addressRegion": "VD",
       "streetAddress": "Suisse",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:46:01.286Z",
+      "validThrough": "2027-01-23T10:41:42.187Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1790,7 +1789,7 @@
       "url": "https://vaudoise.softgarden.io/job/68764920/Stagiaire-universitaire-HES-Projets-strat%C3%A9giques-RH-h-f-x-%E2%80%93100-?jobDbPVId=293721248&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:46:01.089Z",
+      "crawledAt": "2026-12-24T10:41:41.996Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -1840,7 +1839,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T22:46:01.089Z",
+      "validThrough": "2027-02-15T10:41:41.996Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1874,7 +1873,7 @@
       "url": "https://vaudoise.softgarden.io/job/46867204/Chef-Cheffe-de-groupe-des-Architectes-Solutions-IT-h-f-x-80-100-?jobDbPVId=293860783&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:46:00.920Z",
+      "crawledAt": "2026-12-24T10:41:41.836Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -1913,7 +1912,7 @@
       },
       "firstSeenAt": "2026-05-18T13:27:25.959Z",
       "salaryMin": 97500,
-      "salaryMax": 165500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1921,7 +1920,7 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 97500,
-          "maxValue": 165500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
@@ -1929,7 +1928,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:46:00.920Z",
+      "validThrough": "2027-01-23T10:41:41.836Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1963,7 +1962,7 @@
       "url": "https://vaudoise.softgarden.io/job/67419112/Gruppenleiter-in-Underwriting-Sach-und-Technische-Versicherungen-FR-DE-m-w-d-100-?jobDbPVId=293860818&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:00.752Z",
+      "crawledAt": "2026-12-24T10:41:41.675Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -1996,16 +1995,16 @@
         ]
       },
       "firstSeenAt": "2026-09-19T22:51:57.774Z",
-      "salaryMin": 97500,
-      "salaryMax": 148000,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 148000,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
@@ -2013,7 +2012,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:46:00.752Z",
+      "validThrough": "2027-01-23T10:41:41.675Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2047,7 +2046,7 @@
       "url": "https://vaudoise.softgarden.io/job/68541807/Chef-Cheffe-de-groupe-Assurance-animali%C3%A8re-h-f-x-FR-DE-80-100-?jobDbPVId=293860833&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:46:00.587Z",
+      "crawledAt": "2026-12-24T10:41:41.515Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2080,16 +2079,16 @@
         ]
       },
       "firstSeenAt": "2026-11-04T21:19:53.944Z",
-      "salaryMin": 174500,
-      "salaryMax": 306000,
+      "salaryMin": 141500,
+      "salaryMax": 300500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 174500,
-          "maxValue": 306000,
+          "minValue": 141500,
+          "maxValue": 300500,
           "unitText": "YEAR"
         }
       },
@@ -2097,7 +2096,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T22:46:00.587Z",
+      "validThrough": "2027-02-02T10:41:41.515Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2131,7 +2130,7 @@
       "url": "https://vaudoise.softgarden.io/job/68561077/Ing%C3%A9nieur-Ing%C3%A9nieure-Syst%C3%A8me-h-f-x-80-100-?jobDbPVId=293860838&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:46:00.421Z",
+      "crawledAt": "2026-12-24T10:41:41.357Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2164,16 +2163,16 @@
         ]
       },
       "firstSeenAt": "2026-11-05T09:16:43.702Z",
-      "salaryMin": 63000,
-      "salaryMax": 107500,
+      "salaryMin": 75500,
+      "salaryMax": 130500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 63000,
-          "maxValue": 107500,
+          "minValue": 75500,
+          "maxValue": 130500,
           "unitText": "YEAR"
         }
       },
@@ -2181,7 +2180,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T22:46:00.421Z",
+      "validThrough": "2027-02-03T10:41:41.357Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2215,7 +2214,7 @@
       "url": "https://vaudoise.softgarden.io/job/69484513/Ing%C3%A9nieur-Ing%C3%A9nieure-DevOps-%E2%80%93-Cloud-Enablement?jobDbPVId=293921923&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:46:00.259Z",
+      "crawledAt": "2026-12-24T10:41:41.196Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2242,16 +2241,16 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:01:35.165Z",
-      "salaryMin": 63000,
-      "salaryMax": 107500,
+      "salaryMin": 75500,
+      "salaryMax": 130500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 63000,
-          "maxValue": 107500,
+          "minValue": 75500,
+          "maxValue": 130500,
           "unitText": "YEAR"
         }
       },
@@ -2259,7 +2258,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T22:46:00.259Z",
+      "validThrough": "2027-03-18T10:41:41.196Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2293,7 +2292,7 @@
       "url": "https://vaudoise.softgarden.io/job/69498958/Gruppenleiter-in-Leistungen-Krankentaggeld-m-w-d-80-100-?jobDbPVId=294034063&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:46:00.092Z",
+      "crawledAt": "2026-12-24T10:41:41.035Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -2326,16 +2325,16 @@
         ]
       },
       "firstSeenAt": "2026-09-23T23:40:06.918Z",
-      "salaryMin": 175000,
-      "salaryMax": 307500,
+      "salaryMin": 98500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 175000,
-          "maxValue": 307500,
+          "minValue": 98500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
@@ -2343,7 +2342,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:46:00.092Z",
+      "validThrough": "2027-03-19T10:41:41.035Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2377,7 +2376,7 @@
       "url": "https://vaudoise.softgarden.io/job/64140823/Sp%C3%A9cialiste-Prestations-Accident-h-f-x-80-100-?jobDbPVId=294105288&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:45:59.930Z",
+      "crawledAt": "2026-12-24T10:41:40.873Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2410,16 +2409,16 @@
         ]
       },
       "firstSeenAt": "2026-05-18T13:27:15.028Z",
-      "salaryMin": 104500,
-      "salaryMax": 183500,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 104500,
-          "maxValue": 183500,
+          "minValue": 85000,
+          "maxValue": 180500,
           "unitText": "YEAR"
         }
       },
@@ -2427,7 +2426,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:45:59.930Z",
+      "validThrough": "2027-01-23T10:41:40.873Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2461,7 +2460,7 @@
       "url": "https://vaudoise.softgarden.io/job/67853347/Responsable-Portfolio-Management-Office-h-f-x-80-100-?jobDbPVId=294105323&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:45:59.766Z",
+      "crawledAt": "2026-12-24T10:41:40.708Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2488,16 +2487,16 @@
         "responsable-portfolio-management-office-h-f-x-80-100-vaudoise-ch"
       ],
       "firstSeenAt": "2026-11-21T21:30:14.424Z",
-      "salaryMin": 83500,
-      "salaryMax": 126500,
+      "salaryMin": 61000,
+      "salaryMax": 91000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83500,
-          "maxValue": 126500,
+          "minValue": 61000,
+          "maxValue": 91000,
           "unitText": "YEAR"
         }
       },
@@ -2505,7 +2504,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T22:45:59.766Z",
+      "validThrough": "2027-02-19T10:41:40.708Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2539,7 +2538,7 @@
       "url": "https://vaudoise.softgarden.io/job/67528837/Dienststellenleiter-in-Deutschschweiz-Leistungen-Unfall-m-w-d-80-100-?jobDbPVId=294105388&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:59.601Z",
+      "crawledAt": "2026-12-24T10:41:40.543Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -2572,16 +2571,16 @@
         ]
       },
       "firstSeenAt": "2026-09-19T22:51:54.552Z",
-      "salaryMin": 175000,
-      "salaryMax": 307500,
+      "salaryMin": 164000,
+      "salaryMax": 348000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 175000,
-          "maxValue": 307500,
+          "minValue": 164000,
+          "maxValue": 348000,
           "unitText": "YEAR"
         }
       },
@@ -2589,7 +2588,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:45:59.601Z",
+      "validThrough": "2027-01-23T10:41:40.543Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2623,7 +2622,7 @@
       "url": "https://vaudoise.softgarden.io/job/69184272/Gestionnaire-sp%C3%A9cialis%C3%A9-en-Vie-individuelle-FR-DE-h-f-x-60-80-?jobDbPVId=294169733&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:45:59.433Z",
+      "crawledAt": "2026-12-24T10:41:40.381Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2656,16 +2655,16 @@
         ]
       },
       "firstSeenAt": "2026-12-04T21:15:53.376Z",
-      "salaryMin": 139600,
-      "salaryMax": 244800,
+      "salaryMin": 68000,
+      "salaryMax": 144400,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 139600,
-          "maxValue": 244800,
+          "minValue": 68000,
+          "maxValue": 144400,
           "unitText": "YEAR"
         }
       },
@@ -2673,7 +2672,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T22:45:59.433Z",
+      "validThrough": "2027-03-04T10:41:40.381Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2707,7 +2706,7 @@
       "url": "https://vaudoise.softgarden.io/job/67980877/Stagiaire-3+1-Division-principale-Produits-Souscription?jobDbPVId=294243788&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:45:59.267Z",
+      "crawledAt": "2026-12-24T10:41:40.221Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2757,7 +2756,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:45:59.267Z",
+      "validThrough": "2027-03-22T10:41:40.221Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2791,7 +2790,7 @@
       "url": "https://vaudoise.softgarden.io/job/69575058/Conseiller-Conseill%C3%A8re-Courtiers-h-f-x-100-?jobDbPVId=294348278&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:45:59.099Z",
+      "crawledAt": "2026-12-24T10:41:40.060Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2824,16 +2823,16 @@
         ]
       },
       "firstSeenAt": "2026-12-22T21:39:44.114Z",
-      "salaryMin": 104500,
-      "salaryMax": 183500,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 104500,
-          "maxValue": 183500,
+          "minValue": 85000,
+          "maxValue": 180500,
           "unitText": "YEAR"
         }
       },
@@ -2841,7 +2840,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:45:59.099Z",
+      "validThrough": "2027-03-23T10:41:40.060Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2875,7 +2874,7 @@
       "url": "https://vaudoise.softgarden.io/job/68327528/Mitarbeiter-in-Schaden-m-w-d-80-100-?jobDbPVId=294349338&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:58.935Z",
+      "crawledAt": "2026-12-24T10:41:39.894Z",
       "addressLocality": "Bern",
       "addressCountry": "CH",
       "country": "CH",
@@ -2915,16 +2914,16 @@
         "mitarbeiter-in-schaden-m-w-d-80-100-vaudoise-ch"
       ],
       "firstSeenAt": "2026-10-26T21:27:11.484Z",
-      "salaryMin": 105500,
-      "salaryMax": 185000,
+      "salaryMin": 98500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 185000,
+          "minValue": 98500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
@@ -2932,7 +2931,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T22:45:58.935Z",
+      "validThrough": "2027-01-25T10:41:39.894Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2949,16 +2948,16 @@
       "companyDomain": "vaudoise.ch",
       "title": "KV Lehrstelle EFZ bei der Vaudoise Versicherungen In Zürich – Lehrbeginn August 2027",
       "titleByLocale": {
-        "de": "KV Lehrstelle EFZ bei der Vaudoise Versicherungen In Zürich – Lehrbeginn August 2027",
         "it": "Apprendistato AFC in ambito commerciale presso Vaudoise Assicurazioni a Zurigo – Inizio dell'apprendistato: agosto 2027",
         "en": "Commercial apprenticeship leading to a Federal VET Diploma (EFZ) at Vaudoise Assurances in Zurich – Apprenticeship starts in August 2027",
+        "de": "KV Lehrstelle EFZ bei der Vaudoise Versicherungen In Zürich – Lehrbeginn August 2027",
         "fr": "Place d’apprentissage CFC en employé/e de commerce chez Vaudoise Assurances à Zurich – Début de l’apprentissage en août 2027"
       },
       "description": "Als solides und zukunftsorientiertes Unternehmen gehört die Vaudoise zu den führenden Versicherern der Schweiz. Die Berufsbildung hat bei uns einen hohen Stellenwert. Wir fördern die persönliche und berufliche Entwicklung junger Talente und bilden jedes Jahr über 120 Lernende in unseren verschiedenen Abteilungen aus. Für unsere Generalagentur Zürich suchen wir per 1. August 2027 eine motivierte und engagierte lernende Person. Suchst du einen Arbeitgeber, der dir die Vorteile eines grossen Unternehmens bietet und gleichzeitig ein abwechslungsreiches und motivierendes Arbeitsumfeld, in dem du aktiv zur Weiterentwicklung des Unternehmens beitragen kannst? Dein Profil\n• Guter Sekundarschulabschluss\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n• Motivation und Entschlossenheit, die Versicherungsbranche kennenzulernen und deine Lehre erfolgreich abzuschliessen\n• Begeisterungsfähige und neugierige Persönlichkeit\n• Kommunikationsstärke und Organisationstalent Das bieten wir dir\n• Ein gesundes Arbeitsumfeld in einem genossenschaftlich organisierten Unternehmen, das als «Great Place to Work» zertifiziert ist\n• Eine abwechslungsreiche und spannende Berufsausbildung in der Versicherungsbranche\n• Attraktive Möglichkeiten für eine Weiterbeschäftigung nach erfolgreichem Lehrabschluss Interessiert? Dann freuen wir uns auf deine vollständige Bewerbung mit folgenden Unterlagen:\n• Motivationsschreiben\n• Lebenslauf\n• Die letzten drei Schulzeugnisse\n• Allfällige Schnupperlehr- oder Praktikumsbestätigungen\n• Unterlagen den Multicheck Wir freuen uns auf deine Bewerbung!",
       "descriptionByLocale": {
-        "de": "Als solides und zukunftsorientiertes Unternehmen gehört die Vaudoise zu den führenden Versicherern der Schweiz. Die Berufsbildung hat bei uns einen hohen Stellenwert. Wir fördern die persönliche und berufliche Entwicklung junger Talente und bilden jedes Jahr über 120 Lernende in unseren verschiedenen Abteilungen aus. Für unsere Generalagentur Zürich suchen wir per 1. August 2027 eine motivierte und engagierte lernende Person. Suchst du einen Arbeitgeber, der dir die Vorteile eines grossen Unternehmens bietet und gleichzeitig ein abwechslungsreiches und motivierendes Arbeitsumfeld, in dem du aktiv zur Weiterentwicklung des Unternehmens beitragen kannst? Dein Profil\n• Guter Sekundarschulabschluss\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n• Motivation und Entschlossenheit, die Versicherungsbranche kennenzulernen und deine Lehre erfolgreich abzuschliessen\n• Begeisterungsfähige und neugierige Persönlichkeit\n• Kommunikationsstärke und Organisationstalent Das bieten wir dir\n• Ein gesundes Arbeitsumfeld in einem genossenschaftlich organisierten Unternehmen, das als «Great Place to Work» zertifiziert ist\n• Eine abwechslungsreiche und spannende Berufsausbildung in der Versicherungsbranche\n• Attraktive Möglichkeiten für eine Weiterbeschäftigung nach erfolgreichem Lehrabschluss Interessiert? Dann freuen wir uns auf deine vollständige Bewerbung mit folgenden Unterlagen:\n• Motivationsschreiben\n• Lebenslauf\n• Die letzten drei Schulzeugnisse\n• Allfällige Schnupperlehr- oder Praktikumsbestätigungen\n• Unterlagen den Multicheck Wir freuen uns auf deine Bewerbung!",
         "it": "Come azienda solida e orientata al futuro, Vaudoise è una delle aziende leader in Svizzera. La formazione professionale è di grande importanza per noi. Promuoviamo lo sviluppo personale e professionale di giovani talenti e formiamo oltre 120 studenti nei nostri vari dipartimenti ogni anno. Per la nostra agenzia generale Zurigo stiamo cercando 1. Agosto 2027 una persona di apprendimento motivata e impegnata. Stai cercando un datore di lavoro che ti offre i vantaggi di una grande azienda e allo stesso tempo un ambiente di lavoro vario e motivante in cui puoi contribuire attivamente all'ulteriore sviluppo dell'azienda? Il tuo profilo\n• Buona istruzione secondaria\n• Molto buona conoscenza del tedesco in parola e scrittura\n• Motivazione e determinazione per conoscere l'industria assicurativa e completare con successo il tuo insegnamento\n• Personaggi emozionanti e curiosi\n• Forza di comunicazione e talento organizzativo Questo è ciò che vi offriamo\n• Un ambiente di lavoro sano in una società cooperativa organizzata che è certificata come “Great Place to Work”\n• Una formazione professionale diversificata ed emozionante nel settore assicurativo\n• Opportunità interessanti per l'occupazione continua dopo l'insegnamento di successo? Quindi non vediamo l'ora della tua applicazione completa con i seguenti documenti:\n• Lettera di motivazione\n• CVC\n• Gli ultimi tre registri scolastici\n• Possibili conferme di apprendistato o stage\n• Documenti il Multicheck Attendiamo con ansia la vostra applicazione!",
         "en": "As a solid and future-oriented company, Vaudoise is one of the leading insurers in Switzerland. Vocational training is of great importance to us. We promote the personal and professional development of young talents and train over 120 learners in our various departments every year. For our general agency Zurich we are looking for 1. August 2027 a motivated and committed learning person. Are you looking for an employer that offers you the benefits of a large company and at the same time a varied and motivating working environment in which you can actively contribute to the further development of the company? Your profile\n• Good secondary education\n• Very good knowledge of German in word and writing\n• Motivation and determination to get to know the insurance industry and successfully complete your teaching\n• Exciting and curious personality\n• Communication strength and organisational talent This is what we offer you\n• A healthy working environment in a cooperatively organized company that is certified as a “Great Place to Work”\n• A varied and exciting vocational training in the insurance industry\n• Attractive opportunities for continued employment after successful teaching? Then we look forward to your complete application with the following documents:\n• Letter of motivation\n• CVC\n• The last three school records\n• Possible trial apprenticeship or internship confirmations\n• Documents the Multicheck We look forward to your application!",
+        "de": "Als solides und zukunftsorientiertes Unternehmen gehört die Vaudoise zu den führenden Versicherern der Schweiz. Die Berufsbildung hat bei uns einen hohen Stellenwert. Wir fördern die persönliche und berufliche Entwicklung junger Talente und bilden jedes Jahr über 120 Lernende in unseren verschiedenen Abteilungen aus. Für unsere Generalagentur Zürich suchen wir per 1. August 2027 eine motivierte und engagierte lernende Person. Suchst du einen Arbeitgeber, der dir die Vorteile eines grossen Unternehmens bietet und gleichzeitig ein abwechslungsreiches und motivierendes Arbeitsumfeld, in dem du aktiv zur Weiterentwicklung des Unternehmens beitragen kannst? Dein Profil\n• Guter Sekundarschulabschluss\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n• Motivation und Entschlossenheit, die Versicherungsbranche kennenzulernen und deine Lehre erfolgreich abzuschliessen\n• Begeisterungsfähige und neugierige Persönlichkeit\n• Kommunikationsstärke und Organisationstalent Das bieten wir dir\n• Ein gesundes Arbeitsumfeld in einem genossenschaftlich organisierten Unternehmen, das als «Great Place to Work» zertifiziert ist\n• Eine abwechslungsreiche und spannende Berufsausbildung in der Versicherungsbranche\n• Attraktive Möglichkeiten für eine Weiterbeschäftigung nach erfolgreichem Lehrabschluss Interessiert? Dann freuen wir uns auf deine vollständige Bewerbung mit folgenden Unterlagen:\n• Motivationsschreiben\n• Lebenslauf\n• Die letzten drei Schulzeugnisse\n• Allfällige Schnupperlehr- oder Praktikumsbestätigungen\n• Unterlagen den Multicheck Wir freuen uns auf deine Bewerbung!",
         "fr": "En tant qu'entreprise solide et tournée vers l'avenir, Vaudoise est l'un des principaux assureurs en Suisse. La formation professionnelle revêt une grande importance pour nous. Nous favorisons le développement personnel et professionnel des jeunes talents et formons chaque année plus de 120 apprenants dans nos différents départements. Pour notre agence générale Zurich nous recherchons 1. Août 2027 un apprenant motivé et engagé. Vous cherchez un employeur qui vous offre les avantages d'une grande entreprise et en même temps un environnement de travail varié et motivant dans lequel vous pouvez contribuer activement au développement de l'entreprise? Votre profil\n• Bonne éducation secondaire\n• Très bonne connaissance de l'allemand en paroles et en écriture\n• Motivation et détermination pour apprendre à connaître l'industrie de l'assurance et réussir votre enseignement\n• Personnalité passionnante et curieuse\n• Force de communication et talent organisationnel C'est ce que nous vous offrons\n• Un environnement de travail sain dans une entreprise coopérative qui est certifié comme un grand lieu de travail\n• Une formation professionnelle variée et passionnante dans le secteur des assurances\n• Des possibilités d'emploi intéressantes après un enseignement réussi? Nous attendons avec intérêt votre candidature complète avec les documents suivants:\n• Lettre de motivation\n• CVC\n• Les trois derniers dossiers scolaires\n• Possibilité d'apprentissage d'essai ou de confirmation de stage\n• Documenter la vérification multiple Nous attendons avec impatience votre candidature!"
       },
       "location": "Zürich,",
@@ -2966,7 +2965,7 @@
       "url": "https://vaudoise.softgarden.io/job/69579813/KV-Lehrstelle-EFZ-bei-der-Vaudoise-Versicherungen-In-Z%C3%BCrich-%E2%80%93-Lehrbeginn-August-2027?jobDbPVId=294367323&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:45:58.769Z",
+      "crawledAt": "2026-12-24T10:41:39.732Z",
       "addressLocality": "Zürich,",
       "addressCountry": "CH",
       "country": "CH",
@@ -2984,6 +2983,9 @@
       "requirements": [],
       "requirementsByLocale": {},
       "jobCategory": "Amministrazione e segretariato",
+      "previousSlugs": [
+        "kv-lehrstelle-efz-bei-der-vaudoise-versicherungen-in-zurich-lehrbeginn-august-2027"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "kv-lehrstelle-efz-bei-der-vaudoise-versicherungen-in-zurich-lehrbeginn-august-2027"
@@ -2995,9 +2997,7 @@
           "kv-lehrstelle-efz-bei-der-vaudoise-versicherungen-in-zurich-lehrbeginn-august-2027"
         ]
       },
-      "previousSlugs": [
-        "kv-lehrstelle-efz-bei-der-vaudoise-versicherungen-in-zurich-lehrbeginn-august-2027"
-      ],
+      "firstSeenAt": "2026-12-23T14:28:48.141Z",
       "salaryMin": 10000,
       "salaryMax": 18200,
       "salarySource": "estimated",
@@ -3015,9 +3015,8 @@
       "addressRegion": "ZH",
       "streetAddress": "Zürich,",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T22:45:58.769Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T14:28:48.141Z"
+      "validThrough": "2027-03-23T10:41:39.732Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "vaudoise-cbab6af29815",
@@ -3050,7 +3049,7 @@
       "url": "https://vaudoise.softgarden.io/job/67561682/Gestionnaire-de-cas-complexes-LAA-bilingue-fran%C3%A7ais-italien-80-100-h-f-x-?jobDbPVId=294451303&l=it",
       "source": "Vaudoise Assurances Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:45:58.598Z",
+      "crawledAt": "2026-12-24T10:41:39.569Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -3085,16 +3084,16 @@
         ]
       },
       "firstSeenAt": "2026-09-23T23:40:07.612Z",
-      "salaryMin": 97500,
-      "salaryMax": 165500,
+      "salaryMin": 75500,
+      "salaryMax": 130500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 165500,
+          "minValue": 75500,
+          "maxValue": 130500,
           "unitText": "YEAR"
         }
       },
@@ -3102,125 +3101,8 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:45:58.598Z",
+      "validThrough": "2027-01-23T10:41:39.569Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "vaudoise-b0f65f6390a0",
-      "slug": "apprendista-interactive-media-designer-cfc-h-f-x-a-lausanne-vaudoise-assurances-lausanne",
-      "slugByLocale": {
-        "it": "apprendista-interactive-media-designer-cfc-h-f-x-a-lausanne-vaudoise-assurances-lausanne",
-        "en": "apprentice-interactive-media-designer-cfc-m-f-x-in-lausanne-vaudoise-assurances-lausanne",
-        "de": "lehrling-interactive-media-designer-cfc-m-w-x-in-lausanne-vaudoise-assurances-lausanne",
-        "fr": "apprenti-e-interactive-media-designer-cfc-h-f-x-a-lausanne-vaudoise-ch"
-      },
-      "company": "Vaudoise Assurances",
-      "companyKey": "vaudoise",
-      "companyDomain": "vaudoise.ch",
-      "title": "Apprenti-e Interactive Media Designer CFC (h/f/x) à Lausanne",
-      "titleByLocale": {
-        "it": "Apprendista Interactive Media Designer CFC (h/f/x) a Lausanne",
-        "en": "Apprentice Interactive Media Designer CFC (m/f/x) in Lausanne",
-        "de": "Lehrling Interactive Media Designer CFC (m/w/x) in Lausanne",
-        "fr": "Apprenti-e Interactive Media Designer CFC (h/f/x) à Lausanne"
-      },
-      "description": "Employeur solide et tourné vers l’avenir, la Vaudoise est l’un des assureurs leaders en Suisse. Active dans la formation professionnelle, elle accorde une place importante à l’accompagnement et à l’épanouissement des jeunes talents, avec plus de 120 apprenant-e-s formé-e-s chaque année au sein de ses différents départements. Pour son siège à Lausanne, la Vaudoise Assurances souhaite recruter un-e apprenti-e Interactive Media Designer CFC (h/f/x) dès le 1er août 2027 . Vous êtes passionné-e par la création visuelle, le design et les nouvelles technologies ? Vous aimez imaginer, créer et donner vie à vos idées à travers des images, des vidéos ou des contenus digitaux ? Vous êtes curieux-se de découvrir les différentes étapes de réalisation d'un projet multimédia et souhaitez développer votre créativité dans un environnement stimulant ? Alors cet apprentissage pourrait être fait pour vous ! Les missions qui vous attendent durant ces 4 années de formation :\n• Participer à la conception et à la réalisation de contenus visuels et multimédias pour différents supports de communication ;\n• Créer et adapter des contenus graphiques, des images, des animations et des vidéos ;\n• Contribuer à la réalisation de projets de communication digitale, notamment pour les sites internet et les réseaux sociaux ;\n• Participer à la conception de supports interactifs en tenant compte des besoins des utilisateurs ;\n• Découvrir et utiliser différents logiciels de création graphique, de retouche d'images et de montage vidéo ;\n• Collaborer avec différentes équipes pour développer des projets créatifs et innovants ;\n• Participer aux différentes étapes d'un projet, de la recherche d'idées jusqu'à la réalisation finale ;\n• Veiller à la cohérence visuelle des créations en respectant l'identité graphique de l'entreprise. Votre profil :\n• Vous avez terminé votre scolarité obligatoire ou arriverez prochainement à son terme ;\n• Vous êtes créatif-ve, curieux-se, motivé-e et avez envie d'apprendre ;\n• Vous êtes passionné-e par le design, les médias digitaux et les nouvelles technologies ;\n• Vous aimez dessiner, créer des visuels, réaliser des vidéos ou imaginer des contenus originaux ;\n• Vous avez un intérêt pour les outils informatiques et les logiciels de création graphique ;\n• Vous avez le sens de l'esthétique, le souci du détail et aimez donner vie à vos idées ;\n• Vous appréciez le travail en équipe, les échanges d'idées et les projets collaboratifs ;\n• Vous êtes organisé-e, rigoureux-se et prêt-e à vous investir pleinement dans votre formation. Nous vous offrons :\n• Un environnement de travail sain et stimulant au sein d'une entreprise mutualiste certifiée « Great Place to Work » ;\n• Une formation professionnelle variée et créative dans le domaine du design et des médias interactifs ;\n• La possibilité de développer vos compétences en création graphique, en production audiovisuelle et en communication digitale ;\n• L'opportunité de participer à des projets concrets et de contribuer à la création de contenus destinés à différents publics ;\n• La possibilité d'acquérir une expérience pratique au contact de professionnel-le-s de la communication et du digital ;\n• Un accompagnement tout au long de votre apprentissage afin de développer progressivement vos compétences, votre créativité et votre autonomie ;\n• La possibilité de découvrir les différents métiers de la communication au sein d'une grande compagnie d'assurance et de construire progressivement votre avenir professionnel ;\n• Des opportunités d'engagement au terme de votre formation. Intéressé-e ? Alors n'hésitez pas à nous transmettre votre dossier de candidature complet comprenant :\n• Votre lettre de motivation ;\n• Votre CV ;\n• Vos trois derniers bulletins scolaires ;\n• Vos éventuelles attestations de stage ;\n• Un portfolio ou quelques exemples de vos créations personnelles (dessins, photographies, vidéos, projets graphiques, etc.), si vous en avez. Nous nous réjouissons de découvrir votre créativité, vos idées et de recevoir votre candidature !",
-      "descriptionByLocale": {
-        "it": "Descrizione\nDatore di lavoro solido e proiettato verso il futuro, Vaudoise è una delle principali compagnie assicurative in Svizzera. Attiva nella formazione professionale, attribuisce grande importanza all'accompagnamento e alla valorizzazione dei giovani talenti, con oltre 120 apprendisti formati ogni anno nei suoi vari dipartimenti. Per la sua sede di Losanna, Vaudoise Assicurazioni desidera assumere un/una apprendista Interactive Media Designer CFC (m/f/x) a partire dal 1° agosto 2027. Hai una passione per la creazione visiva, il design e le nuove tecnologie? Ti piace immaginare, creare e dare vita alle tue idee attraverso immagini, video o contenuti digitali? Sei curioso/a di scoprire le diverse fasi di realizzazione di un progetto multimediale e desideri sviluppare la tua creatività in un ambiente stimolante? Allora questo apprendistato potrebbe fare al caso tuo!\n\nMissioni\n- Partecipare alla progettazione e alla realizzazione di contenuti visivi e multimediali per diversi supporti di comunicazione;\n- Creare e adattare contenuti grafici, immagini, animazioni e video;\n- Contribuire alla realizzazione di progetti di comunicazione digitale, in particolare per i siti web e i social network;\n- Partecipare alla progettazione di supporti interattivi tenendo conto delle esigenze degli utenti;\n- Scoprire e utilizzare diversi software di grafica, di fotoritocco e di montaggio video;\n- Collaborare con diversi team per sviluppare progetti creativi e innovativi;\n- Partecipare alle diverse fasi di un progetto, dalla ricerca di idee alla realizzazione finale;\n- Garantire la coerenza visiva delle creazioni rispettando l'identità grafica dell'azienda.\n\nProfilo ricercato\n- Hai completato la tua istruzione obbligatoria o la completerai presto;\n- Sei una persona creativa, curiosa, motivata e desiderosa di imparare;\n- Sei appassionato/a di design, media digitali e nuove tecnologie;\n- Ti piace disegnare, creare elementi visivi, realizzare video o ideare contenuti originali;\n- Hai interesse per gli strumenti informatici e i software di grafica creativa;\n- Hai senso estetico, attenzione ai dettagli e ti piace dare vita alle tue idee;\n- Ti piace il lavoro di squadra, lo scambio di idee e i progetti collaborativi;\n- Sei organizzato, rigoroso e pronto a investire completamente nella tua formazione.\n\nCosa offriamo\n- Un ambiente di lavoro sano e stimolante all’interno di una società mutualistica certificata “Great Place to Work”;\n- Formazione professionale varia e creativa nel campo del design e dei media interattivi;\n- L'opportunità di sviluppare le tue competenze in progettazione grafica, produzione audiovisiva e comunicazione digitale;\n- L'opportunità di partecipare a progetti concreti e contribuire alla creazione di contenuti destinati a pubblici diversi;\n- La possibilità di acquisire esperienza pratica a contatto con professionisti della comunicazione e del digitale;\n- Supporto durante tutto il tuo apprendimento per sviluppare gradualmente le tue capacità, la tua creatività e la tua autonomia;\n- La possibilità di scoprire le diverse professioni della comunicazione all'interno di una grande compagnia assicurativa e costruire gradualmente il proprio futuro professionale;\n- Opportunità di coinvolgimento al termine della formazione.\n\nContatto\n- La tua lettera di presentazione;\n- Il tuo CV;\n- Le tue ultime tre pagelle scolastiche;\n- I tuoi eventuali certificati di stage;\n- Un portfolio o alcuni esempi delle tue creazioni personali (disegni, fotografie, video, progetti grafici, ecc.), se ne hai.\n\nNon vediamo l'ora di scoprire la tua creatività, le tue idee e ricevere la tua candidatura!",
-        "en": "Description\nA solid and forward-looking employer, Vaudoise is one of the leading insurers in Switzerland. Active in vocational training, it places great importance on supporting and nurturing young talent, with more than 120 apprentices trained each year in its various departments. For its headquarters in Lausanne, Vaudoise Assurances wishes to recruit an Interactive Media Designer CFC (m/f/x) apprentice from 1 August 2027. Are you passionate about visual creation, design and new technologies? Do you enjoy imagining, creating and bringing your ideas to life through images, videos or digital content? Are you curious to discover the various stages involved in carrying out a multimedia project, and would you like to develop your creativity in a stimulating environment? Then this apprenticeship could be for you!\n\nMissions\n- Participating in the design and production of visual and multimedia content for various communication media;\n- Creating and adapting graphic content, images, animations and videos;\n- Contributing to the implementation of digital communication projects, particularly for websites and social media;\n- Participate in the design of interactive materials, taking into account users’ needs;\n- Discovering and using various software programmes for graphic design, image editing and video editing;\n- Collaborating with different teams to develop creative and innovative projects;\n- Participating in the various stages of a project, from brainstorming ideas to final completion;\n- Ensuring the visual consistency of designs by adhering to the company’s graphic identity.\n\nDesired profile\n- You have completed your compulsory education or will soon be completing it;\n- You are creative, curious, motivated and eager to learn;\n- You are passionate about design, digital media and new technologies;\n- You enjoy drawing, creating visuals, making videos or coming up with original content;\n- You have an interest in IT tools and graphic design software;\n- You have a sense of aesthetics, attention to detail and like to bring your ideas to life;\n- You enjoy teamwork, the exchange of ideas and collaborative projects;\n- You are organized, rigorous, and ready to fully commit to your training.\n\nWhat we offer\n- A healthy and stimulating working environment within a “Great Place to Work” certified mutual company;\n- Varied and creative professional training in the field of design and interactive media;\n- The opportunity to develop your skills in graphic design, audiovisual production and digital communication;\n- The opportunity to participate in concrete projects and contribute to the creation of content intended for different audiences;\n- The possibility of acquiring practical experience in contact with communication and digital professionals;\n- Support throughout your learning in order to gradually develop your skills, your creativity and your autonomy;\n- The possibility of discovering the different communication professions within a large insurance company and gradually building your professional future;\n- Opportunities for engagement at the end of your training.\n\nContact\n- Your cover letter;\n- Your CV;\n- Your last three school report cards;\n- Your possible internship certificates;\n- A portfolio or some examples of your personal creations (drawings, photographs, videos, graphic projects, etc.), if you have any.\n\nWe look forward to discovering your creativity, your ideas and receiving your application!",
-        "de": "Beschreibung\nAls solider und zukunftsorientierter Arbeitgeber ist die Vaudoise einer der führenden Versicherer in der Schweiz. Sie ist in der Berufsbildung tätig und legt grossen Wert auf die Betreuung und Förderung junger Talente, wobei jedes Jahr mehr als 120 Lernende in ihren verschiedenen Abteilungen ausgebildet werden. Für ihren Hauptsitz in Lausanne möchte die Vaudoise Versicherungen ab dem 1. August 2027 einen/eine Lernende(n) als Interaktive(n) Mediengestalter(in) EFZ (m/w/x) einstellen. Sie begeistern sich für visuelle Gestaltung, Design und neue Technologien? Sie lieben es, sich etwas vorzustellen, es zu gestalten und Ihren Ideen durch Bilder, Videos oder digitale Inhalte Leben einzuhauchen? Sind Sie neugierig darauf, die verschiedenen Phasen der Umsetzung eines Multimedia-Projekts kennenzulernen, und möchten Sie Ihre Kreativität in einem anregenden Umfeld entfalten? Dann könnte diese Lehrstelle genau das Richtige für Sie sein!\n\nAufträge\n- Mitarbeit bei der Konzeption und Realisierung von visuellen und multimedialen Inhalten für verschiedene Kommunikationsmedien;\n- Erstellung und Anpassung von grafischen Inhalten, Bildern, Animationen und Videos;\n- Beitrag zur Umsetzung von Projekten im Bereich der digitalen Kommunikation, insbesondere für Websites und soziale Netzwerke;\n- Beteiligung an der Gestaltung interaktiver Medien unter Berücksichtigung der Bedürfnisse der Benutzer;\n- Verschiedene Softwareprogramme für Grafikdesign, Bildbearbeitung und Videobearbeitung kennenlernen und verwenden;\n- Zusammenarbeit mit verschiedenen Teams, um kreative und innovative Projekte zu entwickeln;\n- Teilnahme an den verschiedenen Phasen eines Projekts, von der Ideenfindung bis zur endgültigen Umsetzung;\n- Sicherstellung der visuellen Kohärenz der Kreationen unter Beachtung der grafischen Identität des Unternehmens.\n\nAnforderungen???\n- Sie haben Ihre Schulpflicht erfüllt oder werden sie in Kürze erfüllen;\n- Sie sind kreativ, neugierig, motiviert und lernwillig;\n- Sie haben eine Leidenschaft für Design, digitale Medien und neue Technologien;\n- Sie zeichnen gerne, erstellen gerne visuelle Elemente, produzieren gerne Videos oder entwerfen gerne originelle Inhalte;\n- Sie interessieren sich für IT-Tools und Grafikdesign-Software;\n- Sie haben ein Gespür für Ästhetik, Liebe zum Detail und bringen Ihre Ideen gerne zum Leben;\n- Sie haben Spaß an Teamarbeit, Ideenaustausch und gemeinsamen Projekten;\n- Du bist organisiert, rigoros und bereit, dich voll und ganz deiner Ausbildung zu widmen.\n\nWas wir anbieten\n- Ein gesundes und anregendes Arbeitsumfeld in einem „Great Place to Work“-zertifizierten Gegenseitigkeitsunternehmen;\n- Abwechslungsreiche und kreative Berufsausbildung im Bereich Design und interaktive Medien;\n- Die Möglichkeit, Ihre Fähigkeiten in Grafikdesign, audiovisueller Produktion und digitaler Kommunikation zu entwickeln;\n- Die Möglichkeit, an konkreten Projekten teilzunehmen und zur Erstellung von Inhalten für unterschiedliche Zielgruppen beizutragen;\n- Die Möglichkeit, praktische Erfahrungen im Kontakt mit Kommunikations- und Digitalprofis zu sammeln;\n- Unterstützung während Ihres gesamten Lernprozesses, um Ihre Fähigkeiten, Ihre Kreativität und Ihre Autonomie schrittweise weiterzuentwickeln;\n- Die Möglichkeit, die verschiedenen Kommunikationsberufe innerhalb eines großen Versicherungsunternehmens kennenzulernen und sich schrittweise Ihre berufliche Zukunft aufzubauen;\n- Möglichkeiten zur Einbindung am Ende Ihrer Ausbildung.\n\nKontakt\n- Ihr Anschreiben;\n- Ihr Lebenslauf;\n- Ihre letzten drei Schulzeugnisse;\n- Ihre möglichen Praktikumszeugnisse;\n- Ein Portfolio oder einige Beispiele Ihrer persönlichen Kreationen (Zeichnungen, Fotos, Videos, Grafikprojekte usw.), falls Sie welche haben.\n\nWir freuen uns darauf, Ihre Kreativität, Ihre Ideen und Ihre Bewerbung zu entdecken!",
-        "fr": "Employeur solide et tourné vers l’avenir, la Vaudoise est l’un des assureurs leaders en Suisse. Active dans la formation professionnelle, elle accorde une place importante à l’accompagnement et à l’épanouissement des jeunes talents, avec plus de 120 apprenant-e-s formé-e-s chaque année au sein de ses différents départements. Pour son siège à Lausanne, la Vaudoise Assurances souhaite recruter un-e apprenti-e Interactive Media Designer CFC (h/f/x) dès le 1er août 2027 . Vous êtes passionné-e par la création visuelle, le design et les nouvelles technologies ? Vous aimez imaginer, créer et donner vie à vos idées à travers des images, des vidéos ou des contenus digitaux ? Vous êtes curieux-se de découvrir les différentes étapes de réalisation d'un projet multimédia et souhaitez développer votre créativité dans un environnement stimulant ? Alors cet apprentissage pourrait être fait pour vous ! Les missions qui vous attendent durant ces 4 années de formation :\n• Participer à la conception et à la réalisation de contenus visuels et multimédias pour différents supports de communication ;\n• Créer et adapter des contenus graphiques, des images, des animations et des vidéos ;\n• Contribuer à la réalisation de projets de communication digitale, notamment pour les sites internet et les réseaux sociaux ;\n• Participer à la conception de supports interactifs en tenant compte des besoins des utilisateurs ;\n• Découvrir et utiliser différents logiciels de création graphique, de retouche d'images et de montage vidéo ;\n• Collaborer avec différentes équipes pour développer des projets créatifs et innovants ;\n• Participer aux différentes étapes d'un projet, de la recherche d'idées jusqu'à la réalisation finale ;\n• Veiller à la cohérence visuelle des créations en respectant l'identité graphique de l'entreprise. Votre profil :\n• Vous avez terminé votre scolarité obligatoire ou arriverez prochainement à son terme ;\n• Vous êtes créatif-ve, curieux-se, motivé-e et avez envie d'apprendre ;\n• Vous êtes passionné-e par le design, les médias digitaux et les nouvelles technologies ;\n• Vous aimez dessiner, créer des visuels, réaliser des vidéos ou imaginer des contenus originaux ;\n• Vous avez un intérêt pour les outils informatiques et les logiciels de création graphique ;\n• Vous avez le sens de l'esthétique, le souci du détail et aimez donner vie à vos idées ;\n• Vous appréciez le travail en équipe, les échanges d'idées et les projets collaboratifs ;\n• Vous êtes organisé-e, rigoureux-se et prêt-e à vous investir pleinement dans votre formation. Nous vous offrons :\n• Un environnement de travail sain et stimulant au sein d'une entreprise mutualiste certifiée « Great Place to Work » ;\n• Une formation professionnelle variée et créative dans le domaine du design et des médias interactifs ;\n• La possibilité de développer vos compétences en création graphique, en production audiovisuelle et en communication digitale ;\n• L'opportunité de participer à des projets concrets et de contribuer à la création de contenus destinés à différents publics ;\n• La possibilité d'acquérir une expérience pratique au contact de professionnel-le-s de la communication et du digital ;\n• Un accompagnement tout au long de votre apprentissage afin de développer progressivement vos compétences, votre créativité et votre autonomie ;\n• La possibilité de découvrir les différents métiers de la communication au sein d'une grande compagnie d'assurance et de construire progressivement votre avenir professionnel ;\n• Des opportunités d'engagement au terme de votre formation. Intéressé-e ? Alors n'hésitez pas à nous transmettre votre dossier de candidature complet comprenant :\n• Votre lettre de motivation ;\n• Votre CV ;\n• Vos trois derniers bulletins scolaires ;\n• Vos éventuelles attestations de stage ;\n• Un portfolio ou quelques exemples de vos créations personnelles (dessins, photographies, vidéos, projets graphiques, etc.), si vous en avez. Nous nous réjouissons de découvrir votre créativité, vos idées et de recevoir votre candidature !"
-      },
-      "location": "Lausanne",
-      "canton": "VD",
-      "url": "https://vaudoise.softgarden.io/job/69278142/Apprenti-e-Interactive-Media-Designer-CFC-h-f-x-%C3%A0-Lausanne?jobDbPVId=293047017&l=it",
-      "source": "Vaudoise Assurances Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-22T21:39:47.447Z",
-      "addressLocality": "Lausanne",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Altro",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "intern",
-      "sector": "Assicurazioni",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-09T15:39:04.640+01:00",
-      "postedDate": "2026-12-09T15:39:04.640+01:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://vaudoise.softgarden.io/job/69278142/Apprenti-e-Interactive-Media-Designer-CFC-h-f-x-%C3%A0-Lausanne?jobDbPVId=293047017&l=it",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Scuola dell'obbligo completata o in fase di completamento",
-          "Creatività, curiosità, motivazione e voglia di imparare",
-          "Passione per design, media digitali e nuove tecnologie",
-          "Piacere per disegno, visual, video e contenuti originali",
-          "Interesse per strumenti informatici e software di grafica",
-          "Senso estetico, cura del dettaglio e capacità di dare vita alle idee",
-          "Attitudine al lavoro di squadra e ai progetti collaborativi",
-          "Organizzazione, rigore e pieno impegno nella formazione"
-        ],
-        "en": [
-          "Compulsory schooling completed or about to be completed",
-          "Creative, curious, motivated and keen to learn",
-          "Passionate about design, digital media and new technologies",
-          "Enjoys drawing, creating visuals, making videos or original content",
-          "Interest in IT tools and graphic design software",
-          "Sense of aesthetics, attention to detail, brings ideas to life",
-          "Team player who values idea exchange and collaborative projects",
-          "Organised, rigorous and ready to fully commit to the training"
-        ],
-        "de": [
-          "Obligatorische Schulbildung abgeschlossen oder kurz vor dem Abschluss",
-          "Kreativ, neugierig, motiviert und lernbereit",
-          "Begeisterung für Design, digitale Medien und neue Technologien",
-          "Zeichnest gerne, erstellst Visuals, Videos oder originelle Inhalte",
-          "Interesse an IT-Werkzeugen und Grafik-Software",
-          "Ästhetisches Gefühl, Detailgenauigkeit, setzt Ideen um",
-          "Teamfähig, schätzt Ideenaustausch und kollaborative Projekte",
-          "Organisiert, gewissenhaft und voll engagiert in der Ausbildung"
-        ]
-      },
-      "jobCategory": "Design, concezione e architettura",
-      "previousSlugs": [
-        "apprenti-e-interactive-media-designer-cfc-h-f-x-a-lausanne-vaudoise-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "apprenti-e-interactive-media-designer-cfc-h-f-x-a-lausanne-vaudoise-ch"
-        ],
-        "en": [
-          "apprenti-e-interactive-media-designer-cfc-h-f-x-a-lausanne-vaudoise-ch"
-        ],
-        "de": [
-          "apprenti-e-interactive-media-designer-cfc-h-f-x-a-lausanne-vaudoise-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-15T05:37:38.171Z",
-      "salaryMin": 8400,
-      "salaryMax": 18000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 8400,
-          "maxValue": 18000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "1003",
-      "addressRegion": "VD",
-      "streetAddress": "Lausanne",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T21:39:47.447Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T14:28:54.559Z"
     }
   ]
 }

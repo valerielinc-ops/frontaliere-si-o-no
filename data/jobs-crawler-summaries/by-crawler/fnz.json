@@ -1,25 +1,23 @@
 {
   "key": "fnz",
   "label": "FNZ",
-  "generatedAt": "2026-12-23T22:46:30.391Z",
+  "generatedAt": "2026-12-24T10:42:04.948Z",
   "total": 2,
   "discovered": 64,
   "parsed": 2,
   "written": 2,
   "lastFetchOutcome": "ok",
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 2,
   "removedCount": 0,
-  "unchangedCount": 2,
-  "durationMs": 3774,
-  "avgDurationMs": 3774,
+  "unchangedCount": 0,
+  "durationMs": 3490,
+  "avgDurationMs": 3490,
   "durationHistory": [
-    3774
+    3490
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "url": "https://fnz.wd3.myworkdayjobs.com/en/fnz_careers/job/Chiasso---Switzerland/Senior-Business-Analyst_REQ-17841",
       "applyUrl": "https://fnz.wd3.myworkdayjobs.com/en/fnz_careers/job/Chiasso---Switzerland/Senior-Business-Analyst_REQ-17841",
@@ -49,15 +47,15 @@
       "jobReqId": "REQ-17841",
       "id": "fnz-e99d6f67208e",
       "firstSeenAt": "2026-12-19T00:05:39.531Z",
-      "crawledAt": "2026-12-23T22:46:30.017Z",
-      "salaryMin": 68000,
-      "salaryMax": 103000,
+      "crawledAt": "2026-12-24T10:42:04.594Z",
+      "salaryMin": 75000,
+      "salaryMax": 120500,
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6830",
       "streetAddress": "Chiasso",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T22:46:30.017Z",
+      "validThrough": "2027-03-02T10:42:04.594Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 92,
       "_qualityBreakdown": {
@@ -96,15 +94,15 @@
       "jobReqId": "REQ-16005",
       "id": "fnz-addd1ea2604e",
       "firstSeenAt": "2026-09-04T13:28:24.249Z",
-      "crawledAt": "2026-12-23T22:46:30.017Z",
-      "salaryMin": 61000,
-      "salaryMax": 97000,
+      "crawledAt": "2026-12-24T10:42:04.594Z",
+      "salaryMin": 63000,
+      "salaryMax": 100000,
       "currency": "CHF",
       "salarySource": "estimated",
       "postalCode": "6830",
       "streetAddress": "Chiasso",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:46:30.017Z",
+      "validThrough": "2027-01-23T10:42:04.594Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 92,
       "_qualityBreakdown": {
@@ -115,5 +113,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

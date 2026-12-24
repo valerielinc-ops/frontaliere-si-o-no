@@ -1,7 +1,7 @@
 {
   "key": "guggerbach",
   "label": "Bistro Guggerzyt",
-  "generatedAt": "2026-12-23T22:48:34.558Z",
+  "generatedAt": "2026-12-24T10:43:48.445Z",
   "total": 3,
   "discovered": 4,
   "parsed": 3,
@@ -51,18 +51,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 3,
   "removedCount": 0,
-  "unchangedCount": 3,
-  "durationMs": 8170,
-  "avgDurationMs": 8170,
+  "unchangedCount": 0,
+  "durationMs": 8217,
+  "avgDurationMs": 8217,
   "durationHistory": [
-    8170
+    8217
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "guggerbach-b74196236ac9",
       "slug": "apprendistato-come-esperto-salute-efz-bistro-guggerzyt-davos-platz",
@@ -75,7 +73,7 @@
       "url": "https://www.guggerbach.ch/guggerbach/jobs-karriere/lehrstelle-fachperson-gesundheit-efz",
       "source": "Bistro Guggerzyt Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:32.044Z",
+      "crawledAt": "2026-12-24T10:43:45.900Z",
       "addressLocality": "Davos Platz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -95,11 +93,11 @@
       "applyUrl": "https://www.guggerbach.ch/guggerbach/jobs-karriere/lehrstelle-fachperson-gesundheit-efz",
       "needsRetranslation": true,
       "firstSeenAt": "2026-09-09T13:45:47.914Z",
-      "salaryMin": 73000,
-      "salaryMax": 102000,
+      "salaryMin": 70000,
+      "salaryMax": 99500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:48:32.044Z",
+      "validThrough": "2027-01-23T10:43:45.900Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -121,7 +119,7 @@
       "url": "https://www.guggerbach.ch/guggerbach/jobs-karriere/lehrstelle-assistentin-gesundheit-und-soziales-eba",
       "source": "Bistro Guggerzyt Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:32.043Z",
+      "crawledAt": "2026-12-24T10:43:45.899Z",
       "addressLocality": "Davos Platz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -141,11 +139,11 @@
       "applyUrl": "https://www.guggerbach.ch/guggerbach/jobs-karriere/lehrstelle-assistentin-gesundheit-und-soziales-eba",
       "needsRetranslation": true,
       "firstSeenAt": "2026-09-09T13:45:47.912Z",
-      "salaryMin": 73000,
-      "salaryMax": 102000,
+      "salaryMin": 70000,
+      "salaryMax": 99500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:48:32.043Z",
+      "validThrough": "2027-01-23T10:43:45.899Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -167,7 +165,7 @@
       "url": "https://www.guggerbach.ch/guggerbach/jobs-karriere/offene-stelle-pflegehelferin",
       "source": "Bistro Guggerzyt Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:32.042Z",
+      "crawledAt": "2026-12-24T10:43:45.897Z",
       "addressLocality": "Davos Platz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -186,11 +184,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.guggerbach.ch/guggerbach/jobs-karriere/offene-stelle-pflegehelferin",
       "firstSeenAt": "2026-09-09T13:45:47.911Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:48:32.042Z",
+      "validThrough": "2027-01-23T10:43:45.897Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -201,5 +199,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

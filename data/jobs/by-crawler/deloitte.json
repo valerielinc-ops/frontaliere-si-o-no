@@ -1,7 +1,7 @@
 {
   "crawlerKey": "deloitte",
-  "assembledAt": "2026-12-23T22:48:38.709Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:44:16.961Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "deloitte-2126689bbf6b",
@@ -34,7 +34,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Manager-Life-Insurance-Actuarial-Services-Audit-Assurance/22037",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.148Z",
+      "crawledAt": "2026-12-24T10:44:11.550Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -71,21 +71,21 @@
         ]
       },
       "firstSeenAt": "2026-07-04T10:47:03.290Z",
-      "salaryMin": 189000,
-      "salaryMax": 331500,
+      "salaryMin": 176500,
+      "salaryMax": 375000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 189000,
-          "maxValue": 331500,
+          "minValue": 176500,
+          "maxValue": 375000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:48:33.148Z",
+      "validThrough": "2027-01-23T10:44:11.550Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -119,7 +119,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Manager-Data-Architect-Artificial-Intelligence-Data/21721",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.146Z",
+      "crawledAt": "2026-12-24T10:44:11.549Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "streetAddress": "Geneva",
@@ -143,7 +143,7 @@
       "requirementsByLocale": {},
       "firstSeenAt": "2026-07-04T10:47:03.289Z",
       "salaryMin": 97500,
-      "salaryMax": 165500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -151,12 +151,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 97500,
-          "maxValue": 165500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:33.146Z",
+      "validThrough": "2027-01-23T10:44:11.549Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -190,7 +190,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Manager-AI-Data-AI-Strategy/21733",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.144Z",
+      "crawledAt": "2026-12-24T10:44:11.547Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "streetAddress": "Geneva",
@@ -214,7 +214,7 @@
       "requirementsByLocale": {},
       "firstSeenAt": "2026-07-04T10:47:03.287Z",
       "salaryMin": 97500,
-      "salaryMax": 165500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -222,12 +222,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 97500,
-          "maxValue": 165500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:33.144Z",
+      "validThrough": "2027-01-23T10:44:11.547Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -261,7 +261,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Consultant-Manager-Global-Trade-Service-GTS/19033",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.143Z",
+      "crawledAt": "2026-12-24T10:44:11.545Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -299,7 +299,7 @@
       },
       "firstSeenAt": "2026-07-04T10:47:03.285Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -307,12 +307,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:48:33.143Z",
+      "validThrough": "2027-01-23T10:44:11.545Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -346,7 +346,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Consultant-Manager-Payroll-PM-Human-Capital-Consulting/25616",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.141Z",
+      "crawledAt": "2026-12-24T10:44:11.544Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -384,7 +384,7 @@
       },
       "firstSeenAt": "2026-11-03T21:35:30.846Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -392,12 +392,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-01T22:48:33.141Z",
+      "validThrough": "2027-02-01T10:44:11.544Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -431,7 +431,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Consultant-Assistant-Manager-Swiss-Payroll-Advisory-Tax-Legal/24120",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.139Z",
+      "crawledAt": "2026-12-24T10:44:11.541Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "streetAddress": "Geneva",
@@ -482,7 +482,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:33.139Z",
+      "validThrough": "2027-01-23T10:44:11.541Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -516,7 +516,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Consultant-Tech-M-A-Advisory/24035",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.138Z",
+      "crawledAt": "2026-12-24T10:44:11.540Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -553,21 +553,21 @@
         ]
       },
       "firstSeenAt": "2026-07-09T12:27:51.053Z",
-      "salaryMin": 113000,
-      "salaryMax": 180000,
+      "salaryMin": 122000,
+      "salaryMax": 193000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 180000,
+          "minValue": 122000,
+          "maxValue": 193000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:48:33.138Z",
+      "validThrough": "2027-01-23T10:44:11.540Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -601,7 +601,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Consultant-Deal-Transformation-Operational-Due-Diligence-and-M-A-Value-Creation/25147",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.137Z",
+      "crawledAt": "2026-12-24T10:44:11.538Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -638,21 +638,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T22:54:34.620Z",
-      "salaryMin": 113000,
-      "salaryMax": 180000,
+      "salaryMin": 122000,
+      "salaryMax": 193000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 180000,
+          "minValue": 122000,
+          "maxValue": 193000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:48:33.137Z",
+      "validThrough": "2027-01-23T10:44:11.538Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -686,7 +686,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Consultant-Banking-Technology/25967",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.135Z",
+      "crawledAt": "2026-12-24T10:44:11.536Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -718,7 +718,7 @@
       },
       "firstSeenAt": "2026-12-07T21:25:25.196Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -726,12 +726,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:48:33.135Z",
+      "validThrough": "2027-03-07T10:44:11.536Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -765,7 +765,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Consultant-Manager-Financial-Consolidation-Reporting-EPM/23626",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.133Z",
+      "crawledAt": "2026-12-24T10:44:11.534Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -789,7 +789,7 @@
       "requirementsByLocale": {},
       "firstSeenAt": "2026-07-04T10:47:03.276Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -797,12 +797,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:48:33.133Z",
+      "validThrough": "2027-01-23T10:44:11.534Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -836,7 +836,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Consultant-Manager-ServiceNow-Technology-Strategy-Transformation/24788",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.131Z",
+      "crawledAt": "2026-12-24T10:44:11.533Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -871,7 +871,7 @@
       },
       "firstSeenAt": "2026-08-25T21:37:30.074Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -879,12 +879,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:48:33.131Z",
+      "validThrough": "2027-01-23T10:44:11.533Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -918,7 +918,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Consultant-Manager-Banking-Solutions-Technology-Transformation/25692",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.129Z",
+      "crawledAt": "2026-12-24T10:44:11.531Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -956,7 +956,7 @@
       },
       "firstSeenAt": "2026-11-09T21:15:55.109Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -964,12 +964,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-07T22:48:33.129Z",
+      "validThrough": "2027-02-07T10:44:11.531Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1003,7 +1003,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Consultant-Manager-SAP-HCM-Payroll-SAP-EC-Payroll/25916",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.127Z",
+      "crawledAt": "2026-12-24T10:44:11.529Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "streetAddress": "Geneva",
@@ -1035,7 +1035,7 @@
       },
       "firstSeenAt": "2026-12-03T09:21:03.172Z",
       "salaryMin": 97500,
-      "salaryMax": 165500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1043,12 +1043,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 97500,
-          "maxValue": 165500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T22:48:33.127Z",
+      "validThrough": "2027-02-24T10:44:11.529Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1082,7 +1082,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Consultant-Manager-Human-Capital-Consulting-HR-Strategy-HR-Transformation/26052",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.125Z",
+      "crawledAt": "2026-12-24T10:44:11.527Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -1120,7 +1120,7 @@
       },
       "firstSeenAt": "2026-12-18T01:03:17.185Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1128,12 +1128,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T22:48:33.125Z",
+      "validThrough": "2027-03-17T10:44:11.527Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1167,7 +1167,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Consultant-Manager-Banking-FPSL-SAP-Consulting/19042",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.123Z",
+      "crawledAt": "2026-12-24T10:44:11.526Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -1191,7 +1191,7 @@
       "requirementsByLocale": {},
       "firstSeenAt": "2026-07-04T10:47:03.274Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1199,12 +1199,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:48:33.123Z",
+      "validThrough": "2027-01-23T10:44:11.526Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1238,7 +1238,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Consultant-Manager-Project-Manager-for-HR-technology-and-Business-Transformation/26025",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.122Z",
+      "crawledAt": "2026-12-24T10:44:11.524Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "streetAddress": "Geneva",
@@ -1276,7 +1276,7 @@
       },
       "firstSeenAt": "2026-12-16T21:22:11.466Z",
       "salaryMin": 97500,
-      "salaryMax": 165500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1284,12 +1284,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 97500,
-          "maxValue": 165500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T22:48:33.122Z",
+      "validThrough": "2027-03-11T10:44:11.524Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1323,7 +1323,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Consultant-Manager-Cloud/25008",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.120Z",
+      "crawledAt": "2026-12-24T10:44:11.522Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -1347,7 +1347,7 @@
       "requirementsByLocale": {},
       "firstSeenAt": "2026-09-10T23:06:45.773Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1355,12 +1355,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:48:33.120Z",
+      "validThrough": "2027-01-23T10:44:11.522Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1394,7 +1394,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Consultant-Manager-Technology-Risk-Advisory-Technology-Transformation/23625",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.118Z",
+      "crawledAt": "2026-12-24T10:44:11.521Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -1436,7 +1436,7 @@
       },
       "firstSeenAt": "2026-07-04T10:47:03.272Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1444,12 +1444,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:48:33.118Z",
+      "validThrough": "2027-01-23T10:44:11.521Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1483,7 +1483,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Consultant-Risk-Audit-and-Controls/19106",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.117Z",
+      "crawledAt": "2026-12-24T10:44:11.519Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "streetAddress": "Geneva",
@@ -1519,7 +1519,7 @@
       },
       "firstSeenAt": "2026-07-04T10:47:03.270Z",
       "salaryMin": 97500,
-      "salaryMax": 165500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1527,12 +1527,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 97500,
-          "maxValue": 165500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:33.117Z",
+      "validThrough": "2027-01-23T10:44:11.519Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1566,7 +1566,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Consultant-Risk-and-Controls-Transformations/19099",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.115Z",
+      "crawledAt": "2026-12-24T10:44:11.518Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -1590,7 +1590,7 @@
       "requirementsByLocale": {},
       "firstSeenAt": "2026-09-04T13:30:00.929Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1598,12 +1598,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:48:33.115Z",
+      "validThrough": "2027-01-23T10:44:11.518Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1637,7 +1637,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Consultant-Ethical-Hacker-in-Cyber-Risk-Services/19097",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.114Z",
+      "crawledAt": "2026-12-24T10:44:11.516Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -1669,7 +1669,7 @@
       },
       "firstSeenAt": "2026-07-04T10:47:03.268Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1677,12 +1677,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:48:33.114Z",
+      "validThrough": "2027-01-23T10:44:11.516Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1716,7 +1716,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Consultant-Data-Protection-Technology-Technology-Transformation/25631",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.112Z",
+      "crawledAt": "2026-12-24T10:44:11.515Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -1748,7 +1748,7 @@
       },
       "firstSeenAt": "2026-12-16T21:22:11.448Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1756,12 +1756,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T22:48:33.112Z",
+      "validThrough": "2027-01-28T10:44:11.515Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1795,7 +1795,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Consultant-Human-Capital-Consulting-Change-Communication-and-Culture/25767",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.110Z",
+      "crawledAt": "2026-12-24T10:44:11.513Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -1833,7 +1833,7 @@
       },
       "firstSeenAt": "2026-11-21T21:27:54.782Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1841,12 +1841,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T22:48:33.110Z",
+      "validThrough": "2027-02-10T10:44:11.513Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1880,7 +1880,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Consultant-Artificial-Intelligence-Data-AI-Strategy/21500",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.108Z",
+      "crawledAt": "2026-12-24T10:44:11.511Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "streetAddress": "Geneva",
@@ -1924,7 +1924,7 @@
       ],
       "firstSeenAt": "2026-07-07T22:25:19.163Z",
       "salaryMin": 97500,
-      "salaryMax": 165500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1932,12 +1932,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 97500,
-          "maxValue": 165500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:33.108Z",
+      "validThrough": "2027-01-23T10:44:11.511Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1971,7 +1971,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Consultant-Artificial-Intelligence-Data-Data-Management-Data-Platforms-focus/21720",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.107Z",
+      "crawledAt": "2026-12-24T10:44:11.509Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "streetAddress": "Geneva",
@@ -2009,7 +2009,7 @@
       },
       "firstSeenAt": "2026-07-04T10:47:03.264Z",
       "salaryMin": 97500,
-      "salaryMax": 165500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -2017,12 +2017,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 97500,
-          "maxValue": 165500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:33.107Z",
+      "validThrough": "2027-01-23T10:44:11.509Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2056,7 +2056,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Consultant-Artificial-Intelligence-Data-AI-Insights-focus/21723",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.104Z",
+      "crawledAt": "2026-12-24T10:44:11.507Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "streetAddress": "Geneva",
@@ -2102,7 +2102,7 @@
       ],
       "firstSeenAt": "2026-07-04T10:47:03.262Z",
       "salaryMin": 97500,
-      "salaryMax": 165500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -2110,12 +2110,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 97500,
-          "maxValue": 165500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:33.104Z",
+      "validThrough": "2027-01-23T10:44:11.507Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2149,7 +2149,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Assistant-Assistant-Manager-Audit-Assurance-Insurance/19232",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.101Z",
+      "crawledAt": "2026-12-24T10:44:11.505Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -2172,21 +2172,21 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-07-04T10:47:03.261Z",
-      "salaryMin": 189000,
-      "salaryMax": 331500,
+      "salaryMin": 176500,
+      "salaryMax": 375000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 189000,
-          "maxValue": 331500,
+          "minValue": 176500,
+          "maxValue": 375000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:48:33.101Z",
+      "validThrough": "2027-01-23T10:44:11.505Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2220,7 +2220,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Analyst-Actuarial-Advisory-Audit-Assurance/23972",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.100Z",
+      "crawledAt": "2026-12-24T10:44:11.503Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -2243,21 +2243,21 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-07-04T10:47:03.260Z",
-      "salaryMin": 189000,
-      "salaryMax": 331500,
+      "salaryMin": 176500,
+      "salaryMax": 375000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 189000,
-          "maxValue": 331500,
+          "minValue": 176500,
+          "maxValue": 375000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:48:33.100Z",
+      "validThrough": "2027-01-23T10:44:11.503Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2291,7 +2291,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Assistant-Manager-Large-Complex-Audit-Geneva/19243",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.098Z",
+      "crawledAt": "2026-12-24T10:44:11.502Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "streetAddress": "Geneva",
@@ -2325,21 +2325,21 @@
         ]
       },
       "firstSeenAt": "2026-07-04T10:47:03.259Z",
-      "salaryMin": 174500,
-      "salaryMax": 306000,
+      "salaryMin": 141500,
+      "salaryMax": 300500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 174500,
-          "maxValue": 306000,
+          "minValue": 141500,
+          "maxValue": 300500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:33.098Z",
+      "validThrough": "2027-01-23T10:44:11.502Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2373,7 +2373,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/SAP-Master-Data-Governance-Lead/19027",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.097Z",
+      "crawledAt": "2026-12-24T10:44:11.501Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -2417,7 +2417,7 @@
       ],
       "firstSeenAt": "2026-07-04T10:47:03.256Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -2425,12 +2425,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:48:33.097Z",
+      "validThrough": "2027-01-23T10:44:11.501Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2464,7 +2464,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/SAP-Data-Migration-Specialist/19032",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.095Z",
+      "crawledAt": "2026-12-24T10:44:11.499Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -2508,21 +2508,21 @@
         "sap-data-migration-specialist-deloitte-basel"
       ],
       "firstSeenAt": "2026-07-04T10:47:03.255Z",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 134500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:48:33.095Z",
+      "validThrough": "2027-01-23T10:44:11.499Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2556,7 +2556,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Operational-Technology-OT-IIoT-Security-Manager-Technology-Transformation/25717",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.093Z",
+      "crawledAt": "2026-12-24T10:44:11.497Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "streetAddress": "Geneva",
@@ -2593,21 +2593,21 @@
         ]
       },
       "firstSeenAt": "2026-11-10T21:29:28.986Z",
-      "salaryMin": 97500,
-      "salaryMax": 165500,
+      "salaryMin": 75500,
+      "salaryMax": 130500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 165500,
+          "minValue": 75500,
+          "maxValue": 130500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T22:48:33.093Z",
+      "validThrough": "2027-02-08T10:44:11.497Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2641,7 +2641,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Manager-Senior-Manager-Financial-Services-Audit/24446",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.092Z",
+      "crawledAt": "2026-12-24T10:44:11.495Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "streetAddress": "Geneva",
@@ -2678,21 +2678,21 @@
         ]
       },
       "firstSeenAt": "2026-08-03T12:43:25.906Z",
-      "salaryMin": 174500,
-      "salaryMax": 306000,
+      "salaryMin": 141500,
+      "salaryMax": 300500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 174500,
-          "maxValue": 306000,
+          "minValue": 141500,
+          "maxValue": 300500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:33.092Z",
+      "validThrough": "2027-01-23T10:44:11.495Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2726,7 +2726,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Manager-Tech-M-A-Advisory/24036",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.090Z",
+      "crawledAt": "2026-12-24T10:44:11.494Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -2763,21 +2763,21 @@
         ]
       },
       "firstSeenAt": "2026-07-09T22:42:53.988Z",
-      "salaryMin": 113000,
-      "salaryMax": 180000,
+      "salaryMin": 92500,
+      "salaryMax": 146500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 180000,
+          "minValue": 92500,
+          "maxValue": 146500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:48:33.090Z",
+      "validThrough": "2027-01-23T10:44:11.494Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2811,7 +2811,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Manager-FSI-Deal-Transformation-and-Post-Merger-Integration-Advisory/24450",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.089Z",
+      "crawledAt": "2026-12-24T10:44:11.493Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -2860,21 +2860,21 @@
         ]
       },
       "firstSeenAt": "2026-08-11T10:27:26.275Z",
-      "salaryMin": 113000,
-      "salaryMax": 180000,
+      "salaryMin": 92500,
+      "salaryMax": 146500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 180000,
+          "minValue": 92500,
+          "maxValue": 146500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:48:33.089Z",
+      "validThrough": "2027-01-23T10:44:11.493Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2908,7 +2908,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Manager-Financial-Services-Audit/22585",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.087Z",
+      "crawledAt": "2026-12-24T10:44:11.491Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -2945,21 +2945,21 @@
         ]
       },
       "firstSeenAt": "2026-07-04T10:47:03.252Z",
-      "salaryMin": 189000,
-      "salaryMax": 331500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 189000,
-          "maxValue": 331500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:48:33.087Z",
+      "validThrough": "2027-01-23T10:44:11.491Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2993,7 +2993,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Manager-Deal-Transformation-Operational-Due-Diligence-M-A-Value-Creation/25148",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.086Z",
+      "crawledAt": "2026-12-24T10:44:11.490Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -3027,21 +3027,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T22:54:34.555Z",
-      "salaryMin": 113000,
-      "salaryMax": 180000,
+      "salaryMin": 92500,
+      "salaryMax": 146500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 180000,
+          "minValue": 92500,
+          "maxValue": 146500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:48:33.086Z",
+      "validThrough": "2027-01-23T10:44:11.490Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3075,7 +3075,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Manager-Audit-Assurance-Insurance/19692",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.084Z",
+      "crawledAt": "2026-12-24T10:44:11.488Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -3109,21 +3109,21 @@
         ]
       },
       "firstSeenAt": "2026-07-04T10:47:03.251Z",
-      "salaryMin": 189000,
-      "salaryMax": 331500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 189000,
-          "maxValue": 331500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:48:33.084Z",
+      "validThrough": "2027-01-23T10:44:11.488Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3157,7 +3157,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Manager-Swiss-Business-und-International-Tax-Tax-Legal/24117",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.083Z",
+      "crawledAt": "2026-12-24T10:44:11.487Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -3194,21 +3194,21 @@
         ]
       },
       "firstSeenAt": "2026-07-14T11:33:19.700Z",
-      "salaryMin": 131500,
-      "salaryMax": 225500,
+      "salaryMin": 85000,
+      "salaryMax": 145000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 131500,
-          "maxValue": 225500,
+          "minValue": 85000,
+          "maxValue": 145000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:48:33.083Z",
+      "validThrough": "2027-01-23T10:44:11.487Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3242,7 +3242,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Manager-in-Swiss-International-Tax-Advisory-Tax-Legal/24086",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.081Z",
+      "crawledAt": "2026-12-24T10:44:11.485Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "streetAddress": "Geneva",
@@ -3300,21 +3300,21 @@
         "manager-in-swiss-international-tax-advisory-tax-legal-deloitte-basel"
       ],
       "firstSeenAt": "2026-08-20T10:06:43.996Z",
-      "salaryMin": 107000,
-      "salaryMax": 183000,
+      "salaryMin": 69000,
+      "salaryMax": 118000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 107000,
-          "maxValue": 183000,
+          "minValue": 69000,
+          "maxValue": 118000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:33.081Z",
+      "validThrough": "2027-01-23T10:44:11.485Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3348,7 +3348,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Manager-Senior-Manager-Banking-Technology/25966",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.079Z",
+      "crawledAt": "2026-12-24T10:44:11.483Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -3386,7 +3386,7 @@
       },
       "firstSeenAt": "2026-12-07T21:25:25.153Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -3394,12 +3394,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T22:48:33.079Z",
+      "validThrough": "2027-03-07T10:44:11.483Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3433,7 +3433,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Manager-Treuhand-Business-Tax-Tax-Legal/22030",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:33.078Z",
+      "crawledAt": "2026-12-24T10:44:11.481Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -3478,21 +3478,21 @@
         "manager-treuhand-business-tax-tax-legal-deloitte-zurich"
       ],
       "firstSeenAt": "2026-07-04T10:47:03.248Z",
-      "salaryMin": 131500,
-      "salaryMax": 225500,
+      "salaryMin": 85000,
+      "salaryMax": 145000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 131500,
-          "maxValue": 225500,
+          "minValue": 85000,
+          "maxValue": 145000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:48:33.078Z",
+      "validThrough": "2027-01-23T10:44:11.481Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3526,7 +3526,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Manager-Technology-Risk-Advisory-SAP-Security-and-Authorizations/25318",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.076Z",
+      "crawledAt": "2026-12-24T10:44:11.480Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "streetAddress": "Geneva",
@@ -3563,21 +3563,21 @@
         ]
       },
       "firstSeenAt": "2026-10-01T09:16:29.043Z",
-      "salaryMin": 97500,
-      "salaryMax": 165500,
+      "salaryMin": 75500,
+      "salaryMax": 130500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 165500,
+          "minValue": 75500,
+          "maxValue": 130500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:33.076Z",
+      "validThrough": "2027-01-23T10:44:11.480Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3611,7 +3611,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Manager-SAP-AI-Transformation-SAP-Finance/25894",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.074Z",
+      "crawledAt": "2026-12-24T10:44:11.478Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -3634,21 +3634,21 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-11-25T21:22:46.668Z",
-      "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 121500,
-          "maxValue": 206500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-23T22:48:33.074Z",
+      "validThrough": "2027-02-23T10:44:11.478Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3682,7 +3682,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Manager-IT-Infrastructure-Technology-Strategy-Transformation/24124",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.072Z",
+      "crawledAt": "2026-12-24T10:44:11.476Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "streetAddress": "Geneva",
@@ -3716,21 +3716,21 @@
         ]
       },
       "firstSeenAt": "2026-10-12T21:17:07.623Z",
-      "salaryMin": 97500,
-      "salaryMax": 165500,
+      "salaryMin": 75500,
+      "salaryMax": 130500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 165500,
+          "minValue": 75500,
+          "maxValue": 130500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:33.072Z",
+      "validThrough": "2027-01-23T10:44:11.476Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3764,7 +3764,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Manager-Artificial-Intelligence-Data-AI-Strategy/21494",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.070Z",
+      "crawledAt": "2026-12-24T10:44:11.474Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "streetAddress": "Geneva",
@@ -3808,21 +3808,21 @@
         "manager-artificial-intelligence-data-ai-strategy-deloitte-geneva"
       ],
       "firstSeenAt": "2026-07-04T10:47:03.247Z",
-      "salaryMin": 97500,
-      "salaryMax": 165500,
+      "salaryMin": 75500,
+      "salaryMax": 130500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 165500,
+          "minValue": 75500,
+          "maxValue": 130500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:33.070Z",
+      "validThrough": "2027-01-23T10:44:11.474Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3856,7 +3856,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Manager-Artificial-Intelligence-Data-Data-Management-Data-Platforms-focus/19196",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.068Z",
+      "crawledAt": "2026-12-24T10:44:11.472Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "streetAddress": "Geneva",
@@ -3900,21 +3900,21 @@
         "manager-artificial-intelligence-data-data-management-data-platforms-focus-deloitte-geneva"
       ],
       "firstSeenAt": "2026-07-04T10:47:03.246Z",
-      "salaryMin": 97500,
-      "salaryMax": 165500,
+      "salaryMin": 75500,
+      "salaryMax": 130500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 165500,
+          "minValue": 75500,
+          "maxValue": 130500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:33.068Z",
+      "validThrough": "2027-01-23T10:44:11.472Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3948,7 +3948,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Internship-SME-Audit-Audit-Assurance-Lausanne-Geneva-February-June-2027/22143",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.066Z",
+      "crawledAt": "2026-12-24T10:44:11.470Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "streetAddress": "Geneva",
@@ -3999,7 +3999,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:48:33.066Z",
+      "validThrough": "2027-03-16T10:44:11.470Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4033,7 +4033,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Intern-Risk-Data-Analytics/25998",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.065Z",
+      "crawledAt": "2026-12-24T10:44:11.469Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -4070,92 +4070,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T22:48:33.065Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "deloitte-f684b2763c1a",
-      "slug": "tirocinante-valuation-modelling-deloitte-geneva",
-      "slugByLocale": {
-        "it": "tirocinante-valuation-modelling-deloitte-geneva",
-        "en": "intern-valuation-modelling-deloitte-geneva",
-        "de": "praktikant-valuation-modelling-deloitte-geneva",
-        "fr": "stagiaire-valuation-modelling-deloitte-geneva"
-      },
-      "company": "Deloitte",
-      "companyKey": "deloitte",
-      "companyDomain": "deloitte.ch",
-      "title": "Intern – Valuation & Modelling",
-      "titleByLocale": {
-        "it": "Tirocinante – Valuation & Modelling",
-        "en": "Intern – Valuation & Modelling",
-        "de": "Praktikant – Valuation & Modelling",
-        "fr": "Stagiaire – Valuation & Modelling"
-      },
-      "description": "Location: Geneva Work Pattern Percentage: 80–100% Start date: ongoing Helping our clients to measure, manage, and maximise value By joining our Valuation and Modeling team, you will learn how to support finance and corporate leaders make complex strategic investment decisions, analyse enterprise performance, develop financial business plans, and quantify the success of M&A deals and value creation initiatives. We bring in-depth corporate finance knowledge and experience, coupled with valuation expertise and financial modeling capabilities, to our clients’ most complex transactions, transformations, and corporate events around the globe. How you can make an impact\n• Work across a variety of assignments for some of Switzerland’s most iconic companies and organisations, from leading multinational firms through to high growth scale up businesses across a range of industries.\n• You will build bespoke financial models to assess strategic investment and financial issues with quantitative analysis, market research and data-driven insights.\n• Provide support in the valuation of businesses and intangible assets (such as brands, customer relationships, IP portfolios, etc.) for mergers and acquisitions, litigation support, dispute resolution, financial reporting, purchase price allocation, restructuring, and financial advisory.\n• Perform research and analysis on various sectors and industries and prepare financial and economic analyses on client companies, comparable transactions and public companies using Deloitte databases and other publicly available information\n• Draft reports and presentation materials for high impact stakeholder interactions and client engagements. What you bring to succeed\n• You are curious, analytical and keen to understand how businesses create value.\n• You enjoy solving complex problems with numbers, have a high attention to detail, communicate clearly and take pride in producing high-quality work.\n• You are organised, resilient and proactive, and you thrive in a collaborative, fast-paced environment.\n• You’re a recent master’s graduate or a high performing student about to complete a degree in finance, accounting, economics, business, mathematics, or engineering, with foundational understanding and a passion for corporate finance, M&A, quantitative analysis, building economic and financial modeling, and valuation businesses and assets.\n• Previous internships or work experience within M&A, Finance, or Consulting are strongly preferred.\n• You are fluent in English, both written and spoken; French is a strong advantage. You are confident using Excel and PowerPoint.\n• High performing trainees will be considered for a permanent position based on performance during the internship and business need. Your team We are a highly strategic, advisory-driven Valuation & Modelling practice, experiencing strong growth within the Swiss market. Our team is diverse, multinational, and entrepreneurial, split between Zurich and Geneva. A career within our Valuation & Modelling team will equip you with market-leading skills and experiences, and support your development with comprehensive mentoring and internal and external training programmes. Meet our people Want to learn more about what it's really like to work at Deloitte? Hear directly from our SRT team: Meet Kathrin: A week in the life of a manager, https://www.linkedin.com/feed/update/urn:li:share:7389284879164887040 Benefits for you We believe in more than just work – we're committed to creating meaningful, inclusive experiences where you can thrive, both personally and professionally. From flexible working arrangements and continuous learning to comprehensive well-being support and opportunities to make a social impact, we invest in helping you grow. Explore our full benefits package here Careers at Deloitte At Deloitte, your ideas create impact and spark meaningful change for our clients, people and society. Your unique expertise, background, and perspective help us find new ways into the most complex challenges so we can brighten the futures of those our work affects. With more than 460’000 employees globally, Deloitte is the largest professional services firm in the world, with offices in more than 150 countries. In Switzerland, we provide a wide range of integrated services in the areas of Audit & Assurance, Tax & Legal, Strategy, Risk & Transactions, and Technology & Transformation. With around 2,500 employees at six locations, we serve companies and organizations of all sizes in every industry sector. ​Experience endless opportunities for professional growth, where you can bring in your entrepreneurial spirit while advising top-tier organizations on cutting-edge interdisciplinary projects within a global environment. ​ Join a collaborative culture where you can work flexibly alongside talented, inspiring colleagues from over 70 nationalities. We are looking for people who approach challenges with curiosity and flexibility; bring a collaborative mindset and a can-do attitude; and wish to grow their career in a dynamic and fast-paced environment.​ Together makes progress. Want to know more about opportunities at Deloitte? Visit www.apply.deloitte.ch How to apply Ready to make an impact? Apply now! We're looking forward to hearing from you. Please click on “apply now” to submit a complete application, including CV, cover letter, references and degree certificates. What to expect: Learn about our recruitment process and read tips from our recruiters that help you best prepare. Not quite the right fit? Join our Talent Community If you're interested in Deloitte but haven't found the perfect opportunity yet, we'd love to stay in touch. Join our Talent Community to receive personalized job alerts, exclusive insights into our business, and invitations to networking events. Register for our Talent Community If you have any questions, contact Lucrezia at talent@deloitte.ch *We consider all qualified applicants for employment regardless of race, ethnicity, religious beliefs, gender, sexual orientation, gender identity, national origin, age or disability, in accordance with applicable law. Research shows that women are less likely to apply for roles unless they match all the criteria; don’t hold yourself back – apply today. We do not accept applications from recruitment agencies for this position. © 2026. For information, contact Deloitte AG. All rights reserved. Deloitte AG is an equal opportunities employer. Requisition reference: 26018",
-      "descriptionByLocale": {
-        "it": "Luogo: Geneva Work Pattern Percentage: 80–100% Data di inizio: in corso Aiutare i nostri clienti a misurare, gestire e massimizzare il valore Unendo il nostro team Valuation and Modeling, imparerai a sostenere la finanza e i leader aziendali prendono decisioni di investimento strategiche complesse, analizzano le prestazioni aziendali, sviluppano piani di business finanziari e quantificano il successo di M&A offerte e iniziative di creazione di valore. Portiamo conoscenze ed esperienze di finanza aziendale approfondite, insieme a competenze di valutazione e capacità di modellazione finanziaria, alle transazioni, trasformazioni e eventi aziendali più complessi dei nostri clienti in tutto il mondo. Come si può fare un impatto\n• Lavorare in una varietà di incarichi per alcune delle aziende e organizzazioni più iconiche della Svizzera, dalle aziende multinazionali leader fino alle imprese ad alta crescita su scala in una gamma di settori.\n• Costruirete modelli finanziari su misura per valutare gli investimenti strategici e le questioni finanziarie con analisi quantitative, ricerche di mercato e approfondimenti basati sui dati.\n• Fornire supporto nella valutazione delle imprese e dei beni immateriali (come marchi, relazioni con i clienti, portafogli IP, ecc.) per fusioni e acquisizioni, supporto contenzioso, risoluzione delle controversie, rendicontazione finanziaria, allocazione dei prezzi di acquisto, ristrutturazione e consulenza finanziaria.\n• Eseguire la ricerca e l'analisi su vari settori e settori e preparare analisi finanziarie ed economiche sulle aziende clienti, transazioni comparabili e società pubbliche utilizzando database Deloitte e altre informazioni pubblicamente disponibili\n• Progetti di report e materiali di presentazione per le interazioni degli stakeholder ad alto impatto e gli impegni dei clienti. Che cosa porti al successo\n• Siete curiosi, analitici e desiderosi di capire come le imprese creano valore.\n• Ti piace risolvere problemi complessi con i numeri, avere un'alta attenzione ai dettagli, comunicare con chiarezza e orgoglio di produrre lavoro di alta qualità.\n• Siete organizzati, resilienti e proattivi, e prosperate in un ambiente collaborativo e veloce.\n• Sei un laureato di recente master o uno studente ad alto rendimento che sta per completare una laurea in finanza, contabilità, economia, affari, matematica, o ingegneria, con la comprensione fondamentale e una passione per la finanza aziendale, M&A, analisi quantitativa, costruzione di modellistica economica e finanziaria, e le imprese di valutazione e attività.\n• Gli stage precedenti o l'esperienza lavorativa all'interno di M&A, Finance o Consulting sono fortemente preferiti.\n• Siete fluenti in inglese, sia scritto che parlato; il francese è un forte vantaggio. Sei sicuro di utilizzare Excel e PowerPoint.\n• I tirocinanti ad alte prestazioni saranno considerati per una posizione permanente basata sulle prestazioni durante lo stage e le esigenze aziendali. Il vostro team Siamo una pratica di Valuation & Modelling altamente strategica e orientata alla consulenza, con una forte crescita nel mercato svizzero. Il nostro team è diversificato, multinazionale e imprenditoriale, diviso tra Zurigo e Ginevra. Una carriera all'interno del nostro team Valuation & Modelling ti fornirà competenze ed esperienze leader di mercato, e supporta il tuo sviluppo con programmi di mentoring completi e di formazione interna ed esterna. Conosci la nostra gente Vuoi saperne di più su cosa è davvero come lavorare a Deloitte? Ascolta direttamente dal nostro team SRT: Meet Kathrin: Una settimana nella vita di un manager, https://www.linkedin.com/feed/update/urn:li:share:7389284879164887040 Vantaggi per voi Crediamo in più di un semplice lavoro – ci impegniamo a creare esperienze significative e comprensive in cui puoi prosperare, sia personalmente che professionalmente. Dal sistema di lavoro flessibile e dall'apprendimento continuo al supporto completo del benessere e alle opportunità per avere un impatto sociale, investiamo nell'aiutarti a crescere. Scopri il nostro pacchetto completo benefici qui Careers a Deloitte A Deloitte, le tue idee creano impatto e scintilla cambiamento significativo per i nostri clienti, persone e società. La vostra esperienza unica, il background e la prospettiva ci aiutano a trovare nuovi modi nelle sfide più complesse in modo da poter illuminare i futuri di quelli che il nostro lavoro colpisce. Con oltre 460’000 dipendenti a livello mondiale, Deloitte è la più grande azienda di servizi professionali al mondo, con uffici in oltre 150 paesi. In Svizzera, offriamo una vasta gamma di servizi integrati nei settori Audit & Assurance, Tax & Legal, Strategy, Risk & Transactions e Technology & Transformation. Con circa 2.500 dipendenti in sei sedi, serviamo aziende e organizzazioni di tutte le dimensioni in ogni settore industriale. Sperimenta infinite opportunità di crescita professionale, dove puoi portare il tuo spirito imprenditoriale, consigliando organizzazioni di alto livello su progetti interdisciplinari all'avanguardia all'interno di un ambiente globale. Unisciti a una cultura collaborativa in cui puoi lavorare in modo flessibile insieme a colleghi di talento e ispiranti di oltre 70 nazionalità. Siamo alla ricerca di persone che si avvicinano alle sfide con curiosità e flessibilità; portare una mentalità collaborativa e un atteggiamento in grado di fare; e desiderano crescere la loro carriera in un ambiente dinamico e veloce. Insieme fa progressi. Vuoi saperne di più sulle opportunità a Deloitte? Visita www.apply.deloitte.ch Come applicare Pronto per fare un impatto? Applica subito! Non vediamo l'ora di sentirti. Si prega di fare clic su “applica ora” per presentare una domanda completa, tra cui CV, lettera di copertura, riferimenti e certificati di laurea. Cosa aspettarsi: Scopri il nostro processo di reclutamento e leggi consigli dai nostri reclutatori che ti aiutano a prepararti al meglio. Non e' abbastanza adatto? Unisciti alla nostra comunità Talent Se siete interessati a Deloitte ma non avete ancora trovato l'opportunità perfetta, ci piacerebbe rimanere in contatto. Unisciti alla nostra Talent Community per ricevere avvisi di lavoro personalizzati, informazioni esclusive sul nostro business e inviti agli eventi di networking. Registrati per la nostra comunità Talent Se hai domande, contatta Lucrezia all'indirizzo talent@deloitte.ch * Consideriamo tutti i candidati qualificati per l'occupazione indipendentemente da razza, etnia, credenze religiose, sesso, orientamento sessuale, identità di genere, origine nazionale, età o disabilità, in conformità con la legge applicabile. La ricerca mostra che le donne sono meno propensi a candidarsi per i ruoli a meno che non corrispondano a tutti i criteri; non trattenetevi indietro – applicare oggi. Non accettiamo richieste da agenzie di reclutamento per questa posizione. © 2026. Per informazioni, contattare Deloitte AG. Tutti i diritti riservati. Deloitte AG è un datore di lavoro pari opportunità. Referenza delle richieste: 26018",
-        "en": "Location: Geneva Work Pattern Percentage: 80–100% Start date: ongoing Helping our clients to measure, manage, and maximise value By joining our Valuation and Modeling team, you will learn how to support finance and corporate leaders make complex strategic investment decisions, analyse enterprise performance, develop financial business plans, and quantify the success of M&A deals and value creation initiatives. We bring in-depth corporate finance knowledge and experience, coupled with valuation expertise and financial modeling capabilities, to our clients’ most complex transactions, transformations, and corporate events around the globe. How you can make an impact\n• Work across a variety of assignments for some of Switzerland’s most iconic companies and organisations, from leading multinational firms through to high growth scale up businesses across a range of industries.\n• You will build bespoke financial models to assess strategic investment and financial issues with quantitative analysis, market research and data-driven insights.\n• Provide support in the valuation of businesses and intangible assets (such as brands, customer relationships, IP portfolios, etc.) for mergers and acquisitions, litigation support, dispute resolution, financial reporting, purchase price allocation, restructuring, and financial advisory.\n• Perform research and analysis on various sectors and industries and prepare financial and economic analyses on client companies, comparable transactions and public companies using Deloitte databases and other publicly available information\n• Draft reports and presentation materials for high impact stakeholder interactions and client engagements. What you bring to succeed\n• You are curious, analytical and keen to understand how businesses create value.\n• You enjoy solving complex problems with numbers, have a high attention to detail, communicate clearly and take pride in producing high-quality work.\n• You are organised, resilient and proactive, and you thrive in a collaborative, fast-paced environment.\n• You’re a recent master’s graduate or a high performing student about to complete a degree in finance, accounting, economics, business, mathematics, or engineering, with foundational understanding and a passion for corporate finance, M&A, quantitative analysis, building economic and financial modeling, and valuation businesses and assets.\n• Previous internships or work experience within M&A, Finance, or Consulting are strongly preferred.\n• You are fluent in English, both written and spoken; French is a strong advantage. You are confident using Excel and PowerPoint.\n• High performing trainees will be considered for a permanent position based on performance during the internship and business need. Your team We are a highly strategic, advisory-driven Valuation & Modelling practice, experiencing strong growth within the Swiss market. Our team is diverse, multinational, and entrepreneurial, split between Zurich and Geneva. A career within our Valuation & Modelling team will equip you with market-leading skills and experiences, and support your development with comprehensive mentoring and internal and external training programmes. Meet our people Want to learn more about what it's really like to work at Deloitte? Hear directly from our SRT team: Meet Kathrin: A week in the life of a manager, https://www.linkedin.com/feed/update/urn:li:share:7389284879164887040 Benefits for you We believe in more than just work – we're committed to creating meaningful, inclusive experiences where you can thrive, both personally and professionally. From flexible working arrangements and continuous learning to comprehensive well-being support and opportunities to make a social impact, we invest in helping you grow. Explore our full benefits package here Careers at Deloitte At Deloitte, your ideas create impact and spark meaningful change for our clients, people and society. Your unique expertise, background, and perspective help us find new ways into the most complex challenges so we can brighten the futures of those our work affects. With more than 460’000 employees globally, Deloitte is the largest professional services firm in the world, with offices in more than 150 countries. In Switzerland, we provide a wide range of integrated services in the areas of Audit & Assurance, Tax & Legal, Strategy, Risk & Transactions, and Technology & Transformation. With around 2,500 employees at six locations, we serve companies and organizations of all sizes in every industry sector. ​Experience endless opportunities for professional growth, where you can bring in your entrepreneurial spirit while advising top-tier organizations on cutting-edge interdisciplinary projects within a global environment. ​ Join a collaborative culture where you can work flexibly alongside talented, inspiring colleagues from over 70 nationalities. We are looking for people who approach challenges with curiosity and flexibility; bring a collaborative mindset and a can-do attitude; and wish to grow their career in a dynamic and fast-paced environment.​ Together makes progress. Want to know more about opportunities at Deloitte? Visit www.apply.deloitte.ch How to apply Ready to make an impact? Apply now! We're looking forward to hearing from you. Please click on “apply now” to submit a complete application, including CV, cover letter, references and degree certificates. What to expect: Learn about our recruitment process and read tips from our recruiters that help you best prepare. Not quite the right fit? Join our Talent Community If you're interested in Deloitte but haven't found the perfect opportunity yet, we'd love to stay in touch. Join our Talent Community to receive personalized job alerts, exclusive insights into our business, and invitations to networking events. Register for our Talent Community If you have any questions, contact Lucrezia at talent@deloitte.ch *We consider all qualified applicants for employment regardless of race, ethnicity, religious beliefs, gender, sexual orientation, gender identity, national origin, age or disability, in accordance with applicable law. Research shows that women are less likely to apply for roles unless they match all the criteria; don’t hold yourself back – apply today. We do not accept applications from recruitment agencies for this position. © 2026. For information, contact Deloitte AG. All rights reserved. Deloitte AG is an equal opportunities employer. Requisition reference: 26018",
-        "de": "Standort: Genfer Arbeitsmuster Prozentsatz: 80-100% Startdatum: fortlaufende Unterstützung unserer Kunden bei der Messung, Verwaltung und Maximierung des Werts Durch den Beitritt zu unserem Bewertungs- und Modellierungsteam erfahren Sie, wie Sie Finanz- und Unternehmensleiter dabei unterstützen, komplexe strategische Investitionsentscheidungen zu treffen, die Unternehmensleistung zu analysieren, Finanzgeschäftspläne zu entwickeln und den Erfolg von M & A-Deals und Wertschöpfungsinitiativen zu quantifizieren. Wir bringen fundiertes Wissen und Erfahrung im Bereich Corporate Finance, gepaart mit Bewertungskompetenz und Fähigkeiten zur Finanzmodellierung, in die komplexesten Transaktionen, Transformationen und Unternehmensereignisse unserer Kunden rund um den Globus ein. Wie Sie eine Wirkung erzielen können\n• Arbeiten Sie in einer Vielzahl von Aufgaben für einige der kultigsten Unternehmen und Organisationen der Schweiz, von führenden multinationalen Unternehmen bis hin zu wachstumsstarken Unternehmen in einer Reihe von Branchen.\n• Sie erstellen maßgeschneiderte Finanzmodelle, um strategische Anlage- und Finanzfragen mit quantitativen Analysen, Marktforschung und datengesteuerten Erkenntnissen zu bewerten.\n• Unterstützung bei der Bewertung von Unternehmen und immateriellen Vermögenswerten (wie Marken, Kundenbeziehungen, IP-Portfolios usw.) für Fusionen und Übernahmen, Prozessunterstützung, Streitbeilegung, Finanzberichterstattung, Kaufpreisallokation, Restrukturierung und Finanzberatung.\n• Führen Sie Recherchen und Analysen zu verschiedenen Sektoren und Branchen durch und erstellen Sie Finanz- und Wirtschaftsanalysen zu Kundenunternehmen, vergleichbaren Transaktionen und öffentlichen Unternehmen mithilfe von Deloitte-Datenbanken und anderen öffentlich zugänglichen Informationen\n• Berichtsentwürfe und Präsentationsmaterialien für einflussreiche Stakeholder-Interaktionen und Kundenbindungen. Was Sie zum Erfolg bringen\n• Sie sind neugierig, analytisch und möchten verstehen, wie Unternehmen Wert schaffen.\n• Sie genießen es, komplexe Probleme mit Zahlen zu lösen, haben eine hohe Liebe zum Detail, kommunizieren klar und sind stolz darauf, qualitativ hochwertige Arbeit zu produzieren.\n• Sie sind organisiert, widerstandsfähig und proaktiv und gedeihen in einer kollaborativen, schnelllebigen Umgebung.\n• Sie sind ein neuer Master-Absolvent oder ein leistungsstarker Student, der kurz davor steht, einen Abschluss in Finanzen, Rechnungswesen, Wirtschaft, Wirtschaft, Mathematik oder Ingenieurwesen zu machen, mit grundlegendem Verständnis und einer Leidenschaft für Unternehmensfinanzierung, M & A, quantitative Analyse, Aufbau von Wirtschafts- und Finanzmodellen und Bewertung von Unternehmen und Vermögenswerten.\n• Frühere Praktika oder Berufserfahrung in M & A, Finanzen oder Consulting werden stark bevorzugt.\n• Sie sprechen fließend Englisch, sowohl geschrieben als auch gesprochen; Französisch ist ein großer Vorteil. Sie sind zuversichtlich, mit Excel und PowerPoint.\n• Leistungsfähige Auszubildende werden für eine Festanstellung in Betracht gezogen, die auf der Leistung während des Praktikums und des Geschäftsbedarfs basiert. Ihr Team Wir sind eine hochstrategische, beratungsorientierte Valuation & Modeling Praxis, die ein starkes Wachstum auf dem Schweizer Markt erlebt. Unser Team ist vielfältig, multinational und unternehmerisch, aufgeteilt zwischen Zürich und Genf. Eine Karriere in unserem Valuation & Modeling-Team wird Sie mit marktführenden Fähigkeiten und Erfahrungen ausstatten und Ihre Entwicklung mit umfassendem Mentoring und internen und externen Schulungsprogrammen unterstützen. Möchten Sie mehr darüber erfahren, wie es wirklich ist, bei Deloitte zu arbeiten? Treffen Sie Kathrin: Eine Woche im Leben eines Managers, https://www.linkedin.com/feed/update/urn:li:share:7389284879164887040 Vorteile für Sie Wir glauben an mehr als nur Arbeit - wir setzen uns dafür ein, sinnvolle, integrative Erlebnisse zu schaffen, in denen Sie sowohl persönlich als auch beruflich gedeihen können. Von flexiblen Arbeitsvereinbarungen und kontinuierlichem Lernen bis hin zu umfassender Unterstützung des Wohlbefindens und Möglichkeiten, soziale Auswirkungen zu erzielen, investieren wir in die Unterstützung Ihres Wachstums. Entdecken Sie unser volles Leistungspaket hier Karriere bei Deloitte Bei Deloitte schaffen Ihre Ideen Wirkung und bewirken bedeutsame Veränderungen für unsere Kunden, Menschen und die Gesellschaft. Ihre einzigartige Expertise, Ihr Hintergrund und Ihre Perspektive helfen uns, neue Wege in die komplexesten Herausforderungen zu finden, damit wir die Zukunft derer, die unsere Arbeit beeinflusst, erhellen können. Mit mehr als 460.000 Mitarbeitern weltweit ist Deloitte das größte professionelle Dienstleistungsunternehmen der Welt mit Niederlassungen in mehr als 150 Ländern. In der Schweiz bieten wir eine breite Palette integrierter Dienstleistungen in den Bereichen Audit & Assurance, Tax & Legal, Strategy, Risk & Transactions und Technology & Transformation an. Mit rund 2.500 Mitarbeitern an sechs Standorten betreuen wir Unternehmen und Organisationen jeder Größe in allen Branchen. Erleben Sie endlose Möglichkeiten für berufliches Wachstum, in denen Sie Ihren Unternehmergeist einbringen und gleichzeitig erstklassige Organisationen bei interdisziplinären Projekten in einem globalen Umfeld beraten können. Treten Sie einer kollaborativen Kultur bei, in der Sie flexibel mit talentierten und inspirierenden Kollegen aus über 70 Nationalitäten zusammenarbeiten können. Wir suchen Menschen, die Herausforderungen mit Neugier und Flexibilität angehen, eine kollaborative Denkweise und eine Can-Do-Haltung mitbringen und ihre Karriere in einem dynamischen und schnelllebigen Umfeld ausbauen möchten. Gemeinsam macht es Fortschritte. Möchten Sie mehr über Möglichkeiten bei Deloitte erfahren? Siehe www.apply.deloitte.ch Wie kann man Ready anwenden, um eine Wirkung zu erzielen? Jetzt bewerben! Wir freuen uns darauf, von Ihnen zu hören. Bitte klicken Sie auf \"Jetzt bewerben\", um eine vollständige Bewerbung einzureichen, einschließlich Lebenslauf, Anschreiben, Referenzen und Abschlusszertifikate. Was Sie erwartet: Erfahren Sie mehr über unseren Rekrutierungsprozess und lesen Sie Tipps von unseren Recruitern, die Ihnen bei der besten Vorbereitung helfen. Nicht ganz richtig? Treten Sie unserer Talent Community bei Wenn Sie sich für Deloitte interessieren, aber noch nicht die perfekte Gelegenheit gefunden haben, bleiben wir gerne in Kontakt. Treten Sie unserer Talent Community bei, um personalisierte Stellenanzeigen, exklusive Einblicke in unser Geschäft und Einladungen zu Networking-Events zu erhalten. Registrieren Sie sich für unsere Talent Community Wenn Sie Fragen haben, kontaktieren Sie Lucrezia unter talent@deloitte.ch *Wir betrachten alle qualifizierten Bewerber für eine Beschäftigung unabhängig von Rasse, ethnischer Zugehörigkeit, religiöser Überzeugung, Geschlecht, sexueller Orientierung, Geschlechtsidentität, nationaler Herkunft, Alter oder Behinderung in Übereinstimmung mit geltendem Recht. Die Forschung zeigt, dass Frauen sich weniger wahrscheinlich für Rollen bewerben, es sei denn, sie entsprechen allen Kriterien; Halten Sie sich nicht zurück - bewerben Sie sich heute. Wir akzeptieren keine Bewerbungen von Rekrutierungsagenturen für diese Position. © 2026. Für Informationen wenden Sie sich an die Deloitte AG. Alle Rechte vorbehalten. Die Deloitte AG ist ein Arbeitgeber für Chancengleichheit. Aktenzeichen der Anforderung: 26018",
-        "fr": "Lieu : Genève Profil de travail Pourcentage : 80–100% Date de début : en cours Aider nos clients à mesurer, gérer et maximiser la valeur En vous joignant à notre équipe d'évaluation et de modélisation, vous apprendrez à soutenir les dirigeants financiers et les chefs d'entreprise à prendre des décisions stratégiques complexes en matière d'investissement, à analyser la performance de l'entreprise, à élaborer des plans d'affaires financiers et à quantifier le succès des ententes de fusion-acquisition et de création de valeur. Nous apportons à nos clients des connaissances et une expérience approfondies en finance d'entreprise, associées à une expertise en évaluation et à des capacités de modélisation financière. Comment faire un impact\n• Travaillez sur une variété de missions pour certaines entreprises et organisations les plus emblématiques de Suisse, depuis les grandes multinationales jusqu'aux entreprises à forte croissance dans toute une gamme d'industries.\n• Vous élaborerez des modèles financiers sur mesure pour évaluer les investissements stratégiques et les questions financières avec des analyses quantitatives, des études de marché et des données.\n• Fournir un soutien dans l'évaluation des entreprises et des actifs incorporels (comme les marques, les relations avec les clients, les portefeuilles de PI, etc.) pour les fusions et acquisitions, l'appui aux litiges, le règlement des différends, l'information financière, la répartition des prix d'achat, la restructuration et les conseils financiers.\n• Effectuer des recherches et des analyses sur divers secteurs et industries et préparer des analyses financières et économiques sur les entreprises clientes, les transactions comparables et les entreprises publiques utilisant les bases de données Deloitte et d'autres informations accessibles au public\n• Ébauche de rapports et de documents de présentation pour les interactions avec les intervenants à fort impact et les engagements des clients. Ce que vous apportez pour réussir\n• Vous êtes curieux, analytique et désireux de comprendre comment les entreprises créent de la valeur.\n• Vous aimez résoudre des problèmes complexes avec des chiffres, avoir une grande attention au détail, communiquer clairement et prendre la fierté de produire un travail de haute qualité.\n• Vous êtes organisé, résilient et proactif, et vous prospèrez dans un environnement collaboratif et rapide.\n• Vous êtes un jeune maître diplômé ou un étudiant de haute performance sur le point de terminer un diplôme en finance, comptabilité, économie, affaires, mathématiques, ou l'ingénierie, avec une compréhension fondamentale et une passion pour la finance d'entreprise, M & A, analyse quantitative, construire la modélisation économique et financière, et évaluer les entreprises et les actifs.\n• Les stages précédents ou l'expérience de travail au sein de M&A, Finance ou Consulting sont fortement préférés.\n• Vous parlez couramment l'anglais, à la fois écrit et parlé; le français est un fort avantage. Vous êtes confiant en utilisant Excel et PowerPoint.\n• Les stagiaires de haut niveau seront considérés pour un poste permanent basé sur le rendement pendant le stage et les besoins en affaires. Votre équipe Nous sommes une pratique d'évaluation et de modélisation hautement stratégique et axée sur les conseils, qui connaît une forte croissance sur le marché suisse. Notre équipe est diversifiée, multinationale et entrepreneuriale, divisée entre Zurich et Genève. Une carrière au sein de notre équipe Évaluation & Modélisation vous équipera avec des compétences et des expériences de pointe sur le marché, et soutiendra votre développement avec des programmes complets de mentorat et de formation interne et externe. Rencontrer nos gens Vous voulez en savoir plus sur ce que c'est vraiment de travailler chez Deloitte ? Entendre directement de notre équipe SRT: Rencontrez Katrin: Une semaine dans la vie d'un manager, https://www.linkedin.com/feed/update/urn:li:share:7389284879164887040 Avantages pour vous Nous croyons en plus que le travail – nous sommes engagés à créer des expériences significatives et inclusives où vous pouvez prospérer, tant personnellement que professionnellement. Des arrangements de travail flexibles et de l'apprentissage continu au soutien complet du bien-être et aux occasions d'avoir un impact social, nous investissons pour vous aider à grandir. Explorez notre pack complet d'avantages ici Carrières chez Deloitte Chez Deloitte, vos idées créent un impact et un changement significatif pour nos clients, nos gens et notre société. Votre expertise unique, votre expérience et votre perspective nous aident à trouver de nouvelles façons de relever les défis les plus complexes afin que nous puissions améliorer l'avenir de nos travaux. Avec plus de 460'000 employés dans le monde, Deloitte est la plus grande entreprise de services professionnels au monde, avec des bureaux dans plus de 150 pays. En Suisse, nous fournissons une large gamme de services intégrés dans les domaines de l'audit et de l'assurance, de la fiscalité et du droit, de la stratégie, du risque et des transactions, et de la technologie et de la transformation. Avec environ 2 500 employés sur six sites, nous servons des entreprises et des organisations de toutes tailles dans chaque secteur industriel. Expérimentez des opportunités infinies de croissance professionnelle, où vous pouvez apporter votre esprit d'entreprise tout en conseillant des organisations de haut niveau sur des projets interdisciplinaires de pointe dans un environnement mondial. Rejoignez une culture collaborative où vous pourrez travailler avec souplesse aux côtés de collègues talentueux et inspirants de plus de 70 nationalités. Nous recherchons des personnes qui abordent les défis avec curiosité et souplesse, qui apportent un esprit de collaboration et une attitude de candeur, et qui souhaitent développer leur carrière dans un environnement dynamique et rapide. Ensemble, on progresse. Vous voulez en savoir plus sur les opportunités chez Deloitte? Visitez www.apply.deloitte.ch Comment faire une demande Prêt à faire un impact? Postulez ! Nous avons hâte de vous entendre. S'il vous plaît cliquez sur l'application maintenant pour soumettre une demande complète, y compris CV, lettre de motivation, références et certificats de diplôme. À quoi s'attendre : Découvrez notre processus de recrutement et lisez les conseils de nos recruteurs qui vous aident à mieux vous préparer. Ce n'est pas le bon choix ? Rejoignez notre communauté de talents Si vous êtes intéressé par Deloitte mais n'avez pas encore trouvé l'opportunité parfaite, nous aimerions rester en contact. Rejoignez notre communauté Talent pour recevoir des alertes d'emploi personnalisées, des informations exclusives sur nos activités et des invitations à des événements de réseautage. Inscrivez-vous à notre communauté de talents Si vous avez des questions, contactez Lucrezia à talent@deloitte.ch *Nous considérons tous les candidats qualifiés pour un emploi indépendamment de la race, de l'origine ethnique, des croyances religieuses, du sexe, de l'orientation sexuelle, de l'identité de genre, de l'origine nationale, de l'âge ou du handicap, conformément à la loi applicable. Les recherches montrent que les femmes sont moins susceptibles de postuler pour des rôles à moins qu'elles ne correspondent à tous les critères ; ne vous retenez pas – postulez aujourd'hui. Nous n'acceptons pas les candidatures des agences de recrutement pour ce poste. © 2026. Pour toute information, veuillez contacter Deloitte AG. Tous droits réservés. Deloitte AG est un employeur de l'égalité des chances. Référence de la demande: 26018"
-      },
-      "location": "Geneva",
-      "canton": "GE",
-      "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Intern-Valuation-Modelling/26018",
-      "source": "Deloitte Dedicated Parser (Avature)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.063Z",
-      "addressLocality": "Geneva",
-      "addressRegion": "GE",
-      "streetAddress": "Geneva",
-      "postalCode": "1204",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Consulenza",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "intern",
-      "sector": "Consulenza, revisione e servizi professionali (Big Four)",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-14",
-      "postedDate": "2026-12-14",
-      "postingDateSource": "reported",
-      "applyUrl": "https://apply.deloitte.ch/CHCareers/JobDetail/Intern-Valuation-Modelling/26018",
-      "jobReqId": "26018",
-      "hiringOrganizationName": "Deloitte",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "intern-valuation-modelling-deloitte-geneva"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "intern-valuation-modelling-deloitte-geneva"
-        ],
-        "de": [
-          "intern-valuation-modelling-deloitte-geneva"
-        ],
-        "fr": [
-          "intern-valuation-modelling-deloitte-geneva"
-        ]
-      },
-      "firstSeenAt": "2026-12-16T21:22:11.353Z",
-      "salaryMin": 34500,
-      "salaryMax": 54000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 34500,
-          "maxValue": 54000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T22:48:33.063Z",
+      "validThrough": "2027-03-14T10:44:11.469Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4189,7 +4104,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Intern-M-A-Transaction-Services-Zurich/25774",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.061Z",
+      "crawledAt": "2026-12-24T10:44:11.467Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -4240,7 +4155,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-18T22:48:33.061Z",
+      "validThrough": "2027-02-18T10:44:11.467Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4274,7 +4189,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Intern-Forensic-Financial-Crime-Analytics-Technology-Zurich/25781",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.060Z",
+      "crawledAt": "2026-12-24T10:44:11.466Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -4311,7 +4226,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-18T22:48:33.060Z",
+      "validThrough": "2027-02-18T10:44:11.466Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4345,7 +4260,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Intern-Forensic-Financial-Crime-Analytics-Technology-Geneva/25780",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.058Z",
+      "crawledAt": "2026-12-24T10:44:11.464Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "streetAddress": "Geneva",
@@ -4382,7 +4297,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T22:48:33.058Z",
+      "validThrough": "2027-02-18T10:44:11.464Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4416,7 +4331,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Intern-Customer-Experience-Digital-Product-Deloitte-Digital/25864",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.057Z",
+      "crawledAt": "2026-12-24T10:44:11.463Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -4453,7 +4368,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T22:48:33.057Z",
+      "validThrough": "2027-02-21T10:44:11.463Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4487,7 +4402,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Intern-Business-Tax-Financial-Services-Industries-Tax-Legal/25785",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.055Z",
+      "crawledAt": "2026-12-24T10:44:11.461Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -4524,7 +4439,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-16T22:48:33.055Z",
+      "validThrough": "2027-02-16T10:44:11.461Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4558,7 +4473,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Intern-Technology-Strategy-Transformation/23913",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.054Z",
+      "crawledAt": "2026-12-24T10:44:11.460Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "streetAddress": "Geneva",
@@ -4700,7 +4615,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:33.054Z",
+      "validThrough": "2027-01-23T10:44:11.460Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4734,7 +4649,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Ethical-Hacker-Penetration-Tester-Cyber-Risk-Services/19125",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.052Z",
+      "crawledAt": "2026-12-24T10:44:11.458Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "streetAddress": "Geneva",
@@ -4774,21 +4689,21 @@
         "ethical-hacker-penetration-tester-cyber-risk-services-deloitte-geneva"
       ],
       "firstSeenAt": "2026-07-04T10:47:03.238Z",
-      "salaryMin": 63000,
-      "salaryMax": 107500,
+      "salaryMin": 75500,
+      "salaryMax": 130500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 63000,
-          "maxValue": 107500,
+          "minValue": 75500,
+          "maxValue": 130500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:33.052Z",
+      "validThrough": "2027-01-23T10:44:11.458Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4822,7 +4737,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Cyber-Strategy-Transformation-Manager-Technology-Transformation/25370",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.050Z",
+      "crawledAt": "2026-12-24T10:44:11.456Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "streetAddress": "Geneva",
@@ -4856,21 +4771,21 @@
         ]
       },
       "firstSeenAt": "2026-10-05T09:19:41.977Z",
-      "salaryMin": 97500,
-      "salaryMax": 165500,
+      "salaryMin": 75500,
+      "salaryMax": 130500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 165500,
+          "minValue": 75500,
+          "maxValue": 130500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:33.050Z",
+      "validThrough": "2027-01-23T10:44:11.456Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4904,7 +4819,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Cyber-Detect-Respond-Advisor-Senior-Consultant-Manager/24739",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.049Z",
+      "crawledAt": "2026-12-24T10:44:11.455Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -4928,7 +4843,7 @@
       "requirementsByLocale": {},
       "firstSeenAt": "2026-09-02T13:38:12.467Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -4936,12 +4851,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:48:33.049Z",
+      "validThrough": "2027-01-23T10:44:11.455Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4975,7 +4890,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Crisis-Resilience-Manager-Cyber-Risk-Services/19091",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.047Z",
+      "crawledAt": "2026-12-24T10:44:11.452Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -5012,21 +4927,21 @@
         ]
       },
       "firstSeenAt": "2026-07-04T10:47:03.235Z",
-      "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 121500,
-          "maxValue": 206500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:48:33.047Z",
+      "validThrough": "2027-01-23T10:44:11.452Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5060,7 +4975,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Consultant-Business-Tax-Financial-Services-Industries-Tax-Legal/23428",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.045Z",
+      "crawledAt": "2026-12-24T10:44:11.451Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -5105,7 +5020,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:48:33.045Z",
+      "validThrough": "2027-01-23T10:44:11.451Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5139,7 +5054,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Consultant-Customer-Experience-Digital-Product-Deloitte-Digital/25865",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.044Z",
+      "crawledAt": "2026-12-24T10:44:11.449Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -5170,21 +5085,21 @@
         ]
       },
       "firstSeenAt": "2026-12-04T21:17:57.166Z",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 134500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T22:48:33.044Z",
+      "validThrough": "2027-03-04T10:44:11.449Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5218,7 +5133,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Business-Analyst-Consultant-Technology-Strategy-Transformation/23912",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.042Z",
+      "crawledAt": "2026-12-24T10:44:11.447Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "streetAddress": "Geneva",
@@ -5255,21 +5170,21 @@
         ]
       },
       "firstSeenAt": "2026-07-04T10:47:03.229Z",
-      "salaryMin": 63000,
-      "salaryMax": 107500,
+      "salaryMin": 75500,
+      "salaryMax": 130500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 63000,
-          "maxValue": 107500,
+          "minValue": 75500,
+          "maxValue": 130500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:33.042Z",
+      "validThrough": "2027-01-23T10:44:11.447Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5303,7 +5218,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Business-Analyst-Consultant-Insurance-Innovation-Transformation/19154",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.041Z",
+      "crawledAt": "2026-12-24T10:44:11.446Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -5334,21 +5249,21 @@
         ]
       },
       "firstSeenAt": "2026-07-04T10:47:03.228Z",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 134500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:48:33.041Z",
+      "validThrough": "2027-01-23T10:44:11.446Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5382,7 +5297,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Business-Analyst-Consultant-Artificial-Intelligence-Data-Data-Management-Data-Platforms-focus/23622",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.039Z",
+      "crawledAt": "2026-12-24T10:44:11.444Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "streetAddress": "Geneva",
@@ -5419,21 +5334,21 @@
         ]
       },
       "firstSeenAt": "2026-11-02T21:27:54.792Z",
-      "salaryMin": 63000,
-      "salaryMax": 107500,
+      "salaryMin": 75500,
+      "salaryMax": 130500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 63000,
-          "maxValue": 107500,
+          "minValue": 75500,
+          "maxValue": 130500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:33.039Z",
+      "validThrough": "2027-01-23T10:44:11.444Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5467,7 +5382,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Business-Analyst-Consultant-in-Cyber-Security-Technology-Transformation/25070",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.037Z",
+      "crawledAt": "2026-12-24T10:44:11.442Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -5504,21 +5419,21 @@
         ]
       },
       "firstSeenAt": "2026-09-11T13:35:27.575Z",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 134500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:48:33.037Z",
+      "validThrough": "2027-01-23T10:44:11.442Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5552,7 +5467,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Business-Analyst-Consultant-f-r-Cyber-Security-Technology-Transformation/25014",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:33.035Z",
+      "crawledAt": "2026-12-24T10:44:11.440Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -5587,21 +5502,21 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-09-09T13:47:38.756Z",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 134500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:48:33.035Z",
+      "validThrough": "2027-01-23T10:44:11.440Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5635,7 +5550,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Business-Analyst-Consultant-Artificial-Intelligence-Data-AI-Insights/23940",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.033Z",
+      "crawledAt": "2026-12-24T10:44:11.439Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "streetAddress": "Geneva",
@@ -5672,21 +5587,21 @@
         ]
       },
       "firstSeenAt": "2026-07-07T22:25:19.124Z",
-      "salaryMin": 63000,
-      "salaryMax": 107500,
+      "salaryMin": 75500,
+      "salaryMax": 130500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 63000,
-          "maxValue": 107500,
+          "minValue": 75500,
+          "maxValue": 130500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:33.033Z",
+      "validThrough": "2027-01-23T10:44:11.439Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5720,7 +5635,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Assistant-2-Senior-Assurance-Controls-Assurance/21275",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.031Z",
+      "crawledAt": "2026-12-24T10:44:11.437Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "streetAddress": "Geneva",
@@ -5754,21 +5669,21 @@
         ]
       },
       "firstSeenAt": "2026-07-04T10:47:03.222Z",
-      "salaryMin": 174500,
-      "salaryMax": 306000,
+      "salaryMin": 141500,
+      "salaryMax": 300500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 174500,
-          "maxValue": 306000,
+          "minValue": 141500,
+          "maxValue": 300500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:33.031Z",
+      "validThrough": "2027-01-23T10:44:11.437Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5802,7 +5717,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Manager-Swiss-Payroll-Advisory-Tax-Legal/24121",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.030Z",
+      "crawledAt": "2026-12-24T10:44:11.435Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "streetAddress": "Geneva",
@@ -5853,7 +5768,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:33.030Z",
+      "validThrough": "2027-01-23T10:44:11.435Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5887,7 +5802,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Manager-National-Tax-Office-Tax-Legal/25706",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.028Z",
+      "crawledAt": "2026-12-24T10:44:11.434Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -5938,7 +5853,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-04T22:48:33.028Z",
+      "validThrough": "2027-02-04T10:44:11.434Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5972,7 +5887,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Manager-Mehrwertsteuerberatung/19508",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:48:33.026Z",
+      "crawledAt": "2026-12-24T10:44:11.432Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -6023,7 +5938,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:48:33.026Z",
+      "validThrough": "2027-01-23T10:44:11.432Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6057,7 +5972,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Manager-Business-Tax-Advisory-Tax-Legal/25581",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.024Z",
+      "crawledAt": "2026-12-24T10:44:11.430Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "streetAddress": "Geneva",
@@ -6094,7 +6009,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:33.024Z",
+      "validThrough": "2027-01-23T10:44:11.430Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6128,7 +6043,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Manager-SAP-Consulting/19022",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.022Z",
+      "crawledAt": "2026-12-24T10:44:11.428Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -6152,7 +6067,7 @@
       "requirementsByLocale": {},
       "firstSeenAt": "2026-07-04T10:47:03.219Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -6160,12 +6075,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:48:33.022Z",
+      "validThrough": "2027-01-23T10:44:11.428Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6199,7 +6114,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Manager-SAP-AI-Transformation-SAP-OTC/25874",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.021Z",
+      "crawledAt": "2026-12-24T10:44:11.427Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -6234,7 +6149,7 @@
       },
       "firstSeenAt": "2026-11-26T21:24:10.283Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -6242,12 +6157,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T22:48:33.021Z",
+      "validThrough": "2027-02-21T10:44:11.427Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6281,7 +6196,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Manager-Business-Tax-Financial-Services-Industries-Tax-Legal/23429",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.018Z",
+      "crawledAt": "2026-12-24T10:44:11.424Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -6332,7 +6247,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:48:33.018Z",
+      "validThrough": "2027-01-23T10:44:11.424Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6366,7 +6281,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Consultant-IT-Architecture-Technology-Strategy-Transformation/20229",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.017Z",
+      "crawledAt": "2026-12-24T10:44:11.422Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Pfingstweidstrasse 11",
@@ -6398,7 +6313,7 @@
       },
       "firstSeenAt": "2026-07-04T10:47:03.214Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -6406,12 +6321,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:48:33.017Z",
+      "validThrough": "2027-01-23T10:44:11.422Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6445,7 +6360,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-Consultant-Technology-Risk-Advisory-SAP-Security-and-Authorizations/25322",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.014Z",
+      "crawledAt": "2026-12-24T10:44:11.420Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "streetAddress": "Geneva",
@@ -6469,7 +6384,7 @@
       "requirementsByLocale": {},
       "firstSeenAt": "2026-10-01T09:16:28.976Z",
       "salaryMin": 97500,
-      "salaryMax": 165500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -6477,12 +6392,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 97500,
-          "maxValue": 165500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:48:33.014Z",
+      "validThrough": "2027-01-23T10:44:11.420Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6516,7 +6431,7 @@
       "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Senior-AI-and-cloud-Security-Consultant-Technology-Transformation/25890",
       "source": "Deloitte Dedicated Parser (Avature)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:48:33.011Z",
+      "crawledAt": "2026-12-24T10:44:11.416Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "streetAddress": "Geneva",
@@ -6548,7 +6463,7 @@
       },
       "firstSeenAt": "2026-11-26T21:24:10.275Z",
       "salaryMin": 97500,
-      "salaryMax": 165500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -6556,13 +6471,100 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 97500,
-          "maxValue": 165500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T22:48:33.011Z",
+      "validThrough": "2027-02-24T10:44:11.416Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "deloitte-f684b2763c1a",
+      "slug": "tirocinante-valuation-modelling-deloitte-geneva",
+      "slugByLocale": {
+        "it": "tirocinante-valuation-modelling-deloitte-geneva",
+        "en": "intern-valuation-modelling-deloitte-geneva",
+        "de": "praktikant-valuation-modelling-deloitte-geneva",
+        "fr": "stagiaire-valuation-modelling-deloitte-geneva"
+      },
+      "company": "Deloitte",
+      "companyKey": "deloitte",
+      "companyDomain": "deloitte.ch",
+      "title": "Intern – Valuation & Modelling",
+      "titleByLocale": {
+        "it": "Tirocinante – Valuation & Modelling",
+        "en": "Intern – Valuation & Modelling",
+        "de": "Praktikant – Valuation & Modelling",
+        "fr": "Stagiaire – Valuation & Modelling"
+      },
+      "description": "Location: Geneva Work Pattern Percentage: 80–100% Start date: ongoing Helping our clients to measure, manage, and maximise value By joining our Valuation and Modeling team, you will learn how to support finance and corporate leaders make complex strategic investment decisions, analyse enterprise performance, develop financial business plans, and quantify the success of M&A deals and value creation initiatives. We bring in-depth corporate finance knowledge and experience, coupled with valuation expertise and financial modeling capabilities, to our clients’ most complex transactions, transformations, and corporate events around the globe. How you can make an impact\n• Work across a variety of assignments for some of Switzerland’s most iconic companies and organisations, from leading multinational firms through to high growth scale up businesses across a range of industries.\n• You will build bespoke financial models to assess strategic investment and financial issues with quantitative analysis, market research and data-driven insights.\n• Provide support in the valuation of businesses and intangible assets (such as brands, customer relationships, IP portfolios, etc.) for mergers and acquisitions, litigation support, dispute resolution, financial reporting, purchase price allocation, restructuring, and financial advisory.\n• Perform research and analysis on various sectors and industries and prepare financial and economic analyses on client companies, comparable transactions and public companies using Deloitte databases and other publicly available information\n• Draft reports and presentation materials for high impact stakeholder interactions and client engagements. What you bring to succeed\n• You are curious, analytical and keen to understand how businesses create value.\n• You enjoy solving complex problems with numbers, have a high attention to detail, communicate clearly and take pride in producing high-quality work.\n• You are organised, resilient and proactive, and you thrive in a collaborative, fast-paced environment.\n• You’re a recent master’s graduate or a high performing student about to complete a degree in finance, accounting, economics, business, mathematics, or engineering, with foundational understanding and a passion for corporate finance, M&A, quantitative analysis, building economic and financial modeling, and valuation businesses and assets.\n• Previous internships or work experience within M&A, Finance, or Consulting are strongly preferred.\n• You are fluent in English, both written and spoken; French is a strong advantage. You are confident using Excel and PowerPoint.\n• High performing trainees will be considered for a permanent position based on performance during the internship and business need. Your team We are a highly strategic, advisory-driven Valuation & Modelling practice, experiencing strong growth within the Swiss market. Our team is diverse, multinational, and entrepreneurial, split between Zurich and Geneva. A career within our Valuation & Modelling team will equip you with market-leading skills and experiences, and support your development with comprehensive mentoring and internal and external training programmes. Meet our people Want to learn more about what it's really like to work at Deloitte? Hear directly from our SRT team: Meet Kathrin: A week in the life of a manager, https://www.linkedin.com/feed/update/urn:li:share:7389284879164887040 Benefits for you We believe in more than just work – we're committed to creating meaningful, inclusive experiences where you can thrive, both personally and professionally. From flexible working arrangements and continuous learning to comprehensive well-being support and opportunities to make a social impact, we invest in helping you grow. Explore our full benefits package here Careers at Deloitte At Deloitte, your ideas create impact and spark meaningful change for our clients, people and society. Your unique expertise, background, and perspective help us find new ways into the most complex challenges so we can brighten the futures of those our work affects. With more than 460’000 employees globally, Deloitte is the largest professional services firm in the world, with offices in more than 150 countries. In Switzerland, we provide a wide range of integrated services in the areas of Audit & Assurance, Tax & Legal, Strategy, Risk & Transactions, and Technology & Transformation. With around 2,500 employees at six locations, we serve companies and organizations of all sizes in every industry sector. ​Experience endless opportunities for professional growth, where you can bring in your entrepreneurial spirit while advising top-tier organizations on cutting-edge interdisciplinary projects within a global environment. ​ Join a collaborative culture where you can work flexibly alongside talented, inspiring colleagues from over 70 nationalities. We are looking for people who approach challenges with curiosity and flexibility; bring a collaborative mindset and a can-do attitude; and wish to grow their career in a dynamic and fast-paced environment.​ Together makes progress. Want to know more about opportunities at Deloitte? Visit www.apply.deloitte.ch How to apply Ready to make an impact? Apply now! We're looking forward to hearing from you. Please click on “apply now” to submit a complete application, including CV, cover letter, references and degree certificates. What to expect: Learn about our recruitment process and read tips from our recruiters that help you best prepare. Not quite the right fit? Join our Talent Community If you're interested in Deloitte but haven't found the perfect opportunity yet, we'd love to stay in touch. Join our Talent Community to receive personalized job alerts, exclusive insights into our business, and invitations to networking events. Register for our Talent Community If you have any questions, contact Lucrezia at talent@deloitte.ch *We consider all qualified applicants for employment regardless of race, ethnicity, religious beliefs, gender, sexual orientation, gender identity, national origin, age or disability, in accordance with applicable law. Research shows that women are less likely to apply for roles unless they match all the criteria; don’t hold yourself back – apply today. We do not accept applications from recruitment agencies for this position. © 2026. For information, contact Deloitte AG. All rights reserved. Deloitte AG is an equal opportunities employer. Requisition reference: 26018",
+      "descriptionByLocale": {
+        "it": "Luogo: Geneva Work Pattern Percentage: 80–100% Data di inizio: in corso Aiutare i nostri clienti a misurare, gestire e massimizzare il valore Unendo il nostro team Valuation and Modeling, imparerai a sostenere la finanza e i leader aziendali prendono decisioni di investimento strategiche complesse, analizzano le prestazioni aziendali, sviluppano piani di business finanziari e quantificano il successo di M&A offerte e iniziative di creazione di valore. Portiamo conoscenze ed esperienze di finanza aziendale approfondite, insieme a competenze di valutazione e capacità di modellazione finanziaria, alle transazioni, trasformazioni e eventi aziendali più complessi dei nostri clienti in tutto il mondo. Come si può fare un impatto\n• Lavorare in una varietà di incarichi per alcune delle aziende e organizzazioni più iconiche della Svizzera, dalle aziende multinazionali leader fino alle imprese ad alta crescita su scala in una gamma di settori.\n• Costruirete modelli finanziari su misura per valutare gli investimenti strategici e le questioni finanziarie con analisi quantitative, ricerche di mercato e approfondimenti basati sui dati.\n• Fornire supporto nella valutazione delle imprese e dei beni immateriali (come marchi, relazioni con i clienti, portafogli IP, ecc.) per fusioni e acquisizioni, supporto contenzioso, risoluzione delle controversie, rendicontazione finanziaria, allocazione dei prezzi di acquisto, ristrutturazione e consulenza finanziaria.\n• Eseguire la ricerca e l'analisi su vari settori e settori e preparare analisi finanziarie ed economiche sulle aziende clienti, transazioni comparabili e società pubbliche utilizzando database Deloitte e altre informazioni pubblicamente disponibili\n• Progetti di report e materiali di presentazione per le interazioni degli stakeholder ad alto impatto e gli impegni dei clienti. Che cosa porti al successo\n• Siete curiosi, analitici e desiderosi di capire come le imprese creano valore.\n• Ti piace risolvere problemi complessi con i numeri, avere un'alta attenzione ai dettagli, comunicare con chiarezza e orgoglio di produrre lavoro di alta qualità.\n• Siete organizzati, resilienti e proattivi, e prosperate in un ambiente collaborativo e veloce.\n• Sei un laureato di recente master o uno studente ad alto rendimento che sta per completare una laurea in finanza, contabilità, economia, affari, matematica, o ingegneria, con la comprensione fondamentale e una passione per la finanza aziendale, M&A, analisi quantitativa, costruzione di modellistica economica e finanziaria, e le imprese di valutazione e attività.\n• Gli stage precedenti o l'esperienza lavorativa all'interno di M&A, Finance o Consulting sono fortemente preferiti.\n• Siete fluenti in inglese, sia scritto che parlato; il francese è un forte vantaggio. Sei sicuro di utilizzare Excel e PowerPoint.\n• I tirocinanti ad alte prestazioni saranno considerati per una posizione permanente basata sulle prestazioni durante lo stage e le esigenze aziendali. Il vostro team Siamo una pratica di Valuation & Modelling altamente strategica e orientata alla consulenza, con una forte crescita nel mercato svizzero. Il nostro team è diversificato, multinazionale e imprenditoriale, diviso tra Zurigo e Ginevra. Una carriera all'interno del nostro team Valuation & Modelling ti fornirà competenze ed esperienze leader di mercato, e supporta il tuo sviluppo con programmi di mentoring completi e di formazione interna ed esterna. Conosci la nostra gente Vuoi saperne di più su cosa è davvero come lavorare a Deloitte? Ascolta direttamente dal nostro team SRT: Meet Kathrin: Una settimana nella vita di un manager, https://www.linkedin.com/feed/update/urn:li:share:7389284879164887040 Vantaggi per voi Crediamo in più di un semplice lavoro – ci impegniamo a creare esperienze significative e comprensive in cui puoi prosperare, sia personalmente che professionalmente. Dal sistema di lavoro flessibile e dall'apprendimento continuo al supporto completo del benessere e alle opportunità per avere un impatto sociale, investiamo nell'aiutarti a crescere. Scopri il nostro pacchetto completo benefici qui Careers a Deloitte A Deloitte, le tue idee creano impatto e scintilla cambiamento significativo per i nostri clienti, persone e società. La vostra esperienza unica, il background e la prospettiva ci aiutano a trovare nuovi modi nelle sfide più complesse in modo da poter illuminare i futuri di quelli che il nostro lavoro colpisce. Con oltre 460’000 dipendenti a livello mondiale, Deloitte è la più grande azienda di servizi professionali al mondo, con uffici in oltre 150 paesi. In Svizzera, offriamo una vasta gamma di servizi integrati nei settori Audit & Assurance, Tax & Legal, Strategy, Risk & Transactions e Technology & Transformation. Con circa 2.500 dipendenti in sei sedi, serviamo aziende e organizzazioni di tutte le dimensioni in ogni settore industriale. Sperimenta infinite opportunità di crescita professionale, dove puoi portare il tuo spirito imprenditoriale, consigliando organizzazioni di alto livello su progetti interdisciplinari all'avanguardia all'interno di un ambiente globale. Unisciti a una cultura collaborativa in cui puoi lavorare in modo flessibile insieme a colleghi di talento e ispiranti di oltre 70 nazionalità. Siamo alla ricerca di persone che si avvicinano alle sfide con curiosità e flessibilità; portare una mentalità collaborativa e un atteggiamento in grado di fare; e desiderano crescere la loro carriera in un ambiente dinamico e veloce. Insieme fa progressi. Vuoi saperne di più sulle opportunità a Deloitte? Visita www.apply.deloitte.ch Come applicare Pronto per fare un impatto? Applica subito! Non vediamo l'ora di sentirti. Si prega di fare clic su “applica ora” per presentare una domanda completa, tra cui CV, lettera di copertura, riferimenti e certificati di laurea. Cosa aspettarsi: Scopri il nostro processo di reclutamento e leggi consigli dai nostri reclutatori che ti aiutano a prepararti al meglio. Non e' abbastanza adatto? Unisciti alla nostra comunità Talent Se siete interessati a Deloitte ma non avete ancora trovato l'opportunità perfetta, ci piacerebbe rimanere in contatto. Unisciti alla nostra Talent Community per ricevere avvisi di lavoro personalizzati, informazioni esclusive sul nostro business e inviti agli eventi di networking. Registrati per la nostra comunità Talent Se hai domande, contatta Lucrezia all'indirizzo talent@deloitte.ch * Consideriamo tutti i candidati qualificati per l'occupazione indipendentemente da razza, etnia, credenze religiose, sesso, orientamento sessuale, identità di genere, origine nazionale, età o disabilità, in conformità con la legge applicabile. La ricerca mostra che le donne sono meno propensi a candidarsi per i ruoli a meno che non corrispondano a tutti i criteri; non trattenetevi indietro – applicare oggi. Non accettiamo richieste da agenzie di reclutamento per questa posizione. © 2026. Per informazioni, contattare Deloitte AG. Tutti i diritti riservati. Deloitte AG è un datore di lavoro pari opportunità. Referenza delle richieste: 26018",
+        "en": "Location: Geneva Work Pattern Percentage: 80–100% Start date: ongoing Helping our clients to measure, manage, and maximise value By joining our Valuation and Modeling team, you will learn how to support finance and corporate leaders make complex strategic investment decisions, analyse enterprise performance, develop financial business plans, and quantify the success of M&A deals and value creation initiatives. We bring in-depth corporate finance knowledge and experience, coupled with valuation expertise and financial modeling capabilities, to our clients’ most complex transactions, transformations, and corporate events around the globe. How you can make an impact\n• Work across a variety of assignments for some of Switzerland’s most iconic companies and organisations, from leading multinational firms through to high growth scale up businesses across a range of industries.\n• You will build bespoke financial models to assess strategic investment and financial issues with quantitative analysis, market research and data-driven insights.\n• Provide support in the valuation of businesses and intangible assets (such as brands, customer relationships, IP portfolios, etc.) for mergers and acquisitions, litigation support, dispute resolution, financial reporting, purchase price allocation, restructuring, and financial advisory.\n• Perform research and analysis on various sectors and industries and prepare financial and economic analyses on client companies, comparable transactions and public companies using Deloitte databases and other publicly available information\n• Draft reports and presentation materials for high impact stakeholder interactions and client engagements. What you bring to succeed\n• You are curious, analytical and keen to understand how businesses create value.\n• You enjoy solving complex problems with numbers, have a high attention to detail, communicate clearly and take pride in producing high-quality work.\n• You are organised, resilient and proactive, and you thrive in a collaborative, fast-paced environment.\n• You’re a recent master’s graduate or a high performing student about to complete a degree in finance, accounting, economics, business, mathematics, or engineering, with foundational understanding and a passion for corporate finance, M&A, quantitative analysis, building economic and financial modeling, and valuation businesses and assets.\n• Previous internships or work experience within M&A, Finance, or Consulting are strongly preferred.\n• You are fluent in English, both written and spoken; French is a strong advantage. You are confident using Excel and PowerPoint.\n• High performing trainees will be considered for a permanent position based on performance during the internship and business need. Your team We are a highly strategic, advisory-driven Valuation & Modelling practice, experiencing strong growth within the Swiss market. Our team is diverse, multinational, and entrepreneurial, split between Zurich and Geneva. A career within our Valuation & Modelling team will equip you with market-leading skills and experiences, and support your development with comprehensive mentoring and internal and external training programmes. Meet our people Want to learn more about what it's really like to work at Deloitte? Hear directly from our SRT team: Meet Kathrin: A week in the life of a manager, https://www.linkedin.com/feed/update/urn:li:share:7389284879164887040 Benefits for you We believe in more than just work – we're committed to creating meaningful, inclusive experiences where you can thrive, both personally and professionally. From flexible working arrangements and continuous learning to comprehensive well-being support and opportunities to make a social impact, we invest in helping you grow. Explore our full benefits package here Careers at Deloitte At Deloitte, your ideas create impact and spark meaningful change for our clients, people and society. Your unique expertise, background, and perspective help us find new ways into the most complex challenges so we can brighten the futures of those our work affects. With more than 460’000 employees globally, Deloitte is the largest professional services firm in the world, with offices in more than 150 countries. In Switzerland, we provide a wide range of integrated services in the areas of Audit & Assurance, Tax & Legal, Strategy, Risk & Transactions, and Technology & Transformation. With around 2,500 employees at six locations, we serve companies and organizations of all sizes in every industry sector. ​Experience endless opportunities for professional growth, where you can bring in your entrepreneurial spirit while advising top-tier organizations on cutting-edge interdisciplinary projects within a global environment. ​ Join a collaborative culture where you can work flexibly alongside talented, inspiring colleagues from over 70 nationalities. We are looking for people who approach challenges with curiosity and flexibility; bring a collaborative mindset and a can-do attitude; and wish to grow their career in a dynamic and fast-paced environment.​ Together makes progress. Want to know more about opportunities at Deloitte? Visit www.apply.deloitte.ch How to apply Ready to make an impact? Apply now! We're looking forward to hearing from you. Please click on “apply now” to submit a complete application, including CV, cover letter, references and degree certificates. What to expect: Learn about our recruitment process and read tips from our recruiters that help you best prepare. Not quite the right fit? Join our Talent Community If you're interested in Deloitte but haven't found the perfect opportunity yet, we'd love to stay in touch. Join our Talent Community to receive personalized job alerts, exclusive insights into our business, and invitations to networking events. Register for our Talent Community If you have any questions, contact Lucrezia at talent@deloitte.ch *We consider all qualified applicants for employment regardless of race, ethnicity, religious beliefs, gender, sexual orientation, gender identity, national origin, age or disability, in accordance with applicable law. Research shows that women are less likely to apply for roles unless they match all the criteria; don’t hold yourself back – apply today. We do not accept applications from recruitment agencies for this position. © 2026. For information, contact Deloitte AG. All rights reserved. Deloitte AG is an equal opportunities employer. Requisition reference: 26018",
+        "de": "Standort: Genfer Arbeitsmuster Prozentsatz: 80-100% Startdatum: fortlaufende Unterstützung unserer Kunden bei der Messung, Verwaltung und Maximierung des Werts Durch den Beitritt zu unserem Bewertungs- und Modellierungsteam erfahren Sie, wie Sie Finanz- und Unternehmensleiter dabei unterstützen, komplexe strategische Investitionsentscheidungen zu treffen, die Unternehmensleistung zu analysieren, Finanzgeschäftspläne zu entwickeln und den Erfolg von M & A-Deals und Wertschöpfungsinitiativen zu quantifizieren. Wir bringen fundiertes Wissen und Erfahrung im Bereich Corporate Finance, gepaart mit Bewertungskompetenz und Fähigkeiten zur Finanzmodellierung, in die komplexesten Transaktionen, Transformationen und Unternehmensereignisse unserer Kunden rund um den Globus ein. Wie Sie eine Wirkung erzielen können\n• Arbeiten Sie in einer Vielzahl von Aufgaben für einige der kultigsten Unternehmen und Organisationen der Schweiz, von führenden multinationalen Unternehmen bis hin zu wachstumsstarken Unternehmen in einer Reihe von Branchen.\n• Sie erstellen maßgeschneiderte Finanzmodelle, um strategische Anlage- und Finanzfragen mit quantitativen Analysen, Marktforschung und datengesteuerten Erkenntnissen zu bewerten.\n• Unterstützung bei der Bewertung von Unternehmen und immateriellen Vermögenswerten (wie Marken, Kundenbeziehungen, IP-Portfolios usw.) für Fusionen und Übernahmen, Prozessunterstützung, Streitbeilegung, Finanzberichterstattung, Kaufpreisallokation, Restrukturierung und Finanzberatung.\n• Führen Sie Recherchen und Analysen zu verschiedenen Sektoren und Branchen durch und erstellen Sie Finanz- und Wirtschaftsanalysen zu Kundenunternehmen, vergleichbaren Transaktionen und öffentlichen Unternehmen mithilfe von Deloitte-Datenbanken und anderen öffentlich zugänglichen Informationen\n• Berichtsentwürfe und Präsentationsmaterialien für einflussreiche Stakeholder-Interaktionen und Kundenbindungen. Was Sie zum Erfolg bringen\n• Sie sind neugierig, analytisch und möchten verstehen, wie Unternehmen Wert schaffen.\n• Sie genießen es, komplexe Probleme mit Zahlen zu lösen, haben eine hohe Liebe zum Detail, kommunizieren klar und sind stolz darauf, qualitativ hochwertige Arbeit zu produzieren.\n• Sie sind organisiert, widerstandsfähig und proaktiv und gedeihen in einer kollaborativen, schnelllebigen Umgebung.\n• Sie sind ein neuer Master-Absolvent oder ein leistungsstarker Student, der kurz davor steht, einen Abschluss in Finanzen, Rechnungswesen, Wirtschaft, Wirtschaft, Mathematik oder Ingenieurwesen zu machen, mit grundlegendem Verständnis und einer Leidenschaft für Unternehmensfinanzierung, M & A, quantitative Analyse, Aufbau von Wirtschafts- und Finanzmodellen und Bewertung von Unternehmen und Vermögenswerten.\n• Frühere Praktika oder Berufserfahrung in M & A, Finanzen oder Consulting werden stark bevorzugt.\n• Sie sprechen fließend Englisch, sowohl geschrieben als auch gesprochen; Französisch ist ein großer Vorteil. Sie sind zuversichtlich, mit Excel und PowerPoint.\n• Leistungsfähige Auszubildende werden für eine Festanstellung in Betracht gezogen, die auf der Leistung während des Praktikums und des Geschäftsbedarfs basiert. Ihr Team Wir sind eine hochstrategische, beratungsorientierte Valuation & Modeling Praxis, die ein starkes Wachstum auf dem Schweizer Markt erlebt. Unser Team ist vielfältig, multinational und unternehmerisch, aufgeteilt zwischen Zürich und Genf. Eine Karriere in unserem Valuation & Modeling-Team wird Sie mit marktführenden Fähigkeiten und Erfahrungen ausstatten und Ihre Entwicklung mit umfassendem Mentoring und internen und externen Schulungsprogrammen unterstützen. Möchten Sie mehr darüber erfahren, wie es wirklich ist, bei Deloitte zu arbeiten? Treffen Sie Kathrin: Eine Woche im Leben eines Managers, https://www.linkedin.com/feed/update/urn:li:share:7389284879164887040 Vorteile für Sie Wir glauben an mehr als nur Arbeit - wir setzen uns dafür ein, sinnvolle, integrative Erlebnisse zu schaffen, in denen Sie sowohl persönlich als auch beruflich gedeihen können. Von flexiblen Arbeitsvereinbarungen und kontinuierlichem Lernen bis hin zu umfassender Unterstützung des Wohlbefindens und Möglichkeiten, soziale Auswirkungen zu erzielen, investieren wir in die Unterstützung Ihres Wachstums. Entdecken Sie unser volles Leistungspaket hier Karriere bei Deloitte Bei Deloitte schaffen Ihre Ideen Wirkung und bewirken bedeutsame Veränderungen für unsere Kunden, Menschen und die Gesellschaft. Ihre einzigartige Expertise, Ihr Hintergrund und Ihre Perspektive helfen uns, neue Wege in die komplexesten Herausforderungen zu finden, damit wir die Zukunft derer, die unsere Arbeit beeinflusst, erhellen können. Mit mehr als 460.000 Mitarbeitern weltweit ist Deloitte das größte professionelle Dienstleistungsunternehmen der Welt mit Niederlassungen in mehr als 150 Ländern. In der Schweiz bieten wir eine breite Palette integrierter Dienstleistungen in den Bereichen Audit & Assurance, Tax & Legal, Strategy, Risk & Transactions und Technology & Transformation an. Mit rund 2.500 Mitarbeitern an sechs Standorten betreuen wir Unternehmen und Organisationen jeder Größe in allen Branchen. Erleben Sie endlose Möglichkeiten für berufliches Wachstum, in denen Sie Ihren Unternehmergeist einbringen und gleichzeitig erstklassige Organisationen bei interdisziplinären Projekten in einem globalen Umfeld beraten können. Treten Sie einer kollaborativen Kultur bei, in der Sie flexibel mit talentierten und inspirierenden Kollegen aus über 70 Nationalitäten zusammenarbeiten können. Wir suchen Menschen, die Herausforderungen mit Neugier und Flexibilität angehen, eine kollaborative Denkweise und eine Can-Do-Haltung mitbringen und ihre Karriere in einem dynamischen und schnelllebigen Umfeld ausbauen möchten. Gemeinsam macht es Fortschritte. Möchten Sie mehr über Möglichkeiten bei Deloitte erfahren? Siehe www.apply.deloitte.ch Wie kann man Ready anwenden, um eine Wirkung zu erzielen? Jetzt bewerben! Wir freuen uns darauf, von Ihnen zu hören. Bitte klicken Sie auf \"Jetzt bewerben\", um eine vollständige Bewerbung einzureichen, einschließlich Lebenslauf, Anschreiben, Referenzen und Abschlusszertifikate. Was Sie erwartet: Erfahren Sie mehr über unseren Rekrutierungsprozess und lesen Sie Tipps von unseren Recruitern, die Ihnen bei der besten Vorbereitung helfen. Nicht ganz richtig? Treten Sie unserer Talent Community bei Wenn Sie sich für Deloitte interessieren, aber noch nicht die perfekte Gelegenheit gefunden haben, bleiben wir gerne in Kontakt. Treten Sie unserer Talent Community bei, um personalisierte Stellenanzeigen, exklusive Einblicke in unser Geschäft und Einladungen zu Networking-Events zu erhalten. Registrieren Sie sich für unsere Talent Community Wenn Sie Fragen haben, kontaktieren Sie Lucrezia unter talent@deloitte.ch *Wir betrachten alle qualifizierten Bewerber für eine Beschäftigung unabhängig von Rasse, ethnischer Zugehörigkeit, religiöser Überzeugung, Geschlecht, sexueller Orientierung, Geschlechtsidentität, nationaler Herkunft, Alter oder Behinderung in Übereinstimmung mit geltendem Recht. Die Forschung zeigt, dass Frauen sich weniger wahrscheinlich für Rollen bewerben, es sei denn, sie entsprechen allen Kriterien; Halten Sie sich nicht zurück - bewerben Sie sich heute. Wir akzeptieren keine Bewerbungen von Rekrutierungsagenturen für diese Position. © 2026. Für Informationen wenden Sie sich an die Deloitte AG. Alle Rechte vorbehalten. Die Deloitte AG ist ein Arbeitgeber für Chancengleichheit. Aktenzeichen der Anforderung: 26018",
+        "fr": "Lieu : Genève Profil de travail Pourcentage : 80–100% Date de début : en cours Aider nos clients à mesurer, gérer et maximiser la valeur En vous joignant à notre équipe d'évaluation et de modélisation, vous apprendrez à soutenir les dirigeants financiers et les chefs d'entreprise à prendre des décisions stratégiques complexes en matière d'investissement, à analyser la performance de l'entreprise, à élaborer des plans d'affaires financiers et à quantifier le succès des ententes de fusion-acquisition et de création de valeur. Nous apportons à nos clients des connaissances et une expérience approfondies en finance d'entreprise, associées à une expertise en évaluation et à des capacités de modélisation financière. Comment faire un impact\n• Travaillez sur une variété de missions pour certaines entreprises et organisations les plus emblématiques de Suisse, depuis les grandes multinationales jusqu'aux entreprises à forte croissance dans toute une gamme d'industries.\n• Vous élaborerez des modèles financiers sur mesure pour évaluer les investissements stratégiques et les questions financières avec des analyses quantitatives, des études de marché et des données.\n• Fournir un soutien dans l'évaluation des entreprises et des actifs incorporels (comme les marques, les relations avec les clients, les portefeuilles de PI, etc.) pour les fusions et acquisitions, l'appui aux litiges, le règlement des différends, l'information financière, la répartition des prix d'achat, la restructuration et les conseils financiers.\n• Effectuer des recherches et des analyses sur divers secteurs et industries et préparer des analyses financières et économiques sur les entreprises clientes, les transactions comparables et les entreprises publiques utilisant les bases de données Deloitte et d'autres informations accessibles au public\n• Ébauche de rapports et de documents de présentation pour les interactions avec les intervenants à fort impact et les engagements des clients. Ce que vous apportez pour réussir\n• Vous êtes curieux, analytique et désireux de comprendre comment les entreprises créent de la valeur.\n• Vous aimez résoudre des problèmes complexes avec des chiffres, avoir une grande attention au détail, communiquer clairement et prendre la fierté de produire un travail de haute qualité.\n• Vous êtes organisé, résilient et proactif, et vous prospèrez dans un environnement collaboratif et rapide.\n• Vous êtes un jeune maître diplômé ou un étudiant de haute performance sur le point de terminer un diplôme en finance, comptabilité, économie, affaires, mathématiques, ou l'ingénierie, avec une compréhension fondamentale et une passion pour la finance d'entreprise, M & A, analyse quantitative, construire la modélisation économique et financière, et évaluer les entreprises et les actifs.\n• Les stages précédents ou l'expérience de travail au sein de M&A, Finance ou Consulting sont fortement préférés.\n• Vous parlez couramment l'anglais, à la fois écrit et parlé; le français est un fort avantage. Vous êtes confiant en utilisant Excel et PowerPoint.\n• Les stagiaires de haut niveau seront considérés pour un poste permanent basé sur le rendement pendant le stage et les besoins en affaires. Votre équipe Nous sommes une pratique d'évaluation et de modélisation hautement stratégique et axée sur les conseils, qui connaît une forte croissance sur le marché suisse. Notre équipe est diversifiée, multinationale et entrepreneuriale, divisée entre Zurich et Genève. Une carrière au sein de notre équipe Évaluation & Modélisation vous équipera avec des compétences et des expériences de pointe sur le marché, et soutiendra votre développement avec des programmes complets de mentorat et de formation interne et externe. Rencontrer nos gens Vous voulez en savoir plus sur ce que c'est vraiment de travailler chez Deloitte ? Entendre directement de notre équipe SRT: Rencontrez Katrin: Une semaine dans la vie d'un manager, https://www.linkedin.com/feed/update/urn:li:share:7389284879164887040 Avantages pour vous Nous croyons en plus que le travail – nous sommes engagés à créer des expériences significatives et inclusives où vous pouvez prospérer, tant personnellement que professionnellement. Des arrangements de travail flexibles et de l'apprentissage continu au soutien complet du bien-être et aux occasions d'avoir un impact social, nous investissons pour vous aider à grandir. Explorez notre pack complet d'avantages ici Carrières chez Deloitte Chez Deloitte, vos idées créent un impact et un changement significatif pour nos clients, nos gens et notre société. Votre expertise unique, votre expérience et votre perspective nous aident à trouver de nouvelles façons de relever les défis les plus complexes afin que nous puissions améliorer l'avenir de nos travaux. Avec plus de 460'000 employés dans le monde, Deloitte est la plus grande entreprise de services professionnels au monde, avec des bureaux dans plus de 150 pays. En Suisse, nous fournissons une large gamme de services intégrés dans les domaines de l'audit et de l'assurance, de la fiscalité et du droit, de la stratégie, du risque et des transactions, et de la technologie et de la transformation. Avec environ 2 500 employés sur six sites, nous servons des entreprises et des organisations de toutes tailles dans chaque secteur industriel. Expérimentez des opportunités infinies de croissance professionnelle, où vous pouvez apporter votre esprit d'entreprise tout en conseillant des organisations de haut niveau sur des projets interdisciplinaires de pointe dans un environnement mondial. Rejoignez une culture collaborative où vous pourrez travailler avec souplesse aux côtés de collègues talentueux et inspirants de plus de 70 nationalités. Nous recherchons des personnes qui abordent les défis avec curiosité et souplesse, qui apportent un esprit de collaboration et une attitude de candeur, et qui souhaitent développer leur carrière dans un environnement dynamique et rapide. Ensemble, on progresse. Vous voulez en savoir plus sur les opportunités chez Deloitte? Visitez www.apply.deloitte.ch Comment faire une demande Prêt à faire un impact? Postulez ! Nous avons hâte de vous entendre. S'il vous plaît cliquez sur l'application maintenant pour soumettre une demande complète, y compris CV, lettre de motivation, références et certificats de diplôme. À quoi s'attendre : Découvrez notre processus de recrutement et lisez les conseils de nos recruteurs qui vous aident à mieux vous préparer. Ce n'est pas le bon choix ? Rejoignez notre communauté de talents Si vous êtes intéressé par Deloitte mais n'avez pas encore trouvé l'opportunité parfaite, nous aimerions rester en contact. Rejoignez notre communauté Talent pour recevoir des alertes d'emploi personnalisées, des informations exclusives sur nos activités et des invitations à des événements de réseautage. Inscrivez-vous à notre communauté de talents Si vous avez des questions, contactez Lucrezia à talent@deloitte.ch *Nous considérons tous les candidats qualifiés pour un emploi indépendamment de la race, de l'origine ethnique, des croyances religieuses, du sexe, de l'orientation sexuelle, de l'identité de genre, de l'origine nationale, de l'âge ou du handicap, conformément à la loi applicable. Les recherches montrent que les femmes sont moins susceptibles de postuler pour des rôles à moins qu'elles ne correspondent à tous les critères ; ne vous retenez pas – postulez aujourd'hui. Nous n'acceptons pas les candidatures des agences de recrutement pour ce poste. © 2026. Pour toute information, veuillez contacter Deloitte AG. Tous droits réservés. Deloitte AG est un employeur de l'égalité des chances. Référence de la demande: 26018"
+      },
+      "location": "Geneva",
+      "canton": "GE",
+      "url": "https://apply.deloitte.ch/CHCareers/JobDetail/Intern-Valuation-Modelling/26018",
+      "source": "Deloitte Dedicated Parser (Avature)",
+      "sourceLang": "en",
+      "crawledAt": "2026-12-23T22:48:33.063Z",
+      "addressLocality": "Geneva",
+      "addressRegion": "GE",
+      "streetAddress": "Geneva",
+      "postalCode": "1204",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Consulenza",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "intern",
+      "sector": "Consulenza, revisione e servizi professionali (Big Four)",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-14",
+      "postedDate": "2026-12-14",
+      "postingDateSource": "reported",
+      "applyUrl": "https://apply.deloitte.ch/CHCareers/JobDetail/Intern-Valuation-Modelling/26018",
+      "jobReqId": "26018",
+      "hiringOrganizationName": "Deloitte",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "intern-valuation-modelling-deloitte-geneva"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "intern-valuation-modelling-deloitte-geneva"
+        ],
+        "de": [
+          "intern-valuation-modelling-deloitte-geneva"
+        ],
+        "fr": [
+          "intern-valuation-modelling-deloitte-geneva"
+        ]
+      },
+      "firstSeenAt": "2026-12-16T21:22:11.353Z",
+      "salaryMin": 34500,
+      "salaryMax": 54000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 34500,
+          "maxValue": 54000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-14T22:48:33.063Z",
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-24T10:44:11.565Z"
     }
   ]
 }

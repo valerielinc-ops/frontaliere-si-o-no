@@ -1,23 +1,21 @@
 {
   "key": "citta-di-locarno",
   "label": "Locarno",
-  "generatedAt": "2026-12-23T22:47:16.573Z",
+  "generatedAt": "2026-12-24T10:42:55.817Z",
   "total": 1,
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 2606,
-  "avgDurationMs": 2606,
+  "unchangedCount": 0,
+  "durationMs": 2947,
+  "avgDurationMs": 2947,
   "durationHistory": [
-    2606
+    2947
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "citta-di-locarno-addette-i-alle-pulizie-a-ore-con-percentuali-lavorative-variabili-tra-il-30-ed-il-locarno",
       "slug": "addette-i-alle-pulizie-a-ore-con-percentuali-lavorative-variabili-tra-il-30-ed-il-locarno",
@@ -45,13 +43,13 @@
       "applyUrl": "https://locarno.pi-asp.de/bewerber-web/?company=100-FIRMA-ID&tenant=&lang=I#position,id=869095e2-21d8-4a95-8fc7-925bbf0afc30,popup=y",
       "source": "Locarno Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T22:47:13.974Z",
+      "crawledAt": "2026-12-24T10:42:52.911Z",
       "firstSeenAt": "2026-12-15T05:40:38.629Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T22:47:13.974Z",
+      "validThrough": "2027-03-11T10:42:52.911Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 19800,
-      "salaryMax": 30000,
+      "salaryMin": 21800,
+      "salaryMax": 35000,
       "salarySource": "estimated",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -62,5 +60,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "citta-di-locarno",
-  "assembledAt": "2026-12-23T14:31:16.457Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T10:42:55.678Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "citta-di-locarno-addette-i-alle-pulizie-a-ore-con-percentuali-lavorative-variabili-tra-il-30-ed-il-locarno",
@@ -51,7 +51,7 @@
       "applyUrl": "https://locarno.pi-asp.de/bewerber-web/?company=100-FIRMA-ID&tenant=&lang=I#position,id=869095e2-21d8-4a95-8fc7-925bbf0afc30,popup=y",
       "source": "Locarno Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T14:31:11.643Z",
+      "crawledAt": "2026-12-24T10:42:52.911Z",
       "previousSlugs": [
         "addette-i-alle-pulizie-a-ore-con-percentuali-lavorative-variabili-tra-il-30-ed-il-locarno"
       ],
@@ -68,18 +68,18 @@
       },
       "firstSeenAt": "2026-12-15T05:40:38.629Z",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T14:31:11.643Z",
+      "validThrough": "2027-03-11T10:42:52.911Z",
       "validThroughSource": "last-observed-window",
-      "salaryMin": 19800,
-      "salaryMax": 30000,
+      "salaryMin": 21800,
+      "salaryMax": 35000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 19800,
-          "maxValue": 30000,
+          "minValue": 21800,
+          "maxValue": 35000,
           "unitText": "YEAR"
         }
       }
