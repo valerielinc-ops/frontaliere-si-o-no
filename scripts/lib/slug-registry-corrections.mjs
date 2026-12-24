@@ -142,4 +142,104 @@ export const SLUG_REGISTRY_CORRECTIONS = Object.freeze([
       },
     },
   },
+  {
+    key: 'url|https://jobs.emilfrey.ch/logistic-driver-wie-gemacht-fuer-rentnerinnen-de-j2569.html',
+    reason: 'Emil Frey: il testo di un comando («sfoglia la mappa») al posto del mestiere di autista',
+    locales: {
+      it: {
+        from: 'sfoglia-la-mappa-emil-frey-lausanne-lugano',
+        to: 'driver-logistici-emil-frey-lausanne-lugano',
+      },
+    },
+  },
+  {
+    key: 'id|job-room.ch|3b970283-00b2-4c01-9869-0e37ac3ce58c',
+    reason: 'Job-Room: «macchina fotografica con pianoforte» su un posto di cameriera ai piani',
+    locales: {
+      it: {
+        from: 'macchina-fotografica-con-pianoforte-boutique-hotel-la-rocca-porto-ronco-3b970283',
+        to: 'cameriera-ai-piani-boutique-hotel-la-rocca-porto-ronco-3b970283',
+      },
+    },
+  },
+  {
+    key: 'id|job-room.ch|a326dbd1-3060-4b4c-9593-f9ef1ce99821',
+    reason: 'Job-Room: «caratteristiche tecniche» su un posto di disponente delle pulizie',
+    locales: {
+      it: {
+        from: 'caratteristiche-tecniche-e-tecniche-team-personnel-solutions-sa-bellinzona-a326dbd1',
+        to: 'disponente-settore-pulizie-sopraceneri-e-oltre-team-personnel-solutions-sa-bellinzona-a326dbd1',
+      },
+    },
+  },
+  {
+    key: 'id|job-room.ch|30040a32-e0a1-4ded-af0c-2f45473c5067',
+    reason: 'Job-Room: una riga di «x» al posto del mestiere di disegnatore di carpenteria',
+    locales: {
+      fr: {
+        from: 'od-b-b-100-3-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx-30040a32',
+        to: 'dessinateur-charpente-bois-100-cdi-h-f-d-adecco-martigny-30040a32',
+      },
+    },
+  },
+  {
+    key: 'id|pbl.ch|80c07f87-4e58-4f7c-af0b-a3481fb4308f',
+    reason: 'PBL: un posto di medico (Oberarzt) pubblicato come «consulente» / «consultant»',
+    locales: {
+      it: {
+        from: 'consulente-senior-m-w-d-80-100-psychiatrie-baselland-liestal',
+        to: 'medico-capo-medica-capo-servizio-notturno-m-f-d-80-100-psychiatrie-baselland-liestal',
+      },
+      fr: {
+        from: 'consultant-principal-m-m-j-80-100-psychiatrie-baselland-liestal',
+        to: 'medecin-chef-medecin-chef-de-nuit-h-f-d-80-100-psychiatrie-baselland-liestal',
+      },
+    },
+  },
+  {
+    key: 'id|so-h.ch|a69ae1bd-0c6d-4bde-9d59-924e4e7ca79b',
+    reason: 'soH: un posto di logopedista pubblicato come «dottore di discorso»',
+    locales: {
+      it: {
+        from: 'dottore-di-discorso-medico-di-discorso-f-m-d-solothurner-spitaler-ag-soh-olten',
+        to: 'logopedista-uomo-donna-solothurner-spitaler-ag-soh-olten',
+      },
+    },
+  },
+  // Nelle due voci Schindler che seguono `it` cambia solo `canonicalSlug` (lo
+  // slug italiano della voce è già giusto): senza, la sostituzione di `en`
+  // scriverebbe lo slug inglese come canonico, oppure il canonico resterebbe
+  // il banner.
+  {
+    key: 'id|schindler.com|1375687533',
+    reason: 'Schindler: il banner dei cookie al posto del mestiere (il `de` è condiviso con un altro annuncio e resta)',
+    locales: {
+      it: {
+        from: 'manager-per-cookie-einwilligungen-schindler-st-gallen',
+        to: 'apprendistato-come-costruttore-di-impianti-e-apparecchiature-in-afc-con-particolare-attenzione-al-montaggio-degli',
+      },
+      en: {
+        from: 'manager-per-cookie-einwilligungen-schindler-st-gallen',
+        to: 'apprenticeship-as-a-plant-and-apparatus-engineer-efz-specializing-in-lift-installation-for-2027-schindler-st-gallen',
+      },
+    },
+  },
+  {
+    key: 'id|schindler.com|1410234933',
+    reason: 'Schindler: il banner dei cookie al posto del mestiere dell\'apprendistato',
+    locales: {
+      it: {
+        from: 'manager-per-cookie-einwilligungen-schindler-basel',
+        to: 'apprendistato-come-polimeccanico-a-afc-con-particolare-attenzione-al-montaggio-degli-ascensori-per-il-2027-schindler',
+      },
+      de: {
+        from: 'manager-fur-cookie-einwilligungen-schindler-basel',
+        to: 'lehrstelle-als-polymechaniker-in-efz-mit-schwerpunkt-liftmontage-fur-2027-schindler-basel',
+      },
+      fr: {
+        from: 'gestionnaire-pour-les-consentements-de-cookies-schindler-basel',
+        to: 'apprentissage-de-polymecanicien-cfc-avec-un-accent-particulier-sur-le-montage-d-ascenseurs-pour-2027-schindler-basel',
+      },
+    },
+  },
 ]);
