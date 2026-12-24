@@ -3487,12 +3487,12 @@
     },
     {
       "id": "concordia-b3007b0959a6",
-      "slug": "kundenberater-in-60-100-in-langenthal-concordia-langenthal",
+      "slug": "consulente-alla-clientela-60-100-a-langenthal-concordia-langenthal",
       "slugByLocale": {
         "de": "kundenberater-in-60-100-in-langenthal-concordia-langenthal",
-        "it": "kundenberater-in-60-100-in-langenthal-concordia-langenthal",
-        "en": "kundenberater-in-60-100-in-langenthal-concordia-langenthal",
-        "fr": "kundenberater-in-60-100-in-langenthal-concordia-langenthal"
+        "it": "consulente-alla-clientela-60-100-a-langenthal-concordia-langenthal",
+        "en": "customer-advisor-60-100-in-langenthal-concordia-langenthal",
+        "fr": "conseiller-conseillere-clientele-60-100-a-langenthal-concordia-langenthal"
       },
       "company": "Concordia",
       "companyKey": "concordia",
@@ -3554,7 +3554,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T21:41:41.029Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-09-19T22:53:53.670Z"
+      "firstSeenAt": "2026-09-19T22:53:53.670Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kundenberater-in-60-100-in-langenthal-concordia-langenthal"
+        ],
+        "en": [
+          "kundenberater-in-60-100-in-langenthal-concordia-langenthal"
+        ],
+        "fr": [
+          "kundenberater-in-60-100-in-langenthal-concordia-langenthal"
+        ]
+      }
     }
   ]
 }

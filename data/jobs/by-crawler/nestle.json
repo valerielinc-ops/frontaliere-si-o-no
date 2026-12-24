@@ -2858,8 +2858,8 @@
       "slugByLocale": {
         "fr": "apprentissage-logisticien-ne-cfc-nestle-ch",
         "it": "apprentissage-logisticien-ne-cfc-nestle-henniez",
-        "en": "apprentissage-logisticien-ne-cfc-nestle-ch",
-        "de": "apprentissage-logisticien-ne-cfc-nestle-ch"
+        "en": "logistician-ne-cfc-learning-nestle-henniez",
+        "de": "logistician-ne-cfc-lernen-nestle-henniez"
       },
       "company": "Nestlé",
       "companyKey": "nestle",
@@ -2904,6 +2904,12 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "apprentissage-logisticien-ne-cfc-nestle-ch"
+        ],
+        "en": [
+          "apprentissage-logisticien-ne-cfc-nestle-ch"
+        ],
+        "de": [
           "apprentissage-logisticien-ne-cfc-nestle-ch"
         ]
       },
@@ -3122,7 +3128,7 @@
       "slugByLocale": {
         "fr": "apprentissage-employe-e-de-commerce-cfc-nestle-ch",
         "it": "apprentissage-employe-e-de-commerce-cfc-nestle-henniez",
-        "en": "apprentissage-employe-e-de-commerce-cfc-nestle-ch",
+        "en": "learning-business-employee-cfc-nestle-henniez",
         "de": "apprentissage-employe-e-de-commerce-cfc-nestle-ch"
       },
       "company": "Nestlé",
@@ -3168,6 +3174,9 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "apprentissage-employe-e-de-commerce-cfc-nestle-ch"
+        ],
+        "en": [
           "apprentissage-employe-e-de-commerce-cfc-nestle-ch"
         ]
       },

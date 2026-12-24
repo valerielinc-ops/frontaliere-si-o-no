@@ -4960,12 +4960,12 @@
     },
     {
       "id": "spitaeler-schaffhausen-c9ac2d98d3c7",
-      "slug": "oberarztin-oberarzt-kinder-e-jugendpsychiatrie-spitaler-schaffhausen",
+      "slug": "primaria-primario-di-psichiatria-infantile-e-adolescenziale-spitaler-schaffhausen-schaffhausen",
       "slugByLocale": {
         "de": "oberarztin-oberarzt-kinder-und-jugendpsychiatrie-spitaeler-schaffhausen-schaffhausen",
-        "it": "oberarztin-oberarzt-kinder-e-jugendpsychiatrie-spitaler-schaffhausen",
-        "en": "oberarztin-oberarzt-kinder-und-jugendpsychiatrie-spitaeler-schaffhausen-schaffhausen",
-        "fr": "oberarztin-oberarzt-kinder-und-jugendpsychiatrie-spitaeler-schaffhausen-schaffhausen"
+        "it": "primaria-primario-di-psichiatria-infantile-e-adolescenziale-spitaler-schaffhausen-schaffhausen",
+        "en": "senior-physician-senior-physician-child-and-adolescent-psychiatry-spitaler-schaffhausen-schaffhausen",
+        "fr": "medecin-superieur-medecin-superieur-psychiatrie-des-enfants-et-des-adolescents-spitaler-schaffhausen-schaffhausen"
       },
       "company": "Spitäler Schaffhausen",
       "companyKey": "spitaeler-schaffhausen",
@@ -5013,10 +5013,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "oberarztin-oberarzt-kinder-und-jugendpsychiatrie-spitaeler-schaffhausen-schaffhausen",
+          "oberarztin-oberarzt-kinder-e-jugendpsychiatrie-spitaler-schaffhausen"
+        ],
+        "en": [
+          "oberarztin-oberarzt-kinder-e-jugendpsychiatrie-spitaler-schaffhausen",
           "oberarztin-oberarzt-kinder-und-jugendpsychiatrie-spitaeler-schaffhausen-schaffhausen"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-kinder-e-jugendpsychiatrie-spitaler-schaffhausen",
+          "oberarztin-oberarzt-kinder-und-jugendpsychiatrie-spitaeler-schaffhausen-schaffhausen"
+        ],
+        "de": [
+          "oberarztin-oberarzt-kinder-e-jugendpsychiatrie-spitaler-schaffhausen"
         ]
       },
       "previousSlugs": [
+        "oberarztin-oberarzt-kinder-e-jugendpsychiatrie-spitaler-schaffhausen",
         "oberarztin-oberarzt-kinder-und-jugendpsychiatrie-spitaeler-schaffhausen-schaffhausen"
       ],
       "salaryMin": 81500,

@@ -2645,7 +2645,7 @@
         "it": "responsable-administratif-et-financier-fr-all-80-100-cdi-h-f-d-adecco-sierre-07c864a8",
         "en": "responsable-administratif-et-financier-fr-all-80-100-cdi-h-f-d-adecco-sierre-07c864a8",
         "de": "responsable-administratif-et-financier-fr-all-80-100-cdi-h-f-d-adecco-sierre-07c864a8",
-        "fr": "responsable-administratif-et-financier-fr-all-80-100-cdi-h-f-d-adecco-sierre-07c864a8"
+        "fr": "gestionnaire-administratif-et-financier-fr-all-80-100-de-contrat-permanent-h-f-d-adecco-sierre-07c864a8"
       },
       "slugDisambiguator": "07c864a8",
       "company": "Adecco",
@@ -2708,9 +2708,14 @@
       "streetAddress": "Sierre",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldSince": "2026-12-21T10:41:34.592Z",
       "pensumMin": 80,
-      "pensumMax": 100
+      "pensumMax": 100,
+      "translationHoldReleasedAt": "2026-12-24T01:37:22.816Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "responsable-administratif-et-financier-fr-all-80-100-cdi-h-f-d-adecco-sierre-07c864a8"
+        ]
+      }
     },
     {
       "id": "seco-jobroom-0ad99800-2a95-4ae3-b715-0606763f3e3a",
@@ -3258,7 +3263,7 @@
         "it": "gestore-patrimoniale-100-a-tempo-indeterminato-m-f-d-adecco-sion-2e576429",
         "en": "wealth-manager-100-permanent-contract-m-f-d-adecco-sion-2e576429",
         "de": "gestionnaire-de-patrimoine-100-cdi-m-w-d-adecco-sion",
-        "fr": "gestionnaire-de-patrimoine-100-cdi-m-w-d-adecco-sion"
+        "fr": "heritage-manager-100-cdi-h-f-d-adecco-sion-2e576429"
       },
       "slugDisambiguator": "2e576429",
       "company": "Adecco",
@@ -3320,7 +3325,8 @@
           "gestionnaire-de-patrimoine-100-cdi-h-f-d-adecco-sion-2e576429"
         ],
         "fr": [
-          "gestionnaire-de-patrimoine-100-cdi-h-f-d-adecco-sion-2e576429"
+          "gestionnaire-de-patrimoine-100-cdi-h-f-d-adecco-sion-2e576429",
+          "gestionnaire-de-patrimoine-100-cdi-m-w-d-adecco-sion"
         ]
       },
       "firstSeenAt": "2026-11-20T21:51:54.223Z",
@@ -3340,9 +3346,9 @@
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "source",
-      "translationHoldSince": "2026-12-21T10:41:34.592Z",
       "pensumMin": 100,
-      "pensumMax": 100
+      "pensumMax": 100,
+      "translationHoldReleasedAt": "2026-12-24T01:37:22.816Z"
     },
     {
       "id": "seco-jobroom-300558fc-9dd2-48c9-9d83-e7ddc1d53d9c",
@@ -179110,7 +179116,6 @@
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
       "firstSeenAt": "2026-12-23T15:02:41.736Z",
-      "translationHoldSince": "2026-12-23T15:06:07.681Z",
       "previousSlugsByLocale": {
         "en": [
           "esperto-in-operazioni-dei-mercati-finanziari-corner-banca-sa-lugano-1cf3a4dd"
@@ -179123,7 +179128,8 @@
       "pensumMax": 100,
       "previousSlugs": [
         "esperto-in-operazioni-dei-mercati-finanziari-corner-banca-sa-lugano-1cf3a4dd"
-      ]
+      ],
+      "translationHoldReleasedAt": "2026-12-24T01:37:22.816Z"
     },
     {
       "id": "seco-jobroom-1ea64dba-6bdd-4294-b028-9a23952827b3",
@@ -181213,11 +181219,11 @@
     },
     {
       "id": "seco-jobroom-cbc395d1-87a7-4922-8f61-2738173bd422",
-      "slug": "zusteller-in-lettere-e-pacchi-steg-die-schweizerische-post-ag-steg-vs",
+      "slug": "corriere-nelle-lettere-e-nei-pacchi-steg-die-schweizerische-post-ag-steg-vs-cbc395d1",
       "slugByLocale": {
-        "it": "zusteller-in-lettere-e-pacchi-steg-die-schweizerische-post-ag-steg-vs",
-        "en": "delivery-in-letters-and-packages-die-schweizerische-post-ag-steg-vs-cbc395d1",
         "de": "zusteller-in-briefe-und-pakete-steg-die-schweizerische-post-ag-steg-vs-cbc395d1",
+        "it": "corriere-nelle-lettere-e-nei-pacchi-steg-die-schweizerische-post-ag-steg-vs-cbc395d1",
+        "en": "delivery-in-letters-and-packages-die-schweizerische-post-ag-steg-vs-cbc395d1",
         "fr": "livraison-en-lettres-et-en-colis-die-schweizerische-post-ag-steg-vs-cbc395d1"
       },
       "slugDisambiguator": "cbc395d1",
@@ -181269,16 +181275,23 @@
       "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "zusteller-in-briefe-und-pakete-steg-die-schweizerische-post-ag-steg-vs-cbc395d1"
+          "zusteller-in-briefe-und-pakete-steg-die-schweizerische-post-ag-steg-vs-cbc395d1",
+          "zusteller-in-lettere-e-pacchi-steg-die-schweizerische-post-ag-steg-vs"
         ],
         "en": [
+          "zusteller-in-lettere-e-pacchi-steg-die-schweizerische-post-ag-steg-vs",
           "zusteller-in-briefe-und-pakete-steg-die-schweizerische-post-ag-steg-vs-cbc395d1"
         ],
         "fr": [
+          "zusteller-in-lettere-e-pacchi-steg-die-schweizerische-post-ag-steg-vs",
           "zusteller-in-briefe-und-pakete-steg-die-schweizerische-post-ag-steg-vs-cbc395d1"
+        ],
+        "de": [
+          "zusteller-in-lettere-e-pacchi-steg-die-schweizerische-post-ag-steg-vs"
         ]
       },
       "previousSlugs": [
+        "zusteller-in-lettere-e-pacchi-steg-die-schweizerische-post-ag-steg-vs",
         "zusteller-in-briefe-und-pakete-steg-die-schweizerische-post-ag-steg-vs-cbc395d1"
       ],
       "salaryMin": 60500,

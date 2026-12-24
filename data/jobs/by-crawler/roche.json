@@ -12511,7 +12511,7 @@
       "slug": "orari-dettagliati-roche-kaiseraugst",
       "slugByLocale": {
         "it": "orari-dettagliati-roche-kaiseraugst",
-        "en": "detailed-scheduler-roche-ch",
+        "en": "detailed-scheduler-roche-kaiseraugst",
         "de": "detaillierter-scheduler-roche-kaiseraugst",
         "fr": "calendrier-detaille-roche-kaiseraugst"
       },
@@ -12556,7 +12556,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "en": [
-          "detailed-scheduler-roche-kaiseraugst"
+          "detailed-scheduler-roche-ch"
         ],
         "it": [
           "detailed-scheduler-roche-ch"
@@ -12569,8 +12569,7 @@
         ]
       },
       "previousSlugs": [
-        "detailed-scheduler-roche-ch",
-        "detailed-scheduler-roche-kaiseraugst"
+        "detailed-scheduler-roche-ch"
       ],
       "firstSeenAt": "2026-09-04T22:55:52.315Z",
       "salaryMin": 62000,
@@ -13498,10 +13497,10 @@
     },
     {
       "id": "roche-bb5bab4db4a6",
-      "slug": "bioassay-laboratory-associate-2-year-temporary-contract-basel-roche-ch",
+      "slug": "bioassay-laboratory-associate-2-anni-contratto-temporaneo-basilea-roche-basel",
       "slugByLocale": {
         "en": "bioassay-laboratory-associate-2-year-temporary-contract-basel-roche-ch",
-        "it": "bioassay-laboratory-associate-2-year-temporary-contract-basel-roche-ch",
+        "it": "bioassay-laboratory-associate-2-anni-contratto-temporaneo-basilea-roche-basel",
         "de": "bioassay-laboratory-associate-2-year-temporary-contract-basel-roche-ch",
         "fr": "bioassay-laboratory-associate-2-year-temporary-contract-basel-roche-ch"
       },
@@ -13565,7 +13564,12 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T21:03:36.072Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:03:36.072Z"
+      "firstSeenAt": "2026-12-23T21:03:36.072Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "bioassay-laboratory-associate-2-year-temporary-contract-basel-roche-ch"
+        ]
+      }
     },
     {
       "id": "roche-aa866c147528",

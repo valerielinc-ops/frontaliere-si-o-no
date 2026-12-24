@@ -16248,7 +16248,8 @@
       "previousSlugsByLocale": {
         "de": [
           "stv-filialleiter-in-denner-nidau",
-          "stv-filialleiter-in-denner"
+          "stv-filialleiter-in-denner",
+          "stv-filialleiter-in-denner-ci8hvj"
         ],
         "it": [
           "stv-filialleiter-in-denner",
@@ -28377,7 +28378,7 @@
     },
     {
       "id": "denner-aec96161928b",
-      "slug": "filialleiter-in-denner-wil-sg",
+      "slug": "responsabile-di-filiale-denner-wil-sg",
       "titleByLocale": {
         "de": "Filialleiter*in",
         "it": "Responsabile di filiale",
@@ -28386,9 +28387,9 @@
       },
       "slugByLocale": {
         "de": "filialleiter-in-denner",
-        "it": "filialleiter-in-denner-wil-sg",
-        "en": "filialleiter-in-denner-wil-sg",
-        "fr": "filialleiter-in-denner-wil-sg"
+        "it": "responsabile-di-filiale-denner-wil-sg",
+        "en": "branch-manager-denner-wil-sg",
+        "fr": "adjoint-e-d-agence-denner-wil-sg"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -28445,16 +28446,23 @@
       "experienceLevel": "senior",
       "previousSlugsByLocale": {
         "it": [
-          "filialleiter-in-denner"
+          "filialleiter-in-denner",
+          "filialleiter-in-denner-wil-sg"
         ],
         "en": [
-          "filialleiter-in-denner"
+          "filialleiter-in-denner",
+          "filialleiter-in-denner-wil-sg"
         ],
         "fr": [
-          "filialleiter-in-denner"
+          "filialleiter-in-denner",
+          "filialleiter-in-denner-wil-sg"
+        ],
+        "de": [
+          "filialleiter-in-denner-wil-sg"
         ]
       },
       "previousSlugs": [
+        "filialleiter-in-denner-wil-sg",
         "filialleiter-in-denner"
       ],
       "salaryMin": 68500,
@@ -28477,7 +28485,7 @@
     },
     {
       "id": "denner-bb5e865e9743",
-      "slug": "verkaufer-in-denner-meilen",
+      "slug": "addetto-a-alle-vendite-denner-meilen",
       "titleByLocale": {
         "de": "Verkäufer*in",
         "it": "Addetto/a alle vendite",
@@ -28486,9 +28494,9 @@
       },
       "slugByLocale": {
         "de": "verkaufer-in-denner",
-        "it": "verkaufer-in-denner-meilen",
-        "en": "verkaufer-in-denner-meilen",
-        "fr": "verkaufer-in-denner-meilen"
+        "it": "addetto-a-alle-vendite-denner-meilen",
+        "en": "shop-assistant-denner-meilen",
+        "fr": "vendeur-vendeuse-denner-meilen"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -28546,21 +28554,26 @@
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-denner",
-          "verkaufer-in-denner-2"
+          "verkaufer-in-denner-2",
+          "verkaufer-in-denner-meilen"
         ],
         "en": [
           "verkaufer-in-denner",
-          "verkaufer-in-denner-2"
+          "verkaufer-in-denner-2",
+          "verkaufer-in-denner-meilen"
         ],
         "de": [
+          "verkaufer-in-denner-meilen",
           "verkaufer-in-denner-2"
         ],
         "fr": [
           "verkaufer-in-denner",
-          "verkaufer-in-denner-2"
+          "verkaufer-in-denner-2",
+          "verkaufer-in-denner-meilen"
         ]
       },
       "previousSlugs": [
+        "verkaufer-in-denner-meilen",
         "verkaufer-in-denner",
         "verkaufer-in-denner-2"
       ],
@@ -28584,7 +28597,7 @@
     },
     {
       "id": "denner-2585a98901d2",
-      "slug": "assistent-in-filialleitung-denner-3",
+      "slug": "assistente-alla-direzione-di-filiale-denner-reinach-bl",
       "titleByLocale": {
         "de": "Assistent*in Filialleitung",
         "it": "Assistente alla direzione di filiale",
@@ -28593,9 +28606,9 @@
       },
       "slugByLocale": {
         "de": "assistent-in-filialleitung-denner",
-        "it": "assistent-in-filialleitung-denner-3",
-        "en": "assistent-in-filialleitung-denner-3",
-        "fr": "assistent-in-filialleitung-denner-3"
+        "it": "assistente-alla-direzione-di-filiale-denner-reinach-bl",
+        "en": "assistant-store-manager-denner-reinach-bl",
+        "fr": "assistant-e-de-direction-de-succursale-denner-reinach-bl"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -28668,22 +28681,29 @@
       "firstSeenAt": "2026-08-31T17:40:35.590Z",
       "previousSlugsByLocale": {
         "it": [
-          "assistent-in-filialleitung-denner"
+          "assistent-in-filialleitung-denner",
+          "assistent-in-filialleitung-denner-3"
         ],
         "en": [
-          "assistent-in-filialleitung-denner"
+          "assistent-in-filialleitung-denner",
+          "assistent-in-filialleitung-denner-3"
         ],
         "fr": [
-          "assistent-in-filialleitung-denner"
+          "assistent-in-filialleitung-denner",
+          "assistent-in-filialleitung-denner-3"
+        ],
+        "de": [
+          "assistent-in-filialleitung-denner-3"
         ]
       },
       "previousSlugs": [
+        "assistent-in-filialleitung-denner-3",
         "assistent-in-filialleitung-denner"
       ]
     },
     {
       "id": "denner-1314c4552fb0",
-      "slug": "verkaufer-in-denner-unterageri",
+      "slug": "addetto-a-alle-vendite-denner-unterageri",
       "titleByLocale": {
         "de": "Verkäufer*in",
         "it": "Addetto/a alle vendite",
@@ -28692,9 +28712,9 @@
       },
       "slugByLocale": {
         "de": "verkaufer-in-denner",
-        "it": "verkaufer-in-denner-unterageri",
-        "en": "verkaufer-in-denner-unterageri",
-        "fr": "verkaufer-in-denner-unterageri"
+        "it": "addetto-a-alle-vendite-denner-unterageri",
+        "en": "shop-assistant-denner-unterageri",
+        "fr": "vendeur-vendeuse-denner-unterageri"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -28751,21 +28771,26 @@
       "previousSlugsByLocale": {
         "it": [
           "verkaufer-in-denner",
-          "verkaufer-in-denner-3"
+          "verkaufer-in-denner-3",
+          "verkaufer-in-denner-unterageri"
         ],
         "en": [
           "verkaufer-in-denner",
-          "verkaufer-in-denner-3"
+          "verkaufer-in-denner-3",
+          "verkaufer-in-denner-unterageri"
         ],
         "de": [
+          "verkaufer-in-denner-unterageri",
           "verkaufer-in-denner-3"
         ],
         "fr": [
           "verkaufer-in-denner",
-          "verkaufer-in-denner-3"
+          "verkaufer-in-denner-3",
+          "verkaufer-in-denner-unterageri"
         ]
       },
       "previousSlugs": [
+        "verkaufer-in-denner-unterageri",
         "verkaufer-in-denner",
         "verkaufer-in-denner-3"
       ],
@@ -28799,8 +28824,8 @@
       "slugByLocale": {
         "fr": "vendeur-vendeuse-denner",
         "it": "vendeur-vendeuse-denner-chavannes-pres-renens",
-        "en": "vendeur-vendeuse-denner",
-        "de": "vendeur-vendeuse-denner"
+        "en": "seller-seller-denner-chavannes-pres-renens",
+        "de": "verkaufer-verkaufer-denner-chavannes-pres-renens"
       },
       "company": "Denner",
       "companyKey": "denner",
@@ -28856,6 +28881,12 @@
       "postingDateSource": "unknown",
       "previousSlugsByLocale": {
         "it": [
+          "vendeur-vendeuse-denner"
+        ],
+        "en": [
+          "vendeur-vendeuse-denner"
+        ],
+        "de": [
           "vendeur-vendeuse-denner"
         ]
       },

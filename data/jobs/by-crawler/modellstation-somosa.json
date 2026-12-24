@@ -171,12 +171,12 @@
     },
     {
       "id": "modellstation-somosa-e19089608014",
-      "slug": "assistenzarztin-assistenzarzt-60-80-modellstation-somosa-winterthur",
+      "slug": "assistente-medico-assistente-medico-60-80-modellstation-somosa-winterthur",
       "slugByLocale": {
         "de": "assistenzarztin-assistenzarzt-60-80-modellstation-somosa-winterthur",
-        "it": "assistenzarztin-assistenzarzt-60-80-modellstation-somosa-winterthur",
-        "en": "assistenzarztin-assistenzarzt-60-80-modellstation-somosa-winterthur",
-        "fr": "assistenzarztin-assistenzarzt-60-80-modellstation-somosa-winterthur"
+        "it": "assistente-medico-assistente-medico-60-80-modellstation-somosa-winterthur",
+        "en": "assistant-doctor-assistant-doctor-60-80-modellstation-somosa-winterthur",
+        "fr": "assistant-medecin-assistant-medecin-60-80-modellstation-somosa-winterthur"
       },
       "company": "Modellstation SOMOSA",
       "companyKey": "modellstation-somosa",
@@ -238,7 +238,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T21:56:48.952Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:56:48.952Z"
+      "firstSeenAt": "2026-12-23T21:56:48.952Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistenzarztin-assistenzarzt-60-80-modellstation-somosa-winterthur"
+        ],
+        "en": [
+          "assistenzarztin-assistenzarzt-60-80-modellstation-somosa-winterthur"
+        ],
+        "fr": [
+          "assistenzarztin-assistenzarzt-60-80-modellstation-somosa-winterthur"
+        ]
+      }
     }
   ]
 }

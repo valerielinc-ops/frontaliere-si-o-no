@@ -82,12 +82,12 @@
     {
       "id": "kanton-luzern-5928",
       "externalId": "5928",
-      "slug": "zivildiensteinsatz-bei-der-dienststelle-asyl-e-fluchtlingswesen-kanton-luzern-emmenbrucke",
+      "slug": "dispiegamento-del-servizio-civile-presso-l-ufficio-asilo-e-rifugiati-kanton-luzern-emmenbrucke-76329619",
       "slugByLocale": {
         "de": "zivildiensteinsatz-bei-der-dienststelle-asyl-und-fluchtlingswesen-kanton-luzern-76329619",
-        "it": "zivildiensteinsatz-bei-der-dienststelle-asyl-e-fluchtlingswesen-kanton-luzern-emmenbrucke",
-        "en": "zivildiensteinsatz-bei-der-dienststelle-asyl-und-fluchtlingswesen-kanton-luzern-76329619",
-        "fr": "zivildiensteinsatz-bei-der-dienststelle-asyl-und-fluchtlingswesen-kanton-luzern-76329619"
+        "it": "dispiegamento-del-servizio-civile-presso-l-ufficio-asilo-e-rifugiati-kanton-luzern-emmenbrucke-76329619",
+        "en": "civil-service-mission-at-the-asylum-and-refugee-service-kanton-luzern-emmenbrucke-76329619",
+        "fr": "mission-de-la-fonction-publique-au-service-de-l-asile-et-des-refugies-kanton-luzern-emmenbrucke-76329619"
       },
       "slugDisambiguator": "76329619",
       "company": "Kanton Luzern",
@@ -142,10 +142,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "zivildiensteinsatz-bei-der-dienststelle-asyl-und-fluchtlingswesen-kanton-luzern-76329619",
+          "zivildiensteinsatz-bei-der-dienststelle-asyl-e-fluchtlingswesen-kanton-luzern-emmenbrucke"
+        ],
+        "en": [
+          "zivildiensteinsatz-bei-der-dienststelle-asyl-e-fluchtlingswesen-kanton-luzern-emmenbrucke",
           "zivildiensteinsatz-bei-der-dienststelle-asyl-und-fluchtlingswesen-kanton-luzern-76329619"
+        ],
+        "fr": [
+          "zivildiensteinsatz-bei-der-dienststelle-asyl-e-fluchtlingswesen-kanton-luzern-emmenbrucke",
+          "zivildiensteinsatz-bei-der-dienststelle-asyl-und-fluchtlingswesen-kanton-luzern-76329619"
+        ],
+        "de": [
+          "zivildiensteinsatz-bei-der-dienststelle-asyl-e-fluchtlingswesen-kanton-luzern-emmenbrucke"
         ]
       },
       "previousSlugs": [
+        "zivildiensteinsatz-bei-der-dienststelle-asyl-e-fluchtlingswesen-kanton-luzern-emmenbrucke",
         "zivildiensteinsatz-bei-der-dienststelle-asyl-und-fluchtlingswesen-kanton-luzern-76329619"
       ],
       "salaryMin": 69500,
@@ -169,12 +182,12 @@
     {
       "id": "kanton-luzern-6511",
       "externalId": "6511",
-      "slug": "jurist-in-a-kanton-luzern-luzern-4862cd1a",
+      "slug": "avvocato-a-kanton-luzern-luzern-4862cd1a",
       "slugByLocale": {
         "de": "jurist-in-a-kanton-luzern-luzern-4862cd1a",
-        "it": "jurist-in-a-kanton-luzern-luzern-4862cd1a",
-        "en": "jurist-in-a-kanton-luzern-luzern-4862cd1a",
-        "fr": "jurist-in-a-kanton-luzern-luzern-4862cd1a"
+        "it": "avvocato-a-kanton-luzern-luzern-4862cd1a",
+        "en": "lawyer-a-kanton-luzern-luzern-4862cd1a",
+        "fr": "avocat-a-kanton-luzern-luzern-4862cd1a"
       },
       "slugDisambiguator": "4862cd1a",
       "company": "Kanton Luzern",
@@ -240,17 +253,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-22T21:45:02.200Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:45:02.200Z"
+      "firstSeenAt": "2026-12-23T21:45:02.200Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "jurist-in-a-kanton-luzern-luzern-4862cd1a"
+        ],
+        "en": [
+          "jurist-in-a-kanton-luzern-luzern-4862cd1a"
+        ],
+        "fr": [
+          "jurist-in-a-kanton-luzern-luzern-4862cd1a"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-5932",
       "externalId": "5932",
-      "slug": "praktikant-in-a-schulangebote-asyl-kanton-luzern-luzern-1d9b2950",
+      "slug": "tirocinio-a-programmi-scolastici-asilo-kanton-luzern-luzern-1d9b2950",
       "slugByLocale": {
         "de": "praktikant-in-a-schulangebote-asyl-kanton-luzern-luzern-1d9b2950",
-        "it": "praktikant-in-a-schulangebote-asyl-kanton-luzern-luzern-1d9b2950",
-        "en": "praktikant-in-a-schulangebote-asyl-kanton-luzern-luzern-1d9b2950",
-        "fr": "praktikant-in-a-schulangebote-asyl-kanton-luzern-luzern-1d9b2950"
+        "it": "tirocinio-a-programmi-scolastici-asilo-kanton-luzern-luzern-1d9b2950",
+        "en": "intern-a-school-programs-asylum-kanton-luzern-luzern-1d9b2950",
+        "fr": "stage-a-programmes-scolaires-asile-kanton-luzern-luzern-1d9b2950"
       },
       "slugDisambiguator": "1d9b2950",
       "company": "Kanton Luzern",
@@ -316,17 +340,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-22T21:45:00.698Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:45:00.698Z"
+      "firstSeenAt": "2026-12-23T21:45:00.698Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "praktikant-in-a-schulangebote-asyl-kanton-luzern-luzern-1d9b2950"
+        ],
+        "en": [
+          "praktikant-in-a-schulangebote-asyl-kanton-luzern-luzern-1d9b2950"
+        ],
+        "fr": [
+          "praktikant-in-a-schulangebote-asyl-kanton-luzern-luzern-1d9b2950"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-6361",
       "externalId": "6361",
-      "slug": "collaboratore-trice-reinigung-a-kanton-luzern-schupfheim",
+      "slug": "personale-delle-pulizie-a-kanton-luzern-schupfheim-599973bf",
       "slugByLocale": {
         "de": "mitarbeiter-in-reinigung-a-kanton-luzern-schupfheim-599973bf",
-        "it": "collaboratore-trice-reinigung-a-kanton-luzern-schupfheim",
-        "en": "mitarbeiter-in-reinigung-a-kanton-luzern-schupfheim-599973bf",
-        "fr": "mitarbeiter-in-reinigung-a-kanton-luzern-schupfheim-599973bf"
+        "it": "personale-delle-pulizie-a-kanton-luzern-schupfheim-599973bf",
+        "en": "cleaning-staff-a-kanton-luzern-schupfheim-599973bf",
+        "fr": "personnel-de-nettoyage-a-kanton-luzern-schupfheim-599973bf"
       },
       "slugDisambiguator": "599973bf",
       "company": "Kanton Luzern",
@@ -378,10 +413,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-reinigung-a-kanton-luzern-schupfheim-599973bf",
+          "collaboratore-trice-reinigung-a-kanton-luzern-schupfheim"
+        ],
+        "en": [
+          "collaboratore-trice-reinigung-a-kanton-luzern-schupfheim",
           "mitarbeiter-in-reinigung-a-kanton-luzern-schupfheim-599973bf"
+        ],
+        "fr": [
+          "collaboratore-trice-reinigung-a-kanton-luzern-schupfheim",
+          "mitarbeiter-in-reinigung-a-kanton-luzern-schupfheim-599973bf"
+        ],
+        "de": [
+          "collaboratore-trice-reinigung-a-kanton-luzern-schupfheim"
         ]
       },
       "previousSlugs": [
+        "collaboratore-trice-reinigung-a-kanton-luzern-schupfheim",
         "mitarbeiter-in-reinigung-a-kanton-luzern-schupfheim-599973bf"
       ],
       "salaryMin": 69500,
@@ -405,12 +453,12 @@
     {
       "id": "kanton-luzern-6476",
       "externalId": "6476",
-      "slug": "stellvertretende-kanzleileitung-mit-teamfuhrungsverantwortung-a-kanton-luzern-luzern-f93085a7",
+      "slug": "vice-capo-dello-studio-legale-con-responsabilita-di-leadership-del-team-a-kanton-luzern-luzern-f93085a7",
       "slugByLocale": {
         "de": "stellvertretende-kanzleileitung-mit-teamfuhrungsverantwortung-a-kanton-luzern-luzern-f93085a7",
-        "it": "stellvertretende-kanzleileitung-mit-teamfuhrungsverantwortung-a-kanton-luzern-luzern-f93085a7",
-        "en": "stellvertretende-kanzleileitung-mit-teamfuhrungsverantwortung-a-kanton-luzern-luzern-f93085a7",
-        "fr": "stellvertretende-kanzleileitung-mit-teamfuhrungsverantwortung-a-kanton-luzern-luzern-f93085a7"
+        "it": "vice-capo-dello-studio-legale-con-responsabilita-di-leadership-del-team-a-kanton-luzern-luzern-f93085a7",
+        "en": "deputy-law-firm-management-with-team-leadership-responsibility-a-kanton-luzern-luzern-f93085a7",
+        "fr": "direction-adjointe-du-cabinet-d-avocats-responsable-de-la-direction-de-l-equipe-a-kanton-luzern-luzern-f93085a7"
       },
       "slugDisambiguator": "f93085a7",
       "company": "Kanton Luzern",
@@ -476,17 +524,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-23T21:44:57.704Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:44:57.704Z"
+      "firstSeenAt": "2026-12-23T21:44:57.704Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stellvertretende-kanzleileitung-mit-teamfuhrungsverantwortung-a-kanton-luzern-luzern-f93085a7"
+        ],
+        "en": [
+          "stellvertretende-kanzleileitung-mit-teamfuhrungsverantwortung-a-kanton-luzern-luzern-f93085a7"
+        ],
+        "fr": [
+          "stellvertretende-kanzleileitung-mit-teamfuhrungsverantwortung-a-kanton-luzern-luzern-f93085a7"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-6205",
       "externalId": "6205",
-      "slug": "prorektor-in-kantonsschule-beromunster-a-kanton-luzern-beromunster-fdd24af3",
+      "slug": "vice-rettore-della-scuola-cantonale-di-beromunster-a-kanton-luzern-beromunster-fdd24af3",
       "slugByLocale": {
         "de": "prorektor-in-kantonsschule-beromunster-a-kanton-luzern-beromunster-fdd24af3",
-        "it": "prorektor-in-kantonsschule-beromunster-a-kanton-luzern-beromunster-fdd24af3",
-        "en": "prorektor-in-kantonsschule-beromunster-a-kanton-luzern-beromunster-fdd24af3",
-        "fr": "prorektor-in-kantonsschule-beromunster-a-kanton-luzern-beromunster-fdd24af3"
+        "it": "vice-rettore-della-scuola-cantonale-di-beromunster-a-kanton-luzern-beromunster-fdd24af3",
+        "en": "vice-rector-cantonal-school-beromunster-a-kanton-luzern-beromunster-fdd24af3",
+        "fr": "vice-recteur-de-l-ecole-cantonale-de-beromunster-a-kanton-luzern-beromunster-fdd24af3"
       },
       "slugDisambiguator": "fdd24af3",
       "company": "Kanton Luzern",
@@ -553,17 +612,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-25T21:44:56.204Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:44:56.204Z"
+      "firstSeenAt": "2026-12-23T21:44:56.204Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "prorektor-in-kantonsschule-beromunster-a-kanton-luzern-beromunster-fdd24af3"
+        ],
+        "en": [
+          "prorektor-in-kantonsschule-beromunster-a-kanton-luzern-beromunster-fdd24af3"
+        ],
+        "fr": [
+          "prorektor-in-kantonsschule-beromunster-a-kanton-luzern-beromunster-fdd24af3"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-6534",
       "externalId": "6534",
-      "slug": "direktionsassistent-in-der-dienststelle-gymnasialbildung-a-kanton-luzern-emmenbrucke-d70e2677",
+      "slug": "direttore-assistente-del-dipartimento-dell-istruzione-secondaria-superiore-a-kanton-luzern-emmenbrucke-d70e2677",
       "slugByLocale": {
         "de": "direktionsassistent-in-der-dienststelle-gymnasialbildung-a-kanton-luzern-emmenbrucke-d70e2677",
-        "it": "direktionsassistent-in-der-dienststelle-gymnasialbildung-a-kanton-luzern-emmenbrucke-d70e2677",
-        "en": "direktionsassistent-in-der-dienststelle-gymnasialbildung-a-kanton-luzern-emmenbrucke-d70e2677",
-        "fr": "direktionsassistent-in-der-dienststelle-gymnasialbildung-a-kanton-luzern-emmenbrucke-d70e2677"
+        "it": "direttore-assistente-del-dipartimento-dell-istruzione-secondaria-superiore-a-kanton-luzern-emmenbrucke-d70e2677",
+        "en": "assistant-director-of-the-upper-secondary-education-department-a-kanton-luzern-emmenbrucke-d70e2677",
+        "fr": "directeur-adjoint-du-departement-de-l-enseignement-secondaire-superieur-a-kanton-luzern-emmenbrucke-d70e2677"
       },
       "slugDisambiguator": "d70e2677",
       "company": "Kanton Luzern",
@@ -629,17 +699,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-28T21:44:54.711Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:44:54.711Z"
+      "firstSeenAt": "2026-12-23T21:44:54.711Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "direktionsassistent-in-der-dienststelle-gymnasialbildung-a-kanton-luzern-emmenbrucke-d70e2677"
+        ],
+        "en": [
+          "direktionsassistent-in-der-dienststelle-gymnasialbildung-a-kanton-luzern-emmenbrucke-d70e2677"
+        ],
+        "fr": [
+          "direktionsassistent-in-der-dienststelle-gymnasialbildung-a-kanton-luzern-emmenbrucke-d70e2677"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-6366",
       "externalId": "6366",
-      "slug": "gerichtsschreiber-in-am-kantonsgericht-2-abteilung-im-bereich-strafrecht-a-kanton-luzern-134f371a",
+      "slug": "assistente-giudiziario-presso-il-tribunale-cantonale-2-divisione-nel-campo-del-diritto-penale-a-kanton-luzern-134f371a",
       "slugByLocale": {
         "de": "gerichtsschreiber-in-am-kantonsgericht-2-abteilung-im-bereich-strafrecht-a-kanton-luzern-134f371a",
-        "it": "gerichtsschreiber-in-am-kantonsgericht-2-abteilung-im-bereich-strafrecht-a-kanton-luzern-134f371a",
-        "en": "gerichtsschreiber-in-am-kantonsgericht-2-abteilung-im-bereich-strafrecht-a-kanton-luzern-134f371a",
-        "fr": "gerichtsschreiber-in-am-kantonsgericht-2-abteilung-im-bereich-strafrecht-a-kanton-luzern-134f371a"
+        "it": "assistente-giudiziario-presso-il-tribunale-cantonale-2-divisione-nel-campo-del-diritto-penale-a-kanton-luzern-134f371a",
+        "en": "court-clerk-at-the-cantonal-court-2nd-division-in-the-field-of-criminal-law-a-kanton-luzern-luzern-134f371a",
+        "fr": "greffier-judiciaire-au-tribunal-cantonal-2e-division-dans-le-domaine-du-droit-penal-a-kanton-luzern-luzern-134f371a"
       },
       "slugDisambiguator": "134f371a",
       "company": "Kanton Luzern",
@@ -705,7 +786,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-28T21:44:53.206Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:44:53.206Z"
+      "firstSeenAt": "2026-12-23T21:44:53.206Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gerichtsschreiber-in-am-kantonsgericht-2-abteilung-im-bereich-strafrecht-a-kanton-luzern-134f371a"
+        ],
+        "en": [
+          "gerichtsschreiber-in-am-kantonsgericht-2-abteilung-im-bereich-strafrecht-a-kanton-luzern-134f371a"
+        ],
+        "fr": [
+          "gerichtsschreiber-in-am-kantonsgericht-2-abteilung-im-bereich-strafrecht-a-kanton-luzern-134f371a"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-6516",
@@ -714,8 +806,8 @@
       "slugByLocale": {
         "de": "junior-projektleiter-in-verkehrsinfrastruktur-a-kanton-luzern-kriens-f824e28b",
         "it": "junior-responsabile-di-progetto-verkehrsinfrastruktur-a-kanton-luzern-kriens",
-        "en": "junior-projektleiter-in-verkehrsinfrastruktur-a-kanton-luzern-kriens-f824e28b",
-        "fr": "junior-projektleiter-in-verkehrsinfrastruktur-a-kanton-luzern-kriens-f824e28b"
+        "en": "junior-project-manager-verkehrsinfrastruktur-a-kanton-luzern-kriens-f824e28b",
+        "fr": "junior-chef-de-projet-verkehrsinfrastruktur-a-kanton-luzern-kriens-f824e28b"
       },
       "slugDisambiguator": "f824e28b",
       "company": "Kanton Luzern",
@@ -768,6 +860,12 @@
       "previousSlugsByLocale": {
         "it": [
           "junior-projektleiter-in-verkehrsinfrastruktur-a-kanton-luzern-kriens-f824e28b"
+        ],
+        "en": [
+          "junior-projektleiter-in-verkehrsinfrastruktur-a-kanton-luzern-kriens-f824e28b"
+        ],
+        "fr": [
+          "junior-projektleiter-in-verkehrsinfrastruktur-a-kanton-luzern-kriens-f824e28b"
         ]
       },
       "previousSlugs": [
@@ -794,12 +892,12 @@
     {
       "id": "kanton-luzern-6527",
       "externalId": "6527",
-      "slug": "sachbearbeiter-in-inkasso-a-kanton-luzern-luzern-5cb41a62",
+      "slug": "impiegato-per-il-recupero-crediti-a-kanton-luzern-luzern-5cb41a62",
       "slugByLocale": {
         "de": "sachbearbeiter-in-inkasso-a-kanton-luzern-luzern-5cb41a62",
-        "it": "sachbearbeiter-in-inkasso-a-kanton-luzern-luzern-5cb41a62",
-        "en": "sachbearbeiter-in-inkasso-a-kanton-luzern-luzern-5cb41a62",
-        "fr": "sachbearbeiter-in-inkasso-a-kanton-luzern-luzern-5cb41a62"
+        "it": "impiegato-per-il-recupero-crediti-a-kanton-luzern-luzern-5cb41a62",
+        "en": "debt-collection-clerk-a-kanton-luzern-luzern-5cb41a62",
+        "fr": "commis-au-recouvrement-de-creances-a-kanton-luzern-luzern-5cb41a62"
       },
       "slugDisambiguator": "5cb41a62",
       "company": "Kanton Luzern",
@@ -865,16 +963,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-28T21:44:50.199Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:44:50.199Z"
+      "firstSeenAt": "2026-12-23T21:44:50.199Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-inkasso-a-kanton-luzern-luzern-5cb41a62"
+        ],
+        "en": [
+          "sachbearbeiter-in-inkasso-a-kanton-luzern-luzern-5cb41a62"
+        ],
+        "fr": [
+          "sachbearbeiter-in-inkasso-a-kanton-luzern-luzern-5cb41a62"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-6332",
       "externalId": "6332",
-      "slug": "betreuer-in-wohngruppe-mna-mineurs-non-accompagnes-a-kanton-luzern-kriens-fb14342c",
+      "slug": "assistente-mna-minori-non-accompagnati-a-kanton-luzern-kriens-fb14342c",
       "slugByLocale": {
         "de": "betreuer-in-wohngruppe-mna-mineurs-non-accompagnes-a-kanton-luzern-kriens-fb14342c",
-        "it": "betreuer-in-wohngruppe-mna-mineurs-non-accompagnes-a-kanton-luzern-kriens-fb14342c",
-        "en": "betreuer-in-wohngruppe-mna-mineurs-non-accompagnes-a-kanton-luzern-kriens-fb14342c",
+        "it": "assistente-mna-minori-non-accompagnati-a-kanton-luzern-kriens-fb14342c",
+        "en": "caregiver-mna-unaccompanied-minors-a-kanton-luzern-kriens-fb14342c",
         "fr": "betreuer-in-wohngruppe-mna-mineurs-non-accompagnes-a-kanton-luzern-kriens-fb14342c"
       },
       "slugDisambiguator": "fb14342c",
@@ -941,17 +1050,25 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T21:44:49.375Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:44:49.375Z"
+      "firstSeenAt": "2026-12-23T21:44:49.375Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "betreuer-in-wohngruppe-mna-mineurs-non-accompagnes-a-kanton-luzern-kriens-fb14342c"
+        ],
+        "en": [
+          "betreuer-in-wohngruppe-mna-mineurs-non-accompagnes-a-kanton-luzern-kriens-fb14342c"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-6530",
       "externalId": "6530",
-      "slug": "dipl-pflegefachperson-hf-fh-fachbereich-gesundheitsmanagement-a-kanton-luzern-hohenrain-a9d31a9d",
+      "slug": "infermiera-hf-fh-dipartimento-di-gestione-della-salute-a-kanton-luzern-hohenrain-a9d31a9d",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-fh-fachbereich-gesundheitsmanagement-a-kanton-luzern-hohenrain-a9d31a9d",
-        "it": "dipl-pflegefachperson-hf-fh-fachbereich-gesundheitsmanagement-a-kanton-luzern-hohenrain-a9d31a9d",
-        "en": "dipl-pflegefachperson-hf-fh-fachbereich-gesundheitsmanagement-a-kanton-luzern-hohenrain-a9d31a9d",
-        "fr": "dipl-pflegefachperson-hf-fh-fachbereich-gesundheitsmanagement-a-kanton-luzern-hohenrain-a9d31a9d"
+        "it": "infermiera-hf-fh-dipartimento-di-gestione-della-salute-a-kanton-luzern-hohenrain-a9d31a9d",
+        "en": "dipl-nurse-hf-fh-department-of-health-management-a-kanton-luzern-hohenrain-a9d31a9d",
+        "fr": "dipl-infirmiere-hf-fh-departement-de-gestion-de-la-sante-a-kanton-luzern-hohenrain-a9d31a9d"
       },
       "slugDisambiguator": "a9d31a9d",
       "company": "Kanton Luzern",
@@ -1017,17 +1134,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-01T21:44:47.199Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:44:47.199Z"
+      "firstSeenAt": "2026-12-23T21:44:47.199Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-hf-fh-fachbereich-gesundheitsmanagement-a-kanton-luzern-hohenrain-a9d31a9d"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-fachbereich-gesundheitsmanagement-a-kanton-luzern-hohenrain-a9d31a9d"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-fh-fachbereich-gesundheitsmanagement-a-kanton-luzern-hohenrain-a9d31a9d"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-6390",
       "externalId": "6390",
-      "slug": "responsabile-hauswirtschaft-services-a-kanton-luzern-hohenrain",
+      "slug": "capo-del-dipartimento-di-pulizie-e-servizi-a-kanton-luzern-hohenrain-9215cef7",
       "slugByLocale": {
         "de": "leiter-in-hauswirtschaft-services-a-kanton-luzern-hohenrain-9215cef7",
-        "it": "responsabile-hauswirtschaft-services-a-kanton-luzern-hohenrain",
-        "en": "leiter-in-hauswirtschaft-services-a-kanton-luzern-hohenrain-9215cef7",
-        "fr": "leiter-in-hauswirtschaft-services-a-kanton-luzern-hohenrain-9215cef7"
+        "it": "capo-del-dipartimento-di-pulizie-e-servizi-a-kanton-luzern-hohenrain-9215cef7",
+        "en": "head-of-housekeeping-services-a-kanton-luzern-hohenrain-9215cef7",
+        "fr": "chef-du-service-menager-et-services-a-kanton-luzern-hohenrain-9215cef7"
       },
       "slugDisambiguator": "9215cef7",
       "company": "Kanton Luzern",
@@ -1079,10 +1207,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "leiter-in-hauswirtschaft-services-a-kanton-luzern-hohenrain-9215cef7",
+          "responsabile-hauswirtschaft-services-a-kanton-luzern-hohenrain"
+        ],
+        "en": [
+          "responsabile-hauswirtschaft-services-a-kanton-luzern-hohenrain",
           "leiter-in-hauswirtschaft-services-a-kanton-luzern-hohenrain-9215cef7"
+        ],
+        "fr": [
+          "responsabile-hauswirtschaft-services-a-kanton-luzern-hohenrain",
+          "leiter-in-hauswirtschaft-services-a-kanton-luzern-hohenrain-9215cef7"
+        ],
+        "de": [
+          "responsabile-hauswirtschaft-services-a-kanton-luzern-hohenrain"
         ]
       },
       "previousSlugs": [
+        "responsabile-hauswirtschaft-services-a-kanton-luzern-hohenrain",
         "leiter-in-hauswirtschaft-services-a-kanton-luzern-hohenrain-9215cef7"
       ],
       "salaryMin": 96000,
@@ -1106,12 +1247,12 @@
     {
       "id": "kanton-luzern-6549",
       "externalId": "6549",
-      "slug": "gerichtsschreiber-in-a-kanton-luzern-willisau-7d3de4c6",
+      "slug": "cancelliere-del-tribunale-a-kanton-luzern-willisau-7d3de4c6",
       "slugByLocale": {
         "de": "gerichtsschreiber-in-a-kanton-luzern-willisau-7d3de4c6",
-        "it": "gerichtsschreiber-in-a-kanton-luzern-willisau-7d3de4c6",
-        "en": "gerichtsschreiber-in-a-kanton-luzern-willisau-7d3de4c6",
-        "fr": "gerichtsschreiber-in-a-kanton-luzern-willisau-7d3de4c6"
+        "it": "cancelliere-del-tribunale-a-kanton-luzern-willisau-7d3de4c6",
+        "en": "court-clerk-a-kanton-luzern-willisau-7d3de4c6",
+        "fr": "greffier-du-tribunal-a-kanton-luzern-willisau-7d3de4c6"
       },
       "slugDisambiguator": "7d3de4c6",
       "company": "Kanton Luzern",
@@ -1177,17 +1318,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T21:44:44.218Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:44:44.218Z"
+      "firstSeenAt": "2026-12-23T21:44:44.218Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gerichtsschreiber-in-a-kanton-luzern-willisau-7d3de4c6"
+        ],
+        "en": [
+          "gerichtsschreiber-in-a-kanton-luzern-willisau-7d3de4c6"
+        ],
+        "fr": [
+          "gerichtsschreiber-in-a-kanton-luzern-willisau-7d3de4c6"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-6544",
       "externalId": "6544",
-      "slug": "sozialpadagogin-sozialpadagoge-a-kanton-luzern-hohenrain-518ee35c",
+      "slug": "pedagoga-sociale-pedagoga-sociale-a-kanton-luzern-hohenrain-518ee35c",
       "slugByLocale": {
         "de": "sozialpadagogin-sozialpadagoge-a-kanton-luzern-hohenrain-518ee35c",
-        "it": "sozialpadagogin-sozialpadagoge-a-kanton-luzern-hohenrain-518ee35c",
-        "en": "sozialpadagogin-sozialpadagoge-a-kanton-luzern-hohenrain-518ee35c",
-        "fr": "sozialpadagogin-sozialpadagoge-a-kanton-luzern-hohenrain-518ee35c"
+        "it": "pedagoga-sociale-pedagoga-sociale-a-kanton-luzern-hohenrain-518ee35c",
+        "en": "social-pedagogue-social-pedagogue-a-kanton-luzern-hohenrain-518ee35c",
+        "fr": "pedagogue-sociale-pedagogue-sociale-a-kanton-luzern-hohenrain-518ee35c"
       },
       "slugDisambiguator": "518ee35c",
       "company": "Kanton Luzern",
@@ -1253,17 +1405,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T21:44:42.699Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:44:42.699Z"
+      "firstSeenAt": "2026-12-23T21:44:42.699Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sozialpadagogin-sozialpadagoge-a-kanton-luzern-hohenrain-518ee35c"
+        ],
+        "en": [
+          "sozialpadagogin-sozialpadagoge-a-kanton-luzern-hohenrain-518ee35c"
+        ],
+        "fr": [
+          "sozialpadagogin-sozialpadagoge-a-kanton-luzern-hohenrain-518ee35c"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-6528",
       "externalId": "6528",
-      "slug": "spezialist-in-finanzen-a-kanton-luzern-luzern-31d25528",
+      "slug": "specialista-finanziario-a-kanton-luzern-luzern-31d25528",
       "slugByLocale": {
         "de": "spezialist-in-finanzen-a-kanton-luzern-luzern-31d25528",
-        "it": "spezialist-in-finanzen-a-kanton-luzern-luzern-31d25528",
-        "en": "spezialist-in-finanzen-a-kanton-luzern-luzern-31d25528",
-        "fr": "spezialist-in-finanzen-a-kanton-luzern-luzern-31d25528"
+        "it": "specialista-finanziario-a-kanton-luzern-luzern-31d25528",
+        "en": "finance-specialist-a-kanton-luzern-luzern-31d25528",
+        "fr": "specialiste-financier-a-kanton-luzern-luzern-31d25528"
       },
       "slugDisambiguator": "31d25528",
       "company": "Kanton Luzern",
@@ -1329,17 +1492,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-02T21:44:41.200Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:44:41.200Z"
+      "firstSeenAt": "2026-12-23T21:44:41.200Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "spezialist-in-finanzen-a-kanton-luzern-luzern-31d25528"
+        ],
+        "en": [
+          "spezialist-in-finanzen-a-kanton-luzern-luzern-31d25528"
+        ],
+        "fr": [
+          "spezialist-in-finanzen-a-kanton-luzern-luzern-31d25528"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-6545",
       "externalId": "6545",
-      "slug": "responsabile-di-progetto-wasserbau-e-naturgefahren-a-kanton-luzern-emmenbrucke",
+      "slug": "project-manager-ingegneria-idraulica-e-rischi-naturali-a-kanton-luzern-emmenbrucke-e0cbd799",
       "slugByLocale": {
         "de": "projektleiter-in-wasserbau-und-naturgefahren-a-kanton-luzern-emmenbrucke-e0cbd799",
-        "it": "responsabile-di-progetto-wasserbau-e-naturgefahren-a-kanton-luzern-emmenbrucke",
-        "en": "projektleiter-in-wasserbau-und-naturgefahren-a-kanton-luzern-emmenbrucke-e0cbd799",
-        "fr": "projektleiter-in-wasserbau-und-naturgefahren-a-kanton-luzern-emmenbrucke-e0cbd799"
+        "it": "project-manager-ingegneria-idraulica-e-rischi-naturali-a-kanton-luzern-emmenbrucke-e0cbd799",
+        "en": "project-manager-hydraulic-engineering-and-natural-hazards-a-kanton-luzern-emmenbrucke-e0cbd799",
+        "fr": "chef-de-projet-genie-hydraulique-et-aleas-naturels-a-kanton-luzern-emmenbrucke-e0cbd799"
       },
       "slugDisambiguator": "e0cbd799",
       "company": "Kanton Luzern",
@@ -1391,10 +1565,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "projektleiter-in-wasserbau-und-naturgefahren-a-kanton-luzern-emmenbrucke-e0cbd799",
+          "responsabile-di-progetto-wasserbau-e-naturgefahren-a-kanton-luzern-emmenbrucke"
+        ],
+        "en": [
+          "responsabile-di-progetto-wasserbau-e-naturgefahren-a-kanton-luzern-emmenbrucke",
           "projektleiter-in-wasserbau-und-naturgefahren-a-kanton-luzern-emmenbrucke-e0cbd799"
+        ],
+        "fr": [
+          "responsabile-di-progetto-wasserbau-e-naturgefahren-a-kanton-luzern-emmenbrucke",
+          "projektleiter-in-wasserbau-und-naturgefahren-a-kanton-luzern-emmenbrucke-e0cbd799"
+        ],
+        "de": [
+          "responsabile-di-progetto-wasserbau-e-naturgefahren-a-kanton-luzern-emmenbrucke"
         ]
       },
       "previousSlugs": [
+        "responsabile-di-progetto-wasserbau-e-naturgefahren-a-kanton-luzern-emmenbrucke",
         "projektleiter-in-wasserbau-und-naturgefahren-a-kanton-luzern-emmenbrucke-e0cbd799"
       ],
       "salaryMin": 96000,
@@ -1418,12 +1605,12 @@
     {
       "id": "kanton-luzern-6305",
       "externalId": "6305",
-      "slug": "geschaftsfuhrer-in-dienststelle-asyl-e-fluchtlingswesen-a-kanton-luzern-emmenbrucke",
+      "slug": "direttore-generale-dell-ufficio-per-i-servizi-per-l-asilo-e-i-rifugiati-a-kanton-luzern-emmenbrucke-3dc0ac1f",
       "slugByLocale": {
         "de": "geschaftsfuhrer-in-dienststelle-asyl-und-fluchtlingswesen-a-kanton-luzern-emmenbrucke-3dc0ac1f",
-        "it": "geschaftsfuhrer-in-dienststelle-asyl-e-fluchtlingswesen-a-kanton-luzern-emmenbrucke",
-        "en": "geschaftsfuhrer-in-dienststelle-asyl-und-fluchtlingswesen-a-kanton-luzern-emmenbrucke-3dc0ac1f",
-        "fr": "geschaftsfuhrer-in-dienststelle-asyl-und-fluchtlingswesen-a-kanton-luzern-emmenbrucke-3dc0ac1f"
+        "it": "direttore-generale-dell-ufficio-per-i-servizi-per-l-asilo-e-i-rifugiati-a-kanton-luzern-emmenbrucke-3dc0ac1f",
+        "en": "managing-director-of-the-asylum-and-refugee-services-office-a-kanton-luzern-emmenbrucke-3dc0ac1f",
+        "fr": "directeur-general-du-bureau-des-services-d-asile-et-de-refugies-a-kanton-luzern-emmenbrucke-3dc0ac1f"
       },
       "slugDisambiguator": "3dc0ac1f",
       "company": "Kanton Luzern",
@@ -1475,10 +1662,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "geschaftsfuhrer-in-dienststelle-asyl-und-fluchtlingswesen-a-kanton-luzern-emmenbrucke-3dc0ac1f",
+          "geschaftsfuhrer-in-dienststelle-asyl-e-fluchtlingswesen-a-kanton-luzern-emmenbrucke"
+        ],
+        "en": [
+          "geschaftsfuhrer-in-dienststelle-asyl-e-fluchtlingswesen-a-kanton-luzern-emmenbrucke",
           "geschaftsfuhrer-in-dienststelle-asyl-und-fluchtlingswesen-a-kanton-luzern-emmenbrucke-3dc0ac1f"
+        ],
+        "fr": [
+          "geschaftsfuhrer-in-dienststelle-asyl-e-fluchtlingswesen-a-kanton-luzern-emmenbrucke",
+          "geschaftsfuhrer-in-dienststelle-asyl-und-fluchtlingswesen-a-kanton-luzern-emmenbrucke-3dc0ac1f"
+        ],
+        "de": [
+          "geschaftsfuhrer-in-dienststelle-asyl-e-fluchtlingswesen-a-kanton-luzern-emmenbrucke"
         ]
       },
       "previousSlugs": [
+        "geschaftsfuhrer-in-dienststelle-asyl-e-fluchtlingswesen-a-kanton-luzern-emmenbrucke",
         "geschaftsfuhrer-in-dienststelle-asyl-und-fluchtlingswesen-a-kanton-luzern-emmenbrucke-3dc0ac1f"
       ],
       "salaryMin": 69500,
@@ -1502,12 +1702,12 @@
     {
       "id": "kanton-luzern-6510",
       "externalId": "6510",
-      "slug": "abteilungsleiter-in-luft-larm-e-strahlen-mitglied-der-geschaftsleitung-a-kanton-luzern-emmenbrucke",
+      "slug": "capo-dipartimento-aria-rumore-e-radiazioni-membro-del-consiglio-direttivo-a-kanton-luzern-emmenbrucke-f5635ddb",
       "slugByLocale": {
         "de": "abteilungsleiter-in-luft-larm-und-strahlen-mitglied-der-geschaftsleitung-a-kanton-luzern-f5635ddb",
-        "it": "abteilungsleiter-in-luft-larm-e-strahlen-mitglied-der-geschaftsleitung-a-kanton-luzern-emmenbrucke",
-        "en": "abteilungsleiter-in-luft-larm-und-strahlen-mitglied-der-geschaftsleitung-a-kanton-luzern-f5635ddb",
-        "fr": "abteilungsleiter-in-luft-larm-und-strahlen-mitglied-der-geschaftsleitung-a-kanton-luzern-f5635ddb"
+        "it": "capo-dipartimento-aria-rumore-e-radiazioni-membro-del-consiglio-direttivo-a-kanton-luzern-emmenbrucke-f5635ddb",
+        "en": "head-of-department-air-noise-and-radiation-member-of-the-executive-board-a-kanton-luzern-emmenbrucke-f5635ddb",
+        "fr": "chef-de-departement-air-bruit-et-radiations-membre-du-conseil-executif-a-kanton-luzern-emmenbrucke-f5635ddb"
       },
       "slugDisambiguator": "f5635ddb",
       "company": "Kanton Luzern",
@@ -1559,10 +1759,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "abteilungsleiter-in-luft-larm-und-strahlen-mitglied-der-geschaftsleitung-a-kanton-luzern-f5635ddb",
+          "abteilungsleiter-in-luft-larm-e-strahlen-mitglied-der-geschaftsleitung-a-kanton-luzern-emmenbrucke"
+        ],
+        "en": [
+          "abteilungsleiter-in-luft-larm-e-strahlen-mitglied-der-geschaftsleitung-a-kanton-luzern-emmenbrucke",
           "abteilungsleiter-in-luft-larm-und-strahlen-mitglied-der-geschaftsleitung-a-kanton-luzern-f5635ddb"
+        ],
+        "fr": [
+          "abteilungsleiter-in-luft-larm-e-strahlen-mitglied-der-geschaftsleitung-a-kanton-luzern-emmenbrucke",
+          "abteilungsleiter-in-luft-larm-und-strahlen-mitglied-der-geschaftsleitung-a-kanton-luzern-f5635ddb"
+        ],
+        "de": [
+          "abteilungsleiter-in-luft-larm-e-strahlen-mitglied-der-geschaftsleitung-a-kanton-luzern-emmenbrucke"
         ]
       },
       "previousSlugs": [
+        "abteilungsleiter-in-luft-larm-e-strahlen-mitglied-der-geschaftsleitung-a-kanton-luzern-emmenbrucke",
         "abteilungsleiter-in-luft-larm-und-strahlen-mitglied-der-geschaftsleitung-a-kanton-luzern-f5635ddb"
       ],
       "salaryMin": 69500,
@@ -1586,12 +1799,12 @@
     {
       "id": "kanton-luzern-6432",
       "externalId": "6432",
-      "slug": "chemielaborant-in-analytik-e-koordination-a-kanton-luzern",
+      "slug": "analisi-e-coordinamento-del-tecnico-di-laboratorio-chimico-a-kanton-luzern-luzern-fd16b1e2",
       "slugByLocale": {
         "de": "chemielaborant-in-analytik-und-koordination-a-kanton-luzern-luzern-fd16b1e2",
-        "it": "chemielaborant-in-analytik-e-koordination-a-kanton-luzern",
-        "en": "chemielaborant-in-analytik-und-koordination-a-kanton-luzern-luzern-fd16b1e2",
-        "fr": "chemielaborant-in-analytik-und-koordination-a-kanton-luzern-luzern-fd16b1e2"
+        "it": "analisi-e-coordinamento-del-tecnico-di-laboratorio-chimico-a-kanton-luzern-luzern-fd16b1e2",
+        "en": "chemical-laboratory-technician-analytics-and-coordination-a-kanton-luzern-luzern-fd16b1e2",
+        "fr": "analytique-et-coordination-des-techniciens-de-laboratoire-chimique-a-kanton-luzern-luzern-fd16b1e2"
       },
       "slugDisambiguator": "fd16b1e2",
       "company": "Kanton Luzern",
@@ -1643,10 +1856,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "chemielaborant-in-analytik-und-koordination-a-kanton-luzern-luzern-fd16b1e2",
+          "chemielaborant-in-analytik-e-koordination-a-kanton-luzern"
+        ],
+        "en": [
+          "chemielaborant-in-analytik-e-koordination-a-kanton-luzern",
           "chemielaborant-in-analytik-und-koordination-a-kanton-luzern-luzern-fd16b1e2"
+        ],
+        "fr": [
+          "chemielaborant-in-analytik-e-koordination-a-kanton-luzern",
+          "chemielaborant-in-analytik-und-koordination-a-kanton-luzern-luzern-fd16b1e2"
+        ],
+        "de": [
+          "chemielaborant-in-analytik-e-koordination-a-kanton-luzern"
         ]
       },
       "previousSlugs": [
+        "chemielaborant-in-analytik-e-koordination-a-kanton-luzern",
         "chemielaborant-in-analytik-und-koordination-a-kanton-luzern-luzern-fd16b1e2"
       ],
       "salaryMin": 69500,
@@ -1670,10 +1896,10 @@
     {
       "id": "kanton-luzern-6419",
       "externalId": "6419",
-      "slug": "forstwart-in-efz-a-kanton-luzern-altishofen-23a49587",
+      "slug": "forester-efz-a-kanton-luzern-altishofen-23a49587",
       "slugByLocale": {
         "de": "forstwart-in-efz-a-kanton-luzern-altishofen-23a49587",
-        "it": "forstwart-in-efz-a-kanton-luzern-altishofen-23a49587",
+        "it": "forester-efz-a-kanton-luzern-altishofen-23a49587",
         "en": "forstwart-in-efz-a-kanton-luzern-altishofen-23a49587",
         "fr": "forstwart-in-efz-a-kanton-luzern-altishofen-23a49587"
       },
@@ -1741,17 +1967,22 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-07T21:44:33.701Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:44:33.701Z"
+      "firstSeenAt": "2026-12-23T21:44:33.701Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "forstwart-in-efz-a-kanton-luzern-altishofen-23a49587"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-6550",
       "externalId": "6550",
-      "slug": "klassenassistent-in-sonderschulung-zyklus-3-a-kanton-luzern-hohenrain-71997745",
+      "slug": "addestramento-speciale-per-assistenti-di-classe-ciclo-3-a-kanton-luzern-hohenrain-71997745",
       "slugByLocale": {
         "de": "klassenassistent-in-sonderschulung-zyklus-3-a-kanton-luzern-hohenrain-71997745",
-        "it": "klassenassistent-in-sonderschulung-zyklus-3-a-kanton-luzern-hohenrain-71997745",
-        "en": "klassenassistent-in-sonderschulung-zyklus-3-a-kanton-luzern-hohenrain-71997745",
-        "fr": "klassenassistent-in-sonderschulung-zyklus-3-a-kanton-luzern-hohenrain-71997745"
+        "it": "addestramento-speciale-per-assistenti-di-classe-ciclo-3-a-kanton-luzern-hohenrain-71997745",
+        "en": "class-assistant-special-training-cycle-3-a-kanton-luzern-hohenrain-71997745",
+        "fr": "formation-speciale-pour-assistant-de-classe-cycle-3-a-kanton-luzern-hohenrain-71997745"
       },
       "slugDisambiguator": "71997745",
       "company": "Kanton Luzern",
@@ -1817,17 +2048,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-07T21:44:32.198Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:44:32.198Z"
+      "firstSeenAt": "2026-12-23T21:44:32.198Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "klassenassistent-in-sonderschulung-zyklus-3-a-kanton-luzern-hohenrain-71997745"
+        ],
+        "en": [
+          "klassenassistent-in-sonderschulung-zyklus-3-a-kanton-luzern-hohenrain-71997745"
+        ],
+        "fr": [
+          "klassenassistent-in-sonderschulung-zyklus-3-a-kanton-luzern-hohenrain-71997745"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-6566",
       "externalId": "6566",
-      "slug": "koch-kochin-justizvollzug-mit-agogischen-aufgaben-a-kanton-luzern-kriens-3b1b0e62",
+      "slug": "cuoca-cuoca-donna-nei-servizi-penitenzionali-con-compiti-agogici-a-kanton-luzern-kriens-3b1b0e62",
       "slugByLocale": {
         "de": "koch-kochin-justizvollzug-mit-agogischen-aufgaben-a-kanton-luzern-kriens-3b1b0e62",
-        "it": "koch-kochin-justizvollzug-mit-agogischen-aufgaben-a-kanton-luzern-kriens-3b1b0e62",
-        "en": "koch-kochin-justizvollzug-mit-agogischen-aufgaben-a-kanton-luzern-kriens-3b1b0e62",
-        "fr": "koch-kochin-justizvollzug-mit-agogischen-aufgaben-a-kanton-luzern-kriens-3b1b0e62"
+        "it": "cuoca-cuoca-donna-nei-servizi-penitenzionali-con-compiti-agogici-a-kanton-luzern-kriens-3b1b0e62",
+        "en": "cook-female-cook-in-correctional-services-with-agogic-tasks-a-kanton-luzern-kriens-3b1b0e62",
+        "fr": "cuisiniere-cuisiniere-feminine-dans-les-services-correctionnels-avec-taches-agogiques-a-kanton-luzern-kriens-3b1b0e62"
       },
       "slugDisambiguator": "3b1b0e62",
       "company": "Kanton Luzern",
@@ -1893,17 +2135,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-07T21:44:30.696Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:44:30.696Z"
+      "firstSeenAt": "2026-12-23T21:44:30.696Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "koch-kochin-justizvollzug-mit-agogischen-aufgaben-a-kanton-luzern-kriens-3b1b0e62"
+        ],
+        "en": [
+          "koch-kochin-justizvollzug-mit-agogischen-aufgaben-a-kanton-luzern-kriens-3b1b0e62"
+        ],
+        "fr": [
+          "koch-kochin-justizvollzug-mit-agogischen-aufgaben-a-kanton-luzern-kriens-3b1b0e62"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-6547",
       "externalId": "6547",
-      "slug": "kommissionssekretar-in-justiz-e-sicherheit-a-kanton-luzern",
+      "slug": "segretario-della-commissione-giustizia-e-sicurezza-a-kanton-luzern-luzern-6ab5e9db",
       "slugByLocale": {
         "de": "kommissionssekretar-in-justiz-und-sicherheit-a-kanton-luzern-luzern-6ab5e9db",
-        "it": "kommissionssekretar-in-justiz-e-sicherheit-a-kanton-luzern",
-        "en": "kommissionssekretar-in-justiz-und-sicherheit-a-kanton-luzern-luzern-6ab5e9db",
-        "fr": "kommissionssekretar-in-justiz-und-sicherheit-a-kanton-luzern-luzern-6ab5e9db"
+        "it": "segretario-della-commissione-giustizia-e-sicurezza-a-kanton-luzern-luzern-6ab5e9db",
+        "en": "commission-secretary-justice-and-security-a-kanton-luzern-luzern-6ab5e9db",
+        "fr": "secretaire-de-la-commission-a-la-justice-et-a-la-securite-a-kanton-luzern-luzern-6ab5e9db"
       },
       "slugDisambiguator": "6ab5e9db",
       "company": "Kanton Luzern",
@@ -1955,10 +2208,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "kommissionssekretar-in-justiz-und-sicherheit-a-kanton-luzern-luzern-6ab5e9db",
+          "kommissionssekretar-in-justiz-e-sicherheit-a-kanton-luzern"
+        ],
+        "en": [
+          "kommissionssekretar-in-justiz-e-sicherheit-a-kanton-luzern",
           "kommissionssekretar-in-justiz-und-sicherheit-a-kanton-luzern-luzern-6ab5e9db"
+        ],
+        "fr": [
+          "kommissionssekretar-in-justiz-e-sicherheit-a-kanton-luzern",
+          "kommissionssekretar-in-justiz-und-sicherheit-a-kanton-luzern-luzern-6ab5e9db"
+        ],
+        "de": [
+          "kommissionssekretar-in-justiz-e-sicherheit-a-kanton-luzern"
         ]
       },
       "previousSlugs": [
+        "kommissionssekretar-in-justiz-e-sicherheit-a-kanton-luzern",
         "kommissionssekretar-in-justiz-und-sicherheit-a-kanton-luzern-luzern-6ab5e9db"
       ],
       "salaryMin": 69500,
@@ -1982,12 +2248,12 @@
     {
       "id": "kanton-luzern-6564",
       "externalId": "6564",
-      "slug": "sozialpadagogin-sozialpadagoge-o-fachperson-betreuung-wohngruppe-erwachsene-a-kanton-luzern-schupfheim",
+      "slug": "pedagogia-sociale-o-specialista-in-assistenza-residenziale-per-adulti-a-kanton-luzern-schupfheim-02c7a528",
       "slugByLocale": {
         "de": "sozialpadagogin-sozialpadagoge-oder-fachperson-betreuung-wohngruppe-erwachsene-a-kanton-02c7a528",
-        "it": "sozialpadagogin-sozialpadagoge-o-fachperson-betreuung-wohngruppe-erwachsene-a-kanton-luzern-schupfheim",
-        "en": "sozialpadagogin-sozialpadagoge-oder-fachperson-betreuung-wohngruppe-erwachsene-a-kanton-02c7a528",
-        "fr": "sozialpadagogin-sozialpadagoge-oder-fachperson-betreuung-wohngruppe-erwachsene-a-kanton-02c7a528"
+        "it": "pedagogia-sociale-o-specialista-in-assistenza-residenziale-per-adulti-a-kanton-luzern-schupfheim-02c7a528",
+        "en": "social-pedagogue-social-pedagogue-or-professional-care-residential-group-adults-a-kanton-luzern-schupfheim-02c7a528",
+        "fr": "pedagogue-sociale-pedagogue-sociale-ou-soins-professionnels-adultes-en-etablissement-a-kanton-luzern-schupfheim-02c7a528"
       },
       "slugDisambiguator": "02c7a528",
       "company": "Kanton Luzern",
@@ -2039,10 +2305,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "sozialpadagogin-sozialpadagoge-oder-fachperson-betreuung-wohngruppe-erwachsene-a-kanton-02c7a528",
+          "sozialpadagogin-sozialpadagoge-o-fachperson-betreuung-wohngruppe-erwachsene-a-kanton-luzern-schupfheim"
+        ],
+        "en": [
+          "sozialpadagogin-sozialpadagoge-o-fachperson-betreuung-wohngruppe-erwachsene-a-kanton-luzern-schupfheim",
           "sozialpadagogin-sozialpadagoge-oder-fachperson-betreuung-wohngruppe-erwachsene-a-kanton-02c7a528"
+        ],
+        "fr": [
+          "sozialpadagogin-sozialpadagoge-o-fachperson-betreuung-wohngruppe-erwachsene-a-kanton-luzern-schupfheim",
+          "sozialpadagogin-sozialpadagoge-oder-fachperson-betreuung-wohngruppe-erwachsene-a-kanton-02c7a528"
+        ],
+        "de": [
+          "sozialpadagogin-sozialpadagoge-o-fachperson-betreuung-wohngruppe-erwachsene-a-kanton-luzern-schupfheim"
         ]
       },
       "previousSlugs": [
+        "sozialpadagogin-sozialpadagoge-o-fachperson-betreuung-wohngruppe-erwachsene-a-kanton-luzern-schupfheim",
         "sozialpadagogin-sozialpadagoge-oder-fachperson-betreuung-wohngruppe-erwachsene-a-kanton-02c7a528"
       ],
       "salaryMin": 69500,
@@ -2066,12 +2345,12 @@
     {
       "id": "kanton-luzern-6553",
       "externalId": "6553",
-      "slug": "collaboratore-trice-aufsicht-betreuung-justizvollzug-kanton-luzern",
+      "slug": "supervisione-e-supporto-del-personale-struttura-penitenziaria-kanton-luzern-luzern-1b0d7ea8",
       "slugByLocale": {
         "de": "mitarbeiter-aufsicht-betreuung-justizvollzug-kanton-luzern-luzern-1b0d7ea8",
-        "it": "collaboratore-trice-aufsicht-betreuung-justizvollzug-kanton-luzern",
-        "en": "mitarbeiter-aufsicht-betreuung-justizvollzug-kanton-luzern-luzern-1b0d7ea8",
-        "fr": "mitarbeiter-aufsicht-betreuung-justizvollzug-kanton-luzern-luzern-1b0d7ea8"
+        "it": "supervisione-e-supporto-del-personale-struttura-penitenziaria-kanton-luzern-luzern-1b0d7ea8",
+        "en": "employee-supervision-support-prison-system-kanton-luzern-luzern-1b0d7ea8",
+        "fr": "surveillance-et-soutien-des-employes-systeme-penitentiaire-kanton-luzern-luzern-1b0d7ea8"
       },
       "slugDisambiguator": "1b0d7ea8",
       "company": "Kanton Luzern",
@@ -2123,10 +2402,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-aufsicht-betreuung-justizvollzug-kanton-luzern-luzern-1b0d7ea8",
+          "collaboratore-trice-aufsicht-betreuung-justizvollzug-kanton-luzern"
+        ],
+        "en": [
+          "collaboratore-trice-aufsicht-betreuung-justizvollzug-kanton-luzern",
           "mitarbeiter-aufsicht-betreuung-justizvollzug-kanton-luzern-luzern-1b0d7ea8"
+        ],
+        "fr": [
+          "collaboratore-trice-aufsicht-betreuung-justizvollzug-kanton-luzern",
+          "mitarbeiter-aufsicht-betreuung-justizvollzug-kanton-luzern-luzern-1b0d7ea8"
+        ],
+        "de": [
+          "collaboratore-trice-aufsicht-betreuung-justizvollzug-kanton-luzern"
         ]
       },
       "previousSlugs": [
+        "collaboratore-trice-aufsicht-betreuung-justizvollzug-kanton-luzern",
         "mitarbeiter-aufsicht-betreuung-justizvollzug-kanton-luzern-luzern-1b0d7ea8"
       ],
       "salaryMin": 69500,
@@ -2226,12 +2518,12 @@
     {
       "id": "kanton-luzern-6478",
       "externalId": "6478",
-      "slug": "pflegefachperson-hf-im-justizvollzug-a-kanton-luzern-kriens-9cce1c91",
+      "slug": "infermiera-in-prigione-a-kanton-luzern-kriens-9cce1c91",
       "slugByLocale": {
         "de": "pflegefachperson-hf-im-justizvollzug-a-kanton-luzern-kriens-9cce1c91",
-        "it": "pflegefachperson-hf-im-justizvollzug-a-kanton-luzern-kriens-9cce1c91",
-        "en": "pflegefachperson-hf-im-justizvollzug-a-kanton-luzern-kriens-9cce1c91",
-        "fr": "pflegefachperson-hf-im-justizvollzug-a-kanton-luzern-kriens-9cce1c91"
+        "it": "infermiera-in-prigione-a-kanton-luzern-kriens-9cce1c91",
+        "en": "nurse-in-prison-a-kanton-luzern-kriens-9cce1c91",
+        "fr": "infirmiere-en-prison-a-kanton-luzern-kriens-9cce1c91"
       },
       "slugDisambiguator": "9cce1c91",
       "company": "Kanton Luzern",
@@ -2297,17 +2589,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-11T21:44:23.216Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:44:23.216Z"
+      "firstSeenAt": "2026-12-23T21:44:23.216Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegefachperson-hf-im-justizvollzug-a-kanton-luzern-kriens-9cce1c91"
+        ],
+        "en": [
+          "pflegefachperson-hf-im-justizvollzug-a-kanton-luzern-kriens-9cce1c91"
+        ],
+        "fr": [
+          "pflegefachperson-hf-im-justizvollzug-a-kanton-luzern-kriens-9cce1c91"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-6560",
       "externalId": "6560",
-      "slug": "radargeratebedienerin-radargeratebediener-a-kanton-luzern-luzern-65a3f0ff",
+      "slug": "operatore-radar-a-kanton-luzern-luzern-65a3f0ff",
       "slugByLocale": {
         "de": "radargeratebedienerin-radargeratebediener-a-kanton-luzern-luzern-65a3f0ff",
-        "it": "radargeratebedienerin-radargeratebediener-a-kanton-luzern-luzern-65a3f0ff",
-        "en": "radargeratebedienerin-radargeratebediener-a-kanton-luzern-luzern-65a3f0ff",
-        "fr": "radargeratebedienerin-radargeratebediener-a-kanton-luzern-luzern-65a3f0ff"
+        "it": "operatore-radar-a-kanton-luzern-luzern-65a3f0ff",
+        "en": "radar-operator-a-kanton-luzern-luzern-65a3f0ff",
+        "fr": "operateur-radar-a-kanton-luzern-luzern-65a3f0ff"
       },
       "slugDisambiguator": "65a3f0ff",
       "company": "Kanton Luzern",
@@ -2373,17 +2676,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-11T21:44:21.702Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:44:21.702Z"
+      "firstSeenAt": "2026-12-23T21:44:21.702Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "radargeratebedienerin-radargeratebediener-a-kanton-luzern-luzern-65a3f0ff"
+        ],
+        "en": [
+          "radargeratebedienerin-radargeratebediener-a-kanton-luzern-luzern-65a3f0ff"
+        ],
+        "fr": [
+          "radargeratebedienerin-radargeratebediener-a-kanton-luzern-luzern-65a3f0ff"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-6558",
       "externalId": "6558",
-      "slug": "sachbearbeiter-in-rechnungswesen-a-kanton-luzern-luzern-eaa35949",
+      "slug": "responsabile-contabile-a-kanton-luzern-luzern-eaa35949",
       "slugByLocale": {
         "de": "sachbearbeiter-in-rechnungswesen-a-kanton-luzern-luzern-eaa35949",
-        "it": "sachbearbeiter-in-rechnungswesen-a-kanton-luzern-luzern-eaa35949",
-        "en": "sachbearbeiter-in-rechnungswesen-a-kanton-luzern-luzern-eaa35949",
-        "fr": "sachbearbeiter-in-rechnungswesen-a-kanton-luzern-luzern-eaa35949"
+        "it": "responsabile-contabile-a-kanton-luzern-luzern-eaa35949",
+        "en": "accounting-officer-a-kanton-luzern-luzern-eaa35949",
+        "fr": "comptable-a-kanton-luzern-luzern-eaa35949"
       },
       "slugDisambiguator": "eaa35949",
       "company": "Kanton Luzern",
@@ -2449,17 +2763,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-11T21:44:20.198Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:44:20.198Z"
+      "firstSeenAt": "2026-12-23T21:44:20.198Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-rechnungswesen-a-kanton-luzern-luzern-eaa35949"
+        ],
+        "en": [
+          "sachbearbeiter-in-rechnungswesen-a-kanton-luzern-luzern-eaa35949"
+        ],
+        "fr": [
+          "sachbearbeiter-in-rechnungswesen-a-kanton-luzern-luzern-eaa35949"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-6583",
       "externalId": "6583",
-      "slug": "fachbearbeiter-in-landwirtschaftliche-baugesuche-e-betriebsformen-a-kanton-luzern-emmenbrucke",
+      "slug": "ufficiale-specialista-per-le-applicazioni-edilizie-agricole-e-tipi-di-operazioni-a-kanton-luzern-emmenbrucke-549d2852",
       "slugByLocale": {
         "de": "fachbearbeiter-in-landwirtschaftliche-baugesuche-und-betriebsformen-a-kanton-luzern-549d2852",
-        "it": "fachbearbeiter-in-landwirtschaftliche-baugesuche-e-betriebsformen-a-kanton-luzern-emmenbrucke",
-        "en": "fachbearbeiter-in-landwirtschaftliche-baugesuche-und-betriebsformen-a-kanton-luzern-549d2852",
-        "fr": "fachbearbeiter-in-landwirtschaftliche-baugesuche-und-betriebsformen-a-kanton-luzern-549d2852"
+        "it": "ufficiale-specialista-per-le-applicazioni-edilizie-agricole-e-tipi-di-operazioni-a-kanton-luzern-emmenbrucke-549d2852",
+        "en": "specialist-officer-for-agricultural-building-applications-and-types-of-operations-a-kanton-luzern-emmenbrucke-549d2852",
+        "fr": "responsable-specialise-pour-les-applications-et-types-d-operations-dans-le-batiment-agricole-a-kanton-luzern-549d2852"
       },
       "slugDisambiguator": "549d2852",
       "company": "Kanton Luzern",
@@ -2511,10 +2836,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fachbearbeiter-in-landwirtschaftliche-baugesuche-und-betriebsformen-a-kanton-luzern-549d2852",
+          "fachbearbeiter-in-landwirtschaftliche-baugesuche-e-betriebsformen-a-kanton-luzern-emmenbrucke"
+        ],
+        "en": [
+          "fachbearbeiter-in-landwirtschaftliche-baugesuche-e-betriebsformen-a-kanton-luzern-emmenbrucke",
           "fachbearbeiter-in-landwirtschaftliche-baugesuche-und-betriebsformen-a-kanton-luzern-549d2852"
+        ],
+        "fr": [
+          "fachbearbeiter-in-landwirtschaftliche-baugesuche-e-betriebsformen-a-kanton-luzern-emmenbrucke",
+          "fachbearbeiter-in-landwirtschaftliche-baugesuche-und-betriebsformen-a-kanton-luzern-549d2852"
+        ],
+        "de": [
+          "fachbearbeiter-in-landwirtschaftliche-baugesuche-e-betriebsformen-a-kanton-luzern-emmenbrucke"
         ]
       },
       "previousSlugs": [
+        "fachbearbeiter-in-landwirtschaftliche-baugesuche-e-betriebsformen-a-kanton-luzern-emmenbrucke",
         "fachbearbeiter-in-landwirtschaftliche-baugesuche-und-betriebsformen-a-kanton-luzern-549d2852"
       ],
       "salaryMin": 69500,
@@ -2538,12 +2876,12 @@
     {
       "id": "kanton-luzern-6546",
       "externalId": "6546",
-      "slug": "naturwissenschaftler-in-grundwasser-wasserversorgung-a-kanton-luzern-emmenbrucke-f23ba65e",
+      "slug": "natural-scientist-acqua-sotterranea-e-approvvigionamento-idrico-a-kanton-luzern-emmenbrucke-f23ba65e",
       "slugByLocale": {
         "de": "naturwissenschaftler-in-grundwasser-wasserversorgung-a-kanton-luzern-emmenbrucke-f23ba65e",
-        "it": "naturwissenschaftler-in-grundwasser-wasserversorgung-a-kanton-luzern-emmenbrucke-f23ba65e",
-        "en": "naturwissenschaftler-in-grundwasser-wasserversorgung-a-kanton-luzern-emmenbrucke-f23ba65e",
-        "fr": "naturwissenschaftler-in-grundwasser-wasserversorgung-a-kanton-luzern-emmenbrucke-f23ba65e"
+        "it": "natural-scientist-acqua-sotterranea-e-approvvigionamento-idrico-a-kanton-luzern-emmenbrucke-f23ba65e",
+        "en": "natural-scientist-groundwater-water-supply-a-kanton-luzern-emmenbrucke-f23ba65e",
+        "fr": "naturiste-eaux-souterraines-et-approvisionnement-en-eau-a-kanton-luzern-emmenbrucke-f23ba65e"
       },
       "slugDisambiguator": "f23ba65e",
       "company": "Kanton Luzern",
@@ -2609,17 +2947,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-15T21:44:17.204Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:44:17.204Z"
+      "firstSeenAt": "2026-12-23T21:44:17.204Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "naturwissenschaftler-in-grundwasser-wasserversorgung-a-kanton-luzern-emmenbrucke-f23ba65e"
+        ],
+        "en": [
+          "naturwissenschaftler-in-grundwasser-wasserversorgung-a-kanton-luzern-emmenbrucke-f23ba65e"
+        ],
+        "fr": [
+          "naturwissenschaftler-in-grundwasser-wasserversorgung-a-kanton-luzern-emmenbrucke-f23ba65e"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-6595",
       "externalId": "6595",
-      "slug": "praktikant-in-separative-sonderschule-a-kanton-luzern-sursee-70abb654",
+      "slug": "stagista-presso-la-scuola-speciale-separativa-a-kanton-luzern-sursee-70abb654",
       "slugByLocale": {
         "de": "praktikant-in-separative-sonderschule-a-kanton-luzern-sursee-70abb654",
-        "it": "praktikant-in-separative-sonderschule-a-kanton-luzern-sursee-70abb654",
-        "en": "praktikant-in-separative-sonderschule-a-kanton-luzern-sursee-70abb654",
-        "fr": "praktikant-in-separative-sonderschule-a-kanton-luzern-sursee-70abb654"
+        "it": "stagista-presso-la-scuola-speciale-separativa-a-kanton-luzern-sursee-70abb654",
+        "en": "intern-at-separative-special-school-a-kanton-luzern-sursee-70abb654",
+        "fr": "stagiaire-a-l-ecole-speciale-separatrice-a-kanton-luzern-sursee-70abb654"
       },
       "slugDisambiguator": "70abb654",
       "company": "Kanton Luzern",
@@ -2685,17 +3034,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T21:44:15.699Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:44:15.699Z"
+      "firstSeenAt": "2026-12-23T21:44:15.699Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "praktikant-in-separative-sonderschule-a-kanton-luzern-sursee-70abb654"
+        ],
+        "en": [
+          "praktikant-in-separative-sonderschule-a-kanton-luzern-sursee-70abb654"
+        ],
+        "fr": [
+          "praktikant-in-separative-sonderschule-a-kanton-luzern-sursee-70abb654"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-6601",
       "externalId": "6601",
-      "slug": "leiterin-leiter-dienststelle-justizvollzug-a-kanton-luzern",
+      "slug": "capo-dipartimento-a-kanton-luzern-luzern-c121f981",
       "slugByLocale": {
         "de": "leiterin-leiter-dienststelle-justizvollzug-a-kanton-luzern-luzern-c121f981",
-        "it": "leiterin-leiter-dienststelle-justizvollzug-a-kanton-luzern",
-        "en": "leiterin-leiter-dienststelle-justizvollzug-a-kanton-luzern-luzern-c121f981",
-        "fr": "leiterin-leiter-dienststelle-justizvollzug-a-kanton-luzern-luzern-c121f981"
+        "it": "capo-dipartimento-a-kanton-luzern-luzern-c121f981",
+        "en": "head-of-department-a-kanton-luzern-luzern-c121f981",
+        "fr": "chef-de-departement-a-kanton-luzern-luzern-c121f981"
       },
       "slugDisambiguator": "c121f981",
       "company": "Kanton Luzern",
@@ -2747,10 +3107,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "leiterin-leiter-dienststelle-justizvollzug-a-kanton-luzern-luzern-c121f981",
+          "leiterin-leiter-dienststelle-justizvollzug-a-kanton-luzern"
+        ],
+        "en": [
+          "leiterin-leiter-dienststelle-justizvollzug-a-kanton-luzern",
           "leiterin-leiter-dienststelle-justizvollzug-a-kanton-luzern-luzern-c121f981"
+        ],
+        "fr": [
+          "leiterin-leiter-dienststelle-justizvollzug-a-kanton-luzern",
+          "leiterin-leiter-dienststelle-justizvollzug-a-kanton-luzern-luzern-c121f981"
+        ],
+        "de": [
+          "leiterin-leiter-dienststelle-justizvollzug-a-kanton-luzern"
         ]
       },
       "previousSlugs": [
+        "leiterin-leiter-dienststelle-justizvollzug-a-kanton-luzern",
         "leiterin-leiter-dienststelle-justizvollzug-a-kanton-luzern-luzern-c121f981"
       ],
       "salaryMin": 96000,
@@ -2774,12 +3147,12 @@
     {
       "id": "kanton-luzern-6578",
       "externalId": "6578",
-      "slug": "sozialarbeiter-in-con-projekt-e-leitungsverantwortung-a-fachstelle-alternative-vollzugsformen-bap-kanton-luzern",
+      "slug": "assistente-sociale-con-responsabilita-di-progetto-e-management-a-ufficio-specializzato-per-moduli-di-esecuzione-51b4c4e1",
       "slugByLocale": {
         "de": "sozialarbeiter-in-mit-projekt-und-leitungsverantwortung-a-fachstelle-alternative-51b4c4e1",
-        "it": "sozialarbeiter-in-con-projekt-e-leitungsverantwortung-a-fachstelle-alternative-vollzugsformen-bap-kanton-luzern",
-        "en": "sozialarbeiter-in-mit-projekt-und-leitungsverantwortung-a-fachstelle-alternative-51b4c4e1",
-        "fr": "sozialarbeiter-in-mit-projekt-und-leitungsverantwortung-a-fachstelle-alternative-51b4c4e1"
+        "it": "assistente-sociale-con-responsabilita-di-progetto-e-management-a-ufficio-specializzato-per-moduli-di-esecuzione-51b4c4e1",
+        "en": "social-worker-with-project-and-management-responsibility-a-specialist-office-for-alternative-enforcement-forms-51b4c4e1",
+        "fr": "travailleur-social-avec-responsabilite-de-projet-et-de-gestion-a-bureau-specialise-pour-les-formulaires-51b4c4e1"
       },
       "slugDisambiguator": "51b4c4e1",
       "company": "Kanton Luzern",
@@ -2831,10 +3204,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "sozialarbeiter-in-mit-projekt-und-leitungsverantwortung-a-fachstelle-alternative-51b4c4e1",
+          "sozialarbeiter-in-con-projekt-e-leitungsverantwortung-a-fachstelle-alternative-vollzugsformen-bap-kanton-luzern"
+        ],
+        "en": [
+          "sozialarbeiter-in-con-projekt-e-leitungsverantwortung-a-fachstelle-alternative-vollzugsformen-bap-kanton-luzern",
           "sozialarbeiter-in-mit-projekt-und-leitungsverantwortung-a-fachstelle-alternative-51b4c4e1"
+        ],
+        "fr": [
+          "sozialarbeiter-in-con-projekt-e-leitungsverantwortung-a-fachstelle-alternative-vollzugsformen-bap-kanton-luzern",
+          "sozialarbeiter-in-mit-projekt-und-leitungsverantwortung-a-fachstelle-alternative-51b4c4e1"
+        ],
+        "de": [
+          "sozialarbeiter-in-con-projekt-e-leitungsverantwortung-a-fachstelle-alternative-vollzugsformen-bap-kanton-luzern"
         ]
       },
       "previousSlugs": [
+        "sozialarbeiter-in-con-projekt-e-leitungsverantwortung-a-fachstelle-alternative-vollzugsformen-bap-kanton-luzern",
         "sozialarbeiter-in-mit-projekt-und-leitungsverantwortung-a-fachstelle-alternative-51b4c4e1"
       ],
       "salaryMin": 69500,
@@ -2858,12 +3244,12 @@
     {
       "id": "kanton-luzern-6587",
       "externalId": "6587",
-      "slug": "fachmann-fachfrau-betriebsunterhalt-hauswart-in-a-kanton-luzern-sursee-75336558",
+      "slug": "specialista-di-manutenzione-custode-a-kanton-luzern-sursee-75336558",
       "slugByLocale": {
         "de": "fachmann-fachfrau-betriebsunterhalt-hauswart-in-a-kanton-luzern-sursee-75336558",
-        "it": "fachmann-fachfrau-betriebsunterhalt-hauswart-in-a-kanton-luzern-sursee-75336558",
-        "en": "fachmann-fachfrau-betriebsunterhalt-hauswart-in-a-kanton-luzern-sursee-75336558",
-        "fr": "fachmann-fachfrau-betriebsunterhalt-hauswart-in-a-kanton-luzern-sursee-75336558"
+        "it": "specialista-di-manutenzione-custode-a-kanton-luzern-sursee-75336558",
+        "en": "maintenance-specialist-caretaker-a-kanton-luzern-sursee-75336558",
+        "fr": "specialiste-de-l-entretien-concierge-a-kanton-luzern-sursee-75336558"
       },
       "slugDisambiguator": "75336558",
       "company": "Kanton Luzern",
@@ -2929,17 +3315,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T21:44:11.200Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:44:11.200Z"
+      "firstSeenAt": "2026-12-23T21:44:11.200Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachmann-fachfrau-betriebsunterhalt-hauswart-in-a-kanton-luzern-sursee-75336558"
+        ],
+        "en": [
+          "fachmann-fachfrau-betriebsunterhalt-hauswart-in-a-kanton-luzern-sursee-75336558"
+        ],
+        "fr": [
+          "fachmann-fachfrau-betriebsunterhalt-hauswart-in-a-kanton-luzern-sursee-75336558"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-6541",
       "externalId": "6541",
-      "slug": "fachspezialist-in-datenschutz-a-kanton-luzern-luzern-09c314ac",
+      "slug": "specialista-in-protezione-dei-dati-a-kanton-luzern-luzern-09c314ac",
       "slugByLocale": {
         "de": "fachspezialist-in-datenschutz-a-kanton-luzern-luzern-09c314ac",
-        "it": "fachspezialist-in-datenschutz-a-kanton-luzern-luzern-09c314ac",
-        "en": "fachspezialist-in-datenschutz-a-kanton-luzern-luzern-09c314ac",
-        "fr": "fachspezialist-in-datenschutz-a-kanton-luzern-luzern-09c314ac"
+        "it": "specialista-in-protezione-dei-dati-a-kanton-luzern-luzern-09c314ac",
+        "en": "data-protection-specialist-a-kanton-luzern-luzern-09c314ac",
+        "fr": "specialiste-de-la-protection-des-donnees-a-kanton-luzern-luzern-09c314ac"
       },
       "slugDisambiguator": "09c314ac",
       "company": "Kanton Luzern",
@@ -3005,17 +3402,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T21:44:09.702Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:44:09.702Z"
+      "firstSeenAt": "2026-12-23T21:44:09.702Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachspezialist-in-datenschutz-a-kanton-luzern-luzern-09c314ac"
+        ],
+        "en": [
+          "fachspezialist-in-datenschutz-a-kanton-luzern-luzern-09c314ac"
+        ],
+        "fr": [
+          "fachspezialist-in-datenschutz-a-kanton-luzern-luzern-09c314ac"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-6602",
       "externalId": "6602",
-      "slug": "gerichtsschreiber-in-kantonsgericht-im-zivil-e-strafrecht-a-kanton-luzern",
+      "slug": "assistente-giudiziario-presso-il-tribunale-cantonale-in-diritto-civile-e-penale-a-kanton-luzern-luzern-32e67832",
       "slugByLocale": {
         "de": "gerichtsschreiber-in-kantonsgericht-im-zivil-und-strafrecht-a-kanton-luzern-luzern-32e67832",
-        "it": "gerichtsschreiber-in-kantonsgericht-im-zivil-e-strafrecht-a-kanton-luzern",
-        "en": "gerichtsschreiber-in-kantonsgericht-im-zivil-und-strafrecht-a-kanton-luzern-luzern-32e67832",
-        "fr": "gerichtsschreiber-in-kantonsgericht-im-zivil-und-strafrecht-a-kanton-luzern-luzern-32e67832"
+        "it": "assistente-giudiziario-presso-il-tribunale-cantonale-in-diritto-civile-e-penale-a-kanton-luzern-luzern-32e67832",
+        "en": "court-clerk-at-the-cantonal-court-in-civil-and-criminal-law-a-kanton-luzern-luzern-32e67832",
+        "fr": "greffier-judiciaire-au-tribunal-cantonal-en-droit-civil-et-penal-a-kanton-luzern-luzern-32e67832"
       },
       "slugDisambiguator": "32e67832",
       "company": "Kanton Luzern",
@@ -3067,10 +3475,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "gerichtsschreiber-in-kantonsgericht-im-zivil-und-strafrecht-a-kanton-luzern-luzern-32e67832",
+          "gerichtsschreiber-in-kantonsgericht-im-zivil-e-strafrecht-a-kanton-luzern"
+        ],
+        "en": [
+          "gerichtsschreiber-in-kantonsgericht-im-zivil-e-strafrecht-a-kanton-luzern",
           "gerichtsschreiber-in-kantonsgericht-im-zivil-und-strafrecht-a-kanton-luzern-luzern-32e67832"
+        ],
+        "fr": [
+          "gerichtsschreiber-in-kantonsgericht-im-zivil-e-strafrecht-a-kanton-luzern",
+          "gerichtsschreiber-in-kantonsgericht-im-zivil-und-strafrecht-a-kanton-luzern-luzern-32e67832"
+        ],
+        "de": [
+          "gerichtsschreiber-in-kantonsgericht-im-zivil-e-strafrecht-a-kanton-luzern"
         ]
       },
       "previousSlugs": [
+        "gerichtsschreiber-in-kantonsgericht-im-zivil-e-strafrecht-a-kanton-luzern",
         "gerichtsschreiber-in-kantonsgericht-im-zivil-und-strafrecht-a-kanton-luzern-luzern-32e67832"
       ],
       "salaryMin": 69500,
@@ -3094,12 +3515,12 @@
     {
       "id": "kanton-luzern-6513",
       "externalId": "6513",
-      "slug": "information-security-officer-a-kanton-luzern-luzern-68f8f19f",
+      "slug": "responsabile-della-sicurezza-dell-informazione-a-kanton-luzern-luzern-68f8f19f",
       "slugByLocale": {
         "de": "information-security-officer-a-kanton-luzern-luzern-68f8f19f",
-        "it": "information-security-officer-a-kanton-luzern-luzern-68f8f19f",
+        "it": "responsabile-della-sicurezza-dell-informazione-a-kanton-luzern-luzern-68f8f19f",
         "en": "information-security-officer-a-kanton-luzern-luzern-68f8f19f",
-        "fr": "information-security-officer-a-kanton-luzern-luzern-68f8f19f"
+        "fr": "specialiste-de-la-securite-de-l-information-a-kanton-luzern-luzern-68f8f19f"
       },
       "slugDisambiguator": "68f8f19f",
       "company": "Kanton Luzern",
@@ -3166,17 +3587,25 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T21:44:06.701Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:44:06.701Z"
+      "firstSeenAt": "2026-12-23T21:44:06.701Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "information-security-officer-a-kanton-luzern-luzern-68f8f19f"
+        ],
+        "fr": [
+          "information-security-officer-a-kanton-luzern-luzern-68f8f19f"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-6576",
       "externalId": "6576",
-      "slug": "juristische-mitarbeiterin-juristischer-collaboratore-trice-a-kanton-luzern",
+      "slug": "assistente-legale-a-kanton-luzern-luzern-f568efbd",
       "slugByLocale": {
         "de": "juristische-mitarbeiterin-juristischer-mitarbeiter-a-kanton-luzern-luzern-f568efbd",
-        "it": "juristische-mitarbeiterin-juristischer-collaboratore-trice-a-kanton-luzern",
-        "en": "juristische-mitarbeiterin-juristischer-mitarbeiter-a-kanton-luzern-luzern-f568efbd",
-        "fr": "juristische-mitarbeiterin-juristischer-mitarbeiter-a-kanton-luzern-luzern-f568efbd"
+        "it": "assistente-legale-a-kanton-luzern-luzern-f568efbd",
+        "en": "legal-staff-member-a-kanton-luzern-luzern-f568efbd",
+        "fr": "fonctionnaires-juridiques-a-kanton-luzern-luzern-f568efbd"
       },
       "slugDisambiguator": "f568efbd",
       "company": "Kanton Luzern",
@@ -3228,10 +3657,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "juristische-mitarbeiterin-juristischer-mitarbeiter-a-kanton-luzern-luzern-f568efbd",
+          "juristische-mitarbeiterin-juristischer-collaboratore-trice-a-kanton-luzern"
+        ],
+        "en": [
+          "juristische-mitarbeiterin-juristischer-collaboratore-trice-a-kanton-luzern",
           "juristische-mitarbeiterin-juristischer-mitarbeiter-a-kanton-luzern-luzern-f568efbd"
+        ],
+        "fr": [
+          "juristische-mitarbeiterin-juristischer-collaboratore-trice-a-kanton-luzern",
+          "juristische-mitarbeiterin-juristischer-mitarbeiter-a-kanton-luzern-luzern-f568efbd"
+        ],
+        "de": [
+          "juristische-mitarbeiterin-juristischer-collaboratore-trice-a-kanton-luzern"
         ]
       },
       "previousSlugs": [
+        "juristische-mitarbeiterin-juristischer-collaboratore-trice-a-kanton-luzern",
         "juristische-mitarbeiterin-juristischer-mitarbeiter-a-kanton-luzern-luzern-f568efbd"
       ],
       "salaryMin": 69500,
@@ -3255,12 +3697,12 @@
     {
       "id": "kanton-luzern-6589",
       "externalId": "6589",
-      "slug": "lageanalystin-lageanalyst-brel-mit-ausrichtung-bevolkerungsschutzrelevante-lage-a-kanton-cfc069df",
+      "slug": "analista-della-situazione-brel-con-particolare-attenzione-alla-situazione-rilevante-per-la-protezione-civile-a-cfc069df",
       "slugByLocale": {
         "de": "lageanalystin-lageanalyst-brel-mit-ausrichtung-bevolkerungsschutzrelevante-lage-a-kanton-cfc069df",
-        "it": "lageanalystin-lageanalyst-brel-mit-ausrichtung-bevolkerungsschutzrelevante-lage-a-kanton-cfc069df",
-        "en": "lageanalystin-lageanalyst-brel-mit-ausrichtung-bevolkerungsschutzrelevante-lage-a-kanton-cfc069df",
-        "fr": "lageanalystin-lageanalyst-brel-mit-ausrichtung-bevolkerungsschutzrelevante-lage-a-kanton-cfc069df"
+        "it": "analista-della-situazione-brel-con-particolare-attenzione-alla-situazione-rilevante-per-la-protezione-civile-a-cfc069df",
+        "en": "situation-analyst-situation-analyst-brel-with-orientation-of-civil-protection-relevant-situation-a-kanton-cfc069df",
+        "fr": "analyste-de-situation-analyste-de-situation-brel-avec-orientation-de-la-protection-civile-situation-pertinente-cfc069df"
       },
       "slugDisambiguator": "cfc069df",
       "company": "Kanton Luzern",
@@ -3326,17 +3768,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-18T21:44:03.700Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:44:03.700Z"
+      "firstSeenAt": "2026-12-23T21:44:03.700Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "lageanalystin-lageanalyst-brel-mit-ausrichtung-bevolkerungsschutzrelevante-lage-a-kanton-cfc069df"
+        ],
+        "en": [
+          "lageanalystin-lageanalyst-brel-mit-ausrichtung-bevolkerungsschutzrelevante-lage-a-kanton-cfc069df"
+        ],
+        "fr": [
+          "lageanalystin-lageanalyst-brel-mit-ausrichtung-bevolkerungsschutzrelevante-lage-a-kanton-cfc069df"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-6538",
       "externalId": "6538",
-      "slug": "controller-in-mit-buchhaltungsaufgaben-a-kanton-luzern-emmenbrucke-6cfec000",
+      "slug": "controllore-con-compiti-contabili-a-kanton-luzern-emmenbrucke-6cfec000",
       "slugByLocale": {
         "de": "controller-in-mit-buchhaltungsaufgaben-a-kanton-luzern-emmenbrucke-6cfec000",
-        "it": "controller-in-mit-buchhaltungsaufgaben-a-kanton-luzern-emmenbrucke-6cfec000",
-        "en": "controller-in-mit-buchhaltungsaufgaben-a-kanton-luzern-emmenbrucke-6cfec000",
-        "fr": "controller-in-mit-buchhaltungsaufgaben-a-kanton-luzern-emmenbrucke-6cfec000"
+        "it": "controllore-con-compiti-contabili-a-kanton-luzern-emmenbrucke-6cfec000",
+        "en": "controller-with-accounting-tasks-a-kanton-luzern-emmenbrucke-6cfec000",
+        "fr": "controleur-charge-des-taches-comptables-a-kanton-luzern-emmenbrucke-6cfec000"
       },
       "slugDisambiguator": "6cfec000",
       "company": "Kanton Luzern",
@@ -3402,17 +3855,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T21:44:02.208Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:44:02.208Z"
+      "firstSeenAt": "2026-12-23T21:44:02.208Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "controller-in-mit-buchhaltungsaufgaben-a-kanton-luzern-emmenbrucke-6cfec000"
+        ],
+        "en": [
+          "controller-in-mit-buchhaltungsaufgaben-a-kanton-luzern-emmenbrucke-6cfec000"
+        ],
+        "fr": [
+          "controller-in-mit-buchhaltungsaufgaben-a-kanton-luzern-emmenbrucke-6cfec000"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-6616",
       "externalId": "6616",
-      "slug": "gerichtsschreiber-in-kantonsgericht-im-sozialversicherungsrecht-a-kanton-luzern-luzern-c678d4e0",
+      "slug": "cancelliere-giudiziario-presso-il-tribunale-cantonale-in-diritto-della-sicurezza-sociale-a-kanton-luzern-luzern-c678d4e0",
       "slugByLocale": {
         "de": "gerichtsschreiber-in-kantonsgericht-im-sozialversicherungsrecht-a-kanton-luzern-luzern-c678d4e0",
-        "it": "gerichtsschreiber-in-kantonsgericht-im-sozialversicherungsrecht-a-kanton-luzern-luzern-c678d4e0",
-        "en": "gerichtsschreiber-in-kantonsgericht-im-sozialversicherungsrecht-a-kanton-luzern-luzern-c678d4e0",
-        "fr": "gerichtsschreiber-in-kantonsgericht-im-sozialversicherungsrecht-a-kanton-luzern-luzern-c678d4e0"
+        "it": "cancelliere-giudiziario-presso-il-tribunale-cantonale-in-diritto-della-sicurezza-sociale-a-kanton-luzern-luzern-c678d4e0",
+        "en": "court-clerk-at-the-cantonal-court-in-social-security-law-a-kanton-luzern-luzern-c678d4e0",
+        "fr": "greffier-du-tribunal-cantonal-en-droit-de-la-securite-sociale-a-kanton-luzern-luzern-c678d4e0"
       },
       "slugDisambiguator": "c678d4e0",
       "company": "Kanton Luzern",
@@ -3478,17 +3942,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T21:44:00.699Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:44:00.699Z"
+      "firstSeenAt": "2026-12-23T21:44:00.699Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "gerichtsschreiber-in-kantonsgericht-im-sozialversicherungsrecht-a-kanton-luzern-luzern-c678d4e0"
+        ],
+        "en": [
+          "gerichtsschreiber-in-kantonsgericht-im-sozialversicherungsrecht-a-kanton-luzern-luzern-c678d4e0"
+        ],
+        "fr": [
+          "gerichtsschreiber-in-kantonsgericht-im-sozialversicherungsrecht-a-kanton-luzern-luzern-c678d4e0"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-6552",
       "externalId": "6552",
-      "slug": "geschaftsfuhrer-in-dienststelle-gesundheit-e-sport-a-kanton-luzern-emmenbrucke",
+      "slug": "direttore-generale-del-dipartimento-salute-e-sport-a-kanton-luzern-emmenbrucke-e2805447",
       "slugByLocale": {
         "de": "geschaftsfuhrer-in-dienststelle-gesundheit-und-sport-a-kanton-luzern-emmenbrucke-e2805447",
-        "it": "geschaftsfuhrer-in-dienststelle-gesundheit-e-sport-a-kanton-luzern-emmenbrucke",
-        "en": "geschaftsfuhrer-in-dienststelle-gesundheit-und-sport-a-kanton-luzern-emmenbrucke-e2805447",
-        "fr": "geschaftsfuhrer-in-dienststelle-gesundheit-und-sport-a-kanton-luzern-emmenbrucke-e2805447"
+        "it": "direttore-generale-del-dipartimento-salute-e-sport-a-kanton-luzern-emmenbrucke-e2805447",
+        "en": "managing-director-of-the-health-and-sports-department-a-kanton-luzern-emmenbrucke-e2805447",
+        "fr": "directeur-general-du-departement-sante-et-sports-a-kanton-luzern-emmenbrucke-e2805447"
       },
       "slugDisambiguator": "e2805447",
       "company": "Kanton Luzern",
@@ -3540,10 +4015,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "geschaftsfuhrer-in-dienststelle-gesundheit-und-sport-a-kanton-luzern-emmenbrucke-e2805447",
+          "geschaftsfuhrer-in-dienststelle-gesundheit-e-sport-a-kanton-luzern-emmenbrucke"
+        ],
+        "en": [
+          "geschaftsfuhrer-in-dienststelle-gesundheit-e-sport-a-kanton-luzern-emmenbrucke",
           "geschaftsfuhrer-in-dienststelle-gesundheit-und-sport-a-kanton-luzern-emmenbrucke-e2805447"
+        ],
+        "fr": [
+          "geschaftsfuhrer-in-dienststelle-gesundheit-e-sport-a-kanton-luzern-emmenbrucke",
+          "geschaftsfuhrer-in-dienststelle-gesundheit-und-sport-a-kanton-luzern-emmenbrucke-e2805447"
+        ],
+        "de": [
+          "geschaftsfuhrer-in-dienststelle-gesundheit-e-sport-a-kanton-luzern-emmenbrucke"
         ]
       },
       "previousSlugs": [
+        "geschaftsfuhrer-in-dienststelle-gesundheit-e-sport-a-kanton-luzern-emmenbrucke",
         "geschaftsfuhrer-in-dienststelle-gesundheit-und-sport-a-kanton-luzern-emmenbrucke-e2805447"
       ],
       "salaryMin": 69500,
@@ -3567,12 +4055,12 @@
     {
       "id": "kanton-luzern-6600",
       "externalId": "6600",
-      "slug": "juristische-mitarbeiterin-juristischer-collaboratore-trice-a-kanton-luzern-emmenbrucke",
+      "slug": "assistente-legale-a-kanton-luzern-emmenbrucke-b263e406",
       "slugByLocale": {
         "de": "juristische-mitarbeiterin-juristischer-mitarbeiter-a-kanton-luzern-emmenbrucke-b263e406",
-        "it": "juristische-mitarbeiterin-juristischer-collaboratore-trice-a-kanton-luzern-emmenbrucke",
-        "en": "juristische-mitarbeiterin-juristischer-mitarbeiter-a-kanton-luzern-emmenbrucke-b263e406",
-        "fr": "juristische-mitarbeiterin-juristischer-mitarbeiter-a-kanton-luzern-emmenbrucke-b263e406"
+        "it": "assistente-legale-a-kanton-luzern-emmenbrucke-b263e406",
+        "en": "legal-staff-member-a-kanton-luzern-emmenbrucke-b263e406",
+        "fr": "fonctionnaires-juridiques-a-kanton-luzern-emmenbrucke-b263e406"
       },
       "slugDisambiguator": "b263e406",
       "company": "Kanton Luzern",
@@ -3624,10 +4112,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "juristische-mitarbeiterin-juristischer-mitarbeiter-a-kanton-luzern-emmenbrucke-b263e406",
+          "juristische-mitarbeiterin-juristischer-collaboratore-trice-a-kanton-luzern-emmenbrucke"
+        ],
+        "en": [
+          "juristische-mitarbeiterin-juristischer-collaboratore-trice-a-kanton-luzern-emmenbrucke",
           "juristische-mitarbeiterin-juristischer-mitarbeiter-a-kanton-luzern-emmenbrucke-b263e406"
+        ],
+        "fr": [
+          "juristische-mitarbeiterin-juristischer-collaboratore-trice-a-kanton-luzern-emmenbrucke",
+          "juristische-mitarbeiterin-juristischer-mitarbeiter-a-kanton-luzern-emmenbrucke-b263e406"
+        ],
+        "de": [
+          "juristische-mitarbeiterin-juristischer-collaboratore-trice-a-kanton-luzern-emmenbrucke"
         ]
       },
       "previousSlugs": [
+        "juristische-mitarbeiterin-juristischer-collaboratore-trice-a-kanton-luzern-emmenbrucke",
         "juristische-mitarbeiterin-juristischer-mitarbeiter-a-kanton-luzern-emmenbrucke-b263e406"
       ],
       "salaryMin": 69500,
@@ -3651,12 +4152,12 @@
     {
       "id": "kanton-luzern-5869",
       "externalId": "5869",
-      "slug": "m365-product-owner-a-kanton-luzern-emmenbrucke-c33b40b4",
+      "slug": "proprietario-del-prodotto-m365-a-kanton-luzern-emmenbrucke-c33b40b4",
       "slugByLocale": {
         "de": "m365-product-owner-a-kanton-luzern-emmenbrucke-c33b40b4",
-        "it": "m365-product-owner-a-kanton-luzern-emmenbrucke-c33b40b4",
+        "it": "proprietario-del-prodotto-m365-a-kanton-luzern-emmenbrucke-c33b40b4",
         "en": "m365-product-owner-a-kanton-luzern-emmenbrucke-c33b40b4",
-        "fr": "m365-product-owner-a-kanton-luzern-emmenbrucke-c33b40b4"
+        "fr": "m365-proprietaire-du-produit-a-kanton-luzern-emmenbrucke-c33b40b4"
       },
       "slugDisambiguator": "c33b40b4",
       "company": "Kanton Luzern",
@@ -3723,17 +4224,25 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T21:43:56.204Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:43:56.204Z"
+      "firstSeenAt": "2026-12-23T21:43:56.204Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "m365-product-owner-a-kanton-luzern-emmenbrucke-c33b40b4"
+        ],
+        "fr": [
+          "m365-product-owner-a-kanton-luzern-emmenbrucke-c33b40b4"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-6586",
       "externalId": "6586",
-      "slug": "collaboratore-trice-bildung-e-vermittlung-museum-luzern-a-kanton-luzern",
+      "slug": "membro-dello-staff-museo-dell-istruzione-e-della-mediazione-di-lucerna-a-kanton-luzern-luzern-03482365",
       "slugByLocale": {
         "de": "mitarbeiter-in-bildung-und-vermittlung-museum-luzern-a-kanton-luzern-luzern-03482365",
-        "it": "collaboratore-trice-bildung-e-vermittlung-museum-luzern-a-kanton-luzern",
-        "en": "mitarbeiter-in-bildung-und-vermittlung-museum-luzern-a-kanton-luzern-luzern-03482365",
-        "fr": "mitarbeiter-in-bildung-und-vermittlung-museum-luzern-a-kanton-luzern-luzern-03482365"
+        "it": "membro-dello-staff-museo-dell-istruzione-e-della-mediazione-di-lucerna-a-kanton-luzern-luzern-03482365",
+        "en": "staff-member-education-and-mediation-museum-lucerne-a-kanton-luzern-luzern-03482365",
+        "fr": "membre-du-personnel-musee-de-l-education-et-de-la-mediation-de-lucerne-a-kanton-luzern-luzern-03482365"
       },
       "slugDisambiguator": "03482365",
       "company": "Kanton Luzern",
@@ -3785,10 +4294,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-bildung-und-vermittlung-museum-luzern-a-kanton-luzern-luzern-03482365",
+          "collaboratore-trice-bildung-e-vermittlung-museum-luzern-a-kanton-luzern"
+        ],
+        "en": [
+          "collaboratore-trice-bildung-e-vermittlung-museum-luzern-a-kanton-luzern",
           "mitarbeiter-in-bildung-und-vermittlung-museum-luzern-a-kanton-luzern-luzern-03482365"
+        ],
+        "fr": [
+          "collaboratore-trice-bildung-e-vermittlung-museum-luzern-a-kanton-luzern",
+          "mitarbeiter-in-bildung-und-vermittlung-museum-luzern-a-kanton-luzern-luzern-03482365"
+        ],
+        "de": [
+          "collaboratore-trice-bildung-e-vermittlung-museum-luzern-a-kanton-luzern"
         ]
       },
       "previousSlugs": [
+        "collaboratore-trice-bildung-e-vermittlung-museum-luzern-a-kanton-luzern",
         "mitarbeiter-in-bildung-und-vermittlung-museum-luzern-a-kanton-luzern-luzern-03482365"
       ],
       "salaryMin": 69500,
@@ -3812,12 +4334,12 @@
     {
       "id": "kanton-luzern-6048",
       "externalId": "6048",
-      "slug": "people-transformation-lead-a-kanton-luzern-emmenbrucke-ab93cec7",
+      "slug": "responsabile-persone-e-trasformazione-a-kanton-luzern-emmenbrucke-ab93cec7",
       "slugByLocale": {
         "de": "people-transformation-lead-a-kanton-luzern-emmenbrucke-ab93cec7",
-        "it": "people-transformation-lead-a-kanton-luzern-emmenbrucke-ab93cec7",
+        "it": "responsabile-persone-e-trasformazione-a-kanton-luzern-emmenbrucke-ab93cec7",
         "en": "people-transformation-lead-a-kanton-luzern-emmenbrucke-ab93cec7",
-        "fr": "people-transformation-lead-a-kanton-luzern-emmenbrucke-ab93cec7"
+        "fr": "personnes-et-chef-de-file-de-la-transformation-a-kanton-luzern-emmenbrucke-ab93cec7"
       },
       "slugDisambiguator": "ab93cec7",
       "company": "Kanton Luzern",
@@ -3884,17 +4406,25 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T21:43:53.205Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:43:53.205Z"
+      "firstSeenAt": "2026-12-23T21:43:53.205Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "people-transformation-lead-a-kanton-luzern-emmenbrucke-ab93cec7"
+        ],
+        "fr": [
+          "people-transformation-lead-a-kanton-luzern-emmenbrucke-ab93cec7"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-6606",
       "externalId": "6606",
-      "slug": "praktikant-in-portfoliomanagement-immobilien-a-kanton-luzern-emmenbrucke-2ae58a4d",
+      "slug": "tirocinante-in-gestione-del-portafoglio-immobiliare-a-kanton-luzern-emmenbrucke-2ae58a4d",
       "slugByLocale": {
         "de": "praktikant-in-portfoliomanagement-immobilien-a-kanton-luzern-emmenbrucke-2ae58a4d",
-        "it": "praktikant-in-portfoliomanagement-immobilien-a-kanton-luzern-emmenbrucke-2ae58a4d",
-        "en": "praktikant-in-portfoliomanagement-immobilien-a-kanton-luzern-emmenbrucke-2ae58a4d",
-        "fr": "praktikant-in-portfoliomanagement-immobilien-a-kanton-luzern-emmenbrucke-2ae58a4d"
+        "it": "tirocinante-in-gestione-del-portafoglio-immobiliare-a-kanton-luzern-emmenbrucke-2ae58a4d",
+        "en": "intern-in-portfolio-management-real-estate-a-kanton-luzern-emmenbrucke-2ae58a4d",
+        "fr": "stagiaire-en-gestion-de-portefeuille-immobilier-a-kanton-luzern-emmenbrucke-2ae58a4d"
       },
       "slugDisambiguator": "2ae58a4d",
       "company": "Kanton Luzern",
@@ -3960,17 +4490,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T21:43:51.703Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:43:51.703Z"
+      "firstSeenAt": "2026-12-23T21:43:51.703Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "praktikant-in-portfoliomanagement-immobilien-a-kanton-luzern-emmenbrucke-2ae58a4d"
+        ],
+        "en": [
+          "praktikant-in-portfoliomanagement-immobilien-a-kanton-luzern-emmenbrucke-2ae58a4d"
+        ],
+        "fr": [
+          "praktikant-in-portfoliomanagement-immobilien-a-kanton-luzern-emmenbrucke-2ae58a4d"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-5246",
       "externalId": "5246",
-      "slug": "praktikant-in-e-o-zivildienstleistende-a-heilpadagogische-schule-willisau-kanton-luzern-willisau",
+      "slug": "tirocinante-e-o-volontario-nel-servizio-civile-a-scuola-di-educazione-speciale-willisau-kanton-luzern-willisau-ef6f705e",
       "slugByLocale": {
         "de": "praktikant-in-und-oder-zivildienstleistende-a-heilpadagogische-schule-willisau-kanton-ef6f705e",
-        "it": "praktikant-in-e-o-zivildienstleistende-a-heilpadagogische-schule-willisau-kanton-luzern-willisau",
-        "en": "praktikant-in-und-oder-zivildienstleistende-a-heilpadagogische-schule-willisau-kanton-ef6f705e",
-        "fr": "praktikant-in-und-oder-zivildienstleistende-a-heilpadagogische-schule-willisau-kanton-ef6f705e"
+        "it": "tirocinante-e-o-volontario-nel-servizio-civile-a-scuola-di-educazione-speciale-willisau-kanton-luzern-willisau-ef6f705e",
+        "en": "intern-and-or-civilian-service-volunteer-a-special-education-school-willisau-kanton-luzern-willisau-ef6f705e",
+        "fr": "stagiaire-et-ou-volontaire-du-service-civil-a-ecole-d-education-specialisee-willisau-kanton-luzern-willisau-ef6f705e"
       },
       "slugDisambiguator": "ef6f705e",
       "company": "Kanton Luzern",
@@ -4022,10 +4563,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "praktikant-in-und-oder-zivildienstleistende-a-heilpadagogische-schule-willisau-kanton-ef6f705e",
+          "praktikant-in-e-o-zivildienstleistende-a-heilpadagogische-schule-willisau-kanton-luzern-willisau"
+        ],
+        "en": [
+          "praktikant-in-e-o-zivildienstleistende-a-heilpadagogische-schule-willisau-kanton-luzern-willisau",
           "praktikant-in-und-oder-zivildienstleistende-a-heilpadagogische-schule-willisau-kanton-ef6f705e"
+        ],
+        "fr": [
+          "praktikant-in-e-o-zivildienstleistende-a-heilpadagogische-schule-willisau-kanton-luzern-willisau",
+          "praktikant-in-und-oder-zivildienstleistende-a-heilpadagogische-schule-willisau-kanton-ef6f705e"
+        ],
+        "de": [
+          "praktikant-in-e-o-zivildienstleistende-a-heilpadagogische-schule-willisau-kanton-luzern-willisau"
         ]
       },
       "previousSlugs": [
+        "praktikant-in-e-o-zivildienstleistende-a-heilpadagogische-schule-willisau-kanton-luzern-willisau",
         "praktikant-in-und-oder-zivildienstleistende-a-heilpadagogische-schule-willisau-kanton-ef6f705e"
       ],
       "salaryMin": 34500,
@@ -4049,12 +4603,12 @@
     {
       "id": "kanton-luzern-6593",
       "externalId": "6593",
-      "slug": "sachbearbeiter-in-zentrale-dienste-a-kanton-luzern-kriens-3ca9ea5c",
+      "slug": "servizi-centrali-per-impieghieri-a-kanton-luzern-kriens-3ca9ea5c",
       "slugByLocale": {
         "de": "sachbearbeiter-in-zentrale-dienste-a-kanton-luzern-kriens-3ca9ea5c",
-        "it": "sachbearbeiter-in-zentrale-dienste-a-kanton-luzern-kriens-3ca9ea5c",
-        "en": "sachbearbeiter-in-zentrale-dienste-a-kanton-luzern-kriens-3ca9ea5c",
-        "fr": "sachbearbeiter-in-zentrale-dienste-a-kanton-luzern-kriens-3ca9ea5c"
+        "it": "servizi-centrali-per-impieghieri-a-kanton-luzern-kriens-3ca9ea5c",
+        "en": "clerk-central-services-a-kanton-luzern-kriens-3ca9ea5c",
+        "fr": "services-centraux-de-bureau-a-kanton-luzern-kriens-3ca9ea5c"
       },
       "slugDisambiguator": "3ca9ea5c",
       "company": "Kanton Luzern",
@@ -4120,17 +4674,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T21:43:49.367Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:43:49.367Z"
+      "firstSeenAt": "2026-12-23T21:43:49.367Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-zentrale-dienste-a-kanton-luzern-kriens-3ca9ea5c"
+        ],
+        "en": [
+          "sachbearbeiter-in-zentrale-dienste-a-kanton-luzern-kriens-3ca9ea5c"
+        ],
+        "fr": [
+          "sachbearbeiter-in-zentrale-dienste-a-kanton-luzern-kriens-3ca9ea5c"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-6474",
       "externalId": "6474",
-      "slug": "senior-ict-kundenberater-in-a-kanton-luzern-emmenbrucke-b39fd1fc",
+      "slug": "consulente-senior-ict-customer-a-kanton-luzern-emmenbrucke-b39fd1fc",
       "slugByLocale": {
         "de": "senior-ict-kundenberater-in-a-kanton-luzern-emmenbrucke-b39fd1fc",
-        "it": "senior-ict-kundenberater-in-a-kanton-luzern-emmenbrucke-b39fd1fc",
-        "en": "senior-ict-kundenberater-in-a-kanton-luzern-emmenbrucke-b39fd1fc",
-        "fr": "senior-ict-kundenberater-in-a-kanton-luzern-emmenbrucke-b39fd1fc"
+        "it": "consulente-senior-ict-customer-a-kanton-luzern-emmenbrucke-b39fd1fc",
+        "en": "senior-ict-customer-advisor-a-kanton-luzern-emmenbrucke-b39fd1fc",
+        "fr": "conseiller-principal-client-tic-a-kanton-luzern-emmenbrucke-b39fd1fc"
       },
       "slugDisambiguator": "b39fd1fc",
       "company": "Kanton Luzern",
@@ -4196,7 +4761,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T21:43:47.202Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:43:47.202Z"
+      "firstSeenAt": "2026-12-23T21:43:47.202Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "senior-ict-kundenberater-in-a-kanton-luzern-emmenbrucke-b39fd1fc"
+        ],
+        "en": [
+          "senior-ict-kundenberater-in-a-kanton-luzern-emmenbrucke-b39fd1fc"
+        ],
+        "fr": [
+          "senior-ict-kundenberater-in-a-kanton-luzern-emmenbrucke-b39fd1fc"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-6356",
@@ -4278,12 +4854,12 @@
     {
       "id": "kanton-luzern-4924",
       "externalId": "4924",
-      "slug": "strategic-it-product-manager-a-bkd-kanton-luzern-emmenbrucke-26873392",
+      "slug": "responsabile-prodotto-strategico-it-a-bkd-kanton-luzern-emmenbrucke-26873392",
       "slugByLocale": {
         "de": "strategic-it-product-manager-a-bkd-kanton-luzern-emmenbrucke-26873392",
-        "it": "strategic-it-product-manager-a-bkd-kanton-luzern-emmenbrucke-26873392",
+        "it": "responsabile-prodotto-strategico-it-a-bkd-kanton-luzern-emmenbrucke-26873392",
         "en": "strategic-it-product-manager-a-bkd-kanton-luzern-emmenbrucke-26873392",
-        "fr": "strategic-it-product-manager-a-bkd-kanton-luzern-emmenbrucke-26873392"
+        "fr": "gestionnaire-strategique-de-produits-informatiques-a-bkd-kanton-luzern-emmenbrucke-26873392"
       },
       "slugDisambiguator": "26873392",
       "company": "Kanton Luzern",
@@ -4350,17 +4926,25 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-21T21:43:44.221Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:43:44.221Z"
+      "firstSeenAt": "2026-12-23T21:43:44.221Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "strategic-it-product-manager-a-bkd-kanton-luzern-emmenbrucke-26873392"
+        ],
+        "fr": [
+          "strategic-it-product-manager-a-bkd-kanton-luzern-emmenbrucke-26873392"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-6617",
       "externalId": "6617",
-      "slug": "assistent-in-chemie-natur-e-technik-a-kanton-luzern",
+      "slug": "assistente-in-chimica-natura-e-tecnologia-a-kanton-luzern-luzern-da04ae9b",
       "slugByLocale": {
         "de": "assistent-in-chemie-natur-und-technik-a-kanton-luzern-luzern-da04ae9b",
-        "it": "assistent-in-chemie-natur-e-technik-a-kanton-luzern",
-        "en": "assistent-in-chemie-natur-und-technik-a-kanton-luzern-luzern-da04ae9b",
-        "fr": "assistent-in-chemie-natur-und-technik-a-kanton-luzern-luzern-da04ae9b"
+        "it": "assistente-in-chimica-natura-e-tecnologia-a-kanton-luzern-luzern-da04ae9b",
+        "en": "assistant-in-chemistry-nature-and-technology-a-kanton-luzern-luzern-da04ae9b",
+        "fr": "assistant-en-chimie-nature-et-technologie-a-kanton-luzern-luzern-da04ae9b"
       },
       "slugDisambiguator": "da04ae9b",
       "company": "Kanton Luzern",
@@ -4412,10 +4996,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "assistent-in-chemie-natur-und-technik-a-kanton-luzern-luzern-da04ae9b",
+          "assistent-in-chemie-natur-e-technik-a-kanton-luzern"
+        ],
+        "en": [
+          "assistent-in-chemie-natur-e-technik-a-kanton-luzern",
           "assistent-in-chemie-natur-und-technik-a-kanton-luzern-luzern-da04ae9b"
+        ],
+        "fr": [
+          "assistent-in-chemie-natur-e-technik-a-kanton-luzern",
+          "assistent-in-chemie-natur-und-technik-a-kanton-luzern-luzern-da04ae9b"
+        ],
+        "de": [
+          "assistent-in-chemie-natur-e-technik-a-kanton-luzern"
         ]
       },
       "previousSlugs": [
+        "assistent-in-chemie-natur-e-technik-a-kanton-luzern",
         "assistent-in-chemie-natur-und-technik-a-kanton-luzern-luzern-da04ae9b"
       ],
       "salaryMin": 69500,
@@ -4439,12 +5036,12 @@
     {
       "id": "kanton-luzern-6464",
       "externalId": "6464",
-      "slug": "co-prorektor-in-mit-fachbereichsleitung-produktionstechnik-a-kanton-luzern-schupfheim-3472b37d",
+      "slug": "co-vice-rettore-con-responsabile-della-tecnologia-di-produzione-a-kanton-luzern-schupfheim-3472b37d",
       "slugByLocale": {
         "de": "co-prorektor-in-mit-fachbereichsleitung-produktionstechnik-a-kanton-luzern-schupfheim-3472b37d",
-        "it": "co-prorektor-in-mit-fachbereichsleitung-produktionstechnik-a-kanton-luzern-schupfheim-3472b37d",
-        "en": "co-prorektor-in-mit-fachbereichsleitung-produktionstechnik-a-kanton-luzern-schupfheim-3472b37d",
-        "fr": "co-prorektor-in-mit-fachbereichsleitung-produktionstechnik-a-kanton-luzern-schupfheim-3472b37d"
+        "it": "co-vice-rettore-con-responsabile-della-tecnologia-di-produzione-a-kanton-luzern-schupfheim-3472b37d",
+        "en": "co-vice-rector-with-head-of-production-technology-a-kanton-luzern-schupfheim-3472b37d",
+        "fr": "co-vice-recteur-avec-chef-de-la-technologie-de-production-a-kanton-luzern-schupfheim-3472b37d"
       },
       "slugDisambiguator": "3472b37d",
       "company": "Kanton Luzern",
@@ -4510,17 +5107,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-22T21:43:41.205Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:43:41.205Z"
+      "firstSeenAt": "2026-12-23T21:43:41.205Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "co-prorektor-in-mit-fachbereichsleitung-produktionstechnik-a-kanton-luzern-schupfheim-3472b37d"
+        ],
+        "en": [
+          "co-prorektor-in-mit-fachbereichsleitung-produktionstechnik-a-kanton-luzern-schupfheim-3472b37d"
+        ],
+        "fr": [
+          "co-prorektor-in-mit-fachbereichsleitung-produktionstechnik-a-kanton-luzern-schupfheim-3472b37d"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-6622",
       "externalId": "6622",
-      "slug": "senior-responsabile-di-progetto-digitalisierung-a-kanton-luzern",
+      "slug": "senior-project-manager-digitalizzazione-a-kanton-luzern-luzern-2f698051",
       "slugByLocale": {
         "de": "senior-projektleiter-in-digitalisierung-a-kanton-luzern-luzern-2f698051",
-        "it": "senior-responsabile-di-progetto-digitalisierung-a-kanton-luzern",
-        "en": "senior-projektleiter-in-digitalisierung-a-kanton-luzern-luzern-2f698051",
-        "fr": "senior-projektleiter-in-digitalisierung-a-kanton-luzern-luzern-2f698051"
+        "it": "senior-project-manager-digitalizzazione-a-kanton-luzern-luzern-2f698051",
+        "en": "senior-project-manager-digitalization-a-kanton-luzern-luzern-2f698051",
+        "fr": "senior-project-manager-digitalisation-a-kanton-luzern-luzern-2f698051"
       },
       "slugDisambiguator": "2f698051",
       "company": "Kanton Luzern",
@@ -4572,10 +5180,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "senior-projektleiter-in-digitalisierung-a-kanton-luzern-luzern-2f698051",
+          "senior-responsabile-di-progetto-digitalisierung-a-kanton-luzern"
+        ],
+        "en": [
+          "senior-responsabile-di-progetto-digitalisierung-a-kanton-luzern",
           "senior-projektleiter-in-digitalisierung-a-kanton-luzern-luzern-2f698051"
+        ],
+        "fr": [
+          "senior-responsabile-di-progetto-digitalisierung-a-kanton-luzern",
+          "senior-projektleiter-in-digitalisierung-a-kanton-luzern-luzern-2f698051"
+        ],
+        "de": [
+          "senior-responsabile-di-progetto-digitalisierung-a-kanton-luzern"
         ]
       },
       "previousSlugs": [
+        "senior-responsabile-di-progetto-digitalisierung-a-kanton-luzern",
         "senior-projektleiter-in-digitalisierung-a-kanton-luzern-luzern-2f698051"
       ],
       "salaryMin": 96000,
@@ -4599,12 +5220,12 @@
     {
       "id": "kanton-luzern-6141",
       "externalId": "6141",
-      "slug": "sozialarbeiterin-sozialarbeiter-asyl-e-fluchtlingswesen-a-kanton-luzern",
+      "slug": "affari-per-assistenti-sociali-in-materia-di-asilo-e-rifugiati-a-kanton-luzern-luzern-1911a6a6",
       "slugByLocale": {
         "de": "sozialarbeiterin-sozialarbeiter-asyl-und-fluchtlingswesen-a-kanton-luzern-luzern-1911a6a6",
-        "it": "sozialarbeiterin-sozialarbeiter-asyl-e-fluchtlingswesen-a-kanton-luzern",
-        "en": "sozialarbeiterin-sozialarbeiter-asyl-und-fluchtlingswesen-a-kanton-luzern-luzern-1911a6a6",
-        "fr": "sozialarbeiterin-sozialarbeiter-asyl-und-fluchtlingswesen-a-kanton-luzern-luzern-1911a6a6"
+        "it": "affari-per-assistenti-sociali-in-materia-di-asilo-e-rifugiati-a-kanton-luzern-luzern-1911a6a6",
+        "en": "social-worker-asylum-and-refugee-a-kanton-luzern-luzern-1911a6a6",
+        "fr": "travailleurs-sociaux-asile-et-refugies-a-kanton-luzern-luzern-1911a6a6"
       },
       "slugDisambiguator": "1911a6a6",
       "company": "Kanton Luzern",
@@ -4656,10 +5277,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "sozialarbeiterin-sozialarbeiter-asyl-und-fluchtlingswesen-a-kanton-luzern-luzern-1911a6a6",
+          "sozialarbeiterin-sozialarbeiter-asyl-e-fluchtlingswesen-a-kanton-luzern"
+        ],
+        "en": [
+          "sozialarbeiterin-sozialarbeiter-asyl-e-fluchtlingswesen-a-kanton-luzern",
           "sozialarbeiterin-sozialarbeiter-asyl-und-fluchtlingswesen-a-kanton-luzern-luzern-1911a6a6"
+        ],
+        "fr": [
+          "sozialarbeiterin-sozialarbeiter-asyl-e-fluchtlingswesen-a-kanton-luzern",
+          "sozialarbeiterin-sozialarbeiter-asyl-und-fluchtlingswesen-a-kanton-luzern-luzern-1911a6a6"
+        ],
+        "de": [
+          "sozialarbeiterin-sozialarbeiter-asyl-e-fluchtlingswesen-a-kanton-luzern"
         ]
       },
       "previousSlugs": [
+        "sozialarbeiterin-sozialarbeiter-asyl-e-fluchtlingswesen-a-kanton-luzern",
         "sozialarbeiterin-sozialarbeiter-asyl-und-fluchtlingswesen-a-kanton-luzern-luzern-1911a6a6"
       ],
       "salaryMin": 69500,
@@ -4683,12 +5317,12 @@
     {
       "id": "kanton-luzern-6627",
       "externalId": "6627",
-      "slug": "applikationsverantwortliche-r-a-kanton-luzern-luzern-a577a651",
+      "slug": "responsabile-domanda-r-a-kanton-luzern-luzern-a577a651",
       "slugByLocale": {
         "de": "applikationsverantwortliche-r-a-kanton-luzern-luzern-a577a651",
-        "it": "applikationsverantwortliche-r-a-kanton-luzern-luzern-a577a651",
-        "en": "applikationsverantwortliche-r-a-kanton-luzern-luzern-a577a651",
-        "fr": "applikationsverantwortliche-r-a-kanton-luzern-luzern-a577a651"
+        "it": "responsabile-domanda-r-a-kanton-luzern-luzern-a577a651",
+        "en": "application-manager-r-a-kanton-luzern-luzern-a577a651",
+        "fr": "gestionnaire-r-a-kanton-luzern-luzern-a577a651"
       },
       "slugDisambiguator": "a577a651",
       "company": "Kanton Luzern",
@@ -4754,17 +5388,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T21:43:36.706Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:43:36.706Z"
+      "firstSeenAt": "2026-12-23T21:43:36.706Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "applikationsverantwortliche-r-a-kanton-luzern-luzern-a577a651"
+        ],
+        "en": [
+          "applikationsverantwortliche-r-a-kanton-luzern-luzern-a577a651"
+        ],
+        "fr": [
+          "applikationsverantwortliche-r-a-kanton-luzern-luzern-a577a651"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-6621",
       "externalId": "6621",
-      "slug": "assistenz-der-abteilungsleitung-a-kanton-luzern-luzern-84f93fa7",
+      "slug": "assistenza-alla-gestione-dei-servizi-a-kanton-luzern-luzern-84f93fa7",
       "slugByLocale": {
         "de": "assistenz-der-abteilungsleitung-a-kanton-luzern-luzern-84f93fa7",
-        "it": "assistenz-der-abteilungsleitung-a-kanton-luzern-luzern-84f93fa7",
-        "en": "assistenz-der-abteilungsleitung-a-kanton-luzern-luzern-84f93fa7",
-        "fr": "assistenz-der-abteilungsleitung-a-kanton-luzern-luzern-84f93fa7"
+        "it": "assistenza-alla-gestione-dei-servizi-a-kanton-luzern-luzern-84f93fa7",
+        "en": "assistance-to-department-management-a-kanton-luzern-luzern-84f93fa7",
+        "fr": "aide-a-la-gestion-du-ministere-a-kanton-luzern-luzern-84f93fa7"
       },
       "slugDisambiguator": "84f93fa7",
       "company": "Kanton Luzern",
@@ -4830,17 +5475,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T21:43:35.202Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:43:35.202Z"
+      "firstSeenAt": "2026-12-23T21:43:35.202Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "assistenz-der-abteilungsleitung-a-kanton-luzern-luzern-84f93fa7"
+        ],
+        "en": [
+          "assistenz-der-abteilungsleitung-a-kanton-luzern-luzern-84f93fa7"
+        ],
+        "fr": [
+          "assistenz-der-abteilungsleitung-a-kanton-luzern-luzern-84f93fa7"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-5847",
       "externalId": "5847",
-      "slug": "digital-workplace-product-manager-microsoft-365-a-kanton-luzern-emmenbrucke-ff1743c0",
+      "slug": "responsabile-prodotto-ambiente-di-lavoro-digitale-microsoft-365-a-kanton-luzern-emmenbrucke-ff1743c0",
       "slugByLocale": {
         "de": "digital-workplace-product-manager-microsoft-365-a-kanton-luzern-emmenbrucke-ff1743c0",
-        "it": "digital-workplace-product-manager-microsoft-365-a-kanton-luzern-emmenbrucke-ff1743c0",
+        "it": "responsabile-prodotto-ambiente-di-lavoro-digitale-microsoft-365-a-kanton-luzern-emmenbrucke-ff1743c0",
         "en": "digital-workplace-product-manager-microsoft-365-a-kanton-luzern-emmenbrucke-ff1743c0",
-        "fr": "digital-workplace-product-manager-microsoft-365-a-kanton-luzern-emmenbrucke-ff1743c0"
+        "fr": "gestionnaire-de-produits-numeriques-en-milieu-de-travail-microsoft-365-a-kanton-luzern-emmenbrucke-ff1743c0"
       },
       "slugDisambiguator": "ff1743c0",
       "company": "Kanton Luzern",
@@ -4907,7 +5563,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T21:43:33.736Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:43:33.736Z"
+      "firstSeenAt": "2026-12-23T21:43:33.736Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "digital-workplace-product-manager-microsoft-365-a-kanton-luzern-emmenbrucke-ff1743c0"
+        ],
+        "fr": [
+          "digital-workplace-product-manager-microsoft-365-a-kanton-luzern-emmenbrucke-ff1743c0"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-6485",
@@ -4917,7 +5581,7 @@
         "de": "hr-generalist-in-a-kanton-luzern-hohenrain-0a7ca28c",
         "it": "hr-generalist-in-a-kanton-luzern-hohenrain-0a7ca28c",
         "en": "hr-generalist-in-a-kanton-luzern-hohenrain-0a7ca28c",
-        "fr": "hr-generalist-in-a-kanton-luzern-hohenrain-0a7ca28c"
+        "fr": "generaliste-rh-a-kanton-luzern-hohenrain-0a7ca28c"
       },
       "slugDisambiguator": "0a7ca28c",
       "company": "Kanton Luzern",
@@ -4983,17 +5647,22 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T21:43:32.232Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:43:32.232Z"
+      "firstSeenAt": "2026-12-23T21:43:32.232Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "hr-generalist-in-a-kanton-luzern-hohenrain-0a7ca28c"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-3905",
       "externalId": "3905",
-      "slug": "praktikant-in-sozialpadagogik-a-atelier-bereich-erwachsene-kanton-luzern-schupfheim-ba6ef18e",
+      "slug": "tirocinante-in-pedagogia-sociale-a-studio-nel-settore-adulti-kanton-luzern-schupfheim-ba6ef18e",
       "slugByLocale": {
         "de": "praktikant-in-sozialpadagogik-a-atelier-bereich-erwachsene-kanton-luzern-schupfheim-ba6ef18e",
-        "it": "praktikant-in-sozialpadagogik-a-atelier-bereich-erwachsene-kanton-luzern-schupfheim-ba6ef18e",
-        "en": "praktikant-in-sozialpadagogik-a-atelier-bereich-erwachsene-kanton-luzern-schupfheim-ba6ef18e",
-        "fr": "praktikant-in-sozialpadagogik-a-atelier-bereich-erwachsene-kanton-luzern-schupfheim-ba6ef18e"
+        "it": "tirocinante-in-pedagogia-sociale-a-studio-nel-settore-adulti-kanton-luzern-schupfheim-ba6ef18e",
+        "en": "intern-in-social-pedagogy-a-studio-in-the-adult-sector-kanton-luzern-schupfheim-ba6ef18e",
+        "fr": "stage-en-pedagogie-sociale-a-studio-dans-le-secteur-adulte-kanton-luzern-schupfheim-ba6ef18e"
       },
       "slugDisambiguator": "ba6ef18e",
       "company": "Kanton Luzern",
@@ -5059,17 +5728,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T21:43:30.710Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:43:30.710Z"
+      "firstSeenAt": "2026-12-23T21:43:30.710Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "praktikant-in-sozialpadagogik-a-atelier-bereich-erwachsene-kanton-luzern-schupfheim-ba6ef18e"
+        ],
+        "en": [
+          "praktikant-in-sozialpadagogik-a-atelier-bereich-erwachsene-kanton-luzern-schupfheim-ba6ef18e"
+        ],
+        "fr": [
+          "praktikant-in-sozialpadagogik-a-atelier-bereich-erwachsene-kanton-luzern-schupfheim-ba6ef18e"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-6561",
       "externalId": "6561",
-      "slug": "product-manager-egovernment-a-kanton-luzern-emmenbrucke-27ca6ffb",
+      "slug": "responsabile-prodotto-egovernment-a-kanton-luzern-emmenbrucke-27ca6ffb",
       "slugByLocale": {
         "de": "product-manager-egovernment-a-kanton-luzern-emmenbrucke-27ca6ffb",
-        "it": "product-manager-egovernment-a-kanton-luzern-emmenbrucke-27ca6ffb",
+        "it": "responsabile-prodotto-egovernment-a-kanton-luzern-emmenbrucke-27ca6ffb",
         "en": "product-manager-egovernment-a-kanton-luzern-emmenbrucke-27ca6ffb",
-        "fr": "product-manager-egovernment-a-kanton-luzern-emmenbrucke-27ca6ffb"
+        "fr": "gestionnaire-de-produits-administration-en-ligne-a-kanton-luzern-emmenbrucke-27ca6ffb"
       },
       "slugDisambiguator": "27ca6ffb",
       "company": "Kanton Luzern",
@@ -5136,7 +5816,15 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T21:43:29.502Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:43:29.502Z"
+      "firstSeenAt": "2026-12-23T21:43:29.502Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "product-manager-egovernment-a-kanton-luzern-emmenbrucke-27ca6ffb"
+        ],
+        "fr": [
+          "product-manager-egovernment-a-kanton-luzern-emmenbrucke-27ca6ffb"
+        ]
+      }
     },
     {
       "id": "kanton-luzern-5996",
