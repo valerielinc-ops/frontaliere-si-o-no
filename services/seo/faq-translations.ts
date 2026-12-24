@@ -481,7 +481,7 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  },
 
  // ── Q18: Tax tables ──
- "Qual e la differenza tra tabella A, B, C e H?": {
+ "Qual è la differenza tra tabella A, B, C e H?": {
  en: {
  q: "What is the difference between withholding tax tables A, B, C, and H?",
  a: "Table A: single without children. Table B: married with single-earner household. Table C: married with dual-earner household. Table H: single parent (widowed, divorced, separated or unmarried with dependants). Each table has different rates reflecting the personal situation."
@@ -1842,7 +1842,7 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  },
 
  // ── Q104: Payslip vs simulator discrepancy ──
- "Perche la percentuale in busta paga puo differire dal simulatore?": {
+ "Perché la percentuale in busta paga può differire dal simulatore?": {
  en: {
  q: "Why can the tax percentage on the payslip differ from the simulator?",
  a: "The most common causes are: wrong tax table applied, children not registered, 13th salary effects, bonuses, pay period differences, or discrepancies between the annual gross and the monthly gross used by payroll."

@@ -1014,7 +1014,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "mainEntity": [
  {
  "@type": "Question",
- "name": "Qual e la differenza tra tabella A, B, C e H?",
+ "name": "Qual è la differenza tra tabella A, B, C e H?",
  "acceptedAnswer": {
  "@type": "Answer",
  "text": "La tabella A si usa di norma per persone sole senza figli. La B per coniugati con un solo reddito. La C per coniugati con due redditi. La H per genitori soli con figli a carico."
@@ -1030,10 +1030,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
  {
  "@type": "Question",
- "name": "Perche la percentuale in busta paga puo differire dal simulatore?",
+ "name": "Perché la percentuale in busta paga può differire dal simulatore?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Le cause piu comuni sono tabella errata, figli non registrati, tredicesima, bonus, periodo di paga o differenze tra lordo annuo e lordo mensile usato dal payroll."
+ "text": "Le cause più comuni sono tabella errata, figli non registrati, tredicesima, bonus, periodo di paga o differenze tra lordo annuo e lordo mensile usato dal payroll."
  }
  }
  ]

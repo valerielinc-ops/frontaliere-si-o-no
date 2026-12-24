@@ -12,6 +12,7 @@ export const FISCAL_REVIEW_DATE = '2026-12-24';
 const REVIEWED_STATIC_PATHS: ReadonlySet<string> = new Set([
   '/tasse-e-pensione/aliquote-imposta-alla-fonte-ticino-2026',
   '/tasse-e-pensione/aliquote-imposta-alla-fonte-ticino-2027',
+  '/guida-frontaliere/imposta-alla-fonte-ticino-tabelle-a-b-c-h',
 ]);
 
 /** Voci di `data/faq-hub` la cui pagina singola è stata riletta. */

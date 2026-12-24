@@ -32,6 +32,7 @@ import { buildTitleWithBrand } from './shared/titleSuffix';
 import { renderAuthoritativeSourcesHtml } from './shared/authoritativeSources';
 import { imageObjectLd } from '../services/seo/imageObjectLd';
 import { guardArticleJsonLdDescription } from './shared/safeTruncate';
+import { fiscalReviewLd, fiscalReviewLineHtml, isReviewedStaticPath } from './shared/fiscalReview';
 import {
   prepareGuideDossierContent,
   renderGuideDossierHero,
@@ -1286,6 +1287,7 @@ export function generateArticleHtml(
   // Recomputing a salary simulation is not an editorial publication event.
   // No publication/change history is available for these static guides.
   const articleDescription = guardArticleJsonLdDescription(description);
+  const fiscallyReviewed = isReviewedStaticPath(articleUrl(article, 'it'));
   const articleSchema = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'WebPage',
@@ -1295,6 +1297,7 @@ export function generateArticleHtml(
     inLanguage: locale,
     url: canonicalUrl,
     mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalUrl },
+    ...(fiscallyReviewed ? fiscalReviewLd(BASE_URL) : {}),
     author: { '@type': 'Organization', '@id': `${BASE_URL}/#organization`, name: 'Frontaliere Ticino', url: `${BASE_URL}/` },
     publisher: {
       '@type': 'Organization',
@@ -1430,6 +1433,7 @@ export function generateArticleHtml(
     ? `<section class="guide-dossier-compare"><h2>${isStatusGuide ? STATUS_GUIDE_COPY[locale].scenarios : sectionCopy.scenarios}${isWithholdingCodeGuide ? ' · 2026' : ''}</h2>${scenarioGrid(related, locale)}</section>`
     : '';
   const articleContent = `
+        ${fiscallyReviewed ? fiscalReviewLineHtml(locale) : ''}
         ${isWithholdingCodeGuide || isStatusGuide ? articleBodyHtml + scenarioSection : scenarioSection + articleBodyHtml}
         ${methodologyBlock}
         <div class="ad-unit">${adSlotHtml('ARTICLE_INLINE_MOBILE')}</div>
