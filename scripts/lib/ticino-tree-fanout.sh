@@ -189,22 +189,31 @@ section_tree_measure_unfanned_pct() {
 # Worker before any publisher starts. The per-locale stage reads that durable
 # decision, fails closed if a new threshold crossing missed preflight, then
 # revalidates the Worker after the expensive measurement before it fans the
-# temporary tree/index. Direct Node callers still probe by default. Its JSON
-# result is kept separate from the GitHub annotation log lines.
+# temporary tree/index. A section the registry already lists is not measured:
+# its decision is `already` whatever the percentage, which only reached the log
+# (zurigo-en: 185 s of tree-fanout, publish run 51608154898). The stage tool
+# then refuses to go on unless it reads the same registration, and the tree
+# that is really published still goes through shard_report_largest_tree.
+# Direct Node callers still probe by default. Its JSON result is kept separate
+# from the GitHub annotation log lines.
 section_tree_evaluate_and_apply() {
   local section_name="$1" locale="$2" stage="$3" sub="$4" mode="$5" label="$6"
-  local pct result stage_stderr fanout_rc
+  local pct result stage_stderr fanout_rc registered=0
   local -a stage_args
-  if ! pct="$(section_tree_measure_unfanned_pct "$stage" "$section_name" "$sub" "$mode" "$label")"; then
-    return 1
-  fi
   if section_tree_uses_hash_fanout "$section_name"; then
+    registered=1
+    # Never read as a measurement: a stage tool that ignored
+    # --registered-unmeasured would see an overflowing tree and refuse.
+    pct=100
     if ! section_tree_require_worker_layout "$section_name" "$sub"; then
       return 1
     fi
   else
     fanout_rc="$?"
     if [ "$fanout_rc" -ne 1 ]; then return "$fanout_rc"; fi
+    if ! pct="$(section_tree_measure_unfanned_pct "$stage" "$section_name" "$sub" "$mode" "$label")"; then
+      return 1
+    fi
   fi
   stage_stderr="$(mktemp "${RUNNER_TEMP:-/tmp}/section-tree-layout-stage.XXXXXX")" || return 1
   stage_args=(
@@ -217,6 +226,9 @@ section_tree_evaluate_and_apply() {
     --mode "$mode"
     --threshold "${FANOUT_AUTO_THRESHOLD_PCT:-40}"
   )
+  if [ "$registered" = 1 ]; then
+    stage_args+=(--registered-unmeasured)
+  fi
   if [ "${SECTION_TREE_WORKER_LAYOUT_CONFIRMATION:-}" = "$section_name:$sub" ]; then
     stage_args+=(--worker-layout-confirmed)
   fi

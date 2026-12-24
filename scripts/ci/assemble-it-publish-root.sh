@@ -28,7 +28,27 @@ if [ -f "$plan_dir/og-jobs/.deferred-fallbacks.json" ]; then
 fi
 cp "$plan_dir/locale-sitemap-manifest-it.json" "$RUNNER_TEMP/locale-sitemap-manifest-it.json"
 find "$results_dir" -type f -path '*/shard-content-manifests/it/*.json' -exec cp {} "$RUNNER_TEMP/shard-content-manifests/it/" \; 2>/dev/null || true
-find "$results_dir" -type f -path '*/it-shard-results/*.tar' -exec cp {} "$RUNNER_TEMP/" \; 2>/dev/null || true
+# Free space around the tars, like publish_disk_log in the shard jobs.
+log_disk() {
+  df -Pk "$RUNNER_TEMP" 2>/dev/null | awk -v label="$1" 'NR == 2 {
+    printf "[publish-disk] %s avail_gib=%d used_gib=%d size_gib=%d\n", label, $4 / 1048576, $3 / 1048576, $2 / 1048576
+  }' || true
+}
+log_disk it-assemble-before-tars
+# The section tars are most of what this runner holds, and nothing below edits
+# one in place: a hard link hands them over without reading or writing a byte.
+# Only another filesystem falls back to a copy, and a copy that fails is
+# removed: a truncated tar must not look like a result.
+while IFS= read -r tar_file; do
+  [[ -n "$tar_file" ]] || continue
+  tar_target="$RUNNER_TEMP/$(basename "$tar_file")"
+  if ln -f "$tar_file" "$tar_target" 2>/dev/null || cp "$tar_file" "$tar_target"; then
+    continue
+  fi
+  rm -f "$tar_target"
+  echo "::warning::could not hand over $(basename "$tar_file") to the validation batches"
+done < <(find "$results_dir" -type f -path '*/it-shard-results/*.tar' 2>/dev/null || true)
+log_disk it-assemble-after-tars
 find "$results_dir" -type f -name 'shard-ok-*-it' -exec cp {} "$RUNNER_TEMP/" \; 2>/dev/null || true
 required_sections_output="$(jq -er '
   .requiredSections

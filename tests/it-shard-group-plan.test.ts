@@ -281,16 +281,18 @@ describe('IT section shard group plan', () => {
 
   it('assembles the root when every required IT section has its ok-marker and manifest, and fails when one is absent', () => {
     const sections = ['ticino', 'articolisvizzera'];
-    const run = (withMarkerFor: string[]) => {
+    const run = (withMarkerFor: string[], linkFails = false) => {
       const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'it-shard-assembly-markers-'));
       const runnerTemp = path.join(temp, 'runner');
       const planDir = path.join(runnerTemp, 'it-publish-plan');
       const rootParts = path.join(runnerTemp, 'it-publish-root');
       const results = path.join(runnerTemp, 'it-shard-results', 'g');
+      const resultTars = path.join(results, 'it-shard-results');
       const fakeBin = path.join(temp, 'bin');
       fs.mkdirSync(planDir, { recursive: true });
       fs.mkdirSync(rootParts, { recursive: true });
       fs.mkdirSync(path.join(results, 'shard-content-manifests', 'it'), { recursive: true });
+      fs.mkdirSync(resultTars, { recursive: true });
       fs.mkdirSync(fakeBin, { recursive: true });
       const plan = {
         schemaVersion: 1,
@@ -313,7 +315,10 @@ describe('IT section shard group plan', () => {
       for (const section of withMarkerFor) {
         fs.writeFileSync(path.join(results, `shard-ok-${section}-it`), '');
         fs.writeFileSync(path.join(results, 'shard-content-manifests', 'it', `${section}.json`), '{}\n');
+        fs.writeFileSync(path.join(resultTars, `${section}-dist-it.tar`), `tar of ${section}`);
       }
+      // What ln does across filesystems: the copy must take over.
+      if (linkFails) fs.writeFileSync(path.join(fakeBin, 'ln'), '#!/bin/sh\nexit 1\n', { mode: 0o755 });
       try {
         let out = '';
         let status = 0;
@@ -327,7 +332,15 @@ describe('IT section shard group plan', () => {
           status = error.status ?? 1;
           out = `${String(error.stdout)}${String(error.stderr)}`;
         }
-        return { status, out };
+        const tars = withMarkerFor.map((section) => {
+          const target = path.join(runnerTemp, `${section}-dist-it.tar`);
+          if (!fs.existsSync(target)) return { content: '', linked: false };
+          return {
+            content: fs.readFileSync(target, 'utf8'),
+            linked: fs.statSync(target).ino === fs.statSync(path.join(resultTars, `${section}-dist-it.tar`)).ino,
+          };
+        });
+        return { status, out, tars };
       } finally {
         fs.rmSync(temp, { recursive: true, force: true });
       }
@@ -336,6 +349,14 @@ describe('IT section shard group plan', () => {
     const complete = run(sections);
     expect(complete.status, complete.out).toBe(0);
     expect(complete.out).toContain('[it-publish] root extracted');
+    // The tars are handed over as hard links, not rewritten, and the disk is logged.
+    expect(complete.tars).toEqual(sections.map((section) => ({ content: `tar of ${section}`, linked: true })));
+    expect(complete.out).toMatch(/\[publish-disk\] it-assemble-before-tars avail_gib=\d+/);
+    expect(complete.out).toMatch(/\[publish-disk\] it-assemble-after-tars avail_gib=\d+/);
+
+    const copied = run(sections, true);
+    expect(copied.status, copied.out).toBe(0);
+    expect(copied.tars).toEqual(sections.map((section) => ({ content: `tar of ${section}`, linked: false })));
 
     const missing = run(['ticino']);
     expect(missing.status).not.toBe(0);

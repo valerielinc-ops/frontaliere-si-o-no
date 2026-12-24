@@ -1579,6 +1579,8 @@ jobs:
           SHARD_PUSH_VERIFY: ${{ vars.SHARD_PUSH_VERIFY == '1' && '1' || '' }}
           OFFLOAD_CDN_WORKERS: '4'
           SHARD_STAGE_RM_ASYNC: '1'
+          # Same value and reason as the non-IT push step below.
+          SHARD_DELTA_CHECKPOINT_FILES: '30000'
           ARTICOLIFRONTALIERE_BUILD_EMIT_SKIP: ${{ vars.ARTICOLIFRONTALIERE_BUILD_EMIT_SKIP == 'false' && 'false' || 'true' }}
           ARTICOLISVIZZERA_BUILD_EMIT_SKIP: ${{ (needs.resolve-publish-plan.outputs.editorial_marker_transport == 'protected-oidc-v1' || vars.ARTICOLISVIZZERA_BUILD_EMIT_SKIP != 'false') && 'true' || 'false' }}
           IT_SHARD_PLAN_FILE: ${{ runner.temp }}/it-publish-plan/it-shard-group-plan.json
@@ -3163,6 +3165,12 @@ jobs:
           # and scripts/lib/push-section-shard.sh (SHARD_STAGE_RM_ASYNC).
           OFFLOAD_CDN_WORKERS: '4'
           SHARD_STAGE_RM_ASYNC: '1'
+          # Changed paths per resumable checkpoint. Each checkpoint costs ~6 s
+          # that do not depend on its size (zurigo-it, publish run 51608154898:
+          # 1'395 paths in 5 s, 10'000 in 13 s) and zurigo needed 27 of them.
+          # An interrupted push repeats at most this many paths; main moves
+          # only on the complete, verified tree, as before.
+          SHARD_DELTA_CHECKPOINT_FILES: '30000'
           # The source build's commit for the shard commit messages. Not
           # GITHUB_SHA: GitHub ignores env assignments to default GITHUB_* vars,
           # and this dispatch run's default SHA is not the source build SHA.
@@ -3206,6 +3214,8 @@ jobs:
             exit 1
           }
           source scripts/lib/bounded-parallel.sh
+          source scripts/lib/publish-disk.sh
+          publish_disk_log "$loc-before-section-push"
 
           section_push_script="$PUBLISHER_ROOT/scripts/lib/push-section-shard.sh"
           if [ ! -f "$section_push_script" ]; then
@@ -3269,6 +3279,7 @@ jobs:
           fail=0
           mapfile -t ordered_sections <<< "$order"
           bp_run_bounded 4 push_one "${ordered_sections[@]}" || fail=1
+          publish_disk_log "$loc-after-section-push"
           # Same visibility contract as the IT leg above — see that comment.
           if [ -s "$BP_FAILED_FILE" ]; then
             node "$PUBLISHER_ROOT/scripts/ci/report-shard-push-failure.mjs" \
@@ -3390,6 +3401,7 @@ jobs:
             exit 1
           }
           source scripts/lib/bounded-parallel.sh
+          source scripts/lib/publish-disk.sh
           live_sections="$(node scripts/ci/list-live-shard-sections.mjs --exclude-build-skipped)"
           echo "required_sections=$live_sections" >> "$GITHUB_OUTPUT"
           mkdir -p "$RUNNER_TEMP/shard-content-manifests/$loc"
@@ -3495,7 +3507,14 @@ jobs:
             order="$(bash "$PUBLISHER_ROOT/scripts/lib/deploy-shard-sections.sh")"
           }
           mapfile -t ordered_sections <<< "$order"
-          bp_run_bounded 4 pack_section "${ordered_sections[@]}" || true
+          pack_logged() {
+            local rc=0
+            publish_disk_log "$1-$loc-before-tar"
+            pack_section "$1" || rc=$?
+            publish_disk_log "$1-$loc-after-tar"
+            return "$rc"
+          }
+          bp_run_bounded 4 pack_logged "${ordered_sections[@]}" || true
       - name: Upload compact exact vacancy pack and accepted Git evidence
         id: upload-vacancy-witness-nonit
         if: steps.vacancy-plan.outcome == 'success'

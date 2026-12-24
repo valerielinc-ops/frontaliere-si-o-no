@@ -26,6 +26,8 @@ sections_remaining="$(jq -r --arg group "$group_id" '.groups[] | select(.id == $
 (( sections_remaining > 0 )) || { echo "::error::IT shard group $group_id has an empty assigned section set in the source plan"; exit 2; }
 mkdir -p "$RUNNER_TEMP/shard-content-manifests/it" "$RUNNER_TEMP/it-shard-results"
 source scripts/lib/shard-cdn-rewrite.sh
+source scripts/lib/publish-disk.sh
+publish_disk_log "it-group-$group_id-before-push"
 cleanup_grace_seconds=600
 post_push_reserve_seconds=1200
 section_timeout_cap_seconds=3600
@@ -91,6 +93,7 @@ while IFS= read -r section; do
   slug="$(jq -er --arg section "$section" '.[$section].it' scripts/lib/section-shard-slugs.json)"
   stage="$RUNNER_TEMP/${section}-src-it/dist"
   [[ -d "$stage/$slug" ]] || { echo "::error::no staged subtree for required section $section-it"; fail=1; continue; }
+  publish_disk_log "$section-it-before-tar"
   live_src_n="$(find "$stage/$slug" -type f | wc -l | tr -d '[:space:]')"
   source_count_file="$RUNNER_TEMP/shard-srcn-$section-it"
   if [[ -f "$source_count_file" ]]; then
@@ -132,7 +135,14 @@ while IFS= read -r section; do
       echo "::notice::$section-it exact vacancy pack evidence held"
     fi
   fi
-  cp "$tar_path" "$RUNNER_TEMP/it-shard-results/"
+  # Same bytes under the uploaded path: a hard link, a copy only across filesystems.
+  result_tar="$RUNNER_TEMP/it-shard-results/$(basename "$tar_path")"
+  if ! ln -f "$tar_path" "$result_tar" 2>/dev/null && ! cp "$tar_path" "$result_tar"; then
+    rm -f "$result_tar"
+    echo "::error::could not stage the $section-it validation tar for upload"
+    fail=1
+  fi
+  publish_disk_log "$section-it-after-tar"
 done <<< "$group_sections"
 if (( ${#failed_sections[@]} )); then
   node scripts/ci/report-shard-push-failure.mjs --locale it --shards "$(IFS=,; echo "${failed_sections[*]}")" || true

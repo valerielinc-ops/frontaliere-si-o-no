@@ -98,6 +98,7 @@ export async function stageSectionTreeLayout({
   probeWorker = requireWorkerSectionTreeLayout,
   waitSettled = waitForSectionTreeLayoutSettled,
   workerLayoutConfirmed = false,
+  registeredUnmeasured = false,
   applyFilesystemFanout = fanoutSectionTree,
   applyIndexFanout = rewriteSectionTreeIndex,
   stderr = console.error,
@@ -107,6 +108,12 @@ export async function stageSectionTreeLayout({
   if (typeof workerLayoutConfirmed !== 'boolean') throw new Error('workerLayoutConfirmed must be a boolean');
   const registry = await readRegistry();
   const initialSections = sectionTreeLayoutSections(registry);
+  // The caller skipped the measurement because its registry read listed the
+  // section. Without that registration here there is no percentage to decide on.
+  if (registeredUnmeasured && !initialSections.includes(section)) {
+    throw new Error(`[section-tree-layout] ${section} was not measured in ${locale} because it was registered, but the durable registry no longer lists it; refusing to publish`);
+  }
+  const shownPercent = registeredUnmeasured ? 'not-measured' : percent;
   const decision = decideSectionTreeFanout({
     percent,
     threshold,
@@ -115,7 +122,7 @@ export async function stageSectionTreeLayout({
   if (decision !== 'already' && Number(percent) >= 30) {
     stderr(`::warning::[tree-fanout] section=${section} locale=${locale} pct=${percent} warning=unfanned-tree-at-least-30`);
   }
-  stderr(`[tree-fanout] section=${section} locale=${locale} pct=${percent} decision=${decision}`);
+  stderr(`[tree-fanout] section=${section} locale=${locale} pct=${shownPercent} decision=${decision}`);
 
   if (decision === 'keep') {
     return { decision, moved: 0, sections: initialSections };
@@ -153,7 +160,7 @@ async function main(args = process.argv.slice(2)) {
     await requireWorkerSectionTreeLayout(flag(args, '--section'), flag(args, '--sub'));
     return;
   }
-  if (args[0] !== 'stage') throw new Error('usage: section-tree-layout-stage.mjs probe --section NAME --sub PATH | stage --section NAME --locale LOCALE --pct PCT --stage DIR --sub PATH --mode filesystem|index [--worker-layout-confirmed]');
+  if (args[0] !== 'stage') throw new Error('usage: section-tree-layout-stage.mjs probe --section NAME --sub PATH | stage --section NAME --locale LOCALE --pct PCT --stage DIR --sub PATH --mode filesystem|index [--worker-layout-confirmed] [--registered-unmeasured]');
   const result = await stageSectionTreeLayout({
     section: flag(args, '--section'),
     locale: flag(args, '--locale'),
@@ -163,6 +170,7 @@ async function main(args = process.argv.slice(2)) {
     sub: flag(args, '--sub'),
     mode: flag(args, '--mode'),
     workerLayoutConfirmed: args.includes('--worker-layout-confirmed'),
+    registeredUnmeasured: args.includes('--registered-unmeasured'),
   });
   process.stdout.write(`${JSON.stringify(result)}\n`);
 }
