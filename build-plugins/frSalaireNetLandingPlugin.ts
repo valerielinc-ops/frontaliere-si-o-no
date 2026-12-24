@@ -51,11 +51,16 @@
  * Gate: SKIP_FR_SALAIRE_NET=1 fast-exits the plugin for local builds. CI
  * (`npm run build:ci`) always exercises it — exit 0 required.
  *
- * Stat-tile numbers are curated editorial constants — see the inline
- * `// Source:` comments next to each value (OFS / INSEE public data).
+ * Every net figure comes from the calculator engine (`netScenario`). The engine
+ * models a salary earned in Ticino by a resident of Italy: the page says so and
+ * gives the rules for French residents in words, without figures of its own.
+ * Stat tiles carry their source next to the value.
  */
 
-import { DEFAULT_EXCHANGE_RATE } from '../constants';
+import { DEFAULT_EXCHANGE_RATE, DEFAULT_INPUTS } from '../constants';
+import { calculateSimulation, getTicinoTaxRate } from '../services/calculationService';
+import { ticinoSourceTaxableIncomeCHF } from '../services/withholdingTariffTi';
+import { defaultTicinoCalculatorTaxYear } from '../services/ticinoTariffYear';
 import fs from 'node:fs';
 import np from 'node:path';
 import type { Plugin } from 'vite';
@@ -84,33 +89,79 @@ import {
 
 const FX_TEXT = DEFAULT_EXCHANGE_RATE.toFixed(2).replace('.', ',');
 
+const TARIFF_YEAR = defaultTicinoCalculatorTaxYear();
+
+const fmtChf = (n: number): string => Math.round(n).toLocaleString('fr-CH', { maximumFractionDigits: 0 });
+const fmtPct = (n: number): string => `${(n * 100).toFixed(1).replace('.', ',')} %`;
+
+/**
+ * Salaire au Tessin, résident en Italie, célibataire sans enfants, 30 ans,
+ * commune à moins de 20 km, 12 mensualités : les mêmes entrées que le simulateur.
+ */
+export function netScenario(grossMonthly: number) {
+  const annual = grossMonthly * 12;
+  const run = (frontierWorkerType: 'NEW' | 'OLD') => calculateSimulation({
+    ...DEFAULT_INPUTS,
+    annualIncomeCHF: annual,
+    monthsBasis: 12,
+    frontierWorkerType,
+    distanceZone: 'WITHIN_20KM',
+    maritalStatus: 'SINGLE',
+    children: 0,
+    familyMembers: 1,
+    ticinoWithholdingTaxYear: TARIFF_YEAR,
+    expensesIT: [],
+    expensesCH: [],
+  }).itResident;
+  const newWorker = run('NEW');
+  const payslipNet = Math.round(newWorker.swissNetIncomeMonthlyCHF ?? newWorker.netIncomeMonthly);
+  const sourceTaxRate = getTicinoTaxRate(
+    ticinoSourceTaxableIncomeCHF(annual, 0), 'SINGLE', 0, false, true, TARIFF_YEAR, false,
+  ).rate;
+  return {
+    gross: grossMonthly,
+    payslipNet,
+    netAfterIrpef: Math.round(newWorker.netIncomeMonthly),
+    oldWorkerNet: Math.round(run('OLD').netIncomeMonthly),
+    payslipDeductionRate: 1 - payslipNet / grossMonthly,
+    sourceTaxRate,
+  };
+}
+
+const SCENARIOS = [4_500, 6_000, 8_000, 10_000].map(netScenario);
+const [LOW, MID, HIGH, TOP] = SCENARIOS;
+const DEDUCTION_RANGE = `${fmtPct(Math.min(...SCENARIOS.map((x) => x.payslipDeductionRate)))} à ${fmtPct(Math.max(...SCENARIOS.map((x) => x.payslipDeductionRate)))}`;
+
+const IMPOTS_URL = 'https://www.impots.gouv.fr/international-particulier/salaries-en-suisse';
+const OFS_FRONTALIERS_URL = 'https://www.bfs.admin.ch/bfs/fr/home/statistiques/travail-remuneration/activite-professionnelle-temps-travail/population-active/frontaliers.html';
+
 const URL_PATH = '/fr/calculer-salaire/calcul-salaire-net-frontalier-suisse/';
 const CALCULATOR_PATH = '/fr/calculer-salaire/';
 const LOCALE = 'fr' as const;
 const OG_LOCALE = 'fr_CH';
 const TITLE = 'Calcul salaire net frontalier Suisse 2026 | Frontaliere Ticino';
 const META_DESCRIPTION =
-  'Calcul salaire net frontalier Suisse 2026: barème détaillé des cotisations AVS/AI/AC, LPP, impôt à la source. Salaire moyen 6 500 CHF brut, ~5 200 CHF net.';
+  'Salaire net d\'un frontalier en Suisse 2026 : cotisations, impôt à la source, exemples au Tessin et règles pour Genève, Vaud et les autres cantons.';
 const H1 = 'Calcul salaire net frontalier en Suisse 2026';
 
 // Dense lede — ≤120 chars per CLAUDE.md regola #16. The full numeric story
 // moves into the stat tiles below.
-const DENSE_LEDE =
-  'Estimez votre net mensuel en quelques secondes — barème 2026 pour les ~210 000 frontaliers français en Suisse.';
+export const DENSE_LEDE =
+  'Cotisations, impôt à la source, exemples chiffrés : ce qui change selon le canton et le pays de résidence.';
 
-// Stat tiles — curated editorial constants. Sources:
-//  - Frontaliers FR effectif: OFS STAF 2024 (~210 000 frontaliers FR actifs en CH).
-//  - Salaire médian brut frontalier: OFS — Enquête suisse sur la structure des
-//    salaires 2024 (~6 500 CHF brut/mois, 13e mois inclus, secteur privé).
-//  - Économie net vs France: estimation différentielle pouvoir d'achat
-//    frontalier vs salarié français équivalent (études de référence INSEE /
-//    OST). Indicatif: ~+45 % en moyenne après cotisations sociales.
-const STAT_FRONTALIERS = '~210 000';
+// Stat tiles. Sources:
+//  - OFS, statistique des frontaliers, 3e trimestre 2026 : 241 012 frontaliers
+//    étrangers résidant en France (414 488 au total).
+//  - OFS, enquête suisse sur la structure des salaires 2024 : médiane suisse
+//    CHF 7 024 brut par mois, plein temps, secteurs privé et public.
+//  - Accord franco-suisse du 11 avril 1983 : huit cantons (BE, SO, BS, BL, VD,
+//    VS, NE, JU) dont les frontaliers sont imposés en France.
+const STAT_FRONTALIERS = '~241 000';
 const STAT_FRONTALIERS_LABEL = 'Frontaliers FR';
-const STAT_MEDIAN = '~CHF 6 800';
+const STAT_MEDIAN = 'CHF 7 024';
 const STAT_MEDIAN_LABEL = 'Salaire médian brut';
-const STAT_NET_SAVING = '~+45 %';
-const STAT_NET_SAVING_LABEL = 'Économie net vs FR';
+const STAT_FRENCH_TAX = '8';
+const STAT_FRENCH_TAX_LABEL = 'Cantons imposés en France';
 
 // Hreflang siblings — closest existing canonical per locale.
 const HREFLANG_SIBLINGS: ReadonlyArray<{ hreflang: string; href: string }> = [
@@ -138,21 +189,21 @@ interface FaqItem {
   readonly answer: string;
 }
 
-const FAQS: ReadonlyArray<FaqItem> = [
+export const FAQS: ReadonlyArray<FaqItem> = [
   {
     question: 'Combien gagne un frontalier en Suisse en moyenne ?',
     answer:
-      'Selon les données de l\'Office fédéral de la statistique, le salaire mensuel brut médian en Suisse atteint environ 6 500 CHF (13 mois inclus). Pour un frontalier célibataire travaillant au Tessin, le salaire net après impôt à la source et cotisations sociales se situe généralement entre 5 100 et 5 400 CHF par mois — soit l\'équivalent d\'environ 5 350 à 5 650 EUR au taux de change actuel.',
+      `Selon l\'Office fédéral de la statistique, le salaire médian en Suisse est de 7 024 CHF brut par mois pour un plein temps (2024, secteurs privé et public) ; ce n\'est pas un chiffre propre aux frontaliers. Au Tessin, avec ${fmtChf(MID.gross)} CHF brut par mois, un célibataire résidant en Italie et nouveau frontalier touche environ ${fmtChf(MID.payslipNet)} CHF nets sur la fiche de paie, puis environ ${fmtChf(MID.netAfterIrpef)} CHF une fois l\'IRPEF italienne payée (estimation du simulateur).`,
   },
   {
     question: 'Quelles sont les déductions sur le salaire suisse ?',
     answer:
-      'Les déductions obligatoires comprennent: AVS/AI/APG (5,3 %), assurance chômage (1,1 % jusqu\'à 148 200 CHF/an), prévoyance professionnelle LPP (~7 % en moyenne, variable selon l\'âge et la caisse), assurance accident non professionnelle LAINF (~1 %), et l\'impôt à la source (entre 5 % et 12 % selon le canton et la situation familiale). Le total des déductions représente en moyenne 18 à 22 % du salaire brut.',
+      `Sur la fiche de paie : AVS/AI/APG (5,3 %), assurance chômage (1,1 % jusqu\'à 148 200 CHF par an), prévoyance professionnelle LPP (la part salariée dépend de l\'âge et de la caisse), assurance accident non professionnel et, dans les cantons où il est prélevé, l\'impôt à la source. Au Tessin, pour un célibataire nouveau frontalier, le total va d\'environ ${DEDUCTION_RANGE} entre ${fmtChf(LOW.gross)} et ${fmtChf(TOP.gross)} CHF brut par mois. L\'assurance maladie n\'est pas retenue sur le salaire : elle se paie à part.`,
   },
   {
-    question: 'Le frontalier paie-t-il des impôts en France/Italie sur le salaire suisse ?',
+    question: 'Le frontalier paie-t-il des impôts en France ou en Italie sur le salaire suisse ?',
     answer:
-      'Cela dépend du canton de travail et du nouvel accord fiscal italo-suisse 2026. Pour le Tessin, depuis le 1er janvier 2024, les nouveaux frontaliers (ceux qui commencent à travailler après l\'entrée en vigueur de l\'accord) paient l\'impôt à la source au taux suisse réduit (80 %), puis déclarent et complètent en Italie. Les anciens frontaliers (engagés avant le 17 juillet 2023 et résidant dans la zone des 20 km) restent soumis uniquement à l\'imposition suisse — l\'Italie ne taxe pas leur salaire.',
+      'Cela dépend du pays de résidence et du canton. Résident en France : dans les cantons de Berne, Soleure, Bâle-Ville, Bâle-Campagne, Vaud, Valais, Neuchâtel et Jura, un frontalier qui rentre en règle générale chaque jour est imposé en France (accord de 1983, attestation 2041-AS) ; à Genève et dans les autres cantons, l\'impôt est prélevé à la source en Suisse et le salaire se déclare aussi en France, avec un crédit d\'impôt. Résident en Italie et travaillant au Tessin, dans les Grisons ou en Valais : l\'accord de 2020, appliqué depuis 2024, distingue les anciens frontaliers (en poste comme frontaliers entre le 31 décembre 2018 et le 17 juillet 2023 et habitant alors une commune frontalière), imposés uniquement en Suisse, et les nouveaux, imposés à la source à 80 % en Suisse puis en Italie avec un crédit d\'impôt.',
   },
   {
     question: 'Comment convertir CHF en EUR sur la fiche de paie ?',
@@ -162,54 +213,32 @@ const FAQS: ReadonlyArray<FaqItem> = [
 ];
 
 const BREAKDOWN_ROWS: ReadonlyArray<{ label: string; rate: string; note: string }> = [
-  { label: 'AVS / AI / APG (vieillesse + invalidité + perte de gain)', rate: '5,3 %', note: 'Plafond illimité' },
+  { label: 'AVS / AI / APG (vieillesse + invalidité + perte de gain)', rate: '5,3 %', note: 'Sans plafond' },
   { label: 'Assurance chômage (AC)', rate: '1,1 %', note: 'Jusqu\'à 148 200 CHF/an' },
-  { label: 'Prévoyance professionnelle (LPP / 2e pilier)', rate: '~7 % moyen', note: 'Variable selon l\'âge (7 % à 18 % à partir de 55 ans)' },
-  { label: 'Assurance accident non professionnelle (LAINF)', rate: '~1 %', note: 'À la charge du salarié' },
-  { label: 'Impôt à la source (frontaliers, Tessin)', rate: '5 % – 12 %', note: 'Barème dégressif selon le revenu et la situation familiale' },
+  { label: 'Prévoyance professionnelle (LPP / 2e pilier)', rate: '3,5 % à 9 %', note: 'Part salariée au minimum légal, sur le salaire coordonné, selon l\'âge ; la caisse peut prévoir davantage' },
+  { label: 'Assurance accident non professionnel (LAA)', rate: '~1 %', note: 'Variable selon l\'assureur' },
+  { label: 'Impôt à la source (Tessin, nouveau frontalier célibataire)', rate: `${fmtPct(LOW.sourceTaxRate)} à ${fmtPct(TOP.sourceTaxRate)}`, note: `Barème progressif ${TARIFF_YEAR}, de ${fmtChf(LOW.gross)} à ${fmtChf(TOP.gross)} CHF brut par mois` },
 ];
 
-interface ScenarioRow {
-  readonly gross: number;
-  readonly net: number;
-  readonly effective: string;
-}
+// Above-the-fold "exemples chiffrés" : trois bruts de la table, net du moteur.
+const PROFILE_EXAMPLES = [LOW, MID, HIGH].map((x) => ({
+  gross: `${fmtChf(x.gross)} CHF brut par mois`,
+  payslipNet: `≈ ${fmtChf(x.payslipNet)} CHF sur la fiche de paie`,
+  netAfterIrpef: `≈ ${fmtChf(x.netAfterIrpef)} CHF après l'IRPEF italienne`,
+}));
 
-const SCENARIOS: ReadonlyArray<ScenarioRow> = [
-  { gross: 4_500, net: 3_700, effective: '17,8 %' },
-  { gross: 6_000, net: 4_870, effective: '18,8 %' },
-  { gross: 8_000, net: 6_400, effective: '20,0 %' },
-  { gross: 10_000, net: 7_900, effective: '21,0 %' },
-];
-
-// Above-the-fold "exemples chiffrés" — 3 curated mini-profile cards. These
-// translate the abstract scenarios table into concrete frontalier personas.
-interface ProfileExample {
-  readonly role: string;
-  readonly canton: string;
-  readonly grossEur: string;
-  readonly netEur: string;
-}
-
-const PROFILE_EXAMPLES: ReadonlyArray<ProfileExample> = [
-  // Indicative — derived from SCENARIOS using 1 CHF ≈ 1,06 EUR.
-  { role: 'Ingénieur', canton: 'Genève', grossEur: '≈ 8 800 €/mois brut', netEur: '≈ 6 800 €/mois net' },
-  { role: 'Infirmier·ère', canton: 'Vaud', grossEur: '≈ 6 400 €/mois brut', netEur: '≈ 5 200 €/mois net' },
-  { role: 'Employé·e administratif', canton: 'Jura', grossEur: '≈ 4 800 €/mois brut', netEur: '≈ 3 950 €/mois net' },
-];
-
-// Above-the-fold cantons grid. Effectif frontaliers FR par canton — STAF 2024
-// (OFS). Numbers are public-data approximations, rounded.
+// Ce qui change selon le canton de travail, pour un résident en France (et le
+// Tessin, où les chiffres de la page s'appliquent à un résident en Italie).
 interface CantonCard {
   readonly name: string;
-  readonly count: string;
+  readonly rule: string;
 }
 
-const TOP_CANTONS: ReadonlyArray<CantonCard> = [
-  { name: 'Genève', count: '~110 000 frontaliers FR' },
-  { name: 'Vaud', count: '~38 000 frontaliers FR' },
-  { name: 'Jura', count: '~9 000 frontaliers FR' },
-  { name: 'Berne', count: '~7 000 frontaliers FR' },
+export const TOP_CANTONS: ReadonlyArray<CantonCard> = [
+  { name: 'Genève', rule: 'Impôt à la source en Suisse, crédit d\'impôt en France' },
+  { name: 'Vaud', rule: 'Frontalier résidant en France : imposé en France' },
+  { name: 'Jura', rule: 'Frontalier résidant en France : imposé en France' },
+  { name: 'Tessin', rule: 'Impôt à la source en Suisse ; résidents d\'Italie : voir ci-dessous' },
 ];
 
 const INTERNAL_LINKS: ReadonlyArray<{ href: string; label: string }> = [
@@ -224,16 +253,17 @@ const INTERNAL_LINKS: ReadonlyArray<{ href: string; label: string }> = [
 function renderProfileExamples(): string {
   const cards = PROFILE_EXAMPLES.map(
     (p) => `<div class="s-card" style="display:flex;flex-direction:column;gap:4px">
-      <div class="s-YR-bwN">${esc(p.role)} · ${esc(p.canton)}</div>
-      <div class="s-Z7vpPG">${esc(p.grossEur)}</div>
-      <div class="s-jOqm8t">${esc(p.netEur)}</div>
+      <div class="s-YR-bwN">${esc(p.gross)}</div>
+      <div class="s-Z7vpPG">${esc(p.payslipNet)}</div>
+      <div class="s-jOqm8t">${esc(p.netAfterIrpef)}</div>
     </div>`,
   ).join('');
   return `<section class="s-KZc0LQ">
     <h2 style="${H2_STYLE}">Exemples chiffrés</h2>
     <p style="${BODY_STYLE};max-width:780px">
-      Trois profils types pour situer rapidement votre futur revenu net (estimations
-      indicatives, conversion CHF→EUR au taux courant).
+      Salaire au Tessin, résident en Italie, nouveau frontalier, célibataire sans enfants, 30 ans,
+      moins de 20 km, 12 mensualités, tarif ${TARIFF_YEAR}. Estimations du simulateur : elles ne
+      valent pas pour un résident en France.
     </p>
     <div class="s-J2fKgL">${cards}</div>
   </section>`;
@@ -244,15 +274,17 @@ function renderCantonsGrid(): string {
     (c) => `<div class="s-cpad s-cbody" style="display:flex;align-items:center;gap:10px">
       <div class="s-KGNylX">
         <div class="s-AT4KWZ">${esc(c.name)}</div>
-        <div class="s--JqMke">${esc(c.count)}</div>
+        <div class="s--JqMke">${esc(c.rule)}</div>
       </div>
     </div>`,
   ).join('');
   return `<section class="s-KZc0LQ">
     <h2 style="${H2_STYLE}">Cantons frontaliers les plus convoités</h2>
     <p style="${BODY_STYLE};max-width:780px">
-      Répartition indicative des frontaliers français par canton de travail
-      (Source: OFS — Statistique des frontaliers STAF 2024).
+      Pour un résident en France, l'imposition dépend du canton. La règle des huit cantons suppose
+      un retour en règle générale quotidien (au plus 45 nuitées en Suisse par an à plein temps) et
+      l'attestation 2041-AS remise à l'employeur
+      (<a href="${IMPOTS_URL}" style="${LINK_ACCENT_STYLE}" rel="noopener">impots.gouv.fr, salariés en Suisse</a>).
     </p>
     <div class="s-yG5zT8">${cells}</div>
   </section>`;
@@ -293,26 +325,27 @@ function renderBreakdownTable(): string {
 }
 
 function renderScenariosTable(): string {
-  const fmt = (n: number): string => n.toLocaleString('fr-CH', { maximumFractionDigits: 0 });
   const rows = SCENARIOS.map(
     (s) => `
       <tr class="s-_yM8Lx">
-        <td class="s-9Z4OtE">${fmt(s.gross)} CHF</td>
-        <td class="s-fLU9Xz">${fmt(s.net)} CHF</td>
-        <td class="s-BsBNiT">${esc(s.effective)}</td>
+        <td class="s-9Z4OtE">${fmtChf(s.gross)} CHF</td>
+        <td class="s-fLU9Xz">${fmtChf(s.payslipNet)} CHF</td>
+        <td class="s-fLU9Xz">${fmtChf(s.netAfterIrpef)} CHF</td>
+        <td class="s-BsBNiT">${esc(fmtPct(s.payslipDeductionRate))}</td>
       </tr>`,
   ).join('');
   return `
     <div class="s-card" style="overflow-x:auto;padding:0;border-radius:14px">
       <table class="s-w50MTU">
         <caption class="s-li0wom">
-          Estimations indicatives pour un frontalier célibataire, sans enfants, travaillant au Tessin (régime 2026 nouveau frontalier).
+          Estimations pour un célibataire sans enfants travaillant au Tessin et résidant en Italie (nouveau frontalier, ${TARIFF_YEAR}).
         </caption>
         <thead>
           <tr class="s-_esAK2">
             <th class="s-QTDcUd">Salaire brut mensuel</th>
-            <th class="s-QTDcUd">Salaire net estimé</th>
-            <th class="s-QTDcUd">Taux de prélèvement</th>
+            <th class="s-QTDcUd">Net sur la fiche de paie</th>
+            <th class="s-QTDcUd">Net après IRPEF italienne</th>
+            <th class="s-QTDcUd">Retenues sur la fiche</th>
           </tr>
         </thead>
         <tbody>${rows}</tbody>
@@ -427,8 +460,9 @@ function renderPage(opts: RenderOpts): RenderResult {
   const statTilesHtml = renderStatGrid([
     { label: STAT_FRONTALIERS_LABEL, value: STAT_FRONTALIERS, tone: 'success' },
     { label: STAT_MEDIAN_LABEL, value: STAT_MEDIAN, tone: 'accent' },
-    { label: STAT_NET_SAVING_LABEL, value: STAT_NET_SAVING, tone: 'warning' },
+    { label: STAT_FRENCH_TAX_LABEL, value: STAT_FRENCH_TAX, tone: 'warning' },
   ]);
+  const statSourcesHtml = `<p class="s-4GMup_" style="${BODY_STYLE};font-size:13px">Sources : <a href="${OFS_FRONTALIERS_URL}" rel="noopener">OFS, frontaliers résidant en France (3e trimestre 2026)</a> ; OFS, salaire médian suisse 2024, plein temps, tous salariés ; <a href="${IMPOTS_URL}" rel="noopener">impots.gouv.fr</a>.</p>`;
 
   const primaryCtaHtml = `<div class="s-KZc0LQ"><a href="${esc(calcUrl)}" class="s-cta">Lancer la simulation gratuite →</a></div>`;
 
@@ -452,6 +486,7 @@ function renderPage(opts: RenderOpts): RenderResult {
     </header>
     ${statTilesHtml}
     ${primaryCtaHtml}
+    ${statSourcesHtml}
     ${DRIVEBY_AD_SNIPPET}
     ${profileExamplesHtml}
     ${cantonsGridHtml}
@@ -467,28 +502,25 @@ function renderPage(opts: RenderOpts): RenderResult {
       </p>
       ${renderBreakdownTable()}
       <p style="${BODY_STYLE};max-width:780px;margin-top:14px">
-        En cumulant ces postes, le taux global de prélèvement oscille entre <strong>18 %
-        et 22 %</strong> du salaire brut pour un frontalier célibataire — un niveau
-        sensiblement inférieur à celui d'un résident suisse, qui paie en plus l'impôt
-        cantonal et communal sur le revenu.
+        Sur la fiche de paie, les retenues d'un célibataire nouveau frontalier au Tessin vont d'environ
+        <strong>${DEDUCTION_RANGE}</strong> du brut dans les quatre exemples ci-dessous. S'il réside en
+        Italie, il faut ensuite compter l'IRPEF italienne ; l'assurance maladie se paie à part.
       </p>
     </section>
 
     <section class="s-KZc0LQ">
       <h2 style="${H2_STYLE}">Tableau de référence: brut vs net (4 scénarios)</h2>
       <p style="${BODY_STYLE};max-width:780px">
-        Voici quatre scénarios de référence pour un frontalier célibataire sans enfants,
-        travaillant au Tessin sous le nouveau régime fiscal 2026. Les montants sont
-        mensuels et incluent toutes les déductions obligatoires (AVS, AI, AC, LPP, LAINF
-        et impôt à la source).
+        Quatre salaires calculés avec le moteur du simulateur, avec les hypothèses indiquées sous
+        « Exemples chiffrés ». Les montants sont mensuels ; la dernière colonne porte sur la seule
+        fiche de paie suisse.
       </p>
       ${renderScenariosTable()}
       <h3 style="${H3_STYLE}">Adaptation à votre situation</h3>
       <p style="${BODY_STYLE};max-width:780px">
         Ces estimations sont indicatives. Pour un calcul personnalisé tenant compte de
-        votre situation familiale, du nombre d'enfants, du choix entre ancien et nouveau
-        régime de frontalier, et de votre commune de résidence en Italie, utilisez notre
-        simulateur officiel.
+        votre situation familiale, du nombre d'enfants, de votre statut d'ancien ou de nouveau
+        frontalier et de la distance de votre commune en Italie, utilisez notre simulateur.
       </p>
       <p class="s-4GMup_">
         <a href="${esc(calcUrl)}" class="s-cta">Lancer la simulation complète</a>

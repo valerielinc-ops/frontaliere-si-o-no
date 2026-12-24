@@ -1,0 +1,24 @@
+{
+  "companyKey": "energiq-ch",
+  "companyName": "EnergiQ SA",
+  "companyHost": "energiq.ch",
+  "verifiedEmployerDomain": "energiq.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.energiq.ch/jobs"
+  ],
+  "detailTemplate": "/jobs/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Installateur-électricien CFC ou automaticien CFC (H/F) – 80 à 100 % 1 poste disponible Bramois , Suisse Conseil d’administration / Direction / Solaire photovolt",
+    "Monteur en installations photovoltaïques (H/F) – 50 à 60 % annualisé 1 poste disponible Bramois , Suisse Conseil d’administration / Direction / Solaire photovol"
+  ],
+  "canton": "VS",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-24T14:08:29.792Z",
+  "candidateKey": "energiq@bramois"
+}

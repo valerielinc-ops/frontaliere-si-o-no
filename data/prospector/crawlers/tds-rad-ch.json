@@ -1,0 +1,24 @@
+{
+  "companyKey": "tds-rad-ch",
+  "companyName": "Tour de Suisse-Rad AG",
+  "companyHost": "tds-rad.ch",
+  "verifiedEmployerDomain": "tds-rad.ch",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.tds-rad.ch/ueber-uns/jobs"
+  ],
+  "detailTemplate": "/ueber-uns/jobs/offene_stellen/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Job: Fahrradmechaniker/in Endmontage_80-100%",
+    "Job: Monteur/in Vormontage_80-100%"
+  ],
+  "canton": "TG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-24T14:15:45.020Z",
+  "candidateKey": "tour-de-rad@kreuzlingen"
+}

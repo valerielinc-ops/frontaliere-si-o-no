@@ -65,6 +65,7 @@ import {
 } from './companyHqAddresses';
 import { isAtsHost } from '../../services/atsHosts';
 import { isKnownAggregatorDomain } from '../../scripts/lib/known-aggregator-domains.mjs';
+import { foreignWorkSite } from '../../scripts/lib/foreign-work-sites.mjs';
 import {
   isKnownSwissCity,
   inferAnyCanton,
@@ -237,7 +238,8 @@ export interface PostalAddressSchema {
   readonly postalCode: string;
   readonly addressLocality: string;
   readonly addressRegion: string;
-  readonly addressCountry: 'CH';
+  /** `DE` only for a site listed in scripts/lib/foreign-work-sites.mjs. */
+  readonly addressCountry: 'CH' | 'DE';
 }
 
 /** Strict schema.org `Place` shape emitted by the builder. */
@@ -739,6 +741,20 @@ function resolveAddress(
     job.addressLocality || job.city || job.location || '',
   ).trim();
 
+  // A listed work site abroad: its own address, no Swiss canton and no Swiss
+  // fallback tuple, whatever canton the record is filed under.
+  const abroad = foreignWorkSite(rawCity);
+  if (abroad) {
+    return {
+      '@type': 'PostalAddress',
+      streetAddress: abroad.streetAddressByCompany[companySlug.toLowerCase()] || abroad.addressLocality,
+      postalCode: abroad.postalCode,
+      addressLocality: abroad.addressLocality,
+      addressRegion: abroad.addressRegion,
+      addressCountry: 'DE',
+    };
+  }
+
   // resolveCanton() always resolves (deriveCantonFromCity defaults to
   // DEFAULT_CANTON_REGION when nothing else matches), so it is the sole
   // source of `region` here.
@@ -1067,8 +1083,12 @@ function assertMandatoryFieldsComplete(schema: JobPostingSchema): void {
     if (!addr.streetAddress) missing.push('jobLocation.address.streetAddress');
     if (!addr.addressLocality) missing.push('jobLocation.address.addressLocality');
     if (!addr.addressRegion) missing.push('jobLocation.address.addressRegion');
-    if (addr.addressCountry !== 'CH') missing.push('jobLocation.address.addressCountry');
-    if (!isValidPostalCode(addr.postalCode)) missing.push('jobLocation.address.postalCode');
+    // Abroad only as a listed site, with its exact postal code.
+    const abroad = foreignWorkSite(addr.addressLocality);
+    if (addr.addressCountry !== (abroad ? abroad.addressCountry : 'CH')) missing.push('jobLocation.address.addressCountry');
+    if (abroad ? addr.postalCode !== abroad.postalCode : !isValidPostalCode(addr.postalCode)) {
+      missing.push('jobLocation.address.postalCode');
+    }
   }
 
   const types = Array.isArray(schema.employmentType) ? schema.employmentType : [schema.employmentType];

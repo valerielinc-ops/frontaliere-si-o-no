@@ -160,7 +160,7 @@ const enFisco: Record<string, string> = {
  'pillar3.longContract': 'Long contractual commitment',
  'pillar3.hiddenCosts': 'High hidden costs',
  'pillar3.earlyPenalties': 'Early redemption penalties',
- 'pillar3.exampleBanks': 'Example: UBS, Credit Suisse, PostFinance, cantonal banks',
+ 'pillar3.exampleBanks': 'Example: UBS, PostFinance, cantonal banks',
  'pillar3.exampleFunds': 'Example: VIAC, frankly (ZKB), finpension, Selma',
  'pillar3.exampleInsurance': 'Example: Swiss Life, AXA, Helvetia, Zurich',
  'pillar3.provider': 'Provider',

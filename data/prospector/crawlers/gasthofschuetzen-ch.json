@@ -1,0 +1,24 @@
+{
+  "companyKey": "gasthofschuetzen-ch",
+  "companyName": "Gasthof zum Schützen",
+  "companyHost": "hotelcareer.ch",
+  "verifiedEmployerDomain": "gasthofschuetzen.ch",
+  "platform": "hotelcareer.ch",
+  "mode": "template",
+  "seedUrls": [
+    "https://www.hotelcareer.ch/jobs/gasthof-zum-sch%C3%BCtzen-ag-75678"
+  ],
+  "detailTemplate": "/jobs/gasthof-zum-sch%C3%BCtzen-ag-75678/*",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 2,
+  "sampleTitles": [
+    "Chef de Partie",
+    "Koch/Köchin 100% im Waldhaus Gehren"
+  ],
+  "canton": "AG",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-24T14:36:20.125Z",
+  "candidateKey": "gasthof-zum-schutzen@aarau"
+}

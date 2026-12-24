@@ -182,7 +182,7 @@
       "slugByLocale": {
         "it": "medicina-interna-clinica-privata-di-medie-dimensioni-nel-centro-della-citta-medimeo-ag-region-bern-berner-oberland",
         "en": "senior-physician-internal-medicine-medium-sized-private-clinic-in-the-center-of-the-city-medimeo-ag-region-bern-berner",
-        "de": "oberarzt-oberarztin-innere-medizin-mittelgrosse-privatklinik-im-zentrum-der-stadt-region",
+        "de": "oberarzt-oberarztin-innere-medizin-mittelgrosse-privatklinik-im-zentrum-der-stadt-medimeo-ag-bern",
         "fr": "medecin-senior-medecine-interne-clinique-privee-de-taille-moyenne-dans-le-centre-de-la-ville-medimeo-ag-region-bern"
       },
       "company": "Medimeo AG",
@@ -234,6 +234,9 @@
         ],
         "fr": [
           "oberarzt-oberarztin-innere-medizin-mittelgrosse-privatklinik-im-zentrum-der-stadt-region"
+        ],
+        "de": [
+          "oberarzt-oberarztin-innere-medizin-mittelgrosse-privatklinik-im-zentrum-der-stadt-region"
         ]
       },
       "previousSlugs": [
@@ -263,10 +266,10 @@
       "id": "medimeo-5a3cf0ae39a6",
       "slug": "medico-specialista-in-medicina-interna-80-100-ambulatorio-polivalente-di-medicina-generale-e-di-pronto-soccorso-medimeo",
       "slugByLocale": {
-        "it": "medico-specialista-in-medicina-interna-80-100-ambulatorio-polivalente-di-medicina-generale-e-di-pronto-soccorso-medimeo",
-        "en": "specialist-internal-medicine-80-100-versatile-family-doctor-and-emergency-practice-medimeo-ag-region-zurich",
         "de": "facharztin-facharzt-innere-medizin-80-100-vielseitige-hausarzt-und-notfallpraxis-region",
-        "fr": "specialiste-en-medecine-interne-80-100-medecin-de-famille-polyvalent-et-pratique-d-urgence-medimeo-ag-region-zurich"
+        "it": "medico-specialista-in-medicina-interna-80-100-ambulatorio-polivalente-di-medicina-generale-e-di-pronto-soccorso-medimeo",
+        "en": "specialist-internal-medicine-80-100-versatile-family-doctor-and-emergency-practice-medimeo-ag-zurich",
+        "fr": "specialiste-en-medecine-interne-80-100-medecin-de-famille-polyvalent-et-pratique-d-urgence-medimeo-ag-zurich"
       },
       "company": "Medimeo AG",
       "companyKey": "medimeo",
@@ -308,10 +311,6 @@
       "applyUrl": "https://medimeo.ch/job/fachaerztin-facharzt-innere-medizin-80-100-vielseitige-hausarzt-und-notfallpraxis-4007/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "facharztin-facharzt-innere-medizin-80-100-vielseitige-hausarzt-e-notfallpraxis-medimeo-ag-zurich",
-        "facharztin-facharzt-innere-medizin-80-100-vielseitige-hausarzt-und-notfallpraxis-region"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "facharztin-facharzt-innere-medizin-80-100-vielseitige-hausarzt-und-notfallpraxis-region",
@@ -319,17 +318,24 @@
         ],
         "en": [
           "facharztin-facharzt-innere-medizin-80-100-vielseitige-hausarzt-e-notfallpraxis-medimeo-ag-zurich",
-          "facharztin-facharzt-innere-medizin-80-100-vielseitige-hausarzt-und-notfallpraxis-region"
-        ],
-        "de": [
-          "facharztin-facharzt-innere-medizin-80-100-vielseitige-hausarzt-e-notfallpraxis-medimeo-ag-zurich"
+          "facharztin-facharzt-innere-medizin-80-100-vielseitige-hausarzt-und-notfallpraxis-region",
+          "specialist-internal-medicine-80-100-versatile-family-doctor-and-emergency-practice-medimeo-ag-region-zurich"
         ],
         "fr": [
           "facharztin-facharzt-innere-medizin-80-100-vielseitige-hausarzt-e-notfallpraxis-medimeo-ag-zurich",
-          "facharztin-facharzt-innere-medizin-80-100-vielseitige-hausarzt-und-notfallpraxis-region"
+          "facharztin-facharzt-innere-medizin-80-100-vielseitige-hausarzt-und-notfallpraxis-region",
+          "specialiste-en-medecine-interne-80-100-medecin-de-famille-polyvalent-et-pratique-d-urgence-medimeo-ag-region-zurich"
+        ],
+        "de": [
+          "facharztin-facharzt-innere-medizin-80-100-vielseitige-hausarzt-e-notfallpraxis-medimeo-ag-zurich"
         ]
       },
-      "firstSeenAt": "2026-11-26T21:16:51.873Z",
+      "previousSlugs": [
+        "facharztin-facharzt-innere-medizin-80-100-vielseitige-hausarzt-e-notfallpraxis-medimeo-ag-zurich",
+        "facharztin-facharzt-innere-medizin-80-100-vielseitige-hausarzt-und-notfallpraxis-region",
+        "specialist-internal-medicine-80-100-versatile-family-doctor-and-emergency-practice-medimeo-ag-region-zurich",
+        "specialiste-en-medecine-interne-80-100-medecin-de-famille-polyvalent-et-pratique-d-urgence-medimeo-ag-region-zurich"
+      ],
       "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
@@ -347,7 +353,8 @@
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T09:14:17.169Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-11-26T21:16:51.873Z"
     },
     {
       "id": "medimeo-d24596a2fa4f",

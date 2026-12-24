@@ -8,7 +8,7 @@
  *   LANDING_ID           Target keyword cluster
  *   nurses               "lavoro infermiere svizzera" + varianti
  *   oss                  "lavoro oss svizzera", "operatore socio sanitario svizzera"
- *   healthcare-ticino    "lavoro sanitario ticino" — hub EOC / Moncucco / LIS / Luganese / Ticino Cuore
+ *   healthcare-ticino    "lavoro sanitario ticino" — hub EOC / cliniche private / case anziani / cure a domicilio
  *
  * All canonical IT paths live at the root (no `/reports/` or other hub
  * prefix). Locale variants get the usual `/en/`, `/de/`, `/fr/` prefix.

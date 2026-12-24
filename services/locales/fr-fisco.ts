@@ -160,7 +160,7 @@ const frFisco: Record<string, string> = {
  'pillar3.longContract': 'Engagement contractuel long',
  'pillar3.hiddenCosts': 'Coûts cachés élevés',
  'pillar3.earlyPenalties': 'Pénalités en cas de rachat anticipé',
- 'pillar3.exampleBanks': 'Exemple : UBS, Credit Suisse, PostFinance, banques cantonales',
+ 'pillar3.exampleBanks': 'Exemple : UBS, PostFinance, banques cantonales',
  'pillar3.exampleFunds': 'Exemple : VIAC, frankly (ZKB), finpension, Selma',
  'pillar3.exampleInsurance': 'Exemple : Swiss Life, AXA, Helvetia, Zurich',
  'pillar3.provider': 'Fournisseur',

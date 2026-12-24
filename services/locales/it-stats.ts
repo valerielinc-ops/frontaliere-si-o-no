@@ -70,12 +70,12 @@ const translations: Record<string, string> = {
  'quiz.seeResults': 'Vedi risultati',
 
  // Quiz Questions
- 'quiz.q.tax_01': 'Qual è l\'aliquota AVS (1° pilastro) a carico del lavoratore in Svizzera?',
+ 'quiz.q.tax_01': 'Qual è il contributo AVS/AI/IPG (1° pilastro) a carico del lavoratore in Svizzera?',
  'quiz.q.tax_01.a': '4.35%',
  'quiz.q.tax_01.b': '5.3%',
  'quiz.q.tax_01.c': '6.8%',
  'quiz.q.tax_01.d': '8.7%',
- 'quiz.q.tax_01.explanation': 'L\'aliquota AVS a carico del lavoratore è del 5.3%. Il datore di lavoro versa un importo uguale, per un totale del 10.6%.',
+ 'quiz.q.tax_01.explanation': 'AVS, AI e IPG insieme pesano per il 5,3% sul lavoratore (la sola AVS per il 4,35%). Il datore di lavoro versa un importo uguale, per un totale del 10,6%.',
  'quiz.q.tax_02': 'Qual è la franchigia IRPEF per i nuovi frontalieri dal 2024?',
  'quiz.q.tax_02.a': '€10.000',
  'quiz.q.tax_02.b': '€7.500',
