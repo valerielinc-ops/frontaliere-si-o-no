@@ -829,7 +829,7 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
           <li><strong>3 figli:</strong> CHF ${net3} netti/anno</li>
         </ul>
         <h2>Che cosa cambia dal 2027</h2>
-        <p>Dal 1° gennaio 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale e comunale per i figli. La perdono anche chi vive all'estero fuori dall'accordo e chi sceglie in Italia il 25%. I vecchi frontalieri la mantengono, con aliquote quasi uguali, e la deduzione federale resta per tutti. Con 65'000 franchi lordi, assegni familiari compresi, un coniuge senza reddito e due figli, un nuovo frontaliere passa dallo 0,8% al 3,3%: da 520 a 2'145 franchi l'anno. Di solito una parte dell'aumento si recupera con il credito nella dichiarazione italiana, ma lo stipendio mensile è più basso già da gennaio.</p>
+        <p>Dal 1° gennaio 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale e comunale per i figli. La perdono anche chi vive all'estero fuori dall'accordo e chi sceglie in Italia il 25%. I vecchi frontalieri la mantengono, con aliquote quasi uguali, e la deduzione federale resta per tutti. Con 65'000 franchi lordi, assegni familiari compresi (59'840 di stipendio, da inserire nel simulatore, più 5'160 di assegni), un coniuge senza reddito e due figli, un nuovo frontaliere passa dallo 0,8% al 3,3%: da 520 a 2'145 franchi l'anno. Di solito una parte dell'aumento si recupera con il credito nella dichiarazione italiana, ma lo stipendio mensile è più basso già da gennaio.</p>
         <h2>L'effetto combinato su tutti i redditi</h2>
         <p>L'impatto dei figli è relativamente costante in valore assoluto (gli assegni sono fissi), ma diventa percentualmente più significativo per redditi bassi. Per un frontaliere con CHF 40'000 lordi, 2 figli rappresentano un incremento netto molto più rilevante in percentuale rispetto a chi guadagna CHF 150'000.</p>`;
       return `
@@ -844,7 +844,7 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
           <li><strong>3 children:</strong> CHF ${net3} net/year</li>
         </ul>
         <h2>What changes in 2027</h2>
-        <p>From 1 January 2027, new cross-border workers in Ticino lose the cantonal and municipal child deduction. So do people living abroad outside the agreement and those who choose the 25% option in Italy. Old cross-border workers keep it, at almost the same rates, and the federal deduction stays for everyone. On CHF 65,000 gross including family allowances, with a spouse with no income and two children, a new cross-border worker goes from 0.8% to 3.3%: from CHF 520 to CHF 2,145 a year. Part of the increase usually comes back as a credit in the Italian tax return, but monthly take-home pay is lower from January.</p>`;
+        <p>From 1 January 2027, new cross-border workers in Ticino lose the cantonal and municipal child deduction. So do people living abroad outside the agreement and those who choose the 25% option in Italy. Old cross-border workers keep it, at almost the same rates, and the federal deduction stays for everyone. On CHF 65,000 gross including family allowances (CHF 59,840 of salary, the figure to enter in the simulator, plus 5,160 of allowances), with a spouse with no income and two children, a new cross-border worker goes from 0.8% to 3.3%: from CHF 520 to CHF 2,145 a year. Part of the increase usually comes back as a credit in the Italian tax return, but monthly take-home pay is lower from January.</p>`;
     },
     faqItems: (locale, _data) => {
       if (locale === 'it') return [

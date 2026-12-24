@@ -61,7 +61,7 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  description: "Step-by-step guide to importing and registering an Italian vehicle in Switzerland",
  steps: [
  { name: "Swiss insurance", text: "Take out liability insurance with a Swiss insurance company" },
- { name: "Customs clearance", text: "Declare the vehicle at Swiss customs using form 18.44" },
+ { name: "Customs clearance", text: "Declare the vehicle at Swiss customs; for household effects use form 18.44" },
  { name: "MFK inspection", text: "Pass the Swiss technical inspection at the Traffic Office (Sezione della Circolazione)" },
  { name: "Registration", text: "Apply for Swiss cantonal license plates" },
  { name: "License conversion", text: "Convert your Italian driving license to a Swiss one within 12 months" }
@@ -72,7 +72,7 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  description: "Schritt-fuer-Schritt-Anleitung zur Einfuhr und Zulassung eines italienischen Fahrzeugs in der Schweiz",
  steps: [
  { name: "Schweizer Versicherung", text: "Schliessen Sie eine Haftpflichtversicherung bei einer Schweizer Versicherungsgesellschaft ab" },
- { name: "Verzollung", text: "Deklarieren Sie das Fahrzeug beim Schweizer Zoll mit dem Formular 18.44" },
+ { name: "Verzollung", text: "Deklarieren Sie das Fahrzeug beim Schweizer Zoll; als Uebersiedlungsgut mit dem Formular 18.44" },
  { name: "MFK-Pruefung", text: "Bestehen Sie die technische Pruefung beim Strassenverkehrsamt (Sezione della Circolazione)" },
  { name: "Zulassung", text: "Beantragen Sie die kantonalen Schweizer Kontrollschilder" },
  { name: "Fuehrerschein-Umtausch", text: "Tauschen Sie Ihren italienischen Fuehrerschein innerhalb von 12 Monaten in einen Schweizer um" }
@@ -83,7 +83,7 @@ export const HOWTO_TRANSLATIONS: HowToLocaleMap = {
  description: "Guide etape par etape pour importer et immatriculer un vehicule italien en Suisse",
  steps: [
  { name: "Assurance suisse", text: "Souscrire une assurance RC aupres d'une compagnie suisse" },
- { name: "Dedouanement", text: "Declarer le vehicule a la douane suisse avec le formulaire 18.44" },
+ { name: "Dedouanement", text: "Declarer le vehicule a la douane suisse; comme effet de demenagement avec le formulaire 18.44" },
  { name: "Controle MFK", text: "Reussir le controle technique suisse aupres de l'Office de la circulation" },
  { name: "Immatriculation", text: "Demander les plaques d'immatriculation cantonales suisses" },
  { name: "Conversion du permis", text: "Convertir votre permis de conduire italien en permis suisse dans les 12 mois" }

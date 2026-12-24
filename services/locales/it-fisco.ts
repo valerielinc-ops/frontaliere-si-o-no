@@ -524,7 +524,7 @@ const translations: Record<string, string> = {
  'swissTaxReturn.faq.q7': 'Che cosa cambia tra vecchio e nuovo frontaliere?',
  'swissTaxReturn.faq.a7': 'Il vecchio frontaliere paga l\'imposta svizzera intera (tabelle A, B, C e H) e niente in Italia su quello stipendio. Il nuovo paga l\'80% (tabelle R, S, T e U) e dichiara lo stipendio anche in Italia.',
  'swissTaxReturn.faq.q8': 'Dal 2027 cambia qualcosa per chi ha figli?',
- 'swissTaxReturn.faq.a8': 'Sì. Dal 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale per i figli; i vecchi la mantengono. Per un nuovo frontaliere con 65\'000 franchi lordi, assegni familiari compresi, un coniuge senza reddito e due figli l\'imposta passa dallo 0,8% al 3,3%, cioè da 520 a 2\'145 franchi l\'anno. Per i vecchi frontalieri le aliquote restano quasi uguali.',
+ 'swissTaxReturn.faq.a8': 'Sì. Dal 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale per i figli; i vecchi la mantengono. Per un nuovo frontaliere con 65\'000 franchi lordi, assegni familiari compresi (59\'840 di stipendio, da inserire nel simulatore, più 5\'160 di assegni), un coniuge senza reddito e due figli l\'imposta passa dallo 0,8% al 3,3%, cioè da 520 a 2\'145 franchi l\'anno. Per i vecchi frontalieri le aliquote restano quasi uguali.',
 
  // ── NurseryComparator ──
  'capienza.title': 'Simulazione Capienza Fiscale',

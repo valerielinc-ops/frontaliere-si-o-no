@@ -505,7 +505,7 @@ const frFisco: Record<string, string> = {
  'swissTaxReturn.faq.q7': 'Quelle différence entre ancien et nouveau frontalier ?',
  'swissTaxReturn.faq.a7': 'L\'ancien frontalier paie l\'impôt suisse entier (barèmes A, B, C et H) et rien en Italie sur ce salaire. Le nouveau paie 80 % (barèmes R, S, T et U) et déclare aussi le salaire en Italie.',
  'swissTaxReturn.faq.q8': 'Est-ce que quelque chose change dès 2027 pour les personnes avec enfants ?',
- 'swissTaxReturn.faq.a8': 'Oui. Dès 2027, les nouveaux frontaliers du Tessin perdent la déduction cantonale pour enfants ; les anciens la gardent. Pour un nouveau frontalier avec 65 000 francs bruts, allocations familiales comprises, un conjoint sans revenu et deux enfants, l\'impôt passe de 0,8 % à 3,3 %, soit de 520 à 2 145 francs par an. Pour les anciens frontaliers, les taux restent presque inchangés.',
+ 'swissTaxReturn.faq.a8': 'Oui. Dès 2027, les nouveaux frontaliers du Tessin perdent la déduction cantonale pour enfants ; les anciens la gardent. Pour un nouveau frontalier avec 65 000 francs bruts, allocations familiales comprises (59 840 de salaire, à saisir dans le simulateur, plus 5 160 d\'allocations), un conjoint sans revenu et deux enfants, l\'impôt passe de 0,8 % à 3,3 %, soit de 520 à 2 145 francs par an. Pour les anciens frontaliers, les taux restent presque inchangés.',
 
  'capienza.title': 'Simulation de capacité fiscale',
  'capienza.subtitle': 'Vérifiez si votre IRPEF est suffisant pour couvrir les déductions de rénovation',

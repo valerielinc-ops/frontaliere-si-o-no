@@ -505,7 +505,7 @@ const enFisco: Record<string, string> = {
  'swissTaxReturn.faq.q7': 'What is the difference between old and new cross-border workers?',
  'swissTaxReturn.faq.a7': 'An old cross-border worker pays the full Swiss tax (tables A, B, C and H) and nothing in Italy on that salary. A new one pays 80% (tables R, S, T and U) and also declares the salary in Italy.',
  'swissTaxReturn.faq.q8': 'Does anything change from 2027 for people with children?',
- 'swissTaxReturn.faq.a8': 'Yes. From 2027, new cross-border workers in Ticino lose the cantonal child deduction; old ones keep it. For a new cross-border worker with a gross salary of CHF 65,000 including family allowances, a spouse with no income and two children, the tax rises from 0.8% to 3.3%, or from CHF 520 to CHF 2,145 a year. Rates for old cross-border workers stay almost the same.',
+ 'swissTaxReturn.faq.a8': 'Yes. From 2027, new cross-border workers in Ticino lose the cantonal child deduction; old ones keep it. For a new cross-border worker with a gross salary of CHF 65,000 including family allowances (CHF 59,840 of salary, the figure to enter in the simulator, plus 5,160 of allowances), a spouse with no income and two children, the tax rises from 0.8% to 3.3%, or from CHF 520 to CHF 2,145 a year. Rates for old cross-border workers stay almost the same.',
 
  'capienza.title': 'Tax Capacity Simulation',
  'capienza.subtitle': 'Check whether your IRPEF is sufficient to cover renovation deductions',

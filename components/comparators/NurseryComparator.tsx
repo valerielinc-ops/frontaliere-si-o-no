@@ -1,6 +1,7 @@
 import React, { useState, useMemo, useEffect, Suspense } from 'react';
 import type { UserProfileData } from '@/components/pages/UserProfile';
 import { useTranslation } from '@/services/i18n';
+import { SWISS_CHILD_ALLOWANCE_ANNUAL } from '@/constants';
 import { Baby, MapPin, Euro, Clock, Phone, Globe, Star, Filter, Search, ChevronDown, ChevronUp, ExternalLink, ArrowRight } from 'lucide-react';
 import { lazyRetry } from '@/services/lazyRetry';
 
@@ -35,11 +36,8 @@ const NURSERIES: Nursery[] = [
  { name: 'Nido Familiare Le Stelle', type: 'private', canton: 'TI', city: 'Locarno', monthlyMin: 1400, monthlyMax: 2200, ageMin: 3, ageMax: 36, hours: '7:30-18:00', subsidized: false, waitList: 'short' },
 ];
 
-// Assegni familiari (CAF) rates Ticino 2026
-const CHILD_BENEFITS_CH = {
- under16: 200, // CHF/month per child
- over16Student: 250, // CHF/month per child in education
-};
+// Assegno familiare ticinese per figlio, CHF al mese.
+const CHILD_ALLOWANCE_MONTHLY_CHF = SWISS_CHILD_ALLOWANCE_ANNUAL / 12;
 
 // Italian deductions for asilo nido
 const IT_NURSERY_DEDUCTION_MAX = 632; // EUR/year per child under 3
@@ -85,7 +83,7 @@ const NurseryComparator: React.FC<{ userProfile?: UserProfileData | null }> = ({
  return Math.round(nursery.monthlyMin + ratio * (nursery.monthlyMax - nursery.monthlyMin));
  };
 
- const monthlyBenefitCH = numChildren * CHILD_BENEFITS_CH.under16;
+ const monthlyBenefitCH = numChildren * CHILD_ALLOWANCE_MONTHLY_CHF;
  const yearlyNetCostEstimate = useMemo(() => {
  if (filteredNurseries.length === 0) return null;
  const avgCost = filteredNurseries.reduce((sum, n) => sum + estimateSubsidizedCost(n), 0) / filteredNurseries.length;

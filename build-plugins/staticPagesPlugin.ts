@@ -60,7 +60,7 @@ import { PUBLIC_CONTACT_EMAIL } from '../services/publicContact';
 import { compareArticleSourceDates } from '../services/articleSourceDates';
 import { ticinoTariffRateForMonthly } from '../services/withholdingTariffTi';
 import { BUILD_TARIFF_YEAR } from './shared/buildTariffYear';
-import { followsTariffYear, withYear } from '../services/seo/tariffYearTitle';
+import { followsTariffYear, headlineFollowsTariffYear, withYear } from '../services/seo/tariffYearTitle';
 import { EDITORIAL_TEAM_ID } from '../services/seo/organizationLd';
 import { localizeOfficialSourceRootLinks } from './shared/officialSourceRootLinks';
 import { countItalianFrontaliereArticleDetails, formatArticleCountEvidence } from './shared/publishedMeasurements.mjs';
@@ -3423,7 +3423,8 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  }
  }
  const dated = (text: string) => (followsTariffYear(cp) ? withYear(text, BUILD_TARIFF_YEAR) : text);
- seoMap.set(seoKey(cp), { title: dated(title), desc: dated(desc), ogT: dated(ogT), ogD: dated(ogD), h1: h1 ? dated(h1) : undefined, sd });
+ const headline = (text: string) => (headlineFollowsTariffYear(cp) ? withYear(text, BUILD_TARIFF_YEAR) : text);
+ seoMap.set(seoKey(cp), { title: headline(title), desc: dated(desc), ogT: headline(ogT), ogD: dated(ogD), h1: h1 ? headline(h1) : undefined, sd });
  }
  }
 
@@ -5086,15 +5087,14 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  editorialBlocks.push(
  `<h2 class="s-o3IET6">Confronta asili nido Ticino vs Italia — panoramica e differenze</h2>`,
  `Per una famiglia di frontalieri con figli sotto i 3 anni, la scelta dell'asilo nido è tra le decisioni economicamente più impattanti dell'anno: in Ticino la retta dipende dal comune, dalla struttura e dal reddito; in un nido comunale italiano di Como, Varese o Luino dipende dal comune e dall'ISEE. Prima di scegliere chiedi il tariffario aggiornato a ogni struttura: la differenza può pesare molto sul vantaggio economico del lavoro frontaliere.`,
- `Il comparatore mette a confronto <strong>10 strutture ticinesi campione</strong> (5 comunali + 5 privati/aziendali) con le principali strutture pubbliche dei comuni italiani di frontiera entro 20 km dalla dogana più vicina. Per ogni struttura sono raccolti: tariffa tempo pieno e part-time, criteri di ammissione (residenza, ISEE, occupazione genitori), orari di apertura (i nidi ticinesi tipicamente 6:30-18:30, quelli italiani 7:30-17:00), liste d'attesa tipiche e disponibilità di agevolazioni.`,
- `<h2 class="s-o3IET6">Metodologia del confronto</h2>`,
- `Il confronto normalizza le tariffe a un parametro comparabile: <strong>costo netto mensile per una coppia con reddito familiare di CHF 120.000 / EUR 60.000</strong>. In Ticino la retta può scendere in base al reddito della famiglia. In Italia il calcolo usa l'ISEE (Indicatore della Situazione Economica Equivalente).`,
+ `Il comparatore elenca <strong>10 strutture ticinesi campione</strong> (comunali, private e aziendali) a Lugano, Bellinzona, Locarno, Mendrisio, Chiasso e Manno, con fascia di retta mensile, età dei bambini, orari e lista d’attesa. Non contiene nidi italiani. Sono valori indicativi, senza una fonte ufficiale struttura per struttura: prima di scegliere chiedi a ogni nido tariffario, orari e posti aggiornati.`,
+ `<h2 class="s-o3IET6">Come si calcola la stima</h2>`,
+ `Per le strutture sovvenzionate il comparatore colloca la retta dentro la fascia in proporzione al reddito lordo annuo che inserisci: il minimo fino a CHF 40’000, il massimo da CHF 140’000. Per le altre usa il massimo della fascia. Dal totale annuo sottrae l’assegno familiare di CHF ${TICINO_CHILD_ALLOWANCE_MONTHLY} al mese per figlio. È una semplificazione nostra, non la regola di calcolo di un comune o di un nido.`,
  `Vanno considerate anche le <strong>agevolazioni aggiuntive</strong>: in Svizzera alcuni datori di lavoro offrono nidi aziendali o contribuiscono alla retta; in Italia esistono il <em>bonus asilo nido INPS</em> e la detrazione IRPEF del 19% sulle rette, con limiti che cambiano secondo l'ISEE e l'anno. Verifica importi e requisiti sui siti indicati nelle fonti.`,
  `<h2 class="s-o3IET6">Oltre al prezzo: criteri qualitativi</h2>`,
- `Il prezzo non è l'unico criterio. Il tool valuta anche: <strong>rapporto educatori/bambini</strong> (Ticino 1:5 per i sotto-2; Italia 1:7-1:8), <strong>progetto pedagogico</strong> (Reggio Emilia, Montessori, bilingue italo-tedesco o italo-inglese), <strong>orari di apertura</strong> (critici per frontalieri che partono alle 6:30), <strong>presenza di servizi complementari</strong> (pasti, doposcuola, portineria, logopedista). Per scelte integrate con la pianificazione familiare vedi anche la <a href="/vivere-in-ticino/scuole-svizzera-italiana/">guida scuole Svizzera italiana</a> e la <a href="/vivere-in-ticino/comuni-di-frontiera/">mappa comuni di frontiera</a>.`,
- // H.7 — conclusion + actionable next step to raise text/HTML ratio above 0.10
+ `Il prezzo non è l'unico criterio. Questi il comparatore non li misura, quindi chiedili alla struttura: <strong>quanti bambini segue ogni educatore</strong>, <strong>progetto pedagogico</strong> (Reggio Emilia, Montessori, bilingue), <strong>orari di apertura</strong> (critici per chi parte presto), <strong>servizi compresi</strong> (pasti, doposcuola, logopedista). Per scelte integrate con la pianificazione familiare vedi anche la <a href="/vivere-in-ticino/scuole-svizzera-italiana/">guida scuole Svizzera italiana</a> e la <a href="/vivere-in-ticino/comuni-di-frontiera/">mappa comuni di frontiera</a>.`,
  `<h2 class="s-o3IET6">Come scegliere: flusso decisionale consigliato</h2>`,
- `Per una famiglia di frontalieri il percorso decisionale consigliato è in quattro passaggi. <strong>Primo</strong>: usare il comparatore per filtrare le strutture in base al comune di residenza italiano (Como, Varese, Luino, Ponte Tresa) oppure al comune svizzero se si detiene un permesso B, ordinate per costo mensile stimato sul reddito familiare reale. <strong>Secondo</strong>: verificare la lista d'attesa con una telefonata diretta o e-mail al servizio infanzia del Comune; nei nidi comunali ticinesi conviene iscriversi almeno 9-12 mesi prima della data di ingresso desiderata. <strong>Terzo</strong>: calcolare il costo netto sottraendo la detrazione IRPEF italiana e il Bonus Asilo Nido INPS a cui hai diritto oppure, in caso di nido svizzero, le deduzioni fiscali ticinesi per spese di custodia. <strong>Quarto</strong>: valutare i costi accessori di trasporto quotidiano — se il nido è a Lugano e si vive a Como, il tempo aggiuntivo mattutino e l'abbonamento Arcobaleno o il consumo di benzina possono cambiare il risultato del confronto.`,
+ `Per una famiglia di frontalieri il percorso decisionale consigliato è in quattro passaggi. <strong>Primo</strong>: usare il comparatore per filtrare le strutture ticinesi per città, tipo ed età del bambino e inserire il reddito per vedere la stima; per un nido in Italia chiedi le tariffe al comune di residenza. <strong>Secondo</strong>: verificare la lista d'attesa con una telefonata diretta o e-mail al servizio infanzia del Comune; nei nidi comunali ticinesi conviene iscriversi almeno 9-12 mesi prima della data di ingresso desiderata. <strong>Terzo</strong>: calcolare il costo netto sottraendo la detrazione IRPEF italiana e il Bonus Asilo Nido INPS a cui hai diritto oppure, in caso di nido svizzero, le deduzioni fiscali ticinesi per spese di custodia. <strong>Quarto</strong>: valutare i costi accessori di trasporto quotidiano — se il nido è a Lugano e si vive a Como, il tempo aggiuntivo mattutino e l'abbonamento Arcobaleno o il consumo di benzina possono cambiare il risultato del confronto.`,
  `Le spese per il nido vanno integrate nel budget familiare senza presumere una deduzione in entrambi gli Stati. Per i frontalieri fiscali dell’accordo la tassazione ordinaria ulteriore svizzera (TOU) non è disponibile; le detrazioni italiane richiedono la verifica dei requisiti applicabili e della propria posizione fiscale. Il <a href="/calcola-stipendio/">simulatore stipendio</a> offre una stima, ma non determina il diritto alle singole agevolazioni. <a href="https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf">ESTV / AFC</a>.`,
  `<p class="s-tTvoK-">Fonti: <a class="s-OsohZU" href="https://www4.ti.ch/dss/dasf/ricerca" rel="noopener">Divisione dell'azione sociale e delle famiglie Ticino</a> · <a class="s-OsohZU" href="https://www.inps.it" rel="noopener">INPS — Bonus Asilo Nido</a> · <a class="s-OsohZU" href="https://www.agenziaentrate.gov.it/portale/" rel="noopener">Agenzia delle Entrate — detrazioni asilo nido</a></p>`,
  );
@@ -5118,7 +5118,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  );
  } else if (canonicalPath.startsWith('/vivere-in-ticino/asili-nido')) {
  editorialBlocks.push(
- `Il comparatore asili nido confronta i costi e le disponibilità di strutture per l'infanzia in Ticino e nelle province italiane di confine, con informazioni su tariffe, orari, liste d'attesa e contributi comunali.`,
+ `Il comparatore asili nido elenca un campione di strutture per l'infanzia in Ticino, con fasce di retta, orari e liste d'attesa indicativi.`,
  `Per le famiglie frontaliere con figli piccoli, la scelta dell'asilo nido è determinante: in Ticino come in Italia la retta dipende dal comune, dalla struttura e dal reddito familiare. Prima di confrontare chiedi il tariffario aggiornato.`,
  );
  } else if (canonicalPath.startsWith('/vivere-in-ticino/ristrutturazioni')) {

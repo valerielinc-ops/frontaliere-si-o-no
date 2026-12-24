@@ -505,7 +505,7 @@ const deFisco: Record<string, string> = {
  'swissTaxReturn.faq.q7': 'Was ist der Unterschied zwischen alten und neuen Grenzgängern?',
  'swissTaxReturn.faq.a7': 'Alte Grenzgänger zahlen die volle Schweizer Steuer (Tarife A, B, C und H) und in Italien nichts auf diesen Lohn. Neue zahlen 80 % (Tarife R, S, T und U) und deklarieren den Lohn auch in Italien.',
  'swissTaxReturn.faq.q8': 'Ändert sich ab 2027 etwas für Personen mit Kindern?',
- 'swissTaxReturn.faq.a8': 'Ja. Ab 2027 verlieren neue Grenzgänger im Tessin den kantonalen Kinderabzug; alte behalten ihn. Für neue Grenzgänger mit 65\'000 Franken Bruttolohn einschliesslich Familienzulagen, einem Ehepartner ohne Einkommen und zwei Kindern steigt die Steuer von 0,8 % auf 3,3 %, also von 520 auf 2\'145 Franken pro Jahr. Für alte Grenzgänger bleiben die Ansätze fast gleich.',
+ 'swissTaxReturn.faq.a8': 'Ja. Ab 2027 verlieren neue Grenzgänger im Tessin den kantonalen Kinderabzug; alte behalten ihn. Für neue Grenzgänger mit 65\'000 Franken Bruttolohn einschliesslich Familienzulagen (59\'840 Lohn, im Simulator einzugeben, plus 5\'160 Zulagen), einem Ehepartner ohne Einkommen und zwei Kindern steigt die Steuer von 0,8 % auf 3,3 %, also von 520 auf 2\'145 Franken pro Jahr. Für alte Grenzgänger bleiben die Ansätze fast gleich.',
 
  'capienza.title': 'Steuerkapazität-Simulation',
  'capienza.subtitle': 'Prüfen Sie, ob Ihre IRPEF die Renovierungsabzüge deckt',
