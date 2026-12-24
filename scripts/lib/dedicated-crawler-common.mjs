@@ -8649,6 +8649,33 @@ function carryLocaleTextFromSameSourceTitle(fresh, previous) {
 }
 
 /**
+ * Whether the crawl merge keeps the stored slug of a job the registry does not
+ * pin, instead of the one its parser proposes on every crawl.
+ *
+ * A parser derives the source slug its own way (`<title>-<city>-<crawler>-ch`,
+ * `<title>-<requisition>`); the deploy serves `<title>-<company>-<city>`, and
+ * regenerate-slugs-by-locale.mjs stores that served URL (FU-007). isSlugStable
+ * compares the two by text, called them different jobs, and the parser's slug
+ * came back at every crawl, to be replaced again at every regeneration: 509 of
+ * the 575 German returns of 2026-12-23/24. The parser proposes a slug for a NEW
+ * job; an existing one follows the published-slug rule of every other writer
+ * (scripts/lib/published-slug-stability.mjs).
+ *
+ * A posting whose source title drifted beyond recognition is another vacancy on
+ * a reused requisition (#4569): its predecessor's slug is not carried over.
+ */
+function crawlKeepsStoredSlug(old, fresh, locale, storedSlug, titleSrcLang) {
+  const titleOf = (job) => slugify(String(job?.titleByLocale?.[titleSrcLang] || job?.title || ''));
+  const oldTitle = titleOf(old);
+  const freshTitle = titleOf(fresh);
+  if (oldTitle && freshTitle && slugJaccard(oldTitle, freshTitle) < SOURCE_DRIFT_JACCARD_FLOOR) return false;
+  return !mayReplacePublishedSlug(storedSlug, {
+    company: fresh.company || old.company || '',
+    location: fresh.addressLocality || fresh.location || old.addressLocality || old.location || '',
+  }, { job: { ...old, ...fresh, slug: old.slug }, locale });
+}
+
+/**
  * Merge freshly-parsed jobs with existing jobs, preserving locale translations,
  * slugs, previousSlugs, and stable IDs. Used by dedicated crawlers that build
  * fresh job objects on each run and would otherwise lose existing translations.
@@ -8853,10 +8880,10 @@ export function mergePreserveLocaleData(existingJobs, freshJobs, opts = {}) {
           // keeping it would undo the repair on the next crawl.
           const stable = !disambiguatorChanged
             && !slugIsOffensiveForJob(oldSlug, locale, fresh)
-            && isSlugStable(oldSlug, newSlug, {
+            && (isSlugStable(oldSlug, newSlug, {
               existingLocation: old.addressLocality || old.location || '',
               newLocation: fresh.addressLocality || fresh.location || '',
-            });
+            }) || crawlKeepsStoredSlug(old, fresh, locale, oldSlug, titleSrcLang));
           if (stable) {
             fresh.slugByLocale[locale] = oldSlug;
           } else {
@@ -8914,10 +8941,10 @@ export function mergePreserveLocaleData(existingJobs, freshJobs, opts = {}) {
       // A newly persisted disambiguator deliberately changes the active route;
       // capture the old base slug below even when its tokens are contained in
       // the suffixed replacement.
-      const stable = !disambiguatorChanged && isSlugStable(old.slug, fresh.slug, {
+      const stable = !disambiguatorChanged && (isSlugStable(old.slug, fresh.slug, {
         existingLocation: old.addressLocality || old.location || '',
         newLocation: fresh.addressLocality || fresh.location || '',
-      });
+      }) || crawlKeepsStoredSlug(old, fresh, 'it', old.slug, titleSrcLang));
       if (stable) {
         fresh.slug = old.slug;
       } else {
