@@ -1190,7 +1190,8 @@
     "previousSlugs": [
       "representative-sales-omega-boutique-zurich-m-w-omega-ltd-ticino",
       "sales-representative-omega-boutique-zurich-m-w-omega-zurich-7ubi5v",
-      "representant-des-ventes-omega-boutique-h-f-omega-sa-zurich"
+      "representant-des-ventes-omega-boutique-h-f-omega-sa-zurich",
+      "rappresentanti-omega-boutique-build-m-f-omega-sa-zurich"
     ]
   },
   {
@@ -1247,21 +1248,26 @@
     },
     "slugByLocale": {
       "it": "leader-m-f-omega-sa-biel-bienne",
-      "en": "product-management-leader-h-f-omega-biel-bienne",
+      "en": "product-management-leader-h-f-omega-biel-bienne-0a6c6cc8",
       "de": "produktverwaltungsleader-m-w-omega-sa-biel-bienne",
-      "fr": "product-management-leader-h-f-omega-biel-bienne"
+      "fr": "product-management-leader-h-f-omega-biel-bienne-0a6c6cc8"
     },
     "sector": "Orologeria di lusso",
     "expiredAt": "2026-10-31T21:54:28.100Z",
-    "previousSlugs": [
-      "product-management-leader-h-f-omega-biel-bienne"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "product-management-leader-h-f-omega-biel-bienne-0a6c6cc8",
         "product-management-leader-h-f-omega-biel-bienne"
       ],
       "de": [
+        "product-management-leader-h-f-omega-biel-bienne-0a6c6cc8",
         "product-management-leader-h-f-omega-biel-bienne"
+      ],
+      "en": [
+        "product-management-leader-h-f-omega-biel-bienne-0a6c6cc8"
+      ],
+      "fr": [
+        "product-management-leader-h-f-omega-biel-bienne-0a6c6cc8"
       ]
     },
     "postalCode": "2502",
@@ -1275,12 +1281,21 @@
     "canton": "BE",
     "previousSlugCantonByLocale": {
       "it": {
-        "product-management-leader-h-f-omega-biel-bienne": "BE"
+        "product-management-leader-h-f-omega-biel-bienne-0a6c6cc8": "BE"
       },
       "de": {
-        "product-management-leader-h-f-omega-biel-bienne": "BE"
+        "product-management-leader-h-f-omega-biel-bienne-0a6c6cc8": "BE"
+      },
+      "en": {
+        "product-management-leader-h-f-omega-biel-bienne-0a6c6cc8": "BE"
+      },
+      "fr": {
+        "product-management-leader-h-f-omega-biel-bienne-0a6c6cc8": "BE"
       }
-    }
+    },
+    "previousSlugs": [
+      "product-management-leader-h-f-omega-biel-bienne"
+    ]
   },
   {
     "slug": "social-media-coordinator-omega-biel-bienne",
@@ -1710,7 +1725,8 @@
       "betriebliches-lernen-omega-sa-biel-bienne-bc60d3bd",
       "operational-learning-omega-sa-biel-bienne-4509ff51",
       "betriebliches-lernen-omega-sa-biel-bienne-9b80902e",
-      "apprentissage-operateur-rice-en-horlogerie-afp-omega-biel-bienne-813f09ca"
+      "apprentissage-operateur-rice-en-horlogerie-afp-omega-biel-bienne-813f09ca",
+      "watchmaking-operator-apprenticeship-afp-omega-sa-biel-bienne"
     ],
     "previousSlugsByLocale": {
       "it": [
