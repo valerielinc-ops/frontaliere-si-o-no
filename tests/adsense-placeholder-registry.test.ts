@@ -53,7 +53,7 @@ describe('AD_SLOTS placeholder reserve — registry is the single source of trut
   });
 
   it('the (slot, format, layout) triple is collision-free', () => {
-    // Placements have their own console unit (one exception below). Keep the triple assertion
+    // Each placement now has its own console unit. Keep the triple assertion
     // because the resolver is intentionally defensive for future migrations.
     const byTriple = new Map<string, Set<number>>();
     for (const [, cfg] of entries) {
@@ -74,12 +74,7 @@ describe('AD_SLOTS placeholder reserve — registry is the single source of trut
       bySlot.set(cfg.slot, names);
     }
     const aliases = [...bySlot.values()].filter((names) => names.length > 1);
-    // The one reuse: listend-v1 borrows the events unit (~1 impression a day),
-    // because the API cannot create a unit.
-    expect(aliases).toEqual([['EVENTS_LIST_INFEED', 'JOBLIST_END_DISPLAY']]);
-    // Same format and reserve, or the resolver would pick one of the two heights.
-    const { slot, ...events } = AD_SLOTS.EVENTS_LIST_INFEED;
-    expect(AD_SLOTS.JOBLIST_END_DISPLAY).toEqual({ slot, ...events });
+    expect(aliases).toEqual([]);
   });
 
   it('unknown slots fall through to the format heuristic', () => {

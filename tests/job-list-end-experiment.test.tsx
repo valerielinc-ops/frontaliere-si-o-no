@@ -48,7 +48,7 @@ import { resetNavExperimentForTests } from '@/services/navExperiment';
 
 const PHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
 const BOT_UA = 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)';
-const DISPLAY_SLOT = '2143648225';
+const DISPLAY_SLOT = '3924505233';
 const displayUnit = AD_SLOTS.JOBLIST_END_DISPLAY as { slot: string };
 const REGISTERED_SLOT = displayUnit.slot;
 const MULTIPLEX = {
@@ -117,7 +117,7 @@ describe('without a display unit (empty slot)', () => {
 });
 
 describe('the unit of each arm', () => {
-  it('has a display unit in the registry, with the reserve of the unit it borrows', () => {
+  it('has a display unit in the registry, with its own reserve', () => {
     expect(AD_SLOTS.JOBLIST_END_DISPLAY.slot).toBe(DISPLAY_SLOT);
     expect(resolveSlotPlaceholderMinHeight(DISPLAY_SLOT, 'auto', undefined, 1400)).toBe(336);
   });
