@@ -676,6 +676,10 @@ jobs:
       # ~20k tuple corpus into worker threads. Raise this only after an Actions
       # run demonstrates a safe RSS margin.
       JOBS_SEO_FALLBACK_WORKERS: '1'
+      # Route claims the expired sweep may keep before it evicts them and derives
+      # them again, which slows it down sharply. Run 51454681554 peaked at
+      # 1,806,306 of the 2,000,000 default (1.21M two days earlier).
+      EXPIRED_SWEEP_ROUTE_CLAIM_BUDGET: '3500000'
       WEEKLY_EMPLOYERS_PROFILE: ''
       RELATED_SEARCH_CLUSTERS_NO_CACHE: '1'
       RELATED_SEARCH_PREPASS_CONCURRENCY: '1'
