@@ -5,7 +5,7 @@
   "platform": "",
   "mode": "template",
   "seedUrls": [
-    "https://asanti.ch/"
+    "https://asanti.ch/jobs/"
   ],
   "detailTemplate": "/job/*/",
   "detailEnrichment": true,
@@ -21,5 +21,18 @@
   "canton": "BL",
   "sourceLang": "de",
   "learnedAt": "2026-10-30T12:47:18.315Z",
-  "candidateKey": "asanti"
+  "candidateKey": "asanti",
+  "listingEndpoint": {
+    "url": "https://asanti.ch/jm-ajax/get_listings/",
+    "params": {
+      "per_page": "100",
+      "orderby": "date",
+      "order": "DESC"
+    },
+    "pageParam": "page"
+  },
+  "closureCheck": {
+    "enabled": true,
+    "reason": "Un posto chiuso risponde 404 o mostra «listing has expired» senza JobPosting (misura del 24-12)."
+  }
 }

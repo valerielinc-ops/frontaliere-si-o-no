@@ -50,6 +50,8 @@ const STRONG_PHRASES = [
   'the vacancy has been filled',
   'vacancy is no longer available',
   'expired job listing',
+  // WP Job Manager's notice on a filled or expired vacancy (asanti.ch).
+  'this listing has expired',
   'this posting has expired',
   'this job posting is no longer active',
   'job posting is no longer active',

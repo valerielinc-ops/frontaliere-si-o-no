@@ -5,6 +5,7 @@ import {
   buildSpitexChDescription,
   extractSpitexEmployerSectionsHtml,
   SPITEX_CH_FABRICATED_DESCRIPTION_RE,
+  parseSpitexJobSitemap,
 } from '../scripts/lib/spitex-ch-job-parser.mjs';
 import { htmlToText } from '../scripts/lib/hospital-custom-html-helpers.mjs';
 
@@ -69,5 +70,16 @@ describe('buildSpitexChDescription', () => {
 
     expect(description).toBe('');
     expect(description).not.toMatch(SPITEX_CH_FABRICATED_DESCRIPTION_RE);
+  });
+});
+
+describe('parseSpitexJobSitemap', () => {
+  it('reads every offer of the job sitemap once', () => {
+    const offer = (n: number) => `<url><loc>https://www.spitexjobs.ch/job/pflegefachperson-${n}/J${n}</loc><lastmod>x</lastmod></url>`;
+    const xml = `<urlset>${offer(1)}${offer(2)}${offer(1)}<url><loc>https://www.spitexjobs.ch/suche</loc></url></urlset>`;
+    expect(parseSpitexJobSitemap(xml)).toEqual([
+      'https://www.spitexjobs.ch/job/pflegefachperson-1/J1',
+      'https://www.spitexjobs.ch/job/pflegefachperson-2/J2',
+    ]);
   });
 });

@@ -179,10 +179,13 @@ import {
   deriveLocalizedSlug,
 } from './dedicated-crawler-common.mjs';
 import { mergeJobIdentity } from './job-match-key.mjs';
+import { listedUnpublishedWarning, splitListedUnpublished } from './listed-vacancy-retention.mjs';
+import { keepSlugsUnique } from './unique-slug-guard.mjs';
 import { restoreDeferredDetailBodies } from './deferred-detail-body.mjs';
 import { stepTiming } from './step-timing.mjs';
 import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { selectRetiredSourceProof } from './retired-source-proof.mjs';
+import { closureCheckEnabled, closureCheckSummary, keepUnlistedStillOpen } from './unlisted-closure-check.mjs';
 import {
   buildThinSourceHousekeepingProof,
   buildSourceBodyFailureHousekeepingProof,
@@ -683,6 +686,8 @@ export async function verifyUrlNoRedirect(url, options = {}) {
  * @property {string}   [root]              — Project root (default: cwd)
  * @property {string}   [defaultSourceLang] — Fallback source language (default: 'it')
  * @property {Function} [isTrustedDomain]   — (url) => boolean. For URL validation.
+ * @property {boolean}  [closureCheck]       — A closed vacancy can be told on its page: an ad
+ *                                             gone from the listing gets an extension while open.
  * @property {Function} [matchKey]          — Custom URL matching for merge dedup
  * @property {boolean}  [preserveExistingSlugs] — Keep every existing active slug for matched stable IDs
  * @property {(jobs: object[]|undefined|null) => boolean} [validateAuthoritativeSnapshot] — Throws unless the fresh batch proves a complete source snapshot
@@ -1002,6 +1007,7 @@ export async function runStandardCrawlerPipeline(config) {
     authoritativeSnapshotScope = 'all',
     baseCrawlerOpts = {},
     prepareExistingJobs,
+    closureCheck,
   } = config;
 
   if (!companyKey || !companyLabel || !fetchJobs || !isCompanyJob) {
@@ -1490,7 +1496,39 @@ export async function runStandardCrawlerPipeline(config) {
     (job) => !confirmedOmissions.has(job.url) && !heldUrls.has(job.url)
       && !rejectedVacancyKeys.has(sourceBodyMatchKey(job)),
   );
-  const merged = mergePreserveLocaleData(mergeBaseline, sourceBodyJobs, mergeOpts);
+  // Listed by the source but not published by this run is not closed: those
+  // stored records skip the miss grace (listed-vacancy-retention.mjs).
+  const listing = splitListedUnpublished({
+    stored: mergeBaseline,
+    fresh: sourceBodyJobs,
+    listedUrls: (fetchMetadata.listedVacancyUrls || [])
+      .filter((url) => !rejectedVacancyKeys.has(sourceBodyMatchKey({ url }))),
+    keyOf: sourceBodyMatchKey,
+  });
+  const unpublishedWarning = listedUnpublishedWarning(companyLabel, listing);
+  if (unpublishedWarning) console.warn(`  ⚠️ ${unpublishedWarning}`);
+  const merged = [
+    ...mergePreserveLocaleData(listing.mergeable, sourceBodyJobs, mergeOpts),
+    ...listing.retained,
+  ];
+  // A job the merge is about to drop only because the listing no longer has it
+  // is read on its own page first (unlisted-closure-check.mjs). A crawler that
+  // proved its snapshot complete needs no second opinion.
+  if (!authoritativeSnapshotVerified && !projectsAttribution && closureCheckEnabled(companyKey, { declared: closureCheck })) {
+    const unlisted = await keepUnlistedStillOpen({
+      stored: listing.mergeable,
+      fresh: sourceBodyJobs,
+      merged,
+      keyOf: sourceBodyMatchKey,
+    });
+    merged.push(...unlisted.retained);
+    const summary = closureCheckSummary(companyLabel, unlisted);
+    if (summary) console.log(`  🔎 ${summary}`);
+  }
+  const slugsKeptApart = keepSlugsUnique({ stored: mergeBaseline, merged, keyOf: sourceBodyMatchKey });
+  if (slugsKeptApart > 0) {
+    console.log(`  🔒 ${companyLabel}: ${slugsKeptApart} slug(s) kept apart, the merge had given them another job's.`);
+  }
   const slugStableMergeWithSpontaneous = preserveExistingSlugs
     ? restoreExistingSlugIdentity(companyExisting, merged).jobs
     : merged;
@@ -1760,6 +1798,9 @@ export async function runStandardCrawlerPipeline(config) {
     written: sliceJobs.length,
     ...(fetchMetadata.locationExclusions?.count > 0 ? { locationExclusions: fetchMetadata.locationExclusions } : {}),
     ...detailDropSummaryFields(counts.detailDrop),
+    ...(listing.unpublished > 0
+      ? { listedUnpublishedCount: listing.unpublished, listedRetainedCount: listing.retained.length }
+      : {}),
     ...flapSummaryFields(flap),
     ...(partialSnapshotValidated ? { snapshotCoverage: 'partial' } : {}),
     ...(spontaneous.diverted.length > 0 ? { spontaneousChannels: spontaneous.channels } : {}),

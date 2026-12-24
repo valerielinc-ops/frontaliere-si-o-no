@@ -25,8 +25,8 @@ import {
   templateToRegex,
 } from './prospector/spec-crawler.mjs';
 import {
-  resolveSourceBackedSwissGeography,
   sourceBackedSwissJobAddressFields,
+  resolveSpecRowSwissGeography,
 } from './prospector/location-evidence.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
@@ -527,7 +527,7 @@ export async function fetchAllFixitChJobs() {
       postalCode: listing.postalCode,
       streetAddress: listing.streetAddress,
     };
-    const resolvedGeography = resolveSourceBackedSwissGeography(listing);
+    const resolvedGeography = resolveSpecRowSwissGeography(listing);
     const geography = resolvedGeography
       && sourceBackedSwissJobAddressFields(sourceGeographyEvidence, resolvedGeography);
     // Required structured-data geography must come from the vacancy source.

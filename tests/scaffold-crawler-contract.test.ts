@@ -88,7 +88,7 @@ describe('scaffold-crawler — generated contract follows employmentType', () =>
     expect(generated).toContain('sourceBackedSwissJobAddressFields');
     expect(generated).not.toContain('sourceBackedSwissGeographyFields');
     expect(generated).toContain('const sourceGeographyEvidence = {');
-    expect(generated).toContain('const resolvedGeography = resolveSourceBackedSwissGeography(listing);');
+    expect(generated).toContain('const resolvedGeography = resolveSpecRowSwissGeography(listing);');
     expect(generated).toContain('const publicUrl = canonicalizeJobUrl(rawUrl) || rawUrl;');
     expect(generated).toContain('addressRegion,');
     expect(generated).toContain('postalCode,');

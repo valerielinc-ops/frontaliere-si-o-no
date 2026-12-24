@@ -5,6 +5,8 @@ import {
   isMedimeoJob,
   isMedimeoExpectedDetailFilter,
   resolveMedimeoGeography,
+  cantonOfMedimeoLocationLine,
+  extractMedimeoDetailFields,
   isTrustedDomain,
 } from '../scripts/lib/medimeo-job-parser.mjs';
 import { slugify } from '../scripts/lib/crawler-template.mjs';
@@ -23,7 +25,7 @@ describe('Medimeo AG crawler parser', () => {
       expect(isMedimeoJob({ companyKey: 'medimeo' })).toBe(true);
     });
 
-    it('rejects the sibling crawler key even with shared company metadata', () => {
+    it('rejects another crawler key even with the same company metadata', () => {
       expect(isMedimeoJob({
         companyKey: 'medimeo-ch',
         company: 'Medimeo AG',
@@ -249,6 +251,51 @@ describe('Medimeo AG crawler parser', () => {
 
     it('slug is URL-safe', () => {
       expect(validJob.slug).toMatch(/^[a-z0-9][a-z0-9-]*[a-z0-9]$/);
+    });
+  });
+
+  // Shape of the real vacancy page (24-12-2026), with an invented vacancy.
+  describe('location line under the title', () => {
+    const page = (region: string, line: string, text = '') => `<h1>Fachperson Beispiel 60-100%</h1>
+      <div class="icon"><i class="ion-ios-pin"></i></div><div class="content"><p>${line}</p>
+      </div><script type="application/ld+json">${JSON.stringify({
+        '@type': 'JobPosting',
+        title: 'Fachperson Beispiel 60-100%',
+        description: `${text} ${'Beispieltext '.repeat(60)}`,
+        jobLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressRegion: region, addressCountry: 'CH' } },
+      })}</script>`;
+    const geography = (region: string, line: string, text = '') => resolveMedimeoGeography(
+      extractMedimeoDetailFields(page(region, line, text), 'https://medimeo.ch/job/beispiel/', {}),
+    );
+
+    it('takes the canton it names when the structured data names a region of several', () => {
+      expect(geography('Zentralschweiz', 'Kanton Schwyz am Zürichsee')).toMatchObject({ canton: 'SZ', location: 'Kanton Schwyz am Zürichsee' });
+      expect(geography('Ostschweiz / Liechtenstein', 'Raum St. Gallen')).toMatchObject({ canton: 'SG' });
+    });
+
+    it('never overrules a place the structured data already gives', () => {
+      expect(geography('Winterthur / Schaffhausen', 'Kanton Thurgau')).toMatchObject({ location: 'Winterthur / Schaffhausen' });
+    });
+
+    it('takes the workplace the text states when the line names no canton', () => {
+      expect(geography('Ostschweiz / Liechtenstein', 'Ostschweiz, grenznah', 'Eine Praxis im Kanton Thurgau.'))
+        .toMatchObject({ canton: 'TG', location: 'Kanton Thurgau' });
+      expect(geography('Ostschweiz / Liechtenstein', 'Dreiländereck CH-AT-DE', 'Im St. Galler Rheintal arbeiten Sie.'))
+        .toMatchObject({ canton: 'SG', location: 'Kanton St. Gallen' });
+      // a compound canton name is read whole, not by its first word
+      for (const [name, canton] of [['Basel-Landschaft', 'BL'], ['Appenzell Ausserrhoden', 'AR'], ['Appenzell Innerrhoden', 'AI'], ['Graubünden', 'GR']]) {
+        expect(extractMedimeoDetailFields(
+          page('Ostschweiz', 'Ostschweiz', `Eine Praxis im Kanton ${name}.`), 'https://medimeo.ch/job/beispiel/', {},
+        ), name).toMatchObject({ addressRegion: canton });
+      }
+      // a town that is merely reachable, or two cantons, place nothing
+      expect(geography('Zentralschweiz', 'Zentralschweiz', 'Luzern und Zürich erreichen Sie in einer Stunde.')).toBeNull();
+      expect(geography('Zentralschweiz', 'Zentralschweiz', 'im Kanton Zug oder im Kanton Schwyz')).toBeNull();
+    });
+
+    it('leaves out a line with no canton, or with two', () => {
+      expect(geography('Zentralschweiz', 'Zentralschweiz')).toBeNull();
+      expect(cantonOfMedimeoLocationLine('Zwischen Winterthur und St. Gallen')).toBe('');
     });
   });
 });

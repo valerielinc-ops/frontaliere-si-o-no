@@ -23,7 +23,10 @@ import {
 } from './prospector/spec-crawler.mjs';
 import { BREFISPERSONAL_PAGINATION } from './prospector/brefispersonal-contract.mjs';
 import { extractDetailFields } from './prospector/extract.mjs';
-import { resolveSourceBackedSwissGeography } from './prospector/location-evidence.mjs';
+import {
+  resolveSourceBackedSwissGeography,
+  resolveSpecRowSwissGeography,
+} from './prospector/location-evidence.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
 
@@ -211,7 +214,7 @@ export function resolveBrefispersonalGeography(listing, descriptionText = '') {
       location: structuredCanton,
       addressLocality: '',
     })
-    : resolveSourceBackedSwissGeography(listing);
+    : resolveSpecRowSwissGeography(listing);
   if (!cantonOnlyLocality) return structured;
 
   const city = rescueBrefisWorkplaceCity(descriptionText);

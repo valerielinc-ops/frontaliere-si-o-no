@@ -6,7 +6,10 @@ import { meetsSourceBodyFloor } from './source-body-floor.mjs';
 import { mergeSourcePostingDates } from './source-posting-date.mjs';
 import { copySpecFetchMetadata, loadSpec, runSpecInProduction } from './prospector/spec-crawler.mjs';
 import { extractDetailFields } from './prospector/extract.mjs';
-import { resolveSourceBackedSwissGeography } from './prospector/location-evidence.mjs';
+import {
+  resolveSourceBackedSwissGeography,
+  resolveSpecRowSwissGeography,
+} from './prospector/location-evidence.mjs';
 
 export const RH_EXPERT_CH_KEY = 'rh-expert-ch';
 export const RH_EXPERT_CH_COMPANY_NAME = 'RH-Expert';
@@ -139,7 +142,7 @@ export async function fetchAllRhExpertChJobs(runtime = {}) {
     const title = normalizeSpace(listing.title);
     const description = stripHtml(listing.description || '');
     const url = normalizeSpace(listing.url);
-    const geography = resolveSourceBackedSwissGeography(listing.locationCandidates?.[0]
+    const geography = resolveSpecRowSwissGeography(listing, listing.locationCandidates?.[0]
       || listing.location
       || '');
     if (!title || CTA_TITLE.test(title) || !description || !meetsSourceBodyFloor(description)

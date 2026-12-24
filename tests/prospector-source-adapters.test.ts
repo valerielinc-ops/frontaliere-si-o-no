@@ -44,7 +44,7 @@ describe('prospector source-crawler adapters', () => {
 
   it('reuses source-specific extraction and expected-filter policies during spec observation', () => {
     for (const companyKey of [
-      'gmo', 'medimeo', 'medimeo-ch', 'p3b-ch', 'p4b-ch', 'proman-fleurier', 'physioswiss',
+      'gmo', 'medimeo', 'p3b-ch', 'p4b-ch', 'proman-fleurier', 'physioswiss',
     ]) {
       const options = productionRuntimeOptionsFor({ companyKey });
       if (companyKey === 'physioswiss') {

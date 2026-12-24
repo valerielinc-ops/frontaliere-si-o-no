@@ -17,6 +17,7 @@ import { inferSwissTargetCanton, normalizeSwissCantonCode } from './target-swiss
 import { mergeSourcePostingDates } from './source-posting-date.mjs';
 import { copySpecFetchMetadata, loadSpec, runSpecInProduction } from './prospector/spec-crawler.mjs';
 import { classifyCountryValue } from './prospector/country-inventory.mjs';
+import { extractDetailFields } from './prospector/extract.mjs';
 import {
   resolveSourceBackedSwissGeography,
   sourceBackedSwissGeographyFields,
@@ -54,9 +55,8 @@ function hasConflictingCountryEvidence(evidence) {
  * Used by the template to filter this company's jobs from the global dataset.
  */
 export function isMedimeoJob(job) {
-  // Both Medimeo crawlers share the company name and domain. Only the
-  // crawler key identifies which slice owns a record; company/url fallbacks
-  // would let the sibling crawler claim the same job.
+  // Only the crawler key says which slice owns a record: the company name and
+  // the domain are also on aggregator rows of the same vacancies.
   const key = normalize(job?.companyKey || '')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -156,6 +156,59 @@ export function resolveMedimeoGeography(listing = {}) {
   });
 }
 
+/* ── Location line ─────────────────────────────────────────── */
+
+const LOCATION_LINE_RE = /class="ion-ios-pin"><\/i><\/div>\s*<div class="content"><p>([\s\S]*?)<\/p>/;
+
+/** Canton named by the location line under the title; '' for none, or for two. */
+export function cantonOfMedimeoLocationLine(line = '') {
+  const resolved = resolveSourceBackedSwissGeography({ location: line, addressCountry: 'CH' })?.canton || '';
+  const named = inferSwissTargetCanton(line) || '';
+  if (resolved && named && resolved !== named) return '';
+  return resolved || named;
+}
+
+// Sentences that say where the practice is, not what is near it ("Zürich in an
+// hour" names no workplace).
+const WORKPLACE_PHRASE_RE = /\b[Ii]m (Kanton (?:St\. Gallen|[A-ZÄÖÜ][\p{L}-]*(?: (?:Ausserrhoden|Innerrhoden))?)|Thurgau|St\. Galler Rheintal)(?![\p{L}])/gu;
+
+/** The one workplace the ad's own text states, or null for none or two cantons. */
+function statedMedimeoWorkplace(text = '') {
+  const found = [...String(text).matchAll(WORKPLACE_PHRASE_RE)].map(([, place]) => ({
+    // The Rhine valley of St. Gallen is no place the geography check knows: show the canton.
+    ...(place === 'St. Galler Rheintal'
+      ? { location: 'Kanton St. Gallen', canton: 'SG' }
+      : { location: place, canton: inferSwissTargetCanton(place) }),
+  })).filter((entry) => entry.canton);
+  return new Set(found.map((entry) => entry.canton)).size === 1 ? found[0] : null;
+}
+
+/**
+ * The structured data of many vacancies names only a region of several cantons
+ * ("Zentralschweiz"), while the line under the title names the place
+ * ("Kanton Schwyz am Zürichsee") or the text does ("im Kanton Thurgau").
+ * Employers are anonymous, so there is no company address to fall back on: an
+ * ad that states no single canton stays out.
+ */
+export function extractMedimeoDetailFields(html, url, opts) {
+  const fields = extractDetailFields(html, url, opts);
+  // Only for a vacancy the structured data does not place: never overrule it.
+  if (resolveMedimeoGeography(fields)) return fields;
+  const line = normalizeSpace(stripHtml(LOCATION_LINE_RE.exec(String(html))?.[1] || ''));
+  const named = line && cantonOfMedimeoLocationLine(line);
+  for (const place of [
+    named && { location: line, canton: named },
+    statedMedimeoWorkplace(stripHtml(`${fields.title || ''} ${fields.description || ''}`)),
+  ]) {
+    if (!place) continue;
+    const { location, canton } = place;
+    const address = { location, addressCountry: 'CH', addressLocality: '', addressRegion: canton, postalCode: '', streetAddress: '' };
+    const placed = { ...fields, location, addressRegion: canton, locationCandidates: [address] };
+    if (resolveMedimeoGeography(placed)) return placed;
+  }
+  return fields;
+}
+
 /* ── Category Detection ────────────────────────────────────── */
 
 function detectCategory(title = '') {
@@ -197,6 +250,7 @@ function detectEmploymentType(text = '') {
 async function fetchJobListings() {
   const spec = loadSpec(MEDIMEO_KEY);
   return runSpecInProduction(spec, {
+    detailExtractor: extractMedimeoDetailFields,
     isExpectedDetailFilter: isMedimeoExpectedDetailFilter,
   });
 }

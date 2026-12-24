@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "groupCount": 25,
-  "crawlerCount": 778,
+  "crawlerCount": 777,
   "groups": {
     "10": [
       "atec-personal",
@@ -415,7 +415,6 @@
       "logitech",
       "lombard-odier",
       "marriott",
-      "medimeo-ch",
       "michaelpage",
       "omega",
       "orell-fuessli-thalia",
@@ -1297,7 +1296,6 @@
     "mediamarkt": "data/jobs/by-crawler/mediamarkt.json",
     "medics-labor": "data/jobs/by-crawler/medics-labor.json",
     "medimeo": "data/jobs/by-crawler/medimeo.json",
-    "medimeo-ch": "data/jobs/by-crawler/medimeo-ch.json",
     "medtronic": "data/jobs/by-crawler/medtronic.json",
     "merian-iselin": "data/jobs/by-crawler/merian-iselin.json",
     "michaelpage": "data/jobs/by-crawler/michaelpage.json",
@@ -1612,5 +1610,5 @@
     "zurich-insurance-sede-ticino": "data/jobs/by-crawler/zurich-insurance-sede-ticino.json",
     "zurzach-care": "data/jobs/by-crawler/zurzach-care.json"
   },
-  "digest": "sha256:d6012ca948f9715bb69be2a86dadc0f2c0d16e2a97a61e54d2ea1c36ecf83f35"
+  "digest": "sha256:fbb16ace24fdb01c2fb9887c408d0544479e5303d3b5003eb0f03afcba919996"
 }

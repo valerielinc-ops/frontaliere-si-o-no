@@ -18,7 +18,7 @@ import { createCrawlerDetailSnapshotFailure, slugify, stripHtml } from './crawle
 import { hardenJobsWithStructuredSalary } from './structured-salary.mjs';
 import { inferSwissTargetCanton } from './target-swiss-locations.mjs';
 import { copySpecFetchMetadata, loadSpec, runSpecInProduction } from './prospector/spec-crawler.mjs';
-import { resolveSourceBackedSwissGeography } from './prospector/location-evidence.mjs';
+import { resolveSpecRowSwissGeography } from './prospector/location-evidence.mjs';
 import { isSufficientVacancyDescription } from './prospector/extract.mjs';
 
 /* ── Constants ─────────────────────────────────────────────── */
@@ -288,7 +288,7 @@ export async function fetchAllBuerstenTechnikJobs(runtime = {}) {
       failIncompleteSnapshot('verified detail has no publishable title', listings.length, rejected);
     }
 
-    const geography = resolveSourceBackedSwissGeography(listing.location);
+    const geography = resolveSpecRowSwissGeography(listing, listing.location);
     // Required structured-data geography must come from the vacancy source.
     // Missing, foreign or non-specific values are not replaced with an HQ.
     if (!geography) {

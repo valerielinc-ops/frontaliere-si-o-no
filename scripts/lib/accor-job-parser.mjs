@@ -22,8 +22,8 @@ import {
   isSufficientVacancyDescription,
 } from './prospector/extract.mjs';
 import {
-  resolveSourceBackedSwissGeography,
   sourceBackedSwissGeographyFields,
+  resolveSpecRowSwissGeography,
 } from './prospector/location-evidence.mjs';
 import { politeFetch } from './prospector/polite-fetch.mjs';
 import { resolveProspectorFetch } from './prospector/public-fetch-policy.mjs';
@@ -333,7 +333,7 @@ export async function fetchAllAccorJobs(runtime = {}) {
     const title = normalizeSpace(listing.title || '');
     if (!title || title.length < 3) continue;
 
-    const resolvedGeography = resolveSourceBackedSwissGeography(listing.location);
+    const resolvedGeography = resolveSpecRowSwissGeography(listing, listing.location);
     const geography = sourceBackedSwissGeographyFields(listing, resolvedGeography);
     if (!geography) continue;
     const { location, canton, addressLocality, addressRegion, addressCountry } = geography;

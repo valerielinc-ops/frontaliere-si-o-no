@@ -407,7 +407,6 @@ export const CRAWLED_COMPANY_LOGOS: Record<string, string> = {
  'mediamarkt': 'https://commons.wikimedia.org/wiki/Special:FilePath/Media_Markt_logo.svg',
  'medics-labor': cLogo('medics.ch'),
  'medimeo': 'https://medimeo.ch/wp-content/uploads/cropped-medimeo-icon-192x192.png',
- 'medimeo-ch': 'https://medimeo.ch/wp-content/uploads/cropped-medimeo-icon-192x192.png',
  'medtronic': cLogo('medtronic.com'),
  'merian-iselin': cLogo('merianiselin.ch'),
  'michel-gruppe-ag': cLogo('michel-gruppe.ch'),

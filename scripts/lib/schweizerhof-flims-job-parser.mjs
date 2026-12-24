@@ -22,7 +22,7 @@ import {
   loadSpec,
   runSpecInProduction,
 } from './prospector/spec-crawler.mjs';
-import { resolveSourceBackedSwissGeography } from './prospector/location-evidence.mjs';
+import { resolveSpecRowSwissGeography } from './prospector/location-evidence.mjs';
 import { extractBalancedTagBlock } from './hospital-custom-html-helpers.mjs';
 import { readAttr, scanStartTags } from './html-attr.mjs';
 
@@ -300,7 +300,7 @@ export async function fetchAllSchweizerhofFlimsJobs() {
     const title = normalizeSpace(listing.title || '');
     if (!title || title.length < 3) continue;
 
-    const geography = resolveSourceBackedSwissGeography(listing.location);
+    const geography = resolveSpecRowSwissGeography(listing, listing.location);
     // Required structured-data geography must come from the vacancy source.
     // Missing, foreign or non-specific values are not replaced with an HQ.
     if (!geography) continue;
