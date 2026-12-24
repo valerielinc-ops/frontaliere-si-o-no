@@ -109,6 +109,13 @@ function professionName(keyword) {
     .join(' ');
 }
 
+/** Whether an alert reads `keyword` as a profession, not as free text or a trade word. */
+export function namesAlertProfession(keyword) {
+  const name = professionName(keyword);
+  return Boolean(name) && !SECTOR_WORDS.has(name)
+    && (matchProfession(String(keyword)) !== null || EXTRA_NAMES.has(name));
+}
+
 /**
  * The keywords plus every alias phrase of the professions they name.
  * @param {readonly string[]} keywords Lowercased alert keywords.

@@ -230,7 +230,7 @@ describe('profession city journey', () => {
   };
 
   it.each(CITY_CASES.flatMap((city) => LOCALES.map((locale) => [city, locale] as const)))(
-    'searches the canton list for role and city, and alerts on the role alone (%s/%s)',
+    'searches the canton list and alerts for role and city (%s/%s)',
     (city, locale) => {
       const { html } = renderProfessionCityPage({
         locale,
@@ -242,7 +242,7 @@ describe('profession city journey', () => {
       const role = 'infermiere';
       const boardPath = `${locale === 'it' ? '' : `/${locale}`}/${getJobBoardSlugForCanton(city.canton, locale)}/`;
       const search = city.search[locale];
-      const alertKeyword = search.slice(0, search.lastIndexOf(' '));
+      const alertKeyword = search;
       const searchHref = buildProfessionJourneySearchHref(boardPath, search);
       const offersHref = hrefForJourneyStep(html, role, 'offers');
       const alertHref = hrefForJourneyStep(html, role, 'alert');

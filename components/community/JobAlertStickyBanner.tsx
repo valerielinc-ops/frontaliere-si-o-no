@@ -22,6 +22,8 @@ interface JobAlertStickyBannerProps {
  locale?: Locale;
  authResolved?: boolean;
  keyword?: string | null;
+ /** Canton of the board page, when the page has one. */
+ cantonCode?: string | null;
  onRequireAuth?: () => void;
  onSubscribed?: (alert: JobAlert) => void;
  subscribe?: typeof subscribeJobAlertOneTap;
@@ -43,6 +45,7 @@ export default function JobAlertStickyBanner({
  locale = 'it',
  authResolved = true,
  keyword = null,
+ cantonCode = null,
  onRequireAuth,
  onSubscribed,
  subscribe = subscribeJobAlertOneTap,
@@ -110,9 +113,26 @@ export default function JobAlertStickyBanner({
  track((a) => a.trackJobAlertCtaShown('sticky_banner', keyword || undefined));
  };
 
+ const openingRef = useRef(false);
+ // Loaded on click: it carries the town list.
+ const cantonsFor = async (alertKeyword: string): Promise<string[] | null> => {
+  if (!cantonCode || !alertKeyword) return null;
+  try {
+   return (await import('@/services/jobAlertPlaceOffer')).boardAlertCantons(alertKeyword, cantonCode);
+  } catch {
+   return null;
+  }
+ };
+
  const handleOpen = async () => {
  const alertKeyword = stripKeywordEmoji(keyword?.trim() || '').trim();
- if (status === 'submitting') return;
+ if (status === 'submitting' || openingRef.current) return;
+ let cantonFilter: string[] | null = null;
+ if (cantonCode && alertKeyword) {
+  openingRef.current = true;
+  cantonFilter = await cantonsFor(alertKeyword);
+  openingRef.current = false;
+ }
 
  if (!alertKeyword || !userId || !email) {
   if (alertKeyword && onRequireAuth) {
@@ -121,7 +141,7 @@ export default function JobAlertStickyBanner({
     locations: [],
     contractTypes: [],
     sectors: [],
-    cantonFilter: null,
+    cantonFilter,
     frequency: 'weekly',
     locale,
    };
@@ -152,7 +172,9 @@ export default function JobAlertStickyBanner({
  setStatus('submitting');
  track((a) => a.trackJobAlertCtaClick('sticky_banner', 'accept', alertKeyword));
  try {
-  const alert = await subscribe(userId, email, alertKeyword, locale);
+  const alert = cantonFilter
+   ? await subscribe(userId, email, alertKeyword, locale, undefined, cantonFilter)
+   : await subscribe(userId, email, alertKeyword, locale);
   track((a) => a.trackJobAlertCtaClick('sticky_banner', 'success', alertKeyword));
   track((a) => a.trackJobAlertCreated({
    keywords: alertKeyword,

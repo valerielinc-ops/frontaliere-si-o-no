@@ -409,8 +409,9 @@ describe('the Italian search for OSS', () => {
     };
     const { html } = renderProfessionCityPage({ locale: 'it', cityKey: 'lugano', id: 'oss', snapshot, distDir: '' });
     expect(html).toContain('href="/cerca-lavoro-ticino/?q=operatore+socio+sanitario+lugano"');
-    expect(html).not.toContain('?q=oss+lugano');
-    expect(html).toContain('?q=oss&amp;alert=1');
+    expect(html).not.toContain('href="/cerca-lavoro-ticino/?q=oss+lugano"');
+    // The alert keeps the page's own role name: its sender widens it to the synonyms.
+    expect(html).toContain('?q=oss+lugano&amp;alert=1');
   });
 });
 
