@@ -461,7 +461,8 @@ export function buildPublicVacancy(employer, vacancy) {
     ? (pensum.pensumMax < 90 ? 'PART_TIME' : 'FULL_TIME')
     : declared || 'OTHER';
   const partTime = employmentType === 'PART_TIME';
-  const sourceLang = detectLang(description, 'de');
+  // A portal of one language states it; the others are read from the text.
+  const sourceLang = vacancy.sourceLang || detectLang(description, 'de');
   // Every slug carries the vacancy's own suffix, so it does not depend on which
   // other ads are listed or in what order.
   const slugDisambiguator = createHash('sha1').update(`${employer.key}-${vacancy.id}`).digest('hex').slice(0, 8);

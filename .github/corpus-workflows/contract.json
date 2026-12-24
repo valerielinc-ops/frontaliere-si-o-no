@@ -4,27 +4,27 @@
   "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
   "sourceRepository": "valerielinc-ops/frontaliere-si-o-no",
   "sourceRef": "main",
-  "sourceCommit": "23a04e93a71641db9d8b90f4fe11507f6c89662b",
-  "sourceCommitVerified": true,
+  "sourceCommit": "e49b1a7296607dae6cae80e4396baa9ee0b9ddb0",
+  "sourceCommitVerified": false,
   "artifactObservation": {
     "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
     "sourceRef": "main",
-    "sourceCommit": "23a04e93a71641db9d8b90f4fe11507f6c89662b"
+    "sourceCommit": "e49b1a7296607dae6cae80e4396baa9ee0b9ddb0"
   },
   "groupCount": 25,
   "artifactCount": 26,
   "observerCount": 8,
-  "crawlerCount": 777,
+  "crawlerCount": 778,
   "crawlerRosterCardinality": {
-    "sourceCommit": "23a04e93a71641db9d8b90f4fe11507f6c89662b",
+    "sourceCommit": "e49b1a7296607dae6cae80e4396baa9ee0b9ddb0",
     "groupCount": 25,
     "artifactCount": 26,
-    "crawlerCount": 777
+    "crawlerCount": 778
   },
   "crawlerGeneration": {
     "mode": "shadow",
     "rosterPath": "scripts/ci/crawler-generation-roster.json",
-    "rosterDigest": "sha256:7f2dde08149672f88cd19449d46b92cc05c904e1579a3c3da4468d305bd4bfaf",
+    "rosterDigest": "sha256:d6012ca948f9715bb69be2a86dadc0f2c0d16e2a97a61e54d2ea1c36ecf83f35",
     "artifactRetentionDays": 14,
     "dispatchesTranslation": false
   },
@@ -744,6 +744,7 @@
     "scripts/update-victorinox-jobs.mjs",
     "scripts/update-villa-castagnola-jobs.mjs",
     "scripts/update-villa-im-park-jobs.mjs",
+    "scripts/update-ville-de-geneve-jobs.mjs",
     "scripts/update-visilabgroup-ch-jobs.mjs",
     "scripts/update-visionapartments-jobs.mjs",
     "scripts/update-vista-jobs.mjs",
@@ -1614,8 +1615,8 @@
     {
       "file": "crawler-group-20.yml",
       "sourceLogic": "crawler-group-20-logic.yml",
-      "sourceSha256": "b213eaf4c0a8688b8984f81b8065c7eeee12686e60b033cae21a4b3ae8550b8d",
-      "artifactSha256": "77a7928fadddf4c1726f0c6c060acc6d35b14445a4cbff01c3d132b49785a8b5",
+      "sourceSha256": "74fd0b1028dfcea0b59de776f320aec64caa3b6252fb95e6641173d8e0cd4735",
+      "artifactSha256": "d12d7691fcefd6f2fa1a7c0d616fab646fc39a7a9836155ae01357041729b38a",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "ottos",
@@ -1651,7 +1652,8 @@
         "absolut-liv-ch",
         "climeco-ch",
         "isotech-ticino",
-        "prospective-kanton-schwyz"
+        "prospective-kanton-schwyz",
+        "ville-de-geneve"
       ]
     },
     {

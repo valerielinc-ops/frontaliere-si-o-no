@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "groupCount": 25,
-  "crawlerCount": 777,
+  "crawlerCount": 778,
   "groups": {
     "10": [
       "atec-personal",
@@ -387,6 +387,7 @@
       "strabag",
       "stryker",
       "supsi-dti",
+      "ville-de-geneve",
       "visionapartments",
       "vontobel",
       "zambon"
@@ -1580,6 +1581,7 @@
     "victorinox": "data/jobs/by-crawler/victorinox.json",
     "villa-castagnola": "data/jobs/by-crawler/villa-castagnola.json",
     "villa-im-park": "data/jobs/by-crawler/villa-im-park.json",
+    "ville-de-geneve": "data/jobs/by-crawler/ville-de-geneve.json",
     "vir-biotechnology": "data/jobs/by-crawler/vir-biotechnology.json",
     "visilabgroup-ch": "data/jobs/by-crawler/visilabgroup-ch.json",
     "visionapartments": "data/jobs/by-crawler/visionapartments.json",
@@ -1610,5 +1612,5 @@
     "zurich-insurance-sede-ticino": "data/jobs/by-crawler/zurich-insurance-sede-ticino.json",
     "zurzach-care": "data/jobs/by-crawler/zurzach-care.json"
   },
-  "digest": "sha256:7f2dde08149672f88cd19449d46b92cc05c904e1579a3c3da4468d305bd4bfaf"
+  "digest": "sha256:d6012ca948f9715bb69be2a86dadc0f2c0d16e2a97a61e54d2ea1c36ecf83f35"
 }
