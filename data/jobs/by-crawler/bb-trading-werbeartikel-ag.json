@@ -1,7 +1,7 @@
 {
   "crawlerKey": "bb-trading-werbeartikel-ag",
-  "assembledAt": "2026-12-23T15:02:47.249Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T11:06:16.050Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "bb-trading-werbeartikel-ag-bf8c9ba211cd",
@@ -34,7 +34,7 @@
       "url": "https://link.ostendis.com/publication/spezialist-in-sonderanfertigungen-textiles/aaxqrt3i8wz2kyidnxy5ehwtkdxyiqdtkixw7qo7jl1osyqi7o9omytp252x5rmc",
       "source": "bb trading werbeartikel ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T15:02:42.703Z",
+      "crawledAt": "2026-12-24T11:06:13.462Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -69,21 +69,21 @@
         ]
       },
       "firstSeenAt": "2026-10-31T22:00:03.610Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T15:02:42.703Z",
+      "validThrough": "2027-01-26T11:06:13.462Z",
       "validThroughSource": "last-observed-window"
     }
   ]

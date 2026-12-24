@@ -1,7 +1,7 @@
 {
   "crawlerKey": "creditx-ch",
-  "assembledAt": "2026-12-22T23:58:18.599Z",
-  "runId": "179797323929966220",
+  "assembledAt": "2026-12-24T11:08:32.429Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "creditx-ch-52825786a669",
@@ -34,7 +34,7 @@
       "url": "https://www.creditx.ch/careers/relationship-manager-senior-sion",
       "source": "CreditX Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T23:58:10.287Z",
+      "crawledAt": "2026-12-24T11:08:28.381Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -63,16 +63,16 @@
         ]
       },
       "firstSeenAt": "2026-11-04T21:49:23.619Z",
-      "salaryMin": 174500,
-      "salaryMax": 306000,
+      "salaryMin": 141500,
+      "salaryMax": 300500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 174500,
-          "maxValue": 306000,
+          "minValue": 141500,
+          "maxValue": 300500,
           "unitText": "YEAR"
         }
       },
@@ -93,7 +93,7 @@
       },
       "streetAddress": "Place de l'Aubade 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:58:10.287Z",
+      "validThrough": "2027-01-23T11:08:28.381Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -127,7 +127,7 @@
       "url": "https://www.creditx.ch/careers/relationship-manager-junior-sion",
       "source": "CreditX Sàrl Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T23:58:10.283Z",
+      "crawledAt": "2026-12-24T11:08:28.378Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -156,16 +156,16 @@
         ]
       },
       "firstSeenAt": "2026-11-04T21:49:23.617Z",
-      "salaryMin": 73000,
-      "salaryMax": 128000,
+      "salaryMin": 59000,
+      "salaryMax": 125000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
-          "maxValue": 128000,
+          "minValue": 59000,
+          "maxValue": 125000,
           "unitText": "YEAR"
         }
       },
@@ -186,7 +186,7 @@
       },
       "streetAddress": "Place de l'Aubade 3",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-28T23:58:10.283Z",
+      "validThrough": "2027-01-28T11:08:28.378Z",
       "validThroughSource": "last-observed-window"
     }
   ]

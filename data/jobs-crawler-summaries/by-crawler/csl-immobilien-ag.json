@@ -1,7 +1,7 @@
 {
   "key": "csl-immobilien-ag",
   "label": "CSL Immobilien AG",
-  "generatedAt": "2026-12-23T23:32:28.982Z",
+  "generatedAt": "2026-12-24T11:06:24.891Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -39,18 +39,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 12201,
-  "avgDurationMs": 12201,
+  "unchangedCount": 0,
+  "durationMs": 11905,
+  "avgDurationMs": 11905,
   "durationHistory": [
-    12201
+    11905
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "csl-immobilien-ag-321088b388a5",
       "slug": "responsabile-it-cdo-m-w-d-100-csl-immobilien-ag-zurich",
@@ -63,7 +61,7 @@
       "url": "https://app.jobportal.abaservices.ch/job-advertisement/cslimmobilien/5219fa3e-4986-cce5-0ea1-7900b1d7a7c0?jp=ABACUS",
       "source": "CSL Immobilien AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:32:19.820Z",
+      "crawledAt": "2026-12-24T11:06:15.667Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -83,10 +81,10 @@
       "applyUrl": "https://app.jobportal.abaservices.ch/job-advertisement/cslimmobilien/5219fa3e-4986-cce5-0ea1-7900b1d7a7c0?jp=ABACUS",
       "firstSeenAt": "2026-12-19T01:10:57.382Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T23:32:19.820Z",
+      "validThrough": "2027-03-18T11:06:15.667Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -97,5 +95,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }
