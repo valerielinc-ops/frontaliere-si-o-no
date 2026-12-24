@@ -158,7 +158,7 @@ export const CRAWLED_COMPANY_LOGOS: Record<string, string> = {
  'centiel': '/images/brands/centiel.png',
  'cereneo': cLogo('cereneo.ch'),
  'cern': cLogo('home.cern'),
- 'chrampfcheibe-ch-2': 'https://chrampfcheibe.ch/storage/media/images/figma/logo-chrampfcheibe-white.webp',
+ 'chrampfcheibe-ch-2': '/images/brands/chrampfcheibe-ch-2.webp',
  'citta-di-bellinzona': cLogo('bellinzona.ch'),
  'citta-di-locarno': cLogo('locarno.ch'),
  'citta-di-lugano': '/images/brands/citta-di-lugano.png',
