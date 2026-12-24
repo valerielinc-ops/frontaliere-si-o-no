@@ -3979,7 +3979,7 @@
       "slugByLocale": {
         "it": "elettricista-aziendale-elettricista-aziendale-nuova-costruzione-oensingen-bell-schweiz-ag-oensingen",
         "en": "company-electrician-company-electrician-neubau-oensingen-bell-schweiz-ag-oensingen",
-        "de": "betriebselektriker-betriebselektrikerin-neubau-oensingen-hilcona-undefined",
+        "de": "betriebselektriker-betriebselektrikerin-neubau-oensingen-bell-schweiz-ag-oensingen",
         "fr": "electricien-d-exploitation-electricienne-d-exploitation-nouvelle-construction-oensingen-bell-schweiz-ag-oensingen"
       },
       "company": "Bell Schweiz AG",
@@ -4024,7 +4024,6 @@
         "betriebselektriker-betriebselektrikerin-hilcona-oensingen",
         "elettricista-operativo-bell-schweiz-ag-oensingen",
         "electricien-en-service-bell-schweiz-ag-oensingen",
-        "betriebselektriker-betriebselektrikerin-neubau-oensingen-bell-schweiz-ag-oensingen",
         "electricien-de-maintenance-oensingen-bell-schweiz-ag-oensingen",
         "betriebselektriker-betriebselektrikerin-neubau-oensingen-hilcona-undefined",
         "betriebselektriker-betriebselektrikerin-neubau-oensingen-hilcona-ag-bell-food-group-landquart"
@@ -4043,7 +4042,7 @@
         "de": [
           "betriebselektriker-betriebselektrikerin-neubau-oensingen-hilcona-oensingen",
           "betriebselektriker-betriebselektrikerin-hilcona-oensingen",
-          "betriebselektriker-betriebselektrikerin-neubau-oensingen-bell-schweiz-ag-oensingen"
+          "betriebselektriker-betriebselektrikerin-neubau-oensingen-hilcona-undefined"
         ],
         "fr": [
           "betriebselektriker-betriebselektrikerin-bell-schweiz-ag-oensingen",
@@ -4079,7 +4078,7 @@
       "slugByLocale": {
         "it": "elettricista-operativo-elettricista-100-bell-schweiz-ag-zell",
         "en": "company-electrician-100-bell-schweiz-ag-zell",
-        "de": "betriebselektrikerin-betriebselektriker-100-hilcona-undefined",
+        "de": "betriebselektrikerin-betriebselektriker-100-bell-schweiz-ag-zell",
         "fr": "electricien-industriel-100-bell-schweiz-ag-zell"
       },
       "company": "Bell Schweiz AG",
@@ -4120,8 +4119,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "de": [
-          "betriebselektrikerin-betriebselektriker-100-bell-schweiz-ag-zell",
-          "betriebselektrikerin-betriebselektriker-100-hilcona-zell"
+          "betriebselektrikerin-betriebselektriker-100-hilcona-zell",
+          "betriebselektrikerin-betriebselektriker-100-hilcona-undefined"
         ],
         "it": [
           "betriebselektrikerin-betriebselektriker-100-bell-schweiz-ag-zell",
@@ -4144,7 +4143,8 @@
         "betriebselektrikerin-betriebselektriker-100-bell-schweiz-ag-zell",
         "betriebselektrikerin-betriebselektriker-100-hilcona-ag-bell-food-group-landquart",
         "betriebselektrikerin-betriebselektriker-100-hilcona-zell",
-        "elettricista-aziendale-elettricista-aziendale-100-bell-schweiz-ag-zell"
+        "elettricista-aziendale-elettricista-aziendale-100-bell-schweiz-ag-zell",
+        "betriebselektrikerin-betriebselektriker-100-hilcona-undefined"
       ],
       "firstSeenAt": "2026-05-21T12:08:41.802Z",
       "experienceLevel": "mid",
@@ -4428,7 +4428,7 @@
       "slugByLocale": {
         "it": "meccanico-commerciale-neubau-oensingen-bell-schweiz-ag-oensingen",
         "en": "business-mechanic-business-mechanic-neubau-oensingen-bell-schweiz-ag-oensingen",
-        "de": "betriebsmechaniker-betriebsmechanikerin-neubau-oensingen-hilcona-undefined",
+        "de": "betriebsmechaniker-betriebsmechanikerin-neubau-oensingen-bell-schweiz-ag-oensingen",
         "fr": "mecanicien-de-maintenance-mecanicienne-de-maintenance-nouveau-batiment-oensingen-bell-schweiz-ag-oensingen"
       },
       "company": "Bell Schweiz AG",
@@ -4486,7 +4486,7 @@
         ],
         "de": [
           "betriebsmechaniker-betriebsmechanikerin-neubau-oensingen-hilcona-oensingen",
-          "betriebsmechaniker-betriebsmechanikerin-neubau-oensingen-bell-schweiz-ag-oensingen"
+          "betriebsmechaniker-betriebsmechanikerin-neubau-oensingen-hilcona-undefined"
         ],
         "fr": [
           "betriebsmechaniker-betriebsmechanikerin-neubau-oensingen-hilcona-ag-bell-food-group-landquart",
@@ -4521,7 +4521,7 @@
       "slugByLocale": {
         "it": "meccanico-operativo-mechanic-meat-recovery-100-bell-schweiz-ag-zell",
         "en": "business-mechanic-meat-production-100-bell-schweiz-ag-zell",
-        "de": "betriebsmechanikerin-betriebsmechaniker-fleischgewinnung-100-hilcona-undefined",
+        "de": "betriebsmechanikerin-betriebsmechaniker-fleischgewinnung-100-bell-schweiz-ag-zell",
         "fr": "mecanicien-d-affaires-production-de-viande-100-bell-schweiz-ag-zell"
       },
       "company": "Bell Schweiz AG",
@@ -4562,8 +4562,8 @@
       "sourceLang": "de",
       "previousSlugsByLocale": {
         "de": [
-          "betriebsmechanikerin-betriebsmechaniker-fleischgewinnung-100-bell-schweiz-ag-zell",
-          "betriebsmechanikerin-betriebsmechaniker-fleischgewinnung-100-hilcona-zell"
+          "betriebsmechanikerin-betriebsmechaniker-fleischgewinnung-100-hilcona-zell",
+          "betriebsmechanikerin-betriebsmechaniker-fleischgewinnung-100-hilcona-undefined"
         ],
         "it": [
           "betriebsmechanikerin-betriebsmechaniker-fleischgewinnung-100-bell-schweiz-ag-zell",
@@ -4584,7 +4584,8 @@
       "previousSlugs": [
         "betriebsmechanikerin-betriebsmechaniker-fleischgewinnung-100-bell-schweiz-ag-zell",
         "betriebsmechanikerin-betriebsmechaniker-fleischgewinnung-100-hilcona-ag-bell-food-group-landquart",
-        "betriebsmechanikerin-betriebsmechaniker-fleischgewinnung-100-hilcona-zell"
+        "betriebsmechanikerin-betriebsmechaniker-fleischgewinnung-100-hilcona-zell",
+        "betriebsmechanikerin-betriebsmechaniker-fleischgewinnung-100-hilcona-undefined"
       ],
       "firstSeenAt": "2026-05-21T12:08:37.513Z",
       "salaryMin": 74000,
