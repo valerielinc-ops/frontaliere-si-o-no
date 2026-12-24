@@ -31,12 +31,19 @@
  *
  * ## Format
  *
- * The ledger is ~32k sitemap URLs (≈4 MB of JSON). A Firestore document holds
- * at most 1 MiB, so the JSON is gzipped and split into `CHUNK_BYTES` chunks:
+ * The ledger is ~281k job URLs (47.5 MB of JSON, 2026-12-23). A Firestore
+ * document holds at most 1 MiB, so the JSON is compressed with brotli and split
+ * into `CHUNK_BYTES` chunks:
  *
- *   ci_state/indexing-api-jobs-ledger          meta: chunks, sha256, sizes, writer
+ *   ci_state/indexing-api-jobs-ledger          meta: chunks, encoding, sha256, sizes, writer
  *   ci_state/indexing-api-jobs-ledger-chunk-0  { data: bytes }
  *   ci_state/indexing-api-jobs-ledger-chunk-1  ...
+ *
+ * Brotli and not gzip: the four locale pages of a job sit far apart in the JSON
+ * and share most of their slug. gzip looks back 32 KB and stores each of them
+ * again (5.88 MB, 84% of the MAX_CHUNKS limit); brotli looks back 16 MB
+ * (3.77 MB for the same bytes). A meta without `encoding` is a gzip ledger
+ * written before this change and is still read.
  *
  * A push is ONE Firestore commit (all chunks + meta, atomic) with a
  * precondition on the meta document's `updateTime` seen by the pull: a writer
@@ -56,7 +63,7 @@
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { setTimeout as delay } from 'node:timers/promises';
-import { gzipSync, gunzipSync } from 'node:zlib';
+import { brotliCompressSync, brotliDecompressSync, constants as zlib, gunzipSync } from 'node:zlib';
 import { createJwtAssertion, exchangeAssertionForToken } from './google-service-account-token.mjs';
 import { isInvokedDirectly } from './is-invoked-directly.mjs';
 
@@ -70,9 +77,11 @@ export const CHUNK_BYTES = 700_000;
  * raw bytes: 700,000 → 933,336 characters) inside the JSON of its write, so 12
  * chunks already exceed the limit. 10 chunks are ~9.3 MB of base64; the
  * request itself is measured against MAX_COMMIT_REQUEST_BYTES before any call.
- * 10 chunks = 7 MB of gzipped ledger, ~10x today's size: reaching it is a bug.
+ * 10 chunks = 7 MB of compressed ledger.
  */
 export const MAX_CHUNKS = 10;
+/** Above this size a push still works but warns: a push over the limit is refused. */
+export const SIZE_WARNING_BYTES = 0.8 * MAX_CHUNKS * CHUNK_BYTES;
 /** Firestore's commit request limit (10 MiB) minus headroom for headers/meta. */
 export const MAX_COMMIT_REQUEST_BYTES = 10 * 1024 * 1024 - 256 * 1024;
 export const FIRESTORE_SCOPE = 'https://www.googleapis.com/auth/datastore';
@@ -106,32 +115,36 @@ export function sha256Hex(buf) {
 }
 
 /**
- * gzip + split. Returns base64 chunks (Firestore REST `bytesValue` is base64).
+ * Compress + split. Quality 9 takes under 3 s on the real ledger; 10 saves
+ * another 12% but takes over 30 s. Returns base64 chunks (Firestore REST `bytesValue` is base64).
  * @param {string} json
  */
 export function encodeLedger(json) {
   const raw = Buffer.from(json, 'utf8');
-  const gz = gzipSync(raw, { level: 9 });
+  const packed = brotliCompressSync(raw, {
+    params: { [zlib.BROTLI_PARAM_QUALITY]: 9, [zlib.BROTLI_PARAM_LGWIN]: 24 },
+  });
   const chunks = [];
-  for (let off = 0; off < gz.length; off += CHUNK_BYTES) chunks.push(gz.subarray(off, off + CHUNK_BYTES).toString('base64'));
+  for (let off = 0; off < packed.length; off += CHUNK_BYTES) chunks.push(packed.subarray(off, off + CHUNK_BYTES).toString('base64'));
   if (chunks.length === 0) chunks.push('');
   if (chunks.length > MAX_CHUNKS) {
     throw new LedgerTooLargeError(
-      `ledger too large: ${gz.length} gzipped bytes need ${chunks.length} chunks of ${CHUNK_BYTES} `
+      `ledger too large: ${packed.length} compressed bytes need ${chunks.length} chunks of ${CHUNK_BYTES} `
       + `(max ${MAX_CHUNKS}, so one Firestore commit stays under 10 MiB)`,
     );
   }
-  return { chunks, sha256: sha256Hex(raw), rawBytes: raw.length, gzBytes: gz.length };
+  return { chunks, sha256: sha256Hex(raw), rawBytes: raw.length, packedBytes: packed.length };
 }
 
 /**
  * Reassemble and verify. Throws on a sha256 mismatch (torn or corrupt read).
  * @param {string[]} chunks base64
  * @param {string} expectedSha256
+ * @param {'br'|'gzip'} [encoding]
  */
-export function decodeLedger(chunks, expectedSha256) {
-  const gz = Buffer.concat(chunks.map((c) => Buffer.from(c || '', 'base64')));
-  const raw = gunzipSync(gz);
+export function decodeLedger(chunks, expectedSha256, encoding = 'br') {
+  const packed = Buffer.concat(chunks.map((c) => Buffer.from(c || '', 'base64')));
+  const raw = encoding === 'br' ? brotliDecompressSync(packed) : gunzipSync(packed);
   const got = sha256Hex(raw);
   if (got !== expectedSha256) throw new Error(`ledger sha256 mismatch (stored ${expectedSha256}, read ${got})`);
   return raw.toString('utf8');
@@ -151,14 +164,16 @@ function fieldValue(f) {
   return undefined;
 }
 
-/** Meta document → `{chunks, sha256}`; throws when it is not one this module wrote. */
+/** Meta document → `{chunks, sha256, encoding}`; throws when it is not one this module wrote. */
 export function parseMeta(doc) {
   const chunks = fieldValue(doc?.fields?.chunks);
   const sha256 = fieldValue(doc?.fields?.sha256);
-  if (!Number.isInteger(chunks) || chunks < 1 || chunks > MAX_CHUNKS || !/^[0-9a-f]{64}$/.test(sha256 || '')) {
-    throw new Error(`${LEDGER_DOC} is malformed (chunks=${chunks}, sha256=${sha256})`);
+  const encoding = fieldValue(doc?.fields?.encoding) ?? 'gzip';
+  if (!Number.isInteger(chunks) || chunks < 1 || chunks > MAX_CHUNKS || !/^[0-9a-f]{64}$/.test(sha256 || '')
+    || !['br', 'gzip'].includes(encoding)) {
+    throw new Error(`${LEDGER_DOC} is malformed (chunks=${chunks}, sha256=${sha256}, encoding=${encoding})`);
   }
-  return { chunks, sha256, updateTime: doc.updateTime };
+  return { chunks, sha256, encoding, updateTime: doc.updateTime };
 }
 
 /**
@@ -178,9 +193,10 @@ export function buildCommitWrites({ projectId, encoded, previousChunks, precondi
       name: documentName(projectId, LEDGER_DOC),
       fields: {
         chunks: { integerValue: String(encoded.chunks.length) },
+        encoding: { stringValue: 'br' },
         sha256: { stringValue: encoded.sha256 },
         rawBytes: { integerValue: String(encoded.rawBytes) },
-        gzBytes: { integerValue: String(encoded.gzBytes) },
+        packedBytes: { integerValue: String(encoded.packedBytes) },
         urlCount: { integerValue: String(urlCount) },
         writer: { stringValue: writer },
         writtenAt: { timestampValue: new Date().toISOString() },
@@ -260,7 +276,7 @@ export async function pullLedger(conn) {
       chunks.push(fieldValue(doc?.fields?.data) ?? '');
     }
     try {
-      return { exists: true, json: decodeLedger(chunks, meta.sha256), ...meta };
+      return { exists: true, json: decodeLedger(chunks, meta.sha256, meta.encoding), ...meta };
     } catch (err) {
       // A commit landed between the meta and chunk reads: read again.
       lastErr = err;
@@ -395,8 +411,11 @@ export async function runCli(argv, env = process.env) {
     }
     const { written } = await pushLedger(conn, encoded, receipt, { writer: writer(env), urlCount });
     console.log(written
-      ? `📤 Indexing API ledger pushed to Firestore ${LEDGER_DOC}: ${urlCount} URLs, ${encoded.gzBytes} gzipped bytes in ${encoded.chunks.length} chunk(s)`
+      ? `📤 Indexing API ledger pushed to Firestore ${LEDGER_DOC}: ${urlCount} URLs, ${encoded.packedBytes} compressed bytes in ${encoded.chunks.length} chunk(s)`
       : '📤 Indexing API ledger unchanged — nothing to push');
+    if (encoded.packedBytes > SIZE_WARNING_BYTES) {
+      console.log(`::warning title=Indexing API ledger::${encoded.packedBytes} compressed bytes of ${MAX_CHUNKS * CHUNK_BYTES}: above the limit the push is refused and the spend of the run is lost`);
+    }
     return 0;
   } catch (err) {
     const config = err instanceof StoreConfigError;
