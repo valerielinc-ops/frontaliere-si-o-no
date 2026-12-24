@@ -348,18 +348,19 @@
     "sector": "Farmaceutica / Biotecnologia",
     "expiredAt": "2026-12-24T10:45:25.112Z",
     "previousSlugs": [
-      "anlagen-und-apparatebauer-rohrleitungsbau-efz-schlosser-80-100-m-w-d-lonza-ch",
       "anlagen-und-apparatebauer-rohrleitungsbau-efz-schlosser-80-100-m-w-d-lonza-ch-e02dc2ab"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "anlagen-und-apparatebauer-rohrleitungsbau-efz-schlosser-80-100-m-w-d-lonza-ch",
         "anlagen-und-apparatebauer-rohrleitungsbau-efz-schlosser-80-100-m-w-d-lonza-ch-e02dc2ab"
       ],
       "en": [
         "anlagen-und-apparatebauer-rohrleitungsbau-efz-schlosser-80-100-m-w-d-lonza-ch"
       ],
       "fr": [
+        "anlagen-und-apparatebauer-rohrleitungsbau-efz-schlosser-80-100-m-w-d-lonza-ch"
+      ],
+      "de": [
         "anlagen-und-apparatebauer-rohrleitungsbau-efz-schlosser-80-100-m-w-d-lonza-ch"
       ]
     },
@@ -4956,6 +4957,9 @@
         "operator-in-pharmafacharbeiter-in-fcc-hapi-4-schicht-modell-m-w-d-lonza-ch"
       ],
       "en": [
+        "operator-in-pharmafacharbeiter-in-fcc-hapi-4-schicht-modell-m-w-d-lonza-ch-0a8598d6"
+      ],
+      "de": [
         "operator-in-pharmafacharbeiter-in-fcc-hapi-4-schicht-modell-m-w-d-lonza-ch-0a8598d6"
       ]
     },
@@ -17974,9 +17978,9 @@
       "audit-gmp-logistics-training-lead-80-100-m-w-d-lonza-ch",
       "logistique-specialiste-80-100-m-w-d-lonza-visp",
       "logistics-specialist-80-100-m-w-d-lonza-ch-j4cwei",
-      "logistica-specialista-80-100-m-w-d-lonza-visp",
       "logistique-specialiste-80-100-m-w-d-lonza-visp-cb376ed3",
-      "logistique-specialiste-80-100-m-w-d-lonza-ch-0923cc"
+      "logistique-specialiste-80-100-m-w-d-lonza-ch-0923cc",
+      "logistica-specialista-80-100-m-w-d-lonza-visp"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -17991,16 +17995,16 @@
       ],
       "en": [
         "logistics-specialist-80-100-m-w-d-lonza-ch-j4cwei",
-        "logistica-specialista-80-100-m-w-d-lonza-visp",
-        "logistique-specialiste-80-100-m-w-d-lonza-visp"
+        "logistique-specialiste-80-100-m-w-d-lonza-visp",
+        "logistica-specialista-80-100-m-w-d-lonza-visp"
       ],
       "de": [
         "waste-logistics-specialist-80-100-lonza-ch",
         "logistics-specialist-80-100-m-w-d-lonza-ch-j4cdvy",
         "logistics-specialist-80-100-m-w-d-lonza-ch-j4cwei",
         "audit-gmp-logistics-training-lead-80-100-m-w-d-lonza-ch",
-        "logistica-specialista-80-100-m-w-d-lonza-visp",
-        "logistique-specialiste-80-100-m-w-d-lonza-visp"
+        "logistique-specialiste-80-100-m-w-d-lonza-visp",
+        "logistica-specialista-80-100-m-w-d-lonza-visp"
       ],
       "fr": [
         "waste-logistique-specialiste-80-100-lonza-ch",
@@ -18044,20 +18048,23 @@
       },
       "en": {
         "logistics-specialist-80-100-m-w-d-lonza-ch-j4cwei": "VS",
-        "logistics-specialist-80-100-m-w-d-lonza-ch-7cde5384": "VS"
+        "logistics-specialist-80-100-m-w-d-lonza-ch-7cde5384": "VS",
+        "logistica-specialista-80-100-m-w-d-lonza-visp-10ba8057": "VS"
       },
       "fr": {
         "waste-logistique-specialiste-80-100-lonza-ch": "VS",
         "logistique-specialiste-80-100-m-w-d-lonza-ch-0923cc": "VS",
         "logistics-specialist-80-100-m-w-d-lonza-ch-7cde5384": "VS",
-        "logistique-specialiste-80-100-m-w-d-lonza-visp-cb376ed3": "VS"
+        "logistique-specialiste-80-100-m-w-d-lonza-visp-cb376ed3": "VS",
+        "logistica-specialista-80-100-m-w-d-lonza-visp-10ba8057": "VS"
       },
       "de": {
         "waste-logistics-specialist-80-100-lonza-ch": "VS",
         "logistics-specialist-80-100-m-w-d-lonza-ch-j4cdvy": "VS",
         "logistics-specialist-80-100-m-w-d-lonza-ch-j4cwei": "VS",
         "audit-gmp-logistics-training-lead-80-100-m-w-d-lonza-ch": "VS",
-        "logistics-specialist-80-100-m-w-d-lonza-ch-7cde5384": "VS"
+        "logistics-specialist-80-100-m-w-d-lonza-ch-7cde5384": "VS",
+        "logistica-specialista-80-100-m-w-d-lonza-visp-10ba8057": "VS"
       }
     },
     "canton": "VS"
