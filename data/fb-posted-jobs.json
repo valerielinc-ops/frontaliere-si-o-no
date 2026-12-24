@@ -2,46 +2,6 @@
   "schemaVersion": 1,
   "posted": [
     {
-      "id": "company-6fr6i8",
-      "url": "https://frontaliereticino.ch/cerca-lavoro-friburgo/tecnologia-del-latte-produzione-dell-operatore-elsa-group-estavayer-le-lac/",
-      "ts": "2026-10-09T19:06:38.973Z",
-      "fbPostId": "951226518080080_122128110573272498",
-      "scheduledFor": "2026-10-10T20:05:00.000Z",
-      "actualPublishedAt": "2026-10-10T20:05:00.000Z"
-    },
-    {
-      "id": "company-u8cbni",
-      "url": "https://frontaliereticino.ch/cerca-lavoro-vaud/vendeur-specialise-caisse-et-service-client-m-w-d-societe-cooperative-migros-geneve-gland/",
-      "ts": "2026-10-09T19:06:39.093Z",
-      "fbPostId": "951226518080080_122128110561272498",
-      "scheduledFor": "2026-10-10T21:05:00.000Z",
-      "actualPublishedAt": "2026-10-10T21:05:01.000Z"
-    },
-    {
-      "id": "yellowshark-dd7b97731724",
-      "url": "https://frontaliereticino.ch/cerca-lavoro-sciaffusa/responsabile-del-progetto-sanitary-80-100-m-f-yellowshark-ag-schaffhausen-sh/",
-      "ts": "2026-10-10T18:08:32.015Z",
-      "fbPostId": "951226518080080_122128209945272498",
-      "scheduledFor": "2026-10-11T01:05:00.000Z",
-      "actualPublishedAt": "2026-10-11T01:05:01.000Z"
-    },
-    {
-      "id": "yellowshark-e31dc9df5b58",
-      "url": "https://frontaliereticino.ch/cerca-lavoro-zugo/tecnico-di-servizio-tecnico-automation-m-f-80-100-yellowshark-ag-cham-zg/",
-      "ts": "2026-10-10T18:08:32.059Z",
-      "fbPostId": "951226518080080_122128209963272498",
-      "scheduledFor": "2026-10-10T22:05:00.000Z",
-      "actualPublishedAt": "2026-10-10T22:05:00.000Z"
-    },
-    {
-      "id": "yellowshark-ee2085e0f02f",
-      "url": "https://frontaliereticino.ch/cerca-lavoro-argovia/accounting-officer-m-f-100-yellowshark-ag-baden-ag/",
-      "ts": "2026-10-10T18:08:32.129Z",
-      "fbPostId": "951226518080080_122128209933272498",
-      "scheduledFor": "2026-10-11T00:05:00.000Z",
-      "actualPublishedAt": "2026-10-11T00:05:00.000Z"
-    },
-    {
       "id": "yellowshark-ba6294a28e6d",
       "url": "https://frontaliereticino.ch/cerca-lavoro-lucerna/impiegato-a-back-office-con-affinita-tecnica-m-f-80-100-yellowshark-ag-kriens-lu/",
       "ts": "2026-10-10T18:08:32.169Z",
@@ -12899,7 +12859,8 @@
       "copyPillarId": "opportunita-concrete",
       "copyAngleIntent": "both",
       "copyHook": "Prima di candidarti, individua i requisiti dichiarati nell’annuncio.",
-      "copyCta": "Consulta i requisiti indicati nella scheda."
+      "copyCta": "Consulta i requisiti indicati nella scheda.",
+      "actualPublishedAt": "2026-12-23T20:05:00.000Z"
     },
     {
       "id": "institution-lavigny-4657767c68e1",
@@ -12917,7 +12878,8 @@
       "copyPillarId": "vita-oltreconfine",
       "copyAngleIntent": "searchable",
       "copyHook": "Un ruolo oltreconfine va letto insieme alle mansioni descritte.",
-      "copyCta": "Consulta il contesto della posizione."
+      "copyCta": "Consulta il contesto della posizione.",
+      "actualPublishedAt": "2026-12-24T19:05:00.000Z"
     },
     {
       "id": "ksb-e8c843853958",
@@ -12936,6 +12898,96 @@
       "copyAngleIntent": "searchable",
       "copyHook": "La sede indicata aiuta a leggere l’offerta nel suo contesto.",
       "copyCta": "Verifica la sede riportata nell’offerta."
+    },
+    {
+      "id": "matterhorn-gotthard-bahn-d8ec73444926",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-vallese/gestore-del-traffico-ferroviario-80-100-m-f-d-matterhorn-gotthard-bahn-brig/",
+      "ts": "2026-12-24T19:43:39.131Z",
+      "fbPostId": "951226518080080_122134889823272498",
+      "scheduledFor": "2026-12-24T21:05:00.000Z",
+      "copyMode": "codex",
+      "copySlot": "job",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "0f53d68302a47461",
+      "copyTemplateId": "fb-job-domanda-b",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Prima di candidarti, che cosa controlleresti nel profilo richiesto?",
+      "copyCta": "Scopri le competenze richieste."
+    },
+    {
+      "id": "senevita-60f0a70f7f69",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-berna/cuoco-cuoca-senevita-be-burgdorf/",
+      "ts": "2026-12-24T19:43:39.556Z",
+      "fbPostId": "951226518080080_122134889829272498",
+      "scheduledFor": "2026-12-25T00:05:00.000Z",
+      "copyMode": "codex",
+      "copySlot": "job",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "0f53d68302a47461",
+      "copyTemplateId": "fb-job-contesto-c",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "contesto-chiaro",
+      "copyPillarId": "vita-oltreconfine",
+      "copyAngleIntent": "searchable",
+      "copyHook": "La descrizione completa mostra come viene presentato il ruolo.",
+      "copyCta": "Apri la descrizione completa del ruolo."
+    },
+    {
+      "id": "company-fefqh9",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-ticino/tecnico-a-di-sala-operatoria-o-infermiere-a-strumentista-80-100-eoc-ente-ospedaliero-cantonale-bellinzona-fefqh9/",
+      "ts": "2026-12-24T19:43:39.564Z",
+      "fbPostId": "951226518080080_122134889835272498",
+      "scheduledFor": "2026-12-24T23:05:00.000Z",
+      "copyMode": "codex",
+      "copySlot": "job",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "0f53d68302a47461",
+      "copyTemplateId": "fb-job-domanda-d",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "domanda-comune",
+      "copyPillarId": "strumenti-utili",
+      "copyAngleIntent": "both",
+      "copyHook": "Quale attività dichiarata confronteresti con la tua esperienza?",
+      "copyCta": "Controlla le attività indicate nel ruolo."
+    },
+    {
+      "id": "10102011",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-grigioni/professional-health-acute-geriatrics-kantonsspital-graubunden-chur/",
+      "ts": "2026-12-24T19:43:56.486Z",
+      "fbPostId": "951226518080080_122134890105272498",
+      "scheduledFor": "2026-12-25T01:05:00.000Z",
+      "copyMode": "codex",
+      "copySlot": "job",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "0f53d68302a47461",
+      "copyTemplateId": "fb-job-passo-c",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Una posizione da valutare? Apri la scheda e guarda il profilo richiesto.",
+      "copyCta": "Apri il profilo completo del ruolo."
+    },
+    {
+      "id": "10254292",
+      "url": "https://frontaliereticino.ch/cerca-lavoro-san-gallo/infermiera-nurse-specialista-geriatria-acuta-kantonsspital-graubunden-walenstadt/",
+      "ts": "2026-12-24T19:43:56.797Z",
+      "fbPostId": "951226518080080_122134890099272498",
+      "scheduledFor": "2026-12-25T03:05:00.000Z",
+      "copyMode": "codex",
+      "copySlot": "job",
+      "copyPromptVersion": "frontaliere-social-copy-v5",
+      "copyPackId": "0f53d68302a47461",
+      "copyTemplateId": "fb-job-passo-a",
+      "copyAssignmentMode": "deterministic",
+      "copyAngleId": "passo-pratico",
+      "copyPillarId": "opportunita-concrete",
+      "copyAngleIntent": "both",
+      "copyHook": "Prima di candidarti, individua i requisiti dichiarati nell’annuncio.",
+      "copyCta": "Consulta i requisiti indicati nella scheda."
     }
   ]
 }

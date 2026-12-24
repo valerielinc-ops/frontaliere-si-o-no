@@ -277,7 +277,7 @@ const IT_CONCORSI: CareerLandingCopy = {
     {
       title: 'Stipendi nell\'Amministrazione cantonale ticinese',
       paragraphs: [
-        'L\'Amministrazione cantonale applica la Legge sullo stipendio degli impiegati dello Stato: 25 classi salariali, ognuna con 20 scatti biennali. Per un amministrativo in classe 5 il range lordo annuo (13 mensilità, 100%) parte da circa 65.000 CHF e arriva oltre i 95.000 CHF a fine carriera. Per profili sanitari specializzati (es. medici OSC, infermieri diplomati SUP) si applicano classi superiori (dalla 9 alla 15), con range 85.000-140.000 CHF lordi.',
+        'L\'Amministrazione cantonale applica la Legge sugli stipendi degli impiegati dello Stato e dei docenti. La scala valida dal 1° gennaio 2026 ha 20 classi, ognuna con 24 aumenti: al 100% e con 13 mensilità va da CHF 41.834 lordi l\'anno (classe 1 senza aumenti) a CHF 228.534 (classe 20 al massimo). La classe 5, per esempio, va da CHF 63.297 a CHF 99.178. La classe di ogni funzione è fissata dal regolamento sulle funzioni e le classificazioni: fa fede quella indicata nel bando (fonte: Sezione delle risorse umane del Cantone Ticino, scala stipendi 2026).',
         'Il calcolatore del sito permette di simulare il netto partendo dalla classe e scatto indicati nel bando. Per frontalieri, il netto effettivo dipende anche dal chilometraggio dal confine (rilevante per il calcolo IRPEF residuo in Italia ai sensi del nuovo accordo 2020).',
       ],
     },
@@ -343,7 +343,7 @@ const IT_STAGE: CareerLandingCopy = {
     {
       title: 'Quanto si guadagna in stage a Lugano',
       paragraphs: [
-        'L\'indennità media per uno stage a Lugano varia molto per settore. In banca e in società di revisione (Big Four, studi fiduciari) un praticante post-laurea percepisce tipicamente 3.500-5.000 CHF lordi al mese per 100%; in ambito IT e consulenza IT i range sono simili. Negli studi legali e notarili il range è più basso (2.500-4.000 CHF) ma il percorso post-praticato verso l\'abilitazione è strutturato.',
+        'L\'indennità di stage a Lugano cambia molto da un datore all\'altro e non esiste una statistica pubblica per settore: fa fede l\'importo scritto nel bando o nel contratto e, nei rami con un contratto collettivo, conviene controllarlo. Negli studi legali e notarili il praticantato offre un percorso strutturato verso l\'abilitazione.',
         'Nell\'Amministrazione cantonale lo stage post-universitario è remunerato secondo la griglia cantonale (bando 04/26) — l\'importo specifico viene comunicato al momento della chiamata. Nel settore industriale e meccanico i tirocini pre-universitari rientrano invece nel sistema svizzero di formazione professionale (apprendistato), con salari regolati dai CCL di settore.',
         'Attenzione: uno stage non coperto da indennità (gratuito) è legalmente permesso in Svizzera solo se rientra in un curriculum formativo obbligatorio (università, scuola superiore). Fuori da quel perimetro, lo stage va retribuito come lavoro dipendente — se non lo è, configura lavoro nero e va segnalato.',
       ],
@@ -738,7 +738,7 @@ const CONDENSED_SECTIONS: Record<
       {
         title: 'Salaries in the cantonal administration',
         paragraphs: [
-          'The cantonal administration applies a 25-class salary law, each class with 20 biennial increments. Administrative staff in class 5 earn between ~65,000 and ~95,000 CHF gross per year (13 months, 100%). Specialised healthcare roles (doctors, SUP nurses) sit in classes 9-15, earning 85,000-140,000 CHF.',
+          'The cantonal administration applies the law on the salaries of State employees and teachers. The scale valid from 1 January 2026 has 20 classes, each with 24 increments: at 100% and over 13 monthly payments it runs from CHF 41,834 gross a year (class 1, no increments) to CHF 228,534 (class 20 at the top). Class 5, for example, runs from CHF 63,297 to CHF 99,178. The class of each position is set by the regulation on functions and classifications: the one stated in the job notice applies (source: Canton Ticino human resources section, 2026 salary scale).',
           'Net for cross-border workers depends on distance from the border and the new-treaty status. Our salary calculator simulates the outcome from the class + increment stated in the bid.',
         ],
       },
@@ -747,7 +747,7 @@ const CONDENSED_SECTIONS: Record<
       {
         title: 'How much you earn on a Lugano internship',
         paragraphs: [
-          'Internship stipends in Lugano vary widely by sector. Post-graduate trainees in banking, Big Four audit, tax advisory and IT consulting typically earn 3,500-5,000 CHF gross per month at 100%. Law firms and notaries sit lower (2,500-4,000 CHF) but offer a structured path to the bar exam.',
+          'Internship pay in Lugano differs widely from one employer to another and there is no public statistic by sector: the amount written in the notice or contract applies and, in branches with a collective agreement, it is worth checking it. Law firms and notaries offer a structured path towards qualification.',
           'The cantonal administration runs a spontaneous-internship programme (bid 04/26, deadline 31.12.2026) with remuneration set by the cantonal grid. Unpaid internships are legal in Switzerland only inside a mandatory curriculum — otherwise they must be paid as regular employment.',
         ],
       },
@@ -862,7 +862,7 @@ const CONDENSED_SECTIONS: Record<
       {
         title: 'Gehälter in der Kantonsverwaltung',
         paragraphs: [
-          'Die Kantonsverwaltung wendet ein 25-Klassen-Lohnsystem an, mit je 20 Zweijahresstufen. Verwaltungsangestellte in Klasse 5 verdienen brutto ca. 65.000 bis 95.000 CHF pro Jahr (13 Monate, 100%). Spezialisierte Pflegeberufe (Ärzte, HF-Pflege) liegen in Klassen 9-15 mit 85.000-140.000 CHF.',
+          'Die Kantonsverwaltung wendet das Gesetz über die Löhne der Staatsangestellten und Lehrpersonen an. Die ab 1. Januar 2026 gültige Skala hat 20 Klassen mit je 24 Erhöhungen: bei 100% und 13 Monatslöhnen reicht sie von CHF 41.834 brutto im Jahr (Klasse 1 ohne Erhöhungen) bis CHF 228.534 (Klasse 20, Maximum). Klasse 5 zum Beispiel reicht von CHF 63.297 bis CHF 99.178. Die Klasse jeder Funktion legt das Reglement über Funktionen und Einreihungen fest: massgebend ist die in der Ausschreibung genannte (Quelle: Personalabteilung des Kantons Tessin, Lohnskala 2026).',
           'Der Netto-Wert für Grenzgänger hängt zusätzlich vom Wohnort ab (Distanz zur Grenze) und vom neuen Steuerregime. Unser Lohnrechner simuliert das Netto ausgehend von Klasse und Stufe des Concorso.',
           'Zu beachten ist, dass die Kantonsverwaltung für einige strategische Funktionen auch Einstiegsprämien und Weiterbildungsbudgets bietet. Diese Elemente werden nie im Bruttolohn erwähnt, sondern separat im Anstellungsschreiben nach Auswahl — wer den Vergleich mit privaten Angeboten macht, sollte also beide Ebenen lesen.',
         ],
@@ -872,7 +872,7 @@ const CONDENSED_SECTIONS: Record<
       {
         title: 'Wie viel man in einem Lugano-Praktikum verdient',
         paragraphs: [
-          'Die Praktikumsvergütung in Lugano variiert stark nach Sektor. Nachwuchskräfte in Banken, Big-Four-Prüfung, Steuerberatung und IT-Consulting verdienen typischerweise 3.500-5.000 CHF brutto pro Monat bei 100%. Anwaltskanzleien und Notariate liegen tiefer (2.500-4.000 CHF), bieten aber einen strukturierten Weg zur Zulassung.',
+          'Die Praktikumsentschädigung in Lugano unterscheidet sich von Arbeitgeber zu Arbeitgeber stark, und eine öffentliche Statistik nach Branchen gibt es nicht: massgebend ist der Betrag in der Ausschreibung oder im Vertrag, und in Branchen mit Gesamtarbeitsvertrag lohnt sich ein Blick hinein. Anwaltskanzleien und Notariate bieten einen strukturierten Weg zur Zulassung.',
           'Die Kantonsverwaltung führt ein Programm für Spontanbewerbungen (Ref 04/26, Frist 31.12.2026) mit Vergütung nach Kantonsraster. Unbezahlte Praktika sind in der Schweiz nur innerhalb eines obligatorischen Curriculums zulässig — ausserhalb müssen sie als reguläre Anstellung entlöhnt werden.',
         ],
       },
@@ -985,7 +985,7 @@ const CONDENSED_SECTIONS: Record<
       {
         title: "Salaires à l'administration cantonale",
         paragraphs: [
-          "L'administration cantonale applique une loi salariale à 25 classes, chacune avec 20 échelons bisannuels. Un administratif en classe 5 gagne entre ~65.000 et ~95.000 CHF bruts par an (13 mensualités, 100%). Rôles soignants spécialisés (médecins, infirmiers SUP): classes 9-15, 85.000-140.000 CHF.",
+          "L'administration cantonale applique la loi sur les traitements des employés de l'État et des enseignants. La grille valable dès le 1er janvier 2026 compte 20 classes de 24 augmentations chacune : à 100% et sur 13 mensualités, elle va de CHF 41 834 bruts par an (classe 1 sans augmentation) à CHF 228 534 (classe 20 au maximum). La classe 5, par exemple, va de CHF 63 297 à CHF 99 178. La classe de chaque fonction est fixée par le règlement sur les fonctions et les classifications : celle indiquée dans l'avis de concours fait foi (source : section des ressources humaines du canton du Tessin, grille 2026).",
           "Le net pour un frontalier dépend en outre de la distance à la frontière et du régime fiscal. Notre calculateur simule le net à partir de la classe et de l'échelon indiqués dans l'avis de concours.",
         ],
       },
@@ -994,7 +994,7 @@ const CONDENSED_SECTIONS: Record<
       {
         title: 'Combien on gagne en stage à Lugano',
         paragraphs: [
-          "Les indemnités de stage à Lugano varient fortement selon le secteur. Un stagiaire post-universitaire en banque, audit Big Four, fiscalité ou conseil IT gagne typiquement 3.500-5.000 CHF bruts/mois à 100%. Les études d'avocats et études notariales sont un cran plus bas (2.500-4.000 CHF) mais offrent un parcours structuré vers le brevet.",
+          "L'indemnité de stage à Lugano varie beaucoup d'un employeur à l'autre et il n'existe pas de statistique publique par branche : le montant inscrit dans l'annonce ou le contrat fait foi et, dans les branches couvertes par une convention collective, mieux vaut la consulter. Les études d'avocats et de notaires offrent un parcours structuré vers le brevet.",
           "L'administration cantonale gère un programme de candidatures spontanées (réf 04/26, délai 31.12.2026) avec rémunération selon la grille cantonale. Les stages non rémunérés ne sont légaux en Suisse que dans un cursus obligatoire — sinon ils doivent être rémunérés comme un emploi.",
         ],
       },

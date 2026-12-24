@@ -268,6 +268,15 @@ function queueEntryFor({ record, published, previous, currentPaths, cutoff, now 
   return entry;
 }
 
+/**
+ * The adoption pass marks an entry whose live page differed (jobs-fast-adopt.mjs).
+ * The mark holds for that content only; runs of the previous code ignore it.
+ */
+function keepAdoptionMiss(entry, previous) {
+  if (previous?.adoptMissHash !== entry.hash) return entry;
+  return { ...entry, adoptMissHash: previous.adoptMissHash, adoptMissAtMs: previous.adoptMissAtMs };
+}
+
 function sameQueueEntry(left, right) {
   return (
     left !== undefined &&
@@ -423,7 +432,7 @@ export async function discoverFastPublishJobs(
         });
         if (entry) {
           if (!sameQueueEntry(queued[key], entry)) {
-            queued[key] = entry;
+            queued[key] = keepAdoptionMiss(entry, queued[key]);
             changed = true;
           }
           continue;
@@ -484,7 +493,7 @@ export async function discoverFastPublishJobs(
           cutoff,
           now,
         });
-        if (entry) queued[key] = entry;
+        if (entry) queued[key] = keepAdoptionMiss(entry, queued[key]);
         else delete queued[key];
       }
       resultRows = Object.values(queued);
@@ -497,6 +506,9 @@ export async function discoverFastPublishJobs(
           ownershipChangePending: row.ownershipChangePending === true,
           deadlineRefresh: row.deadlineRefresh === true,
           previousPaths: publishedPaths(publishedRows[stateKey(row.id)]),
+          ...(row.adoptMissHash
+            ? { adoptMissHash: row.adoptMissHash, adoptMissAtMs: row.adoptMissAtMs }
+            : {}),
           neverPublished: publishedHash(publishedRows[stateKey(row.id)]) === "",
         });
       }
@@ -529,8 +541,12 @@ export async function discoverFastPublishJobs(
     }));
 }
 
-/** Mark only the exact fingerprints just published as the durable baseline. */
-export async function markFastPublishJobsPublished(records, { db } = {}) {
+/**
+ * Mark only the exact fingerprints just published as the durable baseline.
+ * `adoptedAtMs` is set for offers the lane did not publish itself but found
+ * already served (jobs-fast-adopt.mjs).
+ */
+export async function markFastPublishJobsPublished(records, { db, adoptedAtMs } = {}) {
   if (!Array.isArray(records) || records.length === 0) return;
   const firestore = db || (await getFirestoreDb());
   const grouped = new Map();
@@ -580,6 +596,7 @@ export async function markFastPublishJobsPublished(records, { db } = {}) {
           ...(contentHashNoPay ? { contentHashNoPay } : {}),
           paths: row.paths,
           publishedAtMs: Date.now(),
+          ...(adoptedAtMs ? { adoptedAtMs } : {}),
         };
         delete pending[row.key];
       }
@@ -610,6 +627,17 @@ async function updateBuckets(ids, update, { db } = {}) {
         transaction.set(ref, { ...data, published, pending, updatedAtMs: Date.now() });
     });
   }
+}
+
+/** Remember which queued contents were read live and not found, to read others next. */
+export async function recordFastPublishAdoptionMisses(records, { db, now = Date.now() } = {}) {
+  if (records.length === 0) return;
+  const hashById = new Map(records.map(({ id, hash }) => [id, hash]));
+  await updateBuckets([...hashById.keys()], (_published, pending, key, id) => {
+    if (pending[key]?.hash !== hashById.get(id)) return false;
+    pending[key] = { ...pending[key], adoptMissHash: hashById.get(id), adoptMissAtMs: now };
+    return true;
+  }, { db });
 }
 
 /**

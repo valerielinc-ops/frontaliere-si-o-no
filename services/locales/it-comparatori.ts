@@ -621,7 +621,7 @@ const translations: Record<string, string> = {
  'costOfLiving.transport': 'Trasporto pubblico',
  'costOfLiving.health': 'Assicurazione sanitaria',
  'costOfLiving.frontaliereTipTitle': 'Consiglio per frontalieri',
- 'costOfLiving.frontaliereTip': 'La maggior parte dei frontalieri vive in Italia e lavora in Svizzera: guadagna in CHF e spende in EUR, ottenendo il meglio di entrambi i mondi. Gli affitti al confine italiano sono 40-60% più bassi rispetto al Ticino.',
+ 'costOfLiving.frontaliereTip': 'La maggior parte dei frontalieri vive in Italia e lavora in Svizzera: guadagna in CHF e spende in EUR, ottenendo il meglio di entrambi i mondi. Confronta gli affitti reali delle zone che ti interessano sui due lati del confine.',
  'costOfLiving.sourcesTitle': 'Fonti dati',
  'costOfLiving.disclaimer': 'Prezzi indicativi basati su dati medi da portali immobiliari e Numbeo. I prezzi effettivi possono variare.',
 

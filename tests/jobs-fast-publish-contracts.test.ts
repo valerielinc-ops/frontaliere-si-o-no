@@ -137,6 +137,67 @@ describe("jobs fast-publish parity diagnostics", () => {
     expect(unmarked.live).not.toBe(unmarked.rendered);
   });
 
+  describe("Cloudflare email obfuscation on the served page", () => {
+    // Cloudflare's encoding: one key byte, then every character XORed with it.
+    const cf = (text: string, key = 0x5a) =>
+      [key, ...Array.from(text, (ch) => ch.charCodeAt(0) ^ key)].map((b) => b.toString(16).padStart(2, "0")).join("");
+    const hidden = "[email&#160;protected]";
+    const plain = (address: string) =>
+      `<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="${cf(address)}">${hidden}</a>`;
+    const span = (address: string) => `<span class="__cf_email__" data-cfemail="${cf(address)}">${hidden}</span>`;
+    const decoder = '<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script>';
+    const page = (body: string, tail = "") =>
+      `<html><head><meta charset=utf-8></head><body>${body}${tail}<script type="module" src="/assets/index.js"></script></body></html>`;
+    // The served page also carries the edge bootstrap, which the comparison adds to the rendered one.
+    const compare = (served: string, rendered: string) =>
+      normalizeJobHtmlForParity(served.replace("<head>", "<head>" + articlesApiBaseScriptTag()), rendered, []);
+    const same = (served: string, rendered: string) => {
+      const comparison = compare(served, rendered);
+      return comparison.live === comparison.rendered;
+    };
+    const address = "Selezione.Personale@esempio.ch";
+    const rendered = page(`<p>Scrivi a ${address} entro venerdì.</p>`);
+    const served = page(`<p>Scrivi a ${plain(address)} entro venerdì.</p>`, decoder);
+
+    it("matches the served page when the address is the same, keeping its case", () => {
+      expect(same(served, rendered)).toBe(true);
+      expect(compare(served, rendered).live).toContain(address);
+    });
+
+    it("matches a mailto link, quoted or left unquoted by the minifier", () => {
+      const link = `<a href="/cdn-cgi/l/email-protection#${cf(address, 0x21)}">${span(address)}</a>`;
+      const servedLink = page(`<p>${link}</p>`, decoder);
+      expect(same(servedLink, page(`<p><a href=mailto:${address}>${address}</a></p>`))).toBe(true);
+      expect(same(servedLink, page(`<p><a href="mailto:${address}">${address}</a></p>`))).toBe(true);
+      expect(same(servedLink, page(`<p><a href=mailto:altro@esempio.ch>${address}</a></p>`))).toBe(false);
+    });
+
+    it("matches a mailto link with a query", () => {
+      const target = `${address}?subject=Posto%2012&body=Salve`;
+      const link = `<a href="/cdn-cgi/l/email-protection#${cf(target)}">Candidati</a>`;
+      expect(same(page(link, decoder), page(`<a href="mailto:${target.replace("&", "&amp;")}">Candidati</a>`))).toBe(true);
+    });
+
+    it("still fails when the served address differs from the rendered one", () => {
+      for (const other of ["altro@esempio.ch", address.toLowerCase()]) {
+        expect(same(page(`<p>Scrivi a ${plain(other)} entro venerdì.</p>`, decoder), rendered)).toBe(false);
+      }
+    });
+
+    it("leaves any other shape in place, so parity fails", () => {
+      for (const altered of [
+        plain(address).replace('class="__cf_email__"', 'class="__cf_email__ x"'),
+        plain(address).replace(hidden, "[email protected]"),
+        plain("non un indirizzo"),
+        `${plain(address)}<script src="/cdn-cgi/scripts/altro.js"></script>`,
+      ]) {
+        const comparison = compare(page(`<p>Scrivi a ${altered} entro venerdì.</p>`, decoder), rendered);
+        expect(comparison.live).toContain("/cdn-cgi/");
+        expect(comparison.live).not.toBe(comparison.rendered);
+      }
+    });
+  });
+
   it("reports the first UTF-8 byte, contextual snippets and changed blocks, and saves both versions", () => {
     const directory = mkdtempSync(join(tmpdir(), "jobs-fast-diff-"));
     const prefix = "à".repeat(450);

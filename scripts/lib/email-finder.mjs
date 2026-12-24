@@ -29,13 +29,18 @@ export function apexDomain(input) {
   return registrableDomain(host.replace(/\/.*$/, ''));
 }
 
-/** Cloudflare email-protection decoder (data-cfemail="hex"). */
+/** Cloudflare email-protection decoder (data-cfemail="hex"), lowercased for matching. */
 export function decodeCfEmail(hex) {
+  return decodeCfEmailText(hex).toLowerCase();
+}
+
+/** Same decoder, keeping the address as the page wrote it. */
+export function decodeCfEmailText(hex) {
   try {
     const key = parseInt(hex.slice(0, 2), 16);
     let out = '';
     for (let i = 2; i < hex.length; i += 2) out += String.fromCharCode(parseInt(hex.slice(i, i + 2), 16) ^ key);
-    return out.toLowerCase();
+    return out;
   } catch { return ''; }
 }
 

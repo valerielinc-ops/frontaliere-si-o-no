@@ -596,7 +596,7 @@ const enComparatori: Record<string, string> = {
  'costOfLiving.transport': 'Public transport',
  'costOfLiving.health': 'Health insurance',
  'costOfLiving.frontaliereTipTitle': 'Tip for cross-border workers',
- 'costOfLiving.frontaliereTip': 'Most cross-border workers live in Italy and work in Switzerland: earn in CHF and spend in EUR, getting the best of both worlds. Rents at the Italian border are 40-60% lower than in Ticino.',
+ 'costOfLiving.frontaliereTip': 'Most cross-border workers live in Italy and work in Switzerland: earn in CHF and spend in EUR, getting the best of both worlds. Compare actual rents in the areas you are considering on both sides of the border.',
  'costOfLiving.sourcesTitle': 'Data sources',
  'costOfLiving.disclaimer': 'Indicative prices based on average data from real estate portals and Numbeo. Actual prices may vary.',
  'nursery.title': 'Nursery Comparator',
