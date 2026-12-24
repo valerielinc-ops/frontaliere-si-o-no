@@ -681,7 +681,7 @@ export default function JobOrphanView({ slug, canton, findActiveJob, onBack, has
   ? cdnImageUrl(resolveCompanyLogoUrl({ company: activeJob.company, companyKey: activeJob.companyKey, companyDomain: activeJob.companyDomain, url: activeJob.url }))
   : null;
  const location = activeJob?.location
-  ? formatJobLocation(activeJob.location, activeJob.canton)
+  ? formatJobLocation(activeJob.location, activeJob.canton, locale)
   : link.location;
  const company = activeJob?.company || link.company;
  const salary = activeJob ? formatJobSalary(activeJob, locale) : null;
