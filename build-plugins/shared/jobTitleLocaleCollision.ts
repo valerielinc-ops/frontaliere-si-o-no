@@ -18,16 +18,18 @@ export function jobTitleLocaleKey(
 /**
  * A recorded archive identity is shared by every locale, even in shard builds.
  * With `onlyFor`, compose just the headlines that decide that one locale: a
- * page is written in one language, and `it` never takes a qualifier.
+ * page is written in one language, and `it` never takes a qualifier. A caller
+ * that asks locale by locale passes the same `keys` array, one per record, so
+ * no headline is composed twice.
  */
 export function jobTitleLocaleQualifiers(
   title: string, company: string, location: string,
   measureLength: (value: string) => number,
   titlesByLocale: Partial<Record<Locale, string>> = {},
   onlyFor?: Locale,
+  keys: string[] = [],
 ): Partial<Record<Locale, string>> {
   const locales = Object.keys(JOB_TITLE_LOCALE_LABELS) as Locale[];
-  const keys: string[] = [];
   const keyAt = (index: number): string => keys[index] ??= jobTitleLocaleKey(
     titlesByLocale[locales[index]] || title, company, location, locales[index], measureLength,
   );

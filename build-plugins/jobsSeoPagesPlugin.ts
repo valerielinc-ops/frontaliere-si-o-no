@@ -16418,6 +16418,8 @@ ${staticAnalyticsHtml}
  const recordedJobTitleByLocale: Partial<Record<JobSeoLocale, string>> = recordedJobTitle
   ? Object.fromEntries(localeList.map((loc) => [loc, stripLiteralMarkdownFromTitle(recordedTitleForLocale(loc))]))
   : {};
+ // Headlines already composed for this record, shared by its locales.
+ const __expiredTitleKeys: string[] = [];
  const sameCompanyActiveJobs = jobCompany
  ? (companyActiveJobsMap.get(`${jobCanton}:${jobCompany.toLowerCase()}`) || [])
  : [];
@@ -16564,7 +16566,7 @@ ${staticAnalyticsHtml}
  const __expiredMeasure = (s: string): number => esc(s).length;
  const __expiredRole = titleNamingRole(jobTitle, [recordedJobTitle, ...Object.values(recordedJobTitleByLocale)]);
  const __expiredLocaleQualifier = recordedJobTitle
-  ? jobTitleLocaleQualifiers(recordedJobTitle, jobCompany, jobLocation, __expiredMeasure, recordedJobTitleByLocale, locale)[locale]
+  ? jobTitleLocaleQualifiers(recordedJobTitle, jobCompany, jobLocation, __expiredMeasure, recordedJobTitleByLocale, locale, __expiredTitleKeys)[locale]
   : undefined;
  const __expiredCompose = (disambiguator?: string, replaces?: ReadonlySet<'company' | 'city'>): string => composeSerpJobTitle(
   __expiredRole,

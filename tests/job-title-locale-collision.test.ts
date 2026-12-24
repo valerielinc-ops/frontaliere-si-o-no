@@ -47,6 +47,16 @@ describe('job title collisions across rendered locale variants', () => {
     let measured = 0;
     jobTitleLocaleQualifiers(title, company, location, (value) => { measured++; return value.length; }, {}, 'it');
     expect(measured).toBe(0);
+    // Asked locale by locale with the same record memo, nothing is composed twice.
+    const count = (keys: string[]) => {
+      let calls = 0;
+      const measure = (value: string) => { calls++; return value.length; };
+      for (const locale of locales) jobTitleLocaleQualifiers(title, company, location, measure, {}, locale, keys);
+      return calls;
+    };
+    let whole = 0;
+    jobTitleLocaleQualifiers(title, company, location, (value) => { whole++; return value.length; });
+    expect(count([])).toBe(whole);
   });
 
   it('leaves genuinely different locale headlines clean and has no shard state', () => {
