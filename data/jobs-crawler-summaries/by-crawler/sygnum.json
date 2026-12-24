@@ -1,7 +1,7 @@
 {
   "key": "sygnum",
   "label": "Sygnum Bank",
-  "generatedAt": "2026-12-23T23:22:35.162Z",
+  "generatedAt": "2026-12-24T11:07:45.875Z",
   "total": 3,
   "discovered": null,
   "parsed": 3,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 3,
   "removedCount": 0,
-  "unchangedCount": 3,
-  "durationMs": 8509,
-  "avgDurationMs": 8509,
+  "unchangedCount": 0,
+  "durationMs": 8180,
+  "avgDurationMs": 8180,
   "durationHistory": [
-    8509
+    8180
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "sygnum-f11752de2e9d",
       "slug": "avanti-deployed-tech-lead-pagamenti-soldi-tokenizzati-80-100-sygnum-bank-zurich",
@@ -38,7 +36,7 @@
       "url": "https://sygnumpeopleportal.my.salesforce-sites.com/recruit/fRecruit__ApplyJob?vacancyNo=VN309",
       "source": "Sygnum Dedicated Parser (Salesforce fRecruit)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:22:30.848Z",
+      "crawledAt": "2026-12-24T11:07:40.920Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Uetlibergstrasse 134A",
@@ -59,10 +57,10 @@
       "jobReqId": "VN309",
       "firstSeenAt": "2026-12-03T09:21:06.424Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-01T23:22:30.848Z",
+      "validThrough": "2027-02-01T11:07:40.920Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -84,7 +82,7 @@
       "url": "https://sygnumpeopleportal.my.salesforce-sites.com/recruit/fRecruit__ApplyJob?vacancyNo=VN288",
       "source": "Sygnum Dedicated Parser (Salesforce fRecruit)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:22:28.700Z",
+      "crawledAt": "2026-12-24T11:07:39.073Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Uetlibergstrasse 134A",
@@ -104,11 +102,11 @@
       "applyUrl": "https://sygnumpeopleportal.my.salesforce-sites.com/recruit/fRecruit__ApplyJob?vacancyNo=VN288",
       "jobReqId": "VN288",
       "firstSeenAt": "2026-10-01T21:25:22.819Z",
-      "salaryMin": 189000,
-      "salaryMax": 331500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:22:28.700Z",
+      "validThrough": "2027-01-23T11:07:39.073Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -130,7 +128,7 @@
       "url": "https://sygnumpeopleportal.my.salesforce-sites.com/recruit/fRecruit__ApplyJob?vacancyNo=VN305",
       "source": "Sygnum Dedicated Parser (Salesforce fRecruit)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:22:28.395Z",
+      "crawledAt": "2026-12-24T11:07:38.798Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "streetAddress": "Uetlibergstrasse 134A",
@@ -150,11 +148,11 @@
       "applyUrl": "https://sygnumpeopleportal.my.salesforce-sites.com/recruit/fRecruit__ApplyJob?vacancyNo=VN305",
       "jobReqId": "VN305",
       "firstSeenAt": "2026-11-04T21:32:29.058Z",
-      "salaryMin": 189000,
-      "salaryMax": 331500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T23:22:28.395Z",
+      "validThrough": "2027-01-28T11:07:38.798Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -165,5 +163,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

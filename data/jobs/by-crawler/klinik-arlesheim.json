@@ -1,7 +1,7 @@
 {
   "crawlerKey": "klinik-arlesheim",
-  "assembledAt": "2026-12-23T23:22:41.333Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T11:07:52.312Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "klinik-arlesheim-0da3ec875850",
@@ -35,7 +35,7 @@
       "url": "https://jobs.dualoo.com/portal/s60emmh3/fb81d846-baa0-4569-bcac-e1d37e8221c8/detail?lang=DE",
       "source": "Klinik Arlesheim Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:22:37.922Z",
+      "crawledAt": "2026-12-24T11:07:47.862Z",
       "addressLocality": "Arlesheim",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -119,16 +119,16 @@
         ]
       },
       "firstSeenAt": "2026-05-19T10:23:15.077Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -145,7 +145,7 @@
       },
       "streetAddress": "Pfeffingerweg 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:22:37.922Z",
+      "validThrough": "2027-01-23T11:07:47.862Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -180,7 +180,7 @@
       "url": "https://jobs.dualoo.com/portal/s60emmh3/40ed87b2-7458-45c7-86ca-bcbdd434ae7b/detail?lang=DE",
       "source": "Klinik Arlesheim Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:22:37.617Z",
+      "crawledAt": "2026-12-24T11:07:47.564Z",
       "addressLocality": "Arlesheim",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -263,7 +263,7 @@
       },
       "streetAddress": "Pfeffingerweg 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T23:22:37.617Z",
+      "validThrough": "2027-01-23T11:07:47.564Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -297,7 +297,7 @@
       "url": "https://jobs.dualoo.com/portal/s60emmh3/bb036ef2-4bff-4c6b-b49d-2f403e9d946d/detail?lang=DE",
       "source": "Klinik Arlesheim Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:22:37.333Z",
+      "crawledAt": "2026-12-24T11:07:47.274Z",
       "addressLocality": "Arlesheim",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -350,16 +350,16 @@
         ]
       },
       "firstSeenAt": "2026-12-15T10:52:44.166Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -376,7 +376,7 @@
       },
       "streetAddress": "Pfeffingerweg 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-10T23:22:37.333Z",
+      "validThrough": "2027-03-11T11:07:47.274Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -411,7 +411,7 @@
       "url": "https://jobs.dualoo.com/portal/s60emmh3/52e615fd-01b0-4394-b020-078596bb3e0a/detail?lang=DE",
       "source": "Klinik Arlesheim Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:22:37.041Z",
+      "crawledAt": "2026-12-24T11:07:46.981Z",
       "addressLocality": "Arlesheim",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -448,16 +448,16 @@
       "classifierHints": {
         "crossBorder": "unfit"
       },
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 62500,
+      "salaryMax": 93500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 62500,
+          "maxValue": 93500,
           "unitText": "YEAR"
         }
       },
@@ -474,7 +474,7 @@
       },
       "streetAddress": "Pfeffingerweg 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-31T23:22:37.041Z",
+      "validThrough": "2027-02-01T11:07:46.981Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -509,7 +509,7 @@
       "url": "https://jobs.dualoo.com/portal/s60emmh3/c778bdcf-d377-4e05-8bbf-e7a9db90d3dd/detail?lang=DE",
       "source": "Klinik Arlesheim Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:22:36.753Z",
+      "crawledAt": "2026-12-24T11:07:46.688Z",
       "addressLocality": "Arlesheim",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -562,16 +562,16 @@
         ]
       },
       "firstSeenAt": "2026-12-15T10:52:43.584Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -588,7 +588,7 @@
       },
       "streetAddress": "Pfeffingerweg 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-10T23:22:36.753Z",
+      "validThrough": "2027-03-11T11:07:46.688Z",
       "validThroughSource": "last-observed-window"
     }
   ]

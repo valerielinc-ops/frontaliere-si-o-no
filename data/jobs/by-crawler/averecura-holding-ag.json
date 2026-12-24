@@ -1,7 +1,7 @@
 {
   "crawlerKey": "averecura-holding-ag",
-  "assembledAt": "2026-12-23T13:46:41.020Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T11:09:48.031Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "averecura-holding-ag-5d0ad46bd7f5",
@@ -34,7 +34,7 @@
       "url": "https://app.reflinejobs.io/3034/0108/index.html",
       "source": "averecura holding ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:46:35.992Z",
+      "crawledAt": "2026-12-24T11:09:44.854Z",
       "addressLocality": "Hombrechtikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -78,7 +78,7 @@
         ]
       },
       "firstSeenAt": "2026-11-13T09:27:53.017Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -86,13 +86,13 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:46:35.992Z",
+      "validThrough": "2027-01-23T11:09:44.854Z",
       "validThroughSource": "last-observed-window"
     }
   ]

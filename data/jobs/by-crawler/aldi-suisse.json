@@ -1,7 +1,7 @@
 {
   "crawlerKey": "aldi-suisse",
-  "assembledAt": "2026-12-23T23:24:27.191Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T11:09:39.725Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "aldi-suisse-e791ec5dbd88",
@@ -80,7 +80,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1468170033",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:21.051Z",
+      "crawledAt": "2026-12-24T11:09:31.090Z",
       "previousSlugs": [
         "stellvertretender-filialleiter-m-w-d-aldi-suisse"
       ],
@@ -97,21 +97,21 @@
       },
       "firstSeenAt": "2026-06-29T21:33:13.101Z",
       "experienceLevel": "senior",
-      "salaryMin": 101500,
-      "salaryMax": 156000,
+      "salaryMin": 103000,
+      "salaryMax": 160500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 101500,
-          "maxValue": 156000,
+          "minValue": 103000,
+          "maxValue": 160500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T23:24:21.051Z",
+      "validThrough": "2027-03-21T11:09:31.090Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -191,7 +191,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1468159433",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:21.049Z",
+      "crawledAt": "2026-12-24T11:09:31.087Z",
       "previousSlugs": [
         "stellvertretender-filialleiter-m-w-d-aldi-suisse",
         "stellvertretender-filialleiter-m-w-d-aldi-suisse-2"
@@ -215,21 +215,21 @@
       },
       "firstSeenAt": "2026-06-29T21:33:13.101Z",
       "experienceLevel": "senior",
-      "salaryMin": 110500,
-      "salaryMax": 169500,
+      "salaryMin": 112000,
+      "salaryMax": 175000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 110500,
-          "maxValue": 169500,
+          "minValue": 112000,
+          "maxValue": 175000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T23:24:21.049Z",
+      "validThrough": "2027-03-21T11:09:31.087Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -309,7 +309,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1468147133",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:21.047Z",
+      "crawledAt": "2026-12-24T11:09:31.084Z",
       "previousSlugs": [
         "stellvertretender-filialleiter-m-w-d-aldi-suisse",
         "stellvertretender-filialleiter-m-w-d-aldi-suisse-3"
@@ -333,21 +333,21 @@
       },
       "firstSeenAt": "2026-06-29T21:33:13.101Z",
       "experienceLevel": "senior",
-      "salaryMin": 110500,
-      "salaryMax": 169500,
+      "salaryMin": 112000,
+      "salaryMax": 175000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 110500,
-          "maxValue": 169500,
+          "minValue": 112000,
+          "maxValue": 175000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T23:24:21.047Z",
+      "validThrough": "2027-03-21T11:09:31.084Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -427,7 +427,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1468093733",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:20.698Z",
+      "crawledAt": "2026-12-24T11:09:30.717Z",
       "previousSlugs": [
         "stellvertretender-filialleiter-m-w-d-aldi-suisse",
         "stellvertretender-filialleiter-m-w-d-aldi-suisse-4"
@@ -451,21 +451,21 @@
       },
       "firstSeenAt": "2026-06-29T21:33:13.101Z",
       "experienceLevel": "senior",
-      "salaryMin": 110500,
-      "salaryMax": 169500,
+      "salaryMin": 112000,
+      "salaryMax": 175000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 110500,
-          "maxValue": 169500,
+          "minValue": 112000,
+          "maxValue": 175000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T23:24:20.698Z",
+      "validThrough": "2027-03-21T11:09:30.717Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -545,7 +545,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1466617633",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:20.696Z",
+      "crawledAt": "2026-12-24T11:09:30.714Z",
       "previousSlugs": [
         "stellvertretender-filialleiter-m-w-d-aldi-suisse",
         "stellvertretender-filialleiter-m-w-d-aldi-suisse-5"
@@ -569,21 +569,21 @@
       },
       "firstSeenAt": "2026-06-29T21:33:13.101Z",
       "experienceLevel": "senior",
-      "salaryMin": 117000,
-      "salaryMax": 180000,
+      "salaryMin": 119000,
+      "salaryMax": 185500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 180000,
+          "minValue": 119000,
+          "maxValue": 185500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T23:24:20.696Z",
+      "validThrough": "2027-03-16T11:09:30.714Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -664,7 +664,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1447091033",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:20.336Z",
+      "crawledAt": "2026-12-24T11:09:30.338Z",
       "previousSlugs": [
         "stellvertretender-filialleiter-m-w-d-aldi-suisse",
         "stellvertretender-filialleiter-m-w-d-aldi-suisse-2",
@@ -690,21 +690,21 @@
       },
       "firstSeenAt": "2026-06-29T21:33:13.101Z",
       "experienceLevel": "senior",
-      "salaryMin": 103500,
-      "salaryMax": 159500,
+      "salaryMin": 105500,
+      "salaryMax": 164500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 103500,
-          "maxValue": 159500,
+          "minValue": 105500,
+          "maxValue": 164500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:20.336Z",
+      "validThrough": "2027-01-23T11:09:30.338Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -794,7 +794,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1442163933",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:20.333Z",
+      "crawledAt": "2026-12-24T11:09:30.333Z",
       "previousSlugs": [
         "stellvertretender-filialleiter-m-w-d-aldi-suisse"
       ],
@@ -811,21 +811,21 @@
       },
       "firstSeenAt": "2026-06-29T21:33:13.101Z",
       "experienceLevel": "senior",
-      "salaryMin": 109000,
-      "salaryMax": 167000,
+      "salaryMin": 110000,
+      "salaryMax": 171500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 109000,
-          "maxValue": 167000,
+          "minValue": 110000,
+          "maxValue": 171500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:20.333Z",
+      "validThrough": "2027-01-23T11:09:30.333Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -904,7 +904,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1468566433",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:19.949Z",
+      "crawledAt": "2026-12-24T11:09:29.952Z",
       "previousSlugs": [
         "mitarbeiter-verkauf-m-w-d-aldi-suisse"
       ],
@@ -921,21 +921,21 @@
       },
       "firstSeenAt": "2026-07-31T12:10:55.197Z",
       "experienceLevel": "junior",
-      "salaryMin": 83000,
-      "salaryMax": 127500,
+      "salaryMin": 84000,
+      "salaryMax": 131000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127500,
+          "minValue": 84000,
+          "maxValue": 131000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T23:24:19.949Z",
+      "validThrough": "2027-03-22T11:09:29.952Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1014,7 +1014,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1468473333",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:19.947Z",
+      "crawledAt": "2026-12-24T11:09:29.949Z",
       "previousSlugs": [
         "mitarbeiter-verkauf-m-w-d-aldi-suisse",
         "mitarbeiter-verkauf-m-w-d-aldi-suisse-2"
@@ -1039,7 +1039,7 @@
       "firstSeenAt": "2026-07-31T12:10:55.197Z",
       "experienceLevel": "junior",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1047,12 +1047,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T23:24:19.947Z",
+      "validThrough": "2027-03-22T11:09:29.949Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1131,7 +1131,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1465456533",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:19.579Z",
+      "crawledAt": "2026-12-24T11:09:29.569Z",
       "previousSlugs": [
         "mitarbeiter-verkauf-m-w-d-aldi-suisse",
         "mitarbeiter-verkauf-m-w-d-aldi-suisse-3"
@@ -1155,21 +1155,21 @@
       },
       "firstSeenAt": "2026-07-31T12:10:55.197Z",
       "experienceLevel": "junior",
-      "salaryMin": 83000,
-      "salaryMax": 127500,
+      "salaryMin": 84000,
+      "salaryMax": 131000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127500,
+          "minValue": 84000,
+          "maxValue": 131000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T23:24:19.579Z",
+      "validThrough": "2027-03-11T11:09:29.569Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1248,7 +1248,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1462437133",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:19.577Z",
+      "crawledAt": "2026-12-24T11:09:29.566Z",
       "previousSlugs": [
         "mitarbeiter-verkauf-m-w-d-aldi-suisse",
         "mitarbeiter-verkauf-m-w-d-aldi-suisse-2",
@@ -1274,21 +1274,21 @@
       },
       "firstSeenAt": "2026-07-31T12:10:55.197Z",
       "experienceLevel": "junior",
-      "salaryMin": 68500,
-      "salaryMax": 105000,
+      "salaryMin": 69000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 105000,
+          "minValue": 69000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T23:24:19.577Z",
+      "validThrough": "2027-03-02T11:09:29.566Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1367,7 +1367,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1460944333",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:19.562Z",
+      "crawledAt": "2026-12-24T11:09:29.560Z",
       "previousSlugs": [
         "mitarbeiter-verkauf-m-w-d-aldi-suisse",
         "mitarbeiter-verkauf-m-w-d-aldi-suisse-2",
@@ -1397,21 +1397,21 @@
       },
       "firstSeenAt": "2026-07-31T12:10:55.197Z",
       "experienceLevel": "junior",
-      "salaryMin": 83000,
-      "salaryMax": 127500,
+      "salaryMin": 84000,
+      "salaryMax": 131000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127500,
+          "minValue": 84000,
+          "maxValue": 131000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T23:24:19.562Z",
+      "validThrough": "2027-02-24T11:09:29.560Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1490,7 +1490,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1460508533",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:19.177Z",
+      "crawledAt": "2026-12-24T11:09:29.196Z",
       "previousSlugs": [
         "mitarbeiter-verkauf-m-w-d-aldi-suisse",
         "mitarbeiter-verkauf-m-w-d-aldi-suisse-3",
@@ -1518,21 +1518,21 @@
       },
       "firstSeenAt": "2026-07-31T12:10:55.197Z",
       "experienceLevel": "junior",
-      "salaryMin": 68500,
-      "salaryMax": 105000,
+      "salaryMin": 69000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 105000,
+          "minValue": 69000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-23T23:24:19.177Z",
+      "validThrough": "2027-02-23T11:09:29.196Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1611,7 +1611,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1460503233",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:19.163Z",
+      "crawledAt": "2026-12-24T11:09:29.192Z",
       "previousSlugs": [
         "mitarbeiter-verkauf-m-w-d-aldi-suisse",
         "mitarbeiter-verkauf-m-w-d-aldi-suisse-2",
@@ -1643,21 +1643,21 @@
       },
       "firstSeenAt": "2026-07-31T12:10:55.197Z",
       "experienceLevel": "junior",
-      "salaryMin": 68500,
-      "salaryMax": 105000,
+      "salaryMin": 69000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 105000,
+          "minValue": 69000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-23T23:24:19.163Z",
+      "validThrough": "2027-02-23T11:09:29.192Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1736,7 +1736,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1457928233",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:19.152Z",
+      "crawledAt": "2026-12-24T11:09:29.188Z",
       "previousSlugs": [
         "mitarbeiter-verkauf-m-w-d-aldi-suisse",
         "mitarbeiter-verkauf-m-w-d-aldi-suisse-6",
@@ -1764,21 +1764,21 @@
       },
       "firstSeenAt": "2026-07-31T12:10:55.197Z",
       "experienceLevel": "junior",
-      "salaryMin": 68500,
-      "salaryMax": 105000,
+      "salaryMin": 69000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 105000,
+          "minValue": 69000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-15T23:24:19.152Z",
+      "validThrough": "2027-02-15T11:09:29.188Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1857,7 +1857,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1449769733",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:18.776Z",
+      "crawledAt": "2026-12-24T11:09:28.813Z",
       "previousSlugs": [
         "mitarbeiter-verkauf-m-w-d-aldi-suisse",
         "addetto-a-alle-vendite-m-w-d-aldi-suisse-zurich",
@@ -1939,7 +1939,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-verkauf-m-w-d-aldi-suisse-6",
           "mitarbeiter-verkauf-m-w-d-aldi-suisse-7",
           "mitarbeiter-verkauf-m-w-d-aldi-suisse",
           "addetto-a-alle-vendite-m-w-d-aldi-suisse-zurich",
@@ -1958,7 +1957,8 @@
           "mitarbeiter-verkauf-m-w-d-aldi-suisse-l8br57",
           "mitarbeiter-verkauf-m-w-d-aldi-suisse-8",
           "mitarbeiter-verkauf-m-w-d-aldi-suisse-9",
-          "mitarbeiter-verkauf-m-w-d-aldi-suisse-5"
+          "mitarbeiter-verkauf-m-w-d-aldi-suisse-5",
+          "mitarbeiter-verkauf-m-w-d-aldi-suisse-6"
         ],
         "en": [
           "vendeur-se-m-w-d-aldi-suisse-winterthur-741cb18e",
@@ -2020,21 +2020,21 @@
       },
       "firstSeenAt": "2026-07-31T12:10:55.197Z",
       "experienceLevel": "junior",
-      "salaryMin": 83000,
-      "salaryMax": 127500,
+      "salaryMin": 84000,
+      "salaryMax": 131000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127500,
+          "minValue": 84000,
+          "maxValue": 131000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:18.776Z",
+      "validThrough": "2027-01-23T11:09:28.813Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2113,7 +2113,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1447090833",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:18.773Z",
+      "crawledAt": "2026-12-24T11:09:28.810Z",
       "previousSlugs": [
         "mitarbeiter-verkauf-m-w-d-aldi-suisse",
         "mitarbeiter-verkauf-m-w-d-aldi-suisse-2",
@@ -2153,21 +2153,21 @@
       },
       "firstSeenAt": "2026-07-31T12:10:55.197Z",
       "experienceLevel": "junior",
-      "salaryMin": 79000,
-      "salaryMax": 121500,
+      "salaryMin": 79500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 121500,
+          "minValue": 79500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:18.773Z",
+      "validThrough": "2027-01-23T11:09:28.810Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2246,7 +2246,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1447091133",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:18.770Z",
+      "crawledAt": "2026-12-24T11:09:28.807Z",
       "previousSlugs": [
         "mitarbeiter-verkauf-m-w-d-aldi-suisse",
         "mitarbeiter-verkauf-m-w-d-aldi-suisse-11"
@@ -2270,21 +2270,21 @@
       },
       "firstSeenAt": "2026-07-31T12:10:55.197Z",
       "experienceLevel": "junior",
-      "salaryMin": 74000,
-      "salaryMax": 113500,
+      "salaryMin": 74500,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 74000,
-          "maxValue": 113500,
+          "minValue": 74500,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:18.770Z",
+      "validThrough": "2027-01-23T11:09:28.807Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2363,7 +2363,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1445042533",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:18.397Z",
+      "crawledAt": "2026-12-24T11:09:28.451Z",
       "previousSlugs": [
         "mitarbeiter-verkauf-m-w-d-aldi-suisse",
         "mitarbeiter-verkauf-m-w-d-aldi-suisse-2",
@@ -2409,7 +2409,7 @@
       "firstSeenAt": "2026-07-31T12:10:55.197Z",
       "experienceLevel": "junior",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -2417,12 +2417,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:18.397Z",
+      "validThrough": "2027-01-23T11:09:28.451Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2501,7 +2501,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1400889033",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:18.395Z",
+      "crawledAt": "2026-12-24T11:09:28.448Z",
       "previousSlugs": [
         "addetto-a-alle-vendite-m-w-d-aldi-suisse-zurich-xk73dg",
         "mitarbeiter-verkauf-m-w-d-aldi-suisse-4",
@@ -2583,7 +2583,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "mitarbeiter-verkauf-m-w-d-aldi-suisse-1j3ber",
           "addetto-a-alle-vendite-m-w-d-aldi-suisse-arbon",
           "mitarbeiter-verkauf-m-w-d-aldi-suisse-14",
           "addetto-a-alle-vendite-m-w-d-aldi-suisse-zurich-4cwncx",
@@ -2602,7 +2601,8 @@
           "vendeur-se-m-w-d-aldi-suisse-arbon",
           "vendeur-se-m-w-d-aldi-suisse-bubendorf",
           "employe-de-vente-m-w-d-aldi-suisse-biberist",
-          "vendeur-se-m-w-d-aldi-suisse-biberist"
+          "vendeur-se-m-w-d-aldi-suisse-biberist",
+          "mitarbeiter-verkauf-m-w-d-aldi-suisse-1j3ber"
         ],
         "en": [
           "vendeur-se-m-w-d-aldi-suisse-bubendorf",
@@ -2670,21 +2670,21 @@
       },
       "firstSeenAt": "2026-07-31T12:10:55.197Z",
       "experienceLevel": "junior",
-      "salaryMin": 83000,
-      "salaryMax": 127500,
+      "salaryMin": 84000,
+      "salaryMax": 131000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127500,
+          "minValue": 84000,
+          "maxValue": 131000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:18.395Z",
+      "validThrough": "2027-01-23T11:09:28.448Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2770,7 +2770,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1425967933",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:18.392Z",
+      "crawledAt": "2026-12-24T11:09:28.443Z",
       "previousSlugs": [
         "lernender-detailhandel-m-w-d-aldi-suisse-2",
         "lernender-detailhandel-m-w-d-aldi-suisse-3",
@@ -2810,7 +2810,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:18.392Z",
+      "validThrough": "2027-01-23T11:09:28.443Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2896,7 +2896,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1412308533",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:18.033Z",
+      "crawledAt": "2026-12-24T11:09:28.054Z",
       "previousSlugs": [
         "lernender-detailhandel-m-w-d-aldi-suisse-3",
         "lernender-detailhandel-m-w-d-aldi-suisse-4",
@@ -2933,7 +2933,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:18.033Z",
+      "validThrough": "2027-01-23T11:09:28.054Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3019,7 +3019,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1412267233",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:18.031Z",
+      "crawledAt": "2026-12-24T11:09:28.052Z",
       "previousSlugs": [
         "lernender-detailhandel-m-w-d-aldi-suisse-2",
         "lernender-detailhandel-m-w-d-aldi-suisse-4",
@@ -3061,7 +3061,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:18.031Z",
+      "validThrough": "2027-01-23T11:09:28.052Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3147,7 +3147,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1412286433",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:18.027Z",
+      "crawledAt": "2026-12-24T11:09:28.047Z",
       "previousSlugs": [
         "lernender-detailhandel-m-w-d-aldi-suisse-3",
         "lernender-detailhandel-m-w-d-aldi-suisse-5",
@@ -3189,7 +3189,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:18.027Z",
+      "validThrough": "2027-01-23T11:09:28.047Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3275,7 +3275,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1412286933",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:17.657Z",
+      "crawledAt": "2026-12-24T11:09:27.657Z",
       "previousSlugs": [
         "lernender-detailhandel-m-w-d-aldi-suisse-5",
         "lernender-detailhandel-m-w-d-aldi-suisse-7",
@@ -3317,7 +3317,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:17.657Z",
+      "validThrough": "2027-01-23T11:09:27.657Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3403,7 +3403,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1421214533",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:17.655Z",
+      "crawledAt": "2026-12-24T11:09:27.653Z",
       "previousSlugs": [
         "lernender-detailhandel-m-w-d-aldi-suisse-9",
         "lernender-detailhandel-m-w-d-aldi-suisse-10",
@@ -3446,7 +3446,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:17.655Z",
+      "validThrough": "2027-01-23T11:09:27.653Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3532,7 +3532,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1421207733",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:17.653Z",
+      "crawledAt": "2026-12-24T11:09:27.649Z",
       "previousSlugs": [
         "apprenti-ventelernender-detailhandel-m-w-d-aldi-suisse",
         "lernender-detailhandel-m-w-d-aldi-suisse-10",
@@ -3581,7 +3581,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:17.653Z",
+      "validThrough": "2027-01-23T11:09:27.649Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3667,7 +3667,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1421207033",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:17.286Z",
+      "crawledAt": "2026-12-24T11:09:27.300Z",
       "previousSlugs": [
         "lernender-detailhandel-m-w-d-aldi-suisse-10",
         "lernender-detailhandel-m-w-d-aldi-suisse-9",
@@ -3717,7 +3717,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:17.286Z",
+      "validThrough": "2027-01-23T11:09:27.300Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3803,7 +3803,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1421281433",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:17.284Z",
+      "crawledAt": "2026-12-24T11:09:27.297Z",
       "previousSlugs": [
         "lernender-detailhandel-m-w-d-aldi-suisse-11",
         "lernender-detailhandel-m-w-d-aldi-suisse-12",
@@ -3851,7 +3851,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:17.284Z",
+      "validThrough": "2027-01-23T11:09:27.297Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3937,7 +3937,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1421212133",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:17.281Z",
+      "crawledAt": "2026-12-24T11:09:27.293Z",
       "previousSlugs": [
         "lernender-detailhandel-m-w-d-aldi-suisse-12",
         "lernender-detailhandel-m-w-d-aldi-suisse-13",
@@ -3983,7 +3983,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:17.281Z",
+      "validThrough": "2027-01-23T11:09:27.293Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4069,7 +4069,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1421211533",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:16.902Z",
+      "crawledAt": "2026-12-24T11:09:26.916Z",
       "previousSlugs": [
         "lernender-detailhandel-m-w-d-aldi-suisse-13",
         "lernender-detailhandel-m-w-d-aldi-suisse-14",
@@ -4117,7 +4117,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:16.902Z",
+      "validThrough": "2027-01-23T11:09:26.916Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4203,7 +4203,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1421209133",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:16.898Z",
+      "crawledAt": "2026-12-24T11:09:26.912Z",
       "previousSlugs": [
         "lernender-detailhandel-m-w-d-aldi-suisse-14",
         "lernender-detailhandel-m-w-d-aldi-suisse-15",
@@ -4249,7 +4249,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:16.898Z",
+      "validThrough": "2027-01-23T11:09:26.912Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4335,7 +4335,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1421211133",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:16.895Z",
+      "crawledAt": "2026-12-24T11:09:26.910Z",
       "previousSlugs": [
         "lernender-detailhandel-m-w-d-aldi-suisse-16",
         "lernender-detailhandel-m-w-d-aldi-suisse-17",
@@ -4381,7 +4381,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:16.895Z",
+      "validThrough": "2027-01-23T11:09:26.910Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4467,7 +4467,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1410325833",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:16.536Z",
+      "crawledAt": "2026-12-24T11:09:26.551Z",
       "previousSlugs": [
         "lernender-detailhandel-m-w-d-aldi-suisse-2",
         "lernender-detailhandel-m-w-d-aldi-suisse-18",
@@ -4516,7 +4516,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:16.536Z",
+      "validThrough": "2027-01-23T11:09:26.551Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4602,7 +4602,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1410322333",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:16.532Z",
+      "crawledAt": "2026-12-24T11:09:26.546Z",
       "previousSlugs": [
         "lernender-detailhandel-m-w-d-aldi-suisse-19",
         "lernender-detailhandel-m-w-d-aldi-suisse-20",
@@ -4649,7 +4649,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:16.532Z",
+      "validThrough": "2027-01-23T11:09:26.546Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4735,7 +4735,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1410319933",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:16.530Z",
+      "crawledAt": "2026-12-24T11:09:26.543Z",
       "previousSlugs": [
         "lernender-detailhandel-m-w-d-aldi-suisse-20",
         "lernender-detailhandel-m-w-d-aldi-suisse-21",
@@ -4783,7 +4783,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:16.530Z",
+      "validThrough": "2027-01-23T11:09:26.543Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4869,7 +4869,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1410313133",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:16.178Z",
+      "crawledAt": "2026-12-24T11:09:26.158Z",
       "previousSlugs": [
         "lernender-detailhandel-m-w-d-aldi-suisse-20",
         "lernender-detailhandel-m-w-d-aldi-suisse-21",
@@ -4917,7 +4917,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:16.178Z",
+      "validThrough": "2027-01-23T11:09:26.158Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5003,7 +5003,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1410697333",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:16.173Z",
+      "crawledAt": "2026-12-24T11:09:26.153Z",
       "previousSlugs": [
         "lernender-detailhandel-m-w-d-aldi-suisse-22",
         "lernender-detailhandel-m-w-d-aldi-suisse-23",
@@ -5049,7 +5049,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:16.173Z",
+      "validThrough": "2027-01-23T11:09:26.153Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5135,7 +5135,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1410325133",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:16.171Z",
+      "crawledAt": "2026-12-24T11:09:26.150Z",
       "previousSlugs": [
         "lernender-detailhandel-m-w-d-aldi-suisse-24",
         "lernender-detailhandel-m-w-d-aldi-suisse-25",
@@ -5183,7 +5183,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:16.171Z",
+      "validThrough": "2027-01-23T11:09:26.150Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5269,7 +5269,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1410323133",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:15.823Z",
+      "crawledAt": "2026-12-24T11:09:25.777Z",
       "previousSlugs": [
         "lernender-detailhandel-m-w-d-aldi-suisse-29",
         "lernender-detailhandel-m-w-d-aldi-suisse-30",
@@ -5313,7 +5313,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:15.823Z",
+      "validThrough": "2027-01-23T11:09:25.777Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5399,7 +5399,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1410322733",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:15.819Z",
+      "crawledAt": "2026-12-24T11:09:25.771Z",
       "previousSlugs": [
         "lernender-detailhandel-m-w-d-aldi-suisse-30",
         "lernender-detailhandel-m-w-d-aldi-suisse",
@@ -5437,7 +5437,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:15.819Z",
+      "validThrough": "2027-01-23T11:09:25.771Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5523,7 +5523,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1410309733",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:15.816Z",
+      "crawledAt": "2026-12-24T11:09:25.767Z",
       "previousSlugs": [
         "lernender-detailhandel-m-w-d-aldi-suisse-32",
         "lernender-detailhandel-m-w-d-aldi-suisse-33",
@@ -5565,7 +5565,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:15.816Z",
+      "validThrough": "2027-01-23T11:09:25.767Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5651,7 +5651,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1410247033",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:15.459Z",
+      "crawledAt": "2026-12-24T11:09:25.415Z",
       "previousSlugs": [
         "lernender-detailhandel-m-w-d-aldi-suisse-34",
         "lernender-detailhandel-m-w-d-aldi-suisse-35",
@@ -5693,7 +5693,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:15.459Z",
+      "validThrough": "2027-01-23T11:09:25.415Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5769,7 +5769,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1410312533",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:15.457Z",
+      "crawledAt": "2026-12-24T11:09:25.412Z",
       "previousSlugs": [
         "lernender-detailhandel-m-w-d-aldi-suisse-33",
         "lernender-detailhandel-m-w-d-aldi-suisse",
@@ -5809,7 +5809,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:15.457Z",
+      "validThrough": "2027-01-23T11:09:25.412Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5895,7 +5895,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1410320233",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:15.455Z",
+      "crawledAt": "2026-12-24T11:09:25.408Z",
       "previousSlugs": [
         "lernender-detailhandel-m-w-d-aldi-suisse-38",
         "lernender-detailhandel-m-w-d-aldi-suisse-37",
@@ -5937,7 +5937,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:15.455Z",
+      "validThrough": "2027-01-23T11:09:25.408Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6013,7 +6013,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1410318733",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:15.094Z",
+      "crawledAt": "2026-12-24T11:09:25.043Z",
       "previousSlugs": [
         "lernender-detailhandel-m-w-d-aldi-suisse-40",
         "lernender-detailhandel-m-w-d-aldi-suisse",
@@ -6055,7 +6055,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:15.094Z",
+      "validThrough": "2027-01-23T11:09:25.043Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6141,7 +6141,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1410316733",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:15.088Z",
+      "crawledAt": "2026-12-24T11:09:25.035Z",
       "previousSlugs": [
         "lernender-detailhandel-m-w-d-aldi-suisse-45",
         "lernender-detailhandel-m-w-d-aldi-suisse-44",
@@ -6185,7 +6185,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:15.088Z",
+      "validThrough": "2027-01-23T11:09:25.035Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6268,7 +6268,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1459290933",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:14.699Z",
+      "crawledAt": "2026-12-24T11:09:24.646Z",
       "previousSlugs": [
         "gerant-de-filiale-m-f-d-aldi-suisse",
         "gerant-de-filiale-m-w-d-aldi-suisse-le-locle"
@@ -6284,21 +6284,21 @@
       },
       "firstSeenAt": "2026-11-20T21:43:15.243Z",
       "experienceLevel": "senior",
-      "salaryMin": 101000,
-      "salaryMax": 155500,
+      "salaryMin": 72000,
+      "salaryMax": 112500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 101000,
-          "maxValue": 155500,
+          "minValue": 72000,
+          "maxValue": 112500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-18T23:24:14.699Z",
+      "validThrough": "2027-02-18T11:09:24.646Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6381,7 +6381,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1446079733",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:14.696Z",
+      "crawledAt": "2026-12-24T11:09:24.643Z",
       "previousSlugs": [
         "filialleiter-m-w-d-region-biel-solothurn-aldi-suisse"
       ],
@@ -6398,21 +6398,21 @@
       },
       "firstSeenAt": "2026-10-09T21:35:45.696Z",
       "experienceLevel": "senior",
-      "salaryMin": 109000,
-      "salaryMax": 167000,
+      "salaryMin": 77500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 109000,
-          "maxValue": 167000,
+          "minValue": 77500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:14.696Z",
+      "validThrough": "2027-01-23T11:09:24.643Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6495,7 +6495,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1463401833",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:14.693Z",
+      "crawledAt": "2026-12-24T11:09:24.640Z",
       "previousSlugs": [
         "filialleiter-m-w-d-region-zug-aldi-suisse"
       ],
@@ -6512,21 +6512,21 @@
       },
       "firstSeenAt": "2026-12-06T21:32:41.796Z",
       "experienceLevel": "senior",
-      "salaryMin": 110500,
-      "salaryMax": 169500,
+      "salaryMin": 79500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 110500,
-          "maxValue": 169500,
+          "minValue": 79500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-06T23:24:14.693Z",
+      "validThrough": "2027-03-06T11:09:24.640Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6577,7 +6577,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1428694033",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:24:14.336Z",
+      "crawledAt": "2026-12-24T11:09:24.259Z",
       "previousSlugs": [
         "aushilfe-vendita-m-w-d-aldi-suisse-zweisimmen",
         "aushilfe-sales-m-w-d-aldi-suisse-zweisimmen",
@@ -6601,7 +6601,7 @@
       "firstSeenAt": "2026-08-21T21:58:09.799Z",
       "experienceLevel": "junior",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -6609,12 +6609,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:14.336Z",
+      "validThrough": "2027-01-23T11:09:24.259Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6700,7 +6700,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1421214233",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:24:13.921Z",
+      "crawledAt": "2026-12-24T11:09:23.847Z",
       "previousSlugs": [
         "apprenti-e-du-commerce-de-detail-cfc-ou-afp-aldi-suisse-2",
         "apprenti-e-du-commerce-de-detail-cfc-ou-afp-aldi-suisse-vwitrt",
@@ -6739,7 +6739,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:13.921Z",
+      "validThrough": "2027-01-23T11:09:23.847Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6825,7 +6825,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1421215833",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:24:13.919Z",
+      "crawledAt": "2026-12-24T11:09:23.845Z",
       "previousSlugs": [
         "apprenti-e-du-commerce-de-detail-cfc-ou-afp-aldi-suisse-2",
         "apprenti-e-du-commerce-de-detail-cfc-ou-afp-aldi-suisse-3",
@@ -6868,7 +6868,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:13.919Z",
+      "validThrough": "2027-01-23T11:09:23.845Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6954,7 +6954,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1421219733",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:24:13.914Z",
+      "crawledAt": "2026-12-24T11:09:23.841Z",
       "previousSlugs": [
         "apprenti-e-du-commerce-de-detail-cfc-ou-afp-aldi-suisse-3",
         "apprenti-e-du-commerce-de-detail-cfc-ou-afp-aldi-suisse-4",
@@ -6995,7 +6995,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:13.914Z",
+      "validThrough": "2027-01-23T11:09:23.841Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7081,7 +7081,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1421214033",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:24:12.781Z",
+      "crawledAt": "2026-12-24T11:09:22.681Z",
       "previousSlugs": [
         "apprenti-e-du-commerce-de-detail-cfc-ou-afp-aldi-suisse-4",
         "apprenti-e-du-commerce-de-detail-cfc-ou-afp-aldi-suisse-5",
@@ -7124,7 +7124,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:12.781Z",
+      "validThrough": "2027-01-23T11:09:22.681Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7210,7 +7210,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1421220833",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:24:12.775Z",
+      "crawledAt": "2026-12-24T11:09:22.677Z",
       "previousSlugs": [
         "apprenti-e-du-commerce-de-detail-cfc-ou-afp-aldi-suisse-5",
         "lehrlingsausbildung-im-einzelhandel-cfc-oder-afp-aldi-suisse-bussigny",
@@ -7255,7 +7255,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:12.775Z",
+      "validThrough": "2027-01-23T11:09:22.677Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7341,7 +7341,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1421215133",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:24:12.745Z",
+      "crawledAt": "2026-12-24T11:09:22.658Z",
       "previousSlugs": [
         "apprenti-e-du-commerce-de-detail-cfc-ou-afp-aldi-suisse-6",
         "apprenti-e-du-commerce-de-detail-cfc-ou-afp-aldi-suisse-7",
@@ -7382,7 +7382,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:12.745Z",
+      "validThrough": "2027-01-23T11:09:22.658Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7468,7 +7468,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1421213133",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:24:11.593Z",
+      "crawledAt": "2026-12-24T11:09:21.498Z",
       "previousSlugs": [
         "apprenti-e-du-commerce-de-detail-cfc-ou-afp-aldi-suisse-7",
         "apprenti-e-du-commerce-de-detail-cfc-ou-afp-aldi-suisse-8",
@@ -7557,7 +7557,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:11.593Z",
+      "validThrough": "2027-01-23T11:09:21.498Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7643,7 +7643,7 @@
       "applyUrl": "https://www.jobs.aldi.ch/job/1421220233",
       "source": "ALDI Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:24:11.590Z",
+      "crawledAt": "2026-12-24T11:09:21.495Z",
       "previousSlugs": [
         "apprenti-e-du-commerce-de-detail-cfc-ou-afp-aldi-suisse-8",
         "apprenti-e-du-commerce-de-detail-cfc-ou-afp-aldi-suisse-9",
@@ -7680,7 +7680,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T23:24:11.590Z",
+      "validThrough": "2027-01-23T11:09:21.495Z",
       "validThroughSource": "last-observed-window"
     }
   ]
