@@ -56,6 +56,8 @@ afterEach(() => {
   rmSync(root, { recursive: true, force: true });
 });
 
+const MEDIA_SHA8 = createHash('sha256').update(MP4).digest('hex').slice(0, 8);
+
 describe('publish-video-pages', () => {
   it('stays off unless Remote Config says dry or live', async () => {
     expect(resolveVideoPagesMode({})).toBe('off');
@@ -88,8 +90,8 @@ describe('publish-video-pages', () => {
 
     const slug = `permesso-g-${day}`;
     expect(first.spies.upload.mock.calls.map((call) => call[1])).toEqual([
-      `videos/web/${slug}.mp4`,
-      `videos/web/${slug}.jpg`,
+      `videos/web/${slug}-${MEDIA_SHA8}.mp4`,
+      `videos/web/${slug}-${MEDIA_SHA8}.jpg`,
       `edge/video/${slug}/index.html`,
       'edge/video/index.html',
     ]);

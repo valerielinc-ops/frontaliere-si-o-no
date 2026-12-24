@@ -9,7 +9,7 @@
  * Remote Config `VIDEO_PAGES_MODE` (off | dry | live, default off) is the switch:
  *   off   exits at once (with --dry-run it renders, like `dry`).
  *   dry   renders pages, sitemap and library into --out. Nothing is uploaded, data/ is not written.
- *   live  copies each new MP4 and cover to R2 `videos/web/<slug>.*`, PUTs the changed pages under
+ *   live  copies each new MP4 and cover to R2 `videos/web/<slug>-<hash>.*`, PUTs the changed pages under
  *         `edge/video/**` and the video sitemap (the apex Worker serves both), purges exactly those URLs
  *         and records the result in data/video-library.json.
  *
@@ -106,8 +106,8 @@ async function copyMedia(video, { put, fetchImpl }) {
   const mp4 = await firstMatching(video.sources.video, (bytes) => sha256(bytes) === video.sha256, fetchImpl);
   const cover = await firstMatching(video.sources.poster, (bytes) => bytes[0] === 0xff && bytes[1] === 0xd8, fetchImpl);
   if (!mp4 || !cover) return false;
-  return put(mp4, videoMediaKey(video.slug, 'mp4'), MEDIA_CACHE_CONTROL)
-    && put(cover, videoMediaKey(video.slug, 'jpg'), MEDIA_CACHE_CONTROL);
+  return put(mp4, videoMediaKey(video.slug, video.sha256, 'mp4'), MEDIA_CACHE_CONTROL)
+    && put(cover, videoMediaKey(video.slug, video.sha256, 'jpg'), MEDIA_CACHE_CONTROL);
 }
 
 function defaultPublishSitemap(dir) {

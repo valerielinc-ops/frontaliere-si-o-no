@@ -27,7 +27,11 @@ const SOCIAL_ONLY_SCENES = new Set(['follow', 'outro']);
 /** A sentence that only makes sense on a social feed. */
 const SOCIAL_CTA_RE = /\bsegui(?:mi|ci)\b|\bsegu(?:i|ite)\s+(?:(?:il|la)\s+)?(?:(?:mio|nostro|nostra)\s+)?(?:profilo|pagina|canale)\b|\bin\s+bio\b|\bnei\s+commenti\b|\biscriviti\b/iu;
 
-export const videoMediaKey = (slug, extension) => `${VIDEO_MEDIA_PREFIX}/${slug}.${extension}`;
+/**
+ * The key carries the video's content hash: a newer video of the same source never overwrites the one a live page
+ * still describes, even if the upload of its page fails.
+ */
+export const videoMediaKey = (slug, sha256, extension) => `${VIDEO_MEDIA_PREFIX}/${slug}-${sha256.slice(0, 8)}.${extension}`;
 
 export function withoutSocialCalls(text) {
   return String(text ?? '')
@@ -149,8 +153,8 @@ function buildEntry(candidate, previous, others) {
     slug,
     title: uniqueValue(title, takenTitles, [`${topic} (video del ${day})`, `${topic} (video del ${day}, ${slug})`]),
     description: uniqueValue(summary, takenDescriptions, [`${summary} Video del ${day}.`, `${summary} Video del ${day}: ${slug}.`]),
-    videoUrl: `${MEDIA_ORIGIN}/${videoMediaKey(slug, 'mp4')}`,
-    posterUrl: `${MEDIA_ORIGIN}/${videoMediaKey(slug, 'jpg')}`,
+    videoUrl: `${MEDIA_ORIGIN}/${videoMediaKey(slug, candidate.sha256, 'mp4')}`,
+    posterUrl: `${MEDIA_ORIGIN}/${videoMediaKey(slug, candidate.sha256, 'jpg')}`,
     // What is already on R2 for this slug: the publisher moves these forward after each upload.
     ...(previous?.mediaSha256 ? { mediaSha256: previous.mediaSha256 } : {}),
     ...(previous?.pageSha256 ? { pageSha256: previous.pageSha256 } : {}),

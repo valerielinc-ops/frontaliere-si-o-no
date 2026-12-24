@@ -42,8 +42,8 @@ describe('video library', () => {
       slug: `permesso-g-${day}`,
       title: 'Permesso G (video)',
       sourceUrl: PAGE,
-      videoUrl: `https://cdn.frontaliereticino.ch/videos/web/permesso-g-${day}.mp4`,
-      posterUrl: `https://cdn.frontaliereticino.ch/videos/web/permesso-g-${day}.jpg`,
+      videoUrl: `https://cdn.frontaliereticino.ch/videos/web/permesso-g-${day}-aaaaaaaa.mp4`,
+      posterUrl: `https://cdn.frontaliereticino.ch/videos/web/permesso-g-${day}-aaaaaaaa.jpg`,
     });
     const text = videos[0].sections.map((section: { text: string }) => section.text).join(' ');
     expect(text).toContain('In breve, lo chiede il datore.');
