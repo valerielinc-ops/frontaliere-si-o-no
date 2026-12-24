@@ -1312,7 +1312,6 @@
       "department": "Kantonsspital Aarau AG",
       "previousSlugs": [
         "fachfrau-fachmann-gesundheit-ksa-ch",
-        "fachfrau-fachmann-gesundheit-ksa-ch-9zti70",
         "salute-professionale-kantonsspital-aarau-ksa-aarau-9zti70",
         "salute-professionale-kantonsspital-aarau-ksa-aarau",
         "professional-health-kantonsspital-aarau-ksa-aarau",
@@ -1328,7 +1327,8 @@
         "professional-health-kantonsspital-aarau-ksa-aarau-d76b02",
         "sante-professionnelle-kantonsspital-aarau-ksa-aarau-d76b02",
         "salute-professionale-kantonsspital-aarau-ksa-aarau-ab673cea93",
-        "fachfrau-fachmann-gesundheit-ksa-ch-5"
+        "fachfrau-fachmann-gesundheit-ksa-ch-5",
+        "fachfrau-fachmann-gesundheit-ksa-ch-9zti70"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2769,8 +2769,8 @@
       "previousSlugs": [
         "fachfrau-fachmann-gesundheit-ksa-ch",
         "fachfrau-fachmann-gesundheit-kantonsspital-aarau-ksa-aarau-9zti67",
-        "fachfrau-fachmann-gesundheit-ksa-ch-9zti67",
-        "specialista-sanitaria-efz-2009-kantonsspital-aarau-ksa-aarau-4f4cf15906"
+        "specialista-sanitaria-efz-2009-kantonsspital-aarau-ksa-aarau-4f4cf15906",
+        "fachfrau-fachmann-gesundheit-ksa-ch-9zti67"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -3142,11 +3142,11 @@
         "it": [
           "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
         ],
-        "en": [
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zthdo"
-        ],
         "de": [
           "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zthdo"
         ],
         "fr": [
           "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zthdo"
@@ -3237,7 +3237,6 @@
         ]
       },
       "firstSeenAt": "2026-10-28T20:00:47.801Z",
-      "needsRetranslation": true,
       "salaryMin": 87500,
       "salaryMax": 124000,
       "salarySource": "estimated",
@@ -3497,11 +3496,11 @@
         "it": [
           "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
         ],
-        "en": [
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zthep"
-        ],
         "de": [
           "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zthep"
         ],
         "fr": [
           "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zthep"
@@ -5846,11 +5845,11 @@
         "en": [
           "fachfrau-fachmann-gesundheit-ksa-ch"
         ],
-        "de": [
-          "fachfrau-fachmann-gesundheit-ksa-ch-9zu5un"
-        ],
         "fr": [
           "fachfrau-fachmann-gesundheit-ksa-ch"
+        ],
+        "de": [
+          "fachfrau-fachmann-gesundheit-ksa-ch-9zu5un"
         ]
       },
       "firstSeenAt": "2026-09-16T23:40:43.624Z",
@@ -6716,25 +6715,29 @@
       "previousSlugs": [
         "dipl-pflegefachfrau-pflegefachmann-ksa-ch",
         "logi-hyardfachfrau-hyardfachmann-kantonsspital-aarau-ksa-aarau-755135",
+        "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8",
         "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8-9zu4ig"
       ],
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-pflegefachmann-ksa-ch",
           "logi-hyardfachfrau-hyardfachmann-kantonsspital-aarau-ksa-aarau-755135",
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8"
-        ],
-        "en": [
-          "logi-hyardfachfrau-hyardfachmann-kantonsspital-aarau-ksa-aarau-755135",
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8"
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8",
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8-9zu4ig"
         ],
         "de": [
           "dipl-pflegefachfrau-pflegefachmann-ksa-ch",
           "logi-hyardfachfrau-hyardfachmann-kantonsspital-aarau-ksa-aarau-755135",
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8"
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8",
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8-9zu4ig"
         ],
         "fr": [
           "logi-hyardfachfrau-hyardfachmann-kantonsspital-aarau-ksa-aarau-755135",
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8-9zu4ig"
+        ],
+        "en": [
+          "logi-hyardfachfrau-hyardfachmann-kantonsspital-aarau-ksa-aarau-755135",
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8",
           "dipl-pflegefachfrau-pflegefachmann-ksa-ch-8-9zu4ig"
         ]
       },
@@ -9784,12 +9787,12 @@
     },
     {
       "id": "ksa-02e9b6136f48",
-      "slug": "fachfrau-fachmann-gesundheit-o-medizinische-r-praxisassistent-in-cfc-kantonsspital-aarau-ksa-aarau",
+      "slug": "specialista-sanitario-o-assistente-medico-efz-kantonsspital-aarau-ksa-aarau",
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-oder-medizinische-r-praxisassistent-in-efz-ksa-ch",
-        "it": "fachfrau-fachmann-gesundheit-o-medizinische-r-praxisassistent-in-cfc-kantonsspital-aarau-ksa-aarau",
-        "en": "fachfrau-fachmann-gesundheit-oder-medizinische-r-praxisassistent-in-efz-ksa-ch",
-        "fr": "fachfrau-fachmann-gesundheit-oder-medizinische-r-praxisassistent-in-efz-ksa-ch"
+        "it": "specialista-sanitario-o-assistente-medico-efz-kantonsspital-aarau-ksa-aarau",
+        "en": "health-specialist-or-medical-practice-assistant-efz-kantonsspital-aarau-ksa-aarau",
+        "fr": "specialiste-de-la-sante-ou-assistant-de-pratique-medicale-efz-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
       "companyKey": "ksa",
@@ -9797,16 +9800,16 @@
       "title": "Fachfrau / Fachmann Gesundheit oder Medizinische/r Praxisassistent/in EFZ",
       "titleByLocale": {
         "de": "Fachfrau / Fachmann Gesundheit oder Medizinische/r Praxisassistent/in EFZ",
-        "it": "Fachfrau / Fachmann Gesundheit o Medizinische/r Praxisassistent/in CFC",
-        "en": "Fachfrau / Fachmann Gesundheit oder Medizinische/r Praxisassistent/in EFZ",
-        "fr": "Fachfrau / Fachmann Gesundheit oder Medizinische/r Praxisassistent/in EFZ"
+        "it": "Specialista sanitario o assistente medico EFZ",
+        "en": "Health Specialist or Medical Practice Assistant EFZ",
+        "fr": "Spécialiste de la santé ou assistant de pratique médicale EFZ"
       },
       "description": "Short Stay Unit\n\nStellenantritt: nach Vereinbarung, unbefristet\n\nAufgaben:\nSie sind im Tandem mit einer dipl. Pflegefachperson für die Betreuung und Pflege unserer Patientinnen und Patienten auf der \"Short Stay Unit\" mitverantwortlich. In enger Zusammenarbeit mit dem Arztdienst übernehmen sie die Betreuung vom Eintritt bis zum Austritt innert 24 Stunden. Ihr Aufgabenbereich wird ergänzt durch den Einsatz in der Springerfunktion im \"Fast Track\" (sitzende Behandlungszone) sowie der Übernahme der Austrittskoordination.\n• Wir bieten ihnen ein spannendes und abwechslungsreiches Arbeitsumfeld, dessen Zukunft sie aktiv mitgestalten können.\n\nAnforderungen:\nSie verfügen über eine Ausbildung als Fachfrau / Fachmann Gesundheit oder Med. Praxisassistent/in und mindestens 1 – 2 Jahre Berufserfahrung. Sie bringen Verständnis für Patientinnen und Patienten in Notfallsituationen mit und schätzen dies als willkommene Herausforderung ihre Kompetenzen in einem dynamischen Arbeitsumfeld zu erweitern. Sie haben Freude an Veränderungen und bringen sich gerne ein, Neues mitzugestalten.\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
       "descriptionByLocale": {
         "de": "Short Stay Unit\n\nStellenantritt: nach Vereinbarung, unbefristet\n\nAufgaben:\nSie sind im Tandem mit einer dipl. Pflegefachperson für die Betreuung und Pflege unserer Patientinnen und Patienten auf der \"Short Stay Unit\" mitverantwortlich. In enger Zusammenarbeit mit dem Arztdienst übernehmen sie die Betreuung vom Eintritt bis zum Austritt innert 24 Stunden. Ihr Aufgabenbereich wird ergänzt durch den Einsatz in der Springerfunktion im \"Fast Track\" (sitzende Behandlungszone) sowie der Übernahme der Austrittskoordination.\n• Wir bieten ihnen ein spannendes und abwechslungsreiches Arbeitsumfeld, dessen Zukunft sie aktiv mitgestalten können.\n\nAnforderungen:\nSie verfügen über eine Ausbildung als Fachfrau / Fachmann Gesundheit oder Med. Praxisassistent/in und mindestens 1 – 2 Jahre Berufserfahrung. Sie bringen Verständnis für Patientinnen und Patienten in Notfallsituationen mit und schätzen dies als willkommene Herausforderung ihre Kompetenzen in einem dynamischen Arbeitsumfeld zu erweitern. Sie haben Freude an Veränderungen und bringen sich gerne ein, Neues mitzugestalten.\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
-        "it": "Short Stay Unit\n\nStellenantritt: nach Vereinbarung, unbefristet\n\nAufgaben:\nSie sind im Tandem mit einer dipl. Pflegefachperson für die Betreuung und Pflege unserer Patientinnen und Patienten auf der \"Short Stay Unit\" mitverantwortlich. In enger Zusammenarbeit mit dem Arztdienst übernehmen sie die Betreuung vom Eintritt bis zum Austritt innert 24 Stunden. Ihr Aufgabenbereich wird ergänzt durch den Einsatz in der Springerfunktion im \"Fast Track\" (sitzende Behandlungszone) sowie der Übernahme der Austrittskoordination.\n• Wir bieten ihnen ein spannendes und abwechslungsreiches Arbeitsumfeld, dessen Zukunft sie aktiv mitgestalten können.\n\nAnforderungen:\nSie verfügen über eine Ausbildung als Fachfrau / Fachmann Gesundheit oder Med. Praxisassistent/in und mindestens 1 – 2 Jahre Berufserfahrung. Sie bringen Verständnis für Patientinnen und Patienten in Notfallsituationen mit und schätzen dies als willkommene Herausforderung ihre Kompetenzen in einem dynamischen Arbeitsumfeld zu erweitern. Sie haben Freude an Veränderungen und bringen sich gerne ein, Neues mitzugestalten.\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
-        "en": "Short Stay Unit\n\nStellenantritt: nach Vereinbarung, unbefristet\n\nAufgaben:\nSie sind im Tandem mit einer dipl. Pflegefachperson für die Betreuung und Pflege unserer Patientinnen und Patienten auf der \"Short Stay Unit\" mitverantwortlich. In enger Zusammenarbeit mit dem Arztdienst übernehmen sie die Betreuung vom Eintritt bis zum Austritt innert 24 Stunden. Ihr Aufgabenbereich wird ergänzt durch den Einsatz in der Springerfunktion im \"Fast Track\" (sitzende Behandlungszone) sowie der Übernahme der Austrittskoordination.\n• Wir bieten ihnen ein spannendes und abwechslungsreiches Arbeitsumfeld, dessen Zukunft sie aktiv mitgestalten können.\n\nAnforderungen:\nSie verfügen über eine Ausbildung als Fachfrau / Fachmann Gesundheit oder Med. Praxisassistent/in und mindestens 1 – 2 Jahre Berufserfahrung. Sie bringen Verständnis für Patientinnen und Patienten in Notfallsituationen mit und schätzen dies als willkommene Herausforderung ihre Kompetenzen in einem dynamischen Arbeitsumfeld zu erweitern. Sie haben Freude an Veränderungen und bringen sich gerne ein, Neues mitzugestalten.\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite.",
-        "fr": "Short Stay Unit\n\nStellenantritt: nach Vereinbarung, unbefristet\n\nAufgaben:\nSie sind im Tandem mit einer dipl. Pflegefachperson für die Betreuung und Pflege unserer Patientinnen und Patienten auf der \"Short Stay Unit\" mitverantwortlich. In enger Zusammenarbeit mit dem Arztdienst übernehmen sie die Betreuung vom Eintritt bis zum Austritt innert 24 Stunden. Ihr Aufgabenbereich wird ergänzt durch den Einsatz in der Springerfunktion im \"Fast Track\" (sitzende Behandlungszone) sowie der Übernahme der Austrittskoordination.\n• Wir bieten ihnen ein spannendes und abwechslungsreiches Arbeitsumfeld, dessen Zukunft sie aktiv mitgestalten können.\n\nAnforderungen:\nSie verfügen über eine Ausbildung als Fachfrau / Fachmann Gesundheit oder Med. Praxisassistent/in und mindestens 1 – 2 Jahre Berufserfahrung. Sie bringen Verständnis für Patientinnen und Patienten in Notfallsituationen mit und schätzen dies als willkommene Herausforderung ihre Kompetenzen in einem dynamischen Arbeitsumfeld zu erweitern. Sie haben Freude an Veränderungen und bringen sich gerne ein, Neues mitzugestalten.\n\nHerzlich willkommen im Kantonsspital Aarau (KSA).\nOb im Kantonsspital Aarau, an den Standorten KSA Bahnhof Aarau, KSA Lenzburg oder KSA Frick – wir sind rund um die Uhr für Sie da. Mit unserem breiten Angebot, von der Grundversorgung bis hin zur hochspezialisierten Medizin, stehen wir Ihnen an allen Standorten kompetent und zuverlässig zur Seite."
+        "it": "Unità di soggiorno breve\n\nApertura del lavoro: per accordo, a tempo indeterminato\n\nCompiti:\nSei in tandem con un dipl. Responsabile per la cura e la cura dei nostri pazienti sulla \"Short Stay Unit\". In stretta collaborazione con il servizio medico, si prendono cura dall'ingresso all'uscita entro 24 ore. Le sue responsabilità sono completate dall'uso nella funzione Springer nella \"Fast Track\" (zona di trattamento riscaldata) e dall'assunzione del coordinamento di uscita.\n• Offriamo loro un ambiente di lavoro emozionante e vario il cui futuro possono formarsi attivamente.\n\nRequisiti\nHai una formazione come medico specializzato o Med. Assistente pratico e almeno 1 – 2 anni di esperienza professionale. Portano comprensione ai pazienti in situazioni di emergenza e lo apprezzano come una sfida di benvenuto per espandere le loro competenze in un ambiente di lavoro dinamico. Essi amano il cambiamento e piace partecipare a modellare nuove cose.\n\nBenvenuti all'Ospedale cantonale Aarau (KSA).\nSia nell'Ospedale cantonale Aarau, nelle località KSA Bahnhof Aarau, KSA Lenzburg o KSA Frick – siamo lì per voi tutto il giorno. Con la nostra vasta gamma di servizi, dalla cura di base alla medicina altamente specializzata, siamo competenti e affidabili in tutte le posizioni.",
+        "en": "Short Stay Unit\n\nJob opening: by agreement, indefinitely\n\nTasks:\nYou are in tandem with a dipl. Responsible for the care and care of our patients on the \"Short Stay Unit\". In close cooperation with the medical service, they take care from entry to exit within 24 hours. Her responsibilities are complemented by the use in the Springer function in the \"Fast Track\" (seated treatment zone) and the assumption of the exit coordination.\n• We offer them an exciting and varied working environment whose future they can actively shape.\n\nRequirements\nYou have an education as a specialist health care or Med. Practical assistant and at least 1 – 2 years of professional experience. They bring understanding to patients in emergency situations and appreciate this as a welcome challenge to expand their competences in a dynamic working environment. They enjoy change and like to participate in shaping new things.\n\nWelcome to the Cantonal Hospital Aarau (KSA).\nWhether in the Cantonal Hospital Aarau, at the locations KSA Bahnhof Aarau, KSA Lenzburg or KSA Frick – we are there for you around the clock. With our wide range of services, from basic care to highly specialized medicine, we are competent and reliable at all locations.",
+        "fr": "Unité de court séjour\n\nOuverture d'emploi: par accord, indéfiniment\n\nTâches :\nVous êtes en tandem avec un dipl. Responsable des soins et des soins de nos patients à l'unité de court séjour. En étroite collaboration avec le service médical, ils prennent soin de l'entrée à la sortie dans les 24 heures. Ses responsabilités sont complétées par l'utilisation de la fonction Springer dans la « piste rapide » (zone de traitement assise) et l'hypothèse de la coordination de sortie.\n• Nous leur offrons un environnement de travail passionnant et varié dont ils peuvent façonner activement l'avenir.\n\nExigences\nVous avez une éducation en tant que spécialiste des soins de santé ou Med. Assistant pratique et au moins 1 – 2 ans d'expérience professionnelle. Ils apportent une compréhension aux patients dans les situations d'urgence et apprécient cela comme un défi de bienvenue pour étendre leurs compétences dans un environnement de travail dynamique. Ils apprécient le changement et aiment participer à façonner de nouvelles choses.\n\nBienvenue à l'hôpital cantonal Aarau (KSA).\nQue ce soit à l'hôpital cantonal Aarau, aux emplacements KSA Bahnhof Aarau, KSA Lenzburg ou KSA Frick – nous sommes là pour vous 24h/24. Avec notre large gamme de services, des soins de base à la médecine hautement spécialisée, nous sommes compétents et fiables à tous les endroits."
       },
       "location": "Aarau",
       "canton": "AG",
@@ -9835,13 +9838,25 @@
         "de": []
       },
       "department": "Kantonsspital Aarau AG",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "fachfrau-fachmann-gesundheit-oder-medizinische-r-praxisassistent-in-efz-ksa-ch",
+          "fachfrau-fachmann-gesundheit-o-medizinische-r-praxisassistent-in-cfc-kantonsspital-aarau-ksa-aarau"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-o-medizinische-r-praxisassistent-in-cfc-kantonsspital-aarau-ksa-aarau",
           "fachfrau-fachmann-gesundheit-oder-medizinische-r-praxisassistent-in-efz-ksa-ch"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-o-medizinische-r-praxisassistent-in-cfc-kantonsspital-aarau-ksa-aarau",
+          "fachfrau-fachmann-gesundheit-oder-medizinische-r-praxisassistent-in-efz-ksa-ch"
+        ],
+        "de": [
+          "fachfrau-fachmann-gesundheit-o-medizinische-r-praxisassistent-in-cfc-kantonsspital-aarau-ksa-aarau"
         ]
       },
       "previousSlugs": [
+        "fachfrau-fachmann-gesundheit-o-medizinische-r-praxisassistent-in-cfc-kantonsspital-aarau-ksa-aarau",
         "fachfrau-fachmann-gesundheit-oder-medizinische-r-praxisassistent-in-efz-ksa-ch"
       ],
       "salaryMin": 87500,

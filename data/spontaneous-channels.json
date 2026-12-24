@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "count": 41,
+  "count": 42,
   "channels": [
     {
       "employerKey": "afry",
@@ -375,6 +375,21 @@
       "evidence": "feed",
       "lastSeenAt": "2026-12-19T21:19:01.218Z",
       "lastVerifiedAt": "2026-12-20T11:16:23.429Z",
+      "status": "active"
+    },
+    {
+      "employerKey": "lindt-sprungli",
+      "companyKey": "lindt-spruengli",
+      "company": "Lindt & Sprüngli",
+      "url": "https://lindtspruengli.wd103.myworkdayjobs.com/LindtSpruengliGroupCareers/job/Kilchberg-Switzerland/Spontaneous-Application_JR102189",
+      "canton": "",
+      "location": "Kilchberg",
+      "titleLang": "en",
+      "sourceCrawler": "lindt-spruengli",
+      "firstSeenAt": "2026-12-18T23:47:23.831Z",
+      "evidence": "page",
+      "lastSeenAt": "2026-12-18T23:47:23.831Z",
+      "lastVerifiedAt": "2026-12-24T12:51:53.551Z",
       "status": "active"
     },
     {

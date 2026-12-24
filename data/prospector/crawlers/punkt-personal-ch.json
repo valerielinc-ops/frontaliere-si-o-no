@@ -1,0 +1,31 @@
+{
+  "companyKey": "punkt-personal-ch",
+  "companyName": "punkt personal AG",
+  "companyHost": "punkt-personal.ch",
+  "verifiedEmployerDomain": "punkt-personal.ch",
+  "platform": "",
+  "mode": "free-text",
+  "seedUrls": [
+    "https://www.punkt-personal.ch/stellensuche.php"
+  ],
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": false,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "Speditionskaufmann/ -frau Reederei Export"
+  ],
+  "canton": "BL",
+  "freeTextContractVersion": 1,
+  "sourceLocation": {
+    "location": "Liestal",
+    "addressLocality": "Liestal",
+    "addressRegion": "BL",
+    "addressCountry": "CH",
+    "postalCode": "4410"
+  },
+  "permanentApplications": [],
+  "sourceLang": "de",
+  "learnedAt": "2026-12-24T14:35:41.116Z",
+  "candidateKey": "punkt-personal@liestal"
+}
