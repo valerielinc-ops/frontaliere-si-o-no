@@ -8064,17 +8064,17 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-frontaliere-spese-sanitarie-rimborsabili': {
-    title: 'Frontaliere: spese sanitarie rimborsabili in Italia e limiti',
-    description: 'Guida pratica alle spese sanitarie rimborsabili in Italia per frontalieri che lavorano in Svizzera. Limiti, procedure e documenti.',
-    keywords: 'frontalieri, ticino, svizzera, italia, spese, sanitarie, rimborsabili, limiti',
-    ogTitle: 'Frontaliere: spese sanitarie rimborsabili Italia e limiti',
-    ogDescription: 'Quali spese sanitarie sostenute in Svizzera sono rimborsabili in Italia per frontalieri, limiti e procedure.',
+    title: 'Spese sanitarie in Svizzera: detrazione e copertura dall’Italia',
+    description: 'Cure pagate in Svizzera: la detrazione IRPEF del 19% oltre 129,11 euro e quando intervengono servizio sanitario italiano o LAMal.',
+    keywords: 'frontalieri, ticino, svizzera, italia, spese, sanitarie, detrazione, assicurazione',
+    ogTitle: 'Spese sanitarie in Svizzera: detrazione e copertura dall’Italia',
+    ogDescription: 'Cure pagate in Svizzera: la detrazione IRPEF del 19% oltre 129,11 euro e quando intervengono servizio sanitario italiano o LAMal.',
     canonicalPath: '/articoli-svizzera/frontaliere-spese-sanitarie-rimborsabili/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Frontaliere: spese sanitarie rimborsabili in Italia e limiti",
-      "description": "Guida pratica alle spese sanitarie rimborsabili in Italia per frontalieri che lavorano in Svizzera. Limiti, procedure e documenti.",
+      "headline": "Spese sanitarie in Svizzera: detrazione e copertura dall’Italia",
+      "description": "Cure pagate in Svizzera: la detrazione IRPEF del 19% oltre 129,11 euro e quando intervengono servizio sanitario italiano o LAMal.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -8088,7 +8088,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Documenti sanitari frontalieri tra Svizzera e Italia su una scrivania."
       },
       "datePublished": "2026-06-27T21:23:21+00:00",
-      "dateModified": "2026-06-27T21:23:21+00:00",
+      "dateModified": "2026-12-24T00:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
