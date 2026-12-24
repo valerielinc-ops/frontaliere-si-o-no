@@ -5,7 +5,7 @@ import { useTranslation } from '@/services/i18n';
 
 const UnemploymentComparison: React.FC = () => {
  const { locale } = useTranslation();
- return <ComparisonBlocks blocks={renderUnemploymentComparison(UNEMPLOYMENT_COMPARISON_PATH, locale)} />;
+ return <ComparisonBlocks tableId="unemployment-comparison" blocks={renderUnemploymentComparison(UNEMPLOYMENT_COMPARISON_PATH, locale)} />;
 };
 
 export default UnemploymentComparison;

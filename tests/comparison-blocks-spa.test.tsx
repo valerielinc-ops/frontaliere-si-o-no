@@ -1,6 +1,7 @@
 /**
- * React sostituisce l'HTML servito: i tre confronti (permesso G/B, disoccupazione,
- * treno/auto) devono restare a schermo con gli stessi verdetti e le stesse tabelle.
+ * I tre confronti (permesso G/B, disoccupazione, treno/auto) stanno a schermo una volta
+ * sola: nel testo della pagina servita per chi arriva da fuori, disegnati dalla SPA con
+ * gli stessi verdetti e le stesse tabelle dopo una navigazione interna.
  */
 import React, { Suspense } from 'react';
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
@@ -8,14 +9,16 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, render, waitFor } from '@testing-library/react';
+import { StaticPageBody, StaticPageFrameProvider } from '@/components/shared/StaticPageFrame';
 import FrontierGuide from '@/components/guide/FrontierGuide';
 import PermitCompare from '@/components/guide/PermitCompare';
 import TransportCalculator from '@/components/vita/TransportCalculator';
 import { renderPermitComparison, PERMIT_COMPARISON_PATH } from '@/build-plugins/comparisons/permitComparison';
-import { readCarFuel, renderTransportComparison, TRANSPORT_CAR_FUEL_ID, transportCarFuelPlugin } from '@/build-plugins/comparisons/transportCarFuel';
+import { renderTransportComparison } from '@/build-plugins/comparisons/transportCarFuel';
 import { TRANSPORT_COMPARISON_PATH } from '@/build-plugins/comparisons/transportComparison';
 import { renderUnemploymentComparison, UNEMPLOYMENT_COMPARISON_PATH } from '@/build-plugins/comparisons/unemploymentComparison';
 import { NASPI_2026 } from '@/services/calculationService';
+import type { StaticPageFrame } from '@/services/staticPageFrame';
 
 type Locale = 'it' | 'en' | 'de' | 'fr';
 const LOCALES: readonly Locale[] = ['it', 'en', 'de', 'fr'];
@@ -26,7 +29,7 @@ const DATASET = vi.hoisted(() => ({
 }));
 const state = vi.hoisted(() => ({ locale: 'it' }));
 
-vi.mock('virtual:transport-car-fuel', async () => {
+vi.mock('@/services/transportCarFuel', async () => {
   const { carFuelFromDataset } = await import('@/build-plugins/comparisons/transportComparison');
   return { default: carFuelFromDataset(DATASET) };
 });
@@ -81,29 +84,32 @@ describe.each(CASES)('confronto nella SPA: $name', ({ tableId, element, served }
     expect(shown.innerHTML).toBe(expected.innerHTML);
     expect(container.querySelectorAll(`#${tableId}`)).toHaveLength(1);
   });
-});
 
-describe('prezzo della benzina per la SPA', () => {
-  it('il modulo della build contiene le cifre della pagina servita', () => {
-    withDataset((rootDir) => {
-      const plugin = transportCarFuelPlugin(rootDir) as unknown as {
-        resolveId: (id: string) => string | null;
-        load: (id: string) => string | null;
-      };
-      const code = plugin.load(plugin.resolveId(TRANSPORT_CAR_FUEL_ID)!)!;
-      expect(JSON.parse(code.replace(/^export default |;\n$/g, ''))).toEqual(readCarFuel(rootDir));
-      expect(readCarFuel(rootDir)).not.toBeNull();
-      expect(plugin.resolveId('altro')).toBeNull();
-      expect(plugin.load('altro')).toBeNull();
-    });
+  /** Pagina aperta da fuori: `StaticPageBody` conserva il testo servito sotto lo strumento. */
+  const openServedPage = (html: string) => {
+    state.locale = 'it';
+    const copy = document.createElement('article');
+    copy.innerHTML = html;
+    const body = { nodes: [copy], className: '' };
+    const frame: StaticPageFrame = { kind: 'tool', paths: [], heading: null, view: null, body, bodyAfterView: body };
+    return render(
+      <StaticPageFrameProvider value={frame}>
+        <Suspense fallback={<p id="in-attesa" />}>{element}<StaticPageBody /></Suspense>
+      </StaticPageFrameProvider>,
+    );
+  };
+
+  it('pagina servita con la tabella: la SPA non la ripete', async () => {
+    const { container } = openServedPage(served('it').join(''));
+    await waitFor(() => expect(container.querySelector('[data-static-page="body"]')).not.toBeNull());
+    expect(container.querySelector('#in-attesa')).toBeNull();
+    expect(container.querySelectorAll(`#${tableId}`)).toHaveLength(1);
+    expect(container.querySelector(`#${tableId}`)!.closest('[data-static-page="body"]')).not.toBeNull();
   });
 
-  it('senza dataset il modulo vale null e la build prosegue', () => {
-    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
-    const plugin = transportCarFuelPlugin(path.join(tmpdir(), 'cartella-che-non-esiste')) as unknown as { load: (id: string) => string | null };
-    expect(plugin.load(`\0${TRANSPORT_CAR_FUEL_ID}`)).toBe('export default null;\n');
-    expect(warn).toHaveBeenCalledOnce();
-    warn.mockRestore();
+  it('pagina servita da una copia senza la tabella: la disegna la SPA', async () => {
+    const { container } = openServedPage('<p>testo</p>');
+    await waitFor(() => expect(container.querySelectorAll(`#${tableId}`)).toHaveLength(1));
   });
 });
 

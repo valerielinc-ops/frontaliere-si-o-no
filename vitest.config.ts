@@ -298,7 +298,6 @@ export default defineConfig({
  // specifier would fail import analysis in every test that pulls in
  // services/seoService.ts. The stub is an empty map, which routes lookups down
  // seoService's load-all fallback (pre-sharding behaviour).
- 'virtual:transport-car-fuel': path.resolve(__dirname, 'tests/stubs/transport-car-fuel.ts'),
  'virtual:seo-blog-shard-index': path.resolve(__dirname, 'tests/stubs/seo-blog-shard-index.ts'),
  },
  // `functions/src/*.js` has its own nested node_modules (separate deploy

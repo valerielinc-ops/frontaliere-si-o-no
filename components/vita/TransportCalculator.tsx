@@ -8,7 +8,7 @@ import { Analytics } from '@/services/analytics';
 import PartnerRecommendations from '@/components/shared/PartnerRecommendations';
 import ComparisonBlocks from '@/components/shared/ComparisonBlocks';
 import { renderTransportComparisonBlocks } from '@/build-plugins/comparisons/transportComparison';
-import carFuel from 'virtual:transport-car-fuel';
+import carFuel from '@/services/transportCarFuel';
 
 interface TransportOption {
  type: 'car-benzina' | 'car-diesel' | 'car-electric' | 'train' | 'ebike';
@@ -177,7 +177,7 @@ const TransportCalculator: React.FC = () => {
  return (
  <div className="space-y-6 pb-8">
  {/* Prima del calcolatore: il verdetto usa il listino, non le stime qui sotto. */}
- <ComparisonBlocks blocks={renderTransportComparisonBlocks(locale, carFuel)} />
+ <ComparisonBlocks tableId="transport-comparison" blocks={renderTransportComparisonBlocks(locale, carFuel)} />
 
  {/* Experimental Warning Banner */}
  <div className="bg-warning-subtle border-2 border-warning-border rounded-xl p-4">

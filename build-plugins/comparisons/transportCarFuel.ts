@@ -13,11 +13,10 @@ import {
 /**
  * Benzina del confronto treno / auto letta da `data/fuel-prices.json`, per la pagina
  * emessa e per la SPA. Il dataset pesa oltre 7 MB: il browser riceve solo queste
- * cinque cifre, con un modulo virtuale scritto dalla stessa build. Così la SPA mostra
- * il prezzo della pagina servita e non un secondo prezzo.
+ * cinque cifre, che la build scrive al posto di `services/transportCarFuel.ts`. Così la
+ * SPA mostra il prezzo della pagina servita e non un secondo prezzo.
  */
-export const TRANSPORT_CAR_FUEL_ID = 'virtual:transport-car-fuel';
-const RESOLVED_ID = `\0${TRANSPORT_CAR_FUEL_ID}`;
+export const TRANSPORT_CAR_FUEL_MODULE = 'services/transportCarFuel.ts';
 
 export function readCarFuel(rootDir: string): CarFuel | null {
   try {
@@ -38,7 +37,9 @@ export function renderTransportComparison(italianPath: string, locale: Compariso
 export function transportCarFuelPlugin(rootDir: string): Plugin {
   return {
     name: 'transport-car-fuel',
-    resolveId: (id) => (id === TRANSPORT_CAR_FUEL_ID ? RESOLVED_ID : null),
-    load: (id) => (id === RESOLVED_ID ? `export default ${JSON.stringify(readCarFuel(rootDir))};\n` : null),
+    enforce: 'pre',
+    load: (id) => (id.split('?')[0].endsWith(`/${TRANSPORT_CAR_FUEL_MODULE}`)
+      ? `export default ${JSON.stringify(readCarFuel(rootDir))};\n`
+      : null),
   };
 }

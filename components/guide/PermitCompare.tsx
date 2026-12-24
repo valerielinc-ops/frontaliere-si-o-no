@@ -473,7 +473,7 @@ export default function PermitCompare({ userProfile }: { userProfile?: UserProfi
  </p>
  </div>
 
- <ComparisonBlocks blocks={comparison} />
+ <ComparisonBlocks tableId="permit-net-comparison" blocks={comparison} />
 
  <div className="grid lg:grid-cols-5 gap-6">
  {/* Inputs */}

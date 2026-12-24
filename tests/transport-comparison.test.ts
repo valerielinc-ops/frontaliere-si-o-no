@@ -1,12 +1,20 @@
-import { readFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import { build } from 'esbuild';
-import { describe, expect, it } from 'vitest';
+import { build as viteBuild } from 'vite';
+import { describe, expect, it, vi } from 'vitest';
 import {
   carFuelFromDataset,
   fuelVersusAnnualPass,
   renderTransportComparisonBlocks,
 } from '../build-plugins/comparisons/transportComparison';
-import { renderTransportComparison } from '../build-plugins/comparisons/transportCarFuel';
+import {
+  readCarFuel,
+  renderTransportComparison,
+  TRANSPORT_CAR_FUEL_MODULE,
+  transportCarFuelPlugin,
+} from '../build-plugins/comparisons/transportCarFuel';
 import { ARCOBALENO_LUGANO_COMO } from '../services/arcobalenoFares';
 import { formatInteger } from '../services/seo/simulationFaq';
 import { emitStaticPages } from './utils/emitStaticPages';
@@ -86,5 +94,43 @@ describe('confronto treno / auto Como–Lugano', () => {
       bundle: true, write: false, metafile: true, platform: 'browser', format: 'esm', logLevel: 'silent',
     });
     expect(Object.keys(bundle.metafile.inputs).filter((file) => /^node:|fuel-prices/.test(file))).toEqual([]);
+  });
+});
+
+describe('prezzo della benzina per la SPA', () => {
+  /** Una build vera di Vite sul modulo del sito: prova che il plugin lo sostituisce. */
+  async function builtModule(rootDir: string): Promise<string> {
+    const result = await viteBuild({
+      configFile: false,
+      logLevel: 'silent',
+      root: path.resolve(import.meta.dirname, '..'),
+      publicDir: false,
+      plugins: [transportCarFuelPlugin(rootDir)],
+      build: { write: false, minify: false, lib: { entry: TRANSPORT_CAR_FUEL_MODULE, formats: ['es'] } },
+    });
+    return ([result].flat()[0] as { output: { code: string }[] }).output[0].code;
+  }
+
+  it('la build scrive nel modulo le cifre della pagina servita', async () => {
+    const rootDir = mkdtempSync(path.join(tmpdir(), 'transport-fuel-'));
+    try {
+      mkdirSync(path.join(rootDir, 'data'));
+      writeFileSync(path.join(rootDir, 'data', 'fuel-prices.json'), JSON.stringify(dataset(1.9)));
+      const fuel = readCarFuel(rootDir);
+      expect(fuel).not.toBeNull();
+      const { default: built } = await import(/* @vite-ignore */ `data:text/javascript,${encodeURIComponent(await builtModule(rootDir))}`);
+      expect(built).toEqual(fuel);
+    } finally {
+      rmSync(rootDir, { recursive: true, force: true });
+    }
+  });
+
+  it('senza dataset il modulo vale null e la build prosegue', () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const { load } = transportCarFuelPlugin(path.join(tmpdir(), 'cartella-che-non-esiste')) as unknown as { load: (id: string) => string | null };
+    expect(load(`/repo/${TRANSPORT_CAR_FUEL_MODULE}`)).toBe('export default null;\n');
+    expect(load('/repo/services/altro.ts')).toBeNull();
+    expect(warn).toHaveBeenCalledOnce();
+    warn.mockRestore();
   });
 });
