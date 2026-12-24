@@ -205,7 +205,7 @@ const round100 = (n: number): number => Math.round(n / 100) * 100;
 const round10 = (n: number): number => Math.round(n / 10) * 10;
 
 /** Netto annuo in CHF di un single senza figli entro 20 km, all'età e nel regime indicati. */
-function singleNetAnnualCHF(ral: number, age: number, frontierWorkerType: 'NEW' | 'OLD'): number {
+export function singleNetAnnualCHF(ral: number, age: number, frontierWorkerType: 'NEW' | 'OLD'): number {
   return calculateSimulation({
     ...DEFAULT_INPUTS,
     annualIncomeCHF: ral,
@@ -954,32 +954,31 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
 
   'quanto-guadagneresti-in-svizzera': {
     it: {
-      eyebrow: 'Quiz fiscale settimanale',
-      tagline: '5 domande, 8 minuti: testa quanto sai davvero su tasse, contributi e franchigia.',
+      eyebrow: 'Quiz stipendio',
+      tagline: 'Tre domande su settore, esperienza e provincia per un\'idea del lordo mensile in Ticino.',
       tiles: [
-        { label: 'Domande', value: '5 / 5', tone: 'accent' },
-        { label: 'Aree coperte', value: '4 temi', tone: 'success' },
-        { label: 'Durata', value: '6-8 min', tone: 'neutral' },
-        { label: 'Pool totale', value: '20 quiz', tone: 'warning' },
+        { label: 'Domande', value: '3', tone: 'accent' },
+        { label: 'Settori', value: '12', tone: 'success' },
+        { label: 'Livelli di esperienza', value: '4', tone: 'neutral' },
+        { label: 'Province', value: '7', tone: 'neutral' },
       ],
-      advice: 'Il quiz è anche didattico: ogni risposta sbagliata sblocca una spiegazione con riferimento normativo. Usalo prima di una trattativa salariale.',
-      ctaPrimary: { label: 'Inizia il quiz', href: '/calcola-stipendio/' },
-      ctaSecondary: { label: 'Vai al simulatore', href: '/calcola-stipendio/' },
+      advice: 'Il risultato mostra il lordo del settore e il netto da nuovo e da vecchio frontaliere, calcolato come nel calcolatore. Per la tua situazione inserisci i tuoi dati.',
+      ctaPrimary: { label: 'Calcola il netto dal lordo', href: '/calcola-stipendio/' },
+      ctaSecondary: { label: 'Vedi le offerte di lavoro', href: JOBS_HREF.it },
       table: {
-        caption: 'Aree coperte dal pool di 20 domande',
-        headers: ['Area', 'Esempi di domanda', 'Quiz nel pool'],
+        caption: 'Cosa chiede il quiz',
+        headers: ['Passo', 'Domanda', 'Scelte'],
         rows: [
-          { cells: ['Fiscalità CH', 'Aliquote fonte tabella A/B/C', '5'] },
-          { cells: ['Fiscalità IT', 'Franchigia 10.000 EUR e credito d’imposta', '5'], emphasized: true },
-          { cells: ['Contributi', 'AVS 5,3% · LPP per età', '5'] },
-          { cells: ['Permessi & LAMal', 'Permesso G vs B · diritto opzione', '5'] },
+          { cells: ['1', 'In quale settore lavori?', '12 settori'] },
+          { cells: ['2', 'Quanta esperienza hai?', 'da junior a oltre 10 anni'] },
+          { cells: ['3', 'Da quale provincia parti?', 'Como, Varese, Verbano-Cusio-Ossola, Sondrio, Milano, Lecco, Novara'] },
         ],
-        footnote: 'Le domande ruotano trimestralmente per riflettere aggiornamenti normativi.',
+        footnote: 'Lordo: USTAT, Rilevazione della struttura dei salari 2024, settore privato in Ticino. Netto: persona sola senza figli, 30 anni, Comune entro 20 km.',
       },
       faqs: [
-        { q: 'Il quiz è gratuito?', a: 'Sì, completamente. Nessuna registrazione richiesta per provarlo.' },
-        { q: 'Cosa succede se sbaglio?', a: 'Ogni risposta sbagliata mostra la spiegazione passo-passo e il riferimento normativo. È pensato per imparare.' },
-        { q: 'Posso rifarlo?', a: 'Sì: ogni settimana vengono estratte 5 domande nuove dal pool di 20.' },
+        { q: 'Il quiz è gratuito?', a: 'Sì, senza registrazione.' },
+        { q: 'Il risultato è il mio netto?', a: 'È una stima per una persona sola senza figli di 30 anni, da nuovo e da vecchio frontaliere. Con stato civile, figli o età diversi il netto cambia: usa il calcolatore.' },
+        { q: 'Gli stipendi sono dati ufficiali?', a: 'Sì: quartili e mediana vengono dalla rilevazione USTAT 2024. La rilevazione non distingue gli anni di esperienza: il punto scelto per ogni livello è una nostra convenzione, dichiarata nel risultato.' },
       ],
     },
     en: {

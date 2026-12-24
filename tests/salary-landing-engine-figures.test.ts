@@ -2,6 +2,7 @@
  * Le cifre degli hub e delle pagine «stipendio netto» vengono dal calcolatore:
  * contributi sul lordo, costo dell'età, netto di un bonus.
  */
+import { readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { buildSalaryLandingBody } from '@/build-plugins/shared/salaryLandingShell';
 import { DEFAULT_INPUTS } from '@/constants';
@@ -49,9 +50,71 @@ describe('hub e pagine «stipendio netto»: nessuna cifra che il calcolatore sme
     expect(html).not.toMatch(/quasi residente|nessuna trattenuta|deducibile\)/);
   });
 
+  it('il quiz stipendio descrive le tre domande del componente, non un quiz fiscale', () => {
+    const html = page('/calcola-stipendio/quanto-guadagneresti-in-svizzera');
+    expect(html).toContain('In quale settore lavori?');
+    expect(html).not.toMatch(/20 domande|pool di 20|Quiz fiscale|franchigia/);
+  });
+
   it('il costo dell’età è la differenza tra 30 e 55 anni allo stesso lordo', () => {
     const gap = swissGrouping(round100(net(80000, 30, 'NEW') - net(80000, 55, 'NEW')));
     expect(page('/calcola-stipendio/confronta-retribuzione-ral')).toContain(`circa CHF ${gap} l'anno in meno`);
     expect(page('/calcola-stipendio/stipendio-netto-80000-chf-nuovo-frontaliere-2026')).toContain(`circa CHF ${gap} più basso`);
+  });
+});
+
+describe('FAQ con un netto scritto: le cifre sono quelle del calcolatore', () => {
+  const pages = readFileSync('services/seo/seo-pages.ts', 'utf8');
+  const translations = readFileSync('services/seo/faq-translations.ts', 'utf8');
+  const profile = (ral: number, frontierWorkerType: 'NEW' | 'OLD' = 'NEW') => calculateSimulation({
+    ...DEFAULT_INPUTS, annualIncomeCHF: ral, frontierWorkerType, expensesIT: [], expensesCH: [], ticinoWithholdingTaxYear: 2026,
+  });
+  const chf = (value: number, separator: string) => `CHF ${String(value).replace(/\B(?=(\d{3})+$)/g, separator)}`;
+  const answerIt = (question: string) => {
+    const at = pages.indexOf(question);
+    return pages.slice(at, pages.indexOf('\n', pages.indexOf('text', at)));
+  };
+  const answerIn = (question: string, locale: 'en' | 'de' | 'fr') => {
+    const at = translations.indexOf(`"${question}": {`);
+    const start = translations.indexOf(`${locale}: {`, at);
+    return translations.slice(start, translations.indexOf('\n', translations.indexOf('a: "', start)));
+  };
+  const SEPARATORS = { en: ',', de: '.', fr: ' ' } as const;
+  const LOCALES = ['en', 'de', 'fr'] as const;
+
+  it('guadagno medio: netto a 60.000 e 80.000 lordi', () => {
+    const question = 'Quanto guadagna in media un frontaliere in Ticino?';
+    const figures = [60000, 80000].map((ral) => round100(profile(ral).itResident.netIncomeAnnual));
+    for (const value of figures) expect(answerIt(question)).toContain(chf(value, '.'));
+    for (const locale of LOCALES) for (const value of figures) expect(answerIn(question, locale)).toContain(chf(value, SEPARATORS[locale]));
+  });
+
+  it('frontaliere o residente: differenza di netto a 40.000, 60.000 e 80.000', () => {
+    const question = 'Quanto si risparmia vivendo in Italia e lavorando in Svizzera?';
+    const gaps = [40000, 60000, 80000].map((ral) => {
+      const result = profile(ral);
+      return result.itResident.netIncomeAnnual - result.chResident.netIncomeAnnual;
+    });
+    expect(gaps.map(Math.sign)).toEqual([1, -1, -1]);
+    for (const gap of gaps) {
+      const value = round100(Math.abs(gap));
+      expect(answerIt(question)).toContain(chf(value, '.'));
+      for (const locale of LOCALES) expect(answerIn(question, locale)).toContain(chf(value, SEPARATORS[locale]));
+    }
+  });
+
+  it('confronto Italia–Svizzera: netto mensile a 70.000 nei due regimi', () => {
+    const question = 'Come si confronta il netto tra Italia e Svizzera?';
+    for (const regime of ['NEW', 'OLD'] as const) {
+      const value = round100(profile(70000, regime).itResident.netIncomeAnnual / 12);
+      expect(answerIt(question)).toContain(chf(value, '.'));
+      for (const locale of LOCALES) expect(answerIn(question, locale)).toContain(chf(value, SEPARATORS[locale]));
+    }
+  });
+
+  it('nessuna delle forbici senza base torna nelle FAQ', () => {
+    for (const source of [pages, translations]) {
+      expect(source).not.toMatch(/1\.500–2\.200 €|1.500–2.200 per month|25–35 ?% h|25–35% higher|75-82% del|CHF 65.000 netto|CHF 65,000 net|12% e il 22% del lordo/);
+    }
   });
 });

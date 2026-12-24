@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { JSDOM } from 'jsdom';
@@ -80,11 +81,21 @@ describe('prezzo dell’abbonamento transfrontaliero', () => {
     const route = '/compara-servizi/confronta-offerte-lavoro/';
     const html = (await emitStaticPages(route, [route]))[route];
     expect(html).toContain('Arcobaleno Como-Mendrisio CHF 765,');
-    // 70.400 − 765 − 4.620 e 70.400 − 4.200 € − 1.800 − 15.400, arrotondati a 100.
-    expect(html).toContain('~CHF 65.000/anno');
-    expect(html).toContain('~CHF 49.300/anno');
+    // Netto del calcolatore (vecchio frontaliere, 30 anni): 69.600 − 765 − 4.620 e 69.600 − 4.200 € − 1.800 − 15.400.
+    expect(html).toContain('circa CHF 69.600/anno');
+    expect(html).toContain('circa CHF 53.900');
+    expect(html).toContain('~CHF 64.200/anno');
+    expect(html).toContain('~CHF 48.500/anno');
     expect(html).toContain('CHF 15.700 in più');
     expect(html).not.toMatch(/CHF 1\.450|64\.300/);
+  }, 120_000);
+
+  it('descrive il quiz fiscale com’è: tante domande quante ne ha l’archivio, senza revisori inventati', async () => {
+    const route = '/tasse-e-pensione/quiz-fiscale/';
+    const html = (await emitStaticPages(route, [route]))[route];
+    const pool = readFileSync('components/fisco/WeeklyQuiz.tsx', 'utf8').match(/questionKey: 'quiz\.q\./g)!.length;
+    expect(html).toContain(`da un insieme di ${pool}`);
+    expect(html).not.toMatch(/consulenti specializzati|20 domande|Esperto Fiscale Frontaliere|tabella A0N/);
   }, 120_000);
 
   it('usa il listino nella pagina del costo dell’auto e non inventa le altre tratte', async () => {
