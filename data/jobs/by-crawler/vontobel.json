@@ -1,7 +1,7 @@
 {
   "crawlerKey": "vontobel",
-  "assembledAt": "2026-12-23T23:25:22.308Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T11:09:42.089Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "vontobel-7604724ba14b",
@@ -35,7 +35,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Bleicherweg-21/AML-Application-Engineer_9480",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:17.116Z",
+      "crawledAt": "2026-12-24T11:09:34.029Z",
       "addressLocality": "Zürich / Bleicherweg 21",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -69,23 +69,23 @@
         ]
       },
       "firstSeenAt": "2026-10-07T21:52:01.173Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Bleicherweg 21",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:25:17.116Z",
+      "validThrough": "2027-01-23T11:09:34.029Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,7 +120,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Bleicherweg-21/Avaloq---ACPR-Platform-Engineer--80-100--_9268-2",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:16.726Z",
+      "crawledAt": "2026-12-24T11:09:33.620Z",
       "addressLocality": "Zürich / Bleicherweg 21",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -154,25 +154,24 @@
         ]
       },
       "firstSeenAt": "2026-08-11T10:28:20.974Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Bleicherweg 21",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T23:25:16.726Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 1
+      "validThrough": "2027-01-28T11:09:33.620Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "vontobel-24fbd47466cf",
@@ -206,7 +205,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Genferstrasse-27/Senior-RFP-Specialist--100--_9539-2",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:16.355Z",
+      "crawledAt": "2026-12-24T11:09:33.235Z",
       "addressLocality": "Zürich / Genferstrasse 27",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -240,23 +239,23 @@
         ]
       },
       "firstSeenAt": "2026-11-02T21:56:35.471Z",
-      "salaryMin": 189000,
-      "salaryMax": 331500,
+      "salaryMin": 176500,
+      "salaryMax": 375000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 189000,
-          "maxValue": 331500,
+          "minValue": 176500,
+          "maxValue": 375000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Genferstrasse 27",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T23:25:16.355Z",
+      "validThrough": "2027-01-31T11:09:33.235Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -290,7 +289,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Splgenstrasse-5/Team-Lead-Software-Engineer-for-Process-Platforms_9545-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:15.990Z",
+      "crawledAt": "2026-12-24T11:09:32.861Z",
       "addressLocality": "Zürich / Splügenstrasse 5",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -324,23 +323,23 @@
         ]
       },
       "firstSeenAt": "2026-11-03T09:45:41.615Z",
-      "salaryMin": 113500,
-      "salaryMax": 172000,
+      "salaryMin": 138000,
+      "salaryMax": 202000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113500,
-          "maxValue": 172000,
+          "minValue": 138000,
+          "maxValue": 202000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Splügenstrasse 5",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T23:25:15.990Z",
+      "validThrough": "2027-02-01T11:09:32.861Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -375,7 +374,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Splgenstrasse-5/AI-Security-Engineer_9151-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:15.626Z",
+      "crawledAt": "2026-12-24T11:09:32.496Z",
       "addressLocality": "Zürich / Splügenstrasse 5",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -409,23 +408,23 @@
         ]
       },
       "firstSeenAt": "2026-09-24T00:09:50.412Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Splügenstrasse 5",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T23:25:15.626Z",
+      "validThrough": "2027-02-08T11:09:32.496Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -460,7 +459,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Gotthardstrasse-43/Investment-Advisor_9608-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:15.259Z",
+      "crawledAt": "2026-12-24T11:09:32.102Z",
       "addressLocality": "Zürich / Gotthardstrasse 43",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -497,23 +496,23 @@
         "investment-advisor-vontobel-ch"
       ],
       "firstSeenAt": "2026-11-13T09:37:47.100Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Gotthardstrasse 43",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T23:25:15.259Z",
+      "validThrough": "2027-02-11T11:09:32.102Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -548,7 +547,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Gotthardstrasse-44/Relationship-Manager-EAM_9612-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:14.887Z",
+      "crawledAt": "2026-12-24T11:09:31.728Z",
       "addressLocality": "Zürich / Gotthardstrasse 44",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -584,23 +583,23 @@
         ]
       },
       "firstSeenAt": "2026-10-19T09:59:21.259Z",
-      "salaryMin": 189000,
-      "salaryMax": 331500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 189000,
-          "maxValue": 331500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Gotthardstrasse 44",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T23:25:14.887Z",
+      "validThrough": "2027-02-14T11:09:31.728Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -635,7 +634,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Gotthardstrasse-44/Junior-Compliance-Officer-Digital-Assets-Crypto--100--_9646-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:14.514Z",
+      "crawledAt": "2026-12-24T11:09:31.352Z",
       "addressLocality": "Zürich / Gotthardstrasse 44",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -682,7 +681,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich / Gotthardstrasse 44",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T23:25:14.514Z",
+      "validThrough": "2027-02-16T11:09:31.352Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -717,7 +716,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Gotthardstrasse-43/Strategic-Business-Development-Key-Clients---Family-Offices_9252-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:14.149Z",
+      "crawledAt": "2026-12-24T11:09:30.980Z",
       "addressLocality": "Zürich / Gotthardstrasse 43",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -758,23 +757,23 @@
         ]
       },
       "firstSeenAt": "2026-07-23T22:12:52.485Z",
-      "salaryMin": 83000,
-      "salaryMax": 127500,
+      "salaryMin": 84000,
+      "salaryMax": 131000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127500,
+          "minValue": 84000,
+          "maxValue": 131000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Gotthardstrasse 43",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:25:14.149Z",
+      "validThrough": "2027-01-23T11:09:30.980Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -808,7 +807,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Genferstrasse-27/Business-Management-Specialist--DACH-business--100--_9361-2",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:13.784Z",
+      "crawledAt": "2026-12-24T11:09:30.592Z",
       "addressLocality": "Zürich / Genferstrasse 27",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -842,23 +841,23 @@
         ]
       },
       "firstSeenAt": "2026-08-31T17:19:50.193Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Genferstrasse 27",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T23:25:13.784Z",
+      "validThrough": "2027-02-21T11:09:30.592Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -892,7 +891,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Bleicherweg-21/Quantitative-Risk-Specialist--Temporary---8-months-_9640",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:13.410Z",
+      "crawledAt": "2026-12-24T11:09:30.219Z",
       "addressLocality": "Zürich / Bleicherweg 21",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -926,23 +925,23 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:37:12.285Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Bleicherweg 21",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T23:25:13.410Z",
+      "validThrough": "2027-02-22T11:09:30.219Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -976,7 +975,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Bleicherweg-21/Senior-Business-Engineer---Quality---Rollout-Management-Digital-Client-Channels--80-100--_8362-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:13.040Z",
+      "crawledAt": "2026-12-24T11:09:29.852Z",
       "addressLocality": "Zürich / Bleicherweg 21",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1010,23 +1009,23 @@
         ]
       },
       "firstSeenAt": "2026-09-24T00:09:48.982Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Bleicherweg 21",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:25:13.040Z",
+      "validThrough": "2027-01-23T11:09:29.852Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1060,7 +1059,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Splgenstrasse-5/Senior-Account-Manager_9580-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:12.674Z",
+      "crawledAt": "2026-12-24T11:09:29.483Z",
       "addressLocality": "Zürich / Splügenstrasse 5",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1091,23 +1090,23 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:37:11.329Z",
-      "salaryMin": 117000,
-      "salaryMax": 180000,
+      "salaryMin": 119000,
+      "salaryMax": 185500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 180000,
+          "minValue": 119000,
+          "maxValue": 185500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Splügenstrasse 5",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T23:25:12.674Z",
+      "validThrough": "2027-02-23T11:09:29.483Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1142,7 +1141,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Lugano--Via-Ferruccio-Pelli-1/Client-Associate_8901",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:12.303Z",
+      "crawledAt": "2026-12-24T11:09:29.118Z",
       "addressLocality": "Lugano / Via Ferruccio Pelli 1",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -1176,23 +1175,23 @@
         ]
       },
       "firstSeenAt": "2026-09-07T23:40:55.209Z",
-      "salaryMin": 59500,
-      "salaryMax": 104000,
+      "salaryMin": 48000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 59500,
-          "maxValue": 104000,
+          "minValue": 48000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "6900",
       "streetAddress": "Lugano / Via Ferruccio Pelli 1",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:25:12.303Z",
+      "validThrough": "2027-01-23T11:09:29.118Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1226,7 +1225,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Bleicherweg-21/Senior-Quant-Rates-Modelling-Analyst_9590-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:11.935Z",
+      "crawledAt": "2026-12-24T11:09:28.752Z",
       "addressLocality": "Zürich / Bleicherweg 21",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1260,23 +1259,23 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:37:10.299Z",
-      "salaryMin": 189000,
-      "salaryMax": 331500,
+      "salaryMin": 176500,
+      "salaryMax": 375000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 189000,
-          "maxValue": 331500,
+          "minValue": 176500,
+          "maxValue": 375000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Bleicherweg 21",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T23:25:11.935Z",
+      "validThrough": "2027-03-01T11:09:28.752Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1310,7 +1309,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Genferstrasse-27/GIPS---Benchmark-Analyst_9692-2",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:11.570Z",
+      "crawledAt": "2026-12-24T11:09:28.376Z",
       "addressLocality": "Zürich / Genferstrasse 27",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1341,23 +1340,23 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:37:09.809Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Genferstrasse 27",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T23:25:11.570Z",
+      "validThrough": "2027-03-01T11:09:28.376Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1392,7 +1391,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Bleicherweg-21/Senior-Credit-Officer-Swiss-Mortgages_9695-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:11.206Z",
+      "crawledAt": "2026-12-24T11:09:28.003Z",
       "addressLocality": "Zürich / Bleicherweg 21",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1426,23 +1425,23 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:37:09.329Z",
-      "salaryMin": 189000,
-      "salaryMax": 331500,
+      "salaryMin": 176500,
+      "salaryMax": 375000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 189000,
-          "maxValue": 331500,
+          "minValue": 176500,
+          "maxValue": 375000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Bleicherweg 21",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T23:25:11.206Z",
+      "validThrough": "2027-03-02T11:09:28.003Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1477,7 +1476,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Gotthardstrasse-43/Lehrstelle-EFZ-als-Applikationsentwickler-in-in-Zurich_9100",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:10.841Z",
+      "crawledAt": "2026-12-24T11:09:27.632Z",
       "addressLocality": "Zürich / Gotthardstrasse 43",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1526,7 +1525,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich / Gotthardstrasse 43",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T23:25:10.841Z",
+      "validThrough": "2027-03-03T11:09:27.632Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1561,7 +1560,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Gotthardstrasse-43/Senior-Estate-Planner--Focus-Romandie--80-100--_9600-2",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:10.473Z",
+      "crawledAt": "2026-12-24T11:09:27.260Z",
       "addressLocality": "Zürich / Gotthardstrasse 43",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1596,7 +1595,7 @@
       },
       "firstSeenAt": "2026-12-19T01:37:08.385Z",
       "salaryMin": 101500,
-      "salaryMax": 154000,
+      "salaryMax": 152000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1604,14 +1603,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 101500,
-          "maxValue": 154000,
+          "maxValue": 152000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Gotthardstrasse 43",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T23:25:10.473Z",
+      "validThrough": "2027-03-04T11:09:27.260Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1645,7 +1644,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Bleicherweg-21/Fullstack-SW-Engineer-E-Banking_9360-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:10.099Z",
+      "crawledAt": "2026-12-24T11:09:26.884Z",
       "addressLocality": "Zürich / Bleicherweg 21",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1686,23 +1685,23 @@
         "senior-full-stack-sw-engineer-e-banking-vontobel-ch"
       ],
       "firstSeenAt": "2026-09-19T23:06:39.029Z",
-      "salaryMin": 113500,
-      "salaryMax": 172000,
+      "salaryMin": 138000,
+      "salaryMax": 202000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113500,
-          "maxValue": 172000,
+          "minValue": 138000,
+          "maxValue": 202000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Bleicherweg 21",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:25:10.099Z",
+      "validThrough": "2027-01-23T11:09:26.884Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1736,7 +1735,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Splgenstrasse-5/Portfolio-Manager-Vontobel-SFA--80-100--_9616-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:09.726Z",
+      "crawledAt": "2026-12-24T11:09:26.516Z",
       "addressLocality": "Zürich / Splügenstrasse 5",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1770,23 +1769,23 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:37:07.414Z",
-      "salaryMin": 189000,
-      "salaryMax": 331500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 189000,
-          "maxValue": 331500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Splügenstrasse 5",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T23:25:09.726Z",
+      "validThrough": "2027-03-10T11:09:26.516Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1821,7 +1820,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Genferstrasse-8/Digital-Growth-and-Web-Publishing-Manager_9521-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:09.353Z",
+      "crawledAt": "2026-12-24T11:09:26.142Z",
       "addressLocality": "Zürich / Genferstrasse 8",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1862,23 +1861,23 @@
         "senior-digital-marketing-manager-vontobel-ch"
       ],
       "firstSeenAt": "2026-10-22T09:44:07.424Z",
-      "salaryMin": 114500,
-      "salaryMax": 203000,
+      "salaryMin": 112500,
+      "salaryMax": 181000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 114500,
-          "maxValue": 203000,
+          "minValue": 112500,
+          "maxValue": 181000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Genferstrasse 8",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:25:09.353Z",
+      "validThrough": "2027-01-23T11:09:26.142Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1913,7 +1912,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Splgenstrasse-5/Head-Service-Center-IT_9651-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:08.985Z",
+      "crawledAt": "2026-12-24T11:09:25.773Z",
       "addressLocality": "Zürich / Splügenstrasse 5",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1945,7 +1944,7 @@
       },
       "firstSeenAt": "2026-12-19T01:37:06.522Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1953,14 +1952,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Splügenstrasse 5",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T23:25:08.985Z",
+      "validThrough": "2027-03-16T11:09:25.773Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1995,7 +1994,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Bleicherweg-21/Transactional----Regulatory-Tax---Working-Student_9681-2",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:08.613Z",
+      "crawledAt": "2026-12-24T11:09:25.395Z",
       "addressLocality": "Zürich / Bleicherweg 21",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2045,7 +2044,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich / Bleicherweg 21",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T23:25:08.613Z",
+      "validThrough": "2027-03-17T11:09:25.395Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2080,7 +2079,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Genferstrasse-8/XMLNAME-1st-Level-Front-Support-Specialist--1-Year-Fixed-Term-Position-_9588-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:08.241Z",
+      "crawledAt": "2026-12-24T11:09:25.017Z",
       "addressLocality": "Zürich / Genferstrasse 8",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2114,23 +2113,23 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:37:05.613Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Genferstrasse 8",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T23:25:08.241Z",
+      "validThrough": "2027-03-17T11:09:25.017Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2164,7 +2163,7 @@
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Splgenstrasse-5/Know-Your-Customer--KYC--Specialist--Temporary-until-15-Dec-2027-_9738-1",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:07.873Z",
+      "crawledAt": "2026-12-24T11:09:24.643Z",
       "addressLocality": "Zürich / Splügenstrasse 5",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2198,23 +2197,23 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:37:05.151Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zürich / Splügenstrasse 5",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:25:07.873Z",
+      "validThrough": "2027-03-18T11:09:24.643Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2231,24 +2230,25 @@
       "companyDomain": "vontobel.com",
       "title": "Client Associate",
       "titleByLocale": {
-        "en": "Client Associate",
         "it": "Cliente associato",
+        "en": "Client Associate",
         "de": "Kundenmitarbeiter",
         "fr": "Client associé"
       },
       "description": "Are you passionate about the financial world? For our Senior Advisor Circle (SAC) desk focusing on Swiss domiciled private clients, we are looking for a highly motivated and engaged Relationship Manager Assistant.\n\nWhat would your role be?\n\n• Take ownership and support the management of a client portfolio, putting the client’s needs in first place.\n\n• Be the go-to expert when it comes to the administration of the client’s accounts (cash managements, transfers, stock exchange orders and control of executions, fiduciary deposit renews, etc.).\n\n• Use keen foresight in anticipating new risks through the accurate monitoring of risk and compliance indicators.\n\n• Guide the relationship managers in KYC related matters, support them in the organisation of client meetings and in the preparation of investment proposals.\n\n• Ensure the smooth openings and closings of accounts.\n\nWhat are we looking for?\n\n• At least 10+ years of experience as an Assistant in the Wealth Management industry\n\n• Previous experience in a similar position within the banking industry.\n\n• Fluency in German and English and effective communication skills.\n\n• A strong team-player and a strong interest for a high-level client service.\n\n• Good understanding of financial products and markets.\n\n• Excellent IT skills (software tools, MS office).\n\nWhat do we offer?\n\n• Top Zurich location with collaboration spaces (including rooftop terraces) and free lunch.\n\n• Friendly, diverse team in an open-office space with dancing walls.\n\n• All the latest technology to help you excel and advance.\n\n• Agile environment in how we think, the way we work and our trust for each other.\n\n• Flat hierarchy with collaboration on all levels.\n\n• Campus feeling and collaborative spirit.\n\nWe are looking for talented people, not just a CV that ticks all the boxes. Even if you do not have absolutely everything we have asked for, if this role sounds like a good fit for you, we encourage you to apply.\n\nAt Vontobel, you are building better futures for our clients and society, as well as for yourself. By 2030, we want to be known as one of the leading and most trusted global investment firms. We have 2,300+ engaged professionals, based in over 25 locations globally and headquartered in Zurich.\nWe are both majority family-owned and publicly listed. Our capacity for long-term focus, on topics such as sustainability, is underpinned by the security of the family’s 100-year commitment. Driven by an ownership mindset, you can unlock your potential and translate insights into opportunities. We are hiring talented individuals who are determined to deliver in a changing world and who come from a wide variety of backgrounds. Do you want to be Vontobel?\n\nThank you for applying to Vontobel. We will carefully review your application and will respond to you in a timely manner.\n\nAt Vontobel, we are an equal opportunity workplace. We are committed to equal employment opportunity regardless of race, color, ancestry, religion, sex, national origin, sexual orientation, age, citizenship, marital status, disability or gender identity.\nWe value the many voices within our teams and are committed to creating an environment where everyone who wants to be part of our performance culture can be themselves. It is based on mutual respect and zero tolerance for any form of discrimination.\n\nIf you have any questions you can contact us through our contact form .",
       "descriptionByLocale": {
-        "en": "Are you passionate about the financial world? For our Senior Advisor Circle (SAC) desk focusing on Swiss domiciled private clients, we are looking for a highly motivated and engaged Relationship Manager Assistant.\n\nWhat would your role be?\n\n• Take ownership and support the management of a client portfolio, putting the client’s needs in first place.\n\n• Be the go-to expert when it comes to the administration of the client’s accounts (cash managements, transfers, stock exchange orders and control of executions, fiduciary deposit renews, etc.).\n\n• Use keen foresight in anticipating new risks through the accurate monitoring of risk and compliance indicators.\n\n• Guide the relationship managers in KYC related matters, support them in the organisation of client meetings and in the preparation of investment proposals.\n\n• Ensure the smooth openings and closings of accounts.\n\nWhat are we looking for?\n\n• At least 10+ years of experience as an Assistant in the Wealth Management industry\n\n• Previous experience in a similar position within the banking industry.\n\n• Fluency in German and English and effective communication skills.\n\n• A strong team-player and a strong interest for a high-level client service.\n\n• Good understanding of financial products and markets.\n\n• Excellent IT skills (software tools, MS office).\n\nWhat do we offer?\n\n• Top Zurich location with collaboration spaces (including rooftop terraces) and free lunch.\n\n• Friendly, diverse team in an open-office space with dancing walls.\n\n• All the latest technology to help you excel and advance.\n\n• Agile environment in how we think, the way we work and our trust for each other.\n\n• Flat hierarchy with collaboration on all levels.\n\n• Campus feeling and collaborative spirit.\n\nWe are looking for talented people, not just a CV that ticks all the boxes. Even if you do not have absolutely everything we have asked for, if this role sounds like a good fit for you, we encourage you to apply.\n\nAt Vontobel, you are building better futures for our clients and society, as well as for yourself. By 2030, we want to be known as one of the leading and most trusted global investment firms. We have 2,300+ engaged professionals, based in over 25 locations globally and headquartered in Zurich.\nWe are both majority family-owned and publicly listed. Our capacity for long-term focus, on topics such as sustainability, is underpinned by the security of the family’s 100-year commitment. Driven by an ownership mindset, you can unlock your potential and translate insights into opportunities. We are hiring talented individuals who are determined to deliver in a changing world and who come from a wide variety of backgrounds. Do you want to be Vontobel?\n\nThank you for applying to Vontobel. We will carefully review your application and will respond to you in a timely manner.\n\nAt Vontobel, we are an equal opportunity workplace. We are committed to equal employment opportunity regardless of race, color, ancestry, religion, sex, national origin, sexual orientation, age, citizenship, marital status, disability or gender identity.\nWe value the many voices within our teams and are committed to creating an environment where everyone who wants to be part of our performance culture can be themselves. It is based on mutual respect and zero tolerance for any form of discrimination.\n\nIf you have any questions you can contact us through our contact form .",
         "it": "Sei appassionato del mondo finanziario? Per il nostro senior Advisor Circle (SAC) scrivania che si concentra su clienti privati domiciliati svizzeri, stiamo cercando un altamente motivato e impegnato Relationship Manager Assistant.\n\nQual è il tuo ruolo?\n\n• Prendere la proprietà e sostenere la gestione di un portafoglio clienti, mettendo le esigenze del cliente in primo luogo.\n\n• Essere l'esperto di go-to quando si tratta di amministrazione dei conti del cliente (gestione di rifiuti, trasferimenti, ordini di borsa e controllo delle esecuzioni, il deposito fiduciario rinnova, ecc.).\n\n• Utilizzare l'attesissima previsione per anticipare nuovi rischi attraverso il monitoraggio accurato degli indicatori di rischio e conformità.\n\n• Guidare i responsabili delle relazioni in materia di KYC, sostenerli nell'organizzazione delle riunioni dei clienti e nella preparazione delle proposte di investimento.\n\n• Assicurare le aperture e le chiusure lisce dei conti.\n\nCosa stiamo cercando?\n\n• Almeno 10+ anni di esperienza come assistente nel settore Wealth Management\n\n• Esperienza precedente in una posizione simile all'interno del settore bancario.\n\n• Fluency in tedesco e inglese e competenze di comunicazione efficaci.\n\n• Un forte giocatore di squadra e un forte interesse per un servizio clienti di alto livello.\n\n• Buona comprensione dei prodotti finanziari e dei mercati.\n\n• Competenze IT eccellenti (software tool, MS office).\n\nCosa offriamo?\n\n• Posizione top a Zurigo con spazi di collaborazione (tra cui terrazze sul tetto) e pranzo gratuito.\n\n• Squadra amichevole e diversificata in uno spazio open-office con pareti da ballo.\n\n• Tutte le ultime tecnologie per aiutarti ad eccellere e avanzare.\n\n• Ambiente aggressivo in come pensiamo, il modo in cui lavoriamo e la nostra fiducia l'uno per l'altro.\n\n• Gerarchia piatta con collaborazione su tutti i livelli.\n\n• Il sentimento del campus e lo spirito collaborativo.\n\nStiamo cercando persone di talento, non solo un CV che ticchetta tutte le scatole. Anche se non avete assolutamente tutto quello che abbiamo chiesto, se questo ruolo suona come una buona misura per voi, vi incoraggiamo ad applicare.\n\nA Vontobel, stai costruendo un futuro migliore per i nostri clienti e la società, così come per te. Entro il 2030, vogliamo essere conosciuti come una delle principali e più affidabili aziende di investimento globali. Abbiamo 2.300+ professionisti impegnati, con sede in oltre 25 sedi a livello globale e con sede a Zurigo.\nSiamo entrambi di proprietà della famiglia di maggioranza e pubblicamente elencati. La nostra capacità di attenzione a lungo termine, su temi come la sostenibilità, è sostenuta dalla sicurezza dell’impegno della famiglia di 100 anni. Guidato da una mentalità di proprietà, è possibile sbloccare il vostro potenziale e tradurre intuizioni in opportunità. Assumiamo individui di talento che sono determinati a fornire in un mondo mutevole e che provengono da una vasta gamma di sfondi. Vuoi essere Vontobel?\n\nGrazie per aver fatto domanda a Vontobel. Noi esamineremo attentamente la vostra applicazione e vi risponderemo in modo tempestivo.\n\nA Vontobel, siamo un posto di lavoro pari opportunità. Ci impegniamo a pari opportunità di lavoro indipendentemente da razza, colore, antenati, religione, sesso, origine nazionale, orientamento sessuale, età, cittadinanza, stato civile, disabilità o identità di genere.\nApprezziamo le molte voci all'interno dei nostri team e ci impegniamo a creare un ambiente in cui chiunque voglia far parte della nostra cultura delle prestazioni può essere se stesso. Essa si basa sul rispetto reciproco e sulla tolleranza zero per qualsiasi forma di discriminazione.\n\nSe avete domande potete contattarci tramite il nostro modulo di contatto .",
+        "en": "Are you passionate about the financial world? For our Senior Advisor Circle (SAC) desk focusing on Swiss domiciled private clients, we are looking for a highly motivated and engaged Relationship Manager Assistant.\n\nWhat would your role be?\n\n• Take ownership and support the management of a client portfolio, putting the client’s needs in first place.\n\n• Be the go-to expert when it comes to the administration of the client’s accounts (cash managements, transfers, stock exchange orders and control of executions, fiduciary deposit renews, etc.).\n\n• Use keen foresight in anticipating new risks through the accurate monitoring of risk and compliance indicators.\n\n• Guide the relationship managers in KYC related matters, support them in the organisation of client meetings and in the preparation of investment proposals.\n\n• Ensure the smooth openings and closings of accounts.\n\nWhat are we looking for?\n\n• At least 10+ years of experience as an Assistant in the Wealth Management industry\n\n• Previous experience in a similar position within the banking industry.\n\n• Fluency in German and English and effective communication skills.\n\n• A strong team-player and a strong interest for a high-level client service.\n\n• Good understanding of financial products and markets.\n\n• Excellent IT skills (software tools, MS office).\n\nWhat do we offer?\n\n• Top Zurich location with collaboration spaces (including rooftop terraces) and free lunch.\n\n• Friendly, diverse team in an open-office space with dancing walls.\n\n• All the latest technology to help you excel and advance.\n\n• Agile environment in how we think, the way we work and our trust for each other.\n\n• Flat hierarchy with collaboration on all levels.\n\n• Campus feeling and collaborative spirit.\n\nWe are looking for talented people, not just a CV that ticks all the boxes. Even if you do not have absolutely everything we have asked for, if this role sounds like a good fit for you, we encourage you to apply.\n\nAt Vontobel, you are building better futures for our clients and society, as well as for yourself. By 2030, we want to be known as one of the leading and most trusted global investment firms. We have 2,300+ engaged professionals, based in over 25 locations globally and headquartered in Zurich.\nWe are both majority family-owned and publicly listed. Our capacity for long-term focus, on topics such as sustainability, is underpinned by the security of the family’s 100-year commitment. Driven by an ownership mindset, you can unlock your potential and translate insights into opportunities. We are hiring talented individuals who are determined to deliver in a changing world and who come from a wide variety of backgrounds. Do you want to be Vontobel?\n\nThank you for applying to Vontobel. We will carefully review your application and will respond to you in a timely manner.\n\nAt Vontobel, we are an equal opportunity workplace. We are committed to equal employment opportunity regardless of race, color, ancestry, religion, sex, national origin, sexual orientation, age, citizenship, marital status, disability or gender identity.\nWe value the many voices within our teams and are committed to creating an environment where everyone who wants to be part of our performance culture can be themselves. It is based on mutual respect and zero tolerance for any form of discrimination.\n\nIf you have any questions you can contact us through our contact form .",
         "de": "Sie interessieren sich für die Finanzwelt? Für unseren Senior Advisor Circle (SAC)-Desk mit Fokus auf Schweizer Privatkunden suchen wir einen hochmotivierten und engagierten Relationship Manager Assistant.\n\nWas wäre Ihre Rolle?\n\n• Übernehmen Sie die Verantwortung und unterstützen Sie die Verwaltung eines Kundenportfolios, wobei die Bedürfnisse des Kunden an erster Stelle stehen.\n\n• Seien Sie der richtige Experte, wenn es um die Verwaltung der Kundenkonten geht (Bargeldmanagement, Überweisungen, Börsenaufträge und Kontrolle der Ausführung, Treuhandeinlagenverlängerungen usw.).\n\n• Nutzen Sie scharfe Voraussicht bei der Antizipation neuer Risiken durch die genaue Überwachung von Risiko- und Compliance-Indikatoren.\n\n• Führen Sie die Beziehungsmanager in KYC-bezogenen Angelegenheiten, unterstützen Sie sie bei der Organisation von Kundentreffen und bei der Vorbereitung von Anlagevorschlägen.\n\n• Gewährleistung der reibungslosen Eröffnung und Schließung von Konten.\n\nWorauf warten wir?\n\n• Mindestens 10+ Jahre Erfahrung als Assistent in der Wealth Management Branche\n\n• Frühere Erfahrungen in einer ähnlichen Position in der Bankenbranche.\n\n• Fließend in Deutsch und Englisch und effektive Kommunikationsfähigkeiten.\n\n• Ein starker Teamplayer und ein starkes Interesse an einem hochrangigen Kundenservice.\n\n• Gutes Verständnis von Finanzprodukten und -märkten.\n\n• Hervorragende IT-Kenntnisse (Software-Tools, MS-Büro).\n\nWas bieten wir an?\n\n• Top Zürich Lage mit Collaboration Spaces (einschließlich Dachterrassen) und kostenlosem Mittagessen.\n\n• Freundliches, vielfältiges Team in einem Open-Office-Raum mit Tanzwänden.\n\n• Die neueste Technologie, die Ihnen hilft, sich zu profilieren und weiterzuentwickeln.\n\n• Agile Umgebung, wie wir denken, wie wir arbeiten und unser Vertrauen füreinander.\n\n• Flache Hierarchie mit Zusammenarbeit auf allen Ebenen.\n\n• Campus-Gefühl und kooperativer Geist.\n\nWir suchen talentierte Leute, nicht nur einen Lebenslauf, der alle Boxen ankreuzt. Auch wenn Sie nicht absolut alles haben, wonach wir gefragt haben, wenn diese Rolle nach einer guten Passform für Sie klingt, empfehlen wir Ihnen, sich zu bewerben.\n\nBei Vontobel bauen Sie eine bessere Zukunft für unsere Kunden und die Gesellschaft sowie für sich selbst. Bis 2030 wollen wir als eine der führenden und vertrauenswürdigsten globalen Investmentfirmen bekannt sein. Wir haben über 2.300 engagierte Fachkräfte, die an über 25 Standorten weltweit ansässig sind und ihren Hauptsitz in Zürich haben.\nWir sind sowohl mehrheitlich in Familienbesitz als auch börsennotiert. Unsere Fähigkeit, sich langfristig auf Themen wie Nachhaltigkeit zu konzentrieren, wird durch die Sicherheit des 100-jährigen Engagements der Familie untermauert. Angetrieben von einer Ownership-Mentalität können Sie Ihr Potenzial freisetzen und Erkenntnisse in Chancen umsetzen. Wir stellen talentierte Personen ein, die entschlossen sind, in einer sich verändernden Welt zu liefern und die aus einer Vielzahl von Hintergründen kommen. Wollen Sie Vontobel sein?\n\nVielen Dank, dass Sie sich bei Vontobel bewerben. Wir werden Ihre Bewerbung sorgfältig prüfen und Ihnen rechtzeitig antworten.\n\nBei Vontobel sind wir ein Chancengleichheitsarbeitsplatz. Wir verpflichten uns zu gleichen Beschäftigungsmöglichkeiten unabhängig von Rasse, Hautfarbe, Abstammung, Religion, Geschlecht, nationaler Herkunft, sexueller Orientierung, Alter, Staatsangehörigkeit, Familienstand, Behinderung oder Geschlechtsidentität.\nWir schätzen die vielen Stimmen in unseren Teams und setzen uns dafür ein, ein Umfeld zu schaffen, in dem jeder, der Teil unserer Leistungskultur sein möchte, er selbst sein kann. Sie basiert auf gegenseitigem Respekt und Null-Toleranz für jede Form von Diskriminierung.\n\nWenn Sie Fragen haben, können Sie uns über unser Kontaktformular kontaktieren.",
         "fr": "Êtes-vous passionné par le monde financier? Pour notre bureau Senior Advisor Circle (SAC) dédié aux clients privés domiciliés en Suisse, nous recherchons un assistant responsable des relations hautement motivé et engagé.\n\nQuel serait votre rôle ?\n\n• Prendre en charge et soutenir la gestion d'un portefeuille client, en mettant les besoins du client en premier lieu.\n\n• Soyez l'expert en matière d'administration des comptes du client (gestion des liquidités, transferts, ordres boursiers et contrôle des exécutions, renouvellement des dépôts fiduciaires, etc.).\n\n• Faites preuve de prévoyance pour anticiper les nouveaux risques grâce à la surveillance précise des indicateurs de risque et de conformité.\n\n• Guider les gestionnaires de relations dans les questions liées à KYC, les soutenir dans l'organisation des réunions des clients et dans la préparation des propositions d'investissement.\n\n• Veiller à ce que les ouvertures et les clôtures de comptes se déroulent sans heurts.\n\nQu'est-ce qu'on cherche ?\n\n• Au moins 10 ans d'expérience comme assistant dans l'industrie de la gestion de patrimoine\n\n• Expérience antérieure dans une position similaire au sein du secteur bancaire.\n\n• Connaissance de l'allemand et de l'anglais et compétences de communication efficaces.\n\n• Un fort joueur d'équipe et un vif intérêt pour un service client de haut niveau.\n\n• Bonne compréhension des produits et des marchés financiers.\n\n• Excellentes compétences informatiques (outils logiciels, bureau MS).\n\nQu'est-ce qu'on offre ?\n\n• Haut de Zurich avec des espaces de collaboration (y compris des terrasses sur le toit) et déjeuner gratuit.\n\n• Équipe amicale et diversifiée dans un espace de bureau ouvert avec murs de danse.\n\n• Toutes les dernières technologies pour vous aider à exceller et à progresser.\n\n• Environnement agile dans notre façon de penser, notre façon de travailler et notre confiance l'un pour l'autre.\n\n• Hiérarchie plate avec collaboration à tous les niveaux.\n\n• Sensation de campus et esprit de collaboration.\n\nNous cherchons des gens talentueux, pas seulement un CV qui coche toutes les boîtes. Même si vous n'avez pas absolument tout ce que nous avons demandé, si ce rôle semble être un bon ajustement pour vous, nous vous encourageons à postuler.\n\nChez Vontobel, vous construisez de meilleurs avenirs pour nos clients et notre société, ainsi que pour vous-même. D'ici 2030, nous voulons être connus comme l'une des entreprises d'investissement mondiales les plus importantes et les plus fiables. Nous avons plus de 2300 professionnels engagés, basés dans plus de 25 endroits dans le monde et ayant leur siège à Zurich.\nNous appartenons à la majorité des familles et sommes inscrits sur la liste publique. Notre capacité à se concentrer à long terme, sur des sujets tels que la durabilité, repose sur la sécurité de la famille. Animé par un état d'esprit de propriété, vous pouvez débloquer votre potentiel et traduire des idées en opportunités. Nous embauchons des personnes talentueuses qui sont déterminées à agir dans un monde en évolution et qui viennent d'horizons très variés. Tu veux être Vontobel ?\n\nMerci d'avoir postulé à Vontobel. Nous examinerons attentivement votre demande et vous répondrons en temps opportun.\n\nÀ Vontobel, nous sommes un lieu de travail à égalité des chances. Nous sommes attachés à l'égalité des chances en matière d'emploi, indépendamment de la race, de la couleur, de l'ascendance, de la religion, du sexe, de l'origine nationale, de l'orientation sexuelle, de l'âge, de la citoyenneté, de l'état matrimonial, du handicap ou de l'identité de genre.\nNous apprécions les nombreuses voix au sein de nos équipes et nous nous engageons à créer un environnement où tous ceux qui veulent faire partie de notre culture de la performance peuvent être eux-mêmes. Elle repose sur le respect mutuel et la tolérance zéro pour toute forme de discrimination.\n\nSi vous avez des questions, vous pouvez nous contacter via notre formulaire de contact."
       },
+      "needsRetranslation": false,
       "location": "Zürich / Gotthardstrasse 43",
       "canton": "ZH",
       "url": "https://vontobel.wd3.myworkdayjobs.com/en-US/Vontobel_External_Career/job/Zrich--Gotthardstrasse-43/Client-Associate_9683-2",
       "source": "Vontobel Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T23:25:07.503Z",
+      "crawledAt": "2026-12-24T11:09:24.275Z",
       "addressLocality": "Zürich / Gotthardstrasse 43",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2267,32 +2267,16 @@
       "requirements": [],
       "requirementsByLocale": {},
       "jobReqId": "9683",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8001",
-      "streetAddress": "Zürich / Gotthardstrasse 43",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T23:25:07.503Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T23:47:33.146Z",
-      "needsRetranslation": false,
+      "previousSlugs": [
+        "client-associate-vontobel-ch",
+        "client-associate-vontobel-zurich-gotthardstrasse-43"
+      ],
       "previousSlugsByLocale": {
-        "en": [
-          "client-associate-vontobel-zurich-gotthardstrasse-43"
-        ],
         "it": [
           "client-associate-vontobel-ch"
+        ],
+        "en": [
+          "client-associate-vontobel-zurich-gotthardstrasse-43"
         ],
         "de": [
           "client-associate-vontobel-ch"
@@ -2301,10 +2285,25 @@
           "client-associate-vontobel-ch"
         ]
       },
-      "previousSlugs": [
-        "client-associate-vontobel-ch",
-        "client-associate-vontobel-zurich-gotthardstrasse-43"
-      ]
+      "firstSeenAt": "2026-12-22T23:47:33.146Z",
+      "salaryMin": 106000,
+      "salaryMax": 225000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 106000,
+          "maxValue": 225000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "8001",
+      "streetAddress": "Zürich / Gotthardstrasse 43",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-22T11:09:24.275Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

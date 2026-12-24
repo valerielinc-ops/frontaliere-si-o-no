@@ -1,7 +1,7 @@
 {
   "key": "medics-labor",
   "label": "Medics Labor AG",
-  "generatedAt": "2026-12-23T23:25:14.897Z",
+  "generatedAt": "2026-12-24T11:09:27.608Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 2,
   "removedCount": 0,
-  "unchangedCount": 2,
-  "durationMs": 4123,
-  "avgDurationMs": 4123,
+  "unchangedCount": 0,
+  "durationMs": 4004,
+  "avgDurationMs": 4004,
   "durationHistory": [
-    4123
+    4004
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "medics-labor-586233e3475e",
       "slug": "analista-biomedico-principale-clinico-immunologia-medics-labor-ag-bern",
@@ -39,7 +37,7 @@
       "url": "https://app.reflinejobs.io/1474/0156/pub/113/index.html",
       "source": "Medics Labor Dedicated Parser (Refline 1474)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:11.275Z",
+      "crawledAt": "2026-12-24T11:09:24.111Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -58,12 +56,12 @@
       "applyUrl": "https://app.reflinejobs.io/1474/0156/pub/113/index.html",
       "externalId": "0156",
       "firstSeenAt": "2026-11-23T09:34:50.902Z",
-      "salaryMin": 115000,
-      "salaryMax": 160000,
+      "salaryMin": 114000,
+      "salaryMax": 161500,
       "salarySource": "estimated",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T23:25:11.275Z",
+      "validThrough": "2027-02-21T11:09:24.111Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -86,7 +84,7 @@
       "url": "https://app.reflinejobs.io/1474/0150/pub/115/index.html",
       "source": "Medics Labor Dedicated Parser (Refline 1474)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:25:10.826Z",
+      "crawledAt": "2026-12-24T11:09:23.673Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -104,12 +102,12 @@
       "postingDateSource": "reported",
       "applyUrl": "https://app.reflinejobs.io/1474/0150/pub/115/index.html",
       "externalId": "0150",
-      "salaryMin": 115000,
-      "salaryMax": 160000,
+      "salaryMin": 114000,
+      "salaryMax": 161500,
       "salarySource": "estimated",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:25:10.826Z",
+      "validThrough": "2027-03-19T11:09:23.673Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -120,5 +118,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

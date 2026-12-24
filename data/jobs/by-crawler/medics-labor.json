@@ -1,7 +1,7 @@
 {
   "crawlerKey": "medics-labor",
-  "assembledAt": "2026-12-23T14:53:55.565Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T11:09:27.502Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "medics-labor-586233e3475e",
@@ -35,7 +35,7 @@
       "url": "https://app.reflinejobs.io/1474/0156/pub/113/index.html",
       "source": "Medics Labor Dedicated Parser (Refline 1474)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:53:47.576Z",
+      "crawledAt": "2026-12-24T11:09:24.111Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -70,22 +70,22 @@
         ]
       },
       "firstSeenAt": "2026-11-23T09:34:50.902Z",
-      "salaryMin": 115000,
-      "salaryMax": 160000,
+      "salaryMin": 114000,
+      "salaryMax": 161500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 115000,
-          "maxValue": 160000,
+          "minValue": 114000,
+          "maxValue": 161500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T14:53:47.576Z",
+      "validThrough": "2027-02-21T11:09:24.111Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,7 +120,7 @@
       "url": "https://app.reflinejobs.io/1474/0150/pub/115/index.html",
       "source": "Medics Labor Dedicated Parser (Refline 1474)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:53:47.126Z",
+      "crawledAt": "2026-12-24T11:09:23.673Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -154,22 +154,22 @@
           "leitende-r-biomedizinische-r-analytiker-in-med-mikrobiologie-medics-labor-bern"
         ]
       },
-      "salaryMin": 115000,
-      "salaryMax": 160000,
+      "salaryMin": 114000,
+      "salaryMax": 161500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 115000,
-          "maxValue": 160000,
+          "minValue": 114000,
+          "maxValue": 161500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T14:53:47.126Z",
+      "validThrough": "2027-03-19T11:09:23.673Z",
       "validThroughSource": "last-observed-window"
     }
   ]
