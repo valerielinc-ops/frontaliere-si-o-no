@@ -754,6 +754,11 @@ interface WeekdayHours {
 }
 
 interface Copy {
+  /**
+   * A search result cannot refresh itself, and many crossings have no reading
+   * at all: no heading promises «live» or «today», and it is the same whatever
+   * the reading of the build.
+   */
   leafH1: (crossing: string) => string;
   rootH1: string;
   regionalH1: (region: string) => string;
@@ -845,8 +850,8 @@ interface Copy {
 
 export const COPY: Record<BorderWaitLocale, Copy> = {
   it: {
-    leafH1: (c) => `Tempi di attesa dogana ${c}: coda live oggi`,
-    rootH1: 'Tempi di attesa alle dogane svizzere — live oggi',
+    leafH1: (c) => `Tempi di attesa dogana ${c}: ultimo valore rilevato`,
+    rootH1: 'Tempi di attesa alle dogane svizzere — ultimo valore rilevato',
     regionalH1: (r) => `Tempi attesa ai valichi ${r}`,
     scopeNote: 'La stima descrive il traffico stradale, non i controlli doganali né gli orari di apertura.',
     advice: {
@@ -960,9 +965,9 @@ export const COPY: Record<BorderWaitLocale, Copy> = {
       `La regione ${r} raggruppa ${count} valichi di frontiera. Questa pagina mostra l’ultima misura di ciascuno e indica, tra quelli misurati, il valico con l’attesa più breve. Nelle ore di punta confronta il valico che usi di solito con gli altri della zona e controlla l’ora di ogni misura: quelli locali hanno capacità minore e possono riempirsi in fretta.`,
   },
   en: {
-    leafH1: (c) => `${c} border wait times: live queue today`,
-    rootH1: 'Swiss border wait times — live today',
-    regionalH1: (r) => `${r} border crossings — live wait times`,
+    leafH1: (c) => `${c} border wait times: latest recorded reading`,
+    rootH1: 'Swiss border wait times — latest recorded readings',
+    regionalH1: (r) => `${r} border crossings — wait times`,
     scopeNote: 'The estimate covers road traffic, not customs checks or crossing opening hours.',
     advice: {
       eyebrow: 'Recommendation',
@@ -1075,9 +1080,9 @@ export const COPY: Record<BorderWaitLocale, Copy> = {
       `The ${r} region groups ${count} border crossings. This page shows the latest reading for each one and points out the shortest wait among those measured. At peak times, compare your usual crossing with the others in the area and check the time of each reading: local crossings have lower capacity and can fill up quickly.`,
   },
   de: {
-    leafH1: (c) => `Wartezeiten am Grenzübergang ${c}: Stau live heute`,
-    rootH1: 'Wartezeiten an den Schweizer Grenzübergängen — live heute',
-    regionalH1: (r) => `Grenzübergänge ${r} — Wartezeiten live`,
+    leafH1: (c) => `Wartezeiten am Grenzübergang ${c}: letzter gemessener Wert`,
+    rootH1: 'Wartezeiten an den Schweizer Grenzübergängen — letzte Messwerte',
+    regionalH1: (r) => `Grenzübergänge ${r} — Wartezeiten`,
     scopeNote: 'Die Schätzung beschreibt den Strassenverkehr, nicht Zollkontrollen oder Öffnungszeiten des Grenzübergangs.',
     advice: {
       eyebrow: 'Empfehlung',
@@ -1190,9 +1195,9 @@ export const COPY: Record<BorderWaitLocale, Copy> = {
       `Die Region ${r} umfasst ${count} Grenzübergänge. Diese Seite zeigt die letzte Messung an jedem Übergang und nennt unter den gemessenen denjenigen mit der kürzesten Wartezeit. Vergleiche in den Stosszeiten deinen üblichen Übergang mit den anderen in der Zone und achte auf die Uhrzeit jeder Messung: Lokale Übergänge haben eine geringere Kapazität und können sich rasch füllen.`,
   },
   fr: {
-    leafH1: (c) => `Temps d’attente à la douane ${c} : file en direct aujourd’hui`,
-    rootH1: "Temps d'attente aux douanes suisses — en direct aujourd'hui",
-    regionalH1: (r) => `Douanes ${r} — temps d'attente en direct`,
+    leafH1: (c) => `Temps d’attente à la douane ${c} : dernière valeur relevée`,
+    rootH1: "Temps d'attente aux douanes suisses — dernières valeurs relevées",
+    regionalH1: (r) => `Douanes ${r} — temps d'attente`,
     scopeNote: "L'estimation décrit le trafic routier, pas les contrôles douaniers ni les horaires d'ouverture du passage.",
     advice: {
       eyebrow: 'Conseil',
@@ -2520,10 +2525,10 @@ function renderHubPage(inp: HubInputs): string {
   // Above-the-fold tagline (≤120 chars) — keeps the lede information-dense
   // without burying the table that visitors actually came for.
   const taglineByLocale: Record<BorderWaitLocale, string> = {
-    it: `Stato live dei ${crossingsInScope.length} valichi ${region ? regionDisplay : 'svizzeri'}, con la fonte e l’ora di ogni misura.`,
-    en: `Live status of ${crossingsInScope.length} ${region ? regionDisplay : 'Swiss'} crossings, with the source and time of each reading.`,
-    de: `Live-Status der ${crossingsInScope.length} ${region ? `${regionDisplay}-Übergänge` : 'Schweizer Grenzübergänge'}, mit Quelle und Uhrzeit jeder Messung.`,
-    fr: `État en direct des ${crossingsInScope.length} passages ${region ? regionDisplay : 'suisses'}, avec la source et l’heure de chaque mesure.`,
+    it: `Stato dei ${crossingsInScope.length} valichi ${region ? regionDisplay : 'svizzeri'}, con la fonte e l’ora di ogni misura.`,
+    en: `Status of ${crossingsInScope.length} ${region ? regionDisplay : 'Swiss'} crossings, with the source and time of each reading.`,
+    de: `Status der ${crossingsInScope.length} ${region ? `${regionDisplay}-Übergänge` : 'Schweizer Grenzübergänge'}, mit Quelle und Uhrzeit jeder Messung.`,
+    fr: `État des ${crossingsInScope.length} passages ${region ? regionDisplay : 'suisses'}, avec la source et l’heure de chaque mesure.`,
   };
   const introTagline = taglineByLocale[locale];
 

@@ -171,9 +171,9 @@ interface Copy {
 
 const COPY: Record<BorderWaitLocale, Copy> = {
   it: {
-    title: 'Mappa live valichi di frontiera — Tempi d\'attesa in tempo reale | Frontaliere Ticino',
-    description: 'Mappa live dei 26 valichi di frontiera Italia-Svizzera in Ticino: ultima attesa misurata con fonte e ora, storico di 30 giorni e codice embed.',
-    h1: 'Mappa live valichi di frontiera',
+    title: 'Mappa dei valichi di frontiera — Ultima attesa rilevata | Frontaliere Ticino',
+    description: 'Mappa dei 26 valichi di frontiera Italia-Svizzera in Ticino: ultima attesa misurata con fonte e ora, storico di 30 giorni e codice embed.',
+    h1: 'Mappa dei valichi di frontiera',
     quickLede: 'Confronta i tempi di attesa live di 26 valichi e apri la scheda del passaggio che ti conviene.',
     ledeP1: `Questa pagina raccoglie la mappa live dei 26 valichi di frontiera tra il Ticino e l’Italia. ${BORDER_WAIT_CADENCE.it} I dati arrivano dai servizi di navigazione: TomTom e, quando serve, altri fornitori. Accanto a ogni valore trovi la fonte e l’ora della misura. Se per un valico manca una lettura recente lo scriviamo, invece di mettere una stima al suo posto.`,
     ledeP2: 'I valichi sono divisi nei tre bacini del lavoro frontaliero ticinese: l’asse Como-Ticino (12 valichi, dall’autostrada di Chiasso-Brogeda ai passaggi minori del Mendrisiotto e della Val d’Intelvi), l’asse Varese-Ticino (12 valichi, da Gaggiolo e Ponte Tresa fino a Zenna-Dirinella sul Lago Maggiore) e l’asse Verbano-Ticino (2 valichi: Camedo nelle Centovalli e Piaggio Valmara sul lago). Ogni valico ha una pagina con l’andamento di oggi e degli ultimi 30 giorni, utile per capire quando il tuo passaggio è di solito più carico.',
@@ -239,9 +239,9 @@ const COPY: Record<BorderWaitLocale, Copy> = {
     bestTimeWhen4: 'stessa zona',
   },
   en: {
-    title: 'Live border crossings map — Real-time wait times | Frontaliere Ticino',
-    description: 'Live map of the 26 Italy–Switzerland border crossings in Ticino: latest measured wait with source and time, 30-day history and embed code.',
-    h1: 'Live border crossings map',
+    title: 'Border crossings map — Latest recorded wait times | Frontaliere Ticino',
+    description: 'Map of the 26 Italy–Switzerland border crossings in Ticino: latest measured wait with source and time, 30-day history and embed code.',
+    h1: 'Border crossings map',
     quickLede: 'Compare live waits across 26 crossings and open the crossing page before you leave.',
     ledeP1: `This page gathers the live map of the 26 border crossings between Ticino and Italy. ${BORDER_WAIT_CADENCE.en} The data comes from navigation services: TomTom and, when needed, other providers. Next to every value you find its source and the time of the reading. If a crossing has no recent reading we say so, instead of putting an estimate in its place.`,
     ledeP2: 'The crossings fall into the three areas of cross-border work in Ticino: the Como–Ticino axis (12 crossings, from the Chiasso-Brogeda motorway to the minor ones of the Mendrisiotto and Val d’Intelvi), the Varese–Ticino axis (12 crossings, from Gaggiolo and Ponte Tresa to Zenna-Dirinella on Lake Maggiore) and the Verbano–Ticino axis (2 crossings: Camedo in the Centovalli and Piaggio Valmara on the lake). Each crossing has a page with today’s trend and the last 30 days, handy for seeing when yours is usually busiest.',
@@ -307,9 +307,9 @@ const COPY: Record<BorderWaitLocale, Copy> = {
     bestTimeWhen4: 'same area',
   },
   de: {
-    title: 'Live-Karte Grenzübergänge — Echtzeit-Wartezeiten | Frontaliere Ticino',
-    description: 'Live-Karte der 26 Grenzübergänge Italien–Schweiz im Tessin: letzte gemessene Wartezeit mit Quelle und Uhrzeit, 30-Tage-Verlauf und Embed-Code.',
-    h1: 'Live-Karte der Grenzübergänge',
+    title: 'Karte Grenzübergänge — Letzte gemessene Wartezeiten | Frontaliere Ticino',
+    description: 'Karte der 26 Grenzübergänge Italien–Schweiz im Tessin: letzte gemessene Wartezeit mit Quelle und Uhrzeit, 30-Tage-Verlauf und Embed-Code.',
+    h1: 'Karte der Grenzübergänge',
     quickLede: 'Vergleichen Sie die Live-Wartezeiten an 26 Übergängen, bevor Sie losfahren.',
     ledeP1: `Diese Seite bündelt die Live-Karte der 26 Grenzübergänge zwischen dem Tessin und Italien. ${BORDER_WAIT_CADENCE.de} Die Daten stammen von Navigationsdiensten: TomTom und bei Bedarf weitere Anbieter. Neben jedem Wert stehen die Quelle und die Uhrzeit der Messung. Fehlt für einen Übergang ein aktueller Wert, schreiben wir das hin, statt eine Schätzung einzusetzen.`,
     ledeP2: 'Die Übergänge verteilen sich auf die drei Einzugsgebiete der Tessiner Grenzgänger: die Achse Como–Tessin (12 Übergänge, von der Autobahn bei Chiasso-Brogeda bis zu den kleineren im Mendrisiotto und im Val d’Intelvi), die Achse Varese–Tessin (12 Übergänge, von Gaggiolo und Ponte Tresa bis Zenna-Dirinella am Lago Maggiore) und die Achse Verbano–Tessin (2 Übergänge: Camedo im Centovalli und Piaggio Valmara am See). Jeder Übergang hat eine eigene Seite mit dem heutigen Verlauf und den letzten 30 Tagen. So sehen Sie, wann an Ihrem Übergang meist am meisten los ist.',
@@ -375,9 +375,9 @@ const COPY: Record<BorderWaitLocale, Copy> = {
     bestTimeWhen4: 'gleiche Zone',
   },
   fr: {
-    title: "Carte live des passages frontaliers — Temps d'attente en temps réel | Frontaliere Ticino",
-    description: 'Carte live des 26 passages frontaliers Italie-Suisse au Tessin : dernière attente mesurée avec source et heure, historique de 30 jours et code embed.',
-    h1: 'Carte live des passages frontaliers',
+    title: "Carte des passages frontaliers — Dernières attentes relevées | Frontaliere Ticino",
+    description: 'Carte des 26 passages frontaliers Italie-Suisse au Tessin : dernière attente mesurée avec source et heure, historique de 30 jours et code embed.',
+    h1: 'Carte des passages frontaliers',
     quickLede: 'Comparez les temps d’attente de 26 passages avant de prendre la route.',
     ledeP1: `Cette page rassemble la carte live des 26 passages frontaliers entre le Tessin et l’Italie. ${BORDER_WAIT_CADENCE.fr} Les données proviennent de services de navigation : TomTom et, si nécessaire, d’autres fournisseurs. À côté de chaque valeur figurent la source et l’heure de la mesure. Si un passage n’a pas de mesure récente, nous l’écrivons, au lieu de mettre une estimation à la place.`,
     ledeP2: 'Les passages se répartissent entre les trois bassins du travail frontalier tessinois : l’axe Côme–Tessin (12 passages, de l’autoroute de Chiasso-Brogeda aux petits postes du Mendrisiotto et du Val d’Intelvi), l’axe Varèse–Tessin (12 passages, de Gaggiolo et Ponte Tresa jusqu’à Zenna-Dirinella sur le lac Majeur) et l’axe Verbano–Tessin (2 passages : Camedo dans les Centovalli et Piaggio Valmara au bord du lac). Chaque passage a sa page avec la tendance du jour et celle des 30 derniers jours, utile pour voir quand le vôtre est d’habitude le plus chargé.',

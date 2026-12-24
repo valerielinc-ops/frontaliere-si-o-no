@@ -1,5 +1,6 @@
 import { cleanRole, fittingRole, META_DESCRIPTION_MAX_CHARS, META_DESCRIPTION_MIN_CHARS, clampMetaDescription, shortEmployerName } from './titleSuffix';
 import { decodeHtmlText } from '../../packages/articles/engine/shared/htmlEntities';
+import { SALARY_ESTIMATE_SUFFIX } from './salaryEstimateSuffix';
 
 type JobLocale = 'it' | 'en' | 'de' | 'fr';
 
@@ -94,6 +95,8 @@ export function buildJobMetaDescription(input: {
  salaryMin?: unknown;
  salaryMax?: unknown;
  currency?: string;
+ /** 'estimated' when the pipeline computed the pay: the sentence says so. */
+ salarySource?: string | null;
 }): string {
  const { locale } = input;
  const location = decodeHtmlText(String(input.location || '')).trim();
@@ -109,9 +112,10 @@ export function buildJobMetaDescription(input: {
  const salaryMin = Number(input.salaryMin);
  const salaryMax = Number(input.salaryMax);
  const amount = (value: number): string => Math.round(value).toLocaleString('de-CH');
- const salary = Number.isFinite(salaryMin) && salaryMin > 0
-  ? `${SALARY_WORD[locale]}: ${String(input.currency || 'CHF')} ${amount(salaryMin)}${Number.isFinite(salaryMax) && salaryMax > salaryMin ? `-${amount(salaryMax)}` : ''}.`
+ const pay = Number.isFinite(salaryMin) && salaryMin > 0
+  ? `${String(input.currency || 'CHF')} ${amount(salaryMin)}${Number.isFinite(salaryMax) && salaryMax > salaryMin ? `-${amount(salaryMax)}` : ''}`
   : '';
+ const estimate = input.salarySource === 'estimated' ? ` ${SALARY_ESTIMATE_SUFFIX[locale]}` : '';
  const body = (input.decodedDescription !== undefined
   ? String(input.decodedDescription)
   : decodeHtmlText(String(input.cleanDescription || ''))).replace(/\s+/g, ' ').trim();
@@ -121,7 +125,11 @@ export function buildJobMetaDescription(input: {
  const add = (sentence: string): void => {
   if (sentence && sentence.length <= room()) description += ` ${sentence}`;
  };
- add(salary);
+ if (pay) {
+  const labelled = `${SALARY_WORD[locale]}: ${pay}${estimate}.`;
+  // An estimate without room for the label keeps the pay and says it is one.
+  add(estimate && labelled.length > room() ? `${pay}${estimate}.` : labelled);
+ }
  add(openingSentences(body, room()));
  add(APPLY[locale]);
  for (const sentence of CLOSING_SENTENCES[locale]) {

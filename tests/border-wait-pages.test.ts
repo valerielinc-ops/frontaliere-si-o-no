@@ -596,9 +596,9 @@ describe('borderWaitPagesPlugin — page generation', () => {
     const paragraphCount = (html.match(/<p(?:\s|>)/g) || []).length;
 
     expect(html).toContain(
-      '>Tempi di attesa dogana Gaggiolo (Cantello-Stabio): coda live oggi</h1>',
+      '>Tempi di attesa dogana Gaggiolo (Cantello-Stabio): ultimo valore rilevato</h1>',
     );
-    expect(html).toContain('coda live');
+    expect(html).not.toMatch(/live oggi|coda live/);
     expect(html).toContain('webcam');
     expect(html).toContain('frontalieri');
     expect(html).not.toContain('Nuovo Accordo Fiscale Italia–Svizzera');

@@ -4955,6 +4955,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   salaryMin: job.salaryMin,
   salaryMax: job.salaryMax,
   currency: job.currency,
+  salarySource: job.salarySource,
  });
  const descriptionParagraphs = splitIntoParagraphs(localizedDescriptionRaw).slice(0, 10);
  const rawRequirements = job?.requirementsByLocale?.[locale] || job?.requirements;
