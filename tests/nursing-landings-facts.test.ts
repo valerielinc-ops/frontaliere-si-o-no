@@ -5,11 +5,15 @@
  * These checks tie the four locales to the calculator, the statutory LPP
  * thresholds and the published collective-agreement scales.
  */
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { describe, it, expect } from 'vitest';
 import { NURSING_LANDING_COPY } from '@/build-plugins/nursingLandingsCopy';
+import * as payModule from '@/build-plugins/nursingPayFigures';
+import { buildProfessionLandingSections } from '@/build-plugins/professionLandingsCopy';
 import { scenarioToInputs } from '@/build-plugins/salaryHubScenarios';
 import { calculateSimulation } from '@/services/calculationService';
-import { PROFESSION_FACTS } from '@/build-plugins/professionLandingsData';
+import { PROFESSION_FACTS, type ProfessionId } from '@/build-plugins/professionLandingsData';
 
 const LOCALES = ['it', 'en', 'de', 'fr'] as const;
 const IDS = ['nurses', 'oss', 'healthcare-ticino'] as const;
@@ -17,15 +21,25 @@ const IDS = ['nurses', 'oss', 'healthcare-ticino'] as const;
 // BSV: LPP entry threshold 2026 and 2027.
 const LPP_THRESHOLDS = [22_680, 23_040];
 
-// Annual steps (13 salaries) of the published scales.
-// ROCA care homes, CCL 903004, scale valid from 2025 (service-cct.ch).
-const ROCA = [48_391, 56_668, 59_198, 60_769, 61_610, 66_836, 66_841, 71_540, 80_321, 80_686, 93_503, 109_795];
-// Private hospitals, CCL 903009, 2023 salary table (service-cct.ch).
-const PRIVATE_CLINICS = [52_963, 55_539, 62_999, 65_115, 65_501, 76_361, 86_518, 91_683];
+const { PAY_SOURCES } = payModule;
 
-const GROSS_EXAMPLES = [60_000, 85_000];
-// Gap between the first ROCA step of an auxiliary and of an OSS, rounded.
-const ROUNDED_GAP = [11_000];
+/** Every `{ chf, source }` object exported by the data module. */
+function allFigures(value: unknown = payModule): payModule.PayFigure[] {
+  if (!value || typeof value !== 'object') return [];
+  if ('chf' in value && 'source' in value) return [value as payModule.PayFigure];
+  return Object.values(value).flatMap((child) => allFigures(child));
+}
+
+const figureValues = () =>
+  new Set<number>([
+    ...allFigures().map((f) => f.chf),
+    ...Object.values(payModule.NET_EXAMPLES).flatMap((example) => Object.values(example)),
+    payModule.AUXILIARY_TO_OSS_GAP,
+  ]);
+
+const WEEKLY_RETURN =
+  /una volta alla settimana|once a week|weekly return|wöchentlich(e|er|en)? (Rückkehr|Heimkehr|zurück)|mindestens wöchentlich|une fois par semaine|retour (au moins )?hebdomadaire/i;
+const DAYS_WITHOUT_RETURN = /45 (giorni|days|Tage|Tagen|jours)/;
 
 const textOf = (locale: (typeof LOCALES)[number], id: (typeof IDS)[number]) => {
   const c = NURSING_LANDING_COPY[locale][id];
@@ -82,16 +96,48 @@ describe('nursing landings — facts', () => {
     }
 
     for (const id of IDS) {
-      it(`${locale}/${id}: every large CHF amount has a source`, () => {
-        const nets = GROSS_EXAMPLES.flatMap(calculatorNets);
-        const known = [...LPP_THRESHOLDS, ...ROCA, ...PRIVATE_CLINICS, ...GROSS_EXAMPLES, ...ROUNDED_GAP];
-        const unsourced = amounts(textOf(locale, id).join('\n')).filter(
-          (n) => !known.includes(n) && !nets.some((net) => close(n, net)),
-        );
-        expect(unsourced).toEqual([]);
+      it(`${locale}/${id}: prints only amounts defined, with their source, in nursingPayFigures`, () => {
+        const known = figureValues();
+        expect(amounts(textOf(locale, id).join('\n')).filter((n) => !known.has(n))).toEqual([]);
+      });
+
+      it(`${locale}/${id}: prints the same amounts as the Italian page`, () => {
+        const set = (l: (typeof LOCALES)[number]) =>
+          [...new Set(amounts(textOf(l, id).join('\n')))].sort((x, y) => x - y);
+        expect(set(locale)).toEqual(set('it'));
+      });
+
+      it(`${locale}/${id}: weekly return of the permit is never stated without the daily-return tax rule`, () => {
+        const bare = textOf(locale, id).filter((t) => WEEKLY_RETURN.test(t) && !DAYS_WITHOUT_RETURN.test(t));
+        expect(bare).toEqual([]);
       });
     }
+
+    it(`${locale}: the profession pages keep the same distinction`, () => {
+      for (const id of Object.keys(PROFESSION_FACTS) as ProfessionId[]) {
+        const paragraphs = buildProfessionLandingSections(locale, id).flatMap((section) => section.paragraphs);
+        const bare = paragraphs.filter((t) => WEEKLY_RETURN.test(t) && !DAYS_WITHOUT_RETURN.test(t));
+        expect(bare, id).toEqual([]);
+      }
+    });
   }
+
+  it('types no large CHF amount into the copy: each one comes from the sourced data module', () => {
+    const source = readFileSync(resolve(__dirname, '../build-plugins/nursingLandingsCopy.ts'), 'utf-8')
+      .replace(/\/\*[\s\S]*?\*\//g, '')
+      .replace(/^\s*\/\/.*$/gm, '');
+    expect(source.match(/(?<![\d.,])(\d{2,3}([.,]|\\u00A0)\d{3}|603[.,]60)(?!\d)/g) ?? []).toEqual([]);
+  });
+
+  it('gives document, date and, for scales and premiums, page of every figure', () => {
+    for (const figure of allFigures()) {
+      const source = PAY_SOURCES[figure.source];
+      expect(source.url).toMatch(/^https:\/\//);
+      expect(source.date).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      expect(figure.ref).not.toBe('');
+      if (figure.source !== 'lpp') expect(figure.page, figure.ref).toBeGreaterThan(0);
+    }
+  });
 });
 
 describe('nurse and OSS profession landings — same facts', () => {

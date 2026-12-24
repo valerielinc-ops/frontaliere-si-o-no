@@ -11,13 +11,20 @@
  *   - BSV 2027 social-insurance amounts, BAG 2027 premiums
  *   - Obsan, national forecast of nursing staff 2024-2034
  *
- * Salary figures are steps of the published collective-agreement scales
- * (13 salaries included), never market estimates. Net figures come from
- * services/calculationService.ts; tests/nursing-landings-facts.test.ts
- * recomputes them.
+ * Amounts come from ./nursingPayFigures, which names document, page and date
+ * of each one: none is typed into a sentence here.
  */
 
 import type { NursingLocale, NursingLandingId } from './nursingLandingsData';
+import {
+  AUXILIARY_TO_OSS_GAP,
+  CLINICS,
+  LPP_THRESHOLD,
+  NET_EXAMPLES,
+  ROCA,
+  TICINO_PREMIUM_2027,
+  formatChf,
+} from './nursingPayFigures';
 
 export interface NursingLandingSection {
   title: string;
@@ -300,8 +307,8 @@ const IT_NURSES: NursingLandingCopy = {
       title: 'Stipendi infermieri in Ticino: le scale salariali pubblicate',
       paragraphs: [
         'Gli importi sono in CHF lordi annui, tredicesima compresa, per un impiego al 100%. Sono i gradini delle scale contrattuali: il tuo stipendio dipende dalla funzione, dal titolo riconosciuto e dagli anni di esperienza che il datore di lavoro computa.',
-        'Case per anziani (CCL ROCA, scala valida dal 2025): infermiere in cure generali nelle classi da 23 a 25, da 66.841 CHF al primo gradino fino a 93.503 CHF al massimo della classe 25. Cliniche private (scala del contratto collettivo, stipendi 2023): infermiera diplomata SSS o SUP nei reparti di cura, classe 12A, da 65.115 a 91.683 CHF.',
-        'Chi ha un diploma estero ancora in attesa di riconoscimento, in una casa per anziani ROCA, è inquadrato nella classe 21, da 61.610 CHF. Le funzioni di responsabilità stanno più in alto: l’infermiere responsabile di un settore di cura arriva, nelle classi 27-29, da 80.321 a 109.795 CHF. L’EOC ha una propria scala nel ROC: chiedi la classe prevista per il posto a cui ti candidi.',
+        `Case per anziani (CCL ROCA, scala valida dal 2025): infermiere in cure generali nelle classi da 23 a 25, da ${formatChf(ROCA.nurse.min, 'it')} CHF al primo gradino fino a ${formatChf(ROCA.nurse.max, 'it')} CHF al massimo della classe 25. Cliniche private (scala del contratto collettivo, stipendi 2023): infermiera diplomata SSS o SUP nei reparti di cura, classe 12A, da ${formatChf(CLINICS.nurse.min, 'it')} a ${formatChf(CLINICS.nurse.max, 'it')} CHF.`,
+        `Chi ha un diploma estero ancora in attesa di riconoscimento, in una casa per anziani ROCA, è inquadrato nella classe 21, da ${formatChf(ROCA.pendingNurse.min, 'it')} CHF. Le funzioni di responsabilità stanno più in alto: l’infermiere responsabile di un settore di cura arriva, nelle classi 27-29, da ${formatChf(ROCA.wardLead.min, 'it')} a ${formatChf(ROCA.wardLead.max, 'it')} CHF. L’EOC ha una propria scala nel ROC: chiedi la classe prevista per il posto a cui ti candidi.`,
       ],
     },
     {
@@ -315,9 +322,9 @@ const IT_NURSES: NursingLandingCopy = {
     {
       title: 'Permesso G o permesso B: che cosa cambia per un infermiere',
       paragraphs: [
-        'Con il permesso G resti residente in Italia e rientri almeno una volta alla settimana. La Svizzera trattiene l’imposta alla fonte. Chi è un nuovo frontaliere secondo l’accordo fiscale del 23 dicembre 2020, applicato dal 2024, o abita oltre 20 km dal confine, dichiara il reddito anche in Italia e detrae le imposte pagate in Svizzera; chi rientra nel regime transitorio paga le imposte solo in Svizzera. Con il permesso B vivi in Svizzera e, se sposti davvero la residenza fiscale, sei tassato lì.',
-        'La previdenza non dipende dal permesso. Il secondo pilastro (LPP) è obbligatorio per i dipendenti con un salario annuo presso lo stesso datore di lavoro superiore a 22.680 CHF nel 2026 (23.040 CHF dal 2027), con permesso G come con permesso B, e il datore di lavoro versa almeno la metà dei contributi.',
-        'Sulla cassa malati invece c’è una differenza: con il permesso B la LAMal è obbligatoria, mentre il frontaliere residente in Italia può scegliere tra LAMal e Servizio sanitario nazionale, entro tre mesi dall’inizio del lavoro. A 85.000 CHF lordi il calcolatore del sito (35 anni, single, senza figli, tariffe 2026) stima un netto annuo di circa 51.100 CHF per un nuovo frontaliere entro 20 km, circa 50.600 per chi abita oltre 20 km, fuori dall’Accordo, e circa 61.100 per un residente con permesso B che paga 350 CHF al mese di cassa malati. Il confronto non include affitto e costo della vita, più alti in Svizzera, né la cassa malati del frontaliere.',
+        'Con il permesso G resti residente in Italia e rientri almeno una volta alla settimana. La Svizzera trattiene l’imposta alla fonte. Chi è un nuovo frontaliere secondo l’accordo fiscale del 23 dicembre 2020, applicato dal 2024, o abita oltre 20 km dal confine, dichiara il reddito anche in Italia e detrae le imposte pagate in Svizzera; chi rientra nel regime transitorio paga le imposte solo in Svizzera. Con il permesso B vivi in Svizzera e, se sposti davvero la residenza fiscale, sei tassato lì. Il rientro settimanale è la condizione del permesso; per lo statuto fiscale di frontaliere dell’accordo del 2020 serve invece, in linea di principio, il rientro quotidiano, con al massimo 45 giorni l’anno senza rientro per motivi professionali.',
+        `La previdenza non dipende dal permesso. Il secondo pilastro (LPP) è obbligatorio per i dipendenti con un salario annuo presso lo stesso datore di lavoro superiore a ${formatChf(LPP_THRESHOLD.y2026, 'it')} CHF nel 2026 (${formatChf(LPP_THRESHOLD.y2027, 'it')} CHF dal 2027), con permesso G come con permesso B, e il datore di lavoro versa almeno la metà dei contributi.`,
+        `Sulla cassa malati invece c’è una differenza: con il permesso B la LAMal è obbligatoria, mentre il frontaliere residente in Italia può scegliere tra LAMal e Servizio sanitario nazionale, entro tre mesi dall’inizio del lavoro. A ${formatChf(NET_EXAMPLES.nurse.gross, 'it')} CHF lordi il calcolatore del sito (35 anni, single, senza figli, tariffe 2026) stima un netto annuo di circa ${formatChf(NET_EXAMPLES.nurse.within20km, 'it')} CHF per un nuovo frontaliere entro 20 km, circa ${formatChf(NET_EXAMPLES.nurse.over20km, 'it')} per chi abita oltre 20 km, fuori dall’Accordo, e circa ${formatChf(NET_EXAMPLES.nurse.resident, 'it')} per un residente con permesso B che paga 350 CHF al mese di cassa malati. Il confronto non include affitto e costo della vita, più alti in Svizzera, né la cassa malati del frontaliere.`,
       ],
     },
     {
@@ -352,7 +359,7 @@ const IT_NURSES: NursingLandingCopy = {
     {
       question: 'Quanto guadagna un infermiere in Ticino nel 2026?',
       answer:
-        'Secondo le scale pubblicate, al 100% e con la tredicesima: nelle case per anziani (CCL ROCA) da 66.841 a 93.503 CHF lordi all’anno; nelle cliniche private (classe 12A, stipendi 2023) da 65.115 a 91.683 CHF. L’EOC applica la propria scala.',
+        `Secondo le scale pubblicate, al 100% e con la tredicesima: nelle case per anziani (CCL ROCA) da ${formatChf(ROCA.nurse.min, 'it')} a ${formatChf(ROCA.nurse.max, 'it')} CHF lordi all’anno; nelle cliniche private (classe 12A, stipendi 2023) da ${formatChf(CLINICS.nurse.min, 'it')} a ${formatChf(CLINICS.nurse.max, 'it')} CHF. L’EOC applica la propria scala.`,
     },
     {
       question: 'Meglio permesso G o permesso B per un infermiere italiano?',
@@ -362,7 +369,7 @@ const IT_NURSES: NursingLandingCopy = {
     {
       question: 'Il secondo pilastro vale anche con il permesso G?',
       answer:
-        'Sì. La LPP è obbligatoria per tutti i dipendenti con un salario AVS oltre 22.680 CHF annui nel 2026 (23.040 CHF dal 2027), anche frontalieri. Il permesso B non serve per averla.',
+        `Sì. La LPP è obbligatoria per tutti i dipendenti con un salario annuo presso lo stesso datore di lavoro oltre ${formatChf(LPP_THRESHOLD.y2026, 'it')} CHF nel 2026 (${formatChf(LPP_THRESHOLD.y2027, 'it')} CHF dal 2027), anche frontalieri. Il permesso B non serve per averla.`,
     },
     {
       question: 'Posso lavorare come infermiera senza parlare tedesco?',
@@ -420,8 +427,8 @@ const IT_OSS: NursingLandingCopy = {
       title: 'Stipendi OSS in Ticino: le scale salariali pubblicate',
       paragraphs: [
         'Importi in CHF lordi annui, tredicesima compresa, al 100%. Sono i gradini delle scale contrattuali, non offerte garantite.',
-        'Case per anziani (CCL ROCA, scala valida dal 2025): operatore sociosanitario nelle classi da 19 a 22, da 59.198 CHF al primo gradino a 80.686 CHF al massimo della classe 22; assistente di cura in classe 18, da 56.668 a 66.836 CHF; ausiliario di cura non diplomato, con corso di 120 ore, nelle classi 15-16, da 48.391 a 60.769 CHF.',
-        'Cliniche private (scala del contratto collettivo, stipendi 2023): operatore sociosanitario AFC nei reparti di cura, classe 9A, da 52.963 a 76.361 CHF; assistente di cura, classe 6A, da 55.539 a 65.501 CHF. L’EOC ha una propria scala.',
+        `Case per anziani (CCL ROCA, scala valida dal 2025): operatore sociosanitario nelle classi da 19 a 22, da ${formatChf(ROCA.oss.min, 'it')} CHF al primo gradino a ${formatChf(ROCA.oss.max, 'it')} CHF al massimo della classe 22; assistente di cura in classe 18, da ${formatChf(ROCA.careAssistant.min, 'it')} a ${formatChf(ROCA.careAssistant.max, 'it')} CHF; ausiliario di cura non diplomato, con corso di 120 ore, nelle classi 15-16, da ${formatChf(ROCA.auxiliary.min, 'it')} a ${formatChf(ROCA.auxiliary.max, 'it')} CHF.`,
+        `Cliniche private (scala del contratto collettivo, stipendi 2023): operatore sociosanitario AFC nei reparti di cura, classe 9A, da ${formatChf(CLINICS.oss.min, 'it')} a ${formatChf(CLINICS.oss.max, 'it')} CHF; assistente di cura, classe 6A, da ${formatChf(CLINICS.careAssistant.min, 'it')} a ${formatChf(CLINICS.careAssistant.max, 'it')} CHF. L’EOC ha una propria scala.`,
       ],
     },
     {
@@ -436,7 +443,7 @@ const IT_OSS: NursingLandingCopy = {
       title: 'Che differenza c’è tra OSS, OSA e ausiliario di cura',
       paragraphs: [
         'Le mansioni precise cambiano tra reparti e datori di lavoro. In generale l’operatore sociosanitario unisce cure di base, rilevazione dei parametri e alcuni atti tecnico-sanitari; l’operatore socioassistenziale è più orientato all’accompagnamento nella vita quotidiana; l’addetto CFP e l’ausiliario lavorano con meno autonomia e sotto la guida del personale diplomato.',
-        'La differenza si vede in busta paga: nel CCL ROCA tra il primo gradino dell’ausiliario non diplomato e quello dell’operatore sociosanitario ci sono quasi 11.000 CHF all’anno.',
+        `La differenza si vede in busta paga: nel CCL ROCA tra il primo gradino dell’ausiliario non diplomato e quello dell’operatore sociosanitario ci sono quasi ${formatChf(AUXILIARY_TO_OSS_GAP, 'it')} CHF all’anno.`,
       ],
     },
     {
@@ -456,8 +463,8 @@ const IT_OSS: NursingLandingCopy = {
     {
       title: 'Permesso G, fiscalità e netto per un OSS',
       paragraphs: [
-        'A 60.000 CHF lordi il calcolatore del sito (35 anni, single, senza figli, tariffe 2026) stima un netto annuo di circa 39.800 CHF per un nuovo frontaliere entro 20 km e circa 39.500 per chi abita oltre 20 km dal confine, fuori dall’Accordo del 2020. Un residente con permesso B che paga 350 CHF al mese di cassa malati arriva a circa 44.300 CHF, prima di affitto e costo della vita svizzero.',
-        'Il secondo pilastro (LPP) non dipende dal permesso: è obbligatorio sopra 22.680 CHF di salario annuo nel 2026 (23.040 CHF dal 2027), anche con permesso G. Con il permesso B la cassa malati LAMal è obbligatoria; in Ticino il premio medio di un adulto nel 2027 è di 603,60 CHF al mese secondo l’UFSP, e si può pagare meno scegliendo franchigia e modello. Il frontaliere residente in Italia sceglie invece tra LAMal e Servizio sanitario nazionale.',
+        `A ${formatChf(NET_EXAMPLES.oss.gross, 'it')} CHF lordi il calcolatore del sito (35 anni, single, senza figli, tariffe 2026) stima un netto annuo di circa ${formatChf(NET_EXAMPLES.oss.within20km, 'it')} CHF per un nuovo frontaliere entro 20 km e circa ${formatChf(NET_EXAMPLES.oss.over20km, 'it')} per chi abita oltre 20 km dal confine, fuori dall’Accordo del 2020. Un residente con permesso B che paga 350 CHF al mese di cassa malati arriva a circa ${formatChf(NET_EXAMPLES.oss.resident, 'it')} CHF, prima di affitto e costo della vita svizzero.`,
+        `Il secondo pilastro (LPP) non dipende dal permesso: è obbligatorio sopra ${formatChf(LPP_THRESHOLD.y2026, 'it')} CHF di salario annuo presso lo stesso datore nel 2026 (${formatChf(LPP_THRESHOLD.y2027, 'it')} CHF dal 2027), anche con permesso G. Con il permesso B la cassa malati LAMal è obbligatoria; in Ticino il premio medio di un adulto nel 2027 è di ${formatChf(TICINO_PREMIUM_2027, 'it')} CHF al mese secondo l’UFSP (media che già comprende franchigie opzionali e modelli alternativi). Il frontaliere residente in Italia sceglie invece tra LAMal e Servizio sanitario nazionale.`,
       ],
     },
   ],
@@ -470,12 +477,12 @@ const IT_OSS: NursingLandingCopy = {
     {
       question: 'Quanto guadagna un OSS in Ticino nel 2026?',
       answer:
-        'Nelle case per anziani (CCL ROCA) l’operatore sociosanitario va da 59.198 a 80.686 CHF lordi all’anno, tredicesima compresa. Nelle cliniche private (classe 9A, stipendi 2023) da 52.963 a 76.361 CHF. L’ausiliario di cura non diplomato parte da 48.391 CHF.',
+        `Nelle case per anziani (CCL ROCA) l’operatore sociosanitario va da ${formatChf(ROCA.oss.min, 'it')} a ${formatChf(ROCA.oss.max, 'it')} CHF lordi all’anno, tredicesima compresa. Nelle cliniche private (classe 9A, stipendi 2023) da ${formatChf(CLINICS.oss.min, 'it')} a ${formatChf(CLINICS.oss.max, 'it')} CHF. L’ausiliario di cura non diplomato parte da ${formatChf(ROCA.auxiliary.min, 'it')} CHF.`,
     },
     {
       question: 'Posso lavorare come OSS da frontaliere con permesso G?',
       answer:
-        'Sì. Rientri in Italia almeno una volta alla settimana e hai il contratto e le assicurazioni sociali svizzere: AVS, AI, indennità di perdita di guadagno, disoccupazione, assicurazione infortuni e LPP sopra la soglia d’entrata. Da almeno 8 ore alla settimana presso lo stesso datore sono coperti anche gli infortuni non professionali.',
+        'Sì. Rientri in Italia almeno una volta alla settimana e hai il contratto e le assicurazioni sociali svizzere: AVS, AI, indennità di perdita di guadagno, disoccupazione, assicurazione infortuni e LPP sopra la soglia d’entrata. Da almeno 8 ore alla settimana presso lo stesso datore sono coperti anche gli infortuni non professionali. Il rientro settimanale è la condizione del permesso; per lo statuto fiscale di frontaliere dell’accordo del 2020 serve invece, in linea di principio, il rientro quotidiano, con al massimo 45 giorni l’anno senza rientro per motivi professionali.',
     },
     {
       question: 'Qual è la differenza fra OSS, OSA e ausiliario di cura?',
@@ -531,8 +538,8 @@ const IT_HEALTHCARE_TICINO: NursingLandingCopy = {
     {
       title: 'Stipendi nella sanità ticinese: le scale pubblicate',
       paragraphs: [
-        'CHF lordi annui, tredicesima compresa, al 100%. Cliniche private (scala del contratto collettivo, stipendi 2023): infermiere diplomato e levatrice nei reparti di cura 65.115-91.683; operatore sociosanitario 52.963-76.361; fisioterapista e tecnico di radiologia 62.999-86.518.',
-        'Case per anziani (CCL ROCA, scala valida dal 2025): infermiere in cure generali 66.841-93.503; operatore sociosanitario 59.198-80.686; fisioterapista 71.540-93.503. Per i medici e per il personale dell’EOC valgono contratti e scale propri.',
+        `CHF lordi annui, tredicesima compresa, al 100%. Cliniche private (scala del contratto collettivo, stipendi 2023): infermiere diplomato e levatrice nei reparti di cura ${formatChf(CLINICS.nurse.min, 'it')}-${formatChf(CLINICS.nurse.max, 'it')}; operatore sociosanitario ${formatChf(CLINICS.oss.min, 'it')}-${formatChf(CLINICS.oss.max, 'it')}; fisioterapista e tecnico di radiologia ${formatChf(CLINICS.therapist.min, 'it')}-${formatChf(CLINICS.therapist.max, 'it')}.`,
+        `Case per anziani (CCL ROCA, scala valida dal 2025): infermiere in cure generali ${formatChf(ROCA.nurse.min, 'it')}-${formatChf(ROCA.nurse.max, 'it')}; operatore sociosanitario ${formatChf(ROCA.oss.min, 'it')}-${formatChf(ROCA.oss.max, 'it')}; fisioterapista ${formatChf(ROCA.physio.min, 'it')}-${formatChf(ROCA.physio.max, 'it')}. Per i medici e per il personale dell’EOC valgono contratti e scale propri.`,
       ],
     },
     {
@@ -566,8 +573,8 @@ const IT_HEALTHCARE_TICINO: NursingLandingCopy = {
     {
       title: 'Permesso G: tasse, previdenza e cassa malati',
       paragraphs: [
-        'Chi lavora con permesso G resta residente in Italia e rientra almeno una volta alla settimana. La Svizzera trattiene l’imposta alla fonte; la tassazione in Italia dipende dall’accordo fiscale del 23 dicembre 2020 e dalla distanza dal confine, quindi due colleghi con lo stesso lordo possono avere netti diversi.',
-        'Il secondo pilastro (LPP) è obbligatorio per i dipendenti sopra 22.680 CHF di salario annuo nel 2026 (23.040 CHF dal 2027), con permesso G come con permesso B. Per la cassa malati il frontaliere residente in Italia sceglie, entro tre mesi dall’inizio del lavoro, tra LAMal e Servizio sanitario nazionale: la scelta di regola non si può cambiare finché dura l’attività.',
+        'Chi lavora con permesso G resta residente in Italia e rientra almeno una volta alla settimana. La Svizzera trattiene l’imposta alla fonte; la tassazione in Italia dipende dall’accordo fiscale del 23 dicembre 2020 e dalla distanza dal confine, quindi due colleghi con lo stesso lordo possono avere netti diversi. Il rientro settimanale è la condizione del permesso; per lo statuto fiscale di frontaliere dell’accordo del 2020 serve invece, in linea di principio, il rientro quotidiano, con al massimo 45 giorni l’anno senza rientro per motivi professionali.',
+        `Il secondo pilastro (LPP) è obbligatorio per i dipendenti sopra ${formatChf(LPP_THRESHOLD.y2026, 'it')} CHF di salario annuo presso lo stesso datore nel 2026 (${formatChf(LPP_THRESHOLD.y2027, 'it')} CHF dal 2027), con permesso G come con permesso B. Per la cassa malati il frontaliere residente in Italia sceglie, entro tre mesi dall’inizio del lavoro, tra LAMal e Servizio sanitario nazionale: la scelta di regola non si può cambiare finché dura l’attività.`,
         'Prima di firmare, simula il netto con il calcolatore del sito inserendo lordo, comune di residenza, stato civile e figli, e confronta il risultato con il costo del tragitto quotidiano.',
       ],
     },
@@ -608,7 +615,7 @@ const IT_HEALTHCARE_TICINO: NursingLandingCopy = {
     {
       question: 'Posso lavorare da frontaliere in una struttura sanitaria ticinese?',
       answer:
-        'Sì, con il permesso G, rientrando in Italia almeno una volta alla settimana. La domanda del permesso passa dal datore di lavoro e dall’Ufficio della migrazione del Cantone.',
+        'Sì, con il permesso G, rientrando in Italia almeno una volta alla settimana. La domanda del permesso passa dal datore di lavoro e dall’Ufficio della migrazione del Cantone. Il rientro settimanale è la condizione del permesso; per lo statuto fiscale di frontaliere dell’accordo del 2020 serve invece, in linea di principio, il rientro quotidiano, con al massimo 45 giorni l’anno senza rientro per motivi professionali.',
     },
   ],
 };
@@ -649,8 +656,8 @@ const EN_NURSES: NursingLandingCopy = {
     {
       title: 'Published nurse salary scales in Ticino',
       paragraphs: [
-        'Gross CHF per year including the 13th salary, full time. Nursing homes (ROCA, scale valid from 2025): general-care nurse, classes 23 to 25, from 66,841 to 93,503. Private clinics (collective agreement scale, 2023 salaries): HF or SUP nurse on care wards, class 12A, from 65,115 to 91,683.',
-        'In a ROCA nursing home a nurse whose foreign diploma is still awaiting recognition is placed in class 21, from CHF 61,610. EOC applies its own scale, so ask which class the post carries.',
+        `Gross CHF per year including the 13th salary, full time. Nursing homes (ROCA, scale valid from 2025): general-care nurse, classes 23 to 25, from ${formatChf(ROCA.nurse.min, 'en')} to ${formatChf(ROCA.nurse.max, 'en')}. Private clinics (collective agreement scale, 2023 salaries): HF or SUP nurse on care wards, class 12A, from ${formatChf(CLINICS.nurse.min, 'en')} to ${formatChf(CLINICS.nurse.max, 'en')}.`,
+        `In a ROCA nursing home a nurse whose foreign diploma is still awaiting recognition is placed in class 21, from CHF ${formatChf(ROCA.pendingNurse.min, 'en')}. EOC applies its own scale, so ask which class the post carries. The nurse in charge of a care unit reaches, in classes 27 to 29, CHF ${formatChf(ROCA.wardLead.min, 'en')} to ${formatChf(ROCA.wardLead.max, 'en')}.`,
       ],
     },
     {
@@ -663,9 +670,9 @@ const EN_NURSES: NursingLandingCopy = {
     {
       title: 'G or B permit',
       paragraphs: [
-        'With a G permit you stay resident in Italy and return at least once a week. Switzerland withholds tax at source. A new cross-border worker under the tax agreement of 23 December 2020, applied from 2024, or anyone living more than 20 km from the border, also declares the income in Italy and credits the Swiss tax; those in the transitional regime pay tax in Switzerland only. With a B permit you live in Switzerland.',
-        'The occupational pension (LPP) does not depend on the permit: it is compulsory above an annual salary of CHF 22,680 from one employer in 2026 (CHF 23,040 from 2027), for G and B holders alike. Health insurance does differ: LAMal is compulsory with a B permit, while a G-permit holder living in Italy may choose between LAMal and the Italian health service within three months of starting work.',
-        'On CHF 85,000 gross the calculator on this site (age 35, single, no children, 2026 tariffs) estimates a yearly net of about CHF 51,100 for a new cross-border worker within 20 km, CHF 50,600 beyond 20 km (outside the agreement) and CHF 61,100 for a B-permit resident paying CHF 350 a month for health insurance, before rent and living costs.',
+        'With a G permit you stay resident in Italy and return at least once a week. Switzerland withholds tax at source. A new cross-border worker under the tax agreement of 23 December 2020, applied from 2024, or anyone living more than 20 km from the border, also declares the income in Italy and credits the Swiss tax; those in the transitional regime pay tax in Switzerland only. With a B permit you live in Switzerland. Weekly return is the condition of the permit; tax status as a cross-border worker under the 2020 agreement requires, in principle, a daily return, with at most 45 days a year without returning for work reasons.',
+        `The occupational pension (LPP) does not depend on the permit: it is compulsory above an annual salary of CHF ${formatChf(LPP_THRESHOLD.y2026, 'en')} from one employer in 2026 (CHF ${formatChf(LPP_THRESHOLD.y2027, 'en')} from 2027), for G and B holders alike. Health insurance does differ: LAMal is compulsory with a B permit, while a G-permit holder living in Italy may choose between LAMal and the Italian health service within three months of starting work.`,
+        `On CHF ${formatChf(NET_EXAMPLES.nurse.gross, 'en')} gross the calculator on this site (age 35, single, no children, 2026 tariffs) estimates a yearly net of about CHF ${formatChf(NET_EXAMPLES.nurse.within20km, 'en')} for a new cross-border worker within 20 km, CHF ${formatChf(NET_EXAMPLES.nurse.over20km, 'en')} beyond 20 km (outside the agreement) and CHF ${formatChf(NET_EXAMPLES.nurse.resident, 'en')} for a B-permit resident paying CHF 350 a month for health insurance, before rent and living costs.`,
       ],
     },
     {
@@ -685,7 +692,7 @@ const EN_NURSES: NursingLandingCopy = {
     {
       question: 'How much does a nurse earn in Ticino in 2026?',
       answer:
-        'Published scales, full time with 13th salary: ROCA nursing homes CHF 66,841 to 93,503; private clinics (class 12A, 2023 salaries) CHF 65,115 to 91,683. EOC has its own scale.',
+        `Published scales, full time with 13th salary: ROCA nursing homes CHF ${formatChf(ROCA.nurse.min, 'en')} to ${formatChf(ROCA.nurse.max, 'en')}; private clinics (class 12A, 2023 salaries) CHF ${formatChf(CLINICS.nurse.min, 'en')} to ${formatChf(CLINICS.nurse.max, 'en')}. EOC has its own scale.`,
     },
     {
       question: 'Is the G or B permit better for a nurse?',
@@ -695,7 +702,7 @@ const EN_NURSES: NursingLandingCopy = {
     {
       question: 'Do G-permit nurses get the Swiss second pillar?',
       answer:
-        'Yes. LPP is compulsory for every employee above the entry threshold (CHF 22,680 in 2026, CHF 23,040 from 2027), cross-border workers included.',
+        `Yes. LPP is compulsory for every employee whose annual salary from one employer is above CHF ${formatChf(LPP_THRESHOLD.y2026, 'en')} in 2026, CHF ${formatChf(LPP_THRESHOLD.y2027, 'en')} from 2027, cross-border workers included.`,
     },
     {
       question: 'Do I need German or French to work in Ticino?',
@@ -745,8 +752,8 @@ const EN_OSS: NursingLandingCopy = {
     {
       title: 'Published salary scales',
       paragraphs: [
-        'Gross CHF per year including the 13th salary, full time. ROCA nursing homes (scale valid from 2025): healthcare assistant, classes 19 to 22, from 59,198 to 80,686; care assistant, class 18, from 56,668 to 66,836; untrained auxiliary with the 120-hour course, classes 15 and 16, from 48,391 to 60,769.',
-        'Private clinics (2023 salaries): healthcare assistant AFC on care wards, class 9A, from 52,963 to 76,361; care assistant, class 6A, from 55,539 to 65,501. EOC has its own scale.',
+        `Gross CHF per year including the 13th salary, full time. ROCA nursing homes (scale valid from 2025): healthcare assistant, classes 19 to 22, from ${formatChf(ROCA.oss.min, 'en')} to ${formatChf(ROCA.oss.max, 'en')}; care assistant, class 18, from ${formatChf(ROCA.careAssistant.min, 'en')} to ${formatChf(ROCA.careAssistant.max, 'en')}; untrained auxiliary with the 120-hour course, classes 15 and 16, from ${formatChf(ROCA.auxiliary.min, 'en')} to ${formatChf(ROCA.auxiliary.max, 'en')}.`,
+        `Private clinics (2023 salaries): healthcare assistant AFC on care wards, class 9A, from ${formatChf(CLINICS.oss.min, 'en')} to ${formatChf(CLINICS.oss.max, 'en')}; care assistant, class 6A, from ${formatChf(CLINICS.careAssistant.min, 'en')} to ${formatChf(CLINICS.careAssistant.max, 'en')}. EOC has its own scale. Under ROCA the first step of a healthcare assistant is almost CHF ${formatChf(AUXILIARY_TO_OSS_GAP, 'en')} a year above that of an untrained auxiliary.`,
       ],
     },
     {
@@ -766,8 +773,8 @@ const EN_OSS: NursingLandingCopy = {
     {
       title: 'Net salary, pension and health insurance',
       paragraphs: [
-        'On CHF 60,000 gross the site calculator (age 35, single, no children, 2026 tariffs) estimates about CHF 39,800 net a year for a new cross-border worker within 20 km, CHF 39,500 beyond 20 km (outside the agreement) and CHF 44,300 for a B-permit resident paying CHF 350 a month for health insurance, before rent and living costs.',
-        'LPP is compulsory above CHF 22,680 a year in 2026 (CHF 23,040 from 2027) with either permit. LAMal is compulsory with a B permit: the FOPH average adult premium in Ticino for 2027 is CHF 603.60 a month, lower with a higher deductible or another model. Cross-border residents of Italy choose between LAMal and the Italian health service.',
+        `On CHF ${formatChf(NET_EXAMPLES.oss.gross, 'en')} gross the site calculator (age 35, single, no children, 2026 tariffs) estimates about CHF ${formatChf(NET_EXAMPLES.oss.within20km, 'en')} net a year for a new cross-border worker within 20 km, CHF ${formatChf(NET_EXAMPLES.oss.over20km, 'en')} beyond 20 km (outside the agreement) and CHF ${formatChf(NET_EXAMPLES.oss.resident, 'en')} for a B-permit resident paying CHF 350 a month for health insurance, before rent and living costs.`,
+        `LPP is compulsory above CHF ${formatChf(LPP_THRESHOLD.y2026, 'en')} a year from one employer in 2026 (CHF ${formatChf(LPP_THRESHOLD.y2027, 'en')} from 2027) with either permit. LAMal is compulsory with a B permit: the FOPH average adult premium in Ticino for 2027 is CHF ${formatChf(TICINO_PREMIUM_2027, 'en')} a month (an average that already includes optional deductibles and models). Cross-border residents of Italy choose between LAMal and the Italian health service.`,
       ],
     },
     {
@@ -786,12 +793,12 @@ const EN_OSS: NursingLandingCopy = {
     {
       question: 'How much does an OSS earn in Ticino in 2026?',
       answer:
-        'ROCA nursing homes: CHF 59,198 to 80,686 a year for a healthcare assistant. Private clinics (class 9A, 2023 salaries): CHF 52,963 to 76,361. Untrained auxiliaries start at CHF 48,391.',
+        `ROCA nursing homes: CHF ${formatChf(ROCA.oss.min, 'en')} to ${formatChf(ROCA.oss.max, 'en')} a year for a healthcare assistant. Private clinics (class 9A, 2023 salaries): CHF ${formatChf(CLINICS.oss.min, 'en')} to ${formatChf(CLINICS.oss.max, 'en')}. Untrained auxiliaries start at CHF ${formatChf(ROCA.auxiliary.min, 'en')}.`,
     },
     {
       question: 'Can I work as OSS with a G permit?',
       answer:
-        'Yes, returning to Italy at least once a week, with Swiss contract and social insurance (AHV, disability, income compensation, unemployment, accident and pension above the threshold). From 8 hours a week with one employer you are also insured against non-work accidents.',
+        'Yes, returning to Italy at least once a week, with Swiss contract and social insurance (AHV, disability, income compensation, unemployment, accident and pension above the threshold). From 8 hours a week with one employer you are also insured against non-work accidents. Weekly return is the condition of the permit; tax status as a cross-border worker under the 2020 agreement requires, in principle, a daily return, with at most 45 days a year without returning for work reasons.',
     },
     {
       question: 'What is the difference between OSS, OSA and auxiliary?',
@@ -841,8 +848,8 @@ const EN_HEALTHCARE_TICINO: NursingLandingCopy = {
     {
       title: 'Published salary scales (CHF gross per year, 13 salaries)',
       paragraphs: [
-        'Private clinics (2023 salaries): nurse and midwife on care wards 65,115-91,683; healthcare assistant 52,963-76,361; physiotherapist and radiology technician 62,999-86,518.',
-        'ROCA nursing homes (scale valid from 2025): general-care nurse 66,841-93,503; healthcare assistant 59,198-80,686; physiotherapist 71,540-93,503. Physicians and EOC staff have their own contracts and scales.',
+        `Private clinics (2023 salaries): nurse and midwife on care wards ${formatChf(CLINICS.nurse.min, 'en')}-${formatChf(CLINICS.nurse.max, 'en')}; healthcare assistant ${formatChf(CLINICS.oss.min, 'en')}-${formatChf(CLINICS.oss.max, 'en')}; physiotherapist and radiology technician ${formatChf(CLINICS.therapist.min, 'en')}-${formatChf(CLINICS.therapist.max, 'en')}.`,
+        `ROCA nursing homes (scale valid from 2025): general-care nurse ${formatChf(ROCA.nurse.min, 'en')}-${formatChf(ROCA.nurse.max, 'en')}; healthcare assistant ${formatChf(ROCA.oss.min, 'en')}-${formatChf(ROCA.oss.max, 'en')}; physiotherapist ${formatChf(ROCA.physio.min, 'en')}-${formatChf(ROCA.physio.max, 'en')}. Physicians and EOC staff have their own contracts and scales.`,
       ],
     },
     {
@@ -868,6 +875,7 @@ const EN_HEALTHCARE_TICINO: NursingLandingCopy = {
       title: 'Before you accept',
       paragraphs: [
         'Start recognition early, since regulated professions cannot be practised without it. Compare net pay after tax in both countries, the choice between LAMal and the Italian health service, rent if you plan to move, shift patterns and crossing times at Chiasso, Stabio-Gaggiolo and Ponte Tresa.',
+        `The occupational pension (LPP) is compulsory above an annual salary from one employer of CHF ${formatChf(LPP_THRESHOLD.y2026, 'en')} in 2026 (CHF ${formatChf(LPP_THRESHOLD.y2027, 'en')} from 2027), with a G permit as with a B permit.`,
       ],
     },
   ],
@@ -900,7 +908,7 @@ const EN_HEALTHCARE_TICINO: NursingLandingCopy = {
     {
       question: 'Can I work as a cross-border worker in a Ticino healthcare facility?',
       answer:
-        'Yes with a G permit, returning to Italy at least once a week. The employer and the cantonal migration office handle the permit application.',
+        'Yes with a G permit, returning to Italy at least once a week. The employer and the cantonal migration office handle the permit application. Weekly return is the condition of the permit; tax status as a cross-border worker under the 2020 agreement requires, in principle, a daily return, with at most 45 days a year without returning for work reasons.',
     },
   ],
 };
@@ -941,8 +949,8 @@ const DE_NURSES: NursingLandingCopy = {
     {
       title: 'Veröffentlichte Lohnskalen (CHF brutto pro Jahr, 13 Monatslöhne)',
       paragraphs: [
-        'Pflegeheime (ROCA, Skala ab 2025): Pflegefachperson allgemeine Pflege, Klassen 23 bis 25, von 66.841 bis 93.503. Privatkliniken (Skala des GAV, Löhne 2023): Pflegefachperson HF oder FH auf Bettenstationen, Klasse 12A, von 65.115 bis 91.683.',
-        'Wessen ausländisches Diplom noch nicht anerkannt ist, wird im ROCA-Heim in Klasse 21 eingestuft, ab 61.610 CHF. Das EOC wendet eine eigene Skala an.',
+        `Pflegeheime (ROCA, Skala ab 2025): Pflegefachperson allgemeine Pflege, Klassen 23 bis 25, von ${formatChf(ROCA.nurse.min, 'de')} bis ${formatChf(ROCA.nurse.max, 'de')}. Privatkliniken (Skala des GAV, Löhne 2023): Pflegefachperson HF oder FH auf Bettenstationen, Klasse 12A, von ${formatChf(CLINICS.nurse.min, 'de')} bis ${formatChf(CLINICS.nurse.max, 'de')}.`,
+        `Wessen ausländisches Diplom noch nicht anerkannt ist, wird im ROCA-Heim in Klasse 21 eingestuft, ab ${formatChf(ROCA.pendingNurse.min, 'de')} CHF. Das EOC wendet eine eigene Skala an. Die Leitung eines Pflegebereichs erreicht in den Klassen 27 bis 29 ${formatChf(ROCA.wardLead.min, 'de')} bis ${formatChf(ROCA.wardLead.max, 'de')} CHF.`,
       ],
     },
     {
@@ -955,9 +963,9 @@ const DE_NURSES: NursingLandingCopy = {
     {
       title: 'G- oder B-Bewilligung?',
       paragraphs: [
-        'Mit der G-Bewilligung bleibt der Wohnsitz in Italien und man kehrt mindestens wöchentlich zurück. Die Schweiz erhebt Quellensteuer. Neue Grenzgänger nach dem Steuerabkommen vom 23. Dezember 2020, angewendet ab 2024, und Personen, die mehr als 20 km von der Grenze wohnen, deklarieren das Einkommen auch in Italien und rechnen die Schweizer Steuer an; wer unter die Übergangsregelung fällt, zahlt nur in der Schweiz Steuern.',
-        'Die berufliche Vorsorge (BVG) hängt nicht von der Bewilligung ab: obligatorisch ab einem Jahreslohn beim selben Arbeitgeber über 22.680 CHF im Jahr 2026 (23.040 CHF ab 2027), mit G wie mit B. Anders bei der Krankenversicherung: mit B ist die KVG-Versicherung obligatorisch, wer mit G in Italien wohnt, kann innert drei Monaten ab Arbeitsbeginn zwischen KVG und italienischem Gesundheitsdienst wählen.',
-        'Bei 85.000 CHF brutto schätzt der Rechner dieser Website (35 Jahre, ledig, keine Kinder, Tarife 2026) netto rund 51.100 CHF pro Jahr für neue Grenzgänger innerhalb von 20 km, 50.600 CHF ausserhalb (nicht vom Abkommen erfasst) und 61.100 CHF mit B-Bewilligung bei 350 CHF Krankenkassenprämie pro Monat, ohne Miete und Lebenshaltungskosten.',
+        'Mit der G-Bewilligung bleibt der Wohnsitz in Italien und man kehrt mindestens wöchentlich zurück. Die Schweiz erhebt Quellensteuer. Neue Grenzgänger nach dem Steuerabkommen vom 23. Dezember 2020, angewendet ab 2024, und Personen, die mehr als 20 km von der Grenze wohnen, deklarieren das Einkommen auch in Italien und rechnen die Schweizer Steuer an; wer unter die Übergangsregelung fällt, zahlt nur in der Schweiz Steuern. Die wöchentliche Rückkehr ist die Bedingung der Bewilligung; für den steuerlichen Grenzgängerstatus nach dem Abkommen von 2020 ist grundsätzlich die tägliche Rückkehr nötig, mit höchstens 45 Tagen pro Jahr ohne Rückkehr aus beruflichen Gründen.',
+        `Die berufliche Vorsorge (BVG) hängt nicht von der Bewilligung ab: obligatorisch ab einem Jahreslohn beim selben Arbeitgeber über ${formatChf(LPP_THRESHOLD.y2026, 'de')} CHF im Jahr 2026 (${formatChf(LPP_THRESHOLD.y2027, 'de')} CHF ab 2027), mit G wie mit B. Anders bei der Krankenversicherung: mit B ist die KVG-Versicherung obligatorisch, wer mit G in Italien wohnt, kann innert drei Monaten ab Arbeitsbeginn zwischen KVG und italienischem Gesundheitsdienst wählen.`,
+        `Bei ${formatChf(NET_EXAMPLES.nurse.gross, 'de')} CHF brutto schätzt der Rechner dieser Website (35 Jahre, ledig, keine Kinder, Tarife 2026) netto rund ${formatChf(NET_EXAMPLES.nurse.within20km, 'de')} CHF pro Jahr für neue Grenzgänger innerhalb von 20 km, ${formatChf(NET_EXAMPLES.nurse.over20km, 'de')} CHF ausserhalb (nicht vom Abkommen erfasst) und ${formatChf(NET_EXAMPLES.nurse.resident, 'de')} CHF mit B-Bewilligung bei 350 CHF Krankenkassenprämie pro Monat, ohne Miete und Lebenshaltungskosten.`,
       ],
     },
     {
@@ -976,7 +984,7 @@ const DE_NURSES: NursingLandingCopy = {
     {
       question: 'Wie viel verdient eine Pflegefachperson im Tessin 2026?',
       answer:
-        'Veröffentlichte Skalen mit 13. Monatslohn: ROCA-Pflegeheime 66.841 bis 93.503 CHF, Privatkliniken (Klasse 12A, Löhne 2023) 65.115 bis 91.683 CHF. Das EOC hat eine eigene Skala.',
+        `Veröffentlichte Skalen mit 13. Monatslohn: ROCA-Pflegeheime ${formatChf(ROCA.nurse.min, 'de')} bis ${formatChf(ROCA.nurse.max, 'de')} CHF, Privatkliniken (Klasse 12A, Löhne 2023) ${formatChf(CLINICS.nurse.min, 'de')} bis ${formatChf(CLINICS.nurse.max, 'de')} CHF. Das EOC hat eine eigene Skala.`,
     },
     {
       question: 'G oder B für die Pflege?',
@@ -986,7 +994,7 @@ const DE_NURSES: NursingLandingCopy = {
     {
       question: 'Gilt die 2. Säule auch mit G-Bewilligung?',
       answer:
-        'Ja. Das BVG ist für alle Angestellten über der Eintrittsschwelle obligatorisch (22.680 CHF 2026, 23.040 CHF ab 2027), auch für Grenzgänger.',
+        `Ja. Das BVG ist für alle Angestellten obligatorisch, deren Jahreslohn beim selben Arbeitgeber über der Eintrittsschwelle liegt (${formatChf(LPP_THRESHOLD.y2026, 'de')} CHF 2026, ${formatChf(LPP_THRESHOLD.y2027, 'de')} CHF ab 2027), auch für Grenzgänger.`,
     },
     {
       question: 'Brauche ich Deutsch oder Französisch?',
@@ -1036,8 +1044,8 @@ const DE_OSS: NursingLandingCopy = {
     {
       title: 'Veröffentlichte Lohnskalen (CHF brutto pro Jahr, 13 Monatslöhne)',
       paragraphs: [
-        'ROCA-Pflegeheime (Skala ab 2025): FaGe, Klassen 19 bis 22, von 59.198 bis 80.686; Pflegeassistenz, Klasse 18, von 56.668 bis 66.836; nicht diplomierte Pflegehilfe mit 120-Stunden-Kurs, Klassen 15 und 16, von 48.391 bis 60.769.',
-        'Privatkliniken (Löhne 2023): FaGe auf Bettenstationen, Klasse 9A, von 52.963 bis 76.361; Pflegeassistenz, Klasse 6A, von 55.539 bis 65.501. Das EOC hat eine eigene Skala.',
+        `ROCA-Pflegeheime (Skala ab 2025): FaGe, Klassen 19 bis 22, von ${formatChf(ROCA.oss.min, 'de')} bis ${formatChf(ROCA.oss.max, 'de')}; Pflegeassistenz, Klasse 18, von ${formatChf(ROCA.careAssistant.min, 'de')} bis ${formatChf(ROCA.careAssistant.max, 'de')}; nicht diplomierte Pflegehilfe mit 120-Stunden-Kurs, Klassen 15 und 16, von ${formatChf(ROCA.auxiliary.min, 'de')} bis ${formatChf(ROCA.auxiliary.max, 'de')}.`,
+        `Privatkliniken (Löhne 2023): FaGe auf Bettenstationen, Klasse 9A, von ${formatChf(CLINICS.oss.min, 'de')} bis ${formatChf(CLINICS.oss.max, 'de')}; Pflegeassistenz, Klasse 6A, von ${formatChf(CLINICS.careAssistant.min, 'de')} bis ${formatChf(CLINICS.careAssistant.max, 'de')}. Das EOC hat eine eigene Skala. Im ROCA liegt die erste Stufe einer FaGe fast ${formatChf(AUXILIARY_TO_OSS_GAP, 'de')} CHF pro Jahr über jener einer nicht diplomierten Pflegehilfe.`,
       ],
     },
     {
@@ -1057,8 +1065,8 @@ const DE_OSS: NursingLandingCopy = {
     {
       title: 'Nettolohn, Vorsorge und Krankenkasse',
       paragraphs: [
-        'Bei 60.000 CHF brutto schätzt der Rechner (35 Jahre, ledig, keine Kinder, Tarife 2026) netto rund 39.800 CHF für neue Grenzgänger innerhalb von 20 km, 39.500 CHF ausserhalb (nicht vom Abkommen erfasst) und 44.300 CHF mit B-Bewilligung bei 350 CHF Prämie pro Monat, ohne Miete und Lebenshaltung.',
-        'Das BVG ist mit beiden Bewilligungen ab 22.680 CHF Jahreslohn 2026 (23.040 CHF ab 2027) obligatorisch. Mit B besteht KVG-Pflicht: Die mittlere Erwachsenenprämie im Tessin beträgt 2027 laut BAG 603,60 CHF pro Monat, mit höherer Franchise oder anderem Modell weniger. Grenzgänger mit Wohnsitz in Italien wählen zwischen KVG und italienischem Gesundheitsdienst.',
+        `Bei ${formatChf(NET_EXAMPLES.oss.gross, 'de')} CHF brutto schätzt der Rechner (35 Jahre, ledig, keine Kinder, Tarife 2026) netto rund ${formatChf(NET_EXAMPLES.oss.within20km, 'de')} CHF für neue Grenzgänger innerhalb von 20 km, ${formatChf(NET_EXAMPLES.oss.over20km, 'de')} CHF ausserhalb (nicht vom Abkommen erfasst) und ${formatChf(NET_EXAMPLES.oss.resident, 'de')} CHF mit B-Bewilligung bei 350 CHF Prämie pro Monat, ohne Miete und Lebenshaltung.`,
+        `Das BVG ist mit beiden Bewilligungen ab ${formatChf(LPP_THRESHOLD.y2026, 'de')} CHF Jahreslohn beim selben Arbeitgeber 2026 (${formatChf(LPP_THRESHOLD.y2027, 'de')} CHF ab 2027) obligatorisch. Mit B besteht KVG-Pflicht: Die mittlere Erwachsenenprämie im Tessin beträgt 2027 laut BAG ${formatChf(TICINO_PREMIUM_2027, 'de')} CHF pro Monat (Mittelwert inklusive Wahlfranchisen und Versicherungsmodelle). Grenzgänger mit Wohnsitz in Italien wählen zwischen KVG und italienischem Gesundheitsdienst.`,
       ],
     },
     {
@@ -1077,12 +1085,12 @@ const DE_OSS: NursingLandingCopy = {
     {
       question: 'Wie viel verdient eine FaGe im Tessin 2026?',
       answer:
-        'ROCA-Pflegeheime: 59.198 bis 80.686 CHF im Jahr. Privatkliniken (Klasse 9A, Löhne 2023): 52.963 bis 76.361 CHF. Nicht diplomierte Pflegehilfen ab 48.391 CHF.',
+        `ROCA-Pflegeheime: ${formatChf(ROCA.oss.min, 'de')} bis ${formatChf(ROCA.oss.max, 'de')} CHF im Jahr. Privatkliniken (Klasse 9A, Löhne 2023): ${formatChf(CLINICS.oss.min, 'de')} bis ${formatChf(CLINICS.oss.max, 'de')} CHF. Nicht diplomierte Pflegehilfen ab ${formatChf(ROCA.auxiliary.min, 'de')} CHF.`,
     },
     {
       question: 'Kann ich mit G-Bewilligung in der Pflege arbeiten?',
       answer:
-        'Ja, mit wöchentlicher Rückkehr nach Italien, Schweizer Vertrag und Sozialversicherungen (AHV, IV, EO, ALV, Unfall, BVG ab der Schwelle). Ab 8 Wochenstunden beim selben Arbeitgeber sind auch Nichtberufsunfälle versichert.',
+        'Ja, mit wöchentlicher Rückkehr nach Italien, Schweizer Vertrag und Sozialversicherungen (AHV, IV, EO, ALV, Unfall, BVG ab der Schwelle). Ab 8 Wochenstunden beim selben Arbeitgeber sind auch Nichtberufsunfälle versichert. Die wöchentliche Rückkehr ist die Bedingung der Bewilligung; für den steuerlichen Grenzgängerstatus nach dem Abkommen von 2020 ist grundsätzlich die tägliche Rückkehr nötig, mit höchstens 45 Tagen pro Jahr ohne Rückkehr aus beruflichen Gründen.',
     },
     {
       question: 'Unterschied OSS, FaBe und Pflegehelfer?',
@@ -1132,8 +1140,8 @@ const DE_HEALTHCARE_TICINO: NursingLandingCopy = {
     {
       title: 'Veröffentlichte Lohnskalen (CHF brutto pro Jahr, 13 Monatslöhne)',
       paragraphs: [
-        'Privatkliniken (Löhne 2023): Pflegefachperson und Hebamme auf Bettenstationen 65.115-91.683; FaGe 52.963-76.361; Physiotherapie und Radiologiefachperson 62.999-86.518.',
-        'ROCA-Pflegeheime (Skala ab 2025): Pflegefachperson 66.841-93.503; FaGe 59.198-80.686; Physiotherapie 71.540-93.503. Für die Ärzteschaft und das EOC gelten eigene Verträge und Skalen.',
+        `Privatkliniken (Löhne 2023): Pflegefachperson und Hebamme auf Bettenstationen ${formatChf(CLINICS.nurse.min, 'de')}-${formatChf(CLINICS.nurse.max, 'de')}; FaGe ${formatChf(CLINICS.oss.min, 'de')}-${formatChf(CLINICS.oss.max, 'de')}; Physiotherapie und Radiologiefachperson ${formatChf(CLINICS.therapist.min, 'de')}-${formatChf(CLINICS.therapist.max, 'de')}.`,
+        `ROCA-Pflegeheime (Skala ab 2025): Pflegefachperson ${formatChf(ROCA.nurse.min, 'de')}-${formatChf(ROCA.nurse.max, 'de')}; FaGe ${formatChf(ROCA.oss.min, 'de')}-${formatChf(ROCA.oss.max, 'de')}; Physiotherapie ${formatChf(ROCA.physio.min, 'de')}-${formatChf(ROCA.physio.max, 'de')}. Für die Ärzteschaft und das EOC gelten eigene Verträge und Skalen.`,
       ],
     },
     {
@@ -1159,6 +1167,7 @@ const DE_HEALTHCARE_TICINO: NursingLandingCopy = {
       title: 'Vor der Zusage',
       paragraphs: [
         'Anerkennung früh starten, denn reglementierte Berufe dürfen ohne sie nicht ausgeübt werden. Netto nach Steuern in beiden Ländern, Wahl zwischen KVG und italienischem Gesundheitsdienst, Miete bei einem Umzug, Dienstplan und Grenzzeiten in Chiasso, Stabio-Gaggiolo und Ponte Tresa vergleichen.',
+        `Die berufliche Vorsorge (BVG) ist ab einem Jahreslohn beim selben Arbeitgeber über ${formatChf(LPP_THRESHOLD.y2026, 'de')} CHF im Jahr 2026 (${formatChf(LPP_THRESHOLD.y2027, 'de')} CHF ab 2027) obligatorisch, mit G- wie mit B-Bewilligung.`,
       ],
     },
   ],
@@ -1191,7 +1200,7 @@ const DE_HEALTHCARE_TICINO: NursingLandingCopy = {
     {
       question: 'Als Grenzgänger in einer Tessiner Gesundheitseinrichtung arbeiten?',
       answer:
-        'Ja mit G-Bewilligung und wöchentlicher Rückkehr nach Italien. Das Gesuch läuft über den Arbeitgeber und das kantonale Migrationsamt.',
+        'Ja mit G-Bewilligung und wöchentlicher Rückkehr nach Italien. Das Gesuch läuft über den Arbeitgeber und das kantonale Migrationsamt. Die wöchentliche Rückkehr ist die Bedingung der Bewilligung; für den steuerlichen Grenzgängerstatus nach dem Abkommen von 2020 ist grundsätzlich die tägliche Rückkehr nötig, mit höchstens 45 Tagen pro Jahr ohne Rückkehr aus beruflichen Gründen.',
     },
   ],
 };
@@ -1232,8 +1241,8 @@ const FR_NURSES: NursingLandingCopy = {
     {
       title: 'Grilles salariales publiées (CHF brut par an, 13 salaires)',
       paragraphs: [
-        'EMS (ROCA, grille valable dès 2025): infirmier en soins généraux, classes 23 à 25, de 66\u00A0841 à 93\u00A0503. Cliniques privées (grille de la convention, salaires 2023): infirmier ES ou HES dans les services de soins, classe 12A, de 65\u00A0115 à 91\u00A0683.',
-        'En EMS ROCA, un diplôme étranger en attente de reconnaissance est classé en classe 21, dès 61\u00A0610 CHF. L’EOC applique sa propre grille.',
+        `EMS (ROCA, grille valable dès 2025): infirmier en soins généraux, classes 23 à 25, de ${formatChf(ROCA.nurse.min, 'fr')} à ${formatChf(ROCA.nurse.max, 'fr')}. Cliniques privées (grille de la convention, salaires 2023): infirmier ES ou HES dans les services de soins, classe 12A, de ${formatChf(CLINICS.nurse.min, 'fr')} à ${formatChf(CLINICS.nurse.max, 'fr')}.`,
+        `En EMS ROCA, un diplôme étranger en attente de reconnaissance est classé en classe 21, dès ${formatChf(ROCA.pendingNurse.min, 'fr')} CHF. L’EOC applique sa propre grille. L’infirmier responsable d’un secteur de soins atteint, dans les classes 27 à 29, de ${formatChf(ROCA.wardLead.min, 'fr')} à ${formatChf(ROCA.wardLead.max, 'fr')} CHF.`,
       ],
     },
     {
@@ -1246,9 +1255,9 @@ const FR_NURSES: NursingLandingCopy = {
     {
       title: 'Permis G ou B?',
       paragraphs: [
-        'Avec le permis G on reste domicilié en Italie et l’on rentre au moins une fois par semaine. La Suisse prélève l’impôt à la source. Le nouveau frontalier au sens de l’accord fiscal du 23 décembre 2020, appliqué dès 2024, ou la personne habitant à plus de 20 km de la frontière, déclare aussi le revenu en Italie et impute l’impôt suisse; au régime transitoire, l’impôt n’est payé qu’en Suisse.',
-        'La prévoyance professionnelle (LPP) ne dépend pas du permis: elle est obligatoire au-delà d’un salaire annuel chez le même employeur de 22\u00A0680 CHF en 2026 (23\u00A0040 CHF dès 2027), avec G comme avec B. Pour l’assurance-maladie, en revanche: LAMal obligatoire avec le permis B; le frontalier G domicilié en Italie choisit dans les trois mois entre LAMal et service de santé italien.',
-        'Pour 85\u00A0000 CHF bruts, le calculateur du site (35 ans, célibataire, sans enfant, barèmes 2026) estime un net annuel d’environ 51\u00A0100 CHF pour un nouveau frontalier à moins de 20 km, 50\u00A0600 CHF au-delà (hors accord) et 61\u00A0100 CHF avec un permis B et 350 CHF de prime-maladie par mois, avant loyer et coût de la vie.',
+        'Avec le permis G on reste domicilié en Italie et l’on rentre au moins une fois par semaine. La Suisse prélève l’impôt à la source. Le nouveau frontalier au sens de l’accord fiscal du 23 décembre 2020, appliqué dès 2024, ou la personne habitant à plus de 20 km de la frontière, déclare aussi le revenu en Italie et impute l’impôt suisse; au régime transitoire, l’impôt n’est payé qu’en Suisse. Le retour hebdomadaire est la condition du permis; le statut fiscal de frontalier selon l’accord de 2020 suppose en principe un retour quotidien, avec au maximum 45 jours par an sans retour pour des raisons professionnelles.',
+        `La prévoyance professionnelle (LPP) ne dépend pas du permis: elle est obligatoire au-delà d’un salaire annuel chez le même employeur de ${formatChf(LPP_THRESHOLD.y2026, 'fr')} CHF en 2026 (${formatChf(LPP_THRESHOLD.y2027, 'fr')} CHF dès 2027), avec G comme avec B. Pour l’assurance-maladie, en revanche: LAMal obligatoire avec le permis B; le frontalier G domicilié en Italie choisit dans les trois mois entre LAMal et service de santé italien.`,
+        `Pour ${formatChf(NET_EXAMPLES.nurse.gross, 'fr')} CHF bruts, le calculateur du site (35 ans, célibataire, sans enfant, barèmes 2026) estime un net annuel d’environ ${formatChf(NET_EXAMPLES.nurse.within20km, 'fr')} CHF pour un nouveau frontalier à moins de 20 km, ${formatChf(NET_EXAMPLES.nurse.over20km, 'fr')} CHF au-delà (hors accord) et ${formatChf(NET_EXAMPLES.nurse.resident, 'fr')} CHF avec un permis B et 350 CHF de prime-maladie par mois, avant loyer et coût de la vie.`,
       ],
     },
     {
@@ -1267,7 +1276,7 @@ const FR_NURSES: NursingLandingCopy = {
     {
       question: 'Quel salaire infirmier au Tessin en 2026?',
       answer:
-        'Grilles publiées avec 13e salaire: EMS ROCA de 66\u00A0841 à 93\u00A0503 CHF, cliniques privées (classe 12A, salaires 2023) de 65\u00A0115 à 91\u00A0683 CHF. L’EOC a sa propre grille.',
+        `Grilles publiées avec 13e salaire: EMS ROCA de ${formatChf(ROCA.nurse.min, 'fr')} à ${formatChf(ROCA.nurse.max, 'fr')} CHF, cliniques privées (classe 12A, salaires 2023) de ${formatChf(CLINICS.nurse.min, 'fr')} à ${formatChf(CLINICS.nurse.max, 'fr')} CHF. L’EOC a sa propre grille.`,
     },
     {
       question: 'Permis G ou B pour infirmier?',
@@ -1277,7 +1286,7 @@ const FR_NURSES: NursingLandingCopy = {
     {
       question: 'Le 2e pilier vaut-il avec un permis G?',
       answer:
-        'Oui. La LPP est obligatoire pour tout salarié au-dessus du seuil d’entrée (22\u00A0680 CHF en 2026, 23\u00A0040 CHF dès 2027), frontaliers compris.',
+        `Oui. La LPP est obligatoire pour tout salarié dont le salaire annuel chez le même employeur dépasse le seuil d’entrée (${formatChf(LPP_THRESHOLD.y2026, 'fr')} CHF en 2026, ${formatChf(LPP_THRESHOLD.y2027, 'fr')} CHF dès 2027), frontaliers compris.`,
     },
     {
       question: 'Dois-je parler allemand ou français?',
@@ -1327,8 +1336,8 @@ const FR_OSS: NursingLandingCopy = {
     {
       title: 'Grilles salariales publiées (CHF brut par an, 13 salaires)',
       paragraphs: [
-        'EMS ROCA (grille valable dès 2025): ASSC, classes 19 à 22, de 59\u00A0198 à 80\u00A0686; aide en soins, classe 18, de 56\u00A0668 à 66\u00A0836; auxiliaire non diplômé avec cours de 120 heures, classes 15 et 16, de 48\u00A0391 à 60\u00A0769.',
-        'Cliniques privées (salaires 2023): ASSC dans les services de soins, classe 9A, de 52\u00A0963 à 76\u00A0361; aide en soins, classe 6A, de 55\u00A0539 à 65\u00A0501. L’EOC a sa propre grille.',
+        `EMS ROCA (grille valable dès 2025): ASSC, classes 19 à 22, de ${formatChf(ROCA.oss.min, 'fr')} à ${formatChf(ROCA.oss.max, 'fr')}; aide en soins, classe 18, de ${formatChf(ROCA.careAssistant.min, 'fr')} à ${formatChf(ROCA.careAssistant.max, 'fr')}; auxiliaire non diplômé avec cours de 120 heures, classes 15 et 16, de ${formatChf(ROCA.auxiliary.min, 'fr')} à ${formatChf(ROCA.auxiliary.max, 'fr')}.`,
+        `Cliniques privées (salaires 2023): ASSC dans les services de soins, classe 9A, de ${formatChf(CLINICS.oss.min, 'fr')} à ${formatChf(CLINICS.oss.max, 'fr')}; aide en soins, classe 6A, de ${formatChf(CLINICS.careAssistant.min, 'fr')} à ${formatChf(CLINICS.careAssistant.max, 'fr')}. L’EOC a sa propre grille. Selon la ROCA, le premier échelon d’un ASSC dépasse de près de ${formatChf(AUXILIARY_TO_OSS_GAP, 'fr')} CHF par an celui d’un auxiliaire non diplômé.`,
       ],
     },
     {
@@ -1348,8 +1357,8 @@ const FR_OSS: NursingLandingCopy = {
     {
       title: 'Salaire net, prévoyance et assurance-maladie',
       paragraphs: [
-        'Pour 60\u00A0000 CHF bruts, le calculateur (35 ans, célibataire, sans enfant, barèmes 2026) estime environ 39\u00A0800 CHF nets par an pour un nouveau frontalier à moins de 20 km, 39\u00A0500 CHF au-delà (hors accord) et 44\u00A0300 CHF avec un permis B et 350 CHF de prime par mois, avant loyer et coût de la vie.',
-        'La LPP est obligatoire avec les deux permis au-delà de 22\u00A0680 CHF de salaire annuel en 2026 (23\u00A0040 CHF dès 2027). Avec le permis B la LAMal est obligatoire: la prime moyenne adulte au Tessin est de 603,60 CHF par mois en 2027 selon l’OFSP, moins avec une franchise plus élevée ou un autre modèle. Le frontalier domicilié en Italie choisit entre LAMal et service de santé italien.',
+        `Pour ${formatChf(NET_EXAMPLES.oss.gross, 'fr')} CHF bruts, le calculateur (35 ans, célibataire, sans enfant, barèmes 2026) estime environ ${formatChf(NET_EXAMPLES.oss.within20km, 'fr')} CHF nets par an pour un nouveau frontalier à moins de 20 km, ${formatChf(NET_EXAMPLES.oss.over20km, 'fr')} CHF au-delà (hors accord) et ${formatChf(NET_EXAMPLES.oss.resident, 'fr')} CHF avec un permis B et 350 CHF de prime par mois, avant loyer et coût de la vie.`,
+        `La LPP est obligatoire avec les deux permis au-delà de ${formatChf(LPP_THRESHOLD.y2026, 'fr')} CHF de salaire annuel chez le même employeur en 2026 (${formatChf(LPP_THRESHOLD.y2027, 'fr')} CHF dès 2027). Avec le permis B la LAMal est obligatoire: la prime moyenne adulte au Tessin est de ${formatChf(TICINO_PREMIUM_2027, 'fr')} CHF par mois en 2027 selon l’OFSP (moyenne qui comprend déjà les franchises à option et les modèles). Le frontalier domicilié en Italie choisit entre LAMal et service de santé italien.`,
       ],
     },
     {
@@ -1368,12 +1377,12 @@ const FR_OSS: NursingLandingCopy = {
     {
       question: 'Quel salaire ASSC au Tessin en 2026?',
       answer:
-        'EMS ROCA: de 59\u00A0198 à 80\u00A0686 CHF par an. Cliniques privées (classe 9A, salaires 2023): de 52\u00A0963 à 76\u00A0361 CHF. Auxiliaire non diplômé dès 48\u00A0391 CHF.',
+        `EMS ROCA: de ${formatChf(ROCA.oss.min, 'fr')} à ${formatChf(ROCA.oss.max, 'fr')} CHF par an. Cliniques privées (classe 9A, salaires 2023): de ${formatChf(CLINICS.oss.min, 'fr')} à ${formatChf(CLINICS.oss.max, 'fr')} CHF. Auxiliaire non diplômé dès ${formatChf(ROCA.auxiliary.min, 'fr')} CHF.`,
     },
     {
       question: 'ASSC avec permis G possible?',
       answer:
-        'Oui, avec retour au moins hebdomadaire en Italie, contrat et assurances sociales suisses (AVS, AI, APG, chômage, accidents, LPP au-dessus du seuil). Dès 8 heures par semaine chez le même employeur, les accidents non professionnels sont aussi assurés.',
+        'Oui, avec retour au moins hebdomadaire en Italie, contrat et assurances sociales suisses (AVS, AI, APG, chômage, accidents, LPP au-dessus du seuil). Dès 8 heures par semaine chez le même employeur, les accidents non professionnels sont aussi assurés. Le retour hebdomadaire est la condition du permis; le statut fiscal de frontalier selon l’accord de 2020 suppose en principe un retour quotidien, avec au maximum 45 jours par an sans retour pour des raisons professionnelles.',
     },
     {
       question: 'Quelle différence entre ASSC, ASE et auxiliaire?',
@@ -1423,8 +1432,8 @@ const FR_HEALTHCARE_TICINO: NursingLandingCopy = {
     {
       title: 'Grilles salariales publiées (CHF brut par an, 13 salaires)',
       paragraphs: [
-        'Cliniques privées (salaires 2023): infirmier et sage-femme dans les services de soins 65\u00A0115-91\u00A0683; ASSC 52\u00A0963-76\u00A0361; physiothérapeute et technicien en radiologie 62\u00A0999-86\u00A0518.',
-        'EMS ROCA (grille valable dès 2025): infirmier 66\u00A0841-93\u00A0503; ASSC 59\u00A0198-80\u00A0686; physiothérapeute 71\u00A0540-93\u00A0503. Les médecins et le personnel de l’EOC ont leurs propres contrats et grilles.',
+        `Cliniques privées (salaires 2023): infirmier et sage-femme dans les services de soins ${formatChf(CLINICS.nurse.min, 'fr')}-${formatChf(CLINICS.nurse.max, 'fr')}; ASSC ${formatChf(CLINICS.oss.min, 'fr')}-${formatChf(CLINICS.oss.max, 'fr')}; physiothérapeute et technicien en radiologie ${formatChf(CLINICS.therapist.min, 'fr')}-${formatChf(CLINICS.therapist.max, 'fr')}.`,
+        `EMS ROCA (grille valable dès 2025): infirmier ${formatChf(ROCA.nurse.min, 'fr')}-${formatChf(ROCA.nurse.max, 'fr')}; ASSC ${formatChf(ROCA.oss.min, 'fr')}-${formatChf(ROCA.oss.max, 'fr')}; physiothérapeute ${formatChf(ROCA.physio.min, 'fr')}-${formatChf(ROCA.physio.max, 'fr')}. Les médecins et le personnel de l’EOC ont leurs propres contrats et grilles.`,
       ],
     },
     {
@@ -1450,6 +1459,7 @@ const FR_HEALTHCARE_TICINO: NursingLandingCopy = {
       title: 'Avant d’accepter',
       paragraphs: [
         'Lancez tôt la reconnaissance: sans elle, les professions réglementées ne peuvent être exercées. Comparez le net après impôts dans les deux pays, le choix entre LAMal et service de santé italien, le loyer en cas de déménagement, les horaires et le passage des frontières à Chiasso, Stabio-Gaggiolo et Ponte Tresa.',
+        `La prévoyance professionnelle (LPP) est obligatoire au-delà d’un salaire annuel chez le même employeur de ${formatChf(LPP_THRESHOLD.y2026, 'fr')} CHF en 2026 (${formatChf(LPP_THRESHOLD.y2027, 'fr')} CHF dès 2027), avec un permis G comme avec un permis B.`,
       ],
     },
   ],
@@ -1482,7 +1492,7 @@ const FR_HEALTHCARE_TICINO: NursingLandingCopy = {
     {
       question: 'Travailler comme frontalier dans une structure de santé du Tessin?',
       answer:
-        'Oui avec le permis G, avec retour au moins hebdomadaire en Italie. La demande passe par l’employeur et l’office cantonal des migrations.',
+        'Oui avec le permis G, avec retour au moins hebdomadaire en Italie. La demande passe par l’employeur et l’office cantonal des migrations. Le retour hebdomadaire est la condition du permis; le statut fiscal de frontalier selon l’accord de 2020 suppose en principe un retour quotidien, avec au maximum 45 jours par an sans retour pour des raisons professionnelles.',
     },
   ],
 };
