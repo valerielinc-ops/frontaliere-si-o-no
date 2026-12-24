@@ -17,6 +17,7 @@ import { fileURLToPath } from 'node:url';
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'build-plugins/shared/lseWages.generated.ts');
 
+// locale-segment-ok: portale esterno UST, cubo pubblicato in tedesco
 const api = (cube) => `https://www.pxweb.bfs.admin.ch/api/v1/de/${cube}/${cube}.px`;
 const SECTOR_CUBE = 'px-x-0304010000_201';
 const POSITION_CUBE = 'px-x-0304010000_203';

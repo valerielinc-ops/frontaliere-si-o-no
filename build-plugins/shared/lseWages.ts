@@ -12,10 +12,16 @@ export { LSE_WAGES };
 export type LseLocale = 'it' | 'en' | 'de' | 'fr';
 export type LseRegionKey = Grossregion | 'switzerland';
 
-export const LSE_SOURCE_URL = {
-  sectors: `https://www.pxweb.bfs.admin.ch/pxweb/de/${LSE_WAGES.sectorCube}/`,
-  positions: `https://www.pxweb.bfs.admin.ch/pxweb/de/${LSE_WAGES.positionCube}/`,
-} as const;
+/**
+ * The two cubes on the BFS portal, in French for French pages. Checked on
+ * 24.12.2026: the portal lists them in German and French only, not in it/en.
+ */
+export function lseSourceUrl(locale: LseLocale): { sectors: string; positions: string } {
+  const portal = locale === 'fr'
+    ? 'https://www.pxweb.bfs.admin.ch/pxweb/fr' // locale-segment-ok: portale esterno UST, tabella pubblicata in francese
+    : 'https://www.pxweb.bfs.admin.ch/pxweb/de'; // locale-segment-ok: portale esterno UST, cubo pubblicato in tedesco
+  return { sectors: `${portal}/${LSE_WAGES.sectorCube}/`, positions: `${portal}/${LSE_WAGES.positionCube}/` };
+}
 
 const REGION_NAMES: Record<Grossregion, Record<LseLocale, string>> = {
   lemanique: { it: 'Regione del Lemano', en: 'Lake Geneva region', de: 'Genferseeregion', fr: 'Région lémanique' },

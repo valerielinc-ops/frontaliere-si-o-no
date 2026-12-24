@@ -41,7 +41,7 @@ import {
 } from './shared/cantonSalaryIndex';
 import {
   LSE_WAGES,
-  LSE_SOURCE_URL,
+  lseSourceUrl,
   DIVISION_LABELS,
   POSITION_LABELS,
   positionMedians,
@@ -443,7 +443,7 @@ export function renderSalaryStatsPage(opts: {
   };
   const scope = wholeRegion ? `${c.regionLine(regionLabel(region, locale))} ` : '';
   const regionNote = `<p style="${BODY_STYLE}">${esc(scope + c.basis)}</p>`;
-  const sourceNote = `<p class="text-sm text-subtle">${esc(c.source(formatUpdatedDate(LSE_WAGES.extractedOn, locale)))}: <a href="${LSE_SOURCE_URL.sectors}" rel="noopener">${LSE_WAGES.sectorCube}</a>, <a href="${LSE_SOURCE_URL.positions}" rel="noopener">${LSE_WAGES.positionCube}</a></p>`;
+  const sourceNote = `<p class="text-sm text-subtle">${esc(c.source(formatUpdatedDate(LSE_WAGES.extractedOn, locale)))}: <a href="${lseSourceUrl(locale).sectors}" rel="noopener">${LSE_WAGES.sectorCube}</a>, <a href="${lseSourceUrl(locale).positions}" rel="noopener">${LSE_WAGES.positionCube}</a></p>`;
   const sectorTable = `<h2 style="${H2_STYLE}">${esc(c.sectorHeading)}</h2>
 ${regionNote}
 ${table(c.sectorCol, sectorMedians(region).map(([code, cell]) => [DIVISION_LABELS[code][locale], cell] as const))}`;
@@ -551,7 +551,7 @@ ${prose}</div>`;
     spatialCoverage: { '@type': 'Place', name: `${regionName(region, locale)}, ${c.breadcrumbCh}`, address: { '@type': 'PostalAddress', addressCountry: 'CH' } },
     variableMeasured: 'Gross monthly salary (median)',
     measurementTechnique: 'BFS Lohnstrukturerhebung (LSE) 2024, Grossregion median',
-    isBasedOn: [LSE_SOURCE_URL.sectors, LSE_SOURCE_URL.positions],
+    isBasedOn: [lseSourceUrl(locale).sectors, lseSourceUrl(locale).positions],
     url: `${BASE_URL}${canonicalPath}`,
   };
 

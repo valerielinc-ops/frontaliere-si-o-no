@@ -38,6 +38,9 @@ import {
   paginatedPath,
 } from '../seoHubsData';
 import type { HubLocale as ArchiveHubLocale } from '../seoHubsData';
+import { LSE_WAGES, isSingleCantonRegion, regionLabel } from './lseWages';
+import { CANTON_TO_GROSSREGION } from './cantonSalaryIndex';
+import { SALARY_STATS_CANTON_SLUGS, SALARY_STATS_FACTOR_CODE, buildSalaryStatsPath } from '../salaryStatsData';
 
 // ── Real-data block (issue #4303 item 1) ──────────────────────────────
 // Adds a sourced-data section for canton hubs except those whose localized
@@ -123,6 +126,64 @@ export function buildCantonHubArchiveNavigation(opts: CantonHubArchiveNavigation
   return `<details class="s-01GpQM"><summary class="s-hQKogV">${esc(jobsNavLabel)} (${navigablePages} ${jobsPagesWord})</summary><nav class="s-SMVope" aria-label="${esc(jobsNavLabel)}">${jobsAnchors.join('')}</nav></details>`;
 }
 
+/**
+ * «Average salary in canton X»: the BFS median of the canton's Grossregion (it
+ * publishes none per canton), named next to the figure, with the link to the
+ * canton's salary page. Returns '' for a key without salary data.
+ */
+function cantonSalaryFaq(opts: CantonHubEditorialOpts, name: string, isAggregate: boolean): string {
+  const { locale } = opts;
+  const region = CANTON_TO_GROSSREGION[SALARY_STATS_FACTOR_CODE[opts.canton] ?? opts.canton];
+  const slugs = SALARY_STATS_CANTON_SLUGS[opts.canton];
+  if (!isAggregate && (!region || !slugs)) return '';
+
+  const median = LSE_WAGES.regions[isAggregate ? 'switzerland' : region].total.toLocaleString(`${locale}-CH`);
+  const whole = !isAggregate && !isSingleCantonRegion(region);
+  const label = whole ? esc(regionLabel(region, locale)) : '';
+  const text = {
+    it: {
+      place: isAggregate ? 'in Svizzera' : `nel Canton ${name}`,
+      question: (place: string) => `Qual è lo stipendio medio ${place}?`,
+      lead: (place: string) => whole
+        ? `L’UST pubblica la mediana, non la media, e non ha un dato per il solo cantone: per la grande regione che lo comprende (${label}) è di CHF ${median}`
+        : `L’UST pubblica la mediana, non la media: ${place} è di CHF ${median}`,
+      basis: 'lordi al mese a tempo pieno, con un dodicesimo della tredicesima (LSE 2024). Metà dei salari sta sopra, metà sotto.',
+      link: `Stipendi ${isAggregate ? '' : `nel Canton ${name}`} per settore e posizione`,
+    },
+    en: {
+      place: isAggregate ? 'in Switzerland' : `in the canton of ${name}`,
+      question: (place: string) => `What is the average salary ${place}?`,
+      lead: (place: string) => whole
+        ? `The BFS publishes the median, not the average, and nothing for the canton alone: for the statistical region around it (${label}) it is CHF ${median}`
+        : `The BFS publishes the median, not the average: ${place} it is CHF ${median}`,
+      basis: 'gross a month for full-time work, including one twelfth of the 13th salary (LSE 2024). Half of salaries are above it, half below.',
+      link: `Salaries in the canton of ${name} by sector and position`,
+    },
+    de: {
+      place: isAggregate ? 'in der Schweiz' : `im Kanton ${name}`,
+      question: (place: string) => `Wie hoch ist der Durchschnittslohn ${place}?`,
+      lead: (place: string) => whole
+        ? `Das BFS veröffentlicht den Median, nicht den Durchschnitt, und keinen Wert für den Kanton allein: Für seine Grossregion (${label}) sind es CHF ${median}`
+        : `Das BFS veröffentlicht den Median, nicht den Durchschnitt: ${place} sind es CHF ${median}`,
+      basis: 'brutto pro Monat bei Vollzeit, inklusive eines Zwölftels des 13. Monatslohns (LSE 2024). Die Hälfte der Löhne liegt darüber, die Hälfte darunter.',
+      link: `Löhne im Kanton ${name} nach Branche und Stellung`,
+    },
+    fr: {
+      place: isAggregate ? 'en Suisse' : cantonPlacePhrase(name, 'fr'),
+      question: (place: string) => `Quel est le salaire moyen ${place} ?`,
+      lead: (place: string) => whole
+        ? `L’OFS publie la médiane, pas la moyenne, et aucune valeur pour le seul canton : pour sa grande région (${label}), elle est de CHF ${median}`
+        : `L’OFS publie la médiane, pas la moyenne : ${place}, elle est de CHF ${median}`,
+      basis: 'brut par mois à plein temps, avec un douzième du 13e salaire (ESS 2024). La moitié des salaires est au-dessus, l’autre en dessous.',
+      link: `Salaires ${cantonPlacePhrase(name, 'fr')} par branche et par position`,
+    },
+  }[locale];
+  const link = isAggregate
+    ? ''
+    : ` <a class="s-040ZNE" href="${buildSalaryStatsPath(locale, slugs[locale])}">${text.link}</a>`;
+  return `<p class="s-F2hp6o" data-canton-salary-faq><strong>${esc(text.question(text.place))}</strong> ${text.lead(text.place)} ${text.basis}${link}</p>`;
+}
+
 function buildLocalizedCantonHubEditorial(opts: CantonHubEditorialOpts): string[] {
   const count = Math.max(0, Math.floor(opts.jobsCount));
   const countLabel = count.toLocaleString(`${opts.locale}-CH`);
@@ -173,7 +234,8 @@ function buildLocalizedCantonHubEditorial(opts: CantonHubEditorialOpts): string[
   const nav = buildCantonHubArchiveNavigation(opts);
   const faq = copy.questions
     .map(([question, answer]) => `<p class="s-F2hp6o"><strong>${esc(question)}</strong> ${esc(answer)}</p>`)
-    .join('');
+    .join('')
+    + cantonSalaryFaq(opts, name, isAggregate);
   const heading = `<h2 class="s-o3IET6">${copy.heading}</h2>`;
   const intro = `<p class="s-6g7z41">${copy.intro}</p>`;
   const generalGuidance = opts.locale === 'it'
