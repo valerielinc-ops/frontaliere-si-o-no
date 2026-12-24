@@ -15,7 +15,18 @@ import {
   isSalaryStatsPath,
   buildSalaryStatsPath,
 } from '../build-plugins/salaryStatsData';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { renderSalaryStatsPage } from '../build-plugins/salaryStatsChCantonPages';
+import { SALARY_STATS_FACTOR_CODE } from '../build-plugins/salaryStatsData';
+import {
+  CANTON_TO_GROSSREGION,
+  GROSSREGION_MEDIAN_MONTHLY,
+  NATIONAL_MEDIAN_MONTHLY,
+} from '../build-plugins/shared/cantonSalaryIndex';
+import { LSE_SOURCE_URL, LSE_WAGES } from '../build-plugins/shared/lseWages';
+import { scenarioToInputs } from '../build-plugins/salaryHubScenarios';
+import { calculateSimulation } from '../services/calculationService';
 import { parsePath } from '../services/router';
 import { AD_SLOTS } from '../services/adsenseSlots';
 import { fingerprintPage, scoreCohorts } from '@/scripts/lib/informationGain.mjs';
@@ -141,13 +152,11 @@ describe('salaryStats — page render', () => {
   });
 
   it('half-canton groups get region figures, not silent national fallback', () => {
-    // APPENZELLO → Ostschweiz median 6623 (≈94% of national 7024) — diverges
-    // enough that the gross band must scale BELOW the national anchor. Before
-    // the fix the display name "Appenzello" missed the display→region table and
-    // the band silently fell back to the national 110'000 high.
+    // APPENZELLO → Ostschweiz, median 6623 against 7024 nationally.
     const { html } = renderSalaryStatsPage({ locale: 'it', cantonKey: 'APPENZELLO', cantonSlug: 'appenzello', distDir: '' });
-    expect(html).toContain('94%'); // vs-national tile (region median path)
-    expect(html).toContain("105'000"); // gross-band high = round5000(110000 × 6623/7024), region-scaled
+    expect(html).toContain('94%');
+    expect(html).toContain("CHF 6'623");
+    expect(html).toContain('Svizzera orientale');
   });
 
   // Regression guard: sibling of the employer-profiles bug fixed for
@@ -202,3 +211,77 @@ describe('salaryStats — page render', () => {
     expect(zeroGain).toEqual([]);
   });
 });
+
+// The sector table printed fixed bases (95k, 110k, 105k, 55k) scaled by the
+// canton's wage level: none of it came from a statistic.
+describe('salaryStats — every salary figure is a BFS median', () => {
+  const render = (locale: (typeof SALARY_STATS_LOCALES)[number], key: string) =>
+    renderSalaryStatsPage({ locale, cantonKey: key, cantonSlug: SALARY_STATS_CANTON_SLUGS[key][locale], distDir: '' }).html;
+  const regionOf = (key: string) => CANTON_TO_GROSSREGION[SALARY_STATS_FACTOR_CODE[key] ?? key];
+  const swiss = (value: number) => String(value).replace(/\B(?=(\d{3})+(?!\d))/g, "'");
+
+  it('the generated file and the region medians of the index agree', () => {
+    for (const [region, median] of Object.entries(GROSSREGION_MEDIAN_MONTHLY)) {
+      expect(LSE_WAGES.regions[region].total, region).toBe(median);
+    }
+    expect(LSE_WAGES.regions.switzerland.total).toBe(NATIONAL_MEDIAN_MONTHLY);
+  });
+
+  it('each page prints exactly the published sector and position medians of its Grossregion', () => {
+    for (const key of SALARY_STATS_CANTON_KEYS) {
+      const region = LSE_WAGES.regions[regionOf(key)];
+      const html = render('it', key);
+      const cells = [...Object.values(region.sectors), ...Object.values(region.positions)];
+      for (const cell of cells) {
+        for (const amount of [cell.chf, cell.chf * 12]) {
+          const printed = cell.limited ? `(CHF ${swiss(amount)})` : `CHF ${swiss(amount)}`;
+          expect(html.replace(/&#39;/g, "'"), `${key} ${printed}`).toContain(printed);
+        }
+      }
+      for (const table of html.split('<tbody>').slice(1)) {
+        const rows = table.split('</tbody>')[0].split('<tr>').length - 1;
+        expect([Object.keys(region.sectors).length, Object.keys(region.positions).length], key).toContain(rows);
+      }
+    }
+  });
+
+  it('names the Grossregion and its cantons next to the figures in every locale', () => {
+    const expected = { it: 'Ginevra', en: 'Geneva', de: 'Genf', fr: 'Genève' } as const;
+    for (const locale of SALARY_STATS_LOCALES) {
+      const html = render(locale, 'VD');
+      expect(html).toContain(expected[locale]);
+      expect(html).toContain(LSE_SOURCE_URL.sectors);
+      expect(html).toContain(LSE_SOURCE_URL.positions);
+    }
+  });
+
+  it('gives a net figure only for Ticino, from the calculator', () => {
+    const run = (frontierType: 'NEW' | 'OLD') =>
+      calculateSimulation(
+        scenarioToInputs(
+          { salary: 5708 * 12, frontierType, maritalStatus: 'SINGLE', children: 0, distanceZone: 'WITHIN_20KM' },
+          2026,
+        ),
+      );
+    const ti = render('it', 'TI').replace(/&#39;/g, "'");
+    for (const net of [run('NEW').itResident, run('OLD').itResident, run('NEW').chResident]) {
+      expect(ti).toContain(`CHF ${swiss(Math.round(net.netIncomeAnnual / 100) * 100)}`);
+    }
+    expect(render('it', 'ZH')).not.toContain('Netto annuo stimato');
+    expect(render('it', 'GR')).not.toContain('Netto annuo stimato');
+  });
+
+  it('says median, not average, and keeps no invented sector bases', () => {
+    const ti = render('it', 'TI');
+    expect(ti).toContain('vs mediana svizzera');
+    expect(ti).not.toContain('vs media svizzera');
+    for (const invented of ["77'000", "89'000", "85'000+", "45'000+"]) expect(ti).not.toContain(invented);
+  });
+
+  it('the Italian employers page quotes the generated Ticino medians', () => {
+    const source = readFileSync(resolve(__dirname, '..', 'build-plugins', 'staticPagesPlugin.ts'), 'utf8');
+    expect(source).not.toContain('Finanza e assicurazioni CHF 105.000');
+    expect(source).toContain('LSE_WAGES.regions.ticino.sectors');
+  });
+});
+
