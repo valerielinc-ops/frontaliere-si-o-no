@@ -100,9 +100,9 @@
     },
     "slugByLocale": {
       "it": "dottorato-dottorato-studente-universitat-bern-bern",
-      "en": "doctoral-student-doctoral-student-universitat-bern-bern",
+      "en": "doctoral-student-doctoral-student-universitat-bern-bern-6acb0479",
       "de": "doktorandin-doktorand-unibe-bern",
-      "fr": "etudiant-au-doctorat-etudiant-au-doctorat-universitat-bern-bern"
+      "fr": "etudiant-au-doctorat-etudiant-au-doctorat-universitat-bern-bern-6d0ad940"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-12-24T09:36:25.792Z",
@@ -110,7 +110,9 @@
       "doktorandin-doktorand-unibe-bern",
       "doktorandin-doktorand-universitat-bern-bern",
       "doctoral-student-doctoral-student-universitat-bern-bern-6acb0479",
-      "etudiant-au-doctorat-etudiant-au-doctorat-universitat-bern-bern-6d0ad940"
+      "etudiant-au-doctorat-etudiant-au-doctorat-universitat-bern-bern-6d0ad940",
+      "doctoral-student-doctoral-student-universitat-bern-bern",
+      "etudiant-au-doctorat-etudiant-au-doctorat-universitat-bern-bern"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -118,14 +120,16 @@
       ],
       "en": [
         "doktorandin-doktorand-unibe-bern",
-        "doctoral-student-doctoral-student-universitat-bern-bern-6acb0479"
+        "doctoral-student-doctoral-student-universitat-bern-bern-6acb0479",
+        "doctoral-student-doctoral-student-universitat-bern-bern"
       ],
       "de": [
         "doktorandin-doktorand-universitat-bern-bern"
       ],
       "fr": [
         "doktorandin-doktorand-unibe-bern",
-        "etudiant-au-doctorat-etudiant-au-doctorat-universitat-bern-bern-6d0ad940"
+        "etudiant-au-doctorat-etudiant-au-doctorat-universitat-bern-bern-6d0ad940",
+        "etudiant-au-doctorat-etudiant-au-doctorat-universitat-bern-bern"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -363,7 +367,9 @@
     "previousSlugs": [
       "assistenza-universitat-bern-bern",
       "hilfsassistenz-unibe-bern-d0394ae7",
-      "assistenza-universitat-bern-bern-4c4ee4c8c0-db49ba2c"
+      "assistenza-universitat-bern-bern-4c4ee4c8c0-db49ba2c",
+      "assistance-universitat-bern-bern",
+      "concours-universitat-bern-bern"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -989,7 +995,8 @@
     "expiredAt": "2026-12-17T22:01:49.151Z",
     "previousSlugsByLocale": {
       "de": [
-        "tiermedizinische-r-praxisassistent-in-universitat-bern-bern-4294324d"
+        "tiermedizinische-r-praxisassistent-in-universitat-bern-bern-4294324d",
+        "tiermedizinische-r-praxisassistent-in-unibe-bern-d371f4d3"
       ],
       "it": [
         "tiermedizinische-r-praxisassistent-in-unibe-bern-d371f4d3",
@@ -1283,7 +1290,8 @@
         "phd-student-in-gastroenterology-hepatology-unibe-bern"
       ],
       "en": [
-        "dottorato-di-ricerca-in-gastroenterologia-epatologia-universitat-bern-bern"
+        "dottorato-di-ricerca-in-gastroenterologia-epatologia-universitat-bern-bern",
+        "phd-student-in-gastroenterology-hepatology-unibe-bern-b1930895"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -7136,6 +7144,7 @@
         "leiter-in-zentrale-dienste-unibe-bern-fa643c9c",
         "responsabile-zentrale-dienste-universitat-bern",
         "head-of-central-services-universitat-bern-bern",
+        "leiter-in-zentrale-dienste-universitat-bern-bern-860bc1db",
         "leiter-in-zentrale-dienste-unibe-bern",
         "leiter-in-zentrale-dienste-universitat-bern-bern"
       ],
@@ -7150,6 +7159,7 @@
       "en": [
         "responsabile-zentrale-dienste-universitat-bern",
         "leiter-in-zentrale-dienste-universitat-bern-bern",
+        "head-of-central-services-universitat-bern-bern-0886b334",
         "leiter-in-zentrale-dienste-unibe-bern",
         "head-of-central-services-universitat-bern-bern"
       ],
@@ -14427,6 +14437,9 @@
       "fr": [
         "phd-student-unibe-bern-434ee992",
         "phd-student-unibe-bern"
+      ],
+      "en": [
+        "phd-student-unibe-bern-434ee992"
       ]
     },
     "postalCode": "3004",
