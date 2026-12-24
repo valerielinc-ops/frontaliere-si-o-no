@@ -26553,7 +26553,7 @@
       "slugByLocale": {
         "it": "installatore-installatrice-di-impianti-solari-tutti-bkw-beringen",
         "en": "solar-installer-all-genders-bkw-beringen",
-        "de": "solarmonteur-in-alle-bkw-ch",
+        "de": "solarmonteur-in-alle-bkw-beringen",
         "fr": "monteur-euse-solaire-tous-genres-bkw-beringen"
       },
       "company": "BKW",
@@ -26600,7 +26600,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "solarmonteur-in-alle-bkw-beringen"
+          "solarmonteur-in-alle-bkw-ch"
         ],
         "it": [
           "solarmonteur-in-alle-bkw-ch"
@@ -26613,8 +26613,7 @@
         ]
       },
       "previousSlugs": [
-        "solarmonteur-in-alle-bkw-ch",
-        "solarmonteur-in-alle-bkw-beringen"
+        "solarmonteur-in-alle-bkw-ch"
       ],
       "firstSeenAt": "2026-12-21T22:56:08.866Z",
       "salaryMin": 57500,
@@ -27074,12 +27073,12 @@
     },
     {
       "id": "bkw-14f6cfc2a847",
-      "slug": "chef-de-projets-reseaux-de-distribution-hfd-bkw-ch",
+      "slug": "reti-di-distribuzione-del-project-manager-hfd-bkw-bern",
       "slugByLocale": {
         "fr": "chef-de-projets-reseaux-de-distribution-hfd-bkw-ch",
-        "it": "chef-de-projets-reseaux-de-distribution-hfd-bkw-ch",
-        "en": "chef-de-projets-reseaux-de-distribution-hfd-bkw-ch",
-        "de": "chef-de-projets-reseaux-de-distribution-hfd-bkw-ch"
+        "it": "reti-di-distribuzione-del-project-manager-hfd-bkw-bern",
+        "en": "project-manager-distribution-networks-hfd-bkw-bern",
+        "de": "projektmanager-distribution-networks-hfd-bkw-bern"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -27141,16 +27140,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T21:13:04.604Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:13:04.604Z"
+      "firstSeenAt": "2026-12-23T21:13:04.604Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-de-projets-reseaux-de-distribution-hfd-bkw-ch"
+        ],
+        "en": [
+          "chef-de-projets-reseaux-de-distribution-hfd-bkw-ch"
+        ],
+        "de": [
+          "chef-de-projets-reseaux-de-distribution-hfd-bkw-ch"
+        ]
+      }
     },
     {
       "id": "bkw-edbcd56a9780",
-      "slug": "collaboratore-trice-administration-geschaftsfuhrungsassistenz-alle-bkw-zurich",
+      "slug": "amministrazione-del-personale-e-assistente-esecutivo-tutti-bkw-zurich",
       "slugByLocale": {
         "de": "mitarbeiter-in-administration-geschaftsfuhrungsassistenz-alle-bkw-ch",
-        "it": "collaboratore-trice-administration-geschaftsfuhrungsassistenz-alle-bkw-zurich",
-        "en": "mitarbeiter-in-administration-geschaftsfuhrungsassistenz-alle-bkw-ch",
-        "fr": "mitarbeiter-in-administration-geschaftsfuhrungsassistenz-alle-bkw-ch"
+        "it": "amministrazione-del-personale-e-assistente-esecutivo-tutti-bkw-zurich",
+        "en": "staff-administration-executive-assistant-all-bkw-zurich",
+        "fr": "administration-du-personnel-et-assistant-executif-tous-bkw-zurich"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -27196,13 +27206,25 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiter-in-administration-geschaftsfuhrungsassistenz-alle-bkw-ch",
+          "collaboratore-trice-administration-geschaftsfuhrungsassistenz-alle-bkw-zurich"
+        ],
+        "en": [
+          "collaboratore-trice-administration-geschaftsfuhrungsassistenz-alle-bkw-zurich",
           "mitarbeiter-in-administration-geschaftsfuhrungsassistenz-alle-bkw-ch"
+        ],
+        "fr": [
+          "collaboratore-trice-administration-geschaftsfuhrungsassistenz-alle-bkw-zurich",
+          "mitarbeiter-in-administration-geschaftsfuhrungsassistenz-alle-bkw-ch"
+        ],
+        "de": [
+          "collaboratore-trice-administration-geschaftsfuhrungsassistenz-alle-bkw-zurich"
         ]
       },
       "previousSlugs": [
+        "collaboratore-trice-administration-geschaftsfuhrungsassistenz-alle-bkw-zurich",
         "mitarbeiter-in-administration-geschaftsfuhrungsassistenz-alle-bkw-ch"
       ],
       "salaryMin": 73500,
@@ -27225,12 +27247,12 @@
     },
     {
       "id": "bkw-e194d8fb7bd6",
-      "slug": "teamleiter-in-hr-services-payroll-alle-bkw-ch",
+      "slug": "team-leader-servizi-hr-e-payroll-tutti-bkw-urdorf",
       "slugByLocale": {
         "de": "teamleiter-in-hr-services-payroll-alle-bkw-ch",
-        "it": "teamleiter-in-hr-services-payroll-alle-bkw-ch",
-        "en": "teamleiter-in-hr-services-payroll-alle-bkw-ch",
-        "fr": "teamleiter-in-hr-services-payroll-alle-bkw-ch"
+        "it": "team-leader-servizi-hr-e-payroll-tutti-bkw-urdorf",
+        "en": "team-leader-hr-services-payroll-all-bkw-urdorf",
+        "fr": "chef-d-equipe-services-rh-paie-tous-bkw-urdorf"
       },
       "company": "BKW",
       "companyKey": "bkw",
@@ -27276,7 +27298,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -27293,7 +27314,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T21:13:04.601Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:13:04.601Z"
+      "firstSeenAt": "2026-12-23T21:13:04.601Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleiter-in-hr-services-payroll-alle-bkw-ch"
+        ],
+        "en": [
+          "teamleiter-in-hr-services-payroll-alle-bkw-ch"
+        ],
+        "fr": [
+          "teamleiter-in-hr-services-payroll-alle-bkw-ch"
+        ]
+      }
     },
     {
       "id": "bkw-572982cfd273",

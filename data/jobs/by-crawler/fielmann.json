@@ -10579,12 +10579,12 @@
     },
     {
       "id": "fielmann-ca8910277352",
-      "slug": "horakustiker-w-m-d-80-100-fielmann-ch",
+      "slug": "acustico-acustico-m-f-d-80-100-fielmann-group-luzern",
       "slugByLocale": {
         "de": "horakustiker-w-m-d-80-100-fielmann-ch",
-        "it": "horakustiker-w-m-d-80-100-fielmann-ch",
-        "en": "horakustiker-w-m-d-80-100-fielmann-ch",
-        "fr": "horakustiker-w-m-d-80-100-fielmann-ch"
+        "it": "acustico-acustico-m-f-d-80-100-fielmann-group-luzern",
+        "en": "hearing-acousticians-m-f-d-80-100-fielmann-group-luzern",
+        "fr": "acousticiens-auditifs-h-f-d-80-100-fielmann-group-luzern"
       },
       "company": "Fielmann Group",
       "companyKey": "fielmann",
@@ -10647,7 +10647,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T21:41:32.806Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:41:32.806Z"
+      "firstSeenAt": "2026-12-23T21:41:32.806Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "horakustiker-w-m-d-80-100-fielmann-ch"
+        ],
+        "en": [
+          "horakustiker-w-m-d-80-100-fielmann-ch"
+        ],
+        "fr": [
+          "horakustiker-w-m-d-80-100-fielmann-ch"
+        ]
+      }
     }
   ]
 }

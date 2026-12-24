@@ -7170,12 +7170,12 @@
     },
     {
       "id": "ksw-8908f6afc872",
-      "slug": "arztsekretarin-arztsekretar-ksw-ch",
+      "slug": "segretario-medico-kantonsspital-winterthur-ksw-winterthur",
       "slugByLocale": {
         "de": "arztsekretarin-arztsekretar-ksw-ch",
-        "it": "arztsekretarin-arztsekretar-ksw-ch",
-        "en": "arztsekretarin-arztsekretar-ksw-ch",
-        "fr": "arztsekretarin-arztsekretar-ksw-ch"
+        "it": "segretario-medico-kantonsspital-winterthur-ksw-winterthur",
+        "en": "medical-secretary-medical-secretary-kantonsspital-winterthur-ksw-winterthur",
+        "fr": "secretaire-medical-secretaire-medical-kantonsspital-winterthur-ksw-winterthur"
       },
       "company": "Kantonsspital Winterthur (KSW)",
       "companyKey": "ksw",
@@ -7238,7 +7238,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T21:02:19.029Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:02:19.029Z"
+      "firstSeenAt": "2026-12-23T21:02:19.029Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "arztsekretarin-arztsekretar-ksw-ch"
+        ],
+        "en": [
+          "arztsekretarin-arztsekretar-ksw-ch"
+        ],
+        "fr": [
+          "arztsekretarin-arztsekretar-ksw-ch"
+        ]
+      }
     },
     {
       "id": "ksw-ad897d3e8572",

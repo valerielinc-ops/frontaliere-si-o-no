@@ -177,13 +177,13 @@ function pdfApplyUrlFromText(text, allowedHost, allowedPathPrefix, fallbackUrl =
   return pdfApplyUrlFromAnnotations(links, allowedHost, allowedPathPrefix);
 }
 
-function pdfTextAsHtml(text, locationLabel = '', titleLeadIn = '', titleEndLabel = '', applyUrl = '') {
+export function pdfTextAsHtml(text, locationLabel = '', titleLeadIn = '', titleEndLabel = '', applyUrl = '') {
   const paragraphs = String(text || '').split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean);
   const escapeHtml = (value) => value.replace(/[&<>]/g, (character) => ({
     '&': '&amp;',
     '<': '&lt;',
     '>': '&gt;',
-  }));
+  }[character]));
   const workplace = pdfLabelledFieldValue(text, locationLabel);
   const title = pdfTitleBetweenMarkers(text, titleLeadIn, titleEndLabel);
   const titleHeading = title ? `<h1>${escapeHtml(title)}</h1>` : '';

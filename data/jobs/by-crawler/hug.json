@@ -7597,12 +7597,12 @@
     },
     {
       "id": "hug-1eec554946cd",
-      "slug": "chef-ou-cheffe-de-clinique-avec-ou-sans-fmh-de-psychiatrie-au-service-d-addictologie-80-a",
+      "slug": "responsabile-clinica-con-o-senza-fmh-di-psichiatria-al-servizio-di-tossicodipendenza-80-al-100-hug-geneve",
       "slugByLocale": {
         "fr": "chef-ou-cheffe-de-clinique-avec-ou-sans-fmh-de-psychiatrie-au-service-d-addictologie-80-a",
-        "it": "chef-ou-cheffe-de-clinique-avec-ou-sans-fmh-de-psychiatrie-au-service-d-addictologie-80-a",
-        "en": "chef-ou-cheffe-de-clinique-avec-ou-sans-fmh-de-psychiatrie-au-service-d-addictologie-80-a",
-        "de": "chef-ou-cheffe-de-clinique-avec-ou-sans-fmh-de-psychiatrie-au-service-d-addictologie-80-a"
+        "it": "responsabile-clinica-con-o-senza-fmh-di-psichiatria-al-servizio-di-tossicodipendenza-80-al-100-hug-geneve",
+        "en": "head-of-clinic-with-or-without-fmh-of-psychiatry-at-addictology-service-80-to-100-hug-geneve",
+        "de": "leiterin-der-klinik-mit-oder-ohne-fmh-der-psychiatrie-beim-suchtdienst-80-bis-100-hug-geneve"
       },
       "company": "HUG",
       "companyKey": "hug",
@@ -7665,7 +7665,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T21:02:27.934Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:02:27.934Z"
+      "firstSeenAt": "2026-12-23T21:02:27.934Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "chef-ou-cheffe-de-clinique-avec-ou-sans-fmh-de-psychiatrie-au-service-d-addictologie-80-a"
+        ],
+        "en": [
+          "chef-ou-cheffe-de-clinique-avec-ou-sans-fmh-de-psychiatrie-au-service-d-addictologie-80-a"
+        ],
+        "de": [
+          "chef-ou-cheffe-de-clinique-avec-ou-sans-fmh-de-psychiatrie-au-service-d-addictologie-80-a"
+        ]
+      }
     },
     {
       "id": "hug-719db116696d",
