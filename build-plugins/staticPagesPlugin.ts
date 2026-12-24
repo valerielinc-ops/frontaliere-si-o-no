@@ -4468,7 +4468,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `<h2 class="s-o3IET6">Storico tasso di cambio CHF-EUR</h2>`,
  `Oltre alla conversione istantanea, viene mostrato lo storico del tasso di cambio franco svizzero / euro con grafici interattivi che coprono gli ultimi 12 mesi, utili per individuare il momento migliore per convertire lo stipendio.`,
  `Per i frontalieri, il tasso di cambio è un fattore determinante: una variazione dell'1 % su uno stipendio di 6000 CHF equivale a circa 55–60 EUR al mese. Monitorare il cambio aiuta a pianificare le conversioni e ridurre le commissioni bancarie.`,
- `<p class="s-tTvoK-">Fonte: <a class="s-OsohZU" href="https://www.snb.ch" rel="noopener">Banca Nazionale Svizzera (BNS)</a></p>`,
+ `<p class="s-tTvoK-">Fonte del cambio: <a class="s-OsohZU" href="https://twelvedata.com" rel="noopener">TwelveData</a></p>`,
  );
  } else if (canonicalPath.startsWith('/compara-servizi/confronta-prezzi-spesa')) {
  editorialBlocks.push(
@@ -4514,8 +4514,8 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `<h2 class="s-o3IET6">Come integrare il confronto con gli altri strumenti</h2>`,
  `Per un'analisi completa, combina il confronto con il <a href="/calcola-stipendio/">simulatore stipendio frontaliere</a> (per verificare le singole voci di trattenuta), il <a href="/guida-frontaliere/costo-auto-pendolare/">calcolatore costo auto pendolare</a> (per validare i parametri di trasporto) e il <a href="/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri/">simulatore tasse nuovi frontalieri</a> (per stimare l'IRPEF residua con la franchigia di 10.000 EUR). Le offerte attualmente disponibili in Canton Ticino sono elencate nella <a href="/cerca-lavoro-ticino/">bacheca lavoro Ticino</a>.`,
  `<h2 class="s-o3IET6">Aggiornamento dati e fonti</h2>`,
- `Le aliquote fiscali, i contributi sociali e la franchigia IRPEF sono aggiornati al 2026 sulle tabelle ufficiali dell'Amministrazione cantonale delle contribuzioni Ticino e dell'Agenzia delle Entrate italiana. Il tasso di cambio CHF-EUR viene aggiornato quotidianamente alle 18:00 CET dalla BNS. I parametri dei costi trasporto (prezzi carburante, pedaggi autostradali, abbonamenti TILO/FFS) sono rivisti trimestralmente. Puoi salvare il confronto come PDF per allegarlo alla trattativa salariale o alla valutazione di un cambio lavoro.`,
- `<p class="s-tTvoK-">Fonti: <a class="s-OsohZU" href="https://www4.ti.ch/dfe/dipartimento" rel="noopener">Divisione delle contribuzioni Ticino</a> · <a class="s-OsohZU" href="https://www.snb.ch/it/" rel="noopener">Banca Nazionale Svizzera (BNS)</a> · <a class="s-OsohZU" href="https://arcobaleno.ch/home" rel="noopener">Comunità tariffale Arcobaleno</a></p>`,
+ `Le aliquote fiscali, i contributi sociali e la franchigia IRPEF sono aggiornati al 2026 sulle tabelle ufficiali dell'Amministrazione cantonale delle contribuzioni Ticino e dell'Agenzia delle Entrate italiana. Il tasso di cambio CHF-EUR è un tasso di mercato rilevato da TwelveData. I parametri dei costi trasporto (prezzi carburante, pedaggi autostradali, abbonamenti TILO/FFS) sono rivisti trimestralmente. Puoi salvare il confronto come PDF per allegarlo alla trattativa salariale o alla valutazione di un cambio lavoro.`,
+ `<p class="s-tTvoK-">Fonti: <a class="s-OsohZU" href="https://www4.ti.ch/dfe/dipartimento" rel="noopener">Divisione delle contribuzioni Ticino</a> · <a class="s-OsohZU" href="https://twelvedata.com" rel="noopener">TwelveData (cambio)</a> · <a class="s-OsohZU" href="https://arcobaleno.ch/home" rel="noopener">Comunità tariffale Arcobaleno</a></p>`,
  );
  } else if (canonicalPath.startsWith('/compara-servizi/costo-auto')) {
  editorialBlocks.push(

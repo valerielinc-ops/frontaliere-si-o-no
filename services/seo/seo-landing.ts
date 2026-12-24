@@ -27,7 +27,7 @@ const SALARY_LANDING_FAQ_SCHEMA = {
  name: 'Che differenza c\'è tra vecchio e nuovo frontaliere (accordo del 2020)?',
  acceptedAnswer: {
  '@type': 'Answer',
- text: 'Art. 9 dell\'Accordo del 2020 e punto 11 del Protocollo aggiuntivo: chi al 17 luglio 2023 lavorava per un datore di lavoro svizzero in Ticino, Grigioni o Vallese, o vi aveva lavorato dal 31 dicembre 2018, resta tassato solo in Svizzera, anche dopo interruzioni o cambi di datore, finché restano i requisiti di frontaliere. Chi ha iniziato per la prima volta dopo il 17 luglio 2023 è nuovo frontaliere, se abita in un Comune di confine e rientra di norma ogni giorno: paga l\'imposta nei due Paesi, con franchigia e credito d\'imposta.',
+ text: 'Art. 9 dell\'Accordo del 2020 e punto 11 del Protocollo aggiuntivo. Tra i frontalieri, cioè chi risiede in Italia in un Comune nella zona di 20 km dal confine e rientra di norma ogni giorno, chi al 17 luglio 2023 lavorava per un datore di lavoro svizzero in Ticino, Grigioni o Vallese, o vi aveva lavorato dal 31 dicembre 2018, resta tassato solo in Svizzera, anche dopo interruzioni o cambi di datore, finché restano i requisiti. Tutti gli altri sono nuovi frontalieri: pagano l\'imposta nei due Paesi, con franchigia e credito d\'imposta.',
  },
  },
  {
