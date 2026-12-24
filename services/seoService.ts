@@ -144,6 +144,8 @@ import { TYPES_ACCEPT_IN_LANGUAGE } from './seo/inlanguage-whitelist';
 import { EDITORIAL_TEAM_ID, ORGANIZATION_LD } from './seo/organizationLd';
 import { withoutShardArticleNodes } from './seo/blogArticleRuntimeLd';
 import { BORDER_MUNICIPALITY_COUNT } from './borderMunicipalityCount';
+import { seoEntryForTariffYear } from './seo/tariffYearTitle';
+import { defaultTicinoCalculatorTaxYear } from './ticinoTariffYear';
 
 /**
  * E-E-A-T Author & Publisher Schema for YMYL content.
@@ -837,7 +839,8 @@ function withNormalizedStructuredData(map: Record<string, SEOMetadata>): Record<
  return out;
 }
 
-function normalizeSeoEntry(meta: SEOMetadata): SEOMetadata {
+function normalizeSeoEntry(raw: SEOMetadata): SEOMetadata {
+ const meta = seoEntryForTariffYear(raw, defaultTicinoCalculatorTaxYear());
  return meta.structuredData
  ? { ...meta, structuredData: normalizeStructuredData(meta.structuredData) }
  : meta;
