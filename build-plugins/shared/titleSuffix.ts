@@ -649,9 +649,10 @@ const LEGAL_FORM_TAIL = /[,\s]+(?:S\.?A\.?|SAGL|Sagl|S\u00c0RL|S\u00e0rl|Sarl|AG
  * The expired sweep composes a few million titles from the same employers, towns
  * and roles. Each helper below is pure, so its result is kept: without this the
  * composer cost 0.09 ms a call and the Italian build leg hit its 360 minute limit
- * (run 51454681554). The bound only guards memory; a cleared cache recomputes.
+ * (run 51454681554). The bound is small on purpose: the repeats come from the
+ * same advert, and the build has no memory to spare. A cleared cache recomputes.
  */
-function cached<T>(compute: (key: string) => T, limit = 200_000): (key: string) => T {
+function cached<T>(compute: (key: string) => T, limit = 20_000): (key: string) => T {
   const kept = new Map<string, T>();
   return (key) => {
     let value = kept.get(key);
@@ -1061,7 +1062,9 @@ function withoutSlogan(role: string, city: string, connector: string): string {
 }
 
 const sloganAfter: (key: string) => RegExp = cached((key: string): RegExp => {
-  const [connector, city] = key.split('\u0000');
+  const at = key.indexOf('\u0000'); // the town is crawled text and may hold one
+  const connector = key.slice(0, at);
+  const city = key.slice(at + 1);
   const place = city.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   return new RegExp(`^(.{8,}? (?:${connector}|[–—-]) ${place}(?![\\p{L}\\p{N}])[^–—-]{0,20}?) [–—-] .+$`, 'iu');
 });
