@@ -18,6 +18,7 @@ import {
   resolvePublicWorkplace,
   withPublicReader,
   writtenSourceDate,
+  isoSourceDate,
 } from './public-employer-source.mjs';
 import { decodeEntities, htmlToText } from './hospital-custom-html-helpers.mjs';
 import { withoutContactLines } from './etat-de-geneve-job-parser.mjs';
@@ -145,7 +146,7 @@ export function fetchAllVilleDeGeneveJobs(options = {}) {
         ...entry,
         sourceLang: 'fr',
         places: detail.places,
-        validThrough: detail.deadline,
+        validThrough: isoSourceDate(detail.deadline),
         description: detail.description,
       });
     }, options);
