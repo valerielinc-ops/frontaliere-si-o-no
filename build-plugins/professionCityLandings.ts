@@ -3,8 +3,8 @@
  * cities, then every Swiss municipality).
  *
  * Emits `/lavoro-{city}-{role}/` (+ /en/jobs-, /de/arbeit-, /fr/travail-)
- * for the municipalities of professionCityData.ts and the 29 professions of
- * the canton family. Which pairs get a page is decided by {@link decideProfessionCityPair}: a
+ * for the municipalities of professionCityData.ts, the 29 professions of the
+ * canton family and the city-only ones of professionCityRoles.ts. Which pairs get a page is decided by {@link decideProfessionCityPair}: a
  * pair enters at MIN_JOBS real active jobs (or one job plus 90-day GSC demand)
  * and, once its URL reached a sitemap, stays while at least one job is left.
  * Mined evidence for the TI gap: data/search-location-gaps.json
@@ -51,7 +51,6 @@ import {
   PROFESSION_LOCALES,
   PROFESSION_LOCALE_PREFIX,
   buildProfessionLandingPath,
-  type AnyProfessionId,
   type ProfessionId,
   type ProfessionLocale,
 } from './professionLandingsData';
@@ -67,6 +66,7 @@ import {
   type ProfessionCityDef,
   type ProfessionCityPageRef,
 } from './professionCityData';
+import { isCityOnlyProfessionId, type ProfessionCityId } from './professionCityRoles';
 import { buildProfessionCantonPath, isProfessionCantonPath } from './professionCantonData';
 import {
   BREADCRUMB_CLASS,
@@ -84,6 +84,7 @@ import {
 } from './professionCityInsights';
 import {
   fitPlacePrepositions,
+  germanRoleOpenings,
   professionCityHeadlineName,
   professionCityName,
   professionCityRoleInSentence,
@@ -114,7 +115,7 @@ const EXPIRED_BRIDGE_DAYS = 14;
  * reason to exist.
  */
 const BASELINE_CITY_KEYS: ReadonlySet<string> = new Set(PROFESSION_CITY_BASELINE_KEYS);
-const BASELINE_IDS: ReadonlySet<AnyProfessionId> = new Set(PROFESSION_CITY_BASELINE_IDS);
+const BASELINE_IDS: ReadonlySet<ProfessionCityId> = new Set(PROFESSION_CITY_BASELINE_IDS);
 const SITEMAP_FILE = 'sitemap-profession-cities.xml';
 /** Below this many offers the page suggests turning on the job alert. */
 const SHORT_LIST_BELOW = 5;
@@ -251,7 +252,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
   },
   de: {
     eyebrow: 'Stellen nach Beruf',
-    h1: (r, c, n) => `${n} ${r}-${n === 1 ? 'Stelle' : 'Stellen'} in ${c}`,
+    h1: (r, c, n) => `${n} ${germanRoleOpenings(r, n === 1 ? 'Stelle' : 'Stellen')} in ${c}`,
     tileLive: 'Aktive Stellen',
     tileFresh: 'Veröffentlicht (30 Tage)',
     employersHeading: (c) => `Wer in ${c} einstellt`,
@@ -265,7 +266,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
       const jobs = n === 1 ? 'Job' : 'Jobs';
       return [`${r} ${jobs} in ${c}: ${n === 1 ? '1 offene Stelle' : `${n} offene Stellen`}`, `${r} ${jobs} in ${c} (${n})`, `${r} ${jobs} in ${c}`];
     },
-    metaDesc: (n, r, c) => `${n} ${r}-${n === 1 ? 'Stelle' : 'Stellen'} in ${c}: echte Arbeitgeber, Lohnquellen und Direktbewerbung. Täglich aktualisiert.`,
+    metaDesc: (n, r, c) => `${n} ${germanRoleOpenings(r, n === 1 ? 'Stelle' : 'Stellen')} in ${c}: echte Arbeitgeber, Lohnquellen und Direktbewerbung. Täglich aktualisiert.`,
     cantonTotal: (r, n, merged) => {
       const where = merged ? `In den beiden ${merged === 'BASILEA' ? 'Basler' : 'Appenzeller'} Kantonen` : 'Im ganzen Kanton';
       return n === 1
@@ -274,7 +275,7 @@ const COPY: Record<ProfessionLocale, Copy> = {
     },
     listNote: (r, c) => `Die Liste sammelt die aktiven Stellen als ${r} in ${c}: Veröffentlichungsdatum, Vertragsart und Lohn erscheinen nur, wenn das Inserat sie nennt, und eine Stelle, die derselbe Arbeitgeber am selben Ort erneut ausschreibt, wird nur einmal gezeigt. Jede Zeile öffnet das Inserat mit Beschreibung und Bewerbungsmöglichkeit.`,
     fewOffers: 'Bei wenigen Stellen lohnt sich die Benachrichtigung, damit Sie neue Inserate nicht verpassen.',
-    cantonLink: (r, _s, c) => `${r}-Stellen ${c ? `im Kanton ${c}` : 'im Tessin'}`,
+    cantonLink: (r, _s, c) => `${germanRoleOpenings(r, 'Stellen')} ${c ? `im Kanton ${c}` : 'im Tessin'}`,
   },
   fr: {
     eyebrow: 'Emplois par profession',
@@ -342,10 +343,11 @@ export function professionCityHubPath(locale: ProfessionLocale, def: ProfessionC
 function cantonProfessionPath(
   locale: ProfessionLocale,
   def: ProfessionCityDef,
-  id: AnyProfessionId,
+  id: ProfessionCityId,
   cantonLiveCount: number,
 ): string | undefined {
-  if (cantonLiveCount < MIN_JOBS) return undefined;
+  // City-only professions have no canton page to point at.
+  if (cantonLiveCount < MIN_JOBS || isCityOnlyProfessionId(id)) return undefined;
   if (def.cantonUrlKey !== 'TI') return buildProfessionCantonPath(locale, def.cantonUrlKey, id);
   return BASELINE_IDS.has(id) ? buildProfessionLandingPath(locale, id as ProfessionId) : undefined;
 }
@@ -373,8 +375,8 @@ const BRIDGE_COPY: Record<ProfessionLocale, BridgeCopy> = {
     cta: (c) => `Go to ${c} openings`,
   },
   de: {
-    title: (r, c) => `${r}-Stellen in ${c}`,
-    body: (r, c) => `In ${c} gibt es derzeit nicht genug aktive ${r}-Stellen für eine eigene Seite. Alle aktiven Stellen in ${c} ansehen.`,
+    title: (r, c) => `${germanRoleOpenings(r, 'Stellen')} in ${c}`,
+    body: (r, c) => `In ${c} gibt es derzeit nicht genug aktive ${germanRoleOpenings(r, 'Stellen')} für eine eigene Seite. Alle aktiven Stellen in ${c} ansehen.`,
     cta: (c) => `Zu den Stellen in ${c}`,
   },
   fr: {
@@ -390,7 +392,7 @@ const BRIDGE_COPY: Record<ProfessionLocale, BridgeCopy> = {
  * same rationale as professionCantonLandings.ts's renderBelowFloorBridge.
  * The bridge targets the always-live city hub (professionCityHubPath).
  */
-function renderBelowFloorBridge(locale: ProfessionLocale, cityKey: string, id: AnyProfessionId): string {
+function renderBelowFloorBridge(locale: ProfessionLocale, cityKey: string, id: ProfessionCityId): string {
   const def = resolveCityDef(cityKey);
   const cityDisplay = professionCityName(locale, cityKey, def.display);
   const role = professionCityRoleName(locale, id);
@@ -426,7 +428,7 @@ function renderBelowFloorBridge(locale: ProfessionLocale, cityKey: string, id: A
 export function renderProfessionCityPage(opts: {
   locale: ProfessionLocale;
   cityKey: string;
-  id: AnyProfessionId;
+  id: ProfessionCityId;
   snapshot: ProfessionJobsSnapshot;
   /**
    * Every (city, profession) snapshot of the build — the two peer axes of the
@@ -435,7 +437,7 @@ export function renderProfessionCityPage(opts: {
    */
   byCity?: ProfessionCitySnapshots;
   /** Which other pairs have a page to link to (default: MIN_JOBS openings). */
-  hasPage?: (cityKey: string, id: AnyProfessionId) => boolean;
+  hasPage?: (cityKey: string, id: ProfessionCityId) => boolean;
   /** Active openings of the profession in the whole canton, this city included. */
   cantonCount?: number;
   /** Canton page of the profession, when it has one. */
@@ -493,10 +495,11 @@ export function renderProfessionCityPage(opts: {
   // The alert gets «role city»: the sender looks in the town first, then in its
   // canton. Where it cannot read the two back (a town name that is also a word)
   // it would search the whole phrase, so the role stays alone.
-  const roleAndTown = `${role} ${def.plainName}`.toLowerCase();
+  const alertRole = isCityOnlyProfessionId(id) ? professionCitySearchRole(locale, id) : role.toLowerCase();
+  const roleAndTown = `${alertRole} ${def.plainName}`.toLowerCase();
   const readsTown = readAlertPlaceOffer(roleAndTown, [def.cantonBfs], locale)?.role.toLowerCase()
-    === role.toLowerCase();
-  const alertHref = buildProfessionJourneyAlertHref(jobBoardPath, readsTown ? roleAndTown : role.toLowerCase());
+    === alertRole.toLowerCase();
+  const alertHref = buildProfessionJourneyAlertHref(jobBoardPath, readsTown ? roleAndTown : alertRole);
   const employers = snapshot.topEmployers.length > 0
     ? `<section id="${PROFESSION_JOURNEY_ANCHORS.companies}"><h2 class="s-h2">${esc(c.employersHeading(cityDisplay))}</h2>
 <p class="my-2">${esc(c.employersLead(sentenceRole, cityDisplay, employerList))}</p>
@@ -682,7 +685,7 @@ function removeSitemapFromIndex(distDir: string): void {
 
 /** A pair that gets a file in this build: a page, or a bridge. */
 interface PlannedPair {
-  readonly id: AnyProfessionId;
+  readonly id: ProfessionCityId;
   /** Locales this family owns (the canton family owns the rest of the URLs). */
   readonly locales: readonly ProfessionLocale[];
   /** Absent for a bridge. */
@@ -696,7 +699,7 @@ export async function emitProfessionCityPages(opts: { rootDir: string; distDir: 
   const traffic = getTrafficEvidenceFilter(opts.rootDir);
   const demand = traffic.gscDemand();
   let expired: ReturnType<typeof countRecentlyExpiredProfessionJobsByCity> | undefined;
-  const recentlyExpiredCount = (cityKey: string, id: AnyProfessionId): number => {
+  const recentlyExpiredCount = (cityKey: string, id: ProfessionCityId): number => {
     if (expired === undefined) {
       expired = countRecentlyExpiredProfessionJobsByCity(opts.rootDir, EXPIRED_BRIDGE_DAYS);
       if (expired === null) console.warn('[profession-cities] expired-jobs archive unreadable: no bridge is earned by expired jobs');
@@ -708,7 +711,7 @@ export async function emitProfessionCityPages(opts: { rootDir: string; distDir: 
 
   // First pass: decide every pair, so that pages link only to pages.
   const plan = new Map<string, PlannedPair[]>();
-  const pageCounts = new Map<string, Map<AnyProfessionId, number>>();
+  const pageCounts = new Map<string, Map<ProfessionCityId, number>>();
   const pageRefs: ProfessionCityPageRef[] = [];
   for (const cityKey of PROFESSION_CITY_KEYS) {
     // No early `continue` on a missing city bucket: a city with zero matched
@@ -777,7 +780,9 @@ export async function emitProfessionCityPages(opts: { rootDir: string; distDir: 
         continue;
       }
       const { snapshot, demandProtected } = page;
-      const cantonLive = byCanton[def.cantonUrlKey]?.[id]?.liveCount ?? 0;
+      const cantonLive = isCityOnlyProfessionId(id)
+        ? snapshot.cantonLiveCount ?? 0
+        : byCanton[def.cantonUrlKey]?.[id]?.liveCount ?? 0;
       // Render this pass's locales first, emit ALL-OR-NOTHING (same rationale
       // as professionCantonLandings.ts): a single locale dropping below the
       // words gate while the others ship would dangle hreflang at a missing
