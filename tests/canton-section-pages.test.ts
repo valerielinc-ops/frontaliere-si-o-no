@@ -422,7 +422,9 @@ describe.each(SECTIONS)('%s thematic hubs', (section) => {
         expect(ld.map((x) => x['@type'])).toEqual(['BreadcrumbList', 'CollectionPage', 'Dataset']);
         expect(ld[2].creator).toEqual(ORGANIZATION_LD);
         // The block cites an external source: no CC BY on its figures.
-        expect(ld[2].license).toBe(`${BASE}/termini-di-servizio/#licenza-dati`);
+        expect(ld[2].license).toBe(`${BASE}${{
+          it: '/termini-di-servizio/', en: '/en/terms-of-service/', de: '/de/nutzungsbedingungen/', fr: '/fr/conditions-utilisation/',
+        }[locale]}#licenza-dati`);
         expect(ld[0].itemListElement.map((i: any) => i.item)).toEqual([
           `${BASE}${locale === 'it' ? '/' : `/${locale}/`}`, `${BASE}${landingPath(section, locale)}`, `${BASE}${paths[locale]}`,
         ]);

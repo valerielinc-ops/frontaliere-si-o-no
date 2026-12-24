@@ -36,6 +36,7 @@ import np from 'node:path';
 import type { Plugin } from 'vite';
 import { DEFAULT_EXCHANGE_RATE, DEFAULT_EXCHANGE_RATE_DATE } from '../constants';
 import { BASE_URL, MIN_INDEXABLE_WORDS, countHtmlBodyWords } from './constants';
+import { dataLicenceUrl } from '../services/legal/types';
 import { buildSeoPageHtml } from './shared/seoPageShell';
 import { buildLocaleAlternateBlock } from './shared/localeAlternateBlock';
 import { endOfContentMultiplexHtml } from './lib/adSlotHtml';
@@ -533,7 +534,7 @@ function renderPage(opts: {
     url: canonicalUrl,
     inLanguage: locale,
     // The CSV carries official FSO/Ustat medians next to the site estimate.
-    license: `${BASE_URL}/termini-di-servizio/#licenza-dati`,
+    license: dataLicenceUrl(locale),
     creator: { '@type': 'Organization', '@id': `${BASE_URL}/#organization`, name: 'Frontaliere Ticino', url: `${BASE_URL}/` },
     distribution: [
       {

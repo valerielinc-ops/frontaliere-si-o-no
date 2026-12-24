@@ -26,6 +26,7 @@
  */
 
 import path from 'node:path';
+import { dataLicenceUrl } from '../services/legal/types';
 import fs from 'node:fs';
 import type { Plugin } from 'vite';
 import { WriteCollector } from './batchWrite';
@@ -633,7 +634,7 @@ function renderReport(opts: {
     description: copy.description,
     url: canonicalUrl,
     // Mixed series: each file below says which licence covers it.
-    license: `${BASE_URL}/termini-di-servizio/#licenza-dati`,
+    license: dataLicenceUrl(locale),
     creator: { '@type': 'Organization', '@id': `${BASE_URL}/#organization`, name: 'Frontaliere Ticino', url: `${BASE_URL}/` },
     inLanguage: locale,
     temporalCoverage: `${data.ads[0].date}/${latest.date}`,
@@ -642,8 +643,8 @@ function renderReport(opts: {
     variableMeasured: [copy.adsH2, copy.borderH2, copy.salaryH2],
     distribution: ([
       [DATA_CSV.ads, copy.adsH2, 'https://creativecommons.org/licenses/by/4.0/'],
-      [DATA_CSV.border, copy.borderH2, `${BASE_URL}/termini-di-servizio/#licenza-dati`],
-      [DATA_CSV.salaries, copy.salaryH2, `${BASE_URL}/termini-di-servizio/#licenza-dati`],
+      [DATA_CSV.border, copy.borderH2, dataLicenceUrl(locale)],
+      [DATA_CSV.salaries, copy.salaryH2, dataLicenceUrl(locale)],
     ] as const).map(([file, name, license]) => ({
       '@type': 'DataDownload',
       name,

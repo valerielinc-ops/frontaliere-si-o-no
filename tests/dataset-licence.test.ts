@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { getTermsLegalDocument } from '../services/legal/terms';
 import SEO_PAGES_METADATA from '../services/seo/seo-pages';
+import { translateSchema } from '../services/seo/schema-translators';
 
 const BY = 'https://creativecommons.org/licenses/by/4.0/';
 
@@ -41,6 +42,18 @@ describe('licenza dei Dataset delle pagine SEO', () => {
     const mixed = datasets.filter((d) => d.license === 'https://frontaliereticino.ch/termini-di-servizio/#licenza-dati');
     expect(mixed).toHaveLength(6);
     for (const dataset of mixed) expect(dataset.isBasedOn, dataset.name).toBeTruthy();
+  });
+
+  it.each([
+    ['en', '/en/terms-of-service/'],
+    ['de', '/de/nutzungsbedingungen/'],
+    ['fr', '/fr/conditions-utilisation/'],
+  ] as const)('le varianti %s rimandano ai termini nella loro lingua', (locale, path) => {
+    for (const italian of datasets.filter((d) => d.license.endsWith('#licenza-dati'))) {
+      const variant = structuredClone(italian);
+      translateSchema(variant, locale);
+      expect(variant.license, italian.name).toBe(`https://frontaliereticino.ch${path}#licenza-dati`);
+    }
   });
 
   it.each(['it', 'en', 'de', 'fr'] as const)('i termini in %s dicono la licenza e come citare', (locale) => {

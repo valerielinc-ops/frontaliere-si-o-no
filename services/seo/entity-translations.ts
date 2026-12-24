@@ -19,6 +19,7 @@
 // avoids them (Swiss-German umlaut rendering under ASCII-safe build).
 
 import { ORGANIZATION_ID } from './organizationLd';
+import { dataLicenceUrl } from '../legal/types';
 
 export type SupportedLocale = 'en' | 'de' | 'fr';
 
@@ -819,6 +820,7 @@ export function translateDataset(
  obj: Record<string, any>,
  locale: SupportedLocale
 ): void {
+ if (obj.license === dataLicenceUrl('it')) obj.license = dataLicenceUrl(locale);
  const name = typeof obj.name === 'string' ? obj.name : undefined;
  if (name) {
  const entry = DATASET_TRANSLATIONS[name];

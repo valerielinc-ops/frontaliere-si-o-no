@@ -10,6 +10,7 @@
  *    (`data/ustat-rss-ticino.json`) next to the site estimate on the ads.
  */
 import fs from 'node:fs';
+import { dataLicenceUrl } from '../../services/legal/types';
 import np from 'node:path';
 
 import { borderCrossings } from '../../data/borderCrossings';
@@ -369,7 +370,7 @@ export function csvMetadata(series: keyof typeof DATA_CSV, meta: CsvMeta, wages:
     // Only the ads file holds nothing but the site's own figures.
     'dc:license': series === 'ads'
       ? 'https://creativecommons.org/licenses/by/4.0/'
-      : 'https://frontaliereticino.ch/termini-di-servizio/#licenza-dati',
+      : dataLicenceUrl('en'),
     'dc:modified': meta.generatedAt,
     notes: described.notes,
     tableSchema: {

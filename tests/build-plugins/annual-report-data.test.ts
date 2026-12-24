@@ -9,6 +9,7 @@ import { createRequire } from 'node:module';
 import os from 'node:os';
 import path from 'node:path';
 import { annualReportPlugin } from '../../build-plugins/annualReportPlugin';
+import { dataLicenceUrl } from '../../services/legal/types';
 import { adsCsv, borderCsv, DATA_CSV, DATA_CSV_METADATA, salariesCsv, sectorSalaryRows } from '../../build-plugins/shared/citableData';
 import { estimatedItAds, ticinoCrossings, writeBorderHistory, writeReportData } from '../helpers/annualReportFixture';
 import { BASE_URL } from '../../build-plugins/constants';
@@ -111,6 +112,10 @@ describe('data page: three series and their CSV', () => {
       expect(page.links).toEqual(Object.values({
         ads: `/data/${DATA_CSV.ads}`, border: `/data/${DATA_CSV.border}`, salaries: `/data/${DATA_CSV.salaries}`,
       }));
+      // The licence link is the terms page in the page's own language.
+      const locale = (page.url.match(/^\/(en|de|fr)\//)?.[1] ?? 'it') as 'it' | 'en' | 'de' | 'fr';
+      expect(page.dataset.license).toBe(dataLicenceUrl(locale));
+      expect(page.dataset.distribution[1].license).toBe(dataLicenceUrl(locale));
       expect(page.dataset.distribution.map((d: { contentUrl: string }) => d.contentUrl)).toEqual(
         Object.values(DATA_CSV).map((file) => `https://frontaliereticino.ch/data/${file}`),
       );
@@ -138,7 +143,7 @@ describe('data page: three series and their CSV', () => {
       const metadata = JSON.parse(fs.readFileSync(path.join(root, 'dist/data', DATA_CSV_METADATA[series]), 'utf8'));
       expect(metadata.url).toBe(DATA_CSV[series]);
       // Only the ads file holds nothing but the site's own figures.
-      expect(metadata['dc:license']).toContain(series === 'ads' ? 'creativecommons.org/licenses/by/4.0' : '/termini-di-servizio/#licenza-dati');
+      expect(metadata['dc:license']).toContain(series === 'ads' ? 'creativecommons.org/licenses/by/4.0' : '/en/terms-of-service/#licenza-dati');
       expect(metadata['dc:source']).toContain('/report/frontalieri-2026/');
       expect(header).toBe(metadata.tableSchema.columns.map((c: { name: string }) => c.name).join(','));
       for (const row of rows) expect(row.split(',')).toHaveLength(metadata.tableSchema.columns.length);
