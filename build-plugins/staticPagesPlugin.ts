@@ -308,6 +308,7 @@ import { borderCrossingLabel, buildBorderCrossingTitle, buildBorderCrossingDescr
 import { differentiateH1FromTitle, esc } from './shared/seoContentTokens';
 import { renderPlainTextLinks } from './shared/plainTextLinks';
 import { inlineScriptJson } from './shared/inlineJsonScript';
+import { fiscalReviewLd, fiscalReviewLineHtml, isReviewedStaticPath } from './shared/fiscalReview';
 import { getFaqTranslation, translateFaqPage } from '../services/seo/faq-translations';
 import { renderFiscalExamplesTable } from './shared/fiscalExamplesTable';
 import { SITE_RENDERED_ARTICLE_SECTION_DESCRIPTORS } from './shared/articleSectionDescriptors';
@@ -4555,7 +4556,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  );
  } else if (canonicalPath.startsWith('/tasse-e-pensione/dichiarazione-redditi')) {
  editorialBlocks.push(
- `La guida alla dichiarazione dei redditi per frontalieri copre sia l'Italia sia la Svizzera. Per l'Italia: Modello 730 o Redditi PF, reddito in franchi convertito al cambio UIC, franchigia e credito per imposte estere nei quadri RC, CE, CR.`,
+ `La guida alla dichiarazione dei redditi per frontalieri copre sia l'Italia sia la Svizzera. Per l'Italia: Modello 730 o Redditi PF, reddito in franchi convertito al cambio del giorno in cui è stato ricevuto, franchigia e credito per imposte estere nei quadri C e G del 730 o RC e CE del modello Redditi.`,
  `Per la Svizzera occorre distinguere correzione di errori nell’imposta alla fonte e richiesta di deduzioni tramite tassazione ordinaria ulteriore. Per i frontalieri fiscali dell’accordo Italia–Svizzera la TOU è esclusa secondo la FAQ 5.3 ESTV; soglie e condizioni previste per altre categorie non si applicano automaticamente. Verifica status e procedura con l’autorità cantonale. <a href="https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf">FAQ ESTV</a>.`,
  );
  } else if (canonicalPath.startsWith('/tasse-e-pensione/quiz-fiscale')) {
@@ -4609,7 +4610,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `<h2 class="s-o3IET6">Tassazione frontalieri Ticino 2026</h2>`,
  `Questa sezione copre gli aspetti fiscali e previdenziali del lavoro transfrontaliero: imposta alla fonte svizzera, IRPEF italiana, contributi AVS/LPP e pianificazione pensionistica.`,
  `<h2 class="s-o3IET6">Nuovo accordo fiscale Italia-Svizzera</h2>`,
- `Le informazioni sono aggiornate al Nuovo Accordo fiscale Italia-Svizzera 2024 e tengono conto delle specificità del Canton Ticino per l'imposta alla fonte e dei regimi transitori per i frontalieri storici (ante 2024).`,
+ `Le informazioni sono aggiornate al Nuovo Accordo fiscale Italia-Svizzera 2024 e tengono conto delle specificità del Canton Ticino per l'imposta alla fonte e del regime transitorio dei vecchi frontalieri (chi ha lavorato tra il 31 dicembre 2018 e il 17 luglio 2023).`,
  `Per ogni tema fiscale trovi simulatori interattivi che calcolano il tuo caso specifico e guide passo-passo per compilare correttamente dichiarazioni, moduli e richieste di rimborso.`,
  `<p class="s-tTvoK-">Fonte: <a class="s-OsohZU" href="${estvHomeUrl}" rel="noopener">Amministrazione federale delle contribuzioni (AFC)</a> · <a class="s-OsohZU" href="${bsvHomeUrl}" rel="noopener">UFAS</a></p>`,
  );
@@ -4631,7 +4632,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `<h2>Regime fiscale 2026: vecchio e nuovo accordo a confronto</h2>`,
  `Il regime dei vecchi frontalieri dell’articolo 9 mantiene l’imposizione esclusiva in Svizzera sul salario interessato, senza scadenza automatica nel 2033 o 2034. Occorre avere lavorato come frontaliere fiscale in Ticino, Grigioni o Vallese tra il 31 dicembre 2018 e il 17 luglio 2023 e soddisfare i requisiti, fra cui il comune nella fascia di confine e il rientro in linea di principio quotidiano. Per i nuovi frontalieri fiscali la ritenuta svizzera è pari all’80% dell’aliquota ordinaria e l’Italia applica la propria imposizione con credito per l’imposta svizzera. Il 2033 è l’ultimo anno fiscale della compensazione del 40% versata dalla Svizzera all’Italia, non una scadenza dello status individuale. <a href="https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf">Fonte ESTV</a>`,
  `I nuovi frontalieri fiscali soddisfano la definizione dell’accordo ma non rientrano nel regime dell’articolo 9: pagano in Svizzera l’80% dell’aliquota ordinaria e sono imponibili anche in Italia. La riduzione svizzera all’80% non si estende automaticamente a chi risiede fuori dalla fascia prevista dall’accordo. In Italia dichiarano il reddito svizzero nel Modello 730 o Redditi PF e pagano l'IRPEF, con due importanti agevolazioni: una franchigia di 10.000 EUR (i primi 10.000 EUR del reddito svizzero convertito sono esenti da IRPEF) e un credito d'imposta pari alle imposte già versate in Svizzera, fino a concorrenza dell'IRPEF dovuta sulla quota di reddito estero.`,
- `L'aliquota dell'imposta alla fonte in Ticino dipende dallo stipendio lordo del mese, dallo stato civile, dal reddito del coniuge e dai figli. Per i vecchi frontalieri le tabelle sono A (persona sola), B (sposato, lavora solo uno), C (sposati, lavorano entrambi) e H (genitore solo con figli). Per i nuovi sono R, S, T e U, pari all'80% delle prime. ${withholdingRateExamplesIt()} I figli a carico abbassano l'aliquota; di quanto dipende dal reddito e dalla tabella. In Italia un nuovo frontaliere calcola l'IRPEF dopo la franchigia e toglie il credito per l'imposta svizzera: se l'IRPEF è più alta del credito paga la differenza, se è più bassa non deve altro. Fonti: <a href="https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/informazioni-sullimposte-alla-fonte" rel="noopener">Cantone Ticino, imposta alla fonte</a>; Accordo tra Italia e Svizzera del 23.12.2020 (RS 0.642.045.43), artt. 3-4.`,
+ `L'aliquota dell'imposta alla fonte in Ticino dipende dallo stipendio lordo del mese, dallo stato civile, dal reddito del coniuge e dai figli. Per i vecchi frontalieri le tabelle sono A (persona sola), B (sposato, lavora solo uno), C (sposati, lavorano entrambi) e H (genitore solo con figli). Per i nuovi sono R, S, T e U, pari all’80% della corrispondente imposta ordinaria: nel 2026 le tabelle A, B, C e H; dal 2027, per chi ha figli, il confronto è con le tabelle W, X, Y e Z. ${withholdingRateExamplesIt()} I figli a carico abbassano l'aliquota; di quanto dipende dal reddito e dalla tabella. In Italia un nuovo frontaliere calcola l'IRPEF dopo la franchigia e toglie il credito per l'imposta svizzera: se l'IRPEF è più alta del credito paga la differenza, se è più bassa non deve altro. Fonti: <a href="https://www4.ti.ch/dfe/dc/dichiarazione/imposte-alla-fonte-1/informazioni-sullimposte-alla-fonte" rel="noopener">Cantone Ticino, imposta alla fonte</a>; Accordo tra Italia e Svizzera del 23.12.2020 (RS 0.642.045.43), artt. 3-4.`,
 
  // Block 4: Contributi Sociali e Previdenza
  `<h2>Contributi sociali e sistema previdenziale svizzero</h2>`,
@@ -4671,7 +4672,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `<h2 class="s-o3IET6">Comuni italiani entro 20 km: chi ha diritto al regime "vecchi frontalieri"</h2>`,
  `La fascia fiscale si verifica attraverso l’elenco ufficiale dei comuni italiani ammessi, non misurando il percorso stradale o la distanza della casa da un valico. Per essere frontaliere fiscale occorrono anche lavoro in Ticino, Grigioni o Vallese e rientro quotidiano in linea di principio. La sola residenza entro 20 km non attribuisce il regime dei vecchi frontalieri: l’articolo 9 richiede attività qualificata tra il 31 dicembre 2018 e il 17 luglio 2023. <a href="https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf">ESTV / AFC</a>.`,
  `<h2 class="s-o3IET6">Scegliere il valico giusto: tempi e addizionali IRPEF</h2>`,
- `La scelta del valico incide sul tempo di viaggio: Chiasso-Brogeda è sull'autostrada A2, Ponte Tresa porta verso Lugano e il Malcantone, Stabio-Gaggiolo collega Varese al Mendrisiotto. Quale sia il più veloce cambia da un'ora all'altra: confronta l'<a href="/traffico-dogane/">ultima attesa misurata a ogni valico</a> prima di partire. Oltre al tempo, pesano le addizionali IRPEF del comune di residenza (valori 2026): Como città applica 0,80% addizionale comunale + 1,73% regionale Lombardia, Varese 0,80% + 1,73%, Verbania 0,70% + 1,73%. Per un nuovo frontaliere con reddito CHF 75.000 la differenza annua tra i comuni con addizionale massima e minima della fascia di 20 km può raggiungere EUR 900.`,
+ `La scelta del valico incide sul tempo di viaggio: Chiasso-Brogeda è sull'autostrada A2, Ponte Tresa porta verso Lugano e il Malcantone, Stabio-Gaggiolo collega Varese al Mendrisiotto. Quale sia il più veloce cambia da un'ora all'altra: confronta l'<a href="/traffico-dogane/">ultima attesa misurata a ogni valico</a> prima di partire. Oltre al tempo pesano le addizionali IRPEF regionali e comunali del comune di residenza: controlla le aliquote dell’anno.`,
  `Tutti i dati su valichi, tempi di attesa e addizionali sono integrati con il <a href="/calcola-stipendio/">simulatore stipendio netto</a>, il <a href="/guida-frontaliere/costo-auto-pendolare/">calcolatore costo auto pendolare</a> e il <a href="/statistiche/migliori-comuni-frontiera/">ranking migliori comuni di frontiera</a> per valutare quale comune + valico produca il miglior saldo netto disponibile.`,
  `<p class="s-tTvoK-">Fonti: <a class="s-OsohZU" href="${bazgHomeUrl}" rel="noopener">BAZG - Amministrazione federale delle dogane</a> · <a class="s-OsohZU" href="https://www.gdf.gov.it/it" rel="noopener">Guardia di Finanza</a> · <a class="s-OsohZU" href="https://www.finanze.gov.it/it/" rel="noopener">MEF - Dipartimento delle Finanze</a></p>`,
  );
@@ -4691,7 +4692,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  );
  } else if (canonicalPath.startsWith('/guida-frontaliere/primo-giorno-lavoro')) {
  editorialBlocks.push(
- `La guida al primo giorno di lavoro copre tutti i passaggi pratici per il nuovo frontaliere: ritiro del permesso G, apertura del conto bancario svizzero, scelta della cassa malati (LAMal o SSN), iscrizione AIRE e prima dichiarazione dei redditi.`,
+ `La guida al primo giorno di lavoro copre tutti i passaggi pratici per il nuovo frontaliere: ritiro del permesso G, apertura del conto bancario svizzero, scelta della cassa malati (LAMal o SSN) e prima dichiarazione dei redditi.`,
  `Ogni passaggio include tempistiche reali, documenti necessari e link agli uffici competenti (Ufficio della migrazione TI, INPS, Agenzia delle Entrate) per completare le pratiche senza errori.`,
  `La checklist interattiva ti accompagna settimana per settimana nei primi 90 giorni, dalla firma del contratto fino alla stabilizzazione fiscale e previdenziale completa.`,
  );
@@ -5174,7 +5175,6 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  `<h2 class="s-o3IET6">Metodologia del ranking migliori comuni di frontiera</h2>`,
  `La classifica dei migliori comuni di frontiera per frontalieri Svizzera-Italia combina 7 indicatori quantitativi con pesi oggettivi: costo della vita ISTAT (peso 20%), tempo medio al valico più vicino (18%), addizionale IRPEF comunale + regionale (15%), disponibilità di scuole e asili (12%), sanità e distanza ospedale (10%), trasporto pubblico verso la Svizzera (15%) e sicurezza urbana ISTAT (10%). Ogni indicatore è normalizzato su scala 0-100 e il punteggio finale è la media ponderata. La lista copre 84 comuni italiani entro 20 km dal confine ticinese, aggiornata trimestralmente con i dati ISTAT, MIUR e Ministero della Salute.`,
  `<h2 class="s-o3IET6">Caso studio: Como vs Varese vs Mendrisio (residenza Permit B)</h2>`,
- `Prendiamo un frontaliere con reddito lordo CHF 85.000/anno, coniugato con un figlio. Residenza a Como città (ranking #12): canone medio trilocale EUR 950/mese, addizionali IRPEF 2,53% (0,80% comunale + 1,73% regionale), valico di Brogeda. Residenza a Varese (ranking #8): canone EUR 850/mese, addizionali 2,53%, valico di Gaggiolo, scuole con tempo pieno più diffuso. Residenza a Porlezza (ranking #5): canone EUR 680/mese, addizionali 2,18% (comune convenzionato), valico di Gandria, ma servizi scolastici ridotti. Il saldo netto disponibile dopo abitazione, tasse e mobilità è: Como EUR 42.180, Varese EUR 43.920, Porlezza EUR 46.300 — Porlezza vince di EUR 4.120/anno rispetto a Como.`,
  `<h2 class="s-o3IET6">Top 10 comuni per punteggio complessivo 2026</h2>`,
  `I primi 10 comuni per punteggio aggregato nel 2026 sono: 1) Lavena Ponte Tresa (punteggio 82,4), 2) Chiasso (80,1 — unico svizzero, incluso come riferimento), 3) Maccagno con Pino (78,6), 4) Luino (77,9), 5) Porlezza (77,2), 6) Cantello (75,8), 7) Clivio (74,5), 8) Varese (73,9), 9) Malnate (73,1), 10) Cernobbio (72,6). I comuni piccoli della prima fascia (entro 5 km dal valico) primeggiano per tempi di attraversamento e canoni ridotti, ma perdono punti su trasporto pubblico serale e servizi sanitari di prossimità. Varese e Como bilanciano servizi e tempi con un costo della vita medio.`,
  `<h2 class="s-o3IET6">Come cambia la classifica nel tempo</h2>`,
@@ -5880,6 +5880,19 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  seoData.sd = `${seoData.sd}</script>\n <script type="application/ld+json">${ORGANIZATION_LD_JSON}`;
  }
 
+ // ── Revisione sulle fonti ufficiali ─────────────────────────
+ const fiscallyReviewed = isReviewedStaticPath(italianPath);
+ if (fiscallyReviewed) {
+  const reviewLd = inlineScriptJson({
+   '@context': 'https://schema.org',
+   '@type': 'WebPage',
+   '@id': `${BASE_URL}${canonicalPath.replace(/\/*$/, '/')}`,
+   url: `${BASE_URL}${canonicalPath.replace(/\/*$/, '/')}`,
+   ...fiscalReviewLd(BASE_URL),
+  });
+  seoData.sd = seoData.sd ? `${seoData.sd}${JSON_LD_SCRIPT_SEPARATOR}${reviewLd}` : reviewLd;
+ }
+
  // ── Pre-rendered comparison tables for AI crawlers ──────────
  // Key comparison pages contain rich data tables that React renders
  // client-side. AI crawlers (ChatGPT, Perplexity, Gemini) only see
@@ -5949,7 +5962,7 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  // contains any HTML tag at all (e.g. paragraphs that begin with text but
  // embed `<strong>` / `<a>` / `<em>`). Without the second check those tags
  // were escaped to literal `&lt;strong&gt;` text on the rendered page.
- const editorialHtml = localizeOfficialSourceRootLinks(`<div class="s-0DwxlR">${dateLine}${authorLine}${editorialBlocks.map((block) => {
+ const editorialHtml = localizeOfficialSourceRootLinks(`<div class="s-0DwxlR">${dateLine}${authorLine}${fiscallyReviewed ? fiscalReviewLineHtml(locale) : ''}${editorialBlocks.map((block) => {
    const b = canonicalizeBorderWaitLinks(block);
    if (/^<(h[1-6]|p|nav|div|details|section|ul|ol|table|figure|aside|blockquote)\b/.test(b)) return b;
    if (/<[a-zA-Z][^>]*>/.test(b)) return `<p class="s-F2hp6o">${b}</p>`;

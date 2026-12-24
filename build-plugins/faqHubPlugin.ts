@@ -48,6 +48,7 @@ import {
   type SeoHeroImageOpts,
 } from './shared/seoHeroImage';
 import { buildLocaleAlternateBlock } from './shared/localeAlternateBlock';
+import { fiscalReviewLd, fiscalReviewLineHtml, isReviewedFaqEntry } from './shared/fiscalReview';
 import { endOfContentMultiplexHtml } from './lib/adSlotHtml';
 import { formatSourcesCheckedSentence, formatUpdatedSentence } from './shared/humanDate';
 import { faqEntryUpdatedAt } from '../services/contentDates';
@@ -1033,6 +1034,7 @@ function renderEntryPage(
       <div class="fh-entry-meta">
         <span class="fh-entry-topic">${esc(categoryLabel)}</span>
         <p class="fh-eyebrow">${renderDates(updatedAt, entry.sourcesCheckedAt, locale)}</p>
+        ${isReviewedFaqEntry(entry.id) ? fiscalReviewLineHtml(locale) : ''}
       </div>
     </header>
     ${renderSeoHeroImage(hero)}
@@ -1081,6 +1083,7 @@ function renderEntryPage(
     '@type': 'FAQPage',
     inLanguage: locale,
     url: canonicalUrl,
+    ...(isReviewedFaqEntry(entry.id) ? fiscalReviewLd(BASE_URL) : {}),
     mainEntity: [
       {
         '@type': 'Question',

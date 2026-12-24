@@ -660,15 +660,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Come viene tassato il prelievo del pilastro 3a?": {
  en: {
  q: "How is pillar 3a withdrawal taxed?",
- a: "At withdrawal, a reduced separate tax is levied, generally between 5% and 10% of the capital in Canton Ticino. For cross-border workers who have left Switzerland, a withholding tax on capital applies with the possibility of refund under the double taxation agreement."
+ a: "On withdrawal, pillar 3a capital is taxed in Switzerland separately from other income, at rates that for people living in Italy depend on the canton where the 3a foundation is based. Check the Italian tax treatment before withdrawing. Paying in does not by itself reduce tax at source: in Ticino a recalculation can be requested by 31 March of the following year if at least 90% of income is taxable in Switzerland."
  },
  de: {
  q: "Wie wird der Bezug der Säule 3a besteuert?",
- a: "Beim Bezug fällt eine reduzierte Sondersteuer an, in der Regel zwischen 5 % und 10 % des Kapitals im Kanton Tessin. Für Grenzgänger, die die Schweiz verlassen haben, gilt eine Quellensteuer auf das Kapital mit Rückerstattungsmöglichkeit gemäss dem Doppelbesteuerungsabkommen."
+ a: "Beim Bezug wird das Kapital der Säule 3a in der Schweiz getrennt vom übrigen Einkommen besteuert, zu Sätzen, die für in Italien Wohnhafte vom Sitzkanton der 3a-Stiftung abhängen. Klären Sie die italienische Besteuerung vor dem Bezug. Die Einzahlung senkt die Quellensteuer nicht von selbst: Im Tessin kann bis 31. März des Folgejahres eine Neuberechnung verlangt werden, wenn mindestens 90 % der Einkünfte in der Schweiz steuerbar sind."
  },
  fr: {
  q: "Comment le retrait du pilier 3a est-il imposé ?",
- a: "Au retrait, un impôt séparé réduit est prélevé, généralement entre 5 % et 10 % du capital au Tessin. Pour les frontaliers ayant quitté la Suisse, un impôt à la source sur le capital s'applique avec possibilité de remboursement en vertu de la convention contre la double imposition."
+ a: "Au retrait, le capital du pilier 3a est imposé en Suisse séparément des autres revenus, à des taux qui, pour les personnes domiciliées en Italie, dépendent du canton du siège de la fondation 3a. Vérifiez le traitement fiscal italien avant de retirer. Le versement ne réduit pas à lui seul l’impôt à la source : au Tessin, un recalcul peut être demandé jusqu’au 31 mars de l’année suivante si au moins 90 % des revenus sont imposables en Suisse."
  }
  },
 
@@ -1380,15 +1380,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Devo dichiarare il conto bancario svizzero?": {
  en: {
  q: "Do I have to declare the Swiss bank account?",
- a: "Yes, the Swiss account must be declared in Section RW for tax monitoring purposes. You do not pay IVAFE on bank accounts."
+ a: "As a rule, someone who works continuously in the border area does not have to report the accounts held in the country of work (Decree-Law 78/2010, art. 38(13)), but IVAFE is still due: EUR 34.20 a year for accounts with an average balance above EUR 5,000. Section RW, or section W of the 730, is used to calculate it."
  },
  de: {
  q: "Muss ich das Schweizer Bankkonto deklarieren?",
- a: "Ja, das Schweizer Konto muss im Abschnitt RW zur steuerlichen Überwachung deklariert werden. Auf Bankkonten zahlt man keine IVAFE."
+ a: "In der Regel muss, wer dauerhaft im Grenzgebiet arbeitet, die Konten im Arbeitsland nicht im Monitoring melden (D.L. 78/2010, Art. 38 Abs. 13), die IVAFE bleibt aber geschuldet: 34,20 Euro pro Jahr für Konten mit einem durchschnittlichen Saldo über 5.000 Euro. Zur Berechnung dient der Abschnitt RW oder der Abschnitt W des 730."
  },
  fr: {
  q: "Dois-je déclarer le compte bancaire suisse ?",
- a: "Oui, le compte suisse doit être déclaré dans la section RW pour le suivi fiscal. Vous ne payez pas l'IVAFE sur les comptes bancaires."
+ a: "En règle générale, une personne qui travaille de manière continue dans la zone frontalière n’a pas à déclarer les comptes détenus dans le pays de travail (D.L. 78/2010, art. 38, al. 13), mais l’IVAFE reste due : 34,20 euros par an pour les comptes dont le solde moyen dépasse 5 000 euros. Le cadre RW, ou le cadre W du 730, sert à la calculer."
  }
  },
 
@@ -1713,7 +1713,7 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  },
 
  // ── Q95: Ristorni amounts ──
- "Quanto vale un ristorno fisale per comune?": {
+ "Quanto vale un ristorno fiscale per comune?": {
  en: {
  q: "How much is a fiscal rebate worth per municipality?",
  a: "The amount varies by municipality and depends on the tax of art. 9 cross-border workers and on the Italian allocation. The Agreement sets the 40% rate, not an amount per municipality."
@@ -1744,21 +1744,6 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  }
  },
 
- // ── Q97: Check ristorni per municipality ──
- "Come posso sapere quanto riceve il mio comune dai ristorni?": {
- en: {
- q: "How can I find out how much my municipality receives from rebates?",
- a: "Our page shows the historical rebate data for each Italian border municipality. Data is updated annually based on official communications between the two states."
- },
- de: {
- q: "Wie kann ich erfahren, wie viel meine Gemeinde aus den Rückvergütungen erhält?",
- a: "Unsere Seite zeigt die historischen Rückvergütungsdaten für jede italienische Grenzgemeinde. Die Daten werden jährlich anhand der offiziellen Mitteilungen zwischen den beiden Staaten aktualisiert."
- },
- fr: {
- q: "Comment puis-je savoir combien ma commune reçoit des rétrocessions ?",
- a: "Notre page affiche les données historiques des rétrocessions pour chaque commune italienne frontalière. Les données sont mises à jour annuellement sur la base des communications officielles entre les deux États."
- }
- },
 
  // ── Q98: NASpI application deadline ──
  "Entro quando va presentata la domanda NASpI per un ex frontaliere?": {
@@ -1844,15 +1829,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "La tabella dipende dal Comune italiano di residenza?": {
  en: {
  q: "Does the tax table depend on the Italian municipality of residence?",
- a: "No. The Swiss withholding tax table depends mainly on marital status and number of children. The Italian municipality matters for Italian taxation, not for the Ticino withholding tax class."
+ a: "The municipality of residence can help determine whether you are a fiscal cross-border worker, and therefore which group of tables applies. Within that group, the code depends on your household situation."
  },
  de: {
  q: "Hängt die Steuertabelle von der italienischen Wohngemeinde ab?",
- a: "Nein. Die Schweizer Quellensteuertabelle hängt hauptsächlich vom Zivilstand und der Kinderzahl ab. Die italienische Gemeinde ist für die italienische Besteuerung relevant, nicht für die Tessiner Quellensteuerklasse."
+ a: "Die Wohngemeinde kann mitbestimmen, ob Sie steuerlich als Grenzgänger gelten und damit welche Tarifgruppe gilt. Innerhalb der Gruppe hängt der Code von der familiären Situation ab."
  },
  fr: {
  q: "Le barème dépend-il de la commune italienne de résidence ?",
- a: "Non. Le barème de l'impôt à la source suisse dépend principalement de l'état civil et du nombre d'enfants. La commune italienne compte pour la fiscalité italienne, pas pour la classe d'impôt à la source tessinoise."
+ a: "La commune de résidence peut contribuer à déterminer votre statut de frontalier fiscal, et donc le groupe de barèmes applicable. Au sein de ce groupe, le code dépend de la situation familiale."
  }
  },
 

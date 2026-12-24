@@ -1718,8 +1718,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  pillar3: {
- title: '3° Pilastro Svizzera 2026: Risparmio Fiscale fino a CHF 7\'258',
- description: '3° pilastro svizzero 2026: calcola risparmio fiscale e crescita di 3a e 3b, fino a CHF 7\'258 deducibili l\'anno. Proiezione con rendimento composto.',
+ title: '3° pilastro 2026: limite CHF 7\'258 e simulatore',
+ description: '3° pilastro svizzero 2026: versamento massimo 3a di CHF 7\'258 con il secondo pilastro, proiezione del capitale e limiti fiscali per i frontalieri.',
  keywords: 'terzo pilastro svizzera, pilastro 3a calcolo, pilastro 3b, risparmio fiscale svizzera, previdenza privata svizzera, deduzione fiscale pilastro 3a, investimento pilastro svizzera',
  ogTitle: 'Simulatore 3° Pilastro | Risparmio Fiscale Svizzera',
  ogDescription: '💰 Calcola quanto risparmi con il 3° pilastro: deducibilità fiscale, proiezione rendimento e confronto 3a vs 3b.',
@@ -1777,7 +1777,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Come viene tassato il prelievo del pilastro 3a?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Al prelievo si paga un'imposta separata ridotta, generalmente tra il 5% e il 10% del capitale a seconda del Canton Ticino. Per i frontalieri che hanno lasciato la Svizzera, si applica un'imposta alla fonte sul capitale con possibilità di rimborso in base alla convenzione contro la doppia imposizione."
+ "text": "Al prelievo il capitale 3a è tassato in Svizzera a parte dagli altri redditi, con aliquote che, per chi abita in Italia, dipendono dal Cantone in cui ha sede la fondazione 3a. Il trattamento fiscale italiano va verificato prima di prelevare. Il versamento non riduce da solo l’imposta alla fonte: in Ticino si può chiedere il ricalcolo entro il 31 marzo dell’anno dopo, se almeno il 90% dei redditi è imponibile in Svizzera."
  }
  }
  ]
@@ -3000,7 +3000,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
 
  firstDay: {
  title: 'Primo Giorno da Frontaliere 2026: Checklist Permesso G e AIRE',
- description: 'Primo giorno da frontaliere 2026: checklist passo passo con permesso G, iscrizione AIRE, conto bancario svizzero e assicurazione LAMal.',
+ description: 'Primo giorno da frontaliere 2026: checklist passo passo con permesso G, conto bancario svizzero e assicurazione LAMal.',
  keywords: 'primo giorno frontaliere, checklist frontaliere, guida frontaliere passo passo, permesso G procedura, AIRE iscrizione, conto bancario svizzero, assicurazione LAMal',
  ogTitle: 'Primo Giorno da Frontaliere | Checklist Interattiva',
  ogDescription: '🚀 Checklist gamificata per il primo giorno da frontaliere: tutti i passaggi da seguire passo per passo.',
@@ -3955,7 +3955,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Devo dichiarare il conto bancario svizzero?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Sì, il conto svizzero va dichiarato nel quadro RW per il monitoraggio fiscale. Non paghi IVAFE sui conti."
+ "text": "Di regola chi lavora in modo continuativo in zona di frontiera non deve segnalare i conti che ha nel Paese in cui lavora (D.L. 78/2010, art. 38, comma 13), ma l’IVAFE resta dovuta: 34,20 euro l’anno per i conti con una giacenza media oltre 5.000 euro. Il quadro RW, o il quadro W del 730, serve per calcolarla."
  }
  }
  ]
@@ -4510,7 +4510,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
  {
  "@type": "Question",
- "name": "Quanto vale un ristorno fisale per comune?",
+ "name": "Quanto vale un ristorno fiscale per comune?",
  "acceptedAnswer": {
  "@type": "Answer",
  "text": "L'importo varia da comune a comune e dipende dall'imposta dei frontalieri dell'art. 9 e dalla ripartizione italiana. L'Accordo fissa la percentuale del 40%, non un importo per comune."
@@ -4522,14 +4522,6 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "acceptedAnswer": {
  "@type": "Answer",
  "text": "Per i nuovi frontalieri fiscali la Svizzera applica l’80% dell’aliquota ordinaria dell’imposta alla fonte; l’Italia tassa il reddito concedendo il credito per l’imposta svizzera. L’80% non è una ripartizione del gettito tra i due Paesi. I vecchi frontalieri che soddisfano l’articolo 9 mantengono la tassazione esclusiva svizzera sul salario interessato. Il regime non termina automaticamente nel 2033 o nel 2034: il 2033 è l’ultimo anno fiscale dei ristorni svizzeri all’Italia. Fonte ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf"
- }
- },
- {
- "@type": "Question",
- "name": "Come posso sapere quanto riceve il mio comune dai ristorni?",
- "acceptedAnswer": {
- "@type": "Answer",
- "text": "La nostra pagina mostra i dati storici dei ristorni per ogni comune italiano di frontiera. I dati vengono aggiornati annualmente in base alle comunicazioni ufficiali tra i due Stati."
  }
  }
  ]
