@@ -6056,17 +6056,17 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-prezzo-diesel-agrola-bellinzona-oggi': {
-    title: 'Prezzo diesel Agrola Bellinzona oggi: aggiornamento e dettagli',
-    description: 'Scopri il prezzo aggiornato del diesel Agrola a Bellinzona in via San Gottardo. Dati pratici per chi vive o lavora in Svizzera.',
+    title: 'Diesel Agrola a Bellinzona: dove controllare il prezzo',
+    description: 'Stazione Agrola di via San Gottardo a Bellinzona: l’articolo non riporta un prezzo del diesel, che va controllato alla pompa.',
     keywords: 'frontalieri, ticino, svizzera, italia, prezzo, diesel, agrola, bellinzona',
-    ogTitle: 'Prezzo diesel Agrola Bellinzona oggi: aggiornamento e dettagli',
-    ogDescription: 'Prezzo diesel Agrola via San Gottardo Bellinzona: dati aggiornati e consigli pratici per risparmiare.',
+    ogTitle: 'Diesel Agrola a Bellinzona: dove controllare il prezzo',
+    ogDescription: 'Stazione Agrola di via San Gottardo a Bellinzona: l’articolo non riporta un prezzo del diesel, che va controllato alla pompa.',
     canonicalPath: '/articoli-svizzera/prezzo-diesel-agrola-bellinzona-oggi/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Prezzo diesel Agrola Bellinzona oggi: aggiornamento e dettagli",
-      "description": "Scopri il prezzo aggiornato del diesel Agrola a Bellinzona in via San Gottardo. Dati pratici per chi vive o lavora in Svizzera.",
+      "headline": "Diesel Agrola a Bellinzona: dove controllare il prezzo",
+      "description": "Stazione Agrola di via San Gottardo a Bellinzona: l’articolo non riporta un prezzo del diesel, che va controllato alla pompa.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -6080,7 +6080,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Stazione di servizio Agrola a Bellinzona con display prezzi diesel."
       },
       "datePublished": "2026-06-25T22:48:18+00:00",
-      "dateModified": "2026-06-25T22:48:18+00:00",
+      "dateModified": "2026-12-24T01:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -6168,17 +6168,17 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-prezzi-diesel-svizzera-oggi': {
-    title: 'Prezzi del Diesel in Svizzera: aggiornamento odierno',
-    description: 'Scopri gli ultimi prezzi del diesel in Svizzera e come variano nelle diverse regioni. Utilizza strumenti online per trovare i prezzi più convenienti.',
+    title: 'Diesel in Svizzera: perché il prezzo va controllato alla pompa',
+    description: 'Il prezzo del diesel in Svizzera cambia da distributore a distributore: l’articolo non riporta cifre, controlla alla pompa.',
     keywords: 'frontalieri, ticino, svizzera, italia, prezzi, diesel, aggiornamento, odierno',
-    ogTitle: 'Prezzi Diesel Svizzera: Ultimi Aggiornamenti',
-    ogDescription: 'Scopri gli ultimi prezzi del diesel in Svizzera e come variano nelle diverse regioni. Utilizza strumenti online per trovare i prezzi più convenienti.',
+    ogTitle: 'Diesel in Svizzera: perché il prezzo va controllato alla pompa',
+    ogDescription: 'Il prezzo del diesel in Svizzera cambia da distributore a distributore: l’articolo non riporta cifre, controlla alla pompa.',
     canonicalPath: '/articoli-svizzera/prezzi-diesel-svizzera-oggi/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Prezzi del Diesel in Svizzera: aggiornamento odierno",
-      "description": "Scopri gli ultimi prezzi del diesel in Svizzera e come variano nelle diverse regioni. Utilizza strumenti online per trovare i prezzi più convenienti.",
+      "headline": "Diesel in Svizzera: perché il prezzo va controllato alla pompa",
+      "description": "Il prezzo del diesel in Svizzera cambia da distributore a distributore: l’articolo non riporta cifre, controlla alla pompa.",
       "image": {
         "@type": "ImageObject",
         "url": `${BASE_URL}/images/blog/prezzi-diesel-svizzera-oggi.webp`,
@@ -6187,7 +6187,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Pompa di carburante diesel in un distributore svizzero di giorno"
       },
       "datePublished": "2026-06-26T01:54:44+00:00",
-      "dateModified": "2026-06-26T01:54:44+00:00",
+      "dateModified": "2026-12-24T01:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -8337,16 +8337,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-imposte-alla-fonte-ticino-calcolatore': {
-    title: 'Imposte alla fonte in Ticino: calcolatore, aliquote e scaglioni 2026',
+    title: 'Imposta alla fonte in Ticino 2026: esempi di aliquote e calcolo',
     description: 'Come calcolare le imposte alla fonte in Ticino nel 2026: aliquote, scaglioni, simulatore online e scenari pratici per frontalieri.',
     keywords: 'frontalieri, ticino, svizzera, italia, imposte, alla, fonte, calcolatore',
-    ogTitle: 'Imposte alla fonte Ticino calcolatore: aliquote e guida 2026',
+    ogTitle: 'Imposta alla fonte in Ticino 2026: esempi di aliquote e calcolo',
     ogDescription: 'Scopri come calcolare le imposte alla fonte in Ticino nel 2026 con il simulatore e le aliquote aggiornate.',
     canonicalPath: '/articoli-svizzera/imposte-alla-fonte-ticino-calcolatore/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Imposte alla fonte in Ticino: calcolatore, aliquote e scaglioni 2026",
+      "headline": "Imposta alla fonte in Ticino 2026: esempi di aliquote e calcolo",
       "description": "Come calcolare le imposte alla fonte in Ticino nel 2026: aliquote, scaglioni, simulatore online e scenari pratici per frontalieri.",
       "image": {
         "@type": "ImageObject",
@@ -8361,7 +8361,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Vista su Lugano con lago e montagne, tema imposte in Ticino"
       },
       "datePublished": "2026-06-28T00:08:24+00:00",
-      "dateModified": "2026-06-28T00:08:24+00:00",
+      "dateModified": "2026-12-24T01:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -12061,16 +12061,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-prezzi-pizza-italia-implicazioni': {
-    title: 'Prezzi pizza in Italia: analisi e impatto sul costo della vita',
+    title: 'Pizza in Italia: cosa incide sul prezzo e sul costo della vita',
     description: 'Analisi dei prezzi della pizza in Italia e consigli pratici per gestire il budget e il potere d\'acquisto tra Svizzera e Italia.',
     keywords: 'frontalieri, ticino, svizzera, italia, prezzi, pizza, analisi, impatto',
-    ogTitle: 'Prezzi pizza in Italia: analisi costo della vita',
+    ogTitle: 'Pizza in Italia: cosa incide sul prezzo e sul costo della vita',
     ogDescription: 'Analisi dei prezzi della pizza in Italia e consigli pratici per gestire il budget e il potere d\'acquisto tra Svizzera e Italia.',
     canonicalPath: '/articoli-svizzera/prezzi-pizza-italia-implicazioni/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Prezzi pizza in Italia: analisi e impatto sul costo della vita",
+      "headline": "Pizza in Italia: cosa incide sul prezzo e sul costo della vita",
       "description": "Analisi dei prezzi della pizza in Italia e consigli pratici per gestire il budget e il potere d'acquisto tra Svizzera e Italia.",
       "image": {
         "@type": "ImageObject",
@@ -12080,7 +12080,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Pizza tradizionale italiana servita in un ristorante."
       },
       "datePublished": "2026-07-08T01:14:21+00:00",
-      "dateModified": "2026-07-08T01:14:21+00:00",
+      "dateModified": "2026-12-24T01:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -16111,16 +16111,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-frontalieri-assistenti-di-studio-medico-ticino-stipendio-requisiti': {
-    title: 'Frontalieri assistenti di studio medico in Ticino: stipendio e requisiti',
+    title: 'Assistenti di studio medico in Ticino: stipendio e requisiti',
     description: 'Assistenti di studio medico in Ticino: permesso, riconoscimento del titolo, contributi e imposte per chi abita in Italia.',
     keywords: 'frontalieri, ticino, svizzera, italia, assistenti, studio, medico, stipendio',
-    ogTitle: 'Frontalieri assistenti di studio medico in Ticino: stipendio e requisiti',
+    ogTitle: 'Assistenti di studio medico in Ticino: stipendio e requisiti',
     ogDescription: 'Assistenti di studio medico in Ticino: permesso, riconoscimento del titolo, contributi e imposte per chi abita in Italia.',
     canonicalPath: '/articoli-svizzera/frontalieri-assistenti-di-studio-medico-ticino-stipendio-requisiti/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Frontalieri assistenti di studio medico in Ticino: stipendio e requisiti",
+      "headline": "Assistenti di studio medico in Ticino: stipendio e requisiti",
       "description": "Assistenti di studio medico in Ticino: permesso, riconoscimento del titolo, contributi e imposte per chi abita in Italia.",
       "image": {
         "@type": "ImageObject",
@@ -16135,7 +16135,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Una scena di un frontaliere assistente di studio medico in Ticino"
       },
       "datePublished": "2026-07-19T11:53:39+00:00",
-      "dateModified": "2026-12-23T08:00:00+00:00",
+      "dateModified": "2026-12-24T01:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -30685,16 +30685,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-costi-asilo-nido-custodia-berna': {
-    title: 'Asilo nido e custodia bambini Berna: costi e sussidi',
+    title: 'Asilo nido a Berna: come funzionano rette e sussidi',
     description: 'Guida completa sui costi degli asili nido nel Canton Berna. Scopri le tariffe basate sul reddito, i sussidi cantonali disponibili e le opzioni di custodia.',
     keywords: 'frontalieri, ticino, svizzera, italia, asilo, nido, custodia, bambini',
-    ogTitle: 'Asilo nido e custodia bambini Berna: costi e sussidi',
+    ogTitle: 'Asilo nido a Berna: come funzionano rette e sussidi',
     ogDescription: 'Informazioni essenziali sui costi della custodia dei bambini nel Canton Berna. Tariffe progressive basate sul reddito, sussidi cantonali e diverse opzioni di strutture per supportare le famiglie.',
     canonicalPath: '/articoli-svizzera/costi-asilo-nido-custodia-berna/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Asilo nido e custodia bambini Berna: costi e sussidi",
+      "headline": "Asilo nido a Berna: come funzionano rette e sussidi",
       "description": "Guida completa sui costi degli asili nido nel Canton Berna. Scopri le tariffe basate sul reddito, i sussidi cantonali disponibili e le opzioni di custodia.",
       "image": {
         "@type": "ImageObject",
@@ -30704,7 +30704,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Asilo nido nel Canton Berna con bambini e educatori"
       },
       "datePublished": "2026-08-13T03:12:52+00:00",
-      "dateModified": "2026-08-13T03:12:52+00:00",
+      "dateModified": "2026-12-24T01:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -38002,16 +38002,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-nidvaldo-trasporti-pubblici': {
-    title: 'Trasporti pubblici a Nidvaldo: zone, tariffe e abbonamenti',
+    title: 'Trasporti a Nidvaldo: zone, abbonamenti e dove vedere i prezzi',
     description: 'Guida agli abbonamenti dei trasporti pubblici nel Cantone di Nidvaldo: zone, tariffe mensili e annuali, sconti per studenti e integrazione nazionale.',
     keywords: 'frontalieri, ticino, svizzera, italia, trasporti, pubblici, nidvaldo, zone',
-    ogTitle: 'Abbonamenti trasporti pubblici nel Cantone di Nidvaldo: zone e tariffe',
+    ogTitle: 'Trasporti a Nidvaldo: zone, abbonamenti e dove vedere i prezzi',
     ogDescription: 'Tutte le informazioni pratiche su zone, abbonamenti mensili e annuali, sconti per studenti e collegamenti dei trasporti pubblici nel Cantone di Nidvaldo.',
     canonicalPath: '/articoli-svizzera/nidvaldo-trasporti-pubblici/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Trasporti pubblici a Nidvaldo: zone, tariffe e abbonamenti",
+      "headline": "Trasporti a Nidvaldo: zone, abbonamenti e dove vedere i prezzi",
       "description": "Guida agli abbonamenti dei trasporti pubblici nel Cantone di Nidvaldo: zone, tariffe mensili e annuali, sconti per studenti e integrazione nazionale.",
       "image": {
         "@type": "ImageObject",
@@ -38026,7 +38026,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Trasporti pubblici nel Cantone di Nidvaldo con treni e bus regionali"
       },
       "datePublished": "2026-08-16T23:28:45+00:00",
-      "dateModified": "2026-08-16T23:28:45+00:00",
+      "dateModified": "2026-12-24T01:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -41175,16 +41175,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-asilo-nido-canton-soletta-costi': {
-    title: 'Asilo nido e custodia bambini Soletta: costi e sussidi',
+    title: 'Asilo nido a Soletta: come funzionano rette e sussidi',
     description: 'Scopri i costi degli asili nido e della custodia bambini nel Cantone di Soletta, le tariffe basate sul reddito e i sussidi cantonali disponibili.',
     keywords: 'frontalieri, ticino, svizzera, italia, asilo, nido, custodia, bambini',
-    ogTitle: 'Asilo nido e custodia bambini Canton Soletta: costi e sussidi',
+    ogTitle: 'Asilo nido a Soletta: come funzionano rette e sussidi',
     ogDescription: 'Guida completa alla custodia dei bambini e agli asili nido nel Cantone di Soletta: scopri come funzionano le tariffe basate sul reddito e i sussidi pubblici.',
     canonicalPath: '/articoli-svizzera/asilo-nido-canton-soletta-costi/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Asilo nido e custodia bambini Soletta: costi e sussidi",
+      "headline": "Asilo nido a Soletta: come funzionano rette e sussidi",
       "description": "Scopri i costi degli asili nido e della custodia bambini nel Cantone di Soletta, le tariffe basate sul reddito e i sussidi cantonali disponibili.",
       "image": {
         "@type": "ImageObject",
@@ -41194,7 +41194,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Asilo nido e custodia bambini nel Cantone di Soletta"
       },
       "datePublished": "2026-08-18T03:06:46+00:00",
-      "dateModified": "2026-08-18T03:06:46+00:00",
+      "dateModified": "2026-12-24T01:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -51257,16 +51257,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-soletta-affitti-canoni-diritto': {
-    title: 'Affitti a Soletta: prezzi medi e regole per inquilini',
+    title: 'Affitti a Soletta: regole per inquilini e diritto di locazione',
     description: 'Guida al mercato immobiliare nel Cantone di Soletta: analisi dei canoni medi, deposito di garanzia, contestazione del canone e autorità di conciliazione.',
     keywords: 'frontalieri, ticino, svizzera, italia, mercato, affitti, soletta, canoni',
-    ogTitle: 'Affitti a Soletta: prezzi medi e regole per inquilini',
+    ogTitle: 'Affitti a Soletta: regole per inquilini e diritto di locazione',
     ogDescription: 'Approfondimento completo sul mercato immobiliare e delle locazioni nel Cantone di Soletta. Scopri le regole sui canoni medi, la cauzione, le contestazioni e il ruolo dell\'autorità di conciliazione.',
     canonicalPath: '/articoli-svizzera/soletta-affitti-canoni-diritto/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Affitti a Soletta: prezzi medi e regole per inquilini",
+      "headline": "Affitti a Soletta: regole per inquilini e diritto di locazione",
       "description": "Guida al mercato immobiliare nel Cantone di Soletta: analisi dei canoni medi, deposito di garanzia, contestazione del canone e autorità di conciliazione.",
       "image": {
         "@type": "ImageObject",
@@ -51281,7 +51281,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Mercato immobiliare e affitti nel Cantone di Soletta"
       },
       "datePublished": "2026-08-24T08:37:12+00:00",
-      "dateModified": "2026-08-24T08:37:12+00:00",
+      "dateModified": "2026-12-24T01:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -58630,16 +58630,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-abbonamenti-trasporti-uri-zone-tariffe': {
-    title: 'Abbonamenti Uri: zone, tariffe e offerte nazionali',
+    title: 'Abbonamenti Uri: zone, offerte e dove controllare i prezzi',
     description: 'La comunità tariffaria Uri suddivide il proprio territorio in zone concentriche, ognuna con una propria tariffa.',
     keywords: 'frontalieri, ticino, svizzera, italia, abbonamenti, zone, tariffe, offerte',
-    ogTitle: 'Abbonamenti Uri: zone, tariffe e offerte nazionali',
+    ogTitle: 'Abbonamenti Uri: zone, offerte e dove controllare i prezzi',
     ogDescription: 'Come funziona la comunità tariffaria Uri: sistema a zone, abbonamenti annuali e mensili sullo SwissPass, sconti per studenti e apprendisti, e come combinarli con Halbtax e AG. Guida pratica per residenti e pendolari.',
     canonicalPath: '/articoli-svizzera/abbonamenti-trasporti-uri-zone-tariffe/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Abbonamenti Uri: zone, tariffe e offerte nazionali",
+      "headline": "Abbonamenti Uri: zone, offerte e dove controllare i prezzi",
       "description": "La comunità tariffaria Uri suddivide il proprio territorio in zone concentriche, ognuna con una propria tariffa.",
       "image": {
         "@type": "ImageObject",
@@ -58654,7 +58654,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Treno regionale in arrivo in una stazione alpina del Cantone Uri con passeggeri e SwissPass"
       },
       "datePublished": "2026-08-29T18:28:00+00:00",
-      "dateModified": "2026-08-29T18:28:00+00:00",
+      "dateModified": "2026-12-24T01:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -59507,16 +59507,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-asilo-nido-custodia-san-gallo-tariffe': {
-    title: 'Asilo nido a San Gallo: tariffe, sussidi e procedura',
+    title: 'Asilo nido a San Gallo: come funzionano rette e sussidi',
     description: 'Custodia bambini nel Cantone di San Gallo: asili nido, famiglie diurne e doposcuola. Tariffe legate al reddito e sussidi cantonali e comunali. Dati aggiornati.',
     keywords: 'frontalieri, ticino, svizzera, italia, asilo, nido, gallo, tariffe',
-    ogTitle: 'Asilo nido San Gallo: tariffe, sussidi e procedura',
+    ogTitle: 'Asilo nido a San Gallo: come funzionano rette e sussidi',
     ogDescription: 'Come funziona la custodia extrafamiliare dei bambini nel Cantone di San Gallo: asili nido, famiglie diurne e doposcuola, tariffe calcolate sul reddito e sussidi cantonali e comunali disponibili per le famiglie.',
     canonicalPath: '/articoli-svizzera/asilo-nido-custodia-san-gallo-tariffe/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Asilo nido a San Gallo: tariffe, sussidi e procedura",
+      "headline": "Asilo nido a San Gallo: come funzionano rette e sussidi",
       "description": "Custodia bambini nel Cantone di San Gallo: asili nido, famiglie diurne e doposcuola. Tariffe legate al reddito e sussidi cantonali e comunali. Dati aggiornati.",
       "image": {
         "@type": "ImageObject",
@@ -59531,7 +59531,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Ingresso di un asilo nido nel Cantone di San Gallo, Svizzera"
       },
       "datePublished": "2026-08-30T05:20:41+00:00",
-      "dateModified": "2026-08-30T05:20:41+00:00",
+      "dateModified": "2026-12-24T01:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -70518,16 +70518,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-asilo-nido-custodia-bambini-canton-soletta-costi': {
-    title: 'Asilo nido e custodia bambini nel Canton Soletta: costi e tariffe',
+    title: 'Custodia dei bambini nel Canton Soletta: dove informarsi',
     description: 'Scopri i costi e le tariffe per la custodia dei bambini nel Canton Soletta, inclusi asili nido, famiglie diurne e doposcuola. Dati aggiornati 2026.',
     keywords: 'frontalieri, ticino, svizzera, italia, asilo, nido, custodia, bambini',
-    ogTitle: 'Asilo nido e custodia bambini nel Canton Soletta: costi e tariffe',
+    ogTitle: 'Custodia dei bambini nel Canton Soletta: dove informarsi',
     ogDescription: 'Scopri i costi e le tariffe per la custodia dei bambini nel Canton Soletta, inclusi asili nido, famiglie diurne e doposcuola. Con una varietà di opzioni disponibili e tariffe calcolate in base al reddito, le famiglie possono trovare l\'assistenza.',
     canonicalPath: '/articoli-svizzera/asilo-nido-custodia-bambini-canton-soletta-costi/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Asilo nido e custodia bambini nel Canton Soletta: costi e tariffe",
+      "headline": "Custodia dei bambini nel Canton Soletta: dove informarsi",
       "description": "Scopri i costi e le tariffe per la custodia dei bambini nel Canton Soletta, inclusi asili nido, famiglie diurne e doposcuola. Dati aggiornati 2026.",
       "image": {
         "@type": "ImageObject",
@@ -70537,7 +70537,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Un asilo nido nel Canton Soletta, Svizzera"
       },
       "datePublished": "2026-09-05T19:02:52+00:00",
-      "dateModified": "2026-09-05T19:02:52+00:00",
+      "dateModified": "2026-12-24T01:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -91980,16 +91980,16 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
   },
 
   'blog-grigioni-percorso-quotidiano-pass': {
-    title: 'Abbonamenti trasporti pubblici Grigioni: zone e tariffe',
+    title: 'Abbonamenti nei Grigioni: zone e dove controllare le tariffe',
     description: 'Abbonamenti trasporti nei Grigioni: guida a comunità tariffaria, zone, formule annuali e mensili, metà-prezzo, AG e sconti per studenti e apprendisti.',
     keywords: 'frontalieri, ticino, svizzera, italia, abbonamenti, trasporti, pubblici, grigioni',
-    ogTitle: 'Grigioni: abbonamenti pubblici, zone e tariffe',
+    ogTitle: 'Abbonamenti nei Grigioni: zone e dove controllare le tariffe',
     ogDescription: 'Nel Cantone dei Grigioni il confronto non riguarda solo il prezzo: occorre leggere insieme comunità tariffaria, zone, durata annuale o mensile, combinazioni con metà-prezzo e AG e sconti per studenti e apprendisti.',
     canonicalPath: '/articoli-svizzera/grigioni-percorso-quotidiano-pass/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Abbonamenti trasporti pubblici Grigioni: zone e tariffe",
+      "headline": "Abbonamenti nei Grigioni: zone e dove controllare le tariffe",
       "description": "Abbonamenti trasporti nei Grigioni: guida a comunità tariffaria, zone, formule annuali e mensili, metà-prezzo, AG e sconti per studenti e apprendisti.",
       "image": {
         "@type": "ImageObject",
@@ -92004,7 +92004,7 @@ const BLOG_CH_SEO_METADATA: Record<string, SEOMetadata> = {
         "caption": "Trasporto pubblico tra le montagne dei Grigioni, per una guida ad abbonamenti, zone e tariffe"
       },
       "datePublished": "2026-10-01T03:03:01+00:00",
-      "dateModified": "2026-10-01T03:03:01+00:00",
+      "dateModified": "2026-12-24T01:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
