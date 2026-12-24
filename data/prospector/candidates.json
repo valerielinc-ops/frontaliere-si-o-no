@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-24T15:26:21.797Z",
+  "updatedAt": "2026-12-24T15:27:00.039Z",
   "candidates": {
     "2225": {
       "key": "2225",
@@ -147036,12 +147036,12 @@
     },
     "averecura.ch": {
       "key": "averecura.ch",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "web"
       ],
       "firstSeenAt": "2026-10-20T08:55:26.645Z",
-      "updatedAt": "2026-12-24T14:43:58.717Z",
+      "updatedAt": "2026-12-24T15:26:59.994Z",
       "name": "averecura",
       "domain": "averecura.ch",
       "careersUrl": "https://app.reflinejobs.io/3034/0072/index.html",
@@ -147479,7 +147479,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "23352",
+      "promotionBranch": "prospector/promote-2026-12-24"
     },
     "averecura@uetikon-am-see": {
       "key": "averecura@uetikon-am-see",
@@ -610671,12 +610673,12 @@
     },
     "flexsis@mendrisio": {
       "key": "flexsis@mendrisio",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T07:47:23.372Z",
-      "updatedAt": "2026-12-24T14:43:44.195Z",
+      "updatedAt": "2026-12-24T15:26:59.994Z",
       "name": "Flexsis SA",
       "city": "Mendrisio",
       "zip": "6850",
@@ -611135,7 +611137,9 @@
         "flexsis.ch"
       ],
       "applyTenantPaths": [],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "23352",
+      "promotionBranch": "prospector/promote-2026-12-24"
     },
     "flexsis@monthey": {
       "key": "flexsis@monthey",
@@ -1241781,12 +1241785,12 @@
     },
     "omnia-people@wallisellen": {
       "key": "omnia-people@wallisellen",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-09-05T07:48:10.552Z",
-      "updatedAt": "2026-12-24T14:44:38.415Z",
+      "updatedAt": "2026-12-24T15:26:59.993Z",
       "name": "OMNIA PEOPLE AG",
       "city": "Wallisellen",
       "zip": "8304",
@@ -1242915,7 +1242919,9 @@
         }
       ],
       "sourceAdapterVersion": "generic-runner-v1",
-      "applyTenantPaths": []
+      "applyTenantPaths": [],
+      "promotionPr": "23352",
+      "promotionBranch": "prospector/promote-2026-12-24"
     },
     "omniapeople.ch": {
       "key": "omniapeople.ch",
@@ -1321578,13 +1321584,13 @@
     },
     "pneufrank.ch": {
       "key": "pneufrank.ch",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "osm",
         "web"
       ],
       "firstSeenAt": "2026-08-23T04:12:59.888Z",
-      "updatedAt": "2026-12-24T14:43:51.339Z",
+      "updatedAt": "2026-12-24T15:26:59.994Z",
       "name": "Pneuhaus Frank",
       "domain": "pneufrank.ch",
       "city": "Oftringen",
@@ -1322079,7 +1322085,9 @@
       },
       "validationAnomalyIds": [],
       "commoncrawlCollection": "CC-MAIN-2026-47",
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "23352",
+      "promotionBranch": "prospector/promote-2026-12-24"
     },
     "pneuhaus-boni@mannedorf": {
       "key": "pneuhaus-boni@mannedorf",
@@ -1552768,12 +1552776,12 @@
     },
     "shieldtec@sevelen": {
       "key": "shieldtec@sevelen",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-08-21T08:28:54.570Z",
-      "updatedAt": "2026-12-24T14:43:07.620Z",
+      "updatedAt": "2026-12-24T15:26:59.994Z",
       "name": "SHIELDTEC AG",
       "city": "Sevelen",
       "zip": "9475",
@@ -1553593,7 +1553601,9 @@
         "shieldtec.com"
       ],
       "reason": null,
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "23352",
+      "promotionBranch": "prospector/promote-2026-12-24"
     },
     "shihan.ch": {
       "key": "shihan.ch",
@@ -1850425,12 +1850435,12 @@
     },
     "work4youag.ch": {
       "key": "work4youag.ch",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-10-14T08:51:08.516Z",
-      "updatedAt": "2026-12-24T14:43:37.403Z",
+      "updatedAt": "2026-12-24T15:26:59.994Z",
       "name": "Work4You AG",
       "city": "Schaffhausen",
       "zip": "8200",
@@ -1850798,7 +1850808,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "23352",
+      "promotionBranch": "prospector/promote-2026-12-24"
     },
     "workandwork.ch": {
       "key": "workandwork.ch",
@@ -2585861,12 +2585873,12 @@
     },
     "opan-concept@neuchatel": {
       "key": "opan-concept@neuchatel",
-      "status": "promoted",
+      "status": "promoting",
       "sources": [
         "seco"
       ],
       "firstSeenAt": "2026-12-15T23:21:43.925Z",
-      "updatedAt": "2026-12-24T14:43:18.298Z",
+      "updatedAt": "2026-12-24T15:26:59.994Z",
       "name": "OPAN concept SA",
       "secoEmployerName": "OPAN concept SA",
       "secoEmployerClassification": "direct",
@@ -2586216,7 +2586228,9 @@
           "sourceAdapterVersion": "generic-runner-v1"
         }
       ],
-      "sourceAdapterVersion": "generic-runner-v1"
+      "sourceAdapterVersion": "generic-runner-v1",
+      "promotionPr": "23352",
+      "promotionBranch": "prospector/promote-2026-12-24"
     },
     "instaplan@oberburen": {
       "key": "instaplan@oberburen",
