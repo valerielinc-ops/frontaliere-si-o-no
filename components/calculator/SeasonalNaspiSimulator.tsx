@@ -116,12 +116,12 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
     links: [
       { label: 'Calcola il tuo caso completo', route: { activeTab: 'calculator', calcolatoreSubTab: 'calculator' } },
       { label: 'Calcolatore NASpI dedicato', route: { activeTab: 'guida', guidaSubTab: 'unemployment' } },
-      { label: 'Nuovi frontalieri oltre 20 km', route: { activeTab: 'calculator', calcolatoreSubTab: 'calculator', seoLanding: 'new-frontier-over20km' } },
+      { label: 'Frontalieri oltre 20 km', route: { activeTab: 'calculator', calcolatoreSubTab: 'calculator', seoLanding: 'new-frontier-over20km' } },
       { label: 'Guida dichiarazione redditi', route: { activeTab: 'fisco', fiscoSubTab: 'tax-return' } },
     ],
     editorialTitle: 'Come funziona il confronto stagionale vs annuale',
     editorialParagraphs: [
-      'Per un **nuovo frontaliere** (assunto dal 17 luglio 2023 in poi) che risiede entro 20 km dal confine, lo stipendio svizzero è tassato in via concorrente: la Svizzera trattiene l\'imposta alla fonte sull\'80% del reddito, l\'Italia tassa il reddito complessivo con IRPEF (dopo una franchigia fissa di €10.000) e riconosce un credito d\'imposta proporzionale per quanto già pagato in Svizzera.',
+      'Per un **nuovo frontaliere**, che risiede in un comune dell’elenco entro 20 km dal confine, lo stipendio svizzero è tassato in via concorrente: la Svizzera trattiene l\'80% dell\'imposta alla fonte ordinaria, l\'Italia tassa il reddito complessivo con IRPEF (dopo una franchigia fissa di €10.000) e riconosce un credito d\'imposta proporzionale per quanto già pagato in Svizzera.',
       'La **NASpI** è un reddito assimilato a lavoro dipendente: si somma al reddito da frontaliere nella stessa dichiarazione IRPEF, non beneficia della franchigia di €10.000 (che vale solo per il reddito da lavoro estero) ed è quindi tassata insieme al resto sulla stessa base progressiva.',
       'La **durata della NASpI** dipende dalle settimane contribuite negli ultimi 4 anni, al netto di quelle già "consumate" da una NASpI precedente nello stesso periodo: se hai già percepito mesi di NASpI di recente, la spettanza residua per un nuovo evento di disoccupazione è inferiore — verificalo sempre con l\'INPS prima di pianificare uno scenario stagionale.',
       'Un **versamento volontario a un fondo pensione complementare** riduce l\'imponibile IRPEF fino a un massimale annuo (art. 8 D.Lgs. 252/2005), ma è comunque denaro che esce dalle tue tasche quest\'anno: il risparmio fiscale è sempre inferiore all\'importo versato, la convenienza va vista nel lungo periodo (accumulo previdenziale), non sul netto immediato.',
@@ -186,12 +186,12 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
     links: [
       { label: 'Calculate your full case', route: { activeTab: 'calculator', calcolatoreSubTab: 'calculator' } },
       { label: 'Dedicated NASpI calculator', route: { activeTab: 'guida', guidaSubTab: 'unemployment' } },
-      { label: 'New cross-border workers over 20 km', route: { activeTab: 'calculator', calcolatoreSubTab: 'calculator', seoLanding: 'new-frontier-over20km' } },
+      { label: 'Cross-border workers over 20 km', route: { activeTab: 'calculator', calcolatoreSubTab: 'calculator', seoLanding: 'new-frontier-over20km' } },
       { label: 'Tax return guide', route: { activeTab: 'fisco', fiscoSubTab: 'tax-return' } },
     ],
     editorialTitle: 'How the seasonal vs annual comparison works',
     editorialParagraphs: [
-      'For a **new cross-border worker** (hired from 17 July 2023 onward) residing within 20 km of the border, the Swiss salary is taxed concurrently: Switzerland withholds source tax on 80% of income, Italy taxes total income via IRPEF (after a flat €10,000 exemption) and grants a proportional tax credit for what was already paid in Switzerland.',
+      'For a **new cross-border worker**, living in a listed municipality within 20 km of the border, the Swiss salary is taxed concurrently: Switzerland withholds 80% of the ordinary source tax, Italy taxes total income via IRPEF (after a flat €10,000 exemption) and grants a proportional tax credit for what was already paid in Switzerland.',
       '**NASpI** is income assimilated to employment income: it is added to the frontaliere income in the same IRPEF return, does not benefit from the €10,000 exemption (which applies only to foreign employment income), and is therefore taxed together with the rest on the same progressive base.',
       '**NASpI duration** depends on weeks contributed in the last 4 years, net of weeks already "used" by a prior NASpI in the same period: if you already received NASpI months recently, your residual entitlement for a new unemployment event is lower — always verify with INPS before planning a seasonal scenario.',
       'A **voluntary contribution to a supplementary pension fund** reduces the IRPEF taxable base up to an annual cap (Art. 8 Legislative Decree 252/2005), but it is still money leaving your pocket this year: the tax saving is always lower than the amount contributed, and the benefit should be judged over the long term (retirement savings), not on the immediate net.',
@@ -256,12 +256,12 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
     links: [
       { label: 'Eigenen Fall vollstaendig berechnen', route: { activeTab: 'calculator', calcolatoreSubTab: 'calculator' } },
       { label: 'Eigener NASpI-Rechner', route: { activeTab: 'guida', guidaSubTab: 'unemployment' } },
-      { label: 'Neue Grenzgaenger ueber 20 km', route: { activeTab: 'calculator', calcolatoreSubTab: 'calculator', seoLanding: 'new-frontier-over20km' } },
+      { label: 'Grenzgaenger ueber 20 km', route: { activeTab: 'calculator', calcolatoreSubTab: 'calculator', seoLanding: 'new-frontier-over20km' } },
       { label: 'Steuererklaerung Leitfaden', route: { activeTab: 'fisco', fiscoSubTab: 'tax-return' } },
     ],
     editorialTitle: 'So funktioniert der Vergleich Saison vs Ganzjahr',
     editorialParagraphs: [
-      'Fuer einen **neuen Grenzgaenger** (angestellt ab dem 17. Juli 2023) mit Wohnsitz innerhalb von 20 km von der Grenze wird der Schweizer Lohn konkurrierend besteuert: die Schweiz behaelt die Quellensteuer auf 80% des Einkommens ein, Italien besteuert das Gesamteinkommen mittels IRPEF (nach einem festen Freibetrag von 10.000 Euro) und gewaehrt eine proportionale Anrechnung fuer bereits in der Schweiz bezahlte Steuern.',
+      'Fuer einen **neuen Grenzgaenger** mit Wohnsitz in einer Gemeinde der Liste innerhalb von 20 km von der Grenze wird der Schweizer Lohn konkurrierend besteuert: die Schweiz behaelt 80% der ordentlichen Quellensteuer ein, Italien besteuert das Gesamteinkommen mittels IRPEF (nach einem festen Freibetrag von 10.000 Euro) und gewaehrt eine proportionale Anrechnung fuer bereits in der Schweiz bezahlte Steuern.',
       'Die **NASpI** ist ein dem Arbeitseinkommen gleichgestelltes Einkommen: sie wird in derselben IRPEF-Erklaerung zum Grenzgaengereinkommen addiert, profitiert nicht vom Freibetrag von 10.000 Euro (der nur fuer auslaendisches Arbeitseinkommen gilt) und wird daher zusammen mit dem Rest auf derselben progressiven Basis besteuert.',
       'Die **Dauer der NASpI** haengt von den in den letzten 4 Jahren beitragspflichtigen Wochen ab, abzueglich jener, die bereits durch eine vorherige NASpI im selben Zeitraum "verbraucht" wurden: wurde kuerzlich bereits NASpI bezogen, ist der verbleibende Anspruch fuer ein neues Arbeitslosigkeitsereignis geringer — pruefe dies immer bei der INPS, bevor du ein Saisonszenario planst.',
       'Eine **freiwillige Einzahlung in eine ergaenzende Pensionskasse** reduziert die IRPEF-Bemessungsgrundlage bis zu einem Jahreshoechstbetrag (Art. 8 Gesetzesdekret 252/2005), bleibt aber Geld, das dieses Jahr aus deiner Tasche fliesst: die Steuerersparnis ist immer geringer als der eingezahlte Betrag, der Nutzen zeigt sich langfristig (Altersvorsorge), nicht im unmittelbaren Netto.',
@@ -326,12 +326,12 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
     links: [
       { label: 'Calculer votre cas complet', route: { activeTab: 'calculator', calcolatoreSubTab: 'calculator' } },
       { label: 'Calculateur NASpI dedie', route: { activeTab: 'guida', guidaSubTab: 'unemployment' } },
-      { label: 'Nouveaux frontaliers plus de 20 km', route: { activeTab: 'calculator', calcolatoreSubTab: 'calculator', seoLanding: 'new-frontier-over20km' } },
+      { label: 'Frontaliers a plus de 20 km', route: { activeTab: 'calculator', calcolatoreSubTab: 'calculator', seoLanding: 'new-frontier-over20km' } },
       { label: 'Guide declaration fiscale', route: { activeTab: 'fisco', fiscoSubTab: 'tax-return' } },
     ],
     editorialTitle: 'Comment fonctionne la comparaison saisonnier vs annuel',
     editorialParagraphs: [
-      'Pour un **nouveau frontalier** (embauche a partir du 17 juillet 2023) residant a moins de 20 km de la frontiere, le salaire suisse est impose de maniere concurrente : la Suisse retient l\'impot a la source sur 80% du revenu, l\'Italie impose le revenu total via l\'IRPEF (apres un abattement fixe de 10 000 euros) et accorde un credit d\'impot proportionnel pour ce qui a deja ete paye en Suisse.',
+      'Pour un **nouveau frontalier**, residant dans une commune de la liste a moins de 20 km de la frontiere, le salaire suisse est impose de maniere concurrente : la Suisse retient 80% de l\'impot a la source ordinaire, l\'Italie impose le revenu total via l\'IRPEF (apres une franchise fixe de 10 000 euros) et accorde un credit d\'impot proportionnel pour ce qui a deja ete paye en Suisse.',
       'Le **NASpI** est un revenu assimile au revenu d\'activite salariee : il s\'ajoute au revenu de frontalier dans la meme declaration IRPEF, ne beneficie pas de l\'abattement de 10 000 euros (qui ne s\'applique qu\'au revenu de travail etranger) et est donc impose avec le reste sur la meme base progressive.',
       'La **duree du NASpI** depend des semaines cotisees ces 4 dernieres annees, deduction faite de celles deja "consommees" par un NASpI precedent dans la meme periode : si vous avez deja percu des mois de NASpI recemment, votre droit residuel pour un nouvel evenement de chomage est plus faible — verifiez-le toujours aupres de l\'INPS avant de planifier un scenario saisonnier.',
       'Un **versement volontaire a un fonds de pension complementaire** reduit la base imposable IRPEF jusqu\'a un plafond annuel (art. 8 Decret legislatif 252/2005), mais reste de l\'argent qui sort de votre poche cette annee : l\'economie fiscale est toujours inferieure au montant verse, l\'interet se juge sur le long terme (epargne retraite), pas sur le net immediat.',

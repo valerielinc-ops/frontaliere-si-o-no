@@ -55,6 +55,7 @@
  * `// Source:` comments next to each value (OFS / INSEE public data).
  */
 
+import { DEFAULT_EXCHANGE_RATE } from '../constants';
 import fs from 'node:fs';
 import np from 'node:path';
 import type { Plugin } from 'vite';
@@ -80,6 +81,8 @@ import {
 } from './shared/seoContentTokens';
 
 // ── Constants ────────────────────────────────────────────────────
+
+const FX_TEXT = DEFAULT_EXCHANGE_RATE.toFixed(2).replace('.', ',');
 
 const URL_PATH = '/fr/calculer-salaire/calcul-salaire-net-frontalier-suisse/';
 const CALCULATOR_PATH = '/fr/calculer-salaire/';
@@ -154,7 +157,7 @@ const FAQS: ReadonlyArray<FaqItem> = [
   {
     question: 'Comment convertir CHF en EUR sur la fiche de paie ?',
     answer:
-      'La fiche de paie suisse est libellée en CHF. Pour la conversion en euros, utilisez le taux de change officiel BNS du jour du versement, ou le taux moyen mensuel publié par votre banque. Au taux actuel (env. 1 CHF ≈ 1,06 EUR), un salaire net de 5 200 CHF représente environ 5 510 EUR. Notre comparateur de change CHF/EUR liste les meilleurs taux interbancaires et services Wise/Revolut pour minimiser les frais de change.',
+      `La fiche de paie suisse est libellée en CHF. La conversion en euros dépend du taux appliqué par votre banque le jour du change. Au taux de marché retenu par le site (relevé par TwelveData, 1 CHF ≈ ${FX_TEXT} EUR), un salaire net de 5 200 CHF représente environ ${Math.round((5200 * DEFAULT_EXCHANGE_RATE) / 10) * 10} EUR. Notre comparateur de change CHF/EUR présente le taux du jour et les services Wise/Revolut.`,
   },
 ];
 

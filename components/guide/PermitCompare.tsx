@@ -111,7 +111,7 @@ function buildTemplateContent(
  ? 'Vecchio frontaliere'
  : context.gType === 'new_within_20km'
  ? 'Nuovo frontaliere entro 20 km'
- : 'Nuovo frontaliere oltre 20 km';
+ : 'Comune fuori elenco (oltre 20 km), fuori dall’Accordo';
 
  switch (templateId) {
  case 'status-request':

@@ -127,13 +127,16 @@ interface Labels {
   faqItems: (scenario: SalaryHubScenario, result: SimulationResult) => Array<{ q: string; a: string }>;
 }
 
+/** Oltre 20 km il comune è fuori dall'Accordo: lì non si scrive «nuovo frontaliere». */
+const isOutsideAgreement = (s: SalaryHubScenario): boolean => s.frontierType === 'NEW' && s.distanceZone === 'OVER_20KM';
+
 function scenarioDesc(s: SalaryHubScenario, l: Labels): string {
   const parts: string[] = [];
   if (s.maritalStatus === 'MARRIED') parts.push(l.married);
   else parts.push(l.single);
   if (s.children > 0) parts.push(l.childrenLabel(s.children));
   if (s.frontierType === 'OLD') parts.push(l.oldFrontier);
-  else parts.push(l.newFrontier);
+  else if (!isOutsideAgreement(s)) parts.push(l.newFrontier);
   if (s.distanceZone === 'OVER_20KM') parts.push(l.over20);
   else parts.push(l.within20);
   return parts.join(', ');
@@ -428,7 +431,7 @@ const IT: Labels = {
     // Brand suffix " | Frontaliere Ticino" is appended downstream by
     // buildSeoPageHtml/buildTitleWithBrand.
     const parts = [`Netto ${fmtCHF(s.salary)} CHF`];
-    parts.push(s.frontierType === 'NEW' ? 'nuovo' : 'vecchio');
+    if (!isOutsideAgreement(s)) parts.push(s.frontierType === 'NEW' ? 'nuovo' : 'vecchio');
     if (s.maritalStatus === 'MARRIED') parts.push('sposato');
     if (s.children > 0) parts.push(`${s.children}f`);
     if (s.distanceZone === 'WITHIN_20KM') parts.push('≤20km');
@@ -437,7 +440,8 @@ const IT: Labels = {
   },
   metaDesc: (s, r) => {
     const { actualPct, actualTariff, includesAllowance } = withholdingRates(s, r);
-    const who = `${s.frontierType === 'OLD' ? 'vecchio' : 'nuovo'} frontaliere ${s.maritalStatus === 'MARRIED' ? 'sposato' : 'celibe'}${s.children > 0 ? ` con ${IT.childrenLabel(s.children)}` : ''}`;
+    const worker = isOutsideAgreement(s) ? 'frontaliere' : `${s.frontierType === 'OLD' ? 'vecchio' : 'nuovo'} frontaliere`;
+    const who = `${worker} ${s.maritalStatus === 'MARRIED' ? 'sposato' : 'celibe'}${isOutsideAgreement(s) ? ' (>20 km)' : ''}${s.children > 0 ? ` con ${IT.childrenLabel(s.children)}` : ''}`;
     return fitMeta(
       s.children > 0
         ? `${fmtCHF(s.salary)} CHF lordi, ${who}: netto circa EUR ${fmtEUR(r.itResident.netIncomeMonthly * r.exchangeRate)} al mese.`
@@ -459,7 +463,7 @@ const IT: Labels = {
   faqItems: (s, r) => [
     {
       q: `Quanto è lo stipendio netto con ${fmtCHF(s.salary)} CHF lordi per un frontaliere?`,
-      a: `Un frontaliere ${s.frontierType === 'OLD' ? 'vecchio' : 'nuovo'} con ${fmtCHF(s.salary)} CHF lordi netta circa CHF ${fmtCHF(r.itResident.netIncomeAnnual)} annui (CHF ${fmtCHF(r.itResident.netIncomeMonthly)}/mese). Come residente in Svizzera, il netto sarebbe CHF ${fmtCHF(r.chResident.netIncomeAnnual)} annui.`,
+      a: `Un frontaliere ${isOutsideAgreement(s) ? 'che abita oltre 20 km,' : s.frontierType === 'OLD' ? 'vecchio' : 'nuovo'} con ${fmtCHF(s.salary)} CHF lordi${isOutsideAgreement(s) ? ',' : ''} netta circa CHF ${fmtCHF(r.itResident.netIncomeAnnual)} annui (CHF ${fmtCHF(r.itResident.netIncomeMonthly)}/mese). Come residente in Svizzera, il netto sarebbe CHF ${fmtCHF(r.chResident.netIncomeAnnual)} annui.`,
     },
     {
       q: `Quale tabella fiscale si applica con ${fmtCHF(s.salary)} CHF ${s.maritalStatus === 'MARRIED' ? 'da sposato' : 'da single'}?`,
@@ -538,7 +542,7 @@ const EN: Labels = {
   metaTitle: (s) => {
     // Compact format — see the IT metaTitle for the rationale.
     const parts = [`Net ${fmtCHF(s.salary)} CHF`];
-    parts.push(s.frontierType === 'NEW' ? 'new' : 'old');
+    if (!isOutsideAgreement(s)) parts.push(s.frontierType === 'NEW' ? 'new' : 'old');
     if (s.maritalStatus === 'MARRIED') parts.push('married');
     if (s.children > 0) parts.push(`${s.children}c`);
     if (s.distanceZone === 'WITHIN_20KM') parts.push('≤20km');
@@ -547,7 +551,8 @@ const EN: Labels = {
   },
   metaDesc: (s, r) => {
     const { actualPct, actualTariff, includesAllowance } = withholdingRates(s, r);
-    const who = `${s.maritalStatus === 'MARRIED' ? 'married' : 'single'} ${s.frontierType === 'OLD' ? 'old' : 'new'} cross-border worker${s.children > 0 ? ` with ${EN.childrenLabel(s.children)}` : ''}`;
+    const worker = isOutsideAgreement(s) ? 'cross-border worker (>20 km)' : `${s.frontierType === 'OLD' ? 'old' : 'new'} cross-border worker`;
+    const who = `${s.maritalStatus === 'MARRIED' ? 'married' : 'single'} ${worker}${s.children > 0 ? ` with ${EN.childrenLabel(s.children)}` : ''}`;
     return fitMeta(
       s.children > 0
         ? `CHF ${fmtCHF(s.salary)} gross, ${who}: net about EUR ${fmtEUR(r.itResident.netIncomeMonthly * r.exchangeRate)} a month.`
@@ -568,7 +573,7 @@ const EN: Labels = {
   faqItems: (s, r) => [
     {
       q: `What is the net salary with CHF ${fmtCHF(s.salary)} gross as a cross-border worker?`,
-      a: `${s.frontierType === 'OLD' ? 'An old' : 'A new'} cross-border worker earning CHF ${fmtCHF(s.salary)} gross nets approximately CHF ${fmtCHF(r.itResident.netIncomeAnnual)} annually (CHF ${fmtCHF(r.itResident.netIncomeMonthly)}/month).`,
+      a: `${isOutsideAgreement(s) ? 'A cross-border worker living over 20 km away and' : s.frontierType === 'OLD' ? 'An old cross-border worker' : 'A new cross-border worker'} earning CHF ${fmtCHF(s.salary)} gross nets approximately CHF ${fmtCHF(r.itResident.netIncomeAnnual)} annually (CHF ${fmtCHF(r.itResident.netIncomeMonthly)}/month).`,
     },
     {
       q: `Which tax table applies to CHF ${fmtCHF(s.salary)} ${s.maritalStatus === 'MARRIED' ? 'married' : 'single'}?`,
@@ -647,7 +652,7 @@ const DE: Labels = {
   metaTitle: (s) => {
     // Compact format — see the IT metaTitle for the rationale.
     const parts = [`Netto ${fmtCHF(s.salary)} CHF`];
-    parts.push(s.frontierType === 'NEW' ? 'neuer' : 'alter');
+    if (!isOutsideAgreement(s)) parts.push(s.frontierType === 'NEW' ? 'neuer' : 'alter');
     if (s.maritalStatus === 'MARRIED') parts.push('verh.');
     if (s.children > 0) parts.push(`${s.children}K`);
     if (s.distanceZone === 'WITHIN_20KM') parts.push('≤20km');
@@ -658,8 +663,8 @@ const DE: Labels = {
     const { actualPct, actualTariff, includesAllowance } = withholdingRates(s, r);
     return fitMeta(
       s.children > 0
-        ? `${fmtCHF(s.salary)} CHF brutto, ${s.frontierType === 'OLD' ? 'alter' : 'neuer'} Grenzgänger, ${s.maritalStatus === 'MARRIED' ? 'verheiratet' : 'ledig'}, ${DE.childrenLabel(s.children)}: rund EUR ${fmtEUR(r.itResident.netIncomeMonthly * r.exchangeRate)} netto pro Monat.`
-        : `Von ${fmtCHF(s.salary)} CHF brutto bleiben einem ${s.maritalStatus === 'MARRIED' ? 'verheirateten' : 'ledigen'} ${s.frontierType === 'OLD' ? 'alten' : 'neuen'} Grenzgänger rund EUR ${fmtEUR(r.itResident.netIncomeMonthly * r.exchangeRate)} pro Monat.`,
+        ? `${fmtCHF(s.salary)} CHF brutto, ${isOutsideAgreement(s) ? 'Grenzgänger (>20 km)' : `${s.frontierType === 'OLD' ? 'alter' : 'neuer'} Grenzgänger`}, ${s.maritalStatus === 'MARRIED' ? 'verheiratet' : 'ledig'}, ${DE.childrenLabel(s.children)}: rund EUR ${fmtEUR(r.itResident.netIncomeMonthly * r.exchangeRate)} netto pro Monat.`
+        : `Von ${fmtCHF(s.salary)} CHF brutto bleiben einem ${s.maritalStatus === 'MARRIED' ? 'verheirateten' : 'ledigen'} ${isOutsideAgreement(s) ? 'Grenzgänger (>20 km)' : `${s.frontierType === 'OLD' ? 'alten' : 'neuen'} Grenzgänger`} rund EUR ${fmtEUR(r.itResident.netIncomeMonthly * r.exchangeRate)} pro Monat.`,
       `Quellensteuer ${fmtTableRate(actualPct, 'de')}%${includesAllowance ? ' mit Zulagen' : ''} (Tarif ${actualTariff}).`,
       `Simulation ${r.ticinoWithholdingTaxYear}.`,
     );
@@ -676,7 +681,7 @@ const DE: Labels = {
   faqItems: (s, r) => [
     {
       q: `Wie viel netto bei CHF ${fmtCHF(s.salary)} brutto als Grenzgänger?`,
-      a: `Ein ${s.frontierType === 'OLD' ? 'alter' : 'neuer'} Grenzgänger mit CHF ${fmtCHF(s.salary)} brutto erzielt netto ca. CHF ${fmtCHF(r.itResident.netIncomeAnnual)} jährlich (CHF ${fmtCHF(r.itResident.netIncomeMonthly)}/Monat).`,
+      a: `Ein ${isOutsideAgreement(s) ? 'Grenzgänger über 20 km' : `${s.frontierType === 'OLD' ? 'alter' : 'neuer'} Grenzgänger`} mit CHF ${fmtCHF(s.salary)} brutto erzielt netto ca. CHF ${fmtCHF(r.itResident.netIncomeAnnual)} jährlich (CHF ${fmtCHF(r.itResident.netIncomeMonthly)}/Monat).`,
     },
     {
       q: `Welche Steuertabelle gilt für CHF ${fmtCHF(s.salary)} ${s.maritalStatus === 'MARRIED' ? 'verheiratet' : 'ledig'}?`,
@@ -755,7 +760,7 @@ const FR: Labels = {
   metaTitle: (s) => {
     // Compact format — see the IT metaTitle for the rationale.
     const parts = [`Net ${fmtCHF(s.salary)} CHF`];
-    parts.push(s.frontierType === 'NEW' ? 'nouveau' : 'ancien');
+    if (!isOutsideAgreement(s)) parts.push(s.frontierType === 'NEW' ? 'nouveau' : 'ancien');
     if (s.maritalStatus === 'MARRIED') parts.push('marié');
     if (s.children > 0) parts.push(`${s.children}e`);
     if (s.distanceZone === 'WITHIN_20KM') parts.push('≤20km');
@@ -764,7 +769,8 @@ const FR: Labels = {
   },
   metaDesc: (s, r) => {
     const { actualPct, actualTariff, includesAllowance } = withholdingRates(s, r);
-    const who = `${s.frontierType === 'OLD' ? 'ancien' : 'nouveau'} frontalier ${s.maritalStatus === 'MARRIED' ? 'marié' : 'célibataire'}${s.children > 0 ? `, ${FR.childrenLabel(s.children)}` : ''}`;
+    const worker = isOutsideAgreement(s) ? 'frontalier' : `${s.frontierType === 'OLD' ? 'ancien' : 'nouveau'} frontalier`;
+    const who = `${worker} ${s.maritalStatus === 'MARRIED' ? 'marié' : 'célibataire'}${isOutsideAgreement(s) ? ' (>20 km)' : ''}${s.children > 0 ? `, ${FR.childrenLabel(s.children)}` : ''}`;
     return fitMeta(
       s.children > 0
         ? `${fmtCHF(s.salary)} CHF bruts, ${who} : environ EUR ${fmtEUR(r.itResident.netIncomeMonthly * r.exchangeRate)} nets par mois.`
@@ -785,7 +791,7 @@ const FR: Labels = {
   faqItems: (s, r) => [
     {
       q: `Quel est le salaire net avec CHF ${fmtCHF(s.salary)} brut en tant que frontalier?`,
-      a: `Un ${s.frontierType === 'OLD' ? 'ancien' : 'nouveau'} frontalier avec CHF ${fmtCHF(s.salary)} brut perçoit environ CHF ${fmtCHF(r.itResident.netIncomeAnnual)} net par an (CHF ${fmtCHF(r.itResident.netIncomeMonthly)}/mois).`,
+      a: `Un ${isOutsideAgreement(s) ? 'frontalier domicilié à plus de 20 km,' : `${s.frontierType === 'OLD' ? 'ancien' : 'nouveau'} frontalier`} avec CHF ${fmtCHF(s.salary)} brut perçoit environ CHF ${fmtCHF(r.itResident.netIncomeAnnual)} net par an (CHF ${fmtCHF(r.itResident.netIncomeMonthly)}/mois).`,
     },
     {
       q: `Quel barème fiscal s'applique pour CHF ${fmtCHF(s.salary)} ${s.maritalStatus === 'MARRIED' ? 'marié' : 'célibataire'}?`,
@@ -869,7 +875,7 @@ interface ShellPack {
 
 const SHELL_PACK: Record<Locale, ShellPack> = {
   it: {
-    eyebrow: (s) => `Simulazione netto · ${s.frontierType === 'NEW' ? 'Nuovo' : 'Vecchio'} frontaliere · ${s.distanceZone === 'WITHIN_20KM' ? 'Entro 20 km' : 'Oltre 20 km'}`,
+    eyebrow: (s) => `Simulazione netto · ${isOutsideAgreement(s) ? 'Fuori dall’Accordo' : `${s.frontierType === 'NEW' ? 'Nuovo' : 'Vecchio'} frontaliere`} · ${s.distanceZone === 'WITHIN_20KM' ? 'Entro 20 km' : 'Oltre 20 km'}`,
     tileNetCh: 'Netto Permesso B',
     tileNetIt: 'Netto Permesso G',
     tileSavings: 'Netto più alto',
@@ -884,7 +890,7 @@ const SHELL_PACK: Record<Locale, ShellPack> = {
     ctaSecondary: 'Confronta scenari simili',
   },
   en: {
-    eyebrow: (s) => `Net simulation · ${s.frontierType === 'NEW' ? 'New' : 'Existing'} cross-border worker · ${s.distanceZone === 'WITHIN_20KM' ? 'Within 20 km' : 'Over 20 km'}`,
+    eyebrow: (s) => `Net simulation · ${isOutsideAgreement(s) ? 'Outside the Agreement' : `${s.frontierType === 'NEW' ? 'New' : 'Existing'} cross-border worker`} · ${s.distanceZone === 'WITHIN_20KM' ? 'Within 20 km' : 'Over 20 km'}`,
     tileNetCh: 'Net Permit B',
     tileNetIt: 'Net Permit G',
     tileSavings: 'Higher net',
@@ -899,7 +905,7 @@ const SHELL_PACK: Record<Locale, ShellPack> = {
     ctaSecondary: 'Compare similar scenarios',
   },
   de: {
-    eyebrow: (s) => `Netto-Simulation · ${s.frontierType === 'NEW' ? 'Neuer' : 'Alter'} Grenzgänger · ${s.distanceZone === 'WITHIN_20KM' ? 'Bis 20 km' : 'Über 20 km'}`,
+    eyebrow: (s) => `Netto-Simulation · ${isOutsideAgreement(s) ? 'Ausserhalb des Abkommens' : `${s.frontierType === 'NEW' ? 'Neuer' : 'Alter'} Grenzgänger`} · ${s.distanceZone === 'WITHIN_20KM' ? 'Bis 20 km' : 'Über 20 km'}`,
     tileNetCh: 'Netto B-Bewilligung',
     tileNetIt: 'Netto G-Bewilligung',
     tileSavings: 'Höheres Netto',
@@ -914,7 +920,7 @@ const SHELL_PACK: Record<Locale, ShellPack> = {
     ctaSecondary: 'Ähnliche Szenarien vergleichen',
   },
   fr: {
-    eyebrow: (s) => `Simulation net · ${s.frontierType === 'NEW' ? 'Nouveau' : 'Ancien'} frontalier · ${s.distanceZone === 'WITHIN_20KM' ? 'Moins 20 km' : 'Plus 20 km'}`,
+    eyebrow: (s) => `Simulation net · ${isOutsideAgreement(s) ? 'Hors accord' : `${s.frontierType === 'NEW' ? 'Nouveau' : 'Ancien'} frontalier`} · ${s.distanceZone === 'WITHIN_20KM' ? 'Moins 20 km' : 'Plus 20 km'}`,
     tileNetCh: 'Net Permis B',
     tileNetIt: 'Net Permis G',
     tileSavings: 'Net le plus élevé',
