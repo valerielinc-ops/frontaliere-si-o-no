@@ -2229,7 +2229,7 @@ const RAW_SWISS_ARTICLES_CHUNK_01: Article[] = [
     id: 'frontaliere-spese-sanitarie-rimborsabili',
     category: 'pratico',
     date: '2026-06-27T21:23:21.826Z',
-    updatedAt: '2026-10-19',
+    updatedAt: '2026-12-24',
     image: '/images/blog/frontaliere-spese-sanitarie-rimborsabili.webp',
     hasCalculator: true,
     authorSlug: 'redazione',
