@@ -1,7 +1,7 @@
 {
   "crawlerKey": "stadt-winterthur",
-  "assembledAt": "2026-12-24T10:27:22.372Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-24T22:16:41.256Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
       "id": "stadt-winterthur-8381",
@@ -19,7 +19,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:27:07.381Z",
+      "crawledAt": "2026-12-24T22:16:27.210Z",
       "title": "Praktiker:in Hotellerie-Hauswirtschaft EBA (Lehrstelle 2027)",
       "titleByLocale": {
         "it": "Praticante in Gestione Alberghiera EBA (Apprendistato 2027)",
@@ -112,7 +112,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:26:57.376Z",
+      "crawledAt": "2026-12-24T22:16:17.207Z",
       "title": "Fachfrau:mann Hotellerie-Hauswirtschaft EFZ (Lehrstelle 2027)",
       "titleByLocale": {
         "it": "Specialista in Gestione Alberghiera EFZ (Apprendistato 2027)",
@@ -204,7 +204,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:26:47.392Z",
+      "crawledAt": "2026-12-24T22:16:07.211Z",
       "title": "Fachfrau / Fachmann Betriebsunterhalt EFZ Hausdienst (Lehrstelle)",
       "titleByLocale": {
         "it": "Servizio Specialistico di Manutenzione Operativa EFZ Servizio Domiciliario (Apprendistato)",
@@ -296,7 +296,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:26:37.383Z",
+      "crawledAt": "2026-12-24T22:15:57.196Z",
       "title": "Küchenangestellte:r EBA (Lehrstelle 2027)",
       "titleByLocale": {
         "it": "EBA per Impiegati di Cucina (Apprendistato 2027)",
@@ -389,7 +389,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:26:27.373Z",
+      "crawledAt": "2026-12-24T22:15:47.196Z",
       "title": "Köchin:Koch EFZ (Lehrstelle 2027)",
       "titleByLocale": {
         "it": "Chef: Chef EFZ (Apprendistato 2027)",
@@ -481,7 +481,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:26:17.379Z",
+      "crawledAt": "2026-12-24T22:15:37.210Z",
       "title": "Studienplatz Pflege HF",
       "titleByLocale": {
         "it": "Area studio Cura HF",
@@ -518,6 +518,9 @@
       "validThrough": "2027-06-01T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "studienplatz-pflege-hf-stadt-winterthur-winterthur-97578e3c"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "studienplatz-pflege-hf-stadt-winterthur-winterthur-97578e3c"
@@ -529,9 +532,6 @@
           "studienplatz-pflege-hf-stadt-winterthur-winterthur-97578e3c"
         ]
       },
-      "previousSlugs": [
-        "studienplatz-pflege-hf-stadt-winterthur-winterthur-97578e3c"
-      ],
       "firstSeenAt": "2026-12-23T22:14:14.186Z",
       "salaryMin": 80500,
       "salaryMax": 129500,
@@ -566,7 +566,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:26:07.400Z",
+      "crawledAt": "2026-12-24T22:15:27.222Z",
       "title": "Praktikum Pflege (50-100 %), befristet für 3 bis 12 Monate, Alterszentrum Adlergarten",
       "titleByLocale": {
         "it": "Tirocinio infermieristico (50-100%), limitato a 3-12 mesi, Adlergarten Retirement Center",
@@ -662,7 +662,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:25:57.380Z",
+      "crawledAt": "2026-12-24T22:15:17.202Z",
       "title": "Praktikum Pflege (50-100 %), befristet für 3 bis 12 Monate, Alterszentrum Rosental",
       "titleByLocale": {
         "it": "Tirocinio infermieristico (50-100%), limitato a 3-12 mesi, Rosental Senior Center",
@@ -758,7 +758,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:25:47.402Z",
+      "crawledAt": "2026-12-24T22:15:07.202Z",
       "title": "Praktikum Pflege (50-100 %), befristet für 3 bis 12 Monate, Alterszentrum Brühlgut",
       "titleByLocale": {
         "it": "Praktikum Pflege (50-100 %), befristet per 3 bis 12 Monate, Alterszentrum Brühlgut",
@@ -847,7 +847,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:25:37.400Z",
+      "crawledAt": "2026-12-24T22:14:57.221Z",
       "title": "Praktikum Pflege (50-100 %), befristet für 3 bis 12 Monate, Alterszentrum Oberi",
       "titleByLocale": {
         "it": "Tirocinio infermieristico (50-100%), limitato a 3-12 mesi, Centro Anziani Oberi",
@@ -943,7 +943,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:25:27.365Z",
+      "crawledAt": "2026-12-24T22:14:47.204Z",
       "title": "(Senior) System Engineer 80-100%",
       "titleByLocale": {
         "it": "(Senior) System Ingegnere 80-100%",
@@ -1018,7 +1018,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:25:17.492Z",
+      "crawledAt": "2026-12-24T22:14:37.312Z",
       "title": "Leiter:in Wohngruppe (80 - 100 %), Alterszentrum Oberi",
       "titleByLocale": {
         "it": "Responsabile Wohngruppe (80 - 100 %), Alterszentrum Oberi",
@@ -1107,7 +1107,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:25:07.391Z",
+      "crawledAt": "2026-12-24T22:14:27.223Z",
       "title": "Gärtner:in Gartenunterhalt (100 %)",
       "titleByLocale": {
         "it": "Manutenzione del Giardiniere (100%)",
@@ -1147,6 +1147,9 @@
       "validThrough": "2026-12-24T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "gartner-in-gartenunterhalt-100-stadt-winterthur-winterthur-98b63e14"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "gartner-in-gartenunterhalt-100-stadt-winterthur-winterthur-98b63e14"
@@ -1158,9 +1161,6 @@
           "gartner-in-gartenunterhalt-100-stadt-winterthur-winterthur-98b63e14"
         ]
       },
-      "previousSlugs": [
-        "gartner-in-gartenunterhalt-100-stadt-winterthur-winterthur-98b63e14"
-      ],
       "firstSeenAt": "2026-12-23T22:12:24.185Z",
       "salaryMin": 80500,
       "salaryMax": 129500,
@@ -1195,7 +1195,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:24:57.399Z",
+      "crawledAt": "2026-12-24T22:14:17.194Z",
       "title": "Leiter:in Fachstelle SAP HR (80 %)",
       "titleByLocale": {
         "it": "Responsabile dell'Ufficio Specialista HR SAP (80%)",
@@ -1291,7 +1291,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:24:47.380Z",
+      "crawledAt": "2026-12-24T22:14:07.199Z",
       "title": "Applikationsmanager:in SAP Technologie und Integration (80 - 100%)",
       "titleByLocale": {
         "it": "Application Manager: Tecnologia SAP e integrazione (80 - 100%)",
@@ -1385,7 +1385,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:24:37.386Z",
+      "crawledAt": "2026-12-24T22:13:57.217Z",
       "title": "Elektroinstallateur:in oder Netzelektriker:in Öffentliche Beleuchtung (80 % - 100 %)",
       "titleByLocale": {
         "it": "Elettricista o elettricista di rete Illuminazione pubblica (80% - 100%)",
@@ -1481,7 +1481,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:24:27.500Z",
+      "crawledAt": "2026-12-24T22:13:47.330Z",
       "title": "Leiter:in Rechnungswesen und Controlling Amt für Kultur (60 %)",
       "titleByLocale": {
         "it": "Capo dell'Ufficio Contabile e di Controllo per la Cultura (60%)",
@@ -1577,7 +1577,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:24:17.489Z",
+      "crawledAt": "2026-12-24T22:13:37.214Z",
       "title": "Strassenbaupraktiker:in EBA (Lehrstelle 2027)",
       "titleByLocale": {
         "it": "Professionista di Costruzione Stradale EBA (Apprendistato 2027)",
@@ -1670,7 +1670,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:24:07.382Z",
+      "crawledAt": "2026-12-24T22:13:27.206Z",
       "title": "Psychomotoriktherapeut:in Maurerschule (50-80%)",
       "titleByLocale": {
         "it": "terapeuta psicomotore: nella scuola di muratura (50-80%)",
@@ -1711,6 +1711,9 @@
       "validThrough": "2026-12-31T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "psychomotoriktherapeut-in-maurerschule-50-80-stadt-winterthur-winterthur-1cf2c23c"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "psychomotoriktherapeut-in-maurerschule-50-80-stadt-winterthur-winterthur-1cf2c23c"
@@ -1722,9 +1725,6 @@
           "psychomotoriktherapeut-in-maurerschule-50-80-stadt-winterthur-winterthur-1cf2c23c"
         ]
       },
-      "previousSlugs": [
-        "psychomotoriktherapeut-in-maurerschule-50-80-stadt-winterthur-winterthur-1cf2c23c"
-      ],
       "firstSeenAt": "2026-12-23T22:11:14.188Z",
       "salaryMin": 64400,
       "salaryMax": 103600,
@@ -1759,7 +1759,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:23:57.385Z",
+      "crawledAt": "2026-12-24T22:13:17.184Z",
       "title": "Praktikum Schulergänzende Betreuung Steinacker (85%)",
       "titleByLocale": {
         "it": "Stage con Steinacker (85%)",
@@ -1799,6 +1799,9 @@
       "validThrough": "2026-12-31T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "praktikum-schulerganzende-betreuung-steinacker-85-stadt-winterthur-winterthur-e5b9a94a"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "praktikum-schulerganzende-betreuung-steinacker-85-stadt-winterthur-winterthur-e5b9a94a"
@@ -1810,9 +1813,6 @@
           "praktikum-schulerganzende-betreuung-steinacker-85-stadt-winterthur-winterthur-e5b9a94a"
         ]
       },
-      "previousSlugs": [
-        "praktikum-schulerganzende-betreuung-steinacker-85-stadt-winterthur-winterthur-e5b9a94a"
-      ],
       "firstSeenAt": "2026-12-23T22:11:04.172Z",
       "salaryMin": 21300,
       "salaryMax": 23200,
@@ -1847,7 +1847,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:23:47.383Z",
+      "crawledAt": "2026-12-24T22:13:07.207Z",
       "title": "Polizist:in Sachbearbeiter:in Fahndung mit Option Dienstchef Stellvertreter:in (80 - 100 %)",
       "titleByLocale": {
         "it": "Agente di polizia ricercato con opzione Capo Vice del Servizio (80 - 100%)",
@@ -1888,6 +1888,9 @@
       "validThrough": "2026-12-31T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "polizist-in-sachbearbeiter-in-fahndung-mit-option-dienstchef-stellvertreter-in-80-100-8c5ab690"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "polizist-in-sachbearbeiter-in-fahndung-mit-option-dienstchef-stellvertreter-in-80-100-8c5ab690"
@@ -1899,9 +1902,6 @@
           "polizist-in-sachbearbeiter-in-fahndung-mit-option-dienstchef-stellvertreter-in-80-100-8c5ab690"
         ]
       },
-      "previousSlugs": [
-        "polizist-in-sachbearbeiter-in-fahndung-mit-option-dienstchef-stellvertreter-in-80-100-8c5ab690"
-      ],
       "firstSeenAt": "2026-12-23T22:10:54.172Z",
       "salaryMin": 110500,
       "salaryMax": 178000,
@@ -1936,7 +1936,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:23:37.391Z",
+      "crawledAt": "2026-12-24T22:12:57.216Z",
       "title": "Sachbearbeiter:in Fallführung Ergänzungsleistungen (80–100 %)",
       "titleByLocale": {
         "it": "Responsabile del processo: Benefici supplementari (80–100%)",
@@ -1977,6 +1977,9 @@
       "validThrough": "2027-01-05T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "sachbearbeiter-in-fallfuhrung-erganzungsleistungen-80-100-stadt-winterthur-winterthur-8dc8501b"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "sachbearbeiter-in-fallfuhrung-erganzungsleistungen-80-100-stadt-winterthur-winterthur-8dc8501b"
@@ -1988,9 +1991,6 @@
           "sachbearbeiter-in-fallfuhrung-erganzungsleistungen-80-100-stadt-winterthur-winterthur-8dc8501b"
         ]
       },
-      "previousSlugs": [
-        "sachbearbeiter-in-fallfuhrung-erganzungsleistungen-80-100-stadt-winterthur-winterthur-8dc8501b"
-      ],
       "firstSeenAt": "2026-12-23T22:10:44.170Z",
       "salaryMin": 80500,
       "salaryMax": 129500,
@@ -2025,7 +2025,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:23:27.381Z",
+      "crawledAt": "2026-12-24T22:12:47.217Z",
       "title": "Dipl. Pflegefachfrau/-mann HF/FH (80 %, befristet mit Option auf Festanstellung), Spitex",
       "titleByLocale": {
         "it": "Dipl. Infermieristico Specialista HF/FH (80%, temporaneo con opzione di lavoro permanente), Spitex",
@@ -2121,7 +2121,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:23:17.398Z",
+      "crawledAt": "2026-12-24T22:12:37.215Z",
       "title": "MitarbeiterIn Empfang (50%)",
       "titleByLocale": {
         "it": "Reception del personale (50%)",
@@ -2162,6 +2162,9 @@
       "validThrough": "2026-12-31T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "mitarbeiterin-empfang-50-stadt-winterthur-winterthur-ba66b8ea"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiterin-empfang-50-stadt-winterthur-winterthur-ba66b8ea"
@@ -2173,9 +2176,6 @@
           "mitarbeiterin-empfang-50-stadt-winterthur-winterthur-ba66b8ea"
         ]
       },
-      "previousSlugs": [
-        "mitarbeiterin-empfang-50-stadt-winterthur-winterthur-ba66b8ea"
-      ],
       "firstSeenAt": "2026-12-23T22:10:24.174Z",
       "salaryMin": 40300,
       "salaryMax": 64800,
@@ -2210,7 +2210,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:23:07.385Z",
+      "crawledAt": "2026-12-24T22:12:27.194Z",
       "title": "Buschauffeur:in 80 - 100%",
       "titleByLocale": {
         "it": "Autista di autobus: nell'80 - 100%",
@@ -2252,6 +2252,9 @@
       "validThrough": "2026-12-31T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "buschauffeur-in-80-100-stadt-winterthur-winterthur-4b2d2f52"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "buschauffeur-in-80-100-stadt-winterthur-winterthur-4b2d2f52"
@@ -2260,9 +2263,6 @@
           "buschauffeur-in-80-100-stadt-winterthur-winterthur-4b2d2f52"
         ]
       },
-      "previousSlugs": [
-        "buschauffeur-in-80-100-stadt-winterthur-winterthur-4b2d2f52"
-      ],
       "firstSeenAt": "2026-12-23T22:10:14.192Z",
       "salaryMin": 80500,
       "salaryMax": 129500,
@@ -2296,7 +2296,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:22:57.487Z",
+      "crawledAt": "2026-12-24T22:12:17.331Z",
       "title": "Fachfrau/-mann Gesundheit (50 - 70 %), Spitex",
       "titleByLocale": {
         "it": "Specialista sanitario (50 - 70%), Spitex",
@@ -2392,7 +2392,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:22:47.397Z",
+      "crawledAt": "2026-12-24T22:12:07.198Z",
       "title": "Sozialpädagog:in im Kinder- und Jugendheim Oberi",
       "titleByLocale": {
         "it": "Pedagogia sociale presso la Casa per Bambini e Giovani Oberi",
@@ -2485,7 +2485,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:22:37.383Z",
+      "crawledAt": "2026-12-24T22:11:57.208Z",
       "title": "Elektroinstallateur:in/Betriebselektriker:in, 80% - 100%",
       "titleByLocale": {
         "it": "Elettricista/Elettricista Operativo, 80% - 100%",
@@ -2581,7 +2581,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:22:27.503Z",
+      "crawledAt": "2026-12-24T22:11:47.328Z",
       "title": "Pflegekräfte für Personalpool (Stundenlohn, auf Abruf)",
       "titleByLocale": {
         "it": "Infermieri per il pool di personale (salario orario, di turno)",
@@ -2674,7 +2674,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:22:17.398Z",
+      "crawledAt": "2026-12-24T22:11:37.208Z",
       "title": "Praktikum Schulergänzende Betreuung Rebwiesen (70-85%)",
       "titleByLocale": {
         "it": "Scuola di tirocinio Rebwiesen (70-85%)",
@@ -2714,6 +2714,9 @@
       "validThrough": "2027-01-05T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "praktikum-schulerganzende-betreuung-rebwiesen-70-85-stadt-winterthur-winterthur-985c94ea"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "praktikum-schulerganzende-betreuung-rebwiesen-70-85-stadt-winterthur-winterthur-985c94ea"
@@ -2725,9 +2728,6 @@
           "praktikum-schulerganzende-betreuung-rebwiesen-70-85-stadt-winterthur-winterthur-985c94ea"
         ]
       },
-      "previousSlugs": [
-        "praktikum-schulerganzende-betreuung-rebwiesen-70-85-stadt-winterthur-winterthur-985c94ea"
-      ],
       "firstSeenAt": "2026-12-23T22:09:24.207Z",
       "salaryMin": 21300,
       "salaryMax": 23200,
@@ -2762,7 +2762,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:22:07.388Z",
+      "crawledAt": "2026-12-24T22:11:27.205Z",
       "title": "Praktikum Schulergänzende Betreuung Eichliacker (70-85%)",
       "titleByLocale": {
         "it": "Stage a scuola complementare Eichliacker (70-85%)",
@@ -2803,6 +2803,9 @@
       "validThrough": "2027-01-05T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "praktikum-schulerganzende-betreuung-eichliacker-70-85-stadt-winterthur-winterthur-ca553c14"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "praktikum-schulerganzende-betreuung-eichliacker-70-85-stadt-winterthur-winterthur-ca553c14"
@@ -2814,9 +2817,6 @@
           "praktikum-schulerganzende-betreuung-eichliacker-70-85-stadt-winterthur-winterthur-ca553c14"
         ]
       },
-      "previousSlugs": [
-        "praktikum-schulerganzende-betreuung-eichliacker-70-85-stadt-winterthur-winterthur-ca553c14"
-      ],
       "firstSeenAt": "2026-12-23T22:09:14.162Z",
       "salaryMin": 21300,
       "salaryMax": 23200,
@@ -2851,7 +2851,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:21:57.378Z",
+      "crawledAt": "2026-12-24T22:11:17.219Z",
       "title": "Polizist:in Bike Police (80- 100 %)",
       "titleByLocale": {
         "it": "Agente di polizia: Bike Police (80-100%)",
@@ -2891,17 +2891,17 @@
       "validThrough": "2027-01-06T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "fr": [
-          "polizist-in-bike-police-80-100-stadt-winterthur-winterthur-e8adeb52"
-        ],
-        "it": [
-          "polizist-in-bike-police-80-100-stadt-winterthur-winterthur-e8adeb52"
-        ]
-      },
       "previousSlugs": [
         "polizist-in-bike-police-80-100-stadt-winterthur-winterthur-e8adeb52"
       ],
+      "previousSlugsByLocale": {
+        "it": [
+          "polizist-in-bike-police-80-100-stadt-winterthur-winterthur-e8adeb52"
+        ],
+        "fr": [
+          "polizist-in-bike-police-80-100-stadt-winterthur-winterthur-e8adeb52"
+        ]
+      },
       "firstSeenAt": "2026-12-23T22:09:04.183Z",
       "salaryMin": 80500,
       "salaryMax": 129500,
@@ -2936,7 +2936,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:21:47.392Z",
+      "crawledAt": "2026-12-24T22:11:07.210Z",
       "title": "Mitarbeiter:in Strassenunterhalt (80 - 100%)",
       "titleByLocale": {
         "it": "Collaboratore/trice Strassenunterhalt (80 - 100%)",
@@ -3021,7 +3021,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:21:37.394Z",
+      "crawledAt": "2026-12-24T22:10:57.213Z",
       "title": "Logopädin/Logopäde 50% Kleingruppenschule Primar per SJ 2027/28",
       "titleByLocale": {
         "it": "Speech-Pediatrician/Logopaedia 50% Small Group School Primary by SJ 2027/28",
@@ -3062,20 +3062,20 @@
       "validThrough": "2027-01-06T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "logopadin-logopade-50-kleingruppenschule-primar-per-sj-2027-28-stadt-winterthur-winterthur-deffc73a"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "logopadin-logopade-50-kleingruppenschule-primar-per-sj-2027-28-stadt-winterthur-winterthur-deffc73a"
         ],
-        "fr": [
+        "en": [
           "logopadin-logopade-50-kleingruppenschule-primar-per-sj-2027-28-stadt-winterthur-winterthur-deffc73a"
         ],
-        "en": [
+        "fr": [
           "logopadin-logopade-50-kleingruppenschule-primar-per-sj-2027-28-stadt-winterthur-winterthur-deffc73a"
         ]
       },
-      "previousSlugs": [
-        "logopadin-logopade-50-kleingruppenschule-primar-per-sj-2027-28-stadt-winterthur-winterthur-deffc73a"
-      ],
       "firstSeenAt": "2026-12-23T22:08:44.176Z",
       "salaryMin": 40300,
       "salaryMax": 64800,
@@ -3110,7 +3110,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:21:27.386Z",
+      "crawledAt": "2026-12-24T22:10:47.209Z",
       "title": "Schulische/-r Heilpädagogin/-e 80-95% Kleingruppenschule Primar per SJ 2027/28",
       "titleByLocale": {
         "it": "Scuola curativa pedagogue 80-95% piccola scuola di gruppo Primario di SJ 2027/28",
@@ -3151,6 +3151,9 @@
       "validThrough": "2027-01-06T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "schulische-r-heilpadagogin-e-80-95-kleingruppenschule-primar-per-sj-2027-28-stadt-c1308600"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "schulische-r-heilpadagogin-e-80-95-kleingruppenschule-primar-per-sj-2027-28-stadt-c1308600"
@@ -3162,9 +3165,6 @@
           "schulische-r-heilpadagogin-e-80-95-kleingruppenschule-primar-per-sj-2027-28-stadt-c1308600"
         ]
       },
-      "previousSlugs": [
-        "schulische-r-heilpadagogin-e-80-95-kleingruppenschule-primar-per-sj-2027-28-stadt-c1308600"
-      ],
       "firstSeenAt": "2026-12-23T22:08:34.178Z",
       "salaryMin": 76500,
       "salaryMax": 123000,
@@ -3199,7 +3199,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:21:17.376Z",
+      "crawledAt": "2026-12-24T22:10:37.221Z",
       "title": "Polizeiaspirant:in 100%",
       "titleByLocale": {
         "it": "Tirocinante di polizia: 100%",
@@ -3239,6 +3239,9 @@
       "validThrough": "2027-01-06T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "polizeiaspirant-in-100-stadt-winterthur-winterthur-c26019ec"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "polizeiaspirant-in-100-stadt-winterthur-winterthur-c26019ec"
@@ -3250,9 +3253,6 @@
           "polizeiaspirant-in-100-stadt-winterthur-winterthur-c26019ec"
         ]
       },
-      "previousSlugs": [
-        "polizeiaspirant-in-100-stadt-winterthur-winterthur-c26019ec"
-      ],
       "firstSeenAt": "2026-12-23T22:08:24.178Z",
       "classifierHints": {
         "crossBorder": "unfit"
@@ -3290,7 +3290,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:21:07.426Z",
+      "crawledAt": "2026-12-24T22:10:27.221Z",
       "title": "Kaufmännische:r Sachbearbeiter:in Berufsbeistandschaft (60 %)",
       "titleByLocale": {
         "it": "Impiegato commerciale Assistenza professionale (60%)",
@@ -3331,6 +3331,9 @@
       "validThrough": "2027-01-07T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "kaufmannische-r-sachbearbeiter-in-berufsbeistandschaft-60-stadt-winterthur-winterthur-2f76e4ae"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "kaufmannische-r-sachbearbeiter-in-berufsbeistandschaft-60-stadt-winterthur-winterthur-2f76e4ae"
@@ -3342,9 +3345,6 @@
           "kaufmannische-r-sachbearbeiter-in-berufsbeistandschaft-60-stadt-winterthur-winterthur-2f76e4ae"
         ]
       },
-      "previousSlugs": [
-        "kaufmannische-r-sachbearbeiter-in-berufsbeistandschaft-60-stadt-winterthur-winterthur-2f76e4ae"
-      ],
       "firstSeenAt": "2026-12-23T22:08:14.199Z",
       "salaryMin": 48300,
       "salaryMax": 77700,
@@ -3379,7 +3379,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:20:57.378Z",
+      "crawledAt": "2026-12-24T22:10:17.232Z",
       "title": "Co-Schulleitung Sekundarschule Wallrüti (100%)",
       "titleByLocale": {
         "it": "Co-direzione della scuola secondaria Wallrüti (100%)",
@@ -3420,6 +3420,9 @@
       "validThrough": "2027-01-17T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "co-schulleitung-sekundarschule-wallruti-100-stadt-winterthur-winterthur-dff3c765"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "co-schulleitung-sekundarschule-wallruti-100-stadt-winterthur-winterthur-dff3c765"
@@ -3431,9 +3434,6 @@
           "co-schulleitung-sekundarschule-wallruti-100-stadt-winterthur-winterthur-dff3c765"
         ]
       },
-      "previousSlugs": [
-        "co-schulleitung-sekundarschule-wallruti-100-stadt-winterthur-winterthur-dff3c765"
-      ],
       "firstSeenAt": "2026-12-23T22:08:04.165Z",
       "salaryMin": 80500,
       "salaryMax": 129500,
@@ -3468,7 +3468,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:20:47.378Z",
+      "crawledAt": "2026-12-24T22:10:07.212Z",
       "title": "Sachbearbeiter:in GIS (80%)",
       "titleByLocale": {
         "it": "Impiegato in GIS (80%)",
@@ -3509,6 +3509,9 @@
       "validThrough": "2027-01-07T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "sachbearbeiter-in-gis-80-stadt-winterthur-winterthur-081947b0"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "sachbearbeiter-in-gis-80-stadt-winterthur-winterthur-081947b0"
@@ -3520,9 +3523,6 @@
           "sachbearbeiter-in-gis-80-stadt-winterthur-winterthur-081947b0"
         ]
       },
-      "previousSlugs": [
-        "sachbearbeiter-in-gis-80-stadt-winterthur-winterthur-081947b0"
-      ],
       "firstSeenAt": "2026-12-23T22:07:54.182Z",
       "salaryMin": 64400,
       "salaryMax": 103600,
@@ -3557,7 +3557,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:20:37.367Z",
+      "crawledAt": "2026-12-24T22:09:57.192Z",
       "title": "Praktikant:in Rechtsdienst (60-100%) - befristet für 9 - 12 Monate",
       "titleByLocale": {
         "it": "Tirocinante nel Servizio Legale (60-100%) - a tempo determinato per 9 - 12 mesi",
@@ -3653,7 +3653,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:20:27.383Z",
+      "crawledAt": "2026-12-24T22:09:47.205Z",
       "title": "Praktikum Hauswirtschaft (100 %), befristet für 6-12 Monate, Alterszentrum Neumarkt",
       "titleByLocale": {
         "it": "Praktikum Hauswirtschaft (100 %), befristet per 6-12 Monate, Alterszentrum Neumarkt",
@@ -3742,7 +3742,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:20:17.497Z",
+      "crawledAt": "2026-12-24T22:09:37.312Z",
       "title": "Dipl. Pflegefachperson HF/FH (40 - 55 %), Alterszentrum Neumarkt",
       "titleByLocale": {
         "it": "Infermiera HF/FH (40 - 55 %), Alterszentrum Neumarkt",
@@ -3783,6 +3783,9 @@
       "validThrough": "2027-01-08T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "dipl-pflegefachperson-hf-fh-40-55-alterszentrum-neumarkt-stadt-winterthur-winterthur-9fc51a47"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachperson-hf-fh-40-55-alterszentrum-neumarkt-stadt-winterthur-winterthur-9fc51a47"
@@ -3791,9 +3794,6 @@
           "dipl-pflegefachperson-hf-fh-40-55-alterszentrum-neumarkt-stadt-winterthur-winterthur-9fc51a47"
         ]
       },
-      "previousSlugs": [
-        "dipl-pflegefachperson-hf-fh-40-55-alterszentrum-neumarkt-stadt-winterthur-winterthur-9fc51a47"
-      ],
       "firstSeenAt": "2026-12-23T22:07:24.298Z",
       "salaryMin": 44300,
       "salaryMax": 71200,
@@ -3828,7 +3828,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:20:07.388Z",
+      "crawledAt": "2026-12-24T22:09:27.202Z",
       "title": "Leiter:in Bereich Soziale Dienste (100 %)",
       "titleByLocale": {
         "it": "Capo dei Servizi Sociali (100%)",
@@ -3923,7 +3923,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:19:57.392Z",
+      "crawledAt": "2026-12-24T22:09:17.190Z",
       "title": "Stellvertretung Co-Schulleiter:in Primarschule Wyden (80 - 100 %)",
       "titleByLocale": {
         "it": "Vice Vice Assistente Preside della Wyden Primary School (80 - 100%)",
@@ -3963,6 +3963,9 @@
       "validThrough": "2027-01-31T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "stellvertretung-co-schulleiter-in-primarschule-wyden-80-100-stadt-winterthur-winterthur-a34ae84d"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "stellvertretung-co-schulleiter-in-primarschule-wyden-80-100-stadt-winterthur-winterthur-a34ae84d"
@@ -3974,9 +3977,6 @@
           "stellvertretung-co-schulleiter-in-primarschule-wyden-80-100-stadt-winterthur-winterthur-a34ae84d"
         ]
       },
-      "previousSlugs": [
-        "stellvertretung-co-schulleiter-in-primarschule-wyden-80-100-stadt-winterthur-winterthur-a34ae84d"
-      ],
       "firstSeenAt": "2026-12-23T22:07:04.188Z",
       "salaryMin": 110500,
       "salaryMax": 178000,
@@ -4011,7 +4011,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:19:47.406Z",
+      "crawledAt": "2026-12-24T22:09:07.213Z",
       "title": "Projektleiter/in Facility Management 80-100 %",
       "titleByLocale": {
         "it": "Responsabile di progetto Facility Management 80-100 %",
@@ -4100,7 +4100,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:19:37.379Z",
+      "crawledAt": "2026-12-24T22:08:57.214Z",
       "title": "Elektroinstallateur:in für temporäre Anschlüsse (100 %)",
       "titleByLocale": {
         "it": "Elettricista per collegamenti temporanei (100%)",
@@ -4196,7 +4196,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:19:27.388Z",
+      "crawledAt": "2026-12-24T22:08:47.189Z",
       "title": "Netzelektriker:in/Elektroinstallateur:in für Netzschaltungen (100 %)",
       "titleByLocale": {
         "it": "Elettricista di rete/Installatore elettrico per circuiti di alimentazione (100%)",
@@ -4292,7 +4292,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:19:17.389Z",
+      "crawledAt": "2026-12-24T22:08:37.203Z",
       "title": "Teamleiter:in Fahrdienst (100 %)",
       "titleByLocale": {
         "it": "Capo squadra: Servizio di guida (100%)",
@@ -4334,6 +4334,9 @@
       "validThrough": "2027-01-12T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "teamleiter-in-fahrdienst-100-stadt-winterthur-winterthur-0c85cb61"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "teamleiter-in-fahrdienst-100-stadt-winterthur-winterthur-0c85cb61"
@@ -4345,9 +4348,6 @@
           "teamleiter-in-fahrdienst-100-stadt-winterthur-winterthur-0c85cb61"
         ]
       },
-      "previousSlugs": [
-        "teamleiter-in-fahrdienst-100-stadt-winterthur-winterthur-0c85cb61"
-      ],
       "firstSeenAt": "2026-12-23T22:06:24.195Z",
       "salaryMin": 80500,
       "salaryMax": 129500,
@@ -4381,7 +4381,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:19:07.381Z",
+      "crawledAt": "2026-12-24T22:08:27.203Z",
       "title": "Automatiker/in EFZ (Lehrstelle 2027 MSW)",
       "titleByLocale": {
         "it": "Tecnico di automazione EFZ (Apprendistato 2027 MSW)",
@@ -4474,7 +4474,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:18:57.380Z",
+      "crawledAt": "2026-12-24T22:08:17.204Z",
       "title": "Elektroniker/in EFZ (Lehrstelle 2027 MSW)",
       "titleByLocale": {
         "it": "Tecnico Elettronico EFZ (Apprendistato 2027 MSW)",
@@ -4567,7 +4567,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:18:47.388Z",
+      "crawledAt": "2026-12-24T22:08:07.186Z",
       "title": "Polymechaniker/in EFZ (Lehrstelle 2027 MSW)",
       "titleByLocale": {
         "it": "Polimeccanista EFZ (Apprendistato 2027 MSW)",
@@ -4659,7 +4659,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:18:37.369Z",
+      "crawledAt": "2026-12-24T22:07:57.213Z",
       "title": "Co-Leitung Betreuung Maurerschule (70 - 90%)",
       "titleByLocale": {
         "it": "Co-direzione Mason School (70 - 90%)",
@@ -4700,6 +4700,9 @@
       "validThrough": "2027-01-13T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "co-leitung-betreuung-maurerschule-70-90-stadt-winterthur-winterthur-7b742070"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "co-leitung-betreuung-maurerschule-70-90-stadt-winterthur-winterthur-7b742070"
@@ -4711,9 +4714,6 @@
           "co-leitung-betreuung-maurerschule-70-90-stadt-winterthur-winterthur-7b742070"
         ]
       },
-      "previousSlugs": [
-        "co-leitung-betreuung-maurerschule-70-90-stadt-winterthur-winterthur-7b742070"
-      ],
       "firstSeenAt": "2026-12-23T22:05:44.193Z",
       "salaryMin": 72500,
       "salaryMax": 116600,
@@ -4748,7 +4748,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:18:27.368Z",
+      "crawledAt": "2026-12-24T22:07:47.203Z",
       "title": "Fachexpert:in zentrales Controlling (80-100%)",
       "titleByLocale": {
         "it": "Specialista nel controllo centrale (80-100%)",
@@ -4789,6 +4789,9 @@
       "validThrough": "2027-01-13T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "fachexpert-in-zentrales-controlling-80-100-stadt-winterthur-winterthur-f9f98477"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "fachexpert-in-zentrales-controlling-80-100-stadt-winterthur-winterthur-f9f98477"
@@ -4800,9 +4803,6 @@
           "fachexpert-in-zentrales-controlling-80-100-stadt-winterthur-winterthur-f9f98477"
         ]
       },
-      "previousSlugs": [
-        "fachexpert-in-zentrales-controlling-80-100-stadt-winterthur-winterthur-f9f98477"
-      ],
       "firstSeenAt": "2026-12-23T22:05:34.194Z",
       "salaryMin": 80500,
       "salaryMax": 129500,
@@ -4837,7 +4837,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:18:17.482Z",
+      "crawledAt": "2026-12-24T22:07:37.318Z",
       "title": "Pflegeassistent/-in (45 %), Alterszentrum Neumarkt",
       "titleByLocale": {
         "it": "Pflegeassistent/-in (45 %), Alterszentrum Neumarkt",
@@ -4912,7 +4912,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:18:07.372Z",
+      "crawledAt": "2026-12-24T22:07:27.207Z",
       "title": "Dienstchef:in Stellvertreter:in Einsatzgruppe Innendienst (80 - 100 %)",
       "titleByLocale": {
         "it": "Capo del Gruppo di Lavoro Deputato del Servizio Interno (80 - 100%)",
@@ -5008,7 +5008,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:17:57.493Z",
+      "crawledAt": "2026-12-24T22:07:17.310Z",
       "title": "Fachfrau/-mann Gesundheit (80 %, befristet), Spitex",
       "titleByLocale": {
         "it": "Specialista sanitario (80%, temporaneo), Spitex",
@@ -5104,7 +5104,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:17:47.390Z",
+      "crawledAt": "2026-12-24T22:07:07.199Z",
       "title": "Badangestellte:r Hallen- und Freibad Geiselweid (80 - 100% )",
       "titleByLocale": {
         "it": "Personale della piscina nella piscina coperta e esterna di Geiselweid (80 - 100%)",
@@ -5200,7 +5200,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:17:37.389Z",
+      "crawledAt": "2026-12-24T22:06:57.218Z",
       "title": "Dipl. Pflegefachperson HF/FH (50 %), Spitex",
       "titleByLocale": {
         "it": "Infermiera HF/FH (50 %), Spitex",
@@ -5240,6 +5240,9 @@
       "validThrough": "2027-01-16T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "dipl-pflegefachperson-hf-fh-50-spitex-stadt-winterthur-winterthur-7eec9e11"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachperson-hf-fh-50-spitex-stadt-winterthur-winterthur-7eec9e11"
@@ -5248,9 +5251,6 @@
           "dipl-pflegefachperson-hf-fh-50-spitex-stadt-winterthur-winterthur-7eec9e11"
         ]
       },
-      "previousSlugs": [
-        "dipl-pflegefachperson-hf-fh-50-spitex-stadt-winterthur-winterthur-7eec9e11"
-      ],
       "firstSeenAt": "2026-12-23T22:04:34.176Z",
       "salaryMin": 40300,
       "salaryMax": 64800,
@@ -5285,7 +5285,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:17:27.388Z",
+      "crawledAt": "2026-12-24T22:06:47.216Z",
       "title": "Projektleiter/in Wärmenetz (80 - 100%)",
       "titleByLocale": {
         "it": "Project Manager Rete di Riscaldamento (80 - 100%)",
@@ -5380,7 +5380,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:17:17.383Z",
+      "crawledAt": "2026-12-24T22:06:37.206Z",
       "title": "Leiter:in Stadtrichteramt (80 - 100 %)",
       "titleByLocale": {
         "it": "Capo dell'Ufficio del Giudice Cittadino (80 - 100%)",
@@ -5476,7 +5476,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:17:07.394Z",
+      "crawledAt": "2026-12-24T22:06:27.223Z",
       "title": "Abteilungsleiter:in (Senior System Engineer) Network 100%",
       "titleByLocale": {
         "it": "Capo Dipartimento (Ingegnere di Sistema Senior) Rete 100%",
@@ -5516,6 +5516,9 @@
       "validThrough": "2027-01-18T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "abteilungsleiter-in-senior-system-engineer-network-100-stadt-winterthur-winterthur-c892c1a3"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "abteilungsleiter-in-senior-system-engineer-network-100-stadt-winterthur-winterthur-c892c1a3"
@@ -5524,9 +5527,6 @@
           "abteilungsleiter-in-senior-system-engineer-network-100-stadt-winterthur-winterthur-c892c1a3"
         ]
       },
-      "previousSlugs": [
-        "abteilungsleiter-in-senior-system-engineer-network-100-stadt-winterthur-winterthur-c892c1a3"
-      ],
       "firstSeenAt": "2026-12-23T22:04:04.222Z",
       "salaryMin": 110500,
       "salaryMax": 178000,
@@ -5561,7 +5561,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:16:57.381Z",
+      "crawledAt": "2026-12-24T22:06:17.241Z",
       "title": "Co-Gruppenleitung Schulergänzende Betreuung Grünmatt (69 % bis 94 %)",
       "titleByLocale": {
         "it": "Gestione del gruppo Schuler Assistenza complementare Grünmatt (69 % - 94 %)",
@@ -5602,6 +5602,9 @@
       "validThrough": "2027-01-18T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "co-gruppenleitung-schulerganzende-betreuung-grunmatt-69-bis-94-stadt-winterthur-winterthur-631bbba3"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "co-gruppenleitung-schulerganzende-betreuung-grunmatt-69-bis-94-stadt-winterthur-winterthur-631bbba3"
@@ -5613,9 +5616,6 @@
           "co-gruppenleitung-schulerganzende-betreuung-grunmatt-69-bis-94-stadt-winterthur-winterthur-631bbba3"
         ]
       },
-      "previousSlugs": [
-        "co-gruppenleitung-schulerganzende-betreuung-grunmatt-69-bis-94-stadt-winterthur-winterthur-631bbba3"
-      ],
       "firstSeenAt": "2026-12-23T22:03:54.173Z",
       "salaryMin": 75700,
       "salaryMax": 121700,
@@ -5650,7 +5650,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:16:47.501Z",
+      "crawledAt": "2026-12-24T22:06:07.366Z",
       "title": "Leiter:in Wohngruppe (80-100 %), Alterszentrum Adlergarten",
       "titleByLocale": {
         "it": "Responsabile Wohngruppe (80-100 %), Alterszentrum Adlergarten",
@@ -5739,7 +5739,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:16:37.377Z",
+      "crawledAt": "2026-12-24T22:05:57.231Z",
       "title": "Jurist:in (80 %)",
       "titleByLocale": {
         "it": "Avvocato (80%)",
@@ -5780,6 +5780,9 @@
       "validThrough": "2027-01-19T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "jurist-in-80-stadt-winterthur-winterthur-d4663d81"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "jurist-in-80-stadt-winterthur-winterthur-d4663d81"
@@ -5791,9 +5794,6 @@
           "jurist-in-80-stadt-winterthur-winterthur-d4663d81"
         ]
       },
-      "previousSlugs": [
-        "jurist-in-80-stadt-winterthur-winterthur-d4663d81"
-      ],
       "firstSeenAt": "2026-12-23T22:03:34.160Z",
       "salaryMin": 64400,
       "salaryMax": 103600,
@@ -5828,7 +5828,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:16:27.402Z",
+      "crawledAt": "2026-12-24T22:05:47.254Z",
       "title": "Praktikant:in Arbeitsagogik Textilatelier (80% - 100%)",
       "titleByLocale": {
         "it": "Tirocinio in Laboratorio Tessile di Pedagogia del Lavoro (80% - 100%)",
@@ -5869,6 +5869,9 @@
       "validThrough": "2027-01-19T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "praktikant-in-arbeitsagogik-textilatelier-80-100-stadt-winterthur-winterthur-c52bc7a5"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "praktikant-in-arbeitsagogik-textilatelier-80-100-stadt-winterthur-winterthur-c52bc7a5"
@@ -5880,9 +5883,6 @@
           "praktikant-in-arbeitsagogik-textilatelier-80-100-stadt-winterthur-winterthur-c52bc7a5"
         ]
       },
-      "previousSlugs": [
-        "praktikant-in-arbeitsagogik-textilatelier-80-100-stadt-winterthur-winterthur-c52bc7a5"
-      ],
       "firstSeenAt": "2026-12-23T22:03:24.172Z",
       "salaryMin": 34500,
       "salaryMax": 54000,
@@ -5917,7 +5917,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:16:17.377Z",
+      "crawledAt": "2026-12-24T22:05:37.277Z",
       "title": "2 Praktikant:innen Schulsozialarbeit / Sozialarbeiter:innen in Ausbildung 50 %",
       "titleByLocale": {
         "it": "2 tirocinanti in assistenza sociale scolastica / assistenti sociali in formazione 50%",
@@ -5958,6 +5958,9 @@
       "validThrough": "2027-01-30T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "2-praktikant-innen-schulsozialarbeit-sozialarbeiter-innen-in-ausbildung-50-stadt-807a8abf"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "2-praktikant-innen-schulsozialarbeit-sozialarbeiter-innen-in-ausbildung-50-stadt-807a8abf"
@@ -5969,9 +5972,6 @@
           "2-praktikant-innen-schulsozialarbeit-sozialarbeiter-innen-in-ausbildung-50-stadt-807a8abf"
         ]
       },
-      "previousSlugs": [
-        "2-praktikant-innen-schulsozialarbeit-sozialarbeiter-innen-in-ausbildung-50-stadt-807a8abf"
-      ],
       "firstSeenAt": "2026-12-23T22:03:14.207Z",
       "salaryMin": 17300,
       "salaryMax": 27000,
@@ -6006,7 +6006,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:16:07.407Z",
+      "crawledAt": "2026-12-24T22:05:27.226Z",
       "title": "Berufsbeiständin / Berufsbeistand (60 - 80 %)",
       "titleByLocale": {
         "it": "Assistenza professionale (60 - 80%)",
@@ -6047,6 +6047,9 @@
       "validThrough": "2027-01-19T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "berufsbeistandin-berufsbeistand-60-80-stadt-winterthur-winterthur-a9d4ed06"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "berufsbeistandin-berufsbeistand-60-80-stadt-winterthur-winterthur-a9d4ed06"
@@ -6058,9 +6061,6 @@
           "berufsbeistandin-berufsbeistand-60-80-stadt-winterthur-winterthur-a9d4ed06"
         ]
       },
-      "previousSlugs": [
-        "berufsbeistandin-berufsbeistand-60-80-stadt-winterthur-winterthur-a9d4ed06"
-      ],
       "firstSeenAt": "2026-12-23T22:03:04.215Z",
       "salaryMin": 64400,
       "salaryMax": 103600,
@@ -6095,7 +6095,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:15:57.394Z",
+      "crawledAt": "2026-12-24T22:05:17.222Z",
       "title": "Pflegeexperte:in (80 %) in der Praxis, Alterszentrum Adlergarten",
       "titleByLocale": {
         "it": "Esperto infermieristico (80%) in attività, Adlergarten Senior Center",
@@ -6136,6 +6136,9 @@
       "validThrough": "2027-01-19T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "pflegeexperte-in-80-in-der-praxis-alterszentrum-adlergarten-stadt-winterthur-winterthur-03dfcf61"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "pflegeexperte-in-80-in-der-praxis-alterszentrum-adlergarten-stadt-winterthur-winterthur-03dfcf61"
@@ -6147,9 +6150,6 @@
           "pflegeexperte-in-80-in-der-praxis-alterszentrum-adlergarten-stadt-winterthur-winterthur-03dfcf61"
         ]
       },
-      "previousSlugs": [
-        "pflegeexperte-in-80-in-der-praxis-alterszentrum-adlergarten-stadt-winterthur-winterthur-03dfcf61"
-      ],
       "firstSeenAt": "2026-12-23T22:02:54.176Z",
       "salaryMin": 88400,
       "salaryMax": 142400,
@@ -6184,7 +6184,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:15:47.399Z",
+      "crawledAt": "2026-12-24T22:05:07.225Z",
       "title": "Fachfrau/-mann Gesundheit (90 %), Alterszentrum Adlergarten",
       "titleByLocale": {
         "it": "Specialista sanitario (90%), Centro pensionato Adlergarten",
@@ -6280,7 +6280,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:15:37.380Z",
+      "crawledAt": "2026-12-24T22:04:57.212Z",
       "title": "Praktikum Küche (100 %), befristet 6 - 12 Monate, Alterszentrum Oberi",
       "titleByLocale": {
         "it": "Cucina interna (100%), temporanea 6 - 12 mesi, centro età Oberi",
@@ -6365,9 +6365,9 @@
       "externalId": "8594",
       "slug": "dipl-pflegefachfrau-mann-hf-fh-50-70-befristet-alterszentrum-bruhlgut-stadt-winterthur",
       "slugByLocale": {
-        "de": "dipl-pflegefachfrau-mann-hf-fh-50-70-befristet-alterszentrum-bruhlgut-stadt-winterthur-520056a0",
         "it": "dipl-pflegefachfrau-mann-hf-fh-50-70-befristet-alterszentrum-bruhlgut-stadt-winterthur",
         "en": "dipl-pflegefachfrau-mann-hf-fh-50-70-befristet-alterszentrum-bruhlgut-stadt-winterthur-520056a0",
+        "de": "dipl-pflegefachfrau-mann-hf-fh-50-70-befristet-alterszentrum-bruhlgut-stadt-winterthur-520056a0",
         "fr": "dipl-pflegefachfrau-mann-hf-fh-50-70-befristet-alterszentrum-bruhlgut-stadt-winterthur-520056a0"
       },
       "slugDisambiguator": "520056a0",
@@ -6376,20 +6376,20 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:15:27.389Z",
+      "crawledAt": "2026-12-24T22:04:47.231Z",
       "title": "Dipl. Pflegefachfrau/-mann HF / FH, 50 - 70 %, befristet, Alterszentrum Brühlgut",
       "titleByLocale": {
-        "de": "Dipl. Pflegefachfrau/-mann HF / FH, 50 - 70 %, befristet, Alterszentrum Brühlgut",
         "it": "Dipl. Pflegefachfrau/-mann HF / FH, 50 - 70 %, befristet, Alterszentrum Brühlgut",
         "en": "Dipl. Pflegefachfrau/-mann HF / FH, 50 - 70 %, befristet, Alterszentrum Brühlgut",
+        "de": "Dipl. Pflegefachfrau/-mann HF / FH, 50 - 70 %, befristet, Alterszentrum Brühlgut",
         "fr": "Dipl. Pflegefachfrau/-mann HF / FH, 50 - 70 %, befristet, Alterszentrum Brühlgut"
       },
       "description": "Der Bereich Alter und Pflege der Stadt Winterthur bietet in den fünf Alterszentren sowie mit der Spitex ein vielfältiges Dienstleistungsangebot für die Bevölkerung der Stadt Winterthur an. Für unsere Langzeitpflege im Alterszentrum Brühlgut , welches rund 100 Bewohnerinnen und Bewohnern sowie 30 Mietern im Wohnen mit Service ein gepflegtes Zuhause bietet, suchen wir per sofort befristet bis zum 31.12.2026 eine zuverlässige und engagierte Pflegefachperson mit erweitertem Verantwortungsbereich. Ihre Aufgaben\n\n• Ganzheitliche bedürfnis- und ressourcenorientierte, individuelle Betreuung und Pflege der Bewohnerinnen und Bewohner\n\n• Analysieren komplexer Betreuungs- und Pflegesituationen, Einleiten von Massnahmen\n\n• Arbeitseinsätze Früh- und Spätdienst\n Ihr Profil\n\n• Ausbildung als Pflegefachfrau/-mann HF/FH oder entsprechende SRK Anerkennung\n\n• Selbstständige und verantwortungsbewusste Arbeitsweise\n\n• Sichere PC-Anwenderkenntnisse\n\n• gute mündliche und schriftliche Deutschkenntnisse\n\n• RAI Kenntnisse von Vorteil\n Was bieten wir\n\n• Zukunftssichere Arbeitsplätze und attraktive Löhne\n\n• Du-Kultur über alle Stufen\n\n• Umfangreiches Weiterbildungsangebot und Weiterentwicklungsmöglichkeiten\n\n• Sehr vielfältiges Angebot im Bereich Gesundheitsförderung\n\n• Preiswertes Restaurantangebot mit vorzüglicher Küche\n\n• Parkplätze können dazu gemietet werden\n\n• Individuelle Arbeitszeitmodelle\n\n• Vorzugskonditionen bei verschiedenen Anbietern\n\n• 5 – 6 Wochen Ferien, Ferienkauf möglich\n\n• Weitere Vorteile finden Sie auf unserer Webseite https://stadt.winterthur.ch/themen/arbeiten-fuer-winterthur\n Kontakt\n Mehr erfahren? https://stadt.winterthur.ch/alterundpflege Für diese Stelle ist kein Motivationsschreiben nötig. Die Informationen zum Pensum können im Bewerbungsformular erfasst werden.\n Wir freuen uns auf Ihre Online-Bewerbung. Es werden nur Direktbewerbungen berücksichtigt, keine Dossiers von Personalvermittlern.",
       "descriptionByLocale": {
-        "de": "Der Bereich Alter und Pflege der Stadt Winterthur bietet in den fünf Alterszentren sowie mit der Spitex ein vielfältiges Dienstleistungsangebot für die Bevölkerung der Stadt Winterthur an. Für unsere Langzeitpflege im Alterszentrum Brühlgut , welches rund 100 Bewohnerinnen und Bewohnern sowie 30 Mietern im Wohnen mit Service ein gepflegtes Zuhause bietet, suchen wir per sofort befristet bis zum 31.12.2026 eine zuverlässige und engagierte Pflegefachperson mit erweitertem Verantwortungsbereich. Ihre Aufgaben\n\n• Ganzheitliche bedürfnis- und ressourcenorientierte, individuelle Betreuung und Pflege der Bewohnerinnen und Bewohner\n\n• Analysieren komplexer Betreuungs- und Pflegesituationen, Einleiten von Massnahmen\n\n• Arbeitseinsätze Früh- und Spätdienst\n Ihr Profil\n\n• Ausbildung als Pflegefachfrau/-mann HF/FH oder entsprechende SRK Anerkennung\n\n• Selbstständige und verantwortungsbewusste Arbeitsweise\n\n• Sichere PC-Anwenderkenntnisse\n\n• gute mündliche und schriftliche Deutschkenntnisse\n\n• RAI Kenntnisse von Vorteil\n Was bieten wir\n\n• Zukunftssichere Arbeitsplätze und attraktive Löhne\n\n• Du-Kultur über alle Stufen\n\n• Umfangreiches Weiterbildungsangebot und Weiterentwicklungsmöglichkeiten\n\n• Sehr vielfältiges Angebot im Bereich Gesundheitsförderung\n\n• Preiswertes Restaurantangebot mit vorzüglicher Küche\n\n• Parkplätze können dazu gemietet werden\n\n• Individuelle Arbeitszeitmodelle\n\n• Vorzugskonditionen bei verschiedenen Anbietern\n\n• 5 – 6 Wochen Ferien, Ferienkauf möglich\n\n• Weitere Vorteile finden Sie auf unserer Webseite https://stadt.winterthur.ch/themen/arbeiten-fuer-winterthur\n Kontakt\n Mehr erfahren? https://stadt.winterthur.ch/alterundpflege Für diese Stelle ist kein Motivationsschreiben nötig. Die Informationen zum Pensum können im Bewerbungsformular erfasst werden.\n Wir freuen uns auf Ihre Online-Bewerbung. Es werden nur Direktbewerbungen berücksichtigt, keine Dossiers von Personalvermittlern.",
-        "it": "La zona vecchia e cura della città di Winterthur offre una vasta gamma di servizi per la popolazione della città di Winterthur nei cinque centri di età e Spitex. Per la nostra cura a lungo termine nel centro di età Brühlgut , che offre circa 100 residenti e 30 inquilini a vivere con servizio una casa ben tenuta, stiamo cercando uno specialista di cura affidabile e impegnato con responsabilità estesa. I loro compiti\n\n• bisogni olistici e orientati alle risorse, cura individuale e cura dei residenti\n\n• Analizzare situazioni di cura e cura complesse, avviare misure\n\n• Assegnazioni di lavoro anticipate e tardive\n Il tuo profilo\n\n• Formazione come infermiera HF/FH o equivalente riconoscimento SRK\n\n• Lavoro autonomo e responsabile\n\n• Conoscenza sicura dell'utente PC\n\n• Buona conoscenza orale e scritta del tedesco\n\n• La conoscenza della RAI è utile\n Cosa offriamo\n\n• Lavoro a prova di futuro e salari attraenti\n\n• Du-culture su tutti i livelli\n\n• Ampere opportunità di formazione e di sviluppo\n\n• Offerta molto diversificata nel campo della promozione della salute\n\n• Offerta ristorante economico con ottima cucina\n\n• Il parcheggio può essere affittato per questo\n\n• Modelli di tempo di lavoro individuali\n\n• Condizioni preferenziali per diversi fornitori\n\n• 5 – 6 settimane di vacanza, acquisto di vacanza possibile\n\n• Ulteriori vantaggi sono disponibili sul nostro sito web https://stadt.winterthur.ch/themen/arbeit-fuer-winterthur\n Informazioni di contatto\n Per saperne di più? https://stadt.winterthur.ch/alterundpflege Non è richiesta alcuna lettera di motivazione per questo lavoro. Le informazioni sul carico di lavoro possono essere registrate nel modulo di richiesta.\n Attendiamo con ansia la vostra applicazione online. Vengono considerate solo le domande dirette, non i dossier dei reclutatori.",
-        "en": "The old age and care area of the city of Winterthur offers a wide range of services for the population of the city of Winterthur in the five age centres and Spitex. For our long-term care in the age center Brühlgut , which offers around 100 residents and 30 tenants in living with service a well-kept home, we are looking for a reliable and committed nursing specialist with extended responsibility. Their tasks\n\n• Holistic needs- and resource-oriented, individual care and care of the residents\n\n• Analyze complex care and care situations, initiate measures\n\n• Early and late work assignments\n Your profile\n\n• Training as a nurse HF/FH or equivalent SRK recognition\n\n• Self-employed and responsible work\n\n• Secure PC user knowledge\n\n• Good oral and written knowledge of German\n\n• RAI knowledge is beneficial\n What we offer\n\n• Future-proof jobs and attractive wages\n\n• Du-culture across all levels\n\n• Extensive training and further development opportunities\n\n• Very diverse offer in the field of health promotion\n\n• Cheap restaurant offer with excellent cuisine\n\n• Parking can be rented for this\n\n• Individual working time models\n\n• Preferential conditions for different providers\n\n• 5 – 6 weeks holiday, holiday purchase possible\n\n• Further benefits can be found on our website https://stadt.winterthur.ch/themen/arbeit-fuer-winterthur\n Contact details\n Find out more? https://stadt.winterthur.ch/alterundpflege No letter of motivation is required for this job. The information about the workload can be recorded in the application form.\n We look forward to your online application. Only direct applications are considered, not dossiers from recruiters.",
-        "fr": "La zone de vieillesse et de soins de la ville de Winterthur offre un large éventail de services à la population de la ville de Winterthur dans les centres de cinq ans et Spitex. Pour nos soins de longue durée dans le centre d'âge Brühlgut , qui offre environ 100 résidents et 30 locataires dans la vie avec le service d'une maison bien entretenue, nous recherchons un spécialiste des soins infirmiers fiable et engagé avec une responsabilité étendue. Leurs tâches\n\n• Besoins holistiques et axés sur les ressources, soins individuels et soins aux résidents\n\n• Analyser les situations complexes en matière de soins et de soins, prendre des mesures\n\n• Affectations de travail précoces et tardives\n Votre profil\n\n• Formation comme infirmière HF/FH ou reconnaissance SRK équivalente\n\n• Travail indépendant et travail responsable\n\n• Sécurité des connaissances de l'utilisateur du PC\n\n• Bonne connaissance orale et écrite de l'allemand\n\n• La connaissance RAI est bénéfique\n Ce que nous offrons\n\n• Emplois prohibitifs et salaires attractifs\n\n• Duculture à tous les niveaux\n\n• Possibilités de formation et de perfectionnement\n\n• Offre très diversifiée dans le domaine de la promotion de la santé\n\n• Offre restaurant pas cher avec une excellente cuisine\n\n• Parking peut être loué pour cela\n\n• Modèles individuels de temps de travail\n\n• Conditions préférentielles pour différents fournisseurs\n\n• 5 – 6 semaines de vacances, achat vacances possible\n\n• D'autres avantages sont disponibles sur notre site Web https://stadt.winterthur.ch/themen/arbeit-fuer-winterthur\n Coordonnées\n En savoir plus ? https://stadt.winterthur.ch/alterundpflege Aucune lettre de motivation n'est requise pour ce poste. L'information sur la charge de travail peut être enregistrée dans le formulaire de demande.\n Nous nous réjouissons de votre candidature en ligne. Seules les demandes directes sont prises en considération, et non les dossiers des recruteurs."
+        "it": "La zona vecchia e cura della città di Winterthur offre una vasta gamma di servizi per la popolazione della città di Winterthur nei cinque centri di età e Spitex. Per la nostra cura a lungo termine nel centro di età Brühlgut , che offre circa 100 residenti e 30 inquilini a vivere con servizio una casa ben tenuta, stiamo cercando uno specialista di cura affidabile e impegnato con responsabilità estesa. I loro compiti\n\n• bisogni olistici e orientati alle risorse, cura individuale e cura dei residenti\n\n• Analizzare situazioni di cura e cura complesse, avviare misure\n\n• Assegnazioni di lavoro anticipate e tardive\nIl tuo profilo\n\n• Formazione come infermiera HF/FH o equivalente riconoscimento SRK\n\n• Lavoro autonomo e responsabile\n\n• Conoscenza sicura dell'utente PC\n\n• Buona conoscenza orale e scritta del tedesco\n\n• La conoscenza della RAI è utile\nCosa offriamo\n\n• Lavoro a prova di futuro e salari attraenti\n\n• Du-culture su tutti i livelli\n\n• Ampere opportunità di formazione e di sviluppo\n\n• Offerta molto diversificata nel campo della promozione della salute\n\n• Offerta ristorante economico con ottima cucina\n\n• Il parcheggio può essere affittato per questo\n\n• Modelli di tempo di lavoro individuali\n\n• Condizioni preferenziali per diversi fornitori\n\n• 5 – 6 settimane di vacanza, acquisto di vacanza possibile\n\n• Ulteriori vantaggi sono disponibili sul nostro sito web https://stadt.winterthur.ch/themen/arbeit-fuer-winterthur\nInformazioni di contatto\nPer saperne di più? https://stadt.winterthur.ch/alterundpflege Non è richiesta alcuna lettera di motivazione per questo lavoro. Le informazioni sul carico di lavoro possono essere registrate nel modulo di richiesta.\nAttendiamo con ansia la vostra applicazione online. Vengono considerate solo le domande dirette, non i dossier dei reclutatori.",
+        "en": "The old age and care area of the city of Winterthur offers a wide range of services for the population of the city of Winterthur in the five age centres and Spitex. For our long-term care in the age center Brühlgut , which offers around 100 residents and 30 tenants in living with service a well-kept home, we are looking for a reliable and committed nursing specialist with extended responsibility. Their tasks\n\n• Holistic needs- and resource-oriented, individual care and care of the residents\n\n• Analyze complex care and care situations, initiate measures\n\n• Early and late work assignments\nYour profile\n\n• Training as a nurse HF/FH or equivalent SRK recognition\n\n• Self-employed and responsible work\n\n• Secure PC user knowledge\n\n• Good oral and written knowledge of German\n\n• RAI knowledge is beneficial\nWhat we offer\n\n• Future-proof jobs and attractive wages\n\n• Du-culture across all levels\n\n• Extensive training and further development opportunities\n\n• Very diverse offer in the field of health promotion\n\n• Cheap restaurant offer with excellent cuisine\n\n• Parking can be rented for this\n\n• Individual working time models\n\n• Preferential conditions for different providers\n\n• 5 – 6 weeks holiday, holiday purchase possible\n\n• Further benefits can be found on our website https://stadt.winterthur.ch/themen/arbeit-fuer-winterthur\nContact details\nFind out more? https://stadt.winterthur.ch/alterundpflege No letter of motivation is required for this job. The information about the workload can be recorded in the application form.\nWe look forward to your online application. Only direct applications are considered, not dossiers from recruiters.",
+        "de": "Der Bereich Alter und Pflege der Stadt Winterthur bietet in den fünf Alterszentren sowie mit der Spitex ein vielfältiges Dienstleistungsangebot für die Bevölkerung der Stadt Winterthur an. Für unsere Langzeitpflege im Alterszentrum Brühlgut , welches rund 100 Bewohnerinnen und Bewohnern sowie 30 Mietern im Wohnen mit Service ein gepflegtes Zuhause bietet, suchen wir per sofort befristet bis zum 31.12.2026 eine zuverlässige und engagierte Pflegefachperson mit erweitertem Verantwortungsbereich. Ihre Aufgaben\n\n• Ganzheitliche bedürfnis- und ressourcenorientierte, individuelle Betreuung und Pflege der Bewohnerinnen und Bewohner\n\n• Analysieren komplexer Betreuungs- und Pflegesituationen, Einleiten von Massnahmen\n\n• Arbeitseinsätze Früh- und Spätdienst\nIhr Profil\n\n• Ausbildung als Pflegefachfrau/-mann HF/FH oder entsprechende SRK Anerkennung\n\n• Selbstständige und verantwortungsbewusste Arbeitsweise\n\n• Sichere PC-Anwenderkenntnisse\n\n• gute mündliche und schriftliche Deutschkenntnisse\n\n• RAI Kenntnisse von Vorteil\nWas bieten wir\n\n• Zukunftssichere Arbeitsplätze und attraktive Löhne\n\n• Du-Kultur über alle Stufen\n\n• Umfangreiches Weiterbildungsangebot und Weiterentwicklungsmöglichkeiten\n\n• Sehr vielfältiges Angebot im Bereich Gesundheitsförderung\n\n• Preiswertes Restaurantangebot mit vorzüglicher Küche\n\n• Parkplätze können dazu gemietet werden\n\n• Individuelle Arbeitszeitmodelle\n\n• Vorzugskonditionen bei verschiedenen Anbietern\n\n• 5 – 6 Wochen Ferien, Ferienkauf möglich\n\n• Weitere Vorteile finden Sie auf unserer Webseite https://stadt.winterthur.ch/themen/arbeiten-fuer-winterthur\nKontakt\nMehr erfahren? https://stadt.winterthur.ch/alterundpflege Für diese Stelle ist kein Motivationsschreiben nötig. Die Informationen zum Pensum können im Bewerbungsformular erfasst werden.\nWir freuen uns auf Ihre Online-Bewerbung. Es werden nur Direktbewerbungen berücksichtigt, keine Dossiers von Personalvermittlern.",
+        "fr": "La zone de vieillesse et de soins de la ville de Winterthur offre un large éventail de services à la population de la ville de Winterthur dans les centres de cinq ans et Spitex. Pour nos soins de longue durée dans le centre d'âge Brühlgut , qui offre environ 100 résidents et 30 locataires dans la vie avec le service d'une maison bien entretenue, nous recherchons un spécialiste des soins infirmiers fiable et engagé avec une responsabilité étendue. Leurs tâches\n\n• Besoins holistiques et axés sur les ressources, soins individuels et soins aux résidents\n\n• Analyser les situations complexes en matière de soins et de soins, prendre des mesures\n\n• Affectations de travail précoces et tardives\nVotre profil\n\n• Formation comme infirmière HF/FH ou reconnaissance SRK équivalente\n\n• Travail indépendant et travail responsable\n\n• Sécurité des connaissances de l'utilisateur du PC\n\n• Bonne connaissance orale et écrite de l'allemand\n\n• La connaissance RAI est bénéfique\nCe que nous offrons\n\n• Emplois prohibitifs et salaires attractifs\n\n• Duculture à tous les niveaux\n\n• Possibilités de formation et de perfectionnement\n\n• Offre très diversifiée dans le domaine de la promotion de la santé\n\n• Offre restaurant pas cher avec une excellente cuisine\n\n• Parking peut être loué pour cela\n\n• Modèles individuels de temps de travail\n\n• Conditions préférentielles pour différents fournisseurs\n\n• 5 – 6 semaines de vacances, achat vacances possible\n\n• D'autres avantages sont disponibles sur notre site Web https://stadt.winterthur.ch/themen/arbeit-fuer-winterthur\nCoordonnées\nEn savoir plus ? https://stadt.winterthur.ch/alterundpflege Aucune lettre de motivation n'est requise pour ce poste. L'information sur la charge de travail peut être enregistrée dans le formulaire de demande.\nNous nous réjouissons de votre candidature en ligne. Seules les demandes directes sont prises en considération, et non les dossiers des recruteurs."
       },
       "needsRetranslation": true,
       "url": "https://jobs.winterthur.ch/?yid=8594",
@@ -6416,17 +6416,16 @@
       "postingDateSource": "reported",
       "validThrough": "2027-01-22T23:59:59.999Z",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "dipl-pflegefachfrau-mann-hf-fh-50-70-befristet-alterszentrum-bruhlgut-stadt-winterthur-520056a0"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-mann-hf-fh-50-70-befristet-alterszentrum-bruhlgut-stadt-winterthur-520056a0"
         ]
       },
-      "previousSlugs": [
-        "dipl-pflegefachfrau-mann-hf-fh-50-70-befristet-alterszentrum-bruhlgut-stadt-winterthur-520056a0"
-      ],
+      "firstSeenAt": "2026-12-24T10:15:27.389Z",
       "salaryMin": 56400,
       "salaryMax": 90700,
       "salarySource": "estimated",
@@ -6442,8 +6441,7 @@
       },
       "streetAddress": "Winterthur",
       "streetAddressSource": "to-enrich",
-      "validThroughSource": "source",
-      "firstSeenAt": "2026-12-24T10:15:27.389Z"
+      "validThroughSource": "source"
     },
     {
       "id": "stadt-winterthur-8569",
@@ -6461,7 +6459,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:15:17.395Z",
+      "crawledAt": "2026-12-24T22:04:37.311Z",
       "title": "Fachverantwortliche/-r Pflege (80 - 100 %), Alterszentrum Rosental",
       "titleByLocale": {
         "it": "Cura responsabile (80 - 100 %), età centro Rosental",
@@ -6502,6 +6500,9 @@
       "validThrough": "2027-01-22T23:59:59.999Z",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "fachverantwortliche-r-pflege-80-100-alterszentrum-rosental-stadt-winterthur-winterthur-1c1c8210"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "fachverantwortliche-r-pflege-80-100-alterszentrum-rosental-stadt-winterthur-winterthur-1c1c8210"
@@ -6513,9 +6514,6 @@
           "fachverantwortliche-r-pflege-80-100-alterszentrum-rosental-stadt-winterthur-winterthur-1c1c8210"
         ]
       },
-      "previousSlugs": [
-        "fachverantwortliche-r-pflege-80-100-alterszentrum-rosental-stadt-winterthur-winterthur-1c1c8210"
-      ],
       "firstSeenAt": "2026-12-23T22:13:14.295Z",
       "salaryMin": 80500,
       "salaryMax": 129500,
@@ -6550,7 +6548,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:15:07.388Z",
+      "crawledAt": "2026-12-24T22:04:27.207Z",
       "title": "Dipl. Pflegefachfrau/-mann HF / FH (80 %), Tagesdienst, Alterszentrum Oberi",
       "titleByLocale": {
         "it": "Dipl. Infermieristica Specialista HF / FH (80%), servizio diurno, Centro Anziani Oberi",
@@ -6645,7 +6643,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:14:57.529Z",
+      "crawledAt": "2026-12-24T22:04:17.352Z",
       "title": "Dipl. Pflegefachfrau/-mann HF / FH (40 - 100 %), Alterszentrum Oberi",
       "titleByLocale": {
         "it": "Dipl. Infermieristica Specialista HF / FH (40 - 100%), Oberi Senior Center",
@@ -6741,7 +6739,7 @@
       "companyDomain": "winterthur.ch",
       "source": "Stadt Winterthur (jobs.winterthur.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:14:47.603Z",
+      "crawledAt": "2026-12-24T22:04:07.431Z",
       "title": "Leiter:in Wohngruppe (80 - 90%), Alterszentrum Rosental",
       "titleByLocale": {
         "it": "Responsabile Wohngruppe (80 - 90%), Alterszentrum Rosental",
