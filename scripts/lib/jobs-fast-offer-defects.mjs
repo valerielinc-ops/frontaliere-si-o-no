@@ -10,7 +10,8 @@
  * offer of that employer, and a single employer can fill half a batch. The limit
  * holds for a batch of 50 offers and grows with it: at a fixed 3, the usual few
  * defects of a larger batch would look systemic, and the next run would pick the
- * same batch again.
+ * same batch again. So in a batch of 200, 4 to 12 defective employers are held and
+ * the rest is published, where a batch of 50 would stop.
  */
 export const MAX_DEFECTIVE_EMPLOYERS_PER_RUN = 3;
 const DEFECT_LIMIT_BATCH = 50;
