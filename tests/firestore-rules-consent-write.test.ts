@@ -5,7 +5,7 @@ import {
   initializeTestEnvironment,
   type RulesTestEnvironment,
 } from '@firebase/rules-unit-testing';
-import { doc, getDoc, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore';
+import { deleteDoc, doc, getDoc, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore';
 import { afterAll, beforeAll, beforeEach, describe, it } from 'vitest';
 
 // #6378 (phase 4 of #5928): both subscriber roots split `create` (unchanged,
@@ -678,6 +678,40 @@ describe('firestore.rules — consent field guards', () => {
     await assertFails(getDoc(doc(signedIn.firestore(), 'social_publish_reservations', 'private-page')));
     await assertFails(setDoc(doc(unauthed.firestore(), 'social_publish_reservations', 'forged'), { days: {} }));
     await assertFails(setDoc(doc(signedIn.firestore(), 'social_publish_reservations', 'forged'), { days: {} }));
+  });
+});
+
+// `config/*` holds documents the pages read and only server code maintains.
+describe('firestore.rules — config is read-only for clients', () => {
+  const DOCUMENTS = ['exchange_rate', 'bfs_stats', 'astra_vehicle_stats', 'corpus_runner', 'company-alert-deferred-index'];
+  let testEnv: RulesTestEnvironment;
+
+  beforeAll(async () => {
+    testEnv = await initializeTestEnvironment({
+      projectId: 'frontaliereticino-rules-test-config',
+      firestore: { rules: readFileSync('firestore.rules', 'utf8'), host: '127.0.0.1', port: 8080 },
+    });
+    await testEnv.withSecurityRulesDisabled(async (context) => {
+      for (const id of DOCUMENTS) await setDoc(doc(context.firestore(), 'config', id), { rate: 1.07 });
+    });
+  });
+
+  afterAll(async () => {
+    await testEnv.cleanup();
+  });
+
+  it.each(['anonymous', 'signed in'])('%s clients read but cannot create, change or delete', async (who) => {
+    const context = who === 'anonymous'
+      ? testEnv.unauthenticatedContext()
+      : testEnv.authenticatedContext('some-user', { email: 'reader@example.com', email_verified: true });
+    const db = context.firestore();
+    for (const id of DOCUMENTS) {
+      await assertSucceeds(getDoc(doc(db, 'config', id)));
+      await assertFails(setDoc(doc(db, 'config', id), { rate: 1.08 }));
+      await assertFails(updateDoc(doc(db, 'config', id), { rate: 1.08 }));
+      await assertFails(deleteDoc(doc(db, 'config', id)));
+    }
+    await assertFails(setDoc(doc(db, 'config', 'new_document'), { rate: 1.08 }));
   });
 });
 

@@ -911,11 +911,11 @@ service cloud.firestore {
       allow read: if true;
     }
 
-    // Config — public read; client writes are retained for the exchange-rate
-    // cache, while server-refreshed datasets remain write-protected.
+    // Config — public read, server-maintained. Admin SDK and service accounts
+    // do not go through these rules, so clients only ever read.
     match /config/{docId} {
       allow read: if true;
-      allow write: if docId != 'astra_vehicle_stats';
+      allow write: if false;
     }
 
     // Exchange rate history — public read only (writes via daily cron job with Admin SDK)
