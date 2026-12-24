@@ -1,7 +1,7 @@
 {
   "key": "medics-labor",
   "label": "Medics Labor AG",
-  "generatedAt": "2026-12-24T11:09:27.608Z",
+  "generatedAt": "2026-12-24T22:50:40.544Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 2,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 4004,
-  "avgDurationMs": 4004,
+  "unchangedCount": 2,
+  "durationMs": 12831,
+  "avgDurationMs": 12831,
   "durationHistory": [
-    4004
+    12831
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "medics-labor-586233e3475e",
       "slug": "analista-biomedico-principale-clinico-immunologia-medics-labor-ag-bern",
@@ -37,7 +39,7 @@
       "url": "https://app.reflinejobs.io/1474/0156/pub/113/index.html",
       "source": "Medics Labor Dedicated Parser (Refline 1474)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:09:24.111Z",
+      "crawledAt": "2026-12-24T22:50:28.138Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -61,7 +63,7 @@
       "salarySource": "estimated",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T11:09:24.111Z",
+      "validThrough": "2027-02-21T22:50:28.138Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -84,7 +86,7 @@
       "url": "https://app.reflinejobs.io/1474/0150/pub/115/index.html",
       "source": "Medics Labor Dedicated Parser (Refline 1474)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:09:23.673Z",
+      "crawledAt": "2026-12-24T22:50:27.694Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -107,7 +109,7 @@
       "salarySource": "estimated",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T11:09:23.673Z",
+      "validThrough": "2027-03-18T22:50:27.694Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -118,7 +120,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
 }

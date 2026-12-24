@@ -1,7 +1,7 @@
 {
   "crawlerKey": "buergenstock-hotels",
-  "assembledAt": "2026-12-24T11:11:06.833Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-24T22:52:31.543Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
       "id": "buergenstock-hotels-6f0fc7cfde88",
@@ -34,7 +34,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1544/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:11:01.583Z",
+      "crawledAt": "2026-12-24T22:52:19.834Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -93,7 +93,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T11:11:01.583Z",
+      "validThrough": "2027-01-23T22:52:19.834Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -127,7 +127,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1563/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:11:00.549Z",
+      "crawledAt": "2026-12-24T22:52:18.807Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -192,7 +192,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T11:11:00.549Z",
+      "validThrough": "2027-01-23T22:52:18.807Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -227,7 +227,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1573/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:59.312Z",
+      "crawledAt": "2026-12-24T22:52:17.825Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -287,7 +287,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T11:10:59.312Z",
+      "validThrough": "2027-01-23T22:52:17.825Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -322,7 +322,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1557/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:58.582Z",
+      "crawledAt": "2026-12-24T22:52:16.793Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -384,7 +384,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T11:10:58.582Z",
+      "validThrough": "2027-01-23T22:52:16.793Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -419,7 +419,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1508/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:57.560Z",
+      "crawledAt": "2026-12-24T22:52:15.827Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -438,23 +438,23 @@
       "applyUrl": "https://recruitingapp-2850.umantis.com/Vacancies/1508/Application/CheckLogin/1",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "elektroinstallateur-efz-als-leiter-gebaudetechnik-100-m-w-i-buergenstock-hotels-obburgen"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "elektroinstallateur-efz-als-leiter-gebaudetechnik-100-m-w-i-buergenstock-hotels-obburgen"
-        ],
         "it": [
           "elektroinstallateur-efz-als-leiter-gebaudetechnik-100-m-w-i-buergenstock-hotels-obburgen"
         ],
         "en": [
           "elektroinstallateur-efz-als-leiter-gebaudetechnik-100-m-w-i-buergenstock-hotels-obburgen"
         ],
+        "de": [
+          "elektroinstallateur-efz-als-leiter-gebaudetechnik-100-m-w-i-buergenstock-hotels-obburgen"
+        ],
         "fr": [
           "elektroinstallateur-efz-als-leiter-gebaudetechnik-100-m-w-i-buergenstock-hotels-obburgen"
         ]
       },
-      "previousSlugs": [
-        "elektroinstallateur-efz-als-leiter-gebaudetechnik-100-m-w-i-buergenstock-hotels-obburgen"
-      ],
       "firstSeenAt": "2026-10-05T09:33:09.619Z",
       "salaryMin": 116000,
       "salaryMax": 164500,
@@ -482,7 +482,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T11:10:57.560Z",
+      "validThrough": "2027-01-23T22:52:15.827Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -516,7 +516,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1423/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:56.577Z",
+      "crawledAt": "2026-12-24T22:52:14.791Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -576,7 +576,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T11:10:56.577Z",
+      "validThrough": "2027-01-23T22:52:14.791Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -610,7 +610,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1588/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:55.559Z",
+      "crawledAt": "2026-12-24T22:52:13.805Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -629,11 +629,14 @@
       "applyUrl": "https://recruitingapp-2850.umantis.com/Vacancies/1588/Application/CheckLogin/1",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "floor-supervisor-100-w-m-i-buergenstock-hotels-obburgen",
+        "bodenbetreuer-100-w-m-i-burgenstock-hotels-ag-obburgen",
+        "superviseur-de-chambre-100-w-m-i-burgenstock-hotels-ag-obburgen",
+        "superviseur-de-chambre-100-w-m-i-burgenstock-hotels-ag-obburgen-f8c37c5b",
+        "floor-supervisor-100-w-m-i-burgenstock-hotels-ag-obburgen"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "floor-supervisor-100-w-m-i-buergenstock-hotels-obburgen",
-          "floor-supervisor-100-w-m-i-burgenstock-hotels-ag-obburgen"
-        ],
         "it": [
           "floor-supervisor-100-w-m-i-buergenstock-hotels-obburgen",
           "bodenbetreuer-100-w-m-i-burgenstock-hotels-ag-obburgen",
@@ -643,17 +646,14 @@
         "en": [
           "floor-supervisor-100-w-m-i-buergenstock-hotels-obburgen"
         ],
+        "de": [
+          "floor-supervisor-100-w-m-i-buergenstock-hotels-obburgen",
+          "floor-supervisor-100-w-m-i-burgenstock-hotels-ag-obburgen"
+        ],
         "fr": [
           "floor-supervisor-100-w-m-i-buergenstock-hotels-obburgen"
         ]
       },
-      "previousSlugs": [
-        "floor-supervisor-100-w-m-i-buergenstock-hotels-obburgen",
-        "bodenbetreuer-100-w-m-i-burgenstock-hotels-ag-obburgen",
-        "superviseur-de-chambre-100-w-m-i-burgenstock-hotels-ag-obburgen",
-        "superviseur-de-chambre-100-w-m-i-burgenstock-hotels-ag-obburgen-f8c37c5b",
-        "floor-supervisor-100-w-m-i-burgenstock-hotels-ag-obburgen"
-      ],
       "firstSeenAt": "2026-05-20T06:08:58.059Z",
       "salaryMin": 85500,
       "salaryMax": 121500,
@@ -681,7 +681,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T11:10:55.559Z",
+      "validThrough": "2027-01-23T22:52:13.805Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -710,12 +710,13 @@
         "de": "Eine Ikone der Schweizer Hotellerie und eine Legende seit der sensationellen Eröffnung im Jahr 1873. Gelegen auf dem Bürgenberg, einem 500 Meter hohen Felsvorsprung in der Zentralschweiz, zeichnet sich das Bürgenstock Resort Lake Lucerne durch gewagtes Design, bahnbrechende Nachhaltigkeit, atemberaubende Landschaften und modernste Freizeitangebote aus. Rund 700 Mitarbeitende aus 54 Nationen sorgen für exzellente Gastfreundschaft und bieten den perfekten Rahmen für Momente jenseits der Vorstellungskraft.\nDrei exklusive Hotels, das Bürgenstock Hotel & Alpine Spa (5* Superior) mit den beiden Übernachtungsmöglichkeiten The Contemporary und The Heritage, das Waldhotel by Bürgenstock (5* Superior) und die Taverne 1879 (3*) stehen den Gästen zur Verfügung. Jedes dieser Häuser versteht es, eine einzigartige Atmosphäre zu kreieren. Zwölf Restaurants, Lounges und Bars sind das Schaufenster für kulinarische Exzellenz; im preisgekrönten Bürgenstock Alpine Spa und Waldhotel Spa finden Gäste die ultimative Entspannung. Das Resort ist nicht nur eine Traumdestination für Reisende aus aller Welt, sondern auch ein Arbeitsplatz mit hervorragender Unternehmenskultur.\nDas Bürgenstock Resort erhielt das dritte Jahr in Folge die offizielle Zertifizierung als \"Great Place to Work\" der Schweiz – eine Auszeichnung, die das gesamte Team mit Stolz erfüllt.\nZur Verstärkung unseres Teams suchen wir ab Januar 2027 oder nach Vereinbarung eine/n:\n\nConference & Events Sales Manager 100% (w/m/i)\n\nIhr umfangreiches Hauptaufgabengebiet umfasst unter anderem:\n• Bearbeitung von Kundenanfragen, Erstellung von Angeboten und Verhandlung von Verträgen – sei es eine grosse Hochzeit, ein 2-Personen Meeting, ein Buy-out oder eine reine Gruppen-Zimmerbuchung\n• Bewertung von RFPs in Zusammenarbeit mit dem Revenue Management\n• Kundenberatung, kreative Angebots-/ Konzepterstellung ( inkl. Durchführung von Probeessen, Locationberatung & Besichtigungen )\n• Enge Zusammenarbeit mit dem proaktiven MICE Sales und Sales Team zur Steigerung der Lead-Conversion\n• Erstellung detaillierter BEOs\n• Durchführung von BEO Meetings und Gewährleistung einer optimalen bereichsübergreifenden Kommunikation für einen reibungslosen Veranstaltungsablauf\n• Sicherstellung eines exzellenten Kundenservices vor, während und nach den Veranstaltungen\n• Gewährleistung eines reibungslosen Veranstaltungsablaufs in Zusammenarbeit mit dem Bankett Operations- und den F&B Teams, sowie alle involvierten operativen Abteilungen\n• Mitverantwortung für die Weiterentwicklung der unterstellten Mitarbeitenden sowie, sowie aktive Mitwirkung an internen Abteilungsschulungen\n\nSie verfügen über eine abgeschlossene Berufsausbildung sowie Erfahrung in der gehobenen und internationalen Hotellerie und haben bereits fundierte F&B Kenntnisse sammeln können. Wir setzen sehr gutes know-how mit MS Office- und Hotelreservierungsprogrammen, Kommunikations- und Verhandlungsgeschick sowie lösungsorientiertes Verhalten, eine selbständige Arbeitsweise und Detailgenauigkeit voraus. Verantwortungs- und Organisationsbewusstsein genau wie ein sicheres, freundliches Auftreten, Freude am Umgang mit Menschen und sehr gute Sprachkenntnisse in Deutsch und Englisch zeichnen Sie aus. Wenn Sie bereits mit OPERA gearbeitet haben, ist dies ein grosses Plus. Sie denken und handeln vernetzt, sind kundenorientiert und erkennen Prioritäten von sich aus.",
         "fr": "Description\n\nUne icône de l’hôtellerie suisse et une légende depuis son ouverture sensationnelle en 1873. Situé sur le Bürgenberg, un éperon rocheux de 500 mètres de haut en Suisse centrale, le Bürgenstock Resort Lake Lucerne se distingue par son design audacieux, sa durabilité pionnière, ses paysages à couper le souffle et ses offres de loisirs ultramodernes. Environ 700 collaborateurs issus de 54 nations assurent une hospitalité exceptionnelle et offrent le cadre idéal pour des moments qui dépassent l’imagination.\n\nTrois hôtels exclusifs sont à la disposition des clients : le Bürgenstock Hotel & Alpine Spa (5* Superior), avec ses deux options d’hébergement The Contemporary et The Heritage, le Waldhotel by Bürgenstock (5* Superior) et la Taverne 1879 (3*). Chacun de ces établissements sait créer une atmosphère unique. Douze restaurants, salons et bars sont la vitrine de l’excellence culinaire ; au Bürgenstock Alpine Spa primé et au Waldhotel Spa, les clients trouvent la détente ultime. Le complexe n’est pas seulement une destination de rêve pour les voyageurs du monde entier, mais aussi un lieu de travail doté d’une excellente culture d’entreprise.\n\nLe Bürgenstock Resort a reçu pour la troisième année consécutive la certification officielle « Great Place to Work » de Suisse — une distinction qui remplit toute l’équipe de fierté.\n\nAfin de renforcer notre équipe, nous recherchons à partir de janvier 2027 ou à convenir :\n\nResponsable commercial des conférences et événements 100% (f/h/i)\n\nResponsabilités\n\nVotre vaste champ de responsabilités principales comprend notamment :\n\n- Traitement des demandes clients, élaboration d’offres et négociation de contrats – qu’il s’agisse d’un grand mariage, d’une réunion de 2 personnes, d’un buy-out ou d’une simple réservation de chambres pour un groupe\n- Évaluation des RFPs en collaboration avec le Revenue Management\n- Conseil aux clients, création d’offres/de concepts ( y compris organisation de dégustations, conseil sur le lieu & visites )\n- Collaboration étroite avec l’équipe proactive MICE Sales et l’équipe commerciale afin d’augmenter la conversion des leads\n- Élaboration de BEO détaillés\n- Organisation des réunions BEO et garantie d’une communication optimale entre les différents services pour assurer le bon déroulement des événements\n- Garantie d’un excellent service client avant, pendant et après les événements\n- Garantie du bon déroulement des événements en collaboration avec les équipes Banquet Operations et F&B, ainsi qu’avec tous les services opérationnels impliqués\n- Co-responsabilité du développement des collaborateurs placés sous votre responsabilité ainsi que, ainsi que participation active aux formations internes du département\n\nExigences\n\n- Vous disposez d’une formation professionnelle achevée ainsi que d’une expérience dans l’hôtellerie haut de gamme et internationale, et avez déjà pu acquérir de solides connaissances en F&B.\n- Nous exigeons une très bonne maîtrise de MS Office et des logiciels de réservation hôtelière, des compétences en communication et en négociation ainsi qu’une attitude orientée vers les solutions, une méthode de travail autonome et le souci du détail.\n- Vous vous distinguez par votre sens des responsabilités et de l’organisation, une présentation assurée et aimable, le plaisir du contact avec les gens ainsi qu’une très bonne connaissance de l’allemand et de l’anglais.\n- Si vous avez déjà travaillé avec OPERA, c’est un atout majeur.\n- Vous pensez et agissez de manière transversale, avez le sens du client et identifiez spontanément les priorités."
       },
+      "needsRetranslation": true,
       "location": "Obbürgen",
       "canton": "NW",
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1587/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:54.595Z",
+      "crawledAt": "2026-12-24T22:52:12.823Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -772,12 +773,10 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-29T11:10:54.595Z",
+      "validThrough": "2027-01-28T22:52:12.823Z",
       "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 3,
       "localeMismatchSuppressed": true,
-      "localeMismatchSuppressedLen": 3384,
-      "needsRetranslation": true
+      "localeMismatchSuppressedLen": 3384
     },
     {
       "id": "buergenstock-hotels-768152af70b0",
@@ -810,7 +809,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1552/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:53.570Z",
+      "crawledAt": "2026-12-24T22:52:11.835Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -880,7 +879,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T11:10:53.570Z",
+      "validThrough": "2027-01-23T22:52:11.835Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -914,7 +913,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1583/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:52.594Z",
+      "crawledAt": "2026-12-24T22:52:10.824Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -985,7 +984,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T11:10:52.594Z",
+      "validThrough": "2027-01-23T22:52:10.824Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1020,7 +1019,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/373/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:51.317Z",
+      "crawledAt": "2026-12-24T22:52:09.802Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -1177,7 +1176,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T11:10:51.317Z",
+      "validThrough": "2027-01-23T22:52:09.802Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1211,7 +1210,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1438/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:50.318Z",
+      "crawledAt": "2026-12-24T22:52:08.812Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -1261,12 +1260,17 @@
           "Capacité à travailler en équipe et à gérer des situations dynamiques"
         ]
       },
+      "previousSlugs": [
+        "assistant-restaurant-manager-100-w-m-i-buergenstock-hotels-obburgen",
+        "betriebsleiterin-100-w-m-i-burgenstock-hotels-ag-obburgen",
+        "assistant-restaurant-manager-100-w-m-i-burgenstock-hotels-ag-obburgen",
+        "ristorante-manager-100-f-m-i-burgenstock-hotels-ag-obburgen",
+        "restaurant-manager-100-w-m-i-buergenstock-hotels-obburgen",
+        "directeur-du-restaurant-100-f-m-i-burgenstock-hotels-ag-obburgen",
+        "assistant-restaurant-manager-100-w-m-i-burgenstock-collection-ch",
+        "assistant-restaurant-manager-lakeview-lounge-roomservice-100-w-m-i-buergenstock-hotels"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "betriebsleiterin-100-w-m-i-burgenstock-hotels-ag-obburgen",
-          "restaurant-manager-100-w-m-i-buergenstock-hotels-obburgen",
-          "assistant-restaurant-manager-lakeview-lounge-roomservice-100-w-m-i-buergenstock-hotels"
-        ],
         "it": [
           "assistant-restaurant-manager-100-w-m-i-buergenstock-hotels-obburgen",
           "ristorante-manager-100-f-m-i-burgenstock-hotels-ag-obburgen",
@@ -1280,6 +1284,11 @@
           "ristorante-manager-100-f-m-i-burgenstock-hotels-ag-obburgen",
           "assistant-restaurant-manager-lakeview-lounge-roomservice-100-w-m-i-buergenstock-hotels"
         ],
+        "de": [
+          "betriebsleiterin-100-w-m-i-burgenstock-hotels-ag-obburgen",
+          "restaurant-manager-100-w-m-i-buergenstock-hotels-obburgen",
+          "assistant-restaurant-manager-lakeview-lounge-roomservice-100-w-m-i-buergenstock-hotels"
+        ],
         "fr": [
           "assistant-restaurant-manager-100-w-m-i-buergenstock-hotels-obburgen",
           "assistant-restaurant-manager-100-w-m-i-burgenstock-hotels-ag-obburgen",
@@ -1288,16 +1297,6 @@
           "assistant-restaurant-manager-lakeview-lounge-roomservice-100-w-m-i-buergenstock-hotels"
         ]
       },
-      "previousSlugs": [
-        "assistant-restaurant-manager-100-w-m-i-buergenstock-hotels-obburgen",
-        "betriebsleiterin-100-w-m-i-burgenstock-hotels-ag-obburgen",
-        "assistant-restaurant-manager-100-w-m-i-burgenstock-hotels-ag-obburgen",
-        "ristorante-manager-100-f-m-i-burgenstock-hotels-ag-obburgen",
-        "restaurant-manager-100-w-m-i-buergenstock-hotels-obburgen",
-        "directeur-du-restaurant-100-f-m-i-burgenstock-hotels-ag-obburgen",
-        "assistant-restaurant-manager-100-w-m-i-burgenstock-collection-ch",
-        "assistant-restaurant-manager-lakeview-lounge-roomservice-100-w-m-i-buergenstock-hotels"
-      ],
       "firstSeenAt": "2026-05-20T06:08:55.301Z",
       "salaryMin": 85500,
       "salaryMax": 121500,
@@ -1325,7 +1324,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T11:10:50.318Z",
+      "validThrough": "2027-01-23T22:52:08.812Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1360,7 +1359,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1633/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:49.313Z",
+      "crawledAt": "2026-12-24T22:52:07.780Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -1420,7 +1419,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-18T11:10:49.313Z",
+      "validThrough": "2027-02-17T22:52:07.780Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1455,7 +1454,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1574/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:48.320Z",
+      "crawledAt": "2026-12-24T22:52:06.805Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -1512,7 +1511,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T11:10:48.320Z",
+      "validThrough": "2027-01-23T22:52:06.805Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1546,7 +1545,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1534/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:47.315Z",
+      "crawledAt": "2026-12-24T22:52:05.839Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -1624,7 +1623,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T11:10:47.315Z",
+      "validThrough": "2027-01-23T22:52:05.839Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1659,7 +1658,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1341/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:46.315Z",
+      "crawledAt": "2026-12-24T22:52:04.805Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -1713,7 +1712,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-22T11:10:46.315Z",
+      "validThrough": "2027-02-21T22:52:04.805Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1748,7 +1747,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1641/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:45.316Z",
+      "crawledAt": "2026-12-24T22:52:03.951Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -1767,23 +1766,23 @@
       "applyUrl": "https://recruitingapp-2850.umantis.com/Vacancies/1641/Application/CheckLogin/1",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "bar-manager-w-m-i-buergenstock-hotels-obburgen"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "bar-manager-w-m-i-buergenstock-hotels-obburgen"
-        ],
         "it": [
           "bar-manager-w-m-i-buergenstock-hotels-obburgen"
         ],
         "en": [
           "bar-manager-w-m-i-buergenstock-hotels-obburgen"
         ],
+        "de": [
+          "bar-manager-w-m-i-buergenstock-hotels-obburgen"
+        ],
         "fr": [
           "bar-manager-w-m-i-buergenstock-hotels-obburgen"
         ]
       },
-      "previousSlugs": [
-        "bar-manager-w-m-i-buergenstock-hotels-obburgen"
-      ],
       "firstSeenAt": "2026-11-27T21:38:36.037Z",
       "salaryMin": 85500,
       "salaryMax": 121500,
@@ -1811,7 +1810,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-26T11:10:45.316Z",
+      "validThrough": "2027-02-25T22:52:03.951Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1846,7 +1845,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1439/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:44.321Z",
+      "crawledAt": "2026-12-24T22:52:03.435Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -1900,7 +1899,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T11:10:44.321Z",
+      "validThrough": "2027-03-02T22:52:03.435Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1934,7 +1933,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1644/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:43.322Z",
+      "crawledAt": "2026-12-24T22:52:02.905Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -1991,7 +1990,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-08T11:10:43.322Z",
+      "validThrough": "2027-03-07T22:52:02.905Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2025,7 +2024,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1645/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:42.312Z",
+      "crawledAt": "2026-12-24T22:52:02.406Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -2091,7 +2090,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T11:10:42.312Z",
+      "validThrough": "2027-01-23T22:52:02.406Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2125,7 +2124,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1585/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:41.313Z",
+      "crawledAt": "2026-12-24T22:52:01.854Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -2171,7 +2170,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T11:10:41.313Z",
+      "validThrough": "2027-01-23T22:52:01.854Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2205,7 +2204,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1637/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:40.316Z",
+      "crawledAt": "2026-12-24T22:52:01.333Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -2259,7 +2258,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T11:10:40.316Z",
+      "validThrough": "2027-01-23T22:52:01.333Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2293,7 +2292,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1636/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:39.290Z",
+      "crawledAt": "2026-12-24T22:52:00.774Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -2347,7 +2346,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T11:10:39.290Z",
+      "validThrough": "2027-01-23T22:52:00.774Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2381,7 +2380,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1626/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:38.290Z",
+      "crawledAt": "2026-12-24T22:52:00.469Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -2443,7 +2442,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-08T11:10:38.290Z",
+      "validThrough": "2027-03-07T22:52:00.469Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2477,7 +2476,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1624/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:37.530Z",
+      "crawledAt": "2026-12-24T22:52:00.169Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -2537,7 +2536,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-08T11:10:37.530Z",
+      "validThrough": "2027-03-07T22:52:00.169Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2571,7 +2570,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1616/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:37.258Z",
+      "crawledAt": "2026-12-24T22:51:59.668Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -2628,7 +2627,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-08T11:10:37.258Z",
+      "validThrough": "2027-03-07T22:51:59.668Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2662,7 +2661,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1608/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:36.986Z",
+      "crawledAt": "2026-12-24T22:51:59.151Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -2722,7 +2721,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-08T11:10:36.986Z",
+      "validThrough": "2027-03-07T22:51:59.151Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2756,7 +2755,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1605/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:36.691Z",
+      "crawledAt": "2026-12-24T22:51:58.866Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -2816,7 +2815,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-08T11:10:36.691Z",
+      "validThrough": "2027-03-07T22:51:58.866Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2850,7 +2849,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1482/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:36.393Z",
+      "crawledAt": "2026-12-24T22:51:58.582Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -2932,7 +2931,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T11:10:36.393Z",
+      "validThrough": "2027-01-23T22:51:58.582Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2966,7 +2965,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1649/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:36.092Z",
+      "crawledAt": "2026-12-24T22:51:58.302Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -3023,7 +3022,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-09T11:10:36.092Z",
+      "validThrough": "2027-03-08T22:51:58.302Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3057,7 +3056,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1648/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:35.809Z",
+      "crawledAt": "2026-12-24T22:51:57.769Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -3117,7 +3116,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-09T11:10:35.809Z",
+      "validThrough": "2027-03-08T22:51:57.769Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3151,7 +3150,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1647/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:35.508Z",
+      "crawledAt": "2026-12-24T22:51:57.243Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -3208,7 +3207,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-09T11:10:35.508Z",
+      "validThrough": "2027-03-08T22:51:57.243Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3242,7 +3241,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1646/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:35.206Z",
+      "crawledAt": "2026-12-24T22:51:56.704Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -3302,7 +3301,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-09T11:10:35.206Z",
+      "validThrough": "2027-03-08T22:51:56.704Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3337,7 +3336,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/951/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:34.906Z",
+      "crawledAt": "2026-12-24T22:51:56.167Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -3397,7 +3396,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T11:10:34.906Z",
+      "validThrough": "2027-01-23T22:51:56.167Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3431,7 +3430,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1650/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:34.625Z",
+      "crawledAt": "2026-12-24T22:51:55.862Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -3488,7 +3487,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T11:10:34.625Z",
+      "validThrough": "2027-03-18T22:51:55.862Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3522,7 +3521,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1458/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:34.342Z",
+      "crawledAt": "2026-12-24T22:51:55.340Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -3582,7 +3581,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T11:10:34.342Z",
+      "validThrough": "2027-01-23T22:51:55.340Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3616,7 +3615,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1459/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:34.058Z",
+      "crawledAt": "2026-12-24T22:51:54.808Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -3676,7 +3675,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T11:10:34.058Z",
+      "validThrough": "2027-03-18T22:51:54.808Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3710,7 +3709,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1471/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:33.753Z",
+      "crawledAt": "2026-12-24T22:51:54.264Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -3770,7 +3769,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T11:10:33.753Z",
+      "validThrough": "2027-01-23T22:51:54.264Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3805,7 +3804,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1457/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:33.452Z",
+      "crawledAt": "2026-12-24T22:51:53.738Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -3861,7 +3860,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-24T11:10:33.452Z",
+      "validThrough": "2027-03-24T22:51:53.738Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3895,7 +3894,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1651/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:33.165Z",
+      "crawledAt": "2026-12-24T22:51:53.210Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -3952,7 +3951,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T11:10:33.165Z",
+      "validThrough": "2027-03-18T22:51:53.210Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3986,7 +3985,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1643/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:32.861Z",
+      "crawledAt": "2026-12-24T22:51:52.664Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -4043,7 +4042,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T11:10:32.861Z",
+      "validThrough": "2027-03-02T22:51:52.664Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4077,7 +4076,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1550/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:32.581Z",
+      "crawledAt": "2026-12-24T22:51:52.111Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -4137,7 +4136,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T11:10:32.581Z",
+      "validThrough": "2027-01-23T22:51:52.111Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4171,7 +4170,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1553/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:32.299Z",
+      "crawledAt": "2026-12-24T22:51:51.551Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -4231,7 +4230,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T11:10:32.299Z",
+      "validThrough": "2027-01-23T22:51:51.551Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4265,7 +4264,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1554/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:32.019Z",
+      "crawledAt": "2026-12-24T22:51:51.008Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -4325,7 +4324,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T11:10:32.019Z",
+      "validThrough": "2027-01-23T22:51:51.008Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4359,7 +4358,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1656/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:31.742Z",
+      "crawledAt": "2026-12-24T22:51:50.459Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -4405,7 +4404,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-22T11:10:31.742Z",
+      "validThrough": "2027-03-21T22:51:50.459Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4440,7 +4439,7 @@
       "url": "https://recruitingapp-2850.umantis.com/Vacancies/1589/Description/1",
       "source": "Bürgenstock Hotels AG Dedicated Parser (Umantis listing tenant 2850)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:10:31.409Z",
+      "crawledAt": "2026-12-24T22:51:49.863Z",
       "addressLocality": "Obbürgen",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -4500,7 +4499,7 @@
       },
       "streetAddress": "Bürgenstock 17",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-23T11:10:31.409Z",
+      "validThrough": "2027-01-23T22:51:49.863Z",
       "validThroughSource": "last-observed-window"
     }
   ]

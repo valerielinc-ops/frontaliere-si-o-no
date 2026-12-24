@@ -1,7 +1,7 @@
 {
   "key": "strabag",
   "label": "STRABAG AG",
-  "generatedAt": "2026-12-24T11:09:21.707Z",
+  "generatedAt": "2026-12-24T22:50:25.405Z",
   "total": 14,
   "discovered": null,
   "parsed": 14,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 14,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 25565,
-  "avgDurationMs": 25565,
+  "unchangedCount": 14,
+  "durationMs": 23630,
+  "avgDurationMs": 23630,
   "durationHistory": [
-    25565
+    23630
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "strabag-1244fa4df9b6",
       "slug": "responsabile-del-magazzino-edile-e-sostituto-a-del-responsabile-della-pianificazione-strabag-bmti-gmbh-lindau",
@@ -37,7 +39,7 @@
       "url": "https://www.jobs.ch/de/stellenangebote/detail/fdd49b8c-1b58-451d-ba44-56eed0c27f90/",
       "source": "STRABAG AG Dedicated Parser (jobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:09:07.839Z",
+      "crawledAt": "2026-12-24T22:50:13.360Z",
       "addressLocality": "Lindau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -60,7 +62,7 @@
       "salaryMax": 202000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T11:09:07.839Z",
+      "validThrough": "2027-02-24T22:50:13.360Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -82,7 +84,7 @@
       "url": "https://www.jobs.ch/de/stellenangebote/detail/299b100d-312b-47ed-b467-c367dbd0caa4/",
       "source": "STRABAG AG Dedicated Parser (jobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:09:06.241Z",
+      "crawledAt": "2026-12-24T22:50:12.838Z",
       "addressLocality": "Sedrun GR",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -105,7 +107,7 @@
       "salaryMax": 97000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-05T11:09:06.241Z",
+      "validThrough": "2027-03-04T22:50:12.838Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -128,7 +130,7 @@
       "url": "https://www.jobs.ch/de/stellenangebote/detail/442a9f7b-1038-4da7-af03-d679102fe7ff/",
       "source": "STRABAG AG Dedicated Parser (jobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:09:05.189Z",
+      "crawledAt": "2026-12-24T22:50:12.271Z",
       "addressLocality": "CH-4600 Olten",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -151,7 +153,7 @@
       "salaryMax": 131000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T11:09:05.189Z",
+      "validThrough": "2027-02-23T22:50:12.271Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -174,7 +176,7 @@
       "url": "https://www.jobs.ch/de/stellenangebote/detail/7312414a-efff-4276-a9e0-f50393fabebd/",
       "source": "STRABAG AG Dedicated Parser (jobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:09:04.576Z",
+      "crawledAt": "2026-12-24T22:50:11.625Z",
       "addressLocality": "CH-8340 Lindau (bei Effretikon)",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -197,7 +199,7 @@
       "salaryMax": 113500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T11:09:04.576Z",
+      "validThrough": "2027-02-23T22:50:11.625Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -220,7 +222,7 @@
       "url": "https://www.jobs.ch/de/stellenangebote/detail/009a119b-a523-4031-8be9-a1731de9abd2/",
       "source": "STRABAG AG Dedicated Parser (jobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:09:04.049Z",
+      "crawledAt": "2026-12-24T22:50:10.954Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -257,7 +259,7 @@
         "checkedAt": "2026-11-09T15:43:34.452Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-28T11:09:04.049Z",
+      "validThrough": "2027-02-28T22:50:10.954Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -280,7 +282,7 @@
       "url": "https://www.jobs.ch/de/stellenangebote/detail/57f45f40-48aa-47ee-877c-a4b699d1e3b5/",
       "source": "STRABAG AG Dedicated Parser (jobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:09:03.331Z",
+      "crawledAt": "2026-12-24T22:50:10.296Z",
       "addressLocality": "Rothenburg LU",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -302,7 +304,7 @@
       "salaryMax": 101500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T11:09:03.331Z",
+      "validThrough": "2027-03-01T22:50:10.296Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -325,7 +327,7 @@
       "url": "https://www.jobs.ch/de/stellenangebote/detail/1328ff2e-000a-452e-a592-0b352d6997b7/",
       "source": "STRABAG AG Dedicated Parser (jobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:09:02.434Z",
+      "crawledAt": "2026-12-24T22:50:09.541Z",
       "addressLocality": "Thusis",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -348,7 +350,7 @@
       "salaryMax": 97000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T11:09:02.434Z",
+      "validThrough": "2027-03-04T22:50:09.541Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -371,7 +373,7 @@
       "url": "https://www.jobs.ch/de/stellenangebote/detail/1125c946-8a20-4f4c-86be-94df93e5cec8/",
       "source": "STRABAG AG Dedicated Parser (jobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:09:01.864Z",
+      "crawledAt": "2026-12-24T22:50:09.061Z",
       "addressLocality": "Disentis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -394,7 +396,7 @@
       "salaryMax": 113500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T11:09:01.864Z",
+      "validThrough": "2027-03-04T22:50:09.061Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -416,7 +418,7 @@
       "url": "https://www.jobs.ch/de/stellenangebote/detail/4c9cda5c-d1b2-4512-a704-7671823a8ef0/",
       "source": "STRABAG AG Dedicated Parser (jobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:09:00.480Z",
+      "crawledAt": "2026-12-24T22:50:08.581Z",
       "addressLocality": "Disentis/Sedrun",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -439,7 +441,7 @@
       "salaryMax": 113500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T11:09:00.480Z",
+      "validThrough": "2027-03-04T22:50:08.581Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -462,7 +464,7 @@
       "url": "https://www.jobs.ch/de/stellenangebote/detail/8fe853cd-38c6-4e26-8bf4-b55dd3a3b309/",
       "source": "STRABAG AG Dedicated Parser (jobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:59.738Z",
+      "crawledAt": "2026-12-24T22:50:07.717Z",
       "addressLocality": "Disentis",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -485,7 +487,7 @@
       "salaryMax": 116000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-11T11:08:59.738Z",
+      "validThrough": "2027-03-11T22:50:07.717Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -507,7 +509,7 @@
       "url": "https://www.jobs.ch/de/stellenangebote/detail/fb37dddf-4513-459b-ac38-25e5efc729df/",
       "source": "STRABAG AG Dedicated Parser (jobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:59.066Z",
+      "crawledAt": "2026-12-24T22:50:06.834Z",
       "addressLocality": "Schlieren",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -544,7 +546,7 @@
         "checkedAt": "2026-11-09T15:43:34.452Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T11:08:59.066Z",
+      "validThrough": "2027-03-15T22:50:06.834Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -567,7 +569,7 @@
       "url": "https://www.jobs.ch/de/stellenangebote/detail/23c13b84-9de1-4dee-8042-934a94356ad6/",
       "source": "STRABAG AG Dedicated Parser (jobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:58.510Z",
+      "crawledAt": "2026-12-24T22:50:06.028Z",
       "addressLocality": "Lindau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -590,7 +592,7 @@
       "salaryMax": 113500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T11:08:58.510Z",
+      "validThrough": "2027-03-15T22:50:06.028Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -613,7 +615,7 @@
       "url": "https://www.jobs.ch/de/stellenangebote/detail/a6dcc685-a73b-4ef7-b018-61ca875f6f4f/",
       "source": "STRABAG AG Dedicated Parser (jobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:57.932Z",
+      "crawledAt": "2026-12-24T22:50:05.264Z",
       "addressLocality": "Beringen",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -636,7 +638,7 @@
       "salaryMax": 97000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T11:08:57.932Z",
+      "validThrough": "2027-03-15T22:50:05.264Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -659,7 +661,7 @@
       "url": "https://www.jobs.ch/de/stellenangebote/detail/3fc7bf8f-730d-4f80-aa6b-017b7fdf84d5/",
       "source": "STRABAG AG Dedicated Parser (jobs.ch)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:08:57.272Z",
+      "crawledAt": "2026-12-24T22:50:03.723Z",
       "addressLocality": "Thusis",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -682,7 +684,7 @@
       "salaryMax": 90000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T11:08:57.272Z",
+      "validThrough": "2027-03-18T22:50:03.723Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -693,7 +695,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
 }
