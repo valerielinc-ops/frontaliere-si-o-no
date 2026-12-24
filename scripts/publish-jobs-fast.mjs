@@ -23,10 +23,17 @@ import {
   offerHoldFingerprint,
   readFastPublishOfferHolds,
   readFastPublishPendingHubs,
+  recordFastPublishAdoptionMisses,
   settleRefreshedDeadlines,
   updateFastPublishOfferHolds,
   updateFastPublishPendingHubs,
 } from "./lib/jobs-fast-publish-state.mjs";
+import {
+  liveAdoptionMode,
+  runLiveAdoption,
+  selectAdoptionCandidates,
+} from "./lib/jobs-fast-adopt.mjs";
+import { decideFastLaneRelaunch } from "./lib/jobs-fast-relaunch.mjs";
 import {
   createOfferDefects,
   MAX_DAILY_RETRIES_PER_RUN,
@@ -1046,6 +1053,12 @@ export function normalizeJobHtmlForParity(live, rendered, expectedRelatedHrefs) 
     rendered: (relatedMatchesPlan ? edgeRendered.replace(RELATED_JOB_SECTION, "") : edgeRendered).replace(RELATED_ARTICLE_SECTION, ""),
     relatedMatchesPlan,
   };
+}
+
+/** The page served is the page this lane renders: same criterion as the dry-run parity check. */
+export function isSameFastJobPage(live, rendered, expectedRelatedHrefs) {
+  const comparison = normalizeJobHtmlForParity(live, rendered, expectedRelatedHrefs);
+  return comparison.relatedMatchesPlan && comparison.live === comparison.rendered;
 }
 
 async function verifyDryRunParity(receipt, batchIds, liveEligibleSample, offloadedDist, tempDir) {
@@ -2520,6 +2533,13 @@ export async function runJobsFastPublish({
       });
     },
   });
+  const adoptionMode = liveAdoptionMode(process.env, { dryRun });
+  const adoptionCandidates = adoptionMode.enabled
+    ? selectAdoptionCandidates(ready, {
+        excludeIds: new Set(candidates.map((candidate) => candidate.id)),
+        pathsForId: (id) => (discoveredPagePlan.pagesById.get(id) || []).map((page) => page.path),
+      })
+    : [];
   const batchIds = candidates.map((candidate) => candidate.id);
   const expectedPagePlan = buildFastLaneExpectedPagePlan(
     validJobs,
@@ -2531,17 +2551,21 @@ export async function runJobsFastPublish({
   const liveJobsSitemapBeforeRender = await fetchLiveText(
     `${BASE_URL}/sitemap-jobs.xml`,
   );
+  const listedJobsXml = await loadLiveListedJobsXml(liveJobsSitemapBeforeRender);
   const liveVisibleIds = buildFastLaneHubVisibleJobIdsByLocale(
-    validJobs, [], await loadLiveListedJobsXml(liveJobsSitemapBeforeRender), pagePlanHelpers,
+    validJobs, [], listedJobsXml, pagePlanHelpers,
   );
   validJobs.length = 0;
   const employerSlugs = [
     ...new Set(
-      candidates
-        .filter(
+      [
+        ...candidates.filter(
           (candidate) =>
             (expectedPagePlan.pagesById.get(candidate.id) || []).length > 0,
-        )
+        ),
+        // Their pages must render as a publish would, employer link included.
+        ...adoptionCandidates,
+      ]
         .map(({ job }) =>
           companyProfile.canonicalCompanyProfileSlug(
             job.company || "",
@@ -2662,6 +2686,71 @@ export async function runJobsFastPublish({
     if (!dryRun && !sitemapOnly && candidates.length === 0)
       return { outcome: "assets-deferred", offers: 0, pages: 0 };
 
+    // Offers the full deploy already serves leave the queue without a publish.
+    // Never fails the run: the batch does not depend on it.
+    const adoptLivePages = async () => {
+      try {
+        const adoption = await runLiveAdoption({
+          ...adoptionMode,
+          candidates: adoptionCandidates,
+          markAdopted: (records) => markFastPublishJobsPublished(records, { adoptedAtMs: Date.now() }),
+          recordMisses: recordFastPublishAdoptionMisses,
+          render: async (offers) => {
+            const ids = offers.map(({ id }) => id);
+            const adoptDist = path.join(tempDir, "adopt-dist");
+            const adoptReceiptFile = path.join(tempDir, "adopt-receipt.json");
+            fs.mkdirSync(adoptDist, { recursive: true });
+            process.env.JOBS_FAST_DIST_DIR = adoptDist;
+            process.env.JOBS_FAST_RESULT_FILE = adoptReceiptFile;
+            await jobsSeoPagesPlugin(rootDir, {
+              activeJobIds: ids,
+              fastLaneVisibleJobIdsByLocale: Object.fromEntries(LOCALES.map((locale) => [
+                locale, [...new Set([...liveVisibleIds[locale], ...ids])].sort(),
+              ])),
+              fastLaneDistDir: adoptDist,
+              fastLane: true,
+              fastLaneSitemapOnly: false,
+              fastLaneRetryHubs: [],
+              fastLaneResultFile: adoptReceiptFile,
+            }).closeBundle();
+            const rendered = JSON.parse(fs.readFileSync(adoptReceiptFile, "utf8"));
+            const eligible = getJobSitemapAllowlist();
+            if (!eligible) throw new Error("the renderer published no sitemap allowlist");
+            const offloaded = prepareOffloadedPages(rootDir, rendered.pages, adoptDist, path.join(tempDir, "adopt-stage"));
+            const listed = extractSitemapUrls(listedJobsXml);
+            const pagesById = Map.groupBy(rendered.pages, ({ id }) => id);
+            return {
+              // All the pages a publish would write, or none.
+              pagesForId: (id) => {
+                const pages = pagesById.get(id) || [];
+                return pages.length === (discoveredPagePlan.pagesById.get(id) || []).length ? pages : [];
+              },
+              readPage: async (route) => {
+                const response = await fetch(`${BASE_URL}${route}`, {
+                  redirect: "manual",
+                  signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+                  headers: buildFastLaneRequestHeaders("text/html"),
+                });
+                if (response.status === 200) return { status: 200, html: await response.text() };
+                await response.body?.cancel();
+                return { status: response.status };
+              },
+              samePage: (live, page) => isSameFastJobPage(
+                live,
+                fs.readFileSync(routeToDistFile(offloaded, page.path), "utf8"),
+                page.relatedHrefs,
+              ),
+              isListed: (route) => !eligible.has(`${BASE_URL}${route}`) || listed.has(`${BASE_URL}${route}`),
+            };
+          },
+        });
+        return adoption?.recorded || 0;
+      } catch (error) {
+        console.warn(`[jobs-fast] adoption pass failed: ${error?.message || error}`);
+        return 0;
+      }
+    };
+
     let scopePlan;
     const prepareSitemaps = async (liveXml) => {
       const payload = await prepareSitemapUpdates(
@@ -2733,6 +2822,7 @@ export async function runJobsFastPublish({
       scopePlan = buildScopePlan(receipt, slugToSection, distDir, tempDir);
       await prepareHubUpdates();
       stampScopePages();
+      await adoptLivePages();
       await verifyDryRunParity(receipt, actualBatchIds, paritySample, offloadedDist, tempDir);
       console.log(
         `[jobs-fast] dry_run=true delta_candidates=${discoveredCount} selected_offers=${actualBatchIds.filter((id) => !deferredIds.has(id)).length} parity_sample=${paritySample ? 1 : 0} pages=${outputPageCount} published=0 state_written=0 flag=${flagEnabled ? "on" : "off"}`,
@@ -2758,6 +2848,7 @@ export async function runJobsFastPublish({
     }
     if (!admission.leaseSet) return { outcome: "writer-busy", offers: 0, pages: 0 };
     const leaseSet = admission.leaseSet;
+    let published;
     const heartbeat = startLeaseHeartbeat(leaseSet);
     try {
       retainSitemapPathsAndPruneLinks(admission.receipt, admission.deferredIds);
@@ -2913,12 +3004,15 @@ export async function runJobsFastPublish({
       console.log(
         `[jobs-fast] published offers=${stateRecords.length} detail_pages=${receipt.pages.length} updated_hubs=${verifiedHubs.length} pending_hubs=${allHubUpdates.length - verifiedHubs.length} sitemap_files=${sitemapPayload.updates.size} total_pages=${outputPageCount} crawl_to_live_avg_ms=${averageCrawlToLiveMs} crawl_to_live_max_ms=${maxCrawlToLiveMs} crawl_timestamps=${crawlToLiveSamples.length}/${stateRecords.length} latency_ms=${Date.now() - startedAt} recent_new=${publishedSplit.recentNew} backlog=${publishedSplit.backlog}`,
       );
-      return {
+      published = {
         outcome: "published",
         blockedRemovals: sitemapPayload.blockedRemovals,
         liveVerifiedOffers: stateRecords.filter(({ paths }) => paths.length > 0).length,
         offers: stateRecords.length,
         pages: outputPageCount,
+        // Deadline refreshes alone are no reason to start another run.
+        queuedRemaining: ready.filter(({ id, deadlineRefresh }) =>
+          !deadlineRefresh && !publishedIds.has(id)).length,
       };
     } finally {
       try {
@@ -2927,6 +3021,9 @@ export async function runJobsFastPublish({
         await releaseShardWriterLeases(leaseSet);
       }
     }
+    // After the leases: reading live pages must not hold the shard writers.
+    published.queuedRemaining -= await adoptLivePages();
+    return published;
   } finally {
     delete process.env.JOBS_FAST_DIST_DIR;
     delete process.env.JOBS_FAST_RESULT_FILE;
@@ -2946,10 +3043,12 @@ if (
 ) {
   runJobsFastPublish(parseArgs(process.argv.slice(2)))
     .then((result) => {
+      const relaunch = decideFastLaneRelaunch(result, process.env);
+      console.log(`[jobs-fast] relaunch=${relaunch.relaunch} reason=${relaunch.reason} depth=${relaunch.depth}`);
       if (process.env.GITHUB_OUTPUT)
         fs.appendFileSync(
           process.env.GITHUB_OUTPUT,
-          `outcome=${result.outcome}\nlive_verified_offers=${result.liveVerifiedOffers || 0}\nblocked_sitemap_removals=${result.blockedRemovals ?? ''}\n`,
+          `outcome=${result.outcome}\nlive_verified_offers=${result.liveVerifiedOffers || 0}\nblocked_sitemap_removals=${result.blockedRemovals ?? ''}\nrelaunch_depth=${relaunch.relaunch ? relaunch.depth : ''}\n`,
         );
       process.stdout.write(`[jobs-fast] result=${JSON.stringify(result)}\n`);
     })

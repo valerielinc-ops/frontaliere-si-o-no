@@ -195,6 +195,8 @@ describe('RC_TO_ENV keeps site-only Remote Config parameters on the site side', 
     expect([...SITE_ONLY_RC_KEYS]).toEqual([
       'ASTRA_ROAD_EVENTS_SHADOW_ENABLED',
       'JOBS_FAST_PUBLISH_ENABLED',
+      'JOBS_FAST_ADOPT_LIVE_ENABLED',
+      'JOBS_FAST_RELAUNCH_ENABLED',
       'PROSPECTOR_OVERTURE_INDEX_ENABLED',
       'NEWSLETTER_SECRET',
       'NEWSLETTER_FROM',
