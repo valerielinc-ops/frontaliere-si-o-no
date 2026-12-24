@@ -56174,17 +56174,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-vivere-a-trasquera-e-lavorare-in-ticino-da-frontaliere': {
-    title: 'Vivere a Trasquera, lavorare in Ticino: collegamenti e costo della vita',
-    description: 'La regione di Trasquera offre una qualità della vita elevata e un ambiente naturale unico.',
+    title: 'Vivere a Trasquera, lavorare in Ticino: guida frontaliere',
+    description: 'Trasquera e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, trasquera, lavorare, collegamenti',
-    ogTitle: 'Vivere a Trasquera e lavorare in Ticino da frontaliere',
-    ogDescription: 'La regione di Trasquera offre una qualità della vita elevata e un ambiente naturale unico.',
+    ogTitle: 'Vivere a Trasquera, lavorare in Ticino: guida frontaliere',
+    ogDescription: 'Trasquera e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     canonicalPath: '/articoli-frontaliere/vivere-a-trasquera-e-lavorare-in-ticino-da-frontaliere',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Vivere a Trasquera, lavorare in Ticino: collegamenti e costo della vita",
-"description": "La regione di Trasquera offre una qualità della vita elevata e un ambiente naturale unico.",
+      "headline": "Vivere a Trasquera, lavorare in Ticino: guida frontaliere",
+"description": "Trasquera e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -62853,16 +62853,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-trasferirsi-a-germignaga-da-frontaliere-pro-e-contro': {
     title: 'Trasferirsi a Germignaga da frontaliere: pro e contro',
-    description: 'Imposta alla fonte e nuove regole per i frontalieri. Dati aggiornati 2026 per frontalieri in Ticino.',
+    description: 'Germignaga e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     keywords: 'frontalieri, ticino, svizzera, italia, trasferirsi, germignaga, contro, imposta',
     ogTitle: 'Trasferirsi a Germignaga da frontaliere: pro e contro',
-    ogDescription: 'Imposta alla fonte e nuove regole per i frontalieri.',
+    ogDescription: 'Germignaga e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     canonicalPath: '/articoli-frontaliere/trasferirsi-a-germignaga-da-frontaliere-pro-e-contro',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Trasferirsi a Germignaga da frontaliere: pro e contro",
-      "description": "Imposta alla fonte e nuove regole per i frontalieri. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "description": "Germignaga e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -62969,17 +62969,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-trasferirsi-tronzano-lago-maggiore-frontaliere': {
-    title: 'trasferirsi a Tronzano Lago Maggiore da frontaliere pro e contro',
-    description: 'Impostazione fiscale, nuovo accordo frontalieri, doppia imposizione. Dati aggiornati 2026 per frontalieri in Ticino.',
+    title: 'Trasferirsi a Tronzano Lago Maggiore da frontaliere: pro e contro',
+    description: 'Tronzano Lago Maggiore e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     keywords: 'frontalieri, ticino, svizzera, italia, trasferirsi, tronzano, lago, maggiore',
-    ogTitle: 'trasferirsi a Tronzano Lago Maggiore da frontaliere pro e contro',
-    ogDescription: 'Impostazione fiscale, nuovo accordo frontalieri, doppia imposizione.',
+    ogTitle: 'Trasferirsi a Tronzano Lago Maggiore da frontaliere: pro e contro',
+    ogDescription: 'Tronzano Lago Maggiore e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     canonicalPath: '/articoli-frontaliere/trasferirsi-tronzano-lago-maggiore-frontaliere',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "trasferirsi a Tronzano Lago Maggiore da frontaliere pro e contro",
-      "description": "Impostazione fiscale, nuovo accordo frontalieri, doppia imposizione. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "headline": "Trasferirsi a Tronzano Lago Maggiore da frontaliere: pro e contro",
+      "description": "Tronzano Lago Maggiore e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -63817,17 +63817,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-vivere-campodolcino-lavorare-grigioni-da-frontaliere': {
-    title: 'Vivere a Campodolcino, lavorare in Grigioni: collegamenti e costo della vita',
-    description: 'Gli ultimi aggiornamenti sugli spostamenti e le agevolazioni per i frontalieri in Svizzera. Dati aggiornati 2026 per frontalieri in Ticino.',
+    title: 'Vivere a Campodolcino, lavorare nei Grigioni: guida frontaliere',
+    description: 'Campodolcino e lavoro nei Grigioni: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, campodolcino, lavorare, grigioni',
-    ogTitle: 'Vivere a Campodolcino e lavorare in Grigioni da frontaliere: collegamenti, tempi di percorrenza, costo della vita, zone consigliate.',
-    ogDescription: 'Gli ultimi aggiornamenti sugli spostamenti e le agevolazioni per i frontalieri in Svizzera.',
+    ogTitle: 'Vivere a Campodolcino, lavorare nei Grigioni: guida frontaliere',
+    ogDescription: 'Campodolcino e lavoro nei Grigioni: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     canonicalPath: '/articoli-frontaliere/vivere-campodolcino-lavorare-grigioni-da-frontaliere',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Vivere a Campodolcino, lavorare in Grigioni: collegamenti e costo della vita",
-      "description": "Gli ultimi aggiornamenti sugli spostamenti e le agevolazioni per i frontalieri in Svizzera. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "headline": "Vivere a Campodolcino, lavorare nei Grigioni: guida frontaliere",
+      "description": "Campodolcino e lavoro nei Grigioni: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -64091,16 +64091,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-trasferirsi-a-villa-di-tirano-da-frontaliere-pro-e-contro': {
     title: 'Trasferirsi a Villa di Tirano da frontaliere: pro e contro',
-    description: 'Ecco cosa sapere sui vantaggi e svantaggi di trasferirsi a Villa di Tirano come frontaliere. Dati aggiornati 2026 per frontalieri in Ticino.',
+    description: 'Villa di Tirano e lavoro nei Grigioni: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     keywords: 'frontalieri, ticino, svizzera, italia, trasferirsi, villa, tirano, contro',
     ogTitle: 'Trasferirsi a Villa di Tirano da frontaliere: pro e contro',
-    ogDescription: 'Ecco cosa sapere sui vantaggi e svantaggi di trasferirsi a Villa di Tirano come frontaliere.',
+    ogDescription: 'Villa di Tirano e lavoro nei Grigioni: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     canonicalPath: '/articoli-frontaliere/trasferirsi-a-villa-di-tirano-da-frontaliere-pro-e-contro',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Trasferirsi a Villa di Tirano da frontaliere: pro e contro",
-      "description": "Ecco cosa sapere sui vantaggi e svantaggi di trasferirsi a Villa di Tirano come frontaliere. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "description": "Villa di Tirano e lavoro nei Grigioni: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -73711,16 +73711,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-vivere-comabbio-lavorare-ticino-frontaliere': {
     title: 'Vivere a Comabbio e lavorare in Ticino da frontaliere: cosa deve sapere e fare',
-    description: 'Il frontaliere deve sapere le nuove regole per la dichiarazione dei redditi e le imposte introdotte dal Nuovo Accordo Frontalieri. Dati aggiornati 2026.',
+    description: 'Comabbio e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, comabbio, lavorare, cosa',
     ogTitle: 'Vivere a Comabbio e lavorare in Ticino da frontaliere: cosa deve sapere e fare',
-    ogDescription: 'Il frontaliere deve sapere le nuove regole per la dichiarazione dei redditi e le imposte introdotte dal Nuovo Accordo Frontalieri.',
+    ogDescription: 'Comabbio e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     canonicalPath: '/articoli-frontaliere/vivere-comabbio-lavorare-ticino-frontaliere',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Vivere a Comabbio e lavorare in Ticino da frontaliere: cosa deve sapere e fare",
-      "description": "Il frontaliere deve sapere le nuove regole per la dichiarazione dei redditi e le imposte introdotte dal Nuovo Accordo Frontalieri. Dati aggiornati 2026.",
+      "description": "Comabbio e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -77966,16 +77966,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-vivere-prato-allo-lavorare-grigioni': {
     title: 'Vivere a Prato Allo Stelvio e lavorare in Grigioni',
-    description: 'Guida completa per frontalieri tra Italia e Svizzera: regimi fiscali, permessi, tassazione, AVS, LAMal, costi della vita e procedure prima di trasferirsi.',
+    description: 'Prato allo Stelvio e lavoro nei Grigioni: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, prato, allo, stelvio',
     ogTitle: 'Vivere a Prato Allo Stelvio e lavorare in Grigioni',
-    ogDescription: 'Scopri come funziona il regime frontaliere per chi vive a Prato Allo Stelvio e lavora nei Grigioni svizzeri. Tassazione, permessi, AVS, LAMal, costi della vita e tutto ciò che serve sapere prima di trasferirsi.',
+    ogDescription: 'Prato allo Stelvio e lavoro nei Grigioni: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     canonicalPath: '/articoli-frontaliere/vivere-prato-allo-lavorare-grigioni',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Vivere a Prato Allo Stelvio e lavorare in Grigioni",
-      "description": "Guida completa per frontalieri tra Italia e Svizzera: regimi fiscali, permessi, tassazione, AVS, LAMal, costi della vita e procedure prima di trasferirsi.",
+      "description": "Prato allo Stelvio e lavoro nei Grigioni: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -78512,16 +78512,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-vilminore-scalve-grigioni-frontaliere': {
     title: 'Vivere a Vilminore e lavorare in Grigioni: guida frontaliere',
-    description: 'Permesso G, tassazione, AVS e LAMal: guida completa per il frontaliere tra Vilminore di Scalve e Grigioni. Documenti, ristorni e procedura di avvio.',
+    description: 'Vilminore di Scalve e lavoro nei Grigioni: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, vilminore, lavorare, grigioni',
     ogTitle: 'Vivere a Vilminore e lavorare in Grigioni: guida frontaliere',
-    ogDescription: 'Scopri come funziona il trasferimento da Vilminore di Scalve per lavorare in Grigioni: permesso G, tassazione CH-IT, AVS/LPP, LAMal, ristorni fiscali e procedura di avvio. Tutti i dettagli per il frontaliere.',
+    ogDescription: 'Vilminore di Scalve e lavoro nei Grigioni: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     canonicalPath: '/articoli-frontaliere/vilminore-scalve-grigioni-frontaliere',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Vivere a Vilminore e lavorare in Grigioni: guida frontaliere",
-      "description": "Permesso G, tassazione, AVS e LAMal: guida completa per il frontaliere tra Vilminore di Scalve e Grigioni. Documenti, ristorni e procedura di avvio.",
+      "description": "Vilminore di Scalve e lavoro nei Grigioni: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -78741,16 +78741,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-vivere-verrayes-lavorare-vallese-frontaliere': {
     title: 'Vivere a Verrayes e lavorare in Vallese da frontaliere',
-    description: 'Scopri come vivere a Verrayes e lavorare in Vallese da frontaliere. Informazioni su collegamenti, costo della vita, tasse e il Nuovo Accordo Fiscale.',
+    description: 'Verrayes e lavoro in Vallese: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, verrayes, lavorare, vallese',
     ogTitle: 'Vivere a Verrayes e lavorare in Vallese da frontaliere',
-    ogDescription: 'Pianifichi un trasferimento a Verrayes per lavorare in Vallese? Questa guida completa analizza collegamenti, costo della vita, fiscalità secondo il nuovo accordo e aspetti pratici per i frontalieri.',
+    ogDescription: 'Verrayes e lavoro in Vallese: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     canonicalPath: '/articoli-frontaliere/vivere-verrayes-lavorare-vallese-frontaliere',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Vivere a Verrayes e lavorare in Vallese da frontaliere",
-      "description": "Scopri come vivere a Verrayes e lavorare in Vallese da frontaliere. Informazioni su collegamenti, costo della vita, tasse e il Nuovo Accordo Fiscale.",
+      "description": "Verrayes e lavoro in Vallese: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -81188,16 +81188,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-cirimido-frontaliere-ticino-lavoro': {
     title: 'Vivere a Cirimido, lavorare in Ticino: guida frontaliere',
-    description: 'Trasferirsi a Cirimido e lavorare in Ticino da frontaliere: guida completa su Permesso G, imposta alla fonte, AVS/LPP, costi della vita, valichi di confine.',
+    description: 'Cirimido e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, cirimido, lavorare, scopri',
     ogTitle: 'Vivere a Cirimido: guida frontaliere per Ticino',
-    ogDescription: 'Scopri come vivere a Cirimido (Lombardia) e lavorare in Ticino da frontaliere: Permesso G obbligatorio, imposta alla fonte in Svizzera, AVS/LPP, LAMal, tempi ai valichi di Brogeda e Gaggiolo, confronto costi Italia-Svizzera, vantaggi economici.',
+    ogDescription: 'Cirimido e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     canonicalPath: '/articoli-frontaliere/cirimido-frontaliere-ticino-lavoro',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Vivere a Cirimido, lavorare in Ticino: guida frontaliere",
-      "description": "Trasferirsi a Cirimido e lavorare in Ticino da frontaliere: guida completa su Permesso G, imposta alla fonte, AVS/LPP, costi della vita, valichi di confine.",
+      "description": "Cirimido e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -87250,16 +87250,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-san-giacomo-lavorare-grigioni': {
     title: 'Vivere a San Giacomo Filippo e lavorare nei Grigioni',
-    description: 'Chi si trasferisce a San Giacomo Filippo pur mantenendo un\'occupazione nei Grigioni entra in un meccanismo fiscale duplice.',
+    description: 'San Giacomo Filippo e lavoro nei Grigioni: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, giacomo, filippo, lavorare',
     ogTitle: 'Vivere a San Giacomo Filippo e lavorare nei Grigioni',
-    ogDescription: 'Scopri come trasferirsi a San Giacomo Filippo e lavorare nei Grigioni: Nuovo Accordo 2024, imposta alla fonte, LAMal, AVS, Permesso G e guida step-by-step.',
+    ogDescription: 'San Giacomo Filippo e lavoro nei Grigioni: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     canonicalPath: '/articoli-frontaliere/san-giacomo-lavorare-grigioni',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Vivere a San Giacomo Filippo e lavorare nei Grigioni",
-      "description": "Chi si trasferisce a San Giacomo Filippo pur mantenendo un'occupazione nei Grigioni entra in un meccanismo fiscale duplice.",
+      "description": "San Giacomo Filippo e lavoro nei Grigioni: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -90291,16 +90291,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-vivere-brenta-lavorare-ticino': {
     title: 'Vivere a Brenta e lavorare in Ticino: la guida',
-    description: 'Tutto su vivere a Brenta e lavorare in Ticino da frontaliere: nuovo accordo fiscale, imposte, contributi, tempi di percorrenza e consigli pratici.',
+    description: 'Brenta e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, brenta, lavorare, scopri',
     ogTitle: 'Vivere a Brenta e lavorare in Ticino: guida completa',
-    ogDescription: 'Scopri le implicazioni del nuovo Accordo Frontalieri per chi vive a Brenta e lavora in Ticino. Analisi fiscale, contributi sociali, tempi di percorrenza e consigli pratici per ottimizzare la tua esperienza di frontaliere.',
+    ogDescription: 'Brenta e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     canonicalPath: '/articoli-frontaliere/vivere-brenta-lavorare-ticino',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Vivere a Brenta e lavorare in Ticino: la guida",
-      "description": "Tutto su vivere a Brenta e lavorare in Ticino da frontaliere: nuovo accordo fiscale, imposte, contributi, tempi di percorrenza e consigli pratici.",
+      "description": "Brenta e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
