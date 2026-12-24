@@ -113,6 +113,7 @@ describe('load-rc-env shouldMaskRcValue', () => {
       'SOCIAL_VIDEO_YOUTUBE_MODE',
       'TIKTOK_STUDIO_BROWSER_INSIGHTS_APPROVED',
       'TIKTOK_VIDEO_CREATIVE_MODE',
+      'VIDEO_PAGES_MODE',
     ]);
   });
 });

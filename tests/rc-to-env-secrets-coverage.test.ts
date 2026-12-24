@@ -216,6 +216,7 @@ describe('RC_TO_ENV keeps site-only Remote Config parameters on the site side', 
       'APPLICATION_INTENT_FINISH_EMAIL_ENABLED',
       'ASSISTED_APPLICATION_OFFERWALL_FALLBACK',
       'KILL_ASSISTED_APPLICATION_REWARDED_AD',
+      'VIDEO_PAGES_MODE',
     ]);
 
     for (const key of SITE_ONLY_RC_KEYS) {

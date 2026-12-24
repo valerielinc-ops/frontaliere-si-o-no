@@ -129,7 +129,7 @@ const GENERATED_SCRATCH_DIR = path.join(os.tmpdir(), 'publish-edge-files-llms');
  * stdout for "✅ uploaded", so that's what this checks rather than the exit
  * code (which would otherwise make every skip look like a success).
  */
-function uploadFile(localFile, cdnKey, cacheControl) {
+export function uploadFile(localFile, cdnKey, cacheControl) {
   const result = spawnSync(
     'bash',
     [path.join(REPO_ROOT, 'scripts/lib/upload-cdn-file.sh'), localFile, cdnKey, cacheControl],
