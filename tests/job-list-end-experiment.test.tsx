@@ -9,8 +9,13 @@ import { act, cleanup, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('@/components/shared/AdSenseBanner', () => ({
-  default: (props: Record<string, unknown>) => <div data-testid="ad" data-props={JSON.stringify(props)} />,
+  default: (props: Record<string, unknown>) => {
+    rendered.units.push(String(props.adSlot));
+    return <div data-testid="ad" data-props={JSON.stringify(props)} />;
+  },
 }));
+
+const rendered = vi.hoisted(() => ({ units: [] as string[] }));
 
 const rc = vi.hoisted(() => ({
   values: {} as Record<string, string>,
@@ -31,12 +36,11 @@ vi.mock('@/services/firebase', async (importOriginal) => ({
 
 import JobListEndAd from '@/components/community/JobListEndAd';
 import { PUBLIC_CONFIG_KEYS } from '@/functions/src/publicConfigKeys.js';
-import { AD_SLOTS } from '@/services/adsenseSlots';
+import { AD_SLOTS, resolveSlotPlaceholderMinHeight } from '@/services/adsenseSlots';
 import { Analytics } from '@/services/analytics';
 import {
-  JOBLIST_END_ARM_DEADLINE_MS,
   JOBLIST_END_RC_KEYS,
-  loadJobListEndArm,
+  prepareJobListEndArm,
   resetJobListEndExperimentForTests,
   resolveJobListEndArm,
 } from '@/services/jobListEndExperiment';
@@ -44,7 +48,7 @@ import { resetNavExperimentForTests } from '@/services/navExperiment';
 
 const PHONE_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1';
 const BOT_UA = 'Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)';
-const DISPLAY_SLOT = '1111111111';
+const DISPLAY_SLOT = '3924505233';
 const displayUnit = AD_SLOTS.JOBLIST_END_DISPLAY as { slot: string };
 const REGISTERED_SLOT = displayUnit.slot;
 const MULTIPLEX = {
@@ -64,12 +68,14 @@ const banner = (container: HTMLElement) => {
   const ad = container.querySelector('[data-testid="ad"]');
   return ad ? JSON.parse(ad.getAttribute('data-props')!) as Record<string, unknown> : null;
 };
-const pending = (container: HTMLElement) => container.querySelector<HTMLElement>('[data-ft-listend-pending]');
+/** The arm is asked for first (the board's mount), then the list ends. */
 async function shown() {
+  await prepareJobListEndArm();
   const view = render(<JobListEndAd className="mt-4" />);
-  await act(async () => { await loadJobListEndArm(); });
+  await act(async () => {});
   return view;
 }
+const settle = () => act(async () => { await new Promise((resolve) => setTimeout(resolve, 20)); });
 
 beforeEach(() => {
   resetJobListEndExperimentForTests();
@@ -80,9 +86,10 @@ beforeEach(() => {
   rc.hangs = false;
   rc.answer = [];
   rc.reads = [];
+  rendered.units = [];
   phone = false;
   userAgent = PHONE_UA;
-  displayUnit.slot = DISPLAY_SLOT;
+  displayUnit.slot = REGISTERED_SLOT;
   setAdExperiment.mockReset();
   vi.spyOn(navigator, 'userAgent', 'get').mockImplementation(() => userAgent);
   vi.mocked(window.matchMedia).mockImplementation((query) => ({
@@ -93,17 +100,16 @@ beforeEach(() => {
 afterEach(() => {
   cleanup();
   displayUnit.slot = REGISTERED_SLOT;
-  vi.useRealTimers();
   vi.restoreAllMocks();
 });
 
-describe('no display unit in the console yet', () => {
-  it('renders the multiplex at once, reads nothing and tags nobody, whatever Remote Config says', () => {
+describe('without a display unit (empty slot)', () => {
+  it('renders the multiplex at once, reads nothing and tags nobody, whatever Remote Config says', async () => {
     displayUnit.slot = '';
     enable('{"display":100}', { ADS_JOBLIST_END_EXPERIMENT_FORCE: 'display' });
+    await prepareJobListEndArm();
     const { container } = render(<JobListEndAd className="mt-4" />);
     expect(banner(container)).toEqual(MULTIPLEX);
-    expect(pending(container)).toBeNull();
     expect(rc.reads).toEqual([]);
     expect(setAdExperiment).not.toHaveBeenCalled();
     expect(localStorage.length).toBe(0);
@@ -111,6 +117,11 @@ describe('no display unit in the console yet', () => {
 });
 
 describe('the unit of each arm', () => {
+  it('has a display unit in the registry, with its own reserve', () => {
+    expect(AD_SLOTS.JOBLIST_END_DISPLAY.slot).toBe(DISPLAY_SLOT);
+    expect(resolveSlotPlaceholderMinHeight(DISPLAY_SLOT, 'auto', undefined, 1400)).toBe(336);
+  });
+
   it.each([
     ['nothing in Remote Config', {}],
     ['enabled false', { ADS_JOBLIST_END_EXPERIMENT_ENABLED: 'false', ADS_JOBLIST_END_EXPERIMENT_ARMS: '{"display":100}' }],
@@ -141,35 +152,118 @@ describe('the unit of each arm', () => {
     await vi.waitFor(() => expect(setAdExperiment).toHaveBeenCalledExactlyOnceWith(`listend-v1:${arm}`));
   });
 
-  it('requests no ad before the arm is known, and keeps the room of the multiplex', async () => {
-    rc.hangs = true;
+  it.each([
+    ['off (the default)', () => {}],
+    ['not answering', () => { rc.hangs = true; }],
+  ])('starts the multiplex on the first render with Remote Config %s', (_case, become) => {
+    become();
+    void prepareJobListEndArm();
     const { container } = render(<JobListEndAd className="mt-4" />);
-    expect(banner(container)).toBeNull();
-    expect(pending(container)!.style.minHeight).toBe(`${AD_SLOTS.JOBLIST_END_MULTIPLEX.placeholderMinHeight}px`);
-    expect(pending(container)!.className).toBe('mt-4');
+    expect(banner(container)).toEqual(MULTIPLEX);
   });
 
-  it('gives up after the deadline: multiplex, and a late answer neither swaps nor tags', async () => {
-    vi.useFakeTimers();
+  it('never swaps a rendered unit: a late `display` answer counts from the next list end on', async () => {
     enable('{"display":100}');
     rc.hangs = true;
-    const { container } = render(<JobListEndAd className="mt-4" />);
-    await act(async () => { await vi.advanceTimersByTimeAsync(JOBLIST_END_ARM_DEADLINE_MS); });
-    expect(banner(container)).toEqual(MULTIPLEX);
+    const asked = prepareJobListEndArm();
+    const first = render(<JobListEndAd className="mt-4" />);
+    await vi.waitFor(() => expect(rc.answer).toHaveLength(Object.keys(JOBLIST_END_RC_KEYS).length));
     rc.answer.forEach((answer) => answer());
-    await act(async () => { await vi.advanceTimersByTimeAsync(10); });
-    expect(banner(container)).toEqual(MULTIPLEX);
-    expect(await loadJobListEndArm()).toBeNull();
+    await act(async () => { await asked; });
+    first.rerender(<JobListEndAd className="mt-4" />);
+    expect(banner(first.container)).toEqual(MULTIPLEX);
+    await settle();
+    expect(setAdExperiment).not.toHaveBeenCalled();
+    expect(banner(render(<JobListEndAd className="mt-4" />).container)).toEqual(DISPLAY);
+    expect(banner(first.container)).toEqual(MULTIPLEX);
+  });
+
+  it('tags nobody when the arm is known but no list end was rendered', async () => {
+    enable('{"display":100}');
+    await prepareJobListEndArm();
+    await settle();
     expect(setAdExperiment).not.toHaveBeenCalled();
   });
 
-  it('decides once per document: the next list end renders its unit at once', async () => {
+  it('asks once per document and tags once, however many list ends', async () => {
     enable('{"display":100}');
     await shown();
     rc.values = {};
-    const second = render(<JobListEndAd className="mt-4" />);
+    const second = await shown();
     expect(banner(second.container)).toEqual(DISPLAY);
+    await settle();
     expect(rc.reads).toHaveLength(Object.keys(JOBLIST_END_RC_KEYS).length);
+    expect(setAdExperiment).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    ['answered before the list end', true, DISPLAY_SLOT],
+    ['answered after it', false, AD_SLOTS.JOBLIST_END_MULTIPLEX.slot],
+  ])('on a 1400px desktop keeps one unit, so one reserved height, with the arm %s', async (_case, inTime, slot) => {
+    const width = window.innerWidth;
+    window.innerWidth = 1400;
+    try {
+      enable('{"display":100}');
+      const asked = prepareJobListEndArm();
+      if (inTime) await asked;
+      const { container } = render(<JobListEndAd className="mt-4" />);
+      const first = container.innerHTML;
+      await act(async () => { await asked; });
+      await settle();
+      // No box of another size before or after the unit: the 600px of the multiplex never turns into 336px.
+      expect(container.innerHTML).toBe(first);
+      expect(container.childElementCount).toBe(1);
+      expect(new Set(rendered.units)).toEqual(new Set([slot]));
+    } finally {
+      window.innerWidth = width;
+    }
+  });
+});
+
+describe('a list end below the fold', () => {
+  let near: () => void = () => {};
+  beforeEach(() => {
+    vi.stubGlobal('IntersectionObserver', class {
+      constructor(callback: (entries: { isIntersecting: boolean }[]) => void) {
+        near = () => { void act(() => { callback([{ isIntersecting: true }]); }); };
+      }
+      observe() {}
+      disconnect() {}
+    });
+  });
+  afterEach(() => { vi.unstubAllGlobals(); });
+
+  it('takes the arm when it comes near, so a list already there at the first render is enrolled too', async () => {
+    enable('{"display":100}');
+    // The order of the board: the list end renders, then the mount effect asks.
+    const { container } = render(<JobListEndAd className="mt-4" />);
+    await act(async () => { await prepareJobListEndArm(); });
+    await settle();
+    expect(banner(container)).toBeNull();
+    expect(setAdExperiment).not.toHaveBeenCalled();
+    near();
+    await settle();
+    expect(banner(container)).toEqual(DISPLAY);
+    expect(setAdExperiment).toHaveBeenCalledWith('listend-v1:display');
+  });
+
+  it('shows the multiplex and enrols nobody when it is near before the answer', async () => {
+    enable('{"display":100}');
+    rc.hangs = true;
+    void prepareJobListEndArm();
+    const { container } = render(<JobListEndAd className="mt-4" />);
+    near();
+    expect(banner(container)).toEqual(MULTIPLEX);
+    await settle();
+    expect(setAdExperiment).not.toHaveBeenCalled();
+  });
+
+  it('shows the multiplex as it comes near with the flag off', async () => {
+    const { container } = render(<JobListEndAd className="mt-4" />);
+    await act(async () => { await prepareJobListEndArm(); });
+    near();
+    expect(banner(container)).toEqual(MULTIPLEX);
+    expect(setAdExperiment).not.toHaveBeenCalled();
   });
 });
 
@@ -202,7 +296,7 @@ describe('who is in the test', () => {
     const { container } = await shown();
     expect(banner(container)).toEqual(DISPLAY);
     await vi.waitFor(() => expect(setAdExperiment).toHaveBeenCalledWith('nav-v1:control'));
-    await act(async () => { await new Promise((resolve) => setTimeout(resolve, 20)); });
+    await settle();
     expect(setAdExperiment.mock.calls).toEqual([['nav-v1:control']]);
   });
 
@@ -223,5 +317,6 @@ describe('wiring', () => {
     const source = readFileSync(path.resolve(__dirname, '../components/community/JobBoard.tsx'), 'utf-8');
     expect(source).not.toContain('AD_SLOTS.JOBLIST_END_');
     expect(source.match(/<JobListEndAd\b/g)).toHaveLength(9);
+    expect(source).toContain('void prepareJobListEndArm();');
   });
 });

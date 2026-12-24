@@ -344,6 +344,7 @@ import { preloadRewardedWebAd } from '@/services/rewardedWebAd';
 import { readOfferwallPageState, shouldOpenJobWithPageLoad, takeOfferwallResume } from '@/services/offerwallRecovery';
 import { useNavExperiment } from '@/hooks/useNavExperiment';
 import JobListEndAd from '@/components/community/JobListEndAd';
+import { prepareJobListEndArm } from '@/services/jobListEndExperiment';
 import { followsPublishedPage, opensJobsAsDocuments, type watchJobLink } from '@/services/navExperiment';
 import {
  jobListReturnForDocument,
@@ -3174,6 +3175,10 @@ const JobBoard: React.FC<JobBoardProps> = ({
  // results" during the pool-processing window.
  const [companyBroadenSettled, setCompanyBroadenSettled] = useState(false);
  const [enrichmentLoading, setEnrichmentLoading] = useState(false);
+ // listend-v1: ask for the arm while the jobs load, so the list end never waits for it.
+ useEffect(() => {
+ void prepareJobListEndArm();
+ }, []);
  // FRO-353: Feature flag for Job Alerts (controlled via Firebase Remote Config)
  const [enableJobAlerts, setEnableJobAlerts] = useState(false);
  const returnVisitAlertRequestHandledRef = useRef(false);
