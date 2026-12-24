@@ -11,6 +11,25 @@ import { describe, it, expect } from 'vitest';
 import { pickWinner } from '../scripts/reconcile-duplicate-stable-id-jobs.mjs';
 
 describe('pickWinner tie-break', () => {
+  it('on a crawledAt tie keeps the translated record, whatever the slug history and the flags', () => {
+    const base = { url: 'https://jobs.example.invalid/cities/551', crawledAt: '2026-12-24T06:20:00.748Z', title: 'Kaufmann EFZ' };
+    const published = {
+      ...base,
+      titleByLocale: { it: 'Impiegato di commercio AFC', en: 'Commercial employee', de: base.title, fr: 'Employé de commerce CFC' },
+      previousSlugsByLocale: { it: ['a'] },
+    };
+    const newCity = {
+      ...base,
+      titleByLocale: { it: base.title, en: base.title, de: base.title, fr: base.title },
+      previousSlugsByLocale: { it: ['a', 'b', 'c'] },
+      needsRetranslation: true,
+    };
+    for (const kept of [published, { ...published, needsRetranslation: true }]) {
+      expect(pickWinner([kept, newCity])).toBe(kept);
+      expect(pickWinner([newCity, kept])).toBe(kept);
+    }
+  });
+
   it('is order-independent when crawledAt ties and previousSlugs counts differ', () => {
     const richer = {
       id: 'job-1',

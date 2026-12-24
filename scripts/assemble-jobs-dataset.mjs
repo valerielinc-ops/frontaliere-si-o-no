@@ -3282,6 +3282,7 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
   // translations are incomplete; see lib/crawler-retranslation-baseline.mjs.
   // The baseline is the slice as this process first read it, or an explicit
   // `options.retranslationBaseline` (records or snapshot) from the caller.
+  let retranslationBaseline = null;
   {
     // The line is printed whenever this slice carries flags, not only when some
     // are dropped: on 2026-10-14 Senevita kept 91 flags on unchanged, complete
@@ -3297,6 +3298,7 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
         baseline = getRetranslationBaseline(crawlerKey);
       }
     }
+    retranslationBaseline = baseline;
     if (!baseline) {
       const flagged = jobs.filter((job) => job?.needsRetranslation === true).length;
       if (flagged > 0) {
@@ -3734,10 +3736,23 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
   // above it is fatal: a slice it cannot reconcile is not written, so the last
   // verified slice stays on disk instead of a duplicate id reaching the
   // scatter parity (review of PR 13609).
+  //
+  // The collapse carries a dropped record's flag onto the survivor, so the
+  // rule above has to judge those survivors again: PwC writes one record per
+  // city of a listing under the same URL, only one of them is stored, and the
+  // others arrive untranslated on every crawl. Their flag re-queued about
+  // ten complete, unchanged PwC ads per wave (2026-12-21..23, 17 groups). Records
+  // already flagged before the collapse keep the verdict they had.
   try {
+    const unflagged = new Set(finalJobs.filter((job) => job?.needsRetranslation !== true));
     const reconciled = reconcileDuplicateIdJobs(finalJobs);
     if (reconciled.groups > 0) {
       finalJobs = reconciled.jobs;
+      const inherited = finalJobs.filter((job) => unflagged.has(job) && job.needsRetranslation === true);
+      if (retranslationBaseline && inherited.length > 0) {
+        const { dropped } = dropSpuriousRetranslationFlags(inherited, retranslationBaseline, { isIncomplete });
+        console.log(`  🧮 Retranslation flags: dropped ${dropped}/${inherited.length} inherited from a collapsed duplicate`);
+      }
       console.log(`  🪪 Duplicate ids in ${crawlerKey}: ${reconciled.groups} group(s), ${reconciled.rekeyed} distinct posting(s) re-keyed, ${reconciled.collapsed} duplicate(s) collapsed`);
       for (const line of reconciled.report.slice(0, 5)) console.log(`     ${line}`);
     }

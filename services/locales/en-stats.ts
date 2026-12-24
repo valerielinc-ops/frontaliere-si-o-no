@@ -188,7 +188,7 @@ const enStats: Record<string, string> = {
  'glossary.terms.modello730.example': 'It is due by 30 September. The salary is entered in full: whoever calculates the tax deducts the €10,000 allowance.',
  'glossary.terms.redditiPF.title': 'Redditi PF Model',
  'glossary.terms.redditiPF.desc': 'Full Italian tax return (formerly Unico), an alternative to the 730. The Swiss salary goes in section RC and the credit for Swiss tax in section CE.',
- 'glossary.terms.redditiPF.example': 'As a rule it is filed by 31 October of the following year. Section RW is used to calculate IVAFE, if the average balance of your Swiss accounts at the same bank exceeds €5,000.',
+ 'glossary.terms.redditiPF.example': 'As a rule it is filed by 31 October of the following year. Section RW is used to calculate IVAFE, if the average balance of your Swiss accounts with the same intermediary exceeds €5,000.',
  'glossary.terms.avs.title': 'AVS/AHV (1st pillar)',
  'glossary.terms.avs.desc': 'Swiss Old Age and Survivors\' Insurance, first pension pillar. Contribution: 5.3% of gross salary (employee share).',
  'glossary.terms.avs.example': 'On CHF 80,000 gross: employee AVS contribution = CHF 4,240/year. Maximum pension: CHF 2,520/month.',

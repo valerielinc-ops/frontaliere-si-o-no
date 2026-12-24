@@ -6,6 +6,7 @@
  * and natural forms.
  */
 import type { AnyProfessionId, ProfessionLocale } from './professionLandingsData';
+import { CITY_ONLY_ROLES, isCityOnlyProfessionId, type ProfessionCityId } from './professionCityRoles';
 
 type LocaleNames = Readonly<Record<ProfessionLocale, string>>;
 
@@ -44,13 +45,13 @@ const ROLE_NAMES: Readonly<Record<AnyProfessionId, LocaleNames>> = {
 };
 
 /** Capitalised role name, for titles, labels and link text. */
-export function professionCityRoleName(locale: ProfessionLocale, id: AnyProfessionId): string {
-  return ROLE_NAMES[id][locale];
+export function professionCityRoleName(locale: ProfessionLocale, id: ProfessionCityId): string {
+  return (isCityOnlyProfessionId(id) ? CITY_ONLY_ROLES[id].names : ROLE_NAMES[id])[locale];
 }
 
 /** The role name inside a sentence: German nouns and acronyms keep their capital. */
-export function professionCityRoleInSentence(locale: ProfessionLocale, id: AnyProfessionId): string {
-  const name = ROLE_NAMES[id][locale];
+export function professionCityRoleInSentence(locale: ProfessionLocale, id: ProfessionCityId): string {
+  const name = professionCityRoleName(locale, id);
   if (locale === 'de' || /^\p{Lu}{2}/u.test(name)) return name;
   return name.charAt(0).toLowerCase() + name.slice(1);
 }
@@ -59,10 +60,19 @@ export function professionCityRoleInSentence(locale: ProfessionLocale, id: AnyPr
  * The role as job-board search text. The board requires every word, so the
  * connector goes; slug words would miss ads («logopaede» is not «Logopäde»).
  */
-export function professionCitySearchRole(locale: ProfessionLocale, id: AnyProfessionId): string {
+export function professionCitySearchRole(locale: ProfessionLocale, id: ProfessionCityId): string {
+  if (isCityOnlyProfessionId(id)) return CITY_ONLY_ROLES[id].search[locale];
   // The Italian acronym also matches unrelated ads; the spelled-out role does not.
   if (locale === 'it' && id === 'oss') return 'operatore socio sanitario';
   return ROLE_NAMES[id][locale].toLowerCase().replace(/ (?:di|alle|en|de) /, ' ');
+}
+
+/**
+ * German «{role}-Stellen», unless the role is a phrase («Fachperson Apotheke»)
+ * or a «-person», which a compound would garble.
+ */
+export function germanRoleOpenings(role: string, noun: 'Stelle' | 'Stellen'): string {
+  return / |person$/.test(role) ? `${noun} als ${role}` : `${role}-${noun}`;
 }
 
 const CITY_NAMES: Readonly<Record<string, LocaleNames>> = {

@@ -126,4 +126,30 @@ describe('expired job edge dataset contracts', () => {
     expect(html).not.toContain('JobPosting');
     expect(html).not.toContain('__FT_EDGE_');
   });
+
+  // Every value goes in as it is: with one replacement pass per token, a value
+  // naming a later token received that token's content and one naming an earlier
+  // token made the whole page unrenderable.
+  const tokens = [...new Set(template.match(/__FT_EDGE_[A-Z]+(?:_[A-Z]+)*__/g))];
+  const minimalPage = { canonicalPath: '/en/find-jobs-zurich/job/', title: 'Engineer', metaDescription: 'Expired listing' };
+
+  it.each(tokens)('keeps %s literal when it is the text of an inserted value', (token) => {
+    const html = renderExpiredJobEdgeHtml(template, {
+      ...minimalPage,
+      pageTitle: `Title ${token}`,
+      metaDescription: `Description ${token}`,
+      contentHtml: `<p>Body ${token} $& $$</p>`,
+    }, 'en', `<!-- ad ${token} -->`);
+
+    expect(html).toContain(`<title>Title ${token}</title>`);
+    expect(html).toContain(`<meta name="description" content="Description ${token}">`);
+    expect(html).toContain(`<p>Body ${token} $& $$</p>`);
+    expect(html?.match(/<div class="ft-expired-shell">/g)).toHaveLength(1);
+  });
+
+  it('refuses a template with a token it does not know', () => {
+    expect(tokens).toHaveLength(10);
+    expect(renderExpiredJobEdgeHtml(template, minimalPage, 'en')).not.toBeNull();
+    expect(renderExpiredJobEdgeHtml(`${template}__FT_EDGE_UNKNOWN__`, minimalPage, 'en')).toBeNull();
+  });
 });

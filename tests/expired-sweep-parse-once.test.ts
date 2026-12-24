@@ -1,0 +1,124 @@
+// The expired-page sweep reads a disk-backed archive record once per alias, in
+// an order that scatters the aliases of one posting. The one-record cache was
+// also emptied after every task, so no parse was ever reused: 886,820 parses of
+// 65 GB for ~100 thousand records, 10 to 14 minutes per build leg (deploy
+// 51454681554). These tests run the real sweep and pin one parse per record and
+// a byte-identical output with and without the parsed-record budget.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
+import { buildCanonicalJobDetailPath } from '../build-plugins/shared/jobDetailPath';
+import { writeAllKnownJobSlugs } from '../scripts/lib/all-known-job-slugs-store.mjs';
+
+const LOCALES = ['it', 'en', 'de', 'fr'] as const;
+type Locale = typeof LOCALES[number];
+const NOW = Date.UTC(2026, 11, 1, 12);
+const daysAgo = (days: number): string => new Date(NOW - days * 86_400_000).toISOString();
+const NAMES = ['alfa', 'bravo', 'charlie'];
+const ALIASES = 6;
+const description = 'Die Verwaltung sucht eine erfahrene Fachperson für die Sachbearbeitung. Das Team arbeitet eng mit der Personalabteilung zusammen und begleitet die Mitarbeitenden im gesamten Ablauf. Die Aufgaben umfassen die Planung, die Bearbeitung von Anfragen, die administrative Unterstützung und die Zusammenarbeit mit verschiedenen internen Stellen.';
+
+/** An archived Bern posting whose aliases sort between those of the others. */
+function archivedRow(name: string) {
+  const byLocale = <T>(value: (locale: Locale) => T) => Object.fromEntries(LOCALES.map((locale) => [locale, value(locale)]));
+  const title = `Sachbearbeitung ${name}`;
+  const slugByLocale = byLocale((locale) => `${locale}-sachbearbeitung-${name}-bern`);
+  return {
+    id: `${name}-posting`, url: `https://example.invalid/jobs/${name}`, slug: slugByLocale.it,
+    title, titleByLocale: byLocale(() => title), slugByLocale,
+    previousSlugsByLocale: byLocale((locale) => Array.from({ length: ALIASES }, (_, n) => `${locale}-stelle-${n}-${name}-bern`)),
+    company: 'Beispiel Verwaltung AG', companyKey: 'beispiel-verwaltung',
+    location: 'Bern', canton: 'BE', addressLocality: 'Bern', postalCode: '3011',
+    description: `${description} ${name}`, descriptionByLocale: byLocale((locale) => `${description} ${locale} ${name}`),
+    requirements: ['Erfahrung in der Verwaltung', 'Deutsch'], sourceIdentity: `url:https://example.invalid/jobs/${name}`,
+    expiredAt: daysAgo(10),
+  };
+}
+
+function deepFreeze<T>(value: T): T {
+  if (value && typeof value === 'object' && !Object.isFrozen(value)) {
+    Object.freeze(value);
+    Object.values(value).forEach(deepFreeze);
+  }
+  return value;
+}
+
+function readTree(dir: string, base = dir, tree: Record<string, string> = {}): Record<string, string> {
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const file = path.join(dir, entry.name);
+    if (entry.isDirectory()) readTree(file, base, tree);
+    else tree[path.relative(base, file)] = fs.readFileSync(file, 'utf8');
+  }
+  return tree;
+}
+
+/** Run the jobs SEO plugin over disk-backed records only; `budget` undefined = the default. */
+async function sweep(budget?: string) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'expired-sweep-parse-'));
+  const data = path.join(root, 'data');
+  const dist = path.join(root, 'dist');
+  const slices = path.join(data, 'jobs', 'expired', 'by-crawler');
+  const log = vi.spyOn(console, 'log');
+  vi.useFakeTimers({ toFake: ['Date'], now: NOW });
+  try {
+    fs.mkdirSync(slices, { recursive: true });
+    fs.mkdirSync(dist);
+    fs.symlinkSync(path.resolve('scripts'), path.join(root, 'scripts'), 'dir');
+    fs.copyFileSync(path.resolve('data/canton-url-slugs.json'), path.join(data, 'canton-url-slugs.json'));
+    fs.writeFileSync(path.join(dist, 'index.html'),
+      '<!doctype html><html><head><script type="module" src="/assets/index-test.js"></script></head><body><div id="root"></div></body></html>');
+    const rows = NAMES.map(archivedRow);
+    fs.writeFileSync(path.join(data, 'jobs.json'), '[]');
+    fs.writeFileSync(path.join(data, 'expired-jobs.json'), '[]');
+    fs.writeFileSync(path.join(slices, 'example.json'), JSON.stringify(rows));
+    const tracking: Record<string, Partial<Record<Locale, string>>> = {};
+    for (const row of rows) for (const locale of LOCALES) for (const slug of [row.slugByLocale[locale], ...row.previousSlugsByLocale[locale]]) {
+      tracking[slug] = { [locale]: buildCanonicalJobDetailPath(locale, 'BE', slug) };
+    }
+    writeAllKnownJobSlugs(tracking, root);
+    vi.resetModules();
+    vi.stubEnv('BUILD_LOCALE', 'de');
+    vi.stubEnv('EXPIRED_SLICE_AUGMENT_CAP', '0');
+    if (budget !== undefined) vi.stubEnv('EXPIRED_SWEEP_PARSED_BYTES', budget);
+    const { ExpiredSliceOverflow } = await import('../build-plugins/shared/expiredSliceOverflow');
+    // Every alias of a record now gets the same object: a reader that changed
+    // it would change the next page, so here it throws instead.
+    const get = ExpiredSliceOverflow.prototype.get;
+    vi.spyOn(ExpiredSliceOverflow.prototype, 'get').mockImplementation(function (this: InstanceType<typeof ExpiredSliceOverflow>, slug: string) {
+      return deepFreeze(get.call(this, slug));
+    });
+    const { employerProfilePagesPlugin } = await import('../build-plugins/employerProfilePagesPlugin');
+    const { localeJobsSplitPlugin } = await import('../build-plugins/localeJobsSplitPlugin');
+    const { jobsSeoPagesPlugin } = await import('../build-plugins/jobsSeoPagesPlugin');
+    await (employerProfilePagesPlugin(root).closeBundle as () => Promise<void>)();
+    (localeJobsSplitPlugin(root).closeBundle as () => void)();
+    await (jobsSeoPagesPlugin(root).closeBundle as () => Promise<void>)();
+    const profile = log.mock.calls.map(([line]) => String(line)).find((line) => line.startsWith('[profile] expired-sweep '));
+    return { parses: Number(profile?.match(/ records=(\d+)$/)?.[1]), tree: readTree(dist) };
+  } finally {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+    vi.unstubAllEnvs();
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+}
+
+describe('expired sweep: disk-backed archive records', () => {
+  afterEach(() => { vi.useRealTimers(); });
+
+  it('parses each record once and writes the same bytes as without the budget', async () => {
+    const before = await sweep('0');
+    const after = await sweep();
+    // One main slug and ALIASES old ones per language, for each record.
+    expect(before.parses).toBe(NAMES.length * LOCALES.length * (1 + ALIASES));
+    expect(after.parses).toBe(NAMES.length);
+    for (const name of NAMES) {
+      const page = path.join(buildCanonicalJobDetailPath('de', 'BE', `de-stelle-0-${name}-bern`), 'index.html').replace(/^\/+/, '');
+      expect(after.tree[page]).toContain(`Sachbearbeitung ${name}`);
+    }
+    expect(Object.keys(after.tree)).toEqual(Object.keys(before.tree));
+    for (const [file, bytes] of Object.entries(before.tree)) expect(after.tree[file] === bytes, file).toBe(true);
+  }, 600_000);
+});

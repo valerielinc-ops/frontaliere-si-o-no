@@ -24,37 +24,42 @@ export const NAV_RC_KEYS = Object.freeze({
 export type NavArm = 'control' | 'document';
 const NAV_ARMS: readonly NavArm[] = ['control', 'document'];
 
-const isNavArm = (value: unknown): value is NavArm => NAV_ARMS.includes(value as NavArm);
 const isOn = (value: unknown): boolean => String(value ?? '').trim().toLowerCase() === 'true';
 
-function parseWeights(raw: string): Array<[NavArm, number]> | null {
+function parseWeights<Arm extends string>(raw: string, known: readonly Arm[]): Array<[Arm, number]> | null {
   try {
     const parsed: unknown = JSON.parse(raw);
     if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
     const entries = Object.entries(parsed as Record<string, unknown>);
-    const valid = entries.every(([arm, weight]) => isNavArm(arm)
+    const valid = entries.every(([arm, weight]) => known.includes(arm as Arm)
       && Number.isInteger(weight) && (weight as number) >= 0 && (weight as number) <= 10000);
     if (!valid || !entries.some(([, weight]) => (weight as number) > 0)) return null;
-    return NAV_ARMS.map((arm) => [arm, Number((parsed as Record<string, number>)[arm]) || 0]);
+    return known.map((arm) => [arm, Number((parsed as Record<string, number>)[arm]) || 0]);
   } catch {
     return null;
   }
 }
 
-/** The arm of a visitor, or null (not enrolled) for anything off or invalid. */
-export function resolveNavArm({ enabled, arms, force, visitorId }: {
+export interface AdExperimentInput {
   enabled?: string | null;
   arms?: string | null;
   force?: string | null;
   visitorId?: string | null;
-}): NavArm | null {
+}
+
+/** The arm of a visitor, or null (not enrolled) for anything off or invalid. Shared by the ad tests. */
+export function resolveAdExperimentArm<Arm extends string>(
+  experimentId: string,
+  known: readonly Arm[],
+  { enabled, arms, force, visitorId }: AdExperimentInput,
+): Arm | null {
   if (!isOn(enabled)) return null;
   const forced = String(force ?? '').trim().toLowerCase();
-  if (forced) return isNavArm(forced) ? forced : null;
-  const weights = parseWeights(String(arms ?? ''));
+  if (forced) return known.includes(forced as Arm) ? forced as Arm : null;
+  const weights = parseWeights(String(arms ?? ''), known);
   const id = String(visitorId ?? '').trim();
   if (!weights || !id) return null;
-  let cursor = (hashJobGateKey(`${NAV_EXPERIMENT_ID}:${id}`) / 4294967296)
+  let cursor = (hashJobGateKey(`${experimentId}:${id}`) / 4294967296)
     * weights.reduce((sum, [, weight]) => sum + weight, 0);
   for (const [arm, weight] of weights) {
     if (cursor < weight) return arm;
@@ -62,6 +67,9 @@ export function resolveNavArm({ enabled, arms, force, visitorId }: {
   }
   return null;
 }
+
+export const resolveNavArm = (input: AdExperimentInput): NavArm | null =>
+  resolveAdExperimentArm(NAV_EXPERIMENT_ID, NAV_ARMS, input);
 
 /** Phones only; no ad-free subscribers. Bots never get an arm (readArm). */
 function isPhoneWithAds(): boolean {
@@ -77,19 +85,27 @@ let loading: Promise<NavArm | null> | null = null;
 const publishedPages = new Map<string, boolean>();
 let observer: IntersectionObserver | null = null;
 
-async function readArm(): Promise<NavArm | null> {
-  if (!isPhoneWithAds() || isLikelyBot()) return null;
+/** Read a test's Remote Config keys and draw this visitor's arm; bots never get one. */
+export async function readAdExperimentArm<Arm extends string>(
+  keys: Readonly<{ enabled: string; arms: string; force: string }>,
+  resolve: (input: AdExperimentInput) => Arm | null,
+): Promise<Arm | null> {
+  if (isLikelyBot()) return null;
   const { isCrawlerVisitorAgent } = await import('@/functions/src/lib/returnVisit.js');
   if (isCrawlerVisitorAgent(navigator.userAgent || '')) return null;
   const { getConfigValue } = await import('./firebase');
   const [enabled, arms, force] = await Promise.all([
-    getConfigValue(NAV_RC_KEYS.enabled),
-    getConfigValue(NAV_RC_KEYS.arms),
-    getConfigValue(NAV_RC_KEYS.force),
+    getConfigValue(keys.enabled),
+    getConfigValue(keys.arms),
+    getConfigValue(keys.force),
   ]);
   if (!isOn(enabled)) return null;
   const { getAssistedApplicationDistinctId } = await import('./assistedApplicationExperiment');
-  return resolveNavArm({ enabled, arms, force, visitorId: getAssistedApplicationDistinctId() });
+  return resolve({ enabled, arms, force, visitorId: getAssistedApplicationDistinctId() });
+}
+
+async function readArm(): Promise<NavArm | null> {
+  return isPhoneWithAds() ? readAdExperimentArm(NAV_RC_KEYS, resolveNavArm) : null;
 }
 
 /** Resolve the arm once per document and tag both arms, before any tap. */

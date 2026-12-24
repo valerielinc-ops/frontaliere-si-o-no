@@ -343,6 +343,7 @@ import { isAdsConsentGranted, onAdsConsentChange } from '@/services/adsConsent';
 import { preloadRewardedWebAd } from '@/services/rewardedWebAd';
 import { readOfferwallPageState, shouldOpenJobWithPageLoad, takeOfferwallResume } from '@/services/offerwallRecovery';
 import { useNavExperiment } from '@/hooks/useNavExperiment';
+import JobListEndAd from '@/components/community/JobListEndAd';
 import { followsPublishedPage, opensJobsAsDocuments, type watchJobLink } from '@/services/navExperiment';
 import {
  jobListReturnForDocument,
@@ -10662,13 +10663,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </div>
  </section>
  ))}
- {AD_SLOTS.JOBLIST_END_MULTIPLEX.slot && (
- <AdSenseBanner
- adSlot={AD_SLOTS.JOBLIST_END_MULTIPLEX.slot}
- adFormat={AD_SLOTS.JOBLIST_END_MULTIPLEX.format}
- className="mt-4"
- />
- )}
+ <JobListEndAd className="mt-4" />
  {authGateModalJsx}
  </div>
  </JobBoardRailShell>
@@ -10785,13 +10780,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  ))}
  </div>
  </section>
- {AD_SLOTS.JOBLIST_END_MULTIPLEX.slot && (
- <AdSenseBanner
- adSlot={AD_SLOTS.JOBLIST_END_MULTIPLEX.slot}
- adFormat={AD_SLOTS.JOBLIST_END_MULTIPLEX.format}
- className="mt-4"
- />
- )}
+ <JobListEndAd className="mt-4" />
  {authGateModalJsx}
  </div>
  </JobBoardRailShell>
@@ -10895,13 +10884,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  ))}
  </div>
  </section>
- {AD_SLOTS.JOBLIST_END_MULTIPLEX.slot && (
- <AdSenseBanner
- adSlot={AD_SLOTS.JOBLIST_END_MULTIPLEX.slot}
- adFormat={AD_SLOTS.JOBLIST_END_MULTIPLEX.format}
- className="mt-4"
- />
- )}
+ <JobListEndAd className="mt-4" />
  {authGateModalJsx}
  </div>
  </JobBoardRailShell>
@@ -10995,13 +10978,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </div>
  </section>
  ))}
- {AD_SLOTS.JOBLIST_END_MULTIPLEX.slot && (
- <AdSenseBanner
- adSlot={AD_SLOTS.JOBLIST_END_MULTIPLEX.slot}
- adFormat={AD_SLOTS.JOBLIST_END_MULTIPLEX.format}
- className="mt-4"
- />
- )}
+ <JobListEndAd className="mt-4" />
  {authGateModalJsx}
  </div>
  </JobBoardRailShell>
@@ -11110,13 +11087,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </div>
  </section>
  ))}
- {AD_SLOTS.JOBLIST_END_MULTIPLEX.slot && (
- <AdSenseBanner
- adSlot={AD_SLOTS.JOBLIST_END_MULTIPLEX.slot}
- adFormat={AD_SLOTS.JOBLIST_END_MULTIPLEX.format}
- className="mt-4"
- />
- )}
+ <JobListEndAd className="mt-4" />
  {authGateModalJsx}
  </div>
  </JobBoardRailShell>
@@ -11209,13 +11180,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </div>
  </section>
  ))}
- {AD_SLOTS.JOBLIST_END_MULTIPLEX.slot && (
- <AdSenseBanner
- adSlot={AD_SLOTS.JOBLIST_END_MULTIPLEX.slot}
- adFormat={AD_SLOTS.JOBLIST_END_MULTIPLEX.format}
- className="mt-4"
- />
- )}
+ <JobListEndAd className="mt-4" />
  {authGateModalJsx}
  </div>
  </JobBoardRailShell>
@@ -11308,13 +11273,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </div>
  </section>
  ))}
- {AD_SLOTS.JOBLIST_END_MULTIPLEX.slot && (
- <AdSenseBanner
- adSlot={AD_SLOTS.JOBLIST_END_MULTIPLEX.slot}
- adFormat={AD_SLOTS.JOBLIST_END_MULTIPLEX.format}
- className="mt-4"
- />
- )}
+ <JobListEndAd className="mt-4" />
  {authGateModalJsx}
  </div>
  </JobBoardRailShell>
@@ -11407,13 +11366,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  </div>
  </section>
  ))}
- {AD_SLOTS.JOBLIST_END_MULTIPLEX.slot && (
- <AdSenseBanner
- adSlot={AD_SLOTS.JOBLIST_END_MULTIPLEX.slot}
- adFormat={AD_SLOTS.JOBLIST_END_MULTIPLEX.format}
- className="mt-4"
- />
- )}
+ <JobListEndAd className="mt-4" />
  {authGateModalJsx}
  </div>
  </JobBoardRailShell>
@@ -14041,14 +13994,10 @@ const JobBoard: React.FC<JobBoardProps> = ({
  {!isMobile && renderPagination()}
  </div>
 
- {/* AdSense — end-of-list multiplex */}
+ {/* AdSense — end of list */}
  {(filteredJobs.length > 0 || (resultsResolving && isUnfilteredListing)) && (
  <React.Fragment key={`endlist-${adRefreshKey}`}>
- <AdSenseBanner
- adSlot={AD_SLOTS.JOBLIST_END_MULTIPLEX.slot}
- adFormat={AD_SLOTS.JOBLIST_END_MULTIPLEX.format}
- className="mt-6 mb-4"
- />
+ <JobListEndAd className="mt-6 mb-4" />
  </React.Fragment>
  )}
 

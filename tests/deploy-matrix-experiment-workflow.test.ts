@@ -44,6 +44,7 @@ describe('deploy-matrix-experiment.yml — variant matrix contract', () => {
       'JOBS_SEO_REUSE_PROBE_MIN',
       'JOBS_SEO_REUSE_PROBE_PER_STRATUM',
       'JOBS_SEO_REUSE_PROBE_RATE',
+      'JOBS_SEO_REUSE_SKIP_BLOCKS',
       'JOBS_SEO_REUSE_VERIFY',
       'JOBS_SEO_REUSE_VERIFY_SAMPLE',
       'JOBS_SEO_SAMPLE',

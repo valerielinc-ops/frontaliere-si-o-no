@@ -8,8 +8,9 @@
  *   - is_newsletter_subscriber
  *   - is_job_alert_subscriber
  *
- * plus `ad_exp`, the arm of the navigation tests (`nav-v1:control` |
- * `nav-v1:document`, services/navExperiment.ts).
+ * plus `ad_exp`, the arm of the ad tests: `nav-v1:control` | `nav-v1:document`
+ * (services/navExperiment.ts) and `listend-v1:control` | `listend-v1:display`
+ * (services/jobListEndExperiment.ts). One value per user: nav-v1 wins.
  *
  * The first three are boolean, USER scope (`scope: 'USER'`), so they persist on
  * every event for a user session, not just the event that set them —
@@ -71,7 +72,7 @@ const REQUIRED_USER_DIMS = [
   {
     parameterName: 'ad_exp',
     displayName: 'Ad experiment arm',
-    description: 'Arm of the running navigation test, e.g. nav-v1:control or nav-v1:document',
+    description: 'Arm of the running ad test, e.g. nav-v1:document or listend-v1:display',
   },
 ];
 

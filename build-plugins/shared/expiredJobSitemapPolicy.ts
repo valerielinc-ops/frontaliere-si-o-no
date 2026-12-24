@@ -24,6 +24,13 @@
 // Which groups may list a language at all is decided first, by
 // `expiredJobListableLocales`.
 //
+// Which ADDRESS may be listed is decided last, by `expiredJobAddressLocales`
+// (owner decision 2026-12-24): a closed job is listed at the address it has
+// today, never at one it had before (about 12 former addresses per job were
+// listed). Sitemap membership again: the page at the former address and its
+// link in the expired archive stay. It needs no Search Console evidence, so
+// dormant evidence does not bring a former address back.
+//
 // The sitemap window (7 days) is deliberately SHORTER than the P1 indexability
 // window (EXPIRED_JOB_INDEX_GRACE_DAYS = 30), so a listed `<loc>` is always an
 // `index` page: inside 7 days P1 keeps the job indexable by age, and beyond 7
@@ -51,6 +58,22 @@ export function expiredJobCurrentLocales<TLocale extends string>(
     if (slug && paths[locale]?.split('/').filter(Boolean).at(-1) === slug) current.add(locale);
   }
   return current;
+}
+
+/**
+ * Languages of one group whose path is not a former address. A path that is not
+ * today's (`current`, from `expiredJobCurrentLocales`) is a former one only when
+ * the record names the job's slug IN THAT LANGUAGE. The main `slug` does not
+ * settle it: on 2026-12-24 some records without `slugByLocale[locale]` had a
+ * `slug` address that answered 301 in that language. Such a path is unknown,
+ * not former, and stays as before.
+ */
+export function expiredJobAddressLocales<TLocale extends string>(
+  record: Pick<ExpiredJobSlugs, 'slugByLocale'> | null | undefined,
+  locales: ReadonlySet<TLocale>,
+  current: ReadonlySet<TLocale>,
+): ReadonlySet<TLocale> {
+  return new Set([...locales].filter((locale) => current.has(locale) || !record?.slugByLocale?.[locale]));
 }
 
 /**

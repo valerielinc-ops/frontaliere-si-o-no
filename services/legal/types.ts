@@ -24,6 +24,11 @@ export function legalLinks(locale: LegalLocale) {
   };
 }
 
+/** Terms section that states the data licence, on the page of the reader's language. */
+export function dataLicenceUrl(locale: LegalLocale): string {
+  return `https://frontaliereticino.ch${legalLinks(locale).terms}#licenza-dati`;
+}
+
 export const LEGAL_HOME_LABEL: Record<LegalLocale, string> = {
   it: 'Torna alla Home', en: 'Back to home', de: 'Zur Startseite', fr: "Retour à l’accueil",
 };

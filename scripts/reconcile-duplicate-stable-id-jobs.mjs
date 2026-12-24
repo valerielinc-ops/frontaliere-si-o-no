@@ -64,16 +64,30 @@ function previousSlugCount(job) {
   );
 }
 
+function translatedTitleCount(job) {
+  const source = String(job.title || '').trim();
+  return LOCALES.filter((locale) => {
+    const title = String(job.titleByLocale?.[locale] || '').trim();
+    return title && title !== source;
+  }).length;
+}
+
 // Exported for tests: `crawledAt` ties (same-timestamp duplicates) must resolve
 // the same way on every run, not depend on Array.prototype.sort's input-order
-// stability. Secondary key prefers the record with more accumulated
-// previousSlugs (richer redirect/history data); a final `.url` compare
-// guarantees a total order regardless of input order.
+// stability. On a tie the record with more translated titles wins: PwC builds
+// the city already published and a new, untranslated city of the same listing
+// within one millisecond, and the new one won on the slug count below,
+// replacing the translated titles with source copies (local runs of
+// 2026-12-24). Then the record with more accumulated previousSlugs (richer
+// redirect/history data) is preferred; a final `.url` compare guarantees a
+// total order regardless of input order.
 export function pickWinner(jobs) {
   return jobs.slice().sort((a, b) => {
     const ta = Date.parse(a.crawledAt || '') || 0;
     const tb = Date.parse(b.crawledAt || '') || 0;
     if (tb !== ta) return tb - ta;
+    const titleDiff = translatedTitleCount(b) - translatedTitleCount(a);
+    if (titleDiff !== 0) return titleDiff;
     const countDiff = previousSlugCount(b) - previousSlugCount(a);
     if (countDiff !== 0) return countDiff;
     return String(a.url || '').localeCompare(String(b.url || ''));

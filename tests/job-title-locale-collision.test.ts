@@ -36,6 +36,29 @@ describe('job title collisions across rendered locale variants', () => {
     for (const value of titles) expect(escapedLength(value)).toBeLessThanOrEqual(TITLE_MAX_CHARS);
   });
 
+  it.each([
+    ['Impiegato tecnico amministrativo', 'TPL Trasporti Pubblici Luganesi', ''],
+    ['Developer', 'Example', 'Lugano'],
+  ])('answers one locale like the full map, composing only what decides it: %s', (title, company, location) => {
+    const all = jobTitleLocaleQualifiers(title, company, location, escapedLength);
+    for (const locale of locales) {
+      expect(jobTitleLocaleQualifiers(title, company, location, escapedLength, {}, locale)[locale]).toBe(all[locale]);
+    }
+    let measured = 0;
+    jobTitleLocaleQualifiers(title, company, location, (value) => { measured++; return value.length; }, {}, 'it');
+    expect(measured).toBe(0);
+    // Asked locale by locale with the same record memo, nothing is composed twice.
+    const count = (keys: string[]) => {
+      let calls = 0;
+      const measure = (value: string) => { calls++; return value.length; };
+      for (const locale of locales) jobTitleLocaleQualifiers(title, company, location, measure, {}, locale, keys);
+      return calls;
+    };
+    let whole = 0;
+    jobTitleLocaleQualifiers(title, company, location, (value) => { whole++; return value.length; });
+    expect(count([])).toBe(whole);
+  });
+
   it('leaves genuinely different locale headlines clean and has no shard state', () => {
     const identity = ['Developer', 'Example', 'Lugano'] as const;
     expect(jobTitleLocaleQualifiers(...identity, escapedLength)).toEqual({ de: 'Deutsch' });

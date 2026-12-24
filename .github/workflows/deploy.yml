@@ -676,6 +676,10 @@ jobs:
       # ~20k tuple corpus into worker threads. Raise this only after an Actions
       # run demonstrates a safe RSS margin.
       JOBS_SEO_FALLBACK_WORKERS: '1'
+      # Route claims the expired sweep may keep before it evicts them and derives
+      # them again, which slows it down sharply. Run 51454681554 peaked at
+      # 1,806,306 of the 2,000,000 default (1.21M two days earlier).
+      EXPIRED_SWEEP_ROUTE_CLAIM_BUDGET: '3500000'
       WEEKLY_EMPLOYERS_PROFILE: ''
       RELATED_SEARCH_CLUSTERS_NO_CACHE: '1'
       RELATED_SEARCH_PREPASS_CONCURRENCY: '1'
@@ -725,6 +729,13 @@ jobs:
       # if every sampled page is byte-identical to its cached HTML; the post-walk
       # delta follows the same per-block verdict. The 2% verify stays active.
       JOBS_SEO_REUSE_PROBE: ${{ vars.JOBS_SEO_REUSE_PROBE == '1' && '1' || '' }}
+      # Blocks that neither read nor write cached HTML. Expired pages are ~1M
+      # per locale and the reuse of that block costs more than it returns: run
+      # 51454681554 spent 416-461 s per leg on lookup + store for 0 reused
+      # pages, run 51398226140 (en) reused 0 of 975,592. Manifest, input hashes
+      # and shard delta do not change. The repository variable
+      # JOBS_SEO_REUSE_SKIP_BLOCKS set to 'none' turns the block back on.
+      JOBS_SEO_REUSE_SKIP_BLOCKS: ${{ vars.JOBS_SEO_REUSE_SKIP_BLOCKS || 'expired-soft-landing' }}
       # Jobs SEO CPU flags, output-neutral (bench, frozen clock, run
       # 40135693877: base, an identical base2 and these flags differ only on
       # og/border-wait/*, an external live input): per-closeBundle sector

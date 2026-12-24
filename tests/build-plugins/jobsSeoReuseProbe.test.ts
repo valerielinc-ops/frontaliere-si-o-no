@@ -9,6 +9,8 @@ import {
 import {
   createJobsSeoHtmlReuse,
   htmlReuseCachePath,
+  htmlReusePackIndexPath,
+  htmlReusePackPath,
   normalizeHtmlForReuseProbe,
   discardJobsSeoReuseProbeVerdicts,
   jobsSeoProbeInheritsEmitterChange,
@@ -17,6 +19,7 @@ import {
   jobsSeoReuseProbePath,
   jobsSeoReuseProbeTarget,
   JOBS_SEO_REUSE_PROBE_DEFAULTS,
+  parseJobsSeoReuseSkipBlocks,
 } from '../../build-plugins/shared/incrementalHtmlReuse.mjs';
 
 const ENV_KEYS = [
@@ -29,6 +32,7 @@ const ENV_KEYS = [
   'JOBS_SEO_REUSE_PROBE_MAX',
   'JOBS_SEO_REUSE_PROBE_PER_STRATUM',
   'JOBS_SEO_REUSE_HTML_CACHE_DIR',
+  'JOBS_SEO_REUSE_SKIP_BLOCKS',
 ];
 const envBefore = Object.fromEntries(ENV_KEYS.map((key) => [key, process.env[key]]));
 const roots: string[] = [];
@@ -686,5 +690,110 @@ describe('probe sizing and strata', () => {
     );
     expect(outcomes).toEqual(['probe', 'probe', 'reuse', 'probe', 'render', 'render']);
     expect(verdict.blocks.active).toMatchObject({ verdict: 'invalidate', differing: 1 });
+  });
+});
+
+describe('JOBS_SEO_REUSE_SKIP_BLOCKS', () => {
+  const EXPIRED = { kind: 'expired-soft-landing', block: 'expired-soft-landing' } as const;
+  const ACTIVE = { kind: 'active-job', block: 'active' } as const;
+  type Target = typeof EXPIRED | typeof ACTIVE;
+  const input = { jobId: 'x', locale: 'it', slug: 'x' };
+  const pathOf = (target: Target) => `it/${target.block}/x/`;
+
+  /** One deploy: restored cache + previous manifest in, new cache + manifest out. */
+  async function deploy(rootDir: string, version: Record<string, string>, body: string) {
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+    vi.spyOn(console, 'warn').mockImplementation(() => {});
+    const reuse = (await createJobsSeoHtmlReuse(rootDir, ['it'], version))!;
+    const manifest = new IncrementalManifest('it');
+    const written: Record<string, string> = {};
+    const hits: Record<string, boolean> = {};
+    for (const target of [ACTIVE, EXPIRED]) {
+      const candidate = reuse.lookup('it', pathOf(target), target.kind, input, target.block);
+      const hit = Boolean(candidate?.hit) && !reuse.shouldRender(candidate);
+      const html = hit ? reuse.reusedHtml(candidate, '2') || candidate!.html! : `<html><body>${body}</body></html>`;
+      reuse.finish(candidate, html);
+      manifest.register(pathOf(target), target.kind, input);
+      hits[target.block] = hit;
+      written[target.block] = html;
+    }
+    manifest.setJobsSeoEmitterFingerprint(version);
+    reuse.prune('it', manifest);
+    const file = manifest.write(rootDir, path.join(rootDir, '.cache', 'incremental-manifest-prev'));
+    reuse.logSummary();
+    const verdict = process.env.JOBS_SEO_REUSE_PROBE === '1'
+      ? JSON.parse(fs.readFileSync(jobsSeoReuseProbePath(rootDir, 'it'), 'utf8')).blocks
+      : null;
+    reuse.release();
+    return { hits, written, verdict, manifest: fs.readFileSync(file, 'utf8') };
+  }
+
+  function root() {
+    const rootDir = fs.mkdtempSync(path.join(os.tmpdir(), 'jobs-seo-reuse-skip-'));
+    roots.push(rootDir);
+    process.env.JOBS_SEO_REUSE = '1';
+    delete process.env.JOBS_SEO_REUSE_VERIFY;
+    delete process.env.JOBS_SEO_REUSE_PROBE;
+    delete process.env.JOBS_SEO_REUSE_SKIP_BLOCKS;
+    return rootDir;
+  }
+
+  it('renders the skipped block, keeps reusing the others and writes the same manifest', async () => {
+    const withReuse = root();
+    const skipped = root();
+    const baseline = [await deploy(withReuse, V1, 'same'), await deploy(withReuse, V1, 'same')];
+    process.env.JOBS_SEO_REUSE_SKIP_BLOCKS = 'expired-soft-landing';
+    const result = [await deploy(skipped, V1, 'same'), await deploy(skipped, V1, 'same')];
+
+    expect(baseline[1].hits).toEqual({ active: true, 'expired-soft-landing': true });
+    expect(result[1].hits).toEqual({ active: true, 'expired-soft-landing': false });
+    expect(result.map((run) => run.written)).toEqual(baseline.map((run) => run.written));
+    expect(result.map((run) => run.manifest)).toEqual(baseline.map((run) => run.manifest));
+    expect(fs.existsSync(htmlReusePackPath(skipped, 'it', 'active'))).toBe(true);
+    expect(fs.existsSync(htmlReusePackPath(skipped, 'it', 'expired-soft-landing'))).toBe(false);
+  });
+
+  it('never serves HTML older than the pause once the block is turned back on', async () => {
+    const rootDir = root();
+    await deploy(rootDir, V1, 'before the pause');
+    process.env.JOBS_SEO_REUSE_SKIP_BLOCKS = 'expired-soft-landing';
+    await deploy(rootDir, V2, 'during the pause');
+    expect(fs.existsSync(htmlReusePackIndexPath(rootDir, 'it', 'expired-soft-landing'))).toBe(false);
+
+    process.env.JOBS_SEO_REUSE_SKIP_BLOCKS = 'none';
+    const first = await deploy(rootDir, V2, 'during the pause');
+    expect(first.hits['expired-soft-landing']).toBe(false);
+    expect(first.written['expired-soft-landing']).toContain('during the pause');
+    const second = await deploy(rootDir, V2, 'during the pause');
+    expect(second.hits['expired-soft-landing']).toBe(true);
+    expect(second.written['expired-soft-landing']).toContain('during the pause');
+  });
+
+  it('does not vouch for a skipped block when the renderer changed', async () => {
+    const rootDir = root();
+    process.env.JOBS_SEO_REUSE_SKIP_BLOCKS = 'expired-soft-landing';
+    await deploy(rootDir, V1, 'same');
+    enableProbe({ min: 1, max: 1 });
+    const { verdict } = await deploy(rootDir, V2, 'same');
+    expect(verdict.active.verdict).toBe('inherit');
+    expect(verdict['expired-soft-landing']).toMatchObject({ verdict: 'invalidate', reason: 'block-skipped' });
+    expect(jobsSeoProbeInheritsEmitterChange(rootDir, ['it'], V1, V2)).toEqual({
+      inherit: false,
+      reason: 'probe-invalidate:it:expired-soft-landing',
+    });
+  });
+
+  it('parses names, treats unset and "none" as no skip and rejects unknown blocks', () => {
+    expect([...parseJobsSeoReuseSkipBlocks(undefined)]).toEqual([]);
+    expect([...parseJobsSeoReuseSkipBlocks('none')]).toEqual([]);
+    expect([...parseJobsSeoReuseSkipBlocks(' active, expired-soft-landing ')]).toEqual(['active', 'expired-soft-landing']);
+    expect(() => parseJobsSeoReuseSkipBlocks('expired')).toThrow(/unknown block "expired"/);
+  });
+
+  it('is on in the production build and can be reverted with a repository variable', () => {
+    const workflow = fs.readFileSync(path.resolve(__dirname, '../../.github/workflows/deploy.yml'), 'utf8');
+    expect(workflow).toContain(
+      "JOBS_SEO_REUSE_SKIP_BLOCKS: ${{ vars.JOBS_SEO_REUSE_SKIP_BLOCKS || 'expired-soft-landing' }}",
+    );
   });
 });

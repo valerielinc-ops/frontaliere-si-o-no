@@ -50,6 +50,7 @@ import fs from 'node:fs';
 import { renderSitemapLastmod } from './shared/sitemapLastmod';
 import {
   EXPIRED_JOB_SITEMAP_GRACE_DAYS,
+  expiredJobAddressLocales,
   expiredJobCurrentLocales,
   expiredJobListableLocales,
   expiredJobSitemapLocales,
@@ -2211,6 +2212,8 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
  let expiredDemandNoindexCount = 0;
  // `<loc>` left out of sitemap-jobs-expired* by the per-language demand rule.
  let expiredSitemapLocaleDemandDropped = 0;
+ // `<loc>` left out because the path is a former address of the closed job.
+ let expiredSitemapFormerAddressDropped = 0;
  // Rows of the expired archive (BFS-1): the `<loc>` this build's sitemap rule keeps
  // for en/de/fr, collected where that rule decides. Each language shard collects
  // its own language, the main build all three, from the same predicate.
@@ -16136,6 +16139,9 @@ ${staticAnalyticsHtml}
   const canton = resolveCantonFromSection(locale as CantonLocale, section);
   return canton !== null && canton !== AGGREGATE_KEY;
  };
+ // The sweep reads a disk record once per alias, and the aliases of one record
+ // are scattered: keep the last parsed ones, within a budget of JSON bytes.
+ archiveOverflow.keepParsed(intFromEnv('EXPIRED_SWEEP_PARSED_BYTES', 8_000_000));
  expiredSweepTiming = newExpiredSweepTiming();
  expiredSweepClock = new ExpiredSweepClock();
  const sweepStartCounters = expiredSweepTiming;
@@ -16418,9 +16424,8 @@ ${staticAnalyticsHtml}
  const recordedJobTitleByLocale: Partial<Record<JobSeoLocale, string>> = recordedJobTitle
   ? Object.fromEntries(localeList.map((loc) => [loc, stripLiteralMarkdownFromTitle(recordedTitleForLocale(loc))]))
   : {};
- const expiredTitleLocaleQualifiers: Partial<Record<JobSeoLocale, string>> = recordedJobTitle
-  ? jobTitleLocaleQualifiers(recordedJobTitle, jobCompany, jobLocation, (s) => esc(s).length, recordedJobTitleByLocale)
-  : {};
+ // Headlines already composed for this record, shared by its locales.
+ const __expiredTitleKeys: string[] = [];
  const sameCompanyActiveJobs = jobCompany
  ? (companyActiveJobsMap.get(`${jobCanton}:${jobCompany.toLowerCase()}`) || [])
  : [];
@@ -16566,13 +16571,16 @@ ${staticAnalyticsHtml}
  // measured escaped, because esc() is applied ONCE at the <title> call site.
  const __expiredMeasure = (s: string): number => esc(s).length;
  const __expiredRole = titleNamingRole(jobTitle, [recordedJobTitle, ...Object.values(recordedJobTitleByLocale)]);
+ const __expiredLocaleQualifier = recordedJobTitle
+  ? jobTitleLocaleQualifiers(recordedJobTitle, jobCompany, jobLocation, __expiredMeasure, recordedJobTitleByLocale, locale, __expiredTitleKeys)[locale]
+  : undefined;
  const __expiredCompose = (disambiguator?: string, replaces?: ReadonlySet<'company' | 'city'>): string => composeSerpJobTitle(
   __expiredRole,
   replaces?.has('company') ? '' : jobCompany,
   replaces?.has('city') ? '' : jobLocation,
   locale,
   {
-   disambiguator: combineTitleDisambiguators(expiredTitleLocaleQualifiers[locale], disambiguator),
+   disambiguator: combineTitleDisambiguators(__expiredLocaleQualifier, disambiguator),
    measureLength: __expiredMeasure,
   },
  );
@@ -17387,8 +17395,8 @@ ${staticAnalyticsHtml}
   gscDemand,
   p1TodayMs,
  );
- // BFS-1: the archive lists exactly the non-IT languages this block writes a
- // `<loc>` for (same membership as buildExpiredSitemapClusterEntries below).
+ // BFS-1: the archive lists the non-IT languages the sitemap rule keeps,
+ // former addresses included (the sitemap below leaves those out).
  for (const archiveLocale of expiredSitemapClusterLocales(paths, expiredClusterClaim, expiredSitemapLocales)) {
   if (archiveLocale === 'it' || (!shouldEmitLocale(archiveLocale) && !shouldEmitLocale('it'))) continue;
   const archiveRowPath = withSlash(paths[archiveLocale] ?? '');
@@ -17410,10 +17418,18 @@ ${staticAnalyticsHtml}
     expiredSitemapLocaleDemandDropped++;
    }
   }
+  // Former addresses leave the sitemap only (owner decision 2026-12-24): the
+  // archive rows above and the pages keep them.
+  const expiredAddressLocales = expiredJobAddressLocales(ejData, expiredSitemapLocales, expiredCurrentLocales);
+  for (const locale of expiredSitemapLocales) {
+   if (!expiredAddressLocales.has(locale) && paths[locale] && expiredClusterClaim.unclaimedLocales.has(locale)) {
+    expiredSitemapFormerAddressDropped++;
+   }
+  }
   const lastmod = renderSitemapLastmod(ejData?.expiredAt);
   appendExpiredSitemapEntries(
    buildExpiredSitemapClusterEntries(paths, expiredClusterClaim, {
-    eligibleLocales: expiredSitemapLocales,
+    eligibleLocales: expiredAddressLocales,
     emitAlternates: expiredClusterHasHreflang,
     hrefFor: (locale) => `${BASE_URL}${withSlash(paths[locale] ?? '')}`,
     locFor: (locale) => `${BASE_URL}${withSlash(paths[locale] ?? '')}`,
@@ -17445,6 +17461,7 @@ ${staticAnalyticsHtml}
   pendingRecords: expiredSweepRouteClaims.pendingRecords,
  };
  expiredSweepRouteClaims.clear();
+ archiveOverflow.keepParsed(0);
  console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Expired sweep route claims: ${JSON.stringify(expiredSweepClaimStats)}`);
 
  // Release the final partial chunk before the retained-set checkpoint. The
@@ -17506,7 +17523,7 @@ ${staticAnalyticsHtml}
  if (expiredCount > 0) {
  console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Generated ${expiredCount} soft-landing pages for ${expiredSlugs.length} expired jobs`);
  console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m P1 expired-job demand gate ${gscDemand.active ? 'active' : 'DORMANT'}: ${expiredDemandNoindexCount} job(s) noindex,follow (expired > 30 d, no GSC impression in 90 d)`);
- console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Expired sitemap per-language rule: ${expiredSitemapEntryCount} <loc> listed, ${expiredSitemapLocaleDemandDropped} <loc> left out (expired > ${EXPIRED_JOB_SITEMAP_GRACE_DAYS} d, no GSC impression on that language's own URL); pages unchanged`);
+ console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Expired sitemap per-language rule: ${expiredSitemapEntryCount} <loc> listed, ${expiredSitemapLocaleDemandDropped} <loc> left out (expired > ${EXPIRED_JOB_SITEMAP_GRACE_DAYS} d, no GSC impression on that language's own URL), ${expiredSitemapFormerAddressDropped} former addresses left out; pages unchanged`);
  // Backpressure between expired-soft-landing (~150k pages) and the
  // next big emit (previousSlugs full-content ~65k pages).
  await collector.awaitDrainSlot(2);
@@ -18686,7 +18703,7 @@ ${staticAnalyticsHtml}
   const section = buildCantonAwareSection(locale, canton);
   const listingPath = `${localePrefix[locale]}/${section}`.replace(/\/+/g, '/');
   const historicalUrl = `${BASE_URL}${withSlash(relPath)}`;
-  const archiveTitleQualifier = jobTitleLocaleQualifiers(titleRaw, company, location, (s) => esc(s).length)[locale];
+  const archiveTitleQualifier = jobTitleLocaleQualifiers(titleRaw, company, location, (s) => esc(s).length, {}, locale)[locale];
   const pageTitleRaw = composeSerpJobTitle(titleRaw, company, location, locale, {
    disambiguator: archiveTitleQualifier,
    measureLength: (s) => esc(s).length,

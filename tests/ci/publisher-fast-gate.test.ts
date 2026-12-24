@@ -505,6 +505,18 @@ describe('publisher fast provenance gate', () => {
   });
 
   describe('expired archive sitemap family', () => {
+    it('lets the expired archive family shrink by whole shards with no coverage declaration', () => {
+      // Owner decision 2026-12-24: former addresses of closed jobs left these sitemaps.
+      const f = archiveFixture({ archiveLocales: ['en', 'de', 'fr'], canaryLocales: ['it', 'en', 'de', 'fr'] });
+      const former = (shard: number) => Array.from({ length: 500 }, (_, n) =>
+        `https://frontaliereticino.ch/en/find-jobs-ticino/former-address-${shard}-${n}/`);
+      f.previousSitemapSnapshot.perSitemap['sitemap-jobs-expired-001.xml'] = [ARCHIVE_URLS.en, ARCHIVE_URLS.de, ...former(1)];
+      f.previousSitemapSnapshot.perSitemap['sitemap-jobs-expired-002.xml'] = former(2);
+      const result = f.validate();
+      expect(result.errors).toEqual([]);
+      expect(result).toMatchObject({ passed: true, expiredArchiveSitemapExcluded: 3 });
+    });
+
     it('counts the archive URLs kept out of the page comparison and ties them to the locale canaries', () => {
       const f = archiveFixture({ archiveLocales: ['it', 'en', 'de'], canaryLocales: ['it', 'en', 'de', 'fr'] });
       const result = f.validate();
