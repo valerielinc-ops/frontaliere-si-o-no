@@ -76,6 +76,7 @@ describe('testi statici: l’Accordo non prende il nome di un anno sbagliato', (
     'data/faq-hub/category-fisco.ts',
     'services/seo/faq-translations.ts',
     'services/seo/seo-pages.ts',
+    'services/seo/seo-landing.ts',
   ])('%s', (rel) => {
     // Restano fuori le parole che la gente cerca (keywords) e i titoli degli
     // articoli del blog elencati così come sono pubblicati.
