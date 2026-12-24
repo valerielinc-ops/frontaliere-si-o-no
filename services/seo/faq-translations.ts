@@ -1380,15 +1380,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Devo dichiarare il conto bancario svizzero?": {
  en: {
  q: "Do I have to declare the Swiss bank account?",
- a: "As a rule, someone who works continuously in the border area does not have to report the accounts held in the country of work (Decree-Law 78/2010, art. 38(13)), but IVAFE is still due: EUR 34.20 a year for accounts with an average balance above EUR 5,000. Section RW, or section W of the 730, is used to calculate it."
+ a: "Yes, the Swiss account must be declared in Section RW for tax monitoring purposes. You do not pay IVAFE on bank accounts."
  },
  de: {
  q: "Muss ich das Schweizer Bankkonto deklarieren?",
- a: "In der Regel muss, wer dauerhaft im Grenzgebiet arbeitet, die Konten im Arbeitsland nicht im Monitoring melden (D.L. 78/2010, Art. 38 Abs. 13), die IVAFE bleibt aber geschuldet: 34,20 Euro pro Jahr für Konten mit einem durchschnittlichen Saldo über 5.000 Euro. Zur Berechnung dient der Abschnitt RW oder der Abschnitt W des 730."
+ a: "Ja, das Schweizer Konto muss im Abschnitt RW zur steuerlichen Überwachung deklariert werden. Auf Bankkonten zahlt man keine IVAFE."
  },
  fr: {
  q: "Dois-je déclarer le compte bancaire suisse ?",
- a: "En règle générale, une personne qui travaille de manière continue dans la zone frontalière n’a pas à déclarer les comptes détenus dans le pays de travail (D.L. 78/2010, art. 38, al. 13), mais l’IVAFE reste due : 34,20 euros par an pour les comptes dont le solde moyen dépasse 5 000 euros. Le cadre RW, ou le cadre W du 730, sert à la calculer."
+ a: "Oui, le compte suisse doit être déclaré dans la section RW pour le suivi fiscal. Vous ne payez pas l'IVAFE sur les comptes bancaires."
  }
  },
 

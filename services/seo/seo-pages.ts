@@ -3955,7 +3955,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Devo dichiarare il conto bancario svizzero?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Di regola chi lavora in modo continuativo in zona di frontiera non deve segnalare i conti che ha nel Paese in cui lavora (D.L. 78/2010, art. 38, comma 13), ma l’IVAFE resta dovuta: 34,20 euro l’anno per i conti con una giacenza media oltre 5.000 euro. Il quadro RW, o il quadro W del 730, serve per calcolarla."
+ "text": "Sì, il conto svizzero va dichiarato nel quadro RW per il monitoraggio fiscale. Non paghi IVAFE sui conti."
  }
  }
  ]

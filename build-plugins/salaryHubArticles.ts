@@ -98,16 +98,19 @@ function scenarioGrid(scenarios: SalaryHubScenario[], locale: Locale): string {
     noChildren: string;
     within: string;
     over: string;
+    outside: string;
   }> = {
-    it: { caption: 'Casi di esempio: apri una riga per vedere la simulazione completa.', gross: 'Lordo annuo', regime: 'Regime', family: 'Famiglia', distance: 'Distanza', open: 'Apri il caso', old: 'Vecchio frontaliere', newer: 'Nuovo frontaliere', married: 'Sposato', single: 'Single', children: 'figli', noChildren: 'Nessun figlio', within: 'Entro 20 km', over: 'Oltre 20 km' },
-    en: { caption: 'Example cases: open a row to see the full simulation.', gross: 'Annual gross', regime: 'Regime', family: 'Family', distance: 'Distance', open: 'Open case', old: 'Old cross-border worker', newer: 'New cross-border worker', married: 'Married', single: 'Single', children: 'children', noChildren: 'No children', within: 'Within 20 km', over: 'Over 20 km' },
-    de: { caption: 'Beispielfälle: Öffnen Sie eine Zeile für die vollständige Simulation.', gross: 'Jahresbrutto', regime: 'Regime', family: 'Familie', distance: 'Entfernung', open: 'Fall öffnen', old: 'Alter Grenzgänger', newer: 'Neuer Grenzgänger', married: 'Verheiratet', single: 'Ledig', children: 'Kinder', noChildren: 'Keine Kinder', within: 'Innerhalb 20 km', over: 'Über 20 km' },
-    fr: { caption: 'Exemples : ouvrez une ligne pour consulter la simulation complète.', gross: 'Brut annuel', regime: 'Régime', family: 'Foyer', distance: 'Distance', open: 'Voir le cas', old: 'Ancien frontalier', newer: 'Nouveau frontalier', married: 'Marié', single: 'Célibataire', children: 'enfants', noChildren: 'Sans enfant', within: 'Jusqu’à 20 km', over: 'Plus de 20 km' },
+    it: { caption: 'Casi di esempio: apri una riga per vedere la simulazione completa.', gross: 'Lordo annuo', regime: 'Regime', family: 'Famiglia', distance: 'Distanza', open: 'Apri il caso', old: 'Vecchio frontaliere', newer: 'Nuovo frontaliere', married: 'Sposato', single: 'Single', children: 'figli', noChildren: 'Nessun figlio', within: 'Entro 20 km', over: 'Oltre 20 km', outside: 'Non frontaliere ai sensi dell’Accordo' },
+    en: { caption: 'Example cases: open a row to see the full simulation.', gross: 'Annual gross', regime: 'Regime', family: 'Family', distance: 'Distance', open: 'Open case', old: 'Old cross-border worker', newer: 'New cross-border worker', married: 'Married', single: 'Single', children: 'children', noChildren: 'No children', within: 'Within 20 km', over: 'Over 20 km', outside: 'Not a cross-border worker under the Agreement' },
+    de: { caption: 'Beispielfälle: Öffnen Sie eine Zeile für die vollständige Simulation.', gross: 'Jahresbrutto', regime: 'Regime', family: 'Familie', distance: 'Entfernung', open: 'Fall öffnen', old: 'Alter Grenzgänger', newer: 'Neuer Grenzgänger', married: 'Verheiratet', single: 'Ledig', children: 'Kinder', noChildren: 'Keine Kinder', within: 'Innerhalb 20 km', over: 'Über 20 km', outside: 'Kein Grenzgänger im Sinne des Abkommens' },
+    fr: { caption: 'Exemples : ouvrez une ligne pour consulter la simulation complète.', gross: 'Brut annuel', regime: 'Régime', family: 'Foyer', distance: 'Distance', open: 'Voir le cas', old: 'Ancien frontalier', newer: 'Nouveau frontalier', married: 'Marié', single: 'Célibataire', children: 'enfants', noChildren: 'Sans enfant', within: 'Jusqu’à 20 km', over: 'Plus de 20 km', outside: 'Non frontalier au sens de l’Accord' },
   };
   const copy = labels[locale];
   const rows = scenarios.slice(0, 8).map(s => {
     const path = buildFullPath(s, locale);
-    const regime = s.frontierType === 'OLD' ? copy.old : copy.newer;
+    // Fuori dall'elenco dei comuni non si è frontalieri ai sensi dell'Accordo,
+    // né vecchi né nuovi: la riga non può attribuire un regime.
+    const regime = s.distanceZone === 'OVER_20KM' ? copy.outside : s.frontierType === 'OLD' ? copy.old : copy.newer;
     const familyStatus = s.maritalStatus === 'MARRIED' ? copy.married : copy.single;
     const family = s.children > 0 ? `${familyStatus}, ${s.children} ${copy.children}` : `${familyStatus}, ${copy.noChildren}`;
     const distance = s.distanceZone === 'OVER_20KM' ? copy.over : copy.within;
@@ -144,8 +147,8 @@ const DISTANCE_COMPARISON_COPY: Record<Locale, {
 }> = {
   it: {
     title: 'Confronto diretto: cosa cambia con i 20 km',
-    intro: 'Esempio omogeneo: nuovo frontaliere, single, senza figli, CHF 80’000 lordi annui. Tra i due casi cambia la fascia del Comune di residenza.',
-    caption: 'Scenario illustrativo: nuovo frontaliere, single, senza figli, CHF 80’000 lordi annui. Netto stimato dal calcolatore.',
+    intro: 'Esempio omogeneo: residente in Italia assunto oggi in Ticino, single, senza figli, CHF 80’000 lordi annui. Se il Comune è nell’elenco è un nuovo frontaliere; se non lo è, non è frontaliere ai sensi dell’Accordo.',
+    caption: 'Scenario illustrativo: residente in Italia, single, senza figli, CHF 80’000 lordi annui. Netto stimato dal calcolatore.',
     aspect: 'Aspetto',
     within: 'Comune nella fascia dei 20 km',
     over: 'Comune oltre la fascia dei 20 km',
@@ -169,8 +172,8 @@ const DISTANCE_COMPARISON_COPY: Record<Locale, {
   },
   en: {
     title: 'Direct comparison: what changes at 20 km',
-    intro: 'Like-for-like example: a new cross-border worker, single, no children, CHF 80,000 gross per year. The municipality’s zone classification changes between the two cases.',
-    caption: 'Illustrative case: new cross-border worker, single, no children, CHF 80,000 gross per year. Net values are calculated by the salary tool.',
+    intro: 'Like-for-like example: an Italian resident hired in Ticino today, single, no children, CHF 80,000 gross per year. If the municipality is on the official list this is a new cross-border worker; if not, the person is not a cross-border worker under the Agreement.',
+    caption: 'Illustrative case: Italian resident, single, no children, CHF 80,000 gross per year. Net values are calculated by the salary tool.',
     aspect: 'Rule',
     within: 'Municipality in the 20 km zone',
     over: 'Municipality beyond the 20 km zone',
@@ -194,8 +197,8 @@ const DISTANCE_COMPARISON_COPY: Record<Locale, {
   },
   de: {
     title: 'Direkter Vergleich: Was sich bei 20 km ändert',
-    intro: 'Vergleichbares Beispiel: neuer Grenzgänger, ledig, keine Kinder, CHF 80.000 Bruttojahreslohn. Zwischen den Fällen ändert sich die Einordnung der Wohngemeinde.',
-    caption: 'Beispiel: neuer Grenzgänger, ledig, keine Kinder, CHF 80.000 brutto im Jahr. Die Nettowerte stammen aus dem Gehaltsrechner.',
+    intro: 'Vergleichbares Beispiel: in Italien ansässige Person mit neuer Stelle im Tessin, ledig, keine Kinder, CHF 80.000 Bruttojahreslohn. Steht die Gemeinde auf der amtlichen Liste, ist sie neuer Grenzgänger; sonst ist sie kein Grenzgänger im Sinne des Abkommens.',
+    caption: 'Beispiel: in Italien ansässige Person, ledig, keine Kinder, CHF 80.000 brutto im Jahr. Die Nettowerte stammen aus dem Gehaltsrechner.',
     aspect: 'Regel',
     within: 'Gemeinde innerhalb der 20-km-Zone',
     over: 'Gemeinde ausserhalb der 20-km-Zone',
@@ -219,8 +222,8 @@ const DISTANCE_COMPARISON_COPY: Record<Locale, {
   },
   fr: {
     title: 'Comparaison directe : ce qui change à 20 km',
-    intro: 'Exemple comparable : nouveau frontalier, célibataire, sans enfant, CHF 80 000 bruts par an. Seule la zone attribuée à la commune de résidence change entre les deux cas.',
-    caption: 'Exemple : nouveau frontalier, célibataire, sans enfant, CHF 80 000 bruts par an. Les montants nets sont calculés par l’outil salaire.',
+    intro: 'Exemple comparable : résident en Italie embauché aujourd’hui au Tessin, célibataire, sans enfant, CHF 80 000 bruts par an. Si la commune figure sur la liste officielle, c’est un nouveau frontalier ; sinon, la personne n’est pas frontalière au sens de l’Accord.',
+    caption: 'Exemple : résident en Italie, célibataire, sans enfant, CHF 80 000 bruts par an. Les montants nets sont calculés par l’outil salaire.',
     aspect: 'Règle',
     within: 'Commune dans la zone des 20 km',
     over: 'Commune au-delà de la zone des 20 km',

@@ -23,10 +23,10 @@ const REVIEWED_FAQ_IDS: ReadonlySet<string> = new Set([
 ]);
 
 const LINE: Record<string, string> = {
-  it: 'Verificato il 24 dicembre 2026 dalla redazione di Frontaliere Ticino sulle fonti ufficiali',
-  en: 'Checked on 24 December 2026 by the Frontaliere Ticino editorial team against official sources',
-  de: 'Am 24. Dezember 2026 von der Redaktion Frontaliere Ticino anhand amtlicher Quellen geprüft',
-  fr: 'Vérifié le 24 décembre 2026 par la rédaction de Frontaliere Ticino sur les sources officielles',
+  it: 'Verificato sulle fonti ufficiali il 24 dicembre 2026 da Frontaliere Ticino',
+  en: 'Checked against official sources on 24 December 2026 by Frontaliere Ticino',
+  de: 'Am 24. Dezember 2026 von Frontaliere Ticino anhand amtlicher Quellen geprüft',
+  fr: 'Vérifié sur les sources officielles le 24 décembre 2026 par Frontaliere Ticino',
 };
 
 export function isReviewedStaticPath(italianPath: string): boolean {
