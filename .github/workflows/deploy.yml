@@ -2065,13 +2065,13 @@ jobs:
       # One step for the barrier and the download. The script retries transient
       # errors and validates each manifest, so a missing, truncated, or foreign
       # manifest cannot be interpreted as an unknown member and let one shard
-      # publish a different graph. The barrier ends 260 minutes after the job
+      # publish a different graph. The barrier ends 300 minutes after the job
       # start, not after a fixed wait: how far apart the legs arrive depends on
       # their cache hits. Then 20 minutes of downloads at most.
       - name: Exchange same-run hreflang manifests
         if: matrix.locale == 'it'
         id: exchange-hreflang-index-manifests
-        timeout-minutes: 285
+        timeout-minutes: 340
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
