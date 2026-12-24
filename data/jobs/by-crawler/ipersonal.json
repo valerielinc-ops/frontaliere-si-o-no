@@ -4083,9 +4083,9 @@
       "slug": "pflegefachmann-frau-hf-medipersonal-st-gallen-sg",
       "slugByLocale": {
         "de": "pflegefachmann-frau-hf-medipersonal-st-gallen-sg",
-        "it": "pflegefachmann-frau-hf-medipersonal-st-gallen-sg",
-        "en": "pflegefachmann-frau-hf-medipersonal-st-gallen-sg",
-        "fr": "pflegefachmann-frau-hf-medipersonal-st-gallen-sg"
+        "it": "specialista-infermieristico-hf-medipersonal-st-gallen-sg",
+        "en": "nursing-specialist-hf-medipersonal-st-gallen-sg",
+        "fr": "infirmiere-specialiste-en-hf-medipersonal-st-gallen-sg"
       },
       "company": "MediPersonal",
       "companyKey": "ipersonal",
@@ -4126,7 +4126,6 @@
       "postedDate": "2026-12-23",
       "postingDateSource": "reported",
       "applyUrl": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-80-100-st-gallen-i-2026-0176/",
-      "needsRetranslation": true,
       "salaryMin": 81500,
       "salaryMax": 114000,
       "salarySource": "estimated",
@@ -4150,17 +4149,20 @@
           "pflegefachmann-frau-hf-medipersonal-st-gallen"
         ],
         "en": [
-          "pflegefachmann-frau-hf-medipersonal-st-gallen"
+          "pflegefachmann-frau-hf-medipersonal-st-gallen",
+          "pflegefachmann-frau-hf-medipersonal-st-gallen-sg"
         ],
         "de": [
           "pflegefachmann-frau-hf-medipersonal-st-gallen"
         ],
         "fr": [
-          "pflegefachmann-frau-hf-medipersonal-st-gallen"
+          "pflegefachmann-frau-hf-medipersonal-st-gallen",
+          "pflegefachmann-frau-hf-medipersonal-st-gallen-sg"
         ]
       },
       "previousSlugs": [
-        "pflegefachmann-frau-hf-medipersonal-st-gallen"
+        "pflegefachmann-frau-hf-medipersonal-st-gallen",
+        "pflegefachmann-frau-hf-medipersonal-st-gallen-sg"
       ]
     },
     {
@@ -4168,9 +4170,9 @@
       "slug": "fachmann-frau-gesundheit-cfc-medipersonal-st-gallen-sg",
       "slugByLocale": {
         "de": "fachmann-frau-gesundheit-efz-medipersonal-st-gallen-sg",
-        "it": "fachmann-frau-gesundheit-cfc-medipersonal-st-gallen-sg",
-        "en": "fachmann-frau-gesundheit-efz-medipersonal-st-gallen-sg",
-        "fr": "fachmann-frau-gesundheit-efz-medipersonal-st-gallen-sg"
+        "it": "specialista-sanitario-efz-medipersonal-st-gallen-sg",
+        "en": "health-specialist-efz-medipersonal-st-gallen-sg",
+        "fr": "specialiste-de-la-sante-efz-medipersonal-st-gallen-sg"
       },
       "company": "MediPersonal",
       "companyKey": "ipersonal",
@@ -4211,25 +4213,30 @@
       "postedDate": "2026-12-23",
       "postingDateSource": "reported",
       "applyUrl": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-st-gallen-i-2026-0175/",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "fachmann-frau-gesundheit-efz-medipersonal-st-gallen-sg",
           "fachmann-frau-gesundheit-cfc-medipersonal-st-gallen"
         ],
         "en": [
-          "fachmann-frau-gesundheit-cfc-medipersonal-st-gallen"
+          "fachmann-frau-gesundheit-cfc-medipersonal-st-gallen",
+          "fachmann-frau-gesundheit-cfc-medipersonal-st-gallen-sg",
+          "fachmann-frau-gesundheit-efz-medipersonal-st-gallen-sg"
         ],
         "de": [
-          "fachmann-frau-gesundheit-cfc-medipersonal-st-gallen"
+          "fachmann-frau-gesundheit-cfc-medipersonal-st-gallen",
+          "fachmann-frau-gesundheit-cfc-medipersonal-st-gallen-sg"
         ],
         "fr": [
-          "fachmann-frau-gesundheit-cfc-medipersonal-st-gallen"
+          "fachmann-frau-gesundheit-cfc-medipersonal-st-gallen",
+          "fachmann-frau-gesundheit-cfc-medipersonal-st-gallen-sg",
+          "fachmann-frau-gesundheit-efz-medipersonal-st-gallen-sg"
         ]
       },
       "previousSlugs": [
         "fachmann-frau-gesundheit-efz-medipersonal-st-gallen-sg",
-        "fachmann-frau-gesundheit-cfc-medipersonal-st-gallen"
+        "fachmann-frau-gesundheit-cfc-medipersonal-st-gallen",
+        "fachmann-frau-gesundheit-cfc-medipersonal-st-gallen-sg"
       ],
       "salaryMin": 81500,
       "salaryMax": 114000,

@@ -1265,7 +1265,7 @@
       "slugByLocale": {
         "it": "specialista-sanitaria-efz-2009-kantonsspital-aarau-ksa-aarau",
         "en": "healthcare-professional-kantonsspital-aarau-ksa-aarau",
-        "de": "fachfrau-fachmann-gesundheit-ksa-ch",
+        "de": "fachfrau-fachmann-gesundheit-ksa-ch-9zti70",
         "fr": "specialiste-de-la-sante-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
@@ -1349,9 +1349,9 @@
           "fachfrau-fachmann-gesundheit-ksa-ch-5"
         ],
         "de": [
-          "fachfrau-fachmann-gesundheit-ksa-ch-9zti70",
           "fachfrau-mann-gesundheit-ksa-ch",
-          "fachfrau-fachmann-gesundheit-ksa-ch-5"
+          "fachfrau-fachmann-gesundheit-ksa-ch-5",
+          "fachfrau-fachmann-gesundheit-ksa-ch"
         ],
         "fr": [
           "sante-professionnelle-kantonsspital-aarau-ksa-aarau",
@@ -2721,7 +2721,7 @@
       "slugByLocale": {
         "it": "salute-professionale-kantonsspital-aarau-ksa-aarau",
         "en": "professional-health-kantonsspital-aarau-ksa-aarau",
-        "de": "fachfrau-fachmann-gesundheit-ksa-ch",
+        "de": "fachfrau-fachmann-gesundheit-ksa-ch-9zti67",
         "fr": "sante-professionnelle-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
@@ -2783,8 +2783,8 @@
           "specialista-sanitaria-efz-2009-kantonsspital-aarau-ksa-aarau-4f4cf15906"
         ],
         "de": [
-          "fachfrau-fachmann-gesundheit-ksa-ch-9zti67",
-          "specialista-sanitaria-efz-2009-kantonsspital-aarau-ksa-aarau-4f4cf15906"
+          "specialista-sanitaria-efz-2009-kantonsspital-aarau-ksa-aarau-4f4cf15906",
+          "fachfrau-fachmann-gesundheit-ksa-ch"
         ],
         "fr": [
           "fachfrau-fachmann-gesundheit-kantonsspital-aarau-ksa-aarau-9zti67",
@@ -2909,7 +2909,7 @@
       "slugByLocale": {
         "it": "dipl-infermieristica-professionale-infermieristica-kantonsspital-aarau-ksa-aarau-971f25",
         "en": "dipl-nursing-professional-nursing-professional-kantonsspital-aarau-ksa-aarau",
-        "de": "dipl-pflegefachfrau-pflegefachmann-ksa-ch",
+        "de": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zti74",
         "fr": "dipl-professionnels-des-soins-infirmiers-professionnels-des-soins-infirmiers-kantonsspital-aarau-ksa-aarau-971f25"
       },
       "company": "Kantonsspital Aarau (KSA)",
@@ -2955,8 +2955,7 @@
       "requirementsByLocale": {},
       "department": "Pilot ohne Motivationsbrief",
       "previousSlugs": [
-        "dipl-pflegefachfrau-pflegefachmann-ksa-ch",
-        "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zti74"
+        "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2966,7 +2965,7 @@
           "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
         ],
         "de": [
-          "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zti74"
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
         ],
         "fr": [
           "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
@@ -3088,9 +3087,9 @@
       "slug": "dipl-pflegefachfrau-pflegefachmann-kantonsspital-aarau-ksa-aarau-238cbd22c5",
       "slugByLocale": {
         "it": "dipl-pflegefachfrau-pflegefachmann-kantonsspital-aarau-ksa-aarau-238cbd22c5",
-        "en": "dipl-pflegefachfrau-pflegefachmann-ksa-ch",
+        "en": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zthdo",
         "de": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zthdo",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
+        "fr": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zthdo"
       },
       "company": "Kantonsspital Aarau (KSA)",
       "companyKey": "ksa",
@@ -3142,6 +3141,12 @@
           "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
         ],
         "de": [
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
+        ],
+        "fr": [
           "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
         ]
       },
@@ -3430,9 +3435,9 @@
       "slug": "dipl-pflegefachfrau-pflegefachmann-kantonsspital-aarau-ksa-aarau-56015c34ed",
       "slugByLocale": {
         "it": "dipl-pflegefachfrau-pflegefachmann-kantonsspital-aarau-ksa-aarau-56015c34ed",
-        "en": "dipl-pflegefachfrau-pflegefachmann-ksa-ch",
+        "en": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zthep",
         "de": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zthep",
-        "fr": "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
+        "fr": "dipl-pflegefachfrau-pflegefachmann-ksa-ch-9zthep"
       },
       "company": "Kantonsspital Aarau (KSA)",
       "companyKey": "ksa",
@@ -3484,6 +3489,12 @@
           "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
         ],
         "de": [
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
+        ],
+        "en": [
+          "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
+        ],
+        "fr": [
           "dipl-pflegefachfrau-pflegefachmann-ksa-ch"
         ]
       },
@@ -4790,7 +4801,7 @@
       "slugByLocale": {
         "it": "salute-professionale-kantonsspital-aarau-ksa-aarau-d76b02",
         "en": "professional-health-kantonsspital-aarau-ksa-aarau-d76b02",
-        "de": "fachfrau-fachmann-gesundheit-ksa-ch",
+        "de": "fachfrau-fachmann-gesundheit-ksa-ch-9zti72",
         "fr": "sante-professionnelle-kantonsspital-aarau-ksa-aarau-d76b02"
       },
       "company": "Kantonsspital Aarau (KSA)",
@@ -4836,8 +4847,7 @@
       "requirementsByLocale": {},
       "department": "Kantonsspital Aarau AG",
       "previousSlugs": [
-        "fachfrau-fachmann-gesundheit-ksa-ch",
-        "fachfrau-fachmann-gesundheit-ksa-ch-9zti72"
+        "fachfrau-fachmann-gesundheit-ksa-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -4847,7 +4857,7 @@
           "fachfrau-fachmann-gesundheit-ksa-ch"
         ],
         "de": [
-          "fachfrau-fachmann-gesundheit-ksa-ch-9zti72"
+          "fachfrau-fachmann-gesundheit-ksa-ch"
         ],
         "fr": [
           "fachfrau-fachmann-gesundheit-ksa-ch"
@@ -5770,7 +5780,7 @@
       "slugByLocale": {
         "it": "salute-professionale-kantonsspital-aarau-ksa-aarau-ab673cea93",
         "en": "professional-health-kantonsspital-aarau-ksa-aarau",
-        "de": "fachfrau-fachmann-gesundheit-ksa-ch",
+        "de": "fachfrau-fachmann-gesundheit-ksa-ch-9zu5un",
         "fr": "sante-professionnelle-kantonsspital-aarau-ksa-aarau"
       },
       "company": "Kantonsspital Aarau (KSA)",
@@ -5826,6 +5836,9 @@
           "fachfrau-fachmann-gesundheit-ksa-ch"
         ],
         "fr": [
+          "fachfrau-fachmann-gesundheit-ksa-ch"
+        ],
+        "de": [
           "fachfrau-fachmann-gesundheit-ksa-ch"
         ]
       },
@@ -9711,7 +9724,6 @@
         "de": []
       },
       "department": "Kantonsspital Aarau AG",
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "arztsekretar-in-oder-medizinische-r-praxisassistent-in-ksa-ch"
@@ -9815,7 +9827,7 @@
       "id": "ksa-d9fb57c27a2d",
       "slug": "fachexpertin-fachexperte-pflege-chirurgie-ksa-ch-2",
       "slugByLocale": {
-        "de": "fachexpertin-fachexperte-pflege-chirurgie-ksa-ch",
+        "de": "fachexpertin-fachexperte-pflege-chirurgie-ksa-ch-9zt0f7",
         "it": "fachexpertin-fachexperte-pflege-chirurgie-ksa-ch-2",
         "en": "fachexpertin-fachexperte-pflege-chirurgie-ksa-ch-2",
         "fr": "fachexpertin-fachexperte-pflege-chirurgie-ksa-ch-2"
@@ -9881,7 +9893,15 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T23:19:08.738Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T23:19:08.738Z"
+      "firstSeenAt": "2026-12-23T23:19:08.738Z",
+      "previousSlugs": [
+        "fachexpertin-fachexperte-pflege-chirurgie-ksa-ch"
+      ],
+      "previousSlugsByLocale": {
+        "de": [
+          "fachexpertin-fachexperte-pflege-chirurgie-ksa-ch"
+        ]
+      }
     },
     {
       "id": "ksa-32076194b8d9",
@@ -9936,7 +9956,6 @@
         "de": []
       },
       "department": "Kantonsspital Aarau AG",
-      "needsRetranslation": true,
       "salaryMin": 62000,
       "salaryMax": 94000,
       "salarySource": "estimated",

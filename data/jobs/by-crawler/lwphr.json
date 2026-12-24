@@ -1036,7 +1036,8 @@
       },
       "streetAddress": "Via Vegezzi 4",
       "streetAddressSource": "zefix-registry",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "needsRetranslation": true
     },
     {
       "title": "Consulente Patrimoniale Senior",
