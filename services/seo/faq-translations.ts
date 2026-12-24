@@ -3188,21 +3188,6 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  }
  },
 
- "Quanto costa vivere in Svizzera rispetto all'Italia?": {
- en: {
- q: "How much does it cost to live in Switzerland compared to Italy?",
- a: "The cost of living in Switzerland is on average 40–60% higher than in Italy. Rent, groceries and LAMal health insurance show the biggest gaps. A two-room flat in Lugano costs around CHF 1,400–1,800/month versus €500–800 in Como."
- },
- de: {
- q: "Was kostet das Leben in der Schweiz im Vergleich zu Italien?",
- a: "Die Lebenshaltungskosten in der Schweiz sind im Schnitt 40–60 % hoeher als in Italien. Mieten, Lebensmittel und Krankenversicherung (LAMal) weisen die groessten Unterschiede auf. Eine Zweizimmerwohnung in Lugano kostet rund CHF 1.400–1.800/Monat, in Como 500–800 EUR."
- },
- fr: {
- q: "Quel est le cout de la vie en Suisse par rapport a l'Italie ?",
- a: "Le cout de la vie en Suisse est en moyenne 40–60 % plus eleve qu'en Italie. Les loyers, l'alimentation et l'assurance maladie (LAMal) presentent les ecarts les plus importants. Un deux-pieces a Lugano coute environ CHF 1 400–1 800/mois contre 500–800 EUR a Come."
- }
- },
-
  "Conviene vivere in Italia e lavorare in Svizzera?": {
  en: {
  q: "Is it worth living in Italy and working in Switzerland?",
@@ -3914,15 +3899,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Quanto costa vivere da frontaliere tra Italia e Svizzera?": {
  en: {
  q: "How much does it cost to live as a cross-border worker between Italy and Switzerland?",
- a: "Add up housing, commuting, health cover and taxes for your own case. For LAMal, use the official annual table for the country where you live, your age and accident cover. As of 23 December 2026 the Italian regions had not yet implemented the health contribution for old cross-border workers, according to a Chamber of Deputies document. The law currently sets it at 3–6% of net Swiss salary, within EUR 30–200 a month, and it needs a regional decision. It is separate from voluntary enrolment in the SSN."
+ a: "Add up housing, commuting, health cover and taxes for your own case. For LAMal, use the official annual table for the country where you live, your age and accident cover. As of 24 December 2026 the Italian regions had not yet implemented the health contribution for old cross-border workers, according to a Chamber of Deputies document. The law currently sets it at 3–6% of net Swiss salary, within EUR 30–200 a month, and it needs a regional decision. It is separate from voluntary enrolment in the SSN."
  },
  de: {
  q: "Was kostet es, als Grenzgänger zwischen Italien und der Schweiz zu leben?",
- a: "Rechnen Sie Wohnen, Arbeitsweg, Krankenversicherung und Steuern für Ihren Fall zusammen. Für die KVG gilt die offizielle Jahrestabelle nach Wohnsitzland, Alter und Unfalldeckung. Den Gesundheitsbeitrag für alte Grenzgänger haben die italienischen Regionen laut einem Dokument der Abgeordnetenkammer bis zum 23. Dezember 2026 noch nicht umgesetzt. Das Gesetz sieht derzeit 3–6 % des Schweizer Nettolohns vor, in den Grenzen von 30–200 Euro pro Monat; nötig ist ein regionaler Beschluss. Von der freiwilligen Einschreibung beim SSN ist er zu unterscheiden."
+ a: "Rechnen Sie Wohnen, Arbeitsweg, Krankenversicherung und Steuern für Ihren Fall zusammen. Für die KVG gilt die offizielle Jahrestabelle nach Wohnsitzland, Alter und Unfalldeckung. Den Gesundheitsbeitrag für alte Grenzgänger haben die italienischen Regionen laut einem Dokument der Abgeordnetenkammer bis zum 24. Dezember 2026 noch nicht umgesetzt. Das Gesetz sieht derzeit 3–6 % des Schweizer Nettolohns vor, in den Grenzen von 30–200 Euro pro Monat; nötig ist ein regionaler Beschluss. Von der freiwilligen Einschreibung beim SSN ist er zu unterscheiden."
  },
  fr: {
  q: "Combien coûte la vie de frontalier entre l'Italie et la Suisse ?",
- a: "Additionnez logement, trajets, assurance maladie et impôts pour votre cas. Pour la LAMal, utilisez le tableau annuel officiel selon le pays de domicile, l'âge et la couverture accidents. Au 23 décembre 2026, les régions italiennes n'avaient pas encore mis en œuvre la contribution santé des anciens frontaliers, selon un document de la Chambre des députés. La loi prévoit actuellement 3–6 % du salaire net suisse, dans les limites de 30–200 euros par mois, et il faut une décision régionale. Elle est distincte de l'inscription volontaire au SSN."
+ a: "Additionnez logement, trajets, assurance maladie et impôts pour votre cas. Pour la LAMal, utilisez le tableau annuel officiel selon le pays de domicile, l'âge et la couverture accidents. Au 24 décembre 2026, les régions italiennes n'avaient pas encore mis en œuvre la contribution santé des anciens frontaliers, selon un document de la Chambre des députés. La loi prévoit actuellement 3–6 % du salaire net suisse, dans les limites de 30–200 euros par mois, et il faut une décision régionale. Elle est distincte de l'inscription volontaire au SSN."
  }
  },
 
