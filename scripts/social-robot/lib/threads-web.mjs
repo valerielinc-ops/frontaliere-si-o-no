@@ -46,9 +46,12 @@ export function threadsWebCaption(caption) {
   return out.trimEnd() + suffix;
 }
 
-/** Il testo che identifica un post: titolo e prime voci, così due giorni con lo stesso titolo restano distinti. */
+/**
+ * Il testo che identifica un post è la didascalia intera: titolo e prime righe si ripetono da un giorno all'altro,
+ * e un inizio uguale farebbe dare per uscito un video mai pubblicato.
+ */
 export function captionFingerprint(caption) {
-  return normalize(caption).slice(0, 180);
+  return normalize(caption);
 }
 
 export function threadsWebCandidates(queues, now) {
@@ -135,7 +138,8 @@ export async function threadsWebFlow({
   await publish.waitFor({ state: 'visible', timeout: 10_000 });
 
   if (dryRun) {
-    await dialog.getByRole('button', { name: /^(?:Annulla|Cancel)$/ }).first().click();
+    // La prova è già riuscita: un «Annulla» mancato non è un errore, la pagina viene ricaricata al giro dopo.
+    await dialog.getByRole('button', { name: /^(?:Annulla|Cancel)$/ }).first().click({ timeout: 10_000 }).catch(() => {});
     await pause(2_000);
     await page.getByRole('button', { name: /^(?:Non salvare|Don't save)$/ }).first().click({ timeout: 10_000 }).catch(() => {});
     return { status: 'dry' };
@@ -180,6 +184,14 @@ export async function runThreadsWeb({
       log.warn?.(`⚠️  Threads: allarme non registrato (${err.message})`);
     }
   };
+  // Chiudere l'allarme non può cambiare l'esito di un post già uscito.
+  const resolved = async () => {
+    try {
+      await resolveIssue({ title: THREADS_WEB_ISSUE_TITLE });
+    } catch (err) {
+      log.warn?.(`⚠️  Threads: allarme non chiuso (${err.message})`);
+    }
+  };
   try {
     state = readThreadsState(stateFile);
     const at = now();
@@ -217,7 +229,7 @@ export async function runThreadsWeb({
       }
       open.status = 'posted';
       writeThreadsState(stateFile, state);
-      await resolveIssue({ title: THREADS_WEB_ISSUE_TITLE });
+      await resolved();
       return { status: 'posted', id };
     }
 
@@ -252,7 +264,7 @@ export async function runThreadsWeb({
     state.pending = null;
     delete state.attempts[id];
     writeThreadsState(stateFile, state);
-    await resolveIssue({ title: THREADS_WEB_ISSUE_TITLE });
+    await resolved();
     return { status: result.status, id, permalink: post.permalink };
   } catch (err) {
     const status = pressed ? 'unconfirmed' : err?.errorClass || 'error';

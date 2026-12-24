@@ -60,6 +60,11 @@ describe('Threads dal profilo del robot', () => {
     expect(caption.endsWith(BIO)).toBe(true);
   });
 
+  it('due testi con lo stesso inizio restano distinti', () => {
+    const head = 'Titolo che si ripete ogni giorno. '.repeat(7);
+    expect(captionFingerprint(`${head}Voce di lunedì`)).not.toBe(captionFingerprint(`${head}Voce di martedì`));
+  });
+
   it('sceglie il video più recente e scarta quelli vecchi o senza kit', () => {
     const picked = threadsWebCandidates([{ pending: [
       entry('vecchio', 40), entry('prima', 5), entry('ultima', 1),
