@@ -445,7 +445,7 @@ const COPY: Record<ExchangeLocale, ExchangeCopy> = {
       { title: 'Offerte di lavoro in Ticino', href: '/cerca-lavoro-ticino/' },
     ],
     updatedLabel: 'Aggiornato al',
-    sourceNote: 'Fonte: tasso interbancario rilevato una volta al giorno (TwelveData; tassi di riferimento BCE se non disponibile), storico da tassi di riferimento BCE.',
+    sourceNote: 'Fonte: tasso rilevato una volta al giorno da TwelveData (se non disponibile, ultimo valore della serie storica); serie storica di Frankfurter, che combina i tassi di più banche centrali.',
   },
   en: {
     breadcrumbHome: 'Home',
@@ -602,7 +602,7 @@ const COPY: Record<ExchangeLocale, ExchangeCopy> = {
       { title: 'Job openings in Ticino', href: '/en/find-jobs-ticino/' },
     ],
     updatedLabel: 'Updated',
-    sourceNote: 'Source: mid-market rate observed once a day (TwelveData, ECB reference rates if unavailable); history from ECB reference rates.',
+    sourceNote: 'Source: rate observed once a day from TwelveData (if unavailable, the latest value of the historical series); history from Frankfurter, which combines rates from several central banks.',
   },
   de: {
     breadcrumbHome: 'Home',
@@ -759,7 +759,7 @@ const COPY: Record<ExchangeLocale, ExchangeCopy> = {
       { title: 'Stellenangebote im Tessin', href: '/de/jobs-im-tessin/' },
     ],
     updatedLabel: 'Aktualisiert am',
-    sourceNote: 'Quelle: einmal täglich erfasster Interbankenkurs (TwelveData, bei Ausfall EZB-Referenzkurse); Verlauf aus EZB-Referenzkursen.',
+    sourceNote: 'Quelle: einmal täglich erfasster Kurs von TwelveData (bei Ausfall der letzte Wert der Zeitreihe); Verlauf von Frankfurter, das die Kurse mehrerer Zentralbanken zusammenführt.',
   },
   fr: {
     breadcrumbHome: 'Home',
@@ -916,7 +916,7 @@ const COPY: Record<ExchangeLocale, ExchangeCopy> = {
       { title: 'Offres d\'emploi au Tessin', href: '/fr/trouver-emploi-tessin/' },
     ],
     updatedLabel: 'Mis à jour le',
-    sourceNote: 'Source : taux interbancaire relevé une fois par jour (TwelveData, taux de référence BCE si indisponible) ; historique issu des taux de référence BCE.',
+    sourceNote: 'Source : taux relevé une fois par jour auprès de TwelveData (à défaut, dernière valeur de la série historique) ; historique de Frankfurter, qui combine les taux de plusieurs banques centrales.',
   },
 };
 

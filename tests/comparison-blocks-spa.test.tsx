@@ -22,6 +22,7 @@ import { TRANSPORT_COMPARISON_PATH } from '@/build-plugins/comparisons/transport
 import { renderUnemploymentComparison, UNEMPLOYMENT_COMPARISON_PATH } from '@/build-plugins/comparisons/unemploymentComparison';
 import { NASPI_2026 } from '@/services/calculationService';
 import type { StaticPageFrame } from '@/services/staticPageFrame';
+import { emitStaticPages } from './utils/emitStaticPages';
 
 type Locale = 'it' | 'en' | 'de' | 'fr';
 const LOCALES: readonly Locale[] = ['it', 'en', 'de', 'fr'];
@@ -120,6 +121,30 @@ describe.each(CASES)('confronto nella SPA: $name', ({ tableId, element, served }
     const { container } = openServedPage('<p>testo</p>');
     await waitFor(() => expect(container.querySelectorAll(`#${tableId}`)).toHaveLength(1));
   });
+});
+
+describe('tabella del cambio: stesso testo prima e dopo l’avvio dell’app', () => {
+  const ROUTES: Record<Locale, string> = {
+    it: '/compara-servizi/cambio-franco-euro/',
+    en: '/en/service-comparison/chf-eur-exchange-rate/',
+    de: '/de/service-vergleich/chf-eur-wechselkurs/',
+    fr: '/fr/comparaison-services/taux-change-chf-eur/',
+  };
+  const tableCells = (root: ParentNode) =>
+    Array.from(root.querySelectorAll(`#${EXCHANGE_COMPARISON_TABLE_ID} :is(caption, th, td)`), (cell) => cell.textContent);
+
+  it('la pagina costruita e la SPA mostrano le stesse celle nelle quattro lingue', async () => {
+    const pages = await emitStaticPages(ROUTES.it, Object.values(ROUTES));
+    for (const locale of LOCALES) {
+      state.locale = locale;
+      const built = tableCells(new DOMParser().parseFromString(pages[ROUTES[locale]], 'text/html'));
+      const { container } = render(<Suspense fallback={null}><CurrencyExchange /></Suspense>);
+      await waitFor(() => expect(tableCells(container), locale).not.toHaveLength(0));
+      expect(built, locale).toHaveLength(22); // contratto: didascalia, 3 intestazioni, 6 righe da 3 celle
+      expect(tableCells(container), locale).toEqual(built);
+      cleanup();
+    }
+  }, 120_000);
 });
 
 describe('i testi accanto alla tabella non la contraddicono', () => {

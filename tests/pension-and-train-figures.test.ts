@@ -1,7 +1,9 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
+import { JSDOM } from 'jsdom';
 import { ARCOBALENO_ANNUAL_FROM_COMO_CHF, ARCOBALENO_ANNUAL_ZONES_CHF, ARCOBALENO_COMPANY_PASS, ARCOBALENO_FARES_VALID_FROM, ARCOBALENO_LUGANO_COMO } from '../services/arcobalenoFares';
 import { ALL_FAQ_HUB } from '../data/faq-hub';
+import { __renderFaqEntryPageForTest as renderFaqEntryPage } from '../build-plugins/faqHubPlugin';
 import { AVS_FULL_CONTRIBUTION_YEARS, AVS_MAX_MONTHLY_CHF } from '../services/pensionParameters';
 import SEO_PAGES_METADATA from '../services/seo/seo-pages';
 import { formatInteger } from '../services/seo/simulationFaq';
@@ -92,4 +94,23 @@ describe('prezzo dell’abbonamento transfrontaliero', () => {
     expect(html).toMatch(/Como-Lugano<\/td>(?:<td[^>]*>[^<]*<\/td>){2}<td[^>]*>CHF 1\.677<\/td>/);
     expect(html).not.toMatch(/EUR 1\.(560|320|480|890)|EUR 5\.057|EUR 3\.400/);
   }, 120_000);
+});
+
+describe('FAQ Arcobaleno: dati strutturati e risposta visibile', () => {
+  const IDS = ['trasporti-arcobaleno-abbonamento-ticino', 'trasporti-carpooling-parcheggi'] as const;
+  const LOCALES = ['it', 'en', 'de', 'fr'] as const;
+  // Le citazioni «[fonte: …]» nella pagina diventano link: senza parentesi e, in francese,
+  // senza lo spazio prima dei due punti.
+  const plain = (text: string) => text.replace(/[[\]]/g, '').replace(/\bsource :/g, 'source:').replace(/\s+/g, ' ').trim();
+
+  it.each(IDS.flatMap((id) => LOCALES.map((locale) => [id, locale] as const)))('%s (%s): stesso testo', (id, locale) => {
+    const entry = ALL_FAQ_HUB.find((candidate) => candidate.id === id)!;
+    const { html } = renderFaqEntryPage(entry, locale, new Set<string>(), new Set<string>(LOCALES));
+    const page = new JSDOM(html).window.document;
+    const faq = Array.from(page.querySelectorAll('script[type="application/ld+json"]'), (node) => JSON.parse(node.textContent!))
+      .find((data) => data['@type'] === 'FAQPage');
+    const visible = page.querySelector('.fh-qa')!.textContent!;
+    expect(visible.length).toBeGreaterThan(200);
+    expect(plain(faq.mainEntity[0].acceptedAnswer.text)).toBe(plain(visible));
+  });
 });

@@ -193,6 +193,7 @@ describe('refreshArticleHubLandings', () => {
     const seen: string[] = [];
     try {
       writeFixture(root);
+      const logged = vi.spyOn(console, 'error').mockImplementation(() => {});
       const result = await refreshArticleHubLandings({
         rootDir: root,
         distDir: dist,
@@ -203,6 +204,12 @@ describe('refreshArticleHubLandings', () => {
 
       expect(result.errors).toEqual([]);
       expect(result.written).toBe(4);
+      // Questa shell non ha né titolo né paragrafo dopo l'H1: la pagina esce lo stesso e il log lo dice.
+      const annotations = logged.mock.calls.flat().join('\n');
+      logged.mockRestore();
+      expect(annotations).toMatch(/::error .*frontaliere\/de: <title> assente/);
+      expect(annotations).toMatch(/::error .*frontaliere\/fr: paragrafo dopo <h1> assente/);
+      expect(annotations).not.toContain(': <h1> assente');
       expect(seen).toEqual([
         'https://example.test/articoli-frontaliere/',
         'https://example.test/en/cross-border-articles/',

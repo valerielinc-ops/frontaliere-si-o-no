@@ -243,9 +243,11 @@ const CurrencyExchange: React.FC = () => {
   ? feeCurrency === 'CHF' ? (amountChf - feeValue) * realRate : referenceEur - feeValue
   : null;
  const euro = new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' });
- // `source` nello snapshot dice da dove l'abbiamo letto noi (il nostro archivio):
- // chi legge vuole sapere chi pubblica il cambio.
- const sourceLabel = t(exchangeReferenceSource === 'frankfurter' ? 'currency.source_ecb' : 'currency.source_market');
+ // `source` dello snapshot dice chi pubblica il tasso di quel giorno. Un valore senza
+ // fornitore registrato (`firestore`, il nostro archivio) non ne nomina nessuno.
+ const providerKey = ({ twelvedata: 'currency.source_market', frankfurter: 'currency.source_series' } as Record<string, string | undefined>)[exchangeReferenceSource];
+ const sourceLabel = providerKey ? t(providerKey) : undefined;
+ const rateDate = DEFAULT_EXCHANGE_RATE_DATE.split('-').reverse().join('/');
 
  return (
  <div className="max-w-7xl mx-auto space-y-6">
@@ -338,7 +340,9 @@ const CurrencyExchange: React.FC = () => {
  />
  </div>
  <p className="text-sm text-muted text-right min-h-[16px]">
- {t('currency.reference_snapshot', { date: DEFAULT_EXCHANGE_RATE_DATE.split('-').reverse().join('/'), source: sourceLabel })}
+ {sourceLabel
+  ? t('currency.reference_snapshot', { date: rateDate, source: sourceLabel })
+  : t('currency.reference_date', { date: rateDate })}
  </p>
  </div>
  </div>
@@ -477,6 +481,7 @@ const CurrencyExchange: React.FC = () => {
  </div>
  )}
  {historyData.length <= 1 && <div className="min-h-[20px] mt-3" />}
+ <p className="mt-2 text-xs text-muted" data-testid="exchange-history-source">{t('currency.history_source')}</p>
  {/* Internal link to the static CHF/EUR SSG hub (epic #4452): plain <a>
      so it is crawlable pre-hydration; trailing slash by construction. */}
  <a

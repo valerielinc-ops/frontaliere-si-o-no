@@ -89,7 +89,8 @@ describe('tabella SSR del cambio CHF/EUR', () => {
     const money = (value: number, currency: string) => new Intl.NumberFormat(locale, {
       style: 'currency', currency, currencyDisplay: 'code',
     }).format(value);
-    const rows = Array.from(html.matchAll(/<tr[^>]*>(.*?)<\/tr>/gs), ([, row]) =>
+    const table = html.match(/<table id="exchange-fee-comparison".*?<\/table>/s)?.[0] ?? '';
+    const rows = Array.from(table.matchAll(/<tr[^>]*>(.*?)<\/tr>/gs), ([, row]) =>
       Array.from(row.matchAll(/<td[^>]*>([^<]+)<\/td>/g), ([, value]) => value),
     ).filter(row => row.length);
     expect(html).toContain('<caption');

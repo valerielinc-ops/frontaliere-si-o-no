@@ -1,8 +1,9 @@
-/** Pagina del cambio CHF/EUR: fonte leggibile e solo operatori che esistono ancora. */
+/** Pagina del cambio CHF/EUR: fonte vera per ogni provenienza del tasso, e solo operatori che esistono ancora. */
 import React from 'react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, render } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { cleanup, render, within } from '@testing-library/react';
 import CurrencyExchange from '@/components/comparators/CurrencyExchange';
+import { resolveSnapshotRate } from '../scripts/lib/exchange-rate-provider.mjs';
 import itCore from '@/services/locales/it-core';
 import enCore from '@/services/locales/en-core';
 import deCore from '@/services/locales/de-core';
@@ -16,12 +17,18 @@ const TEXTS = {
   it: { ...itCore, ...itCompare }, en: { ...enCore, ...enCompare },
   de: { ...deCore, ...deCompare }, fr: { ...frCore, ...frCompare },
 } as unknown as Record<string, Record<string, string>>;
-const state = vi.hoisted(() => ({ locale: 'it' }));
+const state = vi.hoisted(() => ({ locale: 'it', source: 'twelvedata' }));
 
 vi.mock('@/data/exchange-rate-snapshot.json', () => {
-  const snapshot = { currentRate: 1.0777, rateDate: '2026-10-30', source: 'firestore' };
-  return { ...snapshot, default: snapshot };
+  const snapshot = { currentRate: 1.0777, rateDate: '2026-10-30', get source() { return state.source; } };
+  return {
+    currentRate: snapshot.currentRate,
+    rateDate: snapshot.rateDate,
+    get source() { return state.source; },
+    default: snapshot,
+  };
 });
+vi.mock('@/services/exchangeRateService', () => ({ fetchExchangeHistory: async () => [] }));
 vi.mock('@/services/i18n', async (importOriginal) => ({
   ...(await importOriginal<typeof import('@/services/i18n')>()),
   useTranslation: () => ({
@@ -31,22 +38,65 @@ vi.mock('@/services/i18n', async (importOriginal) => ({
   }),
 }));
 
+beforeEach(() => { state.source = 'twelvedata'; });
 afterEach(cleanup);
 
+const PROVIDERS = /TwelveData|Frankfurter|BCE|ECB|EZB|Firestore/;
+
 describe.each(['it', 'en', 'de', 'fr'])('pagina del cambio (%s)', (locale) => {
-  it('dice chi pubblica il tasso e non nomina il nostro archivio', () => {
+  const open = (source: string) => {
     state.locale = locale;
-    const text = render(<CurrencyExchange />).container.textContent!;
-    expect(text).not.toMatch(/Firestore|currency\.source_/);
-    expect(text.match(/TwelveData/g)).toHaveLength(2);
-    expect(TEXTS[locale]['currency.source_ecb']).toMatch(/BCE|ECB|EZB/);
-    expect(TEXTS[locale]['fuelPrices.sourceFirestore']).not.toMatch(/firestore/i);
+    state.source = source;
+    const view = render(<CurrencyExchange />);
+    // Il tasso del momento è detto in due punti: sotto il campo e nel riquadro della data in fondo.
+    const badge = view.container.querySelector(`time[datetime="2026-10-30"]`)!.closest('div')!.textContent!;
+    return { ...view, badge, rate: within(view.container).getByTestId('exchange-rate-panel').textContent! };
+  };
+
+  it.each([
+    ['twelvedata', 'TwelveData', /Frankfurter|BCE|ECB|EZB/],
+    ['frankfurter', 'Frankfurter', /TwelveData|BCE|ECB|EZB/],
+  ])('tasso del momento da %s: nomina quel fornitore e nessun altro', (source, named, others) => {
+    const { rate, badge, container } = open(source);
+    expect(rate).toContain('30/10/2026');
+    for (const text of [rate, badge]) {
+      expect(text).toContain(named);
+      expect(text).not.toMatch(others);
+    }
+    expect(container.textContent).not.toMatch(/Firestore|currency\.(source|reference|history)_/);
   });
 
-  it('non elenca Credit Suisse, assorbita da UBS nel 2024', () => {
-    state.locale = locale;
-    const names = Array.from(render(<CurrencyExchange />).container.querySelectorAll('article h3'), (node) => node.textContent);
+  it('tasso senza fornitore registrato: resta la data, senza etichetta di fonte', () => {
+    const { rate, badge } = open('firestore');
+    expect(rate).toContain(TEXTS[locale]['currency.reference_date'].replace('{date}', '30/10/2026'));
+    expect(rate).not.toMatch(PROVIDERS);
+    expect(badge).not.toMatch(PROVIDERS);
+  });
+
+  it.each(['twelvedata', 'frankfurter', 'firestore'])('serie storica: Frankfurter, qualunque sia il tasso del momento (%s)', (source) => {
+    const history = within(open(source).container).getByTestId('exchange-history-source').textContent!;
+    expect(history).toBe(TEXTS[locale]['currency.history_source']);
+    expect(history).toContain('Frankfurter');
+    expect(history).not.toContain('TwelveData');
+  });
+
+  it('non elenca Credit Suisse, acquisita da UBS il 12 giugno 2023', () => {
+    const names = Array.from(open('twelvedata').container.querySelectorAll('article h3'), (node) => node.textContent);
     expect(names).toContain('UBS');
     expect(names.join(' ')).not.toMatch(/Credit Suisse/);
+    expect(TEXTS[locale]['fuelPrices.sourceFirestore']).not.toMatch(/firestore/i);
+  });
+});
+
+describe('fornitore scritto nello snapshot del cambio', () => {
+  const plausible = (rate: number) => Number.isFinite(rate) && rate >= 0.6 && rate <= 1.6;
+
+  it.each([
+    ['tasso scritto dall’app da TwelveData', { rate: 1.0822, source: 'twelvedata' }, { currentRate: 1.0822, source: 'twelvedata' }],
+    ['documento non letto', null, { currentRate: 1.0806, source: 'frankfurter' }],
+    ['tasso fuori banda', { rate: 0.1, source: 'twelvedata' }, { currentRate: 1.0806, source: 'frankfurter' }],
+    ['tasso senza provenienza', { rate: 1.0822 }, { currentRate: 1.0822, source: 'firestore' }],
+  ])('%s', (_case, config, expected) => {
+    expect(resolveSnapshotRate(config, 1.0806, plausible)).toEqual(expected);
   });
 });

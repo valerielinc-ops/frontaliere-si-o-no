@@ -91,31 +91,61 @@ export function articleHubLandingHead(section: string, locale: string): ArticleH
   return bySection[section]?.[locale] ?? null;
 }
 
-const setMeta = (html: string, key: string, escaped: string): string =>
-  html.replace(
+/** Replace `content` in every `<meta>` named `key`; false when the page has none. */
+const setMeta = (html: string, key: string, escaped: string): { html: string; found: boolean } => {
+  let found = false;
+  const out = html.replace(
     new RegExp(`<meta\\b(?=[^>]*\\b(?:name|property)=["']?${key}["'\\s/>])[^>]*>`, 'gi'),
-    (tag) => tag.replace(/\bcontent=(?:"[^"]*"|'[^']*'|[^\s>]+)/i, () => `content="${escaped}"`),
+    (tag) => tag.replace(/\bcontent=(?:"[^"]*"|'[^']*'|[^\s>]+)/i, () => {
+      found = true;
+      return `content="${escaped}"`;
+    }),
   );
+  return { html: out, found };
+};
+
+/**
+ * Text tags of the head and of the hero. The lede is found by position, as the
+ * paragraph right after the H1 (comments aside): its class is a build hash that
+ * changes with the styles. A paragraph with `itemprop` there is the byline.
+ */
+const TEXT_TAGS = [
+  ['<title>', /(<title\b[^>]*>)[\s\S]*?(<\/title>)/i, 'title'],
+  ['<h1>', /(<h1\b[^>]*>)[\s\S]*?(<\/h1>)/i, 'h1'],
+  ['paragrafo dopo <h1>', /(<\/h1>\s*(?:<!--[\s\S]*?-->\s*)*<p\b(?![^>]*\bitemprop=)[^>]*>)[\s\S]*?(<\/p>)/i, 'description'],
+] as const;
 
 /**
  * Write the current head, H1 and lede into a landing taken from the online copy.
- * A tag the page does not have is not added: the shell stays the site's own.
+ * A tag the page does not have is not added: the shell stays the site's own, and
+ * the other tags are still written. Each missing one is reported, because its old
+ * text stays online.
  */
-export function applyArticleHubLandingHead(html: string, section: string, locale: string): string {
+export function applyArticleHubLandingHead(
+  html: string,
+  section: string,
+  locale: string,
+  onMissing: (tag: string) => void = (tag) =>
+    console.error(`[article-hub-head] ${section}/${locale}: manca ${tag}, resta il testo della copia online`),
+): string {
   const copy = articleHubLandingHead(section, locale);
   if (!copy) return html;
   const { esc } = getSiteShell();
-  let out = String(html)
-    .replace(/(<title\b[^>]*>)[\s\S]*?(<\/title>)/i, (_, open, close) => `${open}${esc(copy.title)}${close}`)
-    .replace(/(<h1\b[^>]*>)[\s\S]*?(<\/h1>)/i, (_, open, close) => `${open}${esc(copy.h1)}${close}`)
-    // The lede is the paragraph right after the H1, with the class the site gives it.
-    .replace(/(<\/h1>\s*<p\b[^>]*\bclass=["']?s-zvDmuv\b[^>]*>)[\s\S]*?(<\/p>)/i, (_, open, close) => `${open}${esc(copy.description)}${close}`);
+  let out = String(html);
+  for (const [tag, pattern, field] of TEXT_TAGS) {
+    if (pattern.test(out)) out = out.replace(pattern, (_, open, close) => `${open}${esc(copy[field])}${close}`);
+    else onMissing(tag);
+  }
   for (const [key, value] of [
     ['description', copy.description],
     ['og:title', copy.ogTitle],
     ['og:description', copy.ogDescription],
     ['twitter:title', copy.title],
     ['twitter:description', copy.ogDescription],
-  ] as const) out = setMeta(out, key, esc(value));
+  ] as const) {
+    const written = setMeta(out, key, esc(value));
+    out = written.html;
+    if (!written.found) onMissing(`<meta ${key}>`);
+  }
   return out;
 }

@@ -324,12 +324,16 @@ export async function refreshArticleHubLandings(opts) {
     // same final-URL normalization at this boundary so a fast refresh cannot
     // re-publish known official-source redirects from the preserved shell.
     const localized = localizeOfficialSourceRootLinks(refreshed, locale);
-    const withHead = applyArticleHubLandingHead(localized, section, locale);
-    const withTwitterCard = ensureTwitterCardMeta(withHead, {
+    const withTwitterCard = ensureTwitterCardMeta(localized, {
       locale,
       siteBase: normalizedSiteBase,
     });
-    const finalHtml = rewriteBlogImageRefs(withTwitterCard);
+    // After the Twitter card, so a shell that had none does not count as missing it.
+    // A missing tag is reported and the page is still published with the rest.
+    const withHead = applyArticleHubLandingHead(withTwitterCard, section, locale, (tag) => console.error(
+      `::error title=Titoli delle pagine articoli::${localeLanding}: ${tag} assente nella copia online di ${url}, resta il testo vecchio`,
+    ));
+    const finalHtml = rewriteBlogImageRefs(withHead);
     if (hasBlogImageLeak(finalHtml)) {
       result.errors.push(`${localeLanding}: rendered cards still contain a same-origin blog image`);
       continue;
