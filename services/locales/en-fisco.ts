@@ -601,7 +601,7 @@ const enFisco: Record<string, string> = {
  'newFrontierTaxSim.navLabel': 'New Taxes',
  'newFrontierTaxSim.title': 'Tax Simulation for New Cross-Border Workers',
  'newFrontierTaxSim.subtitle': 'Calculate Ticino tax at source, Italian income tax with the €10,000 allowance, tax credit and net salary for a new cross-border worker.',
- 'taxCredit.info': 'The tax credit allows you to deduct from Italian taxes the tax already paid in Switzerland (withholding tax), avoiding double taxation on cross-border work income.',
+ 'taxCredit.info': 'The tax credit subtracts the withholding tax already paid in Switzerland from Italian IRPEF and reduces double taxation of your salary (Art. 165 TUIR). It concerns people who declare that salary in Italy, such as new cross-border workers: an old cross-border worker is taxed only in Switzerland.',
  'taxCredit.grossSalary': 'Annual gross salary',
  'taxCredit.swissTax': 'Swiss withholding tax paid',
  'taxCredit.exchangeRate': 'EUR/CHF exchange rate',
@@ -629,7 +629,7 @@ const enFisco: Record<string, string> = {
  'taxCredit.totalItalianTax': 'Total Italian taxes',
  'taxCredit.foreignIncomeRatio': 'Foreign income ratio',
  'taxCredit.italianTaxOnForeign': 'Italian tax on foreign income',
- 'taxCredit.explanation': 'The tax credit equals the lower of: the Swiss tax paid (converted to EUR) and the Italian tax attributable to foreign income. Formula: Total_IRPEF × (foreign_income / total_income).',
+ 'taxCredit.explanation': 'The credit is the lower of two amounts: the Swiss tax, reduced in proportion to the part of the income that enters the Italian taxable base (the allowance and contributions stay out), and the share of net IRPEF attributable to the foreign income (Art. 165, paragraphs 1 and 10, TUIR).',
  'taxCredit.age': 'Age',
  'taxCredit.maritalStatus': 'Marital status',
  'taxCredit.single': 'Single',
@@ -641,8 +641,8 @@ const enFisco: Record<string, string> = {
  'taxCredit.socialDeductions': 'Social contributions',
  'taxCredit.refreshRate': 'Refresh exchange rate',
  'taxCredit.otherIncomeHelp': 'Income from real estate, self-employment, investments, etc. earned in Italy',
- 'taxCredit.paidSourceTax': 'Creditable withholding tax',
- 'taxCredit.deductions': 'Deductions (employment + family)',
+ 'taxCredit.paidSourceTax': 'Withholding tax paid',
+ 'taxCredit.deductions': 'Tax reliefs (employment + family)',
 
  // FiscoLanding — above-the-fold hero + tool grid
  'fisco.landing.title': 'Taxes & Pension for Cross-Border Workers',

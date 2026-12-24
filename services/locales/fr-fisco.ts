@@ -601,7 +601,7 @@ const frFisco: Record<string, string> = {
  'newFrontierTaxSim.navLabel': 'Nouveaux imp.',
  'newFrontierTaxSim.title': 'Simulation fiscale pour nouveaux frontaliers',
  'newFrontierTaxSim.subtitle': 'Calculez l\'impôt à la source du Tessin, l\'IRPEF avec l\'abattement de 10 000 euros, le crédit d\'impôt et le salaire net d\'un nouveau frontalier.',
- 'taxCredit.info': 'Le crédit d\'impôt permet de déduire des impôts italiens l\'impôt déjà payé en Suisse (impôt à la source), évitant la double imposition sur les revenus transfrontaliers.',
+ 'taxCredit.info': 'Le crédit d\'impôt retranche de l\'IRPEF italienne l\'impôt à la source déjà payé en Suisse et réduit la double imposition du salaire (art. 165 TUIR). Il concerne les personnes qui déclarent ce salaire en Italie, comme les nouveaux frontaliers : un ancien frontalier est imposé uniquement en Suisse.',
  'taxCredit.grossSalary': 'Salaire brut annuel',
  'taxCredit.swissTax': 'Impôt à la source payé',
  'taxCredit.exchangeRate': 'Taux de change EUR/CHF',
@@ -629,7 +629,7 @@ const frFisco: Record<string, string> = {
  'taxCredit.totalItalianTax': 'Total impôts italiens',
  'taxCredit.foreignIncomeRatio': 'Ratio revenu étranger',
  'taxCredit.italianTaxOnForeign': 'Impôt italien sur revenu étranger',
- 'taxCredit.explanation': 'Le crédit d\'impôt est égal au plus faible des deux: l\'impôt suisse payé (converti en EUR) et l\'impôt italien attribuable au revenu étranger.',
+ 'taxCredit.explanation': 'Le crédit est le plus faible de deux montants : l\'impôt suisse, réduit en proportion de la part du revenu qui entre dans la base imposable italienne (la franchise et les cotisations en sont exclues), et la part d\'IRPEF nette qui se rapporte au revenu étranger (art. 165, alinéas 1 et 10, TUIR).',
  'taxCredit.age': 'Âge',
  'taxCredit.maritalStatus': 'État civil',
  'taxCredit.single': 'Célibataire',
@@ -641,8 +641,8 @@ const frFisco: Record<string, string> = {
  'taxCredit.socialDeductions': 'Cotisations sociales',
  'taxCredit.refreshRate': 'Actualiser le taux de change',
  'taxCredit.otherIncomeHelp': 'Revenus immobiliers, travail indépendant, investissements, etc. perçus en Italie',
- 'taxCredit.paidSourceTax': 'Impôt à la source créditable',
- 'taxCredit.deductions': 'Déductions (emploi + famille)',
+ 'taxCredit.paidSourceTax': 'Impôt à la source payé',
+ 'taxCredit.deductions': 'Réductions d\'impôt (emploi + famille)',
 
  // FiscoLanding — above-the-fold hero + tool grid
  'fisco.landing.title': 'Impôts & Prévoyance pour Frontaliers',

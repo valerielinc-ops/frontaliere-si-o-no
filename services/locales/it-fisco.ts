@@ -623,7 +623,7 @@ const translations: Record<string, string> = {
  'newFrontierTaxSim.navLabel': 'Tasse Nuovi',
  'newFrontierTaxSim.title': 'Simulazione Tasse Nuovi Frontalieri',
  'newFrontierTaxSim.subtitle': 'Calcola imposta alla fonte del Ticino, IRPEF con franchigia di 10.000 euro, credito d\'imposta e stipendio netto di un nuovo frontaliere.',
- 'taxCredit.info': 'Il credito d\'imposta permette di dedurre dalla tasse italiane l\'imposta già pagata in Svizzera (imposta alla fonte), evitando la doppia tassazione sul reddito da lavoro frontaliero.',
+ 'taxCredit.info': 'Il credito d\'imposta scala dall\'IRPEF italiana l\'imposta alla fonte già pagata in Svizzera e riduce la doppia imposizione sullo stipendio (art. 165 TUIR). Riguarda chi dichiara quello stipendio in Italia, come i nuovi frontalieri: un vecchio frontaliere è tassato solo in Svizzera.',
  'taxCredit.grossSalary': 'Reddito lordo annuo',
  'taxCredit.swissTax': 'Imposta alla fonte pagata',
  'taxCredit.exchangeRate': 'Tasso di cambio EUR/CHF',
@@ -651,7 +651,7 @@ const translations: Record<string, string> = {
  'taxCredit.totalItalianTax': 'Totale imposte italiane',
  'taxCredit.foreignIncomeRatio': 'Rapporto reddito estero',
  'taxCredit.italianTaxOnForeign': 'Imposta italiana su reddito estero',
- 'taxCredit.explanation': 'Il credito d\'imposta è pari al minore tra: l\'imposta svizzera pagata (convertita in EUR) e l\'imposta italiana attribuibile al reddito estero. La formula: IRPEF_totale × (reddito_estero / reddito_totale).',
+ 'taxCredit.explanation': 'Il credito è il minore tra due importi: l\'imposta svizzera, ridotta in proporzione alla parte di reddito che entra nell\'imponibile italiano (franchigia e contributi restano fuori), e la quota di IRPEF netta che riguarda il reddito estero (art. 165, commi 1 e 10, TUIR).',
  'taxCredit.age': 'Età',
  'taxCredit.maritalStatus': 'Stato civile',
  'taxCredit.single': 'Celibe/Nubile',
@@ -663,8 +663,8 @@ const translations: Record<string, string> = {
  'taxCredit.socialDeductions': 'Contributi sociali',
  'taxCredit.refreshRate': 'Aggiorna tasso di cambio',
  'taxCredit.otherIncomeHelp': 'Redditi da immobili, lavoro autonomo, investimenti, ecc. percepiti in Italia',
- 'taxCredit.paidSourceTax': 'Imposta alla fonte creditabile',
- 'taxCredit.deductions': 'Deduzioni (lavoro dipendente + familiari)',
+ 'taxCredit.paidSourceTax': 'Imposta alla fonte pagata',
+ 'taxCredit.deductions': 'Detrazioni (lavoro dipendente + familiari)',
 
  // FiscoLanding — above-the-fold hero + tool grid
  'fisco.landing.title': 'Fisco e Previdenza per Frontalieri',
