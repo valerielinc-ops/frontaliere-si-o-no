@@ -80,7 +80,7 @@ async function fetchPage(url, fetchImpl) {
   try {
     const res = await fetchImpl(url, {
       headers: { 'user-agent': USER_AGENT },
-      signal: AbortSignal.timeout(30_000),
+      signal: AbortSignal.timeout(12_000),
     });
     const body = await res.text();
     return {

@@ -78,6 +78,5 @@ describe('controllo delle guide in copia vecchia', () => {
     const workflow = readFileSync('.github/workflows/guide-freshness-monitor.yml', 'utf8');
     expect(workflow).toMatch(/cron: '\d+ \d+ \* \* \*'/);
     expect(workflow).toContain('--title "Guide servite in copia vecchia da oltre un\'ora"');
-    expect(workflow).toContain('--exact-title');
   });
 });

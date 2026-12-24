@@ -19,7 +19,7 @@ jobs:
   monitor:
     name: Monitor guide freshness
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     permissions:
       contents: read
       issues: write
@@ -71,7 +71,7 @@ jobs:
           set -euo pipefail
           node scripts/lib/github-issue-creator.mjs \
             --title "Guide servite in copia vecchia da oltre un'ora" \
-            --exact-title \
+            \
             --description "$(cat "$RUNNER_TEMP/guide-freshness.md")" \
             --priority 2 \
             --label Bug \
