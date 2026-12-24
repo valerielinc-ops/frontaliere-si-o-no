@@ -285,6 +285,29 @@ describe('taglio lungo domenicale', () => {
     expect(world.buildExplainer).toHaveBeenCalledTimes(1);
   });
 
+  it('con alternate prende il lungo un giorno sì e uno no', async () => {
+    for (const [todayIso, long] of [['2026-12-25', true], ['2026-12-24', false]] as const) {
+      const world = articleWorld();
+      world.deps.env.SOCIAL_LONG_CUT_WEEKDAY = 'alternate';
+      await run(world, { only: 'article', todayIso, mode: 'dry' });
+      expect(world.generate).toHaveBeenCalledWith(
+        expect.arrayContaining([expect.objectContaining({ content: expect.stringContaining(long ? 'deve durare da 80 a 88 secondi' : 'di meno di 58 secondi') })]),
+        expect.anything(),
+      );
+    }
+  });
+
+  it('in live, se il lungo non nasce costruisce l’articolo standard', async () => {
+    const world = articleWorld({ durationMs: 75_000 });
+    const lines: string[] = [];
+    await run(world, { ...sunday, log: (line: string) => lines.push(line) });
+    expect(lines.join('\n')).toContain('costruisco quello standard');
+    expect(world.generate).toHaveBeenCalledWith(
+      expect.arrayContaining([expect.objectContaining({ content: expect.stringContaining('di meno di 58 secondi a velocità naturale') })]),
+      expect.anything(),
+    );
+  });
+
   it.each([[75_000, 'failed'], [80_000, 'built'], [88_000, 'built'], [89_000, 'failed']])(
     '%i ms produce %s in dry senza code o manifest',
     async (durationMs, status) => {

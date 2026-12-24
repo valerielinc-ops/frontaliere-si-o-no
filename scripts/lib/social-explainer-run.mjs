@@ -86,6 +86,26 @@ export function slotStatuses(deps, { kind, slotDay }) {
   return { statuses, missing: statuses.filter((s) => !s.status).map((s) => s.channel) };
 }
 
+/**
+ * Is today's article a long cut? `sun` = Sundays. `alternate` = every other day, the experiment that compares the
+ * two lengths (the manifest keeps `profile: 'long'`, so the published videos can be split by length).
+ */
+export function isLongCutDay(env, todayIso) {
+  const rule = env?.SOCIAL_LONG_CUT_WEEKDAY;
+  if (rule === 'sun') return isoWeekday(todayIso) === 7;
+  return rule === 'alternate' && (Date.parse(`${todayIso}T00:00:00Z`) / 86_400_000) % 2 === 0;
+}
+
+/**
+ * A live long cut that was not born falls back to the standard article, so the experiment never costs the day's
+ * video. A dry rehearsal keeps failing: it exists to show what is wrong with the long one.
+ */
+function standardFallback({ kind, live, deps, todayIso, stage, log }) {
+  if (kind !== 'article' || !live || stage.stop?.status !== 'failed' || !isLongCutDay(deps.env, todayIso)) return null;
+  log(`↩️  ${kind}: il taglio lungo non è nato (${stage.stop.reason}), costruisco quello standard`);
+  return { ...deps, env: { ...deps.env, SOCIAL_LONG_CUT_WEEKDAY: 'off' } };
+}
+
 // ───────────────────────── script per kind ─────────────────────────
 
 async function scriptForArticle({ deps, day, todayIso, now, log }) {
@@ -96,7 +116,7 @@ async function scriptForArticle({ deps, day, todayIso, now, log }) {
   const remember = async (list) => {
     if (list?.length) await deps.article.rememberSuperseded?.(list, todayIso);
   };
-  const profile = deps.env?.SOCIAL_LONG_CUT_WEEKDAY === 'sun' && isoWeekday(todayIso) === 7 ? 'long' : 'standard';
+  const profile = isLongCutDay(deps.env, todayIso) ? 'long' : 'standard';
   const result = await buildArticleScript({
     candidates,
     recent,
@@ -411,9 +431,10 @@ const unexpected = (kind, slotDay, error, log) => {
  */
 export async function runKind({ kind, day, todayIso, live, outRoot, deps, now = Date.now(), log = () => {} }) {
   const prepared = await prepareKind({ kind, day, todayIso, live, deps, now, log });
-  if (prepared.stop) return prepared.stop;
   if (prepared.reuse) return reuseVideo(prepared.reuse);
-  const built = await buildKindVideo({ ctx: prepared.ctx, outRoot });
+  const built = prepared.stop ? { stop: prepared.stop } : await buildKindVideo({ ctx: prepared.ctx, outRoot });
+  const standard = standardFallback({ kind, live, deps, todayIso, stage: built, log });
+  if (standard) return runKind({ kind, day, todayIso, live, outRoot, deps: standard, now, log });
   if (built.stop) return built.stop;
   return deliverKind({ ctx: prepared.ctx, video: built.video, outDir: built.outDir, captions: built.captions, now });
 }
@@ -482,7 +503,7 @@ export async function runExplainer({ mode, dryRun = false, only = null, day, tod
 
   // one kit build at a time: the next waits for the previous, whoever is ready first goes first
   let kitFree = Promise.resolve();
-  const built = kinds.map((kind, index) => prepared[index].then(async (stage) => {
+  const build = async (kind, stage) => {
     if (stage.stop || stage.reuse) return stage;
     const turn = kitFree;
     let release;
@@ -496,6 +517,14 @@ export async function runExplainer({ mode, dryRun = false, only = null, day, tod
     } finally {
       release();
     }
+  };
+  const built = kinds.map((kind, index) => prepared[index].then(async (stage) => {
+    const first = await build(kind, stage);
+    const standard = standardFallback({ kind, live, deps, todayIso, stage: first, log });
+    if (!standard) return first;
+    const again = await prepareKind({ kind, day, todayIso, live, deps: standard, now, log })
+      .catch((error) => stop(unexpected(kind, slotOf(kind), error, log)));
+    return build(kind, again);
   }));
 
   const results = [];
