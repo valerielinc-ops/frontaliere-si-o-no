@@ -10,6 +10,7 @@ import { ALL_CANTON_CODES, resolveCantonFromSection, resolveCantonGroup } from '
 import { JOB_CANON_LOCALES, type JobCanonLocale, type ActiveJobSlugMapRow } from './jobCanonBridgePaths';
 import { localizedActiveJobSlug } from './activeJobPageSelection';
 import { activeJobEmittedRouteSlugsForLocale } from '../../scripts/lib/active-job-route-slug.mjs';
+import { postingRoleWords, slugNamesRole } from './slugNamesRole';
 
 const SCHEMA = 'job-canon-preprep-active-owners-v2';
 export const jobCanonOwnerHandoff = 'data/job-canon-active-owners.json';
@@ -21,7 +22,7 @@ const buildId = /^[1-9][0-9]*$/;
 const ownerKey = (locale: JobCanonLocale, slug: string) => JSON.stringify([locale, slug]);
 const digest = (bytes: string | Buffer) => createHash('sha256').update(bytes).digest('hex');
 
-type Owner = { id: string; ats: string };
+type Owner = { id: string; ats: string; sameRecord?: true };
 type RouteOwner = Owner & { route: string };
 type LocaleLeaves = Partial<Record<JobCanonLocale, string[]>>;
 type SourceClaim = [string, string, string, LocaleLeaves] | [string, null, null, LocaleLeaves];
@@ -37,7 +38,9 @@ export type JobCanonAliasAdmission = (locale: JobCanonLocale, slug: string, targ
  * `sameRecord` also identifies a row whose URL names no single posting (a PDF, a
  * careers page), by its id and that URL: enough to recognise the record again
  * after prep, never to tell that two ids are one vacancy. Only alias redirects
- * use it: physical copies and archive matches keep the strict rule.
+ * use it: physical copies and archive matches keep the strict rule. The result
+ * is marked, because such a page can later hold another vacancy under the same
+ * id: a redirect on it also needs the old slug to name the current role.
  */
 function postingOwner(
   row: unknown,
@@ -56,7 +59,7 @@ function postingOwner(
   const identity = 'url:' + href;
   if (parsed.username || parsed.password) return null;
   if (hasSinglePostingToken(identity)) return { id, ats: digest(postingIdentityRouteKey(identity)) };
-  return sameRecord ? { id, ats: digest('record:' + identity) } : null;
+  return sameRecord ? { id, ats: digest('record:' + identity), sameRecord: true } : null;
 }
 
 function addUnique<K, V>(map: Map<K, V | null>, key: K, value: V, equal: (a: V, b: V) => boolean): void {
@@ -220,6 +223,7 @@ export function bindJobCanonActiveOwnerAdmission(
   }
 
   const preparedOwners = new Map<string, Owner | null>();
+  const sameRecordRoles = new Map<string, ReturnType<typeof postingRoleWords>>();
   for (const row of iterateJsonArrayFile(path.join(rootDir, 'data/jobs.json'))) {
     if (!row || typeof row !== 'object' || Array.isArray(row)) throw new Error('[job-canon] invalid prepared job row');
     const { id } = row as { id?: unknown };
@@ -227,6 +231,7 @@ export function bindJobCanonActiveOwnerAdmission(
     const owner = postingOwner(row, { sameRecord: true });
     if (owner) addUnique(preparedOwners, id, owner, sameOwner);
     else preparedOwners.set(id, null);
+    if (owner?.sameRecord) sameRecordRoles.set(id, postingRoleWords(row as Parameters<typeof postingRoleWords>[0]));
   }
   return (locale, slug, target, sourcePath) => {
     const targetRoute = target.endsWith('/') ? target : target + '/';
@@ -238,7 +243,10 @@ export function bindJobCanonActiveOwnerAdmission(
     if (claimant === undefined) return true;
     const targetId = destinations.get(targetRoute);
     const targetOwner = targetId ? preparedOwners.get(targetId) : null;
-    return Boolean(claimant && targetOwner && sameOwner(claimant, targetOwner)
-      && routeCanton(locale, targetRoute) !== null);
+    if (!claimant || !targetOwner || !sameOwner(claimant, targetOwner)
+      || routeCanton(locale, targetRoute) === null) return false;
+    // In doubt the old address stays as it was: see `postingOwner`.
+    const roles = targetOwner.sameRecord ? sameRecordRoles.get(targetOwner.id) : undefined;
+    return roles === undefined || slugNamesRole(slug, roles);
   };
 }

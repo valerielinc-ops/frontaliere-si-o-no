@@ -183,7 +183,8 @@ describe('pre-prep canonical owners', () => {
     // A PDF vacancy notice: the slice holds the broken slug, prep publishes a clean one.
     const url = 'https://careers.example/dam/open-positions/platform%20assistant.pdf';
     const broken = 'platform-object-object-assistant';
-    const source = { id: 'careers-pdf-01', url, canton: 'BE', slug: broken, slugByLocale: { it: broken } };
+    const source = { id: 'careers-pdf-01', url, canton: 'BE', slug: broken, slugByLocale: { it: broken },
+      title: 'Platform Assistant' };
     const slugByLocale = { it: 'platform-assistant', en: 'platform-assistant-en',
       de: 'platform-assistent', fr: 'assistant-plateforme' };
     const previousSlugsByLocale = { it: [broken], en: [broken], de: [broken], fr: [broken] };
@@ -210,10 +211,28 @@ describe('pre-prep canonical owners', () => {
         buildCanonicalJobDetailPath('de', 'BE', broken))).toBe(false);
   });
 
+  it.each([
+    ['another trade on the same careers page', 'infermiere-di-reparto-acme-bern', 'Contabile', false],
+    ['the same trade renamed', 'infermiere-di-reparto-acme-bern', 'Infermiere di reparto', true],
+    ['a repaired placeholder slug', 'website-object-object-digital-platforms-assistant-lakeside-con-possibilita-di-lavoro',
+      'Website & Digital Platforms Assistant', true],
+  ])('asks the old slug of a postingless URL to name the current role: %s', (_name, previous, title, admitted) => {
+    const source = { id: 'careers-page-01', url: 'https://careers.example/jobs/open-position.pdf', canton: 'BE',
+      slug: previous, slugByLocale: { de: previous } };
+    const final = { ...source, title, titleByLocale: { de: title }, slugByLocale: { de: current },
+      company: previous.includes('lakeside') ? 'Lakeside Film Festival' : 'Acme',
+      location: previous.includes('lakeside') ? 'Lakeside (con possibilità di lavoro parziale da remoto)' : 'Bern',
+      previousSlugsByLocale: { de: [previous] } };
+    const { root, slugmap, env } = setup([source], [final]);
+    expect(loadJobCanonActiveOwnerAdmission(root, slugmap, () => true, env)!(
+      'de', previous, destination, buildCanonicalJobDetailPath('de', 'BE', previous),
+    )).toBe(admitted);
+  });
+
   it('redirects the master-slug address of a record whose URL names no single posting', () => {
     const job = { id: 'careers-pdf-03', url: 'https://careers.example/dam/open-positions/notice.pdf',
       canton: 'BE', slug: 'platform-assistant', slugByLocale: { de: 'platform-assistent' },
-      previousSlugsByLocale: { de: [] as string[] } };
+      title: 'Platform Assistant', previousSlugsByLocale: { de: [] as string[] } };
     const { root, slugmap, env } = setup([job], [job]);
     const admit = loadJobCanonActiveOwnerAdmission(root, slugmap, () => true, env)!;
     const emitted: string[] = [];
