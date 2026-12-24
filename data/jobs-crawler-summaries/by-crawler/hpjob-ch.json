@@ -1,7 +1,7 @@
 {
   "key": "hpjob-ch",
   "label": "HP Job GmbH",
-  "generatedAt": "2026-12-24T10:14:01.223Z",
+  "generatedAt": "2026-12-24T22:03:28.714Z",
   "total": 3,
   "discovered": 4,
   "parsed": 3,
@@ -59,20 +59,24 @@
   "detailCandidates": 4,
   "detailGone": 0,
   "detailRejected": 1,
+  "listedUnpublishedCount": 1,
+  "listedRetainedCount": 0,
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 3,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 11381,
-  "avgDurationMs": 11381,
+  "unchangedCount": 3,
+  "durationMs": 19657,
+  "avgDurationMs": 19657,
   "durationHistory": [
-    11381
+    19657
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "hpjob-ch-ffb42b803bd0",
       "slug": "attrezzista-dell-impianto-di-profilatura-nel-turno-diurno-hp-job-gmbh-oberriet-sg-st-gallen",
@@ -85,7 +89,7 @@
       "url": "https://hpjob.ch/jobs/maschineneinrichter-profilieranlage-im-tagesbetrieb-oberriet-sg-47d9f",
       "source": "HP Job GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:13:58.447Z",
+      "crawledAt": "2026-12-24T22:03:17.498Z",
       "addressLocality": "Oberriet SG",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -108,7 +112,7 @@
       "salaryMax": 95000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:13:58.447Z",
+      "validThrough": "2027-03-18T22:03:17.498Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -130,7 +134,7 @@
       "url": "https://hpjob.ch/jobs/maschinenfuehrer-inliner-fuer-wellkartonverpackungen-weinfelden-e2b94",
       "source": "HP Job GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:13:58.446Z",
+      "crawledAt": "2026-12-24T22:03:17.497Z",
       "addressLocality": "Weinfelden",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -153,7 +157,7 @@
       "salaryMax": 86500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:13:58.446Z",
+      "validThrough": "2027-03-18T22:03:17.497Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -175,7 +179,7 @@
       "url": "https://hpjob.ch/jobs/werkzeugschaerfer-holzindustrie-gossau-sg-b4cd5",
       "source": "HP Job GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:13:58.444Z",
+      "crawledAt": "2026-12-24T22:03:17.496Z",
       "addressLocality": "Gossau SG",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -198,7 +202,7 @@
       "salaryMax": 95000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:13:58.444Z",
+      "validThrough": "2027-03-18T22:03:17.496Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -209,7 +213,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
 }

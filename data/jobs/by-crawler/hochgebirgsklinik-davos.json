@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hochgebirgsklinik-davos",
-  "assembledAt": "2026-12-24T10:04:49.258Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-24T21:55:47.698Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
       "id": "hochgebirgsklinik-davos-5ff7d3c95a56",
@@ -34,7 +34,7 @@
       "url": "https://karriere.hochgebirgsklinik.ch/jobs/fachperson-gesundheit-w-m-d/14775039-62be-49b3-bf6f-6bfc07902e8d",
       "source": "Hochgebirgsklinik Davos Dedicated Parser (Connectoor/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:04:38.326Z",
+      "crawledAt": "2026-12-24T21:55:35.524Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -97,7 +97,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T10:04:38.326Z",
+      "validThrough": "2027-01-23T21:55:35.524Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -131,7 +131,7 @@
       "url": "https://karriere.hochgebirgsklinik.ch/jobs/assistenzarzt-innere-medizin-psychosomatik-m-w-d-100/b17fa840-9b4c-4c35-9cdc-cc8075fac34f",
       "source": "Hochgebirgsklinik Davos Dedicated Parser (Connectoor/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:04:38.091Z",
+      "crawledAt": "2026-12-24T21:55:35.225Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -193,7 +193,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T10:04:38.091Z",
+      "validThrough": "2027-01-27T21:55:35.225Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -227,7 +227,7 @@
       "url": "https://karriere.hochgebirgsklinik.ch/jobs/forschungspraktikum-kardiologie-100-w-m-d/18ac40eb-ec84-4dc0-b508-ed30a3cbab9c",
       "source": "Hochgebirgsklinik Davos Dedicated Parser (Connectoor/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:04:37.808Z",
+      "crawledAt": "2026-12-24T21:55:34.921Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -282,7 +282,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T10:04:37.808Z",
+      "validThrough": "2027-01-23T21:55:34.921Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -316,7 +316,7 @@
       "url": "https://karriere.hochgebirgsklinik.ch/jobs/koch-diaetkoch-m-w-100/f71e0192-8cd4-4027-b7f3-f8c36d6a18ab",
       "source": "Hochgebirgsklinik Davos Dedicated Parser (Connectoor/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:04:37.566Z",
+      "crawledAt": "2026-12-24T21:55:34.646Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -377,7 +377,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T10:04:37.566Z",
+      "validThrough": "2027-01-23T21:55:34.646Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -411,7 +411,7 @@
       "url": "https://karriere.hochgebirgsklinik.ch/jobs/sachbearbeiter-rehaplanung-m-w-d-80/97e8e6a0-3722-4975-b529-9298e584c4e2",
       "source": "Hochgebirgsklinik Davos Dedicated Parser (Connectoor/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:04:37.331Z",
+      "crawledAt": "2026-12-24T21:55:34.058Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -490,7 +490,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T10:04:37.331Z",
+      "validThrough": "2027-03-10T21:55:34.058Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -524,7 +524,7 @@
       "url": "https://karriere.hochgebirgsklinik.ch/jobs/angiologin-angiologe-80-100/2b77f4b9-21fc-4d7e-a122-021827e42ea3",
       "source": "Hochgebirgsklinik Davos Dedicated Parser (Connectoor/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:04:37.063Z",
+      "crawledAt": "2026-12-24T21:55:33.724Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -549,12 +549,15 @@
       "pensum": "80 - 100%",
       "contactPerson": "Thomas Fischer",
       "contactPhone": "0814173078",
+      "previousSlugs": [
+        "oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-angiologie-60-100",
+        "oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-angiologie-60-100-hochgebirgsklini",
+        "assistente-medico-m-f-d-80-100-hochgebirgsklinik-davos-davos",
+        "oberarztin-oberarzt-o-leitende-arztin-leitender-arzt-angiologie-60-100-hochgebirgsklinik-davos",
+        "medico-cardiovascolare-e-angiologia-60-100-hochgebirgsklinik-davos-davos-a74wut",
+        "angiologin-angiologe-80-100-hochgebirgsklinik-davos-ch"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-angiologie-60-100",
-          "oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-angiologie-60-100-hochgebirgsklini",
-          "angiologin-angiologe-80-100-hochgebirgsklinik-davos-ch"
-        ],
         "it": [
           "oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-angiologie-60-100",
           "oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-angiologie-60-100-hochgebirgsklini",
@@ -567,19 +570,16 @@
           "oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-angiologie-60-100",
           "angiologin-angiologe-80-100-hochgebirgsklinik-davos-ch"
         ],
+        "de": [
+          "oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-angiologie-60-100",
+          "oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-angiologie-60-100-hochgebirgsklini",
+          "angiologin-angiologe-80-100-hochgebirgsklinik-davos-ch"
+        ],
         "fr": [
           "oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-angiologie-60-100",
           "angiologin-angiologe-80-100-hochgebirgsklinik-davos-ch"
         ]
       },
-      "previousSlugs": [
-        "oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-angiologie-60-100",
-        "oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-angiologie-60-100-hochgebirgsklini",
-        "assistente-medico-m-f-d-80-100-hochgebirgsklinik-davos-davos",
-        "oberarztin-oberarzt-o-leitende-arztin-leitender-arzt-angiologie-60-100-hochgebirgsklinik-davos",
-        "medico-cardiovascolare-e-angiologia-60-100-hochgebirgsklinik-davos-davos-a74wut",
-        "angiologin-angiologe-80-100-hochgebirgsklinik-davos-ch"
-      ],
       "firstSeenAt": "2026-07-14T21:58:40.640Z",
       "salaryMin": 81000,
       "salaryMax": 114500,
@@ -596,7 +596,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T10:04:37.063Z",
+      "validThrough": "2027-01-23T21:55:33.724Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -630,7 +630,7 @@
       "url": "https://karriere.hochgebirgsklinik.ch/jobs/pflegefachperson-w-m-d/52da1727-a83d-4832-96b0-36f5a4f523dd",
       "source": "Hochgebirgsklinik Davos Dedicated Parser (Connectoor/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:04:36.340Z",
+      "crawledAt": "2026-12-24T21:55:33.433Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -693,7 +693,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T10:04:36.340Z",
+      "validThrough": "2027-01-23T21:55:33.433Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -727,7 +727,7 @@
       "url": "https://karriere.hochgebirgsklinik.ch/jobs/pflegefachperson-fachperson-gesundheit-m-w-80-100-eltern-kind-und-jugendstation-mit-schwerpunkt-psychosomatik/10c55560-2450-43c6-872e-aec80da21a7f",
       "source": "Hochgebirgsklinik Davos Dedicated Parser (Connectoor/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:04:36.090Z",
+      "crawledAt": "2026-12-24T21:55:33.100Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -783,7 +783,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T10:04:36.090Z",
+      "validThrough": "2027-01-23T21:55:33.100Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -817,7 +817,7 @@
       "url": "https://karriere.hochgebirgsklinik.ch/jobs/sozialpaedagoge-w-m-d-oder-fachperson-betreuung-w-m-d-abteilung-eltern-kind-und-jugend-schwerpunkt-psychosomatik/ed55dec7-5df4-4a5a-a095-4af48a6c5f8b",
       "source": "Hochgebirgsklinik Davos Dedicated Parser (Connectoor/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:04:35.808Z",
+      "crawledAt": "2026-12-24T21:55:32.845Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -872,7 +872,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-17T10:04:35.808Z",
+      "validThrough": "2027-02-17T21:55:32.845Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -906,7 +906,7 @@
       "url": "https://karriere.hochgebirgsklinik.ch/jobs/physiotherapeut-m-w-d-50/ef802fdb-7602-426c-90ad-122ac8472bac",
       "source": "Hochgebirgsklinik Davos Dedicated Parser (Connectoor/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:04:35.548Z",
+      "crawledAt": "2026-12-24T21:55:32.557Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -970,7 +970,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-08T10:04:35.548Z",
+      "validThrough": "2027-02-08T21:55:32.557Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1004,7 +1004,7 @@
       "url": "https://karriere.hochgebirgsklinik.ch/jobs/medizinischer-masseur-m-w-50/ea6b1aaf-095a-43a5-a026-9d52c2889f09",
       "source": "Hochgebirgsklinik Davos Dedicated Parser (Connectoor/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:04:35.276Z",
+      "crawledAt": "2026-12-24T21:55:32.266Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -1066,7 +1066,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-03T10:04:35.276Z",
+      "validThrough": "2027-02-03T21:55:32.266Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1100,7 +1100,7 @@
       "url": "https://karriere.hochgebirgsklinik.ch/jobs/pharma-assistenten-drogisten-w-m-40-60/498e2145-ab63-4d98-8103-3d5f4c636c82",
       "source": "Hochgebirgsklinik Davos Dedicated Parser (Connectoor/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:04:35.031Z",
+      "crawledAt": "2026-12-24T21:55:31.974Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -1155,7 +1155,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-15T10:04:35.031Z",
+      "validThrough": "2027-02-15T21:55:31.974Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1249,97 +1249,6 @@
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
       "crawlerMissAt": "2026-12-24T10:04:38.439Z"
-    },
-    {
-      "id": "hochgebirgsklinik-davos-0126ef355dbd",
-      "slug": "collaboratore-trice-patientensupport-m-w-d-80-hochgebirgsklinik-davos",
-      "slugByLocale": {
-        "it": "collaboratore-trice-patientensupport-m-w-d-80-hochgebirgsklinik-davos",
-        "en": "employee-patient-support-m-f-d-80-hochgebirgsklinik-davos-davos",
-        "de": "mitarbeiter-patientensupport-m-w-d-80-hochgebirgsklinik-davos-ch",
-        "fr": "soutien-aux-patients-employes-h-f-d-80-hochgebirgsklinik-davos-davos"
-      },
-      "company": "Hochgebirgsklinik Davos",
-      "companyKey": "hochgebirgsklinik-davos",
-      "companyDomain": "hochgebirgsklinik.ch",
-      "title": "Mitarbeiter Patientensupport (m/w/d) 80%",
-      "titleByLocale": {
-        "it": "Collaboratore/trice Patientensupport (m/w/d) 80%",
-        "en": "Employee patient support (m/f/d) 80 %",
-        "de": "Mitarbeiter Patientensupport (m/w/d) 80%",
-        "fr": "Soutien aux patients employés (h/f/d) 80 %"
-      },
-      "description": "Aufgaben: Du begleitest unsere Patientinnen und Patienten durch ihren Reha-Alltag und entlastest damit die Pflege.\n• Begleiten: Du begleitest Patientinnen und Patienten gemäss Terminliste auf ihren Wegen im Haus\n• Unterstützen: Du hilfst im Alltag, etwa beim Anziehen der Schuhe oder beim Ausfüllen von Fragebögen\n• Zusammenarbeiten: Du arbeitest eng mit der Pflege zusammen und tauschst dich regelmässig mit ihr aus\n• Erfassen: Du erfasst Patientendaten in unserer Reha-Software KISIM\n• Ordnung halten: Du reinigst die Kaffeemaschinen und sorgst für Ordnung in den Aufenthaltsräumen auf den Etagen | Anforderungen: Das bringst du mit – und was du noch nicht kannst, lernst du bei uns\n• Freude an Menschen: Du gehst gerne auf Menschen zu und bringst gute Laune mit\n• Fitness: Du bist gut zu Fuss und legst gerne viele Schritte am Tag zurück\n• Sprache: Du unterhältst dich gut auf Deutsch [Niveau B1/B2]\n• PC: Du erledigst einfache administrative Arbeiten am Computer",
-      "descriptionByLocale": {
-        "it": "Compiti: Si accompagnano i nostri pazienti attraverso la loro routine di riabilitazione e quindi alleviare il peso della cura.\n• Accompagna: accompagni i pazienti secondo la lista degli appuntamenti sui loro percorsi in casa\n• Supporto: aiuta nella vita quotidiana, come indossare scarpe o compilare questionari\n• Lavorare insieme: Lavorate a stretto contatto con la cura e scambiate regolarmente con lei\n• Raccogliere i dati dei pazienti nel nostro software di riabilitazione KISIM\n• Mantenere l'ordine: pulire le macchine da caffè e garantire l'ordine nelle camere sui piani | Requisiti: Lo porti – e ciò che non puoi ancora, impari con noi\n• Gioia alle persone: Ti piace avvicinare alle persone e portare un buon umore\n• Fitness: Siete buoni a piedi e piace camminare molti passi al giorno\n• Lingua: si parla bene in tedesco [livello B1/B2]\n• PC: si fa semplice lavoro amministrativo sul computer",
-        "en": "Tasks: You accompany our patients through their rehab routine and thus relieve the burden of care.\n• Accompany: You accompany patients according to the appointment list on their paths in the house\n• Support: You help in everyday life, such as wearing shoes or filling out questionnaires\n• Working together: You work closely with the care and regularly exchange with her\n• Collect: You collect patient data in our rehabilitation software KISIM\n• Keep order: You clean the coffee machines and ensure order in the rooms on the floors | Requirements: You bring that – and what you can not yet, you learn with us\n• Joy to people: You like to approach people and bring a good mood\n• Fitness: You are good on foot and like to walk many steps a day\n• Language: You talk well in German [level B1/B2]\n• PC: You do simple administrative work on the computer",
-        "de": "Aufgaben: Du begleitest unsere Patientinnen und Patienten durch ihren Reha-Alltag und entlastest damit die Pflege.\n• Begleiten: Du begleitest Patientinnen und Patienten gemäss Terminliste auf ihren Wegen im Haus\n• Unterstützen: Du hilfst im Alltag, etwa beim Anziehen der Schuhe oder beim Ausfüllen von Fragebögen\n• Zusammenarbeiten: Du arbeitest eng mit der Pflege zusammen und tauschst dich regelmässig mit ihr aus\n• Erfassen: Du erfasst Patientendaten in unserer Reha-Software KISIM\n• Ordnung halten: Du reinigst die Kaffeemaschinen und sorgst für Ordnung in den Aufenthaltsräumen auf den Etagen | Anforderungen: Das bringst du mit – und was du noch nicht kannst, lernst du bei uns\n• Freude an Menschen: Du gehst gerne auf Menschen zu und bringst gute Laune mit\n• Fitness: Du bist gut zu Fuss und legst gerne viele Schritte am Tag zurück\n• Sprache: Du unterhältst dich gut auf Deutsch [Niveau B1/B2]\n• PC: Du erledigst einfache administrative Arbeiten am Computer",
-        "fr": "Tâches : Vous accompagnez nos patients à travers leur routine de désintox et ainsi soulager le fardeau des soins.\n• Accompagner: Vous accompagnez les patients selon la liste de rendez-vous sur leurs chemins dans la maison\n• Support: Vous aidez dans la vie quotidienne, comme porter des chaussures ou remplir des questionnaires\n• Travailler ensemble: Vous travaillez en étroite collaboration avec les soins et échangez régulièrement avec elle\n• Recueillir: Vous collectez des données patient dans notre logiciel de réhabilitation KISIM\n• Gardez l'ordre: Vous nettoyez les machines à café et assurez l'ordre dans les chambres sur les étages. Vous apportez cela – et ce que vous ne pouvez pas encore, vous apprenez avec nous\n• Joy aux gens: Vous aimez approcher les gens et apporter une bonne humeur\n• Fitness: Vous êtes bon à pied et aimez marcher beaucoup de pas par jour\n• Langue: Vous parlez bien en allemand [niveau B1/B2]\n• PC: Vous effectuez un travail administratif simple sur l'ordinateur"
-      },
-      "location": "Davos",
-      "canton": "GR",
-      "url": "https://karriere.hochgebirgsklinik.ch/jobs/mitarbeiter-patientensupport-m-w-d-80/3e8cc2c3-24de-4a66-adf6-b0966c5ff0b0",
-      "source": "Hochgebirgsklinik Davos Dedicated Parser (Connectoor/Typesense)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:59:14.078Z",
-      "addressLocality": "Davos",
-      "postalCode": "7270",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Servizi",
-      "contract": "full-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Assistenza",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-05",
-      "postedDate": "2026-11-05",
-      "postingDateSource": "reported",
-      "applyUrl": "https://recruitingapp-2932.umantis.com/Vacancies/667/Application/CheckLogin/1?lang=ger",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Hauswirtschaft / Technischer Dienst",
-      "streetAddress": "Herman Burchard Strasse 1",
-      "pensumMin": 80,
-      "pensumMax": 80,
-      "pensum": "80%",
-      "contactPerson": "André Sutter",
-      "contactPhone": "4022",
-      "previousSlugs": [
-        "mitarbeiter-patientensupport-m-w-d-80-hochgebirgsklinik-davos-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "mitarbeiter-patientensupport-m-w-d-80-hochgebirgsklinik-davos-ch"
-        ],
-        "en": [
-          "mitarbeiter-patientensupport-m-w-d-80-hochgebirgsklinik-davos-ch"
-        ],
-        "fr": [
-          "mitarbeiter-patientensupport-m-w-d-80-hochgebirgsklinik-davos-ch"
-        ]
-      },
-      "firstSeenAt": "2026-11-05T21:19:01.007Z",
-      "salaryMin": 50400,
-      "salaryMax": 81600,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 50400,
-          "maxValue": 81600,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "GR",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-03T21:59:14.078Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T21:51:43.616Z"
     }
   ]
 }

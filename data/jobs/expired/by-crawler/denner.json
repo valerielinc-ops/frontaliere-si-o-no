@@ -1087,7 +1087,6 @@
       "addetto-a-alle-vendite-denner-richterswil",
       "sales-assistant-denner-richterswil",
       "vendeur-euse-denner-richterswil",
-      "verkaufer-in-denner",
       "venditore-denner-sursee-246b7414",
       "commesso-a-denner-altdorf-ur-03a5a1fc",
       "venditore-denner-aarburg-16c88733",
@@ -1144,7 +1143,8 @@
       "vendeur-denner-landquart-5c3a7bdd",
       "vendeur-denner-unterageri-ac7373de",
       "vendeur-euse-denner-zug-589d20-4610128e",
-      "vendeur-euse-denner-richterswil-ce8eb0a9"
+      "vendeur-euse-denner-richterswil-ce8eb0a9",
+      "verkaufer-in-denner"
     ],
     "previousSlugsByLocale": {
       "de": [
@@ -4727,6 +4727,7 @@
         "stv-filialleiter-in-denner-e1abb2c2",
         "stv-filialleiter-in-denner-c446b0bb",
         "stv-filialleiter-in-denner-ag-einsiedeln-jkrp0n",
+        "stv-filialleiter-in-denner-21eff75c",
         "stv-filialleiter-in-denner-ag-schaffhausen-w85cd4",
         "stv-filialleiter-in-denner-ag-richterswil-xb78n5",
         "stv-filialleiter-in-denner-abadc262",
@@ -10124,6 +10125,7 @@
         "assistent-in-filialleitung-denner-10",
         "assistent-in-filialleitung-denner-5c703029",
         "assistent-in-filialleitung-denner",
+        "assistant-branch-manager-denner-schiers-4771ecac",
         "assistant-branch-manager-denner-schiers"
       ],
       "de": [
@@ -16547,6 +16549,7 @@
         "seller-denner-ag-basel-66c0e2",
         "verkaufer-in-denner-ag-basel-j9jhrv",
         "verkaufer-in-denner-basel",
+        "vendeur-denner-ag-basel-66c0e2-96a134a1",
         "seller-denner-ag-basel-25bcd4",
         "vendeur-denner-ag-basel-25bcd4",
         "seller-denner-ag-basel-129873",
@@ -78283,6 +78286,7 @@
         "assistent-in-filialleitung-denner-gossau-zh-9a054b28",
         "assistent-in-filialleitung-denner-13",
         "assistant-e-de-direction-de-succursale-denner-zug",
+        "assistant-branch-manager-denner-zug-f212ead4",
         "assistant-branch-manager-denner-zug"
       ],
       "fr": [
@@ -78486,6 +78490,7 @@
         "assistent-in-filialleitung-denner-gossau-zh-9a054b28",
         "assistent-in-filialleitung-denner-13",
         "assistant-branch-manager-denner-zug",
+        "assistant-e-de-direction-de-succursale-denner-zug-efa1ae72",
         "assistant-e-de-direction-de-succursale-denner-zug"
       ],
       "de": [
@@ -97850,8 +97855,6 @@
       "vendeur-vendeuse-denner-f2f96a02",
       "vendeur-vendeuse-denner-cabde0c6",
       "vendeur-vendeuse-denner-9d5898fd",
-      "seller-seller-denner-chavannes-pres-renens",
-      "verkaufer-verkaufer-denner-chavannes-pres-renens",
       "vendeur-vendeuse-denner-198e8a98",
       "vendeur-vendeuse-denner-lausanne-ddfcd4f6",
       "venditore-venditore-denner-lausanne-7713b529",
@@ -97981,8 +97984,12 @@
       "verkaufer-verkaufer-denner-lausanne",
       "vendeur-vendeuse-denner-lausanne-3f55e22156",
       "seller-seller-denner-lausanne",
+      "vendeur-vendeuse-denner-chavannes-pres-renens-2bfc6179",
+      "seller-seller-denner-chavannes-pres-renens",
+      "verkaufer-verkaufer-denner-chavannes-pres-renens",
       "vendeur-vendeuse-denner-chavannes-pres-renens",
-      "vendeur-vendeuse-denner-chavannes-pres-renens-2bfc6179"
+      "seller-seller-denner-chavannes-pres-renens-5bf24bf3",
+      "verkaufer-verkaufer-denner-chavannes-pres-renens-31267b9c"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -98121,11 +98128,13 @@
         "vendeur-vendeuse-denner-avenches",
         "vendeur-vendeuse-denner-sierre",
         "venditore-venditrice-denner-nyon",
-        "vendeur-vendeuse-denner-chavannes-pres-renens-2bfc6179"
+        "vendeur-vendeuse-denner-chavannes-pres-renens-2bfc6179",
+        "seller-seller-denner-chavannes-pres-renens",
+        "verkaufer-verkaufer-denner-chavannes-pres-renens"
       ],
       "en": [
         "vendeur-vendeuse-denner-2-8fe5363f",
-        "seller-seller-denner-chavannes-pres-renens",
+        "seller-seller-denner-chavannes-pres-renens-5bf24bf3",
         "vendeur-vendeuse-denner-chavannes-pres-renens-2bfc6179",
         "seller-seller-denner-lausanne-02a5351c",
         "vendeur-vendeuse-denner-f50a2efd",
@@ -98213,11 +98222,13 @@
         "vendeur-vendeuse-denner-326f0dd7",
         "vendeur-vendeuse-denner-lausanne-3f55e22156",
         "seller-seller-denner-lausanne-b7636030",
+        "verkaufer-verkaufer-denner-chavannes-pres-renens",
+        "seller-seller-denner-chavannes-pres-renens",
         "vendeur-vendeuse-denner-chavannes-pres-renens"
       ],
       "de": [
         "vendeur-vendeuse-denner-2-8fe5363f",
-        "verkaufer-verkaufer-denner-chavannes-pres-renens",
+        "verkaufer-verkaufer-denner-chavannes-pres-renens-31267b9c",
         "vendeur-vendeuse-denner-chavannes-pres-renens-2bfc6179",
         "verkaufer-verkaufer-denner-lausanne-15b7a79a",
         "vendeur-vendeuse-denner-f50a2efd",
@@ -98305,6 +98316,8 @@
         "vendeur-vendeuse-denner-326f0dd7",
         "vendeur-vendeuse-denner-lausanne-3f55e22156",
         "verkaufer-verkaufer-denner-lausanne-9be18d97",
+        "seller-seller-denner-chavannes-pres-renens",
+        "verkaufer-verkaufer-denner-chavannes-pres-renens",
         "vendeur-vendeuse-denner-chavannes-pres-renens"
       ],
       "fr": [
@@ -98348,7 +98361,9 @@
         "vendeur-vendeuse-denner-0fb3c0d3",
         "vendeur-vendeuse-denner-326f0dd7",
         "vendeur-vendeuse-denner-lausanne-3f55e22156",
-        "vendeur-vendeuse-denner-chavannes-pres-renens-2bfc6179"
+        "vendeur-vendeuse-denner-chavannes-pres-renens-2bfc6179",
+        "seller-seller-denner-chavannes-pres-renens",
+        "verkaufer-verkaufer-denner-chavannes-pres-renens"
       ]
     },
     "postalCode": "1260",
@@ -98546,7 +98561,6 @@
         "vendeur-vendeuse-denner-326f0dd7": "VD",
         "seller-seller-denner-lausanne-b7636030": "VD",
         "vendeur-vendeuse-denner-2-8fe5363f": "VD",
-        "seller-seller-denner-chavannes-pres-renens": "VD",
         "seller-seller-denner-lausanne-02a5351c": "VD",
         "vendeur-vendeuse-denner-f50a2efd": "VD",
         "vendeur-vendeuse-denner-83f797d8": "VD",
@@ -98630,14 +98644,14 @@
         "vendeur-vendeuse-denner-2-77462756": "VD",
         "vendeur-vendeuse-denner-4ee528f2": "VD",
         "vendeur-vendeuse-denner-lausanne-3f55e22156": "VD",
-        "vendeur-vendeuse-denner-chavannes-pres-renens-2bfc6179": "VD"
+        "vendeur-vendeuse-denner-chavannes-pres-renens-2bfc6179": "VD",
+        "seller-seller-denner-chavannes-pres-renens-5bf24bf3": "VD"
       },
       "de": {
         "vendeur-vendeuse-denner-2-66216656": "VD",
         "vendeur-vendeuse-denner-326f0dd7": "VD",
         "verkaufer-verkaufer-denner-lausanne-9be18d97": "VD",
         "vendeur-vendeuse-denner-2-8fe5363f": "VD",
-        "verkaufer-verkaufer-denner-chavannes-pres-renens": "VD",
         "verkaufer-verkaufer-denner-lausanne-15b7a79a": "VD",
         "vendeur-vendeuse-denner-f50a2efd": "VD",
         "vendeur-vendeuse-denner-83f797d8": "VD",
@@ -98721,7 +98735,8 @@
         "vendeur-vendeuse-denner-2-77462756": "VD",
         "vendeur-vendeuse-denner-4ee528f2": "VD",
         "vendeur-vendeuse-denner-lausanne-3f55e22156": "VD",
-        "vendeur-vendeuse-denner-chavannes-pres-renens-2bfc6179": "VD"
+        "vendeur-vendeuse-denner-chavannes-pres-renens-2bfc6179": "VD",
+        "verkaufer-verkaufer-denner-chavannes-pres-renens-31267b9c": "VD"
       },
       "fr": {
         "vendeur-vendeuse-denner-nyon": "VD",
@@ -154610,7 +154625,8 @@
         "etudiant-etudiante-denner-le-mont-sur-lausanne",
         "studente-studentessa-denner-murten",
         "etudiant-etudiante-denner-sa-la-chaux-de-fonds-gmmleo",
-        "etudiant-etudiante-denner-yverdon-les-bains"
+        "etudiant-etudiante-denner-yverdon-les-bains",
+        "etudiant-etudiante-denner-becf41ef"
       ]
     },
     "postalCode": "3280",
@@ -186706,14 +186722,14 @@
       "verkaufer-verkaufer-denner-chavannes-pres-renens-f702a2d0",
       "verkaufer-verkaufer-denner-nyon-a255efab",
       "venditore-venditore-denner-chavannes-pres-renens",
-      "seller-seller-denner-chavannes-pres-renens",
       "seller-seller-denner-nyon",
-      "verkaufer-verkaufer-denner-chavannes-pres-renens",
       "verkaufer-verkaufer-denner-nyon",
       "vendeur-vendeuse-denner-nyon",
       "vendeur-vendeuse-denner-cd117c04",
       "venditore-venditrice-denner-nyon-afa894f5",
-      "venditore-venditrice-denner-nyon"
+      "venditore-venditrice-denner-nyon",
+      "seller-seller-denner-chavannes-pres-renens-b5600430",
+      "verkaufer-verkaufer-denner-chavannes-pres-renens-c3d4f381"
     ],
     "previousSlugsByLocale": {
       "fr": [
@@ -186795,10 +186811,10 @@
         "vendeur-vendeuse-denner-2-5852fa92",
         "vendeur-vendeuse-denner-ff15184e",
         "venditore-venditore-denner-chavannes-pres-renens",
-        "seller-seller-denner-chavannes-pres-renens",
+        "seller-seller-denner-chavannes-pres-renens-b5600430",
         "seller-seller-denner-nyon",
         "vendeur-vendeuse-denner-lausanne-c0c33aa6",
-        "verkaufer-verkaufer-denner-chavannes-pres-renens",
+        "verkaufer-verkaufer-denner-chavannes-pres-renens-c3d4f381",
         "verkaufer-verkaufer-denner-nyon",
         "vendeur-vendeuse-denner-cd117c04",
         "venditore-venditrice-denner-nyon"
@@ -186902,10 +186918,10 @@
         "vendeur-vendeuse-denner-16b4f84a",
         "vendeur-vendeuse-denner-2-b5a4cef4",
         "vendeur-vendeuse-denner-ff15184e",
-        "seller-seller-denner-chavannes-pres-renens",
+        "seller-seller-denner-chavannes-pres-renens-b5600430",
         "seller-seller-denner-nyon",
         "vendeur-vendeuse-denner-lausanne-71cc07f4",
-        "verkaufer-verkaufer-denner-chavannes-pres-renens",
+        "verkaufer-verkaufer-denner-chavannes-pres-renens-c3d4f381",
         "verkaufer-verkaufer-denner-nyon",
         "vendeur-vendeuse-denner-nyon-889be841",
         "vendeur-vendeuse-denner-cd117c04"
@@ -186989,7 +187005,7 @@
         "vendeur-vendeuse-denner-ff15184e",
         "venditore-venditore-denner-chavannes-pres-renens",
         "vendeur-vendeuse-denner-chavannes-pres-renens-2dbc2585",
-        "verkaufer-verkaufer-denner-chavannes-pres-renens",
+        "verkaufer-verkaufer-denner-chavannes-pres-renens-c3d4f381",
         "verkaufer-verkaufer-denner-nyon",
         "vendeur-vendeuse-denner-nyon",
         "venditore-venditrice-denner-nyon"
@@ -187073,7 +187089,7 @@
         "vendeur-vendeuse-denner-ff15184e",
         "venditore-venditore-denner-chavannes-pres-renens",
         "vendeur-vendeuse-denner-chavannes-pres-renens-2dbc2585",
-        "seller-seller-denner-chavannes-pres-renens",
+        "seller-seller-denner-chavannes-pres-renens-b5600430",
         "seller-seller-denner-nyon",
         "vendeur-vendeuse-denner-nyon",
         "venditore-venditrice-denner-nyon"
@@ -187386,10 +187402,8 @@
         "vendeur-vendeuse-denner-16b4f84a": "VD",
         "vendeur-vendeuse-denner-2-b5a4cef4": "VD",
         "vendeur-vendeuse-denner-ff15184e": "VD",
-        "seller-seller-denner-chavannes-pres-renens": "VD",
         "seller-seller-denner-nyon": "VD",
         "vendeur-vendeuse-denner-lausanne-71cc07f4": "VD",
-        "verkaufer-verkaufer-denner-chavannes-pres-renens": "VD",
         "verkaufer-verkaufer-denner-nyon": "VD",
         "vendeur-vendeuse-denner-nyon-889be841": "VD",
         "vendeur-vendeuse-denner-c54b9792": "VD",
@@ -187427,7 +187441,9 @@
         "vendeur-vendeuse-denner-97558607": "VD",
         "vendeur-vendeuse-denner-ad81f367": "VD",
         "vendeur-vendeuse-denner-f439712f": "VD",
-        "vendeur-vendeuse-denner-df494e9b": "VD"
+        "vendeur-vendeuse-denner-df494e9b": "VD",
+        "seller-seller-denner-chavannes-pres-renens-b5600430": "VD",
+        "verkaufer-verkaufer-denner-chavannes-pres-renens-c3d4f381": "VD"
       },
       "en": {
         "vendeur-vendeuse-denner-etoy": "VD",
@@ -187508,7 +187524,6 @@
         "vendeur-vendeuse-denner-ff15184e": "VD",
         "venditore-venditore-denner-chavannes-pres-renens": "VD",
         "vendeur-vendeuse-denner-chavannes-pres-renens-2dbc2585": "VD",
-        "verkaufer-verkaufer-denner-chavannes-pres-renens": "VD",
         "verkaufer-verkaufer-denner-nyon": "VD",
         "vendeur-vendeuse-denner-nyon": "VD",
         "venditore-venditrice-denner-nyon": "VD",
@@ -187547,7 +187562,9 @@
         "vendeur-vendeuse-denner-97558607": "VD",
         "vendeur-vendeuse-denner-ad81f367": "VD",
         "vendeur-vendeuse-denner-f439712f": "VD",
-        "vendeur-vendeuse-denner-df494e9b": "VD"
+        "vendeur-vendeuse-denner-df494e9b": "VD",
+        "verkaufer-verkaufer-denner-chavannes-pres-renens-c3d4f381": "VD",
+        "seller-seller-denner-chavannes-pres-renens-b5600430": "VD"
       },
       "de": {
         "vendeur-vendeuse-denner-etoy": "VD",
@@ -187628,7 +187645,6 @@
         "vendeur-vendeuse-denner-ff15184e": "VD",
         "venditore-venditore-denner-chavannes-pres-renens": "VD",
         "vendeur-vendeuse-denner-chavannes-pres-renens-2dbc2585": "VD",
-        "seller-seller-denner-chavannes-pres-renens": "VD",
         "seller-seller-denner-nyon": "VD",
         "vendeur-vendeuse-denner-nyon": "VD",
         "venditore-venditrice-denner-nyon": "VD",
@@ -187667,7 +187683,9 @@
         "vendeur-vendeuse-denner-97558607": "VD",
         "vendeur-vendeuse-denner-ad81f367": "VD",
         "vendeur-vendeuse-denner-f439712f": "VD",
-        "vendeur-vendeuse-denner-df494e9b": "VD"
+        "vendeur-vendeuse-denner-df494e9b": "VD",
+        "seller-seller-denner-chavannes-pres-renens-b5600430": "VD",
+        "verkaufer-verkaufer-denner-chavannes-pres-renens-c3d4f381": "VD"
       },
       "fr": {
         "vendeur-vendeuse-denner-cd117c04": "VD",
@@ -187749,10 +187767,8 @@
         "vendeur-vendeuse-denner-2-5852fa92": "VD",
         "vendeur-vendeuse-denner-ff15184e": "VD",
         "venditore-venditore-denner-chavannes-pres-renens": "VD",
-        "seller-seller-denner-chavannes-pres-renens": "VD",
         "seller-seller-denner-nyon": "VD",
         "vendeur-vendeuse-denner-lausanne-c0c33aa6": "VD",
-        "verkaufer-verkaufer-denner-chavannes-pres-renens": "VD",
         "verkaufer-verkaufer-denner-nyon": "VD",
         "venditore-venditrice-denner-nyon": "VD",
         "vendeur-vendeuse-denner-c54b9792": "VD",
@@ -187790,7 +187806,9 @@
         "vendeur-vendeuse-denner-97558607": "VD",
         "vendeur-vendeuse-denner-ad81f367": "VD",
         "vendeur-vendeuse-denner-f439712f": "VD",
-        "vendeur-vendeuse-denner-df494e9b": "VD"
+        "vendeur-vendeuse-denner-df494e9b": "VD",
+        "seller-seller-denner-chavannes-pres-renens-b5600430": "VD",
+        "verkaufer-verkaufer-denner-chavannes-pres-renens-c3d4f381": "VD"
       }
     }
   },
