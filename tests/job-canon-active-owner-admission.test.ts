@@ -234,6 +234,22 @@ describe('pre-prep canonical owners', () => {
     )).toBe(admitted);
   });
 
+  it.each([
+    ['the same posting listed twice', 'Infermiere di reparto', true],
+    ['two different postings', 'Contabile', false],
+  ])('refuses a repeated id on a postingless URL unless both rows are one posting: %s', (_name, second, admitted) => {
+    const previous = 'infermiere-di-reparto-acme-bern';
+    const source = { id: 'careers-page-02', url: 'https://careers.example/jobs/open-position.pdf', canton: 'BE',
+      slug: previous, slugByLocale: { de: previous } };
+    const row = (title: string) => ({ ...source, title, titleByLocale: { de: title }, slugByLocale: { de: current },
+      company: 'Acme', location: 'Bern', previousSlugsByLocale: { de: [previous] } });
+    // The row naming the role comes last: its words alone would admit the slug.
+    const { root, slugmap, env } = setup([source], [row(second), row('Infermiere di reparto')]);
+    expect(loadJobCanonActiveOwnerAdmission(root, slugmap, () => true, env)!(
+      'de', previous, destination, buildCanonicalJobDetailPath('de', 'BE', previous),
+    )).toBe(admitted);
+  });
+
   it('redirects the master-slug address of a record whose URL names no single posting', () => {
     const job = { id: 'careers-pdf-03', url: 'https://careers.example/dam/open-positions/notice.pdf',
       canton: 'BE', slug: 'platform-assistant', slugByLocale: { de: 'platform-assistent' },

@@ -231,7 +231,12 @@ export function bindJobCanonActiveOwnerAdmission(
     const owner = postingOwner(row, { sameRecord: true });
     if (owner) addUnique(preparedOwners, id, owner, sameOwner);
     else preparedOwners.set(id, null);
-    if (owner?.sameRecord) sameRecordRoles.set(id, postingRoleWords(row as Parameters<typeof postingRoleWords>[0]));
+    if (!owner?.sameRecord) continue;
+    // Two different postings under one id and one generic URL: neither is proven.
+    const roles = postingRoleWords(row as Parameters<typeof postingRoleWords>[0]);
+    const prior = sameRecordRoles.get(id);
+    if (prior === undefined) sameRecordRoles.set(id, roles);
+    else if (JSON.stringify(prior) !== JSON.stringify(roles)) preparedOwners.set(id, null);
   }
   return (locale, slug, target, sourcePath) => {
     const targetRoute = target.endsWith('/') ? target : target + '/';
