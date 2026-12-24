@@ -596,10 +596,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
 
  'glossario-terzoPilastro': {
  title: 'Terzo Pilastro | Glossario Frontalieri',
- description: 'Definizione di 3° pilastro (3a/3b): deduzioni fiscali e previdenza complementare per chi lavora in Svizzera.',
- keywords: 'terzo pilastro 3a, deduzione 3a 2026, previdenza svizzera',
+ description: '3° pilastro (3a/3b): la previdenza complementare in Svizzera. Con l’imposta alla fonte la deduzione 3a non è automatica.',
+ keywords: 'terzo pilastro 3a, pilastro 3a imposta alla fonte, previdenza svizzera',
  ogTitle: 'Terzo Pilastro — Glossario Frontalieri',
- ogDescription: 'Cos\'è il terzo pilastro e come si usa per ridurre le tasse.',
+ ogDescription: 'Cos\'è il terzo pilastro e quando il versamento 3a si può dedurre: con l\'imposta alla fonte non è automatico.',
  canonicalPath: '/glossario-frontaliere/terzo-pilastro/',
  structuredData: [
  { '@context': 'https://schema.org', '@type': 'DefinedTerm', name: 'Terzo Pilastro', description: 'Terzo pilastro (3a/3b): previdenza privata svizzera con vantaggi fiscali. La deducibilità dipende dallo status fiscale: non è automatica per i frontalieri fiscali dell’accordo Italia–Svizzera.', url: `${BASE_URL}/glossario-frontaliere/terzo-pilastro/`, inDefinedTermSet: { '@type': 'DefinedTermSet', name: 'Glossario Frontalieri', url: `${BASE_URL}/glossario-frontaliere/` } },
@@ -1720,8 +1720,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
 
  pillar3: {
  title: '3° pilastro 2026: limite CHF 7\'258 e simulatore',
- description: '3° pilastro svizzero 2026: versamento massimo 3a di CHF 7\'258 con il secondo pilastro, proiezione del capitale e limiti fiscali per i frontalieri.',
- keywords: 'terzo pilastro svizzera, pilastro 3a calcolo, pilastro 3b, risparmio fiscale svizzera, previdenza privata svizzera, deduzione fiscale pilastro 3a, investimento pilastro svizzera',
+ description: '3° pilastro 2026: versamento massimo 3a di CHF 7\'258 con il secondo pilastro e proiezione del capitale. Per i frontalieri la deduzione non è automatica.',
+ keywords: 'terzo pilastro svizzera, pilastro 3a calcolo, pilastro 3b, risparmio fiscale svizzera, previdenza privata svizzera, ricalcolo imposta alla fonte pilastro 3a, investimento pilastro svizzera',
  ogTitle: 'Simulatore 3° Pilastro | Risparmio Fiscale Svizzera',
  ogDescription: '💰 3° pilastro: limiti 2026, proiezione del capitale e confronto 3a vs 3b. Per i frontalieri la deduzione non è automatica: in Ticino serve il ricalcolo, con almeno il 90% dei redditi imponibile in Svizzera.',
  canonicalPath: '/tasse-e-pensione/simula-terzo-pilastro/',
