@@ -596,7 +596,7 @@ const frComparatori: Record<string, string> = {
  'costOfLiving.transport': 'Transport public',
  'costOfLiving.health': 'Assurance maladie',
  'costOfLiving.frontaliereTipTitle': 'Conseil pour frontaliers',
- 'costOfLiving.frontaliereTip': 'La plupart des frontaliers vivent en Italie et travaillent en Suisse : gagnent en CHF et dépensent en EUR, profitant du meilleur des deux mondes. Les loyers à la frontière italienne sont 40-60% plus bas qu\'au Tessin.',
+ 'costOfLiving.frontaliereTip': 'La plupart des frontaliers vivent en Italie et travaillent en Suisse : gagnent en CHF et dépensent en EUR, profitant du meilleur des deux mondes. Comparez les loyers réels des zones qui vous intéressent des deux côtés de la frontière.',
  'costOfLiving.sourcesTitle': 'Sources des données',
  'costOfLiving.disclaimer': 'Prix indicatifs basés sur des données moyennes de portails immobiliers et Numbeo. Les prix réels peuvent varier.',
  'nursery.title': 'Comparateur de crèches',
