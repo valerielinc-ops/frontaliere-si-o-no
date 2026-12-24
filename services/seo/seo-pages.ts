@@ -466,7 +466,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  '@type': 'FAQPage',
  mainEntity: [
  { '@type': 'Question', name: "Cos'è la LAMal e perché riguarda i frontalieri?", acceptedAnswer: { '@type': 'Answer', text: "LAMal (Loi fédérale sur l'Assurance Maladie) è l'assicurazione sanitaria obbligatoria svizzera. Copre cure mediche, ospedaliere e farmaci. I frontalieri con permesso G devono assicurarsi entro 3 mesi dall'inizio del lavoro in Svizzera: possono scegliere LAMal svizzera oppure esercitare il diritto di opzione (opting-out) per il Servizio Sanitario Nazionale italiano." } },
- { '@type': 'Question', name: "Quanto costa la LAMal per un frontaliere in Ticino nel 2026?", acceptedAnswer: { '@type': 'Answer', text: "Per i frontalieri residenti in Italia valgono i premi LAMal del Paese di domicilio, non quelli del Cantone di lavoro. La tabella ufficiale UFSP 2026 per l’Italia riporta 14 assicuratori e premi distinti per età e infortuni. Per adulti da 26 anni, senza infortuni, i premi mensili vanno da CHF 279 a CHF 487.20; la franchigia ordinaria è CHF 300 (CHF 0 per bambini). Non si possono scegliere franchigie opzionali o modelli HMO/Telmed. Fonte: https://www.priminfo.admin.ch/downloads/praemien_eu_2026.pdf" } },
+ { '@type': 'Question', name: "Quanto costa la LAMal per un frontaliere in Ticino nel 2026?", acceptedAnswer: { '@type': 'Answer', text: "Per i frontalieri residenti in Italia valgono i premi LAMal del Paese di domicilio, non quelli del Cantone di lavoro. La tabella ufficiale UFSP 2027 per l’Italia riporta 14 assicuratori e premi distinti per età e infortuni. Per adulti da 26 anni, senza infortuni, dal 1° gennaio 2027 i premi mensili vanno da CHF 306.90 a CHF 509.40 (nel 2026: da CHF 279 a CHF 487.20); la franchigia ordinaria è CHF 300 (CHF 0 per bambini). Non si possono scegliere franchigie opzionali o modelli HMO/Telmed. Fonte: https://www.priminfo.admin.ch/downloads/gesamtbericht_eu-2027.pdf (2027), https://www.priminfo.admin.ch/downloads/praemien_eu_2026.pdf (2026)" } },
  { '@type': 'Question', name: "Cos'è il diritto di opzione e quando conviene?", acceptedAnswer: { '@type': 'Answer', text: "I cittadini UE residenti in Italia che hanno diritto di opzione possono chiedere l’esenzione dalla LAMal all’autorità competente del Cantone di lavoro entro tre mesi dall’inizio dell’attività. La domanda deve essere formale: la sola iscrizione al SSN non basta. La scelta non si modifica liberamente. Per chi era assicurato LAMal, la nascita di un figlio può consentire un nuovo esercizio entro tre mesi, secondo la situazione familiare: verificare prima con il Cantone e l’ASL. Fonte: UFSP, https://www.bag.admin.ch/it/assicurazione-malattie-lavoratori-frontalieri-in-svizzera" } },
  { '@type': 'Question', name: "Come si sceglie la franchigia LAMal più conveniente?", acceptedAnswer: { '@type': 'Answer', text: "La scelta dipende dal Paese di residenza. Per chi risiede in Italia la franchigia LAMal è quella ordinaria: CHF 300 per adulti e giovani adulti, CHF 0 per bambini. Non sono disponibili franchigie opzionali né modelli HMO o Telmed. Chi risiede in Svizzera può invece confrontare le franchigie opzionali offerte, considerando insieme premio e spese sanitarie a proprio carico. Fonte: https://www.bag.admin.ch/it/assicurazione-malattie-forme-particolari-dassicurazione" } },
  { '@type': 'Question', name: "Qual è la differenza tra LAMal e LAMal complementare?", acceptedAnswer: { '@type': 'Answer', text: "La LAMal di base (obbligatoria) copre cure ambulatoriali, ospedaliere in reparto comune cantonale, farmaci LS e maternità. La LAMal complementare (LCA, facoltativa) aggiunge reparto semi-privato o privato in ospedale, medicine alternative, occhiali, dentista. I premi complementari variano da CHF 30 a CHF 400/mese e richiedono questionario sanitario di adesione." } },
@@ -490,7 +490,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  '@context': 'https://schema.org',
  '@type': 'FAQPage',
  mainEntity: [
- { '@type': 'Question', name: "Cos'è la CMU e quando si applica ai frontalieri?", acceptedAnswer: { '@type': 'Answer', text: "La CMU (Couverture Maladie Universelle, oggi PUMa — Protection Universelle Maladie) è il sistema sanitario pubblico francese. Si applica ai frontalieri residenti in Francia che lavorano in Svizzera e scelgono il diritto di opzione: invece di pagare la LAMal svizzera si iscrivono al sistema francese con un contributo proporzionale al reddito (circa 8% del reddito netto imponibile)." } },
+ { '@type': 'Question', name: "Cos'è la CMU e quando si applica ai frontalieri?", acceptedAnswer: { '@type': 'Answer', text: "La CMU (Couverture Maladie Universelle, oggi PUMa — Protection Universelle Maladie) è il sistema sanitario pubblico francese. Si applica ai frontalieri residenti in Francia che lavorano in Svizzera e scelgono il diritto di opzione: invece di pagare la LAMal svizzera si iscrivono al sistema francese e versano ogni anno all’Urssaf l’8% dei propri redditi di due anni prima, oltre una franchigia pari al 25% del massimale annuo della sicurezza sociale francese (12.015 euro nel 2026, 12.225 euro annunciati per il 2027)." } },
  { '@type': 'Question', name: "La CMU riguarda anche i frontalieri italiani?", acceptedAnswer: { '@type': 'Answer', text: "No. La CMU è esclusivamente francese. I frontalieri italiani residenti in Italia hanno un'alternativa differente: il diritto di opzione verso il SSN (Servizio Sanitario Nazionale) italiano. La differenza con la Francia è che in Italia il SSN è finanziato tramite fiscalità generale e non richiede un contributo aggiuntivo dedicato." } },
  { '@type': 'Question', name: "Meglio LAMal o SSN per un frontaliere italiano?", acceptedAnswer: { '@type': 'Answer', text: "Il diritto di opzione dipende da cittadinanza e domicilio. Chi ne beneficia e sceglie il SSN deve chiedere formalmente l’esenzione alla competente autorità del Cantone di lavoro entro tre mesi dall’inizio del contratto; la sola iscrizione al SSN non basta. La scelta non si modifica liberamente: eventuali nuovi eventi vanno verificati con il Cantone. Durante un soggiorno temporaneo in Svizzera, chi ha diritto a usare la TEAM può ricevere cure medicalmente necessarie nel sistema pubblico, tenendo conto della natura delle cure e della durata del soggiorno, alle condizioni e ai costi previsti per gli assicurati locali. Non si tratta soltanto di emergenze e non è garantita la gratuità. La TEAM non copre viaggi effettuati per ricevere cure programmate, cure private o rimpatrio; le cure programmate e la copertura nel Paese di residenza seguono procedure distinte da verificare prima con ASL e assicuratore. L’ammissibilità dipende anche da affiliazione e cittadinanza: non basta presumere che ogni tessera sia utilizzabile in Svizzera. Gli assicurati LAMal domiciliati in Italia ricevono dalla cassa malati il modulo S1, da registrare presso l’istituzione sanitaria competente in Italia, per accedere alle prestazioni secondo le regole del Paese di domicilio. https://employment-social-affairs.ec.europa.eu/policies-and-activities/moving-working-europe/eu-social-security-coordination/european-health-insurance-card_en" } },
  { '@type': 'Question', name: "Come si attiva il diritto di opzione verso il SSN?", acceptedAnswer: { '@type': 'Answer', text: "I cittadini UE residenti in Italia che hanno diritto di opzione possono chiedere l’esenzione dalla LAMal all’autorità competente del Cantone di lavoro entro tre mesi dall’inizio dell’attività. La domanda deve essere formale: la sola iscrizione al SSN non basta. La scelta non si modifica liberamente. Per chi era assicurato LAMal, la nascita di un figlio può consentire un nuovo esercizio entro tre mesi, secondo la situazione familiare: verificare prima con il Cantone e l’ASL. Fonte: UFSP, https://www.bag.admin.ch/it/assicurazione-malattie-lavoratori-frontalieri-in-svizzera" } },
@@ -6280,7 +6280,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Quanto costa l'assicurazione sanitaria LAMal per i frontalieri?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Per i frontalieri residenti in Italia valgono i premi LAMal del Paese di domicilio, non quelli del Cantone di lavoro. La tabella ufficiale UFSP 2026 per l’Italia riporta 14 assicuratori e premi distinti per età e infortuni. Per adulti da 26 anni, senza infortuni, i premi mensili vanno da CHF 279 a CHF 487.20; la franchigia ordinaria è CHF 300 (CHF 0 per bambini). Non si possono scegliere franchigie opzionali o modelli HMO/Telmed. Fonte: https://www.priminfo.admin.ch/downloads/praemien_eu_2026.pdf"
+ "text": "Per i frontalieri residenti in Italia valgono i premi LAMal del Paese di domicilio, non quelli del Cantone di lavoro. La tabella ufficiale UFSP 2027 per l’Italia riporta 14 assicuratori e premi distinti per età e infortuni. Per adulti da 26 anni, senza infortuni, dal 1° gennaio 2027 i premi mensili vanno da CHF 306.90 a CHF 509.40 (nel 2026: da CHF 279 a CHF 487.20); la franchigia ordinaria è CHF 300 (CHF 0 per bambini). Non si possono scegliere franchigie opzionali o modelli HMO/Telmed. Fonte: https://www.priminfo.admin.ch/downloads/gesamtbericht_eu-2027.pdf (2027), https://www.priminfo.admin.ch/downloads/praemien_eu_2026.pdf (2026)"
  }
  },
  {
@@ -6332,7 +6332,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "HowToStep",
  "position": 4,
  "name": "Scegliere l'assicurazione sanitaria",
- "text": "Entro 3 mesi dall'inizio del lavoro, scegli tra LAMal svizzera (UFSP 2026 per residenti in Italia: 279-487 CHF/mese per adulti da 26 anni, senza infortuni) e SSN italiano. La scelta non si modifica liberamente; verifica eventuali nuovi eventi con il Cantone di lavoro. Confronta i premi su frontaliereticino.ch.",
+ "text": "Entro 3 mesi dall'inizio del lavoro, scegli tra LAMal svizzera (UFSP 2027 per residenti in Italia: 306.90-509.40 CHF/mese per adulti da 26 anni, senza infortuni) e SSN italiano. La scelta non si modifica liberamente; verifica eventuali nuovi eventi con il Cantone di lavoro. Confronta i premi su frontaliereticino.ch.",
  "url": `${BASE_URL}/compara-servizi/confronta-casse-malati/`
  },
  {
@@ -6906,23 +6906,23 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  'lamal-frontalieri': {
- title: 'LAMal Frontalieri 2026: Premi, Costi e Diritto d\'Opzione',
- h1: 'LAMal frontalieri 2026 — diritto d\'opzione, premi, casse malati, come scegliere',
- description: 'LAMal frontalieri 2026: premi, costo mensile e diritto d\'opzione tra assicurazione svizzera e SSN. Confronto casse malati e scadenze.',
+ title: 'LAMal Frontalieri 2027: Premi, Costi e Diritto d\'Opzione',
+ h1: 'LAMal frontalieri 2027 — diritto d\'opzione, premi, casse malati, come scegliere',
+ description: 'LAMal frontalieri 2027: premi, costo mensile e diritto d\'opzione tra assicurazione svizzera e SSN. Confronto casse malati e scadenze.',
  keywords: 'lamal frontalieri, assicurazione malattia frontalieri, casse malati frontalieri, diritto di opzione lamal, premi lamal ticino, franchigia lamal, SSN o lamal frontalieri',
- ogTitle: 'LAMal Frontalieri 2026 — Premi e Diritto d\'Opzione',
- ogDescription: 'LAMal frontalieri 2026: premi, diritto d\'opzione e confronto con il SSN italiano.',
+ ogTitle: 'LAMal Frontalieri 2027 — Premi e Diritto d\'Opzione',
+ ogDescription: 'LAMal frontalieri 2027: premi, diritto d\'opzione e confronto con il SSN italiano.',
  canonicalPath: '/guida-frontaliere/lamal-frontalieri/',
  structuredData: [
  {
  "@context": "https://schema.org",
  "@type": "Article",
- "headline": "LAMal frontalieri 2026: diritto d'opzione, premi, casse malati",
- "description": "Guida pillar completa alla LAMal (Legge federale sull'assicurazione malattia) per frontalieri: come funziona il diritto d'opzione tra LAMal e SSN, premi aggiornati 2026 delle casse malati del Canton Ticino, franchigie, rimborsi e scadenze.",
+ "headline": "LAMal frontalieri 2027: diritto d'opzione, premi, casse malati",
+ "description": "Guida pillar completa alla LAMal (Legge federale sull'assicurazione malattia) per frontalieri: come funziona il diritto d'opzione tra LAMal e SSN, premi 2027 delle casse malati per chi abita in Italia, franchigie, rimborsi e scadenze.",
  "author": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino" },
  "publisher": { "@id": "https://frontaliereticino.ch/#organization" },
  "datePublished": "2026-04-22",
- "dateModified": "2026-04-22",
+ "dateModified": "2026-12-24",
  "inLanguage": "it",
  "mainEntityOfPage": `${BASE_URL}/guida-frontaliere/lamal-frontalieri/`,
  "speakable": SPEAKABLE_SECTION
@@ -6941,10 +6941,10 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
  {
  "@type": "Question",
- "name": "Quanto costa la LAMal a un frontaliere nel 2026?",
+ "name": "Quanto costa la LAMal a un frontaliere nel 2027?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Per i frontalieri residenti in Italia valgono i premi LAMal del Paese di domicilio, non quelli del Cantone di lavoro. La tabella ufficiale UFSP 2026 per l’Italia riporta 14 assicuratori e premi distinti per età e infortuni. Per adulti da 26 anni, senza infortuni, i premi mensili vanno da CHF 279 a CHF 487.20; la franchigia ordinaria è CHF 300 (CHF 0 per bambini). Non si possono scegliere franchigie opzionali o modelli HMO/Telmed. Fonte: https://www.priminfo.admin.ch/downloads/praemien_eu_2026.pdf"
+ "text": "Per i frontalieri residenti in Italia valgono i premi LAMal del Paese di domicilio, non quelli del Cantone di lavoro. La tabella ufficiale UFSP 2027 per l’Italia riporta 14 assicuratori e premi distinti per età e infortuni. Per adulti da 26 anni, senza infortuni, dal 1° gennaio 2027 i premi mensili vanno da CHF 306.90 a CHF 509.40 (nel 2026: da CHF 279 a CHF 487.20); la franchigia ordinaria è CHF 300 (CHF 0 per bambini). Non si possono scegliere franchigie opzionali o modelli HMO/Telmed. Fonte: https://www.priminfo.admin.ch/downloads/gesamtbericht_eu-2027.pdf (2027), https://www.priminfo.admin.ch/downloads/praemien_eu_2026.pdf (2026)"
  }
  },
  {
@@ -6968,7 +6968,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "I familiari del frontaliere sono coperti dalla LAMal?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Sì. Se il frontaliere sceglie la LAMal, anche coniuge e figli non attivi residenti in Italia devono iscriversi obbligatoriamente alla LAMal svizzera (premio ridotto per i figli fino a 18 anni e giovani adulti 19-25 anni in formazione). Solo il coniuge che ha un proprio lavoro in Italia o risulta iscritto autonomamente al SSN può restare escluso dalla LAMal. Questo è un aspetto spesso sottovalutato nel calcolo del costo reale della scelta LAMal per famiglie numerose."
+ "text": "Dipende da chi lavora in famiglia. Se lavora un solo genitore, tutta la famiglia segue la sua scelta: con la LAMal sono assicurati presso la stessa cassa, ognuno con il proprio premio; con il SSN restano tutti nel SSN. Se l'altro genitore lavora o riceve una rendita in Italia, i figli restano assicurati in Italia e in LAMal va solo il frontaliere che la sceglie. Se entrambi lavorano in Svizzera, ciascuno sceglie per sé; se scelgono sistemi diversi, decidono insieme dove assicurare tutti i figli. Nel 2027, per chi abita in Italia e con copertura infortuni, i premi vanno da CHF 330.00 a 534.80 al mese per un adulto e da CHF 75.90 a 219.00 per un bambino. Fonte: UFSP, https://www.bag.admin.ch/dam/it/sd-web/VCH9YS6wMStK/angehoerige-von-grenzgaenger-aus-italien-mit-arbeitsort-ch.pdf"
  }
  },
  {
