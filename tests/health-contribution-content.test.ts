@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import metadata from '../services/seo/seo-pages';
 import { FAQ_TRANSLATIONS } from '../services/seo/faq-translations';
 import { SECTION_EDITORIAL } from '../build-plugins/editorialContent';
+import { visibleFaqLimit } from '../build-plugins/staticPagesPlugin';
 
 // Legal source: DM 14 November 2025, GU 18 December 2025, 25A06706,
 // Articles 1 (net salary and regional determination) and 2 (direct payment).
@@ -85,6 +86,30 @@ describe('tassa salute: chi paga e chi no', () => {
   it('says new daily cross-border workers are not among those liable', () => {
     const lamal = questions.find(question => question.name.startsWith('Tassa salute e LAMal'))!.acceptedAnswer.text;
     expect(lamal).toContain('non sono tra chi deve il contributo');
+  });
+});
+
+describe('tassa salute: revisione del 24 dicembre', () => {
+  it('rende visibili tutte le domande dei dati strutturati', () => {
+    expect(visibleFaqLimit('/guida-frontaliere/tassa-salute-frontalieri/')).toBeGreaterThanOrEqual(questions.length);
+  });
+
+  // Art. 221(1)(b) and (7) of D.Lgs. 117/2026, then A.C. 3174-bis (S. 2132).
+  it.each([
+    ['it', 'Grigioni, Ticino o Vallese', 'la legge in vigore', 'cosa cambierebbe', 'passato al Senato'],
+    ['en', 'Graubünden, Ticino or Valais', 'the law in force', 'what would change', 'gone to the Senate'],
+    ['de', 'Graubünden, Tessin oder Wallis', 'das geltende Recht', 'was sich ändern würde', 'beim Senat'],
+    ['fr', 'des Grisons, du Tessin ou du Valais', 'la loi en vigueur', 'ce qui changerait', 'transmis au Sénat'],
+  ] as const)('%s keeps the 20%% deduction with the law in force, not with the bill', (locale, cantons, law, bill, senate) => {
+    const visible = editorial[locale].join('\n');
+    for (const phrase of [cantons, law, bill, senate]) expect(visible).toContain(phrase);
+    const lawSection = visible.slice(visible.indexOf(law), visible.indexOf(bill));
+    expect(lawSection).toMatch(/20 ?%/);
+    expect(visible.slice(visible.indexOf(bill), visible.indexOf('S. 2132') + 1200)).not.toMatch(/(?<![\d.])20 ?%/);
+  });
+
+  it.each(['it', 'en', 'de', 'fr'] as const)('%s reports the conflicting press account about Lombardy', (locale) => {
+    expect(editorial[locale].join('\n')).toMatch(/regolarmente applicato|regularly applied|regulär angewandt|régulièrement appliqué/);
   });
 });
 
