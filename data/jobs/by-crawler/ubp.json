@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ubp",
-  "assembledAt": "2026-12-24T10:28:21.865Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-24T21:38:37.249Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
       "id": "ubp-66596982e1f3",
@@ -34,7 +34,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/383",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:15.162Z",
+      "crawledAt": "2026-12-24T21:38:26.272Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -53,12 +53,16 @@
       "applyUrl": "https://www.ubp.com/en/about-us/careers/experienced-professionals",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "it-business-analyst-risikomanagement-union-bancaire-privee-geneva-switzerland",
+        "it-business-analyst-credit-it-ubp-ch"
+      ],
       "previousSlugsByLocale": {
-        "en": [
-          "it-business-analyst-credit-it-ubp-ch"
-        ],
         "it": [
           "it-business-analyst-risikomanagement-union-bancaire-privee-geneva-switzerland",
+          "it-business-analyst-credit-it-ubp-ch"
+        ],
+        "en": [
           "it-business-analyst-credit-it-ubp-ch"
         ],
         "de": [
@@ -68,10 +72,6 @@
           "it-business-analyst-credit-it-ubp-ch"
         ]
       },
-      "previousSlugs": [
-        "it-business-analyst-risikomanagement-union-bancaire-privee-geneva-switzerland",
-        "it-business-analyst-credit-it-ubp-ch"
-      ],
       "firstSeenAt": "2026-05-17T11:17:35.564Z",
       "salaryMin": 75500,
       "salaryMax": 130500,
@@ -88,7 +88,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:28:15.162Z",
+      "validThrough": "2027-01-23T21:38:26.272Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -122,7 +122,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/627",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:14.763Z",
+      "crawledAt": "2026-12-24T21:38:25.877Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -141,11 +141,14 @@
       "applyUrl": "https://www.ubp.com/en/about-us/careers/experienced-professionals",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "structured-product-engineer-ubp-ch"
+      ],
       "previousSlugsByLocale": {
-        "en": [
+        "it": [
           "structured-product-engineer-ubp-ch"
         ],
-        "it": [
+        "en": [
           "structured-product-engineer-ubp-ch"
         ],
         "de": [
@@ -155,9 +158,6 @@
           "structured-product-engineer-ubp-ch"
         ]
       },
-      "previousSlugs": [
-        "structured-product-engineer-ubp-ch"
-      ],
       "firstSeenAt": "2026-05-17T11:17:32.358Z",
       "classifierHints": {
         "crossBorder": "unfit"
@@ -177,7 +177,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:28:14.763Z",
+      "validThrough": "2027-01-23T21:38:25.877Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -211,7 +211,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1216",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:14.366Z",
+      "crawledAt": "2026-12-24T21:38:25.482Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -264,7 +264,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:28:14.366Z",
+      "validThrough": "2027-01-23T21:38:25.482Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -298,7 +298,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/587",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:13.925Z",
+      "crawledAt": "2026-12-24T21:38:25.085Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -356,7 +356,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:28:13.925Z",
+      "validThrough": "2027-01-23T21:38:25.085Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -390,7 +390,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1389",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:13.530Z",
+      "crawledAt": "2026-12-24T21:38:24.687Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -448,7 +448,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:28:13.530Z",
+      "validThrough": "2027-01-23T21:38:24.687Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -482,7 +482,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1307",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:13.130Z",
+      "crawledAt": "2026-12-24T21:38:24.281Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -531,7 +531,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:28:13.130Z",
+      "validThrough": "2027-01-23T21:38:24.281Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -565,7 +565,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1481",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:12.732Z",
+      "crawledAt": "2026-12-24T21:38:23.879Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -617,7 +617,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:28:12.732Z",
+      "validThrough": "2027-01-23T21:38:23.879Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -651,7 +651,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1382",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:12.332Z",
+      "crawledAt": "2026-12-24T21:38:23.483Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -700,7 +700,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:28:12.332Z",
+      "validThrough": "2027-01-23T21:38:23.483Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -734,7 +734,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1472",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:11.935Z",
+      "crawledAt": "2026-12-24T21:38:23.086Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -792,7 +792,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:28:11.935Z",
+      "validThrough": "2027-01-23T21:38:23.086Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -826,7 +826,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/657",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:11.538Z",
+      "crawledAt": "2026-12-24T21:38:22.684Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -845,32 +845,6 @@
       "applyUrl": "https://www.ubp.com/en/about-us/careers/experienced-professionals",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugsByLocale": {
-        "en": [
-          "programme-pmo-and-delivery-lead-ubp-ch",
-          "senior-cash-projects-coordination-manager-ubp-ch"
-        ],
-        "it": [
-          "programma-pmo-e-piombo-di-consegna-union-bancaire-privee-geneva-switzerland",
-          "programme-pmo-and-delivery-lead-ubp-ch",
-          "programm-pmo-und-delivery-lead-union-bancaire-privee-geneva-switzerland",
-          "programme-ogp-et-chef-de-file-union-bancaire-privee-geneva-switzerland",
-          "programme-pmo-and-delivery-lead-consultant-ubp-ch",
-          "senior-cash-projects-coordination-manager-union-bancaire-privee-geneva-switzerland",
-          "senior-cash-projects-coordination-manager-ubp-ch",
-          "responsabile-senior-dei-progetti-di-cassa-e-del-coordinamento-union-bancaire-privee-geneva-switzerland"
-        ],
-        "de": [
-          "programm-pmo-und-delivery-lead-union-bancaire-privee-geneva-switzerland",
-          "senior-cash-projects-coordination-manager-ubp-ch"
-        ],
-        "fr": [
-          "gestionnaire-principal-des-projets-de-tresorerie-et-de-la-coordination-union-bancaire-privee-geneva-switzerland",
-          "programme-ogp-et-chef-de-file-union-bancaire-privee-geneva-switzerland",
-          "gestionnaire-principal-des-projets-en-especes-et-de-la-coordination-union-bancaire-privee-geneva-switzerland",
-          "senior-cash-projects-coordination-manager-ubp-ch"
-        ]
-      },
       "previousSlugs": [
         "gestionnaire-principal-des-projets-de-tresorerie-et-de-la-coordination-union-bancaire-privee-geneva-switzerland",
         "programma-pmo-e-piombo-di-consegna-union-bancaire-privee-geneva-switzerland",
@@ -883,6 +857,32 @@
         "gestionnaire-principal-des-projets-en-especes-et-de-la-coordination-union-bancaire-privee-geneva-switzerland",
         "responsabile-senior-dei-progetti-di-cassa-e-del-coordinamento-union-bancaire-privee-geneva-switzerland"
       ],
+      "previousSlugsByLocale": {
+        "it": [
+          "programma-pmo-e-piombo-di-consegna-union-bancaire-privee-geneva-switzerland",
+          "programme-pmo-and-delivery-lead-ubp-ch",
+          "programm-pmo-und-delivery-lead-union-bancaire-privee-geneva-switzerland",
+          "programme-ogp-et-chef-de-file-union-bancaire-privee-geneva-switzerland",
+          "programme-pmo-and-delivery-lead-consultant-ubp-ch",
+          "senior-cash-projects-coordination-manager-union-bancaire-privee-geneva-switzerland",
+          "senior-cash-projects-coordination-manager-ubp-ch",
+          "responsabile-senior-dei-progetti-di-cassa-e-del-coordinamento-union-bancaire-privee-geneva-switzerland"
+        ],
+        "en": [
+          "programme-pmo-and-delivery-lead-ubp-ch",
+          "senior-cash-projects-coordination-manager-ubp-ch"
+        ],
+        "de": [
+          "programm-pmo-und-delivery-lead-union-bancaire-privee-geneva-switzerland",
+          "senior-cash-projects-coordination-manager-ubp-ch"
+        ],
+        "fr": [
+          "gestionnaire-principal-des-projets-de-tresorerie-et-de-la-coordination-union-bancaire-privee-geneva-switzerland",
+          "programme-ogp-et-chef-de-file-union-bancaire-privee-geneva-switzerland",
+          "gestionnaire-principal-des-projets-en-especes-et-de-la-coordination-union-bancaire-privee-geneva-switzerland",
+          "senior-cash-projects-coordination-manager-ubp-ch"
+        ]
+      },
       "firstSeenAt": "2026-08-24T21:42:59.407Z",
       "salaryMin": 141500,
       "salaryMax": 300500,
@@ -899,7 +899,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:28:11.538Z",
+      "validThrough": "2027-01-23T21:38:22.684Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -933,7 +933,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1464",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:28:11.117Z",
+      "crawledAt": "2026-12-24T21:38:22.282Z",
       "addressLocality": "Zurich, Switzerland",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -997,7 +997,7 @@
       },
       "streetAddress": "Zurich, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:28:11.117Z",
+      "validThrough": "2027-01-23T21:38:22.282Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1031,7 +1031,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/380",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:10.687Z",
+      "crawledAt": "2026-12-24T21:38:21.883Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1082,7 +1082,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:28:10.687Z",
+      "validThrough": "2027-01-23T21:38:21.883Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1116,7 +1116,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1558",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:10.283Z",
+      "crawledAt": "2026-12-24T21:38:21.487Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1165,7 +1165,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:28:10.283Z",
+      "validThrough": "2027-01-23T21:38:21.487Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1199,7 +1199,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1559",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:09.881Z",
+      "crawledAt": "2026-12-24T21:38:21.086Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1248,7 +1248,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:28:09.881Z",
+      "validThrough": "2027-01-23T21:38:21.086Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1282,7 +1282,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1526",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:09.463Z",
+      "crawledAt": "2026-12-24T21:38:20.688Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1335,7 +1335,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:28:09.463Z",
+      "validThrough": "2027-01-23T21:38:20.688Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1369,7 +1369,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1451",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:09.065Z",
+      "crawledAt": "2026-12-24T21:38:20.277Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1428,7 +1428,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:28:09.065Z",
+      "validThrough": "2027-01-23T21:38:20.277Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1462,7 +1462,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1656",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:08.672Z",
+      "crawledAt": "2026-12-24T21:38:19.885Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1511,7 +1511,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:28:08.672Z",
+      "validThrough": "2027-01-23T21:38:19.885Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1545,7 +1545,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1659",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:08.274Z",
+      "crawledAt": "2026-12-24T21:38:19.480Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1602,7 +1602,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:28:08.274Z",
+      "validThrough": "2027-01-23T21:38:19.480Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1636,7 +1636,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1690",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:07.878Z",
+      "crawledAt": "2026-12-24T21:38:19.082Z",
       "addressLocality": "Luxembourg",
       "addressRegion": "TI",
       "postalCode": "",
@@ -1687,7 +1687,7 @@
       },
       "streetAddress": "Luxembourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:28:07.878Z",
+      "validThrough": "2027-01-23T21:38:19.082Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1721,7 +1721,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1711",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:07.466Z",
+      "crawledAt": "2026-12-24T21:38:18.677Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1774,7 +1774,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:28:07.466Z",
+      "validThrough": "2027-01-23T21:38:18.677Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1808,7 +1808,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1705",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:07.073Z",
+      "crawledAt": "2026-12-24T21:38:18.262Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1878,7 +1878,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:28:07.073Z",
+      "validThrough": "2027-01-23T21:38:18.262Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1912,7 +1912,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1728",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:06.678Z",
+      "crawledAt": "2026-12-24T21:38:17.865Z",
       "addressLocality": "Luxembourg",
       "addressRegion": "TI",
       "postalCode": "",
@@ -1966,7 +1966,7 @@
       },
       "streetAddress": "Luxembourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:28:06.678Z",
+      "validThrough": "2027-01-23T21:38:17.865Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2000,7 +2000,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1710",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:06.263Z",
+      "crawledAt": "2026-12-24T21:38:17.429Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2060,7 +2060,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T10:28:06.263Z",
+      "validThrough": "2027-01-27T21:38:17.429Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2094,7 +2094,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1704",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:05.854Z",
+      "crawledAt": "2026-12-24T21:38:17.033Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2157,7 +2157,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T10:28:05.854Z",
+      "validThrough": "2027-01-27T21:38:17.033Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2191,7 +2191,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1740",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:05.455Z",
+      "crawledAt": "2026-12-24T21:38:16.632Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2247,7 +2247,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T10:28:05.455Z",
+      "validThrough": "2027-01-31T21:38:16.632Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2281,7 +2281,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1781",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:05.020Z",
+      "crawledAt": "2026-12-24T21:38:16.226Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2334,7 +2334,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-02T10:28:05.020Z",
+      "validThrough": "2027-02-02T21:38:16.226Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2368,7 +2368,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1772",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:04.621Z",
+      "crawledAt": "2026-12-24T21:38:15.819Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2421,7 +2421,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T10:28:04.621Z",
+      "validThrough": "2027-02-03T21:38:15.819Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2455,7 +2455,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1771",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:04.223Z",
+      "crawledAt": "2026-12-24T21:38:15.393Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2508,7 +2508,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T10:28:04.223Z",
+      "validThrough": "2027-02-03T21:38:15.393Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2542,7 +2542,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1791",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:03.828Z",
+      "crawledAt": "2026-12-24T21:38:14.992Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2600,7 +2600,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T10:28:03.828Z",
+      "validThrough": "2027-02-08T21:38:14.992Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2634,7 +2634,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1789",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:03.334Z",
+      "crawledAt": "2026-12-24T21:38:14.475Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2687,7 +2687,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T10:28:03.334Z",
+      "validThrough": "2027-02-09T21:38:14.475Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2721,7 +2721,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1736",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:02.939Z",
+      "crawledAt": "2026-12-24T21:38:14.070Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2774,7 +2774,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T10:28:02.939Z",
+      "validThrough": "2027-02-14T21:38:14.070Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2808,7 +2808,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1737",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:02.541Z",
+      "crawledAt": "2026-12-24T21:38:13.670Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2864,7 +2864,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T10:28:02.541Z",
+      "validThrough": "2027-02-15T21:38:13.670Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2898,7 +2898,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1820",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T10:28:02.126Z",
+      "crawledAt": "2026-12-24T21:38:13.251Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -2955,7 +2955,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T10:28:02.126Z",
+      "validThrough": "2027-02-16T21:38:13.251Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2989,7 +2989,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1306",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:01.729Z",
+      "crawledAt": "2026-12-24T21:38:12.856Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -3042,7 +3042,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T10:28:01.729Z",
+      "validThrough": "2027-02-17T21:38:12.856Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3076,7 +3076,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1837",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:01.337Z",
+      "crawledAt": "2026-12-24T21:38:12.435Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -3132,7 +3132,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T10:28:01.337Z",
+      "validThrough": "2027-02-18T21:38:12.435Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3166,7 +3166,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1599",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:00.940Z",
+      "crawledAt": "2026-12-24T21:38:12.041Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -3215,7 +3215,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T10:28:00.940Z",
+      "validThrough": "2027-02-21T21:38:12.041Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3249,7 +3249,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1790",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:00.543Z",
+      "crawledAt": "2026-12-24T21:38:11.641Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -3307,7 +3307,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T10:28:00.543Z",
+      "validThrough": "2027-02-22T21:38:11.641Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3341,7 +3341,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1835",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:28:00.142Z",
+      "crawledAt": "2026-12-24T21:38:11.234Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -3399,7 +3399,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T10:28:00.142Z",
+      "validThrough": "2027-02-23T21:38:11.234Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3433,7 +3433,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1556",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:27:59.749Z",
+      "crawledAt": "2026-12-24T21:38:10.833Z",
       "addressLocality": "Luxembourg",
       "addressRegion": "TI",
       "postalCode": "",
@@ -3484,7 +3484,7 @@
       },
       "streetAddress": "Luxembourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T10:27:59.749Z",
+      "validThrough": "2027-02-25T21:38:10.833Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3518,7 +3518,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1557",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:27:59.334Z",
+      "crawledAt": "2026-12-24T21:38:10.424Z",
       "addressLocality": "Luxembourg",
       "addressRegion": "TI",
       "postalCode": "",
@@ -3569,7 +3569,7 @@
       },
       "streetAddress": "Luxembourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T10:27:59.334Z",
+      "validThrough": "2027-02-25T21:38:10.424Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3603,7 +3603,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1888",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:27:58.896Z",
+      "crawledAt": "2026-12-24T21:38:09.977Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -3659,7 +3659,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T10:27:58.896Z",
+      "validThrough": "2027-03-07T21:38:09.977Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3693,7 +3693,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1895",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:27:58.499Z",
+      "crawledAt": "2026-12-24T21:38:09.579Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -3759,7 +3759,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T10:27:58.499Z",
+      "validThrough": "2027-03-11T21:38:09.579Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3793,7 +3793,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1907",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:27:58.095Z",
+      "crawledAt": "2026-12-24T21:38:09.158Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -3842,7 +3842,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T10:27:58.095Z",
+      "validThrough": "2027-03-15T21:38:09.158Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3876,7 +3876,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1923",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:27:57.698Z",
+      "crawledAt": "2026-12-24T21:38:08.749Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -3925,7 +3925,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T10:27:57.698Z",
+      "validThrough": "2027-03-17T21:38:08.749Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3959,7 +3959,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1922",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:27:57.307Z",
+      "crawledAt": "2026-12-24T21:38:08.352Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -4008,7 +4008,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T10:27:57.307Z",
+      "validThrough": "2027-03-17T21:38:08.352Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4042,7 +4042,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1630",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:27:56.912Z",
+      "crawledAt": "2026-12-24T21:38:07.952Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -4094,7 +4094,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:27:56.912Z",
+      "validThrough": "2027-03-18T21:38:07.952Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4128,7 +4128,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1931",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:27:56.515Z",
+      "crawledAt": "2026-12-24T21:38:07.550Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -4180,7 +4180,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:27:56.515Z",
+      "validThrough": "2027-03-21T21:38:07.550Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4214,7 +4214,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1963",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:27:56.118Z",
+      "crawledAt": "2026-12-24T21:38:07.151Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -4263,7 +4263,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:27:56.118Z",
+      "validThrough": "2027-03-22T21:38:07.151Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4297,7 +4297,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1965",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:27:55.726Z",
+      "crawledAt": "2026-12-24T21:38:06.751Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -4346,7 +4346,7 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:27:55.726Z",
+      "validThrough": "2027-03-22T21:38:06.751Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4380,7 +4380,7 @@
       "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/1964",
       "source": "Union Bancaire Privée Oracle HCM API",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T10:27:55.318Z",
+      "crawledAt": "2026-12-24T21:38:06.335Z",
       "addressLocality": "Geneva, Switzerland",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -4432,97 +4432,8 @@
       },
       "streetAddress": "Geneva, Switzerland",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T10:27:55.318Z",
+      "validThrough": "2027-03-22T21:38:06.335Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "ubp-0410e86a945e",
-      "slug": "system-ingegnere-openshift-consulente-union-bancaire-privee-geneva-switzerland",
-      "slugByLocale": {
-        "it": "system-ingegnere-openshift-consulente-union-bancaire-privee-geneva-switzerland",
-        "en": "system-engineer-openshift-consultant-ubp-ch",
-        "de": "system-ingenieur-openshift-berater-union-bancaire-privee-geneva-switzerland",
-        "fr": "system-ingenieur-openshift-consultant-union-bancaire-privee-geneva-switzerland"
-      },
-      "company": "Union Bancaire Privée",
-      "companyKey": "ubp",
-      "companyDomain": "ubp.com",
-      "title": "System Engineer Openshift - Consultant",
-      "titleByLocale": {
-        "it": "System Ingegnere Openshift - Consulente",
-        "en": "System Engineer Openshift - Consultant",
-        "de": "System Ingenieur Openshift - Berater",
-        "fr": "System Ingénieur Openshift - Consultant"
-      },
-      "description": "• Mission\n\n• Design, deploy, and maintain Red Hat OpenShift platforms\n\n• Adapt and optimize OpenShift clusters (filesystem management, access control, quotas, policies) on underlying Unix/Linux systems.\n\n• Install, migrate, and operate Unix/Linux environments according to our standards and processes.\n\n• Plan and manage system storage and related capacity (including persistence of OpenShift volumes).\n\n• Ensure security, resilience, and compliance across environments.\n\n• Participate in on-call rotations.\n Challenges\n\n• Adapt to heterogeneous environments (AIX/Solaris/RHEL, virtualization) and existing processes.\n\n• Align Unix/Linux operations practices with container, Kubernetes, and OpenShift paradigms.\n\n• Support application migrations to OpenShift with minimal impact, while meeting financial-sector security requirements.\n\n• Main responsibilities\n General competencies\n\n• Knowledge of major Unix/Linux distributions: IBM AIX, Red Hat Enterprise Linux (RHEL), Solaris.\n\n• Proven experience deploying and operating OpenShift or Kubernetes in production.\n\n• Understanding of storage and network technologies: memory, disk arrays, NAS/SAN, networking (TCP/IP, VLAN, load balancing).\n\n• Understanding of database concepts: maintenance, recovery, failover, high availability.\n\n• Understanding of routine maintenance, recovery, and handling failover of a Database\n\n• Familiarity with at least one enterprise backup solution (e.g., NetBackup, Commvault, Veeam).\n Specific competencies\n\n• Install, configure, and maintain Red Hat OpenShift clusters (IPI/UPI, bare metal/virtualized/cloud).\n\n• Mastery of Kubernetes/OpenShift concepts: projects, routes, services, deployments, statefulsets, operators, CRD, RBAC, SCC, NetworkPolicy.\n\n• OpenShift lifecycle management: controlled upgrades, patches, channels, image mirroring, oc CLI.\n\n• Security and compliance:\n\n• Configuration of RBAC, SCC, PSa/PSP equivalents, secrets, encryption.\n\n• OIDC/SAML integration with IdPs (e.g., Keycloak, Azure AD).\n\n• Policies and admission control (Gatekeeper/OPA), auditing, hardening.\n\n• OpenShift networking:\n\n• CNI (OpenShiftSDN/OVNK), ingress/egress, routes, load balancers, service mesh (Istio/Service Mesh).\n\n• Storage and persistence:\n\n• Provisioning PersistentVolume/PersistentVolumeClaim, StorageClasses, CSI drivers, NAS/SAN integration (NFS, Ceph, …).\n\n• Observability:\n\n• Logging and metrics (Cluster Logging, Loki/EFK, Prometheus/Grafana), alerting, SIEM integration.\n\n• CI/CD and images:\n\n• BuildConfigs/ImageStreams, registry management (Quay/Artifactory), image policies.\n\n• Operations and SRE:\n\n• Cluster and application backup/restore (Velero, etcd backup).\n\n• Capacity planning, autoscaling (HPA/VPA/Cluster Autoscaler), performance tuning.\n\n• Troubleshooting: pods, nodes, networking, storage, scheduling.\n\nPrimary Responsibilities\n\n• Install and configure OpenShift components and RHEL and Unix OSes to host workloads.\n\n• Deploy, maintain, and upgrade OpenShift clusters and their operators.\n\n• Apply and test OS and platform patches; manage compliance and hardening.\n\n• Develop and implement security and management procedures (OS and OpenShift).\n\n• Update standard policies based on environmental changes and audit findings.\n\n• Improve system and cluster performance; propose optimization initiatives.\n\n• Identify, diagnose, and resolve system and platform incidents (L2/L3).\n\n• Plan, coordinate, and execute installation, testing, and maintenance of system software and OpenShift components.\n\n• Lead projects within approved timelines, including migrations to OpenShift and workload rationalization.\n\n• Analyze software and hardware environments to detect defects and risks; propose remediations.\n\n• Maintain up-to-date documentation: architecture, operator procedures, component inventory, runbooks.\n\n• Implement backup and recovery strategies (OS, etcd, applications) and validate their effectiveness.\n\n• Implement and test disaster recovery and business continuity (DR/BCP) procedures for OS and OpenShift.\n\n• Perform performance maintenance routines to ensure continuous availability.\n\n• Your Profile\n\n• Years of experience: 3–7.\n\n• Financial sector: preferred.\n\n• Required experience:\n\n• Minimum 3 years as Unix/Linux systems administrator.\n\n• Required knowledge:\n\n• OS: RHEL, OpenShift.\n\n• Storage, memory, disk arrays, NAS/SAN, networking (DNS, TLS, firewalling)\n\n• Others\n• Swiss Residence\n\nCore Competencies : Adherence to the company’s values: Dedication, Conviction, Agility and Responsibility - Compliance with regulations and internal directives",
-      "descriptionByLocale": {
-        "it": "• Missione\n\n• Progettazione, distribuzione e manutenzione delle piattaforme Red Hat OpenShift\n\n• Adapt e ottimizzare i cluster OpenShift (gestione filesystem, controllo accessi, quote, politiche) sui sistemi Unix/Linux sottostanti.\n\n• Installare, migrare e utilizzare ambienti Unix/Linux secondo i nostri standard e processi.\n\n• Pianificare e gestire lo storage di sistema e la relativa capacità (compresa la persistenza dei volumi OpenShift).\n\n• Assicurare sicurezza, resilienza e conformità in ambienti.\n\n• Partecipa a rotazioni su chiamata.\nSfide\n\n• Adapt ad ambienti eterogenei (AIX/Solaris/RHEL, virtualizzazione) e processi esistenti.\n\n• Allineare le pratiche operative Unix/Linux con i paradigmi di container, Kubernetes e OpenShift.\n\n• Supporta le migrazioni delle applicazioni a OpenShift con un impatto minimo, soddisfando i requisiti di sicurezza del settore finanziario.\n\n• Principali responsabilità\nCompetenze generali\n\n• Conoscenza delle principali distribuzioni Unix/Linux: IBM AIX, Red Hat Enterprise Linux (RHEL), Solaris.\n\n• Esperienza comprovata di distribuzione e funzionamento di OpenShift o Kubernetes in produzione.\n\n• Comprensione delle tecnologie di archiviazione e di rete: memoria, array di dischi, NAS/SAN, networking (TCP/IP, VLAN, bilanciamento del carico).\n\n• Comprensione dei concetti del database: manutenzione, recupero, failover, elevata disponibilità.\n\n• Comprensione della manutenzione ordinaria, del recupero e del mancato funzionamento di un database\n\n• Familiarità con almeno una soluzione di backup aziendale (ad esempio NetBackup, Commvault, Veeam).\nCompetenze specifiche\n\n• Installare, configurare e mantenere cluster Red Hat OpenShift (IPI/UPI, metallo nudo/virtualizzato/cloud).\n\n• Mastery of Kubernetes/OpenShift concept: progetti, percorsi, servizi, distribuzioni, statefulset, operatori, CRD, RBAC, SCC, NetworkPolicy.\n\n• Gestione del ciclo di vita OpenShift: aggiornamenti controllati, patch, canali, mirroring delle immagini, oc CLI.\n\n• Sicurezza e conformità:\n\n• Configurazione degli equivalenti RBAC, SCC, PSa/PSP, segreti, crittografia.\n\n• Integrazione OIDC/SAML con IdPs (ad esempio, Keycloak, Azure AD).\n\n• Politiche e controllo di ammissione (Gatekeeper/OPA), auditing, indurimento.\n\n• OpenShift networking:\n\n• CNI (OpenShiftSDN/OVNK), ingresso/uscita, percorsi, bilanciatori di carico, rete di servizio (Istio/Service Mesh).\n\n• Conservazione e persistenza:\n\n• Fornitura di PersistentVolume/PersistentVolumeClaim, StorageClasses, driver CSI, integrazione NAS/SAN (NFS, Ceph, ...).\n\n• Osservabilità:\n\n• Registrazione e metriche (Logging cluster, Loki/EFK, Prometheus/Grafana), allerta, integrazione SIEM.\n\n• CI/CD e immagini:\n\n• BuildConfigs/ImageStreams, gestione del registro di sistema (Quay/Artifactory), politiche dell'immagine.\n\n• Operazioni e SRE:\n\n• Cluster e applicazione backup/restore (Velero, eccd backup).\n\n• Pianificazione della capacità, autoscaling (HPA/VPA/Cluster Autoscaler), regolazione delle prestazioni.\n\n• Risoluzione dei problemi: pod, nodi, networking, storage, pianificazione.\n\nResponsabilità primaria\n\n• Installare e configurare componenti OpenShift e sistemi operativi RHEL e Unix per ospitare carichi di lavoro.\n\n• Distribuire, mantenere e aggiornare i cluster OpenShift e i loro operatori.\n\n• Applicare e testare le patch del sistema operativo e della piattaforma; gestire la conformità e l'indurimento.\n\n• Sviluppare e implementare procedure di sicurezza e gestione (OS e OpenShift).\n\n• Aggiornare le politiche standard basate su cambiamenti ambientali e risultati di audit.\n\n• Migliorare le prestazioni di sistema e cluster; proporre iniziative di ottimizzazione.\n\n• Identificare, diagnosticare e risolvere gli incidenti del sistema e della piattaforma (L2/L3).\n\n• Pianificare, coordinare ed eseguire l'installazione, il test e la manutenzione di software di sistema e componenti OpenShift.\n\n• Progetti di piombo entro tempi approvati, comprese le migrazioni a OpenShift e razionalizzazione del carico di lavoro.\n\n• Analizzare gli ambienti software e hardware per rilevare difetti e rischi; proporre correzioni.\n\n• Mantenere la documentazione aggiornata: architettura, procedure di operatore, inventario dei componenti, runbook.\n\n• Implementare le strategie di backup e ripristino (OS, eccd, applicazioni) e convalidare la loro efficacia.\n\n• Implementare e testare il ripristino dei disastri e la continuità aziendale (DR/BCP) procedure per OS e OpenShift.\n\n• Eseguire routine di manutenzione delle prestazioni per garantire la disponibilità continua.\n\n• Il tuo profilo\n\n• Anni di esperienza: 3-7.\n\n• Settore finanziario: preferito.\n\n• Esperienza richiesta:\n\n• Minimo 3 anni come amministratore di sistemi Unix/Linux.\n\n• Conoscenza richiesta:\n\n• OS: RHEL, OpenShift.\n\n• Storage, memoria, array di dischi, NAS/SAN, networking (DNS, TLS, firewalling)\n\n• Altri\n• Residenza svizzera\n\nCompetenze fondamentali: Aderenza ai valori dell’azienda: Dedicazione, Convizione, Agility e Responsabilità - Rispetto dei regolamenti e delle direttive interne",
-        "en": "• Mission\n\n• Design, deploy, and maintain Red Hat OpenShift platforms\n\n• Adapt and optimize OpenShift clusters (filesystem management, access control, quotas, policies) on underlying Unix/Linux systems.\n\n• Install, migrate, and operate Unix/Linux environments according to our standards and processes.\n\n• Plan and manage system storage and related capacity (including persistence of OpenShift volumes).\n\n• Ensure security, resilience, and compliance across environments.\n\n• Participate in on-call rotations.\nChallenges\n\n• Adapt to heterogeneous environments (AIX/Solaris/RHEL, virtualization) and existing processes.\n\n• Align Unix/Linux operations practices with container, Kubernetes, and OpenShift paradigms.\n\n• Support application migrations to OpenShift with minimal impact, while meeting financial-sector security requirements.\n\n• Main responsibilities\nGeneral competencies\n\n• Knowledge of major Unix/Linux distributions: IBM AIX, Red Hat Enterprise Linux (RHEL), Solaris.\n\n• Proven experience deploying and operating OpenShift or Kubernetes in production.\n\n• Understanding of storage and network technologies: memory, disk arrays, NAS/SAN, networking (TCP/IP, VLAN, load balancing).\n\n• Understanding of database concepts: maintenance, recovery, failover, high availability.\n\n• Understanding of routine maintenance, recovery, and handling failover of a Database\n\n• Familiarity with at least one enterprise backup solution (e.g., NetBackup, Commvault, Veeam).\nSpecific competencies\n\n• Install, configure, and maintain Red Hat OpenShift clusters (IPI/UPI, bare metal/virtualized/cloud).\n\n• Mastery of Kubernetes/OpenShift concepts: projects, routes, services, deployments, statefulsets, operators, CRD, RBAC, SCC, NetworkPolicy.\n\n• OpenShift lifecycle management: controlled upgrades, patches, channels, image mirroring, oc CLI.\n\n• Security and compliance:\n\n• Configuration of RBAC, SCC, PSa/PSP equivalents, secrets, encryption.\n\n• OIDC/SAML integration with IdPs (e.g., Keycloak, Azure AD).\n\n• Policies and admission control (Gatekeeper/OPA), auditing, hardening.\n\n• OpenShift networking:\n\n• CNI (OpenShiftSDN/OVNK), ingress/egress, routes, load balancers, service mesh (Istio/Service Mesh).\n\n• Storage and persistence:\n\n• Provisioning PersistentVolume/PersistentVolumeClaim, StorageClasses, CSI drivers, NAS/SAN integration (NFS, Ceph, …).\n\n• Observability:\n\n• Logging and metrics (Cluster Logging, Loki/EFK, Prometheus/Grafana), alerting, SIEM integration.\n\n• CI/CD and images:\n\n• BuildConfigs/ImageStreams, registry management (Quay/Artifactory), image policies.\n\n• Operations and SRE:\n\n• Cluster and application backup/restore (Velero, etcd backup).\n\n• Capacity planning, autoscaling (HPA/VPA/Cluster Autoscaler), performance tuning.\n\n• Troubleshooting: pods, nodes, networking, storage, scheduling.\n\nPrimary Responsibilities\n\n• Install and configure OpenShift components and RHEL and Unix OSes to host workloads.\n\n• Deploy, maintain, and upgrade OpenShift clusters and their operators.\n\n• Apply and test OS and platform patches; manage compliance and hardening.\n\n• Develop and implement security and management procedures (OS and OpenShift).\n\n• Update standard policies based on environmental changes and audit findings.\n\n• Improve system and cluster performance; propose optimization initiatives.\n\n• Identify, diagnose, and resolve system and platform incidents (L2/L3).\n\n• Plan, coordinate, and execute installation, testing, and maintenance of system software and OpenShift components.\n\n• Lead projects within approved timelines, including migrations to OpenShift and workload rationalization.\n\n• Analyze software and hardware environments to detect defects and risks; propose remediations.\n\n• Maintain up-to-date documentation: architecture, operator procedures, component inventory, runbooks.\n\n• Implement backup and recovery strategies (OS, etcd, applications) and validate their effectiveness.\n\n• Implement and test disaster recovery and business continuity (DR/BCP) procedures for OS and OpenShift.\n\n• Perform performance maintenance routines to ensure continuous availability.\n\n• Your Profile\n\n• Years of experience: 3–7.\n\n• Financial sector: preferred.\n\n• Required experience:\n\n• Minimum 3 years as Unix/Linux systems administrator.\n\n• Required knowledge:\n\n• OS: RHEL, OpenShift.\n\n• Storage, memory, disk arrays, NAS/SAN, networking (DNS, TLS, firewalling)\n\n• Others\n• Swiss Residence\n\nCore Competencies : Adherence to the company’s values: Dedication, Conviction, Agility and Responsibility - Compliance with regulations and internal directives",
-        "de": "• Mission\n\n• Design, Bereitstellung und Wartung von Red Hat OpenShift-Plattformen\n\n• Adaptieren und Optimieren von OpenShift-Clustern (Dateiverwaltung, Zugriffskontrolle, Quoten, Richtlinien) auf den zugrunde liegenden Unix/Linux-Systemen.\n\n• Installieren, migrieren und betreiben Sie Unix/Linux-Umgebungen gemäß unseren Standards und Prozessen.\n\n• Planen und verwalten Sie den Systemspeicher und die damit verbundenen Kapazitäten (einschließlich der Persistenz von OpenShift-Volumes).\n\n• Gewährleistung von Sicherheit, Resilienz und Compliance in allen Umgebungen.\n\n• Nehmen Sie an On-Call-Rotationen teil.\nHerausforderungen\n\n• Anpassung an heterogene Umgebungen (AIX/Solaris/RHEL, Virtualisierung) und bestehende Prozesse.\n\n• Align Unix/Linux Operations Practices mit Container-, Kubernetes- und OpenShift-Paradigmen.\n\n• Unterstützen Sie die Migration von Anwendungen zu OpenShift mit minimalen Auswirkungen und erfüllen Sie gleichzeitig die Sicherheitsanforderungen des Finanzsektors.\n\n• Hauptzuständigkeiten\nAllgemeine Kompetenzen\n\n• Kenntnisse der wichtigsten Unix/Linux-Distributionen: IBM AIX, Red Hat Enterprise Linux (RHEL), Solaris.\n\n• Bewährte Erfahrung beim Einsatz und Betrieb von OpenShift oder Kubernetes in der Produktion.\n\n• Verständnis von Speicher- und Netzwerktechnologien: Speicher, Festplatten-Arrays, NAS/SAN, Vernetzung (TCP/IP, VLAN, Load Balancing).\n\n• Verständnis von Datenbankkonzepten: Wartung, Wiederherstellung, Failover, Hochverfügbarkeit.\n\n• Verständnis der routinemäßigen Wartung, Wiederherstellung und Handhabung von Failover einer Datenbank\n\n• Vertrautheit mit mindestens einer Enterprise Backup Lösung (z.B. NetBackup, Commvault, Veeam).\nSpezifische Kompetenzen\n\n• Installieren, konfigurieren und pflegen Sie Red Hat OpenShift Cluster (IPI/UPI, Bare Metal/Virtualized/Cloud).\n\n• Beherrschung von Kubernetes / OpenShift-Konzepten: Projekte, Routen, Dienste, Bereitstellungen, Statefulsets, Betreiber, CRD, RBAC, SCC, NetworkPolicy.\n\n• OpenShift Lifecycle Management: kontrollierte Upgrades, Patches, Channels, Image Mirroring, oc CLI.\n\n• Sicherheit und Compliance:\n\n• Konfiguration von RBAC, SCC, PSa/PSP-Äquivalenten, Geheimnissen, Verschlüsselung.\n\n• OIDC/SAML-Integration mit IdPs (z.B. Keycloak, Azure AD).\n\n• Richtlinien und Zulassungskontrolle (Gatekeeper/OPA), Auditing, Hardening.\n\n• OpenShift Networking:\n\n• CNI (OpenShiftSDN/OVNK), Ingress/Egress, Routen, Load Balancer, Service Mesh (Istio/Service Mesh).\n\n• Lagerung und Persistenz:\n\n• Bereitstellung von PersistentVolume/PersistentVolumeClaim, StorageClasses, CSI-Treiber, NAS/SAN-Integration (NFS, Ceph, ...).\n\n• Sichtbarkeit:\n\n• Protokollierung und Metriken (Cluster Logging, Loki/EFK, Prometheus/Grafana), Alarmierung, SIEM-Integration.\n\n• CI/CD und Bilder:\n\n• BuildConfigs/ImageStreams, Registry Management (Quay/Artifactory), Bildrichtlinien.\n\n• Operations und SRE:\n\n• Cluster- und Anwendungs-Backup/-wiederherstellung (Velero, etcd-Backup).\n\n• Kapazitätsplanung, Autoskalierung (HPA/VPA/Cluster Autoscaler), Performance Tuning.\n\n• Fehlersuche: Pods, Nodes, Networking, Storage, Scheduling.\n\nPrimäre Zuständigkeiten\n\n• Installieren und konfigurieren Sie OpenShift-Komponenten und RHEL- und Unix-Betriebssysteme, um Workloads zu hosten.\n\n• Bereitstellung, Wartung und Upgrade von OpenShift-Clustern und deren Betreibern.\n\n• Anwenden und Testen von OS- und Plattform-Patches; Verwalten von Compliance und Härten.\n\n• Entwicklung und Implementierung von Sicherheits- und Managementverfahren (OS und OpenShift).\n\n• Aktualisierung der Standardrichtlinien auf der Grundlage von Umweltveränderungen und Auditergebnissen.\n\n• Verbessern Sie die System- und Clusterleistung; schlagen Sie Optimierungsinitiativen vor.\n\n• Identifizieren, diagnostizieren und beheben Sie System- und Plattformvorfälle (L2/L3).\n\n• Planen, Koordinieren und Ausführen von Installation, Testen und Wartung von Systemsoftware und OpenShift-Komponenten.\n\n• Führen Sie Projekte innerhalb genehmigter Zeitpläne, einschließlich Migrationen zu OpenShift und Rationalisierung des Workloads.\n\n• Analysieren Sie Software- und Hardwareumgebungen, um Defekte und Risiken zu erkennen; schlagen Sie Abhilfemaßnahmen vor.\n\n• Pflegen Sie die aktuelle Dokumentation: Architektur, Bedienverfahren, Komponenteninventar, Runbooks.\n\n• Implementieren Sie Backup- und Wiederherstellungsstrategien (OS, etcd, Anwendungen) und validieren Sie deren Wirksamkeit.\n\n• Implementieren und Testen von Disaster Recovery und Business Continuity (DR/BCP) Verfahren für OS und OpenShift.\n\n• Führen Sie Performance-Wartungsroutinen durch, um eine kontinuierliche Verfügbarkeit sicherzustellen.\n\n• Ihr Profil\n\n• Jahre Erfahrung: 3-7.\n\n• Finanzsektor: bevorzugt.\n\n• Erforderliche Erfahrung:\n\n• Mindestens 3 Jahre als Unix/Linux-Systemadministrator.\n\n• Erforderliche Kenntnisse:\n\n• OS: RHEL, OpenShift.\n\n• Speicher, Speicher, Festplatten-Arrays, NAS/SAN, Vernetzung (DNS, TLS, Firewalling)\n\n• Andere\n• Schweizer Residenz\n\nKernkompetenzen : Einhaltung der Werte des Unternehmens: Hingabe, Überzeugung, Agilität und Verantwortung - Einhaltung von Vorschriften und internen Richtlinien",
-        "fr": "• Mission\n\n• Conception, déploiement et entretien des plateformes Red Hat OpenShift\n\n• Adapter et optimiser les clusters OpenShift (gestion du système de fichiers, contrôle d'accès, quotas, politiques) sur les systèmes Unix/Linux sous-jacents.\n\n• Installer, migrer et exploiter des environnements Unix/Linux selon nos standards et processus.\n\n• Planifier et gérer le stockage du système et les capacités connexes (y compris la persistance des volumes OpenShift).\n\n• Assurer la sécurité, la résilience et la conformité dans tous les environnements.\n\n• Participer aux rotations sur appel.\nDéfis\n\n• Adapter aux environnements hétérogènes (AIX/Solaris/RHEL, virtualisation) et aux processus existants.\n\n• Aligner les pratiques d'exploitation Unix/Linux avec les paradigmes conteneur, Kubernetes et OpenShift.\n\n• Soutenir les migrations d'applications vers OpenShift avec un impact minime, tout en répondant aux exigences de sécurité du secteur financier.\n\n• Principales responsabilités\nCompétences générales\n\n• Connaissance des principales distributions Unix/Linux : IBM AIX, Red Hat Enterprise Linux (RHEL), Solaris.\n\n• Expérience éprouvée de déploiement et d'exploitation d'OpenShift ou Kubernetes en production.\n\n• Compréhension des technologies de stockage et de réseau : mémoire, tableaux de disques, NAS/SAN, réseau (TCP/IP, VLAN, équilibre de charge).\n\n• Compréhension des concepts de base de données : maintenance, récupération, échec, grande disponibilité.\n\n• Compréhension de la maintenance, de la récupération et de la gestion de routine d'une base de données\n\n• Familiarité avec au moins une solution de sauvegarde d'entreprise (p. ex. NetBackup, Commvault, Veeam).\nCompétences spécifiques\n\n• Installez, configurez et maintenez les grappes Red Hat OpenShift (IPI/UPI, métal nu/virtualized/cloud).\n\n• Maîtrise des concepts Kubernetes/OpenShift : projets, itinéraires, services, déploiements, ensembles d'états, opérateurs, CRD, RBAC, SCC, NetworkPolicy.\n\n• Gestion du cycle de vie d'OpenShift : mises à jour contrôlées, correctifs, canaux, miroir d'image, CLI.\n\n• Sécurité et conformité :\n\n• Configuration des équivalents RBAC, SCC, PSa/PSP, secrets, chiffrement.\n\n• Intégration OIDC/SAML avec les IdP (p. ex. Keycloak, Azure AD).\n\n• Politiques et contrôle d'admission (Gatekeeper/OPA), audit, durcissement.\n\n• Réseau OpenShift :\n\n• CNI (OpenShiftSDN/OVNK), entrée/sortie, itinéraires, balanceurs de charge, maille de service (Istio/Service Mesh).\n\n• Stockage et persistance:\n\n• Fourniture de volumes persistants/volume persistantClaim, Classes de stockage, pilotes CSI, intégration NAS/SAN (NFS, Ceph, ...).\n\n• Observabilité:\n\n• Logage et mesures (Cluster Logging, Loki/EFK, Prométheus/Grafana), alerte, intégration SIEM.\n\n• CI/CD et images:\n\n• BuildConfigs/ImageStreams, gestion de registre (Quay/Artifactory), politiques d'image.\n\n• Opérations et ERS :\n\n• Cluster et l'application sauvegarde/restauration (Velero, etcd sauvegarde).\n\n• Planification des capacités, calibrage automatique (HPA/VPA/Cluster Autoscaler), réglage des performances.\n\n• Dépannage : pods, nœuds, réseau, stockage, programmation.\n\nResponsabilités principales\n\n• Installer et configurer les composants OpenShift et RHEL et Unix OS pour accueillir les charges de travail.\n\n• Déployer, entretenir et mettre à niveau les grappes OpenShift et leurs opérateurs.\n\n• Appliquer et tester les correctifs OS et plate-forme; gérer la conformité et le durcissement.\n\n• Élaborer et mettre en oeuvre des procédures de sécurité et de gestion (OS et OpenShift).\n\n• Mettre à jour les politiques normalisées fondées sur les changements environnementaux et les constatations de la vérification.\n\n• Améliorer les performances des systèmes et des grappes; proposer des initiatives d'optimisation.\n\n• Identifier, diagnostiquer et résoudre les incidents du système et de la plate-forme (L2/L3).\n\n• Planifier, coordonner et exécuter l'installation, les essais et la maintenance des logiciels système et des composants OpenShift.\n\n• Diriger les projets dans les délais approuvés, y compris les migrations vers OpenShift et la rationalisation de la charge de travail.\n\n• Analyser les environnements logiciels et matériels pour détecter les défauts et les risques; proposer des correctifs.\n\n• Tenir à jour la documentation : architecture, procédures d'exploitation, inventaire des composants, manuels d'exécution.\n\n• Mettre en oeuvre des stratégies de sauvegarde et de rétablissement (OS, etc., applications) et valider leur efficacité.\n\n• Mettre en œuvre et tester des procédures de reprise après sinistre et de continuité des opérations (DR/BCP) pour le système d'exploitation et OpenShift.\n\n• Effectuer des routines de maintenance des performances pour assurer une disponibilité continue.\n\n• Votre profil\n\n• Années d'expérience: 3–7.\n\n• Secteur financier: préféré.\n\n• Expérience requise:\n\n• Minimum 3 ans en tant qu'administrateur système Unix/Linux.\n\n• Connaissances requises :\n\n• OS: RHEL, OpenShift.\n\n• Stockage, mémoire, tableaux de disques, NAS/SAN, réseau (DNS, TLS, pare-feu)\n\n• Autres\n• Résidence suisse\n\nCompétences de base : Adhérence aux valeurs de l'entreprise : Dédicace, Conviction, Agilité et Responsabilité - Respect des règlements et des directives internes"
-      },
-      "location": "Geneva, Switzerland",
-      "canton": "GE",
-      "url": "https://iaadtu.fa.ocs.oraclecloud.eu/hcmUI/CandidateExperience/en/sites/CX_1/job/504",
-      "source": "Union Bancaire Privée Oracle HCM API",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:03:16.302Z",
-      "addressLocality": "Geneva, Switzerland",
-      "addressRegion": "GE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "6900",
-      "category": "Ingegneria",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Banca / Gestione patrimoniale",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-07-13",
-      "postedDate": "2026-07-13",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.ubp.com/en/about-us/careers/experienced-professionals",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "system-engineer-openshift-consultant-union-bancaire-privee-geneva-switzerland",
-        "system-engineer-openshift-consultant-ubp-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "system-engineer-openshift-consultant-ubp-ch"
-        ],
-        "en": [
-          "system-engineer-openshift-consultant-union-bancaire-privee-geneva-switzerland"
-        ],
-        "de": [
-          "system-engineer-openshift-consultant-ubp-ch"
-        ],
-        "fr": [
-          "system-engineer-openshift-consultant-ubp-ch"
-        ]
-      },
-      "firstSeenAt": "2026-07-13T12:20:15.376Z",
-      "salaryMin": 69000,
-      "salaryMax": 101000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 69000,
-          "maxValue": 101000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Geneva, Switzerland",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:03:16.302Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T22:39:50.962Z"
     }
   ]
 }
