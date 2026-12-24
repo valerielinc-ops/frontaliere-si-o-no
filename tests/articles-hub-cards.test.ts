@@ -23,7 +23,10 @@ import {
  */
 const LIVE_CARD =
   '<a href="/articoli-frontaliere/fondo-liberta-svizzera-multe/" class="ssg-art-card">'
-  + '<img src="https://cdn.frontaliereticino.ch/images/blog/fondo-liberta-svizzera-multe.webp" alt="Multe sui mezzi pubblici: il fondo che paga per gli indigenti" width="400" height="200" class="ssg-art-img" fetchpriority="high">'
+  + '<img src="https://cdn.frontaliereticino.ch/images/blog/fondo-liberta-svizzera-multe.webp" alt="Multe sui mezzi pubblici: il fondo che paga per gli indigenti" width="400" height="200" class="ssg-art-img"'
+  + ' srcset="https://cdn.frontaliereticino.ch/images/blog/thumbnails/fondo-liberta-svizzera-multe-480w.webp 480w, https://cdn.frontaliereticino.ch/images/blog/fondo-liberta-svizzera-multe.webp 1200w"'
+  + ' sizes="(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw"'
+  + ' onerror="this.onerror=null;this.removeAttribute(\'srcset\')" fetchpriority="high">'
   + '<div class="ssg-art-body"><span class="ssg-art-cat" style="background:#ecfdf5;color:#047857">Pratico</span>'
   + '<span class="ssg-art-date">29 lug 2026</span>'
   + '<h3 class="ssg-art-title">Multe sui mezzi pubblici: il fondo che paga per gli indigenti</h3>'
@@ -70,6 +73,25 @@ describe('renderArticleHubCards', () => {
       resolveMeta: () => META,
     });
     expect(html).toBe(LIVE_CARD);
+  });
+
+  it('adds srcset only to heroes that have a 480w thumbnail', () => {
+    const render = (image: string) => renderArticleHubCards({
+      articles: [{ ...ARTICLE, image }],
+      locale: 'it',
+      sectionSlug: 'articoli-frontaliere',
+      localePrefix: '',
+      resolveSlug: (id) => id,
+      resolveMeta: () => META,
+    });
+
+    // Site build: the path is still relative here, the CDN rewrite runs later.
+    expect(render('/images/blog/a.jpg')).toContain(
+      'srcset="https://cdn.frontaliereticino.ch/images/blog/thumbnails/a-480w.webp 480w, /images/blog/a.jpg 1200w"',
+    );
+    for (const image of ['/images/places/a.webp', '/images/blog/sub/a.webp', 'https://example.org/images/blog/a.webp']) {
+      expect(render(image), image).not.toContain('srcset');
+    }
   });
 
   it('marks only the first two cards as LCP candidates', () => {
