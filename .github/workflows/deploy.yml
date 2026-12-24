@@ -488,13 +488,12 @@ jobs:
           BUILD_PROFILE: '1'
           SEQUENTIAL_PROFILE: '1'
           RELATED_SEARCH_CLUSTERS_NO_CACHE: '1'
-          # prep is not the memory-bound build: this process peaks at ~3.6 GB
-          # of heap on a 16 GB runner, so the four per-locale postings workers
-          # run at once instead of one after another (350 s serial in deploy
-          # 39917633944). Results are seeded in locale order either way, so
-          # the summary is byte-identical — proved on the bench with
-          # prep_compare (see the PR). The build legs keep 1: there the same
-          # workers would stack on a ~10 GB build heap.
+          # One process per locale, each peaking at ~3.6 GB on this 16 GB runner
+          # without swap: two at a time (four lost the runner in five deploys in
+          # a row on 2026-12-24). Each process has one locale, so the postings
+          # concurrency below only matters for the sequential path. The summary
+          # is byte-identical whatever the number of processes.
+          RELATED_SEARCH_SUMMARY_PROCESSES: '2'
           RELATED_SEARCH_PREPASS_CONCURRENCY: '4'
           # Same repository-variable rollout as the build legs below.
           RELATED_SEARCH_POSTINGS_SPARSE: ${{ vars.RELATED_SEARCH_POSTINGS_SPARSE == '1' && '1' || '' }}

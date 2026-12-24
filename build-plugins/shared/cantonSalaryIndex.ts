@@ -210,17 +210,6 @@ export function grossregionFromDisplay(cantonDisplay: string): Grossregion | nul
   return DISPLAY_TO_REGION[normDisplay(cantonDisplay)] || null;
 }
 
-/**
- * Salary factor for a localized canton display name, relative to Ticino.
- * Unknown names fall back to the national factor so prose anchored to the
- * national-average band is unchanged.
- */
-export function cantonSalaryFactorFromDisplay(cantonDisplay: string): number {
-  const region = grossregionFromDisplay(cantonDisplay);
-  if (!region) return NATIONAL_MEDIAN_MONTHLY / TICINO_MEDIAN_MONTHLY;
-  return GROSSREGION_MEDIAN_MONTHLY[region] / TICINO_MEDIAN_MONTHLY;
-}
-
 export interface CantonSalaryBand {
   grossLow: number;
   grossHigh: number;
@@ -230,7 +219,6 @@ export interface CantonSalaryBand {
   netCoupleHigh: number;
 }
 
-const round5000 = (n: number) => Math.round(n / 5000) * 5000;
 const round100 = (n: number) => Math.round(n / 100) * 100;
 
 // ── Per-canton withholding-tax precision (ESTV-sourced, build/SEO side) ─────
@@ -345,34 +333,9 @@ function netSalaryBandForCode(
   };
 }
 
-/**
- * Typical-professional gross + net salary band for a canton, used by the SEO
- * prose. Gross is anchored to the original national-average figures (CHF
- * 85k–110k) and scaled by the canton's wage level relative to the national
- * average. Net now uses the real ESTV per-canton withholding curve (previously
- * a flat scale of the same national anchor for every canton — see
- * cantonTaxBurdenPct in services/cantonSalary.ts for the SPA-side twin of this
- * fix). An unmapped display name yields the national-average band (no
- * regression).
- */
-export function cantonGrossSalaryBand(cantonDisplay: string): CantonSalaryBand {
-  const nationalFactor = NATIONAL_MEDIAN_MONTHLY / TICINO_MEDIAN_MONTHLY;
-  const scale = cantonSalaryFactorFromDisplay(cantonDisplay) / nationalFactor;
-  const grossLow = round5000(85000 * scale);
-  const grossHigh = round5000(110000 * scale);
-  const code = taxCodeFromDisplay(cantonDisplay);
-  return { grossLow, grossHigh, ...netSalaryBandForCode(code, grossLow, grossHigh) };
-}
 
 /**
- * Same net-band computation as cantonGrossSalaryBand, parameterized directly
- * by canton code + an already-scaled gross band. Used by
- * salaryStatsChCantonPages.ts, which resolves its own code (via
- * localeFactorCode) and gross band from the same Grossregion median as its
- * headline tile — kept as a separate entry point (rather than forcing that
- * caller through the display-name path) to avoid re-deriving a code it
- * already has, per the half-canton display-resolution note above
- * cantonGrossSalaryBand.
+ * Net-pay band for a canton code and a gross band the caller already has.
  */
 export function cantonNetSalaryBandForCode(
   code: string | null | undefined,
@@ -380,40 +343,4 @@ export function cantonNetSalaryBandForCode(
   grossHigh: number,
 ): Pick<CantonSalaryBand, 'netSingleLow' | 'netSingleHigh' | 'netCoupleLow' | 'netCoupleHigh'> {
   return netSalaryBandForCode(code || null, grossLow, grossHigh);
-}
-
-const round1000 = (n: number) => Math.round(n / 1000) * 1000;
-
-export interface CantonFaqSalary {
-  /** Lower bound of the overall median annual gross band (CHF). */
-  medianLow: number;
-  /** Upper bound = the canton's BFS median annual gross (CHF). */
-  medianHigh: number;
-  it: number;
-  finance: number;
-  pharma: number;
-  retail: number;
-}
-
-/**
- * Median annual gross salary band + a few sector reference figures for a
- * canton, used by the canton-hub editorial FAQ. Derived from the BFS
- * Grossregion median (monthly × 12). The sector reference figures are the
- * national snapshot values scaled by the canton's wage level. An unmapped
- * display name (e.g. the national 'Svizzera' page) uses the national median,
- * preserving the previous national figures.
- */
-export function cantonFaqMedianAnnual(cantonDisplay: string): CantonFaqSalary {
-  const region = grossregionFromDisplay(cantonDisplay);
-  const medianMonthly = region ? GROSSREGION_MEDIAN_MONTHLY[region] : NATIONAL_MEDIAN_MONTHLY;
-  const medianAnnual = medianMonthly * 12;
-  const scale = medianMonthly / NATIONAL_MEDIAN_MONTHLY;
-  return {
-    medianLow: round1000(medianAnnual * 0.93),
-    medianHigh: round1000(medianAnnual),
-    it: round1000(95000 * scale),
-    finance: round1000(110000 * scale),
-    pharma: round1000(105000 * scale),
-    retail: round1000(55000 * scale),
-  };
 }

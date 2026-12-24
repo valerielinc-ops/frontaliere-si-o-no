@@ -11,6 +11,8 @@
  */
 import { describe, it, expect } from 'vitest';
 import { buildCantonHubEditorial } from '../../build-plugins/shared/cantonHubEditorial';
+import { LSE_WAGES, regionLabel } from '../../build-plugins/shared/lseWages';
+import { SALARY_STATS_CANTON_SLUGS, buildSalaryStatsPath } from '../../build-plugins/salaryStatsData';
 
 describe('Phase 8(g) — canton hub editorial structure', () => {
   it('keeps TI heading and archive navigation while using collected inventory copy', () => {
@@ -132,5 +134,44 @@ describe('Phase 8(g) — canton hub editorial structure', () => {
     expect(blocks[0]).toMatch(/in Svizzera/);
     expect(blocks[0]).not.toMatch(/nel Canton Svizzera/);
     expect(blocks[0]).toContain(`raccoglie ${(5000).toLocaleString('it-CH')} annunci`);
+  });
+
+  it.each([
+    ['it', 'Qual è lo stipendio medio'],
+    ['en', 'What is the average salary'],
+    ['de', 'Wie hoch ist der Durchschnittslohn'],
+    ['fr', 'Quel est le salaire moyen'],
+  ] as const)('answers the %s salary question with the Grossregion median and the canton salary page', (locale, question) => {
+    const page = (canton: string, display: string) => buildCantonHubEditorial({
+      canton, locale, display, jobsCount: 120, totalPages: 5, archiveBaseHref: '/x/',
+    }).join('');
+    const bern = page('BE', 'Berna');
+    expect(bern).toContain(question);
+    expect(bern).toContain(LSE_WAGES.regions.mittelland.total.toLocaleString(`${locale}-CH`));
+    expect(bern).toContain(regionLabel('mittelland', locale));
+    expect(bern).toContain(locale === 'fr' ? 'ESS 2024' : 'LSE 2024');
+    expect(bern).toContain(`href="${buildSalaryStatsPath(locale, SALARY_STATS_CANTON_SLUGS.BE[locale])}"`);
+
+    const federal = page('_AGGREGATE_', 'Svizzera');
+    expect(federal).toContain(LSE_WAGES.regions.switzerland.total.toLocaleString(`${locale}-CH`));
+  });
+
+  // Only Ticino in Italian gets the long shape; every other canton landing is
+  // built by the localized branch, whose FAQ these counts pin.
+  it('keeps the FAQ of every canton landing, TI and non-TI, in all four locales', () => {
+    const questions = (canton: string, locale: 'it' | 'en' | 'de' | 'fr') =>
+      buildCantonHubEditorial({
+        canton,
+        locale,
+        display: canton === 'TI' ? 'Ticino' : 'Zurigo',
+        jobsCount: 120,
+        totalPages: 5,
+        archiveBaseHref: '/x/',
+      }).join('').match(/<p class="s-F2hp6o"[^>]*>/g)?.length;
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+      expect(questions('ZH', locale), `ZH/${locale}`).toBe(4);
+      expect(questions('BE', locale), `BE/${locale}`).toBe(4);
+      expect(questions('TI', locale), `TI/${locale}`).toBe(locale === 'it' ? 6 : 4);
+    }
   });
 });
