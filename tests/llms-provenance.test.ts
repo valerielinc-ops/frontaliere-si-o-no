@@ -278,10 +278,12 @@ describe('AI fiscal reference consistency', () => {
 });
 
 describe('AI reference exchange-rate sources', () => {
-  it.each([
+  const FILES = [
     'public/llms.txt', 'public/llms-full.txt', 'public/en/llms.txt',
     'public/en/llms-full.txt', 'public/de/llms.txt', 'public/fr/llms.txt',
-  ])('%s attributes the historical series to the provider that builds it', (file) => {
+  ];
+
+  it.each(FILES)('%s attributes the historical series to the provider that builds it', (file) => {
     // The committed history is written from Frankfurter; no code reads SNB rates.
     expect(fs.readFileSync(path.resolve('scripts/update-exchange-history.mjs'), 'utf8')).toContain("source: 'frankfurter'");
     const rows = fs.readFileSync(path.resolve(file), 'utf8').split('\n').filter((line) => line.startsWith('|'));
@@ -289,5 +291,14 @@ describe('AI reference exchange-rate sources', () => {
     expect(rows.filter((line) => /\b(SNB|BNS)\b/.test(line))).toEqual([]);
     expect(rows.find((line) => line.startsWith('| TwelveData'))).not.toMatch(/real-?time|Echtzeit|temps réel/i);
     expect(fs.readFileSync(path.resolve(file), 'utf8')).not.toContain('BNS/SNB published reference rates');
+  });
+
+  // The rate is cached for 10 minutes and the chart is a daily series.
+  it.each(FILES)('%s never calls the exchange rate or its chart live', (file) => {
+    const exchange = /chf[-_/ ]?eur|exchange|currency|compare \w+ rates|cambio|wechselkurs|währung|devises|franc\b/i;
+    const realTime = /real[- ]?time|\blive\b|tempo reale|temps r[eé]el|en direct|echtzeit/i;
+    const lines = fs.readFileSync(path.resolve(file), 'utf8').split('\n').filter((line) => exchange.test(line));
+    expect(lines.length).toBeGreaterThan(0);
+    expect(lines.filter((line) => realTime.test(line))).toEqual([]);
   });
 });

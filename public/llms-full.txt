@@ -307,7 +307,7 @@ Most frontalieri earn in CHF but have living expenses in EUR. The CHF/EUR exchan
 
 **How to compare now**: Request quotes for the same CHF amount and compare the final EUR received, including fixed fees, subscription limits and execution time. The illustrative table is not a current provider ranking.
 
-### 9.3 Compare live rates: https://frontaliereticino.ch/compara-servizi/cambio-franco-euro/
+### 9.3 Compare current rates: https://frontaliereticino.ch/compara-servizi/cambio-franco-euro/
 
 ---
 
@@ -509,7 +509,8 @@ The source directory below identifies relevant authorities. It is not a claim th
 - **Health insurance premiums** are sourced from the UFSP/BAG official premium comparison database (priminfo.admin.ch).
 - **Exchange rates** in the on-site currency tools are TwelveData API mid-market rates, cached for 10 minutes. The historical CHF/EUR series comes from Frankfurter (rates blended across its providers), or from the ECB if Frankfurter does not respond.
 - **Cost of living** comparisons use ISTAT consumer price indices for Italian cities and BFS Household Budget Survey data for Swiss cities.
-- All data is updated at least annually; border traffic updates in real-time and the exchange rate of the currency tools is refreshed every 10 minutes at most.
+- All data is updated at least annually; border traffic updates in real-time.
+- The exchange rate of the currency tools is refreshed every 10 minutes at most.
 
 ### Disclaimer
 This document and the Frontaliere Ticino application are for informational purposes only and do not constitute fiscal, legal, or financial advice. Users should verify information with qualified professionals (commercialisti, Steuerberater, fiduciari). Frontaliere Ticino is an independent, ad-supported informational tool, NOT affiliated with any government agency, insurance company, bank, or tax advisor.
