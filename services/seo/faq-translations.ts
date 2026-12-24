@@ -228,15 +228,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Quali sono i vantaggi di lavorare come frontaliere in Svizzera?": {
  en: {
  q: "What are the advantages of working as a cross-border commuter in Switzerland?",
- a: "Main advantages: salaries 2–3 times higher than in Italy (median CHF 6,500/month in Ticino), robust pension contributions (AVS + LPP + pillar 3a), excellent LAMal healthcare, and the option to live in Italy with lower living costs."
+ a: "Main advantages: higher gross salaries than in Italy (in Ticino the full-time median is CHF 5,708 a month, 2024 FSO Earnings Structure Survey, private and public sector), robust pension contributions (AVS + LPP + pillar 3a), excellent LAMal healthcare, and the option to live in Italy with lower living costs."
  },
  de: {
  q: "Welche Vorteile hat die Arbeit als Grenzgänger in der Schweiz?",
- a: "Hauptvorteile: Löhne 2–3-mal höher als in Italien (Median CHF 6.500/Monat im Tessin), solide Vorsorgebeiträge (AHV + BVG + Säule 3a), ausgezeichnete KVG-Krankenversicherung und die Möglichkeit, in Italien mit niedrigeren Lebenshaltungskosten zu wohnen."
+ a: "Die wichtigsten Vorteile: höhere Bruttolöhne als in Italien (im Tessin liegt der Median bei Vollzeit bei CHF 5.708 im Monat, Lohnstrukturerhebung 2024 des BFS, privater und öffentlicher Sektor), solide Vorsorgebeiträge (AHV + BVG + Säule 3a), sehr gute KVG-Versorgung und die Möglichkeit, mit tieferen Lebenshaltungskosten in Italien zu wohnen."
  },
  fr: {
  q: "Quels sont les avantages de travailler comme frontalier en Suisse ?",
- a: "Avantages principaux : salaires 2 à 3 fois plus élevés qu'en Italie (médiane CHF 6 500/mois au Tessin), cotisations de prévoyance solides (AVS + LPP + pilier 3a), excellente assurance maladie LAMal, et possibilité de vivre en Italie avec un coût de la vie inférieur."
+ a: "Principaux avantages : des salaires bruts plus élevés qu'en Italie (au Tessin, la médiane à plein temps est de CHF 5 708 par mois, enquête 2024 de l'OFS sur la structure des salaires, secteurs privé et public), des cotisations de prévoyance solides (AVS + LPP + pilier 3a), une couverture santé LAMal de qualité et la possibilité de vivre en Italie avec un coût de la vie plus bas."
  }
  },
 
@@ -724,15 +724,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Conviene fare benzina in Italia o in Svizzera?": {
  en: {
  q: "Is it cheaper to fill up in Italy or Switzerland?",
- a: "Fuel prices are very similar between Italy and Switzerland (around €1.75/L vs CHF 1.85/L). Considering the exchange rate, the difference is minimal. It's best to fill up wherever you happen to be, without making detours."
+ a: "Prices change often, and so does the exchange rate: compare the day's figures (in Italy on the Ministry of Enterprises' Osservaprezzi fuel portal, in Switzerland on the prices published by the TCS) and count the extra kilometres."
  },
  de: {
  q: "Lohnt es sich, in Italien oder der Schweiz zu tanken?",
- a: "Der Benzinpreis ist in Italien und der Schweiz sehr ähnlich (ca. 1,75 €/L vs. CHF 1,85/L). Unter Berücksichtigung des Wechselkurses ist der Unterschied minimal. Am besten tankt man dort, wo man sich gerade befindet, ohne Umwege zu machen."
+ a: "Die Preise ändern sich oft, der Wechselkurs auch: Vergleichen Sie die Tageswerte (in Italien im Portal Osservaprezzi carburanti des Unternehmensministeriums, in der Schweiz anhand der vom TCS veröffentlichten Preise) und rechnen Sie die Umwegkilometer mit ein."
  },
  fr: {
  q: "Est-il plus avantageux de faire le plein en Italie ou en Suisse ?",
- a: "Le prix de l'essence est très similaire entre l'Italie et la Suisse (environ 1,75 €/L contre CHF 1,85/L). En tenant compte du taux de change, la différence est minimale. Il vaut mieux faire le plein là où l'on se trouve, sans faire de détour."
+ a: "Les prix changent souvent, le taux de change aussi : comparez ceux du jour (en Italie sur le portail Osservaprezzi carburanti du ministère des Entreprises, en Suisse avec les prix publiés par le TCS) et comptez les kilomètres de détour."
  }
  },
 
@@ -1028,15 +1028,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Devo aprire un conto bancario svizzero per lo stipendio?": {
  en: {
  q: "Do I need to open a Swiss bank account for my salary?",
- a: "Yes, most Swiss employers require a Swiss account for the CHF salary payment. Banks most used by cross-border workers are PostFinance (economical, ~CHF 5/month), Raiffeisen, and cantonal banks. You need your G permit, employment contract, and ID."
+ a: "Yes, most Swiss employers require a Swiss account to pay the salary in CHF. Banks used by cross-border workers include PostFinance, Raiffeisen and the cantonal banks. Account fees for customers living abroad differ from bank to bank: compare them before opening. You need a G permit, the employment contract and an identity document."
  },
  de: {
  q: "Muss ich ein Schweizer Bankkonto für den Lohn eröffnen?",
- a: "Ja, die meisten Schweizer Arbeitgeber verlangen ein Schweizer Konto für die Lohnzahlung in CHF. Banken, die von Grenzgängern am häufigsten genutzt werden, sind PostFinance (günstig, ~CHF 5/Monat), Raiffeisen und Kantonalbanken. Man braucht G-Bewilligung, Arbeitsvertrag und Ausweis."
+ a: "Ja, die meisten Schweizer Arbeitgeber verlangen für die Lohnzahlung in CHF ein Konto in der Schweiz. Grenzgänger nutzen unter anderem PostFinance, Raiffeisen und die Kantonalbanken. Die Kontogebühren für im Ausland Wohnhafte unterscheiden sich je nach Bank: Vergleichen Sie vor der Eröffnung. Nötig sind Bewilligung G, Arbeitsvertrag und Ausweis."
  },
  fr: {
  q: "Dois-je ouvrir un compte bancaire suisse pour mon salaire ?",
- a: "Oui, la plupart des employeurs suisses exigent un compte suisse pour le versement du salaire en CHF. Les banques les plus utilisées par les frontaliers sont PostFinance (économique, ~CHF 5/mois), Raiffeisen et les banques cantonales. Il faut le permis G, le contrat de travail et une pièce d'identité."
+ a: "Oui, la plupart des employeurs suisses exigent un compte en Suisse pour verser le salaire en CHF. Les frontaliers utilisent notamment PostFinance, Raiffeisen et les banques cantonales. Les frais de tenue de compte pour les résidents à l'étranger varient d'une banque à l'autre : comparez-les avant d'ouvrir un compte. Il faut le permis G, le contrat de travail et une pièce d'identité."
  }
  },
 
@@ -1556,15 +1556,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Quali sono gli stipendi medi in Ticino nel 2026?": {
  en: {
  q: "What are the average salaries in Ticino in 2026?",
- a: "Median salary in Ticino ranges from CHF 48,000–55,000 for entry-level retail/catering positions to CHF 125,000–200,000+ for senior roles in finance, pharma, and IT."
+ a: "The latest Federal Statistical Office survey is from 2024: in Ticino the full-time gross median is CHF 5,708 a month, including one twelfth of the 13th salary (private and public sector). By position it ranges from CHF 5,254 without a management function to CHF 9,132 for upper and middle management; by industry, among those we track, from CHF 4,020 in electronics, optics and watches to CHF 8,565 in banking and financial services."
  },
  de: {
  q: "Wie hoch sind die Durchschnittslöhne im Tessin 2026?",
- a: "Der Medianlohn im Tessin reicht von CHF 48.000–55.000 für Einstiegspositionen im Handel/Gastronomie bis CHF 125.000–200.000+ für Seniorpositionen in Finanzen, Pharma und IT."
+ a: "Die neueste Erhebung des Bundesamts für Statistik stammt von 2024: Im Tessin beträgt der Bruttomedian bei Vollzeit CHF 5.708 im Monat, inklusive eines Zwölftels des 13. Monatslohns (privater und öffentlicher Sektor). Nach Stellung reicht er von CHF 5.254 ohne Kaderfunktion bis CHF 9.132 im oberen und mittleren Kader; nach Branche, unter den von uns verfolgten, von CHF 4.020 in Elektronik, Optik und Uhren bis CHF 8.565 bei Finanzdienstleistungen."
  },
  fr: {
  q: "Quels sont les salaires moyens au Tessin en 2026 ?",
- a: "Le salaire médian au Tessin va de CHF 48 000 à 55 000 pour les postes d'entrée dans le commerce/restauration à CHF 125 000 à 200 000+ pour les postes seniors en finance, pharma et informatique."
+ a: "La dernière enquête de l'Office fédéral de la statistique date de 2024 : au Tessin, la médiane brute à plein temps est de CHF 5 708 par mois, un douzième du 13e salaire compris (secteurs privé et public). Selon la position, elle va de CHF 5 254 sans fonction de cadre à CHF 9 132 pour les cadres supérieurs et moyens ; selon la branche, parmi celles que nous suivons, de CHF 4 020 dans l'électronique, l'optique et l'horlogerie à CHF 8 565 dans la banque et les services financiers."
  }
  },
 
@@ -1572,15 +1572,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Quanto guadagna un informatico frontaliere in Svizzera?": {
  en: {
  q: "How much does a cross-border IT worker earn in Switzerland?",
- a: "A cross-border Software Developer in Ticino earns on average CHF 72,000 gross as a junior, CHF 95,000 as mid-level, and CHF 125,000+ as a senior."
+ a: "The FSO survey publishes no median for developers alone, nor by years of experience. For IT services in Ticino the 2024 full-time gross median is CHF 7,083 a month, including one twelfth of the 13th salary: it covers different roles and levels."
  },
  de: {
  q: "Wie viel verdient ein Informatik-Grenzgänger in der Schweiz?",
- a: "Ein Grenzgänger-Softwareentwickler im Tessin verdient im Durchschnitt brutto CHF 72.000 als Junior, CHF 95.000 als Mid-Level und CHF 125.000+ als Senior."
+ a: "Die BFS-Erhebung veröffentlicht keinen Median nur für Softwareentwickler und auch keinen nach Berufsjahren. Für IT-Dienstleistungen im Tessin beträgt der Bruttomedian 2024 bei Vollzeit CHF 7.083 im Monat, inklusive eines Zwölftels des 13. Monatslohns: Er umfasst verschiedene Funktionen und Stufen."
  },
  fr: {
  q: "Combien gagne un informaticien frontalier en Suisse ?",
- a: "Un développeur logiciel frontalier au Tessin gagne en moyenne CHF 72 000 brut comme junior, CHF 95 000 comme intermédiaire et CHF 125 000+ comme senior."
+ a: "L'enquête de l'OFS ne publie pas de médiane pour les seuls développeurs, ni par années d'expérience. Pour les services informatiques au Tessin, la médiane brute à plein temps 2024 est de CHF 7 083 par mois, un douzième du 13e salaire compris : elle couvre des fonctions et des niveaux différents."
  }
  },
 
@@ -1620,15 +1620,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Quali settori pagano di più in Ticino?": {
  en: {
  q: "Which sectors pay the most in Ticino?",
- a: "The highest-paying sectors are: Finance (senior median CHF 145,000), Consulting (CHF 150,000), Pharma (CHF 135,000), and IT (CHF 125,000)."
+ a: "In the 2024 FSO survey, among the industries we track the highest full-time gross monthly medians in Ticino are: banking and financial services CHF 8,565, education CHF 8,368 (limited statistical reliability), insurance CHF 7,582, public administration CHF 7,234 and IT services CHF 7,083."
  },
  de: {
  q: "Welche Branchen zahlen im Tessin am meisten?",
- a: "Die bestbezahlten Branchen sind: Finanzen (Senior-Median CHF 145.000), Beratung (CHF 150.000), Pharma (CHF 135.000) und IT (CHF 125.000)."
+ a: "In der BFS-Erhebung 2024 liegen unter den von uns verfolgten Branchen im Tessin diese Bruttomediane pro Monat bei Vollzeit am höchsten: Finanzdienstleistungen CHF 8.565, Erziehung und Unterricht CHF 8.368 (statistisch eingeschränkt zuverlässig), Versicherungen CHF 7.582, öffentliche Verwaltung CHF 7.234 und IT-Dienstleistungen CHF 7.083."
  },
  fr: {
  q: "Quels secteurs paient le plus au Tessin ?",
- a: "Les secteurs les mieux rémunérés sont : Finance (médiane senior CHF 145 000), Conseil (CHF 150 000), Pharma (CHF 135 000) et Informatique (CHF 125 000)."
+ a: "Dans l'enquête 2024 de l'OFS, parmi les branches que nous suivons, les médianes brutes mensuelles à plein temps les plus élevées au Tessin sont : banque et services financiers CHF 8 565, enseignement CHF 8 368 (fiabilité statistique limitée), assurances CHF 7 582, administration publique CHF 7 234 et services informatiques CHF 7 083."
  }
  },
 
@@ -2035,15 +2035,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Quanto si risparmia confrontando i servizi per frontalieri?": {
  en: {
  q: "How much can you save by comparing services for cross-border workers?",
- a: "Savings vary: on currency exchange up to CHF 150/month with Wise/Revolut vs traditional banks, on mobile plans up to CHF 30/month with low-cost operators, on health insurance up to CHF 200/month by choosing the right health fund."
+ a: "What you save depends on how much you exchange, how much you use your phone across the border and which health insurance you choose: no single figure applies to everyone. Use the site's comparison tools to set a full year's cost against what you pay today."
  },
  de: {
  q: "Wie viel spart man durch den Vergleich von Diensten für Grenzgänger?",
- a: "Die Ersparnis variiert: beim Geldwechsel bis CHF 150/Monat mit Wise/Revolut im Vergleich zu traditionellen Banken, bei Mobilfunktarifen bis CHF 30/Monat mit Billiganbietern, bei der Krankenversicherung bis CHF 200/Monat durch die Wahl der richtigen Krankenkasse."
+ a: "Wie viel Sie sparen, hängt davon ab, wie viel Sie wechseln, wie oft Sie Ihr Handy jenseits der Grenze nutzen und welche Krankenversicherung Sie wählen: Eine Zahl für alle gibt es nicht. Vergleichen Sie mit den Vergleichsrechnern der Website die Kosten eines ganzen Jahres mit dem, was Sie heute zahlen."
  },
  fr: {
  q: "Combien économise-t-on en comparant les services pour frontaliers ?",
- a: "Les économies varient : sur le change jusqu'à CHF 150/mois avec Wise/Revolut par rapport aux banques traditionnelles, sur la téléphonie jusqu'à CHF 30/mois avec les opérateurs low-cost, sur l'assurance maladie jusqu'à CHF 200/mois en choisissant la bonne caisse."
+ a: "L'économie dépend des montants que vous changez, de l'usage du téléphone de part et d'autre de la frontière et de l'assurance maladie choisie : aucun chiffre ne vaut pour tous. Comparez avec les outils du site le coût d'une année complète à ce que vous payez aujourd'hui."
  }
  },
  "I comparatori sono gratuiti?": {
@@ -2510,15 +2510,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Quanto guadagna un frontaliere in Ticino?": {
  en: {
  q: "How much does a cross-border worker earn in Ticino?",
- a: "Average salary for a cross-border worker in Ticino varies by sector: pharma CHF 85,000–120,000/year, finance CHF 80,000–110,000, IT CHF 75,000–100,000, healthcare CHF 65,000–90,000, retail CHF 55,000–70,000. Use our free tax simulator to calculate net pay after Swiss and Italian taxes."
+ a: "Pay depends on occupation, experience, contract, working percentage and place of work. Compare job offers or official statistics for the same role and year; the simulator estimates take-home pay from your personal data."
  },
  de: {
  q: "Wie viel verdient ein Grenzgänger im Tessin?",
- a: "Das Durchschnittsgehalt eines Grenzgängers im Tessin variiert nach Branche: Pharma CHF 85.000–120.000/Jahr, Finanzen CHF 80.000–110.000, IT CHF 75.000–100.000, Gesundheit CHF 65.000–90.000, Handel CHF 55.000–70.000. Nutzen Sie unseren kostenlosen Steuerrechner, um den Nettolohn nach Schweizer und italienischen Steuern zu berechnen."
+ a: "Der Lohn hängt von Beruf, Erfahrung, Vertrag, Pensum und Arbeitsort ab. Vergleichen Sie Stellenangebote oder amtliche Statistiken für dieselbe Funktion und dasselbe Jahr; der Simulator schätzt den Nettolohn anhand Ihrer persönlichen Angaben."
  },
  fr: {
  q: "Combien gagne un frontalier au Tessin ?",
- a: "Le salaire moyen d'un frontalier au Tessin varie selon le secteur : pharma CHF 85 000–120 000/an, finance CHF 80 000–110 000, IT CHF 75 000–100 000, santé CHF 65 000–90 000, commerce CHF 55 000–70 000. Utilisez notre simulateur fiscal gratuit pour calculer le net après impôts suisses et italiens."
+ a: "La rémunération dépend de la profession, de l'expérience, du contrat, du taux d'occupation et du lieu de travail. Comparez des offres ou des statistiques officielles pour la même fonction et la même année ; le simulateur estime le net à partir de vos données."
  }
  },
 
@@ -2641,20 +2641,6 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  }
  },
 
- "Conviene lavorare come vecchio o nuovo frontaliere nel 2026?": {
- en: {
- q: "Is it better to work as an old or new cross-border worker in 2026?",
- a: "It depends on salary, marital status, children, and municipality of residence. The old regime is generally more advantageous for medium-high salaries (>CHF 60,000). The new regime can be more beneficial with lower salaries thanks to the EUR 10,000 exemption. Use the free simulator on frontaliereticino.ch to calculate your specific case."
- },
- de: {
- q: "Lohnt es sich 2026 eher als alter oder neuer Grenzgänger zu arbeiten?",
- a: "Das hängt von Gehalt, Familienstand, Kindern und Wohngemeinde ab. Das alte Regime ist bei mittleren bis hohen Löhnen (>CHF 60.000) generell vorteilhafter. Das neue Regime kann bei niedrigeren Löhnen dank des Freibetrags von 10.000 EUR günstiger sein. Nutzen Sie den kostenlosen Simulator auf frontaliereticino.ch."
- },
- fr: {
- q: "Est-il plus avantageux de travailler comme ancien ou nouveau frontalier en 2026 ?",
- a: "Cela dépend du salaire, de la situation familiale, des enfants et de la commune de résidence. L'ancien régime est généralement plus avantageux pour les salaires moyens-élevés (>CHF 60 000). Le nouveau régime peut être plus intéressant avec des salaires plus bas grâce à la franchise de 10 000 EUR. Utilisez le simulateur gratuit sur frontaliereticino.ch."
- }
- },
 
  "Come si calcola l'imposta alla fonte in Canton Ticino nel 2026?": {
  en: {
@@ -2671,20 +2657,6 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  }
  },
 
- "Quanto guadagna netto un frontaliere con CHF 80.000 lordi nel 2026?": {
- en: {
- q: "How much does a cross-border worker earn net on CHF 80,000 gross in 2026?",
- a: "Net pay depends on the tax table, contributions, family situation, exchange rate and any applicable Italian tax regime. Use the simulator with your data and check the result against the cantonal tables and Italian rules."
- },
- de: {
- q: "Wie viel verdient ein Grenzgänger netto bei CHF 80.000 brutto 2026?",
- a: "Das Netto hängt von Tarif, Beiträgen, Familiensituation, Wechselkurs und dem gegebenenfalls anwendbaren italienischen Steuerregime ab. Nutzen Sie den Simulator mit Ihren Daten und prüfen Sie das Ergebnis anhand der kantonalen Tarife und der italienischen Vorschriften."
- },
- fr: {
- q: "Combien gagne net un frontalier avec CHF 80 000 bruts en 2026 ?",
- a: "Le net dépend du barème, des cotisations, de la situation familiale, du taux de change et du régime fiscal italien éventuellement applicable. Utilisez le simulateur avec vos données et vérifiez le résultat avec les barèmes cantonaux et les règles italiennes."
- }
- },
 
  "Quanto costa l'assicurazione sanitaria LAMal per frontalieri?": {
  en: {
@@ -3129,15 +3101,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Quanto costa il pendolarismo da frontaliere?": {
  en: {
  q: "How much does cross-border commuting cost?",
- a: "The average commuting cost ranges from CHF 200–400/month by car (fuel + motorway + parking) to CHF 100–250/month by public transport (TILO/FerrovieNord season pass). Average travel time is 45–90 minutes each way, with peaks during rush hour at the main crossings (Chiasso, Stabio, Gaggiolo)."
+ a: "It depends on route, means of transport and parking. By car, add up fuel for the round-trip kilometres on working days, wear and tear, parking and, if you use Swiss motorways, the vignette (CHF 40 a year). By public transport, compare the cross-border season ticket for your route. Add the wait at the crossing to your travel time: it changes from one hour to the next."
  },
  de: {
  q: "Wie viel kostet das Pendeln als Grenzgaenger?",
- a: "Die durchschnittlichen Pendelkosten liegen zwischen CHF 200–400/Monat mit dem Auto (Benzin + Autobahn + Parkplatz) und CHF 100–250/Monat mit oeffentlichen Verkehrsmitteln (TILO/FerrovieNord-Abo). Die durchschnittliche Fahrzeit betraegt 45–90 Minuten pro Weg, mit Spitzen in den Stosszeiten an den Hauptgrenzuebergaengen (Chiasso, Stabio, Gaggiolo)."
+ a: "Das hängt von Strecke, Verkehrsmittel und Parkplatz ab. Mit dem Auto zählen Sie Treibstoff für Hin- und Rückweg an den Arbeitstagen, Abnutzung, Parkgebühren und, wenn Sie Schweizer Autobahnen nutzen, die Vignette (CHF 40 pro Jahr) zusammen. Mit dem öffentlichen Verkehr vergleichen Sie das grenzüberschreitende Abo für Ihre Strecke. Zur Fahrzeit kommt die Wartezeit am Grenzübergang hinzu, die sich von Stunde zu Stunde ändert."
  },
  fr: {
  q: "Combien coute le trajet domicile-travail pour un frontalier ?",
- a: "Le cout moyen des trajets varie de CHF 200–400/mois en voiture (carburant + autoroute + parking) a CHF 100–250/mois en transports publics (abonnement TILO/FerrovieNord). La duree moyenne du trajet est de 45–90 minutes par sens, avec des pics aux heures de pointe aux principaux postes-frontieres (Chiasso, Stabio, Gaggiolo)."
+ a: "Cela dépend du trajet, du moyen de transport et du stationnement. En voiture, additionnez le carburant pour l'aller-retour les jours travaillés, l'usure, le stationnement et, si vous empruntez les autoroutes suisses, la vignette (CHF 40 par an). En transports publics, comparez l'abonnement transfrontalier pour votre trajet. Au temps de parcours s'ajoute l'attente à la douane, qui change d'une heure à l'autre."
  }
  },
 
@@ -3309,15 +3281,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Il 13° stipendio è incluso nella RAL?": {
  en: {
  q: "Is the 13th-month salary included in the RAL?",
- a: "In Italy yes: the RAL typically includes the 13th month (and the 14th where the national collective agreement provides for it). In Switzerland the 13th month is not required by law but is usually contractual: the contract may state 12 months plus a 13th (total package) or an explicit 13 months. Always check the contract and the sector CLA: the difference between 12 and 13 months is worth about CHF 5,000–7,000/year."
+ a: "In Italy yes: the gross annual salary (RAL) normally includes the 13th month (and the 14th where the national agreement provides it). In Switzerland the 13th month is not required by law but is usually contractual: the contract may state 12 months plus a 13th, or 13 monthly payments. Always check the contract and the collective agreement: at CHF 5,000 gross a month, the 13th is worth CHF 5,000 a year."
  },
  de: {
  q: "Ist der 13. Monatslohn im RAL enthalten?",
- a: "In Italien ja: Der RAL umfasst in der Regel den 13. Monatslohn (und den 14., wo der Kollektivvertrag ihn vorsieht). In der Schweiz ist der 13. Monatslohn gesetzlich nicht vorgeschrieben, aber in der Regel vertraglich geregelt: Der Vertrag kann 12 Monate plus 13. (Gesamtpaket) oder explizit 13 Monate nennen. Immer Vertrag und Branchen-GAV pruefen: Der Unterschied zwischen 12 und 13 Monatsloehnen betraegt rund CHF 5.000–7.000/Jahr."
+ a: "In Italien ja: Das Bruttojahresgehalt (RAL) enthält in der Regel den 13. Monatslohn (und den 14., wo der Landesvertrag ihn vorsieht). In der Schweiz ist der 13. Monatslohn gesetzlich nicht vorgeschrieben, aber meist vertraglich vereinbart: Der Vertrag kann 12 Monatslöhne plus den 13. oder 13 Monatslöhne ausweisen. Prüfen Sie immer Vertrag und Gesamtarbeitsvertrag: Bei CHF 5.000 brutto im Monat macht der 13. CHF 5.000 im Jahr aus."
  },
  fr: {
  q: "Le 13e salaire est-il inclus dans le RAL ?",
- a: "En Italie, oui : le RAL inclut generalement la 13e (et la 14e lorsque la convention collective la prevoit). En Suisse, le 13e mois n'est pas obligatoire par la loi mais est generalement contractuel : le contrat peut indiquer 12 mois plus un 13e (package global) ou explicitement 13 mois. Toujours verifier le contrat et la CCT sectorielle : la difference entre 12 et 13 mois represente environ CHF 5 000–7 000/an."
+ a: "En Italie, oui : le salaire annuel brut (RAL) inclut en général le 13e mois (et le 14e lorsque la convention nationale le prévoit). En Suisse, le 13e mois n'est pas imposé par la loi mais il est le plus souvent contractuel : le contrat peut prévoir 12 mensualités plus un 13e, ou 13 mensualités. Vérifiez toujours le contrat et la convention collective : avec CHF 5 000 bruts par mois, le 13e vaut CHF 5 000 par an."
  }
  },
 
@@ -3639,15 +3611,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Quanti frontalieri lavorano in Canton Ticino e quanto guadagnano?": {
  en: {
  q: "How many cross-border workers work in Canton Ticino and how much do they earn?",
- a: "About 79,000 cross-border workers commute daily from Italy to Canton Ticino (USTAT, Q1 2026), about 32% of the cantonal workforce. The median gross salary in Ticino is about CHF 5,200/month (CHF 62,400/year). The main sectors are manufacturing, construction, finance, healthcare, hospitality and IT. Over the last two years the number has edged down (-0.5% year on year in Q1 2026, USTAT)."
+ a: "About 79,000 cross-border workers commute daily from Italy to Canton Ticino (USTAT, Q1 2026), about 32% of the cantonal workforce. In Ticino the full-time gross median is CHF 5,708 a month (FSO Earnings Structure Survey 2024, private and public sector, all workers and not only cross-border ones). The main sectors are manufacturing, construction, finance, healthcare, hospitality and IT. Over the last two years the number has edged down (-0.5% year on year in Q1 2026, USTAT)."
  },
  de: {
  q: "Wie viele Grenzgaenger arbeiten im Kanton Tessin und wie viel verdienen sie?",
- a: "Rund 79.000 Grenzgaenger pendeln taeglich aus Italien in den Kanton Tessin (USTAT, 1. Quartal 2026), rund 32 % der kantonalen Erwerbsbevoelkerung. Der Medianbruttolohn im Tessin liegt bei rund CHF 5.200/Monat (CHF 62.400/Jahr). Hauptbranchen sind Industrie, Bauwesen, Finanzen, Gesundheitswesen, Gastgewerbe und IT. In den letzten zwei Jahren ist die Zahl leicht gesunken (-0,5 % gegenueber dem Vorjahr im 1. Quartal 2026, USTAT)."
+ a: "Rund 79.000 Grenzgänger pendeln täglich aus Italien ins Tessin (USTAT, 1. Quartal 2026), etwa 32 % der Erwerbstätigen im Kanton. Im Tessin beträgt der Bruttomedian bei Vollzeit CHF 5.708 im Monat (BFS-Lohnstrukturerhebung 2024, privater und öffentlicher Sektor, alle Beschäftigten und nicht nur Grenzgänger). Die wichtigsten Branchen sind Industrie, Bau, Finanzen, Gesundheit, Gastgewerbe und IT. In den letzten zwei Jahren ist die Zahl leicht gesunken (-0,5 % gegenüber dem Vorjahr im 1. Quartal 2026, USTAT)."
  },
  fr: {
  q: "Combien de frontaliers travaillent dans le canton du Tessin et combien gagnent-ils ?",
- a: "Environ 79 000 frontaliers font la navette quotidienne depuis l'Italie vers le canton du Tessin (USTAT, 1er trimestre 2026), soit environ 32 % de la main-d'oeuvre cantonale. Le salaire brut median au Tessin est d'environ CHF 5 200/mois (CHF 62 400/an). Les principaux secteurs sont l'industrie, la construction, la finance, la sante, l'hotellerie-restauration et l'IT. Ces deux dernières années, le nombre a légèrement baissé (-0,5 % sur un an au 1er trimestre 2026, USTAT)."
+ a: "Environ 79 000 frontaliers font chaque jour le trajet de l'Italie au Tessin (USTAT, 1er trimestre 2026), soit environ 32 % de la main-d'œuvre cantonale. Au Tessin, la médiane brute à plein temps est de CHF 5 708 par mois (enquête 2024 de l'OFS sur la structure des salaires, secteurs privé et public, tous les salariés et pas seulement les frontaliers). Les principales branches sont l'industrie, la construction, la finance, la santé, l'hôtellerie-restauration et l'informatique. Sur les deux dernières années, leur nombre est en léger recul (-0,5 % sur un an au 1er trimestre 2026, USTAT)."
  }
  },
 
@@ -3833,20 +3805,6 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  }
  },
 
- "Qual è lo stipendio medio in Ticino per un frontaliere?": {
- en: {
- q: "What is the average salary in Ticino for a cross-border worker?",
- a: "The median salary in Canton Ticino is about CHF 5,400/month (BFS, 2024). It varies by sector: finance CHF 7,000–9,000, IT CHF 6,500–8,500, pharma CHF 6,000–8,000, retail CHF 5,000–6,500, hospitality CHF 4,500–5,500."
- },
- de: {
- q: "Wie hoch ist der durchschnittliche Lohn eines Grenzgaengers im Tessin?",
- a: "Der Medianlohn im Kanton Tessin betraegt rund CHF 5.400/Monat (BFS, 2024). Er variiert nach Branche: Finanzen CHF 7.000–9.000, IT CHF 6.500–8.500, Pharma CHF 6.000–8.000, Handel CHF 5.000–6.500, Gastgewerbe CHF 4.500–5.500."
- },
- fr: {
- q: "Quel est le salaire moyen au Tessin pour un frontalier ?",
- a: "Le salaire median au Tessin est d'environ CHF 5 400/mois (OFS, 2024). Il varie selon le secteur : finance CHF 7 000–9 000, IT CHF 6 500–8 500, pharma CHF 6 000–8 000, commerce CHF 5 000–6 500, hotellerie-restauration CHF 4 500–5 500."
- }
- },
 
  "Il CV svizzero è diverso da quello italiano?": {
  en: {
@@ -3974,11 +3932,6 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  de: { q: "Wie hoch ist der durchschnittliche Spread beim Umtausch von Schweizer Franken in Euro?", a: "Die Spreads der Banken liegen in der Regel 2–3 % ueber dem Interbankenkurs. Fintech-Apps wie Wise und Revolut bieten Spreads von 0,3–0,5 % und sparen so rund 2 % bei jedem Umtausch CHF→EUR." },
  fr: { q: "Quel est le spread moyen pour changer des francs suisses en euros ?", a: "Les spreads bancaires sont generalement de 2 a 3 % au-dessus du cours interbancaire. Les applications fintech comme Wise et Revolut proposent des spreads de 0,3 a 0,5 %, ce qui permet d'economiser environ 2 % a chaque conversion CHF→EUR." }
  },
- "Quanto si risparmia usando Revolut Premium o Wise Borderless?": {
- en: { q: "How much do you save with Revolut Premium or Wise Borderless?", a: "On a CHF 6,500 monthly salary converted to EUR, a bank spread of 2% costs around CHF 130/month. Revolut Premium or Wise Borderless reduce that to about CHF 25/month, saving CHF 1,200+ per year." },
- de: { q: "Wie viel spart man mit Revolut Premium oder Wise Borderless?", a: "Bei einem Monatslohn von CHF 6.500, der in EUR umgetauscht wird, kostet ein Bankspread von 2 % rund CHF 130/Monat. Revolut Premium oder Wise Borderless senken diese Kosten auf etwa CHF 25/Monat und sparen mehr als CHF 1.200 pro Jahr." },
- fr: { q: "Combien economise-t-on avec Revolut Premium ou Wise Borderless ?", a: "Sur un salaire mensuel de CHF 6 500 converti en EUR, un spread bancaire de 2 % coute environ CHF 130/mois. Revolut Premium ou Wise Borderless reduisent ce cout a environ CHF 25/mois, soit plus de CHF 1 200 d'economies par an." }
- },
  "Le commissioni di cambio sono detraibili dalle tasse italiane?": {
  en: { q: "Are currency exchange fees tax-deductible in Italy?", a: "For private individuals, exchange fees are not deductible. Self-employed cross-border workers can deduct them as professional expenses if clearly linked to business activity and documented via invoices or bank statements." },
  de: { q: "Sind Wechselkursgebuehren in Italien steuerlich absetzbar?", a: "Fuer Privatpersonen sind Wechselkursgebuehren nicht abzugsfaehig. Selbststaendige Grenzgaenger koennen sie als Berufskosten abziehen, sofern sie eindeutig mit der Taetigkeit verbunden und durch Rechnungen oder Kontoauszuege belegt sind." },
@@ -3987,9 +3940,9 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
 
  // ── Nursery / childcare (vita/nursery landing) ──
  "Quanto costa un asilo nido in Ticino rispetto all'Italia?": {
- en: { q: "How much does a nursery in Ticino cost compared with Italy?", a: "Public Ticino nurseries charge on a sliding scale (CHF 20–130/day based on household income). Italian nurseries cost €400–900/month. For many cross-border families a public Italian nursery remains cheaper once subsidies are applied." },
- de: { q: "Wie viel kostet eine Kinderkrippe im Tessin im Vergleich zu Italien?", a: "Oeffentliche Krippen im Tessin rechnen nach einem einkommensabhaengigen Tarif ab (CHF 20–130/Tag). Italienische Kinderkrippen kosten 400–900 EUR/Monat. Fuer viele Grenzgaenger-Familien bleibt die oeffentliche italienische Krippe nach Foerderungen guenstiger." },
- fr: { q: "Combien coute une creche au Tessin par rapport a l'Italie ?", a: "Les creches publiques tessinoises appliquent un tarif progressif (CHF 20 a 130/jour selon le revenu du menage). Les creches italiennes coutent 400 a 900 EUR/mois. Pour de nombreuses familles frontalieres, la creche publique italienne reste moins chere apres subventions." }
+ en: { q: "How much does a nursery in Ticino cost compared with Italy?", a: "In Ticino the fee depends on the nursery and on household income; in Italy municipal nursery fees depend on the ISEE means test and the municipality, private ones on the nursery. There is no reliable average that applies to everyone: ask the nurseries you are considering for their price list and compare the monthly fee for the same hours." },
+ de: { q: "Wie viel kostet eine Kinderkrippe im Tessin im Vergleich zu Italien?", a: "Im Tessin hängt der Tarif von der Einrichtung und vom Familieneinkommen ab; in Italien richtet er sich bei kommunalen Krippen nach ISEE und Gemeinde, bei privaten nach der Einrichtung. Einen verlässlichen Durchschnitt für alle gibt es nicht: Verlangen Sie die Tarifliste der Krippen, die für Sie infrage kommen, und vergleichen Sie den Monatsbeitrag bei gleichen Betreuungszeiten." },
+ fr: { q: "Combien coute une creche au Tessin par rapport a l'Italie ?", a: "Au Tessin, le tarif dépend de la structure et du revenu du ménage ; en Italie, celui des crèches communales dépend de l'ISEE et de la commune, celui des crèches privées de la structure. Il n'existe pas de moyenne fiable valable pour tous : demandez leur grille tarifaire aux crèches qui vous intéressent et comparez le prix mensuel à horaires égaux." }
  },
  "Le famiglie di frontalieri hanno diritto a sussidi in Ticino?": {
  en: { q: "Are cross-border families entitled to subsidies in Ticino?", a: "Only B-permit residents qualify for full Ticino subsidies. G-permit cross-border workers do not receive cantonal childcare subsidies but may access Italian benefits (bonus nido INPS up to €3,000/year)." },
@@ -4007,9 +3960,9 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  fr: { q: "Comment inscrire un enfant dans une creche municipale tessinoise ?", a: "Chaque commune tessinoise tient sa propre liste d'attente. L'inscription se fait en ligne ou au guichet des services sociaux entre janvier et mars pour l'annee scolaire suivante, avec l'attestation de residence, la derniere declaration d'impots et les contrats de travail des deux parents." }
  },
  "Conviene mandare il bambino al nido in Italia o in Ticino?": {
- en: { q: "Is it better to send the child to a nursery in Italy or Ticino?", a: "If both parents cross the border, a Ticino nursery reduces the daily commute with the child. If only one works across the border, an Italian nursery is usually cheaper after subsidies and closer to home." },
- de: { q: "Besser Kind in die Krippe in Italien oder im Tessin?", a: "Wenn beide Elternteile pendeln, reduziert eine Tessiner Krippe das taegliche Pendeln mit dem Kind. Wenn nur einer pendelt, ist eine italienische Krippe nach Zuschuessen in der Regel guenstiger und wohnortnaeher." },
- fr: { q: "Vaut-il mieux mettre l'enfant en creche en Italie ou au Tessin ?", a: "Si les deux parents sont frontaliers, la creche au Tessin reduit les trajets quotidiens avec l'enfant. Si un seul parent est frontalier, la creche en Italie est generalement moins chere apres subventions et plus proche du domicile." }
+ en: { q: "Is it better to send the child to a nursery in Italy or Ticino?", a: "It depends on the fee, flexibility and travel time. A nursery in Italy keeps the child close to home and grandparents but means a second trip in the morning; a company nursery in Ticino keeps the child close to your workplace. Compare the actual fees, opening hours and travel time." },
+ de: { q: "Besser Kind in die Krippe in Italien oder im Tessin?", a: "Das hängt von Tarif, Flexibilität und Wegzeiten ab. Eine Krippe in Italien behält das Kind in der Nähe von Wohnung und Grosseltern, bedeutet aber am Morgen einen zweiten Weg; eine Betriebskrippe im Tessin behält es nahe am Arbeitsplatz. Vergleichen Sie die tatsächlichen Beiträge, die Öffnungszeiten und die Fahrzeit." },
+ fr: { q: "Vaut-il mieux mettre l'enfant en creche en Italie ou au Tessin ?", a: "Cela dépend du tarif, de la souplesse et des temps de trajet. Une crèche en Italie garde l'enfant près du domicile et des grands-parents, mais impose un second trajet le matin ; une crèche d'entreprise au Tessin le garde près du lieu de travail. Comparez les tarifs réels, les horaires d'ouverture et le temps de trajet." }
  },
 
  // ── Blog index FAQ ──
@@ -4188,11 +4141,6 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  },
 
  // ── Sprint 4 F4-E1 — PAA additions on 6 existing pages ──
- "Quanto guadagna un frontaliere in Svizzera al mese?": {
- en: { q: "How much does a cross-border worker earn per month in Switzerland?", a: "A cross-border worker in Canton Ticino earns a gross median of CHF 5,600 per month (USS data), equivalent to around CHF 4,300–4,600 net after withholding tax and AVS/LPP/AC contributions. Skilled profiles (IT, engineering, pharma, finance) reach CHF 7,000–9,000 gross, while trades and retail settle around CHF 4,200–4,800. Use the free simulator on frontaliereticino.ch to estimate the exact net by marital status, children and municipality." },
- de: { q: "Wie viel verdient ein Grenzgaenger pro Monat in der Schweiz?", a: "Ein Grenzgaenger im Kanton Tessin verdient im Median brutto CHF 5'600 pro Monat (USS-Daten), netto rund CHF 4'300–4'600 nach Quellensteuer und AHV/BVG/ALV-Beitraegen. Qualifizierte Profile (IT, Ingenieurwesen, Pharma, Finanzen) erreichen CHF 7'000–9'000 brutto, Handwerk und Detailhandel liegen bei CHF 4'200–4'800. Nutzen Sie den Gratissimulator auf frontaliereticino.ch fuer eine genaue Netto-Schaetzung nach Zivilstand, Kindern und Gemeinde." },
- fr: { q: "Combien gagne un frontalier par mois en Suisse ?", a: "Un frontalier au Tessin gagne en moyenne CHF 5 600 bruts par mois (mediane USS), soit environ CHF 4 300–4 600 nets apres impot a la source et cotisations AVS/LPP/AC. Les profils qualifies (IT, ingenierie, pharma, finance) atteignent CHF 7 000–9 000 bruts, tandis que les metiers manuels et le commerce se situent autour de CHF 4 200–4 800. Utilisez le simulateur gratuit sur frontaliereticino.ch pour estimer le net exact selon l'etat civil, les enfants et la commune." }
- },
  "Quali sono le differenze tra permesso G e permesso B?": {
  en: { q: "What are the differences between G permit and B permit?", a: "G permits concern residence abroad and at least weekly return; B permits concern residence in Switzerland. The permit alone does not determine taxation: G holders may qualify as old fiscal frontier workers, new ones or fall outside the agreement. Compare actual residence, income and household costs rather than using a universal salary threshold. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" },
  de: { q: "Was sind die Unterschiede zwischen G-Bewilligung und B-Bewilligung?", a: "Die G-Bewilligung betrifft Wohnsitz im Ausland mit mindestens wöchentlicher Rückkehr, die B-Bewilligung den Aufenthalt in der Schweiz. Die Bewilligung allein bestimmt die Steuern nicht: Bei G sind alte und neue steuerliche Grenzgänger sowie Personen ausserhalb des Abkommens zu unterscheiden. Massgeblich sind tatsächlicher Wohnsitz, Einkommen und Haushaltskosten, keine pauschale Lohngrenze. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" },
@@ -4224,9 +4172,9 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  fr: { q: "Combien economise-t-on en vivant en Italie et en travaillant en Suisse ?", a: "Sur le seul net, cela dépend du salaire brut. Avec les paramètres par défaut du calculateur (célibataire sans enfants, 30 ans, caisse maladie du résident à CHF 450 par mois), à CHF 40 000 bruts par an le nouveau frontalier garde environ CHF 2 600 de plus qu'un résident suisse, à CHF 60 000 environ CHF 3 600 de moins et à CHF 80 000 environ CHF 8 100 de moins. L'avantage de vivre en Italie vient du loyer et des courses, que le calculateur n'inclut pas : comparez vos coûts réels et ajoutez le transport et l'assurance maladie." }
  },
  "Come confrontare due offerte di lavoro CH con stipendi diversi?": {
- en: { q: "How to compare two Swiss job offers with different salaries?", a: "Don't just compare the gross: use the 'CH-IT Gross Comparison' simulator with both gross figures, the same marital/family status and residence municipality. Then compare monthly net in EUR, the 13th salary (mandatory in CH), LPP contributions (7–18% by age), employer LAMal subsidy (if any), and benefits (canteen, meal vouchers, company car). A CHF 500 gross gap can shrink to only EUR 250–300 net." },
- de: { q: "Wie vergleicht man zwei Schweizer Stellenangebote mit unterschiedlichen Loehnen?", a: "Vergleichen Sie nicht nur den Bruttolohn: nutzen Sie den Simulator 'RAL-Vergleich CH-IT' mit beiden Bruttobetraegen, gleichem Zivilstand/Kinderzahl und gleicher Wohngemeinde. Vergleichen Sie dann monatliches Netto in EUR, 13. Monatslohn (in CH obligatorisch), BVG-Beitraege (7–18 % je nach Alter), Arbeitgeberzuschuss zur KVG (falls vorhanden) und Benefits (Kantine, Verpflegungsgutscheine, Geschaeftswagen). Eine Bruttodifferenz von CHF 500 kann auf nur EUR 250–300 netto schrumpfen." },
- fr: { q: "Comment comparer deux offres d'emploi suisses aux salaires differents ?", a: "Ne comparez pas uniquement le brut : utilisez le simulateur 'Comparaison RAL CH-IT' avec les deux bruts, le meme etat civil/nombre d'enfants et la meme commune de residence. Comparez ensuite le net mensuel en EUR, le 13e salaire (obligatoire en CH), les cotisations LPP (7–18 % selon l'age), la participation LAMal de l'employeur (si prevue) et les avantages (cantine, cheques-repas, vehicule de fonction). Un ecart de CHF 500 bruts peut se reduire a seulement 250–300 EUR nets." }
+ en: { q: "How to compare two Swiss job offers with different salaries?", a: "Don't just compare the gross: use the 'CH-IT Gross Comparison' simulator with both gross figures, the same marital/family status and residence municipality. Then compare monthly net in EUR, the 13th salary (not required by law: check the contract), LPP contributions (7–18% by age), employer LAMal subsidy (if any), and benefits (canteen, meal vouchers, company car). A CHF 500 gross gap can shrink to only EUR 250–300 net." },
+ de: { q: "Wie vergleicht man zwei Schweizer Stellenangebote mit unterschiedlichen Loehnen?", a: "Vergleichen Sie nicht nur den Bruttolohn: nutzen Sie den Simulator 'RAL-Vergleich CH-IT' mit beiden Bruttobetraegen, gleichem Zivilstand/Kinderzahl und gleicher Wohngemeinde. Vergleichen Sie dann monatliches Netto in EUR, 13. Monatslohn (gesetzlich nicht vorgeschrieben: Vertrag prüfen), BVG-Beitraege (7–18 % je nach Alter), Arbeitgeberzuschuss zur KVG (falls vorhanden) und Benefits (Kantine, Verpflegungsgutscheine, Geschaeftswagen). Eine Bruttodifferenz von CHF 500 kann auf nur EUR 250–300 netto schrumpfen." },
+ fr: { q: "Comment comparer deux offres d'emploi suisses aux salaires differents ?", a: "Ne comparez pas uniquement le brut : utilisez le simulateur 'Comparaison RAL CH-IT' avec les deux bruts, le meme etat civil/nombre d'enfants et la meme commune de residence. Comparez ensuite le net mensuel en EUR, le 13e salaire (non imposé par la loi : voir le contrat), les cotisations LPP (7–18 % selon l'age), la participation LAMal de l'employeur (si prevue) et les avantages (cantine, cheques-repas, vehicule de fonction). Un ecart de CHF 500 bruts peut se reduire a seulement 250–300 EUR nets." }
  },
  "Frontaliere: quanto paga di tasse totali tra Svizzera e Italia?": {
  en: { q: "Cross-border worker: how much tax do they pay in total between Switzerland and Italy?", a: "There is no universal total tax percentage: fiscal status, income and household circumstances matter. New fiscal frontier workers pay 80% of Switzerland’s ordinary withholding rate and Italian tax with credit for Swiss tax. Eligible old workers under Article 9 retain exclusive Swiss taxation of the covered salary. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" },
@@ -4306,9 +4254,9 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  fr: { q: "Quels secteurs recrutent le plus a Lugano ?", a: "A Lugano, les secteurs les plus actifs sont : banque et finance (UBS, BancaStato, EFG), sante publique et privee (Ente Ospedaliero Cantonale, Clinica Moncucco, Clinica Sant'Anna), logistique et transport (Rhenus, DHL, Planzer), commerce de luxe (via Nassa), ICT, et cabinets internationaux de comptabilite et d'avocats." }
  },
  "Qual è lo stipendio medio a Lugano per un frontaliere?": {
- en: { q: "What is the average salary in Lugano for a cross-border worker?", a: "Average gross salary in Lugano varies by sector: junior bank clerk CHF 70,000–80,000, ward nurse CHF 75,000–90,000, software engineer CHF 90,000–110,000, accountant CHF 80,000–100,000, logistics operator CHF 55,000–65,000. Net for a new cross-border worker (after Swiss withholding and Italian IRPEF adjustment) is about 78–84% of gross." },
- de: { q: "Wie hoch ist der Durchschnittslohn in Lugano fuer einen Grenzgaenger?", a: "Der durchschnittliche Bruttolohn in Lugano variiert je nach Branche: Junior-Bankangestellte CHF 70'000–80'000, Station-Pflegefachperson CHF 75'000–90'000, Software-Ingenieur CHF 90'000–110'000, Treuhaender CHF 80'000–100'000, Logistikmitarbeiter CHF 55'000–65'000. Das Netto fuer einen neuen Grenzgaenger (nach Quellensteuer und italienischem IRPEF-Ausgleich) betraegt rund 78–84 % des Bruttolohns." },
- fr: { q: "Quel est le salaire moyen a Lugano pour un frontalier ?", a: "Le salaire brut moyen a Lugano varie selon le secteur : employe de banque junior CHF 70 000–80 000, infirmier en service CHF 75 000–90 000, ingenieur logiciel CHF 90 000–110 000, comptable CHF 80 000–100 000, operateur logistique CHF 55 000–65 000. Le net pour un nouveau frontalier (apres impot a la source et ajustement IRPEF italien) represente environ 78–84 % du brut." }
+ en: { q: "What is the average salary in Lugano for a cross-border worker?", a: "There is no single average for Lugano that describes every cross-border worker. Pay depends on role, experience, hours and contract; compare current offers or statistics with the same scope and calculate take-home pay with your own data." },
+ de: { q: "Wie hoch ist der Durchschnittslohn in Lugano fuer einen Grenzgaenger?", a: "Einen einheitlichen Durchschnitt für Lugano, der alle Grenzgänger beschreibt, gibt es nicht. Der Lohn hängt von Funktion, Erfahrung, Arbeitszeit und Vertrag ab; vergleichen Sie aktuelle Angebote oder Statistiken mit gleicher Abgrenzung und berechnen Sie den Nettolohn mit Ihren Daten." },
+ fr: { q: "Quel est le salaire moyen a Lugano pour un frontalier ?", a: "Il n'existe pas de moyenne unique à Lugano qui décrive tous les frontaliers. Le salaire dépend de la fonction, de l'expérience, des horaires et du contrat ; comparez des offres actuelles ou des statistiques de même périmètre et calculez le net avec vos données." }
  },
  "Come arrivare a Lugano da Como o Varese?": {
  en: { q: "How to reach Lugano from Como or Varese?", a: "From Como: car via A9 motorway plus A2 Swiss motorway (about 45–60 minutes outside rush hour) or TILO train Como-Chiasso-Lugano (30 minutes + crossing time). From Varese: TILO S40 train Varese-Stabio-Lugano (45 minutes) or car via A8/SS344 through the Gaggiolo crossing. Daily return ticket around CHF 20–28; monthly Tessin-abo CHF 75 for unlimited cantonal travel." },
@@ -4341,9 +4289,9 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  fr: { q: "La franchise de 10 000 euros est-elle cumulable avec d'autres déductions ?", a: "Oui. Les 10 000 euros sont déduits du revenu avant le calcul de l'IRPEF ; les autres déductions, les réductions d'impôt et le crédit pour l'impôt suisse s'appliquent à part. Dans le formulaire 730, vous inscrivez le salaire entier dans le cadre C : c'est la personne qui calcule l'impôt qui déduit l'abattement." }
  },
  "Quanto pagherò in più rispetto al vecchio regime?": {
- en: { q: "How much more will I pay compared to the old regime?", a: "For a new cross-border worker earning CHF 70,000 gross, the extra tax vs the old regime is typically EUR 1,500–3,000 per year (2–4% of gross). The gap narrows for low incomes thanks to the EUR 10,000 allowance and widens for high Italian municipal IRPEF rates. Use the simulator 'simulazione-tasse-nuovi-frontalieri' on frontaliereticino.ch for an individual figure." },
- de: { q: "Wie viel mehr zahle ich gegenueber dem alten Regime?", a: "Fuer einen neuen Grenzgaenger mit CHF 70'000 brutto liegt die Zusatzsteuer gegenueber dem alten Regime typischerweise bei EUR 1'500–3'000 pro Jahr (2–4 % des Bruttolohns). Bei tiefen Einkommen verringert sich die Differenz dank des Freibetrags von EUR 10'000, bei hohen kommunalen IRPEF-Zuschlaegen vergroessert sie sich. Nutzen Sie den Simulator 'simulazione-tasse-nuovi-frontalieri' auf frontaliereticino.ch fuer einen individuellen Wert." },
- fr: { q: "Combien paierai-je de plus par rapport a l'ancien regime ?", a: "Pour un nouveau frontalier avec CHF 70 000 bruts, le supplement d'impot par rapport a l'ancien regime est typiquement de 1 500–3 000 EUR par an (2–4 % du brut). L'ecart se reduit pour les bas revenus grace a la franchise de 10 000 EUR et s'elargit en cas de fort additionnel IRPEF communal. Utilisez le simulateur 'simulazione-tasse-nuovi-frontalieri' sur frontaliereticino.ch pour une estimation personnalisee." }
+ en: { q: "How much more will I pay compared to the old regime?", a: "The remaining Italian tax depends on total income, the deductions and tax credits you are entitled to, local surtaxes and the credit for Swiss tax. Use up-to-date personal data rather than a standard amount." },
+ de: { q: "Wie viel mehr zahle ich gegenueber dem alten Regime?", a: "Die verbleibende italienische Steuer hängt vom Gesamteinkommen, von den zustehenden Abzügen und Steuergutschriften, von den Zuschlägen und von der Anrechnung der Schweizer Steuer ab. Rechnen Sie mit aktuellen persönlichen Daten und nicht mit einem Pauschalbetrag." },
+ fr: { q: "Combien paierai-je de plus par rapport a l'ancien regime ?", a: "L'impôt italien restant dépend du revenu global, des déductions et réductions auxquelles vous avez droit, des impôts additionnels et du crédit pour l'impôt suisse. Utilisez vos données actualisées et non un montant standard." }
  },
  "Cosa succede ai vecchi frontalieri dopo il 2033?": {
  en: { q: "What happens to old cross-border workers after 2033?", a: "Old cross-border workers who qualify under Article 9 retain exclusive Swiss taxation of the covered salary. Their regime does not automatically end in 2033 or 2034: 2033 is the final tax year of Swiss compensation payments to Italy. ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" },
@@ -4356,14 +4304,14 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  fr: { q: "Qu'est-ce qu'un OSS et comment s'appelle-t-il en Suisse ?", a: "L'OSS italien (Operatore Socio-Sanitario) correspond en Suisse a l'assistant en soins et accompagnement / Assistant en soins et sante communautaire AFP, une formation federale de 2 ans avec attestation. Les taches sont similaires (soins de base, hygiene, aide a la mobilite), mais le cursus suisse ajoute des modules obligatoires sur les protocoles medicamenteux et les standards des EMS suisses." }
  },
  "Qual è lo stipendio di un OSS in Svizzera?": {
- en: { q: "What is the salary of an OSS in Switzerland?", a: "Swiss care assistants (equivalent to Italian OSS) earn a median CHF 4,500–5,300 gross per month in Ticino, CHF 5,000–5,800 in German-speaking cantons, with 13th salary and overtime surcharges. Experience, night shifts (up to +25% allowance), and weekend duty can push the annual gross to CHF 65,000–75,000 — two to three times the Italian OSS salary." },
- de: { q: "Wie hoch ist der Lohn eines OSS in der Schweiz?", a: "Schweizer Pflegeassistenten (entsprechend dem italienischen OSS) verdienen im Tessin im Median CHF 4'500–5'300 brutto pro Monat, in der Deutschschweiz CHF 5'000–5'800, mit 13. Monatslohn und Ueberzeitzuschlaegen. Erfahrung, Nachtdienst (Zulage bis +25 %) und Wochenenddienst koennen das Jahresbrutto auf CHF 65'000–75'000 heben — das Zwei- bis Dreifache des italienischen OSS-Lohns." },
- fr: { q: "Quel est le salaire d'un OSS en Suisse ?", a: "Les assistants en soins suisses (equivalent de l'OSS italien) gagnent au Tessin une mediane de CHF 4 500–5 300 bruts par mois, en Suisse alemanique CHF 5 000–5 800, avec 13e salaire et suppletifs d'heures supplementaires. L'experience, les gardes de nuit (prime jusqu'a +25 %) et les services de week-end peuvent porter le brut annuel a CHF 65 000–75 000, soit deux a trois fois le salaire de l'OSS italien." }
+ en: { q: "What is the salary of an OSS in Switzerland?", a: "The FSO survey publishes no median for care assistants (OSS or ASSC) alone. For the industry, in Ticino the 2024 full-time gross median is CHF 6,408 a month in human health and CHF 5,893 in residential care: it covers every role, including those more qualified than an OSS. Actual pay depends on the employer's collective agreement or salary regulations, the recognised years of experience and the shifts." },
+ de: { q: "Wie hoch ist der Lohn eines OSS in der Schweiz?", a: "Die BFS-Erhebung veröffentlicht keinen Median nur für OSS bzw. FaGe. Für die Branche beträgt der Bruttomedian 2024 im Tessin bei Vollzeit CHF 6.408 im Monat im Gesundheitswesen und CHF 5.893 in Heimen: Er umfasst alle Funktionen, auch höher qualifizierte als eine OSS. Der konkrete Lohn hängt vom Gesamtarbeitsvertrag oder Lohnreglement des Arbeitgebers, von den anerkannten Berufsjahren und von den Schichten ab." },
+ fr: { q: "Quel est le salaire d'un OSS en Suisse ?", a: "L'enquête de l'OFS ne publie pas de médiane pour les seuls aides-soignants (OSS ou ASSC). Pour la branche, au Tessin, la médiane brute à plein temps 2024 est de CHF 6 408 par mois dans la santé et de CHF 5 893 dans l'hébergement médico-social : elle couvre toutes les fonctions, y compris plus qualifiées qu'un OSS. Le salaire réel dépend de la convention collective ou du règlement salarial de l'employeur, des années d'expérience reconnues et des horaires en équipe." }
  },
  "Come si fa riconoscere il titolo OSS italiano in Svizzera?": {
- en: { q: "How do you get an Italian OSS qualification recognised in Switzerland?", a: "You apply to the Swiss Red Cross (SRK/CRS) for recognition of the Italian OSS diploma. The process requires a certified translation of the diploma, hours of training, internship logs, and proof of work experience. SRK usually issues an equivalence to the 'Assistente di cura SRK' level within 4–6 months; additional bridging modules may be required." },
- de: { q: "Wie laesst man den italienischen OSS-Abschluss in der Schweiz anerkennen?", a: "Die Anerkennung des italienischen OSS-Diploms erfolgt beim Schweizerischen Roten Kreuz (SRK). Benoetigt werden beglaubigte Uebersetzung des Diploms, Stundenbilanz der Ausbildung, Praktikumsnachweise und Arbeitsnachweise. Das SRK stellt in der Regel innerhalb von 4–6 Monaten eine Gleichwertigkeit auf Stufe 'Pflegehelferin SRK' aus; zusaetzliche Anschlussmodule koennen verlangt werden." },
- fr: { q: "Comment faire reconnaitre le titre OSS italien en Suisse ?", a: "La reconnaissance du diplome italien OSS se demande a la Croix-Rouge suisse (CRS). Il faut fournir une traduction certifiee du diplome, le decompte des heures de formation, les attestations de stages et les certificats de travail. La CRS delivre generalement une equivalence au niveau 'Assistant en soins CRS' en 4–6 mois ; des modules complementaires peuvent etre exiges." }
+ en: { q: "How do you get an Italian OSS qualification recognised in Switzerland?", a: "You apply online to the Swiss Red Cross (SRK/CRS) with your diploma and training record. The fee stated by the Red Cross is CHF 930 if no compensatory measures are needed and CHF 1,000 if they are; the measures themselves are paid separately. From a complete file to the first decision can take up to four months. The Red Cross decides whether the qualification is recognised directly or on what conditions (Red Cross page consulted in December 2026)." },
+ de: { q: "Wie laesst man den italienischen OSS-Abschluss in der Schweiz anerkennen?", a: "Das Gesuch wird online beim Schweizerischen Roten Kreuz (SRK) mit Diplom und Ausbildungsnachweisen eingereicht. Die vom SRK genannte Gebühr beträgt CHF 930 ohne Ausgleichsmassnahmen und CHF 1.000 mit Ausgleichsmassnahmen; diese werden separat bezahlt. Vom vollständigen Dossier bis zum ersten Entscheid können bis zu vier Monate vergehen. Das SRK legt fest, ob der Abschluss direkt oder unter welchen Bedingungen anerkannt wird (SRK-Seite, abgerufen im Dezember 2026)." },
+ fr: { q: "Comment faire reconnaitre le titre OSS italien en Suisse ?", a: "La demande se dépose en ligne auprès de la Croix-Rouge suisse (CRS), avec le diplôme et le dossier de formation. L'émolument indiqué par la CRS est de CHF 930 sans mesure de compensation et de CHF 1 000 avec ; les mesures se paient à part. Entre le dossier complet et la première décision, il peut s'écouler jusqu'à quatre mois. La CRS décide si le titre est reconnu directement ou à quelles conditions (page de la CRS consultée en décembre 2026)." }
  },
  "Quali strutture assumono OSS italiani in Ticino?": {
  en: { q: "Which facilities hire Italian OSS in Ticino?", a: "In Ticino Italian OSS are hired by the Ente Ospedaliero Cantonale (EOC) hospitals (Lugano, Bellinzona, Locarno, Mendrisio), private clinics (Clinica Moncucco, Clinica Sant'Anna, Clinica Luganese), residential care homes (Casa Anziani ATTE, Casa Serena, San Rocco), and spitex home-care cooperatives. Most positions require Swiss Red Cross equivalence and basic German or French for inter-cantonal flexibility." },
@@ -4448,24 +4396,24 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  fr: { q: "Les cotisations LPP du 2e pilier sont-elles deductibles en Italie ?", a: "Distinguer cotisations LPP obligatoires, rachats volontaires et versements 3a. Vérifier les règles italiennes actuelles avec le certificat de salaire ; une déduction suisse ne prouve pas une déduction italienne. La FAQ 5.3 de l’AFC exclut la taxation ordinaire ultérieure pour les frontaliers fiscaux de l’accord Italie–Suisse. Les autres catégories doivent vérifier les conditions et la procédure auprès de l’autorité fiscale. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" }
  },
  "Quanto dura la formazione ASSC in Svizzera e si può fare da frontaliere?": {
- en: { q: "How long is ASSC training in Switzerland and can cross-border workers enrol?", a: "The ASSC AFC (healthcare social worker) lasts 3 years and is delivered dual-track: 2-3 days per week of practice in a Ticino healthcare facility and 1-2 days in a vocational school (CPS Lugano, CSIA Mendrisio). Cross-border workers can enrol if they find an apprenticeship with a Ticino employer: apprentice salary starts at CHF 900-1,200 per month in year 1 and reaches CHF 1,600-1,900 in year 3. The final diploma is federally recognised across Switzerland." },
- de: { q: "Wie lange dauert die FaGe-Ausbildung in der Schweiz und koennen Grenzgaenger teilnehmen?", a: "Die EFZ FaGe (Fachfrau/Fachmann Gesundheit) dauert 3 Jahre und wird dual angeboten: 2-3 Praxistage pro Woche in einer Tessiner Gesundheitseinrichtung und 1-2 Schultage an einer Berufsschule (CPS Lugano, CSIA Mendrisio). Grenzgaenger koennen sich einschreiben, wenn sie eine Lehrstelle bei einem Tessiner Arbeitgeber finden: der Lehrlingslohn beginnt im 1. Jahr bei CHF 900-1'200 monatlich und erreicht im 3. Jahr CHF 1'600-1'900. Das Abschlussdiplom ist bundesweit anerkannt." },
- fr: { q: "Combien dure la formation ASSC en Suisse et les frontaliers peuvent-ils s'inscrire ?", a: "L'ASSC CFC (Assistant en soins et sante communautaire) dure 3 ans et se deroule en format dual : 2-3 jours par semaine de pratique dans un etablissement de sante tessinois et 1-2 jours en ecole professionnelle (CPS Lugano, CSIA Mendrisio). Les frontaliers peuvent s'inscrire s'ils trouvent un apprentissage avec un employeur tessinois : le salaire d'apprenti part de CHF 900-1 200 par mois en 1re annee et atteint CHF 1 600-1 900 en 3e annee. Le diplome final est reconnu au niveau federal." }
+ en: { q: "How long is ASSC training in Switzerland and can cross-border workers enrol?", a: "In Ticino the federal ASSC (healthcare assistant) certificate is earned through a 3-year company apprenticeship for adults (aged 18 by the end of the year), with theory at the school for healthcare assistants of the Mendrisio health and social care vocational centre; minors follow a 4-year full-time school in Giubiasco-Canobbio. The apprenticeship needs a contract with a training employer. For apprentice pay, orientamento.ch gives as a recommendation about CHF 741, 988 and 1,256 a month over the three years; amounts vary by canton and employer." },
+ de: { q: "Wie lange dauert die FaGe-Ausbildung in der Schweiz und koennen Grenzgaenger teilnehmen?", a: "Im Tessin erwirbt man das eidgenössische Fähigkeitszeugnis ASSC (entspricht FaGe) mit einer dreijährigen betrieblichen Lehre für Erwachsene (18 Jahre im laufenden Jahr), mit Theorie an der Schule des Berufsbildungszentrums Gesundheit und Soziales in Mendrisio; für Minderjährige gibt es die vierjährige Vollzeitschule in Giubiasco-Canobbio. Die Lehre setzt einen Vertrag mit einem Lehrbetrieb voraus. Als Lernendenlohn nennt orientamento.ch empfehlungsweise rund CHF 741, 988 und 1.256 im Monat in den drei Jahren; die Beträge variieren je nach Kanton und Betrieb." },
+ fr: { q: "Combien dure la formation ASSC en Suisse et les frontaliers peuvent-ils s'inscrire ?", a: "Au Tessin, le certificat fédéral d'ASSC s'obtient par un apprentissage en entreprise de 3 ans pour les adultes (18 ans dans l'année), avec la théorie à l'école du Centre professionnel santé-social de Mendrisio ; les mineurs suivent une école à plein temps de 4 ans à Giubiasco-Canobbio. L'apprentissage exige un contrat avec une entreprise formatrice. Pour le salaire d'apprenti, orientamento.ch indique à titre de recommandation environ CHF 741, 988 et 1 256 par mois sur les trois années ; les montants varient selon le canton et l'employeur." }
  },
  "Quali sono le differenze tra OSS, ASSC e infermiere in Ticino?": {
- en: { q: "What are the differences between OSS, ASSC and nurse in Ticino?", a: "The ASSC (healthcare social worker, equivalent to the Italian OSS) has a 3-year AFC training and provides basic care, hygiene, mobility support and medication administration under supervision. The SSS nurse (Specialised Higher School, 3 years post-AFC) or SUP-Bachelor (3 university years) has clinical autonomy, plans care, manages complex cases. Salary ladder: ASSC CHF 55-70k; SSS nurse CHF 72-85k; SUP nurse CHF 78-95k." },
- de: { q: "Was sind die Unterschiede zwischen OSS, FaGe und Pflegefachperson im Tessin?", a: "Die FaGe (entsprechend dem italienischen OSS) hat eine 3-jaehrige EFZ-Ausbildung und uebernimmt Grundpflege, Hygiene, Mobilisation und Medikamentenabgabe unter Aufsicht. Die HF-Pflegefachperson (Hoehere Fachschule, 3 Jahre nach EFZ) oder FH-Bachelor (3 Jahre Hochschule) hat klinische Autonomie, plant die Pflege und fuehrt komplexe Faelle. Lohnleiter: FaGe CHF 55-70k; HF-Pflege CHF 72-85k; FH-Pflege CHF 78-95k." },
- fr: { q: "Quelles differences entre OSS, ASSC et infirmier au Tessin ?", a: "L'ASSC (equivalent de l'OSS italien) suit une formation CFC de 3 ans et fournit les soins de base, l'hygiene, l'aide a la mobilite et l'administration des medicaments sous supervision. L'infirmier ES (Ecole superieure, 3 ans post-CFC) ou HES-Bachelor (3 ans universitaires) dispose d'une autonomie clinique, planifie les soins et gere les cas complexes. Echelle salariale : ASSC CHF 55-70k ; infirmier ES CHF 72-85k ; infirmier HES CHF 78-95k." }
+ en: { q: "What are the differences between OSS, ASSC and nurse in Ticino?", a: "The ASSC (federal healthcare assistant certificate) is the Swiss role closest to the Italian OSS, but it takes three years of training: basic care, hygiene, mobilisation and, under nursing instructions, preparing and giving medication. A nurse trains at a college of higher education (SSS) or a university of applied sciences (SUP), has clinical autonomy and plans care. Pay depends on the employer's contract: the FSO survey does not separate the three qualifications and publishes industry medians (Ticino, 2024: CHF 6,408 a month in human health, CHF 5,893 in residential care)." },
+ de: { q: "Was sind die Unterschiede zwischen OSS, FaGe und Pflegefachperson im Tessin?", a: "Die ASSC (FaGe, eidgenössisches Fähigkeitszeugnis) ist die Schweizer Funktion, die der italienischen OSS am nächsten kommt, verlangt aber eine dreijährige Ausbildung: Grundpflege, Hygiene, Mobilisation und, auf Anweisung der Pflegefachpersonen, Richten und Verabreichen von Medikamenten. Pflegefachpersonen werden an einer höheren Fachschule (HF) oder Fachhochschule (FH) ausgebildet, arbeiten klinisch selbstständig und planen die Pflege. Der Lohn hängt vom Vertrag des Arbeitgebers ab: Die BFS-Erhebung unterscheidet die drei Abschlüsse nicht und veröffentlicht Branchenmediane (Tessin 2024: CHF 6.408 im Monat im Gesundheitswesen, CHF 5.893 in Heimen)." },
+ fr: { q: "Quelles differences entre OSS, ASSC et infirmier au Tessin ?", a: "L'ASSC (certificat fédéral) est la fonction suisse la plus proche de l'OSS italien, mais la formation dure trois ans : soins de base, hygiène, mobilisation et, sur instruction du personnel infirmier, préparation et administration des médicaments. L'infirmier se forme dans une école supérieure (ES) ou une haute école spécialisée (HES), a une autonomie clinique et planifie les soins. Le salaire dépend du contrat de l'employeur : l'enquête de l'OFS ne distingue pas les trois qualifications et publie des médianes de branche (Tessin, 2024 : CHF 6 408 par mois dans la santé, CHF 5 893 dans l'hébergement médico-social)." }
  },
  "Quali turni lavorano gli OSS in Ticino e come sono retribuiti?": {
- en: { q: "Which shifts do OSS work in Ticino and how are they paid?", a: "ASSC/OSS in Ticino hospitals work 8 to 8.5-hour shifts over three cycles: morning (6:30-15:00), afternoon (13:30-22:00) and night (21:30-7:00). The Ticino Healthcare CLA grants +25% for night shifts, +50% for Sundays/public holidays, +15% for on-call duty. An ASSC with three night shifts per week earns an extra CHF 400-700 per month. The CLA also guarantees at least 11 hours' rest between shifts and two free weekends per month." },
- de: { q: "Welche Schichten leisten die FaGe im Tessin und wie werden sie bezahlt?", a: "FaGe/OSS in Tessiner Spitaelern arbeiten 8 bis 8,5 Stunden in drei Zyklen: Frueh (6.30-15.00), Spaet (13.30-22.00) und Nacht (21.30-7.00). Der Tessiner GAV Gesundheitswesen gewaehrt +25 % fuer Nachtdienst, +50 % fuer Sonn- und Feiertage, +15 % fuer Pikettdienst. Eine FaGe mit drei Nachtschichten pro Woche verdient CHF 400-700 zusaetzlich pro Monat. Der GAV garantiert zudem mindestens 11 Stunden Ruhezeit zwischen Schichten und zwei freie Wochenenden pro Monat." },
- fr: { q: "Quels horaires font les OSS au Tessin et comment sont-ils payes ?", a: "Les ASSC/OSS dans les hopitaux tessinois effectuent des horaires de 8 a 8,5 heures sur trois cycles : matin (6 h 30-15 h), apres-midi (13 h 30-22 h) et nuit (21 h 30-7 h). La CCT Sante Tessin accorde +25 % pour le service de nuit, +50 % pour les dimanches et jours feries, +15 % pour le service de piquet. Une ASSC avec trois nuits par semaine gagne CHF 400-700 supplementaires par mois. La CCT garantit aussi au moins 11 heures de repos entre les postes et deux week-ends libres par mois." }
+ en: { q: "Which shifts do OSS work in Ticino and how are they paid?", a: "Hospitals and nursing homes work morning, afternoon and night shifts. Hours and allowances for nights, Sundays, public holidays and on-call duty are set by the collective agreement or the employer's regulations: ask for them before signing. The Employment Act generally requires at least 11 consecutive hours of daily rest." },
+ de: { q: "Welche Schichten leisten die FaGe im Tessin und wie werden sie bezahlt?", a: "In Spitälern und Altersheimen wird in Früh-, Spät- und Nachtschichten gearbeitet. Arbeitszeiten und Zulagen für Nächte, Sonntage, Feiertage und Pikett legt der Gesamtarbeitsvertrag oder das Reglement des Arbeitgebers fest: Verlangen Sie diese Angaben vor der Unterschrift. Das Arbeitsgesetz sieht in der Regel mindestens 11 zusammenhängende Stunden tägliche Ruhezeit vor." },
+ fr: { q: "Quels horaires font les OSS au Tessin et comment sont-ils payes ?", a: "Les hôpitaux et les EMS fonctionnent en équipes du matin, de l'après-midi et de nuit. Les horaires et les indemnités de nuit, de dimanche, de jour férié et de piquet sont fixés par la convention collective ou le règlement de l'employeur : demandez-les avant de signer. La loi sur le travail prévoit en règle générale au moins 11 heures consécutives de repos quotidien." }
  },
  "Quanto vale il potere d'acquisto reale dei salari svizzeri?": {
- en: { q: "What is the real purchasing power of Swiss salaries?", a: "Adjusted for cost of living, a Swiss gross of CHF 80,000 for a cross-border worker resident in Italy delivers a real purchasing power of roughly EUR 55,000-58,000 in Italian terms, i.e. about 1.7-1.8x an Italian gross of EUR 34,000. For a Ticino resident (B permit) the gap drops to 1.3-1.4x due to rents (CHF 1,600-2,200 for a 3-room flat in Lugano) and mandatory LAMal. The advantage peaks for workers who keep Italian residence." },
- de: { q: "Wie hoch ist die reale Kaufkraft der Schweizer Loehne?", a: "Unter Beruecksichtigung der Lebenshaltungskosten entspricht ein Schweizer Brutto von CHF 80'000 fuer einen in Italien wohnhaften Grenzgaenger einer realen Kaufkraft von rund EUR 55'000-58'000 in italienischen Preisen, also etwa dem 1,7- bis 1,8-fachen eines italienischen Bruttos von EUR 34'000. Fuer einen Tessin-Residenten (B-Bewilligung) sinkt die Differenz auf 1,3-1,4x wegen Mieten (CHF 1'600-2'200 fuer eine 3-Zimmer-Wohnung in Lugano) und obligatorischer KVG. Der Vorteil ist am hoechsten bei italienischem Wohnsitz." },
- fr: { q: "Quelle est la puissance d'achat reelle des salaires suisses ?", a: "Corrige du cout de la vie, un brut suisse de CHF 80 000 pour un frontalier residant en Italie equivaut a un pouvoir d'achat reel d'environ 55 000-58 000 EUR en valeur italienne, soit environ 1,7-1,8x un brut italien de 34 000 EUR. Pour un resident tessinois (permis B), l'ecart descend a 1,3-1,4x en raison des loyers (CHF 1 600-2 200 pour un 3-pieces a Lugano) et de la LAMal obligatoire. L'avantage est maximal pour ceux qui conservent la residence italienne." }
+ en: { q: "What is the real purchasing power of Swiss salaries?", a: "Eurostat compares national price levels: in 2025 the overall index for household consumption was about 171 in Switzerland and 100 in Italy (EU=100). The index does not compare rents in individual cities, nor does it replace a household budget based on actual spending." },
+ de: { q: "Wie hoch ist die reale Kaufkraft der Schweizer Loehne?", a: "Eurostat vergleicht die nationalen Preisniveaus: 2025 lag der Gesamtindex für den Konsum der privaten Haushalte in der Schweiz bei rund 171 und in Italien bei 100 (EU=100). Der Index vergleicht keine Mieten einzelner Städte und ersetzt kein Haushaltsbudget auf Basis der tatsächlichen Ausgaben." },
+ fr: { q: "Quelle est la puissance d'achat reelle des salaires suisses ?", a: "Eurostat compare les niveaux de prix nationaux : en 2025, l'indice global de la consommation des ménages était d'environ 171 en Suisse et de 100 en Italie (UE=100). L'indice ne compare pas les loyers de chaque ville et ne remplace pas un budget fondé sur les dépenses réelles." }
  },
  "In quali ruoli non conviene diventare frontaliere?": {
  en: { q: "For which roles is it not worth becoming a cross-border worker?", a: "The cross-border model pays off less for: entry-level hospitality and non-specialised retail roles (waiter, sales assistant, cashier), where the gross differential is +40-60% and is eroded by commuting costs (CHF 200-400/month fuel, car wear, insurance). Short-term temporary assignments (<6 months) also rarely pay off given G-permit activation, LAMal and the loss of Italian NASpI. Fully remote or senior Italian roles above EUR 55k gross can only marginally benefit from a Swiss role if combined with a high sector differential." },
@@ -4493,9 +4441,9 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  },
 
  "Come funzionano le addizionali IRPEF nei comuni di frontiera?": {
- en: { q: "How do IRPEF surtaxes work in border municipalities?", a: "Italian municipalities within the 20 km zone apply a municipal IRPEF surtax ranging from 0% (towns that zero it out thanks to Swiss fiscal ristorni) up to 0.9%. Municipalities with zero surtax thanks to ristorni: Maslianico, Bizzarone, Ronago, Cermenate. Municipalities with the maximum surtax: Como city (0.8%), Varese city (0.8%). For a cross-border worker earning CHF 80,000 the gap between 0% and 0.8% surtax is about EUR 570 more IRPEF per year. The choice of residence therefore has a measurable net impact." },
- de: { q: "Wie funktionieren die IRPEF-Zuschlaege in Grenzgemeinden?", a: "Italienische Gemeinden innerhalb der 20-km-Zone erheben einen kommunalen IRPEF-Zuschlag zwischen 0 % (Gemeinden, die ihn dank der Schweizer Ristorni auf null setzen) und 0,9 %. Gemeinden ohne Zuschlag dank Ristorni: Maslianico, Bizzarone, Ronago, Cermenate. Gemeinden mit maximalem Zuschlag: Stadt Como (0,8 %), Stadt Varese (0,8 %). Fuer einen Grenzgaenger mit CHF 80'000 Einkommen betraegt die Differenz zwischen 0 % und 0,8 % rund EUR 570 mehr IRPEF pro Jahr. Die Wohnsitzwahl hat damit eine messbare Nettoauswirkung." },
- fr: { q: "Comment fonctionnent les surtaxes IRPEF dans les communes frontalieres ?", a: "Les communes italiennes dans la zone des 20 km appliquent une surtaxe IRPEF communale allant de 0 % (communes qui l'annulent grace aux ristourns fiscaux suisses) a 0,9 %. Communes a surtaxe nulle grace aux ristourns : Maslianico, Bizzarone, Ronago, Cermenate. Communes a surtaxe maximale : ville de Come (0,8 %), ville de Varese (0,8 %). Pour un frontalier gagnant CHF 80 000, l'ecart entre 0 % et 0,8 % represente environ 570 EUR d'IRPEF supplementaires par an. Le choix du lieu de residence a donc un impact net mesurable." }
+ en: { q: "How do IRPEF surtaxes work in border municipalities?", a: "Each municipality sets its own IRPEF surtax, as a rule up to 0.8% (Legislative Decree 360/1998); some levy none. Check your municipality's rate on the portal of the Italian Department of Finance. On a taxable income of €50,000, a difference of 0.8 points is €400 a year." },
+ de: { q: "Wie funktionieren die IRPEF-Zuschlaege in Grenzgemeinden?", a: "Jede Gemeinde beschliesst ihren eigenen IRPEF-Zuschlag, in der Regel bis 0,8 % (Gesetzesdekret 360/1998); manche erheben keinen. Den Satz Ihrer Gemeinde finden Sie im Portal des italienischen Finanzdepartements. Bei einem steuerbaren Einkommen von €50.000 machen 0,8 Punkte €400 im Jahr aus." },
+ fr: { q: "Comment fonctionnent les surtaxes IRPEF dans les communes frontalieres ?", a: "Chaque commune fixe son additionnel à l'IRPEF, en règle générale jusqu'à 0,8 % (décret législatif 360/1998) ; certaines n'en prélèvent pas. Vérifiez le taux de votre commune sur le portail du département des Finances italien. Sur un revenu imposable de €50 000, un écart de 0,8 point représente €400 par an." }
  },
 
  "Le webcam dei valichi sono in diretta?": {
@@ -4543,23 +4491,8 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  },
 
  // ── AE-1 striking-distance: cost-of-living ("costo vita svizzera vs italia") ─
- "Costo vita Svizzera vs Italia 2026: confronto Lugano-Como per un single?": {
- en: { q: "Cost of living Switzerland vs Italy 2026: Lugano vs Como for a single person?", a: "2026 Switzerland vs Italy cost-of-living comparison for a single person: a Lugano resident spends CHF 4,500-5,500/month (1-bedroom flat CHF 1,400-1,800, LAMal CHF 380-500, groceries at Migros CHF 600-800, Tessin-abo transit CHF 75, utilities CHF 180-250, leisure CHF 400-600); a Como resident spends EUR 2,100-2,700/month (1-bedroom flat EUR 500-800, free SSN healthcare, groceries EUR 350-500, EUR 35 transit pass, utilities EUR 120-180, leisure EUR 250-400). A Ticino cross-border worker residing in Como pays Italian costs but earns the Swiss salary: saves 40-50% compared to a Lugano resident, net of commuting costs (TILO train CHF 80-150/month). Sources: [UST/BFS — Consumer price index](https://www.bfs.admin.ch/bfs/en/home/statistics/prices/consumer-price-index.html), [ISTAT — Como territorial statistics](https://www.istat.it/en/archivio/statistiche+territoriali)." },
- de: { q: "Lebenshaltungskosten Schweiz vs Italien 2026: Vergleich Lugano-Como fuer Singles?", a: "Vergleich 2026 der Lebenshaltungskosten Schweiz vs Italien fuer einen Single: ein in Lugano Wohnender gibt CHF 4'500-5'500/Monat aus (2-Zimmer-Wohnung CHF 1'400-1'800, Krankenkasse CHF 380-500, Migros-Einkauf CHF 600-800, Tessin-Abo CHF 75, Nebenkosten CHF 180-250, Freizeit CHF 400-600); ein in Como Wohnender 2'100-2'700 EUR/Monat (Wohnung 500-800 EUR, SSN-Gesundheitswesen kostenlos, Einkauf 350-500 EUR, Nahverkehrsabo 35 EUR, Nebenkosten 120-180 EUR, Freizeit 250-400 EUR). Ein Tessiner Grenzgaenger, der in Como wohnt, zahlt italienische Kosten, erhaelt aber den Schweizer Lohn: spart 40-50 % gegenueber einem Luganer, abzueglich Pendelkosten (TILO CHF 80-150/Monat). Quellen: [BFS — Landesindex der Konsumentenpreise](https://www.bfs.admin.ch/bfs/de/home/statistiken/preise/landesindex-konsumentenpreise.html), [ISTAT — Gebietsstatistik Como](https://www.istat.it/en/archivio/statistiche+territoriali)." },
- fr: { q: "Cout de la vie Suisse vs Italie 2026 : comparaison Lugano-Come pour un celibataire ?", a: "Comparaison 2026 du cout de la vie Suisse vs Italie pour un celibataire : un resident a Lugano depense CHF 4 500-5 500/mois (deux pieces CHF 1 400-1 800, LAMal CHF 380-500, courses Migros CHF 600-800, abonnement Tessin CHF 75, charges CHF 180-250, loisirs CHF 400-600) ; un resident a Come 2 100-2 700 EUR/mois (deux pieces 500-800 EUR, SSN gratuit, courses 350-500 EUR, abonnement transports 35 EUR, charges 120-180 EUR, loisirs 250-400 EUR). Un frontalier tessinois residant a Come paie les couts italiens mais percoit le salaire suisse : il economise 40-50 % par rapport a un resident luganais, net des couts de pendularisation (TILO CHF 80-150/mois). Sources : [OFS — Indice des prix a la consommation](https://www.bfs.admin.ch/bfs/fr/home/statistiques/prix/indice-prix-consommation.html), [ISTAT — Statistiques territoriales de Come](https://www.istat.it/en/archivio/statistiche+territoriali)." }
- },
 
- "Costo vita Lugano vs Como: quanto costa davvero un frontaliere?": {
- en: { q: "Lugano vs Como cost of living: what does a cross-border worker actually pay?", a: "The Lugano vs Como cost of living for a cross-border worker commuting to Lugano and residing in Como sits at EUR 2,300-2,900/month net in 2026: 1-bedroom Como rent EUR 500-800, utilities EUR 120-180, groceries EUR 350-500 (possible 20% reduction by buying half in Switzerland within the CHF 150/day customs allowance), free SSN + optional supplementary insurance EUR 25-60/month, TILO S10 Como-Lugano commuter pass CHF 80-110/month, leisure EUR 250-400. At the same quality of life, the same profile in Lugano costs CHF 4,500-5,500 (+95-110%). Net saving for a cross-border worker: CHF 1,800-2,200/month. The gap narrows with children (free Italian public school vs Ticino nursery fees), pets (IT vet 30-50% cheaper) and elderly care. Source: [USTAT — Canton Ticino price observatory](https://www3.ti.ch/DFE/DR/USTAT/index.php?fuseaction=temi.dati&proID=28)." },
- de: { q: "Lebenshaltungskosten Lugano vs Como: Was zahlt ein Grenzgaenger wirklich?", a: "Die Lebenshaltungskosten Lugano vs Como fuer einen Grenzgaenger, der in Lugano arbeitet und in Como wohnt, liegen 2026 netto bei 2'300-2'900 EUR/Monat: Miete 2-Zimmer Como 500-800 EUR, Nebenkosten 120-180 EUR, Einkaufe 350-500 EUR (moegliche Ersparnis von 20 % durch Einkauf in der Schweiz innerhalb der Zollfreigrenze CHF 150/Tag), SSN-Gesundheitswesen kostenlos + optionale Zusatzversicherung 25-60 EUR/Monat, TILO S10 Como-Lugano Pendlerabo CHF 80-110/Monat, Freizeit 250-400 EUR. Bei gleicher Lebensqualitaet kostet dasselbe Profil in Lugano CHF 4'500-5'500 (+95-110 %). Netto-Ersparnis fuer den Grenzgaenger: CHF 1'800-2'200/Monat. Der Abstand wird kleiner bei Kindern (kostenlose italienische oeffentliche Schule vs Tessiner Kindergartengebuehren), Haustieren (IT-Tierarzt 30-50 % guenstiger) und Altenpflege. Quelle: [USTAT — Preisbeobachtung Kanton Tessin](https://www3.ti.ch/DFE/DR/USTAT/index.php?fuseaction=temi.dati&proID=28)." },
- fr: { q: "Cout de la vie Lugano vs Come : combien paye vraiment un frontalier ?", a: "Le cout de la vie Lugano vs Come pour un frontalier qui travaille a Lugano et reside a Come s'etablit a 2 300-2 900 EUR/mois nets en 2026 : loyer d'un deux pieces a Come 500-800 EUR, charges 120-180 EUR, courses 350-500 EUR (economie possible de 20 % en achetant la moitie en Suisse dans la limite de franchise douaniere CHF 150/jour), SSN gratuit + complementaire facultative 25-60 EUR/mois, abonnement TILO S10 Come-Lugano CHF 80-110/mois, loisirs 250-400 EUR. A qualite de vie egale le meme profil a Lugano coute CHF 4 500-5 500 (+95-110 %). Economie nette pour le frontalier : CHF 1 800-2 200/mois. L'ecart diminue avec les enfants (ecole publique italienne gratuite vs frais de creche au Tessin), les animaux (veterinaire IT 30-50 % moins cher) et la dependance. Source : [USTAT — Observatoire des prix du Canton du Tessin](https://www3.ti.ch/DFE/DR/USTAT/index.php?fuseaction=temi.dati&proID=28)." }
- },
 
- "Perché il costo vita in Svizzera è più alto di quello in Italia?": {
- en: { q: "Why is the cost of living in Switzerland higher than in Italy?", a: "The Swiss cost of living is higher than Italy's due to 5 structural factors quantified by FSO and ISTAT: (1) average wages 2.1x Italy (CHF 6,788 median 2024 vs EUR 2,369 gross median Istat 2024), which push up all labour-intensive services (restaurants, crafts, private healthcare); (2) regulated rents but indexed on the SNB reference rate (rent stress 25-30% on median incomes); (3) compulsory LAMal insurance fully paid by the insured (CHF 380-500/month in Lugano vs free Italian SSN); (4) VAT 8.1% (2024) vs Italy's 22%: the gap only halves through to consumers because Swiss margins remain higher (prices 50-70% above IT); (5) productivity and quality of life (infrastructure, transit punctuality, safety) rewarded by the labour market. The cross-border worker lives across the two systems and optimises the gap: that is why their economic advantage is the highest in Europe. Source: [FSO — Swiss CPI 2026](https://www.bfs.admin.ch/bfs/en/home/statistics/prices/consumer-price-index.html), [ISTAT — Italian CPI 2026](https://www.istat.it/en/archivio/statistiche+territoriali)." },
- de: { q: "Warum sind die Lebenshaltungskosten in der Schweiz hoeher als in Italien?", a: "Die Lebenshaltungskosten in der Schweiz sind hoeher als in Italien aus 5 strukturellen Gruenden, die BFS und ISTAT beziffern: (1) Durchschnittsloehne das 2,1-fache Italiens (Medianlohn CHF 6'788 2024 vs 2'369 EUR brutto Istat 2024), was alle arbeitsintensiven Dienstleistungen (Gastronomie, Handwerk, Privatmedizin) verteuert; (2) regulierte Mieten, aber am SNB-Referenzzinssatz indexiert (Mietbelastung 25-30 % auf mittleren Einkommen); (3) obligatorische Krankenversicherung ganz vom Versicherten bezahlt (CHF 380-500/Monat in Lugano vs kostenloses italienisches SSN); (4) MWST 8,1 % (2024) gegen 22 % in Italien: die Differenz wirkt nur zur Haelfte auf die Konsumenten, weil die Schweizer Margen hoeher bleiben (50-70 % ueber IT-Preisen); (5) Produktivitaet und Lebensqualitaet (Infrastruktur, Puenktlichkeit, Sicherheit) durch den Arbeitsmarkt honoriert. Der Grenzgaenger lebt zwischen den beiden Systemen und optimiert den Abstand: deshalb ist sein wirtschaftlicher Vorteil der hoechste Europas. Quellen: [BFS — Landesindex der Konsumentenpreise 2026](https://www.bfs.admin.ch/bfs/de/home/statistiken/preise/landesindex-konsumentenpreise.html), [ISTAT — Italienischer VPI 2026](https://www.istat.it/en/archivio/statistiche+territoriali)." },
- fr: { q: "Pourquoi le cout de la vie en Suisse est-il plus eleve qu'en Italie ?", a: "Le cout de la vie en Suisse est plus eleve qu'en Italie pour 5 facteurs structurels chiffres par l'OFS et l'ISTAT : (1) salaires moyens 2,1 fois ceux de l'Italie (CHF 6 788 mediane 2024 vs 2 369 EUR brut median Istat 2024), ce qui pousse a la hausse tous les services a forte intensite de main-d'oeuvre (restauration, artisanat, sante privee) ; (2) loyers reglementes mais indexes sur le taux de reference BNS (taux d'effort locatif 25-30 % sur les revenus medians) ; (3) LAMal obligatoire entierement a la charge de l'assure (CHF 380-500/mois a Lugano vs SSN italien gratuit) ; (4) TVA 8,1 % (2024) contre 22 % en Italie : l'ecart ne se transmet qu'a moitie aux consommateurs car les marges suisses restent plus elevees (prix 50-70 % au-dessus de l'Italie) ; (5) productivite et qualite de vie (infrastructures, ponctualite des transports, securite) recompensees par le marche du travail. Le frontalier vit entre les deux systemes et optimise l'ecart : c'est pourquoi son avantage economique est le plus eleve d'Europe. Sources : [OFS — IPC suisse 2026](https://www.bfs.admin.ch/bfs/fr/home/statistiques/prix/indice-prix-consommation.html), [ISTAT — IPC italien 2026](https://www.istat.it/en/archivio/statistiche+territoriali)." }
- },
 
  // ── AE-1 striking-distance: companies ("nomi ditte in svizzera che assumono") ─
  "Quali sono i nomi delle ditte in Svizzera che assumono frontalieri?": {
