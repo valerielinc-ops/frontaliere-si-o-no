@@ -1,7 +1,7 @@
 {
   "crawlerKey": "forel-klinik",
-  "assembledAt": "2026-12-23T21:53:39.276Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:23:32.286Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "forel-klinik-f18a6020833e",
@@ -35,7 +35,7 @@
       "url": "https://jobs.dualoo.com/portal/w1f713hy/0c4764ff-4c69-417c-a4d4-717850ef1f97/detail?lang=DE",
       "source": "Forel Klinik Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:53:35.970Z",
+      "crawledAt": "2026-12-24T09:23:29.315Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -76,7 +76,7 @@
         ]
       },
       "firstSeenAt": "2026-10-30T09:48:07.880Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -84,14 +84,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T21:53:35.970Z",
+      "validThrough": "2027-01-28T09:23:29.315Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -126,7 +126,7 @@
       "url": "https://jobs.dualoo.com/portal/w1f713hy/6a2b1556-fc6e-4836-bb0f-3a15adbad05b/detail?lang=DE",
       "source": "Forel Klinik Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:53:35.608Z",
+      "crawledAt": "2026-12-24T09:23:28.975Z",
       "addressLocality": "Ellikon an der Thur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -167,7 +167,7 @@
         ]
       },
       "firstSeenAt": "2026-08-07T01:16:17.904Z",
-      "salaryMin": 73000,
+      "salaryMin": 73500,
       "salaryMax": 91500,
       "salarySource": "estimated",
       "baseSalary": {
@@ -175,7 +175,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73000,
+          "minValue": 73500,
           "maxValue": 91500,
           "unitText": "YEAR"
         }
@@ -193,7 +193,7 @@
       },
       "streetAddress": "Islikonerstrasse 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:53:35.608Z",
+      "validThrough": "2027-01-23T09:23:28.975Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -228,7 +228,7 @@
       "url": "https://jobs.dualoo.com/portal/w1f713hy/e375c196-0287-4d4b-b396-3eb86ae2e3c9/detail?lang=DE",
       "source": "Forel Klinik Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:53:35.245Z",
+      "crawledAt": "2026-12-24T09:23:28.644Z",
       "addressLocality": "Ellikon an der Thur",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -248,7 +248,7 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-10-23T21:29:22.669Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -256,7 +256,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
@@ -274,7 +274,7 @@
       },
       "streetAddress": "Islikonerstrasse 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:53:35.245Z",
+      "validThrough": "2027-01-23T09:23:28.644Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -308,7 +308,7 @@
       "url": "https://jobs.dualoo.com/portal/w1f713hy/52529712-4906-4d27-9d7b-c1193c734725/detail?lang=DE",
       "source": "Forel Klinik Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:53:34.889Z",
+      "crawledAt": "2026-12-24T09:23:28.318Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -327,6 +327,9 @@
       "applyUrl": "https://jobs.dualoo.com/portal/w1f713hy/52529712-4906-4d27-9d7b-c1193c734725/detail?lang=DE",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "assistenzarzt-arztin-m-w-d-tagesklinik-forel-klinik-zurich"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "assistenzarzt-arztin-m-w-d-tagesklinik-forel-klinik-zurich"
@@ -338,11 +341,8 @@
           "assistenzarzt-arztin-m-w-d-tagesklinik-forel-klinik-zurich"
         ]
       },
-      "previousSlugs": [
-        "assistenzarzt-arztin-m-w-d-tagesklinik-forel-klinik-zurich"
-      ],
       "firstSeenAt": "2026-12-23T13:14:31.263Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -350,14 +350,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T21:53:34.889Z",
+      "validThrough": "2027-03-23T09:23:28.318Z",
       "validThroughSource": "last-observed-window"
     }
   ]
