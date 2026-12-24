@@ -30,6 +30,15 @@
 export const SITEMAP_SHARD_CAP = 39_000;
 
 /**
+ * Max `<url>` entries the full deploy writes in sitemap-jobs.xml; the rest goes
+ * to sitemap-jobs-legacy-NNN.xml. The fast lane adds its Italian addresses to
+ * this file between two deploys and cannot write the continuations, so a file
+ * filled up to the cap left it no slot (run 51487526456). 5,000 slots are over
+ * 100 batches of the lane.
+ */
+export const JOBS_ROOT_SITEMAP_DEPLOY_CAP = SITEMAP_SHARD_CAP - 5_000;
+
+/**
  * Zero-pad a 1-based shard index to the 3-digit filename form
  * (`1` → `"001"`, `42` → `"042"`, `1000` → `"1000"`).
  *

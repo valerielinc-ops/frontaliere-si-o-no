@@ -11,6 +11,7 @@ import {
   buildFastLaneExpectedPagePlan,
   buildFastLaneRequestHeaders,
   buildFastLaneHubVisibleJobIdsByLocale,
+  loadLiveListedJobsXml,
   cacheFastShardHistory,
   canonicalPathsForFastLaneJob,
   extractFirstPartyAssetUrls,
@@ -435,6 +436,52 @@ describe("jobs fast-publish sitemap ownership", () => {
       expect((await plan({ sitemapEntries: [entry()], shard: "sitemap-jobs-berna-de.xml" })).removed).toEqual([itOld]);
       const full = Array.from({ length: SITEMAP_SHARD_CAP }, (_, i) => `${apex}/de/jobs-in-zurich/stelle-${i}/`);
       expect((await plan({ sitemapEntries: [entry()], zurich: full })).removed).toEqual([itOld]);
+    });
+
+    it("publishes the batch when the root has less room than the new addresses", async () => {
+      // Run 51487526456: 38997 live URLs and 24 new Italian addresses.
+      const live = Array.from({ length: SITEMAP_SHARD_CAP - 4 }, (_, i) => `${apex}/cerca-lavoro-zurigo/annuncio-${i}/`);
+      const rows = Array.from({ length: 24 }, (_, i) => {
+        const loc = `${apex}/cerca-lavoro-zurigo/nuovo-${i}/`;
+        return entry({ id: `job-${i}`, loc, urlEntry: ` <url><loc>${loc}</loc></url>`, variants: i === 0 ? [german] : [] });
+      });
+      const result = await plan({ offers: [], sitemapEntries: rows, root: [itOld, ...live] });
+      const xml = result.updates.get("/sitemap-jobs.xml");
+      expect(xml.split("<url>").length - 1).toBe(SITEMAP_SHARD_CAP);
+      expect(xml.split("/nuovo-").length - 1).toBe(3);
+      expect(xml).toContain(itOld);
+      expect(result.updates.get("/sitemap-jobs-zurigo-de.xml")).toContain(deNew);
+      expect(result.log).toContain("sitemap-jobs.xml has 38997 of 39000 URLs: added=3 waiting for the full deploy=21");
+    });
+
+    it("keeps the old Italian address when the full root cannot take the new one, and updates the listed ones", async () => {
+      const live = Array.from({ length: SITEMAP_SHARD_CAP - 2 }, (_, i) => `${apex}/cerca-lavoro-zurigo/annuncio-${i}/`);
+      const listedEntry = entry({ id: "job-9", loc: live[0], urlEntry: ` <url><loc>${live[0]}</loc><lastmod>2026-12-24</lastmod></url>`, variants: [] });
+      const result = await plan({ sitemapEntries: [entry({ variants: [] }), listedEntry], root: [itOld, goneIt, ...live] });
+      expect(result.removed).toEqual([]);
+      expect(result.updates.get("/sitemap-jobs.xml")).not.toContain(itNew);
+      expect(result.updates.get("/sitemap-jobs.xml")).toContain("<lastmod>2026-12-24</lastmod>");
+      // Over the cap already: still no failure.
+      const over = await plan({ offers: [], sitemapEntries: [listedEntry], root: [itOld, goneIt, itNew, ...live] });
+      expect(over.updates.get("/sitemap-jobs.xml")).toContain("<lastmod>2026-12-24</lastmod>");
+    });
+
+    it("adds to a language shard the addresses that fit", async () => {
+      const live = Array.from({ length: SITEMAP_SHARD_CAP - 1 }, (_, i) => `${apex}/de/jobs-in-zurich/stelle-${i}/`);
+      const second = { ...german, loc: `${apex}/de/jobs-in-zurich/zweite-stelle/` };
+      const result = await plan({ sitemapEntries: [entry(), entry({ id: "job-2", loc: `${apex}/cerca-lavoro-zurigo/seconda/`, urlEntry: ` <url><loc>${apex}/cerca-lavoro-zurigo/seconda/</loc></url>`, variants: [second] })], zurich: live });
+      expect(result.updates.get("/sitemap-jobs-zurigo-de.xml")).toContain(deNew);
+      expect(result.updates.get("/sitemap-jobs-zurigo-de.xml")).not.toContain(second.loc);
+    });
+
+    it("counts as live the jobs of the continuations and the new jobs the root had no room for", async () => {
+      const files: Record<string, string> = {
+        "sitemap-index.xml": `<sitemapindex>${["sitemap-jobs.xml", "sitemap-jobs-legacy-001.xml", "sitemap-jobs-zurigo-de.xml"].map((name) => `<sitemap><loc>${apex}/${name}</loc></sitemap>`).join("")}</sitemapindex>`,
+        "sitemap-jobs-legacy-001.xml": urlset(itOld),
+        "sitemap-new-jobs.xml": urlset(itNew),
+      };
+      const xml = await loadLiveListedJobsXml(urlset(goneIt), async (url: string) => files[url.slice(apex.length + 1)]);
+      for (const loc of [goneIt, itOld, itNew]) expect(xml).toContain(loc);
     });
 
     it("leaves an old address in a sitemap file of the full deploy", async () => {

@@ -203,11 +203,30 @@ function mergeUrlset(
   const addition = rows.map(renderEntry).join("\n");
   output = `${output.slice(0, closeIndex).trimEnd()}\n${addition}\n${output.slice(closeIndex)}`;
   const count = [...output.matchAll(URL_BLOCK_RX)].length;
-  if (count > maxUrls)
+  // A live file already over the cap may still be updated, never grown.
+  if (count > maxUrls && count > [...source.matchAll(URL_BLOCK_RX)].length)
     throw new Error(
       `[jobs-fast-sitemap] ${label} would exceed ${maxUrls} URLs (${count})`,
     );
   return output;
+}
+
+/**
+ * Split the entries of a run by the room left in one live sitemap: an address
+ * the file already lists needs no slot, a new one needs one below the cap.
+ */
+export function fitSitemapEntries(xml, entries, maxUrls = SITEMAP_SHARD_CAP) {
+  const live = [...String(xml || "").matchAll(URL_BLOCK_RX)]
+    .map(([block]) => block.match(LOC_RX)?.[1]?.trim());
+  const liveLocs = new Set(live);
+  let room = maxUrls - live.length;
+  const fitting = [];
+  const waiting = [];
+  for (const entry of entries) {
+    if (liveLocs.has(entry.loc) || room-- > 0) fitting.push(entry);
+    else waiting.push(entry);
+  }
+  return { fitting, waiting, liveCount: live.length };
 }
 
 /** Add/update job detail entries while retaining every unrelated live URL. */

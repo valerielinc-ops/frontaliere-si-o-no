@@ -2,7 +2,7 @@ import { CULINARY_ROLE_TITLE } from '../scripts/lib/culinary-role.mjs';
 import { JOB_CATEGORY_LABELS, JOB_META_LABELS, jobMetaLocale } from '../services/jobMetaLabels';
 import { readJsonFile } from '../scripts/lib/read-large-json.mjs';
 import { iterateJsonArrayFile } from '../scripts/lib/read-large-json.mjs';
-import { SITEMAP_SHARD_CAP, padShardIndex } from '../scripts/lib/sitemap-limits.mjs';
+import { JOBS_ROOT_SITEMAP_DEPLOY_CAP, SITEMAP_SHARD_CAP, padShardIndex } from '../scripts/lib/sitemap-limits.mjs';
 import { createStreamingSitemapWriter } from '../scripts/lib/streaming-sitemap-writer.mjs';
 import {
   isAuthoritativeJobSitemapShardFilename,
@@ -12540,13 +12540,14 @@ ${staticAnalyticsHtml}
   if (loc) legacyJobSitemapLocs.add(loc);
  }
 
- // Keep the primary legacy file below the shared 39k protocol cap. The
+ // Keep the primary legacy file below the shared 39k protocol cap, with room
+ // for the addresses the fast lane adds before the next deploy. The
  // continuation files are part of the same authoritative legacy family, so
  // no URL is dropped and cache-hit reconciliation can recover the complete
  // producer allowlist from all of them.
  const { primary: primarySitemapBlocks, overflow: continuationSitemapBlocks } = partitionSitemapUrlBlocks(
   sitemapUrlBlocks,
-  { capPerShard: SITEMAP_SHARD_CAP },
+  { capPerShard: JOBS_ROOT_SITEMAP_DEPLOY_CAP },
  );
  const sitemapJobs = `${sitemapUrlsetHeader}${primarySitemapBlocks.join('\n')}${primarySitemapBlocks.length > 0 ? '\n' : ''}</urlset>\n`;
  const sitemapJobsPath = np.join(distDir, 'sitemap-jobs.xml');

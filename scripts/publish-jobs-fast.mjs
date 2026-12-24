@@ -36,6 +36,7 @@ import {
 } from "./lib/jobs-fast-offer-defects.mjs";
 import {
   mergeFastJobVariantShard,
+  fitSitemapEntries,
   mergeFastJobsSitemap,
   listActiveJobSitemapFilenames,
   listJobVariantShardFilenames,
@@ -1170,14 +1171,31 @@ export async function prepareSitemapUpdates(
       entry.loc.startsWith(`${BASE_URL}/`) &&
       localeForRoute(entry.loc.slice(BASE_URL.length)) === "it",
   );
-  for (const { id } of italianCandidates) listed.add(`${id}:it`);
   const legacyLocs = new Set();
   if (italianCandidates.length > 0) {
     for (const filename of legacyPagesFiles) {
       for (const loc of extractXmlLocs(await loadFile(filename))) legacyLocs.add(loc);
     }
   }
-  const italianEntries = italianCandidates.filter((entry) => !legacyLocs.has(entry.loc));
+  // A full file never stops the batch: its pages go live, the addresses over the
+  // cap wait for the full deploy, and sitemap-new-jobs.xml lists the new jobs.
+  const fitInFile = (filename, xml, rows) => {
+    const { fitting, waiting, liveCount } = fitSitemapEntries(xml, rows);
+    if (waiting.length > 0) {
+      console.log(
+        `::warning title=Job sitemap full::[jobs-fast] ${filename} has ${liveCount} of ${SITEMAP_SHARD_CAP} URLs: added=${fitting.length} waiting for the full deploy=${waiting.length}`,
+      );
+    }
+    return fitting;
+  };
+  const italianEntries = fitInFile(
+    "sitemap-jobs.xml",
+    jobsXml,
+    italianCandidates.filter((entry) => !legacyLocs.has(entry.loc)),
+  );
+  for (const { id, loc } of italianCandidates)
+    if (legacyLocs.has(loc)) listed.add(`${id}:it`);
+  for (const { id } of italianEntries) listed.add(`${id}:it`);
 
   const additions = new Map();
   for (const [key, rows] of variants) {
@@ -1188,17 +1206,13 @@ export async function prepareSitemapUpdates(
       continue;
     }
     assertFastJobSitemapTargets([`/${filename}`]);
-    const added = rows.map(({ variant }) => variant);
-    try {
-      mergeFastJobVariantShard(await loadFile(filename), added);
-    } catch (error) {
-      if (!String(error?.message || error).includes(`would exceed ${SITEMAP_SHARD_CAP} URLs`))
-        throw error;
-      console.log(`[jobs-fast] full Pages deploy must expand sitemap shard=${filename}`);
-      continue;
-    }
-    additions.set(filename, added);
-    for (const { id } of rows) listed.add(`${id}:${locale}`);
+    const added = new Set(
+      fitInFile(filename, await loadFile(filename), rows.map(({ variant }) => variant)),
+    );
+    if (added.size === 0) continue;
+    additions.set(filename, [...added]);
+    for (const { id, variant } of rows)
+      if (added.has(variant)) listed.add(`${id}:${locale}`);
   }
 
   const replacedLocs = (offers || []).flatMap(({ id, previousPaths }) =>
@@ -1337,6 +1351,21 @@ function extractSitemapUrls(xml) {
   for (const match of String(xml).matchAll(/\bhref\s*=\s*["']([^"']+)['"]/gu))
     urls.add(match[1].trim());
   return urls;
+}
+
+/**
+ * Live sitemaps that list job pages with their languages. sitemap-jobs.xml alone
+ * misses the jobs in its continuations and the new ones it had no room for: the
+ * hub cards would drop them.
+ */
+export async function loadLiveListedJobsXml(jobsXml, fetchText = fetchLiveText) {
+  const indexXml = await fetchText(`${BASE_URL}/sitemap-index.xml`);
+  const parts = [jobsXml];
+  for (const filename of listActiveJobSitemapFilenames(indexXml))
+    if (isAuthoritativeJobSitemapShardFilename(filename))
+      parts.push(await fetchText(`${BASE_URL}/${filename}`));
+  parts.push((await fetchText(`${BASE_URL}${NEW_JOBS_SITEMAP_PATH}`, { allowMissing: true })) ?? "");
+  return parts.join("\n");
 }
 
 export function buildFastLaneHubVisibleJobIdsByLocale(
@@ -2503,7 +2532,7 @@ export async function runJobsFastPublish({
     `${BASE_URL}/sitemap-jobs.xml`,
   );
   const liveVisibleIds = buildFastLaneHubVisibleJobIdsByLocale(
-    validJobs, [], liveJobsSitemapBeforeRender, pagePlanHelpers,
+    validJobs, [], await loadLiveListedJobsXml(liveJobsSitemapBeforeRender), pagePlanHelpers,
   );
   validJobs.length = 0;
   const employerSlugs = [
