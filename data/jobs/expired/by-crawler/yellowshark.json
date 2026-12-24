@@ -1752,7 +1752,8 @@
       "fr": [
         "elektroplaner-m-w-100-bern-be-yellowshark-ch-1a3a8c18",
         "elektroplaner-m-w-100-bern-be-yellowshark-ch"
-      ]
+      ],
+      "de": []
     },
     "previousSlugCantonByLocale": {
       "it": {
@@ -7055,29 +7056,40 @@
     },
     "slugByLocale": {
       "it": "system-ingegnere-m-w-80-100-yellowshark-ag-baden",
-      "en": "system-engineer-m-w-80-100-baden-ag-yellowshark-ch",
-      "de": "system-engineer-m-w-80-100-baden-ag-yellowshark-ch",
+      "en": "system-engineer-m-w-80-100-baden-ag-yellowshark-ch-6eab0d43",
+      "de": "system-engineer-m-w-80-100-baden-ag-yellowshark-ch-6eab0d43",
       "fr": "system-ingenieur-m-w-80-100-yellowshark-ag-baden"
     },
     "sector": "Altro",
     "expiredAt": "2026-12-20T23:13:27.664Z",
-    "previousSlugs": [
-      "system-engineer-m-w-80-100-baden-ag-yellowshark-ch"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "system-engineer-m-w-80-100-baden-ag-yellowshark-ch-6eab0d43",
         "system-engineer-m-w-80-100-baden-ag-yellowshark-ch"
       ],
       "fr": [
+        "system-engineer-m-w-80-100-baden-ag-yellowshark-ch-6eab0d43",
         "system-engineer-m-w-80-100-baden-ag-yellowshark-ch"
+      ],
+      "en": [
+        "system-engineer-m-w-80-100-baden-ag-yellowshark-ch-6eab0d43"
+      ],
+      "de": [
+        "system-engineer-m-w-80-100-baden-ag-yellowshark-ch-6eab0d43"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "system-engineer-m-w-80-100-baden-ag-yellowshark-ch": "AG"
+        "system-engineer-m-w-80-100-baden-ag-yellowshark-ch-6eab0d43": "AG"
       },
       "fr": {
-        "system-engineer-m-w-80-100-baden-ag-yellowshark-ch": "AG"
+        "system-engineer-m-w-80-100-baden-ag-yellowshark-ch-6eab0d43": "AG"
+      },
+      "en": {
+        "system-engineer-m-w-80-100-baden-ag-yellowshark-ch-6eab0d43": "AG"
+      },
+      "de": {
+        "system-engineer-m-w-80-100-baden-ag-yellowshark-ch-6eab0d43": "AG"
       }
     },
     "postalCode": "5400",
@@ -7087,7 +7099,10 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.yellowshark.com/job/sa069141",
-    "firstSeenAt": "2026-11-21T22:04:01.016Z"
+    "firstSeenAt": "2026-11-21T22:04:01.016Z",
+    "previousSlugs": [
+      "system-engineer-m-w-80-100-baden-ag-yellowshark-ch"
+    ]
   },
   {
     "id": "yellowshark-5172a091f656",
@@ -9182,29 +9197,40 @@
     },
     "slugByLocale": {
       "it": "it-system-ingegnere-m-w-80-100-yellowshark-ag-rothrist",
-      "en": "it-system-engineer-m-w-80-100-rothrist-ag-yellowshark-ch",
-      "de": "it-system-engineer-m-w-80-100-rothrist-ag-yellowshark-ch",
+      "en": "it-system-engineer-m-w-80-100-rothrist-ag-yellowshark-ch-a444c982",
+      "de": "it-system-engineer-m-w-80-100-rothrist-ag-yellowshark-ch-a444c982",
       "fr": "it-system-ingenieur-m-w-80-100-yellowshark-ag-rothrist"
     },
     "sector": "Altro",
     "expiredAt": "2026-12-19T22:42:28.292Z",
-    "previousSlugs": [
-      "it-system-engineer-m-w-80-100-rothrist-ag-yellowshark-ch"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "it-system-engineer-m-w-80-100-rothrist-ag-yellowshark-ch-a444c982",
         "it-system-engineer-m-w-80-100-rothrist-ag-yellowshark-ch"
       ],
       "fr": [
+        "it-system-engineer-m-w-80-100-rothrist-ag-yellowshark-ch-a444c982",
         "it-system-engineer-m-w-80-100-rothrist-ag-yellowshark-ch"
+      ],
+      "en": [
+        "it-system-engineer-m-w-80-100-rothrist-ag-yellowshark-ch-a444c982"
+      ],
+      "de": [
+        "it-system-engineer-m-w-80-100-rothrist-ag-yellowshark-ch-a444c982"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "it-system-engineer-m-w-80-100-rothrist-ag-yellowshark-ch": "AG"
+        "it-system-engineer-m-w-80-100-rothrist-ag-yellowshark-ch-a444c982": "AG"
       },
       "fr": {
-        "it-system-engineer-m-w-80-100-rothrist-ag-yellowshark-ch": "AG"
+        "it-system-engineer-m-w-80-100-rothrist-ag-yellowshark-ch-a444c982": "AG"
+      },
+      "en": {
+        "it-system-engineer-m-w-80-100-rothrist-ag-yellowshark-ch-a444c982": "AG"
+      },
+      "de": {
+        "it-system-engineer-m-w-80-100-rothrist-ag-yellowshark-ch-a444c982": "AG"
       }
     },
     "postalCode": "4852",
@@ -9226,6 +9252,9 @@
         "firstSeenAt": "2026-11-18T10:13:30.622Z",
         "title": "IT System Engineer m/w (80-100%)"
       }
+    ],
+    "previousSlugs": [
+      "it-system-engineer-m-w-80-100-rothrist-ag-yellowshark-ch"
     ]
   },
   {
@@ -15728,6 +15757,7 @@
       ],
       "de": [
         "maler-m-w-schwyz-sz-yellowshark-ch-0811afb1",
+        "maler-m-w-d-yellowshark-ag-schwyz-7e34bbf9",
         "maler-m-w-schwyz-sz-yellowshark-ch",
         "maler-m-w-d-yellowshark-ag-schwyz"
       ],
@@ -53163,29 +53193,40 @@
     },
     "slugByLocale": {
       "it": "system-ingegnere-microsoft-engineering-100-yellowshark-ag-oftringen",
-      "en": "system-engineer-microsoft-engineering-100-oftringen-ag-yellowshark-ch",
-      "de": "system-engineer-microsoft-engineering-100-oftringen-ag-yellowshark-ch",
+      "en": "system-engineer-microsoft-engineering-100-oftringen-ag-yellowshark-ch-4376e87b",
+      "de": "system-engineer-microsoft-engineering-100-oftringen-ag-yellowshark-ch-4376e87b",
       "fr": "system-ingenieur-microsoft-engineering-100-yellowshark-ag-oftringen"
     },
     "sector": "Altro",
     "expiredAt": "2026-11-27T11:51:48.446Z",
-    "previousSlugs": [
-      "system-engineer-microsoft-engineering-100-oftringen-ag-yellowshark-ch"
-    ],
     "previousSlugsByLocale": {
       "it": [
+        "system-engineer-microsoft-engineering-100-oftringen-ag-yellowshark-ch-4376e87b",
         "system-engineer-microsoft-engineering-100-oftringen-ag-yellowshark-ch"
       ],
       "fr": [
+        "system-engineer-microsoft-engineering-100-oftringen-ag-yellowshark-ch-4376e87b",
         "system-engineer-microsoft-engineering-100-oftringen-ag-yellowshark-ch"
+      ],
+      "en": [
+        "system-engineer-microsoft-engineering-100-oftringen-ag-yellowshark-ch-4376e87b"
+      ],
+      "de": [
+        "system-engineer-microsoft-engineering-100-oftringen-ag-yellowshark-ch-4376e87b"
       ]
     },
     "previousSlugCantonByLocale": {
       "it": {
-        "system-engineer-microsoft-engineering-100-oftringen-ag-yellowshark-ch": "AG"
+        "system-engineer-microsoft-engineering-100-oftringen-ag-yellowshark-ch-4376e87b": "AG"
       },
       "fr": {
-        "system-engineer-microsoft-engineering-100-oftringen-ag-yellowshark-ch": "AG"
+        "system-engineer-microsoft-engineering-100-oftringen-ag-yellowshark-ch-4376e87b": "AG"
+      },
+      "en": {
+        "system-engineer-microsoft-engineering-100-oftringen-ag-yellowshark-ch-4376e87b": "AG"
+      },
+      "de": {
+        "system-engineer-microsoft-engineering-100-oftringen-ag-yellowshark-ch-4376e87b": "AG"
       }
     },
     "postalCode": "4665",
@@ -53195,7 +53236,10 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.yellowshark.com/job/sa068915",
-    "firstSeenAt": "2026-11-02T11:23:40.504Z"
+    "firstSeenAt": "2026-11-02T11:23:40.504Z",
+    "previousSlugs": [
+      "system-engineer-microsoft-engineering-100-oftringen-ag-yellowshark-ch"
+    ]
   },
   {
     "id": "yellowshark-7cdfe5835ff0",
@@ -81433,33 +81477,45 @@
     },
     "slugByLocale": {
       "it": "tecnico-plc-m-f-80-100-yellowshark-ag-zurich",
-      "en": "plc-technician-m-f-80-100-yellowshark-ag-zurich",
+      "en": "plc-technician-m-f-80-100-yellowshark-ag-zurich-3ec802ba",
       "de": "sps-techniker-m-w-80-100-zurich-zh-yellowshark-ch-36f6594e",
-      "fr": "technicien-plc-h-f-80-100-yellowshark-ag-zurich"
+      "fr": "technicien-plc-h-f-80-100-yellowshark-ag-zurich-a0be8e62"
     },
     "sector": "Altro",
     "expiredAt": "2026-11-17T09:54:23.271Z",
     "previousSlugs": [
-      "tecnico-plc-m-f-80-100-yellowshark-ag-zurich-zh",
       "plc-technician-m-f-80-100-yellowshark-ag-zurich-zh",
       "technicien-plc-h-f-80-100-yellowshark-ag-zurich-zh",
-      "sps-techniker-m-w-80-100-zurich-zh-yellowshark-ch"
+      "tecnico-plc-m-f-80-100-yellowshark-ag-zurich-zh",
+      "sps-techniker-m-w-80-100-zurich-zh-yellowshark-ch",
+      "tecnico-plc-m-f-80-100-yellowshark-ag-zurich-zh-2892a8d3",
+      "plc-technician-m-f-80-100-yellowshark-ag-zurich",
+      "technicien-plc-h-f-80-100-yellowshark-ag-zurich"
     ],
     "previousSlugsByLocale": {
       "it": [
         "sps-techniker-m-w-80-100-zurich-zh-yellowshark-ch-36f6594e",
+        "tecnico-plc-m-f-80-100-yellowshark-ag-zurich-zh-2892a8d3",
         "tecnico-plc-m-f-80-100-yellowshark-ag-zurich-zh",
         "sps-techniker-m-w-80-100-zurich-zh-yellowshark-ch"
       ],
       "en": [
         "sps-techniker-m-w-80-100-zurich-zh-yellowshark-ch-36f6594e",
         "plc-technician-m-f-80-100-yellowshark-ag-zurich-zh",
-        "sps-techniker-m-w-80-100-zurich-zh-yellowshark-ch"
+        "tecnico-plc-m-f-80-100-yellowshark-ag-zurich-zh-2892a8d3",
+        "sps-techniker-m-w-80-100-zurich-zh-yellowshark-ch",
+        "plc-technician-m-f-80-100-yellowshark-ag-zurich"
       ],
       "fr": [
         "sps-techniker-m-w-80-100-zurich-zh-yellowshark-ch-36f6594e",
         "technicien-plc-h-f-80-100-yellowshark-ag-zurich-zh",
-        "sps-techniker-m-w-80-100-zurich-zh-yellowshark-ch"
+        "tecnico-plc-m-f-80-100-yellowshark-ag-zurich-zh-2892a8d3",
+        "sps-techniker-m-w-80-100-zurich-zh-yellowshark-ch",
+        "technicien-plc-h-f-80-100-yellowshark-ag-zurich"
+      ],
+      "de": [
+        "tecnico-plc-m-f-80-100-yellowshark-ag-zurich-zh-2892a8d3",
+        "sps-techniker-m-w-80-100-zurich-zh-yellowshark-ch-36f6594e"
       ]
     },
     "postalCode": "8001",
@@ -81473,19 +81529,24 @@
     "canton": "ZH",
     "previousSlugCantonByLocale": {
       "it": {
-        "tecnico-plc-m-f-80-100-yellowshark-ag-zurich-zh": "ZH",
-        "sps-techniker-m-w-80-100-zurich-zh-yellowshark-ch-36f6594e": "ZH"
+        "sps-techniker-m-w-80-100-zurich-zh-yellowshark-ch-36f6594e": "ZH",
+        "tecnico-plc-m-f-80-100-yellowshark-ag-zurich-zh-2892a8d3": "ZH"
       },
       "en": {
         "plc-technician-m-f-80-100-yellowshark-ag-zurich-zh": "ZH",
-        "sps-techniker-m-w-80-100-zurich-zh-yellowshark-ch-36f6594e": "ZH"
+        "sps-techniker-m-w-80-100-zurich-zh-yellowshark-ch-36f6594e": "ZH",
+        "plc-technician-m-f-80-100-yellowshark-ag-zurich-3ec802ba": "ZH",
+        "tecnico-plc-m-f-80-100-yellowshark-ag-zurich-zh-2892a8d3": "ZH"
       },
       "fr": {
         "technicien-plc-h-f-80-100-yellowshark-ag-zurich-zh": "ZH",
-        "sps-techniker-m-w-80-100-zurich-zh-yellowshark-ch-36f6594e": "ZH"
+        "sps-techniker-m-w-80-100-zurich-zh-yellowshark-ch-36f6594e": "ZH",
+        "technicien-plc-h-f-80-100-yellowshark-ag-zurich-a0be8e62": "ZH",
+        "tecnico-plc-m-f-80-100-yellowshark-ag-zurich-zh-2892a8d3": "ZH"
       },
       "de": {
-        "sps-techniker-m-w-80-100-zurich-zh-yellowshark-ch-36f6594e": "ZH"
+        "sps-techniker-m-w-80-100-zurich-zh-yellowshark-ch-36f6594e": "ZH",
+        "tecnico-plc-m-f-80-100-yellowshark-ag-zurich-zh-2892a8d3": "ZH"
       }
     }
   },
