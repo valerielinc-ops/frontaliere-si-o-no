@@ -1,7 +1,7 @@
 {
   "crawlerKey": "google-switzerland",
-  "assembledAt": "2026-12-24T09:02:48.716Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-24T21:04:08.283Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
       "id": "google-switzerland-b8637a5f17a0",
@@ -34,7 +34,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/124361935872238278-data-cloud-sales-specialist-dach",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:02:44.525Z",
+      "crawledAt": "2026-12-24T21:03:57.501Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -83,7 +83,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-17T09:02:44.525Z",
+      "validThrough": "2027-02-16T21:03:57.501Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/105458081579573958-software-engineer-iii-aiml-dsphtp-optimisation",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:02:43.833Z",
+      "crawledAt": "2026-12-24T21:03:56.776Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -162,7 +162,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:02:43.833Z",
+      "validThrough": "2027-01-23T21:03:56.776Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -196,7 +196,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/128322866381759174-software-engineer-iii-cloud-security",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:02:43.116Z",
+      "crawledAt": "2026-12-24T21:03:56.074Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -241,15 +241,15 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T09:02:43.116Z",
+      "validThrough": "2027-02-25T21:03:56.074Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "google-switzerland-32b310901c84",
       "slug": "staff-security-ingegnere-security-ricerca-google-switzerland-zurich",
       "slugByLocale": {
-        "en": "staff-security-engineer-security-research-google-switzerland-zurich",
         "it": "staff-security-ingegnere-security-ricerca-google-switzerland-zurich",
+        "en": "staff-security-engineer-security-research-google-switzerland-zurich",
         "de": "staff-security-engineer-security-research-google-switzerland-zurich",
         "fr": "staff-security-engineer-security-research-google-switzerland-zurich"
       },
@@ -258,15 +258,15 @@
       "companyDomain": "google.com",
       "title": "Staff Security Engineer, Security Research",
       "titleByLocale": {
-        "en": "Staff Security Engineer, Security Research",
         "it": "Staff Security Ingegnere, Security Ricerca",
+        "en": "Staff Security Engineer, Security Research",
         "de": "Staff Security Ingenieur, Security Forschung",
         "fr": "Staff Security Ingénieur, Security Recherche"
       },
       "description": "In most instances, this position requires in-person interviews as part of the hiring process.\n\nMinimum qualifications:\n\n• Bachelor's degree or equivalent practical experience.\n\n• 8 years of experience with security engineering, computer and network security and security protocols.\n\n• 8 years of experience with security assessments or security design reviews or threat modeling.\n\n• 8 years of coding experience in one or more general purpose languages.\n\n• Experience in cyber threat engineering (e.g., vulnerability research, exploit development, reverse engineering, malware analysis, threat modeling, code-level security auditing).\n\n• Experience with the technical iOS platform.\n\nPreferred qualifications:\n\n• Experience in one or more vulnerability research security fields.\n\n• Experience publishing security research.\n\n• Experience communicating technical security concepts to multiple audiences.\n\n• Experience in offensive security (e.g., Red Teaming, Penetration Testing, Adversary Simulation).\n\n• Experience in identifying emerging threats and vulnerabilities.\n\nAbout the job\nOur Security team works to create and maintain the safest operating environment for Google's users and developers. Security Engineers work with network equipment and actively monitor our systems for attacks and intrusions. In this role, you will also work with software engineers to proactively identify and fix security flaws and vulnerabilities.\n\nOur Security team works to create and maintain the safest operating environment for Google's users and developers. We build tooling to scale security research, and create new methodologies for discovering high impact security vulnerabilities. We also use in-house exploit development to provide relevant and actionable guidance for long-term defenses and mitigations, and engage in non-technical work such as driving improvements to industry security processes and best practices.\n\nAs a Security Engineer, you will help protect network boundaries, keep computer systems and network devices hardened against attacks and provide security services to protect highly sensitive data like passwords and customer information. You will work directly with network equipment and actively monitor our systems for attacks and intrusions. You will also work with software engineers to proactively identify and fix security flaws and vulnerabilities. You will use your industry experience to own and drive the resolution of complex security incidents, policy questions and technical security issues.\n\nResponsibilities\n\n• Conduct vulnerability research and exploit development, specifically in iOS, MacOS and XNU.\n\n• Work with other security engineers on the analysis of, and response to vulnerabilities reported by other parties.\n\n• Create tools and infrastructure that enables the team to scale up our research efforts.\n\n• Engage the wider defensive community by publishing your results.\n\n• Identify security issues and implement and design security controls, tools, and services to improve security systems and processes.",
       "descriptionByLocale": {
-        "en": "In most instances, this position requires in-person interviews as part of the hiring process.\n\nMinimum qualifications:\n\n• Bachelor's degree or equivalent practical experience.\n\n• 8 years of experience with security engineering, computer and network security and security protocols.\n\n• 8 years of experience with security assessments or security design reviews or threat modeling.\n\n• 8 years of coding experience in one or more general purpose languages.\n\n• Experience in cyber threat engineering (e.g., vulnerability research, exploit development, reverse engineering, malware analysis, threat modeling, code-level security auditing).\n\n• Experience with the technical iOS platform.\n\nPreferred qualifications:\n\n• Experience in one or more vulnerability research security fields.\n\n• Experience publishing security research.\n\n• Experience communicating technical security concepts to multiple audiences.\n\n• Experience in offensive security (e.g., Red Teaming, Penetration Testing, Adversary Simulation).\n\n• Experience in identifying emerging threats and vulnerabilities.\n\nAbout the job\nOur Security team works to create and maintain the safest operating environment for Google's users and developers. Security Engineers work with network equipment and actively monitor our systems for attacks and intrusions. In this role, you will also work with software engineers to proactively identify and fix security flaws and vulnerabilities.\n\nOur Security team works to create and maintain the safest operating environment for Google's users and developers. We build tooling to scale security research, and create new methodologies for discovering high impact security vulnerabilities. We also use in-house exploit development to provide relevant and actionable guidance for long-term defenses and mitigations, and engage in non-technical work such as driving improvements to industry security processes and best practices.\n\nAs a Security Engineer, you will help protect network boundaries, keep computer systems and network devices hardened against attacks and provide security services to protect highly sensitive data like passwords and customer information. You will work directly with network equipment and actively monitor our systems for attacks and intrusions. You will also work with software engineers to proactively identify and fix security flaws and vulnerabilities. You will use your industry experience to own and drive the resolution of complex security incidents, policy questions and technical security issues.\n\nResponsibilities\n\n• Conduct vulnerability research and exploit development, specifically in iOS, MacOS and XNU.\n\n• Work with other security engineers on the analysis of, and response to vulnerabilities reported by other parties.\n\n• Create tools and infrastructure that enables the team to scale up our research efforts.\n\n• Engage the wider defensive community by publishing your results.\n\n• Identify security issues and implement and design security controls, tools, and services to improve security systems and processes.",
         "it": "Nella maggior parte dei casi, questa posizione richiede interviste in persona come parte del processo di assunzione.\n\nTitolo minimo:\n\n• Corso di laurea o esperienza pratica equivalente.\n\n• 8 anni di esperienza con i protocolli di sicurezza, sicurezza informatica e di rete e sicurezza.\n\n• 8 anni di esperienza con le valutazioni di sicurezza o le recensioni di progettazione di sicurezza o la modellazione di minacce.\n\n• 8 anni di esperienza di codifica in una o più lingue di scopo generale.\n\n• Esperienza in ingegneria delle minacce informatiche (ad esempio, ricerca di vulnerabilità, sviluppo di exploit, reverse engineering, analisi malware, modellazione di minacce, controllo di sicurezza di livello di codice).\n\n• Esperienza con la piattaforma tecnica iOS.\n\nQualifiche preferenziali:\n\n• Esperienza in uno o più settori di sicurezza della ricerca di vulnerabilità.\n\n• Sperimentare la ricerca sulla sicurezza.\n\n• Prova a comunicare concetti di sicurezza tecnica a più pubblico.\n\n• Esperienza nella sicurezza offensiva (ad esempio, Red Teaming, Penetration Testing, Simulazione avversaria).\n\n• Esperienza nell'identificazione di minacce e vulnerabilità emergenti.\n\nRiguardo al lavoro\nIl nostro team di sicurezza lavora per creare e mantenere l'ambiente operativo più sicuro per gli utenti e gli sviluppatori di Google. Gli ingegneri di sicurezza lavorano con apparecchiature di rete e monitorano attivamente i nostri sistemi per attacchi e intrusioni. In questo ruolo, lavorerai anche con gli ingegneri del software per identificare proattivamente e correggere i difetti di sicurezza e le vulnerabilità.\n\nIl nostro team di sicurezza lavora per creare e mantenere l'ambiente operativo più sicuro per gli utenti e gli sviluppatori di Google. Costruiamo lo strumento per scalare la ricerca di sicurezza e creare nuove metodologie per scoprire vulnerabilità di sicurezza ad alto impatto. Utilizziamo anche lo sviluppo di exploit in-house per fornire una guida rilevante e fattibile per le difese e le mitigazioni a lungo termine, e impegnarsi in lavori non tecnici come la guida di miglioramenti ai processi di sicurezza del settore e le migliori pratiche.\n\nCome Ingegnere di Sicurezza, aiuterete a proteggere i confini della rete, mantenere i sistemi informatici e i dispositivi di rete induriti dagli attacchi e fornire servizi di sicurezza per proteggere i dati altamente sensibili come password e informazioni dei clienti. Potrai lavorare direttamente con le apparecchiature di rete e monitorare attivamente i nostri sistemi per attacchi e intrusioni. Potrai anche lavorare con gli ingegneri del software per identificare proattivamente e correggere i difetti di sicurezza e le vulnerabilità. Userai la tua esperienza nel settore per possedere e guidare la risoluzione di complessi incidenti di sicurezza, questioni politiche e problemi di sicurezza tecnica.\n\nresponsabilità\n\n• Condurre la ricerca di vulnerabilità e lo sviluppo di exploit, specificamente in iOS, MacOS e XNU.\n\n• Lavorare con altri ingegneri di sicurezza sull'analisi e sulla risposta alle vulnerabilità segnalate da altre parti.\n\n• Crea strumenti e infrastrutture che permettono al team di ampliare i nostri sforzi di ricerca.\n\n• Coinvolgi la più ampia comunità difensiva pubblicando i tuoi risultati.\n\n• Identificare problemi di sicurezza e implementare e progettare controlli di sicurezza, strumenti e servizi per migliorare sistemi e processi di sicurezza.",
+        "en": "In most instances, this position requires in-person interviews as part of the hiring process.\n\nMinimum qualifications:\n\n• Bachelor's degree or equivalent practical experience.\n\n• 8 years of experience with security engineering, computer and network security and security protocols.\n\n• 8 years of experience with security assessments or security design reviews or threat modeling.\n\n• 8 years of coding experience in one or more general purpose languages.\n\n• Experience in cyber threat engineering (e.g., vulnerability research, exploit development, reverse engineering, malware analysis, threat modeling, code-level security auditing).\n\n• Experience with the technical iOS platform.\n\nPreferred qualifications:\n\n• Experience in one or more vulnerability research security fields.\n\n• Experience publishing security research.\n\n• Experience communicating technical security concepts to multiple audiences.\n\n• Experience in offensive security (e.g., Red Teaming, Penetration Testing, Adversary Simulation).\n\n• Experience in identifying emerging threats and vulnerabilities.\n\nAbout the job\nOur Security team works to create and maintain the safest operating environment for Google's users and developers. Security Engineers work with network equipment and actively monitor our systems for attacks and intrusions. In this role, you will also work with software engineers to proactively identify and fix security flaws and vulnerabilities.\n\nOur Security team works to create and maintain the safest operating environment for Google's users and developers. We build tooling to scale security research, and create new methodologies for discovering high impact security vulnerabilities. We also use in-house exploit development to provide relevant and actionable guidance for long-term defenses and mitigations, and engage in non-technical work such as driving improvements to industry security processes and best practices.\n\nAs a Security Engineer, you will help protect network boundaries, keep computer systems and network devices hardened against attacks and provide security services to protect highly sensitive data like passwords and customer information. You will work directly with network equipment and actively monitor our systems for attacks and intrusions. You will also work with software engineers to proactively identify and fix security flaws and vulnerabilities. You will use your industry experience to own and drive the resolution of complex security incidents, policy questions and technical security issues.\n\nResponsibilities\n\n• Conduct vulnerability research and exploit development, specifically in iOS, MacOS and XNU.\n\n• Work with other security engineers on the analysis of, and response to vulnerabilities reported by other parties.\n\n• Create tools and infrastructure that enables the team to scale up our research efforts.\n\n• Engage the wider defensive community by publishing your results.\n\n• Identify security issues and implement and design security controls, tools, and services to improve security systems and processes.",
         "de": "In den meisten Fällen erfordert diese Position persönliche Interviews als Teil des Einstellungsprozesses.\n\nMindestqualifikationen:\n\n• Bachelor-Abschluss oder gleichwertige praktische Erfahrung.\n\n• 8 Jahre Erfahrung mit Security Engineering, Computer- und Netzwerksicherheit und Sicherheitsprotokollen.\n\n• 8 Jahre Erfahrung mit Security Assessments oder Security Design Reviews oder Threat Modeling.\n\n• 8 Jahre Programmiererfahrung in einer oder mehreren Allzwecksprachen.\n\n• Erfahrung im Cyber Threat Engineering (z. B. Schwachstellenforschung, Exploit-Entwicklung, Reverse Engineering, Malware-Analyse, Bedrohungsmodellierung, Code-Level Security Auditing).\n\n• Erfahrung mit der technischen iOS-Plattform.\n\nBevorzugte Qualifikationen:\n\n• Erfahrung in einem oder mehreren Sicherheitsbereichen der Vulnerabilitätsforschung.\n\n• Erfahrung mit der Veröffentlichung von Sicherheitsforschung.\n\n• Erleben Sie die Kommunikation technischer Sicherheitskonzepte für mehrere Zielgruppen.\n\n• Erfahrung in offensiver Sicherheit (z.B. Red Teaming, Penetration Testing, Adversary Simulation).\n\n• Erfahrung in der Identifizierung neuer Bedrohungen und Schwachstellen.\n\nÜber den Job\nUnser Sicherheitsteam arbeitet daran, die sicherste Betriebsumgebung für Benutzer und Entwickler von Google zu schaffen und zu pflegen. Security Engineers arbeiten mit Netzwerkausrüstung und überwachen unsere Systeme aktiv auf Angriffe und Eindringlinge. In dieser Rolle arbeiten Sie auch mit Software-Ingenieuren zusammen, um Sicherheitslücken und Schwachstellen proaktiv zu identifizieren und zu beheben.\n\nUnser Sicherheitsteam arbeitet daran, die sicherste Betriebsumgebung für Benutzer und Entwickler von Google zu schaffen und zu pflegen. Wir entwickeln Tools, um die Sicherheitsforschung zu skalieren und neue Methoden zur Erkennung von Sicherheitslücken mit hoher Auswirkung zu entwickeln. Wir verwenden auch interne Exploit-Entwicklung, um relevante und umsetzbare Leitlinien für langfristige Abwehr- und Minderungsmaßnahmen bereitzustellen, und nehmen nicht-technische Arbeiten vor, wie z. B. Verbesserungen von Sicherheitsprozessen und Best Practices in der Industrie.\n\nAls Security Engineer helfen Sie dabei, Netzwerkgrenzen zu schützen, Computersysteme und Netzwerkgeräte vor Angriffen zu schützen und Sicherheitsdienste bereitzustellen, um hochsensible Daten wie Passwörter und Kundeninformationen zu schützen. Sie arbeiten direkt mit Netzwerkgeräten und überwachen unsere Systeme aktiv auf Angriffe und Eindringlinge. Sie arbeiten auch mit Software-Ingenieuren zusammen, um Sicherheitslücken und Schwachstellen proaktiv zu identifizieren und zu beheben. Sie werden Ihre Branchenerfahrung nutzen, um komplexe Sicherheitsvorfälle, politische Fragen und technische Sicherheitsprobleme zu besitzen und zu lösen.\n\nZuständigkeiten\n\n• Führen Sie Schwachstellenforschung und Exploit-Entwicklung durch, insbesondere in iOS, MacOS und XNU.\n\n• Arbeiten Sie mit anderen Sicherheitsingenieuren an der Analyse und Reaktion auf Schwachstellen, die von anderen Parteien gemeldet werden.\n\n• Erstellen Sie Tools und Infrastrukturen, die es dem Team ermöglichen, unsere Forschungsbemühungen zu erweitern.\n\n• Engagieren Sie die breitere defensive Community, indem Sie Ihre Ergebnisse veröffentlichen.\n\n• Identifizieren Sie Sicherheitsprobleme und implementieren und entwerfen Sie Sicherheitskontrollen, Tools und Dienste, um Sicherheitssysteme und -prozesse zu verbessern.",
         "fr": "Dans la plupart des cas, ce poste exige des entrevues en personne dans le cadre du processus d'embauche.\n\nTitres minimums:\n\n• Baccalauréat ou expérience pratique équivalente.\n\n• 8 ans d'expérience en ingénierie de sécurité, sécurité informatique et réseau et protocoles de sécurité.\n\n• 8 ans d'expérience dans les évaluations de sécurité, les examens de conception de sécurité ou la modélisation des menaces.\n\n• 8 ans d'expérience en codage dans une ou plusieurs langues générales.\n\n• Expérience en ingénierie de la cybermenace (p. ex., recherche sur la vulnérabilité, exploitation du développement, ingénierie inverse, analyse de logiciels malveillants, modélisation de la menace, vérification de sécurité au niveau du code).\n\n• Expérience avec la plateforme technique iOS.\n\nQualifications privilégiées:\n\n• Expérience dans un ou plusieurs domaines de recherche sur la sécurité.\n\n• Expérience de la recherche sur la sécurité de l'édition.\n\n• Expérience de la communication des concepts de sécurité technique à plusieurs publics.\n\n• Expérience en matière de sécurité offensive (p. ex. équipe rouge, essai de pénétration, simulation de l'adversaire).\n\n• Expérience de l'identification des menaces et des vulnérabilités émergentes.\n\nSur le travail\nNotre équipe de sécurité travaille à créer et maintenir l'environnement d'exploitation le plus sûr pour les utilisateurs et les développeurs de Google. Les ingénieurs de sécurité travaillent avec des équipements réseau et surveillent activement nos systèmes pour les attaques et les intrusions. Dans ce rôle, vous travaillerez également avec les ingénieurs logiciels pour identifier et corriger proactivement les failles et les vulnérabilités de sécurité.\n\nNotre équipe de sécurité travaille à créer et maintenir l'environnement d'exploitation le plus sûr pour les utilisateurs et les développeurs de Google. Nous construisons des outils pour élargir la recherche sur la sécurité et créer de nouvelles méthodologies pour découvrir les vulnérabilités à haut impact sur la sécurité. Nous utilisons également le développement d'exploitation interne pour fournir des conseils pertinents et réalisables pour les défenses et les mesures d'atténuation à long terme, et nous engageons dans des travaux non techniques tels que l'amélioration des processus de sécurité de l'industrie et les meilleures pratiques.\n\nEn tant qu'ingénieur en sécurité, vous aiderez à protéger les frontières du réseau, à maintenir les systèmes informatiques et les dispositifs réseau endurcis contre les attaques et à fournir des services de sécurité pour protéger les données hautement sensibles comme les mots de passe et les informations client. Vous travaillerez directement avec des équipements réseau et surveillerez activement nos systèmes pour les attaques et les intrusions. Vous travaillerez également avec les ingénieurs logiciels pour identifier et corriger les failles et les vulnérabilités de sécurité. Vous utiliserez votre expérience de l'industrie pour posséder et diriger la résolution d'incidents de sécurité complexes, de questions de politique et de questions de sécurité technique.\n\nResponsabilités\n\n• Mener des recherches sur la vulnérabilité et exploiter le développement, en particulier dans iOS, MacOS et XNU.\n\n• Collaborer avec d'autres ingénieurs de sécurité à l'analyse des vulnérabilités signalées par d'autres parties et à la réponse à ces vulnérabilités.\n\n• Créer des outils et une infrastructure qui permettent à l'équipe d'intensifier ses efforts de recherche.\n\n• Faites participer la communauté défensive en publiant vos résultats.\n\n• Identifier les problèmes de sécurité et mettre en oeuvre et concevoir des contrôles, des outils et des services de sécurité pour améliorer les systèmes et les processus de sécurité."
       },
@@ -275,7 +275,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/110286485155914438-staff-security-engineer-security-research",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:02:42.413Z",
+      "crawledAt": "2026-12-24T21:03:55.264Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -308,10 +308,18 @@
           "8 years of experience with security engineering, computer and network security and security protocols.",
           "8 years of experience with security assessments or security design reviews or threat modeling.",
           "8 years of coding experience in one or more general purpose languages.",
-          "Experience in cyber threat engineering (e.g., vulnerability research, exploit development, reverse engineering, malware analysis, threat modeling, code-level security auditing).",
           "Experience with the technical iOS platform."
         ]
       },
+      "previousSlugsByLocale": {
+        "it": [
+          "staff-security-engineer-security-research-google-switzerland-zurich"
+        ]
+      },
+      "previousSlugs": [
+        "staff-security-engineer-security-research-google-switzerland-zurich"
+      ],
+      "firstSeenAt": "2026-12-24T09:02:42.413Z",
       "salaryMin": 79000,
       "salaryMax": 116000,
       "salarySource": "estimated",
@@ -326,14 +334,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-24T09:02:42.413Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T09:02:42.413Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "staff-security-engineer-security-research-google-switzerland-zurich"
-        ]
-      }
+      "validThrough": "2027-03-24T21:03:55.264Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "google-switzerland-03a053d03b65",
@@ -366,7 +368,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/135467478980403910-software-engineer-iii-site-reliability-engineering-compute-infrastructure",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:02:41.689Z",
+      "crawledAt": "2026-12-24T21:03:54.563Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -424,7 +426,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T09:02:41.689Z",
+      "validThrough": "2027-03-02T21:03:54.563Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -458,7 +460,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/139353118713225926-senior-software-engineer-deepmind",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:02:40.961Z",
+      "crawledAt": "2026-12-24T21:03:53.671Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -504,7 +506,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T09:02:40.961Z",
+      "validThrough": "2027-03-04T21:03:53.671Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -538,7 +540,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/79120614391980742-senior-software-engineer-search-ads-in-ai-experiences",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:02:40.224Z",
+      "crawledAt": "2026-12-24T21:03:52.989Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -586,7 +588,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T09:02:40.224Z",
+      "validThrough": "2027-02-24T21:03:52.989Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -620,7 +622,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/73859623051764422-software-engineer-iii-xla-gpu-aiml",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:02:39.500Z",
+      "crawledAt": "2026-12-24T21:03:52.291Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -667,7 +669,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-26T09:02:39.500Z",
+      "validThrough": "2027-02-26T21:03:52.291Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -701,7 +703,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/142582934119817926-engineering-analyst-egregious-harms",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:02:38.756Z",
+      "crawledAt": "2026-12-24T21:03:51.421Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -757,7 +759,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T09:02:38.756Z",
+      "validThrough": "2027-03-04T21:03:51.421Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -791,7 +793,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/93645106086585030-software-engineer-iii-lens-core-quality",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:02:38.015Z",
+      "crawledAt": "2026-12-24T21:03:50.655Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -847,7 +849,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T09:02:38.015Z",
+      "validThrough": "2027-03-18T21:03:50.655Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -881,7 +883,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/141613706029998790-senior-research-scientist-agentic-and-spatial-gemini-experiences-on-android-xr-devices",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:02:37.306Z",
+      "crawledAt": "2026-12-24T21:03:49.934Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -946,7 +948,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T09:02:37.306Z",
+      "validThrough": "2027-03-09T21:03:49.934Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -980,7 +982,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/75618681668674246-senior-staff-software-engineer-full-stack-google-ads",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:02:36.580Z",
+      "crawledAt": "2026-12-24T21:03:49.213Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -1030,7 +1032,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T09:02:36.580Z",
+      "validThrough": "2027-03-08T21:03:49.213Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1064,7 +1066,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/79361738150945478-technical-program-manager-gemma-deepmind",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:02:35.851Z",
+      "crawledAt": "2026-12-24T21:03:48.500Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -1121,7 +1123,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T09:02:35.851Z",
+      "validThrough": "2027-02-10T21:03:48.500Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1155,7 +1157,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/116974862706057926-software-engineer-proof-and-verification-engineer",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:02:35.117Z",
+      "crawledAt": "2026-12-24T21:03:47.788Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -1205,7 +1207,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T09:02:35.117Z",
+      "validThrough": "2027-02-09T21:03:47.788Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1239,7 +1241,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/95428694335464134-software-engineer-iii-geo-routing",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:02:34.391Z",
+      "crawledAt": "2026-12-24T21:03:47.086Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -1282,7 +1284,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T09:02:34.391Z",
+      "validThrough": "2027-03-02T21:03:47.086Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1316,7 +1318,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/141554418301444806-software-engineer-iii-site-reliability-engineering",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:02:33.652Z",
+      "crawledAt": "2026-12-24T21:03:46.378Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -1360,7 +1362,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T09:02:33.652Z",
+      "validThrough": "2027-03-18T21:03:46.378Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1394,7 +1396,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/137213078243549894-software-engineer-iii-kernel-security",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:02:32.946Z",
+      "crawledAt": "2026-12-24T21:03:45.629Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -1439,7 +1441,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T09:02:32.946Z",
+      "validThrough": "2027-03-18T21:03:45.629Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1473,7 +1475,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/130010967843971782-software-engineer-iii-search-ads-ai-experience",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:02:32.235Z",
+      "crawledAt": "2026-12-24T21:03:44.908Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -1518,7 +1520,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T09:02:32.235Z",
+      "validThrough": "2027-03-22T21:03:44.908Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1552,7 +1554,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/85200856785265350-security-engineering-manager-detection-and-response",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:02:31.476Z",
+      "crawledAt": "2026-12-24T21:03:44.197Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -1617,7 +1619,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T09:02:31.476Z",
+      "validThrough": "2027-03-18T21:03:44.197Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1651,7 +1653,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/103264171751023302-software-engineer-iii-security-and-privacy",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:02:30.791Z",
+      "crawledAt": "2026-12-24T21:03:43.455Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -1696,7 +1698,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T09:02:30.791Z",
+      "validThrough": "2027-02-24T21:03:43.455Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1730,7 +1732,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/86733690079453894-student-researcher-2027",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:02:30.075Z",
+      "crawledAt": "2026-12-24T21:03:42.773Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -1783,7 +1785,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:02:30.075Z",
+      "validThrough": "2027-01-23T21:03:42.773Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1817,7 +1819,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/95668237546463942-software-engineer-iii-search-content-identity",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:02:29.350Z",
+      "crawledAt": "2026-12-24T21:03:42.052Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -1865,7 +1867,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T09:02:29.350Z",
+      "validThrough": "2027-03-18T21:03:42.052Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1899,7 +1901,7 @@
       "url": "https://www.google.com/about/careers/applications/jobs/results/113799905842995910-applied-ml-graph-neural-network-research-software-engineer",
       "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:02:28.643Z",
+      "crawledAt": "2026-12-24T21:03:41.317Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Brandschenkestrasse 110",
@@ -1951,271 +1953,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T09:02:28.643Z",
+      "validThrough": "2027-01-23T21:03:41.317Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "google-switzerland-e401602e0073",
-      "slug": "senior-forward-deployed-engineer-genai-google-cloud-google-switzerland-zurich",
-      "slugByLocale": {
-        "it": "senior-forward-deployed-engineer-genai-google-cloud-google-switzerland-zurich",
-        "en": "senior-forward-deployed-engineer-genai-google-cloud-google-switzerland-zurich",
-        "de": "senior-forward-deployed-engineer-genai-google-cloud-google-switzerland-zurich",
-        "fr": "senior-forward-deployed-engineer-genai-google-cloud-google-switzerland-zurich"
-      },
-      "company": "Google Switzerland",
-      "companyKey": "google-switzerland",
-      "companyDomain": "google.com",
-      "title": "Senior Forward Deployed Engineer, GenAI, Google Cloud",
-      "titleByLocale": {
-        "it": "Senior Forward Deployed Ingegnere, GenAI, Google Cloud",
-        "en": "Senior Forward Deployed Engineer, GenAI, Google Cloud",
-        "de": "Senior Forward Deployed Ingenieur, GenAI, Google Cloud",
-        "fr": "Senior Forward Deployed Ingénieur, GenAI, Google Cloud"
-      },
-      "description": "In most instances, this position requires in-person interviews as part of the hiring process.\n\nMinimum qualifications:\n\n• Bachelor’s degree in Engineering, Computer Science, a related field, or equivalent practical experience.\n\n• 5 years of experience building and shipping production-grade AI-driven solutions to external or internal customers using Python, TypeScript or comparable languages.\n\n• Experience leading technical discovery sessions with business stakeholders and engineering teams to define AI and hardware infrastructure requirements.\n\n• Experience designing and building AI systems on cloud platforms (e.g., Google Cloud Platform (GCP)).\n\n• Experience building pipelines for structured, unstructured data, incorporating vector databases and retrieval-augmented generation Retrieval-Augmented Generation (RAG)-like architectures to power enterprise-grade AI solutions.\n\nPreferred qualifications:\n\n• Master’s degree or PhD in AI, Computer Science, or a related technical field.\n\n• Experience implementing multi-agent systems using frameworks (e.g., LangGraph, CrewAI, or Google’s Agent Development Kit (ADK)) and patterns like ReAct, self-reflection, and hierarchical delegation.\n\n• Knowledge of large language model native metrics (tokens/sec, cost-per-request) and techniques for optimizing state management and granular tracing.\n\nAbout the job\n As a Senior GenAI Forward Deployed Engineer at Google Cloud, you will be an embedded builder bridging the gap between frontier AI products and production-grade reality for our customers. You will function as a builder-consultant, moving beyond high-level architecture to code, debug, and jointly ship bespoke agentic solutions directly within the customer’s environment.\n In this role, you will manage blockers to production including solving the integration complexities, data readiness issues, and state-management issues that prevent AI from reaching enterprise-grade maturity. By embedding with accounts, you will serve a dual purpose: providing white-glove deployment of AI systems and acting as a critical feedback loop, transforming real-world field insights into Google Cloud’s future product roadmap.\n It's an exciting time to join Google Cloud’s Go-To-Market team, leading the AI revolution for businesses worldwide. You’ll excel by leveraging Google's brand credibility—a legacy built on inventing foundational technologies and proven at scale. We’ll provide you with the world's most advanced AI portfolio, including frontier Gemini models, and the complete Vertex AI platform, helping you to solve business problems. We’re a collaborative culture providing direct access to DeepMind's engineering and research minds, empowering you to solve customer challenges. Join us to be the catalyst for our mission, drive customer success, and define the new cloud era—the market is yours.\n\nResponsibilities\n\n• Serve as the lead developer for AI applications, transitioning from rapid prototypes to production-grade agentic workflows (e.g., multi-agent systems, model context protocol servers) that drive measurable return on investment.\n\n• Architect and code the connective tissue between Google’s AI products and customer's live infrastructure, including APIs, legacy data silos, and security perimeters.\n\n• Build high-performance evaluation pipelines and observability frameworks to ensure agentic systems meet rigorous requirements for accuracy, safety, and latency.\n\n• Identify repeatable field patterns and technical friction points in Google’s AI stack, converting them into reusable modules or product feature requests for engineering teams.\n\n• Drive engineering excellence by mentoring talent, co-building with customer teams, and influencing cross-functional strategies to uplevel organizational technical capabilities.",
-      "descriptionByLocale": {
-        "it": "Nella maggior parte dei casi, questa posizione richiede interviste in persona come parte del processo di assunzione.\n\nTitolo minimo:\n\n• Laurea in Ingegneria, Informatica, un campo correlato, o equivalente esperienza pratica.\n\n• 5 anni di esperienza costruzione e spedizione di produzione-grade AI-driven soluzioni a clienti esterni o interni utilizzando Python, TypeScript o lingue comparabili.\n\n• Esperienza di sessioni di scoperta tecnica leader con gli stakeholder aziendali e i team di ingegneria per definire i requisiti di infrastruttura AI e hardware.\n\n• Scopri la progettazione e la costruzione di sistemi AI su piattaforme cloud (ad esempio Google Cloud Platform (GCP)).\n\n• Condutture costruttive per dati strutturati e non strutturati, che incorporano database vettoriali e architetture di tipo Retrieval-Augmented Generation (RAG) per alimentare soluzioni AI di livello enterprise.\n\nPreferiti:\n\n• Laurea magistrale o dottorato in AI, Informatica, o un campo tecnico correlato.\n\n• Esperienza nell'implementazione di sistemi multi-agenti utilizzando framework (ad esempio, LangGraph, CrewAI, o l'Agente Development Kit di Google (ADK)) e modelli come ReAct, auto-riflessione e delegazione gerarchica.\n\n• Conoscenza delle metriche native del modello di lingua grande (tokens/sec, cost-per-request) e tecniche per ottimizzare la gestione dello stato e il tracciamento granulare.\n\nRiguardo al lavoro\nIn qualità di Senior GenAI Forward Deployed Engineer presso Google Cloud, sarai un costruttore incorporato che corrode il divario tra i prodotti AI di frontiera e la realtà di produzione per i nostri clienti. Potrai funzionare come un costruttore-consulente, spostando oltre l'architettura di alto livello al codice, al debug, e congiuntamente nave bespoke soluzioni agentic direttamente all'interno dell'ambiente del cliente.\nIn questo ruolo, gestirete i bloccanti alla produzione, tra cui risolvere le complessità di integrazione, problemi di disponibilità dei dati e problemi di gestione dello stato che impediscono all'IA di raggiungere la maturità di livello enterprise. Incorporando i conti, servirai un duplice scopo: fornire la distribuzione di sistemi AI in bianco-glove e agire come un loop di feedback critico, trasformando le intuizioni sul campo del mondo reale nella futura roadmap di prodotto di Google Cloud.\nE 'un momento emozionante per unire il team Go-To-Market di Google Cloud, leader la rivoluzione AI per le imprese in tutto il mondo. Potrai eccellere sfruttando la credibilità del marchio di Google, un'eredità costruita sull'invenzione delle tecnologie di base e provata in scala. Vi forniremo il portafoglio AI più avanzato al mondo, compresi i modelli di frontiera Gemini, e la piattaforma completa Vertex AI, aiutandovi a risolvere i problemi aziendali. Siamo una cultura collaborativa che offre accesso diretto alle menti ingegneristiche e di ricerca di DeepMind, consentendoti di risolvere le sfide dei clienti. Unisciti a noi per essere il catalizzatore per la nostra missione, guidare il successo del cliente e definire la nuova era cloud - il mercato è tuo.\n\nresponsabilità\n\n• Servire come sviluppatore principale per applicazioni AI, passando da prototipi rapidi ai flussi di lavoro agentici di qualità di produzione (ad esempio, sistemi multi-agenti, server di protocollo di contesto modello) che guidano il ritorno misurabile sugli investimenti.\n\n• Architetto e codifica il tessuto connettivo tra i prodotti AI di Google e l'infrastruttura live del cliente, tra cui API, data silos legacy e perimetro di sicurezza.\n\n• Costruire condotte di valutazione ad alte prestazioni e quadri di osservabilità per garantire che i sistemi agentici soddisfino requisiti rigorosi per l'accuratezza, la sicurezza e la latenza.\n\n• Identificare modelli di campo ripetibili e punti di attrito tecnico nello stack AI di Google, convertirli in moduli riutilizzabili o richieste di funzionalità di prodotto per team di ingegneria.\n\n• Guidare l'eccellenza ingegneristica da mentoring talento, co-costruire con i team dei clienti, e influenzare le strategie interfunzionali per migliorare le capacità tecniche organizzative.",
-        "en": "In most instances, this position requires in-person interviews as part of the hiring process.\n\nMinimum qualifications:\n\n• Bachelor’s degree in Engineering, Computer Science, a related field, or equivalent practical experience.\n\n• 5 years of experience building and shipping production-grade AI-driven solutions to external or internal customers using Python, TypeScript or comparable languages.\n\n• Experience leading technical discovery sessions with business stakeholders and engineering teams to define AI and hardware infrastructure requirements.\n\n• Experience designing and building AI systems on cloud platforms (e.g., Google Cloud Platform (GCP)).\n\n• Experience building pipelines for structured, unstructured data, incorporating vector databases and retrieval-augmented generation Retrieval-Augmented Generation (RAG)-like architectures to power enterprise-grade AI solutions.\n\nPreferred qualifications:\n\n• Master’s degree or PhD in AI, Computer Science, or a related technical field.\n\n• Experience implementing multi-agent systems using frameworks (e.g., LangGraph, CrewAI, or Google’s Agent Development Kit (ADK)) and patterns like ReAct, self-reflection, and hierarchical delegation.\n\n• Knowledge of large language model native metrics (tokens/sec, cost-per-request) and techniques for optimizing state management and granular tracing.\n\nAbout the job\nAs a Senior GenAI Forward Deployed Engineer at Google Cloud, you will be an embedded builder bridging the gap between frontier AI products and production-grade reality for our customers. You will function as a builder-consultant, moving beyond high-level architecture to code, debug, and jointly ship bespoke agentic solutions directly within the customer’s environment.\nIn this role, you will manage blockers to production including solving the integration complexities, data readiness issues, and state-management issues that prevent AI from reaching enterprise-grade maturity. By embedding with accounts, you will serve a dual purpose: providing white-glove deployment of AI systems and acting as a critical feedback loop, transforming real-world field insights into Google Cloud’s future product roadmap.\nIt's an exciting time to join Google Cloud’s Go-To-Market team, leading the AI revolution for businesses worldwide. You’ll excel by leveraging Google's brand credibility—a legacy built on inventing foundational technologies and proven at scale. We’ll provide you with the world's most advanced AI portfolio, including frontier Gemini models, and the complete Vertex AI platform, helping you to solve business problems. We’re a collaborative culture providing direct access to DeepMind's engineering and research minds, empowering you to solve customer challenges. Join us to be the catalyst for our mission, drive customer success, and define the new cloud era—the market is yours.\n\nResponsibilities\n\n• Serve as the lead developer for AI applications, transitioning from rapid prototypes to production-grade agentic workflows (e.g., multi-agent systems, model context protocol servers) that drive measurable return on investment.\n\n• Architect and code the connective tissue between Google’s AI products and customer's live infrastructure, including APIs, legacy data silos, and security perimeters.\n\n• Build high-performance evaluation pipelines and observability frameworks to ensure agentic systems meet rigorous requirements for accuracy, safety, and latency.\n\n• Identify repeatable field patterns and technical friction points in Google’s AI stack, converting them into reusable modules or product feature requests for engineering teams.\n\n• Drive engineering excellence by mentoring talent, co-building with customer teams, and influencing cross-functional strategies to uplevel organizational technical capabilities.",
-        "de": "In den meisten Fällen erfordert diese Position persönliche Interviews als Teil des Einstellungsprozesses.\n\nMindestqualifikationen:\n\n• Bachelor-Abschluss in Ingenieurwissenschaften, Informatik, einem verwandten Bereich oder gleichwertige praktische Erfahrung.\n\n• 5 Jahre Erfahrung beim Aufbau und Versand von produktionsorientierten KI-basierten Lösungen für externe oder interne Kunden mit Python, TypeScript oder vergleichbaren Sprachen.\n\n• Erleben Sie führende technische Entdeckungssitzungen mit Geschäftsbeteiligten und Engineering-Teams, um AI- und Hardware-Infrastrukturanforderungen zu definieren.\n\n• Erleben Sie das Entwerfen und Erstellen von KI-Systemen auf Cloud-Plattformen (z. B. Google Cloud Platform (GCP)).\n\n• Erleben Sie Pipelines für strukturierte, unstrukturierte Daten, die Vektordatenbanken und Retrieval-Augmented Generation (RAG)-ähnliche Architekturen zur Unterstützung von KI-Lösungen für Unternehmen integrieren.\n\nBevorzugte Qualifikationen:\n\n• Master-Abschluss oder PhD in AI, Informatik oder einem verwandten technischen Bereich.\n\n• Erleben Sie die Implementierung von Multiagentensystemen mit Frameworks (z. B. LangGraph, CrewAI oder Googles Agent Development Kit (ADK)) und Mustern wie ReAct, Selbstreflexion und hierarchische Delegation.\n\n• Kenntnisse über native Metriken für große Sprachmodelle (Tokens/Sec, Cost-per-Request) und Techniken zur Optimierung des Zustandsmanagements und des granularen Tracing.\n\nÜber den Job\nAls Senior GenAI Forward Deployed Engineer bei Google Cloud sind Sie ein Embedded Builder, der die Lücke zwischen bahnbrechenden KI-Produkten und produktionsorientierter Realität für unsere Kunden schließt. Sie arbeiten als Builder-Consultant und gehen über die High-Level-Architektur hinaus, um maßgeschneiderte agentische Lösungen direkt in der Kundenumgebung zu kodieren, zu debuggen und gemeinsam zu versenden.\nIn dieser Rolle verwalten Sie Blocker für die Produktion, einschließlich der Lösung von Integrationskomplexitäten, Datenbereitschaftsproblemen und Problemen des Zustandsmanagements, die verhindern, dass KI die Reife erreicht. Durch die Einbettung in Konten erfüllen Sie einen doppelten Zweck: Bereitstellung von KI-Systemen mit weißen Handschuhen und als kritische Feedbackschleife, die reale Einblicke in die zukünftige Produkt-Roadmap von Google Cloud umwandelt.\nEs ist eine aufregende Zeit, dem Go-To-Market-Team von Google Cloud beizutreten, das die KI-Revolution für Unternehmen weltweit anführt. Sie werden sich auszeichnen, indem Sie die Glaubwürdigkeit der Marke von Google nutzen - ein Vermächtnis, das auf der Erfindung grundlegender Technologien basiert und sich in großem Maßstab bewährt hat. Wir bieten Ihnen das weltweit fortschrittlichste KI-Portfolio, einschließlich Frontier Gemini-Modelle, und die komplette Vertex AI-Plattform, die Ihnen hilft, Geschäftsprobleme zu lösen. Wir sind eine kollaborative Kultur, die direkten Zugang zu DeepMinds Engineering- und Forschungsteams bietet und Sie in die Lage versetzt, Kundenherausforderungen zu lösen. Seien Sie mit uns der Katalysator für unsere Mission, treiben Sie den Kundenerfolg voran und definieren Sie die neue Cloud-Ära – der Markt gehört Ihnen.\n\nZuständigkeiten\n\n• Dienen Sie als führender Entwickler für KI-Anwendungen und wechseln Sie von schnellen Prototypen zu agentischen Workflows (z. B. Multiagentensysteme, Modellkontextprotokollserver), die einen messbaren Return on Investment erzielen.\n\n• Erstellen und codieren Sie das Bindegewebe zwischen den KI-Produkten von Google und der Live-Infrastruktur des Kunden, einschließlich APIs, Legacy-Datensilos und Sicherheitsperimetern.\n\n• Erstellen von Hochleistungs-Evaluierungspipelines und Beobachtbarkeits-Frameworks, um sicherzustellen, dass Agentensysteme strenge Anforderungen an Genauigkeit, Sicherheit und Latenz erfüllen.\n\n• Identifizieren Sie wiederholbare Feldmuster und technische Reibungspunkte im KI-Stack von Google und konvertieren Sie diese in wiederverwendbare Module oder Produktfunktionsanforderungen für Engineering-Teams.\n\n• Steigern Sie die technische Exzellenz, indem Sie Talente betreuen, mit Kundenteams zusammenarbeiten und funktionsübergreifende Strategien beeinflussen, um die organisatorischen technischen Fähigkeiten zu verbessern.",
-        "fr": "Dans la plupart des cas, ce poste exige des entrevues en personne dans le cadre du processus d'embauche.\n\nTitres minimums:\n\n• Baccalauréat en génie, informatique, un domaine connexe, ou une expérience pratique équivalente.\n\n• 5 ans d'expérience dans la construction et l'expédition de solutions de qualité AI à des clients externes ou internes utilisant Python, TypeScript ou des langages comparables.\n\n• Expérimentez des séances de découverte technique avec des intervenants commerciaux et des équipes d'ingénierie pour définir les exigences en matière d'IA et d'infrastructure matérielle.\n\n• Expérience de la conception et de la construction de systèmes d'IA sur des plateformes cloud (par exemple, Google Cloud Platform (GCP)).\n\n• Expérimentez la construction de pipelines pour des données structurées et non structurées, en intégrant des bases de données vectorielles et des architectures de génération retrieval-Augmented Generation (RAG) à des solutions d'IA de qualité d'entreprise.\n\nTitres préférés:\n\n• Maîtrise ou doctorat en intelligence artificielle, informatique ou domaine technique connexe.\n\n• Expérience de la mise en oeuvre de systèmes multi-agents à l'aide de cadres (p. ex. LangGraph, CrewAI, ou Google.\n\n• Connaissance des paramètres natifs des grands modèles linguistiques (jetons/sec, coût par demande) et des techniques d'optimisation de la gestion de l'état et du traçage granulaire.\n\nSur le travail\nEn tant qu'ingénieur senior GenAI Forward Deployed chez Google Cloud, vous serez un constructeur intégré qui comblera l'écart entre les produits IA frontière et la réalité de production pour nos clients. Vous fonctionnerez comme un constructeur-consultant, allant au-delà de l'architecture de haut niveau pour coder, déboguer et expédier conjointement des solutions agentiques sur mesure directement dans l'environnement du client.\nDans ce rôle, vous gérerez des bloqueurs à la production, y compris résoudre les complexités d'intégration, les problèmes de préparation aux données, et les problèmes de gestion d'État qui empêchent l'IA d'atteindre la maturité de l'entreprise. En vous inscrivant dans des comptes, vous aurez un double but : fournir un déploiement blanc des systèmes d'IA et agir comme une boucle de rétroaction critique, transformant les connaissances réelles sur le terrain en Google Cloud.\nC'est un moment passionnant de rejoindre l'équipe Go-To-Market de Google Cloud, en dirigeant la révolution de l'IA pour les entreprises du monde entier. Vous excellerez en tirant parti de la crédibilité de la marque de Google – un héritage construit sur l'invention de technologies fondamentales et prouvé à l'échelle. Nous vous fournissons le portefeuille AI le plus avancé au monde, y compris les modèles frontière Gemini, et la plateforme Altex AI complète, vous aidant à résoudre des problèmes d'affaires. Nous sommes une culture collaborative offrant un accès direct aux esprits d'ingénierie et de recherche de DeepMind, vous permettant de résoudre les défis des clients. Rejoignez-nous pour être le catalyseur de notre mission, stimuler le succès client et définir la nouvelle ère du cloud – le marché est à vous.\n\nResponsabilités\n\n• Servir de développeur principal pour les applications d'IA, passant de prototypes rapides à des workflows d'agents de qualité de production (p. ex. systèmes multi-agents, serveurs de protocole de contexte modèle) qui permettent un retour mesurable sur investissement.\n\n• Architecte et code le tissu conjonctif entre les produits d'IA de Google et l'infrastructure en direct du client, y compris les API, les silos de données hérités, et les périmètres de sécurité.\n\n• Construire des pipelines d'évaluation et des cadres d'observation à haute performance pour s'assurer que les systèmes d'agents répondent à des exigences rigoureuses en matière de précision, de sécurité et de latence.\n\n• Identifier des motifs de terrain répétables et des points de friction technique dans la pile d'IA Google, les convertir en modules réutilisables ou en demandes de fonctionnalités de produits pour les équipes d'ingénierie.\n\n• Favoriser l'excellence en ingénierie en mentorant les talents, en collaborant avec les équipes clientes et en influant sur les stratégies interfonctionnelles pour améliorer les capacités techniques de l'organisation."
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://www.google.com/about/careers/applications/jobs/results/81888102338962118-senior-forward-deployed-engineer-genai-google-cloud",
-      "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:06:42.155Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "Zürich",
-      "streetAddress": "Brandschenkestrasse 110",
-      "postalCode": "8001",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ingegneria",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "Tecnologia / R&D",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.google.com/about/careers/applications/jobs/results/81888102338962118-senior-forward-deployed-engineer-genai-google-cloud",
-      "jobReqId": "81888102338962118",
-      "requirements": [
-        "Bachelor’s degree in Engineering, Computer Science, a related field, or equivalent practical experience.",
-        "5 years of experience building and shipping production-grade AI-driven solutions to external or internal customers using Python, TypeScript or comparable languages.",
-        "Experience leading technical discovery sessions with business stakeholders and engineering teams to define AI and hardware infrastructure requirements.",
-        "Experience designing and building AI systems on cloud platforms (e.g., Google Cloud Platform (GCP)).",
-        "Experience building pipelines for structured, unstructured data, incorporating vector databases and retrieval-augmented generation Retrieval-Augmented Generation (RAG)-like architectures to power enterprise-grade AI solutions."
-      ],
-      "requirementsByLocale": {
-        "en": [
-          "Bachelor’s degree in Engineering, Computer Science, a related field, or equivalent practical experience.",
-          "Experience designing and building AI systems on cloud platforms (e.g., Google Cloud Platform (GCP))."
-        ]
-      },
-      "firstSeenAt": "2026-11-23T21:21:17.010Z",
-      "salaryMin": 138000,
-      "salaryMax": 202000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 138000,
-          "maxValue": 202000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T23:06:42.155Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T21:47:13.737Z"
-    },
-    {
-      "id": "google-switzerland-9b682d527dea",
-      "slug": "senior-software-engineer-site-reliability-engineering-google-switzerland-zurich",
-      "slugByLocale": {
-        "en": "senior-software-engineer-site-reliability-engineering-google-switzerland-zurich",
-        "it": "senior-software-engineer-site-reliability-engineering-google-switzerland-zurich",
-        "de": "senior-software-engineer-site-reliability-engineering-google-switzerland-zurich",
-        "fr": "senior-software-engineer-site-reliability-engineering-google-switzerland-zurich"
-      },
-      "company": "Google Switzerland",
-      "companyKey": "google-switzerland",
-      "companyDomain": "google.com",
-      "title": "Senior Software Engineer, Site Reliability Engineering",
-      "titleByLocale": {
-        "en": "Senior Software Engineer, Site Reliability Engineering",
-        "it": "Senior Software Ingegnere, Site Reliability Engineering",
-        "de": "Senior Software Ingenieur, Site Reliability Engineering",
-        "fr": "Senior Software Ingénieur, Site Reliability Engineering"
-      },
-      "description": "In most instances, this position requires in-person interviews as part of the hiring process.\n\nMinimum qualifications:\n\n• Bachelor’s degree in Computer Science, a related field, or equivalent practical experience.\n\n• 5 years of experience with software development in one or more programming languages.\n\n• 3 years of experience in designing, analyzing, and troubleshooting large-scale distributed systems.\n\n• 2 years of experience leading projects and providing technical leadership.\n\nPreferred qualifications:\n\n• Master's degree in Computer Science or Engineering.\n\nAbout the job\nSite Reliability Engineering (SRE) is what you get when you treat operations as if it’s a software problem. Our mission is to progress, protect, and provide for the software and systems behind all of Google’s public services - Search, Ads, Gmail, Android, YouTube, and AppEngine, to name just a few - with an ever-watchful eye on their availability, latency, performance, and capacity.\n\nThis is an unusual job, unlike others in the industry. Like traditional operations groups, we keep important, revenue-critical systems up and running despite hurricanes, bandwidth outages, and configuration problems . Unlike traditional operations groups, we also have full access to and authority to fix, extend, and scale the code to keep it working and harden it against all the vagaries of the Internet. We hire people from both systems and software backgrounds. Strong candidates will have experience with both.\n\nJust as what we do is unique, where we do it is unique too. At Google, we have the good fortune to have developed many interesting systems ranging from planet-spanning databases to near real-time scalable data warehousing to fault-tolerant datastream joining . In SRE, we flip between the fine-grained detail of disk driver I/O scheduling to the big picture of continental-level service capacity, across a range of systems and a user population measured in billions. We own those products in production. We drive reliability and performance across massive scale by mastering the full depth of the stack. We literally do learn something new every day - usually surprising things - that have the potential to transform the lives of billions of our users around the world.\n\nResponsibilities\n\n• Engage in and improve the whole lifecycle of services—from inception and design, through to deployment, operation and refinement.\n\n• Support services before they go live through activities such as system design consulting, developing software platforms and frameworks, capacity planning and launch reviews.\n\n• Maintain services once they are live by measuring and monitoring availability, latency and overall system health.\n\n• Scale systems sustainably through mechanisms like automation, and evolve systems by pushing for changes that improve reliability and velocity.\n\n• Practice sustainable incident response and blameless postmortems.",
-      "descriptionByLocale": {
-        "en": "In most instances, this position requires in-person interviews as part of the hiring process.\n\nMinimum qualifications:\n\n• Bachelor’s degree in Computer Science, a related field, or equivalent practical experience.\n\n• 5 years of experience with software development in one or more programming languages.\n\n• 3 years of experience in designing, analyzing, and troubleshooting large-scale distributed systems.\n\n• 2 years of experience leading projects and providing technical leadership.\n\nPreferred qualifications:\n\n• Master's degree in Computer Science or Engineering.\n\nAbout the job\nSite Reliability Engineering (SRE) is what you get when you treat operations as if it’s a software problem. Our mission is to progress, protect, and provide for the software and systems behind all of Google’s public services - Search, Ads, Gmail, Android, YouTube, and AppEngine, to name just a few - with an ever-watchful eye on their availability, latency, performance, and capacity.\n\nThis is an unusual job, unlike others in the industry. Like traditional operations groups, we keep important, revenue-critical systems up and running despite hurricanes, bandwidth outages, and configuration problems . Unlike traditional operations groups, we also have full access to and authority to fix, extend, and scale the code to keep it working and harden it against all the vagaries of the Internet. We hire people from both systems and software backgrounds. Strong candidates will have experience with both.\n\nJust as what we do is unique, where we do it is unique too. At Google, we have the good fortune to have developed many interesting systems ranging from planet-spanning databases to near real-time scalable data warehousing to fault-tolerant datastream joining . In SRE, we flip between the fine-grained detail of disk driver I/O scheduling to the big picture of continental-level service capacity, across a range of systems and a user population measured in billions. We own those products in production. We drive reliability and performance across massive scale by mastering the full depth of the stack. We literally do learn something new every day - usually surprising things - that have the potential to transform the lives of billions of our users around the world.\n\nResponsibilities\n\n• Engage in and improve the whole lifecycle of services—from inception and design, through to deployment, operation and refinement.\n\n• Support services before they go live through activities such as system design consulting, developing software platforms and frameworks, capacity planning and launch reviews.\n\n• Maintain services once they are live by measuring and monitoring availability, latency and overall system health.\n\n• Scale systems sustainably through mechanisms like automation, and evolve systems by pushing for changes that improve reliability and velocity.\n\n• Practice sustainable incident response and blameless postmortems.",
-        "it": "Nella maggior parte dei casi, questa posizione richiede interviste in persona come parte del processo di assunzione.\n\nTitolo minimo:\n\n• Corso di laurea in Informatica, un campo correlato, o esperienza pratica equivalente.\n\n• 5 anni di esperienza con lo sviluppo del software in uno o più linguaggi di programmazione.\n\n• 3 anni di esperienza nella progettazione, analisi e risoluzione dei problemi di sistemi distribuiti su larga scala.\n\n• 2 anni di esperienza leader progetti e fornire leadership tecnica.\n\nQualifiche preferenziali:\n\n• Laurea magistrale in Informatica o Ingegneria.\n\nRiguardo al lavoro\nSite Reliability Engineering (SRE) è quello che si ottiene quando si tratta di operazioni come se si tratta di un problema software. La nostra missione è di progredire, proteggere e fornire software e sistemi dietro tutti i servizi pubblici di Google - Ricerca, Ads, Gmail, Android, YouTube e AppEngine, per citarne solo alcuni - con un occhio sempre attento alla loro disponibilità, latenza, prestazioni e capacità.\n\nQuesto è un lavoro insolito, a differenza di altri nel settore. Come i gruppi di operazioni tradizionali, manteniamo sistemi importanti e critici per il reddito in funzione nonostante gli uragani, le interruzioni di banda e i problemi di configurazione. A differenza dei gruppi di operazioni tradizionali, abbiamo anche pieno accesso e autorità per fissare, estendere e scalare il codice per tenerlo funzionante e indurirlo contro tutti i capricci di Internet. Assumiamo persone sia da sistemi che da background software. I candidati forti avranno esperienza con entrambi.\n\nProprio come quello che facciamo è unico, dove lo facciamo è anche unico. A Google, abbiamo la buona fortuna di aver sviluppato molti sistemi interessanti che vanno da database planet-spanning a quasi in tempo reale scalabile data warehousing per difetto-tollerante datastream unione . In SRE, si capovolge tra il dettaglio raffinato del driver disco I/O scheduling al grande quadro della capacità di servizio a livello continentale, attraverso una gamma di sistemi e una popolazione utente misurata in miliardi. Possediamo quei prodotti in produzione. Noi guidiamo l'affidabilità e le prestazioni in scala massiccia controllando la piena profondità dello stack. Impariamo letteralmente qualcosa di nuovo ogni giorno - di solito cose sorprendenti - che hanno il potenziale di trasformare la vita di miliardi dei nostri utenti in tutto il mondo.\n\nresponsabilità\n\n• Impegnarsi e migliorare l'intero ciclo di vita dei servizi, dall'inizio e dal design, fino all'implementazione, al funzionamento e alla raffinatezza.\n\n• I servizi di supporto prima di passare dal vivo attraverso attività come la consulenza di progettazione di sistema, lo sviluppo di piattaforme software e quadri, la pianificazione delle capacità e le recensioni di lancio.\n\n• Mantenere i servizi una volta che sono live misurando e monitorando la disponibilità, latenza e la salute generale del sistema.\n\n• Sistemi di scala in modo sostenibile attraverso meccanismi come l'automazione e sistemi evoluti, spingendo per cambiamenti che migliorano l'affidabilità e la velocità.\n\n• Praticare una risposta di incidente sostenibile e postmortems incolpabili.",
-        "de": "In den meisten Fällen erfordert diese Position persönliche Interviews als Teil des Einstellungsprozesses.\n\nMindestqualifikationen:\n\n• Bachelor-Abschluss in Informatik, einem verwandten Bereich oder gleichwertige praktische Erfahrung.\n\n• 5 Jahre Erfahrung mit Softwareentwicklung in einer oder mehreren Programmiersprachen.\n\n• 3 Jahre Erfahrung im Entwerfen, Analysieren und Beheben von großen verteilten Systemen.\n\n• 2 Jahre Erfahrung als Leiter von Projekten und technische Führung.\n\nBevorzugte Qualifikationen:\n\n• Master-Abschluss in Informatik oder Ingenieurwissenschaften.\n\nÜber den Job\nSite Reliability Engineering (SRE) ist das, was Sie erhalten, wenn Sie Operationen so behandeln, als ob es sich um ein Softwareproblem handelt. Unsere Mission ist es, die Software und Systeme hinter allen öffentlichen Diensten von Google - Search, Ads, Gmail, Android, YouTube und AppEngine, um nur einige zu nennen - mit einem immer wachsamen Auge auf ihre Verfügbarkeit, Latenz, Leistung und Kapazität zu verbessern, zu schützen und bereitzustellen.\n\nDies ist ein ungewöhnlicher Job, im Gegensatz zu anderen in der Branche. Wie traditionelle Betriebsgruppen halten wir wichtige, umsatzkritische Systeme trotz Hurrikanen, Bandbreitenausfällen und Konfigurationsproblemen in Betrieb. Im Gegensatz zu herkömmlichen Operationsgruppen haben wir auch vollen Zugriff auf und die Befugnis, den Code zu reparieren, zu erweitern und zu skalieren, damit er funktioniert und gegen alle Launen des Internets gehärtet wird. Wir stellen Menschen aus beiden Systemen und Software-Hintergrund. Starke Kandidaten werden Erfahrung mit beiden haben.\n\nSo wie das, was wir tun, einzigartig ist, ist es auch einzigartig. Bei Google haben wir das Glück, viele interessante Systeme entwickelt zu haben, die von planetenübergreifenden Datenbanken über nahezu in Echtzeit skalierbares Data Warehousing bis hin zu fehlertoleranten Datenstromanschlüssen reichen. In SRE wechseln wir zwischen dem feinkörnigen Detail der Festplattentreiber-I/O-Planung und dem Gesamtbild der kontinentalen Servicekapazität über eine Reihe von Systemen und eine Benutzerpopulation, die in Milliarden gemessen wird. Wir besitzen diese Produkte in der Produktion. Wir steigern Zuverlässigkeit und Leistung in großem Maßstab, indem wir die gesamte Tiefe des Stacks beherrschen. Wir lernen buchstäblich jeden Tag etwas Neues - normalerweise überraschende Dinge -, die das Potenzial haben, das Leben von Milliarden unserer Benutzer auf der ganzen Welt zu verändern.\n\nZuständigkeiten\n\n• Engagieren und verbessern Sie den gesamten Lebenszyklus von Services - von der Einführung und dem Design bis hin zur Bereitstellung, zum Betrieb und zur Verfeinerung.\n\n• Supportdienste, bevor sie durch Aktivitäten wie Systemdesignberatung, Entwicklung von Softwareplattformen und Frameworks, Kapazitätsplanung und Launch Reviews live gehen.\n\n• Pflegen Sie die Dienste, sobald sie live sind, indem Sie die Verfügbarkeit, Latenz und den allgemeinen Systemzustand messen und überwachen.\n\n• Skalieren Sie Systeme nachhaltig durch Mechanismen wie Automatisierung und entwickeln Sie Systeme, indem Sie auf Veränderungen drängen, die die Zuverlässigkeit und Geschwindigkeit verbessern.\n\n• Üben Sie nachhaltige Reaktion auf Vorfälle und tadellose Postmortems.",
-        "fr": "Dans la plupart des cas, ce poste exige des entrevues en personne dans le cadre du processus d'embauche.\n\nTitres minimums:\n\n• Baccalauréat en informatique, domaine connexe ou expérience pratique équivalente.\n\n• 5 ans d'expérience dans le développement de logiciels dans un ou plusieurs langages de programmation.\n\n• 3 ans d'expérience dans la conception, l'analyse et le dépannage de systèmes distribués à grande échelle.\n\n• 2 ans d'expérience à la tête de projets et à la direction technique.\n\nQualifications privilégiées:\n\n• Maîtrise en informatique ou en génie.\n\nSur le travail\nSite Fiabilité Engineering (SRE) est ce que vous obtenez lorsque vous traitez les opérations comme si elle est un problème logiciel. Notre mission est de progresser, de protéger et de fournir les logiciels et les systèmes derrière tous les services publics de Google - Recherche, Annonces, Gmail, Android, YouTube, et AppEngine, pour n'en nommer que quelques-uns - avec un regard toujours vigilant sur leur disponibilité, latence, performance et capacité.\n\nC'est un travail inhabituel, contrairement à d'autres dans l'industrie. Comme les groupes d'opérations traditionnels, nous gardons des systèmes importants et critiques en matière de revenus en dépit des ouragans, des pannes de bande passante et des problèmes de configuration. Contrairement aux groupes d'opérations traditionnels, nous avons également un accès et une autorité complets pour fixer, étendre et mettre à l'échelle le code pour le maintenir en activité et le durcir contre toutes les aléas de l'Internet. Nous embauchons des gens de systèmes et de logiciels. Les candidats forts auront l'expérience des deux.\n\nTout comme ce que nous faisons est unique, là où nous le faisons est unique aussi. Chez Google, nous avons la chance d'avoir développé de nombreux systèmes intéressants allant des bases de données planet-spanning à l'entreposage de données quasi évolutive en temps réel à l'intégration de données tolérantes aux failles. Dans SRE, nous faisons le tour entre le détail à grain fin de la programmation du pilote de disque I / O à la vue d'ensemble de la capacité de service au niveau continental, dans une gamme de systèmes et une population d'utilisateurs mesurée en milliards. Nous possédons ces produits en production. Nous conduisons la fiabilité et les performances à grande échelle en maîtrisant toute la profondeur de la pile. Nous apprenons littéralement quelque chose de nouveau chaque jour - généralement des choses surprenantes - qui ont le potentiel de transformer la vie de milliards de nos utilisateurs à travers le monde.\n\nResponsabilités\n\n• Intégrer et améliorer l'ensemble du cycle de vie des services, depuis le début et la conception jusqu'au déploiement, à l'exploitation et au raffinement.\n\n• Les services d'appui avant qu'ils ne passent par des activités telles que le conseil en conception de systèmes, l'élaboration de plates-formes et de cadres logiciels, la planification des capacités et les examens de lancement.\n\n• Maintenir les services une fois qu'ils sont en vie en mesurant et en surveillant la disponibilité, la latence et la santé globale du système.\n\n• Des systèmes d'échelle durable grâce à des mécanismes comme l'automatisation et des systèmes évolués en poussant vers des changements qui améliorent la fiabilité et la vitesse.\n\n• Pratiquer une intervention d'incident durable et des postmortems irréprochables."
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://www.google.com/about/careers/applications/jobs/results/75794736673104582-senior-software-engineer-site-reliability-engineering",
-      "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:06:39.313Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "Zürich",
-      "streetAddress": "Brandschenkestrasse 110",
-      "postalCode": "8001",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ingegneria",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "Tecnologia / R&D",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.google.com/about/careers/applications/jobs/results/75794736673104582-senior-software-engineer-site-reliability-engineering",
-      "jobReqId": "75794736673104582",
-      "requirements": [
-        "Bachelor’s degree in Computer Science, a related field, or equivalent practical experience.",
-        "5 years of experience with software development in one or more programming languages.",
-        "3 years of experience in designing, analyzing, and troubleshooting large-scale distributed systems.",
-        "2 years of experience leading projects and providing technical leadership."
-      ],
-      "requirementsByLocale": {
-        "en": [
-          "Bachelor’s degree in Computer Science, a related field, or equivalent practical experience.",
-          "5 years of experience with software development in one or more programming languages.",
-          "3 years of experience in designing, analyzing, and troubleshooting large-scale distributed systems.",
-          "2 years of experience leading projects and providing technical leadership."
-        ]
-      },
-      "salaryMin": 138000,
-      "salaryMax": 202000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 138000,
-          "maxValue": 202000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T23:06:39.313Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T23:06:39.313Z",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T21:47:13.737Z"
-    },
-    {
-      "id": "google-switzerland-aa99d0ae9f5e",
-      "slug": "data-scientist-principale-manager-dei-responsabili-tecnici-trust-and-safety-di-youtube-google-switzerland-zurich",
-      "slugByLocale": {
-        "it": "data-scientist-principale-manager-dei-responsabili-tecnici-trust-and-safety-di-youtube-google-switzerland-zurich",
-        "en": "staff-data-scientist-tech-lead-manager-youtube-trust-and-safety-google-switzerland-zurich",
-        "de": "mitarbeiter-datenwissenschaftler-tech-lead-manager-vertrauen-und-sicherheit-bei-youtube-google-switzerland-zurich",
-        "fr": "staff-data-scientist-tech-lead-manager-youtube-trust-and-safety-google-switzerland-zurich"
-      },
-      "company": "Google Switzerland",
-      "companyKey": "google-switzerland",
-      "companyDomain": "google.com",
-      "title": "Staff Data Scientist, Tech Lead Manager, YouTube Trust and Safety",
-      "titleByLocale": {
-        "it": "Data Scientist principale, Manager dei responsabili tecnici, Trust and Safety di YouTube",
-        "en": "Staff Data Scientist, Tech Lead Manager, YouTube Trust and Safety",
-        "de": "Mitarbeiter Datenwissenschaftler, Tech Lead Manager, Vertrauen und Sicherheit bei YouTube",
-        "fr": "Staff Data Scientist, Responsable technique Manager, YouTube Trust and Safety"
-      },
-      "description": "In most instances, this position requires in-person interviews as part of the hiring process.\n\nMinimum qualifications:\n\n• Master's degree in Statistics, Data Science, Mathematics, Physics, Economics, Operations Research, Engineering, or a related quantitative field.\n\n• 8 years of work experience using analytics to solve product or business problems, coding (e.g., Python, R, SQL), querying databases or statistical analysis, or 6 years of work experience with a PhD degree.\n\n• Experience managing both individual contributors and other managers.\n\n• Experience in trust and safety, product policy, privacy and security, legal, compliance, risk management, intelligence, content moderation, red teaming, Artificial Intelligence (AI) testing, adversarial testing, or similar.\n\n• Experience with statistical data analysis, experimental design (e.g., A/B testing), and causal inference.\n\n• Experience with Machine Learning algorithms and statistical modeling.\n\nPreferred qualifications:\n\n• PhD degree in a quantitative discipline (e.g., Statistics, Mathematics, Physics, Engineering, Computer Science, Operations Research, Economics).\n\n• Experience managing, mentoring, or developing a small and growing team of quantitative researchers.\n\n• Experience with LLM, multimodal, or GenAI evaluation, probability calibration, and benchmark design alongside ML engineering teams.\n\n• Experience in causal inference, experimental design, rare-event sampling, or constrained optimization.\n\n• Experience using AI tools to transform workflows and accelerate research velocity.\n\n• Ability to read and apply quantitative methodologies from academic literature to complex systems.\n\nAbout the job\nAt YouTube, we believe that everyone deserves to have a voice, and that the world is a better place when we listen, share, and build community through our stories. We work together to give everyone the power to share their story, explore what they love, and connect with one another in the process. Working at the intersection of cutting-edge technology and boundless creativity, we move at the speed of culture with a shared goal to show people the world. We explore new ideas, solve real problems, and have fun — and we do it all together.At YouTube, we believe that everyone deserves to have a voice, and that the world is a better place when we listen, share, and build community through our stories. We work together to give everyone the power to share their story, explore what they love, and connect with one another in the process. Working at the intersection of cutting-edge technology and boundless creativity, we move at the speed of culture with a shared goal to show people the world. We explore new ideas, solve real problems, and have fun — and we do it all together.\n Responsibilities\n\n• Lead systems-level safety science and classifier evaluation, anchoring the Data Science team in Zurich as a research leader and manager.\n\n• Pioneer a systems-thinking approach to platform safety, moving the organization beyond tuning classifiers in isolation to modeling platform safety as a connected ecosystem.\n\n• Measure classifier and GenAI performance by evolving evaluation frameworks, probability calibration methods, and experimental frameworks governing multimodal classifiers, rankers, and GenAI Agents.\n\n• Coach a team and transform the Data Science profession using AI, managing and mentoring a growing team of Data Scientists to empower thought leadership.\n\n• Collaborate with stakeholders in cross-projects and team settings to identify and clarify business or product questions to answer. Provide feedback to translate and refine business questions into tractable analysis, evaluation metrics, or mathematical models.",
-      "descriptionByLocale": {
-        "it": "Nella maggior parte dei casi, questa posizione richiede interviste in persona come parte del processo di assunzione.\n\nTitolo minimo:\n\n• Laurea magistrale in Statistica, Scienza dei dati, Matematica, Fisica, Economia, Ricerca Operativa, Ingegneria, o un campo quantitativo relativo.\n\n• 8 anni di esperienza lavorativa utilizzando analisi per risolvere problemi di prodotto o di business, codifica (ad esempio, Python, R, SQL), querying database o analisi statistica, o 6 anni di esperienza di lavoro con un dottorato di ricerca.\n\n• Esperienza di gestione sia dei singoli collaboratori che di altri manager.\n\n• Esperienza di fiducia e sicurezza, politica dei prodotti, privacy e sicurezza, legale, conformità, gestione dei rischi, intelligenza, moderazione dei contenuti, teaming rosso, test di intelligenza artificiale (AI), test avversari o simili.\n\n• Esperienza con analisi statistica dei dati, progettazione sperimentale (ad esempio, test A/B) e inferenza causale.\n\n• Esperienza con algoritmi di Machine Learning e modellazione statistica.\n\nPreferiti:\n\n• Laurea in una disciplina quantitativa (ad esempio, Statistica, Matematica, Fisica, Ingegneria, Informatica, Operazioni di Ricerca, Economia).\n\n• Esperienza di gestione, mentoring o sviluppo di un piccolo e crescente team di ricercatori quantitativi.\n\n• Esperienza con valutazione LLM, multimodale o GenAI, calibrazione delle probabilità e progettazione di benchmark insieme ai team di ingegneria ML.\n\n• Esperienza nell'inferenza causale, nel design sperimentale, nel campionamento da rari eventi o nell'ottimizzazione limitata.\n\n• Esperienza utilizzando strumenti AI per trasformare i flussi di lavoro e accelerare la velocità di ricerca.\n\n• Capacità di leggere e applicare metodologie quantitative dalla letteratura accademica ai sistemi complessi.\n\nRiguardo al lavoro\nSu YouTube, crediamo che tutti meritino di avere una voce, e che il mondo è un posto migliore quando ascoltiamo, condividiamo e costruiamo la comunità attraverso le nostre storie. Lavoriamo insieme per dare a tutti il potere di condividere la loro storia, esplorare ciò che amano, e connettersi tra loro nel processo. Lavorando all'incrocio tra tecnologia all'avanguardia e creatività senza limiti, ci muoviamo alla velocità della cultura con un obiettivo comune per mostrare alle persone il mondo. Esploriamo nuove idee, risolviamo problemi reali, e divertiamo — e lo facciamo tutti insieme. Su YouTube, crediamo che tutti meritino di avere una voce, e che il mondo è un posto migliore quando ascoltiamo, condividiamo e costruiamo la comunità attraverso le nostre storie. Lavoriamo insieme per dare a tutti il potere di condividere la loro storia, esplorare ciò che amano, e connettersi tra loro nel processo. Lavorando all'incrocio tra tecnologia all'avanguardia e creatività senza limiti, ci muoviamo alla velocità della cultura con un obiettivo comune per mostrare alle persone il mondo. Esploriamo nuove idee, risolviamo problemi reali, e divertiamo — e lo facciamo tutti insieme.\nresponsabilità\n\n• Guidare la scienza della sicurezza a livello di sistemi e la valutazione dei classificatori, ancorando il team di Data Science a Zurigo come leader di ricerca e manager.\n\n• Pioniere un approccio di progettazione dei sistemi alla sicurezza delle piattaforme, spostando l'organizzazione oltre a accordare i classificatori in isolamento per modellare la sicurezza delle piattaforme come un ecosistema connesso.\n\n• Misurare le prestazioni del classificatore e del GenAI evolvendo i quadri di valutazione, i metodi di calibrazione delle probabilità e i quadri sperimentali che governano i classificatori multimodali, i ranghi e gli agenti del GenAI.\n\n• Allena un team e trasforma la professione di Data Science utilizzando l'IA, gestendo e guidando un crescente team di Data Scientists per potenziare la leadership di pensiero.\n\n• Collabora con gli stakeholder nei progetti e nelle impostazioni del team per identificare e chiarire le domande di business o di prodotto da rispondere. Fornire feedback per tradurre e affinare le domande aziendali in analisi trattabili, metriche di valutazione, o modelli matematici.",
-        "en": "In most instances, this position requires in-person interviews as part of the hiring process.\n\nMinimum qualifications:\n\n• Master's degree in Statistics, Data Science, Mathematics, Physics, Economics, Operations Research, Engineering, or a related quantitative field.\n\n• 8 years of work experience using analytics to solve product or business problems, coding (e.g., Python, R, SQL), querying databases or statistical analysis, or 6 years of work experience with a PhD degree.\n\n• Experience managing both individual contributors and other managers.\n\n• Experience in trust and safety, product policy, privacy and security, legal, compliance, risk management, intelligence, content moderation, red teaming, Artificial Intelligence (AI) testing, adversarial testing, or similar.\n\n• Experience with statistical data analysis, experimental design (e.g., A/B testing), and causal inference.\n\n• Experience with Machine Learning algorithms and statistical modeling.\n\nPreferred qualifications:\n\n• PhD degree in a quantitative discipline (e.g., Statistics, Mathematics, Physics, Engineering, Computer Science, Operations Research, Economics).\n\n• Experience managing, mentoring, or developing a small and growing team of quantitative researchers.\n\n• Experience with LLM, multimodal, or GenAI evaluation, probability calibration, and benchmark design alongside ML engineering teams.\n\n• Experience in causal inference, experimental design, rare-event sampling, or constrained optimization.\n\n• Experience using AI tools to transform workflows and accelerate research velocity.\n\n• Ability to read and apply quantitative methodologies from academic literature to complex systems.\n\nAbout the job\nAt YouTube, we believe that everyone deserves to have a voice, and that the world is a better place when we listen, share, and build community through our stories. We work together to give everyone the power to share their story, explore what they love, and connect with one another in the process. Working at the intersection of cutting-edge technology and boundless creativity, we move at the speed of culture with a shared goal to show people the world. We explore new ideas, solve real problems, and have fun — and we do it all together.At YouTube, we believe that everyone deserves to have a voice, and that the world is a better place when we listen, share, and build community through our stories. We work together to give everyone the power to share their story, explore what they love, and connect with one another in the process. Working at the intersection of cutting-edge technology and boundless creativity, we move at the speed of culture with a shared goal to show people the world. We explore new ideas, solve real problems, and have fun — and we do it all together.\nResponsibilities\n\n• Lead systems-level safety science and classifier evaluation, anchoring the Data Science team in Zurich as a research leader and manager.\n\n• Pioneer a systems-thinking approach to platform safety, moving the organization beyond tuning classifiers in isolation to modeling platform safety as a connected ecosystem.\n\n• Measure classifier and GenAI performance by evolving evaluation frameworks, probability calibration methods, and experimental frameworks governing multimodal classifiers, rankers, and GenAI Agents.\n\n• Coach a team and transform the Data Science profession using AI, managing and mentoring a growing team of Data Scientists to empower thought leadership.\n\n• Collaborate with stakeholders in cross-projects and team settings to identify and clarify business or product questions to answer. Provide feedback to translate and refine business questions into tractable analysis, evaluation metrics, or mathematical models.",
-        "de": "In den meisten Fällen erfordert diese Position persönliche Interviews als Teil des Einstellungsprozesses.\n\nMindestqualifikationen:\n\n• Master-Abschluss in Statistik, Data Science, Mathematik, Physik, Wirtschaft, Operations Research, Engineering oder einem verwandten quantitativen Bereich.\n\n• 8 Jahre Berufserfahrung mit Analytics zur Lösung von Produkt- oder Geschäftsproblemen, Codierung (z. B. Python, R, SQL), Abfrage von Datenbanken oder statistischen Analysen oder 6 Jahre Berufserfahrung mit einem PhD-Abschluss.\n\n• Erfahrung in der Verwaltung sowohl einzelner Mitwirkender als auch anderer Manager.\n\n• Erfahrung in Vertrauen und Sicherheit, Produktpolitik, Datenschutz und Sicherheit, Recht, Compliance, Risikomanagement, Intelligenz, Content Moderation, Red Teaming, Künstliche Intelligenz (KI) Tests, kontradiktorische Tests oder ähnliches.\n\n• Erfahrung mit statistischer Datenanalyse, experimentellem Design (z. B. A / B-Tests) und kausaler Inferenz.\n\n• Erfahrung mit Machine Learning Algorithmen und statistischer Modellierung.\n\nBevorzugte Qualifikationen:\n\n• PhD-Abschluss in einer quantitativen Disziplin (z. B. Statistik, Mathematik, Physik, Ingenieurwesen, Informatik, Operations Research, Wirtschaft).\n\n• Erfahrung in der Verwaltung, Betreuung oder Entwicklung eines kleinen und wachsenden Teams quantitativer Forscher.\n\n• Erfahrung mit LLM, multimodaler oder GenAI-Bewertung, Wahrscheinlichkeitskalibrierung und Benchmark-Design neben ML-Engineering-Teams.\n\n• Erfahrung in kausaler Inferenz, experimentellem Design, seltener Ereignis-Probenahme oder eingeschränkter Optimierung.\n\n• Erfahrung mit KI-Tools, um Workflows zu transformieren und die Forschungsgeschwindigkeit zu beschleunigen.\n\n• Fähigkeit, quantitative Methoden aus der wissenschaftlichen Literatur zu lesen und auf komplexe Systeme anzuwenden.\n\nÜber den Job\nBei YouTube glauben wir, dass jeder eine Stimme verdient und dass die Welt ein besserer Ort ist, wenn wir durch unsere Geschichten zuhören, teilen und eine Gemeinschaft aufbauen. Wir arbeiten zusammen, um jedem die Kraft zu geben, seine Geschichte zu teilen, zu erforschen, was sie lieben, und sich dabei miteinander zu verbinden. An der Schnittstelle von Spitzentechnologie und grenzenloser Kreativität bewegen wir uns mit der Geschwindigkeit der Kultur mit dem gemeinsamen Ziel, den Menschen die Welt zu zeigen. Wir erforschen neue Ideen, lösen echte Probleme und haben Spaß - und das alles zusammen. Bei YouTube glauben wir, dass jeder eine Stimme verdient und dass die Welt ein besserer Ort ist, wenn wir durch unsere Geschichten zuhören, teilen und eine Gemeinschaft aufbauen. Wir arbeiten zusammen, um jedem die Kraft zu geben, seine Geschichte zu teilen, zu erforschen, was sie lieben, und sich dabei miteinander zu verbinden. An der Schnittstelle von Spitzentechnologie und grenzenloser Kreativität bewegen wir uns mit der Geschwindigkeit der Kultur mit dem gemeinsamen Ziel, den Menschen die Welt zu zeigen. Wir erforschen neue Ideen, lösen echte Probleme und haben Spaß - und das alles zusammen.\nZuständigkeiten\n\n• Führen Sie Sicherheitswissenschaft und Klassifikatorbewertung auf Systemebene und verankern Sie das Data Science-Team in Zürich als Forschungsleiter und -manager.\n\n• Wegbereiter eines systemorientierten Ansatzes zur Plattformsicherheit, der die Organisation über das Tuning von Klassifikatoren hinausführt und die Plattformsicherheit als vernetztes Ökosystem modelliert.\n\n• Messen Sie die Klassifikator- und GenAI-Leistung durch die Entwicklung von Bewertungs-Frameworks, Wahrscheinlichkeitskalibrierungsmethoden und experimentellen Frameworks für multimodale Klassifikatoren, Ranger und GenAI-Agenten.\n\n• Coachen Sie ein Team und transformieren Sie den Data Science-Beruf mithilfe von KI, verwalten und betreuen Sie ein wachsendes Team von Data Scientists, um Thought Leadership zu stärken.\n\n• Arbeiten Sie mit Stakeholdern in projektübergreifenden und Teameinstellungen zusammen, um Geschäfts- oder Produktfragen zu identifizieren und zu klären. Geben Sie Feedback zur Übersetzung und Verfeinerung von Geschäftsfragen in praktikable Analysen, Bewertungsmetriken oder mathematische Modelle.",
-        "fr": "Dans la plupart des cas, ce poste exige des entrevues en personne dans le cadre du processus d'embauche.\n\nTitres minimums:\n\n• Maîtrise en statistique, sciences des données, mathématiques, physique, économie, recherche opérationnelle, génie ou un domaine quantitatif connexe.\n\n• 8 ans d'expérience en analyse pour résoudre des problèmes de produits ou d'affaires, en codage (p. ex. Python, R, SQL), en interrogation de bases de données ou en analyse statistique, ou 6 ans d'expérience avec un doctorat.\n\n• Expérience de la gestion des cotisants individuels et des autres gestionnaires.\n\n• Expérience de la confiance et de la sécurité, de la politique sur les produits, de la protection de la vie privée et de la sécurité, de la législation, de la conformité, de la gestion des risques, de l'intelligence, de la modération du contenu, de l'équipement rouge, des tests d'intelligence artificielle (IA), des tests contradictoires ou similaires.\n\n• Expérience de l'analyse des données statistiques, de la conception expérimentale (p. ex. test A/B) et de l'inférence causale.\n\n• Expérience avec les algorithmes d'apprentissage automatique et la modélisation statistique.\n\nTitres préférés:\n\n• Doctorat dans une discipline quantitative (p. ex., statistiques, mathématiques, physique, génie, informatique, recherche opérationnelle, économie).\n\n• Expérience de la gestion, du mentorat ou du développement d'une petite équipe croissante de chercheurs quantitatifs.\n\n• Expérience avec l'évaluation LLM, multimodale ou GenAI, l'étalonnage des probabilités et la conception de référence aux côtés des équipes d'ingénierie ML.\n\n• Expérience dans l'inférence causale, la conception expérimentale, l'échantillonnage d'événements rares ou l'optimisation restreinte.\n\n• Expérience à l'aide d'outils d'IA pour transformer les flux de travail et accélérer la vitesse de recherche.\n\n• Capacité de lire et d'appliquer des méthodologies quantitatives de la littérature universitaire aux systèmes complexes.\n\nSur le travail\nSur YouTube, nous croyons que tout le monde mérite d'avoir une voix, et que le monde est un meilleur endroit quand nous écoutons, partageons et construisons la communauté à travers nos histoires. Nous travaillons ensemble pour donner à chacun le pouvoir de partager son histoire, d'explorer ce qu'il aime et de se connecter dans le processus. Travaillant à l'intersection d'une technologie de pointe et d'une créativité illimitée, nous agissons à la vitesse de la culture avec un objectif commun de montrer aux gens le monde. Nous explorons de nouvelles idées, résolvons de vrais problèmes et nous nous amusons — et nous le faisons tous ensemble. Sur YouTube, nous croyons que tout le monde mérite d'avoir une voix, et que le monde est un meilleur endroit quand nous écoutons, partageons et construisons la communauté à travers nos histoires. Nous travaillons ensemble pour donner à chacun le pouvoir de partager son histoire, d'explorer ce qu'il aime et de se connecter dans le processus. Travaillant à l'intersection d'une technologie de pointe et d'une créativité illimitée, nous agissons à la vitesse de la culture avec un objectif commun de montrer aux gens le monde. Nous explorons de nouvelles idées, résolvons de vrais problèmes et nous nous amusons — et nous le faisons tous ensemble.\nResponsabilités\n\n• Diriger l'évaluation des sciences de la sécurité et des classificateurs au niveau des systèmes, ancrer l'équipe Data Science à Zurich en tant que responsable et gestionnaire de recherche.\n\n• Pioneer une approche de conception des systèmes pour la sécurité des plates-formes, en déplaçant l'organisation au-delà des classificateurs de réglage isolément vers la modélisation de la sécurité des plates-formes en tant qu'écosystème connecté.\n\n• Mesurer le classificateur et la performance de GenAI par l'évolution des cadres d'évaluation, des méthodes d'étalonnage des probabilités et des cadres expérimentaux régissant les classificateurs multimodaux, les classificateurs et les agents de GenAI.\n\n• Encadrer une équipe et transformer la profession Data Science en utilisant l'IA, gérer et encadrer une équipe croissante de Data Scientists afin de responsabiliser le leadership de la pensée.\n\n• Collaborer avec les intervenants dans le cadre de projets croisés et d'équipes afin d'identifier et de clarifier les questions d'affaires ou de produits à répondre. Fournir des commentaires afin de traduire et d'affiner les questions d'affaires en analyses traçables, en mesures d'évaluation ou en modèles mathématiques."
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://www.google.com/about/careers/applications/jobs/results/135167583962702534-staff-data-scientist-tech-lead-manager-youtube-trust-and-safety",
-      "source": "Google Switzerland Dedicated Parser (server-rendered HTML)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:06:37.744Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "Zürich",
-      "streetAddress": "Brandschenkestrasse 110",
-      "postalCode": "8001",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "IT",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "Tecnologia / R&D",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.google.com/about/careers/applications/jobs/results/135167583962702534-staff-data-scientist-tech-lead-manager-youtube-trust-and-safety",
-      "jobReqId": "135167583962702534",
-      "requirements": [
-        "Master's degree in Statistics, Data Science, Mathematics, Physics, Economics, Operations Research, Engineering, or a related quantitative field.",
-        "8 years of work experience using analytics to solve product or business problems, coding (e.g., Python, R, SQL), querying databases or statistical analysis, or 6 years of work experience with a PhD degree.",
-        "Experience managing both individual contributors and other managers.",
-        "Experience in trust and safety, product policy, privacy and security, legal, compliance, risk management, intelligence, content moderation, red teaming, Artificial Intelligence (AI) testing, adversarial testing, or similar.",
-        "Experience with statistical data analysis, experimental design (e.g., A/B testing), and causal inference.",
-        "Experience with Machine Learning algorithms and statistical modeling."
-      ],
-      "requirementsByLocale": {
-        "en": [
-          "Experience managing both individual contributors and other managers.",
-          "Experience with statistical data analysis, experimental design (e.g., A/B testing), and causal inference.",
-          "Experience with Machine Learning algorithms and statistical modeling."
-        ]
-      },
-      "previousSlugs": [
-        "staff-data-scientist-tech-lead-manager-youtube-trust-and-safety-google-switzerland-zurich"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "staff-data-scientist-tech-lead-manager-youtube-trust-and-safety-google-switzerland-zurich"
-        ],
-        "de": [
-          "staff-data-scientist-tech-lead-manager-youtube-trust-and-safety-google-switzerland-zurich"
-        ]
-      },
-      "firstSeenAt": "2026-11-23T09:28:18.156Z",
-      "salaryMin": 121500,
-      "salaryMax": 209500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 121500,
-          "maxValue": 209500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T23:06:37.744Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T21:47:13.737Z"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "key": "fondazione-otaf",
   "label": "Fondazione OTAF",
-  "generatedAt": "2026-12-24T09:15:11.347Z",
+  "generatedAt": "2026-12-24T21:20:10.822Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 10833,
-  "avgDurationMs": 10833,
+  "unchangedCount": 1,
+  "durationMs": 17566,
+  "avgDurationMs": 17566,
   "durationHistory": [
-    10833
+    17566
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "fondazione-otaf-e78b4a6183734b79",
       "slug": "educatore-trice-per-il-laboratorio-di-falegnameria-di-sorengo-fondazione-otaf-sorengo",
@@ -40,7 +42,7 @@
       "applyUrl": "https://www.otaf.ch/images/pdf/Annuncio_educatore_falegnameria_2.pdf",
       "source": "fondazione-otaf-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-24T09:15:02.513Z",
+      "crawledAt": "2026-12-24T21:20:01.942Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
@@ -66,7 +68,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
 }

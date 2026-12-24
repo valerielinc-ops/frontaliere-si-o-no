@@ -1,7 +1,7 @@
 {
   "crawlerKey": "jsafrasarasin",
-  "assembledAt": "2026-12-24T09:03:52.498Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-24T21:05:18.444Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
       "id": "jsafrasarasin-9c72c25f05c4",
@@ -34,7 +34,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/496/Description/2",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:03:48.814Z",
+      "crawledAt": "2026-12-24T21:05:08.912Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:03:48.814Z",
+      "validThrough": "2027-01-23T21:05:08.912Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/532/Description/2",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:03:48.513Z",
+      "crawledAt": "2026-12-24T21:05:08.611Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -135,11 +135,14 @@
       "applyUrl": "https://jsafrasarasin.umantis.com/Vacancies/532/Description/2",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "lead-auditor-jsafrasarasin-ch"
+      ],
       "previousSlugsByLocale": {
-        "en": [
+        "it": [
           "lead-auditor-jsafrasarasin-ch"
         ],
-        "it": [
+        "en": [
           "lead-auditor-jsafrasarasin-ch"
         ],
         "de": [
@@ -149,9 +152,6 @@
           "lead-auditor-jsafrasarasin-ch"
         ]
       },
-      "previousSlugs": [
-        "lead-auditor-jsafrasarasin-ch"
-      ],
       "firstSeenAt": "2026-10-08T09:15:49.289Z",
       "salaryMin": 145000,
       "salaryMax": 307500,
@@ -169,7 +169,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:03:48.513Z",
+      "validThrough": "2027-01-23T21:05:08.611Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -203,7 +203,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/547/Description/2",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:03:48.212Z",
+      "crawledAt": "2026-12-24T21:05:08.309Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -221,11 +221,14 @@
       "applyUrl": "https://jsafrasarasin.umantis.com/Vacancies/547/Description/2",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "senior-devops-platform-engineer-jsafrasarasin-ch"
+      ],
       "previousSlugsByLocale": {
-        "en": [
+        "it": [
           "senior-devops-platform-engineer-jsafrasarasin-ch"
         ],
-        "it": [
+        "en": [
           "senior-devops-platform-engineer-jsafrasarasin-ch"
         ],
         "de": [
@@ -235,9 +238,6 @@
           "senior-devops-platform-engineer-jsafrasarasin-ch"
         ]
       },
-      "previousSlugs": [
-        "senior-devops-platform-engineer-jsafrasarasin-ch"
-      ],
       "firstSeenAt": "2026-11-09T21:17:06.751Z",
       "salaryMin": 122000,
       "salaryMax": 179000,
@@ -255,7 +255,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T09:03:48.212Z",
+      "validThrough": "2027-02-08T21:05:08.309Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -289,7 +289,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/558/Description/2",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:03:47.907Z",
+      "crawledAt": "2026-12-24T21:05:08.007Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -307,11 +307,14 @@
       "applyUrl": "https://jsafrasarasin.umantis.com/Vacancies/558/Description/2",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "regulatory-tax-compliance-officer-jsafrasarasin-ch"
+      ],
       "previousSlugsByLocale": {
-        "en": [
+        "it": [
           "regulatory-tax-compliance-officer-jsafrasarasin-ch"
         ],
-        "it": [
+        "en": [
           "regulatory-tax-compliance-officer-jsafrasarasin-ch"
         ],
         "de": [
@@ -321,9 +324,6 @@
           "regulatory-tax-compliance-officer-jsafrasarasin-ch"
         ]
       },
-      "previousSlugs": [
-        "regulatory-tax-compliance-officer-jsafrasarasin-ch"
-      ],
       "firstSeenAt": "2026-12-02T14:54:11.131Z",
       "salaryMin": 85000,
       "salaryMax": 180500,
@@ -341,7 +341,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T09:03:47.907Z",
+      "validThrough": "2027-03-02T21:05:08.007Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -375,7 +375,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/559/Description/2",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:03:47.605Z",
+      "crawledAt": "2026-12-24T21:05:07.705Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -393,11 +393,14 @@
       "applyUrl": "https://jsafrasarasin.umantis.com/Vacancies/559/Description/2",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "treasury-operations-specialist-jsafrasarasin-ch"
+      ],
       "previousSlugsByLocale": {
-        "en": [
+        "it": [
           "treasury-operations-specialist-jsafrasarasin-ch"
         ],
-        "it": [
+        "en": [
           "treasury-operations-specialist-jsafrasarasin-ch"
         ],
         "de": [
@@ -407,9 +410,6 @@
           "treasury-operations-specialist-jsafrasarasin-ch"
         ]
       },
-      "previousSlugs": [
-        "treasury-operations-specialist-jsafrasarasin-ch"
-      ],
       "salaryMin": 71000,
       "salaryMax": 97500,
       "salarySource": "estimated",
@@ -426,7 +426,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T09:03:47.605Z",
+      "validThrough": "2027-03-24T21:05:07.705Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -460,7 +460,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/508/Description/1",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:03:47.302Z",
+      "crawledAt": "2026-12-24T21:05:07.404Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -478,23 +478,23 @@
       "applyUrl": "https://jsafrasarasin.umantis.com/Vacancies/508/Description/1",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "spezialist-in-reconciliation-geld-und-titelabstimmung-jsafrasarasin-ch"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "spezialist-in-reconciliation-geld-und-titelabstimmung-jsafrasarasin-ch"
-        ],
         "it": [
           "spezialist-in-reconciliation-geld-und-titelabstimmung-jsafrasarasin-ch"
         ],
         "en": [
           "spezialist-in-reconciliation-geld-und-titelabstimmung-jsafrasarasin-ch"
         ],
+        "de": [
+          "spezialist-in-reconciliation-geld-und-titelabstimmung-jsafrasarasin-ch"
+        ],
         "fr": [
           "spezialist-in-reconciliation-geld-und-titelabstimmung-jsafrasarasin-ch"
         ]
       },
-      "previousSlugs": [
-        "spezialist-in-reconciliation-geld-und-titelabstimmung-jsafrasarasin-ch"
-      ],
       "firstSeenAt": "2026-12-03T21:19:14.648Z",
       "salaryMin": 87000,
       "salaryMax": 184500,
@@ -512,7 +512,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T09:03:47.302Z",
+      "validThrough": "2027-03-04T21:05:07.404Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -546,7 +546,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/564/Description/2",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:03:46.999Z",
+      "crawledAt": "2026-12-24T21:05:07.102Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -564,11 +564,14 @@
       "applyUrl": "https://jsafrasarasin.umantis.com/Vacancies/564/Description/2",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "head-of-cyber-enabled-fraud-jsafrasarasin-ch"
+      ],
       "previousSlugsByLocale": {
-        "en": [
+        "it": [
           "head-of-cyber-enabled-fraud-jsafrasarasin-ch"
         ],
-        "it": [
+        "en": [
           "head-of-cyber-enabled-fraud-jsafrasarasin-ch"
         ],
         "de": [
@@ -578,9 +581,6 @@
           "head-of-cyber-enabled-fraud-jsafrasarasin-ch"
         ]
       },
-      "previousSlugs": [
-        "head-of-cyber-enabled-fraud-jsafrasarasin-ch"
-      ],
       "firstSeenAt": "2026-12-18T01:06:28.970Z",
       "salaryMin": 83500,
       "salaryMax": 124500,
@@ -598,7 +598,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T09:03:46.999Z",
+      "validThrough": "2027-03-18T21:05:07.102Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -632,7 +632,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/566/Description/2",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-24T09:03:46.695Z",
+      "crawledAt": "2026-12-24T21:05:06.800Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -650,11 +650,14 @@
       "applyUrl": "https://jsafrasarasin.umantis.com/Vacancies/566/Description/2",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "senior-avaloq-developer-credit-jsafrasarasin-ch"
+      ],
       "previousSlugsByLocale": {
-        "en": [
+        "it": [
           "senior-avaloq-developer-credit-jsafrasarasin-ch"
         ],
-        "it": [
+        "en": [
           "senior-avaloq-developer-credit-jsafrasarasin-ch"
         ],
         "de": [
@@ -664,9 +667,6 @@
           "senior-avaloq-developer-credit-jsafrasarasin-ch"
         ]
       },
-      "previousSlugs": [
-        "senior-avaloq-developer-credit-jsafrasarasin-ch"
-      ],
       "firstSeenAt": "2026-12-18T01:06:28.666Z",
       "salaryMin": 99500,
       "salaryMax": 172000,
@@ -684,184 +684,8 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T09:03:46.695Z",
+      "validThrough": "2027-03-18T21:05:06.800Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "jsafrasarasin-34a9b2d1902a",
-      "slug": "auditor-it-j-safra-sarasin-basel",
-      "slugByLocale": {
-        "it": "auditor-it-j-safra-sarasin-basel",
-        "en": "it-auditor-j-safra-sarasin-basel",
-        "de": "it-prufer-j-safra-sarasin-basel-ch",
-        "fr": "auditeur-informatique-j-safra-sarasin-basel-ch"
-      },
-      "company": "J. Safra Sarasin",
-      "companyKey": "jsafrasarasin",
-      "companyDomain": "jsafrasarasin.umantis.com",
-      "title": "IT Auditor",
-      "titleByLocale": {
-        "it": "Auditor IT",
-        "en": "IT Auditor",
-        "de": "IT-Prüfer",
-        "fr": "Auditeur informatique"
-      },
-      "description": "IT Auditor\n•\nBasel, CH\n•\nFull-time\n•\nUnlimited\nYour Role\nAs IT Auditor at Bank J. Safra Sarasin you will play an important role in assessing and challenging the technology and cybersecurity landscape of our international private bank. Working at the intersection of Technology, Cybersecurity, Risk, Governance and Business, you will independently plan and execute complex, risk-based audit assignments with a primary focus on IT, Cybersecurity, and emerging technology risks. You will utilize your technology expertise to evaluate control effectiveness and provide high-value, independent and trusted guidance to senior management and key stakeholders, including C-Level representatives while maintaining the independence and objectivity expected from Internal Audit.\nYour Responsibilities\n• Design and execute risk-based IT audit assignments and audit programs\n• Assess and challenge areas such as Cybersecurity, IT Risk, IT Operations, Identity & Access Management, Network Security, Data Management, IT Resilience and emerging technologies including AI\n• Leverage your hands-on technical experience to understand complex technology environments and identify material risks and control weaknesses\n• Analyse and assess results from penetration testing, vulnerability assessments, security monitoring and other technical security assessments\n• Keep abreast of emerging technology and cybersecurity developments and assess their potential impact on the Bank\n• Communicate audit results effectively to management and key stakeholders\n• Draft clear, concise and meaningful audit reports and monitor the implementation of agreed management actions\n• Collaborate closely with IT Auditors, Business Auditors, IT Management, Cybersecurity, Risk and other internal stakeholders to strengthen the overall control environment\nYour Profile\n• Higher education (university / FH) in Computer Science, Information Technology, Information Systems or a related field, or equivalent professional experience, with 10 years of practical experience in IT, Cybersecurity, Information Security, Technology Risk or a related field\n• Practical hands-on experience in core domains such as Cybersecurity, Network Security, Identity & Access Management, Vulnerability Management, IT Resilience or Security Operations\n• Proven expertise in analysing results from penetration testing tools, vulnerability scanners, security assessments or other technical security tools\n• Previous experience in IT Audit, Internal Audit, External Audit, Technology Risk or a comparable assurance function is an advantage\n• Relevant professional certifications such as CISA, CISM, CISSP or equivalent are preferred\n• A genuine interest in Artificial Intelligence and its implications for Cybersecurity, Technology Risk, and Governance; experience with AI, AI Agents, machine learning or AI governance is a strong advantage\n• Willingness to travel internationally, approximately 20+ days per year\n• Strong professional ethics, integrity, and a high level of personal accountability\n• Excellent analytical and problem-solving skills\n• Proficient communication and presentation skills paired with strong interpersonal and stakeholder management skills, demonstrating the ability to challenge constructively, and communicate effectively with various stakeholders\n• Fluency in English; fluency in German and/or French is a plus\nYour Benefits\n•\nEntrepreneurial spirit in a family owned bank\n•\nCentral city office locations across Switzerland\n•\nAbove average insurance coverage fully borne by the bank\n•\nContribution to health insurance and meal allowance\n•\nGlobal growth strategy and stable environment\n•\nCompetitive offering\nAbout us\nAs a leading sustainable private bank, we offer dynamic and personalized services in investment advisory and asset management for private and institutional clients.\nOur success depends on the enthusiasm and commitment of our employees and we value each person with their unique technical expertise, professional qualifications and social skills.\nWe are successfully operating for more than 180 years across 30 locations worldwide and offer our employees the chance to be a part of our success.\nOur employees are our most valuable asset, we are proud of our unique culture that fosters entrepreneurship and is fueled by a high team spirit and\nthe positive attitude of each individual. Join our international team and be part of the next chapter of the J. Safra Sarasin Group.\nApply\n•\nNot the perfect fit?\nDiscover more career opportunities in one of our Swiss locations that match your profile.\nAll Vacancies\n•\nNot the right time?\nStay informed about our latest opportunities and upcoming job openings that match your interests and skills.\nJob Subscription\nShare this role with someone who might be interested\nShare\n•\nSend with WhatsApp\n•\nShare on LinkedIn\n•\nShare on Xing\n•\nSend as Email\n•\nCopy Link",
-      "descriptionByLocale": {
-        "it": "Auditor IT\n•\nBasilea, CH\n•\nA tempo pieno\n•\nIllimitata\nIl tuo ruolo\nCome Auditor IT presso Bank J. Safra Sarasin si svolgerà un ruolo importante nella valutazione e sfidare il panorama della tecnologia e della sicurezza informatica della nostra banca privata internazionale. Lavorando all'intersezione di Tecnologia, Cybersecurity, Risk, Governance e Business, indipendentemente pianificare ed eseguire incarichi di audit complessi e basati sui rischi con un focus primario sui rischi IT, Cybersecurity e tecnologie emergenti. Utilizzerai le tue competenze tecnologiche per valutare l'efficacia del controllo e fornire una guida di alto valore, indipendente e affidabile per gli stakeholder senior management e chiave, inclusi i rappresentanti C-Level, mantenendo al contempo l'indipendenza e l'oggettività prevista dall'audit interno.\nLe tue responsabilità\n• Progettazione ed esecuzione di compiti di audit IT basati sui rischi e programmi di audit\n• Valutazioni e aree di sfida come Cybersecurity, IT Risk, IT Operations, Identity & Access Management, Network Security, Data Management, IT Resilience e tecnologie emergenti tra cui AI\n• Sfrutta la tua esperienza tecnica pratica per comprendere ambienti tecnologici complessi e identificare i rischi materiali e le carenze di controllo\n• Analizzare e valutare i risultati di test di penetrazione, valutazioni di vulnerabilità, monitoraggio della sicurezza e altre valutazioni di sicurezza tecnica\n• Tenere al corrente degli sviluppi tecnologici e della sicurezza informatica emergenti e valutare il loro potenziale impatto sulla Banca\n• Comunicare i risultati dell'audit in modo efficace alla gestione e ai principali stakeholder\n• Progetto di rapporti di audit chiari, concisi e significativi e di monitoraggio dell'attuazione delle azioni di gestione concordate\n• Collaborare a stretto contatto con i Revisori IT, i conti aziendali, la gestione IT, la sicurezza informatica, il rischio e altri stakeholder interni per rafforzare l'ambiente di controllo globale\nIl tuo profilo\n• Istruzione superiore (università / FH) in Informatica, Informatica, Sistemi informativi o un campo correlato, o equivalente esperienza professionale, con 10 anni di esperienza pratica in IT, Cybersecurity, sicurezza dell'informazione, rischio tecnologico o un campo correlato\n• Esperienza pratica pratica in domini fondamentali come Cybersecurity, sicurezza di rete, Identity & Access Management, Vulnerability Management, IT Resilience o operazioni di sicurezza\n• Provata esperienza nell'analisi dei risultati da strumenti di test di penetrazione, scanner di vulnerabilità, valutazioni di sicurezza o altri strumenti di sicurezza tecnica\n• Esperienza precedente in Audit IT, Audit interno, Audit esterno, Rischio tecnologico o una funzione di garanzia comparabile è un vantaggio\n• Preferite certificazioni professionali rilevanti come CISA, CISM, CISSP o equivalente\n• Un autentico interesse per l'intelligenza artificiale e le sue implicazioni per la sicurezza informatica, il rischio tecnologico e la governance; l'esperienza con l'intelligenza artificiale, l'apprendimento automatico o la governance dell'intelligenza artificiale è un vantaggio forte\n• Volontà di viaggiare a livello internazionale, circa 20+ giorni all'anno\n• Forte etica professionale, integrità e un alto livello di responsabilità personale\n• Eccellente analitica e problem solving competenze\n• Proficie competenze di comunicazione e presentazione abbinate a forti competenze di gestione interpersonale e degli stakeholder, dimostrando la capacità di sfidare costruttivamente, e comunicare efficacemente con vari stakeholder\n• Fluency in inglese; fluency in tedesco e/o francese è un plus\nI tuoi vantaggi\n•\nSpirito imprenditoriale in una banca di proprietà familiare\n•\nSede centrale per uffici in Svizzera\n•\nOltre la copertura assicurativa media a carico della banca\n•\nContributo all'assicurazione malattia e all'indennità di pasto\n•\nStrategia di crescita globale e ambiente stabile\n•\nOfferta competitiva\nInformazioni su di noi\nCome banca privata sostenibile leader, offriamo servizi dinamici e personalizzati in consulenza di investimento e gestione patrimoniale per clienti privati e istituzionali.\nIl nostro successo dipende dall'entusiasmo e dall'impegno dei nostri dipendenti e apprezziamo ogni persona con la loro competenza tecnica unica, le qualifiche professionali e le competenze sociali.\nLavoriamo con successo per oltre 180 anni in 30 sedi in tutto il mondo e offriamo ai nostri dipendenti la possibilità di partecipare al nostro successo.\nI nostri dipendenti sono il nostro patrimonio più prezioso, siamo orgogliosi della nostra cultura unica che promuove l'imprenditorialità ed è alimentato da un alto spirito di squadra e\nl'atteggiamento positivo di ogni individuo. Partecipa al nostro team internazionale e partecipa al prossimo capitolo del Gruppo J. Safra Sarasin.\nApplicare\n•\nNon e' la soluzione perfetta?\nScopri altre opportunità di carriera in una delle nostre sedi svizzere che corrispondono al tuo profilo.\nTutte le offerte\n•\nNon e' il momento giusto?\nResta informato sulle nostre ultime opportunità e sulle prossime aperture di lavoro che corrispondono ai tuoi interessi e competenze.\nAbbonamento di lavoro\nCondividi questo ruolo con qualcuno che potrebbe essere interessato\nCondividi\n•\nInviare con WhatsApp\n•\nCondividi su LinkedIn\n•\nCondividi su Xing\n•\nInvia come email\n•\nCopia Link",
-        "en": "IT Auditor\n•\nBasel, CH\n•\nFull-time\n•\nUnlimited\nYour Role\nAs IT Auditor at Bank J. Safra Sarasin you will play an important role in assessing and challenging the technology and cybersecurity landscape of our international private bank. Working at the intersection of Technology, Cybersecurity, Risk, Governance and Business, you will independently plan and execute complex, risk-based audit assignments with a primary focus on IT, Cybersecurity, and emerging technology risks. You will utilize your technology expertise to evaluate control effectiveness and provide high-value, independent and trusted guidance to senior management and key stakeholders, including C-Level representatives while maintaining the independence and objectivity expected from Internal Audit.\nYour Responsibilities\n• Design and execute risk-based IT audit assignments and audit programs\n• Assess and challenge areas such as Cybersecurity, IT Risk, IT Operations, Identity & Access Management, Network Security, Data Management, IT Resilience and emerging technologies including AI\n• Leverage your hands-on technical experience to understand complex technology environments and identify material risks and control weaknesses\n• Analyse and assess results from penetration testing, vulnerability assessments, security monitoring and other technical security assessments\n• Keep abreast of emerging technology and cybersecurity developments and assess their potential impact on the Bank\n• Communicate audit results effectively to management and key stakeholders\n• Draft clear, concise and meaningful audit reports and monitor the implementation of agreed management actions\n• Collaborate closely with IT Auditors, Business Auditors, IT Management, Cybersecurity, Risk and other internal stakeholders to strengthen the overall control environment\nYour Profile\n• Higher education (university / FH) in Computer Science, Information Technology, Information Systems or a related field, or equivalent professional experience, with 10 years of practical experience in IT, Cybersecurity, Information Security, Technology Risk or a related field\n• Practical hands-on experience in core domains such as Cybersecurity, Network Security, Identity & Access Management, Vulnerability Management, IT Resilience or Security Operations\n• Proven expertise in analysing results from penetration testing tools, vulnerability scanners, security assessments or other technical security tools\n• Previous experience in IT Audit, Internal Audit, External Audit, Technology Risk or a comparable assurance function is an advantage\n• Relevant professional certifications such as CISA, CISM, CISSP or equivalent are preferred\n• A genuine interest in Artificial Intelligence and its implications for Cybersecurity, Technology Risk, and Governance; experience with AI, AI Agents, machine learning or AI governance is a strong advantage\n• Willingness to travel internationally, approximately 20+ days per year\n• Strong professional ethics, integrity, and a high level of personal accountability\n• Excellent analytical and problem-solving skills\n• Proficient communication and presentation skills paired with strong interpersonal and stakeholder management skills, demonstrating the ability to challenge constructively, and communicate effectively with various stakeholders\n• Fluency in English; fluency in German and/or French is a plus\nYour Benefits\n•\nEntrepreneurial spirit in a family owned bank\n•\nCentral city office locations across Switzerland\n•\nAbove average insurance coverage fully borne by the bank\n•\nContribution to health insurance and meal allowance\n•\nGlobal growth strategy and stable environment\n•\nCompetitive offering\nAbout us\nAs a leading sustainable private bank, we offer dynamic and personalized services in investment advisory and asset management for private and institutional clients.\nOur success depends on the enthusiasm and commitment of our employees and we value each person with their unique technical expertise, professional qualifications and social skills.\nWe are successfully operating for more than 180 years across 30 locations worldwide and offer our employees the chance to be a part of our success.\nOur employees are our most valuable asset, we are proud of our unique culture that fosters entrepreneurship and is fueled by a high team spirit and\nthe positive attitude of each individual. Join our international team and be part of the next chapter of the J. Safra Sarasin Group.\nApply\n•\nNot the perfect fit?\nDiscover more career opportunities in one of our Swiss locations that match your profile.\nAll Vacancies\n•\nNot the right time?\nStay informed about our latest opportunities and upcoming job openings that match your interests and skills.\nJob Subscription\nShare this role with someone who might be interested\nShare\n•\nSend with WhatsApp\n•\nShare on LinkedIn\n•\nShare on Xing\n•\nSend as Email\n•\nCopy Link",
-        "de": "IT Auditor\n•\nBasel, CH\n•\nVollzeit\n•\nUnbegrenzt\nDeine Rolle\nAls IT-Auditor bei Bank J. Safra Sarasin spielen Sie eine wichtige Rolle bei der Bewertung und Herausforderung der Technologie- und Cybersicherheitslandschaft unserer internationalen Privatbank. An der Schnittstelle von Technologie, Cybersicherheit, Risiko, Governance und Business planen und führen Sie selbstständig komplexe, risikobasierte Auditaufgaben mit Schwerpunkt auf IT, Cybersicherheit und aufkommenden Technologierisiken durch. Sie werden Ihr Technologie-Know-how nutzen, um die Wirksamkeit der Kontrolle zu bewerten und hochwertige, unabhängige und vertrauenswürdige Beratung für die Geschäftsleitung und wichtige Stakeholder, einschließlich C-Level-Vertretern, bereitzustellen, während Sie die Unabhängigkeit und Objektivität wahren, die von der internen Revision erwartet wird.\nIhre Aufgaben\n• Design und Ausführung risikobasierter IT-Auditzuweisungen und Auditprogramme\n• Bewertung und Herausforderungen in Bereichen wie Cybersecurity, IT Risk, IT Operations, Identity & Access Management, Network Security, Data Management, IT Resilience und neue Technologien, einschließlich KI\n• Nutzen Sie Ihre praktische technische Erfahrung, um komplexe Technologieumgebungen zu verstehen und materielle Risiken und Kontrollschwächen zu identifizieren\n• Analyse und Bewertung der Ergebnisse von Penetrationstests, Schwachstellenbewertungen, Sicherheitsüberwachung und anderen technischen Sicherheitsbewertungen\n• Halten Sie sich über neue Technologien und Cybersicherheitsentwicklungen auf dem Laufenden und bewerten Sie deren potenzielle Auswirkungen auf die Bank\n• Auditergebnisse effektiv an das Management und die wichtigsten Stakeholder kommunizieren\n• Erstellung klarer, prägnanter und aussagekräftiger Prüfungsberichte und Überwachung der Umsetzung vereinbarter Managementmaßnahmen\n• Enge Zusammenarbeit mit IT-Auditoren, Business-Auditoren, IT-Management, Cybersecurity, Risk und anderen internen Stakeholdern zur Stärkung der gesamten Kontrollumgebung\nIhr Profil\n• Hochschulbildung (Universität / FH) in Informatik, Informationstechnologie, Informationssystemen oder einem verwandten Bereich oder gleichwertige Berufserfahrung mit 10 Jahren praktischer Erfahrung in IT, Cybersicherheit, Informationssicherheit, Technologierisiko oder einem verwandten Bereich\n• Praktische Praxiserfahrung in Kerndomänen wie Cybersecurity, Network Security, Identity & Access Management, Vulnerability Management, IT Resilience oder Security Operations\n• Nachgewiesene Expertise bei der Analyse von Ergebnissen aus Penetrationstest-Tools, Schwachstellenscannern, Sicherheitsbewertungen oder anderen technischen Sicherheitstools\n• Vorkenntnisse in IT Audit, Internal Audit, External Audit, Technology Risk oder einer vergleichbaren Assurance-Funktion sind von Vorteil\n• Relevante professionelle Zertifizierungen wie CISA, CISM, CISSP oder gleichwertige sind bevorzugt\n• Ein echtes Interesse an künstlicher Intelligenz und ihren Auswirkungen auf Cybersecurity, Technologierisiko und Governance; Erfahrung mit KI, KI-Agenten, maschinellem Lernen oder KI-Governance ist ein großer Vorteil\n• Bereitschaft, international zu reisen, ca. 20+ Tage pro Jahr\n• Starke professionelle Ethik, Integrität und ein hohes Maß an persönlicher Verantwortlichkeit\n• Ausgezeichnete analytische und Problemlösungsfähigkeiten\n• Professionelle Kommunikations- und Präsentationsfähigkeiten gepaart mit starken zwischenmenschlichen und Stakeholder-Managementfähigkeiten, die die Fähigkeit zeigen, konstruktiv herauszufordern und effektiv mit verschiedenen Stakeholdern zu kommunizieren\n• fließend in Englisch; fließend in Deutsch und / oder Französisch ist ein Plus\nIhre Vorteile\n•\nUnternehmergeist in einer Familienbank\n•\nZentrale Stadtbüros in der ganzen Schweiz\n•\nÜberdurchschnittlicher Versicherungsschutz vollständig von der Bank getragen\n•\nBeitrag zur Krankenversicherung und Mahlzeitenzulage\n•\nGlobale Wachstumsstrategie und stabiles Umfeld\n•\nWettbewerbsfähiges Angebot\nÜber uns\nAls führende nachhaltige Privatbank bieten wir dynamische und personalisierte Dienstleistungen in der Anlageberatung und Vermögensverwaltung für private und institutionelle Kunden.\nUnser Erfolg hängt von der Begeisterung und dem Engagement unserer Mitarbeiter ab und wir schätzen jede Person mit ihrer einzigartigen technischen Kompetenz, beruflichen Qualifikationen und sozialen Fähigkeiten.\nWir sind seit mehr als 180 Jahren erfolgreich an 30 Standorten weltweit tätig und bieten unseren Mitarbeitern die Chance, Teil unseres Erfolgs zu sein.\nUnsere Mitarbeiter sind unser wertvollstes Kapital, wir sind stolz auf unsere einzigartige Kultur, die das Unternehmertum fördert und von einem hohen Teamgeist angetrieben wird.\ndie positive Einstellung jedes Einzelnen. Treten Sie unserem internationalen Team bei und werden Sie Teil des nächsten Kapitels der J. Safra Sarasin Group.\nBeantragen\n•\nNicht die perfekte Passform?\nEntdecken Sie mehr Karrieremöglichkeiten an einem unserer Schweizer Standorte, die zu Ihrem Profil passen.\nAlle offenen Stellen\n•\nNicht der richtige Zeitpunkt?\nBleiben Sie auf dem Laufenden über unsere neuesten Möglichkeiten und bevorstehenden Stellenangebote, die Ihren Interessen und Fähigkeiten entsprechen.\nJob Subscription\nTeilen Sie diese Rolle mit jemandem, der interessiert sein könnte\nAnteil\n•\nSenden mit WhatsApp\n•\nTeilen auf LinkedIn\n•\nAktien auf Xing\n•\nSenden als E-Mail\n•\nCopy Link",
-        "fr": "Auditeur informatique\n•\nBâle, CH\n•\nTemps plein\n•\nIllimité\nVotre rôle\nEn tant que vérificateur informatique à la Banque J. Safra Sarasin, vous jouerez un rôle important dans l'évaluation et la remise en question du paysage technologique et cybersécurité de notre banque privée internationale. En travaillant à l'intersection de la technologie, de la cybersécurité, du risque, de la gouvernance et des affaires, vous planifierez et exécuterez de façon indépendante des missions de vérification complexes et axées sur les risques, en mettant l'accent sur les technologies de l'information, la cybersécurité et les nouveaux risques technologiques. Vous utiliserez votre expertise technologique pour évaluer l'efficacité du contrôle et fournir des conseils de haute valeur, indépendants et fiables à la haute direction et aux intervenants clés, y compris les représentants de niveau C, tout en maintenant l'indépendance et l'objectivité attendues de la vérification interne.\nVos responsabilités\n• Concevoir et exécuter des missions de vérification et des programmes de vérification axés sur les risques\n• Évaluer et relever des défis comme la cybersécurité, les risques informatiques, les opérations informatiques, la gestion de l'identité et de l'accès, la sécurité des réseaux, la gestion des données, la résilience des TI et les technologies émergentes, y compris l'IA\n• Tirez parti de votre expérience technique pratique pour comprendre les environnements technologiques complexes et identifier les risques matériels et les faiblesses de contrôle\n• Analyser et évaluer les résultats des essais de pénétration, des évaluations de vulnérabilité, du suivi de la sécurité et d'autres évaluations techniques de la sécurité\n• Se tenir au courant de l'évolution de la technologie et de la cybersécurité et évaluer leur impact potentiel sur la Banque\n• Communiquer efficacement les résultats de la vérification à la direction et aux principaux intervenants\n• Ébauche de rapports d ' audit clairs, concis et pertinents et suivi de la mise en œuvre des mesures de gestion convenues\n• Collaborer étroitement avec les vérificateurs des TI, les vérificateurs des opérations, la gestion des TI, la cybersécurité, les risques et d'autres intervenants internes pour renforcer l'environnement de contrôle global\nVotre profil\n• Enseignement supérieur (universitaire / FH) en informatique, technologie de l'information, systèmes d'information ou un domaine connexe, ou une expérience professionnelle équivalente, avec 10 ans d'expérience pratique en informatique, cybersécurité, sécurité de l'information, risque technologique ou un domaine connexe\n• Expérience pratique pratique dans des domaines essentiels tels que la cybersécurité, la sécurité des réseaux, la gestion de l'identité et de l'accès, la gestion de la vulnérabilité, la résilience informatique ou les opérations de sécurité\n• Expertise éprouvée dans l'analyse des résultats des outils de test de pénétration, des scanners de vulnérabilité, des évaluations de sécurité ou d'autres outils de sécurité technique\n• L'expérience antérieure en vérification des TI, vérification interne, vérification externe, risque technologique ou une fonction d'assurance comparable est un avantage\n• Les certifications professionnelles pertinentes telles que CISA, CISM, CISSP ou l'équivalent sont préférées\n• Un véritable intérêt pour l'intelligence artificielle et ses implications pour la cybersécurité, le risque technologique et la gouvernance; l'expérience avec l'IA, les agents de l'IA, l'apprentissage automatique ou la gouvernance de l'IA est un avantage important\n• Volonté de voyager à l'étranger, environ 20 jours et plus par année\n• Une éthique professionnelle forte, l'intégrité et un haut niveau de responsabilité personnelle\n• Excellentes compétences en analyse et résolution de problèmes\n• Compétences en communication et en présentation associées à de solides compétences en gestion des relations interpersonnelles et des intervenants, démontrant la capacité de défier de façon constructive et de communiquer efficacement avec divers intervenants\n• La maîtrise de l'anglais; la maîtrise de l'allemand et/ou du français est un plus\nVos avantages\n•\nEsprit d'entreprise dans une banque familiale\n•\nBureaux de la ville centrale en Suisse\n•\nCouverture d'assurance supérieure à la moyenne entièrement supportée par la banque\n•\nContribution à l'assurance maladie et à l'indemnité de repas\n•\nStratégie de croissance mondiale et environnement stable\n•\nOffre concurrentielle\nSur nous\nEn tant que banque privée durable leader, nous offrons des services dynamiques et personnalisés en conseil en investissement et gestion d'actifs pour les clients privés et institutionnels.\nNotre succès dépend de l'enthousiasme et de l'engagement de nos employés et nous valorisons chaque personne avec son expertise technique unique, ses qualifications professionnelles et ses compétences sociales.\nNous travaillons avec succès depuis plus de 180 ans sur 30 sites dans le monde entier et offrons à nos employés la chance de participer à notre succès.\nNos employés sont notre atout le plus précieux, nous sommes fiers de notre culture unique qui favorise l'entrepreneuriat et est alimenté par un esprit d'équipe élevé et\nl'attitude positive de chaque individu. Rejoignez notre équipe internationale et faites partie du prochain chapitre du groupe J. Safra Sarasin.\nAppliquer\n•\nPas la forme parfaite ?\nDécouvrez d'autres opportunités de carrière dans un de nos sites suisses qui correspondent à votre profil.\nTous postes vacants\n•\nPas le bon moment ?\nRestez informé de nos dernières opportunités et des prochaines offres d'emploi qui correspondent à vos intérêts et compétences.\nAbonnement emploi\nPartagez ce rôle avec quelqu'un qui pourrait être intéressé\nPartager\n•\nEnvoyer avec WhatsApp\n•\nPartager sur LinkedIn\n•\nPartager sur Xing\n•\nEnvoyer comme courriel\n•\nCopier le lien"
-      },
-      "location": "Basel, CH",
-      "canton": "BS",
-      "url": "https://jsafrasarasin.umantis.com/Vacancies/542/Description/2",
-      "source": "J. Safra Sarasin Dedicated Parser",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:08:01.657Z",
-      "addressLocality": "Basel",
-      "addressRegion": "BS",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "IT",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jsafrasarasin.umantis.com/Vacancies/542/Description/2",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "it-auditor-jsafrasarasin-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "it-auditor-jsafrasarasin-ch"
-        ],
-        "en": [
-          "it-auditor-jsafrasarasin-ch"
-        ],
-        "de": [
-          "it-auditor-jsafrasarasin-ch"
-        ],
-        "fr": [
-          "it-auditor-jsafrasarasin-ch"
-        ]
-      },
-      "firstSeenAt": "2026-11-03T21:27:34.177Z",
-      "salaryMin": 77500,
-      "salaryMax": 133500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 77500,
-          "maxValue": 133500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "4001",
-      "streetAddress": "Basel",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T23:08:01.657Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T21:48:14.508Z"
-    },
-    {
-      "id": "jsafrasarasin-e133c7741ff6",
-      "slug": "stratega-degli-investimenti-j-safra-sarasin-zurich-ch",
-      "slugByLocale": {
-        "it": "stratega-degli-investimenti-j-safra-sarasin-zurich-ch",
-        "en": "investment-strategist-j-safra-sarasin-zurich",
-        "de": "anlagestratege-j-safra-sarasin-zurich-ch",
-        "fr": "stratege-en-investissement-j-safra-sarasin-zurich-ch"
-      },
-      "company": "J. Safra Sarasin",
-      "companyKey": "jsafrasarasin",
-      "companyDomain": "jsafrasarasin.umantis.com",
-      "title": "Investment Strategist",
-      "titleByLocale": {
-        "it": "Stratega degli investimenti",
-        "en": "Investment Strategist",
-        "de": "Anlagestratege",
-        "fr": "Stratège en investissement"
-      },
-      "description": "Investment Strategist\n•\nZurich, CH\n•\nFull-time\n•\nUnlimited\nYour Role\nAs Investment Strategist at Bank J. Safra Sarasin, you are an integral part of the CIO Office team, the investment center for multi-asset portfolio management mandates. You support the investment process, contribute ideas on strategic and tactical asset allocation and communicate them to internal and external stakeholders.\nYour Responsibilities\n• Prepare input for the investment committees and contribute to cross-asset class investment views to be implemented in private banking mandates\n• Conduct research on cross-asset topics that are key for the investment process and complement in-house research\n• Contribute to publications on topical themes within asset allocation and portfolio analysis, supporting the communication and presentation of strategy views\n• Build and enhance analytical and process tools for investment decisions and communication, making increasing use of AI/LLM tooling\nYour Profile\n• Master’s degree in economics, finance or a related quantitative field\n• CFA or CAIA is a plus\n• 3-7 years of practical experience in the field of investment management or research with a focus on macro, strategy or asset allocation topics\n• Detailed understanding of financial markets from a cross-asset perspective\n• Strong analytical skills, especially in financial market analysis and risk management\n• Excellent Excel/VBA skills; enthusiasm for developing Python and AI/LLM-based solutions, with prior experience being an advantage\n• Strong work ethic, integrity and a high level of accountability\n• Excellent communication and presentation skills\n• Fluency in German and English; fluency in French is a plus\nYour Benefits\n•\nEntrepreneurial spirit in a family owned bank\n•\nCentral city office locations across Switzerland\n•\nAbove average insurance coverage fully borne by the bank\n•\nContribution to health insurance and meal allowance\n•\nGlobal growth strategy and stable environment\n•\nCompetitive offering\nAbout us\nAs a leading sustainable private bank, we offer dynamic and personalized services in investment advisory and asset management for private and institutional clients.\nOur success depends on the enthusiasm and commitment of our employees and we value each person with their unique technical expertise, professional qualifications and social skills.\nWe are successfully operating for more than 180 years across 30 locations worldwide and offer our employees the chance to be a part of our success.\nOur employees are our most valuable asset, we are proud of our unique culture that fosters entrepreneurship and is fueled by a high team spirit and\nthe positive attitude of each individual. Join our international team and be part of the next chapter of the J. Safra Sarasin Group.\nApply\n•\nNot the perfect fit?\nDiscover more career opportunities in one of our Swiss locations that match your profile.\nAll Vacancies\n•\nNot the right time?\nStay informed about our latest opportunities and upcoming job openings that match your interests and skills.\nJob Subscription\nShare this role with someone who might be interested\nShare\n•\nSend with WhatsApp\n•\nShare on LinkedIn\n•\nShare on Xing\n•\nSend as Email\n•\nCopy Link",
-      "descriptionByLocale": {
-        "it": "Stratega degli investimenti\n•\nZurigo, CH\n•\nA tempo pieno\n•\nIllimitata\nIl tuo ruolo\nCome Investment Strategist presso Bank J. Safra Sarasin, sei parte integrante del team CIO Office, il centro di investimento per i mandati di gestione del portafoglio multi-asset. Sostieni il processo di investimento, contribuisci alle idee sull'allocazione strategica e tattica degli asset e li comunichi agli stakeholder interni ed esterni.\nLe tue responsabilità\n• Preparare l'ingresso per i comitati di investimento e contribuire a posizioni di investimento di classe cross-asset da attuare in mandati bancari privati\n• Condurre la ricerca su argomenti cross-asset che sono la chiave per il processo di investimento e complemento nella ricerca interna\n• Contribuire a pubblicazioni su temi di attualità all'interno dell'allocazione degli asset e dell'analisi del portafoglio, sostenendo la comunicazione e la presentazione delle opinioni strategiche\n• Costruire e migliorare strumenti analitici e di processo per le decisioni di investimento e la comunicazione, facendo uso crescente di AI/LLM tooling\nIl tuo profilo\n• Laurea magistrale in economia, finanza o settore quantitativo correlato\n• CFA o CAIA è un vantaggio\n• 3-7 anni di esperienza pratica nel campo della gestione degli investimenti o della ricerca con un focus su macro, strategia o temi di allocazione degli asset\n• Comprensione dettagliata dei mercati finanziari da una prospettiva trasversale\n• Forte capacità analitiche, soprattutto nell'analisi del mercato finanziario e nella gestione dei rischi\n• Competenze Excel/VBA eccellenti; entusiasmo per lo sviluppo di soluzioni basate su Python e AI/LLM, con esperienza precedente che è un vantaggio\n• Forte lavoro etico, integrità e un alto livello di responsabilità\n• Ottima capacità di comunicazione e presentazione\n• Fluency in tedesco e inglese; fluency in francese è un plus\nI tuoi vantaggi\n•\nSpirito imprenditoriale in una banca di proprietà familiare\n•\nSede centrale dell'ufficio città in tutta la Svizzera\n•\nOltre la copertura assicurativa media a carico della banca\n•\nContributo all'assicurazione malattia e all'indennità di pasto\n•\nStrategia di crescita globale e ambiente stabile\n•\nOfferta competitiva\nInformazioni su di noi\nCome banca privata sostenibile leader, offriamo servizi dinamici e personalizzati in consulenza di investimento e gestione patrimoniale per clienti privati e istituzionali.\nIl nostro successo dipende dall'entusiasmo e dall'impegno dei nostri dipendenti e apprezziamo ogni persona con la loro competenza tecnica unica, le qualifiche professionali e le competenze sociali.\nLavoriamo con successo per oltre 180 anni in 30 sedi in tutto il mondo e offriamo ai nostri dipendenti la possibilità di partecipare al nostro successo.\nI nostri dipendenti sono il nostro patrimonio più prezioso, siamo orgogliosi della nostra cultura unica che promuove l'imprenditorialità ed è alimentato da un alto spirito di squadra e\nl'atteggiamento positivo di ogni individuo. Partecipa al nostro team internazionale e partecipa al prossimo capitolo del Gruppo J. Safra Sarasin.\nApplicare\n•\nNon e' la soluzione perfetta?\nScopri altre opportunità di carriera in una delle nostre sedi svizzere che corrispondono al tuo profilo.\nTutte le offerte\n•\nNon e' il momento giusto?\nResta informato sulle nostre ultime opportunità e sulle prossime aperture di lavoro che corrispondono ai tuoi interessi e competenze.\nAbbonamento di lavoro\nCondividi questo ruolo con qualcuno che potrebbe essere interessato\nCondividi\n•\nInvia con WhatsApp\n•\nCondividi su LinkedIn\n•\nCondividi su Xing\n•\nInviare come e-mail\n•\nCopia Link",
-        "en": "Investment Strategist\n•\nZurich, CH\n•\nFull-time\n•\nUnlimited\nYour Role\nAs Investment Strategist at Bank J. Safra Sarasin, you are an integral part of the CIO Office team, the investment center for multi-asset portfolio management mandates. You support the investment process, contribute ideas on strategic and tactical asset allocation and communicate them to internal and external stakeholders.\nYour Responsibilities\n• Prepare input for the investment committees and contribute to cross-asset class investment views to be implemented in private banking mandates\n• Conduct research on cross-asset topics that are key for the investment process and complement in-house research\n• Contribute to publications on topical themes within asset allocation and portfolio analysis, supporting the communication and presentation of strategy views\n• Build and enhance analytical and process tools for investment decisions and communication, making increasing use of AI/LLM tooling\nYour Profile\n• Master’s degree in economics, finance or a related quantitative field\n• CFA or CAIA is a plus\n• 3-7 years of practical experience in the field of investment management or research with a focus on macro, strategy or asset allocation topics\n• Detailed understanding of financial markets from a cross-asset perspective\n• Strong analytical skills, especially in financial market analysis and risk management\n• Excellent Excel/VBA skills; enthusiasm for developing Python and AI/LLM-based solutions, with prior experience being an advantage\n• Strong work ethic, integrity and a high level of accountability\n• Excellent communication and presentation skills\n• Fluency in German and English; fluency in French is a plus\nYour Benefits\n•\nEntrepreneurial spirit in a family owned bank\n•\nCentral city office locations across Switzerland\n•\nAbove average insurance coverage fully borne by the bank\n•\nContribution to health insurance and meal allowance\n•\nGlobal growth strategy and stable environment\n•\nCompetitive offering\nAbout us\nAs a leading sustainable private bank, we offer dynamic and personalized services in investment advisory and asset management for private and institutional clients.\nOur success depends on the enthusiasm and commitment of our employees and we value each person with their unique technical expertise, professional qualifications and social skills.\nWe are successfully operating for more than 180 years across 30 locations worldwide and offer our employees the chance to be a part of our success.\nOur employees are our most valuable asset, we are proud of our unique culture that fosters entrepreneurship and is fueled by a high team spirit and\nthe positive attitude of each individual. Join our international team and be part of the next chapter of the J. Safra Sarasin Group.\nApply\n•\nNot the perfect fit?\nDiscover more career opportunities in one of our Swiss locations that match your profile.\nAll Vacancies\n•\nNot the right time?\nStay informed about our latest opportunities and upcoming job openings that match your interests and skills.\nJob Subscription\nShare this role with someone who might be interested\nShare\n•\nSend with WhatsApp\n•\nShare on LinkedIn\n•\nShare on Xing\n•\nSend as Email\n•\nCopy Link",
-        "de": "Anlagestratege\n•\nZürich, CH\n•\nVollzeit\n•\nUnbegrenzt\nDeine Rolle\nAls Investment Strategist bei Bank J. Safra Sarasin sind Sie fester Bestandteil des CIO Office Teams, dem Investment Center für Multi-Asset Portfolio Management Mandate. Sie unterstützen den Anlageprozess, bringen Ideen zur strategischen und taktischen Asset Allocation ein und kommunizieren diese an interne und externe Stakeholder.\nIhre Aufgaben\n• Bereiten Sie Input für die Anlageausschüsse vor und tragen Sie zu Anlageansichten der Anlageklassen bei, die in Private-Banking-Mandaten umgesetzt werden sollen\n• Recherchieren Sie über Asset-übergreifende Themen, die für den Anlageprozess von entscheidender Bedeutung sind, und ergänzen Sie die interne Forschung\n• Beitrag zu Publikationen zu aktuellen Themen der Asset Allocation und Portfolioanalyse, Unterstützung der Kommunikation und Präsentation von Strategieansichten\n• Aufbau und Verbesserung von Analyse- und Prozesswerkzeugen für Investitionsentscheidungen und Kommunikation, wobei AI / LLM-Tools zunehmend genutzt werden\nIhr Profil\n• Master-Abschluss in Wirtschaft, Finanzen oder einem verwandten quantitativen Bereich\n• CFA oder CAIA ist ein Plus\n• 3-7 Jahre praktische Erfahrung im Bereich Investment Management oder Research mit Fokus auf Makro-, Strategie- oder Asset Allocation Themen\n• Detailliertes Verständnis der Finanzmärkte aus einer vermögensübergreifenden Perspektive\n• Starke analytische Fähigkeiten, insbesondere in der Finanzmarktanalyse und im Risikomanagement\n• Ausgezeichnete Excel / VBA-Fähigkeiten; Begeisterung für die Entwicklung von Python- und AI / LLM-basierten Lösungen, wobei frühere Erfahrungen von Vorteil sind\n• Starke Arbeitsmoral, Integrität und ein hohes Maß an Verantwortlichkeit\n• Hervorragende Kommunikation und Präsentation Fähigkeiten\n• fließend in Deutsch und Englisch; fließend in Französisch ist ein Plus\nIhre Vorteile\n•\nUnternehmergeist in einer Familienbank\n•\nZentrale Stadtbüros in der ganzen Schweiz\n•\nÜberdurchschnittlicher Versicherungsschutz vollständig von der Bank getragen\n•\nBeitrag zur Krankenversicherung und Mahlzeitenzulage\n•\nGlobale Wachstumsstrategie und stabiles Umfeld\n•\nWettbewerbsfähiges Angebot\nÜber uns\nAls führende nachhaltige Privatbank bieten wir dynamische und personalisierte Dienstleistungen in der Anlageberatung und Vermögensverwaltung für private und institutionelle Kunden.\nUnser Erfolg hängt von der Begeisterung und dem Engagement unserer Mitarbeiter ab und wir schätzen jede Person mit ihrer einzigartigen technischen Kompetenz, beruflichen Qualifikationen und sozialen Fähigkeiten.\nWir sind seit mehr als 180 Jahren erfolgreich an 30 Standorten weltweit tätig und bieten unseren Mitarbeitern die Chance, Teil unseres Erfolgs zu sein.\nUnsere Mitarbeiter sind unser wertvollstes Kapital, wir sind stolz auf unsere einzigartige Kultur, die das Unternehmertum fördert und von einem hohen Teamgeist angetrieben wird.\ndie positive Einstellung jedes Einzelnen. Treten Sie unserem internationalen Team bei und werden Sie Teil des nächsten Kapitels der J. Safra Sarasin Group.\nBeantragen\n•\nNicht die perfekte Passform?\nEntdecken Sie mehr Karrieremöglichkeiten an einem unserer Schweizer Standorte, die zu Ihrem Profil passen.\nAlle offenen Stellen\n•\nNicht der richtige Zeitpunkt?\nBleiben Sie auf dem Laufenden über unsere neuesten Möglichkeiten und bevorstehenden Stellenangebote, die Ihren Interessen und Fähigkeiten entsprechen.\nStellenausschreibung\nTeilen Sie diese Rolle mit jemandem, der interessiert sein könnte\nAnteil\n•\nSenden mit WhatsApp\n•\nTeilen auf LinkedIn\n•\nAktien auf Xing\n•\nSenden als E-Mail\n•\nCopy Link",
-        "fr": "Stratégie d'investissement\n•\nZurich, CH\n•\nTemps plein\n•\nIllimité\nVotre rôle\nEn tant que stratège d'investissement à la Banque J. Safra Sarasin, vous faites partie intégrante de l'équipe de l'Office du CIO, le centre d'investissement pour les mandats de gestion de portefeuille multi-actifs. Vous soutenez le processus d'investissement, apportez des idées sur la répartition stratégique et tactique des actifs et communiquez-les aux intervenants internes et externes.\nVos responsabilités\n• Préparer les contributions des comités d'investissement et contribuer aux vues sur les investissements de classe transversale à mettre en œuvre dans les mandats bancaires privés\n• Mener des recherches sur des sujets transversaux essentiels au processus d'investissement et compléter la recherche interne\n• Contribuer aux publications sur des thèmes d ' actualité dans le cadre de l ' allocation des actifs et de l ' analyse du portefeuille, en appuyant la communication et la présentation des vues stratégiques\n• Mettre au point et améliorer des outils analytiques et des outils de processus pour les décisions d'investissement et la communication, en utilisant de plus en plus les outils d'IA/LLM\nVotre profil\n• Maîtrise en économie, finance ou domaine quantitatif connexe\n• CFA ou CAIA est un plus\n• 3 à 7 ans d'expérience pratique dans le domaine de la gestion des investissements ou de la recherche axée sur les questions de macro, de stratégie ou de répartition des actifs\n• Compréhension détaillée des marchés financiers du point de vue de l'ensemble\n• Fortes compétences analytiques, notamment en analyse des marchés financiers et en gestion des risques\n• Excellentes compétences Excel/VBA; enthousiasme pour le développement de solutions basées sur Python et AI/LLM, l'expérience préalable étant un avantage\n• Forte éthique du travail, intégrité et responsabilité élevée\n• Excellentes compétences en communication et présentation\n• La maîtrise de l'allemand et de l'anglais; la maîtrise du français est un plus\nVos avantages\n•\nEsprit d'entreprise dans une banque familiale\n•\nBureaux de la ville centrale en Suisse\n•\nCouverture d'assurance supérieure à la moyenne entièrement supportée par la banque\n•\nContribution à l'assurance maladie et à l'indemnité de repas\n•\nStratégie de croissance mondiale et environnement stable\n•\nOffre concurrentielle\nÀ propos de nous\nEn tant que première banque privée durable, nous offrons des services dynamiques et personnalisés en conseil en investissement et en gestion d'actifs pour les clients privés et institutionnels.\nNotre succès dépend de l'enthousiasme et de l'engagement de nos employés et nous apprécions chaque personne avec son expertise technique unique, ses qualifications professionnelles et ses compétences sociales.\nNous travaillons avec succès depuis plus de 180 ans sur 30 sites dans le monde entier et offrons à nos employés la chance de faire partie de notre succès.\nNos employés sont notre atout le plus précieux, nous sommes fiers de notre culture unique qui favorise l'entrepreneuriat et est alimenté par un esprit d'équipe élevé et\nl'attitude positive de chaque individu. Rejoignez notre équipe internationale et faites partie du prochain chapitre du Groupe J. Safra Sarasin.\nAppliquer\n•\nPas la forme parfaite ?\nDécouvrez d'autres opportunités de carrière dans un de nos sites suisses qui correspondent à votre profil.\nTous postes vacants\n•\nPas le bon moment ?\nRestez informé de nos dernières opportunités et des prochaines offres d'emploi qui correspondent à vos intérêts et compétences.\nAbonnement emploi\nPartagez ce rôle avec quelqu'un qui pourrait être intéressé\nPartager\n•\nEnvoyer avec WhatsApp\n•\nPartager sur LinkedIn\n•\nPartager sur Xing\n•\nEnvoyer comme courriel\n•\nCopier le lien"
-      },
-      "location": "Zurich, CH",
-      "canton": "ZH",
-      "url": "https://jsafrasarasin.umantis.com/Vacancies/563/Description/2",
-      "source": "J. Safra Sarasin Dedicated Parser",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:08:00.141Z",
-      "addressLocality": "Zurich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "finance",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jsafrasarasin.umantis.com/Vacancies/563/Description/2",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "investment-strategist-jsafrasarasin-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "investment-strategist-jsafrasarasin-ch"
-        ],
-        "en": [
-          "investment-strategist-jsafrasarasin-ch"
-        ],
-        "de": [
-          "investment-strategist-jsafrasarasin-ch"
-        ],
-        "fr": [
-          "investment-strategist-jsafrasarasin-ch"
-        ]
-      },
-      "firstSeenAt": "2026-12-18T01:06:29.275Z",
-      "salaryMin": 106000,
-      "salaryMax": 225000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 106000,
-          "maxValue": 225000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8001",
-      "streetAddress": "Zurich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:08:00.141Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T21:48:14.508Z"
     }
   ]
 }

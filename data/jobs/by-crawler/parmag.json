@@ -1,132 +1,42 @@
 {
   "crawlerKey": "parmag",
-  "assembledAt": "2026-12-24T09:13:46.646Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-24T21:15:33.248Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
-      "id": "parmag-e93388ebfc05",
-      "slug": "ict-systems-engineer-linux-m-f-d-ref-1236-parmag-ag-region-bern",
+      "id": "parmag-ee7718ea35cd",
+      "slug": "it-system-ingegnere-m-w-d-ref-1247-parmag-ag-st-gallen",
       "slugByLocale": {
-        "it": "ict-systems-engineer-linux-m-f-d-ref-1236-parmag-ag-region-bern",
-        "en": "ict-systems-engineer-linux-m-f-d-ref-1236-parmag-ag-region-bern",
-        "de": "ict-systemengineer-linux-m-w-d-ref-1236-region-bern-parmag-ch",
-        "fr": "ingenieur-de-systemes-tic-linux-h-f-d-ref-1236-parmag-ag-region-bern"
+        "it": "it-system-ingegnere-m-w-d-ref-1247-parmag-ag-st-gallen",
+        "en": "it-system-engineer-m-w-d-ref-1247-parmag-ag-st-gallen",
+        "de": "it-system-engineer-m-w-d-ref-1247-st-gallen-parmag-ch",
+        "fr": "it-system-ingenieur-m-w-d-ref-1247-parmag-ag-st-gallen"
       },
       "company": "ParMag AG",
       "companyKey": "parmag",
       "companyDomain": "parmag.ch",
-      "title": "ICT Systemengineer Linux (m/w/d), Ref. 1236",
+      "title": "IT System Engineer (m/w/d), Ref. 1247",
       "titleByLocale": {
-        "it": "ICT Systems Engineer Linux (m/f/d), Ref. 1236",
-        "en": "ICT Systems Engineer Linux (m/f/d), Ref. 1236",
-        "de": "ICT Systemengineer Linux (m/w/d), Ref. 1236",
-        "fr": "Ingénieur de systèmes TIC Linux (h/f/d), Réf. 1236"
+        "it": "IT System Ingegnere (m/w/d), Ref. 1247",
+        "en": "IT System Engineer (m/f/d), Ref. 1247",
+        "de": "IT System Engineer (m/w/d), Ref. 1247",
+        "fr": "IT System Ingénieur (m/w/d), Ref. 1247"
       },
-      "description": "• Sind Sie ein erfahrender Linux Engineer und suchen eine neue spannende Herausforderung, dann lesen Sie weiter...\n• Unsere Kundin, eine fortschrittliche und innovative Firma im medizinischen Bereich\n• Ihre Herausforderung:\nSie sind verantwortlich für Architektur und Weiterentwicklung der Linux Server Infrastruktur. Dabei stellen Sie den Betrieb diverser Linux basierter Dienste sicher sowie den Unterhalt und zukünftige Entwicklung der Zentralen Verwaltungsinfrastruktur. Sie automatisieren Prozessen mittels geeigneter Tools (Scripting) und planen das Change- und Releasemanagement der Systeme. Weiter arbeiten Sie in verschiedenen IT Projekten mit und stellen den täglichen Betrieb der IT-Infrastruktur sicher.\nIhre Kompetenz:\nNach Ihrer abgeschlossenen Informatikausbildung besitzen Sie fundiertes Fachwissen im Bereich Engineering wie auch Enterprise IT Know-how. Sie sind erfahren im Bereich Linux (RHEL, Ansible, ShellScripting) und von Vorteil LCP. Von Vorteil kennen Sie sich aus im Bereich Nutanix und Cloudian sowie in Netzwerk-Technologien. Neben Ihrer Deutschen Sprache sprechen Sie etwas Englisch.\nUnser Angebot:\nUnsere Kundin bietet Ihnen eine verantwortungsvolle und abwechslungsreiche Tätigkeit mit attraktiven Anstellungsbedingungen und flexiblen Arbeitszeiten/Home Office. Ein tolles eingespieltes Team freut sich auf Sie!\nHaben wir Ihr Interesse geweckt? Dann zögern Sie nicht und bewerben sich mit ihren Unterlagen inkl. CV, Arbeitszeugnisse und Diplome an patrick.brayenovitch@parmag.ch",
+      "description": "• Sie sind erfahren mit vSphere und Hyper-V? Die IT-Security ist kein Fremdwort für Sie? Dann lesen Sie weiter, allenfalls haben wir die optimale Stelle für Sie.\n• Unsere Partnerin ist eine führende Schweizer IT-Dienstleisterin im Bereich Industrietechnik\n• Ihre Herausforderung:\nSie arbeiten in den Bereichen Netzwerk-, Server-, Virtualisierungs-, Storage- und Backuplösungen mit. Weiter sind Sie für die Wartung der internen virtuellen und physischen Netzwerk- und Serverinfrastruktur verantwortich wie auch für die Inbetriebnahme und Installationen von Netzwerk- und Serverprojekten. Sie arbeiten mit im Bereich IT Security und sind bei Problemen die erste Anlaufstelle. Wenn Sie zudem Spass an der IT-Schulung von Mitarbeiter haben und gerne in weiteren Kundenprojekten tätig sind, dann könnten Sie die Person sein, welche wir suchen.\nIhre Kompetenz:\nNach Ihrer Ausbildung zum Informatiker mit eventuell einer Weiterbildung konnten Sie schon etwas Erfahrung im genannten Bereich sammeln. Sie kennen sich bestens mit vSphere und Hyper-V aus wie auch im Microsoft Serverumfeld (Exchange, SQL, IIS, Sharepoint, Teams). Sie sind etwas bewandert in den Bereichen IT Security, Netzwerk- sowie Backuptechnologien und verfügen über gute Kenntnisse im Microsoft Windows-Umfeld. Neben Ihrer Muttersprache Deutsch verfügen Sie über gute Englischkenntnisse.\nUnser Angebot:\n• Reizt Sie diese spannende und abwechslungsreiche Aufgabe? Dann freue ich mich sehr über Ihre Bewerbung.\n• Senden Sie noch heute Ihre Unterlagen (CV, Zeugnisse, Diplome) an patrick.brayenovitch@parmag.ch . Ich freue mich auf Sie!",
       "descriptionByLocale": {
-        "it": "• Se sei un ingegnere Linux esperto e stai cercando una nuova sfida eccitante, allora leggi...\n• Il nostro cliente, azienda progressiva e innovativa nel settore medico\n• La tua sfida:\nSei responsabile dell'architettura e dell'ulteriore sviluppo dell'infrastruttura Linux Server. Si garantisce il funzionamento di vari servizi basati su Linux, nonché la manutenzione e lo sviluppo futuro dell'infrastruttura di amministrazione centrale. Essi automatizzano i processi utilizzando strumenti adatti (scrittura) e pianificano il cambiamento e la gestione del rilascio dei sistemi. Potrai anche lavorare in vari progetti IT e garantire il funzionamento quotidiano dell'infrastruttura IT.\nLa vostra competenza:\nDopo aver completato la tua educazione informatica Ha competenze approfondite nell'ingegneria e nel know-how IT aziendale. Sei esperto nel campo di Linux (RHEL, Ansible, ShellScripting) e LCP. Vantaggiosamente, si ha familiarità con Nutanix e Cloudian così come le tecnologie di rete. Oltre alla tua lingua tedesca, parli inglese.\nLa nostra offerta:\nIl nostro cliente vi offre un lavoro responsabile e vario con condizioni di lavoro attraenti e orari di lavoro flessibili / home office. Una grande squadra vi aspetta!\nAbbiamo suscitato il vostro interesse? Quindi non esitare e applicare con i tuoi documenti incl. CV, certificati di lavoro e diplomi a patrick.brayenovitch@parmag.ch",
-        "en": "• If you are an experienced Linux engineer and are looking for a new exciting challenge, then read on...\n• Our customer, a progressive and innovative company in the medical sector\n• Your challenge:\nYou are responsible for the architecture and further development of the Linux Server infrastructure. You ensure the operation of various Linux-based services as well as the maintenance and future development of the central administration infrastructure. They automate processes using suitable tools (scripting) and plan the change and release management of the systems. You will also work in various IT projects and ensure the daily operation of the IT infrastructure.\nYour competence:\nAfter completing your computer science education She has in-depth expertise in engineering as well as enterprise IT know-how. You are experienced in the field of Linux (RHEL, Ansible, ShellScripting) and LCP. Advantageously, you are familiar with Nutanix and Cloudian as well as network technologies. In addition to your German language, you speak some English.\nOur offer:\nOur customer offers you a responsible and varied job with attractive employment conditions and flexible working hours / home office. A great team is looking forward to you!\nHave we aroused your interest? Then do not hesitate and apply with your documents incl. CV, employment certificates and diplomas to patrick.brayenovitch@parmag.ch",
-        "de": "• Sind Sie ein erfahrender Linux Engineer und suchen eine neue spannende Herausforderung, dann lesen Sie weiter...\n• Unsere Kundin, eine fortschrittliche und innovative Firma im medizinischen Bereich\n• Ihre Herausforderung:\nSie sind verantwortlich für Architektur und Weiterentwicklung der Linux Server Infrastruktur. Dabei stellen Sie den Betrieb diverser Linux basierter Dienste sicher sowie den Unterhalt und zukünftige Entwicklung der Zentralen Verwaltungsinfrastruktur. Sie automatisieren Prozessen mittels geeigneter Tools (Scripting) und planen das Change- und Releasemanagement der Systeme. Weiter arbeiten Sie in verschiedenen IT Projekten mit und stellen den täglichen Betrieb der IT-Infrastruktur sicher.\nIhre Kompetenz:\nNach Ihrer abgeschlossenen Informatikausbildung besitzen Sie fundiertes Fachwissen im Bereich Engineering wie auch Enterprise IT Know-how. Sie sind erfahren im Bereich Linux (RHEL, Ansible, ShellScripting) und von Vorteil LCP. Von Vorteil kennen Sie sich aus im Bereich Nutanix und Cloudian sowie in Netzwerk-Technologien. Neben Ihrer Deutschen Sprache sprechen Sie etwas Englisch.\nUnser Angebot:\nUnsere Kundin bietet Ihnen eine verantwortungsvolle und abwechslungsreiche Tätigkeit mit attraktiven Anstellungsbedingungen und flexiblen Arbeitszeiten/Home Office. Ein tolles eingespieltes Team freut sich auf Sie!\nHaben wir Ihr Interesse geweckt? Dann zögern Sie nicht und bewerben sich mit ihren Unterlagen inkl. CV, Arbeitszeugnisse und Diplome an patrick.brayenovitch@parmag.ch",
-        "fr": "• Si vous êtes un ingénieur Linux expérimenté et êtes à la recherche d'un nouveau défi passionnant, alors lisez...\n• Notre client, une entreprise progressiste et innovante dans le secteur médical\n• Votre défi :\nVous êtes responsable de l'architecture et du développement ultérieur de l'infrastructure Linux Server. Vous assurez le fonctionnement de divers services basés sur Linux ainsi que la maintenance et le développement futur de l'infrastructure d'administration centrale. Ils automatisent les processus en utilisant des outils appropriés (écriture) et planifient le changement et la gestion des versions des systèmes. Vous travaillerez également dans divers projets informatiques et assurerez le fonctionnement quotidien de l'infrastructure informatique.\nVotre compétence :\nAprès avoir terminé votre formation en informatique Elle possède une expertise approfondie en ingénierie et en informatique d'entreprise. Vous êtes expérimenté dans le domaine de Linux (RHEL, Ansible, ShellScripting) et LCP. Avantageusement, vous connaissez Nutanix et Cloudian ainsi que les technologies réseau. En plus de votre langue allemande, vous parlez un peu anglais.\nNotre offre :\nNotre client vous offre un emploi responsable et varié avec des conditions d'emploi attrayantes et des horaires de travail flexibles / bureau à domicile. Une grande équipe vous attend avec impatience!\nAvons-nous suscité votre intérêt ? Alors n'hésitez pas et appliquez avec vos documents incl. CV, certificats d'emploi et diplômes à patrick.brayenovitch@parmag.ch"
+        "it": "• Hai esperienza con vSphere e Hyper-V? La sicurezza non e' una parola straniera per te? Poi leggi, al meglio abbiamo la posizione ottimale per te.\n• Il nostro partner è un fornitore leader di servizi IT nel settore della tecnologia industriale\n• La tua sfida:\nLavori nelle aree di rete, server, virtualizzazione, storage e soluzioni di backup. Inoltre, sei responsabile per la manutenzione dell'infrastruttura di rete e server virtuale e fisica interna, nonché per la messa in servizio e l'installazione di progetti di rete e server. Lavori nel campo della sicurezza informatica e sei il primo punto di contatto per i problemi. Se si gode anche la formazione IT dei dipendenti e sono felici di lavorare in altri progetti di cliente, allora si potrebbe essere la persona che stiamo cercando.\nLa vostra competenza:\nDopo la vostra formazione come scienziato di computer con possibilmente un'ulteriore formazione, si potrebbe già guadagnare qualche esperienza nell'area menzionata. Siete molto familiari con vSphere e Hyper-V e nell'ambiente server Microsoft (Exchange, SQL, IIS, Sharepoint, Teams). Si conosce la sicurezza IT, la rete e le tecnologie di backup e hanno una buona conoscenza dell'ambiente Microsoft Windows. Oltre alla tua lingua madre tedesco, hai una buona conoscenza dell'inglese.\nLa nostra offerta:\n• Questo compito emozionante e variegato vi attrae? Sono molto felice della sua applicazione.\n• Invia i tuoi documenti (CV, certificati, diplomi) a patrick.brayenovitch@parmag.ch oggi. Non vedo l'ora di sentirti!",
+        "en": "• Are you experienced with vSphere and Hyper-V? IT security is not a foreign word for you? Then read on, at best we have the optimal position for you.\n• Our partner is a leading Swiss IT service provider in the field of industrial technology\n• Your challenge:\nYou work in the areas of network, server, virtualization, storage and backup solutions. Furthermore, you are responsible for the maintenance of the internal virtual and physical network and server infrastructure as well as for the commissioning and installation of network and server projects. You work in the field of IT security and are the first point of contact for problems. If you also enjoy the IT training of employees and are happy to work in other customer projects, then you could be the person we are looking for.\nYour competence:\nAfter your training as a computer scientist with possibly a further education, you could already gain some experience in the mentioned area. You are very familiar with vSphere and Hyper-V as well as in the Microsoft server environment (Exchange, SQL, IIS, Sharepoint, Teams). You are acquainted with IT security, network and backup technologies and have a good knowledge of the Microsoft Windows environment. In addition to your mother tongue German, you have good knowledge of English.\nOur offer:\n• Does this exciting and varied task appeal to you? I am very happy about your application.\n• Send your documents (CV, certificates, diplomas) to patrick.brayenovitch@parmag.ch today. I look forward to hearing from you!",
+        "de": "• Sie sind erfahren mit vSphere und Hyper-V? Die IT-Security ist kein Fremdwort für Sie? Dann lesen Sie weiter, allenfalls haben wir die optimale Stelle für Sie.\n• Unsere Partnerin ist eine führende Schweizer IT-Dienstleisterin im Bereich Industrietechnik\n• Ihre Herausforderung:\nSie arbeiten in den Bereichen Netzwerk-, Server-, Virtualisierungs-, Storage- und Backuplösungen mit. Weiter sind Sie für die Wartung der internen virtuellen und physischen Netzwerk- und Serverinfrastruktur verantwortich wie auch für die Inbetriebnahme und Installationen von Netzwerk- und Serverprojekten. Sie arbeiten mit im Bereich IT Security und sind bei Problemen die erste Anlaufstelle. Wenn Sie zudem Spass an der IT-Schulung von Mitarbeiter haben und gerne in weiteren Kundenprojekten tätig sind, dann könnten Sie die Person sein, welche wir suchen.\nIhre Kompetenz:\nNach Ihrer Ausbildung zum Informatiker mit eventuell einer Weiterbildung konnten Sie schon etwas Erfahrung im genannten Bereich sammeln. Sie kennen sich bestens mit vSphere und Hyper-V aus wie auch im Microsoft Serverumfeld (Exchange, SQL, IIS, Sharepoint, Teams). Sie sind etwas bewandert in den Bereichen IT Security, Netzwerk- sowie Backuptechnologien und verfügen über gute Kenntnisse im Microsoft Windows-Umfeld. Neben Ihrer Muttersprache Deutsch verfügen Sie über gute Englischkenntnisse.\nUnser Angebot:\n• Reizt Sie diese spannende und abwechslungsreiche Aufgabe? Dann freue ich mich sehr über Ihre Bewerbung.\n• Senden Sie noch heute Ihre Unterlagen (CV, Zeugnisse, Diplome) an patrick.brayenovitch@parmag.ch . Ich freue mich auf Sie!",
+        "fr": "• Êtes-vous expérimenté avec vSphere et Hyper-V? La sécurité informatique n'est pas un mot étranger pour vous ? Ensuite, lisez, au mieux nous avons la position optimale pour vous.\n• Notre partenaire est un fournisseur de services IT leader suisse dans le domaine de la technologie industrielle\n• Votre défi :\nVous travaillez dans les domaines du réseau, du serveur, de la virtualisation, du stockage et de la sauvegarde. En outre, vous êtes responsable de la maintenance de l'infrastructure interne du réseau virtuel et physique et du serveur ainsi que de la mise en service et de l'installation de projets de réseau et de serveur. Vous travaillez dans le domaine de la sécurité informatique et êtes le premier point de contact pour les problèmes. Si vous appréciez également la formation informatique des employés et êtes heureux de travailler dans d'autres projets clients, alors vous pourriez être la personne que nous recherchons.\nVotre compétence :\nAprès votre formation en informatique avec éventuellement une formation complémentaire, vous pourriez déjà acquérir une certaine expérience dans le domaine mentionné. Vous êtes très familier avec vSphere et Hyper-V ainsi que dans l'environnement de serveur Microsoft (Exchange, SQL, IIS, Sharepoint, Teams). Vous connaissez les technologies de sécurité informatique, de réseau et de sauvegarde et avez une bonne connaissance de l'environnement Microsoft Windows. En plus de votre langue maternelle allemande, vous avez une bonne connaissance de l'anglais.\nNotre offre :\n• Cette tâche passionnante et variée vous plaît - elle? Je suis très heureux de votre candidature.\n• Envoyez vos documents (CV, certificats, diplômes) à patrick.brayenovitch@parmag.ch aujourd'hui. J'ai hâte de vous entendre !"
       },
-      "location": "Region Bern",
-      "canton": "BE",
-      "url": "https://parmag.ch/stellen/311?view=joblisting",
+      "location": "St. Gallen",
+      "canton": "SG",
+      "url": "https://parmag.ch/stellen/322?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:13:43.341Z",
-      "addressLocality": "Region Bern",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "tech",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://parmag.ch/stellen/311?view=joblisting",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "ict-systemengineer-linux-m-w-d-ref-1236-region-bern-parmag-ch",
-        "parmag-ag-region-bern-parmag-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "ict-systemengineer-linux-m-w-d-ref-1236-region-bern-parmag-ch",
-          "parmag-ag-region-bern-parmag-ch"
-        ],
-        "en": [
-          "ict-systemengineer-linux-m-w-d-ref-1236-region-bern-parmag-ch",
-          "parmag-ag-region-bern-parmag-ch"
-        ],
-        "de": [
-          "parmag-ag-region-bern-parmag-ch"
-        ],
-        "fr": [
-          "ict-systemengineer-linux-m-w-d-ref-1236-region-bern-parmag-ch",
-          "parmag-ag-region-bern-parmag-ch"
-        ]
-      },
-      "firstSeenAt": "2026-09-21T15:58:24.812Z",
-      "salaryMin": 87500,
-      "salaryMax": 151000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 87500,
-          "maxValue": 151000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "3001",
-      "streetAddress": "Region Bern",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:13:43.341Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "parmag-da6a774782e1",
-      "slug": "database-sviluppatore-tutti-i-generi-parmag-ag-bern",
-      "slugByLocale": {
-        "it": "database-sviluppatore-tutti-i-generi-parmag-ag-bern",
-        "en": "database-developer-all-genders-parmag-ag-bern",
-        "de": "datenbank-entwickler-all-genders-bern-parmag-ch",
-        "fr": "developpeur-de-bases-de-donnees-tous-genres-parmag-ag-bern"
-      },
-      "company": "ParMag AG",
-      "companyKey": "parmag",
-      "companyDomain": "parmag.ch",
-      "title": "Datenbank Entwickler (all genders)",
-      "titleByLocale": {
-        "it": "Database Sviluppatore (tutti i generi)",
-        "en": "Database Developer (all genders)",
-        "de": "Datenbank Entwickler (all genders)",
-        "fr": "Développeur de bases de données (tous genres)"
-      },
-      "description": "Unsere Auftraggeberin ist eine IT Unternehmung in Bern. Stets am Puls der neusten Technologien bieten sie Produkte aus den Bereichen Lizenzen, Managend Service und Cloud Lösungen an. Zur Ergänzung des Datenbank Entwicklerteams suchen wir einen technisch versierten und erfahrene\nIhre Herausforderung:\n- Mitarbeit an der Entwicklung und dem Aufbau neuer Datenbank-Services\n- Unterstützung der Softwareentwickler bei der Nutzung und Anbindung der Services\n- Abarbeiten von Tickets zu Problem, Störungen oder Feature-Requests\n- Administration von Datenbanken\nIhre Kompetenz:\n- Langjährige produktive Erfahrungen und Wissen zu Kubernetes/Openshift\n- Langjährige produktive Erfahrungen im Bereich relationale und NoSQL-Datenbanktechnologien: PostGreSQL, Couchbase, MongoDB, Hazelcast\n- Auf dem aktuellen Stand bzgl. Open-Source und zukunftsgerichteten Persistence-Technologien\n- Aktive Zusammenarbeit mit einem bestehenden agil arbeitenden Team\nUnser Angebot:\nIn dieser Tätigkeit erwartet Sie eine ausführliche Einarbeitung sowie eine herausfordernde Stelle in einem spannenden Umfeld mit zeitgemässen Anstellungsbedingungen.\nHaben wir Ihr Interesse geweckt? Dann zögern Sie nicht und bewerben sich mit ihre aussagekräftigen Unterlagen inkl. CV, Arbeitszeugnisse und Diplome sowie ein Motivationsschreiben an patrick.brayenovitch@parmag.ch",
-      "descriptionByLocale": {
-        "it": "Il nostro cliente è un'azienda IT a Berna. Sempre al polso delle ultime tecnologie, offrono prodotti provenienti dalle aree di licenze, servizi di gestione e soluzioni cloud. Per completare i team di sviluppo del database, stiamo cercando una tecnicamente esperta e esperta\nLa tua sfida:\n- Partecipazione allo sviluppo e allo sviluppo di nuovi servizi di database\n- Sostenere gli sviluppatori di software nell'uso e nella connessione dei servizi\n- Biglietti di processo per problemi, interruzioni o richieste di funzionalità\n- Amministrazione dei database\nLa vostra competenza:\n- Molti anni di esperienza produttiva e conoscenza su Kubernetes/Openshift\n- Molti anni di esperienza produttiva nelle tecnologie di database relazionali e NoSQL: PostGreSQL, Couchbase, MongoDB, Hazelcast\n- Aggiornamento sulle tecnologie di persistenza aperte e orientate al futuro\n- Collaborazione attiva con un team agile esistente\nLa nostra offerta:\nIn questo lavoro, ci si può aspettare una familiarizzazione dettagliata e una posizione impegnativa in un ambiente emozionante con condizioni di lavoro contemporanee.\nAbbiamo suscitato il vostro interesse? Quindi non esitare e applicare con i vostri documenti significativi incl. CV, certificati di lavoro e diplomi e una lettera di motivazione a patrick.brayenovitch@parmag.ch",
-        "en": "Our client is an IT company in Bern. Always at the pulse of the latest technologies, they offer products from the areas of licenses, managing service and cloud solutions. To complement the database development teams, we are looking for a technically skilled and experienced\nYour challenge:\n- Participation in the development and development of new database services\n- Support software developers in the use and connection of services\n- Process tickets for problem, disruptions or feature requests\n- Administration of databases\nYour competence:\n- Many years of productive experience and knowledge about Kubernetes/Openshift\n- Many years of productive experience in relational and NoSQL database technologies: PostGreSQL, Couchbase, MongoDB, Hazelcast\n- Up-to-date on open source and future-oriented persistence technologies\n- Active collaboration with an existing agile team\nOur offer:\nIn this job, you can expect a detailed familiarization and a challenging position in an exciting environment with contemporary employment conditions.\nHave we aroused your interest? Then do not hesitate and apply with your meaningful documents incl. CV, employment certificates and diplomas and a letter of motivation to patrick.brayenovitch@parmag.ch",
-        "de": "Unsere Auftraggeberin ist eine IT Unternehmung in Bern. Stets am Puls der neusten Technologien bieten sie Produkte aus den Bereichen Lizenzen, Managend Service und Cloud Lösungen an. Zur Ergänzung des Datenbank Entwicklerteams suchen wir einen technisch versierten und erfahrene\nIhre Herausforderung:\n- Mitarbeit an der Entwicklung und dem Aufbau neuer Datenbank-Services\n- Unterstützung der Softwareentwickler bei der Nutzung und Anbindung der Services\n- Abarbeiten von Tickets zu Problem, Störungen oder Feature-Requests\n- Administration von Datenbanken\nIhre Kompetenz:\n- Langjährige produktive Erfahrungen und Wissen zu Kubernetes/Openshift\n- Langjährige produktive Erfahrungen im Bereich relationale und NoSQL-Datenbanktechnologien: PostGreSQL, Couchbase, MongoDB, Hazelcast\n- Auf dem aktuellen Stand bzgl. Open-Source und zukunftsgerichteten Persistence-Technologien\n- Aktive Zusammenarbeit mit einem bestehenden agil arbeitenden Team\nUnser Angebot:\nIn dieser Tätigkeit erwartet Sie eine ausführliche Einarbeitung sowie eine herausfordernde Stelle in einem spannenden Umfeld mit zeitgemässen Anstellungsbedingungen.\nHaben wir Ihr Interesse geweckt? Dann zögern Sie nicht und bewerben sich mit ihre aussagekräftigen Unterlagen inkl. CV, Arbeitszeugnisse und Diplome sowie ein Motivationsschreiben an patrick.brayenovitch@parmag.ch",
-        "fr": "Notre client est une société informatique à Berne. Toujours à la pointe des dernières technologies, ils proposent des produits provenant des domaines des licences, de la gestion des services et des solutions cloud. Pour compléter les équipes de développement de la base de données, nous recherchons un savoir-faire technique\nVotre défi :\n- Participation à la mise au point et au développement de nouvelles bases de données\n- Soutenir les développeurs de logiciels dans l'utilisation et la connexion des services\n- Traitement des tickets pour problèmes, perturbations ou demandes de fonctionnalités\n- Administration des bases de données\nVotre compétence :\n- De nombreuses années d'expérience productive et de connaissances sur Kubernetes/Openshift\n- De nombreuses années d'expérience productive dans les technologies de base de données relationnelles et NoSQL: PostGreSQL, Couchbase, MongoDB, Hazelcast\n- Mise à jour sur les technologies open source et les technologies de persistance orientées vers l'avenir\n- Collaboration active avec une équipe agile existante\nNotre offre :\nDans ce poste, vous pouvez vous attendre à une familiarisation détaillée et à un poste difficile dans un environnement passionnant avec les conditions d'emploi contemporaines.\nAvons-nous suscité votre intérêt ? Alors n'hésitez pas et appliquez avec vos documents significatifs incl. CV, certificats d'emploi et diplômes et une lettre de motivation à patrick.brayenovitch@parmag.ch"
-      },
-      "location": "Bern",
-      "canton": "BE",
-      "url": "https://parmag.ch/stellen/303?view=joblisting",
-      "source": "ParMag AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:13:43.341Z",
-      "addressLocality": "Bern",
-      "addressRegion": "BE",
+      "crawledAt": "2026-12-24T21:15:22.811Z",
+      "addressLocality": "St. Gallen",
+      "addressRegion": "SG",
       "addressCountry": "CH",
       "country": "CH",
       "category": "Ingegneria",
@@ -139,48 +49,48 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "applyUrl": "https://parmag.ch/stellen/303?view=joblisting",
+      "applyUrl": "https://parmag.ch/stellen/322?view=joblisting",
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "parmag-ag-bern-parmag-ch",
-        "datenbank-entwickler-all-genders-bern-parmag-ch"
+        "parmag-ag-st-gallen-parmag-ch",
+        "it-system-engineer-m-w-d-ref-1247-st-gallen-parmag-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "parmag-ag-bern-parmag-ch",
-          "datenbank-entwickler-all-genders-bern-parmag-ch"
+          "parmag-ag-st-gallen-parmag-ch",
+          "it-system-engineer-m-w-d-ref-1247-st-gallen-parmag-ch"
         ],
         "en": [
-          "parmag-ag-bern-parmag-ch",
-          "datenbank-entwickler-all-genders-bern-parmag-ch"
+          "parmag-ag-st-gallen-parmag-ch",
+          "it-system-engineer-m-w-d-ref-1247-st-gallen-parmag-ch"
         ],
         "de": [
-          "parmag-ag-bern-parmag-ch"
+          "parmag-ag-st-gallen-parmag-ch"
         ],
         "fr": [
-          "parmag-ag-bern-parmag-ch",
-          "datenbank-entwickler-all-genders-bern-parmag-ch"
+          "parmag-ag-st-gallen-parmag-ch",
+          "it-system-engineer-m-w-d-ref-1247-st-gallen-parmag-ch"
         ]
       },
-      "firstSeenAt": "2026-09-21T15:58:24.813Z",
-      "salaryMin": 73500,
-      "salaryMax": 107500,
+      "firstSeenAt": "2026-09-21T15:58:24.810Z",
+      "salaryMin": 65000,
+      "salaryMax": 95000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 107500,
+          "minValue": 65000,
+          "maxValue": 95000,
           "unitText": "YEAR"
         }
       },
-      "postalCode": "3004",
-      "streetAddress": "Bern",
+      "postalCode": "9000",
+      "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:13:43.341Z",
+      "validThrough": "2027-01-23T21:15:22.811Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -214,7 +124,7 @@
       "url": "https://parmag.ch/stellen/317?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:13:43.340Z",
+      "crawledAt": "2026-12-24T21:15:22.811Z",
       "addressLocality": "Bern oder Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -274,42 +184,132 @@
       "postalCode": "8001",
       "streetAddress": "Bern oder Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:13:43.340Z",
+      "validThrough": "2027-01-23T21:15:22.811Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "parmag-c3991a17b89b",
-      "slug": "test-ingegnere-m-w-d-ref-1266-parmag-ag-region-bern",
+      "id": "parmag-e93388ebfc05",
+      "slug": "ict-systems-engineer-linux-m-f-d-ref-1236-parmag-ag-region-bern",
       "slugByLocale": {
-        "it": "test-ingegnere-m-w-d-ref-1266-parmag-ag-region-bern",
-        "en": "test-engineer-m-w-d-ref-1266-region-bern-parmag-ch",
-        "de": "test-engineer-m-w-d-ref-1266-region-bern-parmag-ch",
-        "fr": "test-ingenieur-m-w-d-ref-1266-parmag-ag-region-bern"
+        "it": "ict-systems-engineer-linux-m-f-d-ref-1236-parmag-ag-region-bern",
+        "en": "ict-systems-engineer-linux-m-f-d-ref-1236-parmag-ag-region-bern",
+        "de": "ict-systemengineer-linux-m-w-d-ref-1236-region-bern-parmag-ch",
+        "fr": "ingenieur-de-systemes-tic-linux-h-f-d-ref-1236-parmag-ag-region-bern"
       },
       "company": "ParMag AG",
       "companyKey": "parmag",
       "companyDomain": "parmag.ch",
-      "title": "Test Engineer (m/w/d), Ref. 1266",
+      "title": "ICT Systemengineer Linux (m/w/d), Ref. 1236",
       "titleByLocale": {
-        "it": "Test Ingegnere (m/w/d), Ref. 1266",
-        "en": "Test Engineer (m/f/d), Ref. 1266",
-        "de": "Test Engineer (m/w/d), Ref. 1266",
-        "fr": "Test Ingénieur (m/w/d), Ref. 1266"
+        "it": "ICT Systems Engineer Linux (m/f/d), Ref. 1236",
+        "en": "ICT Systems Engineer Linux (m/f/d), Ref. 1236",
+        "de": "ICT Systemengineer Linux (m/w/d), Ref. 1236",
+        "fr": "Ingénieur de systèmes TIC Linux (h/f/d), Réf. 1236"
       },
-      "description": "Sie möchten die Verbesserung von Produkten vorantreiben? Sie haben eine ISTQB-Zertifizierung?\nUnsere Kundin, eine führende IT Consultingfirma und ist auf der Suche nach einem neuen Teammitglied\nIhre Herausforderung:\nZu Ihren Hauptaufgaben gehören die Verantwortung für die manuellen Tests, die Testkoordination wie die Teststrategie. Sie planen und koordinieren die Test-Aktivitäten im und über das Entwicklungsteam hinaus (End-zu-End Sicht) und arbeiten eng mit dem Product Owner und dem Entwicklungsteam zusammen. Weiter erstellen Sie Testfälle aus \n• Anforderungen wie Features und User Stories und führen diese durch.\nIhre Kompetenz:\nNach Ihrem Hochschulabschluss (bspw. Ingenieur/in, Wirtschaftsinformatiker/in) konnten Sie einige Jahre Erfahrung als Test Engineer oder Testmanager sammlen. Sie kennen sich bestens aus mit den modernen Methoden wie Scrum, Kanban, SAFe und Tools in der Softwareentwicklung. Von Vorteil haben Sie die ISTQB-Zertifizierung. Neben Ihrer Muttersprache Deutsch sprechen Sie stilsicher in Englisch und/oder Französisch\nUnser Angebot:\nFühlen Sie sich angesprochen? Dann nichts wie los, ich freue mich über Ihre Bewerbung.\nSenden Sie noch heute Ihre Unterlagen (CV, Zeugnisse, Diplome) an patrick.brayenovitch@parmag.ch. Ich freue mich auf Sie!",
+      "description": "• Sind Sie ein erfahrender Linux Engineer und suchen eine neue spannende Herausforderung, dann lesen Sie weiter...\n• Unsere Kundin, eine fortschrittliche und innovative Firma im medizinischen Bereich\n• Ihre Herausforderung:\nSie sind verantwortlich für Architektur und Weiterentwicklung der Linux Server Infrastruktur. Dabei stellen Sie den Betrieb diverser Linux basierter Dienste sicher sowie den Unterhalt und zukünftige Entwicklung der Zentralen Verwaltungsinfrastruktur. Sie automatisieren Prozessen mittels geeigneter Tools (Scripting) und planen das Change- und Releasemanagement der Systeme. Weiter arbeiten Sie in verschiedenen IT Projekten mit und stellen den täglichen Betrieb der IT-Infrastruktur sicher.\nIhre Kompetenz:\nNach Ihrer abgeschlossenen Informatikausbildung besitzen Sie fundiertes Fachwissen im Bereich Engineering wie auch Enterprise IT Know-how. Sie sind erfahren im Bereich Linux (RHEL, Ansible, ShellScripting) und von Vorteil LCP. Von Vorteil kennen Sie sich aus im Bereich Nutanix und Cloudian sowie in Netzwerk-Technologien. Neben Ihrer Deutschen Sprache sprechen Sie etwas Englisch.\nUnser Angebot:\nUnsere Kundin bietet Ihnen eine verantwortungsvolle und abwechslungsreiche Tätigkeit mit attraktiven Anstellungsbedingungen und flexiblen Arbeitszeiten/Home Office. Ein tolles eingespieltes Team freut sich auf Sie!\nHaben wir Ihr Interesse geweckt? Dann zögern Sie nicht und bewerben sich mit ihren Unterlagen inkl. CV, Arbeitszeugnisse und Diplome an patrick.brayenovitch@parmag.ch",
       "descriptionByLocale": {
-        "it": "Vuoi promuovere il miglioramento dei prodotti? Hai una certificazione ISTQB? Il nostro cliente, una società di consulenza IT leader e sta cercando un nuovo membro del team la vostra sfida: I vostri compiti principali includono la responsabilità di test manuali, coordinamento di test e strategia di test. Pianificano e coordinano le attività di test in e oltre il team di sviluppo (vista end-to-end) e lavorano a stretto contatto con il proprietario del prodotto e il team di sviluppo. Continua a creare casi di prova\n• Requisiti come caratteristiche e storie degli utenti e eseguirli. La vostra competenza: Dopo la laurea presso l'università (ad esempio ingegnere, specialista di informatica aziendale), avete acquisito diversi anni di esperienza come ingegnere di prova o responsabile di test. Sono molto familiari con metodi moderni come Scrum, Kanban, SAFe e strumenti nello sviluppo del software. Hai il vantaggio della certificazione ISTQB. Oltre alla lingua madre tedesco, si parla elegante in inglese e/o francese La nostra offerta: Ti senti indirizzato? Allora non mi piace andare avanti, sono felice della tua applicazione. Invia i tuoi documenti (CV, certificati, diplomi) a patrick.brayenovitch@parmag.ch oggi. Non vedo l'ora di sentirti!",
-        "en": "Do you want to promote the improvement of products? Do you have an ISTQB certification? Our customer, a leading IT consulting company and is looking for a new team member your challenge: Your main tasks include responsibility for manual testing, test coordination and testing strategy. They plan and coordinate the test activities in and beyond the development team (end-to-end view) and work closely with the product owner and the development team. Continue to create test cases\n• Requirements such as features and user stories and perform them. Your competence: After graduating from university (e.g. engineer, business informatics specialist), you have gained several years of experience as a test engineer or test manager. They are very familiar with modern methods such as Scrum, Kanban, SAFe and tools in software development. You have the advantage of the ISTQB certification. In addition to your mother tongue German, you speak stylish in English and/or French Our offer: Do you feel addressed? Then nothing like going on, I am happy about your application. Send your documents (CV, certificates, diplomas) to patrick.brayenovitch@parmag.ch today. I look forward to hearing from you!",
-        "de": "Sie möchten die Verbesserung von Produkten vorantreiben? Sie haben eine ISTQB-Zertifizierung?\nUnsere Kundin, eine führende IT Consultingfirma und ist auf der Suche nach einem neuen Teammitglied\nIhre Herausforderung:\nZu Ihren Hauptaufgaben gehören die Verantwortung für die manuellen Tests, die Testkoordination wie die Teststrategie. Sie planen und koordinieren die Test-Aktivitäten im und über das Entwicklungsteam hinaus (End-zu-End Sicht) und arbeiten eng mit dem Product Owner und dem Entwicklungsteam zusammen. Weiter erstellen Sie Testfälle aus \n• Anforderungen wie Features und User Stories und führen diese durch.\nIhre Kompetenz:\nNach Ihrem Hochschulabschluss (bspw. Ingenieur/in, Wirtschaftsinformatiker/in) konnten Sie einige Jahre Erfahrung als Test Engineer oder Testmanager sammlen. Sie kennen sich bestens aus mit den modernen Methoden wie Scrum, Kanban, SAFe und Tools in der Softwareentwicklung. Von Vorteil haben Sie die ISTQB-Zertifizierung. Neben Ihrer Muttersprache Deutsch sprechen Sie stilsicher in Englisch und/oder Französisch\nUnser Angebot:\nFühlen Sie sich angesprochen? Dann nichts wie los, ich freue mich über Ihre Bewerbung.\nSenden Sie noch heute Ihre Unterlagen (CV, Zeugnisse, Diplome) an patrick.brayenovitch@parmag.ch. Ich freue mich auf Sie!",
-        "fr": "Voulez-vous promouvoir l'amélioration des produits? Avez-vous une certification ISTQB? Notre client, une société de conseil informatique de premier plan et est à la recherche d'un nouveau membre de l'équipe votre défi: Vos principales tâches comprennent la responsabilité des tests manuels, la coordination des tests et la stratégie de test. Ils planifient et coordonnent les activités d'essai au sein et au-delà de l'équipe de développement (vue de bout en bout) et travaillent en étroite collaboration avec le propriétaire du produit et l'équipe de développement. Continuer à créer des cas d'essai\n• Exigences telles que les fonctionnalités et les histoires d'utilisateurs et les exécuter. Votre compétence : Après avoir obtenu votre diplôme universitaire (p. ex. ingénieur, spécialiste en informatique d'affaires), vous avez acquis plusieurs années d'expérience en tant qu'ingénieur ou gestionnaire de tests. Ils sont très familiers avec des méthodes modernes telles que Scrum, Kanban, Safe et des outils de développement logiciel. Vous avez l'avantage de la certification ISTQB. En plus de votre langue maternelle allemande, vous parlez élégant en anglais et/ou en français Notre offre : Vous sentez-vous adressé ? Alors rien de tel, je suis content de votre candidature. Envoyez vos documents (CV, certificats, diplômes) à patrick.brayenovitch@parmag.ch aujourd'hui. J'ai hâte de vous entendre !"
+        "it": "• Se sei un ingegnere Linux esperto e stai cercando una nuova sfida eccitante, allora leggi...\n• Il nostro cliente, azienda progressiva e innovativa nel settore medico\n• La tua sfida:\nSei responsabile dell'architettura e dell'ulteriore sviluppo dell'infrastruttura Linux Server. Si garantisce il funzionamento di vari servizi basati su Linux, nonché la manutenzione e lo sviluppo futuro dell'infrastruttura di amministrazione centrale. Essi automatizzano i processi utilizzando strumenti adatti (scrittura) e pianificano il cambiamento e la gestione del rilascio dei sistemi. Potrai anche lavorare in vari progetti IT e garantire il funzionamento quotidiano dell'infrastruttura IT.\nLa vostra competenza:\nDopo aver completato la tua educazione informatica Ha competenze approfondite nell'ingegneria e nel know-how IT aziendale. Sei esperto nel campo di Linux (RHEL, Ansible, ShellScripting) e LCP. Vantaggiosamente, si ha familiarità con Nutanix e Cloudian così come le tecnologie di rete. Oltre alla tua lingua tedesca, parli inglese.\nLa nostra offerta:\nIl nostro cliente vi offre un lavoro responsabile e vario con condizioni di lavoro attraenti e orari di lavoro flessibili / home office. Una grande squadra vi aspetta!\nAbbiamo suscitato il vostro interesse? Quindi non esitare e applicare con i tuoi documenti incl. CV, certificati di lavoro e diplomi a patrick.brayenovitch@parmag.ch",
+        "en": "• If you are an experienced Linux engineer and are looking for a new exciting challenge, then read on...\n• Our customer, a progressive and innovative company in the medical sector\n• Your challenge:\nYou are responsible for the architecture and further development of the Linux Server infrastructure. You ensure the operation of various Linux-based services as well as the maintenance and future development of the central administration infrastructure. They automate processes using suitable tools (scripting) and plan the change and release management of the systems. You will also work in various IT projects and ensure the daily operation of the IT infrastructure.\nYour competence:\nAfter completing your computer science education She has in-depth expertise in engineering as well as enterprise IT know-how. You are experienced in the field of Linux (RHEL, Ansible, ShellScripting) and LCP. Advantageously, you are familiar with Nutanix and Cloudian as well as network technologies. In addition to your German language, you speak some English.\nOur offer:\nOur customer offers you a responsible and varied job with attractive employment conditions and flexible working hours / home office. A great team is looking forward to you!\nHave we aroused your interest? Then do not hesitate and apply with your documents incl. CV, employment certificates and diplomas to patrick.brayenovitch@parmag.ch",
+        "de": "• Sind Sie ein erfahrender Linux Engineer und suchen eine neue spannende Herausforderung, dann lesen Sie weiter...\n• Unsere Kundin, eine fortschrittliche und innovative Firma im medizinischen Bereich\n• Ihre Herausforderung:\nSie sind verantwortlich für Architektur und Weiterentwicklung der Linux Server Infrastruktur. Dabei stellen Sie den Betrieb diverser Linux basierter Dienste sicher sowie den Unterhalt und zukünftige Entwicklung der Zentralen Verwaltungsinfrastruktur. Sie automatisieren Prozessen mittels geeigneter Tools (Scripting) und planen das Change- und Releasemanagement der Systeme. Weiter arbeiten Sie in verschiedenen IT Projekten mit und stellen den täglichen Betrieb der IT-Infrastruktur sicher.\nIhre Kompetenz:\nNach Ihrer abgeschlossenen Informatikausbildung besitzen Sie fundiertes Fachwissen im Bereich Engineering wie auch Enterprise IT Know-how. Sie sind erfahren im Bereich Linux (RHEL, Ansible, ShellScripting) und von Vorteil LCP. Von Vorteil kennen Sie sich aus im Bereich Nutanix und Cloudian sowie in Netzwerk-Technologien. Neben Ihrer Deutschen Sprache sprechen Sie etwas Englisch.\nUnser Angebot:\nUnsere Kundin bietet Ihnen eine verantwortungsvolle und abwechslungsreiche Tätigkeit mit attraktiven Anstellungsbedingungen und flexiblen Arbeitszeiten/Home Office. Ein tolles eingespieltes Team freut sich auf Sie!\nHaben wir Ihr Interesse geweckt? Dann zögern Sie nicht und bewerben sich mit ihren Unterlagen inkl. CV, Arbeitszeugnisse und Diplome an patrick.brayenovitch@parmag.ch",
+        "fr": "• Si vous êtes un ingénieur Linux expérimenté et êtes à la recherche d'un nouveau défi passionnant, alors lisez...\n• Notre client, une entreprise progressiste et innovante dans le secteur médical\n• Votre défi :\nVous êtes responsable de l'architecture et du développement ultérieur de l'infrastructure Linux Server. Vous assurez le fonctionnement de divers services basés sur Linux ainsi que la maintenance et le développement futur de l'infrastructure d'administration centrale. Ils automatisent les processus en utilisant des outils appropriés (écriture) et planifient le changement et la gestion des versions des systèmes. Vous travaillerez également dans divers projets informatiques et assurerez le fonctionnement quotidien de l'infrastructure informatique.\nVotre compétence :\nAprès avoir terminé votre formation en informatique Elle possède une expertise approfondie en ingénierie et en informatique d'entreprise. Vous êtes expérimenté dans le domaine de Linux (RHEL, Ansible, ShellScripting) et LCP. Avantageusement, vous connaissez Nutanix et Cloudian ainsi que les technologies réseau. En plus de votre langue allemande, vous parlez un peu anglais.\nNotre offre :\nNotre client vous offre un emploi responsable et varié avec des conditions d'emploi attrayantes et des horaires de travail flexibles / bureau à domicile. Une grande équipe vous attend avec impatience!\nAvons-nous suscité votre intérêt ? Alors n'hésitez pas et appliquez avec vos documents incl. CV, certificats d'emploi et diplômes à patrick.brayenovitch@parmag.ch"
       },
       "location": "Region Bern",
       "canton": "BE",
-      "url": "https://parmag.ch/stellen/345?view=joblisting",
+      "url": "https://parmag.ch/stellen/311?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:13:43.339Z",
+      "crawledAt": "2026-12-24T21:15:22.811Z",
       "addressLocality": "Region Bern",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "tech",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://parmag.ch/stellen/311?view=joblisting",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "ict-systemengineer-linux-m-w-d-ref-1236-region-bern-parmag-ch",
+        "parmag-ag-region-bern-parmag-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "ict-systemengineer-linux-m-w-d-ref-1236-region-bern-parmag-ch",
+          "parmag-ag-region-bern-parmag-ch"
+        ],
+        "en": [
+          "ict-systemengineer-linux-m-w-d-ref-1236-region-bern-parmag-ch",
+          "parmag-ag-region-bern-parmag-ch"
+        ],
+        "de": [
+          "parmag-ag-region-bern-parmag-ch"
+        ],
+        "fr": [
+          "ict-systemengineer-linux-m-w-d-ref-1236-region-bern-parmag-ch",
+          "parmag-ag-region-bern-parmag-ch"
+        ]
+      },
+      "firstSeenAt": "2026-09-21T15:58:24.812Z",
+      "salaryMin": 87500,
+      "salaryMax": 151000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 87500,
+          "maxValue": 151000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "3001",
+      "streetAddress": "Region Bern",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-23T21:15:22.811Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "parmag-da6a774782e1",
+      "slug": "database-sviluppatore-tutti-i-generi-parmag-ag-bern",
+      "slugByLocale": {
+        "it": "database-sviluppatore-tutti-i-generi-parmag-ag-bern",
+        "en": "database-developer-all-genders-parmag-ag-bern",
+        "de": "datenbank-entwickler-all-genders-bern-parmag-ch",
+        "fr": "developpeur-de-bases-de-donnees-tous-genres-parmag-ag-bern"
+      },
+      "company": "ParMag AG",
+      "companyKey": "parmag",
+      "companyDomain": "parmag.ch",
+      "title": "Datenbank Entwickler (all genders)",
+      "titleByLocale": {
+        "it": "Database Sviluppatore (tutti i generi)",
+        "en": "Database Developer (all genders)",
+        "de": "Datenbank Entwickler (all genders)",
+        "fr": "Développeur de bases de données (tous genres)"
+      },
+      "description": "Unsere Auftraggeberin ist eine IT Unternehmung in Bern. Stets am Puls der neusten Technologien bieten sie Produkte aus den Bereichen Lizenzen, Managend Service und Cloud Lösungen an. Zur Ergänzung des Datenbank Entwicklerteams suchen wir einen technisch versierten und erfahrene\nIhre Herausforderung:\n- Mitarbeit an der Entwicklung und dem Aufbau neuer Datenbank-Services\n- Unterstützung der Softwareentwickler bei der Nutzung und Anbindung der Services\n- Abarbeiten von Tickets zu Problem, Störungen oder Feature-Requests\n- Administration von Datenbanken\nIhre Kompetenz:\n- Langjährige produktive Erfahrungen und Wissen zu Kubernetes/Openshift\n- Langjährige produktive Erfahrungen im Bereich relationale und NoSQL-Datenbanktechnologien: PostGreSQL, Couchbase, MongoDB, Hazelcast\n- Auf dem aktuellen Stand bzgl. Open-Source und zukunftsgerichteten Persistence-Technologien\n- Aktive Zusammenarbeit mit einem bestehenden agil arbeitenden Team\nUnser Angebot:\nIn dieser Tätigkeit erwartet Sie eine ausführliche Einarbeitung sowie eine herausfordernde Stelle in einem spannenden Umfeld mit zeitgemässen Anstellungsbedingungen.\nHaben wir Ihr Interesse geweckt? Dann zögern Sie nicht und bewerben sich mit ihre aussagekräftigen Unterlagen inkl. CV, Arbeitszeugnisse und Diplome sowie ein Motivationsschreiben an patrick.brayenovitch@parmag.ch",
+      "descriptionByLocale": {
+        "it": "Il nostro cliente è un'azienda IT a Berna. Sempre al polso delle ultime tecnologie, offrono prodotti provenienti dalle aree di licenze, servizi di gestione e soluzioni cloud. Per completare i team di sviluppo del database, stiamo cercando una tecnicamente esperta e esperta\nLa tua sfida:\n- Partecipazione allo sviluppo e allo sviluppo di nuovi servizi di database\n- Sostenere gli sviluppatori di software nell'uso e nella connessione dei servizi\n- Biglietti di processo per problemi, interruzioni o richieste di funzionalità\n- Amministrazione dei database\nLa vostra competenza:\n- Molti anni di esperienza produttiva e conoscenza su Kubernetes/Openshift\n- Molti anni di esperienza produttiva nelle tecnologie di database relazionali e NoSQL: PostGreSQL, Couchbase, MongoDB, Hazelcast\n- Aggiornamento sulle tecnologie di persistenza aperte e orientate al futuro\n- Collaborazione attiva con un team agile esistente\nLa nostra offerta:\nIn questo lavoro, ci si può aspettare una familiarizzazione dettagliata e una posizione impegnativa in un ambiente emozionante con condizioni di lavoro contemporanee.\nAbbiamo suscitato il vostro interesse? Quindi non esitare e applicare con i vostri documenti significativi incl. CV, certificati di lavoro e diplomi e una lettera di motivazione a patrick.brayenovitch@parmag.ch",
+        "en": "Our client is an IT company in Bern. Always at the pulse of the latest technologies, they offer products from the areas of licenses, managing service and cloud solutions. To complement the database development teams, we are looking for a technically skilled and experienced\nYour challenge:\n- Participation in the development and development of new database services\n- Support software developers in the use and connection of services\n- Process tickets for problem, disruptions or feature requests\n- Administration of databases\nYour competence:\n- Many years of productive experience and knowledge about Kubernetes/Openshift\n- Many years of productive experience in relational and NoSQL database technologies: PostGreSQL, Couchbase, MongoDB, Hazelcast\n- Up-to-date on open source and future-oriented persistence technologies\n- Active collaboration with an existing agile team\nOur offer:\nIn this job, you can expect a detailed familiarization and a challenging position in an exciting environment with contemporary employment conditions.\nHave we aroused your interest? Then do not hesitate and apply with your meaningful documents incl. CV, employment certificates and diplomas and a letter of motivation to patrick.brayenovitch@parmag.ch",
+        "de": "Unsere Auftraggeberin ist eine IT Unternehmung in Bern. Stets am Puls der neusten Technologien bieten sie Produkte aus den Bereichen Lizenzen, Managend Service und Cloud Lösungen an. Zur Ergänzung des Datenbank Entwicklerteams suchen wir einen technisch versierten und erfahrene\nIhre Herausforderung:\n- Mitarbeit an der Entwicklung und dem Aufbau neuer Datenbank-Services\n- Unterstützung der Softwareentwickler bei der Nutzung und Anbindung der Services\n- Abarbeiten von Tickets zu Problem, Störungen oder Feature-Requests\n- Administration von Datenbanken\nIhre Kompetenz:\n- Langjährige produktive Erfahrungen und Wissen zu Kubernetes/Openshift\n- Langjährige produktive Erfahrungen im Bereich relationale und NoSQL-Datenbanktechnologien: PostGreSQL, Couchbase, MongoDB, Hazelcast\n- Auf dem aktuellen Stand bzgl. Open-Source und zukunftsgerichteten Persistence-Technologien\n- Aktive Zusammenarbeit mit einem bestehenden agil arbeitenden Team\nUnser Angebot:\nIn dieser Tätigkeit erwartet Sie eine ausführliche Einarbeitung sowie eine herausfordernde Stelle in einem spannenden Umfeld mit zeitgemässen Anstellungsbedingungen.\nHaben wir Ihr Interesse geweckt? Dann zögern Sie nicht und bewerben sich mit ihre aussagekräftigen Unterlagen inkl. CV, Arbeitszeugnisse und Diplome sowie ein Motivationsschreiben an patrick.brayenovitch@parmag.ch",
+        "fr": "Notre client est une société informatique à Berne. Toujours à la pointe des dernières technologies, ils proposent des produits provenant des domaines des licences, de la gestion des services et des solutions cloud. Pour compléter les équipes de développement de la base de données, nous recherchons un savoir-faire technique\nVotre défi :\n- Participation à la mise au point et au développement de nouvelles bases de données\n- Soutenir les développeurs de logiciels dans l'utilisation et la connexion des services\n- Traitement des tickets pour problèmes, perturbations ou demandes de fonctionnalités\n- Administration des bases de données\nVotre compétence :\n- De nombreuses années d'expérience productive et de connaissances sur Kubernetes/Openshift\n- De nombreuses années d'expérience productive dans les technologies de base de données relationnelles et NoSQL: PostGreSQL, Couchbase, MongoDB, Hazelcast\n- Mise à jour sur les technologies open source et les technologies de persistance orientées vers l'avenir\n- Collaboration active avec une équipe agile existante\nNotre offre :\nDans ce poste, vous pouvez vous attendre à une familiarisation détaillée et à un poste difficile dans un environnement passionnant avec les conditions d'emploi contemporaines.\nAvons-nous suscité votre intérêt ? Alors n'hésitez pas et appliquez avec vos documents significatifs incl. CV, certificats d'emploi et diplômes et une lettre de motivation à patrick.brayenovitch@parmag.ch"
+      },
+      "location": "Bern",
+      "canton": "BE",
+      "url": "https://parmag.ch/stellen/303?view=joblisting",
+      "source": "ParMag AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T21:15:22.811Z",
+      "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
@@ -323,21 +323,31 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "applyUrl": "https://parmag.ch/stellen/345?view=joblisting",
+      "applyUrl": "https://parmag.ch/stellen/303?view=joblisting",
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "test-engineer-m-w-d-ref-1266-region-bern-parmag-ch"
+        "parmag-ag-bern-parmag-ch",
+        "datenbank-entwickler-all-genders-bern-parmag-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "test-engineer-m-w-d-ref-1266-region-bern-parmag-ch"
+          "parmag-ag-bern-parmag-ch",
+          "datenbank-entwickler-all-genders-bern-parmag-ch"
+        ],
+        "en": [
+          "parmag-ag-bern-parmag-ch",
+          "datenbank-entwickler-all-genders-bern-parmag-ch"
+        ],
+        "de": [
+          "parmag-ag-bern-parmag-ch"
         ],
         "fr": [
-          "test-engineer-m-w-d-ref-1266-region-bern-parmag-ch"
+          "parmag-ag-bern-parmag-ch",
+          "datenbank-entwickler-all-genders-bern-parmag-ch"
         ]
       },
-      "firstSeenAt": "2026-09-23T23:38:58.312Z",
+      "firstSeenAt": "2026-09-21T15:58:24.813Z",
       "salaryMin": 73500,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -351,100 +361,10 @@
           "unitText": "YEAR"
         }
       },
-      "postalCode": "3001",
-      "streetAddress": "Region Bern",
+      "postalCode": "3004",
+      "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:13:43.339Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "parmag-ee7718ea35cd",
-      "slug": "it-system-ingegnere-m-w-d-ref-1247-parmag-ag-st-gallen",
-      "slugByLocale": {
-        "it": "it-system-ingegnere-m-w-d-ref-1247-parmag-ag-st-gallen",
-        "en": "it-system-engineer-m-w-d-ref-1247-parmag-ag-st-gallen",
-        "de": "it-system-engineer-m-w-d-ref-1247-st-gallen-parmag-ch",
-        "fr": "it-system-ingenieur-m-w-d-ref-1247-parmag-ag-st-gallen"
-      },
-      "company": "ParMag AG",
-      "companyKey": "parmag",
-      "companyDomain": "parmag.ch",
-      "title": "IT System Engineer (m/w/d), Ref. 1247",
-      "titleByLocale": {
-        "it": "IT System Ingegnere (m/w/d), Ref. 1247",
-        "en": "IT System Engineer (m/f/d), Ref. 1247",
-        "de": "IT System Engineer (m/w/d), Ref. 1247",
-        "fr": "IT System Ingénieur (m/w/d), Ref. 1247"
-      },
-      "description": "• Sie sind erfahren mit vSphere und Hyper-V? Die IT-Security ist kein Fremdwort für Sie? Dann lesen Sie weiter, allenfalls haben wir die optimale Stelle für Sie.\n• Unsere Partnerin ist eine führende Schweizer IT-Dienstleisterin im Bereich Industrietechnik\n• Ihre Herausforderung:\nSie arbeiten in den Bereichen Netzwerk-, Server-, Virtualisierungs-, Storage- und Backuplösungen mit. Weiter sind Sie für die Wartung der internen virtuellen und physischen Netzwerk- und Serverinfrastruktur verantwortich wie auch für die Inbetriebnahme und Installationen von Netzwerk- und Serverprojekten. Sie arbeiten mit im Bereich IT Security und sind bei Problemen die erste Anlaufstelle. Wenn Sie zudem Spass an der IT-Schulung von Mitarbeiter haben und gerne in weiteren Kundenprojekten tätig sind, dann könnten Sie die Person sein, welche wir suchen.\nIhre Kompetenz:\nNach Ihrer Ausbildung zum Informatiker mit eventuell einer Weiterbildung konnten Sie schon etwas Erfahrung im genannten Bereich sammeln. Sie kennen sich bestens mit vSphere und Hyper-V aus wie auch im Microsoft Serverumfeld (Exchange, SQL, IIS, Sharepoint, Teams). Sie sind etwas bewandert in den Bereichen IT Security, Netzwerk- sowie Backuptechnologien und verfügen über gute Kenntnisse im Microsoft Windows-Umfeld. Neben Ihrer Muttersprache Deutsch verfügen Sie über gute Englischkenntnisse.\nUnser Angebot:\n• Reizt Sie diese spannende und abwechslungsreiche Aufgabe? Dann freue ich mich sehr über Ihre Bewerbung.\n• Senden Sie noch heute Ihre Unterlagen (CV, Zeugnisse, Diplome) an patrick.brayenovitch@parmag.ch . Ich freue mich auf Sie!",
-      "descriptionByLocale": {
-        "it": "• Hai esperienza con vSphere e Hyper-V? La sicurezza non e' una parola straniera per te? Poi leggi, al meglio abbiamo la posizione ottimale per te.\n• Il nostro partner è un fornitore leader di servizi IT nel settore della tecnologia industriale\n• La tua sfida:\nLavori nelle aree di rete, server, virtualizzazione, storage e soluzioni di backup. Inoltre, sei responsabile per la manutenzione dell'infrastruttura di rete e server virtuale e fisica interna, nonché per la messa in servizio e l'installazione di progetti di rete e server. Lavori nel campo della sicurezza informatica e sei il primo punto di contatto per i problemi. Se si gode anche la formazione IT dei dipendenti e sono felici di lavorare in altri progetti di cliente, allora si potrebbe essere la persona che stiamo cercando.\nLa vostra competenza:\nDopo la vostra formazione come scienziato di computer con possibilmente un'ulteriore formazione, si potrebbe già guadagnare qualche esperienza nell'area menzionata. Siete molto familiari con vSphere e Hyper-V e nell'ambiente server Microsoft (Exchange, SQL, IIS, Sharepoint, Teams). Si conosce la sicurezza IT, la rete e le tecnologie di backup e hanno una buona conoscenza dell'ambiente Microsoft Windows. Oltre alla tua lingua madre tedesco, hai una buona conoscenza dell'inglese.\nLa nostra offerta:\n• Questo compito emozionante e variegato vi attrae? Sono molto felice della sua applicazione.\n• Invia i tuoi documenti (CV, certificati, diplomi) a patrick.brayenovitch@parmag.ch oggi. Non vedo l'ora di sentirti!",
-        "en": "• Are you experienced with vSphere and Hyper-V? IT security is not a foreign word for you? Then read on, at best we have the optimal position for you.\n• Our partner is a leading Swiss IT service provider in the field of industrial technology\n• Your challenge:\nYou work in the areas of network, server, virtualization, storage and backup solutions. Furthermore, you are responsible for the maintenance of the internal virtual and physical network and server infrastructure as well as for the commissioning and installation of network and server projects. You work in the field of IT security and are the first point of contact for problems. If you also enjoy the IT training of employees and are happy to work in other customer projects, then you could be the person we are looking for.\nYour competence:\nAfter your training as a computer scientist with possibly a further education, you could already gain some experience in the mentioned area. You are very familiar with vSphere and Hyper-V as well as in the Microsoft server environment (Exchange, SQL, IIS, Sharepoint, Teams). You are acquainted with IT security, network and backup technologies and have a good knowledge of the Microsoft Windows environment. In addition to your mother tongue German, you have good knowledge of English.\nOur offer:\n• Does this exciting and varied task appeal to you? I am very happy about your application.\n• Send your documents (CV, certificates, diplomas) to patrick.brayenovitch@parmag.ch today. I look forward to hearing from you!",
-        "de": "• Sie sind erfahren mit vSphere und Hyper-V? Die IT-Security ist kein Fremdwort für Sie? Dann lesen Sie weiter, allenfalls haben wir die optimale Stelle für Sie.\n• Unsere Partnerin ist eine führende Schweizer IT-Dienstleisterin im Bereich Industrietechnik\n• Ihre Herausforderung:\nSie arbeiten in den Bereichen Netzwerk-, Server-, Virtualisierungs-, Storage- und Backuplösungen mit. Weiter sind Sie für die Wartung der internen virtuellen und physischen Netzwerk- und Serverinfrastruktur verantwortich wie auch für die Inbetriebnahme und Installationen von Netzwerk- und Serverprojekten. Sie arbeiten mit im Bereich IT Security und sind bei Problemen die erste Anlaufstelle. Wenn Sie zudem Spass an der IT-Schulung von Mitarbeiter haben und gerne in weiteren Kundenprojekten tätig sind, dann könnten Sie die Person sein, welche wir suchen.\nIhre Kompetenz:\nNach Ihrer Ausbildung zum Informatiker mit eventuell einer Weiterbildung konnten Sie schon etwas Erfahrung im genannten Bereich sammeln. Sie kennen sich bestens mit vSphere und Hyper-V aus wie auch im Microsoft Serverumfeld (Exchange, SQL, IIS, Sharepoint, Teams). Sie sind etwas bewandert in den Bereichen IT Security, Netzwerk- sowie Backuptechnologien und verfügen über gute Kenntnisse im Microsoft Windows-Umfeld. Neben Ihrer Muttersprache Deutsch verfügen Sie über gute Englischkenntnisse.\nUnser Angebot:\n• Reizt Sie diese spannende und abwechslungsreiche Aufgabe? Dann freue ich mich sehr über Ihre Bewerbung.\n• Senden Sie noch heute Ihre Unterlagen (CV, Zeugnisse, Diplome) an patrick.brayenovitch@parmag.ch . Ich freue mich auf Sie!",
-        "fr": "• Êtes-vous expérimenté avec vSphere et Hyper-V? La sécurité informatique n'est pas un mot étranger pour vous ? Ensuite, lisez, au mieux nous avons la position optimale pour vous.\n• Notre partenaire est un fournisseur de services IT leader suisse dans le domaine de la technologie industrielle\n• Votre défi :\nVous travaillez dans les domaines du réseau, du serveur, de la virtualisation, du stockage et de la sauvegarde. En outre, vous êtes responsable de la maintenance de l'infrastructure interne du réseau virtuel et physique et du serveur ainsi que de la mise en service et de l'installation de projets de réseau et de serveur. Vous travaillez dans le domaine de la sécurité informatique et êtes le premier point de contact pour les problèmes. Si vous appréciez également la formation informatique des employés et êtes heureux de travailler dans d'autres projets clients, alors vous pourriez être la personne que nous recherchons.\nVotre compétence :\nAprès votre formation en informatique avec éventuellement une formation complémentaire, vous pourriez déjà acquérir une certaine expérience dans le domaine mentionné. Vous êtes très familier avec vSphere et Hyper-V ainsi que dans l'environnement de serveur Microsoft (Exchange, SQL, IIS, Sharepoint, Teams). Vous connaissez les technologies de sécurité informatique, de réseau et de sauvegarde et avez une bonne connaissance de l'environnement Microsoft Windows. En plus de votre langue maternelle allemande, vous avez une bonne connaissance de l'anglais.\nNotre offre :\n• Cette tâche passionnante et variée vous plaît - elle? Je suis très heureux de votre candidature.\n• Envoyez vos documents (CV, certificats, diplômes) à patrick.brayenovitch@parmag.ch aujourd'hui. J'ai hâte de vous entendre !"
-      },
-      "location": "St. Gallen",
-      "canton": "SG",
-      "url": "https://parmag.ch/stellen/322?view=joblisting",
-      "source": "ParMag AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:13:43.339Z",
-      "addressLocality": "St. Gallen",
-      "addressRegion": "SG",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ingegneria",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://parmag.ch/stellen/322?view=joblisting",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "parmag-ag-st-gallen-parmag-ch",
-        "it-system-engineer-m-w-d-ref-1247-st-gallen-parmag-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "parmag-ag-st-gallen-parmag-ch",
-          "it-system-engineer-m-w-d-ref-1247-st-gallen-parmag-ch"
-        ],
-        "en": [
-          "parmag-ag-st-gallen-parmag-ch",
-          "it-system-engineer-m-w-d-ref-1247-st-gallen-parmag-ch"
-        ],
-        "de": [
-          "parmag-ag-st-gallen-parmag-ch"
-        ],
-        "fr": [
-          "parmag-ag-st-gallen-parmag-ch",
-          "it-system-engineer-m-w-d-ref-1247-st-gallen-parmag-ch"
-        ]
-      },
-      "firstSeenAt": "2026-09-21T15:58:24.810Z",
-      "salaryMin": 65000,
-      "salaryMax": 95000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 65000,
-          "maxValue": 95000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "9000",
-      "streetAddress": "St. Gallen",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:13:43.339Z",
+      "validThrough": "2027-01-23T21:15:22.811Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -478,7 +398,7 @@
       "url": "https://parmag.ch/stellen/353?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:13:43.338Z",
+      "crawledAt": "2026-12-24T21:15:22.810Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -527,7 +447,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:13:43.338Z",
+      "validThrough": "2027-01-23T21:15:22.810Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -561,7 +481,7 @@
       "url": "https://parmag.ch/stellen/352?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:13:43.338Z",
+      "crawledAt": "2026-12-24T21:15:22.810Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -622,8 +542,160 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:13:43.338Z",
+      "validThrough": "2027-01-23T21:15:22.810Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "parmag-c3991a17b89b",
+      "slug": "test-ingegnere-m-w-d-ref-1266-parmag-ag-region-bern",
+      "slugByLocale": {
+        "it": "test-ingegnere-m-w-d-ref-1266-parmag-ag-region-bern",
+        "en": "test-engineer-m-w-d-ref-1266-region-bern-parmag-ch",
+        "de": "test-engineer-m-w-d-ref-1266-region-bern-parmag-ch",
+        "fr": "test-ingenieur-m-w-d-ref-1266-parmag-ag-region-bern"
+      },
+      "company": "ParMag AG",
+      "companyKey": "parmag",
+      "companyDomain": "parmag.ch",
+      "title": "Test Engineer (m/w/d), Ref. 1266",
+      "titleByLocale": {
+        "it": "Test Ingegnere (m/w/d), Ref. 1266",
+        "en": "Test Engineer (m/f/d), Ref. 1266",
+        "de": "Test Engineer (m/w/d), Ref. 1266",
+        "fr": "Test Ingénieur (m/w/d), Ref. 1266"
+      },
+      "description": "Sie möchten die Verbesserung von Produkten vorantreiben? Sie haben eine ISTQB-Zertifizierung?\nUnsere Kundin, eine führende IT Consultingfirma und ist auf der Suche nach einem neuen Teammitglied\nIhre Herausforderung:\nZu Ihren Hauptaufgaben gehören die Verantwortung für die manuellen Tests, die Testkoordination wie die Teststrategie. Sie planen und koordinieren die Test-Aktivitäten im und über das Entwicklungsteam hinaus (End-zu-End Sicht) und arbeiten eng mit dem Product Owner und dem Entwicklungsteam zusammen. Weiter erstellen Sie Testfälle aus \n• Anforderungen wie Features und User Stories und führen diese durch.\nIhre Kompetenz:\nNach Ihrem Hochschulabschluss (bspw. Ingenieur/in, Wirtschaftsinformatiker/in) konnten Sie einige Jahre Erfahrung als Test Engineer oder Testmanager sammlen. Sie kennen sich bestens aus mit den modernen Methoden wie Scrum, Kanban, SAFe und Tools in der Softwareentwicklung. Von Vorteil haben Sie die ISTQB-Zertifizierung. Neben Ihrer Muttersprache Deutsch sprechen Sie stilsicher in Englisch und/oder Französisch\nUnser Angebot:\nFühlen Sie sich angesprochen? Dann nichts wie los, ich freue mich über Ihre Bewerbung.\nSenden Sie noch heute Ihre Unterlagen (CV, Zeugnisse, Diplome) an patrick.brayenovitch@parmag.ch. Ich freue mich auf Sie!",
+      "descriptionByLocale": {
+        "it": "Vuoi promuovere il miglioramento dei prodotti? Hai una certificazione ISTQB? Il nostro cliente, una società di consulenza IT leader e sta cercando un nuovo membro del team la vostra sfida: I vostri compiti principali includono la responsabilità di test manuali, coordinamento di test e strategia di test. Pianificano e coordinano le attività di test in e oltre il team di sviluppo (vista end-to-end) e lavorano a stretto contatto con il proprietario del prodotto e il team di sviluppo. Continua a creare casi di prova\n• Requisiti come caratteristiche e storie degli utenti e eseguirli. La vostra competenza: Dopo la laurea presso l'università (ad esempio ingegnere, specialista di informatica aziendale), avete acquisito diversi anni di esperienza come ingegnere di prova o responsabile di test. Sono molto familiari con metodi moderni come Scrum, Kanban, SAFe e strumenti nello sviluppo del software. Hai il vantaggio della certificazione ISTQB. Oltre alla lingua madre tedesco, si parla elegante in inglese e/o francese La nostra offerta: Ti senti indirizzato? Allora non mi piace andare avanti, sono felice della tua applicazione. Invia i tuoi documenti (CV, certificati, diplomi) a patrick.brayenovitch@parmag.ch oggi. Non vedo l'ora di sentirti!",
+        "en": "Do you want to promote the improvement of products? Do you have an ISTQB certification? Our customer, a leading IT consulting company and is looking for a new team member your challenge: Your main tasks include responsibility for manual testing, test coordination and testing strategy. They plan and coordinate the test activities in and beyond the development team (end-to-end view) and work closely with the product owner and the development team. Continue to create test cases\n• Requirements such as features and user stories and perform them. Your competence: After graduating from university (e.g. engineer, business informatics specialist), you have gained several years of experience as a test engineer or test manager. They are very familiar with modern methods such as Scrum, Kanban, SAFe and tools in software development. You have the advantage of the ISTQB certification. In addition to your mother tongue German, you speak stylish in English and/or French Our offer: Do you feel addressed? Then nothing like going on, I am happy about your application. Send your documents (CV, certificates, diplomas) to patrick.brayenovitch@parmag.ch today. I look forward to hearing from you!",
+        "de": "Sie möchten die Verbesserung von Produkten vorantreiben? Sie haben eine ISTQB-Zertifizierung?\nUnsere Kundin, eine führende IT Consultingfirma und ist auf der Suche nach einem neuen Teammitglied\nIhre Herausforderung:\nZu Ihren Hauptaufgaben gehören die Verantwortung für die manuellen Tests, die Testkoordination wie die Teststrategie. Sie planen und koordinieren die Test-Aktivitäten im und über das Entwicklungsteam hinaus (End-zu-End Sicht) und arbeiten eng mit dem Product Owner und dem Entwicklungsteam zusammen. Weiter erstellen Sie Testfälle aus \n• Anforderungen wie Features und User Stories und führen diese durch.\nIhre Kompetenz:\nNach Ihrem Hochschulabschluss (bspw. Ingenieur/in, Wirtschaftsinformatiker/in) konnten Sie einige Jahre Erfahrung als Test Engineer oder Testmanager sammlen. Sie kennen sich bestens aus mit den modernen Methoden wie Scrum, Kanban, SAFe und Tools in der Softwareentwicklung. Von Vorteil haben Sie die ISTQB-Zertifizierung. Neben Ihrer Muttersprache Deutsch sprechen Sie stilsicher in Englisch und/oder Französisch\nUnser Angebot:\nFühlen Sie sich angesprochen? Dann nichts wie los, ich freue mich über Ihre Bewerbung.\nSenden Sie noch heute Ihre Unterlagen (CV, Zeugnisse, Diplome) an patrick.brayenovitch@parmag.ch. Ich freue mich auf Sie!",
+        "fr": "Voulez-vous promouvoir l'amélioration des produits? Avez-vous une certification ISTQB? Notre client, une société de conseil informatique de premier plan et est à la recherche d'un nouveau membre de l'équipe votre défi: Vos principales tâches comprennent la responsabilité des tests manuels, la coordination des tests et la stratégie de test. Ils planifient et coordonnent les activités d'essai au sein et au-delà de l'équipe de développement (vue de bout en bout) et travaillent en étroite collaboration avec le propriétaire du produit et l'équipe de développement. Continuer à créer des cas d'essai\n• Exigences telles que les fonctionnalités et les histoires d'utilisateurs et les exécuter. Votre compétence : Après avoir obtenu votre diplôme universitaire (p. ex. ingénieur, spécialiste en informatique d'affaires), vous avez acquis plusieurs années d'expérience en tant qu'ingénieur ou gestionnaire de tests. Ils sont très familiers avec des méthodes modernes telles que Scrum, Kanban, Safe et des outils de développement logiciel. Vous avez l'avantage de la certification ISTQB. En plus de votre langue maternelle allemande, vous parlez élégant en anglais et/ou en français Notre offre : Vous sentez-vous adressé ? Alors rien de tel, je suis content de votre candidature. Envoyez vos documents (CV, certificats, diplômes) à patrick.brayenovitch@parmag.ch aujourd'hui. J'ai hâte de vous entendre !"
+      },
+      "location": "Region Bern",
+      "canton": "BE",
+      "url": "https://parmag.ch/stellen/345?view=joblisting",
+      "source": "ParMag AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T21:15:22.810Z",
+      "addressLocality": "Region Bern",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Ingegneria",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://parmag.ch/stellen/345?view=joblisting",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "test-engineer-m-w-d-ref-1266-region-bern-parmag-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "test-engineer-m-w-d-ref-1266-region-bern-parmag-ch"
+        ],
+        "fr": [
+          "test-engineer-m-w-d-ref-1266-region-bern-parmag-ch"
+        ]
+      },
+      "firstSeenAt": "2026-09-23T23:38:58.312Z",
+      "salaryMin": 73500,
+      "salaryMax": 107500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 73500,
+          "maxValue": 107500,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "3001",
+      "streetAddress": "Region Bern",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-23T21:15:22.810Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "parmag-d2899436b83e",
+      "slug": "azure-cloud-engineer-m-w-d-ref-1251-zurich-parmag-ch",
+      "slugByLocale": {
+        "de": "azure-cloud-engineer-m-w-d-ref-1251-zurich-parmag-ch",
+        "it": "azure-cloud-engineer-m-w-d-ref-1251-zurich-parmag-ch",
+        "en": "azure-cloud-engineer-m-w-d-ref-1251-zurich-parmag-ch",
+        "fr": "azure-cloud-engineer-m-w-d-ref-1251-zurich-parmag-ch"
+      },
+      "company": "ParMag AG",
+      "companyKey": "parmag",
+      "companyDomain": "parmag.ch",
+      "title": "Azure Cloud Engineer (m/w/d), Ref. 1251",
+      "titleByLocale": {
+        "de": "Azure Cloud Engineer (m/w/d), Ref. 1251",
+        "it": "Azure Cloud Ingegnere (m/w/d), Ref. 1251",
+        "en": "Azure Cloud Engineer (m/w/d), Ref. 1251",
+        "fr": "Azure Cloud Ingénieur (m/w/d), Ref. 1251"
+      },
+      "description": "• Begeistert Sie Cloud und Kubernets gleichermassen? Dann haben wir hier die optimale Stelle für Sie\n• Unsere Kundin ist spezialisiert für IT-Digitaliserungsprojekte bei ihren Kunden\n• Ihre Herausforderung:\nSie sind bei der Implementierung und Ausarbeitung von Cloud-Lösungsarchitekturen beteiligt. Dabei beraten Sie die Kunden in Projekten beim Einsatz von Cloud-Technologien. Sie unterstützen die Kunden bei der Analyse, Konzeption und Umsetzung und hinterfragen den Status quo. Weiter bringen Sie Verbesserungsvorschläge für die heute bestehenden Cloud-Umgebungen ein und geben Ihr Knowhow gerne den Kunden weiter.\nIhre Kompetenz:\nNach Ihrem (Fach-) Hochschulabschluss in der Informatik konnten Sie schon Erfahrung im genannten Bereich sammeln. Sie kennen sich bestens aus mit Microsoft Cloud Adoption Framework für Azure und sind sicher im Umgang mit Terraform. Weiter sind Sie erfahren im Aufbau von Azure DevOps Pipelines und Hub-/Spoke-Architekturen auf Azure. Auch konnten Sie bereits erste Erfahrungen mit Cloud-Architekturen sammeln.\nUnser Angebot:\nEs erwartet Sie eine abwechslungsreiche Tätigkeit in einem Umfeld, bei welchem Sie Ihre Erfahrungen in Azure einbringen und weiterentwickeln können. Ein junges und aufgestelltes Team an einem modernen Arbeitsplatz freut sich auf Sie.\nIst Ihr Interesse geweckt? Ich freue mich sehr über Ihre Bewerbung. Senden Sie mir Ihre Unterlagen (CV, Diplome, Zeugnisse) gleich an patrick.brayenovitch @parmag.ch.",
+      "descriptionByLocale": {
+        "de": "• Begeistert Sie Cloud und Kubernets gleichermassen? Dann haben wir hier die optimale Stelle für Sie\n• Unsere Kundin ist spezialisiert für IT-Digitaliserungsprojekte bei ihren Kunden\n• Ihre Herausforderung:\nSie sind bei der Implementierung und Ausarbeitung von Cloud-Lösungsarchitekturen beteiligt. Dabei beraten Sie die Kunden in Projekten beim Einsatz von Cloud-Technologien. Sie unterstützen die Kunden bei der Analyse, Konzeption und Umsetzung und hinterfragen den Status quo. Weiter bringen Sie Verbesserungsvorschläge für die heute bestehenden Cloud-Umgebungen ein und geben Ihr Knowhow gerne den Kunden weiter.\nIhre Kompetenz:\nNach Ihrem (Fach-) Hochschulabschluss in der Informatik konnten Sie schon Erfahrung im genannten Bereich sammeln. Sie kennen sich bestens aus mit Microsoft Cloud Adoption Framework für Azure und sind sicher im Umgang mit Terraform. Weiter sind Sie erfahren im Aufbau von Azure DevOps Pipelines und Hub-/Spoke-Architekturen auf Azure. Auch konnten Sie bereits erste Erfahrungen mit Cloud-Architekturen sammeln.\nUnser Angebot:\nEs erwartet Sie eine abwechslungsreiche Tätigkeit in einem Umfeld, bei welchem Sie Ihre Erfahrungen in Azure einbringen und weiterentwickeln können. Ein junges und aufgestelltes Team an einem modernen Arbeitsplatz freut sich auf Sie.\nIst Ihr Interesse geweckt? Ich freue mich sehr über Ihre Bewerbung. Senden Sie mir Ihre Unterlagen (CV, Diplome, Zeugnisse) gleich an patrick.brayenovitch @parmag.ch.",
+        "it": "• Begeistert Sie Cloud und Kubernets gleichermassen? Dann haben wir hier die optimale Stelle für Sie\n• Unsere Kundin ist spezialisiert für IT-Digitaliserungsprojekte bei ihren Kunden\n• Ihre Herausforderung:\nSie sind bei der Implementierung und Ausarbeitung von Cloud-Lösungsarchitekturen beteiligt. Dabei beraten Sie die Kunden in Projekten beim Einsatz von Cloud-Technologien. Sie unterstützen die Kunden bei der Analyse, Konzeption und Umsetzung und hinterfragen den Status quo. Weiter bringen Sie Verbesserungsvorschläge für die heute bestehenden Cloud-Umgebungen ein und geben Ihr Knowhow gerne den Kunden weiter.\nIhre Kompetenz:\nNach Ihrem (Fach-) Hochschulabschluss in der Informatik konnten Sie schon Erfahrung im genannten Bereich sammeln. Sie kennen sich bestens aus mit Microsoft Cloud Adoption Framework für Azure und sind sicher im Umgang mit Terraform. Weiter sind Sie erfahren im Aufbau von Azure DevOps Pipelines und Hub-/Spoke-Architekturen auf Azure. Auch konnten Sie bereits erste Erfahrungen mit Cloud-Architekturen sammeln.\nUnser Angebot:\nEs erwartet Sie eine abwechslungsreiche Tätigkeit in einem Umfeld, bei welchem Sie Ihre Erfahrungen in Azure einbringen und weiterentwickeln können. Ein junges und aufgestelltes Team an einem modernen Arbeitsplatz freut sich auf Sie.\nIst Ihr Interesse geweckt? Ich freue mich sehr über Ihre Bewerbung. Senden Sie mir Ihre Unterlagen (CV, Diplome, Zeugnisse) gleich an patrick.brayenovitch @parmag.ch.",
+        "en": "• Begeistert Sie Cloud und Kubernets gleichermassen? Dann haben wir hier die optimale Stelle für Sie\n• Unsere Kundin ist spezialisiert für IT-Digitaliserungsprojekte bei ihren Kunden\n• Ihre Herausforderung:\nSie sind bei der Implementierung und Ausarbeitung von Cloud-Lösungsarchitekturen beteiligt. Dabei beraten Sie die Kunden in Projekten beim Einsatz von Cloud-Technologien. Sie unterstützen die Kunden bei der Analyse, Konzeption und Umsetzung und hinterfragen den Status quo. Weiter bringen Sie Verbesserungsvorschläge für die heute bestehenden Cloud-Umgebungen ein und geben Ihr Knowhow gerne den Kunden weiter.\nIhre Kompetenz:\nNach Ihrem (Fach-) Hochschulabschluss in der Informatik konnten Sie schon Erfahrung im genannten Bereich sammeln. Sie kennen sich bestens aus mit Microsoft Cloud Adoption Framework für Azure und sind sicher im Umgang mit Terraform. Weiter sind Sie erfahren im Aufbau von Azure DevOps Pipelines und Hub-/Spoke-Architekturen auf Azure. Auch konnten Sie bereits erste Erfahrungen mit Cloud-Architekturen sammeln.\nUnser Angebot:\nEs erwartet Sie eine abwechslungsreiche Tätigkeit in einem Umfeld, bei welchem Sie Ihre Erfahrungen in Azure einbringen und weiterentwickeln können. Ein junges und aufgestelltes Team an einem modernen Arbeitsplatz freut sich auf Sie.\nIst Ihr Interesse geweckt? Ich freue mich sehr über Ihre Bewerbung. Senden Sie mir Ihre Unterlagen (CV, Diplome, Zeugnisse) gleich an patrick.brayenovitch @parmag.ch.",
+        "fr": "• Begeistert Sie Cloud und Kubernets gleichermassen? Dann haben wir hier die optimale Stelle für Sie\n• Unsere Kundin ist spezialisiert für IT-Digitaliserungsprojekte bei ihren Kunden\n• Ihre Herausforderung:\nSie sind bei der Implementierung und Ausarbeitung von Cloud-Lösungsarchitekturen beteiligt. Dabei beraten Sie die Kunden in Projekten beim Einsatz von Cloud-Technologien. Sie unterstützen die Kunden bei der Analyse, Konzeption und Umsetzung und hinterfragen den Status quo. Weiter bringen Sie Verbesserungsvorschläge für die heute bestehenden Cloud-Umgebungen ein und geben Ihr Knowhow gerne den Kunden weiter.\nIhre Kompetenz:\nNach Ihrem (Fach-) Hochschulabschluss in der Informatik konnten Sie schon Erfahrung im genannten Bereich sammeln. Sie kennen sich bestens aus mit Microsoft Cloud Adoption Framework für Azure und sind sicher im Umgang mit Terraform. Weiter sind Sie erfahren im Aufbau von Azure DevOps Pipelines und Hub-/Spoke-Architekturen auf Azure. Auch konnten Sie bereits erste Erfahrungen mit Cloud-Architekturen sammeln.\nUnser Angebot:\nEs erwartet Sie eine abwechslungsreiche Tätigkeit in einem Umfeld, bei welchem Sie Ihre Erfahrungen in Azure einbringen und weiterentwickeln können. Ein junges und aufgestelltes Team an einem modernen Arbeitsplatz freut sich auf Sie.\nIst Ihr Interesse geweckt? Ich freue mich sehr über Ihre Bewerbung. Senden Sie mir Ihre Unterlagen (CV, Diplome, Zeugnisse) gleich an patrick.brayenovitch @parmag.ch."
+      },
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://parmag.ch/stellen/327?view=joblisting",
+      "source": "ParMag AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T21:15:22.810Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Ingegneria",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://parmag.ch/stellen/327?view=joblisting",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 79000,
+          "maxValue": 116000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "8001",
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-23T21:15:22.810Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-21T15:58:24.810Z"
     },
     {
       "id": "parmag-43009ec898df",
@@ -656,7 +728,7 @@
       "url": "https://parmag.ch/stellen/360?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:13:43.337Z",
+      "crawledAt": "2026-12-24T21:15:22.809Z",
       "addressLocality": "Bern oder Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -702,46 +774,46 @@
       "postalCode": "8001",
       "streetAddress": "Bern oder Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:13:43.337Z",
+      "validThrough": "2027-01-23T21:15:22.809Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "parmag-23f56667392e",
-      "slug": "ict-system-specialista-m-w-d-ref-1288-parmag-ag-region-bern",
+      "id": "parmag-a2d94efd9862",
+      "slug": "technical-consultant-ecm-m-w-d-ref-1274-zurich-parmag-ch",
       "slugByLocale": {
-        "it": "ict-system-specialista-m-w-d-ref-1288-parmag-ag-region-bern",
-        "en": "quality-it-systems-specialist-m-f-d-ref-1288-parmag-ag-region-bern",
-        "de": "ict-system-specialist-m-w-d-ref-1288-region-bern-parmag-ch",
-        "fr": "ict-system-specialiste-m-w-d-ref-1288-parmag-ag-region-bern"
+        "de": "technical-consultant-ecm-m-w-d-ref-1274-zurich-parmag-ch",
+        "it": "technical-consultant-ecm-m-w-d-ref-1274-zurich-parmag-ch",
+        "en": "technical-consultant-ecm-m-w-d-ref-1274-zurich-parmag-ch",
+        "fr": "technical-consultant-ecm-m-w-d-ref-1274-zurich-parmag-ch"
       },
       "company": "ParMag AG",
       "companyKey": "parmag",
       "companyDomain": "parmag.ch",
-      "title": "ICT System Specialist (m/w/d), Ref. 1288",
+      "title": "Technical Consultant ECM (m/w/d), Ref. 1274",
       "titleByLocale": {
-        "it": "ICT System Specialista (m/w/d), Ref. 1288",
-        "en": "Quality IT Systems Specialist (m/f/d), Ref. 1288",
-        "de": "ICT System Specialist (m/w/d), Ref. 1288",
-        "fr": "ICT System Spécialiste (m/w/d), Ref. 1288"
+        "de": "Technical Consultant ECM (m/w/d), Ref. 1274",
+        "it": "Technical Consulente ECM (m/w/d), Ref. 1274",
+        "en": "Technical Consultant ECM (m/w/d), Ref. 1274",
+        "fr": "Technical Consultant ECM (m/w/d), Ref. 1274"
       },
-      "description": "• Du bist eine erfahrene Person im IT-Servicemanagement? Dann lies weiter, es wird spannend...\n• Unsere Partnerin ist ein Dienstleistungsunternehmen im Sicherheitsbereich und auf der Suche nach einem neuen Teammitglied\n• Ihre Herausforderung:\nDu konzipierst und verbesserst kontinuierlich die ITSM-Landschaft für einen störungsfreien Betrieb und eine hohe Anwenderzufriedenheit. Weiter stellst du den Betrieb, Wartung, Lifecycle, Troubleshooting, sowie Monitoring von IT-Systemen in einem spannenden Umfeld sicher. Du lernst und betreibst die neusten IT-Technologien, wie Containervirtualisierung und Hyperconverged Infrastructure und implementiert Proesse und Workflow auf den Digitalisierungsplattform ServiceNow. Die Projektleitung oder Mitarbeit von spannenden Projekten, einschliesslich Planung, Umsetzung und Überwachung runden das spannende Aufgabengebiet ab.\nIhre Kompetenz:\nNach deiner abgeschlossenen Ausbildung als Informatiker/in EFZ kannst du einige Jahre Berufserfahrung im genannten Bereich sammeln. Du bist erfahren mit ITIL oder anderen Service-Management-Frameworks. Weiter kennst du dich bestens aus in der Systemadministration und Netzwerktechnik und sprichst neben Deutsch auch Englisch, Französisch von Vorteil.\nUnser Angebot:\n• Reizt dich diese spannende Aufgabe? Dann freue ich mich sehr über deine Bewerbung.\n• Sende noch heute deine Unterlagen (CV, Zeugnisse, Diplome) an patrick.brayenovitch@parmag.ch . Ich freue mich auf dich!",
+      "description": "• Du bist an vordester Front bei der Entwicklung von Information Management Lösungen für deine zukünftigen Kunden.\n• Unsere Partnerin ist eine IT-Dienstleisterin mit Kunden vorallem im Bereich der öffentlichen Verwaltung und Gesundheitswesen.\n• Ihre Herausforderung:\nBei dieser spannenden Stelle bist du für die Analysierung, Konzipierung und Realisierung in den Bereichen der Dokumenten-, Prozess- und Dossierverwaltung tätig. Ebenfalls kommen die Rechnungsverarbeitung sowie GEWER und Vertragswesen dazu. Du berätst die Kunden im Bereich Implementierung und Unterhalt vom Enterprise Content Management (ECM) Lösungen. Weiter erstellst du Dokumentationen, schulst Kunden und begleitest diese bei der optimalen Lösungenfindung.\nIhre Kompetenz:\nDu bist ein System Techniker mit einem Studium in Informations Management oder Wirtschaftsinformatik. Du kann schon etwas Erfahrung im Bereich der Informations Management aufweisen und besitzt eine grosse Kommunikationsstärke. Du kennst dich aus mit IT-Projekten und bist erfahren mit Business Applikationen und Schnittstellen aus dem Projektgeschäft. Weiter kennst du dich bestens aus mit Microsoft Client-/ und Serverumgebungen, Datenbanksystemen und Scripting.\nUnser Angebot:\n• Wäre diese Stelle etwas für dich? Dann zögere nicht und sende mir noch heute deine Unterlagen (CV, Zeugnisse und Diplome) an patrick.brayenovitch@parmag.ch .\n• Ich freue mich auf deine Bewerbung, ein Bewerberbrief ist nicht nötig.",
       "descriptionByLocale": {
-        "it": "• Sei una persona esperta nella gestione dei servizi IT? Continua a leggere, sarà emozionante...\n• Il nostro partner è una società di servizi di sicurezza e alla ricerca di un nuovo membro del team\n• La tua sfida:\nProgettare e migliorare continuamente il paesaggio ITSM per un funzionamento senza problemi e un'elevata soddisfazione degli utenti. Inoltre, si garantisce il funzionamento, la manutenzione, il ciclo di vita, la risoluzione dei problemi e il monitoraggio dei sistemi IT in un ambiente emozionante. Imparerai e gestirai le ultime tecnologie IT, come la virtualizzazione dei container e l'infrastruttura iperconvergente, e implementerai Proesse e flusso di lavoro sulla piattaforma di digitalizzazione ServiceNow. La gestione del progetto o la cooperazione di progetti entusiasmanti, tra cui la pianificazione, l'implementazione e il monitoraggio completano l'emozionante area di attività.\nLa vostra competenza:\nDopo aver completato la vostra formazione come scienziato del computer, è possibile ottenere diversi anni di esperienza professionale nel campo menzionato. Sei esperto con ITIL o altri framework di gestione dei servizi. Inoltre, sei ben diversificato nell'amministrazione di sistema e nella tecnologia di rete e parli inglese e francese oltre al tedesco.\nLa nostra offerta:\n• È questo compito emozionante che ti attrae? Sono molto felice della sua applicazione.\n• Invia i tuoi documenti (CV, certificati, diplomi) a patrick.brayenovitch@parmag.ch oggi. Non vedo l'ora di vederti!",
-        "en": "• Are you an experienced person in IT service management? Read on, it will be exciting...\n• Our partner is a security services company and looking for a new team member\n• Your challenge:\nYou will continuously design and improve the ITSM landscape for trouble-free operation and high user satisfaction. Furthermore, you ensure the operation, maintenance, lifecycle, troubleshooting and monitoring of IT systems in an exciting environment. You will learn and operate the latest IT technologies, such as container virtualization and hyperconverged infrastructure, and implement Proesse and workflow on the digitization platform ServiceNow. The project management or cooperation of exciting projects, including planning, implementation and monitoring round off the exciting task area.\nYour competence:\nAfter completing your training as a computer scientist, you can gain several years of professional experience in the mentioned field. You are experienced with ITIL or other service management frameworks. Furthermore, you are well-versed in system administration and network technology and speak English and French besides German.\nOur offer:\n• Is this exciting task appealing to you? I am very happy about your application.\n• Send your documents (CV, certificates, diplomas) to patrick.brayenovitch@parmag.ch today. I look forward to seeing you!",
-        "de": "• Du bist eine erfahrene Person im IT-Servicemanagement? Dann lies weiter, es wird spannend...\n• Unsere Partnerin ist ein Dienstleistungsunternehmen im Sicherheitsbereich und auf der Suche nach einem neuen Teammitglied\n• Ihre Herausforderung:\nDu konzipierst und verbesserst kontinuierlich die ITSM-Landschaft für einen störungsfreien Betrieb und eine hohe Anwenderzufriedenheit. Weiter stellst du den Betrieb, Wartung, Lifecycle, Troubleshooting, sowie Monitoring von IT-Systemen in einem spannenden Umfeld sicher. Du lernst und betreibst die neusten IT-Technologien, wie Containervirtualisierung und Hyperconverged Infrastructure und implementiert Proesse und Workflow auf den Digitalisierungsplattform ServiceNow. Die Projektleitung oder Mitarbeit von spannenden Projekten, einschliesslich Planung, Umsetzung und Überwachung runden das spannende Aufgabengebiet ab.\nIhre Kompetenz:\nNach deiner abgeschlossenen Ausbildung als Informatiker/in EFZ kannst du einige Jahre Berufserfahrung im genannten Bereich sammeln. Du bist erfahren mit ITIL oder anderen Service-Management-Frameworks. Weiter kennst du dich bestens aus in der Systemadministration und Netzwerktechnik und sprichst neben Deutsch auch Englisch, Französisch von Vorteil.\nUnser Angebot:\n• Reizt dich diese spannende Aufgabe? Dann freue ich mich sehr über deine Bewerbung.\n• Sende noch heute deine Unterlagen (CV, Zeugnisse, Diplome) an patrick.brayenovitch@parmag.ch . Ich freue mich auf dich!",
-        "fr": "• Êtes-vous une personne expérimentée dans la gestion des services de TI? Lisez, ce sera excitant...\n• Notre partenaire est une entreprise de services de sécurité et cherche un nouveau membre de l'équipe\n• Votre défi :\nVous concevrez et améliorerez en permanence le paysage ITSM pour un fonctionnement sans problème et une grande satisfaction des utilisateurs. De plus, vous assurez le fonctionnement, la maintenance, le cycle de vie, le dépannage et la surveillance des systèmes informatiques dans un environnement passionnant. Vous apprendrez et utiliserez les dernières technologies informatiques, telles que la virtualisation des conteneurs et l'infrastructure hyperconvergée, et mettre en œuvre Proesse et workflow sur la plateforme de numérisation ServiceNow. La gestion de projet ou la coopération de projets passionnants, y compris la planification, la mise en oeuvre et le suivi, complètent le domaine de travail passionnant.\nVotre compétence :\nAprès avoir terminé votre formation en informatique, vous pouvez acquérir plusieurs années d'expérience professionnelle dans le domaine mentionné. Vous avez de l'expérience avec ITIL ou d'autres cadres de gestion de services. En outre, vous êtes bien au fait de l'administration du système et de la technologie de réseau et parlez anglais et français en plus de l'allemand.\nNotre offre :\n• Cette tâche passionnante vous plaît-elle ? Je suis très heureux de votre candidature.\n• Envoyez vos documents (CV, certificats, diplômes) à patrick.brayenovitch@parmag.ch aujourd'hui. J'ai hâte de vous voir !"
+        "de": "• Du bist an vordester Front bei der Entwicklung von Information Management Lösungen für deine zukünftigen Kunden.\n• Unsere Partnerin ist eine IT-Dienstleisterin mit Kunden vorallem im Bereich der öffentlichen Verwaltung und Gesundheitswesen.\n• Ihre Herausforderung:\nBei dieser spannenden Stelle bist du für die Analysierung, Konzipierung und Realisierung in den Bereichen der Dokumenten-, Prozess- und Dossierverwaltung tätig. Ebenfalls kommen die Rechnungsverarbeitung sowie GEWER und Vertragswesen dazu. Du berätst die Kunden im Bereich Implementierung und Unterhalt vom Enterprise Content Management (ECM) Lösungen. Weiter erstellst du Dokumentationen, schulst Kunden und begleitest diese bei der optimalen Lösungenfindung.\nIhre Kompetenz:\nDu bist ein System Techniker mit einem Studium in Informations Management oder Wirtschaftsinformatik. Du kann schon etwas Erfahrung im Bereich der Informations Management aufweisen und besitzt eine grosse Kommunikationsstärke. Du kennst dich aus mit IT-Projekten und bist erfahren mit Business Applikationen und Schnittstellen aus dem Projektgeschäft. Weiter kennst du dich bestens aus mit Microsoft Client-/ und Serverumgebungen, Datenbanksystemen und Scripting.\nUnser Angebot:\n• Wäre diese Stelle etwas für dich? Dann zögere nicht und sende mir noch heute deine Unterlagen (CV, Zeugnisse und Diplome) an patrick.brayenovitch@parmag.ch .\n• Ich freue mich auf deine Bewerbung, ein Bewerberbrief ist nicht nötig.",
+        "it": "• Du bist an vordester Front bei der Entwicklung von Information Management Lösungen für deine zukünftigen Kunden.\n• Unsere Partnerin ist eine IT-Dienstleisterin mit Kunden vorallem im Bereich der öffentlichen Verwaltung und Gesundheitswesen.\n• Ihre Herausforderung:\nBei dieser spannenden Stelle bist du für die Analysierung, Konzipierung und Realisierung in den Bereichen der Dokumenten-, Prozess- und Dossierverwaltung tätig. Ebenfalls kommen die Rechnungsverarbeitung sowie GEWER und Vertragswesen dazu. Du berätst die Kunden im Bereich Implementierung und Unterhalt vom Enterprise Content Management (ECM) Lösungen. Weiter erstellst du Dokumentationen, schulst Kunden und begleitest diese bei der optimalen Lösungenfindung.\nIhre Kompetenz:\nDu bist ein System Techniker mit einem Studium in Informations Management oder Wirtschaftsinformatik. Du kann schon etwas Erfahrung im Bereich der Informations Management aufweisen und besitzt eine grosse Kommunikationsstärke. Du kennst dich aus mit IT-Projekten und bist erfahren mit Business Applikationen und Schnittstellen aus dem Projektgeschäft. Weiter kennst du dich bestens aus mit Microsoft Client-/ und Serverumgebungen, Datenbanksystemen und Scripting.\nUnser Angebot:\n• Wäre diese Stelle etwas für dich? Dann zögere nicht und sende mir noch heute deine Unterlagen (CV, Zeugnisse und Diplome) an patrick.brayenovitch@parmag.ch .\n• Ich freue mich auf deine Bewerbung, ein Bewerberbrief ist nicht nötig.",
+        "en": "• Du bist an vordester Front bei der Entwicklung von Information Management Lösungen für deine zukünftigen Kunden.\n• Unsere Partnerin ist eine IT-Dienstleisterin mit Kunden vorallem im Bereich der öffentlichen Verwaltung und Gesundheitswesen.\n• Ihre Herausforderung:\nBei dieser spannenden Stelle bist du für die Analysierung, Konzipierung und Realisierung in den Bereichen der Dokumenten-, Prozess- und Dossierverwaltung tätig. Ebenfalls kommen die Rechnungsverarbeitung sowie GEWER und Vertragswesen dazu. Du berätst die Kunden im Bereich Implementierung und Unterhalt vom Enterprise Content Management (ECM) Lösungen. Weiter erstellst du Dokumentationen, schulst Kunden und begleitest diese bei der optimalen Lösungenfindung.\nIhre Kompetenz:\nDu bist ein System Techniker mit einem Studium in Informations Management oder Wirtschaftsinformatik. Du kann schon etwas Erfahrung im Bereich der Informations Management aufweisen und besitzt eine grosse Kommunikationsstärke. Du kennst dich aus mit IT-Projekten und bist erfahren mit Business Applikationen und Schnittstellen aus dem Projektgeschäft. Weiter kennst du dich bestens aus mit Microsoft Client-/ und Serverumgebungen, Datenbanksystemen und Scripting.\nUnser Angebot:\n• Wäre diese Stelle etwas für dich? Dann zögere nicht und sende mir noch heute deine Unterlagen (CV, Zeugnisse und Diplome) an patrick.brayenovitch@parmag.ch .\n• Ich freue mich auf deine Bewerbung, ein Bewerberbrief ist nicht nötig.",
+        "fr": "• Du bist an vordester Front bei der Entwicklung von Information Management Lösungen für deine zukünftigen Kunden.\n• Unsere Partnerin ist eine IT-Dienstleisterin mit Kunden vorallem im Bereich der öffentlichen Verwaltung und Gesundheitswesen.\n• Ihre Herausforderung:\nBei dieser spannenden Stelle bist du für die Analysierung, Konzipierung und Realisierung in den Bereichen der Dokumenten-, Prozess- und Dossierverwaltung tätig. Ebenfalls kommen die Rechnungsverarbeitung sowie GEWER und Vertragswesen dazu. Du berätst die Kunden im Bereich Implementierung und Unterhalt vom Enterprise Content Management (ECM) Lösungen. Weiter erstellst du Dokumentationen, schulst Kunden und begleitest diese bei der optimalen Lösungenfindung.\nIhre Kompetenz:\nDu bist ein System Techniker mit einem Studium in Informations Management oder Wirtschaftsinformatik. Du kann schon etwas Erfahrung im Bereich der Informations Management aufweisen und besitzt eine grosse Kommunikationsstärke. Du kennst dich aus mit IT-Projekten und bist erfahren mit Business Applikationen und Schnittstellen aus dem Projektgeschäft. Weiter kennst du dich bestens aus mit Microsoft Client-/ und Serverumgebungen, Datenbanksystemen und Scripting.\nUnser Angebot:\n• Wäre diese Stelle etwas für dich? Dann zögere nicht und sende mir noch heute deine Unterlagen (CV, Zeugnisse und Diplome) an patrick.brayenovitch@parmag.ch .\n• Ich freue mich auf deine Bewerbung, ein Bewerberbrief ist nicht nötig."
       },
-      "location": "Region Bern",
-      "canton": "BE",
-      "url": "https://parmag.ch/stellen/370?view=joblisting",
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://parmag.ch/stellen/356?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:13:43.336Z",
-      "addressLocality": "Region Bern",
-      "addressRegion": "BE",
+      "crawledAt": "2026-12-24T21:15:22.809Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "tech",
+      "category": "Tecnica",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -751,133 +823,103 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "applyUrl": "https://parmag.ch/stellen/370?view=joblisting",
+      "applyUrl": "https://parmag.ch/stellen/356?view=joblisting",
       "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "ict-system-specialist-m-w-d-ref-1288-region-bern-parmag-ch",
-        "ict-system-specialist-m-w-d-ref-1288-parmag-ag-region-bern"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "ict-system-specialist-m-w-d-ref-1288-region-bern-parmag-ch"
-        ],
-        "en": [
-          "ict-system-specialist-m-w-d-ref-1288-parmag-ag-region-bern",
-          "ict-system-specialist-m-w-d-ref-1288-region-bern-parmag-ch"
-        ],
-        "fr": [
-          "ict-system-specialist-m-w-d-ref-1288-region-bern-parmag-ch"
-        ]
+      "requirementsByLocale": {
+        "de": []
       },
-      "firstSeenAt": "2026-09-23T23:38:58.306Z",
-      "salaryMin": 87500,
-      "salaryMax": 151000,
+      "needsRetranslation": true,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 87500,
-          "maxValue": 151000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
-      "postalCode": "3001",
-      "streetAddress": "Region Bern",
+      "postalCode": "8001",
+      "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:13:43.336Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-01-23T21:15:22.809Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-23T23:38:58.308Z"
     },
     {
-      "id": "parmag-0d892d16c31e",
-      "slug": "solution-architetto-m-w-d-ref-1283-parmag-ag-region-zurich",
+      "id": "parmag-065aefb22879",
+      "slug": "senior-consultant-ecm-m-w-d-ref-1273-zurich-parmag-ch",
       "slugByLocale": {
-        "it": "solution-architetto-m-w-d-ref-1283-parmag-ag-region-zurich",
-        "en": "solution-architect-m-w-d-ref-1283-region-zurich-parmag-ch",
-        "de": "solution-architect-m-w-d-ref-1283-region-zurich-parmag-ch",
-        "fr": "solution-architecte-m-w-d-ref-1283-parmag-ag-region-zurich"
+        "de": "senior-consultant-ecm-m-w-d-ref-1273-zurich-parmag-ch",
+        "it": "senior-consultant-ecm-m-w-d-ref-1273-zurich-parmag-ch",
+        "en": "senior-consultant-ecm-m-w-d-ref-1273-zurich-parmag-ch",
+        "fr": "senior-consultant-ecm-m-w-d-ref-1273-zurich-parmag-ch"
       },
       "company": "ParMag AG",
       "companyKey": "parmag",
       "companyDomain": "parmag.ch",
-      "title": "Solution Architect (m/w/d), Ref. 1283",
+      "title": "(Senior) Consultant ECM (m/w/d), Ref. 1273",
       "titleByLocale": {
-        "it": "Solution Architetto (m/w/d), Ref. 1283",
-        "en": "Solution Architect (m/f/d), Ref. 1283",
-        "de": "Solution Architect (m/w/d), Ref. 1283",
-        "fr": "Solution Architecte (m/w/d), Ref. 1283"
+        "de": "(Senior) Consultant ECM (m/w/d), Ref. 1273",
+        "it": "(Senior) Consulente ECM (m/w/d), Ref. 1273",
+        "en": "(Senior) Consultant ECM (m/w/d), Ref. 1273",
+        "fr": "(Senior) Consultant ECM (m/w/d), Ref. 1273"
       },
-      "description": "Du bist ein Machertyp und willst eine neue Softwarelösung vorantreiben? Dann bist du hier richtig.\nUnsere Kundin, eine IT-Dienstleistungsunternehmung mit Teilbereich öffentliche Verwaltung freut sich auf ein neues Teammitglied\nIhre Herausforderung:\nDu begleitest, berätst, coachst und unterstützt die Teams in ihren Architekturentscheidungen, dabei behältst du die Kunden- sowie die IT-\n• Anforderungen im Blick. Zu deiner Hauptaufgabe gehört die Gestaltung des Produktes und legst damit den architektonischen Grundstein für die Software Lösungen. Mit dem Team erarbeitest du Vorgaben und Qualitätsstandards für das gesamte agile Entwicklungsteam und pflegst eine enge Zusammenarbeit mit deinen Kollegen der Business Analyse, der Entwicklung und den Kunden. Weiter stellst du den Status Quo in Frage und erweiterst die IT-Architektur.\nIhre Kompetenz:\nNach deinem Abschluss in Informatik (Hochschule oder Fachhochschule) kannst du über einige Jahre Berufserfahrung blicken. Du besitzt sehr gute Kenntnisse in den Technolgien Java, Kafka, REST, Angular oder anderen Frontendframeworks und bist erfahren als Architekt beim Design und Betrieb einer komplexen Microservice Architektur. Weiter liegen deine Stärken im Leadership und in der Kommunikation, du bist ein Teamplayer und entwickelst dich immer gerne weiter. Wenn du auch noch etwas Erfahrung im Bereich DevOps mitbringst wäre dies super aber kein Muss.\nUnser Angebot:\nFreust du dich auf tolles Team mit viel Gestaltungsfreiraum? Dann nichts wie los, ich freue mich auf deine Bewerbung.\nSende mir noch heute deine gesamten Unterlagen inkl. CV, Zeugnisse und Diplome an patrick.brayenovitch@parmag.ch .",
+      "description": "Möchstest du bei der Digitalisierung deiner Kunden live dabei sein? Bist du schon erfahren im Bereich ECM resp. DMS Lösungen? Dann lies bitte weiter.\nUnsere Kundin, eine IT-Dienstleisterin ist auf der Suche nach neuen motivierten Teammitlieder\nIhre Herausforderung:\nDu analysierst, konzipiersch und realisierst Projekte in den Bereichen Dokumenten-, Dossier- und Prozessverwaltung. Deine \n• Aufgaben beinhalten ebenfalls die Beratung, Implementierung wie der Support von ECM-Lösungen. Weiter moderierst du Workshops, erstellst Dokumentationen und Präsentationen und begleitest deine Kunden bei der Lösungseinführung.\nIhre Kompetenz:\nNach deinem Abschluss in Informatik kannst du über einige Jahre Erfahrung mit ECM- und DMS-Lösungen zurückblicken. Du magst die tägliche Herausforderung in IT-Projekten, behältst einen kühlen Kopf und verfügst über starke Kundenorientierung. Du bist den Umgang mit Business Applikationen und Schnittstellen aus dem Projektgeschäft gewohnt und kennst dich bestens aus mit Workflows und Business Prozessen. Wenn du auch noch erfahren in Microsoft Client-/Serverumgebungen, Datensystemen und Scritping bist, könntest du die optimale Person für diese Stelle sein.\nUnser Angebot:\nSende noch heute deine Unterlagen (CV, Zeugnisse, Diplome) an patrick.brayenovitch@parmag.ch . Ich freue mich und werde gerne mit dir Kontakt aufnehmen.",
       "descriptionByLocale": {
-        "it": "Sei un produttore e vuoi spingere una nuova soluzione software? Allora sei qui. Il nostro cliente, una società di servizi IT con una sezione di amministrazione pubblica, è impaziente di un nuovo membro del team La vostra sfida: Accompagnate, consigliate, allenate e sostenete le squadre nelle loro decisioni architettoniche, mantenendo al contempo il cliente e l'IT\n• Requisiti in vista. Uno dei vostri compiti principali è quello di progettare il prodotto e quindi porre la base architettonica per le soluzioni software. Con il team, sviluppi linee guida e standard di qualità per l'intero team di sviluppo agile e mantieni una stretta collaborazione con i tuoi colleghi nell'analisi aziendale, nello sviluppo e nei clienti. Inoltre, si mette in discussione lo status quo e si espande l'architettura IT. La vostra competenza: Dopo la laurea in informatica (università o università di scienze applicate), si può guardare indietro nel corso di diversi anni di esperienza professionale. Hai una conoscenza molto buona nelle tecnologie Java, Kafka, REST, Angular o altri framework front-end e sono esperti come architetto nella progettazione e nel funzionamento di una complessa architettura microservice. Inoltre, i tuoi punti di forza si trovano nella leadership e nella comunicazione, sei un giocatore di squadra e sempre piace sviluppare ulteriormente. Se avete anche qualche esperienza nel campo di DevOps, questo sarebbe grande ma non un must. La nostra offerta: Sei impaziente di un grande team con un sacco di libertà di progettazione? Allora niente come andare avanti, non vedo l'ora della sua applicazione. Mandami tutti i documenti oggi. CV, certificati e diplomi a patrick.brayenovitch@parmag.ch .",
-        "en": "You are a maker and want to push a new software solution? Then you're right here. Our customer, an IT service company with a section of public administration, is looking forward to a new team member Your challenge: You accompany, advise, coach and support the teams in their architectural decisions, while keeping the customer and the IT\n• Requirements in view. One of your main tasks is to design the product and thus lay the architectural foundation for the software solutions. With the team, you develop guidelines and quality standards for the entire agile development team and maintain close cooperation with your colleagues in business analysis, development and customers. Furthermore, you question the status quo and expand the IT architecture. Your competence: After graduating in computer science (university or university of applied sciences), you can look back over several years of professional experience. You have very good knowledge in the technologies Java, Kafka, REST, Angular or other front-end frameworks and are experienced as an architect in the design and operation of a complex microservice architecture. Furthermore, your strengths lie in leadership and communication, you are a team player and always like to develop further. If you also have some experience in the field of DevOps, this would be great but not a must. Our offer: Are you looking forward to a great team with a lot of design freedom? Then nothing like going on, I look forward to your application. Send me all your documents today. CV, certificates and diplomas to patrick.brayenovitch@parmag.ch .",
-        "de": "Du bist ein Machertyp und willst eine neue Softwarelösung vorantreiben? Dann bist du hier richtig.\nUnsere Kundin, eine IT-Dienstleistungsunternehmung mit Teilbereich öffentliche Verwaltung freut sich auf ein neues Teammitglied\nIhre Herausforderung:\nDu begleitest, berätst, coachst und unterstützt die Teams in ihren Architekturentscheidungen, dabei behältst du die Kunden- sowie die IT-\n• Anforderungen im Blick. Zu deiner Hauptaufgabe gehört die Gestaltung des Produktes und legst damit den architektonischen Grundstein für die Software Lösungen. Mit dem Team erarbeitest du Vorgaben und Qualitätsstandards für das gesamte agile Entwicklungsteam und pflegst eine enge Zusammenarbeit mit deinen Kollegen der Business Analyse, der Entwicklung und den Kunden. Weiter stellst du den Status Quo in Frage und erweiterst die IT-Architektur.\nIhre Kompetenz:\nNach deinem Abschluss in Informatik (Hochschule oder Fachhochschule) kannst du über einige Jahre Berufserfahrung blicken. Du besitzt sehr gute Kenntnisse in den Technolgien Java, Kafka, REST, Angular oder anderen Frontendframeworks und bist erfahren als Architekt beim Design und Betrieb einer komplexen Microservice Architektur. Weiter liegen deine Stärken im Leadership und in der Kommunikation, du bist ein Teamplayer und entwickelst dich immer gerne weiter. Wenn du auch noch etwas Erfahrung im Bereich DevOps mitbringst wäre dies super aber kein Muss.\nUnser Angebot:\nFreust du dich auf tolles Team mit viel Gestaltungsfreiraum? Dann nichts wie los, ich freue mich auf deine Bewerbung.\nSende mir noch heute deine gesamten Unterlagen inkl. CV, Zeugnisse und Diplome an patrick.brayenovitch@parmag.ch .",
-        "fr": "Vous êtes un fabricant et voulez pousser une nouvelle solution logicielle? Alors vous êtes là. Notre client, une entreprise de services informatiques avec une section de l'administration publique, attend avec impatience un nouveau membre de l'équipe Votre défi : Vous accompagnez, conseillez, coachez et soutenez les équipes dans leurs décisions architecturales, tout en gardant le client et l'informatique\n• Exigences en vue. L'une de vos tâches principales est de concevoir le produit et ainsi de jeter les bases architecturales des solutions logicielles. Avec l'équipe, vous développez des lignes directrices et des normes de qualité pour toute l'équipe de développement agile et maintenez une coopération étroite avec vos collègues dans l'analyse d'affaires, le développement et les clients. De plus, vous remettez en question le statu quo et élargissez l'architecture informatique. Votre compétence : Après avoir obtenu votre diplôme en informatique (université ou université des sciences appliquées), vous pouvez revenir sur plusieurs années d'expérience professionnelle. Vous avez de très bonnes connaissances dans les technologies Java, Kafka, REST, Angular ou d'autres cadres frontaux et sont expérimentés en tant qu'architecte dans la conception et le fonctionnement d'une architecture complexe de microservice. De plus, vos forces résident dans le leadership et la communication, vous êtes un joueur d'équipe et aimez toujours se développer davantage. Si vous avez également une certaine expérience dans le domaine de DevOps, ce serait génial mais pas un must. Notre offre: Êtes-vous impatient d'une grande équipe avec beaucoup de liberté de conception? Alors rien de tel, j'attends avec impatience votre candidature. Envoyez-moi tous vos documents aujourd'hui. CV, certificats et diplômes à patrick.brayenovitch@parmag.ch ."
+        "de": "Möchstest du bei der Digitalisierung deiner Kunden live dabei sein? Bist du schon erfahren im Bereich ECM resp. DMS Lösungen? Dann lies bitte weiter.\nUnsere Kundin, eine IT-Dienstleisterin ist auf der Suche nach neuen motivierten Teammitlieder\nIhre Herausforderung:\nDu analysierst, konzipiersch und realisierst Projekte in den Bereichen Dokumenten-, Dossier- und Prozessverwaltung. Deine \n• Aufgaben beinhalten ebenfalls die Beratung, Implementierung wie der Support von ECM-Lösungen. Weiter moderierst du Workshops, erstellst Dokumentationen und Präsentationen und begleitest deine Kunden bei der Lösungseinführung.\nIhre Kompetenz:\nNach deinem Abschluss in Informatik kannst du über einige Jahre Erfahrung mit ECM- und DMS-Lösungen zurückblicken. Du magst die tägliche Herausforderung in IT-Projekten, behältst einen kühlen Kopf und verfügst über starke Kundenorientierung. Du bist den Umgang mit Business Applikationen und Schnittstellen aus dem Projektgeschäft gewohnt und kennst dich bestens aus mit Workflows und Business Prozessen. Wenn du auch noch erfahren in Microsoft Client-/Serverumgebungen, Datensystemen und Scritping bist, könntest du die optimale Person für diese Stelle sein.\nUnser Angebot:\nSende noch heute deine Unterlagen (CV, Zeugnisse, Diplome) an patrick.brayenovitch@parmag.ch . Ich freue mich und werde gerne mit dir Kontakt aufnehmen.",
+        "it": "Möchstest du bei der Digitalisierung deiner Kunden live dabei sein? Bist du schon erfahren im Bereich ECM resp. DMS Lösungen? Dann lies bitte weiter.\nUnsere Kundin, eine IT-Dienstleisterin ist auf der Suche nach neuen motivierten Teammitlieder\nIhre Herausforderung:\nDu analysierst, konzipiersch und realisierst Projekte in den Bereichen Dokumenten-, Dossier- und Prozessverwaltung. Deine \n• Aufgaben beinhalten ebenfalls die Beratung, Implementierung wie der Support von ECM-Lösungen. Weiter moderierst du Workshops, erstellst Dokumentationen und Präsentationen und begleitest deine Kunden bei der Lösungseinführung.\nIhre Kompetenz:\nNach deinem Abschluss in Informatik kannst du über einige Jahre Erfahrung mit ECM- und DMS-Lösungen zurückblicken. Du magst die tägliche Herausforderung in IT-Projekten, behältst einen kühlen Kopf und verfügst über starke Kundenorientierung. Du bist den Umgang mit Business Applikationen und Schnittstellen aus dem Projektgeschäft gewohnt und kennst dich bestens aus mit Workflows und Business Prozessen. Wenn du auch noch erfahren in Microsoft Client-/Serverumgebungen, Datensystemen und Scritping bist, könntest du die optimale Person für diese Stelle sein.\nUnser Angebot:\nSende noch heute deine Unterlagen (CV, Zeugnisse, Diplome) an patrick.brayenovitch@parmag.ch . Ich freue mich und werde gerne mit dir Kontakt aufnehmen.",
+        "en": "Möchstest du bei der Digitalisierung deiner Kunden live dabei sein? Bist du schon erfahren im Bereich ECM resp. DMS Lösungen? Dann lies bitte weiter.\nUnsere Kundin, eine IT-Dienstleisterin ist auf der Suche nach neuen motivierten Teammitlieder\nIhre Herausforderung:\nDu analysierst, konzipiersch und realisierst Projekte in den Bereichen Dokumenten-, Dossier- und Prozessverwaltung. Deine \n• Aufgaben beinhalten ebenfalls die Beratung, Implementierung wie der Support von ECM-Lösungen. Weiter moderierst du Workshops, erstellst Dokumentationen und Präsentationen und begleitest deine Kunden bei der Lösungseinführung.\nIhre Kompetenz:\nNach deinem Abschluss in Informatik kannst du über einige Jahre Erfahrung mit ECM- und DMS-Lösungen zurückblicken. Du magst die tägliche Herausforderung in IT-Projekten, behältst einen kühlen Kopf und verfügst über starke Kundenorientierung. Du bist den Umgang mit Business Applikationen und Schnittstellen aus dem Projektgeschäft gewohnt und kennst dich bestens aus mit Workflows und Business Prozessen. Wenn du auch noch erfahren in Microsoft Client-/Serverumgebungen, Datensystemen und Scritping bist, könntest du die optimale Person für diese Stelle sein.\nUnser Angebot:\nSende noch heute deine Unterlagen (CV, Zeugnisse, Diplome) an patrick.brayenovitch@parmag.ch . Ich freue mich und werde gerne mit dir Kontakt aufnehmen.",
+        "fr": "Möchstest du bei der Digitalisierung deiner Kunden live dabei sein? Bist du schon erfahren im Bereich ECM resp. DMS Lösungen? Dann lies bitte weiter.\nUnsere Kundin, eine IT-Dienstleisterin ist auf der Suche nach neuen motivierten Teammitlieder\nIhre Herausforderung:\nDu analysierst, konzipiersch und realisierst Projekte in den Bereichen Dokumenten-, Dossier- und Prozessverwaltung. Deine \n• Aufgaben beinhalten ebenfalls die Beratung, Implementierung wie der Support von ECM-Lösungen. Weiter moderierst du Workshops, erstellst Dokumentationen und Präsentationen und begleitest deine Kunden bei der Lösungseinführung.\nIhre Kompetenz:\nNach deinem Abschluss in Informatik kannst du über einige Jahre Erfahrung mit ECM- und DMS-Lösungen zurückblicken. Du magst die tägliche Herausforderung in IT-Projekten, behältst einen kühlen Kopf und verfügst über starke Kundenorientierung. Du bist den Umgang mit Business Applikationen und Schnittstellen aus dem Projektgeschäft gewohnt und kennst dich bestens aus mit Workflows und Business Prozessen. Wenn du auch noch erfahren in Microsoft Client-/Serverumgebungen, Datensystemen und Scritping bist, könntest du die optimale Person für diese Stelle sein.\nUnser Angebot:\nSende noch heute deine Unterlagen (CV, Zeugnisse, Diplome) an patrick.brayenovitch@parmag.ch . Ich freue mich und werde gerne mit dir Kontakt aufnehmen."
       },
-      "location": "Region Zürich",
+      "location": "Zürich",
       "canton": "ZH",
-      "url": "https://parmag.ch/stellen/365?view=joblisting",
+      "url": "https://parmag.ch/stellen/355?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:13:43.336Z",
-      "addressLocality": "Region Zürich",
+      "crawledAt": "2026-12-24T21:15:22.809Z",
+      "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
       "country": "CH",
       "category": "tech",
       "contract": "full-time",
       "employmentType": "OTHER",
-      "experienceLevel": "mid",
+      "experienceLevel": "senior",
       "sector": "Altro",
       "currency": "CHF",
       "featured": false,
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "applyUrl": "https://parmag.ch/stellen/365?view=joblisting",
+      "applyUrl": "https://parmag.ch/stellen/355?view=joblisting",
       "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "solution-architect-m-w-d-ref-1283-region-zurich-parmag-ch",
-        "parmag-ag-region-zurich-parmag-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "solution-architect-m-w-d-ref-1283-region-zurich-parmag-ch",
-          "parmag-ag-region-zurich-parmag-ch"
-        ],
-        "en": [
-          "parmag-ag-region-zurich-parmag-ch"
-        ],
-        "de": [
-          "parmag-ag-region-zurich-parmag-ch"
-        ],
-        "fr": [
-          "solution-architect-m-w-d-ref-1283-region-zurich-parmag-ch",
-          "parmag-ag-region-zurich-parmag-ch"
-        ]
+      "requirementsByLocale": {
+        "de": []
       },
-      "firstSeenAt": "2026-09-21T15:58:24.806Z",
-      "salaryMin": 94000,
-      "salaryMax": 162500,
+      "needsRetranslation": true,
+      "salaryMin": 121500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 94000,
-          "maxValue": 162500,
+          "minValue": 121500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
-      "streetAddress": "Region Zürich",
+      "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:13:43.336Z",
-      "validThroughSource": "last-observed-window"
+      "validThrough": "2027-01-23T21:15:22.809Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-09-23T23:38:58.309Z"
     },
     {
       "id": "parmag-e8ca7aeee784",
@@ -910,7 +952,7 @@
       "url": "https://parmag.ch/stellen/371?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:13:43.335Z",
+      "crawledAt": "2026-12-24T21:15:22.808Z",
       "addressLocality": "Zürich oder Bern",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -970,46 +1012,46 @@
       "postalCode": "8001",
       "streetAddress": "Zürich oder Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:13:43.335Z",
+      "validThrough": "2027-01-23T21:15:22.808Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "parmag-82e65df5cf33",
-      "slug": "data-ingegnere-m-w-d-ref-1291-parmag-ag-zurich-oder-bern",
+      "id": "parmag-23f56667392e",
+      "slug": "ict-system-specialista-m-w-d-ref-1288-parmag-ag-region-bern",
       "slugByLocale": {
-        "it": "data-ingegnere-m-w-d-ref-1291-parmag-ag-zurich-oder-bern",
-        "en": "data-engineer-m-w-d-ref-1291-zurich-oder-bern-parmag-ch",
-        "de": "data-engineer-m-w-d-ref-1291-zurich-oder-bern-parmag-ch",
-        "fr": "data-ingenieur-m-w-d-ref-1291-parmag-ag-zurich-oder-bern"
+        "it": "ict-system-specialista-m-w-d-ref-1288-parmag-ag-region-bern",
+        "en": "quality-it-systems-specialist-m-f-d-ref-1288-parmag-ag-region-bern",
+        "de": "ict-system-specialist-m-w-d-ref-1288-region-bern-parmag-ch",
+        "fr": "ict-system-specialiste-m-w-d-ref-1288-parmag-ag-region-bern"
       },
       "company": "ParMag AG",
       "companyKey": "parmag",
       "companyDomain": "parmag.ch",
-      "title": "Data Engineer (m/w/d), Ref. 1291",
+      "title": "ICT System Specialist (m/w/d), Ref. 1288",
       "titleByLocale": {
-        "it": "Data Ingegnere (m/w/d), Ref. 1291",
-        "en": "Data Engineer (m/f/d), Ref. 1291",
-        "de": "Data Engineer (m/w/d), Ref. 1291",
-        "fr": "Data Ingénieur (m/w/d), Ref. 1291"
+        "it": "ICT System Specialista (m/w/d), Ref. 1288",
+        "en": "Quality IT Systems Specialist (m/f/d), Ref. 1288",
+        "de": "ICT System Specialist (m/w/d), Ref. 1288",
+        "fr": "ICT System Spécialiste (m/w/d), Ref. 1288"
       },
-      "description": "• Du bist eine erfahrene Person im Data Engineering und magst die Analyse bei deiner täglichen Arbeit.\n• Unsere Kundin ist eine im Consultingbereich tätige Unternehmung und freut sich auf ein neues Teammitglied.\n• Ihre Herausforderung:\nDu bist tätig in der Beratung der Kunden im Bereich Datenmodellierung und Datenanlyse. Weiter analysiert du die Bedürfnisse und erarbeitest konkrete Lösungen. Die Unterstützung des Account Managements bei der Akquisition von Projekten runden das spannende Aufgabengebiet ab.\nIhre Kompetenz:\nNach deinem Studium konntest du schon einige Jahre Erfarhung in SQL und PL/SQL wie mit Datenbanken (Oracle, MS-SQL, etc.) sammeln. Weiter bist du erfahren mit Python und den gängigen ETL-Werkzeugen. Deine Kenntnisse mit DWH oder Big-Data kannst du anwenden wie auch die Erfahrung mit Daten(-analyse) in der Cloud (Azure, AWS, Snowflake, …). Ebenfalls kennst du dich aus mit Datenanalyse und Reporting (MS Power BI, Tableau, …) und sprichst neben der Muttersprache Deutsch auch in Englisch.\nUnser Angebot:\nInteresse geweckt? Dann nichts wie los und bewerben. Ich freue mich auf deine Unterlagen, welche du mir gleich an patrick.brayenovitch@parmag.ch senden kannst.",
+      "description": "• Du bist eine erfahrene Person im IT-Servicemanagement? Dann lies weiter, es wird spannend...\n• Unsere Partnerin ist ein Dienstleistungsunternehmen im Sicherheitsbereich und auf der Suche nach einem neuen Teammitglied\n• Ihre Herausforderung:\nDu konzipierst und verbesserst kontinuierlich die ITSM-Landschaft für einen störungsfreien Betrieb und eine hohe Anwenderzufriedenheit. Weiter stellst du den Betrieb, Wartung, Lifecycle, Troubleshooting, sowie Monitoring von IT-Systemen in einem spannenden Umfeld sicher. Du lernst und betreibst die neusten IT-Technologien, wie Containervirtualisierung und Hyperconverged Infrastructure und implementiert Proesse und Workflow auf den Digitalisierungsplattform ServiceNow. Die Projektleitung oder Mitarbeit von spannenden Projekten, einschliesslich Planung, Umsetzung und Überwachung runden das spannende Aufgabengebiet ab.\nIhre Kompetenz:\nNach deiner abgeschlossenen Ausbildung als Informatiker/in EFZ kannst du einige Jahre Berufserfahrung im genannten Bereich sammeln. Du bist erfahren mit ITIL oder anderen Service-Management-Frameworks. Weiter kennst du dich bestens aus in der Systemadministration und Netzwerktechnik und sprichst neben Deutsch auch Englisch, Französisch von Vorteil.\nUnser Angebot:\n• Reizt dich diese spannende Aufgabe? Dann freue ich mich sehr über deine Bewerbung.\n• Sende noch heute deine Unterlagen (CV, Zeugnisse, Diplome) an patrick.brayenovitch@parmag.ch . Ich freue mich auf dich!",
       "descriptionByLocale": {
-        "it": "• Sei una persona esperta nell'ingegneria dei dati e come l'analisi nel tuo lavoro quotidiano.\n• Il nostro cliente è una società di consulenza e non vede l'ora di un nuovo membro del team.\n• La tua sfida:\nSei attivo nel consigliare i clienti nel campo della modellazione dei dati e dell'analisi dei dati. Inoltre, si analizzano le esigenze e si sviluppano soluzioni concrete. Il supporto della gestione account nell'acquisizione di progetti completa l'emozionante area di attività.\nLa vostra competenza:\nDopo i tuoi studi, sei stato in grado di acquisire esperienza in SQL e PL/SQL come con database (Oracle, MS-SQL, ecc.). Inoltre, sei esperto con Python e gli strumenti ETL comuni. È possibile applicare la vostra conoscenza di DWH o grandi dati così come la vostra esperienza con i dati (analisi) nel cloud (Azure, AWS, Snowflake, ...). Avrai anche familiarità con l'analisi e la segnalazione dei dati (MS Power BI, Tableau, ...) e parlerà anche inglese oltre alla lingua madre tedesca.\nLa nostra offerta:\nInteressante? Allora niente come andare e fare domanda. Attendo con ansia i vostri documenti, che potete inviare a patrick.brayenovitch@parmag.ch.",
-        "en": "• You are an experienced person in data engineering and like the analysis in your daily work.\n• Our customer is a consulting company and is looking forward to a new team member.\n• Your challenge:\nYou are active in advising customers in the field of data modeling and data analysis. Furthermore, you analyze the needs and develop concrete solutions. The support of account management in the acquisition of projects round off the exciting task area.\nYour competence:\nAfter your studies, you have been able to gain experience in SQL and PL/SQL as with databases (Oracle, MS-SQL, etc.). Furthermore, you are experienced with Python and the common ETL tools. You can apply your knowledge of DWH or big data as well as your experience with data (analysis) in the cloud (Azure, AWS, Snowflake, ...). You will also be familiar with data analysis and reporting (MS Power BI, Tableau, ...) and will also speak English in addition to the mother tongue German.\nOur offer:\nInterested? Then nothing like going and applying. I look forward to your documents, which you can send to patrick.brayenovitch@parmag.ch.",
-        "de": "• Du bist eine erfahrene Person im Data Engineering und magst die Analyse bei deiner täglichen Arbeit.\n• Unsere Kundin ist eine im Consultingbereich tätige Unternehmung und freut sich auf ein neues Teammitglied.\n• Ihre Herausforderung:\nDu bist tätig in der Beratung der Kunden im Bereich Datenmodellierung und Datenanlyse. Weiter analysiert du die Bedürfnisse und erarbeitest konkrete Lösungen. Die Unterstützung des Account Managements bei der Akquisition von Projekten runden das spannende Aufgabengebiet ab.\nIhre Kompetenz:\nNach deinem Studium konntest du schon einige Jahre Erfarhung in SQL und PL/SQL wie mit Datenbanken (Oracle, MS-SQL, etc.) sammeln. Weiter bist du erfahren mit Python und den gängigen ETL-Werkzeugen. Deine Kenntnisse mit DWH oder Big-Data kannst du anwenden wie auch die Erfahrung mit Daten(-analyse) in der Cloud (Azure, AWS, Snowflake, …). Ebenfalls kennst du dich aus mit Datenanalyse und Reporting (MS Power BI, Tableau, …) und sprichst neben der Muttersprache Deutsch auch in Englisch.\nUnser Angebot:\nInteresse geweckt? Dann nichts wie los und bewerben. Ich freue mich auf deine Unterlagen, welche du mir gleich an patrick.brayenovitch@parmag.ch senden kannst.",
-        "fr": "• Vous êtes une personne expérimentée en ingénierie des données et comme l'analyse dans votre travail quotidien.\n• Notre client est une société de conseil et attend avec impatience un nouveau membre de l'équipe.\n• Votre défi :\nVous conseillez les clients dans le domaine de la modélisation des données et de l'analyse des données. De plus, vous analysez les besoins et développez des solutions concrètes. L'appui apporté à la gestion des comptes pour l'acquisition de projets complète la tâche passionnante.\nVotre compétence :\nAprès vos études, vous avez pu acquérir de l'expérience en SQL et PL/SQL comme avec les bases de données (Oracle, MS-SQL, etc.). De plus, vous êtes expérimenté avec Python et les outils ETL communs. Vous pouvez appliquer vos connaissances en DWH ou en big data ainsi que votre expérience en matière de données (analyse) dans le cloud (Azure, AWS, Snowflake, ...). Vous serez également familier avec l'analyse des données et les rapports (MS Power BI, Tableau, ...) et parlerez aussi anglais en plus de la langue maternelle allemande.\nNotre offre :\nIntéressé ? Alors rien de tel qu'aller et postuler. J'attends avec impatience vos documents, que vous pouvez envoyer à patrick.brayenovitch@parmag.ch."
+        "it": "• Sei una persona esperta nella gestione dei servizi IT? Continua a leggere, sarà emozionante...\n• Il nostro partner è una società di servizi di sicurezza e alla ricerca di un nuovo membro del team\n• La tua sfida:\nProgettare e migliorare continuamente il paesaggio ITSM per un funzionamento senza problemi e un'elevata soddisfazione degli utenti. Inoltre, si garantisce il funzionamento, la manutenzione, il ciclo di vita, la risoluzione dei problemi e il monitoraggio dei sistemi IT in un ambiente emozionante. Imparerai e gestirai le ultime tecnologie IT, come la virtualizzazione dei container e l'infrastruttura iperconvergente, e implementerai Proesse e flusso di lavoro sulla piattaforma di digitalizzazione ServiceNow. La gestione del progetto o la cooperazione di progetti entusiasmanti, tra cui la pianificazione, l'implementazione e il monitoraggio completano l'emozionante area di attività.\nLa vostra competenza:\nDopo aver completato la vostra formazione come scienziato del computer, è possibile ottenere diversi anni di esperienza professionale nel campo menzionato. Sei esperto con ITIL o altri framework di gestione dei servizi. Inoltre, sei ben diversificato nell'amministrazione di sistema e nella tecnologia di rete e parli inglese e francese oltre al tedesco.\nLa nostra offerta:\n• È questo compito emozionante che ti attrae? Sono molto felice della sua applicazione.\n• Invia i tuoi documenti (CV, certificati, diplomi) a patrick.brayenovitch@parmag.ch oggi. Non vedo l'ora di vederti!",
+        "en": "• Are you an experienced person in IT service management? Read on, it will be exciting...\n• Our partner is a security services company and looking for a new team member\n• Your challenge:\nYou will continuously design and improve the ITSM landscape for trouble-free operation and high user satisfaction. Furthermore, you ensure the operation, maintenance, lifecycle, troubleshooting and monitoring of IT systems in an exciting environment. You will learn and operate the latest IT technologies, such as container virtualization and hyperconverged infrastructure, and implement Proesse and workflow on the digitization platform ServiceNow. The project management or cooperation of exciting projects, including planning, implementation and monitoring round off the exciting task area.\nYour competence:\nAfter completing your training as a computer scientist, you can gain several years of professional experience in the mentioned field. You are experienced with ITIL or other service management frameworks. Furthermore, you are well-versed in system administration and network technology and speak English and French besides German.\nOur offer:\n• Is this exciting task appealing to you? I am very happy about your application.\n• Send your documents (CV, certificates, diplomas) to patrick.brayenovitch@parmag.ch today. I look forward to seeing you!",
+        "de": "• Du bist eine erfahrene Person im IT-Servicemanagement? Dann lies weiter, es wird spannend...\n• Unsere Partnerin ist ein Dienstleistungsunternehmen im Sicherheitsbereich und auf der Suche nach einem neuen Teammitglied\n• Ihre Herausforderung:\nDu konzipierst und verbesserst kontinuierlich die ITSM-Landschaft für einen störungsfreien Betrieb und eine hohe Anwenderzufriedenheit. Weiter stellst du den Betrieb, Wartung, Lifecycle, Troubleshooting, sowie Monitoring von IT-Systemen in einem spannenden Umfeld sicher. Du lernst und betreibst die neusten IT-Technologien, wie Containervirtualisierung und Hyperconverged Infrastructure und implementiert Proesse und Workflow auf den Digitalisierungsplattform ServiceNow. Die Projektleitung oder Mitarbeit von spannenden Projekten, einschliesslich Planung, Umsetzung und Überwachung runden das spannende Aufgabengebiet ab.\nIhre Kompetenz:\nNach deiner abgeschlossenen Ausbildung als Informatiker/in EFZ kannst du einige Jahre Berufserfahrung im genannten Bereich sammeln. Du bist erfahren mit ITIL oder anderen Service-Management-Frameworks. Weiter kennst du dich bestens aus in der Systemadministration und Netzwerktechnik und sprichst neben Deutsch auch Englisch, Französisch von Vorteil.\nUnser Angebot:\n• Reizt dich diese spannende Aufgabe? Dann freue ich mich sehr über deine Bewerbung.\n• Sende noch heute deine Unterlagen (CV, Zeugnisse, Diplome) an patrick.brayenovitch@parmag.ch . Ich freue mich auf dich!",
+        "fr": "• Êtes-vous une personne expérimentée dans la gestion des services de TI? Lisez, ce sera excitant...\n• Notre partenaire est une entreprise de services de sécurité et cherche un nouveau membre de l'équipe\n• Votre défi :\nVous concevrez et améliorerez en permanence le paysage ITSM pour un fonctionnement sans problème et une grande satisfaction des utilisateurs. De plus, vous assurez le fonctionnement, la maintenance, le cycle de vie, le dépannage et la surveillance des systèmes informatiques dans un environnement passionnant. Vous apprendrez et utiliserez les dernières technologies informatiques, telles que la virtualisation des conteneurs et l'infrastructure hyperconvergée, et mettre en œuvre Proesse et workflow sur la plateforme de numérisation ServiceNow. La gestion de projet ou la coopération de projets passionnants, y compris la planification, la mise en oeuvre et le suivi, complètent le domaine de travail passionnant.\nVotre compétence :\nAprès avoir terminé votre formation en informatique, vous pouvez acquérir plusieurs années d'expérience professionnelle dans le domaine mentionné. Vous avez de l'expérience avec ITIL ou d'autres cadres de gestion de services. En outre, vous êtes bien au fait de l'administration du système et de la technologie de réseau et parlez anglais et français en plus de l'allemand.\nNotre offre :\n• Cette tâche passionnante vous plaît-elle ? Je suis très heureux de votre candidature.\n• Envoyez vos documents (CV, certificats, diplômes) à patrick.brayenovitch@parmag.ch aujourd'hui. J'ai hâte de vous voir !"
       },
-      "location": "Zürich oder Bern",
-      "canton": "ZH",
-      "url": "https://parmag.ch/stellen/373?view=joblisting",
+      "location": "Region Bern",
+      "canton": "BE",
+      "url": "https://parmag.ch/stellen/370?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:13:43.334Z",
-      "addressLocality": "Zürich oder Bern",
-      "addressRegion": "ZH",
+      "crawledAt": "2026-12-24T21:15:22.808Z",
+      "addressLocality": "Region Bern",
+      "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "Ingegneria",
+      "category": "tech",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -1019,38 +1061,132 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "applyUrl": "https://parmag.ch/stellen/373?view=joblisting",
+      "applyUrl": "https://parmag.ch/stellen/370?view=joblisting",
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "data-engineer-m-w-d-ref-1291-zurich-oder-bern-parmag-ch"
+        "ict-system-specialist-m-w-d-ref-1288-region-bern-parmag-ch",
+        "ict-system-specialist-m-w-d-ref-1288-parmag-ag-region-bern"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "data-engineer-m-w-d-ref-1291-zurich-oder-bern-parmag-ch"
+          "ict-system-specialist-m-w-d-ref-1288-region-bern-parmag-ch"
+        ],
+        "en": [
+          "ict-system-specialist-m-w-d-ref-1288-parmag-ag-region-bern",
+          "ict-system-specialist-m-w-d-ref-1288-region-bern-parmag-ch"
         ],
         "fr": [
-          "data-engineer-m-w-d-ref-1291-zurich-oder-bern-parmag-ch"
+          "ict-system-specialist-m-w-d-ref-1288-region-bern-parmag-ch"
         ]
       },
-      "firstSeenAt": "2026-09-23T23:38:58.304Z",
-      "salaryMin": 79000,
-      "salaryMax": 116000,
+      "firstSeenAt": "2026-09-23T23:38:58.306Z",
+      "salaryMin": 87500,
+      "salaryMax": 151000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 116000,
+          "minValue": 87500,
+          "maxValue": 151000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "3001",
+      "streetAddress": "Region Bern",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-23T21:15:22.808Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "parmag-0d892d16c31e",
+      "slug": "solution-architetto-m-w-d-ref-1283-parmag-ag-region-zurich",
+      "slugByLocale": {
+        "it": "solution-architetto-m-w-d-ref-1283-parmag-ag-region-zurich",
+        "en": "solution-architect-m-w-d-ref-1283-region-zurich-parmag-ch",
+        "de": "solution-architect-m-w-d-ref-1283-region-zurich-parmag-ch",
+        "fr": "solution-architecte-m-w-d-ref-1283-parmag-ag-region-zurich"
+      },
+      "company": "ParMag AG",
+      "companyKey": "parmag",
+      "companyDomain": "parmag.ch",
+      "title": "Solution Architect (m/w/d), Ref. 1283",
+      "titleByLocale": {
+        "it": "Solution Architetto (m/w/d), Ref. 1283",
+        "en": "Solution Architect (m/f/d), Ref. 1283",
+        "de": "Solution Architect (m/w/d), Ref. 1283",
+        "fr": "Solution Architecte (m/w/d), Ref. 1283"
+      },
+      "description": "Du bist ein Machertyp und willst eine neue Softwarelösung vorantreiben? Dann bist du hier richtig.\nUnsere Kundin, eine IT-Dienstleistungsunternehmung mit Teilbereich öffentliche Verwaltung freut sich auf ein neues Teammitglied\nIhre Herausforderung:\nDu begleitest, berätst, coachst und unterstützt die Teams in ihren Architekturentscheidungen, dabei behältst du die Kunden- sowie die IT-\n• Anforderungen im Blick. Zu deiner Hauptaufgabe gehört die Gestaltung des Produktes und legst damit den architektonischen Grundstein für die Software Lösungen. Mit dem Team erarbeitest du Vorgaben und Qualitätsstandards für das gesamte agile Entwicklungsteam und pflegst eine enge Zusammenarbeit mit deinen Kollegen der Business Analyse, der Entwicklung und den Kunden. Weiter stellst du den Status Quo in Frage und erweiterst die IT-Architektur.\nIhre Kompetenz:\nNach deinem Abschluss in Informatik (Hochschule oder Fachhochschule) kannst du über einige Jahre Berufserfahrung blicken. Du besitzt sehr gute Kenntnisse in den Technolgien Java, Kafka, REST, Angular oder anderen Frontendframeworks und bist erfahren als Architekt beim Design und Betrieb einer komplexen Microservice Architektur. Weiter liegen deine Stärken im Leadership und in der Kommunikation, du bist ein Teamplayer und entwickelst dich immer gerne weiter. Wenn du auch noch etwas Erfahrung im Bereich DevOps mitbringst wäre dies super aber kein Muss.\nUnser Angebot:\nFreust du dich auf tolles Team mit viel Gestaltungsfreiraum? Dann nichts wie los, ich freue mich auf deine Bewerbung.\nSende mir noch heute deine gesamten Unterlagen inkl. CV, Zeugnisse und Diplome an patrick.brayenovitch@parmag.ch .",
+      "descriptionByLocale": {
+        "it": "Sei un produttore e vuoi spingere una nuova soluzione software? Allora sei qui. Il nostro cliente, una società di servizi IT con una sezione di amministrazione pubblica, è impaziente di un nuovo membro del team La vostra sfida: Accompagnate, consigliate, allenate e sostenete le squadre nelle loro decisioni architettoniche, mantenendo al contempo il cliente e l'IT\n• Requisiti in vista. Uno dei vostri compiti principali è quello di progettare il prodotto e quindi porre la base architettonica per le soluzioni software. Con il team, sviluppi linee guida e standard di qualità per l'intero team di sviluppo agile e mantieni una stretta collaborazione con i tuoi colleghi nell'analisi aziendale, nello sviluppo e nei clienti. Inoltre, si mette in discussione lo status quo e si espande l'architettura IT. La vostra competenza: Dopo la laurea in informatica (università o università di scienze applicate), si può guardare indietro nel corso di diversi anni di esperienza professionale. Hai una conoscenza molto buona nelle tecnologie Java, Kafka, REST, Angular o altri framework front-end e sono esperti come architetto nella progettazione e nel funzionamento di una complessa architettura microservice. Inoltre, i tuoi punti di forza si trovano nella leadership e nella comunicazione, sei un giocatore di squadra e sempre piace sviluppare ulteriormente. Se avete anche qualche esperienza nel campo di DevOps, questo sarebbe grande ma non un must. La nostra offerta: Sei impaziente di un grande team con un sacco di libertà di progettazione? Allora niente come andare avanti, non vedo l'ora della sua applicazione. Mandami tutti i documenti oggi. CV, certificati e diplomi a patrick.brayenovitch@parmag.ch .",
+        "en": "You are a maker and want to push a new software solution? Then you're right here. Our customer, an IT service company with a section of public administration, is looking forward to a new team member Your challenge: You accompany, advise, coach and support the teams in their architectural decisions, while keeping the customer and the IT\n• Requirements in view. One of your main tasks is to design the product and thus lay the architectural foundation for the software solutions. With the team, you develop guidelines and quality standards for the entire agile development team and maintain close cooperation with your colleagues in business analysis, development and customers. Furthermore, you question the status quo and expand the IT architecture. Your competence: After graduating in computer science (university or university of applied sciences), you can look back over several years of professional experience. You have very good knowledge in the technologies Java, Kafka, REST, Angular or other front-end frameworks and are experienced as an architect in the design and operation of a complex microservice architecture. Furthermore, your strengths lie in leadership and communication, you are a team player and always like to develop further. If you also have some experience in the field of DevOps, this would be great but not a must. Our offer: Are you looking forward to a great team with a lot of design freedom? Then nothing like going on, I look forward to your application. Send me all your documents today. CV, certificates and diplomas to patrick.brayenovitch@parmag.ch .",
+        "de": "Du bist ein Machertyp und willst eine neue Softwarelösung vorantreiben? Dann bist du hier richtig.\nUnsere Kundin, eine IT-Dienstleistungsunternehmung mit Teilbereich öffentliche Verwaltung freut sich auf ein neues Teammitglied\nIhre Herausforderung:\nDu begleitest, berätst, coachst und unterstützt die Teams in ihren Architekturentscheidungen, dabei behältst du die Kunden- sowie die IT-\n• Anforderungen im Blick. Zu deiner Hauptaufgabe gehört die Gestaltung des Produktes und legst damit den architektonischen Grundstein für die Software Lösungen. Mit dem Team erarbeitest du Vorgaben und Qualitätsstandards für das gesamte agile Entwicklungsteam und pflegst eine enge Zusammenarbeit mit deinen Kollegen der Business Analyse, der Entwicklung und den Kunden. Weiter stellst du den Status Quo in Frage und erweiterst die IT-Architektur.\nIhre Kompetenz:\nNach deinem Abschluss in Informatik (Hochschule oder Fachhochschule) kannst du über einige Jahre Berufserfahrung blicken. Du besitzt sehr gute Kenntnisse in den Technolgien Java, Kafka, REST, Angular oder anderen Frontendframeworks und bist erfahren als Architekt beim Design und Betrieb einer komplexen Microservice Architektur. Weiter liegen deine Stärken im Leadership und in der Kommunikation, du bist ein Teamplayer und entwickelst dich immer gerne weiter. Wenn du auch noch etwas Erfahrung im Bereich DevOps mitbringst wäre dies super aber kein Muss.\nUnser Angebot:\nFreust du dich auf tolles Team mit viel Gestaltungsfreiraum? Dann nichts wie los, ich freue mich auf deine Bewerbung.\nSende mir noch heute deine gesamten Unterlagen inkl. CV, Zeugnisse und Diplome an patrick.brayenovitch@parmag.ch .",
+        "fr": "Vous êtes un fabricant et voulez pousser une nouvelle solution logicielle? Alors vous êtes là. Notre client, une entreprise de services informatiques avec une section de l'administration publique, attend avec impatience un nouveau membre de l'équipe Votre défi : Vous accompagnez, conseillez, coachez et soutenez les équipes dans leurs décisions architecturales, tout en gardant le client et l'informatique\n• Exigences en vue. L'une de vos tâches principales est de concevoir le produit et ainsi de jeter les bases architecturales des solutions logicielles. Avec l'équipe, vous développez des lignes directrices et des normes de qualité pour toute l'équipe de développement agile et maintenez une coopération étroite avec vos collègues dans l'analyse d'affaires, le développement et les clients. De plus, vous remettez en question le statu quo et élargissez l'architecture informatique. Votre compétence : Après avoir obtenu votre diplôme en informatique (université ou université des sciences appliquées), vous pouvez revenir sur plusieurs années d'expérience professionnelle. Vous avez de très bonnes connaissances dans les technologies Java, Kafka, REST, Angular ou d'autres cadres frontaux et sont expérimentés en tant qu'architecte dans la conception et le fonctionnement d'une architecture complexe de microservice. De plus, vos forces résident dans le leadership et la communication, vous êtes un joueur d'équipe et aimez toujours se développer davantage. Si vous avez également une certaine expérience dans le domaine de DevOps, ce serait génial mais pas un must. Notre offre: Êtes-vous impatient d'une grande équipe avec beaucoup de liberté de conception? Alors rien de tel, j'attends avec impatience votre candidature. Envoyez-moi tous vos documents aujourd'hui. CV, certificats et diplômes à patrick.brayenovitch@parmag.ch ."
+      },
+      "location": "Region Zürich",
+      "canton": "ZH",
+      "url": "https://parmag.ch/stellen/365?view=joblisting",
+      "source": "ParMag AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T21:15:22.808Z",
+      "addressLocality": "Region Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "tech",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://parmag.ch/stellen/365?view=joblisting",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "solution-architect-m-w-d-ref-1283-region-zurich-parmag-ch",
+        "parmag-ag-region-zurich-parmag-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "solution-architect-m-w-d-ref-1283-region-zurich-parmag-ch",
+          "parmag-ag-region-zurich-parmag-ch"
+        ],
+        "en": [
+          "parmag-ag-region-zurich-parmag-ch"
+        ],
+        "de": [
+          "parmag-ag-region-zurich-parmag-ch"
+        ],
+        "fr": [
+          "solution-architect-m-w-d-ref-1283-region-zurich-parmag-ch",
+          "parmag-ag-region-zurich-parmag-ch"
+        ]
+      },
+      "firstSeenAt": "2026-09-21T15:58:24.806Z",
+      "salaryMin": 94000,
+      "salaryMax": 162500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
-      "streetAddress": "Zürich oder Bern",
+      "streetAddress": "Region Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:13:43.334Z",
+      "validThrough": "2027-01-23T21:15:22.808Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1084,7 +1220,7 @@
       "url": "https://parmag.ch/stellen/377?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:13:43.333Z",
+      "crawledAt": "2026-12-24T21:15:22.807Z",
       "addressLocality": "Stadt Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1140,7 +1276,87 @@
       "postalCode": "8001",
       "streetAddress": "Stadt Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:13:43.333Z",
+      "validThrough": "2027-01-23T21:15:22.807Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "parmag-82e65df5cf33",
+      "slug": "data-ingegnere-m-w-d-ref-1291-parmag-ag-zurich-oder-bern",
+      "slugByLocale": {
+        "it": "data-ingegnere-m-w-d-ref-1291-parmag-ag-zurich-oder-bern",
+        "en": "data-engineer-m-w-d-ref-1291-zurich-oder-bern-parmag-ch",
+        "de": "data-engineer-m-w-d-ref-1291-zurich-oder-bern-parmag-ch",
+        "fr": "data-ingenieur-m-w-d-ref-1291-parmag-ag-zurich-oder-bern"
+      },
+      "company": "ParMag AG",
+      "companyKey": "parmag",
+      "companyDomain": "parmag.ch",
+      "title": "Data Engineer (m/w/d), Ref. 1291",
+      "titleByLocale": {
+        "it": "Data Ingegnere (m/w/d), Ref. 1291",
+        "en": "Data Engineer (m/f/d), Ref. 1291",
+        "de": "Data Engineer (m/w/d), Ref. 1291",
+        "fr": "Data Ingénieur (m/w/d), Ref. 1291"
+      },
+      "description": "• Du bist eine erfahrene Person im Data Engineering und magst die Analyse bei deiner täglichen Arbeit.\n• Unsere Kundin ist eine im Consultingbereich tätige Unternehmung und freut sich auf ein neues Teammitglied.\n• Ihre Herausforderung:\nDu bist tätig in der Beratung der Kunden im Bereich Datenmodellierung und Datenanlyse. Weiter analysiert du die Bedürfnisse und erarbeitest konkrete Lösungen. Die Unterstützung des Account Managements bei der Akquisition von Projekten runden das spannende Aufgabengebiet ab.\nIhre Kompetenz:\nNach deinem Studium konntest du schon einige Jahre Erfarhung in SQL und PL/SQL wie mit Datenbanken (Oracle, MS-SQL, etc.) sammeln. Weiter bist du erfahren mit Python und den gängigen ETL-Werkzeugen. Deine Kenntnisse mit DWH oder Big-Data kannst du anwenden wie auch die Erfahrung mit Daten(-analyse) in der Cloud (Azure, AWS, Snowflake, …). Ebenfalls kennst du dich aus mit Datenanalyse und Reporting (MS Power BI, Tableau, …) und sprichst neben der Muttersprache Deutsch auch in Englisch.\nUnser Angebot:\nInteresse geweckt? Dann nichts wie los und bewerben. Ich freue mich auf deine Unterlagen, welche du mir gleich an patrick.brayenovitch@parmag.ch senden kannst.",
+      "descriptionByLocale": {
+        "it": "• Sei una persona esperta nell'ingegneria dei dati e come l'analisi nel tuo lavoro quotidiano.\n• Il nostro cliente è una società di consulenza e non vede l'ora di un nuovo membro del team.\n• La tua sfida:\nSei attivo nel consigliare i clienti nel campo della modellazione dei dati e dell'analisi dei dati. Inoltre, si analizzano le esigenze e si sviluppano soluzioni concrete. Il supporto della gestione account nell'acquisizione di progetti completa l'emozionante area di attività.\nLa vostra competenza:\nDopo i tuoi studi, sei stato in grado di acquisire esperienza in SQL e PL/SQL come con database (Oracle, MS-SQL, ecc.). Inoltre, sei esperto con Python e gli strumenti ETL comuni. È possibile applicare la vostra conoscenza di DWH o grandi dati così come la vostra esperienza con i dati (analisi) nel cloud (Azure, AWS, Snowflake, ...). Avrai anche familiarità con l'analisi e la segnalazione dei dati (MS Power BI, Tableau, ...) e parlerà anche inglese oltre alla lingua madre tedesca.\nLa nostra offerta:\nInteressante? Allora niente come andare e fare domanda. Attendo con ansia i vostri documenti, che potete inviare a patrick.brayenovitch@parmag.ch.",
+        "en": "• You are an experienced person in data engineering and like the analysis in your daily work.\n• Our customer is a consulting company and is looking forward to a new team member.\n• Your challenge:\nYou are active in advising customers in the field of data modeling and data analysis. Furthermore, you analyze the needs and develop concrete solutions. The support of account management in the acquisition of projects round off the exciting task area.\nYour competence:\nAfter your studies, you have been able to gain experience in SQL and PL/SQL as with databases (Oracle, MS-SQL, etc.). Furthermore, you are experienced with Python and the common ETL tools. You can apply your knowledge of DWH or big data as well as your experience with data (analysis) in the cloud (Azure, AWS, Snowflake, ...). You will also be familiar with data analysis and reporting (MS Power BI, Tableau, ...) and will also speak English in addition to the mother tongue German.\nOur offer:\nInterested? Then nothing like going and applying. I look forward to your documents, which you can send to patrick.brayenovitch@parmag.ch.",
+        "de": "• Du bist eine erfahrene Person im Data Engineering und magst die Analyse bei deiner täglichen Arbeit.\n• Unsere Kundin ist eine im Consultingbereich tätige Unternehmung und freut sich auf ein neues Teammitglied.\n• Ihre Herausforderung:\nDu bist tätig in der Beratung der Kunden im Bereich Datenmodellierung und Datenanlyse. Weiter analysiert du die Bedürfnisse und erarbeitest konkrete Lösungen. Die Unterstützung des Account Managements bei der Akquisition von Projekten runden das spannende Aufgabengebiet ab.\nIhre Kompetenz:\nNach deinem Studium konntest du schon einige Jahre Erfarhung in SQL und PL/SQL wie mit Datenbanken (Oracle, MS-SQL, etc.) sammeln. Weiter bist du erfahren mit Python und den gängigen ETL-Werkzeugen. Deine Kenntnisse mit DWH oder Big-Data kannst du anwenden wie auch die Erfahrung mit Daten(-analyse) in der Cloud (Azure, AWS, Snowflake, …). Ebenfalls kennst du dich aus mit Datenanalyse und Reporting (MS Power BI, Tableau, …) und sprichst neben der Muttersprache Deutsch auch in Englisch.\nUnser Angebot:\nInteresse geweckt? Dann nichts wie los und bewerben. Ich freue mich auf deine Unterlagen, welche du mir gleich an patrick.brayenovitch@parmag.ch senden kannst.",
+        "fr": "• Vous êtes une personne expérimentée en ingénierie des données et comme l'analyse dans votre travail quotidien.\n• Notre client est une société de conseil et attend avec impatience un nouveau membre de l'équipe.\n• Votre défi :\nVous conseillez les clients dans le domaine de la modélisation des données et de l'analyse des données. De plus, vous analysez les besoins et développez des solutions concrètes. L'appui apporté à la gestion des comptes pour l'acquisition de projets complète la tâche passionnante.\nVotre compétence :\nAprès vos études, vous avez pu acquérir de l'expérience en SQL et PL/SQL comme avec les bases de données (Oracle, MS-SQL, etc.). De plus, vous êtes expérimenté avec Python et les outils ETL communs. Vous pouvez appliquer vos connaissances en DWH ou en big data ainsi que votre expérience en matière de données (analyse) dans le cloud (Azure, AWS, Snowflake, ...). Vous serez également familier avec l'analyse des données et les rapports (MS Power BI, Tableau, ...) et parlerez aussi anglais en plus de la langue maternelle allemande.\nNotre offre :\nIntéressé ? Alors rien de tel qu'aller et postuler. J'attends avec impatience vos documents, que vous pouvez envoyer à patrick.brayenovitch@parmag.ch."
+      },
+      "location": "Zürich oder Bern",
+      "canton": "ZH",
+      "url": "https://parmag.ch/stellen/373?view=joblisting",
+      "source": "ParMag AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T21:15:22.807Z",
+      "addressLocality": "Zürich oder Bern",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Ingegneria",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://parmag.ch/stellen/373?view=joblisting",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "data-engineer-m-w-d-ref-1291-zurich-oder-bern-parmag-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "data-engineer-m-w-d-ref-1291-zurich-oder-bern-parmag-ch"
+        ],
+        "fr": [
+          "data-engineer-m-w-d-ref-1291-zurich-oder-bern-parmag-ch"
+        ]
+      },
+      "firstSeenAt": "2026-09-23T23:38:58.304Z",
+      "salaryMin": 79000,
+      "salaryMax": 116000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 79000,
+          "maxValue": 116000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "8001",
+      "streetAddress": "Zürich oder Bern",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-23T21:15:22.807Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1174,7 +1390,7 @@
       "url": "https://parmag.ch/stellen/385?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:13:43.332Z",
+      "crawledAt": "2026-12-24T21:15:22.806Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1223,7 +1439,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:13:43.332Z",
+      "validThrough": "2027-01-23T21:15:22.806Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1257,7 +1473,7 @@
       "url": "https://parmag.ch/stellen/384?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:13:43.332Z",
+      "crawledAt": "2026-12-24T21:15:22.806Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1306,7 +1522,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:13:43.332Z",
+      "validThrough": "2027-01-23T21:15:22.806Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1340,7 +1556,7 @@
       "url": "https://parmag.ch/stellen/386?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:13:43.330Z",
+      "crawledAt": "2026-12-24T21:15:22.805Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1395,7 +1611,7 @@
       },
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:13:43.330Z",
+      "validThrough": "2027-01-23T21:15:22.805Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1429,7 +1645,7 @@
       "url": "https://parmag.ch/stellen/387?view=joblisting",
       "source": "ParMag AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T09:13:43.329Z",
+      "crawledAt": "2026-12-24T21:15:22.804Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -1485,7 +1701,7 @@
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T09:13:43.329Z",
+      "validThrough": "2027-01-23T21:15:22.804Z",
       "validThroughSource": "last-observed-window"
     }
   ]
