@@ -188,7 +188,7 @@ const frStats: Record<string, string> = {
  'glossary.terms.modello730.example': 'Il se présente jusqu\'au 30 septembre. Le salaire est indiqué en entier : c\'est la personne qui calcule l\'impôt qui déduit l\'abattement de 10 000 euros.',
  'glossary.terms.redditiPF.title': 'Modèle Redditi PF',
  'glossary.terms.redditiPF.desc': 'Déclaration de revenus italienne complète (ex Unico), alternative au 730. Le salaire suisse va dans le cadre RC et le crédit pour l\'impôt suisse dans le cadre CE.',
- 'glossary.terms.redditiPF.example': 'Il s\'envoie en principe jusqu\'au 31 octobre de l\'année suivante. Le cadre RW sert à calculer l\'IVAFE, si le solde moyen des comptes suisses dans la même banque dépasse 5 000 euros.',
+ 'glossary.terms.redditiPF.example': 'Il s\'envoie en principe jusqu\'au 31 octobre de l\'année suivante. Le cadre RW sert à calculer l\'IVAFE, si le solde moyen des comptes suisses auprès du même intermédiaire dépasse 5 000 euros.',
  'glossary.terms.avs.title': 'AVS/AHV (1er pilier)',
  'glossary.terms.avs.desc': 'Assurance Vieillesse et Survivants suisse, premier pilier de prévoyance. Cotisation : 5,3% du salaire brut (part employé).',
  'glossary.terms.avs.example': 'Sur CHF 80 000 bruts : cotisation AVS employé = CHF 4 240/an. Rente maximale : CHF 2 520/mois.',

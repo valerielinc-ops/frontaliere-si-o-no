@@ -4,11 +4,11 @@
  * Regola (riletta sulle fonti il 24.12.2026):
  * - D.L. 78/2010, art. 38, comma 13, lettera b): chi lavora in modo continuativo in zona di frontiera non
  *   dichiara, ai fini del monitoraggio, gli investimenti e le attività finanziarie che ha nel Paese in cui
- *   lavora. Comma 13.1: per il conto dello stipendio, e solo per quelle somme, vale anche per il coniuge e i
- *   familiari di primo grado cointestatari o delegati. Dal 2027: D.Lgs. 141/2026, testo unico, art. 60.
+ *   lavora. Comma 13.1: per il conto dello stipendio «e limitatamente alle predette somme, anche al coniuge e ai
+ *   familiari di primo grado del titolare del conto eventualmente cointestatari o beneficiari di procure e deleghe». Dal 2027: D.Lgs. 141/2026, testo unico, art. 60.
  * - Istruzioni Redditi Persone fisiche 2026, fascicolo 2, quadro RW (pp. 48-52): l'esonero vuole la maggior
  *   parte dell'anno e cade se le attività sono ancora all'estero sei mesi dopo la fine del lavoro. Il quadro
- *   serve comunque per l'IVAFE: 34,20 euro per conto, se la giacenza media nella stessa banca supera 5.000 euro.
+ *   serve comunque per l'IVAFE: 34,20 euro per conto, se la giacenza media presso lo stesso intermediario supera 5.000 euro.
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -32,10 +32,10 @@ const bundle = async (file: string) =>
   (await import(`../services/locales/${file}.ts`)).default as Record<string, string>;
 
 const RULE: Record<Locale, RegExp[]> = {
-  it: [/^Di regola no/, /maggior parte dell'anno/, /sei mesi/, /solo per quelle somme/, /coniuge, i genitori e i figli/],
-  en: [/^As a rule, no/, /most of the year/, /six months/, /only for those sums/, /spouse, parents and children/],
-  de: [/^In der Regel nein/, /grössten Teil des Jahres/, /sechs Monaten/, /nur für diese Beträge/, /Ehepartner, Eltern und Kinder/],
-  fr: [/^En principe non/, /plus grande partie de l'année/, /six mois/, /seulement pour ces sommes/, /conjoint, les parents et les enfants/],
+  it: [/^Di regola no/, /maggior parte dell'anno/, /sei mesi/, /solo per quelle somme/, /istruzioni dell'Agenzia/, /coniuge e ai familiari di primo grado del titolare/],
+  en: [/^As a rule, no/, /most of the year/, /six months/, /only for those sums/, /tax agency's instructions/, /spouse and first-degree relatives/],
+  de: [/^In der Regel nein/, /grössten Teil des Jahres/, /sechs Monaten/, /nur für diese Beträge/, /Anleitung der italienischen Steuerbehörde/, /Ehepartner und die Verwandten ersten Grades/],
+  fr: [/^En principe non/, /plus grande partie de l'année/, /six mois/, /seulement pour ces sommes/, /instructions de l'administration/, /conjoint et aux membres de la famille au premier degré/],
 };
 const IVAFE = [/IVAFE/, /34[.,]20/, /5[.,\s]?000/];
 
