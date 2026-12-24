@@ -92,7 +92,7 @@ import { hardenJobsWithStructuredSalary } from './lib/structured-salary.mjs';
 import { normalizeDescriptionBullets, cleanCrawlerArtifacts, restoreExistingSlugIdentity } from './lib/crawler-template.mjs';
 import { reconcileDuplicateIdJobs } from './reconcile-duplicate-stable-id-jobs.mjs';
 import { repairJobMojibakeInPlace } from './lib/repair-mojibake.mjs';
-import { computeCrawlerQualityAggregate, computeJobQualityScore, buildStableId, cleanPreviousSlugsPerLocale, isLocationExplicitlyForeign, healTruncatedStLocalities, addPreviousSlugForLocale, captureLostSlugs, DEFAULT_PREV_SLUG_CAP, stableSlugHash, appendSlugDisambiguator, isLikelyJobDetailUrl, isSelfCanonicalPreviousSlug, getPreviousSlugsForLocale, restoreFlatOnlyRoute, LOCALES, repairOffensiveJobsInPlace, repairOffensiveJobLocales, buildLocaleSlugClaims, getOffensiveRepairStats, resetOffensiveRepairStats, formatOffensiveRepairLog } from './lib/dedicated-crawler-common.mjs';
+import { computeCrawlerQualityAggregate, computeJobQualityScore, buildStableId, cleanPreviousSlugsPerLocale, isLocationExplicitlyForeign, healTruncatedStLocalities, addPreviousSlugForLocale, captureLostSlugs, DEFAULT_PREV_SLUG_CAP, stableSlugHash, appendSlugDisambiguator, isLikelyJobDetailUrl, isSelfCanonicalPreviousSlug, getPreviousSlugsForLocale, restoreFlatOnlyRoute, LOCALES, repairOffensiveJobsInPlace, repairOffensiveJobLocales, buildLocaleSlugClaims, getOffensiveRepairStats, resetOffensiveRepairStats, formatOffensiveRepairLog, repairPlaceholderArtifactsInPlace } from './lib/dedicated-crawler-common.mjs';
 import { inferAnyCanton, isKnownSwissCity, isCantonOnlyLabel, isKnownSwissLocationFieldToken, isKnownSwissMunicipalityInCanton, locationFieldHasSwissSignal, normalizeSwissTargetLocationText, swissCityFromLocationField, rescueSwissCityFromText, isTargetCanton, TARGET_CANTONS } from './lib/target-swiss-locations.mjs';
 import { inferCantonFromJobEvidence } from './lib/canton-evidence.mjs';
 import { createCrawlerLocationRecordIndex } from './lib/crawler-location-record-index.mjs';
@@ -3790,6 +3790,14 @@ export function writeJobsCrawlerSlice(crawlerKey, jobs, options = {}) {
           + `${writerSlugRefresh.refreshed} active slug(s) refreshed`,
       );
     }
+  }
+
+  // Last word on the text of every crawler, after each step above that can carry
+  // a stored value forward: no `[object Object]`, `undefined` or `NaN` in place
+  // of a word is persisted.
+  const artifacts = repairPlaceholderArtifactsInPlace(finalJobs, priorJobs || []);
+  if (artifacts.fields > 0 || artifacts.slugs > 0) {
+    console.warn(`  🧩 placeholder artifacts repaired: ${artifacts.fields} text field(s), ${artifacts.slugs} slug(s) (${crawlerKey})`);
   }
 
   // Every ordinary removal crosses this write boundary, including the many
