@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "sourceKey": "myswitzerland",
   "sourceName": "MySwitzerland",
-  "assembledAt": "2026-12-23T12:57:44.821Z",
+  "assembledAt": "2026-12-24T13:05:11.895Z",
   "events": [
     {
       "id": "myswitzerland:c04dc58cdaf845e0a02375c9baff1584",
@@ -172511,16 +172511,15 @@
     },
     {
       "id": "myswitzerland:c6525d3274194a9ba515aa2df33c2346",
-      "title": "Café récit : L'amitié au fil de ma vie",
+      "title": "Coffee and Stories: Friendship Throughout My Life",
       "titleByLocale": {
-        "it": "Café récit : L'amitié au fil de ma vie",
-        "en": "Café récit : L'amitié au fil de ma vie",
-        "de": "Café récit : L'amitié au fil de ma vie",
-        "fr": "Café récit : L'amitié au fil de ma vie"
+        "it": "Coffee and Stories: Friendship Throughout My Life",
+        "en": "Coffee and Stories: Friendship Throughout My Life",
+        "de": "Kaffee und Geschichten: Freundschaft im Laufe meines Lebens",
+        "fr": "Café-récits : L'amitié au fil de ma vie"
       },
-      "startDate": "2027-06-03",
-      "endDate": "2027-06-03",
-      "startTime": "14:30",
+      "startDate": "2027-06-05",
+      "endDate": "2027-06-05",
       "category": "Event",
       "venue": "Martigny",
       "comune": "Martigny",
@@ -172533,7 +172532,14 @@
         "lng": 7.0750346
       },
       "recurring": false,
-      "sourceDescriptionHash": "2c4a9c598bf80f9fcedc2c13d29912174c282944ba77553e49163519ea14b474"
+      "sourceDescriptionHash": "2c4a9c598bf80f9fcedc2c13d29912174c282944ba77553e49163519ea14b474",
+      "previousRoutes": [
+        {
+          "canton": "VS",
+          "comune": "Martigny",
+          "slug": "cafe-recit-lamitie-au-fil-de-ma-vie-2027-06-03"
+        }
+      ]
     },
     {
       "id": "myswitzerland:c601cae397bd49f7bcee3544294900f2",
@@ -292625,6 +292631,502 @@
         "name": "Ilya Shmukler"
       },
       "sourceDescriptionHash": "29b0e5fbd5e5e631cdc61088e268fef2b186a0c62a052acc9a0a4b12adc1bb52"
+    },
+    {
+      "id": "myswitzerland:c63a5721ad214ba39763df1dda1fa8f6",
+      "title": "Erlacher Läset-Sunntige",
+      "titleByLocale": {
+        "it": "Erlacher Läset-Sunntige",
+        "en": "Erlacher Läset-Sunntige",
+        "de": "Erlacher Läset-Sunntige",
+        "fr": "Fêtes des vendanges à Cerlier"
+      },
+      "startDate": "2027-09-25",
+      "endDate": "2027-10-03",
+      "category": "Event",
+      "venue": "Erlach",
+      "comune": "Erlach",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/erlacher-laeset-sunntige/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.0466145,
+        "lng": 7.0979029
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "16a6d3cc07798bc8351169d18f10e33acb4e8b78e5f1232ef4ad8474c3afe4ce"
+    },
+    {
+      "id": "myswitzerland:c5ac932428c8468597a69b7d91dcc18a",
+      "title": "International Chess Festival",
+      "titleByLocale": {
+        "it": "International Chess Festival",
+        "en": "International Chess Festival",
+        "de": "Internationales Schachfestival",
+        "fr": "Festival international d'échecs"
+      },
+      "startDate": "2027-07-10",
+      "endDate": "2027-07-23",
+      "category": "Event",
+      "venue": "Biel",
+      "comune": "Biel/Bienne",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/international-chess-festival/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.1348824,
+        "lng": 7.2478904
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "c0f1838720542307c7f74af384c14d62541d815123309063904d8a1765807c84"
+    },
+    {
+      "id": "myswitzerland:c516a906f90742a89fcfff0ef9e15665",
+      "title": "Stage pour enfants: K-Pop",
+      "titleByLocale": {
+        "it": "Stage pour enfants: K-Pop",
+        "en": "Stage pour enfants: K-Pop",
+        "de": "Stage pour enfants: K-Pop",
+        "fr": "Stage pour enfants: K-Pop"
+      },
+      "startDate": "2027-04-07",
+      "endDate": "2027-04-09",
+      "category": "Event",
+      "venue": "Fribourg",
+      "comune": "Fribourg",
+      "canton": "FR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/stage-pour-enfants-k-pop/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.8059878,
+        "lng": 7.15491
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "f6bcceb1599bf68f929f9a95da651e4465d1fd573e2a2cca0f540210144025ca"
+    },
+    {
+      "id": "myswitzerland:c3e907705a154541b627f9137e418677",
+      "title": "Frau Holle",
+      "titleByLocale": {
+        "it": "Frau Holle",
+        "en": "Frau Holle",
+        "de": "KINDERTHEATER Frau Holle",
+        "fr": "Frau Holle"
+      },
+      "startDate": "2027-02-10",
+      "endDate": "2027-02-27",
+      "category": "Event",
+      "venue": "Triesenberg",
+      "canton": "",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/frau-holle/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.1017824,
+        "lng": 9.609799
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "caaaba5092c4fd450b6a010db425fce79cd6a475dbabd0bc8dca9e9acc5945ae"
+    },
+    {
+      "id": "myswitzerland:c399025dc0264624817bab68c7059998",
+      "title": "Ein Museum macht Geschichte",
+      "titleByLocale": {
+        "it": "Ein Museum macht Geschichte",
+        "en": "Ein Museum macht Geschichte",
+        "de": "Ein Museum macht Geschichte",
+        "fr": "Ein Museum macht Geschichte"
+      },
+      "startDate": "2027-03-12",
+      "endDate": "2027-08-15",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/ein-museum-macht-geschichte/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3589181,
+        "lng": 8.5300924
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "f39999a424d931633e8d85c3e8f962641cb0cda8064cb7cd204d800231f3e024"
+    },
+    {
+      "id": "myswitzerland:c365ac0ba2834281af98d087e1fc414b",
+      "title": "Salotto-Konzert Trio Dall'Anima (\"Die Zeit der Nächte\")",
+      "titleByLocale": {
+        "it": "Salotto-Konzert Trio Dall'Anima (\"Die Zeit der Nächte\")",
+        "en": "Salotto-Konzert Trio Dall'Anima (\"Die Zeit der Nächte\")",
+        "de": "Salotto-Konzert Trio Dall'Anima (\"Die Zeit der Nächte\")",
+        "fr": "Salotto-Konzert Trio Dall'Anima (\"Die Zeit der Nächte\")"
+      },
+      "startDate": "2027-01-24",
+      "endDate": "2027-01-24",
+      "category": "Event",
+      "venue": "Schlieren",
+      "comune": "Schlieren",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/salottokonzert-trio-dallanima-die-zeit-der-naechte-1/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3972613,
+        "lng": 8.4451933
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "9d1fd7cee2405abbe62f66444f54de8ce402def4666bbf063dca6bd2f513de0f"
+    },
+    {
+      "id": "myswitzerland:c2bbbaa13891466fbcd9cf1167158bd5",
+      "title": "Superheldinnen",
+      "titleByLocale": {
+        "it": "Superheldinnen",
+        "en": "Superheldinnen",
+        "de": "Superheldinnen",
+        "fr": "Superheldinnen"
+      },
+      "startDate": "2026-12-18",
+      "endDate": "2026-12-31",
+      "category": "Event",
+      "venue": "Bern",
+      "comune": "Bern",
+      "canton": "BE",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/superheldinnen/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.9486952,
+        "lng": 7.450715
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "7aa18426fe90f0bcee87bf291f2a01c6e0c7fcbb0e08a731bae3a95c07c6dbc1"
+    },
+    {
+      "id": "myswitzerland:c293a321c96445c6b335629d78ded07f",
+      "title": "Silvester Day-Party auf der Prodalp",
+      "titleByLocale": {
+        "it": "Silvester Day-Party auf der Prodalp",
+        "en": "Silvester Day-Party auf der Prodalp",
+        "de": "Silvester Day-Party auf der Prodalp",
+        "fr": "Silvester Day-Party auf der Prodalp"
+      },
+      "startDate": "2026-12-31",
+      "endDate": "2026-12-31",
+      "category": "Event",
+      "venue": "Flumserberg",
+      "comune": "Flums",
+      "canton": "SG",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/silvester-day-party-auf-der-prodalp/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.0805758,
+        "lng": 9.2893498
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "5ff234d8662c6bbdf341da0ce4b8276458c9f63ad352bdfae1d2a8c43b503ac9"
+    },
+    {
+      "id": "myswitzerland:c24469a7f6274de38f2f28f9bb5a0d5a",
+      "title": "New Years Apero at the W.O.W Plaza",
+      "titleByLocale": {
+        "it": "New Years Apero at the W.O.W Plaza",
+        "en": "New Years Apero at the W.O.W Plaza",
+        "de": "Neujahrsapéro auf der W.O.W. Plaza",
+        "fr": "New Years Apero at the W.O.W Plaza"
+      },
+      "startDate": "2027-01-01",
+      "endDate": "2027-01-01",
+      "category": "Event",
+      "venue": "Lenzerheide",
+      "comune": "Vaz/Obervaz",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/new-years-apero-at-the-wow-plaza/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.7290879,
+        "lng": 9.5558189
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Glühwein"
+      },
+      "sourceDescriptionHash": "5e85c01c14ae8665432da93cae76407cf65528487e8d264b13127674a74d7ecc"
+    },
+    {
+      "id": "myswitzerland:c21c0d9fe56a4e80a2418e24c3729243",
+      "title": "Jahresausklang mit Brauchtums-Umzug",
+      "titleByLocale": {
+        "it": "Jahresausklang mit Brauchtums-Umzug",
+        "en": "Jahresausklang mit Brauchtums-Umzug",
+        "de": "Jahresausklang mit Brauchtums-Umzug",
+        "fr": "Jahresausklang mit Brauchtums-Umzug"
+      },
+      "startDate": "2026-12-27",
+      "endDate": "2026-12-28",
+      "category": "Event",
+      "venue": "Seelisberg",
+      "comune": "Seelisberg",
+      "canton": "UR",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/jahresausklang-mit-brauchtums-umzug/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "price": {
+        "amount": 0,
+        "currency": "CHF",
+        "isFree": true,
+        "priceSource": "myswitzerland",
+        "priceField": "index-content"
+      },
+      "geo": {
+        "lat": 46.97486,
+        "lng": 8.585856
+      },
+      "recurring": true,
+      "performer": {
+        "name": "Trychler"
+      },
+      "sourceDescriptionHash": "53cc0ebc5dc2cd44cab724f41a1732aab7c6ed6d6c9076e423a95174dcf554ac"
+    },
+    {
+      "id": "myswitzerland:bfc1bd71f86b440eb351007a8739ff42",
+      "title": "Geschichte Schweiz - Frauen im Fokus",
+      "titleByLocale": {
+        "it": "Geschichte Schweiz - Frauen im Fokus",
+        "en": "Geschichte Schweiz - Frauen im Fokus",
+        "de": "Geschichte Schweiz - Frauen im Fokus",
+        "fr": "Geschichte Schweiz - Frauen im Fokus"
+      },
+      "startDate": "2027-01-10",
+      "endDate": "2027-01-10",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/geschichte-schweiz-frauen-im-fokus-1/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3796064,
+        "lng": 8.5393516
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "fae46ddbf880f95c0898150b3790d380a141be7eed3fe93cc8b980c0acebc45f"
+    },
+    {
+      "id": "myswitzerland:bdcfec31b09a48ed8bc134475664fd7e",
+      "title": "Laure Barras & Classica Trio",
+      "titleByLocale": {
+        "it": "Laure Barras & Classica Trio",
+        "en": "Laure Barras & Classica Trio",
+        "de": "Laure Barras & Classica Trio",
+        "fr": "Laure Barras & Classica Trio"
+      },
+      "startDate": "2027-02-27",
+      "endDate": "2027-02-27",
+      "category": "Event",
+      "venue": "Crans-Montana",
+      "comune": "Crans-Montana",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/laure-barras-classica-trio-1/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.3044785,
+        "lng": 7.4689201
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "71792957deca3c66237cd3f0fd851a81bdcda68bf31a384672ab91f6c7230cf0"
+    },
+    {
+      "id": "myswitzerland:bd58ed7decf345b087a83232d171e7a9",
+      "title": "Paléonto...Logique !",
+      "titleByLocale": {
+        "it": "Paléonto...Logique !",
+        "en": "Paléonto...Logique !",
+        "de": "Paléonto...Logique !",
+        "fr": "Paléonto...Logique !"
+      },
+      "startDate": "2027-04-23",
+      "endDate": "2027-04-23",
+      "category": "Event",
+      "comune": "Porrentruy",
+      "canton": "JU",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/paleontologique/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.413981,
+        "lng": 7.0751395
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "cbdc731e06e7b89118795582f14fb234a389ac6a0929c0c820fc4de14c37dc55"
+    },
+    {
+      "id": "myswitzerland:bcab646b3013488a9a91db2f6aa1e37e",
+      "title": "Concerto dal vivo: Cachita X Los Mapas",
+      "titleByLocale": {
+        "it": "Concerto dal vivo: Cachita X Los Mapas",
+        "en": "Live Conzert: Cachita X Los Mapas",
+        "de": "Live Konzert: KiLLOWEN",
+        "fr": "Concert en direct : Cachita X Los Mapas"
+      },
+      "startDate": "2027-02-19",
+      "endDate": "2027-02-19",
+      "category": "Event",
+      "venue": "Laax",
+      "comune": "Laax",
+      "canton": "GR",
+      "url": "https://www.myswitzerland.com/it-ch/scoprire-la-svizzera/manifestazioni/concerto-dal-vivo-cachita-x-los-mapas/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.8175822129911,
+        "lng": 9.26523821534424
+      },
+      "recurring": false,
+      "performer": [
+        {
+          "name": "Songer"
+        },
+        {
+          "name": "SILK"
+        }
+      ],
+      "sourceDescriptionHash": "e8eacdb5f55c7dc4f2ca753db344cbf0c06081662580b0a6b3a9d4df8aa278ba"
+    },
+    {
+      "id": "myswitzerland:bc9c5b3ccaf54547be2a33f0f794bac1",
+      "title": "Cinéma Corso : Wilding - Retour à la nature sauvage [EN]",
+      "titleByLocale": {
+        "it": "Cinéma Corso : Wilding - Retour à la nature sauvage [EN]",
+        "en": "Cinéma Corso : Wilding - Retour à la nature sauvage [EN]",
+        "de": "Cinéma Corso : Wilding - Retour à la nature sauvage [DE]",
+        "fr": "Cinéma Corso : Wilding - Retour à la nature sauvage"
+      },
+      "startDate": "2027-01-03",
+      "endDate": "2027-01-03",
+      "category": "Event",
+      "venue": "Martigny",
+      "comune": "Martigny",
+      "canton": "VS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/cinema-corso-wilding-retour-a-la-nature-sauvage-en/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 46.0971968,
+        "lng": 7.0689363
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "c0c88997c132156e6c3bd32e0c321ef25c31f0fb881f53c04ce21cfa8d866a6a"
+    },
+    {
+      "id": "myswitzerland:bb8ee36786314bc29e518bcc91ce3250",
+      "title": "mimiko - Mittwoch-Mittag-Konzert",
+      "titleByLocale": {
+        "it": "mimiko - Mittwoch-Mittag-Konzert",
+        "en": "mimiko - Mittwoch-Mittag-Konzert",
+        "de": "mimiko - Mittwoch-Mittag-Konzert",
+        "fr": "mimiko - Mittwoch-Mittag-Konzert"
+      },
+      "startDate": "2027-02-03",
+      "endDate": "2027-02-03",
+      "category": "Event",
+      "venue": "Basel",
+      "comune": "Basel",
+      "canton": "BS",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/mimiko-mittwoch-mittag-konzert-1/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.5532624,
+        "lng": 7.591536
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "e8d2a06151d2a58696e9bd00d4ab2772d0bd742facd3c3d43a76b5e11f05445a"
+    },
+    {
+      "id": "myswitzerland:bacbf2b2835b479a8bfecd0496ea49c1",
+      "title": "Kostenloser Lindy Hop Schnupperkurs",
+      "titleByLocale": {
+        "it": "Kostenloser Lindy Hop Schnupperkurs",
+        "en": "Kostenloser Lindy Hop Schnupperkurs",
+        "de": "Kostenloser Lindy Hop Schnupperkurs",
+        "fr": "Kostenloser Lindy Hop Schnupperkurs"
+      },
+      "startDate": "2027-01-07",
+      "endDate": "2027-01-07",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/kostenloser-lindy-hop-schnupperkurs/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3785693,
+        "lng": 8.5238274
+      },
+      "recurring": false,
+      "sourceDescriptionHash": "ab5c6cc2bd36144b431b72a96aa445457154697f78003314f85691e14aa189bd"
+    },
+    {
+      "id": "myswitzerland:ba7e5ca89ef94055bf3cecb007b7f208",
+      "title": "An deiner Seite – zwischen Nähe und Abschied – Wenn das Wir sich verändert",
+      "titleByLocale": {
+        "it": "An deiner Seite – zwischen Nähe und Abschied – Wenn das Wir sich verändert",
+        "en": "An deiner Seite – zwischen Nähe und Abschied – Wenn das Wir sich verändert",
+        "de": "An deiner Seite – zwischen Nähe und Abschied – Wenn das Wir sich verändert",
+        "fr": "An deiner Seite – zwischen Nähe und Abschied – Wenn das Wir sich verändert"
+      },
+      "startDate": "2027-01-21",
+      "endDate": "2027-01-21",
+      "category": "Event",
+      "venue": "Niederwil AG",
+      "canton": "AG",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/an-deiner-seite-zwischen-naehe-und-abschied-wenn-das-wir-sich-veraendert/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3923906,
+        "lng": 8.3033911
+      },
+      "recurring": false,
+      "performer": {
+        "name": "Dr"
+      },
+      "sourceDescriptionHash": "3346769d8203f66d57072ae0a283389187961290ccef2c38378e31336fed6226"
+    },
+    {
+      "id": "myswitzerland:b8f7676f572f448bb81a83cbebde6ce1",
+      "title": "Villa Kun(s)terbunt",
+      "titleByLocale": {
+        "it": "Villa Kun(s)terbunt",
+        "en": "Villa Kun(s)terbunt",
+        "de": "Villa Kun(s)terbunt",
+        "fr": "Villa Kun(s)terbunt"
+      },
+      "startDate": "2027-01-06",
+      "endDate": "2027-04-21",
+      "category": "Event",
+      "venue": "Zurich",
+      "comune": "Zürich",
+      "canton": "ZH",
+      "url": "https://www.myswitzerland.com/it-ch/experiences/events/villa-kunsterbunt/",
+      "sourceKey": "myswitzerland",
+      "sourceName": "MySwitzerland",
+      "geo": {
+        "lat": 47.3701715,
+        "lng": 8.5480282
+      },
+      "recurring": true,
+      "sourceDescriptionHash": "26b924c012ee064fef9096a38bc76e97a7c744b9f11786e136e616f5f79488d8"
     }
   ]
 }
