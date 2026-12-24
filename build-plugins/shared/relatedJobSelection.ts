@@ -22,10 +22,11 @@ const PICK_STRIDE = 2654435761;
 /**
  * Index the active jobs once and pick up to six related jobs per page, nearest
  * first: same canton and sector, then same canton and place, then same canton.
- * Another canton is the last resort, only for the same sector and only when the
- * job's own canton cannot fill the list. A job without a known canton has the
- * whole country as its area: its sector anywhere comes before unrelated jobs
- * that merely share the missing canton.
+ * A job of a known canton never links another canton: when its own cannot fill
+ * the list, the list is shorter, and the page keeps the link to the canton's
+ * vacancies. A job without a known canton has the whole country as its area: its
+ * sector anywhere comes before unrelated jobs that merely share the missing
+ * canton.
  *
  * A job without a known sector shares no trade with anyone: it gets its town,
  * then its canton. The canton picks start from the other jobs without a sector,
@@ -104,7 +105,6 @@ export function createRelatedJobSelector<T extends RelatedJobCandidate>(
       fillFrom(sameTown);
       if (keys.canton === AGGREGATE_KEY) fillFrom(sameSectorAnywhere);
       fillFrom(byCanton.get(keys.canton));
-      fillFrom(sameSectorAnywhere);
       return out;
     },
     clear(): void {

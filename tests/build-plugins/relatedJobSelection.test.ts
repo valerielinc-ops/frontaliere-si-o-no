@@ -40,7 +40,7 @@ describe('related jobs of a job page', () => {
     expect(related).toHaveLength(6);
   });
 
-  it('leaves the canton only when it cannot fill the list, and only for the same sector', () => {
+  it('never links another canton, even when its own cannot fill the list', () => {
     const source = job('source', 'APPENZELLO', 'orologeria', 'Herisau');
     const related = selectorFor([
       source,
@@ -48,9 +48,13 @@ describe('related jobs of a job page', () => {
       ...many(3, 'NE', 'orologeria', 'Le Locle'),
       ...many(30, 'NE', 'banca', 'Neuchâtel'),
     ]).select(source, 99);
-    expect(related.map((entry) => entry.slug).sort()).toEqual([
-      'NE-orologeria-Le Locle-0', 'NE-orologeria-Le Locle-1', 'NE-orologeria-Le Locle-2', 'neighbor',
-    ]);
+    expect(related.map((entry) => entry.slug)).toEqual(['neighbor']);
+  });
+
+  it('returns nothing when the trade exists only in other cantons', () => {
+    const source = job('source', 'UR', 'orologeria', 'Altdorf');
+    const related = selectorFor([source, ...many(9, 'NE', 'orologeria', 'Le Locle')]).select(source, 11);
+    expect(related).toEqual([]);
   });
 
   it('does not treat unclassified jobs as one shared trade', () => {
