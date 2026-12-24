@@ -62,18 +62,18 @@ export function expiredJobCurrentLocales<TLocale extends string>(
 
 /**
  * Languages of one group whose path is not a former address. A path that is not
- * today's (`current`, from `expiredJobCurrentLocales`) is a former one when the
- * record names the job's slug in that language. Without such a record the path
- * is unknown, not former, and stays as before.
+ * today's (`current`, from `expiredJobCurrentLocales`) is a former one only when
+ * the record names the job's slug IN THAT LANGUAGE. The main `slug` does not
+ * settle it: on 2026-12-24 some records without `slugByLocale[locale]` had a
+ * `slug` address that answered 301 in that language. Such a path is unknown,
+ * not former, and stays as before.
  */
 export function expiredJobAddressLocales<TLocale extends string>(
-  record: Pick<ExpiredJobSlugs, 'slug' | 'slugByLocale'> | null | undefined,
+  record: Pick<ExpiredJobSlugs, 'slugByLocale'> | null | undefined,
   locales: ReadonlySet<TLocale>,
   current: ReadonlySet<TLocale>,
 ): ReadonlySet<TLocale> {
-  return new Set([...locales].filter(
-    (locale) => current.has(locale) || !(record?.slugByLocale?.[locale] || record?.slug),
-  ));
+  return new Set([...locales].filter((locale) => current.has(locale) || !record?.slugByLocale?.[locale]));
 }
 
 /**

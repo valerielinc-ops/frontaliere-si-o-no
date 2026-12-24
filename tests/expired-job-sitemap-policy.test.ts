@@ -155,24 +155,34 @@ describe('the current address without an Italian page', () => {
 });
 
 describe('former addresses of a closed job (owner decision 2026-12-24)', () => {
-  const record = { slug: 'impiegato-acme-lugano', slugByLocale: { en: 'clerk-acme-lugano' } };
-  const listed = (slugs: Record<L, string>, from: typeof record | { slug?: string } | null = record) => {
+  const record = {
+    slug: 'impiegato-acme-lugano',
+    slugByLocale: { it: 'impiegato-acme-lugano', en: 'clerk-acme-lugano', de: 'angestellte-acme-lugano', fr: 'employe-acme-lugano' },
+  };
+  type Recorded = { slug?: string; slugByLocale?: Partial<Record<L, string>> } | null;
+  const listed = (slugs: Record<L, string>, from: Recorded = record) => {
     const paths = Object.fromEntries(Object.entries(slugs).map(([locale, slug]) => [locale, `/${locale}/x/${slug}/`])) as Record<L, string>;
     return sorted(expiredJobAddressLocales<L>(from, ALL, expiredJobCurrentLocales<L>(from, paths)));
   };
   const every = (slug: string) => ({ it: slug, en: slug, de: slug, fr: slug });
 
   it('keeps the address the job has today, language by language', () => {
-    expect(listed({ ...every('impiegato-acme-lugano'), en: 'clerk-acme-lugano' })).toEqual(['de', 'en', 'fr', 'it']);
+    expect(listed(record.slugByLocale)).toEqual(['de', 'en', 'fr', 'it']);
   });
 
   it('leaves out an earlier slug, and in one language the slug of another', () => {
     expect(listed(every('office-worker-acme-lugano'))).toEqual([]);
-    expect(listed(every('impiegato-acme-lugano'))).toEqual(['de', 'fr', 'it']);
+    expect(listed(every('impiegato-acme-lugano'))).toEqual(['it']);
     expect(listed(every('clerk-acme-lugano'))).toEqual(['en']);
   });
 
-  it('leaves an address as it was when no record says what the current one is', () => {
+  it('keeps a language the record names no slug for: its current address is not known from the main slug', () => {
+    const partial = { slug: record.slug, slugByLocale: { fr: 'employe-acme-lugano' } };
+    expect(listed(every('clerk-acme-lugano'), partial)).toEqual(['de', 'en', 'it']);
+    expect(listed(every('employe-acme-lugano'), partial)).toEqual(['de', 'en', 'fr', 'it']);
+  });
+
+  it('leaves an address as it was when there is no record', () => {
     expect(listed(every('office-worker-acme-lugano'), null)).toEqual(['de', 'en', 'fr', 'it']);
     expect(listed(every('office-worker-acme-lugano'), {})).toEqual(['de', 'en', 'fr', 'it']);
   });

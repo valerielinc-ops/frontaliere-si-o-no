@@ -7,7 +7,6 @@
 | 2026-10-05 | Traduzioni lavori: Codex Luna Max di riserva se falliscono le chiavi, tetto per run (H7); copie sorgente marcate tenute (I2) | 05-10 |
 | 2026-09-23 | Per ogni uso AI, inclusi workflow remoti, usare Codex Luna Max (secret: vedi riga 2026-09-24) | istruzione diretta, sessione 23-09 |
 | 2026-10-05 | Item bloccato solo dalla guardia locale: done con CI required verde (I4); prezzi eventi senza fonte nascosti (H5); dato senza fonte ammessa: chiuso non ottenibile (#8705) | 05-10 |
-| 2026-12-24 | Sitemap, annunci chiusi: fuori i vecchi indirizzi (slug precedenti); l'indirizzo attuale en/de/fr resta elencato, le pagine italiane scadute restano fuori. Pagine tutte online e raggiungibili: cambia solo l'elenco | istruzione del proprietario, 24-12 |
 | 2026-12-21 | Video social: Cedar OpenAI naturale, ≤135 parole; etichetta IA off via SOCIAL_AI_LABEL_MODE (riga Supertonic obbligatoria); Reels FB, LinkedIn personale, Threads, Shorts; robot legge TikTok Studio; domenica 80–88 s; keyword prima query GSC | istruzione diretta, 21-12 |
 | 2026-11-12 | Candidature: passaporto CH/UE-AELS/altro da nazionalità; upload prevale, ignoto resta. Riuso solo per domanda/semantica compatibile. `match` esperienza non è requisito portale; Big Four da cronologia CV verificata; se no `unknown`, non blocca se non richiesto | owner, 12-11 |
 | 2026-11-12|email:app>Auth>customer>alias;∅|owner|
