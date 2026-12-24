@@ -23,6 +23,16 @@ const CORE = { it: itCore, en: enCore, de: deCore, fr: frCore };
 const PAYSLIP = { it: itPayslip, en: enPayslip, de: dePayslip, fr: frPayslip };
 const CHILD = SWISS_CHILD_ALLOWANCE_ANNUAL / 12;
 const TRAINING = 268;
+// Vecchi importi scambiati per assegni. 200, 180, 300 e simili ricorrono anche in cifre legittime
+// (aumento di stipendio, buono pasto, franchigia LAMal): contano solo se legati a un assegno o a un figlio.
+const STALE = '(?:180|200|220|250|260|300|350|400|2000)';
+const MONEY = `(?:(?:CHF|francs suisses) ?${STALE}(?![\\d.,’])|(?<![\\d.,’–-])${STALE} ?(?:CHF|francs suisses|franchi|Franken))`;
+const PER_CHILD = '(?:(?:per|pro|par) (?:(?:ogni|ciascun|each) )?(?:figlio|child|Kind|enfant)|(?:für jedes|pour chaque) (?:Kind|enfant))';
+const staleAllowance = [
+  new RegExp(`${MONEY}[^.\\n]{0,20}?${PER_CHILD}`, 'i'),
+  new RegExp(`(?:assegn[io]|allowances?|zulagen?|beihilfe|allocations?)[^.\\n\\d]{0,30}${MONEY}`, 'i'),
+];
+const hasStaleAllowance = (raw: string) => staleAllowance.some(pattern => pattern.test(raw.replace(/\\n/g, '\n')));
 const francs = (text: string) => [...text.matchAll(/CHF (\d{3})\b|\b(\d{3}) CHF|, (\d{3}) (?:se|if|in|en) /g)].map(m => Number(m[1] ?? m[2] ?? m[3]));
 
 describe('assegni familiari: un solo importo in tutti i testi', () => {
@@ -38,6 +48,26 @@ describe('assegni familiari: un solo importo in tutti i testi', () => {
     expect(entry.sources).toContain('https://www.fedlex.admin.ch/eli/cc/2008/51/it');
     expect(entry.sources?.some(url => url.includes('bsv.admin.ch') && url.includes('2027'))).toBe(true);
   });
+});
+
+describe('il controllo sui vecchi importi', () => {
+  it.each([
+    'un assegno familiare di circa 200 CHF al mese per ogni figlio',
+    'Assegni familiari: CHF 180/mese',
+    'Family allowances: CHF 200/month',
+    'etwa 200 CHF pro Monat für jedes Kind',
+    'CHF 180/mois par enfant',
+    'Familienzulagen Schweiz: bis CHF 250/Monat pro Kind',
+  ])('intercetta «%s»', text => expect(hasStaleAllowance(text)).toBe(true));
+
+  it.each([
+    'Aumento salario: CHF 200/mese (CHF 2.400 annui)',
+    'pari a CHF 170–180/mese aggiuntivi oltre l’assegno familiare.',
+    'Buoni pasto esenti fino a CHF 180/mese in Svizzera.',
+    'una sola franchigia: 300 franchi l’anno.',
+    'Assegni familiari: CHF 215/mese × 2 figli = CHF 430/mese',
+    'un reddito di 80.000 CHF per figlio',
+  ])('lascia passare «%s»', text => expect(hasStaleAllowance(text)).toBe(false));
 });
 
 describe('preavviso: la scala dell’art. 335c CO', () => {
@@ -69,23 +99,44 @@ describe('articoli corretti', () => {
     for (const article of [resignation, notice]) expect(article).not.toMatch(invented);
   });
 
+  // CO art. 335: nessuna forma di legge. Art. 335c cpv. 2: accordo scritto, contratto normale o collettivo.
+  it.each(LOCALES)('%s: la forma scritta non è un obbligo di legge e il contratto normale è fra le deroghe', (locale) => {
+    const mandatory = /deve essere (?:scritta|comunicata per iscritto)|must be (?:in writing|communicated in writing)|muss schriftlich erfolgen|hat schriftlich zu erfolgen|doit être (?:écrite|communiquée par écrit)/i;
+    const standard = { it: /contratto normale/, en: /standard employment contract/, de: /Normalarbeitsvertrag/, fr: /contrat-type/ }[locale];
+    for (const id of ['frontaliere-disdetta-contratto-lavoro-dimissioni-termini', 'frontaliere-dimissioni-termine-preavviso']) {
+      const article = body('blog-body', locale, id);
+      expect(article, id).not.toMatch(mandatory);
+      expect(article, id).toMatch(standard);
+    }
+  });
+
+  it.each(LOCALES)('%s: nascita, niente consolato francese, tariffe o indirizzi senza fonte', (locale) => {
+    const article = body('blog-body-ch', locale, 'nascita-figlio-frontaliere-2026');
+    expect(article).not.toMatch(/consolato francese|French consulate|französischen Konsulat|consulat français/i);
+    expect(article).not.toMatch(/Bahnhofstrasse|Hôtel-de-Ville|CHF (?:100|80)\b|\b(?:100|80) CHF/);
+    expect(article).toContain('fedlex.admin.ch/eli/cc/2004/362/');
+    expect(article).toContain('esteri.it');
+  });
+
   // Tabella UFAS 2027: ZH 215 (fino a 12 anni) e 268, GE 311/411 e 415/515. Il minimo federale è 215.
   it.each(LOCALES)('%s: Zurigo e Ginevra non stanno sotto il minimo federale', (locale) => {
     const text = body('blog-body-ch', locale, 'nascita-figlio-frontaliere-2026').split('.body3')[0];
     const amounts = [...text.matchAll(/CHF (\d{3})\b|\b(\d{3})(?= (?:(?:et|und|and) \d{3} )?CHF)/g)].map(m => Number(m[1] ?? m[2]));
-    // 100 e 80 sono tasse consolari.
-    const allowances = amounts.filter(amount => amount !== 100);
-    expect(new Set(allowances)).toEqual(new Set([CHILD, TRAINING, 311, 411, 415, 515]));
+    expect(new Set(amounts)).toEqual(new Set([CHILD, TRAINING, 311, 411, 415, 515]));
   });
 
   it.each(LOCALES)('%s: in Ticino gli assegni sono 215 e 268 franchi', (locale) => {
     const wrong = /(?:CHF|francs suisses) ?(?:250|2000|400)\b|\b(?:250|2000|400) (?:CHF|francs suisses)/;
+    // Con un pagamento sospeso manca la differenza svizzera, non il totale degli assegni.
+    const totalAsLoss = /perdere fino a|perdite fino a|lose up to|losses of up to|CHF pro Monat verlieren|Verlusten von bis zu|perdre jusqu|pertes possibles jusqu/i;
     for (const id of ['assegni-familiari-frontalieri-ticino', 'formazione-riqualifica-frontaliere-figli']) {
       const article = body('blog-body', locale, id);
       expect(article, id).toMatch(/215/);
       expect(article, id).toMatch(/268/);
       expect(article, id).not.toMatch(wrong);
+      expect(hasStaleAllowance(article), id).toBe(false);
     }
+    expect(body('blog-body', locale, 'assegni-familiari-frontalieri-ticino')).not.toMatch(totalAsLoss);
     // Totali ricavati dal vecchio importo di 400 franchi: due figli 9.600 l'anno, tre figli 1.200 al mese.
     // Il separatore delle migliaia cambia con la lingua: in francese era «1 200».
     expect(body('blog-body', locale, 'assegni-familiari-frontalieri-ticino')).not.toMatch(/\b(?:9\W?600|1\W?200) CHF|CHF (?:9\W?600|1\W?200)\b/);
