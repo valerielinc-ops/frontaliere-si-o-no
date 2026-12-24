@@ -570,6 +570,10 @@ const MANAGED_CACHE_RULES = [
 ];
 
 const APEX_STALE_WINDOW_SECONDS = 86400;
+// Copy served while Cloudflare revalidates: TTL (300 s) plus this window stays
+// under one hour, so a republished page is never read older than that. The
+// error window above is untouched: an origin 5xx is still covered for a day.
+const APEX_REVALIDATE_WINDOW_SECONDS = 2700;
 
 // GitHub Pages sends `s-maxage`, which makes Cloudflare wait for a successful
 // origin revalidation before serving an expired copy. This response-cache
@@ -587,7 +591,7 @@ const MANAGED_RESPONSE_CACHE_RULES = [
     action_parameters: {
       's-maxage': { operation: 'remove', cloudflare_only: true },
       'stale-if-error': { operation: 'set', value: APEX_STALE_WINDOW_SECONDS, cloudflare_only: true },
-      'stale-while-revalidate': { operation: 'set', value: APEX_STALE_WINDOW_SECONDS, cloudflare_only: true },
+      'stale-while-revalidate': { operation: 'set', value: APEX_REVALIDATE_WINDOW_SECONDS, cloudflare_only: true },
     },
   },
 ];

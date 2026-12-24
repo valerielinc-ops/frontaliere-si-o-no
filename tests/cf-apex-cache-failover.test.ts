@@ -42,7 +42,7 @@ describe('apex HTML stale failover', () => {
       /'stale-if-error': \{ operation: 'set', value: APEX_STALE_WINDOW_SECONDS, cloudflare_only: true \}/,
     );
     expect(SETUP).toMatch(
-      /'stale-while-revalidate': \{ operation: 'set', value: APEX_STALE_WINDOW_SECONDS, cloudflare_only: true \}/,
+      /'stale-while-revalidate': \{ operation: 'set', value: APEX_REVALIDATE_WINDOW_SECONDS, cloudflare_only: true \}/,
     );
   });
 
@@ -66,5 +66,12 @@ describe('public-config edge failover', () => {
       /const PUBLIC_CONFIG_CACHE_ACTION_PARAMETERS = \{[\s\S]*edge_ttl: \{ mode: 'respect_origin' \},[\s\S]*browser_ttl: \{ mode: 'respect_origin' \}/,
     );
     expect(ruleBlock('public-config-cache')).not.toContain('mode: \'override_origin\'');
+  });
+
+  it('keeps a revalidating copy under one hour while errors stay covered for a day', () => {
+    const script = readFileSync(resolve(import.meta.dirname, '..', 'scripts/cf-locale-failover-setup.mjs'), 'utf8');
+    const seconds = (name: string) => Number(script.match(new RegExp(`const ${name} = (\\d+);`))?.[1]);
+    expect(seconds('APEX_REVALIDATE_WINDOW_SECONDS') + 300).toBeLessThanOrEqual(3600);
+    expect(seconds('APEX_STALE_WINDOW_SECONDS')).toBe(86400);
   });
 });
