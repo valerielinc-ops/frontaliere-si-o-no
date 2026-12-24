@@ -1,7 +1,7 @@
 {
   "key": "huber-suhner",
   "label": "Huber+Suhner AG",
-  "generatedAt": "2026-12-23T22:30:51.747Z",
+  "generatedAt": "2026-12-24T10:37:05.185Z",
   "total": 5,
   "discovered": 32,
   "parsed": 5,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 5,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 13285,
-  "avgDurationMs": 13285,
+  "unchangedCount": 5,
+  "durationMs": 14220,
+  "avgDurationMs": 14220,
   "durationHistory": [
-    13285
+    14220
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "huber-suhner-870176e735ad",
       "slug": "posto-di-apprendistato-come-operatore-trice-di-impianti-a-pfaffikon-zh-2027-huber-suhner-ag-pfaffikon",
@@ -37,7 +39,7 @@
       "url": "https://recruiting.hubersuhner.com/Vacancies/7312/Description/1",
       "source": "Huber+Suhner AG Dedicated Parser (Umantis @ recruiting.hubersuhner.com)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:30:42.379Z",
+      "crawledAt": "2026-12-24T10:36:55.021Z",
       "addressLocality": "Pfäffikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -64,7 +66,7 @@
       "salaryMax": 13200,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:30:42.379Z",
+      "validThrough": "2027-01-23T10:36:55.021Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -87,7 +89,7 @@
       "url": "https://recruiting.hubersuhner.com/Vacancies/7265/Description/1",
       "source": "Huber+Suhner AG Dedicated Parser (Umantis @ recruiting.hubersuhner.com)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:30:41.654Z",
+      "crawledAt": "2026-12-24T10:36:54.283Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -114,7 +116,7 @@
       "salaryMax": 16000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:30:41.654Z",
+      "validThrough": "2027-01-23T10:36:54.283Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -137,7 +139,7 @@
       "url": "https://recruiting.hubersuhner.com/Vacancies/7256/Description/1",
       "source": "Huber+Suhner AG Dedicated Parser (Umantis @ recruiting.hubersuhner.com)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:30:41.008Z",
+      "crawledAt": "2026-12-24T10:36:53.576Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -164,7 +166,7 @@
       "salaryMax": 13200,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:30:41.008Z",
+      "validThrough": "2027-01-23T10:36:53.576Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -187,7 +189,7 @@
       "url": "https://recruiting.hubersuhner.com/Vacancies/7251/Description/1",
       "source": "Huber+Suhner AG Dedicated Parser (Umantis @ recruiting.hubersuhner.com)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:30:40.301Z",
+      "crawledAt": "2026-12-24T10:36:52.858Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -214,7 +216,7 @@
       "salaryMax": 13200,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:30:40.301Z",
+      "validThrough": "2027-01-23T10:36:52.858Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -237,7 +239,7 @@
       "url": "https://recruiting.hubersuhner.com/Vacancies/6478/Description/1",
       "source": "Huber+Suhner AG Dedicated Parser (Umantis @ recruiting.hubersuhner.com)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:30:39.580Z",
+      "crawledAt": "2026-12-24T10:36:52.108Z",
       "addressLocality": "Herisau",
       "addressRegion": "AR",
       "addressCountry": "CH",
@@ -264,7 +266,7 @@
       "salaryMax": 16000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:30:39.580Z",
+      "validThrough": "2027-01-23T10:36:52.108Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -275,7 +277,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

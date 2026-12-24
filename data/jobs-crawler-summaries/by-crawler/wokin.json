@@ -1,7 +1,7 @@
 {
   "key": "wokin",
   "label": "WOKIN GmbH",
-  "generatedAt": "2026-12-23T22:32:01.286Z",
+  "generatedAt": "2026-12-24T10:38:16.640Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 3250,
-  "avgDurationMs": 3250,
+  "unchangedCount": 0,
+  "durationMs": 3191,
+  "avgDurationMs": 3191,
   "durationHistory": [
-    3250
+    3191
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "wokin-service-frauenfeld",
       "slug": "addetto-a-al-servizio-50-100-wokin-gmbh-frauenfeld",
@@ -45,7 +43,7 @@
       "applyUrl": "https://wokin.ch/stellen/",
       "source": "WOKIN Dedicated Parser (official Stellen and employer context)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:31:58.519Z",
+      "crawledAt": "2026-12-24T10:38:13.895Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
@@ -58,8 +56,8 @@
       "currency": "CHF",
       "featured": false,
       "firstSeenAt": "2026-10-15T21:30:25.183Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 63000,
+      "salaryMax": 102000,
       "salarySource": "estimated",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -76,7 +74,7 @@
         "checkedAt": "2026-11-09T15:43:22.005Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T22:31:58.519Z",
+      "validThrough": "2027-01-23T10:38:13.895Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -87,5 +85,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

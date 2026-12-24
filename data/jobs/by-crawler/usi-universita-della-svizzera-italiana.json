@@ -1,7 +1,7 @@
 {
   "crawlerKey": "usi-universita-della-svizzera-italiana",
-  "assembledAt": "2026-12-23T22:28:33.451Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:34:42.606Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "url": "https://content.usi.ch/sites/default/files/storage/attachments/hru/hru-docenza-diritto-tributario-2026.pdf",
@@ -38,7 +38,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-23T22:28:24.918Z",
+      "crawledAt": "2026-12-24T10:34:34.185Z",
       "source": "usi-drupal-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -72,8 +72,8 @@
         ]
       },
       "firstSeenAt": "2026-04-13T22:38:02.110Z",
-      "salaryMin": 49500,
-      "salaryMax": 75000,
+      "salaryMin": 54500,
+      "salaryMax": 87500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -81,8 +81,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 49500,
-          "maxValue": 75000,
+          "minValue": 54500,
+          "maxValue": 87500,
           "unitText": "YEAR"
         }
       },
@@ -91,7 +91,7 @@
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:28:24.918Z",
+      "validThrough": "2027-01-23T10:34:34.185Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "slugByLocale": {
         "it": "bando-di-concorso-per-una-docenza-a-contratto-in-pubblica-amministrazione-usi-lugano",
         "en": "call-for-tenders-for-a-contract-teaching-position-in-public-administration-usi-lugano",
-        "de": "wettbewerbsausschreibung-fur-eine-vertragslehre-in-der-offentlichen-verwaltung-usi-universita-della-svizzera-italiana-lu",
+        "de": "bekanntmachung-einer-ausschreibung-fur-eine-stelle-als-vertragsdozent-in-der-offentlichen-verwaltung-usi-lugano",
         "fr": "avis-de-concours-pour-une-formation-contractuelle-en-administration-publique-usi-lugano"
       },
       "department": "Facoltà di scienze economiche",
@@ -129,7 +129,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-23T22:28:24.978Z",
+      "crawledAt": "2026-12-24T10:34:34.248Z",
       "source": "usi-drupal-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -143,7 +143,7 @@
         "bando-di-concorso-per-una-docenza-a-contratto-in-pubblica-amministrazione-usi",
         "notice-of-competition-for-a-contract-teaching-position-in-public-administration-usi-lugano",
         "avis-de-concours-pour-un-poste-d-enseignant-contractuel-en-administration-publique-usi-lugano",
-        "bekanntmachung-einer-ausschreibung-fur-eine-stelle-als-vertragsdozent-in-der-offentlichen-verwaltung-usi-lugano"
+        "wettbewerbsausschreibung-fur-eine-vertragslehre-in-der-offentlichen-verwaltung-usi-universita-della-svizzera-italiana-lu"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -155,7 +155,7 @@
         ],
         "de": [
           "bando-di-concorso-per-una-docenza-a-contratto-in-pubblica-amministrazione-usi",
-          "bekanntmachung-einer-ausschreibung-fur-eine-stelle-als-vertragsdozent-in-der-offentlichen-verwaltung-usi-lugano"
+          "wettbewerbsausschreibung-fur-eine-vertragslehre-in-der-offentlichen-verwaltung-usi-universita-della-svizzera-italiana-lu"
         ],
         "fr": [
           "bando-di-concorso-per-una-docenza-a-contratto-in-pubblica-amministrazione-usi",
@@ -163,8 +163,8 @@
         ]
       },
       "firstSeenAt": "2026-04-13T22:38:02.110Z",
-      "salaryMin": 49500,
-      "salaryMax": 75000,
+      "salaryMin": 54500,
+      "salaryMax": 87500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -172,8 +172,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 49500,
-          "maxValue": 75000,
+          "minValue": 54500,
+          "maxValue": 87500,
           "unitText": "YEAR"
         }
       },
@@ -182,7 +182,7 @@
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T22:28:24.978Z",
+      "validThrough": "2027-01-23T10:34:34.248Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -208,19 +208,19 @@
         "de": "Ausschreibung für eine Stelle als Vertragsdozentin für Wirtschaftswissenschaften und Marktdesign",
         "fr": "Appel à candidatures pour un poste de chargé de cours contractuel en économie et conception de marché"
       },
-      "slug": "invito-a-presentare-candidature-per-una-posizione-di-docente-a-contratto-in-economia-e-pro",
+      "slug": "bando-di-selezione-per-un-posto-di-docente-a-contratto-in-economia-e-progettazione-del-mercato-usi-lugano",
       "slugByLocale": {
-        "it": "invito-a-presentare-candidature-per-una-posizione-di-docente-a-contratto-in-economia-e-pro",
+        "it": "bando-di-selezione-per-un-posto-di-docente-a-contratto-in-economia-e-progettazione-del-mercato-usi-lugano",
         "en": "call-for-applications-for-a-contract-lecturer-position-in-economics-and-market-design-usi-",
-        "de": "ausschreibung-fur-eine-lehrauftragsposition-im-bereich-volkswirtschaftslehre-und-marktdesign-usi-universita-della-svizze",
-        "fr": "appel-a-candidatures-pour-un-poste-de-conferencier-contractuel-en-economie-et-conception-d"
+        "de": "ausschreibung-fur-eine-stelle-als-vertragsdozentin-fur-wirtschaftswissenschaften-und-marktdesign-usi-lugano",
+        "fr": "appel-a-candidatures-pour-un-poste-de-charge-de-cours-contractuel-en-economie-et-conception-de-marche-usi-lugano"
       },
       "department": "Faculty of Economics",
       "category": "staff",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-23T22:28:25.025Z",
+      "crawledAt": "2026-12-24T10:34:34.287Z",
       "source": "usi-drupal-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -234,13 +234,13 @@
         "call-for-applications-for-a-contract-lecturer-position-in-economics-and-market-design-usi",
         "bando-di-selezione-per-un-posto-di-docente-a-contratto-in-economia-e-progettazione-del-mercato-usi-lugano",
         "invito-a-presentare-candidature-per-una-posizione-di-docente-a-contratto-in-economia-e-pro",
-        "ausschreibung-fur-eine-stelle-als-vertragsdozentin-fur-wirtschaftswissenschaften-und-marktdesign-usi-lugano",
-        "appel-a-candidatures-pour-un-poste-de-charge-de-cours-contractuel-en-economie-et-conception-de-marche-usi-lugano"
+        "ausschreibung-fur-eine-lehrauftragsposition-im-bereich-volkswirtschaftslehre-und-marktdesign-usi-universita-della-svizze",
+        "appel-a-candidatures-pour-un-poste-de-conferencier-contractuel-en-economie-et-conception-d"
       ],
       "previousSlugsByLocale": {
         "it": [
           "call-for-applications-for-a-contract-lecturer-position-in-economics-and-market-design-usi",
-          "bando-di-selezione-per-un-posto-di-docente-a-contratto-in-economia-e-progettazione-del-mercato-usi-lugano"
+          "invito-a-presentare-candidature-per-una-posizione-di-docente-a-contratto-in-economia-e-pro"
         ],
         "en": [
           "call-for-applications-for-a-contract-lecturer-position-in-economics-and-market-design-usi",
@@ -251,18 +251,18 @@
           "call-for-applications-for-a-contract-lecturer-position-in-economics-and-market-design-usi",
           "bando-di-selezione-per-un-posto-di-docente-a-contratto-in-economia-e-progettazione-del-mercato-usi-lugano",
           "invito-a-presentare-candidature-per-una-posizione-di-docente-a-contratto-in-economia-e-pro",
-          "ausschreibung-fur-eine-stelle-als-vertragsdozentin-fur-wirtschaftswissenschaften-und-marktdesign-usi-lugano"
+          "ausschreibung-fur-eine-lehrauftragsposition-im-bereich-volkswirtschaftslehre-und-marktdesign-usi-universita-della-svizze"
         ],
         "fr": [
           "call-for-applications-for-a-contract-lecturer-position-in-economics-and-market-design-usi",
           "bando-di-selezione-per-un-posto-di-docente-a-contratto-in-economia-e-progettazione-del-mercato-usi-lugano",
           "invito-a-presentare-candidature-per-una-posizione-di-docente-a-contratto-in-economia-e-pro",
-          "appel-a-candidatures-pour-un-poste-de-charge-de-cours-contractuel-en-economie-et-conception-de-marche-usi-lugano"
+          "appel-a-candidatures-pour-un-poste-de-conferencier-contractuel-en-economie-et-conception-d"
         ]
       },
       "firstSeenAt": "2026-12-15T13:51:17.825Z",
-      "salaryMin": 49500,
-      "salaryMax": 75000,
+      "salaryMin": 54500,
+      "salaryMax": 87500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -270,8 +270,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 49500,
-          "maxValue": 75000,
+          "minValue": 54500,
+          "maxValue": 87500,
           "unitText": "YEAR"
         }
       },
@@ -280,7 +280,7 @@
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:28:25.025Z",
+      "validThrough": "2027-03-16T10:34:34.287Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -318,7 +318,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-23T22:28:25.125Z",
+      "crawledAt": "2026-12-24T10:34:34.369Z",
       "source": "usi-drupal-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "ENTRY",
@@ -343,8 +343,8 @@
         ]
       },
       "firstSeenAt": "2026-12-15T13:51:17.941Z",
-      "salaryMin": 49500,
-      "salaryMax": 75000,
+      "salaryMin": 54500,
+      "salaryMax": 87500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -352,8 +352,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 49500,
-          "maxValue": 75000,
+          "minValue": 54500,
+          "maxValue": 87500,
           "unitText": "YEAR"
         }
       },
@@ -362,7 +362,7 @@
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:28:25.125Z",
+      "validThrough": "2027-03-16T10:34:34.369Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -400,7 +400,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-23T22:28:25.228Z",
+      "crawledAt": "2026-12-24T10:34:34.462Z",
       "source": "usi-drupal-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -425,8 +425,8 @@
         ]
       },
       "firstSeenAt": "2026-12-15T13:51:18.126Z",
-      "salaryMin": 49500,
-      "salaryMax": 75000,
+      "salaryMin": 54500,
+      "salaryMax": 87500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -434,8 +434,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 49500,
-          "maxValue": 75000,
+          "minValue": 54500,
+          "maxValue": 87500,
           "unitText": "YEAR"
         }
       },
@@ -444,7 +444,7 @@
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:28:25.228Z",
+      "validThrough": "2027-03-16T10:34:34.462Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -482,7 +482,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-23T22:28:25.303Z",
+      "crawledAt": "2026-12-24T10:34:34.528Z",
       "source": "usi-drupal-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -511,8 +511,8 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-23T13:03:20.959Z",
-      "salaryMin": 49500,
-      "salaryMax": 75000,
+      "salaryMin": 54500,
+      "salaryMax": 87500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -520,8 +520,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 49500,
-          "maxValue": 75000,
+          "minValue": 54500,
+          "maxValue": 87500,
           "unitText": "YEAR"
         }
       },
@@ -530,7 +530,7 @@
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T22:28:25.303Z",
+      "validThrough": "2027-03-24T10:34:34.528Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -568,7 +568,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-23T22:28:25.366Z",
+      "crawledAt": "2026-12-24T10:34:34.588Z",
       "source": "usi-drupal-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "",
@@ -593,8 +593,8 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:41:10.935Z",
-      "salaryMin": 41600,
-      "salaryMax": 63000,
+      "salaryMin": 42000,
+      "salaryMax": 67500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -602,8 +602,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 41600,
-          "maxValue": 63000,
+          "minValue": 42000,
+          "maxValue": 67500,
           "unitText": "YEAR"
         }
       },
@@ -612,7 +612,7 @@
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T22:28:25.366Z",
+      "validThrough": "2027-03-19T10:34:34.588Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -650,7 +650,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-23T22:28:25.434Z",
+      "crawledAt": "2026-12-24T10:34:34.657Z",
       "source": "usi-drupal-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "ENTRY",
@@ -675,8 +675,8 @@
         ]
       },
       "firstSeenAt": "2026-12-15T13:51:18.222Z",
-      "salaryMin": 49500,
-      "salaryMax": 75000,
+      "salaryMin": 54500,
+      "salaryMax": 87500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -684,8 +684,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 49500,
-          "maxValue": 75000,
+          "minValue": 54500,
+          "maxValue": 87500,
           "unitText": "YEAR"
         }
       },
@@ -694,7 +694,7 @@
       "addressLocality": "Lugano",
       "addressRegion": "TI",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:28:25.434Z",
+      "validThrough": "2027-03-16T10:34:34.657Z",
       "validThroughSource": "last-observed-window"
     }
   ]
