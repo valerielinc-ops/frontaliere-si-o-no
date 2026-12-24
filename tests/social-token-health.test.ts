@@ -47,6 +47,20 @@ function mockApi(overrides: Record<string, () => Response> = {}) {
 }
 
 describe('controllo social token', () => {
+  it('senza il secret dedicato controlla Facebook col token di Pagina', async () => {
+    const api = mockApi();
+    const seen: string[] = [];
+    const fetchImpl = vi.fn<typeof fetch>(async (input, options) => {
+      if (new URL(String(input)).hostname !== 'graph.facebook.com') return api(input, options);
+      seen.push(new Headers(options?.headers).get('Authorization') ?? '');
+      return Response.json({ data: { profile_id: 'page', expires_at: 0, is_valid: true } });
+    });
+    const { SOCIAL_TOKEN_HEALTH_FACEBOOK_DEBUG_TOKEN: _omit, ...withoutDebug } = env;
+    const health = await collectTokenHealth({ env: withoutDebug, now, fetchImpl });
+    expect(health.Facebook).toBe('ok');
+    expect(seen).toEqual(['Bearer fb-token']);
+  });
+
   it('riconosce quattro canali confermati e restituisce solo stati chiusi', async () => {
     const fetchImpl = mockApi();
     await expect(collectTokenHealth({ env, now, fetchImpl })).resolves.toEqual({
@@ -57,7 +71,7 @@ describe('controllo social token', () => {
 
   it('non prova a leggere credenziali o fornitori mancanti', async () => {
     const fetchImpl = vi.fn<typeof fetch>();
-    await expect(collectTokenHealth({ env: { FB_PAGE_ID: 'page', FB_PAGE_ACCESS_TOKEN: 'fb-token' }, now, fetchImpl })).resolves.toEqual({
+    await expect(collectTokenHealth({ env: { FB_PAGE_ID: 'page' }, now, fetchImpl })).resolves.toEqual({
       Facebook: 'missing-config', LinkedIn: 'missing-config', Threads: 'missing-config', YouTube: 'missing-config',
     });
     expect(fetchImpl).not.toHaveBeenCalled();
