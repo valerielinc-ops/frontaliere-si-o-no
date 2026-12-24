@@ -823,17 +823,23 @@ describe('runHreflangIndexManifest is byte-identical to the two-pass reference',
     expect(snapshot(dist)).toEqual(before);
   });
 
-  it('scan workers read every directory of sections large enough to cut a batch short', async () => {
+  it('scan workers read every directory of sections larger than one chunk', async () => {
     const dist = path.join(tmp, 'dist');
     emitEquivalenceCorpus(dist);
-    const PER_SECTION = 4_200; // above SCAN_BATCH_FOUND_DIRS
+    const PER_SECTION = 4_200; // above SCAN_CHUNK_ENTRIES
     for (const section of ['large-a', 'large-b']) {
       for (let i = 0; i < PER_SECTION; i++) write(dist, `/${section}/${i}/`, page(`/${section}/${i}/`, null));
     }
+    // Flat pages in one directory cross the chunk size too.
+    for (let i = 0; i < PER_SECTION; i++) fs.writeFileSync(path.join(dist, 'large-a', `flat-${i}.html`), page(`/large-a/flat-${i}/`, null));
+    // A symlinked directory is not walked, so it does not shadow its flat page.
+    fs.symlinkSync(path.join(dist, 'twin'), path.join(dist, 'linked'));
+    fs.writeFileSync(path.join(dist, 'linked.html'), page('/linked', null, { canonical: '/linked' }));
     const single = await prepass(dist, 'm0', ['it'], 0);
     const scanned = await prepass(dist, 'm3', ['it'], 3);
-    expect(single.summary.pagesScanned).toBeGreaterThan(2 * PER_SECTION);
+    expect(single.summary.pagesScanned).toBeGreaterThan(3 * PER_SECTION);
     expect(scanned.summary.pagesScanned).toBe(single.summary.pagesScanned);
+    expect(JSON.parse(single.manifests[0]).entries).toHaveProperty('/linked');
     expect(scanned.manifests).toEqual(single.manifests);
     expect(scanned.records).toEqual(single.records);
   }, 60_000);
