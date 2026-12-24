@@ -764,7 +764,9 @@ describe('automatic section tree fan-out policy', () => {
     expect(fastWorkflow).toContain('deploy-rearm-request.mjs');
     expect(fastWorkflow).toContain('--reason section-tree-layout-preflight-required');
     expect(fastWorkflow).toContain("if: always() && steps.fast-publish.outcome == 'failure'");
-    expect(fastWorkflow).not.toContain('gh workflow run');
+    // The recovery never dispatches a deploy. The only dispatch of the lane is
+    // its own next run (job `relaunch`).
+    expect(fastWorkflow.match(/gh workflow run \S+/gu)).toEqual(['gh workflow run jobs-fast-publish.yml']);
   });
 
   it('Worker layout cache holds for five minutes, keeps the last good value on failure, then falls back to the static floor', async () => {

@@ -20,6 +20,12 @@ import {
   recordFastPublishAdoptionMisses,
 } from "../scripts/lib/jobs-fast-publish-state.mjs";
 import { isSameFastJobPage } from "../scripts/publish-jobs-fast.mjs";
+import {
+  AGENT_SEARCH_HEAD_HTML,
+  articlesApiBaseScriptTag,
+  isAgentSearchMetaActive,
+  isArticlesApiBaseInjectionActive,
+} from "../infra/cloudflare-worker/locale-router.js";
 
 class FakeSnapshot {
   exists: boolean;
@@ -288,11 +294,20 @@ describe("the page comparison is the one of the dry-run parity check", () => {
   const head = "<html><head><title>Offerta</title></head>";
   const page = (body: string) => `${head}<body>${body}</body></html>`;
 
-  it("ignores the lane generation marker on the live page and nothing else", () => {
+  /** The page as the Worker serves it: its head additions on top of the rendered file. */
+  const served = (html: string) => {
+    const withApi = isArticlesApiBaseInjectionActive()
+      ? html.replace("<head>", `<head>${articlesApiBaseScriptTag()}`)
+      : html;
+    return isAgentSearchMetaActive() ? withApi.replace("</head>", `${AGENT_SEARCH_HEAD_HTML}</head>`) : withApi;
+  };
+
+  it("ignores the edge additions and the lane generation marker, and nothing else", () => {
     const rendered = page("<p>Stipendio 60'000 (stima)</p>");
-    expect(isSameFastJobPage(rendered, rendered, [])).toBe(true);
-    const stamped = rendered.replace("</head>", `<meta name="jobs-fast-generation" content="${"a".repeat(64)}"></head>`);
+    const live = served(rendered);
+    expect(isSameFastJobPage(live, rendered, [])).toBe(true);
+    const stamped = live.replace("</head>", `<meta name="jobs-fast-generation" content="${"a".repeat(64)}"></head>`);
     expect(isSameFastJobPage(stamped, rendered, [])).toBe(true);
-    expect(isSameFastJobPage(page("<p>Stipendio 60'000</p>"), rendered, [])).toBe(false);
+    expect(isSameFastJobPage(served(page("<p>Stipendio 60'000</p>")), rendered, [])).toBe(false);
   });
 });
