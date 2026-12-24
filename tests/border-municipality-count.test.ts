@@ -15,6 +15,8 @@ import it_ from '../services/locales/it-core';
 import itGuide from '../services/locales/it-guide';
 import { FAQ_TRANSLATIONS, getFaqTranslation } from '../services/seo/faq-translations';
 import SEO_PAGES_METADATA from '../services/seo/seo-pages';
+import { PROVINCE_NAMES } from '../services/provinceList';
+import { emitStaticPages } from './utils/emitStaticPages';
 
 const COUNT = String(MUNICIPALITIES.length);
 
@@ -38,6 +40,30 @@ describe('numero dei comuni di frontiera', () => {
     }
     const list = page.structuredData.find((node) => node['@type'] === 'ItemList');
     expect(list?.numberOfItems).toBe(MUNICIPALITIES.length);
+  });
+
+  // L'elenco strutturato citava «Chiasso (confine)», città svizzera, e «Ponte Tresa», che in
+  // Italia si chiama Lavena Ponte Tresa: nessuno dei due è fra i comuni dell'elenco ufficiale.
+  it('nelle quattro lingue l’elenco strutturato cita i comuni più popolosi del dataset', async () => {
+    const routes = {
+      it: '/vivere-in-ticino/comuni-di-frontiera/',
+      en: '/en/living-in-ticino/border-municipalities/',
+      de: '/de/leben-im-tessin/grenzgemeinden/',
+      fr: '/fr/vivre-au-tessin/communes-frontiere/',
+    };
+    const expected = [...MUNICIPALITIES]
+      .sort((a, b) => b.population - a.population)
+      .slice(0, 5)
+      .map((m, index) => ({ position: index + 1, name: m.name, province: PROVINCE_NAMES[m.province] }));
+    type ListNode = { '@type': string; itemListElement: { position: number; item: { '@type': string; name: string; containedInPlace: { name: string } } }[] };
+    const pages = await emitStaticPages(routes.it, Object.values(routes));
+    for (const [locale, route] of Object.entries(routes)) {
+      const nodes = [...pages[route].matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
+        .flatMap(([, json]) => { const parsed = JSON.parse(json); return (parsed['@graph'] ?? [parsed].flat()) as ListNode[]; });
+      const cities = nodes.filter((node) => node['@type'] === 'ItemList' && node.itemListElement[0]?.item?.['@type'] === 'City');
+      expect(cities, locale).toHaveLength(1);
+      expect(cities[0].itemListElement.map(({ position, item }) => ({ position, name: item.name, province: item.containedInPlace.name })), locale).toEqual(expected);
+    }
   });
 
   it.each(Object.entries({ it: it_, en, de, fr }))('%s: la descrizione prende il numero dal parametro', (_locale, core) => {

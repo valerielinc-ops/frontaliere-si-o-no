@@ -2084,11 +2084,11 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "description": "Comuni italiani dell’elenco ufficiale dei comuni di frontiera: territorio in tutto o in parte entro 20 km dal confine con Ticino, Grigioni o Vallese",
  "numberOfItems": BORDER_MUNICIPALITY_COUNT,
  "itemListElement": [
- { "@type": "ListItem", "position": 1, "item": { "@type": "City", "name": "Chiasso (confine)", "containedInPlace": { "@type": "AdministrativeArea", "name": "Como" } } },
- { "@type": "ListItem", "position": 2, "item": { "@type": "City", "name": "Ponte Tresa", "containedInPlace": { "@type": "AdministrativeArea", "name": "Varese" } } },
- { "@type": "ListItem", "position": 3, "item": { "@type": "City", "name": "Lavena Ponte Tresa", "containedInPlace": { "@type": "AdministrativeArea", "name": "Varese" } } },
- { "@type": "ListItem", "position": 4, "item": { "@type": "City", "name": "Campione d'Italia", "containedInPlace": { "@type": "AdministrativeArea", "name": "Como" } } },
- { "@type": "ListItem", "position": 5, "item": { "@type": "City", "name": "Luino", "containedInPlace": { "@type": "AdministrativeArea", "name": "Varese" } } }
+ { "@type": "ListItem", "position": 1, "item": { "@type": "City", "name": "Como", "containedInPlace": { "@type": "AdministrativeArea", "name": "Como" } } },
+ { "@type": "ListItem", "position": 2, "item": { "@type": "City", "name": "Varese", "containedInPlace": { "@type": "AdministrativeArea", "name": "Varese" } } },
+ { "@type": "ListItem", "position": 3, "item": { "@type": "City", "name": "Gallarate", "containedInPlace": { "@type": "AdministrativeArea", "name": "Varese" } } },
+ { "@type": "ListItem", "position": 4, "item": { "@type": "City", "name": "Cantù", "containedInPlace": { "@type": "AdministrativeArea", "name": "Como" } } },
+ { "@type": "ListItem", "position": 5, "item": { "@type": "City", "name": "Saronno", "containedInPlace": { "@type": "AdministrativeArea", "name": "Varese" } } }
  ]
  }
  ]
