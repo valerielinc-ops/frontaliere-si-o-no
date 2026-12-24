@@ -61,6 +61,16 @@
       "sourceType": "official",
       "fields": ["phone"],
       "status": "active"
+    },
+    {
+      "id": "turuani-branch-website",
+      "pharmacyId": "it-msal-2192",
+      "kind": "html",
+      "url": "https://www.farmaciaturuani.it/",
+      "label": "Farmacia Turuani — sito della sede",
+      "sourceType": "pharmacy",
+      "fields": ["phone"],
+      "status": "active"
     }
   ],
   "providers": {
