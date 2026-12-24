@@ -1,7 +1,7 @@
 {
   "crawlerKey": "swisscom-sede-ticino",
-  "assembledAt": "2026-12-24T11:17:45.812Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-24T22:51:19.425Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
       "url": "https://swisscom.wd103.myworkdayjobs.com/it-IT/SwisscomExternalCareers/job/Zurich/Senior-SAP-Technology-Consultant_R-0005423-1",
@@ -39,7 +39,7 @@
       "datePosted": "2026-06-02",
       "postedDate": "2026-06-02",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-24T11:17:37.069Z",
+      "crawledAt": "2026-12-24T22:51:09.139Z",
       "source": "swisscom-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "SENIOR",
@@ -93,7 +93,7 @@
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:17:37.069Z",
+      "validThrough": "2027-01-23T22:51:09.139Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -132,7 +132,7 @@
       "datePosted": "2026-07-29",
       "postedDate": "2026-07-29",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-24T11:17:36.853Z",
+      "crawledAt": "2026-12-24T22:51:08.914Z",
       "source": "swisscom-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "SENIOR",
@@ -187,7 +187,7 @@
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:17:36.853Z",
+      "validThrough": "2027-01-23T22:51:08.914Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -226,7 +226,7 @@
       "datePosted": "2026-09-03",
       "postedDate": "2026-09-03",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-24T11:17:36.639Z",
+      "crawledAt": "2026-12-24T22:51:08.694Z",
       "source": "swisscom-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -276,7 +276,7 @@
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:17:36.639Z",
+      "validThrough": "2027-01-23T22:51:08.694Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -315,7 +315,7 @@
       "datePosted": "2026-09-26",
       "postedDate": "2026-09-26",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-24T11:17:36.423Z",
+      "crawledAt": "2026-12-24T22:51:08.478Z",
       "source": "swisscom-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -362,7 +362,7 @@
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:17:36.423Z",
+      "validThrough": "2027-01-23T22:51:08.478Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -401,7 +401,7 @@
       "datePosted": "2026-10-21",
       "postedDate": "2026-10-21",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-24T11:17:36.206Z",
+      "crawledAt": "2026-12-24T22:51:08.250Z",
       "source": "swisscom-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -446,7 +446,7 @@
       "postalCode": "6003",
       "streetAddress": "Lucerne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:17:36.206Z",
+      "validThrough": "2027-01-23T22:51:08.250Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -485,7 +485,7 @@
       "datePosted": "2026-10-23",
       "postedDate": "2026-10-23",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-24T11:17:35.991Z",
+      "crawledAt": "2026-12-24T22:51:08.033Z",
       "source": "swisscom-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -530,7 +530,7 @@
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:17:35.991Z",
+      "validThrough": "2027-01-23T22:51:08.033Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -569,7 +569,7 @@
       "datePosted": "2026-11-18",
       "postedDate": "2026-11-18",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-24T11:17:35.775Z",
+      "crawledAt": "2026-12-24T22:51:07.810Z",
       "source": "swisscom-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -581,6 +581,10 @@
       "sourceLang": "de",
       "jobReqId": "R-0006979",
       "id": "swisscom-sede-ticino-6ab7c7379075",
+      "previousSlugs": [
+        "specialised-sales-cyber-security-swisscom-zurich-drxanm",
+        "technical-sales-cyber-security-swisscom-zurich-drxanm"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "specialised-sales-cyber-security-swisscom-zurich-drxanm",
@@ -597,10 +601,6 @@
           "technical-sales-cyber-security-swisscom-zurich-drxanm"
         ]
       },
-      "previousSlugs": [
-        "specialised-sales-cyber-security-swisscom-zurich-drxanm",
-        "technical-sales-cyber-security-swisscom-zurich-drxanm"
-      ],
       "firstSeenAt": "2026-11-18T21:28:52.650Z",
       "salaryMin": 94000,
       "salaryMax": 162500,
@@ -620,7 +620,7 @@
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T11:17:35.775Z",
+      "validThrough": "2027-02-16T22:51:07.810Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -659,7 +659,7 @@
       "datePosted": "2026-08-23",
       "postedDate": "2026-08-23",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-24T11:17:35.551Z",
+      "crawledAt": "2026-12-24T22:51:07.572Z",
       "source": "swisscom-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "SENIOR",
@@ -671,6 +671,10 @@
       "sourceLang": "de",
       "jobReqId": "R-0006312",
       "id": "swisscom-sede-ticino-d750126ae7c1",
+      "previousSlugs": [
+        "modern-workplace-engineer-swisscom-zurich-qs9yfp",
+        "senior-modern-workplace-engineer-swisscom-zurich-qs9yfp"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "modern-workplace-engineer-swisscom-zurich-qs9yfp",
@@ -689,10 +693,6 @@
           "senior-modern-workplace-engineer-swisscom-zurich-qs9yfp"
         ]
       },
-      "previousSlugs": [
-        "modern-workplace-engineer-swisscom-zurich-qs9yfp",
-        "senior-modern-workplace-engineer-swisscom-zurich-qs9yfp"
-      ],
       "firstSeenAt": "2026-08-23T21:45:55.333Z",
       "salaryMin": 121500,
       "salaryMax": 209500,
@@ -712,7 +712,7 @@
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:17:35.551Z",
+      "validThrough": "2027-01-23T22:51:07.572Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -751,7 +751,7 @@
       "datePosted": "2026-12-01",
       "postedDate": "2026-12-01",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-24T11:17:35.331Z",
+      "crawledAt": "2026-12-24T22:51:07.345Z",
       "source": "swisscom-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -796,7 +796,7 @@
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T11:17:35.331Z",
+      "validThrough": "2027-03-01T22:51:07.345Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -835,7 +835,7 @@
       "datePosted": "2026-10-25",
       "postedDate": "2026-10-25",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-24T11:17:35.104Z",
+      "crawledAt": "2026-12-24T22:51:07.096Z",
       "source": "swisscom-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "SENIOR",
@@ -847,6 +847,9 @@
       "sourceLang": "de",
       "jobReqId": "R-0006822",
       "id": "swisscom-sede-ticino-1f18127e0727",
+      "previousSlugs": [
+        "technical-lead-for-iot-gateway-as-a-service-swisscom-zurich-drxbit"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "technical-lead-for-iot-gateway-as-a-service-swisscom-zurich-drxbit"
@@ -855,9 +858,6 @@
           "technical-lead-for-iot-gateway-as-a-service-swisscom-zurich-drxbit"
         ]
       },
-      "previousSlugs": [
-        "technical-lead-for-iot-gateway-as-a-service-swisscom-zurich-drxbit"
-      ],
       "firstSeenAt": "2026-10-25T09:28:39.465Z",
       "salaryMin": 138000,
       "salaryMax": 202000,
@@ -877,7 +877,7 @@
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:17:35.104Z",
+      "validThrough": "2027-01-23T22:51:07.096Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -916,7 +916,7 @@
       "datePosted": "2026-11-20",
       "postedDate": "2026-11-20",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-24T11:17:34.884Z",
+      "crawledAt": "2026-12-24T22:51:06.866Z",
       "source": "swisscom-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -961,7 +961,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva (Genève)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T11:17:34.884Z",
+      "validThrough": "2027-02-18T22:51:06.866Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1000,7 +1000,7 @@
       "datePosted": "2026-12-18",
       "postedDate": "2026-12-18",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-24T11:17:34.666Z",
+      "crawledAt": "2026-12-24T22:51:06.643Z",
       "source": "swisscom-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -1045,7 +1045,7 @@
       "postalCode": "2502",
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T11:17:34.666Z",
+      "validThrough": "2027-03-18T22:51:06.643Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1084,7 +1084,7 @@
       "datePosted": "2026-12-18",
       "postedDate": "2026-12-18",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-24T11:17:34.449Z",
+      "crawledAt": "2026-12-24T22:51:06.416Z",
       "source": "swisscom-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -1136,7 +1136,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva (Genève)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T11:17:34.449Z",
+      "validThrough": "2027-03-18T22:51:06.416Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1175,7 +1175,7 @@
       "datePosted": "2026-12-18",
       "postedDate": "2026-12-18",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-24T11:17:34.232Z",
+      "crawledAt": "2026-12-24T22:51:06.186Z",
       "source": "swisscom-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -1217,7 +1217,7 @@
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T11:17:34.232Z",
+      "validThrough": "2027-03-18T22:51:06.186Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1256,7 +1256,7 @@
       "datePosted": "2026-12-22",
       "postedDate": "2026-12-22",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-24T11:17:34.015Z",
+      "crawledAt": "2026-12-24T22:51:05.967Z",
       "source": "swisscom-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "SENIOR",
@@ -1301,7 +1301,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T11:17:34.015Z",
+      "validThrough": "2027-03-22T22:51:05.967Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1340,7 +1340,7 @@
       "datePosted": "2026-12-23",
       "postedDate": "2026-12-23",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-24T11:17:33.793Z",
+      "crawledAt": "2026-12-24T22:51:05.736Z",
       "source": "swisscom-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -1352,6 +1352,9 @@
       "sourceLang": "de",
       "jobReqId": "R-0006394",
       "id": "swisscom-sede-ticino-55967c3c41bf",
+      "previousSlugs": [
+        "full-stack-developer-swisscom-bern-qs4t23"
+      ],
       "previousSlugsByLocale": {
         "de": [
           "full-stack-developer-swisscom-bern-qs4t23"
@@ -1360,11 +1363,8 @@
           "full-stack-developer-swisscom-bern-qs4t23"
         ]
       },
-      "previousSlugs": [
-        "full-stack-developer-swisscom-bern-qs4t23"
-      ],
-      "firstSeenAt": "2026-10-01T21:24:18.263Z",
       "needsRetranslation": true,
+      "firstSeenAt": "2026-10-01T21:24:18.263Z",
       "salaryMin": 87500,
       "salaryMax": 151000,
       "currency": "CHF",
@@ -1383,74 +1383,62 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T11:17:33.793Z",
+      "validThrough": "2027-03-23T22:51:05.736Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "url": "https://swisscom.wd103.myworkdayjobs.com/it-IT/SwisscomExternalCareers/job/Zurich/DevOps-Engineer-Kubernetes---Managed-Services_R-0006090-1",
-      "applyUrl": "https://swisscom.wd103.myworkdayjobs.com/it-IT/SwisscomExternalCareers/job/Zurich/DevOps-Engineer-Kubernetes---Managed-Services_R-0006090-1",
-      "title": "DevOps Engineer Kubernetes & Managed Services",
+      "url": "https://swisscom.wd103.myworkdayjobs.com/it-IT/SwisscomExternalCareers/job/Geneva-Genve/ICT-Supporter_R-0007384",
+      "applyUrl": "https://swisscom.wd103.myworkdayjobs.com/it-IT/SwisscomExternalCareers/job/Geneva-Genve/ICT-Supporter_R-0007384",
+      "title": "ICT Supporter",
       "company": "Swisscom",
       "companyKey": "swisscom-sede-ticino",
-      "location": "Zurich",
-      "addressLocality": "Zurich",
-      "canton": "ZH",
+      "location": "Geneva (Genève)",
+      "addressLocality": "Geneva (Genève)",
+      "canton": "GE",
       "country": "CH",
-      "description": "# DevOps Engineer Kubernetes & Managed Services\n\n## Your future starts here\nIn unserem agilen DevOps-Team entwickelst und betreibst du für unsere B2B-Kundschaft eine moderne Kubernetes-basierte Plattform sowie darauf laufende resiliente Services wie MongoDB, PostgreSQL und Kafka. Du übernimmst Verantwortung für den Aufbau, den Lifecycle und den zuverlässigen Betrieb dieser Plattform und ihrer Services. Dabei setzt du auf Automatisierung, GitOps und Tools aus der CNCF-Landschaft. Mit deiner Leidenschaft für Container-Technologien und deiner Freude an der Zusammenarbeit mit unseren Kunden bringst du Swisscom und unsere B2B-Services auf das nächste Level.\nHighlights\n- Aufbau, Betrieb und kontinuierliche Weiterentwicklung unserer Kubernetes-Plattform und der darauf angebotenen Managed Services\n- Sicherstellung von Hochverfügbarkeit, Skalierbarkeit und Ausfallsicherheit durch robuste Architektur und Automatisierung\n- Nutzung der Swisscom Private Cloud sowie Public Clouds zur Bereitstellung der Plattform und Services\n- Verwendung und Verwaltung von CNCF-Tools für Logging, Monitoring, Backup, RBAC, Security und andere Infrastrukturkomponenten\n\nDeine Skills\n- Sehr gute Kenntnisse in Kubernetes (CKA oder CKAD von Vorteil) und mit Tools wie Prometheus, Grafana, ArgoCD, Velero, Cilium, Kyverno\n- Erfahrung im Aufbau und Betrieb containerbasierter Plattformen und Services\n- Wissen in mindestens einer der Technologien: Golang, MongoDB, PostgreSQL oder Kafka von Vorteil\n- Eigenverantwortliches Arbeiten, Teamfähigkeit, Flexibilität und gutes Verständnis agiler und leaner Arbeitsweisen\n- Bereitschaft zu Pikett-Dienst und Wohnsitz in der Schweiz ist für dich selbstverständlich\n\nBei uns hast du die Möglichkeit, im Office in Zürich und bis zu drei Tage pro Woche im Homeoffice zu arbeiten. Dabei kommst du mit agilen Arbeitsmethoden und den neuesten Technologien in Kontakt. Als Mitarbeitende*r von Swisscom kannst du dich auf eine Vielzahl von attraktiven Leistungen freuen, die deine Arbeitserfahrung bereichern werden. Dazu gehören ein angenehmes Arbeitsumfeld, finanzielle Vorteile und spannende Möglichkeiten zur beruflichen Weiterentwicklung. Benefits.\n\n## Is it a match? Apply now.\n\n## Discover your possibilities\n\n## Any questions?\nHere you'll find answers to the most important and frequently asked questions.\nTo all recruitment agencies: Swisscom does not accept agency CVs. Please do not forward CVs to our job's alias, Swisscom employees or any other organisation location. Swisscom is not responsible for any fees related to unsolicited CVs.\n\n## Contact person\n\n## Your homebase",
+      "description": "# ICT Supporter\n\n## Your future starts here\nIn this role, you take care of IT support in the workplace area, especially in the Citrix and Windows environment. With your commitment and expertise, you impress our customers through smooth IT operations and effective troubleshooting. Your tasks include a wide range of installation, move and change activities, solving software and hardware problems and providing dedicated support to VIP customers. Our team values initiative and open exchange, and you contribute your ideas to improve our processes.\n- Resolving malfunctions in the Citrix and Windows environment and helping with complex support requests\n- Handling installations, moves and changes while ensuring operational continuity\n- Giving high priority to VIP customers, including customer visits across Switzerland\n- Taking an active part in workplace projects that improve our IT infrastructure\n\n## Your skills\n- Degree (EFZ) in IT or equivalent professional experience with Citrix Virtual Apps and Desktops\n- Several years of experience in workplace support, including hardware and software troubleshooting, ideally with ITIL Foundation certification\n- In-depth knowledge of Windows 10/11 and the Microsoft 365 environment\n- Experience with complex workplace infrastructures\n- Communicative and service-minded, with proven skills in VIP support\n- Motivated and proactive, with a willingness to adapt to new technologies\n- Driving licence for customer visits across Switzerland\n- Very good German\n\nYou will come into contact with agile working methods and the latest technologies. We offer flexible working hours to meet your personal needs. As a Swisscom employee, you can look forward to a variety of attractive benefits that will enrich your work experience. These include a pleasant working environment, financial benefits and exciting opportunities for professional development. Discover your Benefits.\n\n## Is it a match? Apply now.\n\n## Discover your possibilities\n\n## Any questions?\nHere you'll find answers to the most important and frequently asked questions.\nTo all recruitment agencies: Swisscom does not accept agency CVs. Please do not forward CVs to our job's alias, Swisscom employees or any other organisation location. Swisscom is not responsible for any fees related to unsolicited CVs.\n\n## Contact person\n\n## Your homebase",
       "descriptionByLocale": {
-        "it": "Ingegnere DevOps Kubernetes e servizi gestiti\n\nIl tuo futuro inizia qui\nNel nostro agile team DevOps, svilupperai e gestirai una moderna piattaforma basata su Kubernetes per i nostri clienti B2B, nonché servizi resilienti come MongoDB, PostgreSQL e Kafka. Ti assumi la responsabilità della struttura, del ciclo di vita e del funzionamento affidabile di questa piattaforma e dei suoi servizi. Ti affidi all'automazione, a GitOps e agli strumenti del panorama CNCF. Con la tua passione per le tecnologie dei container e la gioia di lavorare con i nostri clienti porterai Swisscom e i nostri servizi B2B a un livello superiore.\nPunti salienti\n- Sviluppo, funzionamento e sviluppo continuo della nostra piattaforma Kubernetes e dei servizi gestiti su di essa offerti\n- Garantire elevata disponibilità, scalabilità e resilienza attraverso un'architettura e un'automazione robuste\n- Utilizzo del Private Cloud e del Public Cloud di Swisscom per la fornitura della piattaforma e dei servizi\n- Utilizzare e gestire gli strumenti CNCF per la registrazione, il monitoraggio, il backup, l'RBAC, la sicurezza e altri componenti dell'infrastruttura\n\nLe tue abilità\n- Ottima conoscenza di Kubernetes (CKA o CKAD un vantaggio) e di strumenti come Prometheus, Grafana, ArgoCD, Velero, Cilium, Kyverno\n- Esperienza nella creazione e gestione di piattaforme e servizi basati su container\n- Costituisce titolo preferenziale la conoscenza di almeno una delle tecnologie: Golang, MongoDB, PostgreSQL o Kafka\n- Lavorare in autonomia, capacità di lavorare in gruppo, flessibilità e buona conoscenza delle metodologie di lavoro agili e snelle\n- La disponibilità alla reperibilità e la residenza in Svizzera è un dato di fatto per te\n\nCon noi hai la possibilità di lavorare nell'ufficio a Zurigo e nell'home office fino a tre giorni alla settimana. Entrerai in contatto con metodi di lavoro agili e con le tecnologie più recenti. In qualità di collaboratore Swisscom potrete usufruire di numerosi vantaggi interessanti che arricchiranno la vostra esperienza lavorativa. Ciò include un ambiente di lavoro piacevole, vantaggi finanziari e interessanti opportunità di sviluppo professionale. Vantaggi.\n\nÈ una partita? Candidati ora.\n\nScopri le tue possibilità\n\nQualche domanda?\nQui troverai le risposte alle domande più importanti e frequenti.\nA tutte le agenzie di collocamento: Swisscom non accetta CV di agenzie. Si prega di non inoltrare CV agli alias del nostro lavoro, ai dipendenti Swisscom o a qualsiasi altra sede dell'organizzazione. Swisscom non è responsabile per eventuali commissioni relative a CV non richiesti.\n\nPersona di contatto\n\nLa tua base di partenza",
-        "en": "DevOps Engineer Kubernetes & Managed Services\n\nYour future starts here\nIn our agile DevOps team you will develop and operate a modern Kubernetes‑based platform for our B2B customers as well as resilient services running on it such as MongoDB, PostgreSQL and Kafka. You will take responsibility for building, the lifecycle and reliable operation of this platform and its services. You will rely on automation, GitOps and tools from the CNCF ecosystem. With your passion for container technologies and your enjoyment of working with our customers you will take Swisscom and our B2B services to the next level.\n\nHighlights\n- Build, operate and continuously evolve our Kubernetes platform and the managed services offered on it\n- Ensure high availability, scalability and fault tolerance through robust architecture and automation\n- Use the Swisscom Private Cloud as well as public clouds to provision the platform and services\n- Use and manage CNCF tools for logging, monitoring, backup, RBAC, security and other infrastructure components\n\nYour Skills\n- Very good knowledge of Kubernetes (CKA or CKAD advantageous) and tools such as Prometheus, Grafana, ArgoCD, Velero, Cilium, Kyverno\n- Experience in building and operating container‑based platforms and services\n- Knowledge of at least one of the technologies: Golang, MongoDB, PostgreSQL or Kafka is a plus\n- Ability to work independently, team spirit, flexibility and good understanding of agile and lean ways of working\n- Willingness to be on‑call and residence in Switzerland is a given for you\n\nWith us you have the possibility to work in the office in Zurich and up to three days per week from home. You will come into contact with agile work methods and the latest technologies. As an employee of Swisscom you can look forward to a wide range of attractive benefits that will enrich your work experience. These include a pleasant work environment, financial advantages and exciting opportunities for professional development. Benefits.\n\nIs it a match? Apply now.\n\nDiscover your possibilities\n\nAny questions?\nHere you’ll find answers to the most important and frequently asked questions.\n\nTo all recruitment agencies: Swisscom does not accept agency CVs. Please do not forward CVs to our job’s alias, Swisscom employees or any other organisation location. Swisscom is not responsible for any fees related to unsolicited CVs.\n\nContact person\n\nYour homebase",
-        "de": "# DevOps Engineer Kubernetes & Managed Services\n\n## Your future starts here\nIn unserem agilen DevOps-Team entwickelst und betreibst du für unsere B2B-Kundschaft eine moderne Kubernetes-basierte Plattform sowie darauf laufende resiliente Services wie MongoDB, PostgreSQL und Kafka. Du übernimmst Verantwortung für den Aufbau, den Lifecycle und den zuverlässigen Betrieb dieser Plattform und ihrer Services. Dabei setzt du auf Automatisierung, GitOps und Tools aus der CNCF-Landschaft. Mit deiner Leidenschaft für Container-Technologien und deiner Freude an der Zusammenarbeit mit unseren Kunden bringst du Swisscom und unsere B2B-Services auf das nächste Level.\nHighlights\n- Aufbau, Betrieb und kontinuierliche Weiterentwicklung unserer Kubernetes-Plattform und der darauf angebotenen Managed Services\n- Sicherstellung von Hochverfügbarkeit, Skalierbarkeit und Ausfallsicherheit durch robuste Architektur und Automatisierung\n- Nutzung der Swisscom Private Cloud sowie Public Clouds zur Bereitstellung der Plattform und Services\n- Verwendung und Verwaltung von CNCF-Tools für Logging, Monitoring, Backup, RBAC, Security und andere Infrastrukturkomponenten\n\nDeine Skills\n- Sehr gute Kenntnisse in Kubernetes (CKA oder CKAD von Vorteil) und mit Tools wie Prometheus, Grafana, ArgoCD, Velero, Cilium, Kyverno\n- Erfahrung im Aufbau und Betrieb containerbasierter Plattformen und Services\n- Wissen in mindestens einer der Technologien: Golang, MongoDB, PostgreSQL oder Kafka von Vorteil\n- Eigenverantwortliches Arbeiten, Teamfähigkeit, Flexibilität und gutes Verständnis agiler und leaner Arbeitsweisen\n- Bereitschaft zu Pikett-Dienst und Wohnsitz in der Schweiz ist für dich selbstverständlich\n\nBei uns hast du die Möglichkeit, im Office in Zürich und bis zu drei Tage pro Woche im Homeoffice zu arbeiten. Dabei kommst du mit agilen Arbeitsmethoden und den neuesten Technologien in Kontakt. Als Mitarbeitende*r von Swisscom kannst du dich auf eine Vielzahl von attraktiven Leistungen freuen, die deine Arbeitserfahrung bereichern werden. Dazu gehören ein angenehmes Arbeitsumfeld, finanzielle Vorteile und spannende Möglichkeiten zur beruflichen Weiterentwicklung. Benefits.\n\n## Is it a match? Apply now.\n\n## Discover your possibilities\n\n## Any questions?\nHere you'll find answers to the most important and frequently asked questions.\nTo all recruitment agencies: Swisscom does not accept agency CVs. Please do not forward CVs to our job's alias, Swisscom employees or any other organisation location. Swisscom is not responsible for any fees related to unsolicited CVs.\n\n## Contact person\n\n## Your homebase",
-        "fr": "Ingénieur DevOps Kubernetes & Services Managés\n\nVotre avenir commence ici\nAu sein de notre équipe DevOps agile, vous développerez et exploiterez une plateforme moderne basée sur Kubernetes pour nos clients B2B ainsi que des services résilients tels que MongoDB, PostgreSQL et Kafka. Vous assumez la responsabilité de la structure, du cycle de vie et du fonctionnement fiable de cette plateforme et de ses services. Vous vous appuyez sur l'automatisation, GitOps et les outils du paysage CNCF. Avec votre passion pour les technologies de conteneurs et votre joie de travailler avec nos clients, vous ferez passer Swisscom et nos services B2B au niveau supérieur.\nPoints forts\n- Développement, exploitation et développement continu de notre plateforme Kubernetes et des services managés qui y sont proposés\n- Assurer la haute disponibilité, l'évolutivité et la résilience grâce à une architecture et une automatisation robustes\n- Utilisation du cloud privé et des cloud publics Swisscom pour fournir la plateforme et les services\n- Utiliser et gérer les outils CNCF pour la journalisation, la surveillance, la sauvegarde, le RBAC, la sécurité et d'autres composants d'infrastructure\n\nVos compétences\n- Très bonne connaissance de Kubernetes (CKA ou CKAD un avantage) et d'outils tels que Prometheus, Grafana, ArgoCD, Velero, Cilium, Kyverno\n- Expérience dans la création et l'exploitation de plates-formes et de services basés sur des conteneurs\n- Connaissance d'au moins une des technologies : Golang, MongoDB, PostgreSQL ou Kafka un atout\n- Travail autonome, capacité à travailler en équipe, flexibilité et bonne compréhension des méthodes de travail agiles et lean\n- La volonté d'être de garde et de résider en Suisse est une évidence pour vous\n\nChez nous, vous avez la possibilité de travailler au bureau à Zurich et au bureau à domicile jusqu'à trois jours par semaine. Vous entrerez en contact avec des méthodes de travail agiles et les dernières technologies. En tant que collaborateur de Swisscom, vous pouvez vous attendre à de nombreux avantages attrayants qui enrichiront votre expérience professionnelle. Cela comprend un environnement de travail agréable, des avantages financiers et des opportunités passionnantes de développement professionnel. Avantages.\n\nEst-ce une correspondance ? Postulez maintenant.\n\nDécouvrez vos possibilités\n\nDes questions ?\nVous trouverez ici les réponses aux questions les plus importantes et les plus fréquemment posées.\nÀ toutes les agences de recrutement: Swisscom n'accepte pas les CV d'agence. Veuillez ne pas transmettre de CV à l'alias de notre poste, aux employés de Swisscom ou à tout autre site de l'organisation. Swisscom n'est pas responsable des frais liés aux CV non sollicités.\n\nPersonne à contacter\n\nVotre port d'attache"
+        "en": "# ICT Supporter\n\n## Your future starts here\nIn this role, you take care of IT support in the workplace area, especially in the Citrix and Windows environment. With your commitment and expertise, you impress our customers through smooth IT operations and effective troubleshooting. Your tasks include a wide range of installation, move and change activities, solving software and hardware problems and providing dedicated support to VIP customers. Our team values initiative and open exchange, and you contribute your ideas to improve our processes.\n- Resolving malfunctions in the Citrix and Windows environment and helping with complex support requests\n- Handling installations, moves and changes while ensuring operational continuity\n- Giving high priority to VIP customers, including customer visits across Switzerland\n- Taking an active part in workplace projects that improve our IT infrastructure\n\n## Your skills\n- Degree (EFZ) in IT or equivalent professional experience with Citrix Virtual Apps and Desktops\n- Several years of experience in workplace support, including hardware and software troubleshooting, ideally with ITIL Foundation certification\n- In-depth knowledge of Windows 10/11 and the Microsoft 365 environment\n- Experience with complex workplace infrastructures\n- Communicative and service-minded, with proven skills in VIP support\n- Motivated and proactive, with a willingness to adapt to new technologies\n- Driving licence for customer visits across Switzerland\n- Very good German\n\nYou will come into contact with agile working methods and the latest technologies. We offer flexible working hours to meet your personal needs. As a Swisscom employee, you can look forward to a variety of attractive benefits that will enrich your work experience. These include a pleasant working environment, financial benefits and exciting opportunities for professional development. Discover your Benefits.\n\n## Is it a match? Apply now.\n\n## Discover your possibilities\n\n## Any questions?\nHere you'll find answers to the most important and frequently asked questions.\nTo all recruitment agencies: Swisscom does not accept agency CVs. Please do not forward CVs to our job's alias, Swisscom employees or any other organisation location. Swisscom is not responsible for any fees related to unsolicited CVs.\n\n## Contact person\n\n## Your homebase",
+        "it": "# ICT Supporter\n\n## Your future starts here\nIn this role, you take care of IT support in the workplace area, especially in the Citrix and Windows environment. With your commitment and expertise, you impress our customers through smooth IT operations and effective troubleshooting. Your tasks include a wide range of installation, move and change activities, solving software and hardware problems and providing dedicated support to VIP customers. Our team values initiative and open exchange, and you contribute your ideas to improve our processes.\n- Resolving malfunctions in the Citrix and Windows environment and helping with complex support requests\n- Handling installations, moves and changes while ensuring operational continuity\n- Giving high priority to VIP customers, including customer visits across Switzerland\n- Taking an active part in workplace projects that improve our IT infrastructure\n\n## Your skills\n- Degree (EFZ) in IT or equivalent professional experience with Citrix Virtual Apps and Desktops\n- Several years of experience in workplace support, including hardware and software troubleshooting, ideally with ITIL Foundation certification\n- In-depth knowledge of Windows 10/11 and the Microsoft 365 environment\n- Experience with complex workplace infrastructures\n- Communicative and service-minded, with proven skills in VIP support\n- Motivated and proactive, with a willingness to adapt to new technologies\n- Driving licence for customer visits across Switzerland\n- Very good German\n\nYou will come into contact with agile working methods and the latest technologies. We offer flexible working hours to meet your personal needs. As a Swisscom employee, you can look forward to a variety of attractive benefits that will enrich your work experience. These include a pleasant working environment, financial benefits and exciting opportunities for professional development. Discover your Benefits.\n\n## Is it a match? Apply now.\n\n## Discover your possibilities\n\n## Any questions?\nHere you'll find answers to the most important and frequently asked questions.\nTo all recruitment agencies: Swisscom does not accept agency CVs. Please do not forward CVs to our job's alias, Swisscom employees or any other organisation location. Swisscom is not responsible for any fees related to unsolicited CVs.\n\n## Contact person\n\n## Your homebase",
+        "de": "# ICT Supporter\n\n## Your future starts here\nIn this role, you take care of IT support in the workplace area, especially in the Citrix and Windows environment. With your commitment and expertise, you impress our customers through smooth IT operations and effective troubleshooting. Your tasks include a wide range of installation, move and change activities, solving software and hardware problems and providing dedicated support to VIP customers. Our team values initiative and open exchange, and you contribute your ideas to improve our processes.\n- Resolving malfunctions in the Citrix and Windows environment and helping with complex support requests\n- Handling installations, moves and changes while ensuring operational continuity\n- Giving high priority to VIP customers, including customer visits across Switzerland\n- Taking an active part in workplace projects that improve our IT infrastructure\n\n## Your skills\n- Degree (EFZ) in IT or equivalent professional experience with Citrix Virtual Apps and Desktops\n- Several years of experience in workplace support, including hardware and software troubleshooting, ideally with ITIL Foundation certification\n- In-depth knowledge of Windows 10/11 and the Microsoft 365 environment\n- Experience with complex workplace infrastructures\n- Communicative and service-minded, with proven skills in VIP support\n- Motivated and proactive, with a willingness to adapt to new technologies\n- Driving licence for customer visits across Switzerland\n- Very good German\n\nYou will come into contact with agile working methods and the latest technologies. We offer flexible working hours to meet your personal needs. As a Swisscom employee, you can look forward to a variety of attractive benefits that will enrich your work experience. These include a pleasant working environment, financial benefits and exciting opportunities for professional development. Discover your Benefits.\n\n## Is it a match? Apply now.\n\n## Discover your possibilities\n\n## Any questions?\nHere you'll find answers to the most important and frequently asked questions.\nTo all recruitment agencies: Swisscom does not accept agency CVs. Please do not forward CVs to our job's alias, Swisscom employees or any other organisation location. Swisscom is not responsible for any fees related to unsolicited CVs.\n\n## Contact person\n\n## Your homebase",
+        "fr": "# ICT Supporter\n\n## Your future starts here\nIn this role, you take care of IT support in the workplace area, especially in the Citrix and Windows environment. With your commitment and expertise, you impress our customers through smooth IT operations and effective troubleshooting. Your tasks include a wide range of installation, move and change activities, solving software and hardware problems and providing dedicated support to VIP customers. Our team values initiative and open exchange, and you contribute your ideas to improve our processes.\n- Resolving malfunctions in the Citrix and Windows environment and helping with complex support requests\n- Handling installations, moves and changes while ensuring operational continuity\n- Giving high priority to VIP customers, including customer visits across Switzerland\n- Taking an active part in workplace projects that improve our IT infrastructure\n\n## Your skills\n- Degree (EFZ) in IT or equivalent professional experience with Citrix Virtual Apps and Desktops\n- Several years of experience in workplace support, including hardware and software troubleshooting, ideally with ITIL Foundation certification\n- In-depth knowledge of Windows 10/11 and the Microsoft 365 environment\n- Experience with complex workplace infrastructures\n- Communicative and service-minded, with proven skills in VIP support\n- Motivated and proactive, with a willingness to adapt to new technologies\n- Driving licence for customer visits across Switzerland\n- Very good German\n\nYou will come into contact with agile working methods and the latest technologies. We offer flexible working hours to meet your personal needs. As a Swisscom employee, you can look forward to a variety of attractive benefits that will enrich your work experience. These include a pleasant working environment, financial benefits and exciting opportunities for professional development. Discover your Benefits.\n\n## Is it a match? Apply now.\n\n## Discover your possibilities\n\n## Any questions?\nHere you'll find answers to the most important and frequently asked questions.\nTo all recruitment agencies: Swisscom does not accept agency CVs. Please do not forward CVs to our job's alias, Swisscom employees or any other organisation location. Swisscom is not responsible for any fees related to unsolicited CVs.\n\n## Contact person\n\n## Your homebase"
       },
       "requirements": [],
-      "requirementsByLocale": {},
+      "requirementsByLocale": {
+        "en": []
+      },
       "titleByLocale": {
-        "it": "Ingegnere DevOps Kubernetes e Managed Services",
-        "en": "DevOps Engineer Kubernetes & Managed Services",
-        "de": "DevOps Ingenieur Kubernetes & Managed Services",
-        "fr": "Ingénieur DevOps Kubernetes & Services Gérés"
+        "it": "ICT Supporter",
+        "en": "ICT Supporter",
+        "de": "ICT Supporter",
+        "fr": "ICT Supporter"
       },
-      "slug": "devops-ingegnere-kubernetes-managed-services-swisscom-sede-ticino-zurich",
+      "slug": "ict-supporter-swisscom-geneva-geneve-drws3j",
       "slugByLocale": {
-        "it": "devops-ingegnere-kubernetes-managed-services-swisscom-sede-ticino-zurich",
-        "en": "devops-engineer-kubernetes-managed-services-swisscom-sede-ticino-zurich",
-        "de": "devops-engineer-kubernetes-managed-services-swisscom-zurich-qts9sy",
-        "fr": "devops-ingenieur-kubernetes-managed-services-swisscom-sede-ticino-zurich"
+        "it": "ict-supporter-swisscom-geneva-geneve-drws3j",
+        "en": "ict-supporter-swisscom-geneva-geneve-drws3j",
+        "de": "ict-supporter-swisscom-geneva-geneve-drws3j",
+        "fr": "ict-supporter-swisscom-geneva-geneve-drws3j"
       },
-      "category": "technology",
-      "datePosted": "2026-12-01",
-      "postedDate": "2026-12-01",
+      "category": "tech",
+      "datePosted": "2026-12-24",
+      "postedDate": "2026-12-24",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T14:44:55.643Z",
+      "crawledAt": "2026-12-24T22:51:05.487Z",
       "source": "swisscom-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
       "sector": "Tecnologia & IT",
       "_targetScope": {
-        "canton": "ZH",
-        "location": "Zurich"
+        "canton": "GE",
+        "location": "Geneva (Genève)"
       },
-      "sourceLang": "de",
-      "jobReqId": "R-0006090",
-      "id": "swisscom-sede-ticino-b6702239e8e2",
-      "previousSlugs": [
-        "devops-engineer-kubernetes-managed-services-swisscom-zurich-qts9sy"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "devops-engineer-kubernetes-managed-services-swisscom-zurich-qts9sy"
-        ],
-        "en": [
-          "devops-engineer-kubernetes-managed-services-swisscom-zurich-qts9sy"
-        ],
-        "fr": [
-          "devops-engineer-kubernetes-managed-services-swisscom-zurich-qts9sy"
-        ]
-      },
-      "firstSeenAt": "2026-12-18T14:42:19.414Z",
-      "salaryMin": 94000,
-      "salaryMax": 162500,
+      "sourceLang": "en",
+      "jobReqId": "R-0007384",
+      "needsRetranslation": true,
+      "id": "swisscom-sede-ticino-8e2ae4de80d4",
+      "salaryMin": 75500,
+      "salaryMax": 130500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -1458,102 +1446,18 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 94000,
-          "maxValue": 162500,
+          "minValue": 75500,
+          "maxValue": 130500,
           "unitText": "YEAR"
         }
       },
-      "addressRegion": "ZH",
-      "postalCode": "8001",
-      "streetAddress": "Zurich",
+      "addressRegion": "GE",
+      "postalCode": "1204",
+      "streetAddress": "Geneva (Genève)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T14:44:55.643Z",
+      "validThrough": "2027-03-24T22:51:05.487Z",
       "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T23:13:54.618Z"
-    },
-    {
-      "url": "https://swisscom.wd103.myworkdayjobs.com/it-IT/SwisscomExternalCareers/job/Bern/Onsite-ICT-Operational-Engineer_R-0007162-1",
-      "applyUrl": "https://swisscom.wd103.myworkdayjobs.com/it-IT/SwisscomExternalCareers/job/Bern/Onsite-ICT-Operational-Engineer_R-0007162-1",
-      "title": "Onsite ICT Operational Engineer",
-      "company": "Swisscom",
-      "companyKey": "swisscom-sede-ticino",
-      "location": "Bern",
-      "addressLocality": "Bern",
-      "canton": "BE",
-      "country": "CH",
-      "description": "# Onsite ICT Operational Engineer\n\n## Your future starts here\nDu betreust als Onsite ICT Operations Engineer Server- und Client-Umgebungen direkt bei der Kundschaft. Du sicherst den stabilen und sicheren Betrieb, setzt Änderungen um und behebst Störungen im Second-Level-Support. Du übernimmst je nach Bedarf sporadisch Pikettdienst. Mit spezialisierten Teams koordinierst du Aufträge und begleitest IT-Prozesse, damit Lösungen den geschäftlichen Anforderungen entsprechen. Bei uns arbeitest du eigenverantwortlich, lernst laufend dazu und pflegst eine offene, hilfsbereite Zusammenarbeit.\n- Betrieb und Support einer komplexen Server- und Client-Infrastruktur\n- Umsetzung von Änderungen, Serviceanfragen und Störungsmeldungen\n- Koordination von Fachaufträgen und IT-Prozessen vor Ort bei der Kundschaft\n- Regelmässige Piketteinsätze zur Sicherstellung der Verfügbarkeit\n- Umsetzung von Sicherheitsrichtlinien und Schutz der Systeme\n\n## Deine Skills\n- Abschluss (ETH/Uni/FH/HF) in Informatik oder gleichwertiger Abschluss\n- Mehrjährige Erfahrung mit Virtualisierung (VMware)\n- Sehr gute Kenntnisse in Windows-Betriebssystemen und Citrix\n- Erfahrung im Betrieb von Servern und im Second-Level-Support\n- Sehr gutes Deutsch, Englisch und Französisch von Vorteil\n- Proaktiv, selbstständig und gut organisiert\n- Flexibel und motiviert, vor Ort bei der Kundschaft zu arbeiten\n- Freude am direkten Kontakt mit der Kundschaft und adressatengerechte Kommunikation\n\nBei uns hast du die Möglichkeit, in einem unserer Offices in der Schweiz oder im Homeoffice zu arbeiten. Dabei kommst du mit agilen Arbeitsmethoden und den neuesten Technologien in Kontakt. Wir bieten eine flexible Arbeitszeitgestaltung, um deinen persönlichen Bedürfnissen gerecht zu werden. Als Mitarbeitende*r von Swisscom kannst du dich auf eine Vielzahl von attraktiven Leistungen freuen, die deine Arbeitserfahrung bereichern werden. Dazu gehören ein angenehmes Arbeitsumfeld, finanzielle Vorteile und spannende Möglichkeiten zur beruflichen Weiterentwicklung. Benefits.\n\n## Is it a match? Apply now.\n\n## Discover your possibilities\n\n## Any questions?\nHere you'll find answers to the most important and frequently asked questions.\nTo all recruitment agencies: Swisscom does not accept agency CVs. Please do not forward CVs to our job's alias, Swisscom employees or any other organisation location. Swisscom is not responsible for any fees related to unsolicited CVs.\n\n## Contact person\n\n## Your homebase",
-      "descriptionByLocale": {
-        "it": "Ingegnere Operativo ICT in sede\n\nIl tuo futuro inizia qui\nIn qualità di ingegnere delle operazioni ICT in loco, supporti ambienti server e client direttamente con i clienti. Garantisci operazioni stabili e sicure, implementi modifiche e risolvi problemi nel supporto di secondo livello. Assumerai il servizio di guardia sporadicamente secondo necessità. Con team specializzati coordini gli ordini e supporti i processi IT affinché le soluzioni soddisfino i requisiti aziendali. Con noi lavori in modo indipendente, impari costantemente e mantieni una collaborazione aperta e utile.\n- Gestione e supporto di una complessa infrastruttura server e client\n- Implementazione di modifiche, richieste di servizio e segnalazioni di guasti\n- Coordinamento delle commesse specialistiche e dei processi IT in loco con i clienti\n- Operazioni regolari di reperibilità per garantire la disponibilità\n- Attuazione di politiche di sicurezza e protezione dei sistemi\n\nLe tue abilità\n- Laurea (ETH/Uni/FH/HF) in informatica o titolo equivalente\n- Diversi anni di esperienza con la virtualizzazione (VMware)\n- Ottima conoscenza dei sistemi operativi Windows e Citrix\n- Esperienza nella gestione di server e supporto di secondo livello\n- Ottimo tedesco, inglese e francese costituiscono un vantaggio\n- Proattivo, indipendente e ben organizzato\n- Flessibile e motivato a lavorare in loco con i clienti\n- Godere del contatto diretto con i clienti e di una comunicazione adeguata\n\nCon noi hai l'opportunità di lavorare in uno dei nostri uffici in Svizzera o nel tuo ufficio a casa. Entrerai in contatto con metodi di lavoro agili e con le tecnologie più recenti. Offriamo orari di lavoro flessibili per soddisfare le vostre esigenze personali. In qualità di collaboratore Swisscom potrete usufruire di numerosi vantaggi interessanti che arricchiranno la vostra esperienza lavorativa. Ciò include un ambiente di lavoro piacevole, vantaggi finanziari e interessanti opportunità di sviluppo professionale. Vantaggi.\n\nÈ una partita? Candidati ora.\n\nScopri le tue possibilità\n\nQualche domanda?\nQui troverai le risposte alle domande più importanti e frequenti.\nA tutte le agenzie di collocamento: Swisscom non accetta CV di agenzie. Si prega di non inoltrare CV agli alias del nostro lavoro, ai dipendenti Swisscom o a qualsiasi altra sede dell'organizzazione. Swisscom non è responsabile per eventuali commissioni relative a CV non richiesti.\n\nPersona di contatto\n\nLa tua base di partenza",
-        "en": "Onsite ICT Operational Engineer\n\nYour future starts here\nAs an Onsite ICT Operations Engineer you will manage server and client environments directly at the customer site. You ensure stable and secure operation, implement changes and resolve incidents in second‑level support. Depending on demand you will occasionally take on on‑call duty. Together with specialized teams you coordinate assignments and accompany IT processes so that solutions meet business requirements. With us you work independently, continuously learn, and maintain an open, helpful collaboration.\n- Operation and support of a complex server and client infrastructure\n- Implementation of changes, service requests and incident reports\n- Coordination of specialist assignments and IT processes on site at the customer\n- Regular on‑call deployments to ensure availability\n- Implementation of security policies and protection of the systems\n\nYour Skills\n- Degree (ETH/Uni/FH/HF) in Computer Science or equivalent qualification\n- Several years of experience with virtualization (VMware)\n- Very good knowledge of Windows operating systems and Citrix\n- Experience in server operation and second‑level support\n- Very good German; English and French are a plus\n- Proactive, independent and well organized\n- Flexible and motivated to work on site at the customer\n- Enjoy direct contact with the customer and communication tailored to the audience\n\nWith us you have the possibility to work in one of our offices in Switzerland or from home. You will be exposed to agile working methods and the latest technologies. We offer flexible working‑time arrangements to meet your personal needs. As an employee of Swisscom you can look forward to a wide range of attractive benefits that will enrich your work experience. These include a pleasant work environment, financial advantages and exciting opportunities for professional development. Benefits.\n\nIs it a match? Apply now.\n\nDiscover your possibilities\n\nAny questions?\nHere you’ll find answers to the most important and frequently asked questions.\nTo all recruitment agencies: Swisscom does not accept agency CVs. Please do not forward CVs to our job’s alias, Swisscom employees or any other organisation location. Swisscom is not responsible for any fees related to unsolicited CVs.\n\nContact person\n\nYour homebase",
-        "de": "# Onsite ICT Operational Engineer\n\n## Your future starts here\nDu betreust als Onsite ICT Operations Engineer Server- und Client-Umgebungen direkt bei der Kundschaft. Du sicherst den stabilen und sicheren Betrieb, setzt Änderungen um und behebst Störungen im Second-Level-Support. Du übernimmst je nach Bedarf sporadisch Pikettdienst. Mit spezialisierten Teams koordinierst du Aufträge und begleitest IT-Prozesse, damit Lösungen den geschäftlichen Anforderungen entsprechen. Bei uns arbeitest du eigenverantwortlich, lernst laufend dazu und pflegst eine offene, hilfsbereite Zusammenarbeit.\n- Betrieb und Support einer komplexen Server- und Client-Infrastruktur\n- Umsetzung von Änderungen, Serviceanfragen und Störungsmeldungen\n- Koordination von Fachaufträgen und IT-Prozessen vor Ort bei der Kundschaft\n- Regelmässige Piketteinsätze zur Sicherstellung der Verfügbarkeit\n- Umsetzung von Sicherheitsrichtlinien und Schutz der Systeme\n\n## Deine Skills\n- Abschluss (ETH/Uni/FH/HF) in Informatik oder gleichwertiger Abschluss\n- Mehrjährige Erfahrung mit Virtualisierung (VMware)\n- Sehr gute Kenntnisse in Windows-Betriebssystemen und Citrix\n- Erfahrung im Betrieb von Servern und im Second-Level-Support\n- Sehr gutes Deutsch, Englisch und Französisch von Vorteil\n- Proaktiv, selbstständig und gut organisiert\n- Flexibel und motiviert, vor Ort bei der Kundschaft zu arbeiten\n- Freude am direkten Kontakt mit der Kundschaft und adressatengerechte Kommunikation\n\nBei uns hast du die Möglichkeit, in einem unserer Offices in der Schweiz oder im Homeoffice zu arbeiten. Dabei kommst du mit agilen Arbeitsmethoden und den neuesten Technologien in Kontakt. Wir bieten eine flexible Arbeitszeitgestaltung, um deinen persönlichen Bedürfnissen gerecht zu werden. Als Mitarbeitende*r von Swisscom kannst du dich auf eine Vielzahl von attraktiven Leistungen freuen, die deine Arbeitserfahrung bereichern werden. Dazu gehören ein angenehmes Arbeitsumfeld, finanzielle Vorteile und spannende Möglichkeiten zur beruflichen Weiterentwicklung. Benefits.\n\n## Is it a match? Apply now.\n\n## Discover your possibilities\n\n## Any questions?\nHere you'll find answers to the most important and frequently asked questions.\nTo all recruitment agencies: Swisscom does not accept agency CVs. Please do not forward CVs to our job's alias, Swisscom employees or any other organisation location. Swisscom is not responsible for any fees related to unsolicited CVs.\n\n## Contact person\n\n## Your homebase",
-        "fr": "Ingénieur opérationnel TIC sur site\n\nVotre avenir commence ici\nEn tant qu'ingénieur des opérations TIC sur site, vous prenez en charge les environnements serveur et client directement avec les clients. Vous garantissez des opérations stables et sécurisées, mettez en œuvre les changements et résolvez les problèmes de support de deuxième niveau. Vous assurerez des gardes sporadiques selon les besoins. Avec des équipes spécialisées, vous coordonnez les commandes et supportez les processus informatiques afin que les solutions répondent aux exigences de l'entreprise. Avec nous, vous travaillez de manière indépendante, apprenez constamment et maintenez une collaboration ouverte et utile.\n- Exploitation et support d'une infrastructure serveur et client complexe\n- Mise en place des changements, demandes de service et rapports de pannes\n- Coordination des commandes spécialisées et des processus informatiques sur site avec les clients\n- Opérations d'astreinte régulières pour assurer la disponibilité\n- Mise en place des politiques de sécurité et protection des systèmes\n\nVos compétences\n- Diplôme (ETH/Uni/FH/HF) en informatique ou équivalent\n- Plusieurs années d'expérience en virtualisation (VMware)\n- Très bonne connaissance des systèmes d'exploitation Windows et Citrix\n- Expérience en exploitation de serveurs et support de deuxième niveau\n- Une très bonne maîtrise de l'allemand, de l'anglais et du français est un avantage\n- Proactif, indépendant et bien organisé\n- Flexible et motivé pour travailler sur site avec les clients\n- Bénéficier d'un contact direct avec les clients et d'une communication appropriée\n\nChez nous, vous avez la possibilité de travailler dans l'un de nos bureaux en Suisse ou à domicile. Vous entrerez en contact avec des méthodes de travail agiles et les dernières technologies. Nous proposons des horaires de travail flexibles pour répondre à vos besoins personnels. En tant que collaborateur de Swisscom, vous pouvez vous attendre à de nombreux avantages attrayants qui enrichiront votre expérience professionnelle. Cela comprend un environnement de travail agréable, des avantages financiers et des opportunités passionnantes de développement professionnel. Avantages.\n\nEst-ce une correspondance ? Postulez maintenant.\n\nDécouvrez vos possibilités\n\nDes questions ?\nVous trouverez ici les réponses aux questions les plus importantes et les plus fréquemment posées.\nÀ toutes les agences de recrutement: Swisscom n'accepte pas les CV d'agence. Veuillez ne pas transmettre de CV à l'alias de notre poste, aux employés de Swisscom ou à tout autre site de l'organisation. Swisscom n'est pas responsable des frais liés aux CV non sollicités.\n\nPersonne à contacter\n\nVotre port d'attache"
-      },
-      "requirements": [],
-      "requirementsByLocale": {},
-      "titleByLocale": {
-        "it": "Ingegnere Operativo ICT Onsite",
-        "en": "Onsite ICT Operational Engineer",
-        "de": "Onsite ICT Operational Ingenieur",
-        "fr": "Ingénieur Opérationnel ICT sur site"
-      },
-      "slug": "ingegnere-operativo-ict-onsite-swisscom-bern",
-      "slugByLocale": {
-        "it": "ingegnere-operativo-ict-onsite-swisscom-bern",
-        "en": "onsite-ict-operational-engineer-swisscom-bern-qc8qal",
-        "de": "onsite-ict-operational-engineer-swisscom-bern-qc8qal",
-        "fr": "ingenieur-operationnel-ict-sur-site-swisscom-bern"
-      },
-      "category": "technology",
-      "datePosted": "2026-12-09",
-      "postedDate": "2026-12-09",
-      "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T14:44:55.005Z",
-      "source": "swisscom-workday-crawler",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "MID",
-      "sector": "Tecnologia & IT",
-      "_targetScope": {
-        "canton": "BE",
-        "location": "Bern"
-      },
-      "sourceLang": "de",
-      "jobReqId": "R-0007162",
-      "id": "swisscom-sede-ticino-1ee4721b5561",
-      "previousSlugs": [
-        "onsite-ict-operational-engineer-swisscom-bern-qc8qal"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "onsite-ict-operational-engineer-swisscom-bern-qc8qal"
-        ],
-        "fr": [
-          "onsite-ict-operational-engineer-swisscom-bern-qc8qal"
-        ]
-      },
-      "firstSeenAt": "2026-12-18T14:42:18.882Z",
-      "salaryMin": 87500,
-      "salaryMax": 151000,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 87500,
-          "maxValue": 151000,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "BE",
-      "postalCode": "3004",
-      "streetAddress": "Bern",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T14:44:55.005Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T23:13:54.618Z"
+      "firstSeenAt": "2026-12-24T22:51:05.487Z"
     }
   ]
 }

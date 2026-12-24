@@ -1,7 +1,7 @@
 {
   "crawlerKey": "kispi-sg",
-  "assembledAt": "2026-12-24T11:18:52.392Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-24T22:52:56.764Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
       "id": "kispi-sg-d183a03863df",
@@ -35,7 +35,7 @@
       "url": "https://www.oks.ch/de/stellen/praktikant/in-pflege-und-betreuung-%28romerhuus%29-3048",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:18:48.350Z",
+      "crawledAt": "2026-12-24T22:52:44.824Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -54,10 +54,11 @@
       "applyUrl": "https://recruitingapp-2979.umantis.com/Vacancies/813/Application/CheckLogin/1?lang=ger",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "praktikant-in-pflege-und-betreuung-romerhuus-kispi-sg-st-gallen",
+        "praktikant-in-pflege-e-betreuung-romerhuus-ostschweizer-kinderspital-st-gallen"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "praktikant-in-pflege-und-betreuung-romerhuus-kispi-sg-st-gallen"
-        ],
         "it": [
           "praktikant-in-pflege-und-betreuung-romerhuus-kispi-sg-st-gallen",
           "praktikant-in-pflege-e-betreuung-romerhuus-ostschweizer-kinderspital-st-gallen"
@@ -65,14 +66,13 @@
         "en": [
           "praktikant-in-pflege-und-betreuung-romerhuus-kispi-sg-st-gallen"
         ],
+        "de": [
+          "praktikant-in-pflege-und-betreuung-romerhuus-kispi-sg-st-gallen"
+        ],
         "fr": [
           "praktikant-in-pflege-und-betreuung-romerhuus-kispi-sg-st-gallen"
         ]
       },
-      "previousSlugs": [
-        "praktikant-in-pflege-und-betreuung-romerhuus-kispi-sg-st-gallen",
-        "praktikant-in-pflege-e-betreuung-romerhuus-ostschweizer-kinderspital-st-gallen"
-      ],
       "firstSeenAt": "2026-10-22T09:28:42.206Z",
       "salaryMin": 25100,
       "salaryMax": 30100,
@@ -89,7 +89,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:18:48.350Z",
+      "validThrough": "2027-01-23T22:52:44.824Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -124,7 +124,7 @@
       "url": "https://www.oks.ch/de/stellen/praktikant/in-pflege-und-betreuung-%2880-100%25%2C-befristet-f%C3%BCr-6-12-monate%29-1247",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:18:47.899Z",
+      "crawledAt": "2026-12-24T22:52:44.359Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -199,7 +199,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:18:47.899Z",
+      "validThrough": "2027-01-23T22:52:44.359Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -234,7 +234,7 @@
       "url": "https://www.oks.ch/de/stellen/pflegeexperte/in-praxis-%2880-100%25%29-3067",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:18:47.446Z",
+      "crawledAt": "2026-12-24T22:52:43.913Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -253,23 +253,23 @@
       "applyUrl": "https://recruitingapp-2979.umantis.com/Vacancies/818/Application/CheckLogin/1?lang=ger",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "pflegeexperte-in-praxis-80-100-kispi-sg-st-gallen"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "pflegeexperte-in-praxis-80-100-kispi-sg-st-gallen"
-        ],
         "it": [
           "pflegeexperte-in-praxis-80-100-kispi-sg-st-gallen"
         ],
         "en": [
           "pflegeexperte-in-praxis-80-100-kispi-sg-st-gallen"
         ],
+        "de": [
+          "pflegeexperte-in-praxis-80-100-kispi-sg-st-gallen"
+        ],
         "fr": [
           "pflegeexperte-in-praxis-80-100-kispi-sg-st-gallen"
         ]
       },
-      "previousSlugs": [
-        "pflegeexperte-in-praxis-80-100-kispi-sg-st-gallen"
-      ],
       "firstSeenAt": "2026-11-13T09:39:33.215Z",
       "salaryMin": 81000,
       "salaryMax": 114500,
@@ -286,7 +286,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T11:18:47.446Z",
+      "validThrough": "2027-02-11T22:52:43.913Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -320,7 +320,7 @@
       "url": "https://www.oks.ch/de/stellen/oberassistenz%C3%A4rztin/-arzt-oder-ober%C3%A4rztin/-arzt-p%C3%A4diatrische-nephrologie-%2840---80%25%29-2401",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:18:46.990Z",
+      "crawledAt": "2026-12-24T22:52:43.463Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -423,7 +423,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:18:46.990Z",
+      "validThrough": "2027-01-23T22:52:43.463Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -458,7 +458,7 @@
       "url": "https://www.oks.ch/de/stellen/ober%C3%A4rztin/oberarzt-neonatologiep%C3%A4diatrische-intensivmedizin-%2880-100%25%29-2884",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:18:46.532Z",
+      "crawledAt": "2026-12-24T22:52:43.012Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -555,7 +555,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:18:46.532Z",
+      "validThrough": "2027-01-23T22:52:43.012Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -590,7 +590,7 @@
       "url": "https://www.oks.ch/de/stellen/ober%C3%A4rztin/oberarzt-kinder--und-jugendmedizin-f%C3%BCr-die-interdisziplin%C3%A4re-kindernotfallstation-%2850-100%25%29-2936",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:18:46.071Z",
+      "crawledAt": "2026-12-24T22:52:42.561Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -641,7 +641,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:18:46.071Z",
+      "validThrough": "2027-01-23T22:52:42.561Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -676,7 +676,7 @@
       "url": "https://www.oks.ch/de/stellen/ober%C3%A4rztinoberarzt-p%C3%A4diatrische-gastroenterologie-und-hepatologie-mit-perspektive-co-leitung-%2860%E2%80%9380-%25%29-3052",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:18:45.619Z",
+      "crawledAt": "2026-12-24T22:52:42.109Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -727,7 +727,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T11:18:45.619Z",
+      "validThrough": "2027-01-27T22:52:42.109Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -761,7 +761,7 @@
       "url": "https://www.oks.ch/de/stellen/medizinische-praxisassistenz-mpa-%2830%25%29-3076",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:18:45.155Z",
+      "crawledAt": "2026-12-24T22:52:41.649Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -780,10 +780,11 @@
       "applyUrl": "https://recruitingapp-2979.umantis.com/Vacancies/826/Application/CheckLogin/1?lang=ger",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "medizinische-praxisassistenz-mpa-30-kispi-sg-st-gallen",
+        "medizinische-praxisassistenz-mpa-30-ostschweizer-kinderspital-st-gallen"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "medizinische-praxisassistenz-mpa-30-kispi-sg-st-gallen"
-        ],
         "it": [
           "medizinische-praxisassistenz-mpa-30-kispi-sg-st-gallen",
           "medizinische-praxisassistenz-mpa-30-ostschweizer-kinderspital-st-gallen"
@@ -792,15 +793,14 @@
           "medizinische-praxisassistenz-mpa-30-ostschweizer-kinderspital-st-gallen",
           "medizinische-praxisassistenz-mpa-30-kispi-sg-st-gallen"
         ],
+        "de": [
+          "medizinische-praxisassistenz-mpa-30-kispi-sg-st-gallen"
+        ],
         "fr": [
           "medizinische-praxisassistenz-mpa-30-ostschweizer-kinderspital-st-gallen",
           "medizinische-praxisassistenz-mpa-30-kispi-sg-st-gallen"
         ]
       },
-      "previousSlugs": [
-        "medizinische-praxisassistenz-mpa-30-kispi-sg-st-gallen",
-        "medizinische-praxisassistenz-mpa-30-ostschweizer-kinderspital-st-gallen"
-      ],
       "firstSeenAt": "2026-06-11T11:20:38.290Z",
       "salaryMin": 24300,
       "salaryMax": 34400,
@@ -817,7 +817,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:18:45.155Z",
+      "validThrough": "2027-01-23T22:52:41.649Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -852,7 +852,7 @@
       "url": "https://www.oks.ch/de/stellen/leitung-qualit%C3%A4ts--und-risikomanagement-%2870%25%29-2902",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:18:44.697Z",
+      "crawledAt": "2026-12-24T22:52:41.186Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -998,7 +998,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:18:44.697Z",
+      "validThrough": "2027-01-23T22:52:41.186Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1033,7 +1033,7 @@
       "url": "https://www.oks.ch/de/stellen/fellowausbildungs-stelle-interdisziplin%C3%A4re-kinder-notfallmedizin-%2850-100%25%29-2937",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:18:44.239Z",
+      "crawledAt": "2026-12-24T22:52:40.705Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1089,7 +1089,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:18:44.239Z",
+      "validThrough": "2027-01-23T22:52:40.705Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1124,7 +1124,7 @@
       "url": "https://www.oks.ch/de/stellen/fellowausbildungs-stelle-entwicklungsp%C3%A4diatrie-50-60%25-3106",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:18:43.781Z",
+      "crawledAt": "2026-12-24T22:52:40.254Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1165,23 +1165,23 @@
           "Le temps partiel est également bienvenu"
         ]
       },
+      "previousSlugs": [
+        "fellow-ausbildungs-stelle-entwicklungspadiatrie-50-60-kispi-sg-st-gallen"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "fellow-ausbildungs-stelle-entwicklungspadiatrie-50-60-kispi-sg-st-gallen"
-        ],
         "it": [
           "fellow-ausbildungs-stelle-entwicklungspadiatrie-50-60-kispi-sg-st-gallen"
         ],
         "en": [
           "fellow-ausbildungs-stelle-entwicklungspadiatrie-50-60-kispi-sg-st-gallen"
         ],
+        "de": [
+          "fellow-ausbildungs-stelle-entwicklungspadiatrie-50-60-kispi-sg-st-gallen"
+        ],
         "fr": [
           "fellow-ausbildungs-stelle-entwicklungspadiatrie-50-60-kispi-sg-st-gallen"
         ]
       },
-      "previousSlugs": [
-        "fellow-ausbildungs-stelle-entwicklungspadiatrie-50-60-kispi-sg-st-gallen"
-      ],
       "firstSeenAt": "2026-12-15T13:38:28.205Z",
       "salaryMin": 30900,
       "salaryMax": 49800,
@@ -1198,7 +1198,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T11:18:43.781Z",
+      "validThrough": "2027-03-15T22:52:40.254Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1232,7 +1232,7 @@
       "url": "https://www.oks.ch/de/stellen/fachperson-gesundheit-efz-%28fage%29-90-100%25-3104",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:18:43.322Z",
+      "crawledAt": "2026-12-24T22:52:39.805Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1279,23 +1279,23 @@
           "Expérience dans un hôpital aigu"
         ]
       },
+      "previousSlugs": [
+        "fachperson-gesundheit-efz-fage-90-100-kispi-sg-st-gallen"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "fachperson-gesundheit-efz-fage-90-100-kispi-sg-st-gallen"
-        ],
         "it": [
           "fachperson-gesundheit-efz-fage-90-100-kispi-sg-st-gallen"
         ],
         "en": [
           "fachperson-gesundheit-efz-fage-90-100-kispi-sg-st-gallen"
         ],
+        "de": [
+          "fachperson-gesundheit-efz-fage-90-100-kispi-sg-st-gallen"
+        ],
         "fr": [
           "fachperson-gesundheit-efz-fage-90-100-kispi-sg-st-gallen"
         ]
       },
-      "previousSlugs": [
-        "fachperson-gesundheit-efz-fage-90-100-kispi-sg-st-gallen"
-      ],
       "firstSeenAt": "2026-12-15T13:38:27.725Z",
       "salaryMin": 81000,
       "salaryMax": 114500,
@@ -1312,7 +1312,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T11:18:43.322Z",
+      "validThrough": "2027-03-15T22:52:39.805Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1347,7 +1347,7 @@
       "url": "https://www.oks.ch/de/stellen/fachmitarbeiter/in-patientenabrechnung-%2860-80%25%29-3092",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:18:42.862Z",
+      "crawledAt": "2026-12-24T22:52:39.353Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1366,10 +1366,11 @@
       "applyUrl": "https://recruitingapp-2979.umantis.com/Vacancies/832/Application/CheckLogin/1?lang=ger",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "fachmitarbeiter-in-patientenabrechnung-60-80-kispi-sg-st-gallen",
+        "fachmitarbeiter-in-patientenabrechnung-60-80-ostschweizer-kinderspital-st-gallen"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "fachmitarbeiter-in-patientenabrechnung-60-80-kispi-sg-st-gallen"
-        ],
         "it": [
           "fachmitarbeiter-in-patientenabrechnung-60-80-kispi-sg-st-gallen",
           "fachmitarbeiter-in-patientenabrechnung-60-80-ostschweizer-kinderspital-st-gallen"
@@ -1378,15 +1379,14 @@
           "fachmitarbeiter-in-patientenabrechnung-60-80-ostschweizer-kinderspital-st-gallen",
           "fachmitarbeiter-in-patientenabrechnung-60-80-kispi-sg-st-gallen"
         ],
+        "de": [
+          "fachmitarbeiter-in-patientenabrechnung-60-80-kispi-sg-st-gallen"
+        ],
         "fr": [
           "fachmitarbeiter-in-patientenabrechnung-60-80-ostschweizer-kinderspital-st-gallen",
           "fachmitarbeiter-in-patientenabrechnung-60-80-kispi-sg-st-gallen"
         ]
       },
-      "previousSlugs": [
-        "fachmitarbeiter-in-patientenabrechnung-60-80-kispi-sg-st-gallen",
-        "fachmitarbeiter-in-patientenabrechnung-60-80-ostschweizer-kinderspital-st-gallen"
-      ],
       "firstSeenAt": "2026-12-08T21:32:01.160Z",
       "salaryMin": 64800,
       "salaryMax": 91600,
@@ -1403,7 +1403,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T11:18:42.862Z",
+      "validThrough": "2027-03-08T22:52:39.353Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1438,7 +1438,7 @@
       "url": "https://www.oks.ch/de/stellen/fachexpertinfachexperte-hr-payroll-%2880%25%29-3120",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:18:42.400Z",
+      "crawledAt": "2026-12-24T22:52:38.901Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1457,23 +1457,23 @@
       "applyUrl": "https://recruitingapp-2979.umantis.com/Vacancies/836/Application/CheckLogin/1?lang=ger",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "fachexpertin-fachexperte-hr-payroll-80-kispi-sg-st-gallen"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "fachexpertin-fachexperte-hr-payroll-80-kispi-sg-st-gallen"
-        ],
         "it": [
           "fachexpertin-fachexperte-hr-payroll-80-kispi-sg-st-gallen"
         ],
         "en": [
           "fachexpertin-fachexperte-hr-payroll-80-kispi-sg-st-gallen"
         ],
+        "de": [
+          "fachexpertin-fachexperte-hr-payroll-80-kispi-sg-st-gallen"
+        ],
         "fr": [
           "fachexpertin-fachexperte-hr-payroll-80-kispi-sg-st-gallen"
         ]
       },
-      "previousSlugs": [
-        "fachexpertin-fachexperte-hr-payroll-80-kispi-sg-st-gallen"
-      ],
       "firstSeenAt": "2026-12-23T14:47:39.167Z",
       "salaryMin": 46400,
       "salaryMax": 69200,
@@ -1490,7 +1490,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T11:18:42.400Z",
+      "validThrough": "2027-03-23T22:52:38.901Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1525,7 +1525,7 @@
       "url": "https://www.oks.ch/de/stellen/fachexperte/-in-infektionspr%C3%A4vention-%2860-80%25%29-2924",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:18:41.951Z",
+      "crawledAt": "2026-12-24T22:52:38.445Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1584,7 +1584,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:18:41.951Z",
+      "validThrough": "2027-01-23T22:52:38.445Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1619,7 +1619,7 @@
       "url": "https://www.oks.ch/de/stellen/fach%C3%A4rztinfacharzt-kinder--und-jugendmedizin-%2840-100%25%29-f%C3%BCr-kinderarztpraxis-buchs-2282",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:18:41.503Z",
+      "crawledAt": "2026-12-24T22:52:37.990Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1698,7 +1698,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:18:41.503Z",
+      "validThrough": "2027-01-23T22:52:37.990Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1733,7 +1733,7 @@
       "url": "https://www.oks.ch/de/stellen/dipl.-pflegefachperson-hf/fh-%C3%BCberwachungspflege-p%C3%A4diatrie-3071",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:18:41.052Z",
+      "crawledAt": "2026-12-24T22:52:37.545Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1752,10 +1752,12 @@
       "applyUrl": "https://recruitingapp-2979.umantis.com/Vacancies/824/Application/CheckLogin/1?lang=ger",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "dipl-pflegefachperson-hf-fh-uberwachungspflege-padiatrie-kispi-sg-st-gallen",
+        "dipl-soins-infirmiers-professionnels-de-surveillance-hf-fh-ostschweizer-kinderspital-st-gallen",
+        "dipl-pflegefachperson-hf-fh-uberwachungspflege-padiatrie-ostschweizer-kinderspital-st-gallen"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "dipl-pflegefachperson-hf-fh-uberwachungspflege-padiatrie-kispi-sg-st-gallen"
-        ],
         "it": [
           "dipl-pflegefachperson-hf-fh-uberwachungspflege-padiatrie-kispi-sg-st-gallen",
           "dipl-pflegefachperson-hf-fh-uberwachungspflege-padiatrie-ostschweizer-kinderspital-st-gallen"
@@ -1764,17 +1766,15 @@
           "dipl-pflegefachperson-hf-fh-uberwachungspflege-padiatrie-ostschweizer-kinderspital-st-gallen",
           "dipl-pflegefachperson-hf-fh-uberwachungspflege-padiatrie-kispi-sg-st-gallen"
         ],
+        "de": [
+          "dipl-pflegefachperson-hf-fh-uberwachungspflege-padiatrie-kispi-sg-st-gallen"
+        ],
         "fr": [
           "dipl-soins-infirmiers-professionnels-de-surveillance-hf-fh-ostschweizer-kinderspital-st-gallen",
           "dipl-pflegefachperson-hf-fh-uberwachungspflege-padiatrie-ostschweizer-kinderspital-st-gallen",
           "dipl-pflegefachperson-hf-fh-uberwachungspflege-padiatrie-kispi-sg-st-gallen"
         ]
       },
-      "previousSlugs": [
-        "dipl-pflegefachperson-hf-fh-uberwachungspflege-padiatrie-kispi-sg-st-gallen",
-        "dipl-soins-infirmiers-professionnels-de-surveillance-hf-fh-ostschweizer-kinderspital-st-gallen",
-        "dipl-pflegefachperson-hf-fh-uberwachungspflege-padiatrie-ostschweizer-kinderspital-st-gallen"
-      ],
       "firstSeenAt": "2026-11-20T09:36:35.179Z",
       "salaryMin": 81000,
       "salaryMax": 114500,
@@ -1791,7 +1791,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T11:18:41.052Z",
+      "validThrough": "2027-02-18T22:52:37.545Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1826,7 +1826,7 @@
       "url": "https://www.oks.ch/de/stellen/dipl.-pflegefachperson-hf/fh-80-100%25-f%C3%BCr-die-neonatologische-imc-und-neonatologie-2827",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:18:40.596Z",
+      "crawledAt": "2026-12-24T22:52:37.087Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1896,7 +1896,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:18:40.596Z",
+      "validThrough": "2027-01-23T22:52:37.087Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1931,7 +1931,7 @@
       "url": "https://www.oks.ch/de/stellen/dipl.-pflegefachperson-hf/fh-80-100%25-3062",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:18:40.136Z",
+      "crawledAt": "2026-12-24T22:52:36.631Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -1950,23 +1950,23 @@
       "applyUrl": "https://recruitingapp-2979.umantis.com/Vacancies/817/Application/CheckLogin/1?lang=ger",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "dipl-pflegefachperson-hf-fh-80-100-kispi-sg-st-gallen"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "dipl-pflegefachperson-hf-fh-80-100-kispi-sg-st-gallen"
-        ],
         "it": [
           "dipl-pflegefachperson-hf-fh-80-100-kispi-sg-st-gallen"
         ],
         "en": [
           "dipl-pflegefachperson-hf-fh-80-100-kispi-sg-st-gallen"
         ],
+        "de": [
+          "dipl-pflegefachperson-hf-fh-80-100-kispi-sg-st-gallen"
+        ],
         "fr": [
           "dipl-pflegefachperson-hf-fh-80-100-kispi-sg-st-gallen"
         ]
       },
-      "previousSlugs": [
-        "dipl-pflegefachperson-hf-fh-80-100-kispi-sg-st-gallen"
-      ],
       "firstSeenAt": "2026-11-11T09:37:40.559Z",
       "salaryMin": 81000,
       "salaryMax": 114500,
@@ -1983,7 +1983,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T11:18:40.136Z",
+      "validThrough": "2027-02-09T22:52:36.631Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2017,7 +2017,7 @@
       "url": "https://www.oks.ch/de/stellen/dipl.-pflegefachperson-hf/fh-3105",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:18:39.679Z",
+      "crawledAt": "2026-12-24T22:52:36.169Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2055,23 +2055,23 @@
           "Goût pour le maniement d'appareils médicaux et techniques"
         ]
       },
+      "previousSlugs": [
+        "dipl-pflegefachperson-hf-fh-kispi-sg-st-gallen"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "dipl-pflegefachperson-hf-fh-kispi-sg-st-gallen"
-        ],
         "it": [
           "dipl-pflegefachperson-hf-fh-kispi-sg-st-gallen"
         ],
         "en": [
           "dipl-pflegefachperson-hf-fh-kispi-sg-st-gallen"
         ],
+        "de": [
+          "dipl-pflegefachperson-hf-fh-kispi-sg-st-gallen"
+        ],
         "fr": [
           "dipl-pflegefachperson-hf-fh-kispi-sg-st-gallen"
         ]
       },
-      "previousSlugs": [
-        "dipl-pflegefachperson-hf-fh-kispi-sg-st-gallen"
-      ],
       "firstSeenAt": "2026-12-15T13:38:24.486Z",
       "salaryMin": 81000,
       "salaryMax": 114500,
@@ -2088,7 +2088,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T11:18:39.679Z",
+      "validThrough": "2027-03-15T22:52:36.169Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2123,7 +2123,7 @@
       "url": "https://www.oks.ch/de/stellen/dipl.-pflegefachperson-hf-f%C3%BCr-das-nds-hf-intensivpflege-p%C3%A4diatrie-ipp-%2890-100%25%29-1259",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:18:39.214Z",
+      "crawledAt": "2026-12-24T22:52:35.711Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2208,7 +2208,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:18:39.214Z",
+      "validThrough": "2027-01-23T22:52:35.711Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2243,7 +2243,7 @@
       "url": "https://www.oks.ch/de/stellen/dipl.-pflegefachperson-hffh-springerpool-max.-40%25-3080",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:18:38.754Z",
+      "crawledAt": "2026-12-24T22:52:35.251Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2262,10 +2262,11 @@
       "applyUrl": "https://recruitingapp-2979.umantis.com/Vacancies/827/Application/CheckLogin/1?lang=ger",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "dipl-pflegefachperson-hf-fh-springerpool-max-40-kispi-sg-st-gallen",
+        "dipl-pflegefachperson-hf-fh-springerpool-max-40-ostschweizer-kinderspital-st-gallen"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "dipl-pflegefachperson-hf-fh-springerpool-max-40-kispi-sg-st-gallen"
-        ],
         "it": [
           "dipl-pflegefachperson-hf-fh-springerpool-max-40-kispi-sg-st-gallen",
           "dipl-pflegefachperson-hf-fh-springerpool-max-40-ostschweizer-kinderspital-st-gallen"
@@ -2274,15 +2275,14 @@
           "dipl-pflegefachperson-hf-fh-springerpool-max-40-ostschweizer-kinderspital-st-gallen",
           "dipl-pflegefachperson-hf-fh-springerpool-max-40-kispi-sg-st-gallen"
         ],
+        "de": [
+          "dipl-pflegefachperson-hf-fh-springerpool-max-40-kispi-sg-st-gallen"
+        ],
         "fr": [
           "dipl-pflegefachperson-hf-fh-springerpool-max-40-ostschweizer-kinderspital-st-gallen",
           "dipl-pflegefachperson-hf-fh-springerpool-max-40-kispi-sg-st-gallen"
         ]
       },
-      "previousSlugs": [
-        "dipl-pflegefachperson-hf-fh-springerpool-max-40-kispi-sg-st-gallen",
-        "dipl-pflegefachperson-hf-fh-springerpool-max-40-ostschweizer-kinderspital-st-gallen"
-      ],
       "firstSeenAt": "2026-12-04T09:40:56.286Z",
       "salaryMin": 32400,
       "salaryMax": 45800,
@@ -2299,7 +2299,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T11:18:38.754Z",
+      "validThrough": "2027-03-04T22:52:35.251Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2334,7 +2334,7 @@
       "url": "https://www.oks.ch/de/stellen/dipl.-expertin/experte-nds-hf-intensivpflege-%2880-100%25%29-2820",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:18:38.296Z",
+      "crawledAt": "2026-12-24T22:52:34.797Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2383,7 +2383,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T11:18:38.296Z",
+      "validThrough": "2027-02-15T22:52:34.797Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2418,7 +2418,7 @@
       "url": "https://www.oks.ch/de/stellen/ausbildungsstelle-allergologie-und-klinische-immunologie-%2850%25%29-3073",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:18:37.836Z",
+      "crawledAt": "2026-12-24T22:52:34.346Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2437,10 +2437,12 @@
       "applyUrl": "https://recruitingapp-2979.umantis.com/Vacancies/823/Application/CheckLogin/1?lang=ger",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "ausbildungsstelle-allergologie-und-klinische-immunologie-50-kispi-sg-st-gallen",
+        "ausbildungsstelle-allergologie-e-klinische-immunologie-50-ostschweizer-kinderspital-st-gallen",
+        "ausbildungsstelle-allergologie-und-klinische-immunologie-50-ostschweizer-kinderspital-st-gallen"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "ausbildungsstelle-allergologie-und-klinische-immunologie-50-kispi-sg-st-gallen"
-        ],
         "it": [
           "ausbildungsstelle-allergologie-und-klinische-immunologie-50-kispi-sg-st-gallen",
           "ausbildungsstelle-allergologie-e-klinische-immunologie-50-ostschweizer-kinderspital-st-gallen"
@@ -2449,16 +2451,14 @@
           "ausbildungsstelle-allergologie-und-klinische-immunologie-50-ostschweizer-kinderspital-st-gallen",
           "ausbildungsstelle-allergologie-und-klinische-immunologie-50-kispi-sg-st-gallen"
         ],
+        "de": [
+          "ausbildungsstelle-allergologie-und-klinische-immunologie-50-kispi-sg-st-gallen"
+        ],
         "fr": [
           "ausbildungsstelle-allergologie-und-klinische-immunologie-50-ostschweizer-kinderspital-st-gallen",
           "ausbildungsstelle-allergologie-und-klinische-immunologie-50-kispi-sg-st-gallen"
         ]
       },
-      "previousSlugs": [
-        "ausbildungsstelle-allergologie-und-klinische-immunologie-50-kispi-sg-st-gallen",
-        "ausbildungsstelle-allergologie-e-klinische-immunologie-50-ostschweizer-kinderspital-st-gallen",
-        "ausbildungsstelle-allergologie-und-klinische-immunologie-50-ostschweizer-kinderspital-st-gallen"
-      ],
       "firstSeenAt": "2026-11-22T09:42:08.092Z",
       "salaryMin": 25800,
       "salaryMax": 41500,
@@ -2475,7 +2475,7 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-20T11:18:37.836Z",
+      "validThrough": "2027-02-20T22:52:34.346Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2510,7 +2510,7 @@
       "url": "https://www.oks.ch/de/stellen/ausbildung-zur-dipl.-pflegefachperson-hf-%28100%25%29-2550",
       "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:18:37.381Z",
+      "crawledAt": "2026-12-24T22:52:33.896Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2569,8 +2569,94 @@
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:18:37.381Z",
+      "validThrough": "2027-01-23T22:52:33.896Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "kispi-sg-60ab6f81f00b",
+      "slug": "assistent-in-kinderschutzzentrum-50-ostschweizer-kinderspital-st-gallen",
+      "slugByLocale": {
+        "de": "assistent-in-kinderschutzzentrum-50-kispi-sg-st-gallen",
+        "it": "assistent-in-kinderschutzzentrum-50-ostschweizer-kinderspital-st-gallen",
+        "en": "assistent-in-kinderschutzzentrum-50-ostschweizer-kinderspital-st-gallen",
+        "fr": "assistent-in-kinderschutzzentrum-50-ostschweizer-kinderspital-st-gallen"
+      },
+      "company": "Ostschweizer Kinderspital",
+      "companyKey": "kispi-sg",
+      "companyDomain": "kispisg.ch",
+      "title": "Assistent/in Kinderschutzzentrum (50%)",
+      "titleByLocale": {
+        "de": "Assistent/in Kinderschutzzentrum (50%)",
+        "it": "Assistent/in Kinderschutzzentrum (50%)",
+        "en": "Assistent/in Kinderschutzzentrum (50%)",
+        "fr": "Assistent/in Kinderschutzzentrum (50%)"
+      },
+      "description": "Per 1. Mai 2027 oder nach Vereinbarung suchen wir zur Verstärkung unseres Teams des Kinderschutzzentrums eine/n Assistent/in Kinderschutzzentrum (50%).\n\nIhre Aufgaben\n• Erste telefonische Anlaufstelle des Kinderschutzzentrums\n• Übernahme der administrativen Fallaufnahme, Erfassung der Fälle in der Klient:innendatenbank sowie Koordination der Weiterbearbeitung\n• Enge Zusammenarbeit mit den Fachmitarbeitenden sowie Erledigung administrativer und organisatorischer Aufgaben\n• Unterstützung der internen Abläufe durch Terminorganisation, Korrespondenz und Bearbeitung administrativer Finanzprozesse\n\nIhr Profil\nMust have:\n• Abgeschlossene kaufmännische Grundausbildung\n• Selbstständige, strukturierte und sorgfältige Arbeitsweise sowie eine schnelle Auffassungsgabe\n• Hohe Zuverlässigkeit, Diskretion und Verantwortungsbewusstsein\n• Positive, offene und wertschätzende Grundhaltung\n• Belastbarkeit und die Fähigkeit, auch in hektischen Situationen Ruhe und Übersicht zu bewahren\n• Sensibilität im Umgang mit belastenden Lebensgeschichten von Kindern und Jugendlichen\n• Teamfähigkeit, Flexibilität und Freude an der interdisziplinären Zusammenarbeit\n• Stilsichere mündliche und schriftliche Ausdrucksweise sowie gute ICT-Kenntnisse\n\nNice to have:\n• Berufserfahrung in einer sozialen Institution, vorzugsweise im Kinderschutz- oder Opferhilfebereich\n• Erfahrung in der administrativen Fallaufnahme und Fallführung\n• Erfahrung in der Zusammenarbeit mit Fachpersonen aus der Sozialen Arbeit, Medizin und Psychologie sowie externen Fachstellen\n• Kenntnisse im Umgang mit Fallführungs- oder Klient:innendatenbanken\n• Erfahrung in der Erfassung, Auswertung und Aufbereitung statistischer Daten\n• Ausgeprägtes Organisationsgeschick und Freude an der Optimierung administrativer Abläufe\n\nWir bieten Ihnen\n• Verantwortung, weil wir auf die Kompetenz unserer Mitarbeitenden vertrauen\n• Perspektiven, weil wir uns zusammen mit Ihnen stetig weiterentwickeln\n• Wissen, weil wir die interne und externe Weiterbildung fördern\n• Teamwork, weil wir wissen, dass wir das Ziel nur gemeinsam erreichen\n\nIhr Arbeitsbereich\nVon Gewalt betroffene Kinder und Jugendliche und deren Umfeld erhalten im Kinderschutzzentrum (KSZ) Beratung und Begleitung. Dabei wird grosser Wert auf die Unterstützung zur eigenen Lösungsfindung gelegt. Auch Fach- und Drittpersonen können sich an das KSZ wenden, wenn die Vermutung naheliegt, dass Kinder oder Jugendliche von Gewalt betroffen sind. Über den Kinder-und Jugendnotruf erhalten Hilfesuchende telefonische oder persönliche Unterstützung vor Ort – anonym, vertraulich und kostenlos. Die Eltern-Hotline «Tatkräftig» unterstützt Eltern von jüngeren Kindern, wenn sie mit Erziehungsaufgaben kurzfristig stark gefordert sind und es nicht mehr gelingt Auseinandersetzungen gewaltfrei zu lösen. Das interdisziplinäre Zusammenspiel am OKS hilft in Situationen mit Verdacht oder Gewissheit von Gewalt an Kindern und Jugendlichen. Vernetzung und Kooperation sind im Kindesschutz zentral. Neben dem Beratungsangebot schult und sensibilisiert das KSZ diverse Zielgruppen mit einer Vielfalt an Weiterbildungs- und Präventionsangeboten.\n\nUmfassende Informationen zum Kinderschutzzentrum finden Sie hier: Kinderschutzzentrum",
+      "descriptionByLocale": {
+        "de": "Per 1. Mai 2027 oder nach Vereinbarung suchen wir zur Verstärkung unseres Teams des Kinderschutzzentrums eine/n Assistent/in Kinderschutzzentrum (50%).\n\nIhre Aufgaben\n• Erste telefonische Anlaufstelle des Kinderschutzzentrums\n• Übernahme der administrativen Fallaufnahme, Erfassung der Fälle in der Klient:innendatenbank sowie Koordination der Weiterbearbeitung\n• Enge Zusammenarbeit mit den Fachmitarbeitenden sowie Erledigung administrativer und organisatorischer Aufgaben\n• Unterstützung der internen Abläufe durch Terminorganisation, Korrespondenz und Bearbeitung administrativer Finanzprozesse\n\nIhr Profil\nMust have:\n• Abgeschlossene kaufmännische Grundausbildung\n• Selbstständige, strukturierte und sorgfältige Arbeitsweise sowie eine schnelle Auffassungsgabe\n• Hohe Zuverlässigkeit, Diskretion und Verantwortungsbewusstsein\n• Positive, offene und wertschätzende Grundhaltung\n• Belastbarkeit und die Fähigkeit, auch in hektischen Situationen Ruhe und Übersicht zu bewahren\n• Sensibilität im Umgang mit belastenden Lebensgeschichten von Kindern und Jugendlichen\n• Teamfähigkeit, Flexibilität und Freude an der interdisziplinären Zusammenarbeit\n• Stilsichere mündliche und schriftliche Ausdrucksweise sowie gute ICT-Kenntnisse\n\nNice to have:\n• Berufserfahrung in einer sozialen Institution, vorzugsweise im Kinderschutz- oder Opferhilfebereich\n• Erfahrung in der administrativen Fallaufnahme und Fallführung\n• Erfahrung in der Zusammenarbeit mit Fachpersonen aus der Sozialen Arbeit, Medizin und Psychologie sowie externen Fachstellen\n• Kenntnisse im Umgang mit Fallführungs- oder Klient:innendatenbanken\n• Erfahrung in der Erfassung, Auswertung und Aufbereitung statistischer Daten\n• Ausgeprägtes Organisationsgeschick und Freude an der Optimierung administrativer Abläufe\n\nWir bieten Ihnen\n• Verantwortung, weil wir auf die Kompetenz unserer Mitarbeitenden vertrauen\n• Perspektiven, weil wir uns zusammen mit Ihnen stetig weiterentwickeln\n• Wissen, weil wir die interne und externe Weiterbildung fördern\n• Teamwork, weil wir wissen, dass wir das Ziel nur gemeinsam erreichen\n\nIhr Arbeitsbereich\nVon Gewalt betroffene Kinder und Jugendliche und deren Umfeld erhalten im Kinderschutzzentrum (KSZ) Beratung und Begleitung. Dabei wird grosser Wert auf die Unterstützung zur eigenen Lösungsfindung gelegt. Auch Fach- und Drittpersonen können sich an das KSZ wenden, wenn die Vermutung naheliegt, dass Kinder oder Jugendliche von Gewalt betroffen sind. Über den Kinder-und Jugendnotruf erhalten Hilfesuchende telefonische oder persönliche Unterstützung vor Ort – anonym, vertraulich und kostenlos. Die Eltern-Hotline «Tatkräftig» unterstützt Eltern von jüngeren Kindern, wenn sie mit Erziehungsaufgaben kurzfristig stark gefordert sind und es nicht mehr gelingt Auseinandersetzungen gewaltfrei zu lösen. Das interdisziplinäre Zusammenspiel am OKS hilft in Situationen mit Verdacht oder Gewissheit von Gewalt an Kindern und Jugendlichen. Vernetzung und Kooperation sind im Kindesschutz zentral. Neben dem Beratungsangebot schult und sensibilisiert das KSZ diverse Zielgruppen mit einer Vielfalt an Weiterbildungs- und Präventionsangeboten.\n\nUmfassende Informationen zum Kinderschutzzentrum finden Sie hier: Kinderschutzzentrum",
+        "it": "Per 1. Mai 2027 oder nach Vereinbarung suchen wir zur Verstärkung unseres Teams des Kinderschutzzentrums eine/n Assistent/in Kinderschutzzentrum (50%).\n\nIhre Aufgaben\n• Erste telefonische Anlaufstelle des Kinderschutzzentrums\n• Übernahme der administrativen Fallaufnahme, Erfassung der Fälle in der Klient:innendatenbank sowie Koordination der Weiterbearbeitung\n• Enge Zusammenarbeit mit den Fachmitarbeitenden sowie Erledigung administrativer und organisatorischer Aufgaben\n• Unterstützung der internen Abläufe durch Terminorganisation, Korrespondenz und Bearbeitung administrativer Finanzprozesse\n\nIhr Profil\nMust have:\n• Abgeschlossene kaufmännische Grundausbildung\n• Selbstständige, strukturierte und sorgfältige Arbeitsweise sowie eine schnelle Auffassungsgabe\n• Hohe Zuverlässigkeit, Diskretion und Verantwortungsbewusstsein\n• Positive, offene und wertschätzende Grundhaltung\n• Belastbarkeit und die Fähigkeit, auch in hektischen Situationen Ruhe und Übersicht zu bewahren\n• Sensibilität im Umgang mit belastenden Lebensgeschichten von Kindern und Jugendlichen\n• Teamfähigkeit, Flexibilität und Freude an der interdisziplinären Zusammenarbeit\n• Stilsichere mündliche und schriftliche Ausdrucksweise sowie gute ICT-Kenntnisse\n\nNice to have:\n• Berufserfahrung in einer sozialen Institution, vorzugsweise im Kinderschutz- oder Opferhilfebereich\n• Erfahrung in der administrativen Fallaufnahme und Fallführung\n• Erfahrung in der Zusammenarbeit mit Fachpersonen aus der Sozialen Arbeit, Medizin und Psychologie sowie externen Fachstellen\n• Kenntnisse im Umgang mit Fallführungs- oder Klient:innendatenbanken\n• Erfahrung in der Erfassung, Auswertung und Aufbereitung statistischer Daten\n• Ausgeprägtes Organisationsgeschick und Freude an der Optimierung administrativer Abläufe\n\nWir bieten Ihnen\n• Verantwortung, weil wir auf die Kompetenz unserer Mitarbeitenden vertrauen\n• Perspektiven, weil wir uns zusammen mit Ihnen stetig weiterentwickeln\n• Wissen, weil wir die interne und externe Weiterbildung fördern\n• Teamwork, weil wir wissen, dass wir das Ziel nur gemeinsam erreichen\n\nIhr Arbeitsbereich\nVon Gewalt betroffene Kinder und Jugendliche und deren Umfeld erhalten im Kinderschutzzentrum (KSZ) Beratung und Begleitung. Dabei wird grosser Wert auf die Unterstützung zur eigenen Lösungsfindung gelegt. Auch Fach- und Drittpersonen können sich an das KSZ wenden, wenn die Vermutung naheliegt, dass Kinder oder Jugendliche von Gewalt betroffen sind. Über den Kinder-und Jugendnotruf erhalten Hilfesuchende telefonische oder persönliche Unterstützung vor Ort – anonym, vertraulich und kostenlos. Die Eltern-Hotline «Tatkräftig» unterstützt Eltern von jüngeren Kindern, wenn sie mit Erziehungsaufgaben kurzfristig stark gefordert sind und es nicht mehr gelingt Auseinandersetzungen gewaltfrei zu lösen. Das interdisziplinäre Zusammenspiel am OKS hilft in Situationen mit Verdacht oder Gewissheit von Gewalt an Kindern und Jugendlichen. Vernetzung und Kooperation sind im Kindesschutz zentral. Neben dem Beratungsangebot schult und sensibilisiert das KSZ diverse Zielgruppen mit einer Vielfalt an Weiterbildungs- und Präventionsangeboten.\n\nUmfassende Informationen zum Kinderschutzzentrum finden Sie hier: Kinderschutzzentrum",
+        "en": "Per 1. Mai 2027 oder nach Vereinbarung suchen wir zur Verstärkung unseres Teams des Kinderschutzzentrums eine/n Assistent/in Kinderschutzzentrum (50%).\n\nIhre Aufgaben\n• Erste telefonische Anlaufstelle des Kinderschutzzentrums\n• Übernahme der administrativen Fallaufnahme, Erfassung der Fälle in der Klient:innendatenbank sowie Koordination der Weiterbearbeitung\n• Enge Zusammenarbeit mit den Fachmitarbeitenden sowie Erledigung administrativer und organisatorischer Aufgaben\n• Unterstützung der internen Abläufe durch Terminorganisation, Korrespondenz und Bearbeitung administrativer Finanzprozesse\n\nIhr Profil\nMust have:\n• Abgeschlossene kaufmännische Grundausbildung\n• Selbstständige, strukturierte und sorgfältige Arbeitsweise sowie eine schnelle Auffassungsgabe\n• Hohe Zuverlässigkeit, Diskretion und Verantwortungsbewusstsein\n• Positive, offene und wertschätzende Grundhaltung\n• Belastbarkeit und die Fähigkeit, auch in hektischen Situationen Ruhe und Übersicht zu bewahren\n• Sensibilität im Umgang mit belastenden Lebensgeschichten von Kindern und Jugendlichen\n• Teamfähigkeit, Flexibilität und Freude an der interdisziplinären Zusammenarbeit\n• Stilsichere mündliche und schriftliche Ausdrucksweise sowie gute ICT-Kenntnisse\n\nNice to have:\n• Berufserfahrung in einer sozialen Institution, vorzugsweise im Kinderschutz- oder Opferhilfebereich\n• Erfahrung in der administrativen Fallaufnahme und Fallführung\n• Erfahrung in der Zusammenarbeit mit Fachpersonen aus der Sozialen Arbeit, Medizin und Psychologie sowie externen Fachstellen\n• Kenntnisse im Umgang mit Fallführungs- oder Klient:innendatenbanken\n• Erfahrung in der Erfassung, Auswertung und Aufbereitung statistischer Daten\n• Ausgeprägtes Organisationsgeschick und Freude an der Optimierung administrativer Abläufe\n\nWir bieten Ihnen\n• Verantwortung, weil wir auf die Kompetenz unserer Mitarbeitenden vertrauen\n• Perspektiven, weil wir uns zusammen mit Ihnen stetig weiterentwickeln\n• Wissen, weil wir die interne und externe Weiterbildung fördern\n• Teamwork, weil wir wissen, dass wir das Ziel nur gemeinsam erreichen\n\nIhr Arbeitsbereich\nVon Gewalt betroffene Kinder und Jugendliche und deren Umfeld erhalten im Kinderschutzzentrum (KSZ) Beratung und Begleitung. Dabei wird grosser Wert auf die Unterstützung zur eigenen Lösungsfindung gelegt. Auch Fach- und Drittpersonen können sich an das KSZ wenden, wenn die Vermutung naheliegt, dass Kinder oder Jugendliche von Gewalt betroffen sind. Über den Kinder-und Jugendnotruf erhalten Hilfesuchende telefonische oder persönliche Unterstützung vor Ort – anonym, vertraulich und kostenlos. Die Eltern-Hotline «Tatkräftig» unterstützt Eltern von jüngeren Kindern, wenn sie mit Erziehungsaufgaben kurzfristig stark gefordert sind und es nicht mehr gelingt Auseinandersetzungen gewaltfrei zu lösen. Das interdisziplinäre Zusammenspiel am OKS hilft in Situationen mit Verdacht oder Gewissheit von Gewalt an Kindern und Jugendlichen. Vernetzung und Kooperation sind im Kindesschutz zentral. Neben dem Beratungsangebot schult und sensibilisiert das KSZ diverse Zielgruppen mit einer Vielfalt an Weiterbildungs- und Präventionsangeboten.\n\nUmfassende Informationen zum Kinderschutzzentrum finden Sie hier: Kinderschutzzentrum",
+        "fr": "Per 1. Mai 2027 oder nach Vereinbarung suchen wir zur Verstärkung unseres Teams des Kinderschutzzentrums eine/n Assistent/in Kinderschutzzentrum (50%).\n\nIhre Aufgaben\n• Erste telefonische Anlaufstelle des Kinderschutzzentrums\n• Übernahme der administrativen Fallaufnahme, Erfassung der Fälle in der Klient:innendatenbank sowie Koordination der Weiterbearbeitung\n• Enge Zusammenarbeit mit den Fachmitarbeitenden sowie Erledigung administrativer und organisatorischer Aufgaben\n• Unterstützung der internen Abläufe durch Terminorganisation, Korrespondenz und Bearbeitung administrativer Finanzprozesse\n\nIhr Profil\nMust have:\n• Abgeschlossene kaufmännische Grundausbildung\n• Selbstständige, strukturierte und sorgfältige Arbeitsweise sowie eine schnelle Auffassungsgabe\n• Hohe Zuverlässigkeit, Diskretion und Verantwortungsbewusstsein\n• Positive, offene und wertschätzende Grundhaltung\n• Belastbarkeit und die Fähigkeit, auch in hektischen Situationen Ruhe und Übersicht zu bewahren\n• Sensibilität im Umgang mit belastenden Lebensgeschichten von Kindern und Jugendlichen\n• Teamfähigkeit, Flexibilität und Freude an der interdisziplinären Zusammenarbeit\n• Stilsichere mündliche und schriftliche Ausdrucksweise sowie gute ICT-Kenntnisse\n\nNice to have:\n• Berufserfahrung in einer sozialen Institution, vorzugsweise im Kinderschutz- oder Opferhilfebereich\n• Erfahrung in der administrativen Fallaufnahme und Fallführung\n• Erfahrung in der Zusammenarbeit mit Fachpersonen aus der Sozialen Arbeit, Medizin und Psychologie sowie externen Fachstellen\n• Kenntnisse im Umgang mit Fallführungs- oder Klient:innendatenbanken\n• Erfahrung in der Erfassung, Auswertung und Aufbereitung statistischer Daten\n• Ausgeprägtes Organisationsgeschick und Freude an der Optimierung administrativer Abläufe\n\nWir bieten Ihnen\n• Verantwortung, weil wir auf die Kompetenz unserer Mitarbeitenden vertrauen\n• Perspektiven, weil wir uns zusammen mit Ihnen stetig weiterentwickeln\n• Wissen, weil wir die interne und externe Weiterbildung fördern\n• Teamwork, weil wir wissen, dass wir das Ziel nur gemeinsam erreichen\n\nIhr Arbeitsbereich\nVon Gewalt betroffene Kinder und Jugendliche und deren Umfeld erhalten im Kinderschutzzentrum (KSZ) Beratung und Begleitung. Dabei wird grosser Wert auf die Unterstützung zur eigenen Lösungsfindung gelegt. Auch Fach- und Drittpersonen können sich an das KSZ wenden, wenn die Vermutung naheliegt, dass Kinder oder Jugendliche von Gewalt betroffen sind. Über den Kinder-und Jugendnotruf erhalten Hilfesuchende telefonische oder persönliche Unterstützung vor Ort – anonym, vertraulich und kostenlos. Die Eltern-Hotline «Tatkräftig» unterstützt Eltern von jüngeren Kindern, wenn sie mit Erziehungsaufgaben kurzfristig stark gefordert sind und es nicht mehr gelingt Auseinandersetzungen gewaltfrei zu lösen. Das interdisziplinäre Zusammenspiel am OKS hilft in Situationen mit Verdacht oder Gewissheit von Gewalt an Kindern und Jugendlichen. Vernetzung und Kooperation sind im Kindesschutz zentral. Neben dem Beratungsangebot schult und sensibilisiert das KSZ diverse Zielgruppen mit einer Vielfalt an Weiterbildungs- und Präventionsangeboten.\n\nUmfassende Informationen zum Kinderschutzzentrum finden Sie hier: Kinderschutzzentrum"
+      },
+      "needsRetranslation": true,
+      "location": "St. Gallen",
+      "canton": "SG",
+      "url": "https://www.oks.ch/de/stellen/assistent/in-kinderschutzzentrum-%2850%25%29--3124",
+      "source": "Ostschweizer Kinderspital Dedicated Parser (Pimcore SSR @ kispisg.ch/stellen)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T22:52:33.442Z",
+      "addressLocality": "St. Gallen",
+      "addressRegion": "SG",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "9000",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "junior",
+      "sector": "Sanità / Ospedali",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://recruitingapp-2979.umantis.com/Vacancies/838/Application/CheckLogin/1?lang=ger",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "previousSlugsByLocale": {
+        "it": [
+          "assistent-in-kinderschutzzentrum-50-kispi-sg-st-gallen"
+        ],
+        "en": [
+          "assistent-in-kinderschutzzentrum-50-kispi-sg-st-gallen"
+        ],
+        "fr": [
+          "assistent-in-kinderschutzzentrum-50-kispi-sg-st-gallen"
+        ]
+      },
+      "previousSlugs": [
+        "assistent-in-kinderschutzzentrum-50-kispi-sg-st-gallen"
+      ],
+      "salaryMin": 40500,
+      "salaryMax": 57300,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 40500,
+          "maxValue": 57300,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "St. Gallen",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-24T22:52:33.442Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-24T22:52:33.442Z"
     }
   ]
 }

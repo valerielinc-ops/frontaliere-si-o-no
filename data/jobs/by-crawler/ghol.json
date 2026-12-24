@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ghol",
-  "assembledAt": "2026-12-24T11:19:18.436Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-24T22:53:32.503Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
       "id": "ghol-bb90df116e65",
@@ -50,7 +50,7 @@
       "applyUrl": "https://app.beehire.com/invite/FbUuocJWF",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:19:14.675Z",
+      "crawledAt": "2026-12-24T22:53:23.081Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "assc-pour-le-service-de-medecine-et-unite-neurovasculaire-groupement-hospitalier-de-l"
@@ -82,7 +82,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:19:14.675Z",
+      "validThrough": "2027-01-23T22:53:23.081Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -132,7 +132,7 @@
       "applyUrl": "https://app.beehire.com/invite/Ya8SgPnfs",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:19:14.675Z",
+      "crawledAt": "2026-12-24T22:53:23.081Z",
       "needsRetranslation": false,
       "requirementsByLocale": {
         "it": [
@@ -194,88 +194,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:19:14.675Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "ghol-cd19adb46d26",
-      "slug": "assistente-medico-in-pratica-forcab-mfe-regione-ovest-groupement-hospitalier-de-l-ouest-lemanique-nyon",
-      "slugByLocale": {
-        "it": "assistente-medico-in-pratica-forcab-mfe-regione-ovest-groupement-hospitalier-de-l-ouest-lemanique-nyon",
-        "en": "assistant-physician-in-practice-forcab-mfe-west-region-groupement-hospitalier-de-l-ouest-lemanique-nyon",
-        "de": "medecin-assistent-e-en-cabinet-forcab-mfe-region-ouest-groupement-hospitalier-de-l-ouest-lemanique-nyon",
-        "fr": "medecin-assistant-e-en-cabinet-forcab-mfe-region-ouest-groupement-hospitalier-de-l-ouest"
-      },
-      "company": "Groupement Hospitalier de l'Ouest Lémanique",
-      "companyKey": "ghol",
-      "companyDomain": "ghol.ch",
-      "title": "Médecin assistant-e en cabinet – FoRCab MFE, région Ouest",
-      "titleByLocale": {
-        "it": "Assistente medico in pratica – FoRCab MFE, Regione Ovest",
-        "en": "Assistant physician in practice – FoRCab MFE, West Region",
-        "de": "Médecin Assistent-e en cabinet – FoRCab MFE, région Ouest",
-        "fr": "Médecin assistant-e en cabinet – FoRCab MFE, région Ouest"
-      },
-      "description": "Descriptif du poste :\n Le programme Formation et Relève au Cabinet de Médecine de Famille et de l'Enfance (FoRCab MFE) soutient la relève en médecine de famille, notamment en subventionnant et en organisant des postes d'assistanat au cabinet dans le Canton de Vaud. L'organisation est régionale.\n La région Ouest offre des cursus de formation de plusieurs années, réservés aux futurs médecins de famille. En plus d'un passage dans un cabinet formateur (6 mois à 100% ou 12 mois à 50%), des rotations sont possibles dans les services suivants : médecine interne, chirurgie, urgences/policlinique et pédiatrie à l'Hôpital de Nyon, pneumologie à Rolle et psychiatrie à Prangins.\n Profil requis :\n\n• Médecin diplômé ou en voie d'obtention du diplôme de médecin\n\n• Viser l'obtention d'un titre de spécialiste en médecine interne générale\n\n• Objectif de s'installer en cabinet comme médecin de famille dans l'Ouest du Canton de Vaud\n\n• Ne pas avoir bénéficié d'une subvention cantonale dans le cadre de l'assistanat au cabinet (tous cantons)\n Formation :\n\n• Diplôme de médecin suisse ou équivalent",
-      "descriptionByLocale": {
-        "it": "Descrizione del lavoro:\nIl programma Training and Succession in Family and Child Medicine (FoRCab MFE) sostiene la prossima generazione di professionisti della medicina di famiglia, in particolare sovvenzionando e organizzando assistentati di pratica nel Cantone di Vaud. L'organizzazione è regionale.\nLa regione Ovest offre corsi di formazione della durata di diversi anni, riservati ai futuri medici di famiglia. Oltre a un periodo in uno studio di formazione (6 mesi al 100% o 12 mesi al 50%), sono possibili rotazioni nei seguenti reparti: medicina interna, chirurgia, clinica d'emergenza/ambulatoriale e pediatria presso l'Ospedale di Nyon, pneumologia a Rolle e psichiatria a Prangins.\nProfilo richiesto:\n\n• Medico che si è laureato o sta per ottenere una laurea in medicina\n\n• Obiettivo di ottenere una qualifica di specialista in medicina interna generale\n\n• Obiettivo di aprire uno studio come medico di famiglia nell'ovest del Cantone di Vaud\n\n• Non ha ricevuto un sussidio cantonale come parte dell'assistentato nella pratica (tutti i cantoni)\nIstruzione:\n\n• Una laurea in medicina svizzera o equivalente",
-        "en": "Job description:\nThe Training and Succession in Family and Child Medicine (FoRCab MFE) program supports the next generation of family medicine professionals, in particular by subsidizing and organizing practice assistantships in the Canton of Vaud. The organization is regional.\nThe West region offers training courses lasting several years, reserved for future family doctors. In addition to a stint in a training practice (6 months at 100% or 12 months at 50%), rotations are possible in the following departments: internal medicine, surgery, emergency/outpatient clinic and paediatrics at the Nyon Hospital, pulmonology in Rolle and psychiatry in Prangins.\nRequired profile:\n\n• Doctor who has graduated or is in the process of obtaining a medical degree\n\n• Aim to obtain a specialist designation in general internal medicine\n\n• Objective to set up a practice as a family doctor in the west of the Canton of Vaud\n\n• Not have received a cantonal subsidy as part of the assistantship in the practice (all cantons)\nEducation:\n\n• Swiss medical degree or equivalent",
-        "de": "Stellenbeschreibung:\nDas Programm Training and Succession in Family and Child Medicine (FoRCab MFE) unterstützt die nächste Generation von Fachkräften für Allgemeinmediziner, insbesondere durch Subventionierung und Organisation von Praxisassistenten im Kanton Vaud. Die Organisation ist regional ausgerichtet.\nDie West-Region bietet mehrere Jahre dauernde Ausbildungen an, die künftigen Hausärzten vorbehalten sind. Neben einer Ausbildungstätigkeit (6 Monate bei 100 % oder 12 Monate bei 50 %) sind Rotationen in folgenden Abteilungen möglich: Innere Medizin, Chirurgie, Notaufnahme/Ambulanz und Pädiatrie am Nyon Hospital, Pneumologie in Rolle und Psychiatrie in Prangins.\nErforderliches Profil:\n\n• Arzt, der seinen Abschluss gemacht hat oder gerade einen medizinischen Abschluss erwirbt\n\n• Streben Sie an, eine Facharztausbildung in der allgemeinen Inneren Medizin zu erwerben\n\n• Ziel der Errichtung einer Praxis als Hausarzt im Westen des Kantons Vaud\n\n• Keine kantonale Subvention im Rahmen der Assistenztätigkeit in der Praxis erhalten haben (alle Kantone)\nAusbildung:\n\n• Schweizer medizinischer Abschluss oder äquivalent",
-        "fr": "Descriptif du poste :\nLe programme Formation et Relève au Cabinet de Médecine de Famille et de l'Enfance (FoRCab MFE) soutient la relève en médecine de famille, notamment en subventionnant et en organisant des postes d'assistanat au cabinet dans le Canton de Vaud. L'organisation est régionale.\nLa région Ouest offre des cursus de formation de plusieurs années, réservés aux futurs médecins de famille. En plus d'un passage dans un cabinet formateur (6 mois à 100% ou 12 mois à 50%), des rotations sont possibles dans les services suivants : médecine interne, chirurgie, urgences/policlinique et pédiatrie à l'Hôpital de Nyon, pneumologie à Rolle et psychiatrie à Prangins.\nProfil requis :\n\n• Médecin diplômé ou en voie d'obtention du diplôme de médecin\n\n• Viser l'obtention d'un titre de spécialiste en médecine interne générale\n\n• Objectif de s'installer en cabinet comme médecin de famille dans l'Ouest du Canton de Vaud\n\n• Ne pas avoir bénéficié d'une subvention cantonale dans le cadre de l'assistanat au cabinet (tous cantons)\nFormation :\n\n• Diplôme de médecin suisse ou équivalent"
-      },
-      "location": "Nyon",
-      "canton": "VD",
-      "addressLocality": "Nyon",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1260",
-      "category": "healthcare-medical",
-      "sector": "Salute / Ospedale",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "url": "https://app.beehire.com/invite/I_TEMIvLa",
-      "applyUrl": "https://app.beehire.com/invite/I_TEMIvLa",
-      "source": "GHOL Dedicated Parser (Beehire public API)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:19:14.674Z",
-      "previousSlugs": [
-        "medecin-assistant-e-en-cabinet-forcab-mfe-region-ouest-groupement-hospitalier-de-l-ouest"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "medecin-assistant-e-en-cabinet-forcab-mfe-region-ouest-groupement-hospitalier-de-l-ouest"
-        ],
-        "en": [
-          "medecin-assistant-e-en-cabinet-forcab-mfe-region-ouest-groupement-hospitalier-de-l-ouest"
-        ],
-        "de": [
-          "medecin-assistant-e-en-cabinet-forcab-mfe-region-ouest-groupement-hospitalier-de-l-ouest"
-        ]
-      },
-      "firstSeenAt": "2026-10-02T09:25:01.061Z",
-      "salaryMin": 85000,
-      "salaryMax": 121000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 85000,
-          "maxValue": 121000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Nyon",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:19:14.674Z",
+      "validThrough": "2027-01-23T22:53:23.081Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -325,7 +244,7 @@
       "applyUrl": "https://app.beehire.com/invite/tGAb_cui0",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:19:14.674Z",
+      "crawledAt": "2026-12-24T22:53:23.080Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "infirmier-ere-chef-fe-des-urgences-adultes-groupement-hospitalier-de-l-ouest-lemanique"
@@ -357,95 +276,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:19:14.674Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "ghol-3ca0cca0700b",
-      "slug": "segretario-medico-ufficio-privato-del-dr-ramadani-groupement-hospitalier-de-l-ouest-lemanique-nyon",
-      "slugByLocale": {
-        "it": "segretario-medico-ufficio-privato-del-dr-ramadani-groupement-hospitalier-de-l-ouest-lemanique-nyon",
-        "en": "medical-secretary-private-office-of-dr-ramadani-groupement-hospitalier-de-l-ouest-lemanique-nyon",
-        "de": "medical-secretary-private-office-von-dr-ramadani-groupement-hospitalier-de-l-ouest-lemanique-nyon",
-        "fr": "assistante-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest"
-      },
-      "company": "Groupement Hospitalier de l'Ouest Lémanique",
-      "companyKey": "ghol",
-      "companyDomain": "ghol.ch",
-      "title": "Assistante médicale cabinet privé du Dr Ramadani",
-      "titleByLocale": {
-        "it": "Segretario medico Ufficio privato del Dr. Ramadani",
-        "en": "Medical Secretary Private Office of Dr. Ramadani",
-        "de": "Medical Secretary Private Office von Dr. Ramadani",
-        "fr": "Assistante médicale cabinet privé du Dr Ramadani"
-      },
-      "description": "Cabinet d'urologie – Nyon\n Pour renforcer notre équipe au sein de notre cabinet d'urologie à Nyon, nous recherchons une assistante médicale motivée, organisée et consciencieuse pour un poste à 40 %.\n Vos principales responsabilités:\n\n• Assistance pour les cystoscopies\n\n• Changements de sondes vésicales\n\n• Prises de sang et instillations vésicales\n\n• Gestion des appels téléphoniques et accueil des patients.\n\n• Gestion des courriels et de la correspondance.\n\n• Frappe, mise en page et suivi des rapports médicaux.\n\n• Gestion administrative des dossiers patients.\n\n• Classement et archivage des documents.\n\n• Diverses tâches administratives liées à l'activité du cabinet.\n Votre profil\n\n• Vous êtes titulaire d'un CFC d'assistante médicale ou d'une formation de secrétaire médicale ou disposez d'une expérience équivalente.\n\n• Première expérience dans le domaine médical, idéalement en urologie.\n\n• Connaissance du logiciel Axenita, un atout.\n\n• Vous avez une excellente maîtrise du français, tant à l'oral qu'à l'écrit.\n\n• Vous êtes à l'aise avec les outils informatiques.\n\n• Vous êtes organisée, autonome, polyvalente et avez le sens des responsabilités.\n\n• Vous appréciez le contact avec les patients et faites preuve d'empathie et de discrétion.\n\n• Vous respectez strictement la confidentialité des informations médicales.\n Nous vous proposons\n\n• Un poste à 40 % au sein d'un cabinet médical spécialisé en urologie.\n\n• Un environnement de travail professionnel et agréable.\n\n• Une activité variée avec des responsabilités administratives diversifiées.\n Nous nous réjouissons de faire votre connaissance !",
-      "descriptionByLocale": {
-        "it": "Governo di Urologia – Nyon\nPer rafforzare il nostro team all'interno del nostro studio di urologia a Nyon, stiamo cercando un assistente medico motivato, organizzato e coscienzioso per una posizione del 40%.\nLe vostre principali responsabilità:\n\n• Assistenza alla cistoscopia\n\n• Modifiche delle sonde vesiche\n\n• Instillazioni di sangue e vescica\n\n• Gestione delle chiamate telefoniche e accoglienza dei pazienti.\n\n• Gestione e-mail e corrispondenza.\n\n• Strike, layout e follow-up dei rapporti medici.\n\n• Gestione amministrativa dei registri dei pazienti.\n\n• Documento di archiviazione e archiviazione.\n\n• Vari compiti amministrativi relativi all'attività dell'impresa.\nIl tuo profilo\n\n• Hai un assistente medico CFC o un'esperienza equivalente.\n\n• Prima esperienza nel campo medico, idealmente in urologia.\n\n• Conoscenza del software Axenita, un bene.\n\n• Hai un ottimo comando del francese, sia orale che scritto.\n\n• Sei a tuo agio con strumenti informatici.\n\n• Siete organizzati, autonomi, versatili e avete un senso di responsabilità.\n\n• Apprezzi il contatto con i pazienti e mostra empatia e discrezione.\n\n• Lei rispetta rigorosamente la riservatezza delle informazioni mediche.\nVi offriamo\n\n• Una posizione del 40% in una ditta medica specializzata in urologia.\n\n• Un ambiente di lavoro professionale e piacevole.\n\n• Una variegata attività con diverse responsabilità amministrative.\nNon vediamo l'ora di incontrarvi!",
-        "en": "Urology Cabinet – Nyon\nTo strengthen our team within our urology firm in Nyon, we are looking for a motivated, organized and conscientious medical assistant for a 40% position.\nYour main responsibilities:\n\n• Assistance for cystoscopy\n\n• Changes in vesical probes\n\n• Blood and bladder instillations\n\n• Telephone call management and patient reception.\n\n• Email and correspondence management.\n\n• Strike, layout and follow-up of medical reports.\n\n• Administrative management of patient records.\n\n• Document filing and archiving.\n\n• Various administrative tasks related to the activity of the firm.\nYour profile\n\n• You have a medical assistant CFC or medical secretary training or equivalent experience.\n\n• First experience in the medical field, ideally in urology.\n\n• Knowledge of Axenita software, an asset.\n\n• You have excellent command of French, both oral and written.\n\n• You're comfortable with computer tools.\n\n• You are organized, autonomous, versatile and have a sense of responsibility.\n\n• You appreciate contact with patients and show empathy and discretion.\n\n• You strictly respect the confidentiality of medical information.\nWe offer you\n\n• A 40% position in a medical firm specializing in urology.\n\n• A professional and pleasant working environment.\n\n• A varied activity with diverse administrative responsibilities.\nWe look forward to meeting you!",
-        "de": "Urologiekabinett – Nyon\nUm unser Team in unserer Urologiefirma in Nyon zu stärken, suchen wir einen motivierten, organisierten und gewissenhaften medizinischen Assistenten für eine Position von 40%.\nIhre Hauptaufgaben:\n\n• Unterstützung bei der Zystoskopie\n\n• Veränderungen der vesikalen Sonden\n\n• Blut- und Blaseninstillationen\n\n• Telefonanrufmanagement und Patientenempfang.\n\n• E-Mail- und Korrespondenzmanagement.\n\n• Streik, Layout und Follow-up von medizinischen Berichten.\n\n• Verwaltung der Patientenakten.\n\n• Archivierung und Archivierung von Dokumenten.\n\n• Verschiedene Verwaltungsaufgaben im Zusammenhang mit der Tätigkeit des Unternehmens.\nDein Profil\n\n• Sie haben eine medizinische Assistentin CFC oder medizinische Sekretärin Ausbildung oder gleichwertige Erfahrung.\n\n• Erste Erfahrungen im medizinischen Bereich, idealerweise in der Urologie.\n\n• Wissen über Axenita Software, ein Asset.\n\n• Sie beherrschen Französisch hervorragend, sowohl mündlich als auch schriftlich.\n\n• Sie fühlen sich wohl mit Computer-Tools.\n\n• Sie sind organisiert, autonom, vielseitig und haben Verantwortungsbewusstsein.\n\n• Sie schätzen den Kontakt zu Patienten und zeigen Empathie und Diskretion.\n\n• Sie respektieren strikt die Vertraulichkeit der medizinischen Informationen.\nWir bieten Ihnen\n\n• Eine Position von 40% in einer auf Urologie spezialisierten medizinischen Firma.\n\n• Ein professionelles und angenehmes Arbeitsumfeld.\n\n• Eine abwechslungsreiche Tätigkeit mit unterschiedlichen administrativen Verantwortlichkeiten.\nWir freuen uns auf Sie!",
-        "fr": "Cabinet d'urologie – Nyon\nPour renforcer notre équipe au sein de notre cabinet d'urologie à Nyon, nous recherchons une assistante médicale motivée, organisée et consciencieuse pour un poste à 40 %.\nVos principales responsabilités:\n\n• Assistance pour les cystoscopies\n\n• Changements de sondes vésicales\n\n• Prises de sang et instillations vésicales\n\n• Gestion des appels téléphoniques et accueil des patients.\n\n• Gestion des courriels et de la correspondance.\n\n• Frappe, mise en page et suivi des rapports médicaux.\n\n• Gestion administrative des dossiers patients.\n\n• Classement et archivage des documents.\n\n• Diverses tâches administratives liées à l'activité du cabinet.\nVotre profil\n\n• Vous êtes titulaire d'un CFC d'assistante médicale ou d'une formation de secrétaire médicale ou disposez d'une expérience équivalente.\n\n• Première expérience dans le domaine médical, idéalement en urologie.\n\n• Connaissance du logiciel Axenita, un atout.\n\n• Vous avez une excellente maîtrise du français, tant à l'oral qu'à l'écrit.\n\n• Vous êtes à l'aise avec les outils informatiques.\n\n• Vous êtes organisée, autonome, polyvalente et avez le sens des responsabilités.\n\n• Vous appréciez le contact avec les patients et faites preuve d'empathie et de discrétion.\n\n• Vous respectez strictement la confidentialité des informations médicales.\nNous vous proposons\n\n• Un poste à 40 % au sein d'un cabinet médical spécialisé en urologie.\n\n• Un environnement de travail professionnel et agréable.\n\n• Une activité variée avec des responsabilités administratives diversifiées.\nNous nous réjouissons de faire votre connaissance !"
-      },
-      "location": "Nyon",
-      "canton": "VD",
-      "addressLocality": "Nyon",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1260",
-      "category": "healthcare",
-      "sector": "Salute / Ospedale",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "url": "https://app.beehire.com/invite/Vom0mKPyO",
-      "applyUrl": "https://app.beehire.com/invite/Vom0mKPyO",
-      "source": "GHOL Dedicated Parser (Beehire public API)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:19:14.673Z",
-      "previousSlugs": [
-        "secretaire-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest",
-        "assistante-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "secretaire-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest",
-          "assistante-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest"
-        ],
-        "en": [
-          "secretaire-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest",
-          "assistante-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest"
-        ],
-        "de": [
-          "secretaire-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest",
-          "assistante-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest"
-        ],
-        "fr": [
-          "secretaire-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest"
-        ]
-      },
-      "firstSeenAt": "2026-11-10T21:51:18.880Z",
-      "salaryMin": 85000,
-      "salaryMax": 121000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 85000,
-          "maxValue": 121000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Nyon",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T11:19:14.673Z",
+      "validThrough": "2027-01-23T22:53:23.080Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -495,7 +326,7 @@
       "applyUrl": "https://app.beehire.com/invite/NVFf6OQjf",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:19:14.673Z",
+      "crawledAt": "2026-12-24T22:53:23.079Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "stagiaire-maturite-professionnelle-commerciale-3-1-groupement-hospitalier-de-l-ouest"
@@ -527,7 +358,88 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:19:14.673Z",
+      "validThrough": "2027-01-23T22:53:23.079Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "ghol-cd19adb46d26",
+      "slug": "assistente-medico-in-pratica-forcab-mfe-regione-ovest-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+      "slugByLocale": {
+        "it": "assistente-medico-in-pratica-forcab-mfe-regione-ovest-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+        "en": "assistant-physician-in-practice-forcab-mfe-west-region-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+        "de": "medecin-assistent-e-en-cabinet-forcab-mfe-region-ouest-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+        "fr": "medecin-assistant-e-en-cabinet-forcab-mfe-region-ouest-groupement-hospitalier-de-l-ouest"
+      },
+      "company": "Groupement Hospitalier de l'Ouest Lémanique",
+      "companyKey": "ghol",
+      "companyDomain": "ghol.ch",
+      "title": "Médecin assistant-e en cabinet – FoRCab MFE, région Ouest",
+      "titleByLocale": {
+        "it": "Assistente medico in pratica – FoRCab MFE, Regione Ovest",
+        "en": "Assistant physician in practice – FoRCab MFE, West Region",
+        "de": "Médecin Assistent-e en cabinet – FoRCab MFE, région Ouest",
+        "fr": "Médecin assistant-e en cabinet – FoRCab MFE, région Ouest"
+      },
+      "description": "Descriptif du poste :\n Le programme Formation et Relève au Cabinet de Médecine de Famille et de l'Enfance (FoRCab MFE) soutient la relève en médecine de famille, notamment en subventionnant et en organisant des postes d'assistanat au cabinet dans le Canton de Vaud. L'organisation est régionale.\n La région Ouest offre des cursus de formation de plusieurs années, réservés aux futurs médecins de famille. En plus d'un passage dans un cabinet formateur (6 mois à 100% ou 12 mois à 50%), des rotations sont possibles dans les services suivants : médecine interne, chirurgie, urgences/policlinique et pédiatrie à l'Hôpital de Nyon, pneumologie à Rolle et psychiatrie à Prangins.\n Profil requis :\n\n• Médecin diplômé ou en voie d'obtention du diplôme de médecin\n\n• Viser l'obtention d'un titre de spécialiste en médecine interne générale\n\n• Objectif de s'installer en cabinet comme médecin de famille dans l'Ouest du Canton de Vaud\n\n• Ne pas avoir bénéficié d'une subvention cantonale dans le cadre de l'assistanat au cabinet (tous cantons)\n Formation :\n\n• Diplôme de médecin suisse ou équivalent",
+      "descriptionByLocale": {
+        "it": "Descrizione del lavoro:\nIl programma Training and Succession in Family and Child Medicine (FoRCab MFE) sostiene la prossima generazione di professionisti della medicina di famiglia, in particolare sovvenzionando e organizzando assistentati di pratica nel Cantone di Vaud. L'organizzazione è regionale.\nLa regione Ovest offre corsi di formazione della durata di diversi anni, riservati ai futuri medici di famiglia. Oltre a un periodo in uno studio di formazione (6 mesi al 100% o 12 mesi al 50%), sono possibili rotazioni nei seguenti reparti: medicina interna, chirurgia, clinica d'emergenza/ambulatoriale e pediatria presso l'Ospedale di Nyon, pneumologia a Rolle e psichiatria a Prangins.\nProfilo richiesto:\n\n• Medico che si è laureato o sta per ottenere una laurea in medicina\n\n• Obiettivo di ottenere una qualifica di specialista in medicina interna generale\n\n• Obiettivo di aprire uno studio come medico di famiglia nell'ovest del Cantone di Vaud\n\n• Non ha ricevuto un sussidio cantonale come parte dell'assistentato nella pratica (tutti i cantoni)\nIstruzione:\n\n• Una laurea in medicina svizzera o equivalente",
+        "en": "Job description:\nThe Training and Succession in Family and Child Medicine (FoRCab MFE) program supports the next generation of family medicine professionals, in particular by subsidizing and organizing practice assistantships in the Canton of Vaud. The organization is regional.\nThe West region offers training courses lasting several years, reserved for future family doctors. In addition to a stint in a training practice (6 months at 100% or 12 months at 50%), rotations are possible in the following departments: internal medicine, surgery, emergency/outpatient clinic and paediatrics at the Nyon Hospital, pulmonology in Rolle and psychiatry in Prangins.\nRequired profile:\n\n• Doctor who has graduated or is in the process of obtaining a medical degree\n\n• Aim to obtain a specialist designation in general internal medicine\n\n• Objective to set up a practice as a family doctor in the west of the Canton of Vaud\n\n• Not have received a cantonal subsidy as part of the assistantship in the practice (all cantons)\nEducation:\n\n• Swiss medical degree or equivalent",
+        "de": "Stellenbeschreibung:\nDas Programm Training and Succession in Family and Child Medicine (FoRCab MFE) unterstützt die nächste Generation von Fachkräften für Allgemeinmediziner, insbesondere durch Subventionierung und Organisation von Praxisassistenten im Kanton Vaud. Die Organisation ist regional ausgerichtet.\nDie West-Region bietet mehrere Jahre dauernde Ausbildungen an, die künftigen Hausärzten vorbehalten sind. Neben einer Ausbildungstätigkeit (6 Monate bei 100 % oder 12 Monate bei 50 %) sind Rotationen in folgenden Abteilungen möglich: Innere Medizin, Chirurgie, Notaufnahme/Ambulanz und Pädiatrie am Nyon Hospital, Pneumologie in Rolle und Psychiatrie in Prangins.\nErforderliches Profil:\n\n• Arzt, der seinen Abschluss gemacht hat oder gerade einen medizinischen Abschluss erwirbt\n\n• Streben Sie an, eine Facharztausbildung in der allgemeinen Inneren Medizin zu erwerben\n\n• Ziel der Errichtung einer Praxis als Hausarzt im Westen des Kantons Vaud\n\n• Keine kantonale Subvention im Rahmen der Assistenztätigkeit in der Praxis erhalten haben (alle Kantone)\nAusbildung:\n\n• Schweizer medizinischer Abschluss oder äquivalent",
+        "fr": "Descriptif du poste :\nLe programme Formation et Relève au Cabinet de Médecine de Famille et de l'Enfance (FoRCab MFE) soutient la relève en médecine de famille, notamment en subventionnant et en organisant des postes d'assistanat au cabinet dans le Canton de Vaud. L'organisation est régionale.\nLa région Ouest offre des cursus de formation de plusieurs années, réservés aux futurs médecins de famille. En plus d'un passage dans un cabinet formateur (6 mois à 100% ou 12 mois à 50%), des rotations sont possibles dans les services suivants : médecine interne, chirurgie, urgences/policlinique et pédiatrie à l'Hôpital de Nyon, pneumologie à Rolle et psychiatrie à Prangins.\nProfil requis :\n\n• Médecin diplômé ou en voie d'obtention du diplôme de médecin\n\n• Viser l'obtention d'un titre de spécialiste en médecine interne générale\n\n• Objectif de s'installer en cabinet comme médecin de famille dans l'Ouest du Canton de Vaud\n\n• Ne pas avoir bénéficié d'une subvention cantonale dans le cadre de l'assistanat au cabinet (tous cantons)\nFormation :\n\n• Diplôme de médecin suisse ou équivalent"
+      },
+      "location": "Nyon",
+      "canton": "VD",
+      "addressLocality": "Nyon",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1260",
+      "category": "healthcare-medical",
+      "sector": "Salute / Ospedale",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "url": "https://app.beehire.com/invite/I_TEMIvLa",
+      "applyUrl": "https://app.beehire.com/invite/I_TEMIvLa",
+      "source": "GHOL Dedicated Parser (Beehire public API)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-24T22:53:23.079Z",
+      "previousSlugs": [
+        "medecin-assistant-e-en-cabinet-forcab-mfe-region-ouest-groupement-hospitalier-de-l-ouest"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "medecin-assistant-e-en-cabinet-forcab-mfe-region-ouest-groupement-hospitalier-de-l-ouest"
+        ],
+        "en": [
+          "medecin-assistant-e-en-cabinet-forcab-mfe-region-ouest-groupement-hospitalier-de-l-ouest"
+        ],
+        "de": [
+          "medecin-assistant-e-en-cabinet-forcab-mfe-region-ouest-groupement-hospitalier-de-l-ouest"
+        ]
+      },
+      "firstSeenAt": "2026-10-02T09:25:01.061Z",
+      "salaryMin": 85000,
+      "salaryMax": 121000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 85000,
+          "maxValue": 121000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Nyon",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-23T22:53:23.079Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -577,7 +489,7 @@
       "applyUrl": "https://app.beehire.com/invite/6NMbh5sJz",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:19:14.672Z",
+      "crawledAt": "2026-12-24T22:53:23.078Z",
       "previousSlugs": [
         "sous-chef-de-cuisine-groupement-hospitalier-de-l-ouest-lemanique-nyon"
       ],
@@ -608,7 +520,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T11:19:14.672Z",
+      "validThrough": "2027-02-15T22:53:23.078Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -658,7 +570,7 @@
       "applyUrl": "https://app.beehire.com/invite/z7t0fy8gS",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:19:14.672Z",
+      "crawledAt": "2026-12-24T22:53:23.078Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "medecin-chef-fe-de-clinique-service-des-urgences-groupement-hospitalier-de-l-ouest"
@@ -690,7 +602,95 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T11:19:14.672Z",
+      "validThrough": "2027-02-15T22:53:23.078Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "ghol-3ca0cca0700b",
+      "slug": "segretario-medico-ufficio-privato-del-dr-ramadani-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+      "slugByLocale": {
+        "it": "segretario-medico-ufficio-privato-del-dr-ramadani-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+        "en": "medical-secretary-private-office-of-dr-ramadani-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+        "de": "medical-secretary-private-office-von-dr-ramadani-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+        "fr": "assistante-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest"
+      },
+      "company": "Groupement Hospitalier de l'Ouest Lémanique",
+      "companyKey": "ghol",
+      "companyDomain": "ghol.ch",
+      "title": "Assistante médicale cabinet privé du Dr Ramadani",
+      "titleByLocale": {
+        "it": "Segretario medico Ufficio privato del Dr. Ramadani",
+        "en": "Medical Secretary Private Office of Dr. Ramadani",
+        "de": "Medical Secretary Private Office von Dr. Ramadani",
+        "fr": "Assistante médicale cabinet privé du Dr Ramadani"
+      },
+      "description": "Cabinet d'urologie – Nyon\n Pour renforcer notre équipe au sein de notre cabinet d'urologie à Nyon, nous recherchons une assistante médicale motivée, organisée et consciencieuse pour un poste à 40 %.\n Vos principales responsabilités:\n\n• Assistance pour les cystoscopies\n\n• Changements de sondes vésicales\n\n• Prises de sang et instillations vésicales\n\n• Gestion des appels téléphoniques et accueil des patients.\n\n• Gestion des courriels et de la correspondance.\n\n• Frappe, mise en page et suivi des rapports médicaux.\n\n• Gestion administrative des dossiers patients.\n\n• Classement et archivage des documents.\n\n• Diverses tâches administratives liées à l'activité du cabinet.\n Votre profil\n\n• Vous êtes titulaire d'un CFC d'assistante médicale ou d'une formation de secrétaire médicale ou disposez d'une expérience équivalente.\n\n• Première expérience dans le domaine médical, idéalement en urologie.\n\n• Connaissance du logiciel Axenita, un atout.\n\n• Vous avez une excellente maîtrise du français, tant à l'oral qu'à l'écrit.\n\n• Vous êtes à l'aise avec les outils informatiques.\n\n• Vous êtes organisée, autonome, polyvalente et avez le sens des responsabilités.\n\n• Vous appréciez le contact avec les patients et faites preuve d'empathie et de discrétion.\n\n• Vous respectez strictement la confidentialité des informations médicales.\n Nous vous proposons\n\n• Un poste à 40 % au sein d'un cabinet médical spécialisé en urologie.\n\n• Un environnement de travail professionnel et agréable.\n\n• Une activité variée avec des responsabilités administratives diversifiées.\n Nous nous réjouissons de faire votre connaissance !",
+      "descriptionByLocale": {
+        "it": "Governo di Urologia – Nyon\nPer rafforzare il nostro team all'interno del nostro studio di urologia a Nyon, stiamo cercando un assistente medico motivato, organizzato e coscienzioso per una posizione del 40%.\nLe vostre principali responsabilità:\n\n• Assistenza alla cistoscopia\n\n• Modifiche delle sonde vesiche\n\n• Instillazioni di sangue e vescica\n\n• Gestione delle chiamate telefoniche e accoglienza dei pazienti.\n\n• Gestione e-mail e corrispondenza.\n\n• Strike, layout e follow-up dei rapporti medici.\n\n• Gestione amministrativa dei registri dei pazienti.\n\n• Documento di archiviazione e archiviazione.\n\n• Vari compiti amministrativi relativi all'attività dell'impresa.\nIl tuo profilo\n\n• Hai un assistente medico CFC o un'esperienza equivalente.\n\n• Prima esperienza nel campo medico, idealmente in urologia.\n\n• Conoscenza del software Axenita, un bene.\n\n• Hai un ottimo comando del francese, sia orale che scritto.\n\n• Sei a tuo agio con strumenti informatici.\n\n• Siete organizzati, autonomi, versatili e avete un senso di responsabilità.\n\n• Apprezzi il contatto con i pazienti e mostra empatia e discrezione.\n\n• Lei rispetta rigorosamente la riservatezza delle informazioni mediche.\nVi offriamo\n\n• Una posizione del 40% in una ditta medica specializzata in urologia.\n\n• Un ambiente di lavoro professionale e piacevole.\n\n• Una variegata attività con diverse responsabilità amministrative.\nNon vediamo l'ora di incontrarvi!",
+        "en": "Urology Cabinet – Nyon\nTo strengthen our team within our urology firm in Nyon, we are looking for a motivated, organized and conscientious medical assistant for a 40% position.\nYour main responsibilities:\n\n• Assistance for cystoscopy\n\n• Changes in vesical probes\n\n• Blood and bladder instillations\n\n• Telephone call management and patient reception.\n\n• Email and correspondence management.\n\n• Strike, layout and follow-up of medical reports.\n\n• Administrative management of patient records.\n\n• Document filing and archiving.\n\n• Various administrative tasks related to the activity of the firm.\nYour profile\n\n• You have a medical assistant CFC or medical secretary training or equivalent experience.\n\n• First experience in the medical field, ideally in urology.\n\n• Knowledge of Axenita software, an asset.\n\n• You have excellent command of French, both oral and written.\n\n• You're comfortable with computer tools.\n\n• You are organized, autonomous, versatile and have a sense of responsibility.\n\n• You appreciate contact with patients and show empathy and discretion.\n\n• You strictly respect the confidentiality of medical information.\nWe offer you\n\n• A 40% position in a medical firm specializing in urology.\n\n• A professional and pleasant working environment.\n\n• A varied activity with diverse administrative responsibilities.\nWe look forward to meeting you!",
+        "de": "Urologiekabinett – Nyon\nUm unser Team in unserer Urologiefirma in Nyon zu stärken, suchen wir einen motivierten, organisierten und gewissenhaften medizinischen Assistenten für eine Position von 40%.\nIhre Hauptaufgaben:\n\n• Unterstützung bei der Zystoskopie\n\n• Veränderungen der vesikalen Sonden\n\n• Blut- und Blaseninstillationen\n\n• Telefonanrufmanagement und Patientenempfang.\n\n• E-Mail- und Korrespondenzmanagement.\n\n• Streik, Layout und Follow-up von medizinischen Berichten.\n\n• Verwaltung der Patientenakten.\n\n• Archivierung und Archivierung von Dokumenten.\n\n• Verschiedene Verwaltungsaufgaben im Zusammenhang mit der Tätigkeit des Unternehmens.\nDein Profil\n\n• Sie haben eine medizinische Assistentin CFC oder medizinische Sekretärin Ausbildung oder gleichwertige Erfahrung.\n\n• Erste Erfahrungen im medizinischen Bereich, idealerweise in der Urologie.\n\n• Wissen über Axenita Software, ein Asset.\n\n• Sie beherrschen Französisch hervorragend, sowohl mündlich als auch schriftlich.\n\n• Sie fühlen sich wohl mit Computer-Tools.\n\n• Sie sind organisiert, autonom, vielseitig und haben Verantwortungsbewusstsein.\n\n• Sie schätzen den Kontakt zu Patienten und zeigen Empathie und Diskretion.\n\n• Sie respektieren strikt die Vertraulichkeit der medizinischen Informationen.\nWir bieten Ihnen\n\n• Eine Position von 40% in einer auf Urologie spezialisierten medizinischen Firma.\n\n• Ein professionelles und angenehmes Arbeitsumfeld.\n\n• Eine abwechslungsreiche Tätigkeit mit unterschiedlichen administrativen Verantwortlichkeiten.\nWir freuen uns auf Sie!",
+        "fr": "Cabinet d'urologie – Nyon\nPour renforcer notre équipe au sein de notre cabinet d'urologie à Nyon, nous recherchons une assistante médicale motivée, organisée et consciencieuse pour un poste à 40 %.\nVos principales responsabilités:\n\n• Assistance pour les cystoscopies\n\n• Changements de sondes vésicales\n\n• Prises de sang et instillations vésicales\n\n• Gestion des appels téléphoniques et accueil des patients.\n\n• Gestion des courriels et de la correspondance.\n\n• Frappe, mise en page et suivi des rapports médicaux.\n\n• Gestion administrative des dossiers patients.\n\n• Classement et archivage des documents.\n\n• Diverses tâches administratives liées à l'activité du cabinet.\nVotre profil\n\n• Vous êtes titulaire d'un CFC d'assistante médicale ou d'une formation de secrétaire médicale ou disposez d'une expérience équivalente.\n\n• Première expérience dans le domaine médical, idéalement en urologie.\n\n• Connaissance du logiciel Axenita, un atout.\n\n• Vous avez une excellente maîtrise du français, tant à l'oral qu'à l'écrit.\n\n• Vous êtes à l'aise avec les outils informatiques.\n\n• Vous êtes organisée, autonome, polyvalente et avez le sens des responsabilités.\n\n• Vous appréciez le contact avec les patients et faites preuve d'empathie et de discrétion.\n\n• Vous respectez strictement la confidentialité des informations médicales.\nNous vous proposons\n\n• Un poste à 40 % au sein d'un cabinet médical spécialisé en urologie.\n\n• Un environnement de travail professionnel et agréable.\n\n• Une activité variée avec des responsabilités administratives diversifiées.\nNous nous réjouissons de faire votre connaissance !"
+      },
+      "location": "Nyon",
+      "canton": "VD",
+      "addressLocality": "Nyon",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1260",
+      "category": "healthcare",
+      "sector": "Salute / Ospedale",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "url": "https://app.beehire.com/invite/Vom0mKPyO",
+      "applyUrl": "https://app.beehire.com/invite/Vom0mKPyO",
+      "source": "GHOL Dedicated Parser (Beehire public API)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-24T22:53:23.078Z",
+      "previousSlugs": [
+        "secretaire-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest",
+        "assistante-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "secretaire-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest",
+          "assistante-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest"
+        ],
+        "en": [
+          "secretaire-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest",
+          "assistante-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest"
+        ],
+        "de": [
+          "secretaire-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest",
+          "assistante-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest"
+        ],
+        "fr": [
+          "secretaire-medicale-cabinet-prive-du-dr-ramadani-groupement-hospitalier-de-l-ouest"
+        ]
+      },
+      "firstSeenAt": "2026-11-10T21:51:18.880Z",
+      "salaryMin": 85000,
+      "salaryMax": 121000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 85000,
+          "maxValue": 121000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Nyon",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-02-08T22:53:23.078Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -740,7 +740,7 @@
       "applyUrl": "https://app.beehire.com/invite/mINV-Y_jl",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:19:14.671Z",
+      "crawledAt": "2026-12-24T22:53:23.077Z",
       "previousSlugs": [
         "sous-chef-de-cuisine-junior-groupement-hospitalier-de-l-ouest-lemanique-nyon"
       ],
@@ -771,88 +771,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T11:19:14.671Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "ghol-a0a1379d0391",
-      "slug": "assistente-tecnico-a-specializzato-a-in-sala-operatoria-groupement-hospitalier-de-l-ouest-lemanique-nyon",
-      "slugByLocale": {
-        "it": "assistente-tecnico-a-specializzato-a-in-sala-operatoria-groupement-hospitalier-de-l-ouest-lemanique-nyon",
-        "en": "specialized-technical-assistant-in-the-operating-room-groupement-hospitalier-de-l-ouest-lemanique-nyon",
-        "de": "assistent-e-technique-specialise-e-en-salle-d-operation-groupement-hospitalier-de-l-ouest-lemanique-nyon",
-        "fr": "assistant-e-technique-specialise-e-en-salle-d-operation-groupement-hospitalier-de-l-ouest"
-      },
-      "company": "Groupement Hospitalier de l'Ouest Lémanique",
-      "companyKey": "ghol",
-      "companyDomain": "ghol.ch",
-      "title": "Assistant·e Technique Spécialisé·e en Salle d’Opération",
-      "titleByLocale": {
-        "it": "Assistente tecnico/a specializzato/a in sala operatoria",
-        "en": "Specialized Technical Assistant in the Operating Room",
-        "de": "Assistent·e Technique Spécialisé·e en Salle d’Opération",
-        "fr": "Assistant·e Technique Spécialisé·e en Salle d’Opération"
-      },
-      "description": "Vos missions :\n Nous vous proposons de poursuivre votre épanouissement professionnel en vous impliquant dans de nouvelles missions et en participant au développement du bloc opératoire.\n Ainsi, dans vos nouvelles fonctions, vos missions ont un impact sur la qualité de prise en charge des patient·e·s.\n Votre rôle consistera notamment à :\n\n• Participer à l’accueil des patient·e·s et à leur installation\n\n• Travailler en étroite collaboration avec tout le personnel du bloc opératoire, de l'anesthésie et de la stérilisation\n\n• Assurer de façon optimale le déroulement des interventions chirurgicales en respectant les règles d'asepsie et d'hygiène hospitalière\n\n• Prévoir et manipuler le matériel technique nécessaire pour chaque type d'intervention\n Profil requis :\n Nous sommes convaincus de votre réussite rapide dans vos futures fonctions grâce à votre :\n\n• Expérience significative en salle d'opération\n\n• Dynamisme et capacité d’anticipation\n\n• Rigueur\n\n• Résistance physique et capacité à gérer le stress\n\n• Capacité à apprendre et se remettre en question\n\n• Flexibilité\n\n• Aisance dans la communication orale et écrite en langue française\n Niveau de formation :\n Le Certificat d’ATSSO serait un véritable atout mais une expérience significative en salle d’opération est acceptée\n Avantages :\n\n• Possibilité d’évolution de carrière rapide avec prise en charge de la formation d’ATSSO à Espace Compétences après 1 année au sein du bloc opératoire\n\n• Exercer au sein d’un bloc assurant des spécialités variées (chirurgie viscérale, bariatrique, traumatologique, orthopédique, urologique, gynécologique, obstétricale, ORL et plastique)\n\n• Activité en électif et urgences\n\n• Horaires de 8h30 et 10h – garde de week-end et nuits en 12h\n\n• Une formation continue spécifique pour le personnel du bloc est organisée tous les derniers lundis du mois\n\n• Versement d’une prime de spécialisation pour les collaborateurs possédant la certification ATSSO",
-      "descriptionByLocale": {
-        "it": "Le vostre missioni:\nProponiamo di continuare il vostro sviluppo professionale coinvolgendovi in nuove missioni e partecipando allo sviluppo dell'unità operativa.\nCosì, nei vostri nuovi doveri, le vostre missioni hanno un impatto sulla qualità della cura del paziente.\nIl tuo ruolo includerà:\n\n• Partecipare alla ricezione e alla struttura dei pazienti\n\n• Lavorare a stretto contatto con tutte le unità operative, anestesia e personale di sterilizzazione\n\n• Assicurare in modo ottimale il funzionamento delle procedure chirurgiche in conformità alle norme di igiene asettica e ospedaliera\n\n• Fornire e gestire le attrezzature tecniche necessarie per ogni tipo di intervento\nProfilo richiesto:\nSiamo sicuri del vostro rapido successo nelle vostre funzioni future attraverso il vostro:\n\n• Esperienza significativa nella sala operatoria\n\n• Dinamica e capacità di anticipazione\n\n• Rigorgo\n\n• Resistenza fisica e capacità di gestire lo stress\n\n• Capacità di imparare e interrogarsi a vicenda\n\n• Flessibilità\n\n• Partecipazione alla comunicazione orale e scritta in francese\nLivello di formazione:\nIl certificato ATSSO sarebbe un bene reale, ma una significativa esperienza nella sala operatoria è accettata\nVantaggi:\n\n• Possibilità di rapido sviluppo di carriera con gestione della formazione di ATSSO presso Espace Competencies dopo 1 anno nell'unità operativa\n\n• Esercizio all'interno di un blocco che fornisce varie specialità (chirurgia, bariatrica, traumatologica, ortopedica, urologica, ginecologica, ostetrica, ENT e chirurgia plastica)\n\n• Attività elettive e di emergenza\n\n• Ore di 8h30 e 10h – guardia del fine settimana e notti in 12h\n\n• Ogni lunedì del mese viene organizzata una specifica formazione in servizio per il personale a blocchi\n\n• Pagamento di un bonus di specializzazione per i dipendenti con certificazione ATSSO",
-        "en": "Your missions:\nWe propose to continue your professional development by engaging you in new missions and participating in the development of the operating unit.\nThus, in your new duties, your missions have an impact on the quality of patient care.\nYour role will include:\n\n• Participate in patient reception and facility\n\n• Work closely with all operating unit, anesthesia and sterilization personnel\n\n• Optimally ensure the operation of surgical procedures in accordance with aseptic and hospital hygiene rules\n\n• Provide and handle the technical equipment required for each type of intervention\nProfile required:\nWe are confident of your rapid success in your future functions through your:\n\n• Significant experience in the operating room\n\n• Dynamics and capacity for anticipation\n\n• Rigor\n\n• Physical resistance and ability to manage stress\n\n• Ability to learn and question each other\n\n• Flexibility\n\n• Attendance in oral and written communication in French\nLevel of training:\nThe ATSSO Certificate would be a real asset but a significant experience in the operating room is accepted\nBenefits:\n\n• Possibility of rapid career development with management of the training of ATSSO at Espace Competencies after 1 year in the operating unit\n\n• Exercise within a block providing various specialties (visceral, bariatric, traumatological, orthopaedic, urological, gynaecological, obstetrical, ENT and plastic surgery)\n\n• Elective and emergency activities\n\n• Hours of 8h30 and 10h – weekend guard and nights in 12h\n\n• Specific in-service training for block staff is organised every last Monday of the month\n\n• Payment of a specialisation bonus for employees with ATSSO certification",
-        "de": "Ihre Missionen:\nWir schlagen vor, Ihre berufliche Entwicklung fortzusetzen, indem wir Sie in neue Missionen einbeziehen und an der Entwicklung der operativen Einheit teilnehmen.\nIn Ihren neuen Aufgaben haben Ihre Missionen daher einen Einfluss auf die Qualität der Patientenversorgung.\nIhre Rolle umfasst:\n\n• Teilnahme an der Patientenaufnahme und -einrichtung\n\n• Enge Zusammenarbeit mit allen Operationseinheiten, Anästhesie- und Sterilisationspersonal\n\n• Optimale Sicherstellung der Operation nach aseptischen und Krankenhaushygienevorschriften\n\n• Bereitstellung und Handhabung der für jede Art von Eingriffen erforderlichen technischen Ausrüstung\nProfil erforderlich:\nWir sind überzeugt von Ihrem schnellen Erfolg in Ihren zukünftigen Funktionen durch Ihre:\n\n• Bedeutende Erfahrung im Operationssaal\n\n• Dynamik und Antizipationsfähigkeit\n\n• Rigid\n\n• Körperliche Widerstandsfähigkeit und Fähigkeit, Stress zu bewältigen\n\n• Fähigkeit, einander zu lernen und zu hinterfragen\n\n• Flexibilität\n\n• Teilnahme an mündlicher und schriftlicher Kommunikation auf Französisch\nAusbildungsniveau:\nDas ATSSO-Zertifikat wäre eine echte Bereicherung, aber eine bedeutende Erfahrung im Operationssaal wird akzeptiert\nLeistungen:\n\n• Möglichkeit einer schnellen Karriereentwicklung mit Management der Ausbildung von ATSSO bei Espace Competencies nach 1 Jahr in der operativen Einheit\n\n• Übung in einem Block mit verschiedenen Spezialgebieten (viszerale, bariatrische, traumatologische, orthopädische, urologische, gynäkologische, geburtshilfliche, HNO- und plastische Chirurgie)\n\n• Wahl- und Notfallaktivitäten\n\n• Stunden von 8h30 und 10h – Wochenendwache und Nächte in 12h\n\n• Spezifische Schulungen für Blockmitarbeiter werden jeden letzten Montag des Monats organisiert\n\n• Zahlung eines Spezialisierungsbonus für Mitarbeiter mit ATSSO-Zertifizierung",
-        "fr": "Vos missions :\nNous vous proposons de poursuivre votre épanouissement professionnel en vous impliquant dans de nouvelles missions et en participant au développement du bloc opératoire.\nAinsi, dans vos nouvelles fonctions, vos missions ont un impact sur la qualité de prise en charge des patient·e·s.\nVotre rôle consistera notamment à :\n\n• Participer à l’accueil des patient·e·s et à leur installation\n\n• Travailler en étroite collaboration avec tout le personnel du bloc opératoire, de l'anesthésie et de la stérilisation\n\n• Assurer de façon optimale le déroulement des interventions chirurgicales en respectant les règles d'asepsie et d'hygiène hospitalière\n\n• Prévoir et manipuler le matériel technique nécessaire pour chaque type d'intervention\nProfil requis :\nNous sommes convaincus de votre réussite rapide dans vos futures fonctions grâce à votre :\n\n• Expérience significative en salle d'opération\n\n• Dynamisme et capacité d’anticipation\n\n• Rigueur\n\n• Résistance physique et capacité à gérer le stress\n\n• Capacité à apprendre et se remettre en question\n\n• Flexibilité\n\n• Aisance dans la communication orale et écrite en langue française\nNiveau de formation :\nLe Certificat d’ATSSO serait un véritable atout mais une expérience significative en salle d’opération est acceptée\nAvantages :\n\n• Possibilité d’évolution de carrière rapide avec prise en charge de la formation d’ATSSO à Espace Compétences après 1 année au sein du bloc opératoire\n\n• Exercer au sein d’un bloc assurant des spécialités variées (chirurgie viscérale, bariatrique, traumatologique, orthopédique, urologique, gynécologique, obstétricale, ORL et plastique)\n\n• Activité en électif et urgences\n\n• Horaires de 8h30 et 10h – garde de week-end et nuits en 12h\n\n• Une formation continue spécifique pour le personnel du bloc est organisée tous les derniers lundis du mois\n\n• Versement d’une prime de spécialisation pour les collaborateurs possédant la certification ATSSO"
-      },
-      "location": "Nyon",
-      "canton": "VD",
-      "addressLocality": "Nyon",
-      "addressRegion": "VD",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1260",
-      "category": "healthcare",
-      "sector": "Salute / Ospedale",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "url": "https://app.beehire.com/invite/jvwZTe1y0",
-      "applyUrl": "https://app.beehire.com/invite/jvwZTe1y0",
-      "source": "GHOL Dedicated Parser (Beehire public API)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:19:14.670Z",
-      "previousSlugs": [
-        "assistant-e-technique-specialise-e-en-salle-d-operation-groupement-hospitalier-de-l-ouest"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "assistant-e-technique-specialise-e-en-salle-d-operation-groupement-hospitalier-de-l-ouest"
-        ],
-        "en": [
-          "assistant-e-technique-specialise-e-en-salle-d-operation-groupement-hospitalier-de-l-ouest"
-        ],
-        "de": [
-          "assistant-e-technique-specialise-e-en-salle-d-operation-groupement-hospitalier-de-l-ouest"
-        ]
-      },
-      "firstSeenAt": "2026-09-10T23:18:13.972Z",
-      "salaryMin": 85000,
-      "salaryMax": 121000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 85000,
-          "maxValue": 121000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Nyon",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:19:14.670Z",
+      "validThrough": "2027-02-15T22:53:23.077Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -902,7 +821,7 @@
       "applyUrl": "https://app.beehire.com/invite/giDi1CNGz",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:19:14.670Z",
+      "crawledAt": "2026-12-24T22:53:23.076Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "referent-e-de-secretariat-des-consultations-specialisees-groupement-hospitalier-de-l-ouest"
@@ -934,7 +853,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T11:19:14.670Z",
+      "validThrough": "2027-02-15T22:53:23.076Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -984,7 +903,7 @@
       "applyUrl": "https://app.beehire.com/invite/Wb8tM3ocj",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:19:14.669Z",
+      "crawledAt": "2026-12-24T22:53:23.075Z",
       "previousSlugs": [
         "sous-chef-de-cuisine-groupement-hospitalier-de-l-ouest-lemanique-rolle"
       ],
@@ -1015,7 +934,88 @@
       },
       "streetAddress": "Rolle",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T11:19:14.669Z",
+      "validThrough": "2027-03-07T22:53:23.075Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "ghol-a0a1379d0391",
+      "slug": "assistente-tecnico-a-specializzato-a-in-sala-operatoria-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+      "slugByLocale": {
+        "it": "assistente-tecnico-a-specializzato-a-in-sala-operatoria-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+        "en": "specialized-technical-assistant-in-the-operating-room-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+        "de": "assistent-e-technique-specialise-e-en-salle-d-operation-groupement-hospitalier-de-l-ouest-lemanique-nyon",
+        "fr": "assistant-e-technique-specialise-e-en-salle-d-operation-groupement-hospitalier-de-l-ouest"
+      },
+      "company": "Groupement Hospitalier de l'Ouest Lémanique",
+      "companyKey": "ghol",
+      "companyDomain": "ghol.ch",
+      "title": "Assistant·e Technique Spécialisé·e en Salle d’Opération",
+      "titleByLocale": {
+        "it": "Assistente tecnico/a specializzato/a in sala operatoria",
+        "en": "Specialized Technical Assistant in the Operating Room",
+        "de": "Assistent·e Technique Spécialisé·e en Salle d’Opération",
+        "fr": "Assistant·e Technique Spécialisé·e en Salle d’Opération"
+      },
+      "description": "Vos missions :\n Nous vous proposons de poursuivre votre épanouissement professionnel en vous impliquant dans de nouvelles missions et en participant au développement du bloc opératoire.\n Ainsi, dans vos nouvelles fonctions, vos missions ont un impact sur la qualité de prise en charge des patient·e·s.\n Votre rôle consistera notamment à :\n\n• Participer à l’accueil des patient·e·s et à leur installation\n\n• Travailler en étroite collaboration avec tout le personnel du bloc opératoire, de l'anesthésie et de la stérilisation\n\n• Assurer de façon optimale le déroulement des interventions chirurgicales en respectant les règles d'asepsie et d'hygiène hospitalière\n\n• Prévoir et manipuler le matériel technique nécessaire pour chaque type d'intervention\n Profil requis :\n Nous sommes convaincus de votre réussite rapide dans vos futures fonctions grâce à votre :\n\n• Expérience significative en salle d'opération\n\n• Dynamisme et capacité d’anticipation\n\n• Rigueur\n\n• Résistance physique et capacité à gérer le stress\n\n• Capacité à apprendre et se remettre en question\n\n• Flexibilité\n\n• Aisance dans la communication orale et écrite en langue française\n Niveau de formation :\n Le Certificat d’ATSSO serait un véritable atout mais une expérience significative en salle d’opération est acceptée\n Avantages :\n\n• Possibilité d’évolution de carrière rapide avec prise en charge de la formation d’ATSSO à Espace Compétences après 1 année au sein du bloc opératoire\n\n• Exercer au sein d’un bloc assurant des spécialités variées (chirurgie viscérale, bariatrique, traumatologique, orthopédique, urologique, gynécologique, obstétricale, ORL et plastique)\n\n• Activité en électif et urgences\n\n• Horaires de 8h30 et 10h – garde de week-end et nuits en 12h\n\n• Une formation continue spécifique pour le personnel du bloc est organisée tous les derniers lundis du mois\n\n• Versement d’une prime de spécialisation pour les collaborateurs possédant la certification ATSSO",
+      "descriptionByLocale": {
+        "it": "Le vostre missioni:\nProponiamo di continuare il vostro sviluppo professionale coinvolgendovi in nuove missioni e partecipando allo sviluppo dell'unità operativa.\nCosì, nei vostri nuovi doveri, le vostre missioni hanno un impatto sulla qualità della cura del paziente.\nIl tuo ruolo includerà:\n\n• Partecipare alla ricezione e alla struttura dei pazienti\n\n• Lavorare a stretto contatto con tutte le unità operative, anestesia e personale di sterilizzazione\n\n• Assicurare in modo ottimale il funzionamento delle procedure chirurgiche in conformità alle norme di igiene asettica e ospedaliera\n\n• Fornire e gestire le attrezzature tecniche necessarie per ogni tipo di intervento\nProfilo richiesto:\nSiamo sicuri del vostro rapido successo nelle vostre funzioni future attraverso il vostro:\n\n• Esperienza significativa nella sala operatoria\n\n• Dinamica e capacità di anticipazione\n\n• Rigorgo\n\n• Resistenza fisica e capacità di gestire lo stress\n\n• Capacità di imparare e interrogarsi a vicenda\n\n• Flessibilità\n\n• Partecipazione alla comunicazione orale e scritta in francese\nLivello di formazione:\nIl certificato ATSSO sarebbe un bene reale, ma una significativa esperienza nella sala operatoria è accettata\nVantaggi:\n\n• Possibilità di rapido sviluppo di carriera con gestione della formazione di ATSSO presso Espace Competencies dopo 1 anno nell'unità operativa\n\n• Esercizio all'interno di un blocco che fornisce varie specialità (chirurgia, bariatrica, traumatologica, ortopedica, urologica, ginecologica, ostetrica, ENT e chirurgia plastica)\n\n• Attività elettive e di emergenza\n\n• Ore di 8h30 e 10h – guardia del fine settimana e notti in 12h\n\n• Ogni lunedì del mese viene organizzata una specifica formazione in servizio per il personale a blocchi\n\n• Pagamento di un bonus di specializzazione per i dipendenti con certificazione ATSSO",
+        "en": "Your missions:\nWe propose to continue your professional development by engaging you in new missions and participating in the development of the operating unit.\nThus, in your new duties, your missions have an impact on the quality of patient care.\nYour role will include:\n\n• Participate in patient reception and facility\n\n• Work closely with all operating unit, anesthesia and sterilization personnel\n\n• Optimally ensure the operation of surgical procedures in accordance with aseptic and hospital hygiene rules\n\n• Provide and handle the technical equipment required for each type of intervention\nProfile required:\nWe are confident of your rapid success in your future functions through your:\n\n• Significant experience in the operating room\n\n• Dynamics and capacity for anticipation\n\n• Rigor\n\n• Physical resistance and ability to manage stress\n\n• Ability to learn and question each other\n\n• Flexibility\n\n• Attendance in oral and written communication in French\nLevel of training:\nThe ATSSO Certificate would be a real asset but a significant experience in the operating room is accepted\nBenefits:\n\n• Possibility of rapid career development with management of the training of ATSSO at Espace Competencies after 1 year in the operating unit\n\n• Exercise within a block providing various specialties (visceral, bariatric, traumatological, orthopaedic, urological, gynaecological, obstetrical, ENT and plastic surgery)\n\n• Elective and emergency activities\n\n• Hours of 8h30 and 10h – weekend guard and nights in 12h\n\n• Specific in-service training for block staff is organised every last Monday of the month\n\n• Payment of a specialisation bonus for employees with ATSSO certification",
+        "de": "Ihre Missionen:\nWir schlagen vor, Ihre berufliche Entwicklung fortzusetzen, indem wir Sie in neue Missionen einbeziehen und an der Entwicklung der operativen Einheit teilnehmen.\nIn Ihren neuen Aufgaben haben Ihre Missionen daher einen Einfluss auf die Qualität der Patientenversorgung.\nIhre Rolle umfasst:\n\n• Teilnahme an der Patientenaufnahme und -einrichtung\n\n• Enge Zusammenarbeit mit allen Operationseinheiten, Anästhesie- und Sterilisationspersonal\n\n• Optimale Sicherstellung der Operation nach aseptischen und Krankenhaushygienevorschriften\n\n• Bereitstellung und Handhabung der für jede Art von Eingriffen erforderlichen technischen Ausrüstung\nProfil erforderlich:\nWir sind überzeugt von Ihrem schnellen Erfolg in Ihren zukünftigen Funktionen durch Ihre:\n\n• Bedeutende Erfahrung im Operationssaal\n\n• Dynamik und Antizipationsfähigkeit\n\n• Rigid\n\n• Körperliche Widerstandsfähigkeit und Fähigkeit, Stress zu bewältigen\n\n• Fähigkeit, einander zu lernen und zu hinterfragen\n\n• Flexibilität\n\n• Teilnahme an mündlicher und schriftlicher Kommunikation auf Französisch\nAusbildungsniveau:\nDas ATSSO-Zertifikat wäre eine echte Bereicherung, aber eine bedeutende Erfahrung im Operationssaal wird akzeptiert\nLeistungen:\n\n• Möglichkeit einer schnellen Karriereentwicklung mit Management der Ausbildung von ATSSO bei Espace Competencies nach 1 Jahr in der operativen Einheit\n\n• Übung in einem Block mit verschiedenen Spezialgebieten (viszerale, bariatrische, traumatologische, orthopädische, urologische, gynäkologische, geburtshilfliche, HNO- und plastische Chirurgie)\n\n• Wahl- und Notfallaktivitäten\n\n• Stunden von 8h30 und 10h – Wochenendwache und Nächte in 12h\n\n• Spezifische Schulungen für Blockmitarbeiter werden jeden letzten Montag des Monats organisiert\n\n• Zahlung eines Spezialisierungsbonus für Mitarbeiter mit ATSSO-Zertifizierung",
+        "fr": "Vos missions :\nNous vous proposons de poursuivre votre épanouissement professionnel en vous impliquant dans de nouvelles missions et en participant au développement du bloc opératoire.\nAinsi, dans vos nouvelles fonctions, vos missions ont un impact sur la qualité de prise en charge des patient·e·s.\nVotre rôle consistera notamment à :\n\n• Participer à l’accueil des patient·e·s et à leur installation\n\n• Travailler en étroite collaboration avec tout le personnel du bloc opératoire, de l'anesthésie et de la stérilisation\n\n• Assurer de façon optimale le déroulement des interventions chirurgicales en respectant les règles d'asepsie et d'hygiène hospitalière\n\n• Prévoir et manipuler le matériel technique nécessaire pour chaque type d'intervention\nProfil requis :\nNous sommes convaincus de votre réussite rapide dans vos futures fonctions grâce à votre :\n\n• Expérience significative en salle d'opération\n\n• Dynamisme et capacité d’anticipation\n\n• Rigueur\n\n• Résistance physique et capacité à gérer le stress\n\n• Capacité à apprendre et se remettre en question\n\n• Flexibilité\n\n• Aisance dans la communication orale et écrite en langue française\nNiveau de formation :\nLe Certificat d’ATSSO serait un véritable atout mais une expérience significative en salle d’opération est acceptée\nAvantages :\n\n• Possibilité d’évolution de carrière rapide avec prise en charge de la formation d’ATSSO à Espace Compétences après 1 année au sein du bloc opératoire\n\n• Exercer au sein d’un bloc assurant des spécialités variées (chirurgie viscérale, bariatrique, traumatologique, orthopédique, urologique, gynécologique, obstétricale, ORL et plastique)\n\n• Activité en électif et urgences\n\n• Horaires de 8h30 et 10h – garde de week-end et nuits en 12h\n\n• Une formation continue spécifique pour le personnel du bloc est organisée tous les derniers lundis du mois\n\n• Versement d’une prime de spécialisation pour les collaborateurs possédant la certification ATSSO"
+      },
+      "location": "Nyon",
+      "canton": "VD",
+      "addressLocality": "Nyon",
+      "addressRegion": "VD",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1260",
+      "category": "healthcare",
+      "sector": "Salute / Ospedale",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "url": "https://app.beehire.com/invite/jvwZTe1y0",
+      "applyUrl": "https://app.beehire.com/invite/jvwZTe1y0",
+      "source": "GHOL Dedicated Parser (Beehire public API)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-24T22:53:23.075Z",
+      "previousSlugs": [
+        "assistant-e-technique-specialise-e-en-salle-d-operation-groupement-hospitalier-de-l-ouest"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "assistant-e-technique-specialise-e-en-salle-d-operation-groupement-hospitalier-de-l-ouest"
+        ],
+        "en": [
+          "assistant-e-technique-specialise-e-en-salle-d-operation-groupement-hospitalier-de-l-ouest"
+        ],
+        "de": [
+          "assistant-e-technique-specialise-e-en-salle-d-operation-groupement-hospitalier-de-l-ouest"
+        ]
+      },
+      "firstSeenAt": "2026-09-10T23:18:13.972Z",
+      "salaryMin": 85000,
+      "salaryMax": 121000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 85000,
+          "maxValue": 121000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Nyon",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-23T22:53:23.075Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1065,7 +1065,7 @@
       "applyUrl": "https://app.beehire.com/invite/gu7S1rOmC",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:19:14.668Z",
+      "crawledAt": "2026-12-24T22:53:23.074Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "infirmier-ere-polyvalent-e-en-pediatrie-urgences-pediatriques-consultations-ambulatoires"
@@ -1097,7 +1097,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T11:19:14.668Z",
+      "validThrough": "2027-03-08T22:53:23.074Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1124,7 +1124,7 @@
         "it": "Su di noi:\nIl nostro reparto HR, composto da circa dieci dipendenti, lavora quotidianamente a favore della nostra forza lavoro per promuovere un ambiente di lavoro collaborativo e sano. Abbiamo a cuore il benessere e lo sviluppo del nostro staff al servizio delle prestazioni e della qualità della cura del paziente. Cerchiamo costantemente di mantenere la fiducia con i nostri clienti interni.\nUnire il nostro team sta integrando un ambiente esigente, ricco di emozioni e soprattutto povero di monotonia.\nNell'ambito del nostro sviluppo aziendale, creiamo una posizione HR Business Partner per aiutare a implementare il partenariato HR. Potrai lavorare con altri due HRPB e il resto della squadra.\nLa vostra missione:\nCome HR Business Partner, si gioca un ruolo chiave nell'accompagnamento a team e manager, portando una visione moderna e soluzioni HR concrete su misura per il vostro pubblico.\nNella tua nuova posizione, sarai responsabile dei seguenti compiti principali:\n\n• Support manager nella gestione del loro team (valutazione, formazione, performance, sviluppo) e consigliarli su tutti i temi HR (ad esempio successione, talento, ristrutturazione)\n\n• Sostenere i responsabili in situazioni in cui avete bisogno del vostro coinvolgimento; agire come mediatore in situazioni complesse, promuovere l'emergere di compromessi e seguire su di loro\n\n• Identificare le aree di miglioramento e proporre azioni concrete\n\n• Sviluppo di partnership tra manager e HRBP\n\n• Analizzare casi di disabilità e implementare azioni che consentano una ripresa graduale in collaborazione con specialisti HR e medicina del personale\n\n• Partecipa al processo di reclutamento in collaborazione con i manager\n\n• Contribuire attivamente a progetti HR e formare gli utenti su strumenti interni\n\n• Coordinare procedure disciplinari e licenziamenti, condurre colloqui associati\n\n• Promuovere i valori dell'istituzione e garantire la rigorosa applicazione del diritto del lavoro e degli accordi collettivi\n\n• Partecipazione a progetti strategici\n\n• Partecipare allo sviluppo di nuove competenze, tra cui lo sviluppo della gestione comunitaria\nProfilo richiesto:\nIl vostro successo è garantito grazie a uno / uno,\n\n• Avanzato HR o brevetto federale\n\n• Esperienza confermata (min. 7 anni) in una funzione simile\n\n• Ottima conoscenza del diritto del lavoro svizzero (CO, Ltr, CTC)\n\n• Eccellente capacità relazionali e senso del servizio\n\n• padronanza di diverse metodologie di progetto o strumenti di supporto decisionale\n\n• Capacità di analisi, rigore e autonomia\n\n• Approccio costruttivo, proattivo e orientato alla soluzione\n\n• La mente aperta, l'empatia e il senso di riservatezza\n\n• Esperienza in un ambiente ospedaliero, un vero bene\nLa vostra esperienza testimonia la capacità di rifiutare i team di coaching utilizzando indicatori di cockpit che incoraggiano il processo decisionale. Riconosciuto per il vostro successo nel trovare soluzioni, siete a favore di processi impegnativi.\nCon un vero spirito di squadra, ti piace condividere le tue esperienze e promuovere la cultura del feedback per promuovere la condivisione delle conoscenze.\nCosa offriamo:\n\n• Un ambiente HR moderno all'interno di un team dinamico e attento.\n\n• Un'organizzazione chiara e strutturata, con ruoli differenziati (HRBP, HRSI, HR Administration) che consente di concentrarsi sulle missioni con alto valore aggiunto.\n\n• Un ambiente di lavoro flessibile.\n\n• Molti benefici negoziati con i partner regionali (ristoranti, tempo libero, attività, ecc.).\n\n• E colleghi in cima!\nProcesso di reclutamento:\n\n• Prima telefonata con il nostro Dipartimento delle Risorse Umane.\n\n• Intervista con il nostro responsabile del partenariato HR e il nostro direttore delle risorse umane.\n\n• Controllo di riferimento.",
         "en": "About us\n\nOur HR department, made up of about ten employees, works on a daily basis to promote a healthy and collaborative working environment. We have at heart the well-being and development of our staff in service of the performance and quality of patient care. We constantly seek to maintain trust with our internal clients.\n\nJoining our team is integrating a demanding environment, rich in emotions and, above all, poor in monotony.\n\nDescription of the post\n\nAs part of our business development, we create a HR Business Partner position to help implement the HR Partnership. You will work with two other HRBs and in conjunction with the rest of the team.\n\nYour mission\n\nAs HR Business Partner, you play a key role in supporting teams and managers by bringing a modern vision and concrete HR solutions that are tailored to your audience.\n\nIn your new role, you will be responsible for the following main tasks:\n\n- Support managers in the management of their team (evaluation, training, performance, development) and advise them on all HR themes (e.g. succession, talent, restructuring)\n- Support those responsible in situations where you need your involvement; intervene as mediator in complex situations, promote, develop compromises and follow up on them\n- Identify the areas of improvement and propose concrete actions\n- Developing partnership between managers and HRs\n- Analyze cases of disability and implement actions to enable a gradual resumption with HR specialists and staff medicine\n- Participate in the recruitment process in partnership with officials\n- Actively contribute to HR projects and train users on internal tools\n- Coordinate disciplinary procedures and dismissals, conducting associated interviews\n- Promote the values of the institution and ensure the rigorous application of labour law and collective agreements\n- Participate in the progress of strategic projects\n- To help develop new skills, including the development of community management\n\nProfile required\n\n- Advanced HR or Federal Patent\n- Experience confirmed (min. 7 years) in a similar function\n- Very good mastery of Swiss labour law (CO, Ltr, CCT)\n- Excellent relational skills and sense of service\n- A mastery of different project or d, tools d, decision support\n- Capacity, analysis, rigour and autonomy\n- Constructive, proactive and solution-oriented approach\n- Openness of mind, empathy and sense of confidentiality\n- Experience in a hospital setting, a real asset\n\nYour experience shows that you have a capacity to provide support to teams d, coaching with the help of the Community d, indicators that promote decision-making. Recognized for your success in finding solutions, you are in favour of challenging processes.\nWith a true team spirit, you enjoy sharing your experiences and advocating the culture of the NETWORK to foster knowledge sharing.\n\nWhat we offer\n\n- A modern HR environment within a dynamic and caring team.\n- A clear and structured organization, with differentiated roles (HR-BP, HRSRI, HR administration), that allows you to focus on missions with high added value.\n- A flexible working environment.\n- Many benefits negotiated with partners in the region (restaurants, leisure, activities, etc.).\n- And some of the top-class colleagues!\n\nRecruitment process\n\n- First phone call with our Human Resources Department.\n- Interview with our HR Partnership Manager, and our Director of Human Resources.\n- Reference check.",
         "de": "Über uns:\nUnsere Personalabteilung, bestehend aus etwa zehn Mitarbeitern, arbeitet täglich für unsere Mitarbeiter, um ein kollaboratives und gesundes Arbeitsumfeld zu fördern. Uns liegt das Wohlergehen und die Entwicklung unserer Mitarbeiter im Dienste der Leistung und Qualität der Patientenversorgung am Herzen. Wir sind ständig bemüht, das Vertrauen zu unseren internen Kunden zu wahren.\nDer Beitritt zu unserem Team ist die Integration einer anspruchsvollen Umgebung, reich an Emotionen und vor allem arm an Monotonie.\nIm Rahmen unserer Geschäftsentwicklung schaffen wir eine HR Business Partner Position, um die Umsetzung der HR Partnerschaft zu unterstützen. Sie werden mit zwei anderen HRPBs und dem Rest des Teams arbeiten.\nIhre Mission:\nAls HR Business Partner spielen Sie eine Schlüsselrolle bei der Begleitung von Teams und Managern, indem Sie eine moderne Vision und konkrete HR-Lösungen für Ihr Publikum anbieten.\nIn Ihrer neuen Position sind Sie für folgende Hauptaufgaben verantwortlich:\n\n• Unterstützen Sie Führungskräfte beim Management ihres Teams (Evaluation, Training, Performance, Entwicklung) und beraten Sie zu allen HR-Themen (z.B. Nachfolge, Talent, Restrukturierung)\n\n• Unterstützung der Verantwortlichen in Situationen, in denen Sie Ihr Engagement benötigen; Vermittlung in komplexen Situationen, Förderung der Entstehung von Kompromissen und deren Weiterverfolgung\n\n• Verbesserungspotenziale identifizieren und konkrete Maßnahmen vorschlagen\n\n• Entwicklung einer Partnerschaft zwischen Managern und HRBPs\n\n• Analysieren Sie Fälle von Behinderung und implementieren Sie Maßnahmen, die eine schrittweise Wiederaufnahme in Verbindung mit HR-Spezialisten und Personalmedizin ermöglichen\n\n• Teilnahme am Rekrutierungsprozess in Partnerschaft mit Managern\n\n• Aktiv zu HR-Projekten beitragen und Benutzer zu internen Tools schulen\n\n• Koordinierung von Disziplinarverfahren und Entlassungen, Durchführung von entsprechenden Interviews\n\n• Förderung der Werte der Institution und Gewährleistung der strikten Anwendung des Arbeitsrechts und der Tarifverträge\n\n• Teilnahme an strategischen Projekten\n\n• Beteiligen Sie sich an der Entwicklung neuer Fähigkeiten, einschließlich der Entwicklung von Community Management\nProfil erforderlich:\nIhr Erfolg ist garantiert dank one/one,\n\n• Advanced HR oder Bundespatent\n\n• Erfahrung bestätigt (min. 7 Jahre) in einer ähnlichen Funktion\n\n• Sehr gute Kenntnisse des Schweizer Arbeitsrechts (CO, Ltr, CTC)\n\n• Ausgezeichnete relationale Fähigkeiten und Sinn für Service\n\n• Beherrschung verschiedener Projektmethoden oder Entscheidungshilfe-Tools\n\n• Analysekapazität, Strenge und Autonomie\n\n• Konstruktives, proaktives und lösungsorientiertes Vorgehen\n\n• Offener Geist, Empathie und ein Gefühl der Vertraulichkeit\n\n• Erfahrung in einem Krankenhaus, ein echtes Kapital\nIhre Erfahrung zeugt von der Fähigkeit, Coaching-Teams mit Cockpit-Indikatoren abzulehnen, die die Entscheidungsfindung fördern. Anerkannt für Ihren Erfolg bei der Lösungsfindung, sind Sie für anspruchsvolle Prozesse.\nMit einem echten Teamgeist teilen Sie gerne Ihre Erfahrungen und fördern die Feedback-Kultur, um den Wissensaustausch zu fördern.\nWas wir anbieten:\n\n• Eine moderne HR-Umgebung in einem dynamischen und fürsorglichen Team.\n\n• Eine klare und strukturierte Organisation mit differenzierten Rollen (HRBP, HRSI, HR Administration), die es Ihnen ermöglicht, sich auf Missionen mit hohem Mehrwert zu konzentrieren.\n\n• Ein flexibles Arbeitsumfeld.\n\n• Viele Vorteile wurden mit regionalen Partnern ausgehandelt (Restaurants, Freizeit, Aktivitäten usw.).\n\n• Und Kollegen an der Spitze!\nRekrutierungsprozess:\n\n• Erstes Telefonat mit unserer Personalabteilung.\n\n• Interview mit unserem HR Partnership Manager und unserem Human Resources Director.\n\n• Referenzprüfung.",
-        "fr": "## À propos de nous\n\nNotre département RH, constitué d'une dizaine de collaborateurs-trices, œuvre quotidiennement en faveur de nos effectifs afin de favoriser un climat de travail collaboratif et sain. Nous avons à cœur le bien-être et l’épanouissement de notre personnel au service de la performance et de la qualité de prise en charge de la patientèle. Nous cherchons constamment à maintenir des liens de confiance avec nos clients internes.\n\nRejoindre notre équipe, c’est intégrer un environnement exigeant, riche en émotions et surtout, pauvre en monotonie.\n\n## Description du poste\n\nDans le cadre du développement de notre activité, nous créons un poste de HR Business Partner afin de contribuer à mettre en œuvre le partenariat RH. Tu travailleras, de concert avec deux autres HRPB et en lien avec le reste de l’équipe.\n\n## Ta mission\n\nEn tant que HR Business Partner, tu joues un rôle clé dans l’accompagnement des équipes et des managers en apportant une vision moderne et des solutions RH concrètes et adaptées à ton public.\n\nDans ta nouvelle fonction, tu seras en charge des principales missions suivantes :\n\n- Accompagner les responsables dans la gestion de leur équipe (évaluation, formation, performance, développement) et les conseiller sur toutes les thématiques RH (ex : relève, talents, restructuration)\n- Soutenir les responsables dans les situations nécessitant ton implication ; intervenir en tant que médiateur dans les situations complexes, favoriser l’éclosion de compromis et assurer leur suivi\n- Identifier les axes d’amélioration et proposer des actions concrètes\n- Développer le partenariat entre les responsables et les HRBP\n- Analyser les cas d’incapacité et mettre en place des actions permettant une reprise progressive de concert avec les spécialistes RH et la médecine du personnel\n- Participer au processus de recrutement en partenariat avec les responsables\n- Contribuer activement aux projets RH et former les utilisateurs sur les outils internes\n- Coordonner les procédures disciplinaires et les licenciements, en conduisant les entretiens associés\n- Promouvoir les valeurs de l’institution et veiller à l’application rigoureuse du droit du travail et des conventions collectives\n- Participer à l’avancée de projets stratégiques\n- Participer au développement de nouvelles compétences, notamment le développement d’un management de proximité\n\n## Profil requis\n\n- Formation professionnelle supérieure en RH ou Brevet fédéral\n- Expérience confirmée (min. 7 ans) dans une fonction similaire\n- Très bonne maîtrise du droit du travail suisse (CO, Ltr, CCT)\n- Excellentes compétences relationnelles et sens du service\n- Une maitrise de différentes méthodologies de projets ou d’outils d’aide à la décision\n- Capacité d’analyse, rigueur et autonomie\n- Approche constructive, proactive et orientée solutions\n- Ouverture d’esprit, empathie et sens de la confidentialité\n- Expérience dans un milieu hospitalier, un véritable atout\n\nTon expérience témoigne d’une capacité à décliner un accompagnement des équipes d’encadrement à l’aide de cockpit d’indicateurs favorisant la prise de décision. Reconnu pour tes succès en matière de recherche de solutions, tu es favorable aux remises en question des processus.  \nAvec un vrai esprit d'équipe, tu apprécies partager tes expériences et tu prônes la culture du feedback afin de favoriser le partage des connaissances.\n\n## Ce que nous offrons\n\n- Un environnement RH en modernisation au sein d’une équipe dynamique et bienveillante.\n- Une organisation claire et structurée, avec des rôles différenciés (HRBP, SIRH, administration RH), qui te permet de te concentrer sur des missions à forte valeur ajoutée.\n- Un cadre de travail flexible.\n- De nombreux avantages négociés auprès de partenaires de la région (restaurants, loisirs, activités, etc).\n- Et des collègues au top !\n\n## Processus de recrutement\n\n- Premier appel téléphonique avec notre département des ressources humaines.\n- Entretien avec notre Responsable partenariat RH, et notre Directrice des ressources humaines.\n- Prise de références."
+        "fr": "À propos de nous :\nNotre département RH, constitué d'une dizaine de collaborateurs-trices, œuvre quotidiennement en faveur de nos effectifs afin de favoriser un climat de travail collaboratif et sain. Nous avons à cœur le bien-être et l’épanouissement de notre personnel au service de la performance et de la qualité de prise en charge de la patientèle. Nous cherchons constamment à maintenir des liens de confiance avec nos clients internes.\nRejoindre notre équipe, c’est intégrer un environnement exigeant, riche en émotions et surtout, pauvre en monotonie.\nDans le cadre du développement de notre activité, nous créons un poste de HR Business Partner afin de contribuer à mettre en œuvre le partenariat RH. Tu travailleras, de concert avec deux autres HRPB et en lien avec le reste de l’équipe.\nTa mission :\nEn tant que HR Business Partner, tu joues un rôle clé dans l’accompagnement des équipes et des managers en apportant une vision moderne et des solutions RH concrètes et adaptées à ton public.\nDans ta nouvelle fonction, tu seras en charge des principales missions suivantes :\n\n• Accompagner les responsables dans la gestion de leur équipe (évaluation, formation, performance, développement) et les conseiller sur toutes les thématiques RH (ex : relève, talents, restructuration)\n\n• Soutenir les responsables dans les situations nécessitant ton implication ; intervenir en tant que médiateur dans les situations complexes, favoriser l’éclosion de compromis et assurer leur suivi\n\n• Identifier les axes d’amélioration et proposer des actions concrètes\n\n• Développer le partenariat entre les responsables et les HRBP\n\n• Analyser les cas d’incapacité et mettre en place des actions permettant une reprise progressive de concert avec les spécialistes RH et la médecine du personnel\n\n• Participer au processus de recrutement en partenariat avec les responsables\n\n• Contribuer activement aux projets RH et former les utilisateurs sur les outils internes\n\n• Coordonner les procédures disciplinaires et les licenciements, en conduisant les entretiens associés\n\n• Promouvoir les valeurs de l’institution et veiller à l’application rigoureuse du droit du travail et des conventions collectives\n\n• Participer à l’avancée de projets stratégiques\n\n• Participer au développement de nouvelles compétences, notamment le développement d’un management de proximité\nProfil requis :\nTon succès est garanti grâce à un/une,\n\n• Formation professionnelle supérieure en RH ou Brevet fédéral\n\n• Expérience confirmée (min. 7 ans) dans une fonction similaire\n\n• Très bonne maîtrise du droit du travail suisse (CO, Ltr, CCT)\n\n• Excellentes compétences relationnelles et sens du service\n\n• Une maitrise de différentes méthodologies de projets ou d’outils d’aide à la décision\n\n• Capacité d’analyse, rigueur et autonomie\n\n• Approche constructive, proactive et orientée solutions\n\n• Ouverture d’esprit, empathie et sens de la confidentialité\n\n• Expérience dans un milieu hospitalier, un véritable atout\nTon expérience témoigne d’une capacité à décliner un accompagnement des équipes d’encadrement à l’aide de cockpit d’indicateurs favorisant la prise de décision. Reconnu pour tes succès en matière de recherche de solutions, tu es favorable aux remises en question des processus.\nAvec un vrai esprit d'équipe, tu apprécies partager tes expériences et tu prônes la culture du feedback afin de favoriser le partage des connaissances.\nCe que nous offrons :\n\n• Un environnement RH en modernisation au sein d’une équipe dynamique et bienveillante.\n\n• Une organisation claire et structurée, avec des rôles différenciés (HRBP, SIRH, administration RH), qui te permet de te concentrer sur des missions à forte valeur ajoutée.\n\n• Un cadre de travail flexible.\n\n• De nombreux avantages négociés auprès de partenaires de la région (restaurants, loisirs, activités, etc).\n\n• Et des collègues au top !\nProcessus de recrutement :\n\n• Premier appel téléphonique avec notre département des ressources humaines.\n\n• Entretien avec notre Responsable partenariat RH, et notre Directrice des ressources humaines.\n\n• Prise de références."
       },
       "location": "Nyon",
       "canton": "VD",
@@ -1147,7 +1147,11 @@
       "applyUrl": "https://app.beehire.com/invite/uAyLYfJfg",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:19:14.667Z",
+      "crawledAt": "2026-12-24T22:53:23.072Z",
+      "needsRetranslation": true,
+      "localeMismatchSuppressed": true,
+      "localeMismatchSuppressedLen": 4104,
+      "retranslationAttempts": 3,
       "firstSeenAt": "2026-12-18T02:28:55.370Z",
       "salaryMin": 67000,
       "salaryMax": 107500,
@@ -1164,12 +1168,8 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T11:19:14.667Z",
-      "validThroughSource": "last-observed-window",
-      "retranslationAttempts": 3,
-      "localeMismatchSuppressed": true,
-      "localeMismatchSuppressedLen": 4104,
-      "needsRetranslation": true
+      "validThrough": "2027-03-18T22:53:23.072Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "ghol-c90ec440e3ea",
@@ -1218,7 +1218,7 @@
       "applyUrl": "https://app.beehire.com/invite/manQmgmAn",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:19:14.666Z",
+      "crawledAt": "2026-12-24T22:53:23.071Z",
       "previousSlugs": [
         "physiotherapeute-groupement-hospitalier-de-l-ouest-lemanique-nyon"
       ],
@@ -1249,7 +1249,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T11:19:14.666Z",
+      "validThrough": "2027-01-24T22:53:23.071Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1299,7 +1299,7 @@
       "applyUrl": "https://app.beehire.com/invite/wRxs1PzTf",
       "source": "GHOL Dedicated Parser (Beehire public API)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T11:19:14.665Z",
+      "crawledAt": "2026-12-24T22:53:23.070Z",
       "needsRetranslation": false,
       "previousSlugs": [
         "coordinateur-trice-qualite-groupement-hospitalier-de-l-ouest-lemanique-nyon"
@@ -1331,7 +1331,7 @@
       },
       "streetAddress": "Nyon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T11:19:14.665Z",
+      "validThrough": "2027-03-22T22:53:23.070Z",
       "validThroughSource": "last-observed-window"
     }
   ]

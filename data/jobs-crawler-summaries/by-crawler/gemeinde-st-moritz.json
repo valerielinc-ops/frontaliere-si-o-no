@@ -1,7 +1,7 @@
 {
   "key": "gemeinde-st-moritz",
   "label": "Gemeinde St. Moritz",
-  "generatedAt": "2026-12-24T11:19:04.300Z",
+  "generatedAt": "2026-12-24T22:53:15.966Z",
   "total": 3,
   "discovered": null,
   "parsed": 3,
@@ -13,19 +13,20 @@
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 1,
-  "updatedCount": 2,
+  "newCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 9593,
-  "avgDurationMs": 9593,
+  "unchangedCount": 2,
+  "durationMs": 17722,
+  "avgDurationMs": 17722,
   "durationHistory": [
-    9593
+    17722
   ],
-  "newJobs": [
+  "newJobs": [],
+  "updatedJobs": [
     {
       "id": "gemeinde-st-moritz-220720ed57e6",
-      "slug": "mitarbeitende-reinigung-50-m-w-d-gemeinde-st-moritz-ch",
+      "slug": "pulizia-dei-dipendenti-50-m-f-d-gemeinde-st-moritz-st-moritz",
       "company": "Gemeinde St. Moritz",
       "companyKey": "gemeinde-st-moritz",
       "companyDomain": "gemeinde-stmoritz.ch",
@@ -35,7 +36,7 @@
       "url": "https://www.gemeinde-stmoritz.ch/aktuelles/aktuelles/offene-stellen/detail/praktikantin-touristische-infrastrukturen-100-befristet-1",
       "source": "Gemeinde St. Moritz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:18:56.741Z",
+      "crawledAt": "2026-12-24T22:53:00.314Z",
       "addressLocality": "St. Moritz",
       "addressCountry": "CH",
       "country": "CH",
@@ -51,26 +52,26 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "applyUrl": "https://www.gemeinde-stmoritz.ch/aktuelles/aktuelles/offene-stellen/detail/praktikantin-touristische-infrastrukturen-100-befristet-1",
-      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-24T11:18:56.741Z",
       "salaryMin": 29000,
       "salaryMax": 43300,
       "salarySource": "estimated",
       "addressRegion": "GR",
       "streetAddress": "St. Moritz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T11:18:56.741Z",
+      "validThrough": "2027-03-24T22:53:00.314Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T11:18:56.741Z",
-      "_qualityScore": 86,
+      "_qualityScore": 95,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 22,
-        "translation": 16,
+        "translation": 25,
         "completeness": 23
       }
     }
   ],
-  "updatedJobs": [
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "gemeinde-st-moritz-26220aaafb72",
       "slug": "contatti-importanti-gemeinde-st-moritz-st-moritz",
@@ -83,7 +84,7 @@
       "url": "https://www.gemeinde-stmoritz.ch/aktuelles/aktuelles/offene-stellen/detail/gemeindepolizist-100-m-w-1",
       "source": "Gemeinde St. Moritz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:18:59.933Z",
+      "crawledAt": "2026-12-24T22:53:03.988Z",
       "addressLocality": "St. Moritz",
       "addressCountry": "CH",
       "country": "CH",
@@ -106,7 +107,7 @@
       "addressRegion": "GR",
       "streetAddress": "St. Moritz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T11:18:59.933Z",
+      "validThrough": "2027-01-23T22:53:03.988Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -128,7 +129,7 @@
       "url": "https://www.gemeinde-stmoritz.ch/aktuelles/aktuelles/offene-stellen/detail/bauleiter-tiefbau-100-m-w",
       "source": "Gemeinde St. Moritz Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T11:18:58.364Z",
+      "crawledAt": "2026-12-24T22:53:02.349Z",
       "addressLocality": "St. Moritz",
       "addressCountry": "CH",
       "country": "CH",
@@ -151,7 +152,7 @@
       "addressRegion": "GR",
       "streetAddress": "St. Moritz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T11:18:58.364Z",
+      "validThrough": "2027-03-02T22:53:02.349Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -162,7 +163,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
 }
