@@ -1,7 +1,7 @@
 {
   "key": "monte-tamaro",
   "label": "Monte Tamaro",
-  "generatedAt": "2026-12-24T10:38:37.297Z",
+  "generatedAt": "2026-12-24T21:46:02.037Z",
   "total": 3,
   "discovered": null,
   "parsed": 3,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 3,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 9776,
-  "avgDurationMs": 9776,
+  "unchangedCount": 3,
+  "durationMs": 10862,
+  "avgDurationMs": 10862,
   "durationHistory": [
-    9776
+    10862
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "monte-tamaro-5012ee0858cc2996",
       "slug": "tecnico-specializzato-impianti-a-fune-80-100-monte-tamaro-rivera",
@@ -40,11 +42,11 @@
       "applyUrl": "https://www.montetamaro.ch/it/jobs?jobid=a68d4d82ba37701b#:~:text=Tecnico%20Specializzato%20Impianti%20a%20Fune%2080%2D100%25",
       "source": "monte-tamaro-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-24T10:38:28.322Z",
+      "crawledAt": "2026-12-24T21:45:51.914Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-19T10:38:28.322Z",
+      "validThrough": "2027-03-19T21:45:51.914Z",
       "firstSeenAt": "2026-12-19T09:22:44.433Z",
       "category": "engineering",
       "salaryMin": 56000,
@@ -81,11 +83,11 @@
       "applyUrl": "https://www.montetamaro.ch/it/jobs?jobid=5e50c8aff07bb7b8#:~:text=Tecnico%20%E2%80%93%20Impianti%20a%20Fune%2080%2D100%25",
       "source": "monte-tamaro-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-24T10:38:28.322Z",
+      "crawledAt": "2026-12-24T21:45:51.914Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-19T10:38:28.322Z",
+      "validThrough": "2027-03-19T21:45:51.914Z",
       "firstSeenAt": "2026-12-19T09:22:44.434Z",
       "category": "engineering",
       "experienceLevel": "junior",
@@ -123,11 +125,11 @@
       "applyUrl": "https://www.montetamaro.ch/it/jobs?jobid=a2c9b451c6298499#:~:text=Adetto%20Tirolese%2FSlittovia%2C%20tuttofare",
       "source": "monte-tamaro-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-24T10:38:28.322Z",
+      "crawledAt": "2026-12-24T21:45:51.914Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-19T10:38:28.322Z",
+      "validThrough": "2027-03-19T21:45:51.914Z",
       "firstSeenAt": "2026-12-19T09:22:44.434Z",
       "category": "hospitality",
       "experienceLevel": "junior",
@@ -150,7 +152,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
 }

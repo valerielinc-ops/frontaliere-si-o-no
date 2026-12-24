@@ -1,7 +1,7 @@
 {
   "key": "constellium",
   "label": "Constellium Valais",
-  "generatedAt": "2026-12-24T10:37:13.207Z",
+  "generatedAt": "2026-12-24T21:44:49.453Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 6245,
-  "avgDurationMs": 6245,
+  "unchangedCount": 1,
+  "durationMs": 14712,
+  "avgDurationMs": 14712,
   "durationHistory": [
-    6245
+    14712
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "constellium-59289459d2d6",
       "slug": "tecnico-a-di-automazione-elettricista-100-1-constellium-valais-steg",
@@ -51,7 +53,7 @@
       "applyUrl": "https://jobs.constellium.com/job/Steg-Automatikerin-Elektrikerin-%28100-%29-1-Vala-3940/1447487733/",
       "source": "Constellium Valais Dedicated Parser (Jobs2Web)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:37:10.069Z",
+      "crawledAt": "2026-12-24T21:44:37.532Z",
       "firstSeenAt": "2026-10-15T21:29:08.357Z",
       "salaryMin": 69000,
       "salaryMax": 101000,
@@ -59,7 +61,7 @@
       "addressRegion": "VS",
       "streetAddress": "Steg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:37:10.069Z",
+      "validThrough": "2027-01-23T21:44:37.532Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -70,7 +72,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
 }

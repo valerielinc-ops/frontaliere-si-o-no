@@ -1,7 +1,7 @@
 {
   "crawlerKey": "canton-valais",
-  "assembledAt": "2026-12-24T10:37:16.348Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-24T21:44:45.249Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
       "id": "canton-valais-a963c6bf18d8",
@@ -34,7 +34,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=111351&publication=2650",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T10:37:12.069Z",
+      "crawledAt": "2026-12-24T21:44:34.101Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:37:12.069Z",
+      "validThrough": "2027-03-18T21:44:34.101Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=100927&publication=2650",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T10:37:11.606Z",
+      "crawledAt": "2026-12-24T21:44:33.618Z",
       "addressLocality": "Sierre",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -166,7 +166,7 @@
       },
       "streetAddress": "Sierre",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:37:11.606Z",
+      "validThrough": "2027-03-18T21:44:33.618Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -200,7 +200,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=103755&publication=2650",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T10:37:11.164Z",
+      "crawledAt": "2026-12-24T21:44:33.168Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -249,7 +249,7 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:37:11.164Z",
+      "validThrough": "2027-03-18T21:44:33.168Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -283,7 +283,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=114677&publication=2650",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T10:37:10.645Z",
+      "crawledAt": "2026-12-24T21:44:32.714Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -332,7 +332,7 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:37:10.645Z",
+      "validThrough": "2027-03-18T21:44:32.714Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -366,7 +366,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=112922&publication=2650",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T10:37:10.072Z",
+      "crawledAt": "2026-12-24T21:44:32.264Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -415,7 +415,7 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:37:10.072Z",
+      "validThrough": "2027-03-18T21:44:32.264Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -449,7 +449,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=100009&publication=2650",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T10:37:09.637Z",
+      "crawledAt": "2026-12-24T21:44:31.811Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -498,7 +498,7 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:37:09.637Z",
+      "validThrough": "2027-03-18T21:44:31.811Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -532,7 +532,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=110253&publication=2650",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T10:37:09.212Z",
+      "crawledAt": "2026-12-24T21:44:31.372Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -578,7 +578,7 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:37:09.212Z",
+      "validThrough": "2027-03-18T21:44:31.372Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -612,7 +612,7 @@
       "url": "https://otb.apps.vs.ch/svc/api/joboffersdocument/21035?language=fr",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:37:08.790Z",
+      "crawledAt": "2026-12-24T21:44:30.917Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -661,7 +661,7 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:37:08.790Z",
+      "validThrough": "2027-03-18T21:44:30.917Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -695,7 +695,7 @@
       "url": "https://otb.apps.vs.ch/svc/api/joboffersdocument/21075?language=fr",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T10:37:08.367Z",
+      "crawledAt": "2026-12-24T21:44:30.526Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -744,7 +744,7 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T10:37:08.367Z",
+      "validThrough": "2027-03-19T21:44:30.526Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -778,7 +778,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=113332&publication=2651",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:37:07.919Z",
+      "crawledAt": "2026-12-24T21:44:30.117Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -827,7 +827,7 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:37:07.919Z",
+      "validThrough": "2027-03-18T21:44:30.117Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -861,7 +861,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=108663&publication=2651",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:37:07.426Z",
+      "crawledAt": "2026-12-24T21:44:29.660Z",
       "addressLocality": "Brig",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -910,7 +910,7 @@
       },
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:37:07.426Z",
+      "validThrough": "2027-01-23T21:44:29.660Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -944,7 +944,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=108351&publication=2651",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:37:07.016Z",
+      "crawledAt": "2026-12-24T21:44:29.179Z",
       "addressLocality": "Brig",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -993,7 +993,7 @@
       },
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:37:07.016Z",
+      "validThrough": "2027-03-18T21:44:29.179Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1027,7 +1027,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=108924&publication=2651",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:37:05.390Z",
+      "crawledAt": "2026-12-24T21:44:27.885Z",
       "addressLocality": "Visp",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -1076,7 +1076,7 @@
       },
       "streetAddress": "Visp",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:37:05.390Z",
+      "validThrough": "2027-03-18T21:44:27.885Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1110,7 +1110,7 @@
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=108395&publication=2651",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:37:04.944Z",
+      "crawledAt": "2026-12-24T21:44:27.439Z",
       "addressLocality": "Brig",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -1159,7 +1159,7 @@
       },
       "streetAddress": "Brig",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T10:37:04.944Z",
+      "validThrough": "2027-03-18T21:44:27.439Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1193,7 +1193,7 @@
       "url": "https://otb.apps.vs.ch/svc/api/joboffersdocument/21076?language=fr",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T10:37:03.522Z",
+      "crawledAt": "2026-12-24T21:44:26.067Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -1242,41 +1242,41 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T10:37:03.522Z",
+      "validThrough": "2027-03-22T21:44:26.067Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "canton-valais-a1ad0f90416d",
       "slug": "un-ou-une-project-management-officer-pmo-100-canton-valais-ch",
       "slugByLocale": {
-        "fr": "un-ou-une-project-management-officer-pmo-100-canton-valais-ch",
         "it": "un-ou-une-project-management-officer-pmo-100-canton-valais-ch",
         "en": "un-ou-une-project-management-officer-pmo-100-canton-valais-ch",
-        "de": "un-ou-une-project-management-officer-pmo-100-canton-valais-ch"
+        "de": "un-ou-une-project-management-officer-pmo-100-canton-valais-ch",
+        "fr": "un-ou-une-project-management-officer-pmo-100-canton-valais-ch"
       },
       "company": "Canton du Valais",
       "companyKey": "canton-valais",
       "companyDomain": "vs.ch",
       "title": "Un ou une Project Management Officer (PMO) (100%)",
       "titleByLocale": {
-        "fr": "Un ou une Project Management Officer (PMO) (100%)",
         "it": "A Project Management Officer (PMO) (100%)",
         "en": "A Project Management Officer (PMO) (100%)",
-        "de": "Ein Project Management Officer (PMO) (100%)"
+        "de": "Ein Project Management Officer (PMO) (100%)",
+        "fr": "Un ou une Project Management Officer (PMO) (100%)"
       },
       "description": "Un ou une Project Management Officer (PMO) (100%) auprès du Service de la circulation routière et de la navigation, à Sion\n\nVos tâches:\n• Vous gérez le portefeuille de projets du service Vous préparez les priorisations et arbitrages et assurez le suivi des projets Vous pilotez les projets stratégiques et transverses du service, notamment sa transformation numérique Vous définissez la méthode de gestion de projet et accompagnez les chefs de projet Vous dirigez l’entité PMO (analyse métier, informatique et infrastructures) Vous proposez la stratégie informatique du service et assurez la coordination avec le SCI et les partenaires externes\n• Vous conduisez la gestion du changement et la communication interne\n\nVotre profil:\n• Formation supérieure (HES, université ou formation jugée équivalente) Formation complémentaire en gestion de projet, acquise ou à acquérir dans un délai convenu\n• Connaissance approfondie des activités du service (admission des véhicules et des conducteurs, contrôles techniques, mesures administratives) et de leur cadre légal\n• Expérience confirmée des processus administratifs, des outils métier et des évolutions technologiques et réglementaires du domaine Expérience en conduite de projets et en accompagnement du changement, idéalement dans une administration publique\n• Compétences dans la conduite du personnel Sens de l’organisation, esprit de synthèse et facilité de rédaction Langue maternelle française, avec de bonnes connaissances de la deuxième langue\n\nEntrée en fonction:\n1\n\n• er\n• février 2027 ou à convenir\n\nInformations:\nRenseignements sur le poste : Service de la circulation routière et de la navigation, Bruno Abgottspon, Chef de Service (027 606 71 05/ bruno.abgottspon@admin.vs.ch) Postulation en ligne souhaitée : www.vs.ch/jobs ou envoi des offres : Service des ressources humaines, Place St-Théodule 15, 1951 Sion Délai de postulation : 1 er janvier 2027 / Numéro de référence : 100062",
       "descriptionByLocale": {
-        "fr": "Un ou une Project Management Officer (PMO) (100%) auprès du Service de la circulation routière et de la navigation, à Sion\n\nVos tâches:\n• Vous gérez le portefeuille de projets du service Vous préparez les priorisations et arbitrages et assurez le suivi des projets Vous pilotez les projets stratégiques et transverses du service, notamment sa transformation numérique Vous définissez la méthode de gestion de projet et accompagnez les chefs de projet Vous dirigez l’entité PMO (analyse métier, informatique et infrastructures) Vous proposez la stratégie informatique du service et assurez la coordination avec le SCI et les partenaires externes\n• Vous conduisez la gestion du changement et la communication interne\n\nVotre profil:\n• Formation supérieure (HES, université ou formation jugée équivalente) Formation complémentaire en gestion de projet, acquise ou à acquérir dans un délai convenu\n• Connaissance approfondie des activités du service (admission des véhicules et des conducteurs, contrôles techniques, mesures administratives) et de leur cadre légal\n• Expérience confirmée des processus administratifs, des outils métier et des évolutions technologiques et réglementaires du domaine Expérience en conduite de projets et en accompagnement du changement, idéalement dans une administration publique\n• Compétences dans la conduite du personnel Sens de l’organisation, esprit de synthèse et facilité de rédaction Langue maternelle française, avec de bonnes connaissances de la deuxième langue\n\nEntrée en fonction:\n1\n\n• er\n• février 2027 ou à convenir\n\nInformations:\nRenseignements sur le poste : Service de la circulation routière et de la navigation, Bruno Abgottspon, Chef de Service (027 606 71 05/ bruno.abgottspon@admin.vs.ch) Postulation en ligne souhaitée : www.vs.ch/jobs ou envoi des offres : Service des ressources humaines, Place St-Théodule 15, 1951 Sion Délai de postulation : 1 er janvier 2027 / Numéro de référence : 100062",
         "it": "Uno o uno Project Management Officer (PMO) (100%) dal Road Traffic and Navigation Service di Sion\n\nI vostri compiti:\n• Gestisci il portafoglio di progetti del servizio Prepari priorità e arbitrati e monitori i progetti Guidate i progetti strategici e cross-cutting del servizio, inclusa la sua trasformazione digitale Definisci il metodo di gestione del progetto e accompagni i responsabili del progetto Lei guida l'entità PMO (analisi aziendale, IT e infrastrutture) Proponete la strategia IT del servizio e assicurate il coordinamento con l'ICS e i partner esterni\n• Guida la gestione dei cambiamenti e la comunicazione interna\n\nIl tuo profilo:\n• Istruzione superiore (SES, università o equivalente) Ulteriori corsi di formazione nella gestione dei progetti, acquisiti o acquisiti entro un termine concordato\n• Conoscenza approfondita delle attività del servizio (ammissione di veicoli e conducenti, controlli tecnici, misure amministrative) e del loro quadro giuridico\n• Esperienza nei processi amministrativi, negli strumenti aziendali e negli sviluppi tecnologici e normativi nel settore Esperienza nella gestione dei progetti e sostegno ai cambiamenti, idealmente nell'amministrazione pubblica\n• Competenze nella conduzione del personale Senso organizzativo, sintesi e facilità di scrittura lingua madre francese, con buona conoscenza della seconda lingua\n\nEntrata in ufficio:\n1\n\n• e\n• Febbraio 2027 o concordato\n\nInformazioni:\nInformazioni di posizione: Servizio stradale e di navigazione, Bruno Abgottspon, Capo servizio (027 606 71 05/ bruno.abgottspon@admin.vs.ch) Richiesta di domanda online: www.vs.ch/jobs o invio di offerte: Servizio risorse umane, Luogo St-Théodule 15, 1951 Tempo di applicazione Sion: 1 gennaio 2027 / Numero di riferimento: 100062",
         "en": "One or one Project Management Officer (PMO) (100%) from the Road Traffic and Navigation Service in Sion\n\nYour tasks:\n• You manage the service's portfolio of projects You prepare priorities and arbitrations and monitor projects You lead the strategic and cross-cutting projects of the service, including its digital transformation You define the project management method and accompany project leaders You lead the PMO entity (business analysis, IT and infrastructure) You propose the IT strategy of the service and ensure coordination with the ICS and external partners\n• You drive change management and internal communication\n\nYour profile:\n• Higher education (HES, university or equivalent) Further training in project management, acquired or to be acquired within an agreed deadline\n• In-depth knowledge of the activities of the service (admission of vehicles and drivers, technical checks, administrative measures) and their legal framework\n• Experience in administrative processes, business tools and technological and regulatory developments in the field Experience in project management and change support, ideally in public administration\n• Skills in the conduct of staff Organizational sense, synthesis and ease of writing French mother tongue, with good knowledge of the second language\n\nEntry into office:\n1\n\n• and\n• February 2027 or to be agreed\n\nInformation:\nPosition Information: Road Traffic and Navigation Service, Bruno Abgottspon, Chief of Service (027 606 71 05/ bruno.abgottspon@admin.vs.ch) Requested online application: www.vs.ch/jobs or sending offers: Human Resources Service, Place St-Théodule 15, 1951 Sion Application Time: January 1, 2027 / Reference Number: 100062",
-        "de": "Ein oder ein Project Management Officer (PMO) (100%) vom Road Traffic and Navigation Service in Sion\n\nIhre Aufgaben:\n• Sie verwalten das Projektportfolio des Dienstes Sie bereiten Prioritäten und Schiedsverfahren vor und überwachen Projekte Sie leiten die strategischen und Querschnittsprojekte des Dienstes, einschließlich der digitalen Transformation Sie definieren die Projektmanagement-Methode und begleiten Projektleiter Sie leiten die PMO-Einheit (Business Analysis, IT und Infrastruktur) Sie schlagen die IT-Strategie des Services vor und sorgen für die Koordination mit dem ICS und externen Partnern\n• Sie fahren Change Management und interne Kommunikation\n\nIhr Profil:\n• Hochschulbildung (HES, Universität oder gleichwertig) Weiterbildung im Projektmanagement, erworben oder zu erwerben innerhalb einer vereinbarten Frist\n• Tiefe Kenntnis der Tätigkeiten des Dienstes (Zulassung von Fahrzeugen und Fahrern, technische Kontrollen, Verwaltungsmaßnahmen) und deren Rechtsrahmen\n• Erfahrung in administrativen Prozessen, Business Tools und technologischen und regulatorischen Entwicklungen im Bereich Erfahrung im Projektmanagement und Change Support, idealerweise in der öffentlichen Verwaltung\n• Fähigkeiten in der Führung des Personals Organisationssinn, Synthese und einfaches Schreiben der französischen Muttersprache, mit guten Kenntnissen der zweiten Sprache\n\nAmtsantritt:\n1\n\n• und\n• Februar 2027 oder zu vereinbaren\n\nInformationen:\nPositionsinformation: Straßenverkehrs- und Navigationsdienst, Bruno Abgottspon, Dienstleiter (027 606 71 05/ bruno.abgottspon@admin.vs.ch) Angeforderte Online-Bewerbung: www.vs.ch/jobs oder Zusendung von Angeboten: Human Resources Service, Place St-Théodule 15, 1951 Sion Application Time: 1. Januar 2027 / Referenznummer: 100062"
+        "de": "Ein oder ein Project Management Officer (PMO) (100%) vom Road Traffic and Navigation Service in Sion\n\nIhre Aufgaben:\n• Sie verwalten das Projektportfolio des Dienstes Sie bereiten Prioritäten und Schiedsverfahren vor und überwachen Projekte Sie leiten die strategischen und Querschnittsprojekte des Dienstes, einschließlich der digitalen Transformation Sie definieren die Projektmanagement-Methode und begleiten Projektleiter Sie leiten die PMO-Einheit (Business Analysis, IT und Infrastruktur) Sie schlagen die IT-Strategie des Services vor und sorgen für die Koordination mit dem ICS und externen Partnern\n• Sie fahren Change Management und interne Kommunikation\n\nIhr Profil:\n• Hochschulbildung (HES, Universität oder gleichwertig) Weiterbildung im Projektmanagement, erworben oder zu erwerben innerhalb einer vereinbarten Frist\n• Tiefe Kenntnis der Tätigkeiten des Dienstes (Zulassung von Fahrzeugen und Fahrern, technische Kontrollen, Verwaltungsmaßnahmen) und deren Rechtsrahmen\n• Erfahrung in administrativen Prozessen, Business Tools und technologischen und regulatorischen Entwicklungen im Bereich Erfahrung im Projektmanagement und Change Support, idealerweise in der öffentlichen Verwaltung\n• Fähigkeiten in der Führung des Personals Organisationssinn, Synthese und einfaches Schreiben der französischen Muttersprache, mit guten Kenntnissen der zweiten Sprache\n\nAmtsantritt:\n1\n\n• und\n• Februar 2027 oder zu vereinbaren\n\nInformationen:\nPositionsinformation: Straßenverkehrs- und Navigationsdienst, Bruno Abgottspon, Dienstleiter (027 606 71 05/ bruno.abgottspon@admin.vs.ch) Angeforderte Online-Bewerbung: www.vs.ch/jobs oder Zusendung von Angeboten: Human Resources Service, Place St-Théodule 15, 1951 Sion Application Time: 1. Januar 2027 / Referenznummer: 100062",
+        "fr": "Un ou une Project Management Officer (PMO) (100%) auprès du Service de la circulation routière et de la navigation, à Sion\n\nVos tâches:\n• Vous gérez le portefeuille de projets du service Vous préparez les priorisations et arbitrages et assurez le suivi des projets Vous pilotez les projets stratégiques et transverses du service, notamment sa transformation numérique Vous définissez la méthode de gestion de projet et accompagnez les chefs de projet Vous dirigez l’entité PMO (analyse métier, informatique et infrastructures) Vous proposez la stratégie informatique du service et assurez la coordination avec le SCI et les partenaires externes\n• Vous conduisez la gestion du changement et la communication interne\n\nVotre profil:\n• Formation supérieure (HES, université ou formation jugée équivalente) Formation complémentaire en gestion de projet, acquise ou à acquérir dans un délai convenu\n• Connaissance approfondie des activités du service (admission des véhicules et des conducteurs, contrôles techniques, mesures administratives) et de leur cadre légal\n• Expérience confirmée des processus administratifs, des outils métier et des évolutions technologiques et réglementaires du domaine Expérience en conduite de projets et en accompagnement du changement, idéalement dans une administration publique\n• Compétences dans la conduite du personnel Sens de l’organisation, esprit de synthèse et facilité de rédaction Langue maternelle française, avec de bonnes connaissances de la deuxième langue\n\nEntrée en fonction:\n1\n\n• er\n• février 2027 ou à convenir\n\nInformations:\nRenseignements sur le poste : Service de la circulation routière et de la navigation, Bruno Abgottspon, Chef de Service (027 606 71 05/ bruno.abgottspon@admin.vs.ch) Postulation en ligne souhaitée : www.vs.ch/jobs ou envoi des offres : Service des ressources humaines, Place St-Théodule 15, 1951 Sion Délai de postulation : 1 er janvier 2027 / Numéro de référence : 100062"
       },
       "location": "Sion",
       "canton": "VS",
       "url": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=100062&publication=2652",
       "source": "Canton du Valais Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-24T10:37:03.139Z",
+      "crawledAt": "2026-12-24T21:44:25.682Z",
       "addressLocality": "Sion",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -1294,9 +1294,8 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://otb.apps.vs.ch/iapply?source=EXTERNAL&job=100062&publication=2652",
       "requirements": [],
-      "requirementsByLocale": {
-        "fr": []
-      },
+      "requirementsByLocale": {},
+      "firstSeenAt": "2026-12-24T10:37:03.139Z",
       "salaryMin": 61000,
       "salaryMax": 91000,
       "salarySource": "estimated",
@@ -1312,9 +1311,8 @@
       },
       "streetAddress": "Sion",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-24T10:37:03.139Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T10:37:03.139Z"
+      "validThrough": "2027-03-24T21:44:25.682Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }
