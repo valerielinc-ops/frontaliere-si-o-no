@@ -1933,11 +1933,11 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  border: {
- title: 'Traffico Dogana Chiasso 2027: Attese e Brogeda Live',
- description: 'Traffico dogana Chiasso 2027: tempi attesa live Brogeda A2, Chiasso Strada e Ponte Chiasso, webcam BAZG e valichi alternativi Gaggiolo e Ponte Tresa.',
+ title: 'Traffico Dogana Chiasso 2027: Attese a Brogeda e Webcam',
+ description: 'Traffico dogana Chiasso 2027: ultima attesa rilevata a Brogeda A2, Chiasso Strada e Ponte Chiasso, webcam BAZG, valichi Gaggiolo e Ponte Tresa.',
  keywords: 'traffico dogana chiasso brogeda, tempi di attesa dogana chiasso, coda dogana chiasso, valichi frontiera svizzera italia, dogana chiasso, tempi attesa dogana, ponte tresa orari, gaggiolo brogeda, stabio valico, percorsi alternativi frontiera, coda brogeda',
  ogTitle: 'Traffico Dogana Chiasso Brogeda | Tempi di Attesa e Code',
- ogDescription: 'Traffico dogana Chiasso e Brogeda: tempi di attesa live, webcam e valichi alternativi per evitare le code.',
+ ogDescription: 'Traffico dogana Chiasso e Brogeda: ultima attesa rilevata, webcam e valichi alternativi per evitare le code.',
  canonicalPath: '/traffico-dogane/',
  structuredData: [
  {
@@ -2461,11 +2461,11 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  },
 
  'border-map': {
- title: 'Mappa Confine Svizzera-Italia 2027: Valichi e Tempi Live',
- description: 'Mappa interattiva confine Svizzera-Italia: valichi del Ticino, tempi di attesa live, webcam e comuni italiani entro 20 km.',
+ title: 'Mappa Confine Svizzera-Italia 2027: Valichi e Webcam',
+ description: 'Mappa interattiva confine Svizzera-Italia: valichi del Ticino, ultima attesa rilevata, webcam e comuni italiani entro 20 km.',
  keywords: 'mappa valichi ticino, mappa dogane svizzera italia, valichi confine ticino, chiasso brogeda mappa, gaggiolo ponte tresa mappa, webcam valichi confine, tempi attesa dogane ticino, comuni frontiera svizzera, mappa comuni frontalieri, addizionale irpef comuni confine, dove vivere frontaliere, comuni como varese frontalieri, affitti comuni frontiera',
- ogTitle: 'Mappa Confine Svizzera-Italia 2027: Valichi e Tempi Live',
- ogDescription: 'Mappa interattiva del confine Svizzera-Italia: valichi, tempi live, webcam e comuni di frontiera.',
+ ogTitle: 'Mappa Confine Svizzera-Italia 2027: Valichi e Webcam',
+ ogDescription: 'Mappa interattiva del confine Svizzera-Italia: valichi, ultima attesa rilevata, webcam e comuni di frontiera.',
  canonicalPath: '/guida-frontaliere/mappa-confine/',
  h1: 'Mappa confine Svizzera-Italia 2027 — valichi, comuni entro 20 km e tempi di attesa',
  structuredData: [

@@ -116,4 +116,21 @@ describe('buildJobMetaDescription', () => {
   expect(build('12 dic 2026')).toMatch(/^Cuoco presso Rega a Lugano · 12 dic 2026\. /);
   expect(build('Rega')).toMatch(/^Cuoco presso Rega a Lugano\. /);
  });
+
+ it('says that estimated pay is an estimate, and only then', () => {
+  const words = { it: '(stima)', en: '(est.)', de: '(Schätzung)', fr: '(est.)' } as const;
+  const companies = ['Rega', 'Fondazione per la cura e il sostegno delle persone anziane del distretto di Bellinzona'];
+  for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+   for (const company of companies) {
+    const input = { locale, title: 'Cuoco', company, location: 'Lugano', salaryMin: 60000, salaryMax: 80000 };
+    const estimated = buildJobMetaDescription({ ...input, salarySource: 'estimated' });
+    expect(estimated, locale).toContain('CHF');
+    expect(estimated, locale).toContain(words[locale]);
+    expect(estimated.length, estimated).toBeLessThanOrEqual(META_DESCRIPTION_MAX_CHARS);
+    for (const salarySource of ['reported', undefined]) {
+     expect(buildJobMetaDescription({ ...input, salarySource }), locale).not.toContain(words[locale]);
+    }
+   }
+  }
+ });
 });

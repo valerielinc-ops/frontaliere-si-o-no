@@ -1,6 +1,7 @@
 import { resolveRolloutPostingDate } from '../../scripts/lib/job-posting-date-rollout.mjs';
 import { JOB_EMPLOYMENT_LABELS_BY_LOCALE } from '../../scripts/lib/job-employment-type.mjs';
 import { namesEmployer, shortEmployerName } from './titleSuffix';
+import { SALARY_ESTIMATE_SUFFIX } from './salaryEstimateSuffix';
 
 /**
  * What tells two jobs with the same <title> apart, in words a reader
@@ -69,11 +70,13 @@ function workload(text: string): string {
   return high > low ? `${low}-${high}%` : `${low}%`;
 }
 
-function payRange(job: Record<string, unknown>): string {
+/** An estimated range says so: the title must not pass it off as the employer's. */
+function payRange(job: Record<string, unknown>, locale: JobTitleLocale): string {
   const min = Number(job.salaryMin);
   const max = Number(job.salaryMax);
   if (!Number.isFinite(min) || min < 20000 || !Number.isFinite(max) || max <= min) return '';
-  return `${String(job.currency || 'CHF')} ${Math.round(min / 1000)}-${Math.round(max / 1000)}k`;
+  const estimate = job.salarySource === 'estimated' ? ` ${SALARY_ESTIMATE_SUFFIX[locale]}` : '';
+  return `${String(job.currency || 'CHF')} ${Math.round(min / 1000)}-${Math.round(max / 1000)}k${estimate}`;
 }
 
 function postingDay(job: Record<string, unknown>, locale: JobTitleLocale): string {
@@ -96,7 +99,7 @@ export function jobTitleTokens(facts: JobTitleFacts, locale: JobTitleLocale, tit
     { text: contract },
     { text: name(facts.city.trim()), replaces: 'city' },
     { text: postingDay(job, locale) },
-    { text: payRange(job) },
+    { text: payRange(job, locale) },
   ];
   return tokens.filter(({ text }) => text && !shown.includes(text.toLowerCase()));
 }

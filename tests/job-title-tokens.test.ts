@@ -233,3 +233,14 @@ describe('audit-title-no-disambig-hash', () => {
     expect((await audit.report()).offendersTotal).toBe(offenders);
   });
 });
+
+describe('pay token provenance', () => {
+  it('marks an estimated range as an estimate in every language, and only then', () => {
+    const words = { it: '(stima)', en: '(est.)', de: '(Schätzung)', fr: '(est.)' } as const;
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+      const range = (salarySource: string) => texts(facts({ job: { salaryMin: 60000, salaryMax: 85000, salarySource } }), locale);
+      expect(range('estimated')).toContain(`CHF 60-85k ${words[locale]}`);
+      expect(range('reported')).toContain('CHF 60-85k');
+    }
+  });
+});

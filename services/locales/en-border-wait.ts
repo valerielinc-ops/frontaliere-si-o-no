@@ -2,7 +2,7 @@
 // See services/locales/it-border-wait.ts for wiring notes.
 
 const translations: Record<string, string> = {
-  'borderWait.root.h1': 'Ticino–Italy border wait times — live today',
+  'borderWait.root.h1': 'Ticino–Italy border wait times — latest recorded readings',
   'borderWait.regional.h1': '{region} border crossings — wait times',
   'borderWait.leaf.h1': '{crossing} border wait times — today',
   'borderWait.updated': 'Updated',

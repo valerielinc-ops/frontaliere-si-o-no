@@ -5,7 +5,7 @@
 // sub-tab (consistent with the chunked i18n architecture — see services/i18n.ts).
 
 const translations: Record<string, string> = {
-  'borderWait.root.h1': 'Tempi di attesa alle dogane Ticino–Italia — live oggi',
+  'borderWait.root.h1': 'Tempi di attesa alle dogane Ticino–Italia — ultimo valore rilevato',
   'borderWait.regional.h1': 'Tempi di attesa ai valichi {region}',
   'borderWait.leaf.h1': 'Tempi di attesa alla dogana {crossing} — oggi',
   'borderWait.updated': 'Aggiornamento',
