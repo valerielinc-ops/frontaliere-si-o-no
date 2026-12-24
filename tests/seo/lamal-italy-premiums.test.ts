@@ -62,3 +62,25 @@ describe('guida LAMal per frontalieri', () => {
     expect(read('services/seo/seo-pages.ts')).toContain('i figli restano assicurati in Italia');
   });
 });
+
+// Pages that show the premiums outside the dedicated LAMal texts: calculator SEO block,
+// salary landings, FAQs. 2026 may appear only on a line that also gives 2027.
+describe('nessun blocco presenta solo i premi 2026', () => {
+  it.each([
+    'build-plugins/staticPagesPlugin.ts',
+    'build-plugins/shared/salaryLandingShell.ts',
+    'services/seo/seo-pages.ts',
+    'services/seo/faq-translations.ts',
+  ])('%s', (rel) => {
+    const only2026 = read(rel).split('\n').filter((line) => /(CHF |\b)279([.,]00)?(\b|-)/.test(line) && !/306[.,]90|307-509/.test(line));
+    expect(only2026.map((line) => line.slice(0, 120))).toEqual([]);
+  });
+
+  it('la domanda sul costo in Ticino porta l’anno della risposta', () => {
+    expect(read('services/seo/seo-pages.ts')).not.toContain('costa la LAMal per un frontaliere in Ticino nel 2026?');
+  });
+
+  it('la disdetta dice quale assicurato riguarda', () => {
+    expect(read('build-plugins/editorialContent.ts')).toContain('Se sei un frontaliere assicurato in Svizzera con la LAMal di base');
+  });
+});
