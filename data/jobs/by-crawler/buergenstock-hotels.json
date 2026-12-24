@@ -3490,12 +3490,12 @@
     },
     {
       "id": "buergenstock-hotels-c0233b61d076",
-      "slug": "periodo-di-validita-100-f-m-i-burgenstock-hotels-ag-obburgen",
+      "slug": "valet-stagionale-100-f-m-i-burgenstock-hotels-ag-obburgen",
       "slugByLocale": {
-        "it": "periodo-di-validita-100-f-m-i-burgenstock-hotels-ag-obburgen",
+        "it": "valet-stagionale-100-f-m-i-burgenstock-hotels-ag-obburgen",
         "en": "valet-season-100-f-m-i-burgenstock-hotels-ag-obburgen",
         "de": "valet-saison-100-w-m-i-buergenstock-hotels-obburgen",
-        "fr": "periodo-di-validita-100-f-m-i-burgenstock-hotels-ag-obburgen"
+        "fr": "valet-de-saison-100-f-h-i-burgenstock-hotels-ag-obburgen"
       },
       "company": "Bürgenstock Hotels AG",
       "companyKey": "buergenstock-hotels",
@@ -3539,17 +3539,20 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "valet-saison-100-w-m-i-buergenstock-hotels-obburgen"
+        "valet-saison-100-w-m-i-buergenstock-hotels-obburgen",
+        "periodo-di-validita-100-f-m-i-burgenstock-hotels-ag-obburgen"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "valet-saison-100-w-m-i-buergenstock-hotels-obburgen"
+          "valet-saison-100-w-m-i-buergenstock-hotels-obburgen",
+          "periodo-di-validita-100-f-m-i-burgenstock-hotels-ag-obburgen"
         ],
         "en": [
           "valet-saison-100-w-m-i-buergenstock-hotels-obburgen"
         ],
         "fr": [
-          "valet-saison-100-w-m-i-buergenstock-hotels-obburgen"
+          "valet-saison-100-w-m-i-buergenstock-hotels-obburgen",
+          "periodo-di-validita-100-f-m-i-burgenstock-hotels-ag-obburgen"
         ]
       },
       "firstSeenAt": "2026-07-02T21:25:14.179Z",
