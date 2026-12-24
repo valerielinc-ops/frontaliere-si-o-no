@@ -48,6 +48,14 @@ describe('assegni familiari: un solo importo in tutti i testi', () => {
     expect(entry.sources).toContain('https://www.fedlex.admin.ch/eli/cc/2008/51/it');
     expect(entry.sources?.some(url => url.includes('bsv.admin.ch') && url.includes('2027'))).toBe(true);
   });
+
+  // LAFam art. 3 cpv. 1 lett. b; Reg. 883/2004: art. 67 per i familiari altrove, art. 68 per il differenziale.
+  it.each(LOCALES)('%s: la FAQ dice da quando parte la formazione e cita l’art. 68 per il differenziale', (locale) => {
+    const answer = entry.answer[locale];
+    expect(answer).toMatch(/(?:art\.|Art\.) 3 (?:LAFam|FamZG)/);
+    expect(answer).toMatch(/\b15(?:th)?\b[\s\S]{0,140}?\b16\b/);
+    expect(answer).toMatch(/\((?:art|Art)\. 68\)/);
+  });
 });
 
 describe('il controllo sui vecchi importi', () => {
@@ -144,5 +152,32 @@ describe('articoli corretti', () => {
       .split(/(?<=\.) /).filter((sentence) => /Ticino|Tessin/.test(sentence) && /CHF/.test(sentence));
     expect(ticino).toHaveLength(1);
     expect(ticino[0]).toMatch(/215.*268/);
+  });
+
+  // USTAT è l'ufficio di statistica; il certificato di lavoro è nell'art. 330a CO, non nella LAVS.
+  // Disoccupazione totale del frontaliere: paga lo Stato di residenza (Reg. 883/2004 art. 65 par. 5).
+  it.each(LOCALES)('%s: preavviso senza enti sbagliati, con le fonti di certificato e disoccupazione', (locale) => {
+    const notice = body('blog-body', locale, 'frontaliere-dimissioni-termine-preavviso');
+    expect(notice).not.toMatch(/USTAT|LAVS/);
+    expect(notice).toMatch(/330a/);
+    for (const id of ['frontaliere-dimissioni-termine-preavviso', 'frontaliere-disdetta-contratto-lavoro-dimissioni-termini']) {
+      expect(body('blog-body', locale, id), id).toContain('CELEX%3A32004R0883');
+    }
+  });
+
+  // Curia Vista 26.3206, depositata il 18-03-2026. In Svizzera non c'è una scadenza annuale.
+  it.each(LOCALES)('%s: la mozione ha la sua data e non ci sono scadenze o percentuali senza fonte', (locale) => {
+    const article = body('blog-body', locale, 'assegni-familiari-frontalieri-ticino');
+    expect(article).toContain('AffairId=20263206');
+    expect(article).not.toMatch(/(?:gennaio|January|Januar|janvier) 2023/);
+    expect(article).not.toMatch(/30 ?%|30 aprile|April 30|30\. April|30 avril/);
+  });
+
+  // L. 91/1992 art. 4 c. 1-bis: entro tre anni (L. 199/2025 art. 1 c. 513), oppure due anni di residenza.
+  it.each(LOCALES)('%s: nascita, la cittadinanza ha due strade e le sue fonti', (locale) => {
+    const article = body('blog-body-ch', locale, 'nascita-figlio-frontaliere-2026');
+    expect(article).toContain('199/2025');
+    expect(article).toContain('legge:1992-02-05;91~art4');
+    expect(article).toMatch(/250 [Ee]uro/);
   });
 });
