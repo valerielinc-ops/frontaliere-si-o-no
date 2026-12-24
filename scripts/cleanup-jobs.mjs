@@ -22,7 +22,7 @@ import {
   DEFAULT_CONCURRENCY,
   DEFAULT_TIMEOUT_MS,
 } from './lib/validate-job-url.mjs';
-import { hardenJobLocaleFields, stableSlugHash } from './lib/dedicated-crawler-common.mjs';
+import { hardenJobLocaleFields, repairPlaceholderArtifactsInPlace, stableSlugHash } from './lib/dedicated-crawler-common.mjs';
 import { classifyRetranslationInParallel } from './lib/retranslation-classify-pool.mjs';
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
 import { resolveJobDiffKey } from './lib/job-match-key.mjs';
@@ -690,6 +690,10 @@ async function main() {
       // each run until the slice carries the result.
       const slugsChanged = sliceSlugFieldsChanged(sliceJobs, hardenedJobs);
       if (slugsChanged) console.log('🔗 Locale hardening changed slug fields — slice will be written back.');
+      // Same guard as the crawler writer (lib/placeholder-artifact.mjs): the row
+      // read from disk is the previous good value.
+      const artifacts = repairPlaceholderArtifactsInPlace(hardenedJobs, sliceJobs);
+      const artifactsRepaired = artifacts.fields > 0 || artifacts.slugs > 0;
       const decontamination = decontaminateJobs(hardenedJobs);
       const decontaminationChanged = decontamination.moved > 0
         || decontamination.emptyLocaleBucketsPruned > 0;
@@ -832,7 +836,8 @@ async function main() {
 
       // Write back to slice file (preserve envelope)
       const totalRemoved = hardenedJobs.length - kept.length;
-      if (totalRemoved > 0 || decontaminationChanged || slugsChanged || slugDedup.distinctCollisions.length > 0) {
+      if (totalRemoved > 0 || decontaminationChanged || slugsChanged || artifactsRepaired
+        || slugDedup.distinctCollisions.length > 0) {
         const envelope = (sliceData && typeof sliceData === 'object' && !Array.isArray(sliceData))
           ? { ...sliceData, jobs: kept, assembledAt: new Date().toISOString() }
           : kept;

@@ -20,7 +20,7 @@ import { fileURLToPath } from 'node:url';
 import { isInvokedDirectly } from './lib/is-invoked-directly.mjs';
 import { writeJsonAtomic as writeJson } from './lib/atomic-write-json.mjs';
 import { carryForwardMarks } from './lib/job-mark-persistence.mjs';
-import { addPreviousSlugForLocale, promotePreviousSlugToLegacy, restoreLocaleSlug, DEFAULT_PREV_SLUG_CAP, LEGACY_PREV_SLUGS_CAP, LOCALES, stableSlugHash, isSelfCanonicalPreviousSlug } from './lib/dedicated-crawler-common.mjs';
+import { addPreviousSlugForLocale, repairPlaceholderArtifactsInPlace, promotePreviousSlugToLegacy, restoreLocaleSlug, DEFAULT_PREV_SLUG_CAP, LEGACY_PREV_SLUGS_CAP, LOCALES, stableSlugHash, isSelfCanonicalPreviousSlug } from './lib/dedicated-crawler-common.mjs';
 import { extractStableJobId, resolveJobDiffKey } from './lib/job-match-key.mjs';
 import { localeMapsEqual } from './lib/locale-map-diff.mjs';
 import { resolveRecoveryTarget } from './backfill-prev-slugs-from-loss-events.mjs';
@@ -1150,6 +1150,10 @@ export function scatterAssembledIntoSliceEntries(assembledJobs, sliceEntries, { 
     const updatedSliceJobs = entry.slice.jobs.map((sliceJob) => {
       const assembled = matchAssembledJob(sliceJob, index);
       if (!assembled) return sliceJob;
+      // Translation output reaches the slices here. Repair the assembled row
+      // itself (parity is checked against it), with the row this match is about
+      // to update as the previous good value.
+      repairPlaceholderArtifactsInPlace([assembled], [{ ...sliceJob, id: assembled.id, url: assembled.url }]);
 
       const preserveLocationSpecificSlugs = isSourceBackedLocationVariant(sliceJob, assembled);
       const skipBridges = preserveLocationSpecificSlugs
