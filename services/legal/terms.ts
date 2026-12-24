@@ -7,7 +7,7 @@ const DOCUMENTS: Record<LegalLocale, LegalDocument> = {
   "it": {
     "title": "Termini di Servizio",
     "description": "Termini e condizioni di utilizzo di Frontaliere Ticino.",
-    "updated": "Ultimo aggiornamento: 23 dicembre 2026",
+    "updated": "Ultimo aggiornamento: 24 dicembre 2026",
     "introHtml": "<p>Utilizzando la piattaforma <strong>Frontaliere Ticino</strong> (frontaliereticino.ch), accetti i seguenti termini e condizioni di utilizzo.</p>",
     "sections": [
       {
@@ -58,6 +58,15 @@ const DOCUMENTS: Record<LegalLocale, LegalDocument> = {
           },
           {
             "html": "<p> Il sito e il suo codice usano software, font e modelli di terzi, ciascuno con la propria licenza. Tra questi: il modello YOLOv8n di Ultralytics, con licenza AGPL-3.0, che conta i veicoli nei fotogrammi delle webcam di confine; Prebid.js, con licenza Apache-2.0, per la pubblicità; i font Inter, Space Grotesk, Roboto e Source Sans 3, con licenza SIL Open Font License 1.1. L&apos;elenco completo, con le note di copyright e i testi delle licenze, è nel file <a href=\"https://github.com/valerielinc-ops/frontaliere-si-o-no/blob/main/THIRD_PARTY_NOTICES.md\" target=\"_blank\" rel=\"noopener noreferrer\">THIRD_PARTY_NOTICES.md</a> del repository. </p>"
+          },
+          {
+            "html": "<h3 id=\"licenza-dati\">3.3 Licenza dei dati</h3>"
+          },
+          {
+            "html": "<p>I dati elaborati da Frontaliere Ticino (conteggi, medie, stime, classifiche e serie pubblicati nelle pagine e nei file CSV e JSON) sono riutilizzabili, anche a fini commerciali, con licenza <a href=\"https://creativecommons.org/licenses/by/4.0/deed.it\" target=\"_blank\" rel=\"license noopener noreferrer\">Creative Commons Attribuzione 4.0 Internazionale (CC BY 4.0)</a>. La licenza non si estende a testi, annunci di lavoro, immagini, marchi e codice. Le cifre e i dati di terzi (per esempio UST/BFS, Ustat, SECO, UFSP, MIMIT, TCS) restano soggetti alle condizioni della rispettiva fonte.</p>"
+          },
+          {
+            "html": "<p>Come citare: «Frontaliere Ticino (anno). Titolo della pagina. URL», con la data di consultazione, il link alla licenza e l’indicazione delle eventuali modifiche. Per le cifre di terzi cita anche la fonte indicata nella pagina.</p>"
           }
         ]
       },
@@ -146,7 +155,7 @@ const DOCUMENTS: Record<LegalLocale, LegalDocument> = {
   "en": {
     "title": "Terms of Service",
     "description": "Terms and conditions for using Frontaliere Ticino.",
-    "updated": "Last updated: 23 December 2026",
+    "updated": "Last updated: 24 December 2026",
     "introHtml": "<p>By using the <strong>Frontaliere Ticino</strong> platform (frontaliereticino.ch), you accept the following terms and conditions of use.</p>",
     "sections": [
       {
@@ -197,6 +206,15 @@ const DOCUMENTS: Record<LegalLocale, LegalDocument> = {
           },
           {
             "html": "<p>The site and its code use third-party software, fonts and models, each with its own licence. These include Ultralytics’ YOLOv8n model, licensed under AGPL-3.0, which counts vehicles in border webcam frames; Prebid.js, licensed under Apache-2.0, for advertising; and the Inter, Space Grotesk, Roboto and Source Sans 3 fonts, licensed under the SIL Open Font License 1.1. The complete list, copyright notices and licence texts are in the repository’s <a href=\"https://github.com/valerielinc-ops/frontaliere-si-o-no/blob/main/THIRD_PARTY_NOTICES.md\" target=\"_blank\" rel=\"noopener noreferrer\">THIRD_PARTY_NOTICES.md</a> file.</p>"
+          },
+          {
+            "html": "<h3 id=\"licenza-dati\">3.3 Data licence</h3>"
+          },
+          {
+            "html": "<p>Data produced by Frontaliere Ticino (counts, averages, estimates, rankings and series published on its pages and in CSV and JSON files) may be reused, including commercially, under the <a href=\"https://creativecommons.org/licenses/by/4.0/deed.en\" target=\"_blank\" rel=\"license noopener noreferrer\">Creative Commons Attribution 4.0 International licence (CC BY 4.0)</a>. The licence does not extend to texts, job ads, images, trademarks or code. Third-party figures and data (for example FSO, Ustat, SECO, FOPH, MIMIT, TCS) remain subject to the terms of their source.</p>"
+          },
+          {
+            "html": "<p>How to cite: “Frontaliere Ticino (year). Page title. URL”, with the date accessed, a link to the licence and a note of any changes. For third-party figures, also credit the source named on the page.</p>"
           }
         ]
       },
@@ -285,7 +303,7 @@ const DOCUMENTS: Record<LegalLocale, LegalDocument> = {
   "de": {
     "title": "Nutzungsbedingungen",
     "description": "Bedingungen für die Nutzung von Frontaliere Ticino.",
-    "updated": "Letzte Aktualisierung: 23. Dezember 2026",
+    "updated": "Letzte Aktualisierung: 24. Dezember 2026",
     "introHtml": "<p>Mit der Nutzung der Plattform <strong>Frontaliere Ticino</strong> (frontaliereticino.ch) akzeptieren Sie die folgenden Nutzungsbedingungen.</p>",
     "sections": [
       {
@@ -336,6 +354,15 @@ const DOCUMENTS: Record<LegalLocale, LegalDocument> = {
           },
           {
             "html": "<p>Die Website und ihr Code verwenden Software, Schriftarten und Modelle Dritter, jeweils unter deren eigener Lizenz. Dazu gehören: das Modell YOLOv8n von Ultralytics unter AGPL-3.0, das Fahrzeuge in Aufnahmen von Grenzwebcams zählt; Prebid.js unter Apache-2.0 für Werbung; sowie die Schriftarten Inter, Space Grotesk, Roboto und Source Sans 3 unter der SIL Open Font License 1.1. Die vollständige Liste mit Urheberrechtshinweisen und Lizenztexten steht in der Datei <a href=\"https://github.com/valerielinc-ops/frontaliere-si-o-no/blob/main/THIRD_PARTY_NOTICES.md\" target=\"_blank\" rel=\"noopener noreferrer\">THIRD_PARTY_NOTICES.md</a> des Repository.</p>"
+          },
+          {
+            "html": "<h3 id=\"licenza-dati\">3.3 Lizenz für Daten</h3>"
+          },
+          {
+            "html": "<p>Die von Frontaliere Ticino erarbeiteten Daten (Zählungen, Mittelwerte, Schätzungen, Ranglisten und Zeitreihen auf den Seiten und in CSV- und JSON-Dateien) dürfen, auch kommerziell, unter der Lizenz <a href=\"https://creativecommons.org/licenses/by/4.0/deed.de\" target=\"_blank\" rel=\"license noopener noreferrer\">Creative Commons Namensnennung 4.0 International (CC BY 4.0)</a> weiterverwendet werden. Die Lizenz erstreckt sich nicht auf Texte, Stellenanzeigen, Bilder, Marken und Code. Zahlen und Daten Dritter (etwa BFS, Ustat, SECO, BAG, MIMIT, TCS) unterliegen weiterhin den Bedingungen ihrer Quelle.</p>"
+          },
+          {
+            "html": "<p>So zitieren Sie: «Frontaliere Ticino (Jahr). Seitentitel. URL», mit Abrufdatum, Link zur Lizenz und Hinweis auf allfällige Änderungen. Bei Zahlen Dritter nennen Sie zusätzlich die auf der Seite angegebene Quelle.</p>"
           }
         ]
       },
@@ -424,7 +451,7 @@ const DOCUMENTS: Record<LegalLocale, LegalDocument> = {
   "fr": {
     "title": "Conditions d’utilisation",
     "description": "Conditions d’utilisation de Frontaliere Ticino.",
-    "updated": "Dernière mise à jour : 23 décembre 2026",
+    "updated": "Dernière mise à jour : 24 décembre 2026",
     "introHtml": "<p>En utilisant la plateforme <strong>Frontaliere Ticino</strong> (frontaliereticino.ch), vous acceptez les conditions d’utilisation suivantes.</p>",
     "sections": [
       {
@@ -475,6 +502,15 @@ const DOCUMENTS: Record<LegalLocale, LegalDocument> = {
           },
           {
             "html": "<p>Le site et son code utilisent des logiciels, polices et modèles de tiers, chacun sous sa propre licence. Parmi eux : le modèle YOLOv8n d’Ultralytics, sous licence AGPL-3.0, qui compte les véhicules dans les images des webcams frontalières ; Prebid.js, sous licence Apache-2.0, pour la publicité ; les polices Inter, Space Grotesk, Roboto et Source Sans 3, sous licence SIL Open Font License 1.1. La liste complète, les mentions de copyright et les textes des licences figurent dans le fichier <a href=\"https://github.com/valerielinc-ops/frontaliere-si-o-no/blob/main/THIRD_PARTY_NOTICES.md\" target=\"_blank\" rel=\"noopener noreferrer\">THIRD_PARTY_NOTICES.md</a> du dépôt.</p>"
+          },
+          {
+            "html": "<h3 id=\"licenza-dati\">3.3 Licence des données</h3>"
+          },
+          {
+            "html": "<p>Les données produites par Frontaliere Ticino (comptages, moyennes, estimations, classements et séries publiés sur ses pages et dans les fichiers CSV et JSON) sont réutilisables, y compris à des fins commerciales, sous licence <a href=\"https://creativecommons.org/licenses/by/4.0/deed.fr\" target=\"_blank\" rel=\"license noopener noreferrer\">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>. La licence ne s’étend pas aux textes, aux offres d’emploi, aux images, aux marques ni au code. Les chiffres et données de tiers (par exemple OFS, Ustat, SECO, OFSP, MIMIT, TCS) restent soumis aux conditions de leur source.</p>"
+          },
+          {
+            "html": "<p>Comment citer : « Frontaliere Ticino (année). Titre de la page. URL », avec la date de consultation, un lien vers la licence et la mention des éventuelles modifications. Pour les chiffres de tiers, citez aussi la source indiquée sur la page.</p>"
           }
         ]
       },

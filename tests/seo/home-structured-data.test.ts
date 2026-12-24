@@ -73,7 +73,7 @@ describe('the Italian home template', () => {
 
   it('states the licence of the /statistiche/ dataset, not a privacy policy', () => {
     const [dataset] = byType(nodes, 'Dataset');
-    expect(dataset.license).toBe('https://creativecommons.org/licenses/by-nc/4.0/');
+    expect(dataset.license).toBe('https://creativecommons.org/licenses/by/4.0/');
     const pagesSource = readFileSync(resolve(ROOT, 'services/seo/seo-pages.ts'), 'utf-8');
     const statistics = pagesSource.slice(pagesSource.indexOf('Statistiche frontalieri e osservatorio offerte lavoro Ticino 2026'));
     expect(statistics).toContain(`"license": "${dataset.license}"`);

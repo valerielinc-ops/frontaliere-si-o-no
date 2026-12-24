@@ -1439,7 +1439,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Statistiche frontalieri e osservatorio offerte lavoro Ticino 2026",
  "description": "Dati statistici sui frontalieri svizzeri-italiani e osservatorio del job board Ticino: numero permessi G, aziende attive, localities, trend offerte e statistiche BFS 2026.",
  "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" },
- "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
+ "isBasedOn": [{ "@type": "CreativeWork", "name": "Grenzgängerstatistik (UST/BFS)", "url": "https://statistik.admin.ch/de/daten-statistiken-verstehen/erhebungen/ggs" }, { "@type": "CreativeWork", "name": "Ufficio di statistica del Cantone Ticino (USTAT)", "url": "https://www4.ti.ch/dfe/dr/ustat/" }],
  "temporalCoverage": "2024/2026",
  "variableMeasured": [
  { "@type": "PropertyValue", "name": "Numero frontalieri (USTAT, I trimestre 2026)", "value": "78561" },
@@ -4251,7 +4252,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Confronto Stipendi Frontalieri Svizzera-Italia 2026",
  "url": `${BASE_URL}/statistiche/confronta-stipendi/`,
  "description": "Database salariale con 60 professioni in 15 settori: range min-mediano-max per livello junior, mid e senior. Dati Svizzera (CHF) e Italia (EUR) per lavoratori frontalieri.",
- "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
  "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" },
  "temporalCoverage": "2023/2026",
  "variableMeasured": [
@@ -4290,7 +4291,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Classifica Migliori Comuni di Frontiera 2026",
  "url": `${BASE_URL}/statistiche/migliori-comuni-frontiera/`,
  "description": "Classifica dei migliori comuni italiani di frontiera per qualità della vita, servizi e distanza dalla dogana",
- "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
  "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" },
  "temporalCoverage": "2024/2026",
  "variableMeasured": [
@@ -4317,7 +4318,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Osservatorio stipendi e lavori in Ticino",
  "url": `${BASE_URL}/statistiche/osservatorio-stipendi-lavori-ticino/`,
  "description": "Osservatorio giornaliero del job board Frontaliere Ticino con trend annunci, aziende attive, localita piu dinamiche e salary range osservati nelle offerte.",
- "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
  "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" },
  "temporalCoverage": "2024/2026",
  "variableMeasured": [
@@ -4353,7 +4354,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Storico Traffico Dogane Svizzera-Italia",
  "url": `${BASE_URL}/statistiche/storico-traffico-dogane/`,
  "description": "Attese medie misurate ai valichi di frontiera tra Svizzera e Italia, per giorno della settimana e ora svizzera",
- "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
  "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" },
  "temporalCoverage": "2026/2026",
  "variableMeasured": [
@@ -4377,8 +4378,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Tasso di Disoccupazione Svizzera",
  "url": `${BASE_URL}/statistiche/disoccupazione-svizzera/`,
  "description": "Serie storica mensile del tasso di disoccupazione registrata in Svizzera (SECO) dal 2016",
- "license": "https://creativecommons.org/licenses/by-nc/4.0/",
- "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" },
+ "license": "https://www.arbeit.swiss/it/avvertenze-giuridiche",
+ "creator": { "@type": "Organization", "name": "Segreteria di Stato dell'economia (SECO)", "url": "https://www.arbeit.swiss/" },
  "isBasedOn": { "@type": "CreativeWork", "name": "Statistiche del mercato del lavoro della SECO", "url": "https://www.seco.admin.ch" },
  "temporalCoverage": "2016/2026",
  "variableMeasured": [
@@ -4422,7 +4423,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Prezzi benzina al confine Italia-Svizzera",
  "url": `${BASE_URL}/statistiche/prezzi-benzina-confine/`,
  "description": "Dataset comparativo dei prezzi benzina tra comuni di confine italiani e stazioni svizzere dell'area di frontiera.",
- "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+ "license": `${BASE_URL}/termini-di-servizio/#licenza-dati`,
+ "isBasedOn": [{ "@type": "CreativeWork", "name": "MIMIT Open Data", "url": "https://www.mimit.gov.it/it/open-data" }, { "@type": "CreativeWork", "name": "TCS Benzinpreis", "url": "https://benzin.tcs.ch/" }],
  "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" },
  "temporalCoverage": "2024/2026",
  "variableMeasured": [
@@ -4449,8 +4451,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Premi cassa malati per comune svizzero",
  "url": `${BASE_URL}/statistiche/premi-malattia-comuni/`,
  "description": "Dataset dei premi LAMal per comune e cantone svizzero, con evoluzione storica e confronto tra fasce d'età.",
- "license": "https://creativecommons.org/licenses/by-nc/4.0/",
- "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" },
+ "license": "https://opendata.swiss/terms-of-use",
+ "creator": { "@type": "Organization", "name": "Ufficio federale della sanità pubblica (UFSP)", "url": "https://www.priminfo.admin.ch/" },
  "temporalCoverage": "2024/2026",
  "variableMeasured": [
  { "@type": "PropertyValue", "name": "Premio mensile LAMal", "value": "CHF/mese per comune e fascia d'età" },
@@ -4477,7 +4479,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Ristorni Fiscali Frontalieri per Comune",
  "url": `${BASE_URL}/tasse-e-pensione/ristorni-fiscali/`,
  "description": "Statistiche sui ristorni fiscali versati ai comuni italiani di frontiera",
- "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
  "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" },
  "temporalCoverage": "2020/2026",
  "variableMeasured": [
