@@ -76,6 +76,17 @@ function endOfValidity(value) {
   return Date.parse(/^\d{4}-\d{2}-\d{2}$/.test(raw) ? `${raw}T23:59:59Z` : raw);
 }
 
+// WP Job Manager (asanti) prints its notice after the part of the page the
+// shared phrase list reads.
+const EXPIRED_NOTICE = /class="job-manager-info"[^>]*>\s*This listing has expired/i;
+
+// assura serves the same template with nothing in it for a gone vacancy, as for
+// an address that never existed. An open one can have an empty description too,
+// so all three marks are needed.
+const isBlankPosting = (node) => textKey(node?.title) === 'job'
+  && !String(node?.description || '').trim()
+  && String(node?.validThrough || '').includes('undefined');
+
 const APPLY_CONTROL = /<(?:a|button)\b[^>]*>(?:\s|<[^>]+>)*(?:jetzt\s+|online\s+|hier\s+)?(?:bewerben|apply|postuler|candidati|candidarsi)\b/i;
 const headings = (html) => [...html.matchAll(/<h1\b[^>]*>([\s\S]{0,400}?)<\/h1>/gi)]
   .map((match) => match[1].replace(/<[^>]+>/g, ' '));
@@ -90,12 +101,14 @@ export async function probeVacancyPage(job, { now = Date.now(), validate = valid
   });
   if (verdict.valid === false) return { state: 'closed', reason: verdict.reason };
   if (verdict.reason !== 'ok') return { state: 'unknown', reason: verdict.reason };
+  if (EXPIRED_NOTICE.test(html)) return { state: 'closed', reason: 'expired-notice' };
   const wanted = [job.title, job.titleByLocale?.[job.sourceLang]].map(textKey).filter((key) => key.length > 5);
   const matches = (value) => {
     const title = textKey(value);
     return title.length > 5 && wanted.some((key) => key.includes(title) || title.includes(key));
   };
   const postings = extractJobPostingNodes(html);
+  if (postings.length > 0 && postings.every(isBlankPosting)) return { state: 'closed', reason: 'blank-posting' };
   const posting = postings.find((node) => matches(node?.title));
   if (posting) {
     if (endOfValidity(posting.validThrough) < now) return { state: 'closed', reason: 'valid-through-past' };

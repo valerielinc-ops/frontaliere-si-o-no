@@ -61,6 +61,24 @@ describe('probeVacancyPage', () => {
     await expect(at(2601)).resolves.toMatchObject({ state: 'unknown' });
   });
 
+  // Shapes of the two real closed pages (24-12-2026), with invented vacancies.
+  it('reads the expired notice printed far down the page, past the phrase window', async () => {
+    const filler = `<style>${'a{}'.repeat(120_000)}</style>`;
+    const notice = '<div class="single_job_listing"> <div class="job-manager-info">This listing has expired.</div> </div>';
+    await expect(probeWith(`<h1>Fachperson Betreuung 1</h1>${filler}${notice}`)).resolves.toMatchObject({ state: 'closed' });
+    await expect(probeWith(`<p>This listing has expired.</p>`)).resolves.toMatchObject({ state: 'closed' });
+  });
+
+  it('reads a posting template with no vacancy in it as a closure, an empty description alone not', async () => {
+    const template = (node: Record<string, unknown>) => `<title>Example</title><script type="application/ld+json">${
+      JSON.stringify({ '@context': 'https://schema.org', '@type': 'JobPosting', description: '', ...node })
+    }</script>`;
+    await expect(probeWith(template({ title: 'Job', validThrough: 'undefinedTundefined' })))
+      .resolves.toMatchObject({ state: 'closed', reason: 'blank-posting' });
+    await expect(probeWith(template({ title: 'Fachperson Betreuung 1', validThrough: inDays(30) })))
+      .resolves.toMatchObject({ state: 'open' });
+  });
+
   it('reads a closure', async () => {
     await expect(probeWith('', 404)).resolves.toMatchObject({ state: 'closed' });
     await expect(probeWith('', 410)).resolves.toMatchObject({ state: 'closed' });
