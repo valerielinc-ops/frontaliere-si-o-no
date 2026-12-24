@@ -1215,11 +1215,11 @@ const HUB_SCENARIOS: Record<HubKey, Partial<Record<SalaryLocale, SalaryLandingDa
           { cells: ['Bonus, nuovo frontaliere (R0 e IRPEF)', chfIt(BONUS), `-${chfIt(BONUS - BONUS_NET_NEW)}`, chfIt(BONUS_NET_NEW)] },
           { cells: ['13ª dentro il lordo di 80k (A0)', chfIt(THIRTEENTH), `-${chfIt(THIRTEENTH - THIRTEENTH_NET_OLD)}`, chfIt(THIRTEENTH_NET_OLD)] },
         ],
-        footnote: 'Per chi è tassato alla fonte la deduzione del pilastro 3a passa dalla tassazione ordinaria ulteriore, da chiedere entro il 31 marzo dell\'anno dopo; chi abita in Italia la può chiedere solo se quasi residente (almeno il 90% dei redditi mondiali imponibili in Svizzera).',
+        footnote: 'Il pilastro 3a non riduce l\'imposta alla fonte del frontaliere fiscale: per chi è coperto dall\'Accordo Italia–Svizzera la tassazione ordinaria ulteriore è esclusa (FAQ 5.3 ESTV).',
       },
       faqs: [
         { q: 'La 13ª è obbligatoria?', a: 'Dipende dal CCL settoriale. In Ticino la maggior parte dei settori la prevede (industria, banche, sanità, retail). Verifica sempre il contratto firmato.' },
-        { q: 'Posso versare il bonus al pilastro 3a?', a: 'Sì, entro il massimo annuo (CHF 7.258 nel 2026 per chi ha la LPP). Lo sconto sull\'imposta alla fonte però non è automatico: serve la tassazione ordinaria ulteriore e, per chi abita in Italia, lo statuto di quasi residente. I contributi sociali sul bonus restano.' },
+        { q: 'Posso versare il bonus al pilastro 3a?', a: 'Sì, entro il massimo annuo (CHF 7.258 nel 2026 per chi ha la LPP), ma da frontaliere fiscale non ottieni uno sconto sull\'imposta alla fonte: l\'Accordo esclude la tassazione ordinaria ulteriore (FAQ 5.3 ESTV: https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf). I contributi sociali sul bonus restano.' },
         { q: 'Bonus target e variable: come si tassano?', a: 'Esattamente come il salario fisso, all\'imposta alla fonte cantonale + contributi sociali. Non c\'è regime agevolato in Svizzera.' },
       ],
     },

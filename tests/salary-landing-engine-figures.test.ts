@@ -43,6 +43,12 @@ describe('hub e pagine «stipendio netto»: nessuna cifra che il calcolatore sme
     }
   });
 
+  it('il bonus non promette al frontaliere una deduzione 3a che l’Accordo esclude (FAQ 5.3 ESTV)', () => {
+    const html = page('/calcola-stipendio/stima-bonus-frontaliere');
+    expect(html).toContain('FAQ 5.3 ESTV');
+    expect(html).not.toMatch(/quasi residente|nessuna trattenuta|deducibile\)/);
+  });
+
   it('il costo dell’età è la differenza tra 30 e 55 anni allo stesso lordo', () => {
     const gap = swissGrouping(round100(net(80000, 30, 'NEW') - net(80000, 55, 'NEW')));
     expect(page('/calcola-stipendio/confronta-retribuzione-ral')).toContain(`circa CHF ${gap} l'anno in meno`);
