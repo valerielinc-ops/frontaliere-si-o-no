@@ -551,8 +551,8 @@ describe("jobs-fast durable state", () => {
     });
 
     /**
-     * `contentHash` as the past versions wrote it. #23055 still covered the slug
-     * history, #23065 (on an offer without one) still covered the estimated pay.
+     * `contentHash` as #23055 wrote it: it still covered the slug history. On an
+     * offer without one it is also the `contentHash` of #23065.
      */
     function pastContentHash({ validThrough, ...content }) {
       const sorted = (value) =>
@@ -612,17 +612,54 @@ describe("jobs-fast durable state", () => {
         expect(await run(db, [{ ...offer, ...pay(80_000, 90_000) }], { write: false })).toHaveLength(1);
       });
 
-      it("migrates entries that still cover the estimate, from the same offer with the old band", async () => {
+      /** The state as the code before `contentHashNoPay` (#23065) left it. */
+      const withoutNoPay = (db) => {
+        for (const bucket of db.documents.values())
+          for (const entry of [...Object.values(bucket.published || {}), ...Object.values(bucket.pending || {})])
+            delete entry.contentHashNoPay;
+      };
+      /** That code knows only `contentHash`, with the pay: any other value is queued. */
+      const expectReadByPreviousCode = (db, offerNow) =>
+        expect(publishedEntries(db).map((entry) => entry.contentHash)).toEqual([pastContentHash(offerNow)]);
+
+      it("writes a state that the previous code reads without queueing", async () => {
         const db = new FakeFirestore();
         await publish(db, offer);
-        for (const entry of publishedEntries(db)) entry.contentHash = pastContentHash(offer);
-        // Recognised while the band is the published one, queued once it is not.
-        expect(await run(db, [offer], { write: false })).toEqual([]);
+        expectReadByPreviousCode(db, offer);
+        await run(db, [offer]);
+        expectReadByPreviousCode(db, offer);
+        // Recognised without the pay, the entry takes the band the previous code computes too.
+        await run(db, [estimatedAgain]);
+        expectReadByPreviousCode(db, estimatedAgain);
+        // Pre-cutoff offers enter the state without being published.
+        const old = { ...offer, stableId: "vecchia", firstSeenAt: at(-10) };
+        const bootstrap = new FakeFirestore();
+        expect(await run(bootstrap, [old])).toEqual([]);
+        expectReadByPreviousCode(bootstrap, old);
+        expect(await run(bootstrap, [{ ...old, ...pay(81_000, 116_500) }])).toEqual([]);
+      });
+
+      it("adds the new fingerprint to the entries of the previous code", async () => {
+        const db = new FakeFirestore();
+        await publish(db, offer);
+        withoutNoPay(db);
+        expect(await run(db, [estimatedAgain], { write: false })).toHaveLength(1);
+        expect(await run(db, [offer])).toEqual([]);
+        expect(await run(db, [estimatedAgain])).toEqual([]);
+      });
+
+      it("migrates entries of the previous code, from the same offer with the old band", async () => {
+        const db = new FakeFirestore();
+        await publish(db, offer);
+        withoutNoPay(db);
         expect(await run(db, [estimatedAgain], { write: false })).toHaveLength(1);
         const version = { id: "offerta", published: { job: offer }, prepared: { job: estimatedAgain, paths } };
         expect(await backfillPublishedContent([version], { db, deployedBeforeMs: Date.now() + day, write: true }))
           .toMatchObject({ proven: 1, migrated: 1 });
-        expect(await run(db, [estimatedAgain])).toEqual([]);
+        expectReadByPreviousCode(db, estimatedAgain);
+        expect(await run(db, [estimatedAgain], { write: false })).toEqual([]);
+        // The next estimator does not queue it either.
+        expect(await run(db, [{ ...offer, ...pay(82_000, 117_000) }])).toEqual([]);
       });
     });
 
