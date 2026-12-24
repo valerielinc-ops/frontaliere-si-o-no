@@ -48,6 +48,10 @@ export const SITE_ONLY_RC_KEYS = new Set([
   // Non-secret write-path switch; a missing parameter is treated as OFF by
   // the jobs fast-publish runner until the owner enables the lane.
   'JOBS_FAST_PUBLISH_ENABLED',
+  // Fast lane, both OFF while missing: record the offers found already live,
+  // and start another run while the queue is not empty.
+  'JOBS_FAST_ADOPT_LIVE_ENABLED',
+  'JOBS_FAST_RELAUNCH_ENABLED',
   OVERTURE_SERVER_RC_KEY,
   'NEWSLETTER_SECRET',
   'NEWSLETTER_FROM',
@@ -137,6 +141,8 @@ export const RC_TO_ENV = {
   // setting the same Firebase Remote Config parameter to "true".
   DIRECT_EMPLOYER_CHANNEL_ENABLED: ['DIRECT_EMPLOYER_CHANNEL_ENABLED'],
   JOBS_FAST_PUBLISH_ENABLED:       ['JOBS_FAST_PUBLISH_ENABLED'],
+  JOBS_FAST_ADOPT_LIVE_ENABLED:    ['JOBS_FAST_ADOPT_LIVE_ENABLED'],
+  JOBS_FAST_RELAUNCH_ENABLED:      ['JOBS_FAST_RELAUNCH_ENABLED'],
   // Build-time, comma-separated section allowlist for expired-job edge
   // soft-landings. Missing/invalid input means off and keeps pages static.
   EXPIRED_JOB_EDGE_SECTIONS: ['EXPIRED_JOB_EDGE_SECTIONS'],
