@@ -1989,6 +1989,8 @@ async function recoverCantonDriftOrphan(url, locale, aliasCacheKey, ctx, buildId
 //   'sync'       — this repo's sync-articles-sitemaps.yml, which both pulls
 //                  the file into public/ AND pushes it to R2 itself with an
 //                  explicit `--only=` naming it (see that workflow).
+//   'video'      — video-pages-publish.yml, through scripts/publish-video-pages.mjs, which renders
+//                  the file next to the /video/ pages and pushes it with `--only=` + `--from-dir=`.
 //   'corpus'     — the corpus repo's publish-api.yml
 //                  PUTs it straight to the SAME `edge/<name>` R2 key from its
 //                  own job, cross-repo, on every push to its main that
@@ -2078,6 +2080,7 @@ export const EDGE_PUSHED_FILES = {
   // from the article corpus — deploy.yml's full build is its only producer.
   '/sitemap-glossario.xml': { cdnKey: '/edge/sitemap-glossario.xml', contentType: 'application/xml; charset=utf-8', producer: 'build' },
   '/sitemap-news.xml': { cdnKey: '/edge/sitemap-news.xml', contentType: 'application/xml; charset=utf-8', producer: 'sync' },
+  '/sitemap-video.xml': { cdnKey: '/edge/sitemap-video.xml', contentType: 'application/xml; charset=utf-8', producer: 'video' },
   // Article topic hubs (#5001). Registered for FRESHNESS in the strict sense:
   // these two files are the only sitemaps on this list whose PAGES are not
   // produced by the full build at all. Both article sections run with
@@ -3658,6 +3661,85 @@ export async function serveCorpusSection(request, url, ctx) {
   };
   // Apex-keyed copy for stale-if-error and the over-cap fail-open path,
   // exactly as serveShard stores one (explicit buffer, never a tee).
+  storeLastGoodCopy(request, url, ctx, body, headers);
+  return corpusResponse(request, body, { status: 200, headers });
+}
+
+// ── VIDEO SECTION (/video/, /video/<slug>/) ─────────────────────────────────
+// Watch pages and index rendered by scripts/publish-video-pages.mjs and PUT to
+// R2 under `edge/video/`. The whole prefix belongs to this branch: there is no
+// origin copy behind it, so a missing object is a 404 and never another page.
+export const VIDEO_SECTION_PREFIX = '/video';
+
+/** R2 key of the video page served at a canonical directory path. */
+export function videoSectionCdnKey(canonicalDir) {
+  return `/edge${canonicalDir}index.html`;
+}
+
+const VIDEO_NOT_FOUND_COPY = {
+  title: 'Pagina non trovata',
+  lede: 'Questo video non esiste o non è più disponibile.',
+  cta: 'Vai ai video',
+};
+
+export async function serveVideoSection(request, url, ctx) {
+  const prefix = VIDEO_SECTION_PREFIX;
+  if (url.pathname !== prefix && url.pathname !== `${prefix}.html` && !url.pathname.startsWith(`${prefix}/`)) return null;
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return new Response('Method not allowed', { status: 405, headers: { Allow: 'GET, HEAD', 'Cache-Control': 'no-store' } });
+  }
+
+  // Index and one page per video, nothing deeper.
+  const canonical = corpusSectionCanonicalDir(url.pathname, { prefix });
+  const dir = canonical && canonical.split('/').length <= 4 ? canonical : null;
+  if (dir && dir !== url.pathname) return corpusMoved(url, dir);
+  // A missing index must not link to itself.
+  const route = { locale: 'it', prefix: dir === `${prefix}/` ? '' : prefix };
+  const copy = route.prefix ? VIDEO_NOT_FOUND_COPY : { ...VIDEO_NOT_FOUND_COPY, cta: 'Torna alla home' };
+  const notFound = () => corpusResponse(request, corpusStatusPage(route, copy), {
+    status: 404,
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': CORPUS_NOT_FOUND_CACHE_CONTROL,
+      'X-Robots-Tag': 'noindex',
+    },
+  });
+  if (!dir) return notFound();
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), ORIGIN_TIMEOUT_MS);
+  let resp;
+  try {
+    resp = await fetch(new URL(videoSectionCdnKey(dir), CDN_BASE).toString(), {
+      signal: controller.signal,
+      cf: CORPUS_EDGE_FETCH_CF,
+    });
+  } catch {
+    resp = null;
+  } finally {
+    clearTimeout(timer);
+  }
+
+  if (resp?.status === 404 || resp?.status === 410) return notFound();
+  if (!resp || !resp.ok) {
+    const reason = resp ? `video-${resp.status}` : 'video-timeout';
+    if (request.method === 'GET') {
+      const stale = await serveStaleOnError(url, reason);
+      if (stale) return stale;
+    } else {
+      logEdgeFailure(reason, url);
+    }
+    return new Response('Video origin unavailable', {
+      status: 503,
+      headers: { 'Retry-After': '30', 'Cache-Control': 'no-store' },
+    });
+  }
+
+  const body = await resp.arrayBuffer();
+  const headers = {
+    'Content-Type': 'text/html; charset=utf-8',
+    'Cache-Control': CORPUS_PAGE_CACHE_CONTROL,
+  };
   storeLastGoodCopy(request, url, ctx, body, headers);
   return corpusResponse(request, body, { status: 200, headers });
 }
@@ -5792,6 +5874,10 @@ export const router = {
     // those paths fall through to exactly the handling they had before.
     const corpusSection = await serveCorpusSection(request, url, ctx);
     if (corpusSection) return corpusSection;
+
+    // The /video/ pages, R2 only (see the VIDEO SECTION block).
+    const videoSection = await serveVideoSection(request, url, ctx);
+    if (videoSection) return videoSection;
 
     // The apex wildcard routes query variants of the three legacy locale HTML
     // aliases through this Worker too. Keep those variants on the apex Pages
