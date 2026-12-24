@@ -1380,15 +1380,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Devo dichiarare il conto bancario svizzero?": {
  en: {
  q: "Do I have to declare the Swiss bank account?",
- a: "Yes, the Swiss account must be declared in Section RW for tax monitoring purposes. You do not pay IVAFE on bank accounts."
+ a: "As a rule, no: people who work continuously in a border area do not have to report the accounts and investments they hold in the country where they work. The exemption applies if you worked there for most of the year, and is lost if you do not close or transfer everything within six months of the end of the job: in that case you declare the whole year. For the account your salary is paid into, and only for those sums, it also covers a spouse, parents and children who are joint holders or hold a power of attorney. Section RW (section W in form 730) is still needed for the IVAFE tax: €34.20 a year per account, if the average balance at the same bank exceeds €5,000. Sources (Italian law): D.L. 78/2010 art. 38, paras 13 and 13.1; Redditi Persone fisiche 2026 instructions, section RW. From 2027 the exemption is in art. 60 of the consolidated act approved by D.Lgs. 141/2026."
  },
  de: {
  q: "Muss ich das Schweizer Bankkonto deklarieren?",
- a: "Ja, das Schweizer Konto muss im Abschnitt RW zur steuerlichen Überwachung deklariert werden. Auf Bankkonten zahlt man keine IVAFE."
+ a: "In der Regel nein: Wer dauerhaft im Grenzgebiet arbeitet, muss Konten und Anlagen im Arbeitsland nicht melden. Die Befreiung gilt, wenn Sie den grössten Teil des Jahres dort gearbeitet haben, und entfällt, wenn Sie nicht innert sechs Monaten nach Ende der Arbeit alles auflösen oder übertragen: Dann deklarieren Sie das ganze Jahr. Für das Lohnkonto, und nur für diese Beträge, gilt sie auch für Ehepartner, Eltern und Kinder, die Mitinhaber sind oder eine Vollmacht haben. Der Abschnitt RW (Abschnitt W im Formular 730) ist trotzdem nötig für die Steuer IVAFE: 34,20 Euro pro Jahr und Konto, wenn das durchschnittliche Guthaben bei derselben Bank 5000 Euro übersteigt. Quellen (italienisches Recht): D.L. 78/2010 Art. 38 Abs. 13 und 13.1; Anleitung Redditi Persone fisiche 2026, Abschnitt RW. Ab 2027 steht die Befreiung in Art. 60 des mit D.Lgs. 141/2026 erlassenen Testo unico."
  },
  fr: {
  q: "Dois-je déclarer le compte bancaire suisse ?",
- a: "Oui, le compte suisse doit être déclaré dans la section RW pour le suivi fiscal. Vous ne payez pas l'IVAFE sur les comptes bancaires."
+ a: "En principe non : qui travaille de façon continue en zone frontalière n'a pas à signaler les comptes et placements détenus dans le pays où il travaille. L'exonération vaut si vous y avez travaillé la plus grande partie de l'année et se perd si vous ne fermez ou ne transférez pas tout dans les six mois après la fin du travail : vous déclarez alors toute l'année. Pour le compte où est versé le salaire, et seulement pour ces sommes, elle couvre aussi le conjoint, les parents et les enfants cotitulaires ou munis d'une procuration. Le cadre RW (cadre W dans le formulaire 730) reste nécessaire pour l'IVAFE : 34,20 euros par an et par compte, si le solde moyen dans la même banque dépasse 5 000 euros. Sources (droit italien) : D.L. 78/2010 art. 38, al. 13 et 13.1 ; instructions Redditi Persone fisiche 2026, cadre RW. Dès 2027, l'exonération figure à l'art. 60 du texte unique approuvé par le D.Lgs. 141/2026."
  }
  },
 
@@ -1428,15 +1428,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Come si compila il quadro RW per il conto svizzero?": {
  en: {
  q: "How do you fill out Section RW for the Swiss bank account?",
- a: "In Section RW, declare the Swiss bank account indicating: code 1 (deposits), country code 071 (Switzerland), maximum value reached during the year, and balance at 31/12. If the average balance exceeds €5,000, IVAFE of €34.20/year applies."
+ a: "First check whether you need it: as a rule, people who work continuously in a border area do not have to report an account held in the country where they work, and fill in the section only if they owe IVAFE. For the Swiss account you enter, among other things, code 1 (current accounts), country code 071, your share of ownership, the average balance for the year as the final value and the number of days held. IVAFE is €34.20 a year per account, in proportion to share and days, if the average balance at the same bank exceeds €5,000. In form 730 you use section W. Source: Redditi Persone fisiche 2026 instructions, https://www.agenziaentrate.gov.it/portale/documents/d/guest/pf2_istruzioni_2026"
  },
  de: {
  q: "Wie füllt man Abschnitt RW für das Schweizer Bankkonto aus?",
- a: "Im Abschnitt RW wird das Schweizer Bankkonto angegeben mit: Code 1 (Einlagen), Ländercode 071 (Schweiz), im Jahr erreichter Höchstwert und Saldo per 31.12. Übersteigt der Durchschnittssaldo 5.000 €, fällt IVAFE von 34,20 €/Jahr an."
+ a: "Prüfen Sie zuerst, ob Sie ihn brauchen: Wer dauerhaft im Grenzgebiet arbeitet, muss ein Konto im Arbeitsland in der Regel nicht melden und füllt den Abschnitt nur aus, wenn IVAFE geschuldet ist. Für das Schweizer Konto geben Sie unter anderem an: Code 1 (Kontokorrente), Ländercode 071, Ihren Anteil, das durchschnittliche Guthaben des Jahres als Endwert und die Anzahl Besitztage. Die IVAFE beträgt 34,20 Euro pro Jahr und Konto, im Verhältnis zu Anteil und Tagen, wenn das durchschnittliche Guthaben bei derselben Bank 5000 Euro übersteigt. Im Formular 730 ist es der Abschnitt W. Quelle: Anleitung Redditi Persone fisiche 2026, https://www.agenziaentrate.gov.it/portale/documents/d/guest/pf2_istruzioni_2026"
  },
  fr: {
  q: "Comment remplir la section RW pour le compte suisse ?",
- a: "Dans la section RW, on déclare le compte bancaire suisse en indiquant : code 1 (dépôts), code pays 071 (Suisse), valeur maximale atteinte dans l'année et solde au 31/12. Si le solde moyen dépasse 5 000 €, l'IVAFE de 34,20 €/an s'applique."
+ a: "Vérifiez d'abord si vous en avez besoin : en principe, qui travaille de façon continue en zone frontalière n'a pas à signaler le compte détenu dans le pays où il travaille et ne remplit le cadre que s'il doit l'IVAFE. Pour le compte suisse, on indique entre autres le code 1 (comptes courants), le code pays 071, la part détenue, le solde moyen de l'année comme valeur finale et le nombre de jours de détention. L'IVAFE est de 34,20 euros par an et par compte, au prorata de la part et des jours, si le solde moyen dans la même banque dépasse 5 000 euros. Dans le formulaire 730, c'est le cadre W. Source : instructions Redditi Persone fisiche 2026, https://www.agenziaentrate.gov.it/portale/documents/d/guest/pf2_istruzioni_2026"
  }
  },
 

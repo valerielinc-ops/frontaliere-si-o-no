@@ -76,7 +76,7 @@ describe('guida alla dichiarazione: modello e date nelle traduzioni', () => {
     }
   });
 
-  it.each(GUIDES)('%s: il passo sulla compilazione non rimanda al quadro RW, in quattro lingue', (guide) => {
+  it.each(GUIDES)('%s: il passo sulla compilazione nomina il quadro RW solo per l\'IVAFE, in quattro lingue', (guide) => {
     type Step = { text: string };
     const italian = Object.values(SEO_PAGES_METADATA)
       .flatMap((page) => [page.structuredData ?? []].flat() as { '@type'?: string; name?: string; step?: Step[] }[])
@@ -85,7 +85,10 @@ describe('guida alla dichiarazione: modello e date nelle traduzioni', () => {
     for (const steps of guides) {
       const last = steps.at(-1)!.text;
       expect(last).toMatch(/\bRC\b.*\bCE\b/);
-      expect(last).not.toMatch(/\bRW\b/);
+      const rw = last.split(/(?<=\.)\s+/).filter((sentence) => /\bRW\b/.test(sentence));
+      expect(rw).toHaveLength(1);
+      expect(rw[0]).toMatch(/5[., ]?000/);
+      expect(rw[0]).toContain('IVAFE');
     }
   });
 
