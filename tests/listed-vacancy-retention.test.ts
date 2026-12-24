@@ -236,6 +236,22 @@ describe('keepSlugsUnique', () => {
     expect(merged[1].slugByLocale.de).toBe('stelle-luzern');
   });
 
+  it('suffixes a clean base when the shared slug prints a program value', () => {
+    const stored = [posting(1, 'alt'), posting(2, 'alt-holder')];
+    stored[1].slugByLocale.de = 'alt';
+    const named = (row: ReturnType<typeof posting>) => ({
+      ...row, title: 'Maler undefined', company: 'Muster AG', location: 'Bern',
+    });
+    const merged = [
+      named(posting(1, 'maler-undefined-muster-ag-bern')),
+      named(posting(2, 'alt')),
+      named(posting(3, 'maler-undefined-muster-ag-bern')),
+    ];
+    keepSlugsUnique({ stored, merged, keyOf });
+    expect(merged[0].slugByLocale.de).toMatch(/^maler-muster-ag-bern-[0-9a-f]{8}$/);
+    expect(merged[2].slugByLocale.de).toBe('maler-undefined-muster-ag-bern');
+  });
+
   it('lets a slug change that collides with nothing', () => {
     const merged = [posting(1, 'stelle-ostschweiz', ['stelle-luzern'])];
     expect(keepSlugsUnique({ stored: [posting(1, 'stelle-luzern')], merged, keyOf })).toBe(0);

@@ -13,10 +13,26 @@
  * by locale-slug-route-claims.mjs), and a duplicate that no move of this merge
  * produced is left as it is.
  */
-import { addPreviousSlugForLocale, buildLocaleSlugClaims, firstFreeLocaleSlug } from './dedicated-crawler-common.mjs';
-import { slugHasPlaceholderArtifact } from './placeholder-artifact.mjs';
+import {
+  addPreviousSlugForLocale,
+  buildLocaleSlugClaims,
+  firstFreeLocaleSlug,
+  slugifyLocalizedLabel,
+} from './dedicated-crawler-common.mjs';
+import { slugHasPlaceholderArtifact, stripPlaceholderArtifacts } from './placeholder-artifact.mjs';
 
 const LOCALES = ['it', 'en', 'de', 'fr'];
+
+/**
+ * The base a suffix goes on: the slug itself, or, when it prints a program
+ * value, one built from the posting's own words as the placeholder repair does.
+ */
+function suffixBase(job, locale, slug) {
+  if (!slugHasPlaceholderArtifact(slug, job)) return slug;
+  const words = [job.titleByLocale?.[locale] || job.title, job.company, job.addressLocality || job.location]
+    .map((part) => stripPlaceholderArtifacts(part)).filter(Boolean).join(' ');
+  return slugifyLocalizedLabel(words) || slug;
+}
 
 /**
  * @param {object} input
@@ -75,7 +91,7 @@ export function keepSlugsUnique({ stored, merged, keyOf }) {
       if (uses.get(slug) < 2) continue;
       const before = beforeOf(job, locale);
       claims ||= buildLocaleSlugClaims(merged.map((row) => ({ ...row, id: ownerOf(row) })));
-      move(job, firstFreeLocaleSlug(claims, locale, slug, ownerOf(job)));
+      move(job, firstFreeLocaleSlug(claims, locale, suffixBase(job, locale, slug), ownerOf(job)));
       // A slug another job holds now is that job's, not this one's history.
       if (slugHasPlaceholderArtifact(before, job)) addPreviousSlugForLocale(job, locale, before);
     }
