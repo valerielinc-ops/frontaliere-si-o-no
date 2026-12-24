@@ -158,7 +158,11 @@ interface MinWageCopy {
     readonly description: (y: number) => string;
     readonly eyebrow: string;
     readonly h1: (y: number) => string;
-    readonly lede: (top: string, y: number) => string;
+    readonly lede: (cantonRates: string, y: number) => string;
+    readonly cityTitle: (y: number) => string;
+    readonly cityIntro: string;
+    readonly cityNameLabel: string;
+    readonly cityFromLabel: string;
     readonly intro: string;
     readonly tableTitle: (y: number) => string;
     readonly cclTitle: string;
@@ -243,17 +247,22 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
     hub: {
       title: (y) => `Salario minimo in Svizzera ${y}: cantoni e CCL`,
       description: (y) =>
-        `Salario minimo ${y} in Svizzera: i cinque cantoni con salario minimo legale (Ginevra, Basilea Città, Giura, Neuchâtel, Ticino) e i minimi dei principali contratti collettivi. Valori orari e mensili per i frontalieri.`,
+        `Salario minimo ${y} in Svizzera: importi dei cinque cantoni (Ginevra, Basilea Città, Giura, Neuchâtel, Ticino) e delle città, e i minimi dei principali contratti collettivi. Valori orari e mensili per i frontalieri.`,
       eyebrow: 'Guida frontalieri',
       h1: (y) => `Salario minimo in Svizzera ${y}`,
-      lede: (top, y) =>
-        `La Svizzera non ha un salario minimo nazionale: solo cinque cantoni lo prevedono per legge (il più alto è ${top}) e per il resto vale il minimo dei contratti collettivi. Ecco il quadro completo ${y} per i frontalieri.`,
+      lede: (cantonRates, y) =>
+        `La Svizzera non ha un salario minimo nazionale. Minimi cantonali ${y} all’ora: ${cantonRates}. Si aggiungono le città di Lucerna, Zurigo e Winterthur. Altrove conta il contratto collettivo, se il settore ne ha uno.`,
+      cityTitle: (y) => `Salario minimo nelle città ${y}`,
+      cityIntro:
+        'Tre città hanno un proprio salario minimo, confermato possibile dal Tribunale federale nel 2026. Importi orari lordi senza indennità per vacanze e festivi; ci sono eccezioni, per esempio per apprendisti e alcuni stage.',
+      cityNameLabel: 'Città',
+      cityFromLabel: 'Da pagare dal',
       intro:
-        `A differenza dell’Italia e di molti Paesi europei, la Svizzera non ha un salario minimo legale federale. Il tema è regolato a due livelli: alcuni cantoni hanno introdotto per legge un salario minimo cantonale (dopo votazioni popolari), mentre in tutto il resto del Paese il minimo salariale deriva dai contratti collettivi di lavoro (CCL/GAV) di settore, spesso dichiarati di obbligatorietà generale. ${MINIMUM_WAGE_RULE.it}`,
+        `A differenza dell’Italia e di molti Paesi europei, la Svizzera non ha un salario minimo legale federale. Alcuni cantoni e alcune città lo hanno introdotto con votazioni popolari; altrove non c’è un minimo di legge e conta quello del contratto collettivo di lavoro (CCL/GAV) di settore, quando esiste. ${MINIMUM_WAGE_RULE.it}`,
       tableTitle: (y) => `Minimi legali cantonali ordinari ${y}`,
       cclTitle: 'Salari minimi dei contratti collettivi (CCL)',
       cclIntro:
-        'Nei settori senza salario minimo cantonale — o dove il CCL fissa un minimo più alto — il riferimento sono i contratti collettivi. Questi sono i quattro settori che impiegano più frontalieri, con salari minimi vincolanti:',
+        'Nei settori senza salario minimo cantonale — o dove il CCL fissa un minimo più alto — il riferimento sono i contratti collettivi. Ecco quattro settori in cui lavorano molti frontalieri, con salari minimi vincolanti:',
       cclLinkLabel: 'Vedi tutti i minimi dei CCL principali',
       statHighestLabel: 'Più alto (Ginevra)',
       statLowestLabel: 'Minimo ordinario più basso (Ticino)',
@@ -273,11 +282,11 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
       lawTitle: 'Base giuridica e come funziona',
       compareTitle: 'Come si colloca rispetto agli altri cantoni',
       compareIntro:
-        'Solo cinque cantoni svizzeri hanno un salario minimo legale. Ecco il confronto orario per gli importi indicati:',
+        'Cinque cantoni svizzeri hanno un salario minimo legale, oltre ad alcune città. Ecco il confronto orario tra cantoni:',
       faqs: (name, hourly, y) => [
         {
           q: `Qual è il salario minimo in ${name} nel ${y}?`,
-          a: `Nel ${y} il salario minimo legale del Canton ${name} è di ${hourly} lordi. Il valore è indicizzato ogni anno al costo della vita.`,
+          a: `Nel ${y} il salario minimo legale del Canton ${name} è di ${hourly} lordi. Ogni cantone ha la propria regola di adeguamento: l’importo vale per l’anno indicato.`,
         },
         {
           q: `Il salario minimo di ${name} vale anche per i frontalieri?`,
@@ -296,7 +305,7 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
       eyebrow: 'Contratti collettivi',
       h1: (y) => `Salari minimi dei contratti collettivi ${y}`,
       lede:
-        'Dove non c’è un salario minimo legale cantonale, il minimo lo fissano i contratti collettivi (CCL/GAV) di settore, spesso di obbligatorietà generale. Ecco i quattro settori che impiegano più frontalieri.',
+        'Dove non c’è un salario minimo legale cantonale, il minimo lo fissano i contratti collettivi (CCL/GAV) di settore, spesso di obbligatorietà generale. Ecco quattro settori in cui lavorano molti frontalieri.',
       intro:
         `Un contratto collettivo di lavoro (CCL, in tedesco GAV) è un accordo tra le associazioni dei datori di lavoro e i sindacati che fissa condizioni minime — tra cui i salari minimi — per un intero settore. Quando è dichiarato di obbligatorietà generale, vale per tutte le aziende del ramo, comprese quelle che impiegano frontalieri. ${MINIMUM_WAGE_RULE.it}`,
       scopeLabel: 'Ambito',
@@ -319,7 +328,7 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
     hubFaqs: (top, hourly, y) => [
       {
         q: 'Esiste un salario minimo nazionale in Svizzera?',
-        a: 'No. La Svizzera non ha un salario minimo legale federale. Solo cinque cantoni — Ginevra, Basilea Città, Giura, Neuchâtel e Ticino — hanno introdotto un salario minimo cantonale; altrove il minimo deriva dai contratti collettivi di settore.',
+        a: 'No. La Svizzera non ha un salario minimo legale federale. Lo prevedono cinque cantoni — Ginevra, Basilea Città, Giura, Neuchâtel e Ticino — e le città di Lucerna (dal 2026), Zurigo e Winterthur (ordinanze in vigore dal 2027, da pagare dal 2028). Altrove conta il contratto collettivo di settore, se esiste.',
       },
       {
         q: 'Qual è il salario minimo più alto della Svizzera?',
@@ -353,10 +362,15 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
         `Minimum wage ${y} in Switzerland: the five cantons with a statutory minimum wage (Geneva, Basel-Stadt, Jura, Neuchâtel, Ticino) and the main collective-agreement minimums. Hourly and monthly figures for cross-border workers.`,
       eyebrow: 'Cross-border guide',
       h1: (y) => `Minimum wage in Switzerland ${y}`,
-      lede: (top, y) =>
-        `Switzerland has no national minimum wage: only five cantons legislate one (the highest is ${top}) and elsewhere the floor comes from collective agreements. Here is the full ${y} picture for cross-border workers.`,
+      lede: (cantonRates, y) =>
+        `Switzerland has no national minimum wage. Cantonal hourly minimums in ${y}: ${cantonRates}. The cities of Lucerne, Zurich and Winterthur have their own. Elsewhere the sector’s collective agreement applies, where there is one.`,
+      cityTitle: (y) => `City minimum wages ${y}`,
+      cityIntro:
+        'Three cities set their own minimum wage, which the Federal Supreme Court held admissible in 2026. Gross hourly amounts without holiday and public-holiday pay; there are exceptions, for example for apprentices and some internships.',
+      cityNameLabel: 'City',
+      cityFromLabel: 'Payable from',
       intro:
-        `Unlike Italy and most European countries, Switzerland has no federal statutory minimum wage. The matter is regulated on two levels: some cantons introduced a statutory cantonal minimum wage (after popular votes), while everywhere else the wage floor comes from sector collective labour agreements (CCL/GAV), often declared universally applicable. ${MINIMUM_WAGE_RULE.en}`,
+        `Unlike most European countries, Switzerland has no federal statutory minimum wage. Some cantons and cities introduced one by popular vote; elsewhere there is no legal floor and the sector’s collective labour agreement (CCL/GAV) sets the minimum, where one exists. ${MINIMUM_WAGE_RULE.en}`,
       tableTitle: (y) => `Ordinary statutory cantonal rates ${y}`,
       cclTitle: 'Collective-agreement (CCL) minimum wages',
       cclIntro:
@@ -455,19 +469,24 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
     referenceYearLabel: 'Bezugsjahr',
     faqTitle: 'Häufige Fragen',
     hub: {
-      title: (y) => `Mindestlohn in der Schweiz ${y}: Kantone und GAV`,
+      title: (y) => `Mindestlohn Schweiz ${y}: Höhe nach Kanton und Stadt`,
       description: (y) =>
-        `Mindestlohn ${y} in der Schweiz: die fünf Kantone mit gesetzlichem Mindestlohn (Genf, Basel-Stadt, Jura, Neuenburg, Tessin) und die Mindestlöhne der wichtigsten Gesamtarbeitsverträge. Stunden- und Monatswerte für Grenzgänger.`,
+        `Mindestlohn ${y} in der Schweiz: die Ansätze der fünf Kantone (Genf, Basel-Stadt, Jura, Neuenburg, Tessin) und der Städte Luzern, Zürich und Winterthur, dazu Mindestlöhne wichtiger GAV.`,
       eyebrow: 'Grenzgänger-Leitfaden',
-      h1: (y) => `Mindestlohn in der Schweiz ${y}`,
-      lede: (top, y) =>
-        `Die Schweiz hat keinen nationalen Mindestlohn: Nur fünf Kantone kennen einen gesetzlichen (der höchste ist ${top}), sonst gilt der Mindestlohn aus den Gesamtarbeitsverträgen. Hier das vollständige Bild ${y} für Grenzgänger.`,
+      h1: (y) => `Mindestlohn in der Schweiz ${y} nach Kanton`,
+      lede: (cantonRates, y) =>
+        `Die Schweiz hat keinen nationalen Mindestlohn. Kantonale Mindestlöhne ${y} pro Stunde: ${cantonRates}. Dazu kommen die Städte Luzern, Zürich und Winterthur. Anderswo gilt der Gesamtarbeitsvertrag der Branche, sofern es einen gibt.`,
+      cityTitle: (y) => `Mindestlohn in den Städten ${y}`,
+      cityIntro:
+        'Drei Städte haben einen eigenen Mindestlohn, den das Bundesgericht 2026 für zulässig erklärt hat. Bruttobeträge pro Stunde ohne Ferien- und Feiertagsentschädigung; es gibt Ausnahmen, etwa für Lernende und bestimmte Praktika.',
+      cityNameLabel: 'Stadt',
+      cityFromLabel: 'Zu bezahlen ab',
       intro:
-        `Anders als Italien und die meisten europäischen Länder hat die Schweiz keinen bundesweiten gesetzlichen Mindestlohn. Das Thema ist auf zwei Ebenen geregelt: Einige Kantone haben (nach Volksabstimmungen) einen gesetzlichen kantonalen Mindestlohn eingeführt, während im Rest des Landes der Lohnsockel aus den branchenbezogenen Gesamtarbeitsverträgen (GAV) stammt, oft allgemeinverbindlich erklärt. ${MINIMUM_WAGE_RULE.de}`,
+        `Anders als die meisten europäischen Länder hat die Schweiz keinen bundesweiten gesetzlichen Mindestlohn. Einige Kantone und Städte haben nach Volksabstimmungen einen eingeführt; anderswo gibt es keine gesetzliche Untergrenze, und es gilt der Mindestlohn des Gesamtarbeitsvertrags (GAV) der Branche, sofern es einen gibt. ${MINIMUM_WAGE_RULE.de}`,
       tableTitle: (y) => `Ordentliche kantonale Mindestlöhne ${y}`,
       cclTitle: 'Mindestlöhne der Gesamtarbeitsverträge (GAV)',
       cclIntro:
-        'In Branchen ohne kantonalen Mindestlohn — oder wo der GAV einen höheren Sockel setzt — sind die Gesamtarbeitsverträge massgebend. Dies sind die vier Branchen mit den meisten Grenzgängern, mit verbindlichen Mindestlöhnen:',
+        'In Branchen ohne kantonalen Mindestlohn — oder wo der GAV einen höheren Sockel setzt — sind die Gesamtarbeitsverträge massgebend. Hier vier Branchen mit vielen Grenzgängern und verbindlichen Mindestlöhnen:',
       cclLinkLabel: 'Alle Mindestlöhne der wichtigsten GAV ansehen',
       statHighestLabel: 'Höchster (Genf)',
       statLowestLabel: 'Tiefster ordentlicher Ansatz (Tessin)',
@@ -487,11 +506,11 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
       lawTitle: 'Rechtsgrundlage und Funktionsweise',
       compareTitle: 'Im Vergleich zu den anderen Kantonen',
       compareIntro:
-        'Nur fünf Schweizer Kantone haben einen gesetzlichen Mindestlohn. Hier der Stundenvergleich für die ausgewiesenen Ansätze:',
+        'Fünf Schweizer Kantone haben einen gesetzlichen Mindestlohn, dazu einige Städte. Hier der Stundenvergleich der Kantone:',
       faqs: (name, hourly, y) => [
         {
           q: `Wie hoch ist der Mindestlohn in ${name} ${y}?`,
-          a: `${y} beträgt der gesetzliche Mindestlohn im Kanton ${name} ${hourly} brutto. Der Wert wird jährlich an die Teuerung angepasst.`,
+          a: `${y} beträgt der gesetzliche Mindestlohn im Kanton ${name} ${hourly} brutto. Jeder Kanton hat seine eigene Anpassungsregel: Der Betrag gilt für das genannte Jahr.`,
         },
         {
           q: `Gilt der Mindestlohn von ${name} auch für Grenzgänger?`,
@@ -510,7 +529,7 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
       eyebrow: 'Gesamtarbeitsverträge',
       h1: (y) => `Mindestlöhne der Gesamtarbeitsverträge ${y}`,
       lede:
-        'Wo es keinen gesetzlichen kantonalen Mindestlohn gibt, setzen die branchenbezogenen Gesamtarbeitsverträge (GAV) den Sockel, oft allgemeinverbindlich. Dies sind die vier Branchen mit den meisten Grenzgängern.',
+        'Wo es keinen gesetzlichen kantonalen Mindestlohn gibt, setzen die branchenbezogenen Gesamtarbeitsverträge (GAV) den Sockel, oft allgemeinverbindlich. Hier vier Branchen mit vielen Grenzgängern.',
       intro:
         `Ein Gesamtarbeitsvertrag (GAV, italienisch CCL) ist eine Vereinbarung zwischen Arbeitgeberverbänden und Gewerkschaften, die Mindestbedingungen — darunter Mindestlöhne — für eine ganze Branche festlegt. Ist er allgemeinverbindlich erklärt, gilt er für alle Betriebe der Branche, auch für solche mit Grenzgängern. ${MINIMUM_WAGE_RULE.de}`,
       scopeLabel: 'Geltungsbereich',
@@ -533,7 +552,7 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
     hubFaqs: (top, hourly, y) => [
       {
         q: 'Gibt es einen nationalen Mindestlohn in der Schweiz?',
-        a: 'Nein. Die Schweiz hat keinen bundesweiten gesetzlichen Mindestlohn. Nur fünf Kantone — Genf, Basel-Stadt, Jura, Neuenburg und Tessin — haben einen kantonalen Mindestlohn eingeführt; sonst stammt der Sockel aus den Branchen-GAV.',
+        a: 'Nein. Die Schweiz hat keinen bundesweiten gesetzlichen Mindestlohn. Fünf Kantone — Genf, Basel-Stadt, Jura, Neuenburg und Tessin — haben einen eingeführt, ebenso die Städte Luzern (seit 2026), Zürich und Winterthur (Verordnungen ab 2027, zu bezahlen ab 2028). Anderswo gilt der GAV der Branche, sofern es einen gibt.',
       },
       {
         q: 'Wie hoch ist der höchste Mindestlohn der Schweiz?',
@@ -541,7 +560,7 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
       },
       {
         q: 'Gilt der Mindestlohn auch für Grenzgänger?',
-        a: 'Ja. Der Mindestlohn — gesetzlich oder aus GAV — gilt für alle im Kanton beschäftigten Arbeitnehmer, einschliesslich Grenzgänger mit G-Bewilligung, unabhängig vom Wohnsitz in Italien.',
+        a: 'Ja. Der Mindestlohn — gesetzlich oder aus GAV — gilt für alle im Kanton beschäftigten Arbeitnehmer, einschliesslich Grenzgänger mit G-Bewilligung, unabhängig vom Wohnsitzland.',
       },
     ],
   },
@@ -567,10 +586,15 @@ const COPY: Record<MinWageLocale, MinWageCopy> = {
         `Salaire minimum ${y} en Suisse : les cinq cantons avec un salaire minimum légal (Genève, Bâle-Ville, Jura, Neuchâtel, Tessin) et les minimums des principales conventions collectives. Valeurs horaires et mensuelles pour les frontaliers.`,
       eyebrow: 'Guide frontalier',
       h1: (y) => `Salaire minimum en Suisse ${y}`,
-      lede: (top, y) =>
-        `La Suisse n’a pas de salaire minimum national : seuls cinq cantons en prévoient un par la loi (le plus élevé est ${top}) et ailleurs le plancher vient des conventions collectives. Voici le panorama complet ${y} pour les frontaliers.`,
+      lede: (cantonRates, y) =>
+        `La Suisse n’a pas de salaire minimum national. Minimums cantonaux ${y} par heure: ${cantonRates}. Les villes de Lucerne, Zurich et Winterthour ont le leur. Ailleurs s’applique la convention collective de la branche, s’il y en a une.`,
+      cityTitle: (y) => `Salaire minimum dans les villes ${y}`,
+      cityIntro:
+        'Trois villes fixent leur propre salaire minimum, admis par le Tribunal fédéral en 2026. Montants horaires bruts sans les indemnités de vacances et de jours fériés; il y a des exceptions, par exemple pour les apprentis et certains stages.',
+      cityNameLabel: 'Ville',
+      cityFromLabel: 'Dû dès le',
       intro:
-        `Contrairement à l’Italie et à la plupart des pays européens, la Suisse n’a pas de salaire minimum légal fédéral. Le sujet est réglé à deux niveaux : certains cantons ont introduit (après votations populaires) un salaire minimum cantonal légal, tandis que dans le reste du pays le plancher salarial provient des conventions collectives de travail (CCT/GAV) de branche, souvent déclarées de force obligatoire. ${MINIMUM_WAGE_RULE.fr}`,
+        `Contrairement à la plupart des pays européens, la Suisse n’a pas de salaire minimum légal fédéral. Certains cantons et certaines villes en ont introduit un par votation; ailleurs il n’y a pas de plancher légal et c’est la convention collective (CCT) de la branche qui fixe le minimum, lorsqu’elle existe. ${MINIMUM_WAGE_RULE.fr}`,
       tableTitle: (y) => `Minimums cantonaux légaux ordinaires ${y}`,
       cclTitle: 'Salaires minimums des conventions collectives (CCT)',
       cclIntro:
@@ -736,6 +760,17 @@ function renderPage(opts: {
     return `<div class="s-card" style="overflow-x:auto;padding:0;border-radius:14px"><table style="width:100%;border-collapse:collapse"><thead><tr><th class="mwd">${esc(L.tableCanton)}</th><th class="mwd">${esc(L.tableLaw)}</th><th class="mwd" style="text-align:right">${esc(L.tableHourly)}</th><th class="mwd" style="text-align:right">${esc(L.tableMonthly)}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
   }
 
+  function cityTable(): string {
+    const rows = ds.cities
+      .map((c) => {
+        const rate = (value: number) => fmtHourly({ hourlyMin: value, hourlyMax: value });
+        const previous = c.previous ? `<p class="mwsrc">${c.previous.year} · ${esc(rate(c.previous.hourly))}</p>` : '';
+        return `<tr><td class="mwc"><a href="${esc(c.sourceUrl)}" rel="nofollow noopener" style="${LINK_ACCENT_STYLE}">${esc(c.name[locale])}</a></td><td class="mwc" style="text-align:right;white-space:nowrap">${esc(rate(c.hourly))}${previous}</td><td class="mwc" style="text-align:right"><time datetime="${esc(c.payableFrom)}">${esc(formatUpdatedDate(c.payableFrom, locale))}</time></td></tr>`;
+      })
+      .join('');
+    return `<div class="s-card" style="overflow-x:auto;padding:0;border-radius:14px"><table style="width:100%;border-collapse:collapse"><thead><tr><th class="mwd">${esc(L.hub.cityNameLabel)}</th><th class="mwd" style="text-align:right">${esc(L.tableHourly)}</th><th class="mwd" style="text-align:right">${esc(L.hub.cityFromLabel)}</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+
   const transition = TICINO_TRANSITION[locale];
   const transitionSection = page.kind !== 'canton' || page.canton === 'ti'
     ? `<section class="s-KZc0LQ">
@@ -781,7 +816,7 @@ function renderPage(opts: {
     description = L.hub.description(year);
     eyebrow = L.hub.eyebrow;
     h1 = L.hub.h1(year);
-    lede = L.hub.lede(fmtHourly(ge), year);
+    lede = L.hub.lede(cantons.map((c) => `${c.name[locale]} ${fmtHourly(c)}`).join(', '), year);
     faqs = L.hubFaqs(ge.name[locale], fmtHourly(ge), year);
     statTilesHtml = renderStatGrid([
       { label: L.hub.statHighestLabel, value: fmtHourly(ge), tone: 'accent' },
@@ -799,6 +834,11 @@ function renderPage(opts: {
       <section class="s-KZc0LQ">
         <h2 style="${H2_STYLE}">${esc(L.hub.tableTitle(year))}</h2>
         ${cantonTable()}
+      </section>
+      <section class="s-KZc0LQ">
+        <h2 style="${H2_STYLE}">${esc(L.hub.cityTitle(year))}</h2>
+        <p style="${BODY_STYLE};max-width:820px">${esc(L.hub.cityIntro)}</p>
+        ${cityTable()}
       </section>
       <section class="s-KZc0LQ">
         <h2 style="${H2_STYLE}">${esc(L.hub.cclTitle)}</h2>

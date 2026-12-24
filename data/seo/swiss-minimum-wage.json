@@ -1,12 +1,12 @@
 {
   "meta": {
-    "description": "Salari minimi vincolanti in Svizzera per i frontalieri: salari minimi legali cantonali (GE, BS, JU, NE, TI) e minimi dei principali contratti collettivi (edilizia, ristorazione, pulizie, personale interinale).",
-    "source": "Fonti ufficiali cantonali (leggi sul salario minimo di GE, BS, JU, NE, TI) e contratti collettivi nazionali/regionali (CNM edilizia, L-GAV ristorazione, GAV pulizia, GAV prestito di personale). Stima mensile = salario orario × 42 h/settimana × 52 / 12.",
+    "description": "Salari minimi vincolanti in Svizzera per i frontalieri: salari minimi legali cantonali (GE, BS, JU, NE, TI) e comunali (Lucerna, Zurigo, Winterthur) e minimi dei principali contratti collettivi (edilizia, ristorazione, pulizie, personale interinale).",
+    "source": "Fonti ufficiali cantonali (leggi sul salario minimo di GE, BS, JU, NE, TI) e contratti collettivi nazionali/regionali (CNM edilizia, L-GAV ristorazione, CCL pulizie Ticino, GAV prestito di personale). Stima mensile = salario orario × 42 h/settimana × 52 / 12.",
     "refreshScript": "scripts/update-minimum-wage-dataset.mjs",
     "refreshCadence": "annual",
     "year": 2027,
     "monthlyFactor": 182,
-    "generatedAt": "2026-12-21"
+    "generatedAt": "2026-12-24"
   },
   "cantons": [
     {
@@ -103,10 +103,10 @@
       "source": "République et Canton du Jura — Service des arts et métiers et du travail",
       "sourceUrl": "https://www.jura.ch/fr/Autorites/Administration/DES/Economie-et-Emploi-SEE/Conditions-de-travail/Conditions-de-travail/Salaires-minimaux.html",
       "note": {
-        "it": "Uno dei primi cantoni ad adottare un salario minimo legale, indicizzato annualmente.",
-        "en": "One of the first cantons to adopt a statutory minimum wage, indexed annually.",
-        "de": "Einer der ersten Kantone mit gesetzlichem Mindestlohn, jährlich indexiert.",
-        "fr": "L’un des premiers cantons à adopter un salaire minimum légal, indexé annuellement."
+        "it": "Uno dei primi cantoni ad adottare un salario minimo legale. Il Governo cantonale può adeguarlo al costo della vita e al mercato del lavoro; l’importo attuale vale dal 1° luglio 2024. Non si applica ai rami con un CCL di obbligatorietà generale che fissa un minimo.",
+        "en": "One of the first cantons to adopt a statutory minimum wage. The cantonal government may adjust it to the cost of living and the labour market; the current rate applies since 1 July 2024. It does not apply to branches with a generally binding collective agreement that sets a minimum.",
+        "de": "Einer der ersten Kantone mit gesetzlichem Mindestlohn. Die Kantonsregierung kann ihn an Lebenskosten und Arbeitsmarkt anpassen; der heutige Ansatz gilt seit dem 1. Juli 2024. Er gilt nicht für Branchen mit allgemeinverbindlichem GAV, der einen Mindestlohn festlegt.",
+        "fr": "L’un des premiers cantons à adopter un salaire minimum légal. Le Gouvernement cantonal peut l’adapter au coût de la vie et au marché du travail; le montant actuel s’applique depuis le 1er juillet 2024. Il ne vaut pas pour les branches soumises à une CCT étendue prévoyant un salaire minimum."
       },
       "year": 2027,
       "monthlyMin": 3895,
@@ -185,6 +185,57 @@
       "monthlyMax": 3822
     }
   ],
+  "cities": [
+    {
+      "id": "luzern",
+      "name": {
+        "it": "Lucerna (città)",
+        "en": "Lucerne (city)",
+        "de": "Stadt Luzern",
+        "fr": "Ville de Lucerne"
+      },
+      "hourly": 23,
+      "previous": {
+        "year": 2026,
+        "hourly": 22.75
+      },
+      "inForce": "2026-01-01",
+      "payableFrom": "2026-01-01",
+      "source": "Stadt Luzern — Mindestlohn",
+      "sourceUrl": "https://www.stadtluzern.ch/projekte/finanzen/80830",
+      "year": 2027
+    },
+    {
+      "id": "zuerich",
+      "name": {
+        "it": "Zurigo (città)",
+        "en": "Zurich (city)",
+        "de": "Stadt Zürich",
+        "fr": "Ville de Zurich"
+      },
+      "hourly": 23.9,
+      "inForce": "2027-01-01",
+      "payableFrom": "2028-01-01",
+      "source": "Stadt Zürich — Mindestlohn",
+      "sourceUrl": "https://www.stadt-zuerich.ch/de/lebenslagen/unterstuetzung-und-beratung/finanzielle-unterstuetzung/mindestlohn.html",
+      "year": 2027
+    },
+    {
+      "id": "winterthur",
+      "name": {
+        "it": "Winterthur (città)",
+        "en": "Winterthur (city)",
+        "de": "Stadt Winterthur",
+        "fr": "Ville de Winterthour"
+      },
+      "hourly": 24.7,
+      "inForce": "2027-01-01",
+      "payableFrom": "2028-01-01",
+      "source": "Stadt Winterthur — Mindestlohn",
+      "sourceUrl": "https://stadt.winterthur.ch/themen/arbeit-steuern-wirtschaft/arbeit-arbeitslosigkeit/mindestlohn-winterthur",
+      "year": 2027
+    }
+  ],
   "ccls": [
     {
       "referenceYear": 2026,
@@ -205,32 +256,52 @@
       "rows": [
         {
           "label": {
-            "it": "Manovale (classe C)",
-            "en": "Labourer (class C)",
-            "de": "Bauarbeiter (Klasse C)",
-            "fr": "Manœuvre (classe C)"
+            "it": "Senza conoscenze professionali (classe C)",
+            "en": "No trade knowledge (class C)",
+            "de": "Ohne Fachkenntnisse (Klasse C)",
+            "fr": "Sans connaissances professionnelles (classe C)"
           },
           "amount": "4’747",
           "unit": "month"
         },
         {
           "label": {
-            "it": "Con formazione (classe Q/A)",
-            "en": "Skilled (class Q/A)",
-            "de": "Gelernt (Klasse Q/A)",
-            "fr": "Qualifié (classe Q/A)"
+            "it": "Con conoscenze professionali (classe B)",
+            "en": "With trade knowledge (class B)",
+            "de": "Mit Fachkenntnissen (Klasse B)",
+            "fr": "Avec connaissances professionnelles (classe B)"
           },
-          "amount": "5’187",
+          "amount": "5’184",
+          "unit": "month"
+        },
+        {
+          "label": {
+            "it": "Lavoratore edile specializzato (classe A)",
+            "en": "Construction specialist (class A)",
+            "de": "Bau-Facharbeiter (Klasse A)",
+            "fr": "Ouvrier qualifié de la construction (classe A)"
+          },
+          "amount": "5’621",
+          "unit": "month"
+        },
+        {
+          "label": {
+            "it": "Specializzato con tirocinio (classe Q)",
+            "en": "Apprenticed specialist (class Q)",
+            "de": "Gelernter Bau-Facharbeiter (Klasse Q)",
+            "fr": "Ouvrier qualifié avec apprentissage (classe Q)"
+          },
+          "amount": "5’830",
           "unit": "month"
         }
       ],
-      "source": "Società Svizzera Impresari Costruttori (SSIC/SBV) — CNM edilizia",
-      "sourceUrl": "https://www.baumeister.ch/it/cnm",
+      "source": "Contratto nazionale mantello per l’edilizia (CNM/LMV), registro gav-service",
+      "sourceUrl": "https://www.gav-service.ch/gav/100001/version/26/vertrag/14436",
       "note": {
-        "it": "I minimi variano per zona salariale e classe professionale; è previsto un 13° salario. Cifre lorde mensili indicative del ramo.",
-        "en": "Minimums vary by wage zone and job class; a 13th salary applies. Indicative gross monthly figures for the sector.",
-        "de": "Die Mindestlöhne variieren nach Lohnzone und Berufsklasse; ein 13. Monatslohn gilt. Indikative Brutto-Monatswerte der Branche.",
-        "fr": "Les minimums varient selon la zone salariale et la classe professionnelle ; un 13e salaire s’applique. Montants mensuels bruts indicatifs de la branche."
+        "it": "Minimi mensili dal 1° gennaio 2026 della zona salariale «verde», che per il genio civile e l’edilizia principale comprende il Ticino; in altre zone sono più alti. Si aggiunge la 13a mensilità.",
+        "en": "Monthly minimums from 1 January 2026 for the “green” wage zone, which includes Ticino for main construction work; other zones are higher. A 13th salary is added.",
+        "de": "Monatsminima ab 1. Januar 2026 der Lohnzone «grün», zu der das Tessin im Hoch- und Tiefbau gehört; andere Zonen liegen höher. Dazu kommt der 13. Monatslohn.",
+        "fr": "Minimums mensuels dès le 1er janvier 2026 de la zone «verte», qui comprend le Tessin pour le gros œuvre; les autres zones sont plus élevées. Un 13e salaire s’ajoute."
       }
     },
     {
@@ -303,47 +374,68 @@
         "de": "Reinigungsbranche",
         "fr": "Secteur du nettoyage"
       },
-      "cclName": "Contratto collettivo per il settore della pulizia (GAV Reinigung)",
+      "cclName": "CCL per il personale delle imprese di pulizia e facility services del Cantone Ticino",
       "scope": {
-        "it": "Regionale (Svizzera tedesca / romanda), di obbligatorietà generale",
-        "en": "Regional (German-/French-speaking Switzerland), universally applicable",
-        "de": "Regional (Deutsch-/Westschweiz), allgemeinverbindlich",
-        "fr": "Régional (Suisse alémanique/romande), force obligatoire"
+        "it": "Canton Ticino, di obbligatorietà generale fino al 30 giugno 2027",
+        "en": "Canton of Ticino, generally binding until 30 June 2027",
+        "de": "Kanton Tessin, allgemeinverbindlich bis 30. Juni 2027",
+        "fr": "Canton du Tessin, force obligatoire jusqu’au 30 juin 2027"
       },
       "rows": [
         {
           "label": {
-            "it": "Personale non qualificato",
-            "en": "Unqualified staff",
-            "de": "Ungelerntes Personal",
-            "fr": "Personnel non qualifié"
+            "it": "Pulizie ordinarie I",
+            "en": "Routine cleaning I",
+            "de": "Unterhaltsreinigung I",
+            "fr": "Nettoyage courant I"
           },
-          "amount": "20–24",
+          "amount": "18.50",
           "unit": "hour"
         },
         {
           "label": {
-            "it": "Con AFC (pulizia)",
-            "en": "With federal VET diploma (cleaning)",
-            "de": "Mit EFZ (Gebäudereinigung)",
-            "fr": "Avec CFC (nettoyage)"
+            "it": "Pulizie ordinarie II (con formazione)",
+            "en": "Routine cleaning II (trained)",
+            "de": "Unterhaltsreinigung II (mit Ausbildung)",
+            "fr": "Nettoyage courant II (avec formation)"
           },
-          "amount": "25.80",
+          "amount": "19.00",
+          "unit": "hour"
+        },
+        {
+          "label": {
+            "it": "Con certificato CFP (2 anni)",
+            "en": "With two-year VET certificate",
+            "de": "Mit EBA (2 Jahre)",
+            "fr": "Avec AFP (2 ans)"
+          },
+          "amount": "20.00",
+          "unit": "hour"
+        },
+        {
+          "label": {
+            "it": "Con attestato AFC (3 anni)",
+            "en": "With federal VET diploma (3 years)",
+            "de": "Mit EFZ (3 Jahre)",
+            "fr": "Avec CFC (3 ans)"
+          },
+          "amount": "21.20",
           "unit": "hour"
         }
       ],
-      "source": "Contratto collettivo di lavoro per il settore della pulizia (Allpura / sindacati)",
-      "sourceUrl": "https://www.allpura.ch/",
+      "source": "CCL pulizie e facility services Ticino, registro service-cct",
+      "sourceUrl": "https://service-cct.ch/gav/918501/version/7/vertrag/12415",
       "note": {
-        "it": "Il minimo orario del personale non qualificato dipende dalla regione. Dove esiste un minimo cantonale, verifica quale tariffa si applica e le eccezioni o norme transitorie locali.",
-        "en": "The unqualified hourly minimum depends on the region. Where there is a cantonal minimum, check the applicable rate and any local exceptions or transitional rules.",
-        "de": "Der Stundenmindestlohn für Ungelernte hängt von der Region ab. In Kantonen mit gesetzlichem Mindestlohn sind der anwendbare Ansatz und die örtlichen Ausnahmen oder Übergangsregeln zu prüfen.",
-        "fr": "Le minimum horaire du personnel non qualifié dépend de la région. En présence d’un minimum cantonal, il faut vérifier le taux applicable et les exceptions ou dispositions transitoires locales."
+        "it": "Tabella dal 1° gennaio 2026, senza indennità di vacanze, festivi e 13a. Nella Svizzera tedesca vale un altro contratto, con minimi diversi. Alcune categorie ticinesi stanno sotto il salario minimo cantonale: per sapere quale importo si applica valgono le regole della LSM, comprese quelle transitorie.",
+        "en": "Table from 1 January 2026, excluding holiday, public-holiday and 13th-salary supplements. German-speaking Switzerland has a different agreement with different minimums. Some Ticino categories are below the cantonal minimum wage: the cantonal act, including its transitional rules, decides which amount applies.",
+        "de": "Tabelle ab 1. Januar 2026, ohne Ferien-, Feiertags- und 13.-Monatslohn-Zuschläge. In der Deutschschweiz gilt ein anderer Vertrag mit anderen Mindestlöhnen. Einige Tessiner Kategorien liegen unter dem kantonalen Mindestlohn: Welcher Betrag gilt, richtet sich nach dem kantonalen Gesetz samt Übergangsregeln.",
+        "fr": "Grille dès le 1er janvier 2026, sans les suppléments pour vacances, jours fériés et 13e salaire. La Suisse alémanique a une autre convention avec d’autres minimums. Certaines catégories tessinoises sont sous le salaire minimum cantonal: la loi cantonale, dispositions transitoires comprises, détermine le montant applicable."
       }
     },
     {
-      "referenceYear": 2026,
+      "referenceYear": 2027,
       "id": "interinali",
+      "previousYear": 2026,
       "sector": {
         "it": "Personale interinale (prestito di personale)",
         "en": "Temporary agency work (staff leasing)",
@@ -360,32 +452,78 @@
       "rows": [
         {
           "label": {
-            "it": "Non qualificato",
-            "en": "Unskilled",
-            "de": "Ungelernt",
-            "fr": "Non qualifié"
+            "it": "Non qualificato, Ticino",
+            "en": "Unskilled, Ticino",
+            "de": "Ungelernt, Tessin",
+            "fr": "Non qualifié, Tessin"
           },
-          "amount": "21.22–22.39",
+          "amount": "19.39",
+          "previousAmount": "18.92",
           "unit": "hour"
         },
         {
           "label": {
-            "it": "Qualificato",
-            "en": "Skilled",
-            "de": "Gelernt",
-            "fr": "Qualifié"
+            "it": "Qualificato, Ticino",
+            "en": "Skilled, Ticino",
+            "de": "Gelernt, Tessin",
+            "fr": "Qualifié, Tessin"
           },
-          "amount": "25.86–27.62",
+          "amount": "24.18",
+          "previousAmount": "24.03",
+          "unit": "hour"
+        },
+        {
+          "label": {
+            "it": "Non qualificato, zona normale",
+            "en": "Unskilled, standard areas",
+            "de": "Ungelernt, Normallohngebiet",
+            "fr": "Non qualifié, région normale"
+          },
+          "amount": "21.35",
+          "previousAmount": "21.22",
+          "unit": "hour"
+        },
+        {
+          "label": {
+            "it": "Qualificato, zona normale",
+            "en": "Skilled, standard areas",
+            "de": "Gelernt, Normallohngebiet",
+            "fr": "Qualifié, région normale"
+          },
+          "amount": "26.02",
+          "previousAmount": "25.86",
+          "unit": "hour"
+        },
+        {
+          "label": {
+            "it": "Non qualificato, zona ad alto salario",
+            "en": "Unskilled, high-wage areas",
+            "de": "Ungelernt, Hochlohngebiet",
+            "fr": "Non qualifié, région à hauts salaires"
+          },
+          "amount": "22.53",
+          "previousAmount": "22.39",
+          "unit": "hour"
+        },
+        {
+          "label": {
+            "it": "Qualificato, zona ad alto salario",
+            "en": "Skilled, high-wage areas",
+            "de": "Gelernt, Hochlohngebiet",
+            "fr": "Qualifié, région à hauts salaires"
+          },
+          "amount": "27.78",
+          "previousAmount": "27.62",
           "unit": "hour"
         }
       ],
-      "source": "swissstaffing — GAV Personalverleih (prestito di personale)",
-      "sourceUrl": "https://www.gavdienstleistung.ch/",
+      "source": "swissstaffing — Merkblatt Mindestlöhne GAVP 2027",
+      "sourceUrl": "https://www.swissstaffing.ch/docs/de/Rechtsdienst/merkblaetter/20261105_Merkblatt_MIndestlohn_2027_D.pdf",
       "note": {
-        "it": "Il minimo dell’agenzia interinale segue una cascata: se il CCL dell’azienda utilizzatrice prevede un minimo più alto, si applica quello. Molti frontalieri iniziano con contratti interinali.",
-        "en": "The agency minimum follows a cascade: if the client company’s own CCL sets a higher floor, that one applies. Many cross-border workers start on temporary agency contracts.",
-        "de": "Der Verleih-Mindestlohn folgt einer Kaskade: Setzt der GAV des Einsatzbetriebs einen höheren Lohn, gilt dieser. Viele Grenzgänger beginnen mit Temporärverträgen.",
-        "fr": "Le minimum de l’agence suit une cascade : si la CCT de l’entreprise locataire fixe un plancher plus élevé, c’est celui-ci qui s’applique. Beaucoup de frontaliers débutent en intérim."
+        "it": "Salario orario di base, senza vacanze, festivi e 13a. I minimi 2027 valgono solo da quando il Consiglio federale li dichiara di obbligatorietà generale; fino ad allora restano quelli 2026. Se per l’azienda utilizzatrice vale un contratto collettivo di obbligatorietà generale, contano i suoi salari.",
+        "en": "Base hourly wage, excluding holiday, public-holiday and 13th-salary supplements. The 2027 minimums apply only once the Federal Council declares them generally binding; until then the 2026 ones remain. Where a generally binding agreement covers the client company, its wage rules count.",
+        "de": "Basisstundenlohn ohne Ferien, Feiertage und 13. Monatslohn. Die Mindestlöhne 2027 gelten erst ab der Allgemeinverbindlicherklärung durch den Bundesrat; bis dahin bleiben jene von 2026. Gilt für den Einsatzbetrieb ein allgemeinverbindlicher GAV, zählen dessen Lohnregeln.",
+        "fr": "Salaire horaire de base, sans vacances, jours fériés ni 13e salaire. Les minimums 2027 ne s’appliquent qu’après leur extension par le Conseil fédéral; d’ici là ceux de 2026 restent valables. Si une CCT étendue couvre l’entreprise locataire, ses règles salariales comptent."
       }
     }
   ]

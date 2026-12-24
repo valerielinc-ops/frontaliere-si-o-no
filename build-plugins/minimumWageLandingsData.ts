@@ -109,6 +109,19 @@ export function isMinWageLandingPath(pathname: string): boolean {
 
 export type CclUnit = 'month' | 'hour';
 
+/** Municipal minimum wage; `payableFrom` is when employers have to pay it. */
+export interface CityMinWage {
+  readonly id: 'luzern' | 'zuerich' | 'winterthur';
+  readonly name: Record<MinWageLocale, string>;
+  readonly hourly: number;
+  readonly year: number;
+  readonly previous?: { readonly year: number; readonly hourly: number };
+  readonly inForce: string;
+  readonly payableFrom: string;
+  readonly source: string;
+  readonly sourceUrl: string;
+}
+
 export interface CantonMinWage {
   readonly id: CantonId;
   readonly code: string;
@@ -160,5 +173,6 @@ export interface MinWageDataset {
     readonly generatedAt: string;
   };
   readonly cantons: readonly CantonMinWage[];
+  readonly cities: readonly CityMinWage[];
   readonly ccls: readonly CclMinWage[];
 }
