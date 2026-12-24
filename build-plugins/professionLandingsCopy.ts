@@ -301,7 +301,7 @@ const IT_PROFESSION_STRINGS: Record<ProfessionId, ProfessionStrings> = {
     roleSummary:
       'L\'equivalente svizzero dell\'OSS è l\'operatore sociosanitario AFC (FaGe nella Svizzera tedesca); il riconoscimento del titolo italiano passa dalla CRS. Case per anziani, EOC e spitex ticinesi assumono con continuità, con salari regolati da CCL EOC e ROCA.',
     requisiti:
-      'Qualifica OSS italiana (corso ≥1000 ore), riconoscimento CRS verso l\'AFC di operatore sociosanitario; per molte case per anziani basta il titolo italiano con esperienza documentata.',
+      'Qualifica OSS italiana e riconoscimento CRS, il cui esito dipende dal confronto tra le formazioni. Senza riconoscimento si può essere assunti in funzioni ausiliarie, con la relativa retribuzione.',
     typicalTasks:
       'Cure di base e igiene, mobilizzazione, rilevazione dei parametri vitali, supporto nelle attività quotidiane, documentazione delle cure, collaborazione con il personale infermieristico.',
   },
@@ -546,7 +546,7 @@ const EN_PROFESSION_STRINGS: Record<ProfessionId, ProfessionStrings> = {
     roleSummary:
       'The Swiss equivalent is the healthcare assistant AFC (FaGe): foreign title recognition goes through the SRC. Nursing homes, EOC and Spitex hire steadily, with pay set by EOC and ROCA collective agreements.',
     requisiti:
-      'Healthcare assistant qualification (≥1000 hours), SRC recognition toward the Swiss AFC; many nursing homes accept the foreign title with documented experience.',
+      'Italian OSS qualification and Swiss Red Cross recognition, whose outcome depends on how the training compares. Without recognition you can be hired as an auxiliary, at auxiliary pay.',
     typicalTasks:
       'Basic care and hygiene, mobilisation, vital-signs monitoring, support with daily activities, care documentation, collaboration with nursing staff.',
   },
@@ -789,7 +789,7 @@ const DE_PROFESSION_STRINGS: Record<ProfessionId, ProfessionStrings> = {
     roleSummary:
       'Das Schweizer Pendant zum italienischen OSS ist die Fachperson Gesundheit EFZ: die Titelanerkennung läuft über das SRK. Alters- und Pflegeheime, EOC und Spitex stellen laufend ein; die Löhne regeln GAV EOC und ROCA.',
     requisiti:
-      'OSS-Qualifikation (≥1000 Stunden), SRK-Anerkennung Richtung FaGe EFZ; viele Heime akzeptieren den ausländischen Titel mit belegter Erfahrung.',
+      'Italienische OSS-Qualifikation und SRK-Anerkennung, deren Ergebnis vom Vergleich der Ausbildungen abhängt. Ohne Anerkennung ist eine Anstellung als Hilfskraft zu deren Lohn möglich.',
     typicalTasks:
       'Grundpflege und Hygiene, Mobilisation, Vitalzeichenkontrolle, Unterstützung im Alltag, Pflegedokumentation, Zusammenarbeit mit dem Pflegefachpersonal.',
   },
@@ -1032,7 +1032,7 @@ const FR_PROFESSION_STRINGS: Record<ProfessionId, ProfessionStrings> = {
     roleSummary:
       'L\'équivalent suisse de l\'OSS italien est l\'assistant en soins et santé communautaire CFC: la reconnaissance du titre passe par la CRS. EMS, EOC et Spitex recrutent en continu, avec des salaires régis par les CCT EOC et ROCA.',
     requisiti:
-      'Qualification OSS (≥1000 heures), reconnaissance CRS vers le CFC d\'ASSC; beaucoup d\'EMS acceptent le titre étranger avec expérience documentée.',
+      'Qualification OSS italienne et reconnaissance CRS, dont le résultat dépend de la comparaison des formations. Sans reconnaissance, un engagement comme auxiliaire, au salaire correspondant, reste possible.',
     typicalTasks:
       'Soins de base et hygiène, mobilisation, contrôle des signes vitaux, aide aux activités quotidiennes, documentation des soins, collaboration avec le personnel infirmier.',
   },
