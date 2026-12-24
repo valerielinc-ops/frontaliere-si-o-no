@@ -1,7 +1,7 @@
 {
   "crawlerKey": "tschuggen",
-  "assembledAt": "2026-12-23T23:15:13.925Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T11:13:21.758Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "tschuggen-56a9c7f49cb6",
@@ -34,7 +34,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1109/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:15:06.748Z",
+      "crawledAt": "2026-12-24T11:13:07.396Z",
       "addressLocality": "Arosa",
       "postalCode": "7050",
       "addressCountry": "CH",
@@ -101,7 +101,7 @@
       },
       "streetAddress": "Tschuggentorweg 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-04T23:15:06.748Z",
+      "validThrough": "2027-02-04T11:13:07.396Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -135,7 +135,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1409/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:15:06.000Z",
+      "crawledAt": "2026-12-24T11:13:06.659Z",
       "addressLocality": "St. Moritz",
       "postalCode": "7500",
       "addressCountry": "CH",
@@ -173,23 +173,23 @@
         ]
       },
       "firstSeenAt": "2026-11-18T21:19:57.858Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 58000,
+      "salaryMax": 86500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 58000,
+          "maxValue": 86500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "GR",
       "streetAddress": "St. Moritz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T23:15:06.000Z",
+      "validThrough": "2027-02-17T11:13:06.659Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -223,7 +223,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1406/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:15:05.284Z",
+      "crawledAt": "2026-12-24T11:13:05.958Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -264,23 +264,23 @@
         ]
       },
       "firstSeenAt": "2026-11-19T21:40:50.415Z",
-      "salaryMin": 53500,
-      "salaryMax": 67000,
+      "salaryMin": 55000,
+      "salaryMax": 68500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 53500,
-          "maxValue": 67000,
+          "minValue": 55000,
+          "maxValue": 68500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T23:15:05.284Z",
+      "validThrough": "2027-02-18T11:13:05.958Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -314,7 +314,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1407/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:15:04.555Z",
+      "crawledAt": "2026-12-24T11:13:05.253Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -352,23 +352,23 @@
         "housekeeping-attendant-m-w-d-tschuggen-ch"
       ],
       "firstSeenAt": "2026-11-19T21:40:49.739Z",
-      "salaryMin": 53500,
-      "salaryMax": 67000,
+      "salaryMin": 55000,
+      "salaryMax": 68500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 53500,
-          "maxValue": 67000,
+          "minValue": 55000,
+          "maxValue": 68500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T23:15:04.555Z",
+      "validThrough": "2027-02-18T11:13:05.253Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -402,7 +402,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1405/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:15:03.825Z",
+      "crawledAt": "2026-12-24T11:13:04.519Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -438,23 +438,23 @@
         ]
       },
       "firstSeenAt": "2026-11-23T21:22:34.647Z",
-      "salaryMin": 72000,
-      "salaryMax": 90500,
+      "salaryMin": 68500,
+      "salaryMax": 85500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72000,
-          "maxValue": 90500,
+          "minValue": 68500,
+          "maxValue": 85500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T23:15:03.825Z",
+      "validThrough": "2027-02-22T11:13:04.519Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -463,7 +463,7 @@
       "slugByLocale": {
         "it": "dipendente-dell-ufficio-in-occupazione-stagionale-m-f-d-tschuggen-collection-ascona",
         "en": "office-employee-in-in-seasonal-employment-m-f-d-tschuggen-collection-ascona",
-        "de": "officemitarbeiter-in-in-saisonanstellung-m-w-d-tschuggen-ch",
+        "de": "officemitarbeiter-in-in-saisonanstellung-m-w-d-tschuggen-collection-ascona",
         "fr": "employe-de-bureau-in-en-emploi-saisonnier-h-f-d-tschuggen-collection-ascona"
       },
       "company": "Tschuggen Collection",
@@ -488,7 +488,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1410/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:15:03.107Z",
+      "crawledAt": "2026-12-24T11:13:03.804Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -522,7 +522,7 @@
           "officemitarbeiter-in-in-saisonanstellung-m-w-d-tschuggen-ch"
         ],
         "de": [
-          "officemitarbeiter-in-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
+          "officemitarbeiter-in-in-saisonanstellung-m-w-d-tschuggen-ch"
         ],
         "fr": [
           "officemitarbeiter-in-in-saisonanstellung-m-w-d-tschuggen-collection-ascona",
@@ -530,23 +530,23 @@
         ]
       },
       "firstSeenAt": "2026-11-23T21:22:33.775Z",
-      "salaryMin": 53500,
-      "salaryMax": 67000,
+      "salaryMin": 55000,
+      "salaryMax": 68500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 53500,
-          "maxValue": 67000,
+          "minValue": 55000,
+          "maxValue": 68500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T23:15:03.107Z",
+      "validThrough": "2027-02-22T11:13:03.804Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -580,7 +580,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1408/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:15:02.367Z",
+      "crawledAt": "2026-12-24T11:13:03.074Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -615,23 +615,23 @@
         ]
       },
       "firstSeenAt": "2026-11-23T21:22:32.919Z",
-      "salaryMin": 53500,
-      "salaryMax": 67000,
+      "salaryMin": 55000,
+      "salaryMax": 68500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 53500,
-          "maxValue": 67000,
+          "minValue": 55000,
+          "maxValue": 68500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T23:15:02.367Z",
+      "validThrough": "2027-02-22T11:13:03.074Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -665,7 +665,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1413/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:15:01.597Z",
+      "crawledAt": "2026-12-24T11:13:02.353Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -700,23 +700,23 @@
         ]
       },
       "firstSeenAt": "2026-11-25T21:19:39.658Z",
-      "salaryMin": 53500,
-      "salaryMax": 67000,
+      "salaryMin": 55000,
+      "salaryMax": 68500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 53500,
-          "maxValue": 67000,
+          "minValue": 55000,
+          "maxValue": 68500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T23:15:01.597Z",
+      "validThrough": "2027-02-24T11:13:02.353Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -750,7 +750,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1414/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:15:00.852Z",
+      "crawledAt": "2026-12-24T11:13:01.643Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -785,23 +785,23 @@
         ]
       },
       "firstSeenAt": "2026-11-25T21:19:38.777Z",
-      "salaryMin": 53500,
-      "salaryMax": 67000,
+      "salaryMin": 55000,
+      "salaryMax": 68500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 53500,
-          "maxValue": 67000,
+          "minValue": 55000,
+          "maxValue": 68500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T23:15:00.852Z",
+      "validThrough": "2027-02-24T11:13:01.643Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -835,7 +835,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1415/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:15:00.145Z",
+      "crawledAt": "2026-12-24T11:13:00.955Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -870,23 +870,23 @@
         ]
       },
       "firstSeenAt": "2026-11-25T21:19:37.827Z",
-      "salaryMin": 53500,
-      "salaryMax": 67000,
+      "salaryMin": 55000,
+      "salaryMax": 68500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 53500,
-          "maxValue": 67000,
+          "minValue": 55000,
+          "maxValue": 68500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T23:15:00.145Z",
+      "validThrough": "2027-02-24T11:13:00.955Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -920,7 +920,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1404/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:59.393Z",
+      "crawledAt": "2026-12-24T11:13:00.233Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -965,7 +965,7 @@
       ],
       "firstSeenAt": "2026-11-27T21:33:11.803Z",
       "salaryMin": 39600,
-      "salaryMax": 60000,
+      "salaryMax": 59600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -973,14 +973,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 39600,
-          "maxValue": 60000,
+          "maxValue": 59600,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T23:14:59.393Z",
+      "validThrough": "2027-02-26T11:13:00.233Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1014,7 +1014,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1418/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:58.663Z",
+      "crawledAt": "2026-12-24T11:12:59.480Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -1055,23 +1055,23 @@
         "techniker-in-saisonanstellung-m-w-d-tschuggen-collection-ascona"
       ],
       "firstSeenAt": "2026-12-02T14:56:35.153Z",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 88000,
+          "minValue": 56000,
+          "maxValue": 82000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T23:14:58.663Z",
+      "validThrough": "2027-03-03T11:12:59.480Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1105,7 +1105,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1419/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:57.918Z",
+      "crawledAt": "2026-12-24T11:12:58.991Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -1140,23 +1140,23 @@
         ]
       },
       "firstSeenAt": "2026-12-02T14:56:34.148Z",
-      "salaryMin": 53500,
-      "salaryMax": 67000,
+      "salaryMin": 55000,
+      "salaryMax": 68500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 53500,
-          "maxValue": 67000,
+          "minValue": 55000,
+          "maxValue": 68500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T23:14:57.918Z",
+      "validThrough": "2027-03-03T11:12:58.991Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1190,7 +1190,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1420/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:57.166Z",
+      "crawledAt": "2026-12-24T11:12:58.514Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -1228,23 +1228,23 @@
         "restaurant-manager-m-w-d-tschuggen-ch"
       ],
       "firstSeenAt": "2026-12-07T21:31:58.349Z",
-      "salaryMin": 72000,
-      "salaryMax": 90500,
+      "salaryMin": 55000,
+      "salaryMax": 68500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72000,
-          "maxValue": 90500,
+          "minValue": 55000,
+          "maxValue": 68500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T23:14:57.166Z",
+      "validThrough": "2027-03-08T11:12:58.514Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1278,7 +1278,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1423/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:56.402Z",
+      "crawledAt": "2026-12-24T11:12:57.795Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -1313,23 +1313,23 @@
         ]
       },
       "firstSeenAt": "2026-12-08T21:26:33.164Z",
-      "salaryMin": 53500,
-      "salaryMax": 67000,
+      "salaryMin": 55000,
+      "salaryMax": 68500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 53500,
-          "maxValue": 67000,
+          "minValue": 55000,
+          "maxValue": 68500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T23:14:56.402Z",
+      "validThrough": "2027-03-09T11:12:57.795Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1363,7 +1363,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1425/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:55.640Z",
+      "crawledAt": "2026-12-24T11:12:57.072Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -1425,23 +1425,23 @@
         ]
       },
       "firstSeenAt": "2026-12-15T09:12:52.356Z",
-      "salaryMin": 53500,
-      "salaryMax": 67000,
+      "salaryMin": 55000,
+      "salaryMax": 68500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 53500,
-          "maxValue": 67000,
+          "minValue": 55000,
+          "maxValue": 68500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:14:55.640Z",
+      "validThrough": "2027-03-15T11:12:57.072Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1475,7 +1475,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1402/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:54.484Z",
+      "crawledAt": "2026-12-24T11:12:56.057Z",
       "addressLocality": "Arosa",
       "postalCode": "7050",
       "addressCountry": "CH",
@@ -1510,16 +1510,16 @@
         ]
       },
       "firstSeenAt": "2026-11-11T09:41:27.675Z",
-      "salaryMin": 62000,
-      "salaryMax": 78000,
+      "salaryMin": 63500,
+      "salaryMax": 79000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 78000,
+          "minValue": 63500,
+          "maxValue": 79000,
           "unitText": "YEAR"
         }
       },
@@ -1540,7 +1540,7 @@
       },
       "streetAddress": "Tschuggentorweg 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-09T23:14:54.484Z",
+      "validThrough": "2027-02-09T11:12:56.057Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1574,7 +1574,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1427/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:53.702Z",
+      "crawledAt": "2026-12-24T11:12:55.358Z",
       "addressLocality": "Arosa",
       "postalCode": "7050",
       "addressCountry": "CH",
@@ -1640,16 +1640,16 @@
         ]
       },
       "firstSeenAt": "2026-12-15T09:12:49.977Z",
-      "salaryMin": 37200,
-      "salaryMax": 46800,
+      "salaryMin": 38100,
+      "salaryMax": 47400,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 37200,
-          "maxValue": 46800,
+          "minValue": 38100,
+          "maxValue": 47400,
           "unitText": "YEAR"
         }
       },
@@ -1670,7 +1670,7 @@
       },
       "streetAddress": "Tschuggentorweg 1",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T23:14:53.702Z",
+      "validThrough": "2027-03-15T11:12:55.358Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1704,7 +1704,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1428/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:52.984Z",
+      "crawledAt": "2026-12-24T11:12:54.638Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -1766,23 +1766,23 @@
         ]
       },
       "firstSeenAt": "2026-12-15T09:12:49.311Z",
-      "salaryMin": 72000,
-      "salaryMax": 90500,
+      "salaryMin": 55000,
+      "salaryMax": 68500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72000,
-          "maxValue": 90500,
+          "minValue": 55000,
+          "maxValue": 68500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:14:52.984Z",
+      "validThrough": "2027-03-15T11:12:54.638Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1816,7 +1816,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1431/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:52.242Z",
+      "crawledAt": "2026-12-24T11:12:53.874Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -1854,23 +1854,23 @@
         "chasseur-in-saisonanstellung-m-w-d-tschuggen-ch"
       ],
       "firstSeenAt": "2026-12-15T09:12:48.837Z",
-      "salaryMin": 53500,
-      "salaryMax": 67000,
+      "salaryMin": 55000,
+      "salaryMax": 68500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 53500,
-          "maxValue": 67000,
+          "minValue": 55000,
+          "maxValue": 68500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:14:52.242Z",
+      "validThrough": "2027-03-15T11:12:53.874Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1904,7 +1904,7 @@
       "url": "https://recruitingapp-2904.umantis.com/Vacancies/1430/Description/1",
       "source": "Tschuggen Collection Dedicated Parser (Umantis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:51.505Z",
+      "crawledAt": "2026-12-24T11:12:53.129Z",
       "addressLocality": "Ascona",
       "postalCode": "6612",
       "addressCountry": "CH",
@@ -1968,23 +1968,23 @@
         "sauveteur-h-f-d-tschuggen-collection-ascona"
       ],
       "firstSeenAt": "2026-12-15T09:12:48.127Z",
-      "salaryMin": 53500,
-      "salaryMax": 67000,
+      "salaryMin": 55000,
+      "salaryMax": 68500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 53500,
-          "maxValue": 67000,
+          "minValue": 55000,
+          "maxValue": 68500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "TI",
       "streetAddress": "Ascona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:14:51.505Z",
+      "validThrough": "2027-03-15T11:12:53.129Z",
       "validThroughSource": "last-observed-window"
     }
   ]

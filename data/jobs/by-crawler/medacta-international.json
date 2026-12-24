@@ -1,7 +1,7 @@
 {
   "crawlerKey": "medacta-international",
-  "assembledAt": "2026-12-23T23:15:16.599Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T11:13:19.877Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "medacta-105719",
@@ -66,16 +66,16 @@
         "manutentore-elettromeccanico-medacta-castel-san-pietro-rancate",
         "manutentore-elettromeccanico-medacta-international-sa-castel-san-pietro-rancate"
       ],
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 88000,
+          "minValue": 56000,
+          "maxValue": 82000,
           "unitText": "YEAR"
         }
       },
@@ -151,14 +151,14 @@
         "sql-bi-sviluppatore-analista-qlik-sense-ssrs-sql-server-medacta-international-sa-rancate-4vdlhh"
       ],
       "salaryMin": 49500,
-      "salaryMax": 75000,
+      "salaryMax": 74500,
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 49500,
-          "maxValue": 75000,
+          "maxValue": 74500,
           "unitText": "YEAR"
         }
       },
@@ -244,15 +244,15 @@
         "fraser-medacta-international-sa-castel-san-pietro",
         "fraiseur-medacta-international-sa-castel-san-pietro"
       ],
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 88000,
+          "minValue": 56000,
+          "maxValue": 82000,
           "unitText": "YEAR"
         }
       },
@@ -355,15 +355,15 @@
         "operateur-de-polissage-3-tours-medacta-international-sa-castel-san-pietro",
         "turner-medacta-international-sa-castel-san-pietro-rancate"
       ],
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 88000,
+          "minValue": 56000,
+          "maxValue": 82000,
           "unitText": "YEAR"
         }
       },

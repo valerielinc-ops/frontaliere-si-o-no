@@ -1,7 +1,7 @@
 {
   "crawlerKey": "selecta",
-  "assembledAt": "2026-12-23T23:14:56.591Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T11:13:04.499Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "selecta-6f7943b1ecf7",
@@ -34,7 +34,7 @@
       "url": "https://careers.selecta.ch/Job/4558",
       "source": "Selecta Dedicated Parser (eRecruiter)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:51.934Z",
+      "crawledAt": "2026-12-24T11:13:00.706Z",
       "addressLocality": "Kirchberg BE",
       "addressRegion": "BE",
       "streetAddress": "Kirchberg BE",
@@ -89,7 +89,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:14:51.934Z",
+      "validThrough": "2027-01-23T11:13:00.706Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -123,7 +123,7 @@
       "url": "https://careers.selecta.ch/Job/4557",
       "source": "Selecta Dedicated Parser (eRecruiter)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:51.835Z",
+      "crawledAt": "2026-12-24T11:12:59.986Z",
       "addressLocality": "Kirchberg BE",
       "addressRegion": "BE",
       "streetAddress": "Kirchberg BE",
@@ -178,7 +178,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:14:51.835Z",
+      "validThrough": "2027-01-23T11:12:59.986Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -212,7 +212,7 @@
       "url": "https://careers.selecta.ch/Job/4610",
       "source": "Selecta Dedicated Parser (eRecruiter)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:51.786Z",
+      "crawledAt": "2026-12-24T11:12:59.350Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "streetAddress": "Sursee",
@@ -257,21 +257,21 @@
         ]
       },
       "firstSeenAt": "2026-07-04T11:56:46.235Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 76000,
+      "salaryMax": 122500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 76000,
+          "maxValue": 122500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:14:51.786Z",
+      "validThrough": "2027-01-23T11:12:59.350Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -305,7 +305,7 @@
       "url": "https://careers.selecta.ch/Job/4626",
       "source": "Selecta Dedicated Parser (eRecruiter)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:50.922Z",
+      "crawledAt": "2026-12-24T11:12:58.659Z",
       "addressLocality": "Tessin",
       "addressRegion": "TI",
       "streetAddress": "Tessin",
@@ -353,21 +353,21 @@
         ]
       },
       "firstSeenAt": "2026-08-17T10:09:39.190Z",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 88000,
+          "minValue": 56000,
+          "maxValue": 82000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:14:50.922Z",
+      "validThrough": "2027-01-23T11:12:58.659Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -401,7 +401,7 @@
       "url": "https://careers.selecta.ch/Job/4642",
       "source": "Selecta Dedicated Parser (eRecruiter)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:50.873Z",
+      "crawledAt": "2026-12-24T11:12:57.795Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Zürich",
@@ -472,21 +472,21 @@
         ]
       },
       "firstSeenAt": "2026-12-03T09:21:33.364Z",
-      "salaryMin": 117000,
-      "salaryMax": 180000,
+      "salaryMin": 84000,
+      "salaryMax": 131000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 180000,
+          "minValue": 84000,
+          "maxValue": 131000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T23:14:50.873Z",
+      "validThrough": "2027-03-02T11:12:57.795Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -520,7 +520,7 @@
       "url": "https://careers.selecta.ch/Job/4644",
       "source": "Selecta Dedicated Parser (eRecruiter)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:50.825Z",
+      "crawledAt": "2026-12-24T11:12:57.168Z",
       "addressLocality": "Kirchberg BE",
       "addressRegion": "BE",
       "streetAddress": "Kirchberg BE",
@@ -561,21 +561,21 @@
         ]
       },
       "firstSeenAt": "2026-12-07T21:31:57.225Z",
-      "salaryMin": 105500,
-      "salaryMax": 185000,
+      "salaryMin": 98500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 185000,
+          "minValue": 98500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T23:14:50.825Z",
+      "validThrough": "2027-03-07T11:12:57.168Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -609,7 +609,7 @@
       "url": "https://careers.selecta.ch/Job/4633",
       "source": "Selecta Dedicated Parser (eRecruiter)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:50.775Z",
+      "crawledAt": "2026-12-24T11:12:56.495Z",
       "addressLocality": "Solothurn",
       "addressRegion": "SO",
       "streetAddress": "Solothurn",
@@ -656,7 +656,7 @@
       ],
       "firstSeenAt": "2026-09-19T22:57:42.872Z",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -664,12 +664,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:14:50.775Z",
+      "validThrough": "2027-01-23T11:12:56.495Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -703,7 +703,7 @@
       "url": "https://careers.selecta.ch/Job/4608",
       "source": "Selecta Dedicated Parser (eRecruiter)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:50.725Z",
+      "crawledAt": "2026-12-24T11:12:55.823Z",
       "addressLocality": "Dübendorf / Volketswil / Pfäffikon",
       "addressRegion": "ZH",
       "streetAddress": "Dübendorf / Volketswil / Pfäffikon",
@@ -744,21 +744,21 @@
         ]
       },
       "firstSeenAt": "2026-07-04T11:56:48.494Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 80500,
+      "salaryMax": 129500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 80500,
+          "maxValue": 129500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:14:50.725Z",
+      "validThrough": "2027-01-23T11:12:55.823Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -792,7 +792,7 @@
       "url": "https://careers.selecta.ch/Job/4595",
       "source": "Selecta Dedicated Parser (eRecruiter)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:50.668Z",
+      "crawledAt": "2026-12-24T11:12:55.775Z",
       "addressLocality": "Kirchberg BE",
       "addressRegion": "BE",
       "streetAddress": "Kirchberg BE",
@@ -833,21 +833,21 @@
         ]
       },
       "firstSeenAt": "2026-11-10T21:28:00.263Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 70500,
+      "salaryMax": 105500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 70500,
+          "maxValue": 105500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:14:50.668Z",
+      "validThrough": "2027-01-23T11:12:55.775Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -881,7 +881,7 @@
       "url": "https://careers.selecta.ch/Job/4591",
       "source": "Selecta Dedicated Parser (eRecruiter)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:50.619Z",
+      "crawledAt": "2026-12-24T11:12:55.172Z",
       "addressLocality": "Zürich / Aargau",
       "addressRegion": "AG",
       "streetAddress": "Zürich / Aargau",
@@ -925,21 +925,21 @@
         ]
       },
       "firstSeenAt": "2026-07-04T11:56:53.326Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:14:50.619Z",
+      "validThrough": "2027-01-23T11:12:55.172Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -973,7 +973,7 @@
       "url": "https://careers.selecta.ch/Job/4647",
       "source": "Selecta Dedicated Parser (eRecruiter)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:50.569Z",
+      "crawledAt": "2026-12-24T11:12:54.353Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "streetAddress": "Olten",
@@ -1008,21 +1008,21 @@
         ]
       },
       "firstSeenAt": "2026-12-22T22:42:27.909Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 70500,
+      "salaryMax": 105500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 70500,
+          "maxValue": 105500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T23:14:50.569Z",
+      "validThrough": "2027-03-22T11:12:54.353Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1056,7 +1056,7 @@
       "url": "https://careers.selecta.ch/Job/4646",
       "source": "Selecta Dedicated Parser (eRecruiter)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:49.997Z",
+      "crawledAt": "2026-12-24T11:12:53.623Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "streetAddress": "Basel",
@@ -1094,21 +1094,21 @@
         ]
       },
       "firstSeenAt": "2026-12-22T22:42:27.802Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 62500,
+      "salaryMax": 93500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 62500,
+          "maxValue": 93500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T23:14:49.997Z",
+      "validThrough": "2027-03-22T11:12:53.623Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1142,7 +1142,7 @@
       "url": "https://careers.selecta.ch/Job/4609",
       "source": "Selecta Dedicated Parser (eRecruiter)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:14:49.942Z",
+      "crawledAt": "2026-12-24T11:12:52.913Z",
       "addressLocality": "Wädenswil bis Glarus",
       "addressRegion": "GL",
       "streetAddress": "Wädenswil bis Glarus",
@@ -1183,21 +1183,21 @@
         ]
       },
       "firstSeenAt": "2026-07-04T11:56:49.273Z",
-      "salaryMin": 65000,
-      "salaryMax": 98500,
+      "salaryMin": 71000,
+      "salaryMax": 115000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 65000,
-          "maxValue": 98500,
+          "minValue": 71000,
+          "maxValue": 115000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T23:14:49.942Z",
+      "validThrough": "2027-01-23T11:12:52.913Z",
       "validThroughSource": "last-observed-window"
     }
   ]
