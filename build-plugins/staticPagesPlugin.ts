@@ -2032,13 +2032,14 @@ const CALCULATOR_SEO_BLOCK_HTML: Record<HpSeoLocale, string> = {
 const FULL_VISIBLE_FAQ_PATHS: ReadonlySet<string> = new Set([
   '/tasse-e-pensione/simulazione-tasse-nuovi-frontalieri',
   '/tasse-e-pensione/festivita-ticino',
+  '/guida-frontaliere/tassa-salute-frontalieri',
   // Pagina tedesca propria, non una traduzione: il suo percorso e' quello sorgente.
   '/de/steuern-und-vorsorge/tessin-feiertage',
 ]);
 
 /**
  * Quante domande del FAQPage JSON-LD vanno nel testo visibile. Per la simulazione
- * dei nuovi frontalieri e i festivi del Ticino tutte: i dati strutturati devono coincidere con cio' che
+ * dei nuovi frontalieri, i festivi del Ticino e la tassa salute tutte: i dati strutturati devono coincidere con cio' che
  * il lettore vede, quindi nessuna domanda resta solo nello `<script>`.
  */
 export function visibleFaqLimit(italianPath: string): number {

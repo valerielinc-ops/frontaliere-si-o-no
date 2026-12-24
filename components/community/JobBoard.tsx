@@ -2593,7 +2593,7 @@ const JobCard = React.memo(({ job, jobHref, salary, logo, isNew, postedLabel, lo
  )}
  </h2>
  <p className="text-xs sm:text-sm text-subtle mt-0.5 line-clamp-2">
- {job.company} · {isMultiLocation(job.location) ? t('jobBoard.location.multiLocation') : formatJobLocation(job.location, job.canton)}
+ {job.company} · {isMultiLocation(job.location) ? t('jobBoard.location.multiLocation') : formatJobLocation(job.location, job.canton, locale)}
  </p>
  {Boolean((job as any).copies && Array.isArray((job as any).copies) && (job as any).copies.length > 0) && (
  <div className="mt-1 flex flex-wrap items-center gap-1 text-[11px] text-muted">
@@ -2924,7 +2924,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  );
  const assistedApplicationJobDetails = (job: JobListing): AssistedApplicationJobDetails => ({
   location: String(job.location || '').trim()
-   ? (isMultiLocation(job.location) ? t('jobBoard.location.multiLocation') : formatJobLocation(job.location, job.canton))
+   ? (isMultiLocation(job.location) ? t('jobBoard.location.multiLocation') : formatJobLocation(job.location, job.canton, locale))
    : null,
   salary: formatSalary(job, locale),
   contract: job.sourceContract || job.employmentType || job.contractType
@@ -11999,7 +11999,7 @@ const JobBoard: React.FC<JobBoardProps> = ({
  {sanitizeJobTitle(localizedJobDisplayTitle(job, locale))}
  </h3>
  <p className="text-xs sm:text-sm text-subtle mt-0.5 line-clamp-2">
- {job.company} · {isMultiLocation(job.location) ? t('jobBoard.location.multiLocation') : formatJobLocation(job.location, job.canton)}
+ {job.company} · {isMultiLocation(job.location) ? t('jobBoard.location.multiLocation') : formatJobLocation(job.location, job.canton, locale)}
  </p>
  {Boolean((job as any).copies && Array.isArray((job as any).copies) && (job as any).copies.length > 0) && (
  <div className="mt-1 flex flex-wrap items-center gap-1 text-[11px] text-muted">

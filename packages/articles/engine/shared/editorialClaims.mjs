@@ -514,25 +514,45 @@ const G_BORDER_OFF_TOPIC = {
 const G_TEXT = {
   it: {
     duration: 'Il permesso G vale cinque anni con un contratto superiore a un anno; con un contratto più breve dura quanto il contratto.',
-    deadline: "In Ticino la richiesta del permesso G va trasmessa all'Ufficio della migrazione prima di iniziare l'attività.",
+    deadline: "La richiesta del permesso G va trasmessa all'autorità cantonale della migrazione prima di iniziare l'attività.",
     zone: "Per i cittadini UE/AELS il permesso G non richiede la residenza in una zona di frontiera: basta rientrare al domicilio almeno una volta alla settimana. I 20 km valgono solo per l'Accordo fiscale.",
   },
   en: {
     duration: 'The G permit is valid for five years with a contract of more than one year; with a shorter contract it lasts as long as the contract.',
-    deadline: 'In Ticino the G permit application must reach the Migration Office before work starts.',
+    deadline: 'The G permit application must reach the cantonal migration authority before work starts.',
     zone: 'For EU/EFTA citizens the G permit does not require residence in a border zone: returning home at least once a week is enough. The 20 km apply only to the tax agreement.',
   },
   de: {
     duration: 'Die G-Bewilligung gilt fünf Jahre bei einem Vertrag von mehr als einem Jahr; bei einem kürzeren Vertrag gilt sie für die Vertragsdauer.',
-    deadline: 'Im Tessin muss das Gesuch für die G-Bewilligung vor Arbeitsbeginn beim Migrationsamt eingereicht werden.',
+    deadline: 'Das Gesuch für die G-Bewilligung muss vor Arbeitsbeginn bei der kantonalen Migrationsbehörde eingereicht werden.',
     zone: 'Für EU/EFTA-Bürger setzt die G-Bewilligung keinen Wohnsitz in einer Grenzzone voraus: Es genügt, mindestens einmal pro Woche an den Wohnort zurückzukehren. Die 20 km gelten nur für das Steuerabkommen.',
   },
   fr: {
     duration: 'Le permis G est valable cinq ans avec un contrat de plus d’un an ; avec un contrat plus court, il dure autant que le contrat.',
-    deadline: 'Au Tessin, la demande de permis G doit être transmise à l’Office de la migration avant le début de l’activité.',
+    deadline: 'La demande de permis G doit être transmise à l’autorité cantonale de migration avant le début de l’activité.',
     zone: 'Pour les citoyens UE/AELE, le permis G n’exige pas de résider dans une zone frontalière : il suffit de rentrer au domicile au moins une fois par semaine. Les 20 km ne valent que pour l’accord fiscal.',
   },
 };
+
+// In un articolo ticinese la frase sul termine nomina l'ufficio del Ticino;
+// quella neutra di G_TEXT vale solo fuori dal Ticino.
+const G_DEADLINE_TICINO = {
+  it: "In Ticino la richiesta del permesso G va trasmessa all'Ufficio della migrazione prima di iniziare l'attività.",
+  en: 'In Ticino the G permit application must reach the Migration Office before work starts.',
+  de: 'Im Tessin muss das Gesuch für die G-Bewilligung vor Arbeitsbeginn beim Migrationsamt eingereicht werden.',
+  fr: 'Au Tessin, la demande de permis G doit être transmise à l’Office de la migration avant le début de l’activité.',
+};
+const TICINO_RE = /(?<!\p{L})(?:Ticino|ticines[ei]|Tessin\p{L}*)(?!\p{L})/iu;
+const OTHER_CANTON_RE = /(?<!\p{L})(?:Zurigo|Zurich|Zürich|Grigioni|Grisons|Graubünden|Ginevra|Geneva|Genève|Genf|Vaud|Waadt|Vallese|Valais|Wallis|Basilea|Basel|Bâle|Berna|Bern|Berne|Argovia|Aargau|Argovie|San Gallo|St\.? Gall(?:en)?|Saint-Gall|Lucerna|Lucerne|Luzern|Friburgo|Fribourg|Freiburg|Neuchâtel|Neuenburg|Soletta|Solothurn|Soleure|Turgovia|Thurgau|Thurgovie|Sciaffusa|Schaffhausen|Schaffhouse|Svitto|Schwyz|Zugo|Zug|Zoug|Giura|Jura|Glarona|Glarus|Glaris|Uri|Obvaldo|Obwalden|Nidvaldo|Nidwalden|Appenzell\p{L}*)(?!\p{L})/u;
+
+/**
+ * Articolo ticinese dal titolo: nomina il Ticino e nessun altro cantone. Un
+ * accenno nel corpo non basta; la sezione del cantone la dice chi chiama.
+ */
+export function isTicinoArticle(title) {
+  const head = String(title || '');
+  return TICINO_RE.test(head) && !OTHER_CANTON_RE.test(head);
+}
 
 /** La riforma degli apprendisti e la patente hanno durate proprie. */
 const G_OTHER_SUBJECT = {
@@ -554,12 +574,13 @@ function classifyGPermit(sentence, locale) {
 }
 
 /** Riscrive una frase errata sul permesso G; una cifra di costo si toglie. */
-export function repairGPermitSentence(sentence, locale) {
+export function repairGPermitSentence(sentence, locale, { ticino = false } = {}) {
   const kind = classifyGPermit(sentence, locale);
   if (!kind) return null;
   if (kind === 'cost') return '';
   const marker = sentence.match(LIST_MARKER)?.[0] ?? '';
-  return `${marker}${G_TEXT[locale][kind]}`;
+  const inTicino = !OTHER_CANTON_RE.test(sentence) && (ticino || TICINO_RE.test(sentence));
+  return `${marker}${kind === 'deadline' && inTicino ? G_DEADLINE_TICINO[locale] : G_TEXT[locale][kind]}`;
 }
 
 /**
@@ -713,7 +734,7 @@ function removeClaimSegment(segments, index, { structural = false } = {}) {
  * non si ripete nello stesso campo: la seconda occorrenza si toglie, tranne nei
  * punti strutturali (elenchi, tabelle, FAQ) dove la riga deve restare.
  */
-export function repairEditorialClaims(text, { locale = 'it', title = '' } = {}) {
+export function repairEditorialClaims(text, { locale = 'it', title = '', ticino = isTicinoArticle(title) } = {}) {
   const stripped = stripPromptTitleLabels(text, { title });
   const segments = splitClaimSegments(stripped.value);
   const changes = stripped.removed > 0
@@ -725,7 +746,7 @@ export function repairEditorialClaims(text, { locale = 'it', title = '' } = {}) 
     if (!sentence) continue;
     let current = sentence;
     for (const rule of CLASS_RULES) {
-      const fixed = rule.repair(current, locale);
+      const fixed = rule.repair(current, locale, { ticino });
       if (fixed !== null && fixed !== current) {
         changes.push({ class: rule.id, before: current, after: fixed });
         current = fixed;
@@ -745,6 +766,7 @@ export function repairEditorialClaims(text, { locale = 'it', title = '' } = {}) 
       ...Object.values(OLD_REGIME_TEXT[locale]),
       NO_ITALIAN_TAX_TEXT[locale],
       ...Object.values(G_TEXT[locale]),
+      G_DEADLINE_TICINO[locale],
     ]
       .find((value) => current.endsWith(value));
     const prev = segments[index - 1] ?? '';
