@@ -36,6 +36,8 @@ const REMOVED: Array<[string, RegExp]> = [
   // I 10.000 € sono una franchigia, non una deduzione.
   ['build-plugins/editorialContent.ts', /deduzione (italiana )?di 10\.000|Abzug von 10\.000|déduction de 10 000|€10,000 deduction/],
   ['services/seo/seo-pages.ts', /[Dd]eduzione (italiana )?(fino a |di )10\.000|La deduzione si applica al reddito qualificato/],
+  // Il cambio del sito è di mercato (TwelveData), non della Banca nazionale.
+  ['build-plugins/shared/salaryLandingShell.ts', /tasso BNS|SNB rate|SNB-Kurs|taux BNS|CHF\/EUR BNS/],
 ];
 
 describe('testi statici: le frasi smentite non tornano', () => {
