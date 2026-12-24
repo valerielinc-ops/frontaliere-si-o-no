@@ -5372,7 +5372,7 @@
       "title": "ICT Service Manager SAP Services",
       "titleByLocale": {
         "it": "Responsabile dei servizi ICT – Servizi SAP",
-        "en": "ICT Service Manager SAP Services",
+        "en": "ICT Service Manager, SAP Services",
         "de": "ICT Service Manager SAP Services",
         "fr": "Responsable des services ICT – Services SAP"
       },
@@ -5441,10 +5441,6 @@
       "department": "Gesundheits- und Umweltdepartement",
       "unit": "Stadtspital Zürich",
       "referenceNumber": "52586",
-      "previousSlugs": [
-        "ict-service-manager-sap-services-stadtspital-zuerich-52586",
-        "ict-service-manager-sap-services-stadtspital-zurich-zurich"
-      ],
       "previousSlugsByLocale": {
         "it": [
           "ict-service-manager-sap-services-stadtspital-zuerich-52586"
@@ -5456,6 +5452,10 @@
           "ict-service-manager-sap-services-stadtspital-zuerich-52586"
         ]
       },
+      "previousSlugs": [
+        "ict-service-manager-sap-services-stadtspital-zuerich-52586",
+        "ict-service-manager-sap-services-stadtspital-zurich-zurich"
+      ],
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-15T13:31:30.789Z",
       "salaryMin": 94000,
@@ -5473,7 +5473,8 @@
       },
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-16T10:17:11.821Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "retranslationAttempts": 2
     },
     {
       "id": "stadtspital-zuerich-91a217225cdd",

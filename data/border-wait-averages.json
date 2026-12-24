@@ -37,12 +37,13 @@
   },
   "biegno-indemini": {
     "morningSamples": 6,
-    "eveningSamples": 4
+    "eveningSamples": 6
   },
   "bizzarone-novazzano": {
     "morning": "0 min",
     "morningSamples": 9,
-    "eveningSamples": 6
+    "evening": "0 min",
+    "eveningSamples": 9
   },
   "blumberg-bargen-sh-alte-bargener-strasse": {
     "morningSamples": 3,
@@ -98,11 +99,11 @@
   },
   "camedo": {
     "morningSamples": 7,
-    "eveningSamples": 4
+    "eveningSamples": 6
   },
   "campione-d-italia-bissone": {
     "morningSamples": 6,
-    "eveningSamples": 5
+    "eveningSamples": 6
   },
   "campocologno-tirano": {
     "morningSamples": 3,
@@ -119,21 +120,24 @@
   "chiasso-brogeda": {
     "morning": "0 min",
     "morningSamples": 9,
-    "eveningSamples": 6
+    "evening": "0-3 min",
+    "eveningSamples": 9
   },
   "chiasso-centro": {
     "morning": "0 min",
     "morningSamples": 9,
-    "eveningSamples": 6
+    "evening": "0-5 min",
+    "eveningSamples": 9
   },
   "chiasso-strada": {
     "morning": "0 min",
     "morningSamples": 9,
-    "eveningSamples": 6
+    "evening": "0-1 min",
+    "eveningSamples": 9
   },
   "clivio-ligornetto": {
     "morningSamples": 7,
-    "eveningSamples": 5
+    "eveningSamples": 6
   },
   "col-des-roches": {
     "morningSamples": 3,
@@ -145,11 +149,11 @@
   },
   "cremenaga-ponte-cremenaga": {
     "morningSamples": 6,
-    "eveningSamples": 5
+    "eveningSamples": 7
   },
   "crociale-dei-mulini": {
     "morningSamples": 6,
-    "eveningSamples": 5
+    "eveningSamples": 7
   },
   "dettighofen-rafz": {
     "morningSamples": 3,
@@ -177,11 +181,11 @@
   },
   "drezzo-pedrinate": {
     "morningSamples": 6,
-    "eveningSamples": 5
+    "eveningSamples": 7
   },
   "dumenza-cassinone": {
     "morningSamples": 6,
-    "eveningSamples": 4
+    "eveningSamples": 6
   },
   "eggingen-hallau": {
     "morningSamples": 3,
@@ -202,7 +206,8 @@
   "gaggiolo": {
     "morning": "0-1 min",
     "morningSamples": 9,
-    "eveningSamples": 6
+    "evening": "0-3 min",
+    "eveningSamples": 9
   },
   "gailingen-am-hochrhein-dorflingen": {
     "morningSamples": 3,
@@ -342,7 +347,7 @@
   },
   "lanzo-d-intelvi-arogno": {
     "morningSamples": 6,
-    "eveningSamples": 5
+    "eveningSamples": 6
   },
   "laufenburg-laufenburg-ag": {
     "morningSamples": 3,
@@ -379,7 +384,8 @@
   "luino-fornasette": {
     "morning": "0 min",
     "morningSamples": 9,
-    "eveningSamples": 6
+    "evening": "0 min",
+    "eveningSamples": 9
   },
   "martina-nauders": {
     "morningSamples": 3,
@@ -387,7 +393,7 @@
   },
   "maslianico-pizzamiglio": {
     "morningSamples": 7,
-    "eveningSamples": 4
+    "eveningSamples": 6
   },
   "merishausen-tengen": {
     "morningSamples": 3,
@@ -419,7 +425,7 @@
   },
   "oria-gandria": {
     "morningSamples": 7,
-    "eveningSamples": 5
+    "eveningSamples": 6
   },
   "perly": {
     "morningSamples": 3,
@@ -427,16 +433,17 @@
   },
   "piaggio-valmara": {
     "morningSamples": 7,
-    "eveningSamples": 4
+    "eveningSamples": 6
   },
   "ponte-tresa": {
     "morning": "0-6 min",
     "morningSamples": 9,
-    "eveningSamples": 6
+    "evening": "0-4 min",
+    "eveningSamples": 9
   },
   "porto-ceresio-brusino": {
     "morningSamples": 6,
-    "eveningSamples": 5
+    "eveningSamples": 7
   },
   "ramsen-moskau-rielasingen-worblingen": {
     "morningSamples": 3,
@@ -468,7 +475,7 @@
   },
   "ronago-novazzano": {
     "morningSamples": 6,
-    "eveningSamples": 5
+    "eveningSamples": 7
   },
   "ruthi-meiningen": {
     "morningSamples": 3,
@@ -484,7 +491,7 @@
   },
   "saltrio-arzo": {
     "morningSamples": 6,
-    "eveningSamples": 5
+    "eveningSamples": 7
   },
   "samnaun-spiss": {
     "morningSamples": 3,
@@ -492,7 +499,7 @@
   },
   "san-pietro": {
     "morningSamples": 7,
-    "eveningSamples": 5
+    "eveningSamples": 6
   },
   "sauverny": {
     "morningSamples": 3,
@@ -564,6 +571,7 @@
   "zenna-dirinella": {
     "morning": "0 min",
     "morningSamples": 9,
-    "eveningSamples": 6
+    "evening": "0 min",
+    "eveningSamples": 9
   }
 }

@@ -6563,7 +6563,7 @@
       "slugByLocale": {
         "it": "operatore-sanitario-60-100-geriatria-acuta-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
         "en": "healthcare-professional-60-100-acute-geriatrics-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
-        "de": "fachfrau-mann-gesundheit-60-100-akutgeriatrie-szb-chb-biel-bienne",
+        "de": "fachfrau-mann-gesundheit-60-100-akutgeriatrie-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
         "fr": "professionnel-de-sante-60-100-geriatrie-aigue-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
       },
       "company": "Spitalzentrum Biel / Centre hospitalier Bienne",
@@ -6611,7 +6611,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "fachfrau-mann-gesundheit-60-100-akutgeriatrie-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "fachfrau-mann-gesundheit-60-100-akutgeriatrie-szb-chb-biel-bienne"
         ],
         "it": [
           "fachfrau-mann-gesundheit-60-100-akutgeriatrie-szb-chb-biel-bienne",
@@ -6926,7 +6926,7 @@
       "slugByLocale": {
         "it": "farmacia-professionale-60-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
         "en": "professional-pharmacy-60-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
-        "de": "fachfrau-fachmann-apotheke-60-100-szb-chb-biel-bienne",
+        "de": "fachfrau-fachmann-apotheke-60-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
         "fr": "pharmacie-professionnelle-60-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
       },
       "company": "Spitalzentrum Biel / Centre hospitalier Bienne",
@@ -6974,7 +6974,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "fachfrau-fachmann-apotheke-60-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+          "fachfrau-fachmann-apotheke-60-100-szb-chb-biel-bienne"
         ],
         "it": [
           "fachfrau-fachmann-apotheke-60-100-szb-chb-biel-bienne"
@@ -6987,8 +6987,7 @@
         ]
       },
       "previousSlugs": [
-        "fachfrau-fachmann-apotheke-60-100-szb-chb-biel-bienne",
-        "fachfrau-fachmann-apotheke-60-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
+        "fachfrau-fachmann-apotheke-60-100-szb-chb-biel-bienne"
       ],
       "firstSeenAt": "2026-12-22T10:04:16.163Z",
       "salaryMin": 84000,
@@ -7104,7 +7103,7 @@
       "slugByLocale": {
         "it": "senior-risorse-umane-business-partner-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
         "en": "senior-hr-business-partner-80-100-szb-chb-biel-bienne",
-        "de": "senior-hr-business-partner-80-100-szb-chb-biel-bienne",
+        "de": "senior-hr-business-partner-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
         "fr": "senior-ressources-humaines-business-partner-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
       },
       "company": "Spitalzentrum Biel / Centre hospitalier Bienne",
@@ -7157,6 +7156,9 @@
         ],
         "fr": [
           "senior-hr-business-partner-80-100-szb-chb-biel-bienne"
+        ],
+        "de": [
+          "senior-hr-business-partner-80-100-szb-chb-biel-bienne"
         ]
       },
       "previousSlugs": [
@@ -7186,7 +7188,7 @@
       "slugByLocale": {
         "it": "risorse-umane-business-partner-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
         "en": "hr-business-partner-80-100-szb-chb-biel-bienne",
-        "de": "hr-business-partner-80-100-szb-chb-biel-bienne",
+        "de": "hr-business-partner-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne",
         "fr": "ressources-humaines-business-partner-80-100-spitalzentrum-biel-centre-hospitalier-bienne-biel-bienne"
       },
       "company": "Spitalzentrum Biel / Centre hospitalier Bienne",
@@ -7238,6 +7240,9 @@
           "hr-business-partner-80-100-szb-chb-biel-bienne"
         ],
         "fr": [
+          "hr-business-partner-80-100-szb-chb-biel-bienne"
+        ],
+        "de": [
           "hr-business-partner-80-100-szb-chb-biel-bienne"
         ]
       },

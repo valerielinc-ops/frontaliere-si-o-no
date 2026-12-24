@@ -1,0 +1,27 @@
+{
+  "companyKey": "sigma-tech",
+  "companyName": "Sigma Suisse SA",
+  "companyHost": "sigma.tech",
+  "verifiedEmployerDomain": "sigma.tech",
+  "platform": "",
+  "mode": "template",
+  "seedUrls": [
+    "https://sigma.tech/offres-d-emploi/"
+  ],
+  "detailTemplate": "/offres-d-emploi/canton-de-geneve/*/*/",
+  "detailEnrichment": true,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 89,
+  "sampleTitles": [
+    "Opératrice mise en bouclard H/F Nous avons le plaisir de collaborer avec une entreprise renommée dans le secteur de l’horlogerie. Pour répondre à ses besoins, n",
+    "Opérateur polyvalent en assemblage H/F Nous avons le plaisir de collaborer avec une prestigieuse manufacture horlogère de la place de Genève. Pour répondre à se",
+    "Opérateur lavage H/F Nous avons le plaisir de collaborer avec une prestigieuse manufacture horlogère de la place de Genève. Pour répondre à ses besoins, nous so",
+    "Opérateur/trice de production H/F Nous avons le plaisir de collaborer avec une prestigieuse entreprise spéialisé dans le domaine du cosmétique .Pour répondre à",
+    "Opérateur éléctromécanicien H/F Nous avons le plaisir de collaborer avec une entreprise renommée dans le secteur principaux fournisseurs mondiaux de composants"
+  ],
+  "canton": "VS",
+  "sourceLang": "fr",
+  "learnedAt": "2026-12-24T14:08:28.278Z",
+  "candidateKey": "sigma@martigny"
+}

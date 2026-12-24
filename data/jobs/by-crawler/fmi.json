@@ -3433,7 +3433,7 @@
       "slugByLocale": {
         "it": "professionista-hf-fh-90-spitaler-fmi-ag-unterseen",
         "en": "care-professional-hf-fh-90-spitaler-fmi-ag-unterseen",
-        "de": "pflegefachperson-hf-fh-90-fmi-unterseen",
+        "de": "pflegefachperson-hf-fh-90-spitaler-fmi-ag-unterseen",
         "fr": "professionnel-de-soins-hf-fh-90-spitaler-fmi-ag-unterseen"
       },
       "company": "Spitäler fmi AG",
@@ -3480,7 +3480,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "pflegefachperson-hf-fh-90-spitaler-fmi-ag-unterseen"
+          "pflegefachperson-hf-fh-90-fmi-unterseen"
         ],
         "it": [
           "pflegefachperson-hf-fh-90-fmi-unterseen",
@@ -3693,7 +3693,7 @@
       "slugByLocale": {
         "it": "farmacista-80-spitaler-fmi-ag-unterseen",
         "en": "pharmacist-80-spitaler-fmi-ag-unterseen",
-        "de": "apotheker-in-80-fmi-unterseen",
+        "de": "apotheker-in-80-spitaler-fmi-ag-unterseen",
         "fr": "pharmacien-ne-80-spitaler-fmi-ag-unterseen"
       },
       "company": "Spitäler fmi AG",
@@ -3739,7 +3739,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "apotheker-in-80-spitaler-fmi-ag-unterseen"
+          "apotheker-in-80-fmi-unterseen"
         ],
         "it": [
           "apotheker-in-80-fmi-unterseen"
@@ -3752,8 +3752,7 @@
         ]
       },
       "previousSlugs": [
-        "apotheker-in-80-fmi-unterseen",
-        "apotheker-in-80-spitaler-fmi-ag-unterseen"
+        "apotheker-in-80-fmi-unterseen"
       ],
       "firstSeenAt": "2026-10-19T09:16:37.809Z",
       "salaryMin": 67200,
@@ -4556,7 +4555,7 @@
       "slugByLocale": {
         "it": "professionista-hf-30-50-spitaler-fmi-ag-frutigen",
         "en": "care-professional-hf-30-50-spitaler-fmi-ag-frutigen",
-        "de": "pflegefachperson-hf-30-50-fmi-frutigen",
+        "de": "pflegefachperson-hf-30-50-spitaler-fmi-ag-frutigen",
         "fr": "professionnel-de-soins-hf-30-50-spitaler-fmi-ag-frutigen"
       },
       "company": "Spitäler fmi AG",
@@ -4603,7 +4602,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "pflegefachperson-hf-30-50-spitaler-fmi-ag-frutigen"
+          "pflegefachperson-hf-30-50-fmi-frutigen"
         ],
         "it": [
           "pflegefachperson-hf-30-50-fmi-frutigen",

@@ -1,0 +1,23 @@
+{
+  "companyKey": "vistoria-ch-vistoria-ch",
+  "companyName": "Vistoria Group",
+  "companyHost": "vistoria.ch",
+  "verifiedEmployerDomain": "vistoria.ch",
+  "platform": "",
+  "mode": "jsonld",
+  "seedUrls": [
+    "https://vistoria.ch/stellen/vg-056-sachbearbeiter-in-versicherungsleistungen-20261205.html"
+  ],
+  "detailTemplate": "/stellen/vg-056-sachbearbeiter-in-versicherungsleistungen-20261205.html",
+  "detailEnrichment": false,
+  "employerSiteLocationFallback": true,
+  "detailFetchWorkers": 4,
+  "sampleVacancyCount": 1,
+  "sampleTitles": [
+    "Sachbearbeiter/in Versicherungsleistungen"
+  ],
+  "canton": "ZH",
+  "sourceLang": "de",
+  "learnedAt": "2026-12-24T14:37:30.050Z",
+  "candidateKey": "vistoria@zurich"
+}
