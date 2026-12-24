@@ -2,10 +2,10 @@ import { useState } from 'react';
 import {
  calculateTicinoWithholdingEstimate,
  calculateTransitionalFrontierNet,
- defaultTicinoCalculatorTaxYear,
  type TicinoWithholdingEstimateInput,
 } from '@/services/calculationService';
 import { TI_TARIFF_MAX_CHILDREN } from '@/services/withholdingTariffTi';
+import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
 import { useTranslation } from '@/services/i18n';
 import { REPLAY_PRIVATE_ATTRS, REPLAY_PRIVATE_CLASS } from '@/services/replayPrivacy';
 
@@ -50,7 +50,7 @@ const comparisons: Readonly<Record<string, ChildComparison>> = {
 
 export default function TicinoWithholdingPanel({ comparisonInputs }: { comparisonInputs?: SimulationInputs }) {
  const { t, locale } = useTranslation();
- const [year, setYear] = useState(defaultTicinoCalculatorTaxYear);
+ const [year, setYear] = useState(() => defaultTicinoCalculatorTaxYear());
  const [subject, setSubject] = useState('');
  const [stableYear, setStableYear] = useState('');
  const [noChurchTax, setNoChurchTax] = useState('');
@@ -130,7 +130,7 @@ export default function TicinoWithholdingPanel({ comparisonInputs }: { compariso
   <details className="rounded-xl border border-edge bg-surface-raised p-4">
    <summary className="cursor-pointer font-semibold text-accent">{t(prefix + 'title')}</summary>
    <div className={`mt-4 space-y-4 text-sm ${REPLAY_PRIVATE_CLASS}`} {...REPLAY_PRIVATE_ATTRS}>
-    <p>{t(prefix + 'scope')}</p>
+    <p>{t(prefix + 'scope', { year: defaultTicinoCalculatorTaxYear() })}</p>
     <div className="grid gap-4 sm:grid-cols-2">
      <label className="grid gap-1">
       <span>{t(prefix + 'year')}</span>
@@ -169,6 +169,7 @@ export default function TicinoWithholdingPanel({ comparisonInputs }: { compariso
        {needsTransitional && (
         <Choice label={t(prefix + 'transitional')} value={transitional} options={yesNo} onChange={value => updateProfileField(setTransitional, value)} />
        )}
+       {year === 2027 && <p className="sm:col-span-2">{t(prefix + 'substituteTax')}</p>}
       </>
      )}
      {showPersonalData && (
@@ -275,7 +276,7 @@ function TransitionalNet({ projection, formatCHF, formatEUR }: {
  const { year, comparison: { itResident, chResident, exchangeRate } } = projection;
  const projections = [
   { label: t(prefix + 'netItaly', { year }), annual: itResident.netIncomeAnnual, monthly: itResident.netIncomeMonthly },
-  { label: t(prefix + 'netSwiss'), annual: chResident.netIncomeAnnual, monthly: chResident.netIncomeMonthly },
+  { label: t(prefix + 'netSwiss', { year }), annual: chResident.netIncomeAnnual, monthly: chResident.netIncomeMonthly },
  ];
  const min = Math.min(0, ...projections.map(row => row.annual));
  const max = Math.max(1, ...projections.map(row => row.annual));

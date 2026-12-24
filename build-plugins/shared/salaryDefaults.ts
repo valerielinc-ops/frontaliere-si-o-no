@@ -30,8 +30,9 @@ export interface SalaryBand {
 }
 
 /**
- * Absolute floor for any annual salary fallback — roughly the Ticino
- * minimum wage (CHF 19.75/h × 40h × 52w ≈ 41,080).
+ * Absolute floor for any annual salary fallback: CHF 19.75/h × 40h × 52w.
+ * It sits below the legal minimum in force (CHF 20.00-20.50/h in 2026, see
+ * data/seo/swiss-minimum-wage.json); every Ticino band already starts higher.
  */
 export const TICINO_MIN_ANNUAL_CHF = 41080;
 

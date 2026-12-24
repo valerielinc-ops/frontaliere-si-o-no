@@ -7,8 +7,9 @@
  *
  * Failure contract: a listing that cannot be read throws, so the standard
  * pipeline keeps the stored jobs. A single vacancy that cannot be read is
- * skipped, and its stored record kept unless the source says it is gone; more
- * skipped than the shared detail-failure grace fails the run.
+ * skipped and its stored record kept, on a 404 too: the list still names it.
+ * It is gone when the list drops it. More skipped than the shared
+ * detail-failure grace fails the run.
  */
 import { createHash } from 'node:crypto';
 import POSTAL_DATA from '../../data/swiss-locality-postal-codes.json' with { type: 'json' };
@@ -97,6 +98,22 @@ export function isoSourceDate(raw) {
   return date.getUTCMonth() === Number(month) - 1 ? date.toISOString().slice(0, 10) : '';
 }
 
+const MONTHS = [
+  'januar janvier', 'februar février', 'märz mars', 'april avril', 'mai', 'juni juin',
+  'juli juillet', 'august août', 'september septembre', 'oktober octobre', 'november novembre', 'dezember décembre',
+].map((names) => names.split(' '));
+
+/** `YYYY-MM-DD` from a text that opens with a German or French written date, else the numeric forms. */
+export function writtenSourceDate(raw) {
+  const value = String(raw ?? '').replace(/\s+/g, ' ').trim();
+  const written = /^(\d{1,2})(?:\.|er)? ?(\p{L}+) (\d{4})/u.exec(value);
+  if (written) {
+    const month = MONTHS.findIndex((names) => names.includes(written[2].toLowerCase()));
+    return month < 0 ? '' : isoSourceDate(`${written[1]}.${month + 1}.${written[3]}`);
+  }
+  return isoSourceDate(/^\d{1,2}\.\d{1,2}\.\d{4}/.exec(value)?.[0] ?? value);
+}
+
 /**
  * The workload the source states, from the first text that carries one. Only
  * pass the title and the source's own workload field: a percentage in the body
@@ -138,7 +155,17 @@ export function readJobPosting(html = '') {
 const PHONE = String.raw`(?:(?:\+|00)41[\s./-]*(?:\(0\)[\s./-]*)?|\b0)\d{2}[\s./-]*\d{3}[\s./-]*\d{2}[\s./-]*\d{2}(?!\d)`;
 // «vorname.nachname@»; an office mailbox («stellen.bern@») is not a person.
 const OFFICE_WORD = String.raw`(?:jobs?|stellen?|bewerbung\p{L}*|hr|personal\p{L}*|recruiting|rekrutierung|info|kontakt|karriere|office|admin)`;
-const PERSONAL_EMAIL = String.raw`(?<![\w.+-])(?!(?:[\p{L}'’]+[._-])*${OFFICE_WORD}[._@-])\p{L}[\p{L}'’]*(?:[._-]\p{L}[\p{L}'’]*)+@[\w.-]+\.\p{L}{2,}`;
+const DOTTED_EMAIL = String.raw`(?!(?:[\p{L}'’]+[._-])*${OFFICE_WORD}[._@-])\p{L}[\p{L}'’]*(?:[._-]\p{L}[\p{L}'’]*)+@[\w.-]+\.\p{L}{2,}`;
+// «mmuster@»: one word is a person unless it names an office, a department or the
+// domain itself. Words of up to three letters or without a vowel are abbreviations.
+const OFFICE_BOX = [
+  // Whole word: too short to be read as the start of a name.
+  String.raw`(?:kesb)@`,
+  String.raw`(?:info|jobs?|stelle|bewerb|personal|recruit|rekrut|kontakt|contact|karriere|career|office|admin|emploi|recrutement|candidature|postulation|service|secr|sekretariat|kanzlei|staatskanzlei|standeskanzlei|chancellerie|greffe|tribunal|prefecture|préfecture|commune|mairie|departement|direction|lettres|infra|empfang|gemeinde|stadt|einwohner|sozial|steuer|finanz|bildung|schul|musikschule|tiefbau|hochbau|liegenschaft|werkhof|feuerwehr|polizei|police|bibliothek|kultur|umwelt|informatik|kommunikation)\p{L}*@`,
+  String.raw`\p{L}+(?:amt|dienste?|stelle|abteilung|verwaltung|direktion|sekretariat|zentrum|schule|polizei|candidatures?|jobs)@`,
+].join('|');
+const SINGLE_WORD_EMAIL = String.raw`(?!(?:${OFFICE_BOX}))(?!(?<box>\p{L}+)@\k<box>\.)(?=\p{L}*[aeiouyäöüàâéèêëîïôûù])\p{L}{4,}@[\w.-]+\.\p{L}{2,}`;
+const PERSONAL_EMAIL = String.raw`(?<![\p{L}\p{N}_.+'’-])(?:${DOTTED_EMAIL}|${SINGLE_WORD_EMAIL})`;
 // Words that only introduce a number or an address: they go with it.
 const LABEL_WORD = String.raw`(?<!\p{L})(?:(?:tel|telefon(?:nummer)?|tél|téléphone|mobile?|natel|direkt(?:wahl)?|t|m|d|e-?mail|mail|unter|oder|und|ou|per|via|an|au|der|die)(?!\p{L})|(?:auskunft|auskünfte|kontakt|rückfragen)(?=\s{0,3}:))`;
 // Bounded, and one place only for the separators: nested they backtrack exponentially.
@@ -264,7 +291,9 @@ export function removeContactPersons(description = '') {
 /* ── Workplace ─────────────────────────────────────────────── */
 
 // Labels that name no place: the administration's seat is then the answer.
-const NOT_A_PLACE_RE = /^(?:diverse|verschiedene|mehrere|div\.)(?!\p{L})|^(?:ganze[rnms]?\s+)?kanton(?!\p{L})|(?<!\p{L})(?:ganzer\s+kanton|kantonsweit|home[\s-]?office)(?!\p{L})/iu;
+const NOT_A_PLACE_RE = /^(?:diverse|verschiedene|mehrere|div\.)(?!\p{L})|^(?:ganze[rnms]?\s+)?kanton(?!\p{L})|(?<!\p{L})(?:ganzer\s+kanton|kantonsweit|home[\s-]?office)(?!\p{L})|^(?:(?:l['’])?ensemble du |tout le )?canton(?:\s+(?:du |de |d['’])\p{L}[\p{L}-]*)?\.?$/iu;
+// «Rue de …» is a street, not the commune of Rue (FR) or the town the street is named after.
+const FRENCH_STREET_RE = /^(?:Rue|Route|Chemin|Avenue|Boulevard|Quai|Place)\s+(?:(?:de|du|des|la|le|les)\s|[dl]['’]|\p{Lu}\p{Ll})/u;
 const PLACE_LABEL_RE = /(?:(?:Arbeitsort|Dienstort|Einsatzort|Stellenort|Lieu de travail)\s*(?:ist|est|befindet sich|liegt|:)\s*:?\s*(?:(?:in|à)\s+)?|Arbeitsplatz(?:\s+(?:ist|befindet sich|liegt)\s+in|\s+in|\s*:)\s+)((?:\d{4}\s+)?\p{Lu}(?:St\.|\([A-Z]{2}\)|[^\n.;:()]){1,60})/gu;
 
 /** The places the ad's own text labels as the workplace. */
@@ -360,15 +389,17 @@ export function resolvePublicWorkplace(place = {}, { canton: employerCanton } = 
   const parts = [postalTown, ...raw.split(/\s*(?:\/|,|;|\||\+|&|\s(?:und|et|sowie|oder|ou)\s)\s*/)]
     .filter((part) => part && !NOT_A_PLACE_RE.test(part))
     .map((part) => part.trim());
+  const towns = parts.filter((part) => !FRENCH_STREET_RE.test(part));
+  if (parts.length && !towns.length) return { kind: 'none' };
   const postalCode = /^\d{4}$/.test(String(place.postalCode ?? '').trim()) ? String(place.postalCode).trim() : '';
   const hints = { region: normalizeSwissCantonCode(place.addressRegion), employerCanton, postalCode };
-  const outcomes = parts.map((part) => resolvePart(part, hints)).filter(Boolean);
+  const outcomes = towns.map((part) => resolvePart(part, hints)).filter(Boolean);
   const named = outcomes.filter((outcome) => !outcome.conflict);
   let resolved = named.find((outcome) => outcome.canton === employerCanton) || named[0];
-  if (!resolved && !outcomes.length && postalCode && parts.length) {
+  if (!resolved && !outcomes.length && postalCode && towns.length) {
     // A name the directory does not know: the postcode alone places the ad.
     const canton = cantonOfPostcode(postalCode);
-    if (canton) resolved = { locality: resolveSwissPostalCodePlace(postalCode)?.locality || parts[0], canton };
+    if (canton) resolved = { locality: resolveSwissPostalCodePlace(postalCode)?.locality || towns[0], canton };
   }
   if (!resolved) return { kind: 'unresolved' };
   const street = cleanText(place.streetAddress ?? '').replace(/[,;\s]+$/, '');
@@ -490,6 +521,7 @@ export async function collectPublicVacancies(employer, entries, readVacancy, { e
   const settled = [];
   const failures = [];
   const detailDrop = { candidates: entries.length, gone: 0, rejected: 0 };
+  let notFound = 0;
   for (const entry of entries) {
     try {
       settled.push({ status: 'fulfilled', value: await readVacancy(entry) });
@@ -500,14 +532,14 @@ export async function collectPublicVacancies(employer, entries, readVacancy, { e
       }
       failures.push(error);
       const gone = isDetailPageGone(error);
-      // A read that failed says nothing about the vacancy: what is online stays.
-      const previous = gone ? null : stored.get(entry.url);
+      // Every entry is listed, so even a 404 does not prove the vacancy gone: what is online stays.
+      const previous = stored.get(entry.url);
       console.warn(`  ⚠️ ${employer.key}: vacancy skipped (${error?.message || error}), ${previous ? 'stored record kept' : 'not published'}: ${entry.url}`);
-      if (gone) detailDrop.gone += 1;
-      // One unreadable page, or two the source removed, would freeze a small
+      if (gone) notFound += 1;
+      // One unreadable page, or two missing ones, would freeze a small
       // employer: they stop the run only when nothing else is listed.
       const few = failures.length < entries.length
-        && failures.length <= (detailDrop.gone === failures.length ? 2 : 1);
+        && failures.length <= (notFound === failures.length ? 2 : 1);
       if (!few && !isDetailFailureWithinGrace(failures.length, entries.length)) {
         // An outage keeps its own error, which the pipeline treats as transient.
         if (failures.every(isConnectionLevelFetchError)) throw error;
@@ -516,8 +548,8 @@ export async function collectPublicVacancies(employer, entries, readVacancy, { e
           + `(limit ${DETAIL_FAILURE_MAX_RATIO * 100}%), the source may have changed. Last: ${error?.message || error}`,
         );
       }
-      if (!gone && !previous) detailDrop.rejected += 1;
-      else if (previous) {
+      if (!previous) detailDrop[gone ? 'gone' : 'rejected'] += 1;
+      else {
         const { crawlerMissStreak, crawlerMissAt, ...record } = previous;
         settled.push({ status: 'fulfilled', value: { ...record, crawledAt: new Date().toISOString() } });
       }

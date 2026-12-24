@@ -125,8 +125,12 @@ function pickJobHubCta(base: string, locale: JobPageLocale): string {
   return variants[hash % variants.length];
 }
 
-/** Reserve the complete reading/sign-in CTA before shortening sector prose. */
-function finalizeJobHubMeta(base: string, locale: JobPageLocale): string {
+/**
+ * Reserve the complete reading/sign-in CTA before shortening sector prose.
+ * `isEmpty`: the page has no job of its own, so nothing says that its ads are
+ * updated, not even to reach the usual length.
+ */
+function finalizeJobHubMeta(base: string, locale: JobPageLocale, isEmpty = false): string {
   const cta = pickJobHubCta(base, locale);
   const qualifier = {
     it: 'Annunci aggiornati.',
@@ -142,6 +146,7 @@ function finalizeJobHubMeta(base: string, locale: JobPageLocale): string {
     if (space > 0) clipped = clipped.slice(0, space);
     prefix = `${peelDanglingClauseTail(clipped).replace(/[.,;:—–-]\s*$/, '')}.`;
   }
+  if (isEmpty) return `${prefix} ${cta}`;
   if (visibleLength(`${prefix} ${cta}`) < META_MIN_CHARS) {
     const padded = `${prefix} ${qualifier}`;
     if (visibleLength(`${padded} ${cta}`) <= META_MAX_CHARS) prefix = padded;
@@ -207,28 +212,47 @@ interface CityHubArgs {
   fields?: readonly string[];
 }
 
-/** What every listing shows, for a town without a list of fields; the shorter ones for long names. */
+/**
+ * What every listing shows, for a town without a list of fields, longest first:
+ * the steps are short enough for the description to reach its usual length
+ * without a filler.
+ */
 const CITY_HUB_DETAILS: Record<JobPageLocale, readonly string[]> = {
-  it: ['con sede, requisiti e data', 'con sede e requisiti', 'con sede'],
-  en: ['with workplace, requirements and date', 'with workplace and requirements', 'with workplace'],
-  de: ['mit Arbeitsort, Anforderungen und Datum', 'mit Arbeitsort und Anforderungen', 'mit Arbeitsort'],
-  fr: ['avec lieu, critères et date', 'avec lieu et critères', 'avec lieu'],
+  it: [
+    'con datore, sede, requisiti e data di pubblicazione', 'con sede, requisiti e data di pubblicazione', 'con datore, sede, requisiti e data',
+    'con datore, sede e requisiti', 'con sede, requisiti e data', 'con sede e requisiti', 'con datore e sede', 'con sede e data', 'con sede',
+  ],
+  en: [
+    'with employer, workplace, requirements and posting date', 'with workplace, requirements and posting date',
+    'with employer, workplace and requirements', 'with workplace, requirements and date', 'with employer, workplace and date',
+    'with workplace and requirements', 'with employer and workplace', 'with workplace and date', 'with place and date', 'with workplace', 'with date',
+  ],
+  de: [
+    'mit Arbeitgeber, Arbeitsort, Anforderungen und Datum', 'mit Arbeitgeber, Ort, Anforderungen und Datum', 'mit Arbeitsort, Anforderungen und Datum',
+    'mit Arbeitsort und Anforderungen', 'mit Arbeitsort und Datum', 'mit Ort und Datum', 'mit Arbeitsort', 'mit Ort',
+  ],
+  fr: [
+    'avec employeur, lieu, critères et date de publication', 'avec lieu, critères et date de publication', 'avec employeur, lieu, critères et date',
+    'avec employeur, lieu et critères', 'avec lieu, critères et date', 'avec employeur et lieu', 'avec lieu et critères', 'avec lieu et date', 'avec lieu',
+  ],
 };
 
 export function buildCityHubMeta({ fields = [], ...args }: CityHubArgs): string {
   const { locale } = args;
-  const shownFields = safeCount(args.count) > 0 ? fields : [];
-  // The first ending that fits whole: a cut would leave half a trade name.
-  const endings = [
-    ...shownFields.map((_, i) => `${locale === 'fr' ? ' ' : ''}: ${shownFields.slice(0, shownFields.length - i).join(', ')}`),
-    ...CITY_HUB_DETAILS[locale].map((details) => `, ${details}`),
-  ];
-  for (const ending of endings) {
+  const isEmpty = safeCount(args.count) === 0;
+  /** The description with this ending, or '' when it does not fit whole: a cut would leave half a trade name. */
+  const describe = (ending: string): string => {
     const base = cityHubMetaBase(args, ending);
-    const description = finalizeJobHubMeta(base, locale);
-    if (description.startsWith(base)) return description;
+    const description = finalizeJobHubMeta(base, locale, isEmpty);
+    return description.startsWith(base) ? description : '';
+  };
+  for (let shown = isEmpty ? 0 : fields.length; shown > 0; shown -= 1) {
+    const description = describe(`${locale === 'fr' ? ' ' : ''}: ${fields.slice(0, shown).join(', ')}`);
+    if (description) return description;
   }
-  return finalizeJobHubMeta(cityHubMetaBase(args, ''), locale);
+  const plain = CITY_HUB_DETAILS[locale].map((details) => describe(`, ${details}`)).filter(Boolean);
+  return plain.find(isValidMetaLength)
+    ?? [...plain, finalizeJobHubMeta(cityHubMetaBase(args, ''), locale, isEmpty)].sort((a, b) => visibleLength(b) - visibleLength(a))[0];
 }
 
 function cityHubMetaBase({ locale, cityDisplay, count, cantonDisplay }: Omit<CityHubArgs, 'fields'>, ending: string): string {

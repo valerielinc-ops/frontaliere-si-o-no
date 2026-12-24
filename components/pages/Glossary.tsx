@@ -5,6 +5,7 @@ import { Analytics } from '@/services/analytics';
 import { BookOpen, Search, ChevronDown, ChevronUp, Tag } from 'lucide-react';
 import type { GlossaryTermId } from '@/services/router';
 import DataFreshness from '@/components/shared/DataFreshness';
+import { ToolTitle } from '@/components/shared/StaticPageFrame';
 
 /* ─── Glossary JSON-LD Structured Data ───────────────────────────────────
  * Injects a DefinedTermSet with individual DefinedTerm entries.
@@ -147,7 +148,7 @@ const Glossary: React.FC<GlossaryProps> = ({ initialEntry }) => {
  {initialEntry ? (
  <h2 className="text-2xl font-bold font-display">{t('glossary.title')}</h2>
  ) : (
- <h1 className="text-2xl font-bold font-display">{t('glossary.title')}</h1>
+ <ToolTitle className="text-2xl font-bold font-display">{t('glossary.title')}</ToolTitle>
  )}
  </div>
  <p className="text-on-accent/80 text-sm">{t('glossary.subtitle')}</p>
@@ -156,9 +157,9 @@ const Glossary: React.FC<GlossaryProps> = ({ initialEntry }) => {
 
  {/* H1 for individual term pages */}
  {initialEntry && (
- <h1 className="text-2xl font-bold font-display text-heading">
+ <ToolTitle className="text-2xl font-bold font-display text-heading">
  {t(`glossary.terms.${initialEntry}.title`)}
- </h1>
+ </ToolTitle>
  )}
 
  {/* Search and filters */}

@@ -33,7 +33,7 @@ interface SitemapDocument {
 
 /** Sitemaps of pages that list job postings. */
 const JOB_LISTING_SITEMAP_RX =
-  /^sitemap-(?:jobs(?:-[a-z0-9][a-z0-9-]*)?|search-clusters-\d+|orphan-landings|professions|profession-cantons|profession-cities|sector|auto-sector-hubs|seo-hubs|recency|employer-profiles|weekly-employers|career-landings|nursing)\.xml$/;
+  /^sitemap-(?:jobs(?:-[a-z0-9][a-z0-9-]*)?|search-clusters-\d+|orphan-landings|professions|profession-cantons|profession-cities|sector|auto-sector-hubs|seo-hubs|recency|employer-profiles|weekly-employers|career-landings|nursing|public-admin)\.xml$/;
 
 /** Sitemaps of pages that state their own `dateModified` (sampled live 2026-10-31).
  * Article detail pages expose the editor's update date in JSON-LD; the separate

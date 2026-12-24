@@ -5,6 +5,7 @@ import {
  Scale, Info, AlertTriangle, CheckCircle2, ArrowRightLeft
 } from 'lucide-react';
 import { useTranslation } from '@/services/i18n';
+import { ToolTitle } from '@/components/shared/StaticPageFrame';
 
 // ── Swiss Ticino CCNL / GAV Data ────────────────────────────────────────
 // Source: Ufficio dell'ispettorato del lavoro TI, SECO contratti normali,
@@ -222,9 +223,9 @@ const ContractsGuide = () => {
  <Scale size={14} />
  {t('contracts.badge')}
  </div>
- <h1 className="text-2xl font-bold font-display text-heading">
+ <ToolTitle className="text-2xl font-bold font-display text-heading">
  {t('contracts.title')}
- </h1>
+ </ToolTitle>
  <p className="text-sm text-subtle max-w-2xl mx-auto">
  {t('contracts.subtitle')}
  </p>

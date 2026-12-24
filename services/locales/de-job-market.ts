@@ -18,7 +18,7 @@ const translations: Record<string, string> = {
   'jobMarket.cityBreakdown': 'Verteilung nach Stadt',
   'jobMarket.trend': 'Verlauf letzte 12 Wochen',
   'jobMarket.trendEmpty':
-    'Die 12-Wochen-Historie wird noch aufgebaut: Die Grafik füllt sich mit jedem neuen Wochen-Snapshot.',
+    'Die 12-Wochen-Historie wird noch aufgebaut: Die Grafik füllt sich mit jeder neuen Wochenerhebung.',
   'jobMarket.degraded':
     'Wir beginnen gerade, die Wochenhistorie des Tessiner Marktes zu erfassen.',
   'jobMarket.methodology': 'Methodik',

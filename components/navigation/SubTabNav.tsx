@@ -33,7 +33,8 @@ export function SubTabNav<K extends string>({ items, activeKey, onSelect, hubKey
    setHasScrollEnd(atEnd);
   };
 
-  update();
+  // The observer reports the first size by itself, once the browser has laid
+  // the page out: measuring here forced that layout inside the first render.
   el.addEventListener('scroll', update, { passive: true });
   const ro = new ResizeObserver(update);
   ro.observe(el);

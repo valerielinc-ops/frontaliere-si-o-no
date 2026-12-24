@@ -132,7 +132,7 @@ describe('jobsSeoPagesPlugin editorial-canton below-floor bridges', () => {
     expect(companyBody).toContain('buildCantonAwareSection(locale, canton)');
     expect(companyBody).toContain("robots: 'noindex,follow'");
     expect(companyBody).toContain('canonicalUrl,');
-    expect(companyBody).toContain('jobCardListBody(companyJobs, locale)');
+    expect(companyBody).toContain('jobCardListBody(companyJobs, locale, !!publicEmployer)');
     expect(companyBody).toContain('mapCantonJobsToListItems(companyJobs, locale)');
     expect(companyBody).toContain('COMPANY_CANTON_NOINDEX_BRIDGE_MARKER');
   });

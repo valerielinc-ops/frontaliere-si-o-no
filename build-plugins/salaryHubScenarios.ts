@@ -11,6 +11,8 @@
 
 import { SimulationInputs } from '../types';
 import { DEFAULT_TECH_PARAMS, DEFAULT_EXCHANGE_RATE } from '../constants';
+import type { TicinoWithholdingTaxYear } from '../services/ticinoTariffYear';
+import { BUILD_TARIFF_YEAR } from './shared/buildTariffYear';
 
 // ── Scenario dimensions ─────────────────────────────────────────
 
@@ -165,7 +167,10 @@ export function generateAllScenarios(): SalaryHubScenario[] {
 
 // ── Convert scenario to calculation inputs ──────────────────────
 
-export function scenarioToInputs(scenario: SalaryHubScenario): SimulationInputs {
+export function scenarioToInputs(
+  scenario: SalaryHubScenario,
+  tariffYear: TicinoWithholdingTaxYear = BUILD_TARIFF_YEAR,
+): SimulationInputs & { ticinoWithholdingTaxYear: TicinoWithholdingTaxYear } {
   const familyMembers = 1 + scenario.children + (scenario.maritalStatus === 'MARRIED' ? 1 : 0);
   return {
     annualIncomeCHF: scenario.salary,
@@ -185,6 +190,7 @@ export function scenarioToInputs(scenario: SalaryHubScenario): SimulationInputs 
     enableOldFrontierHealthTax: false,
     ssnHealthTaxPercentage: 3,
     netWealthCHF: 0,
+    ticinoWithholdingTaxYear: tariffYear,
   };
 }
 

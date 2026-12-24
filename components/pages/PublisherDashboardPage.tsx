@@ -474,10 +474,10 @@ function isExternalCvLink(cvUrl: string): boolean {
   return /^https?:\/\//i.test(cvUrl);
 }
 
-// How long after a content edit the "changes pending publication (~1–2h)" hint
-// stays visible. The slice sync (~hourly) + deploy propagates the edit within
-// this window; past it the hint would be a stale, false claim, so it self-clears.
-const MODIFIED_HINT_WINDOW_MS = 3 * 60 * 60 * 1000;
+// How long after a content edit the "changes pending publication" hint
+// stays visible. The slice sync plus a full deploy propagates the edit within
+// this window, the one its text states; past it the hint would be a stale, false claim, so it self-clears.
+const MODIFIED_HINT_WINDOW_MS = 24 * 60 * 60 * 1000;
 
 /** Status → semantic pill colours (same meaning everywhere). */
 const STATUS_PILL: Record<PublisherJobStatus, string> = {
@@ -952,9 +952,9 @@ const PublisherDashboardPage: React.FC = () => {
   };
 
   // "Edits pending publication" — a content edit on a LIVE ad isn't visible on the
-  // site until the next slice sync (~1–2h). Surfaces that the change is in-flight,
+  // site until the next slice sync and deploy. Surfaces that the change is in-flight,
   // but ONLY within a recency window: `contentEditedAt` is stamped on every edit
-  // and never cleared, so without this gate the "online entro 1–2 ore" claim would
+  // and never cleared, so without this gate the claim would
   // stay (falsely) forever. After the window the edit has long since gone live.
   const modifiedLabel = (r: DashboardRow): string | null => {
     if (!isLiveStatus(r.status) || r.contentEditedAt == null) return null;

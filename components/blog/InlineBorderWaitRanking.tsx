@@ -46,6 +46,8 @@ interface LocalizedLabels {
   loading: string;
   errorTitle: string;
   errorBody: string;
+  suspendedTitle: string;
+  suspendedBody: string;
   link: string;
   trendBetter: string;
   trendWorse: string;
@@ -72,7 +74,9 @@ const LABELS: Record<'it' | 'en' | 'de' | 'fr', LocalizedLabels> = {
     worstH: 'Più lente',
     loading: 'Caricamento classifica live…',
     errorTitle: 'Classifica non disponibile',
-    errorBody: 'Riprova tra qualche minuto — la classifica si aggiorna ogni settimana.',
+    errorBody: 'Riprova più tardi: la classifica esce una volta a settimana.',
+    suspendedTitle: 'Classifica sospesa: poche letture verificate',
+    suspendedBody: 'Riparte appena ci sono abbastanza misure verificate per ogni valico. Per l’attesa di adesso apri la pagina del tuo valico.',
     link: 'Vedi il traffico live di ogni dogana',
     trendBetter: 'in miglioramento',
     trendWorse: 'in peggioramento',
@@ -97,7 +101,9 @@ const LABELS: Record<'it' | 'en' | 'de' | 'fr', LocalizedLabels> = {
     worstH: 'Slowest',
     loading: 'Loading live ranking…',
     errorTitle: 'Ranking unavailable',
-    errorBody: 'Try again in a few minutes — the ranking refreshes weekly.',
+    errorBody: 'Try again later: the ranking comes out once a week.',
+    suspendedTitle: 'Ranking suspended: too few verified readings',
+    suspendedBody: 'It resumes as soon as there are enough verified measurements for each crossing. For the wait right now, open the page of your crossing.',
     link: 'See live traffic at every crossing',
     trendBetter: 'improving',
     trendWorse: 'worsening',
@@ -122,7 +128,9 @@ const LABELS: Record<'it' | 'en' | 'de' | 'fr', LocalizedLabels> = {
     worstH: 'Am langsamsten',
     loading: 'Live-Rangliste wird geladen…',
     errorTitle: 'Rangliste nicht verfügbar',
-    errorBody: 'Versuche es in ein paar Minuten erneut — die Rangliste wird wöchentlich aktualisiert.',
+    errorBody: 'Versuche es später erneut: Die Rangliste erscheint einmal pro Woche.',
+    suspendedTitle: 'Rangliste ausgesetzt: zu wenige geprüfte Messungen',
+    suspendedBody: 'Sie geht weiter, sobald es für jeden Übergang genug geprüfte Messungen gibt. Für die Wartezeit von jetzt öffne die Seite deines Übergangs.',
     link: 'Live-Verkehr an jedem Übergang ansehen',
     trendBetter: 'verbessert sich',
     trendWorse: 'verschlechtert sich',
@@ -147,7 +155,9 @@ const LABELS: Record<'it' | 'en' | 'de' | 'fr', LocalizedLabels> = {
     worstH: 'Les plus lentes',
     loading: 'Chargement du classement en direct…',
     errorTitle: 'Classement indisponible',
-    errorBody: 'Réessayez dans quelques minutes — le classement est mis à jour chaque semaine.',
+    errorBody: 'Réessayez plus tard : le classement paraît une fois par semaine.',
+    suspendedTitle: 'Classement suspendu : trop peu de mesures vérifiées',
+    suspendedBody: 'Il reprend dès qu’il y a assez de mesures vérifiées pour chaque douane. Pour l’attente en ce moment, ouvrez la page de votre douane.',
     link: 'Voir le trafic en direct de chaque douane',
     trendBetter: 'en amélioration',
     trendWorse: 'en dégradation',
@@ -213,7 +223,7 @@ export default function InlineBorderWaitRanking() {
   const isNarrow = useMediaQuery('(max-width: 640px)');
 
   const [snapshot, setSnapshot] = useState<BorderWaitRankingSnapshot | null>(null);
-  const [status, setStatus] = useState<'idle' | 'loading' | 'error'>('idle');
+  const [status, setStatus] = useState<'idle' | 'loading' | 'error' | 'suspended'>('idle');
 
   useEffect(() => {
     let cancelled = false;
@@ -221,6 +231,10 @@ export default function InlineBorderWaitRanking() {
     fetchBorderWaitRanking()
       .then((data) => {
         if (cancelled) return;
+        if (data === 'suspended') {
+          setStatus('suspended');
+          return;
+        }
         if (!data || data.ranking.length < 2) {
           setStatus('error');
           return;
@@ -245,6 +259,26 @@ export default function InlineBorderWaitRanking() {
       >
         <Gauge className="inline-block mr-2 align-text-bottom" size={16} aria-hidden="true" />
         {labels.loading}
+      </div>
+    );
+  }
+
+  if (status === 'suspended') {
+    return (
+      <div
+        data-testid="inline-border-wait-ranking-suspended"
+        className="mt-6 rounded-xl border border-warning-border/60 bg-warning-subtle/40 p-4 text-sm text-warning"
+      >
+        <div className="flex items-start gap-2">
+          <AlertTriangle size={16} className="mt-0.5 shrink-0" aria-hidden="true" />
+          <div>
+            <p className="font-semibold">{labels.suspendedTitle}</p>
+            <p className="mt-1">{labels.suspendedBody}</p>
+            <a href={buildRootHubPath(locale)} className="mt-2 inline-block text-link hover:underline font-medium">
+              {labels.link} →
+            </a>
+          </div>
+        </div>
       </div>
     );
   }

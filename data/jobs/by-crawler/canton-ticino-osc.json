@@ -1,7 +1,7 @@
 {
   "crawlerKey": "canton-ticino-osc",
-  "assembledAt": "2026-12-23T10:06:26.030Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T22:53:02.661Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "canton-ticino-osc-4099-2e16ac30702b",
@@ -34,7 +34,7 @@
       "url": "https://www.concorsi.ti.ch/offerte-d'impieghi.html?yid=4099",
       "source": "Canton Ticino OSC Dedicated Parser (rexx-systems jobportal, DSS filter)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T10:06:18.460Z",
+      "crawledAt": "2026-12-23T22:52:58.835Z",
       "addressLocality": "Mendrisio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -156,7 +156,7 @@
       },
       "streetAddress": "Mendrisio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T10:06:18.460Z",
+      "validThrough": "2027-01-22T22:52:58.835Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -191,7 +191,7 @@
       "url": "https://www.concorsi.ti.ch/offerte-d'impieghi.html?yid=4091",
       "source": "Canton Ticino OSC Dedicated Parser (rexx-systems jobportal, DSS filter)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T10:06:17.959Z",
+      "crawledAt": "2026-12-23T22:52:58.336Z",
       "addressLocality": "Mendrisio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -305,7 +305,7 @@
       },
       "streetAddress": "Mendrisio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T10:06:17.959Z",
+      "validThrough": "2027-01-22T22:52:58.336Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -340,7 +340,7 @@
       "url": "https://www.concorsi.ti.ch/offerte-d'impieghi.html?yid=112",
       "source": "Canton Ticino OSC Dedicated Parser (rexx-systems jobportal, DSS filter)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T10:06:15.489Z",
+      "crawledAt": "2026-12-23T22:52:55.835Z",
       "addressLocality": "Mendrisio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -406,7 +406,7 @@
       },
       "streetAddress": "Mendrisio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:06:15.489Z",
+      "validThrough": "2027-03-15T22:52:55.835Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -441,7 +441,7 @@
       "url": "https://www.concorsi.ti.ch/offerte-d'impieghi.html?yid=4379",
       "source": "Canton Ticino OSC Dedicated Parser (rexx-systems jobportal, DSS filter)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T10:06:14.993Z",
+      "crawledAt": "2026-12-23T22:52:55.334Z",
       "addressLocality": "Mendrisio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -506,7 +506,7 @@
       },
       "streetAddress": "Mendrisio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T10:06:14.993Z",
+      "validThrough": "2027-03-15T22:52:55.334Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -541,7 +541,7 @@
       "url": "https://www.concorsi.ti.ch/offerte-d'impieghi.html?yid=4368",
       "source": "Canton Ticino OSC Dedicated Parser (rexx-systems jobportal, DSS filter)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T10:06:12.451Z",
+      "crawledAt": "2026-12-23T22:52:52.847Z",
       "addressLocality": "Mendrisio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -575,22 +575,22 @@
         ]
       },
       "firstSeenAt": "2026-12-04T09:17:41.356Z",
-      "salaryMin": 63000,
-      "salaryMax": 87500,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 63000,
-          "maxValue": 87500,
+          "minValue": 12200,
+          "maxValue": 18600,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Mendrisio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T10:06:12.451Z",
+      "validThrough": "2027-03-04T22:52:52.847Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -624,7 +624,7 @@
       "url": "https://www.concorsi.ti.ch/offerte-d'impieghi.html?yid=4363",
       "source": "Canton Ticino OSC Dedicated Parser (rexx-systems jobportal, DSS filter)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T10:06:09.972Z",
+      "crawledAt": "2026-12-23T22:52:50.332Z",
       "addressLocality": "Mendrisio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -658,22 +658,22 @@
         ]
       },
       "firstSeenAt": "2026-12-04T09:17:38.359Z",
-      "salaryMin": 63000,
-      "salaryMax": 87500,
+      "salaryMin": 16500,
+      "salaryMax": 19800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 63000,
-          "maxValue": 87500,
+          "minValue": 16500,
+          "maxValue": 19800,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Mendrisio",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T10:06:09.972Z",
+      "validThrough": "2027-03-04T22:52:50.332Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -708,7 +708,7 @@
       "url": "https://www.concorsi.ti.ch/offerte-d'impieghi.html?yid=4359",
       "source": "Canton Ticino OSC Dedicated Parser (rexx-systems jobportal, DSS filter)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T10:06:08.959Z",
+      "crawledAt": "2026-12-23T22:52:49.311Z",
       "addressLocality": "Bellinzona",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -757,7 +757,7 @@
       },
       "streetAddress": "Bellinzona",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T10:06:08.959Z",
+      "validThrough": "2027-03-02T22:52:49.311Z",
       "validThroughSource": "last-observed-window"
     }
   ]

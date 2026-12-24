@@ -9,6 +9,7 @@
 import { buildCityHubPath, CITY_HUB_DISPLAY_NAME, CITY_HUB_KEYS } from '../cityJobsHub';
 import type { JobBoardLocale } from '../jobBoardSeoPure';
 import { normalizeCitySlug, resolveCantonCityHub } from './cantonCities';
+import { localizedCityName } from './cityDisplayName';
 
 export interface JobCityCrumb {
   readonly name: string;
@@ -26,6 +27,7 @@ export function jobCityCrumb(
   const city = resolveCantonCityHub(canton, location);
   if (!city) return null;
   const curated = canton === 'TI' ? CITY_HUB_KEYS.find((key) => normalizeCitySlug(key) === city.slug) : undefined;
-  if (curated) return { name: CITY_HUB_DISPLAY_NAME[curated] ?? city.display, path: buildCityHubPath(locale, curated) };
-  return { name: city.display, path: `${sectionPath.replace(/\/+$/, '')}/${city.slug}/` };
+  // The same name as the page it leads to: «Ginevra», «Genève», «Genf».
+  const name = localizedCityName(city.slug, canton, locale, (curated && CITY_HUB_DISPLAY_NAME[curated]) ?? city.display);
+  return { name, path: curated ? buildCityHubPath(locale, curated) : `${sectionPath.replace(/\/+$/, '')}/${city.slug}/` };
 }

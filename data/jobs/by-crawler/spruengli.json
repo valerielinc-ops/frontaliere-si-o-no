@@ -1,15 +1,15 @@
 {
   "crawlerKey": "spruengli",
-  "assembledAt": "2026-12-23T14:44:16.088Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T23:15:01.677Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "spruengli-2ae72e7e5ca8",
       "slug": "master-data-specialista-80-100-confiserie-sprungli-ag-dietikon",
       "slugByLocale": {
-        "de": "master-data-specialist-80-100-confiserie-sprungli-ag-dietikon",
         "it": "master-data-specialista-80-100-confiserie-sprungli-ag-dietikon",
         "en": "master-data-specialist-80-100-spruengli-dietikon",
+        "de": "master-data-specialist-80-100-spruengli-dietikon",
         "fr": "master-data-specialiste-80-100-confiserie-sprungli-ag-dietikon"
       },
       "company": "Confiserie Sprüngli AG",
@@ -34,7 +34,7 @@
       "url": "https://apply.refline.ch/116352/1298/pub/1/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:42:03.149Z",
+      "crawledAt": "2026-12-23T23:14:49.673Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "streetAddress": "Bernstrasse 89",
@@ -56,10 +56,9 @@
       "jobReqId": "1298",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "de": [
-          "master-data-specialist-80-100-spruengli-dietikon"
+          "master-data-specialist-80-100-confiserie-sprungli-ag-dietikon"
         ],
         "it": [
           "master-data-specialist-80-100-spruengli-dietikon"
@@ -69,8 +68,11 @@
         ]
       },
       "previousSlugs": [
-        "master-data-specialist-80-100-spruengli-dietikon"
+        "master-data-specialist-80-100-spruengli-dietikon",
+        "master-data-specialist-80-100-confiserie-sprungli-ag-dietikon"
       ],
+      "needsRetranslation": true,
+      "firstSeenAt": "2026-12-22T22:42:28.398Z",
       "salaryMin": 79000,
       "salaryMax": 134500,
       "salarySource": "estimated",
@@ -85,9 +87,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T14:42:03.149Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T22:42:28.398Z"
+      "validThrough": "2027-03-22T23:14:49.673Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "spruengli-2a0c4052a630",
@@ -95,7 +96,7 @@
       "slugByLocale": {
         "it": "responsabile-di-reparto-impasti-e-prodotti-da-forno-100-confiserie-sprungli-ag-dietikon",
         "en": "department-head-doughs-and-pastries-100-confiserie-sprungli-ag-dietikon",
-        "de": "abteilungsleiter-in-teige-und-geback-100-confiserie-sprungli-ag-dietikon",
+        "de": "abteilungsleiter-in-teige-und-geback-100-spruengli-dietikon",
         "fr": "responsable-de-departement-pates-et-patisseries-100-confiserie-sprungli-ag-dietikon"
       },
       "company": "Confiserie Sprüngli AG",
@@ -120,7 +121,7 @@
       "url": "https://apply.refline.ch/116352/1292/pub/1/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:42:03.143Z",
+      "crawledAt": "2026-12-23T23:14:49.671Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "streetAddress": "Bernstrasse 89",
@@ -144,7 +145,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "abteilungsleiter-in-teige-und-geback-100-spruengli-dietikon"
+          "abteilungsleiter-in-teige-und-geback-100-confiserie-sprungli-ag-dietikon"
         ],
         "it": [
           "abteilungsleiter-in-teige-und-geback-100-spruengli-dietikon",
@@ -179,7 +180,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T14:42:03.143Z",
+      "validThrough": "2027-03-15T23:14:49.671Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -189,7 +190,7 @@
         "it": "vice-responsabile-di-filiale-60-ginevra-citta-confiserie-sprungli-ag-genf",
         "en": "deputy-branch-manager-60-city-of-geneva-confiserie-sprungli-ag-genf",
         "de": "stellvertretende-r-filialleiter-in-60-stadt-genf-confiserie-sprungli-ag-genf",
-        "fr": "responsable-adjoint-e-de-succursale-60-geneve-ville-confiserie-sprungli-ag-genf"
+        "fr": "responsable-adjoint-e-de-succursale-60-geneve-ville-spruengli-genf"
       },
       "company": "Confiserie Sprüngli AG",
       "companyKey": "spruengli",
@@ -213,7 +214,7 @@
       "url": "https://apply.refline.ch/116352/1294/pub/1/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:42:03.139Z",
+      "crawledAt": "2026-12-23T23:14:49.670Z",
       "addressLocality": "Genf",
       "addressRegion": "GE",
       "streetAddress": "34rue du Marché",
@@ -237,7 +238,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "fr": [
-          "responsable-adjoint-e-de-succursale-60-geneve-ville-spruengli-genf"
+          "responsable-adjoint-e-de-succursale-60-geneve-ville-confiserie-sprungli-ag-genf"
         ],
         "it": [
           "responsable-adjoint-e-de-succursale-60-geneve-ville-spruengli-genf",
@@ -269,7 +270,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T14:42:03.139Z",
+      "validThrough": "2027-03-17T23:14:49.670Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -303,7 +304,7 @@
       "url": "https://apply.refline.ch/116352/1272/pub/7/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:42:03.136Z",
+      "crawledAt": "2026-12-23T23:14:49.668Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "streetAddress": "Bahnhofplatz",
@@ -379,7 +380,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:42:03.136Z",
+      "validThrough": "2027-01-22T23:14:49.668Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -413,7 +414,7 @@
       "url": "https://apply.refline.ch/116352/1064/pub/91/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:42:03.134Z",
+      "crawledAt": "2026-12-23T23:14:49.667Z",
       "addressLocality": "Zermatt",
       "addressRegion": "VS",
       "streetAddress": "Bahnhofstrasse 9",
@@ -468,7 +469,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:42:03.134Z",
+      "validThrough": "2027-01-22T23:14:49.667Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -502,7 +503,7 @@
       "url": "https://apply.refline.ch/116352/1207/pub/46/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:42:03.132Z",
+      "crawledAt": "2026-12-23T23:14:49.666Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "streetAddress": "Bernstrasse 89",
@@ -553,7 +554,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:42:03.132Z",
+      "validThrough": "2027-01-22T23:14:49.666Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -587,7 +588,7 @@
       "url": "https://apply.refline.ch/116352/1289/pub/1/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:42:03.128Z",
+      "crawledAt": "2026-12-23T23:14:49.665Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "streetAddress": "Bernstrasse 89",
@@ -638,7 +639,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T14:42:03.128Z",
+      "validThrough": "2027-03-03T23:14:49.665Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -672,7 +673,7 @@
       "url": "https://apply.refline.ch/116352/1275/pub/5/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:42:03.125Z",
+      "crawledAt": "2026-12-23T23:14:49.664Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "streetAddress": "Steinenberg 14",
@@ -738,7 +739,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:42:03.125Z",
+      "validThrough": "2027-01-22T23:14:49.664Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -772,7 +773,7 @@
       "url": "https://apply.refline.ch/116352/1247/pub/13/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:42:03.123Z",
+      "crawledAt": "2026-12-23T23:14:49.663Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bahnhofstrasse 21",
@@ -854,7 +855,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:42:03.123Z",
+      "validThrough": "2027-01-22T23:14:49.663Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -888,7 +889,7 @@
       "url": "https://apply.refline.ch/116352/1112/pub/18/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:42:03.120Z",
+      "crawledAt": "2026-12-23T23:14:49.662Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "streetAddress": "Bernstrasse 89",
@@ -945,21 +946,21 @@
         ]
       },
       "firstSeenAt": "2026-09-01T00:41:48.694Z",
-      "salaryMin": 55000,
-      "salaryMax": 74500,
+      "salaryMin": 10200,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 55000,
-          "maxValue": 74500,
+          "minValue": 10200,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:42:03.120Z",
+      "validThrough": "2027-01-22T23:14:49.662Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -993,7 +994,7 @@
       "url": "https://apply.refline.ch/116352/1257/pub/12/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:42:03.117Z",
+      "crawledAt": "2026-12-23T23:14:49.661Z",
       "addressLocality": "Zürich-Flughafen",
       "addressRegion": "ZH",
       "streetAddress": "Postfach 1462",
@@ -1054,7 +1055,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:42:03.117Z",
+      "validThrough": "2027-01-22T23:14:49.661Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1088,7 +1089,7 @@
       "url": "https://apply.refline.ch/116352/1237/pub/24/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:42:03.113Z",
+      "crawledAt": "2026-12-23T23:14:49.659Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "streetAddress": "Bernstrasse 89",
@@ -1143,7 +1144,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:42:03.113Z",
+      "validThrough": "2027-01-22T23:14:49.659Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1177,7 +1178,7 @@
       "url": "https://apply.refline.ch/116352/0015/pub/94/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:42:03.110Z",
+      "crawledAt": "2026-12-23T23:14:49.658Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "streetAddress": "Bernstrasse 89",
@@ -1226,21 +1227,21 @@
         ]
       },
       "firstSeenAt": "2026-09-21T16:05:46.984Z",
-      "salaryMin": 55000,
-      "salaryMax": 74500,
+      "salaryMin": 10200,
+      "salaryMax": 16800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 55000,
-          "maxValue": 74500,
+          "minValue": 10200,
+          "maxValue": 16800,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:42:03.110Z",
+      "validThrough": "2027-01-22T23:14:49.658Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1274,7 +1275,7 @@
       "url": "https://apply.refline.ch/116352/1190/pub/51/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:42:03.107Z",
+      "crawledAt": "2026-12-23T23:14:49.657Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "streetAddress": "Bernstrasse 89",
@@ -1329,7 +1330,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:42:03.107Z",
+      "validThrough": "2027-01-22T23:14:49.657Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1363,7 +1364,7 @@
       "url": "https://apply.refline.ch/116352/1260/pub/11/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:42:03.103Z",
+      "crawledAt": "2026-12-23T23:14:49.655Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "streetAddress": "Bernstrasse 89",
@@ -1418,7 +1419,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:42:03.103Z",
+      "validThrough": "2027-01-22T23:14:49.655Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1452,7 +1453,7 @@
       "url": "https://apply.refline.ch/116352/1282/pub/4/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:42:03.100Z",
+      "crawledAt": "2026-12-23T23:14:49.654Z",
       "addressLocality": "Dietikon",
       "addressRegion": "ZH",
       "streetAddress": "Bernstrasse 89",
@@ -1515,7 +1516,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-07T14:42:03.100Z",
+      "validThrough": "2027-02-07T23:14:49.654Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1549,7 +1550,7 @@
       "url": "https://apply.refline.ch/116352/1286/pub/1/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:42:03.097Z",
+      "crawledAt": "2026-12-23T23:14:49.653Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bahnhofstrasse 21",
@@ -1604,7 +1605,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-26T14:42:03.097Z",
+      "validThrough": "2027-02-25T23:14:49.653Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1638,7 +1639,7 @@
       "url": "https://apply.refline.ch/116352/1287/pub/1/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:42:03.092Z",
+      "crawledAt": "2026-12-23T23:14:49.651Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bahnhofstrasse 21",
@@ -1693,7 +1694,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-26T14:42:03.092Z",
+      "validThrough": "2027-02-25T23:14:49.651Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1727,7 +1728,7 @@
       "url": "https://apply.refline.ch/116352/1285/pub/1/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:42:03.087Z",
+      "crawledAt": "2026-12-23T23:14:49.649Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "streetAddress": "Hertensteinstrasse 62",
@@ -1782,7 +1783,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-14T14:42:03.087Z",
+      "validThrough": "2027-02-14T23:14:49.649Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1816,7 +1817,7 @@
       "url": "https://apply.refline.ch/116352/1271/pub/5/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:42:03.085Z",
+      "crawledAt": "2026-12-23T23:14:49.648Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Stadelhoferstrasse 8",
@@ -1880,7 +1881,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:42:03.085Z",
+      "validThrough": "2027-01-22T23:14:49.648Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1914,7 +1915,7 @@
       "url": "https://apply.refline.ch/116352/1267/pub/2/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:42:03.082Z",
+      "crawledAt": "2026-12-23T23:14:49.647Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Bahnhofstrasse 21",
@@ -1976,21 +1977,21 @@
         ]
       },
       "firstSeenAt": "2026-10-09T09:20:47.646Z",
-      "salaryMin": 83000,
-      "salaryMax": 127500,
+      "salaryMin": 10000,
+      "salaryMax": 18200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 127500,
+          "minValue": 10000,
+          "maxValue": 18200,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:42:03.082Z",
+      "validThrough": "2027-01-22T23:14:49.647Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2024,7 +2025,7 @@
       "url": "https://apply.refline.ch/116352/1039/pub/69/index.html",
       "source": "Confiserie Sprüngli Dedicated Parser (Refline 116352)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:42:03.077Z",
+      "crawledAt": "2026-12-23T23:14:49.645Z",
       "addressLocality": "Zürich",
       "addressRegion": "Zürich",
       "streetAddress": "Bahnhofstrasse 21",
@@ -2075,21 +2076,21 @@
         ]
       },
       "firstSeenAt": "2026-08-12T22:16:16.792Z",
-      "salaryMin": 65500,
-      "salaryMax": 100500,
+      "salaryMin": 10000,
+      "salaryMax": 18200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 65500,
-          "maxValue": 100500,
+          "minValue": 10000,
+          "maxValue": 18200,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:42:03.077Z",
+      "validThrough": "2027-01-22T23:14:49.645Z",
       "validThroughSource": "last-observed-window"
     }
   ]

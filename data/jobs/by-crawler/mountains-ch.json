@@ -1,7 +1,7 @@
 {
   "crawlerKey": "mountains-ch",
-  "assembledAt": "2026-12-23T15:05:05.610Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T23:33:28.768Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "mountains-ch-6d792f65e734",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "addetto-a-alla-contabilita-e-finanza-engadin-st-moritz-mountains-ag-7500-st-moritz",
         "en": "finance-accounting-employee-engadin-st-moritz-mountains-ag-7500-st-moritz",
-        "de": "mitarbeiter-in-finanz-rechnungswesen-engadin-st-moritz-mountains-ag-st-moritz",
+        "de": "mitarbeiter-in-finanz-amp-rechnungswesen-7500-st-moritz-mountains-ch-ch",
         "fr": "collaborateur-collaboratrice-finances-et-comptabilite-engadin-st-moritz-mountains-ag-7500-st-moritz"
       },
       "company": "Engadin St. Moritz Mountains AG",
@@ -34,7 +34,7 @@
       "url": "https://www.mountains.ch/de/offene-stellen/mitarbeiterin-finanz-and-rechnungswesen",
       "source": "Engadin St. Moritz Mountains AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T15:05:01.414Z",
+      "crawledAt": "2026-12-23T23:33:26.023Z",
       "addressLocality": "St. Moritz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -56,7 +56,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "mitarbeiter-in-finanz-amp-rechnungswesen-7500-st-moritz-mountains-ch-ch"
+          "mitarbeiter-in-finanz-rechnungswesen-engadin-st-moritz-mountains-ag-st-moritz"
         ],
         "it": [
           "mitarbeiter-in-finanz-amp-rechnungswesen-7500-st-moritz-mountains-ch-ch",
@@ -105,7 +105,7 @@
         "checkedAt": "2026-11-16T15:23:08.822Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-19T15:05:01.414Z",
+      "validThrough": "2027-03-19T23:33:26.023Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -114,7 +114,7 @@
       "slugByLocale": {
         "it": "stage-d-orientamento-per-meccatronico-a-di-impianti-a-fune-afc-engadin-st-moritz-mountains-ag-7500-st-moritz",
         "en": "test-gauge-cableway-mechatronics-engineer-efz-engadin-st-moritz-mountains-ag-7500-st-moritz",
-        "de": "schnupperlehre-seilbahnmechatroniker-in-efz-engadin-st-moritz-mountains-ag-st-moritz",
+        "de": "schnupperlehre-seilbahnmechatroniker-in-efz-7500-st-moritz-mountains-ch-ch",
         "fr": "manometre-d-essai-ingenieur-mecatronique-a-cables-efz-engadin-st-moritz-mountains-ag-7500-st-moritz"
       },
       "company": "Engadin St. Moritz Mountains AG",
@@ -139,7 +139,7 @@
       "url": "https://www.mountains.ch/de/offene-stellen/schnupperlehre-seilbahnmechatronikerin-efz",
       "source": "Engadin St. Moritz Mountains AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T15:05:01.412Z",
+      "crawledAt": "2026-12-23T23:33:26.022Z",
       "addressLocality": "St. Moritz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -161,7 +161,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "schnupperlehre-seilbahnmechatroniker-in-efz-7500-st-moritz-mountains-ch-ch"
+          "schnupperlehre-seilbahnmechatroniker-in-efz-engadin-st-moritz-mountains-ag-st-moritz"
         ],
         "it": [
           "schnupperlehre-seilbahnmechatroniker-in-efz-7500-st-moritz-mountains-ch-ch",
@@ -181,16 +181,16 @@
         "schnupperlehre-seilbahnmechatroniker-in-efz-engadin-st-moritz-mountains-ag-st-moritz"
       ],
       "firstSeenAt": "2026-11-04T21:50:30.512Z",
-      "salaryMin": 46500,
-      "salaryMax": 70500,
+      "salaryMin": 8400,
+      "salaryMax": 15600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 46500,
-          "maxValue": 70500,
+          "minValue": 8400,
+          "maxValue": 15600,
           "unitText": "YEAR"
         }
       },
@@ -209,7 +209,7 @@
         "checkedAt": "2026-11-16T15:23:08.822Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T15:05:01.412Z",
+      "validThrough": "2027-02-02T23:33:26.022Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -218,7 +218,7 @@
       "slugByLocale": {
         "it": "responsabile-della-reception-e-dei-banchetti-engadin-st-moritz-mountains-ag-7500-st-moritz",
         "en": "management-of-reception-and-banquets-engadin-st-moritz-mountains-ag-7500-st-moritz",
-        "de": "leitung-rezeption-und-bankette-engadin-st-moritz-mountains-ag-st-moritz",
+        "de": "leitung-rezeption-und-bankette-7500-st-moritz-mountains-ch-ch",
         "fr": "gestion-de-la-reception-et-des-banquets-engadin-st-moritz-mountains-ag-7500-st-moritz"
       },
       "company": "Engadin St. Moritz Mountains AG",
@@ -243,7 +243,7 @@
       "url": "https://www.mountains.ch/de/offene-stellen/leitung-rezeption-und-bankette",
       "source": "Engadin St. Moritz Mountains AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T15:05:01.410Z",
+      "crawledAt": "2026-12-23T23:33:26.020Z",
       "addressLocality": "St. Moritz",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -265,7 +265,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "leitung-rezeption-und-bankette-7500-st-moritz-mountains-ch-ch"
+          "leitung-rezeption-und-bankette-engadin-st-moritz-mountains-ag-st-moritz"
         ],
         "it": [
           "leitung-rezeption-und-bankette-7500-st-moritz-mountains-ch-ch",
@@ -280,7 +280,8 @@
       },
       "previousSlugs": [
         "leitung-rezeption-und-bankette-7500-st-moritz-mountains-ch-ch",
-        "leitung-rezeption-e-bankette-engadin-st-moritz-mountains-ag-st-moritz"
+        "leitung-rezeption-e-bankette-engadin-st-moritz-mountains-ag-st-moritz",
+        "leitung-rezeption-und-bankette-engadin-st-moritz-mountains-ag-st-moritz"
       ],
       "firstSeenAt": "2026-11-04T21:50:30.511Z",
       "salaryMin": 83500,
@@ -311,7 +312,7 @@
         "checkedAt": "2026-11-16T15:23:08.822Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T15:05:01.410Z",
+      "validThrough": "2027-02-02T23:33:26.020Z",
       "validThroughSource": "last-observed-window"
     },
     {

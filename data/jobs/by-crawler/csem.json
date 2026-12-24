@@ -1,7 +1,7 @@
 {
   "crawlerKey": "csem",
-  "assembledAt": "2026-12-22T23:51:53.872Z",
-  "runId": "179797323929966220",
+  "assembledAt": "2026-12-23T23:27:25.292Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "csem-b65de2fee657",
@@ -34,7 +34,7 @@
       "url": "https://www.csem.ch/en/jobs/162484",
       "source": "CSEM Landquart Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:51:48.000Z",
+      "crawledAt": "2026-12-23T23:27:21.049Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
       "postalCode": "2000",
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:51:48.000Z",
+      "validThrough": "2027-01-22T23:27:21.049Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://www.csem.ch/en/jobs/169830",
       "source": "CSEM Landquart Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:51:47.999Z",
+      "crawledAt": "2026-12-23T23:27:21.048Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -166,7 +166,7 @@
       "postalCode": "2000",
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:51:47.999Z",
+      "validThrough": "2027-01-22T23:27:21.048Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -200,7 +200,7 @@
       "url": "https://www.csem.ch/en/jobs/193829",
       "source": "CSEM Landquart Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:51:47.997Z",
+      "crawledAt": "2026-12-23T23:27:21.047Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -249,7 +249,7 @@
       "postalCode": "2000",
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:51:47.997Z",
+      "validThrough": "2027-01-22T23:27:21.047Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -283,7 +283,7 @@
       "url": "https://www.csem.ch/en/jobs/193893",
       "source": "CSEM Landquart Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:51:47.996Z",
+      "crawledAt": "2026-12-23T23:27:21.046Z",
       "addressLocality": "Alpnach",
       "addressRegion": "OW",
       "addressCountry": "CH",
@@ -316,23 +316,23 @@
         ]
       },
       "firstSeenAt": "2026-10-20T09:37:01.529Z",
-      "salaryMin": 67000,
-      "salaryMax": 114000,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 114000,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "6055",
       "streetAddress": "Alpnach",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:51:47.996Z",
+      "validThrough": "2027-01-22T23:27:21.046Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -366,7 +366,7 @@
       "url": "https://www.csem.ch/en/jobs/194221",
       "source": "CSEM Landquart Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:51:47.994Z",
+      "crawledAt": "2026-12-23T23:27:21.045Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -429,7 +429,7 @@
       "postalCode": "2000",
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:51:47.994Z",
+      "validThrough": "2027-01-22T23:27:21.045Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -463,7 +463,7 @@
       "url": "https://www.csem.ch/en/jobs/195033",
       "source": "CSEM Landquart Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:51:47.993Z",
+      "crawledAt": "2026-12-23T23:27:21.044Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -498,7 +498,7 @@
       "postalCode": "2000",
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:51:47.993Z",
+      "validThrough": "2027-01-22T23:27:21.044Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -532,7 +532,7 @@
       "url": "https://www.csem.ch/en/jobs/194998",
       "source": "CSEM Landquart Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:51:47.992Z",
+      "crawledAt": "2026-12-23T23:27:21.043Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -581,7 +581,7 @@
       "postalCode": "2000",
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:51:47.992Z",
+      "validThrough": "2027-01-22T23:27:21.043Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -615,7 +615,7 @@
       "url": "https://www.csem.ch/en/jobs/195766",
       "source": "CSEM Landquart Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:51:47.991Z",
+      "crawledAt": "2026-12-23T23:27:21.042Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -673,7 +673,7 @@
       "postalCode": "4123",
       "streetAddress": "Allschwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:51:47.991Z",
+      "validThrough": "2027-01-22T23:27:21.042Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -707,7 +707,7 @@
       "url": "https://www.csem.ch/en/jobs/197016",
       "source": "CSEM Landquart Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:51:47.989Z",
+      "crawledAt": "2026-12-23T23:27:21.041Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -763,7 +763,7 @@
       "postalCode": "4123",
       "streetAddress": "Allschwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T23:51:47.989Z",
+      "validThrough": "2027-01-25T23:27:21.041Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -797,7 +797,7 @@
       "url": "https://www.csem.ch/en/jobs/198807",
       "source": "CSEM Landquart Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:51:47.987Z",
+      "crawledAt": "2026-12-23T23:27:21.038Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -846,7 +846,7 @@
       "postalCode": "2000",
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T23:51:47.987Z",
+      "validThrough": "2027-02-09T23:27:21.038Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -880,7 +880,7 @@
       "url": "https://www.csem.ch/en/jobs/198217",
       "source": "CSEM Landquart Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:51:47.985Z",
+      "crawledAt": "2026-12-23T23:27:21.037Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -929,7 +929,7 @@
       "postalCode": "2000",
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T23:51:47.985Z",
+      "validThrough": "2027-02-09T23:27:21.037Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -963,7 +963,7 @@
       "url": "https://www.csem.ch/en/jobs/198221",
       "source": "CSEM Landquart Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:51:47.984Z",
+      "crawledAt": "2026-12-23T23:27:21.036Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1012,7 +1012,7 @@
       "postalCode": "2000",
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-11T23:51:47.984Z",
+      "validThrough": "2027-02-11T23:27:21.036Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1046,7 +1046,7 @@
       "url": "https://www.csem.ch/en/jobs/199136",
       "source": "CSEM Landquart Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:51:47.983Z",
+      "crawledAt": "2026-12-23T23:27:21.035Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1095,7 +1095,7 @@
       "postalCode": "2000",
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T23:51:47.983Z",
+      "validThrough": "2027-02-22T23:27:21.035Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1129,7 +1129,7 @@
       "url": "https://www.csem.ch/en/jobs/199549",
       "source": "CSEM Landquart Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:51:47.981Z",
+      "crawledAt": "2026-12-23T23:27:21.033Z",
       "addressLocality": "Landquart",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -1162,23 +1162,23 @@
         ]
       },
       "firstSeenAt": "2026-12-02T15:08:37.304Z",
-      "salaryMin": 67000,
-      "salaryMax": 102000,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67000,
-          "maxValue": 102000,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "7302",
       "streetAddress": "Landquart",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T23:51:47.981Z",
+      "validThrough": "2027-02-28T23:27:21.033Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1212,7 +1212,7 @@
       "url": "https://www.csem.ch/en/jobs/199588",
       "source": "CSEM Landquart Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:51:47.980Z",
+      "crawledAt": "2026-12-23T23:27:21.032Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1270,7 +1270,7 @@
       "postalCode": "2000",
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T23:51:47.980Z",
+      "validThrough": "2027-03-02T23:27:21.032Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1304,7 +1304,7 @@
       "url": "https://www.csem.ch/en/jobs/200734",
       "source": "CSEM Landquart Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:51:47.976Z",
+      "crawledAt": "2026-12-23T23:27:21.030Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1357,7 +1357,7 @@
       "postalCode": "2000",
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T23:51:47.976Z",
+      "validThrough": "2027-03-19T23:27:21.030Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1391,7 +1391,7 @@
       "url": "https://www.csem.ch/en/jobs/200685",
       "source": "CSEM Landquart Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T23:51:47.973Z",
+      "crawledAt": "2026-12-23T23:27:21.027Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -1437,7 +1437,7 @@
       "postalCode": "2000",
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T23:51:47.973Z",
+      "validThrough": "2027-03-19T23:27:21.027Z",
       "validThroughSource": "last-observed-window"
     }
   ]

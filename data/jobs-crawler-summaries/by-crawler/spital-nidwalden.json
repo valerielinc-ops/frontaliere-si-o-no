@@ -1,7 +1,7 @@
 {
   "key": "spital-nidwalden",
   "label": "Spital Nidwalden",
-  "generatedAt": "2026-12-23T14:46:51.310Z",
+  "generatedAt": "2026-12-23T23:15:01.007Z",
   "total": 11,
   "discovered": null,
   "parsed": 10,
@@ -17,10 +17,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 11,
-  "durationMs": 32334,
-  "avgDurationMs": 32334,
+  "durationMs": 27464,
+  "avgDurationMs": 27464,
   "durationHistory": [
-    32334
+    27464
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -39,7 +39,7 @@
       "url": "https://jobs.luks.ch/offene-stellen/radiologiefachperson-hf/79dad9bc-89ca-4b07-b71e-d3b51ea59932",
       "source": "Spital Nidwalden Dedicated Parser (Prospective medium 1003280)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:46:19.527Z",
+      "crawledAt": "2026-12-23T23:14:34.421Z",
       "addressLocality": "Stans",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -76,7 +76,7 @@
         "checkedAt": "2026-11-09T15:43:18.299Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T14:46:19.527Z",
+      "validThrough": "2027-01-22T23:14:34.421Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -98,7 +98,7 @@
       "url": "https://jobs.luks.ch/offene-stellen/fachfrau-fachmann-operationstechnik-hf/45f4512e-6a88-4c53-a91f-5320b5cfdc5e",
       "source": "Spital Nidwalden Dedicated Parser (Prospective medium 1003280)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:46:19.522Z",
+      "crawledAt": "2026-12-23T23:14:34.419Z",
       "addressLocality": "Stans",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -135,7 +135,7 @@
         "checkedAt": "2026-11-09T15:43:18.299Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-19T14:46:19.522Z",
+      "validThrough": "2027-02-19T23:14:34.419Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -158,7 +158,7 @@
       "url": "https://jobs.luks.ch/offene-stellen/dipl-pflegefachperson-hf-endoskopie/7ac18f85-7877-4bed-ac28-3ce4e6cf3951",
       "source": "Spital Nidwalden Dedicated Parser (Prospective medium 1003280)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:46:19.515Z",
+      "crawledAt": "2026-12-23T23:14:34.416Z",
       "addressLocality": "Stans",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -195,7 +195,7 @@
         "checkedAt": "2026-11-09T15:43:18.299Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-19T14:46:19.515Z",
+      "validThrough": "2027-02-19T23:14:34.416Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -218,7 +218,7 @@
       "url": "https://jobs.luks.ch/offene-stellen/mpa-fuer-das-sekretariat-klinik-allgemeine-und-viszerale-chirurgie-sowie-adipositaszentrum/e6155ee4-f93f-4e5c-a6fc-6d0ec5c87210",
       "source": "Spital Nidwalden Dedicated Parser (Prospective medium 1003280)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:46:19.508Z",
+      "crawledAt": "2026-12-23T23:14:34.414Z",
       "addressLocality": "Stans",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -255,7 +255,7 @@
         "checkedAt": "2026-11-09T15:43:18.299Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-25T14:46:19.508Z",
+      "validThrough": "2027-02-25T23:14:34.414Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -277,7 +277,7 @@
       "url": "https://jobs.luks.ch/offene-stellen/koch-koechin-efz/693ec60e-bc96-4b5a-99c8-7100d93a8fb7",
       "source": "Spital Nidwalden Dedicated Parser (Prospective medium 1003280)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:46:19.503Z",
+      "crawledAt": "2026-12-23T23:14:34.411Z",
       "addressLocality": "Stans",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -314,7 +314,7 @@
         "checkedAt": "2026-11-09T15:43:18.299Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-01T14:46:19.503Z",
+      "validThrough": "2027-03-01T23:14:34.411Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -337,7 +337,7 @@
       "url": "https://jobs.luks.ch/offene-stellen/oberaerztin-oberarzt-radiologie/49a32500-965f-462e-a358-a87ee28e9434",
       "source": "Spital Nidwalden Dedicated Parser (Prospective medium 1003280)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:46:19.499Z",
+      "crawledAt": "2026-12-23T23:14:34.409Z",
       "addressLocality": "Stans",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -374,7 +374,7 @@
         "checkedAt": "2026-11-09T15:43:18.299Z"
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T14:46:19.499Z",
+      "validThrough": "2027-03-04T23:14:34.409Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -397,7 +397,7 @@
       "url": "https://jobs.luks.ch/offene-stellen/ausbildungsplatz-zur-dipl-expertin-notfallpflege-nds-hf-zum-dipl-experten-notfallpflege-nds-hf-mit-ausbildungsstart-im-september-2027/4bcbdc68-e76f-4b5f-9d15-2caaf74689e6",
       "source": "Spital Nidwalden Dedicated Parser (Prospective medium 1003280)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:46:19.491Z",
+      "crawledAt": "2026-12-23T23:14:34.404Z",
       "addressLocality": "Stans",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -434,7 +434,7 @@
         "checkedAt": "2026-11-09T15:43:18.299Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T14:46:19.491Z",
+      "validThrough": "2027-01-22T23:14:34.404Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -457,7 +457,7 @@
       "url": "https://jobs.luks.ch/offene-stellen/chefaerztin-chefarzt-allgemeine-innere-medizin-standort-stans/76b803fc-c4ed-43da-a84e-7ab609b136cb",
       "source": "Spital Nidwalden Dedicated Parser (Prospective medium 1003280)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:46:19.485Z",
+      "crawledAt": "2026-12-23T23:14:34.401Z",
       "addressLocality": "Stans",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -494,7 +494,7 @@
         "checkedAt": "2026-11-09T15:43:18.299Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T14:46:19.485Z",
+      "validThrough": "2027-01-22T23:14:34.401Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 89,
       "_qualityBreakdown": {
@@ -517,7 +517,7 @@
       "url": "https://jobs.luks.ch/offene-stellen/experte-in-intensivpflege-nds-hf-80-optional-mit-berufsbildungsfunktion/3300d505-1615-47b9-b03d-9a94c63094c0",
       "source": "Spital Nidwalden Dedicated Parser (Prospective medium 1003280)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:46:19.473Z",
+      "crawledAt": "2026-12-23T23:14:34.396Z",
       "addressLocality": "Stans",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -554,7 +554,7 @@
         "checkedAt": "2026-11-09T15:43:18.299Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-16T14:46:19.473Z",
+      "validThrough": "2027-03-16T23:14:34.396Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 89,
       "_qualityBreakdown": {
@@ -576,7 +576,7 @@
       "url": "https://jobs.luks.ch/offene-stellen/dipl-pflegefachperson-hf-fh/ed203cca-3ea4-40a7-8e08-bfcb960f9b8d",
       "source": "Spital Nidwalden Dedicated Parser (Prospective medium 1003280)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:46:19.405Z",
+      "crawledAt": "2026-12-23T23:14:34.377Z",
       "addressLocality": "Stans",
       "addressRegion": "NW",
       "addressCountry": "CH",
@@ -613,7 +613,7 @@
         "checkedAt": "2026-11-09T15:43:18.299Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T14:46:19.405Z",
+      "validThrough": "2027-03-18T23:14:34.377Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -685,5 +685,5 @@
       }
     }
   ],
-  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
+  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
 }

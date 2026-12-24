@@ -108,6 +108,8 @@ export function normaliseFuelStationObservation(station = {}) {
     sp95SourceQuality,
     dieselSourceQuality,
     ...(sourceObservedAt ? { sourceObservedAt } : {}),
+    // Prices too old for averages and rankings, kept with their own date.
+    ...(station.lastKnownPrices ? { lastKnownPrices: station.lastKnownPrices } : {}),
     ...(station.sourceQuality ? { sourceQuality: String(station.sourceQuality) } : {}),
   };
 }
@@ -203,12 +205,18 @@ function pickWinner(a, b) {
  */
 function mergeFuelObservationFields(winner, loser) {
   const merged = { ...winner };
-  for (const field of ['sp95PriceChf', 'dieselPriceChf']) {
+  for (const [field, dateField] of [['sp95PriceChf', 'updatedAt'], ['dieselPriceChf', 'dieselUpdatedAt']]) {
     const winnerValue = merged[field] == null || merged[field] === '' ? null : Number(merged[field]);
     const loserValue = loser?.[field] == null || loser?.[field] === '' ? null : Number(loser[field]);
-    if ((!Number.isFinite(winnerValue) || winnerValue <= 0) && Number.isFinite(loserValue) && loserValue > 0) merged[field] = loser[field];
+    if ((!Number.isFinite(winnerValue) || winnerValue <= 0) && Number.isFinite(loserValue) && loserValue > 0) {
+      merged[field] = loser[field];
+      // The date belongs to the price, not to the winning record.
+      merged[dateField] = loser[dateField] ?? null;
+    } else if (merged[dateField] == null && loser?.[dateField] != null && winnerValue === loserValue) {
+      merged[dateField] = loser[dateField];
+    }
   }
-  for (const field of ['dieselUpdatedAt', 'sp95SourceQuality', 'dieselSourceQuality']) {
+  for (const field of ['sp95SourceQuality', 'dieselSourceQuality']) {
     if (merged[field] == null && loser?.[field] != null) merged[field] = loser[field];
   }
   if (merged.sourceQuality == null && loser?.sourceQuality != null) merged.sourceQuality = loser.sourceQuality;
@@ -227,6 +235,15 @@ function mergeFuelObservationFields(winner, loser) {
     if (priceStatus[fuel] !== 'available' && loserStatus[fuel] === 'available') priceStatus[fuel] = 'available';
   }
   if (Object.keys(priceStatus).length > 0) merged.priceStatus = priceStatus;
+
+  // An outdated price survives the merge only for a fuel with no usable one.
+  const lastKnownPrices = {};
+  for (const [fuel, field] of [['sp95', 'sp95PriceChf'], ['diesel', 'dieselPriceChf']]) {
+    const known = merged.lastKnownPrices?.[fuel] ?? loser?.lastKnownPrices?.[fuel];
+    if (known && !(Number(merged[field]) > 0)) lastKnownPrices[fuel] = known;
+  }
+  if (Object.keys(lastKnownPrices).length > 0) merged.lastKnownPrices = lastKnownPrices;
+  else delete merged.lastKnownPrices;
   return merged;
 }
 

@@ -36,7 +36,7 @@ const translations: Record<string, string> = {
   'weeklyEmployers.faq.title': 'Frequently asked questions',
   'weeklyEmployers.faq.howOften.q': 'How often is this leaderboard updated?',
   'weeklyEmployers.faq.howOften.a':
-    'The leaderboard is regenerated automatically every Monday morning using aggregated data from the job boards monitored by our pipeline.',
+    'The leaderboard is regenerated automatically every Monday morning using aggregated data from the job boards we follow.',
   'weeklyEmployers.faq.whatIsDelta.q': 'What does the "delta" next to each company name mean?',
   'weeklyEmployers.faq.whatIsDelta.a':
     'It shows how many more openings were published this week compared to the previous snapshot. A high delta means the company is actively hiring right now.',

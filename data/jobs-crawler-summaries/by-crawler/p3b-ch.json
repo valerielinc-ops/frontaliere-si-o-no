@@ -1,7 +1,7 @@
 {
   "key": "p3b-ch",
   "label": "p3b ag",
-  "generatedAt": "2026-12-23T14:50:59.581Z",
+  "generatedAt": "2026-12-23T23:17:29.117Z",
   "total": 10,
   "discovered": 14,
   "parsed": 10,
@@ -94,10 +94,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 10,
-  "durationMs": 22394,
-  "avgDurationMs": 22394,
+  "durationMs": 20943,
+  "avgDurationMs": 20943,
   "durationHistory": [
-    22394
+    20943
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -115,7 +115,7 @@
       "url": "https://www.p3b.ch/jobs/software-entwickler-in-net-azure",
       "source": "p3b ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:50:53.414Z",
+      "crawledAt": "2026-12-23T23:17:24.497Z",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
@@ -138,7 +138,7 @@
       "addressLocality": "Region Bern",
       "streetAddress": "Region Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T14:50:53.414Z",
+      "validThrough": "2027-03-15T23:17:24.497Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -160,7 +160,7 @@
       "url": "https://www.p3b.ch/jobs/software-entwickler-in-java",
       "source": "p3b ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:50:53.412Z",
+      "crawledAt": "2026-12-23T23:17:24.496Z",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
@@ -183,7 +183,7 @@
       "addressLocality": "Region Bern",
       "streetAddress": "Region Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T14:50:53.412Z",
+      "validThrough": "2027-03-15T23:17:24.496Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -205,7 +205,7 @@
       "url": "https://www.p3b.ch/jobs/ict-systemadministrator-in",
       "source": "p3b ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:50:53.411Z",
+      "crawledAt": "2026-12-23T23:17:24.495Z",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
@@ -228,7 +228,7 @@
       "addressLocality": "Region Bern",
       "streetAddress": "Region Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T14:50:53.411Z",
+      "validThrough": "2027-03-15T23:17:24.495Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -250,7 +250,7 @@
       "url": "https://www.p3b.ch/jobs/network-engineer",
       "source": "p3b ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:50:53.410Z",
+      "crawledAt": "2026-12-23T23:17:24.494Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -273,7 +273,7 @@
       "salaryMax": 116500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T14:50:53.410Z",
+      "validThrough": "2027-03-15T23:17:24.494Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -295,7 +295,7 @@
       "url": "https://www.p3b.ch/jobs/projekt-manager-in-informatik-80-100-w-m-d",
       "source": "p3b ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:50:53.409Z",
+      "crawledAt": "2026-12-23T23:17:24.493Z",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
@@ -318,7 +318,7 @@
       "addressLocality": "Region Bern",
       "streetAddress": "Region Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T14:50:53.409Z",
+      "validThrough": "2027-03-15T23:17:24.493Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -340,7 +340,7 @@
       "url": "https://www.p3b.ch/jobs/m365-and-cloud-consultant-80-100-w-m-d",
       "source": "p3b ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:50:53.407Z",
+      "crawledAt": "2026-12-23T23:17:24.492Z",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
@@ -363,7 +363,7 @@
       "addressLocality": "Raum Bern",
       "streetAddress": "Raum Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T14:50:53.407Z",
+      "validThrough": "2027-03-15T23:17:24.492Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -385,7 +385,7 @@
       "url": "https://www.p3b.ch/jobs/it-security-engineer-80-100-w-m-d",
       "source": "p3b ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:50:53.405Z",
+      "crawledAt": "2026-12-23T23:17:24.491Z",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
@@ -408,7 +408,7 @@
       "addressLocality": "Region Bern",
       "streetAddress": "Region Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T14:50:53.405Z",
+      "validThrough": "2027-03-15T23:17:24.491Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -430,7 +430,7 @@
       "url": "https://www.p3b.ch/jobs/senior-system-engineer-80-100-w-m-d",
       "source": "p3b ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:50:53.403Z",
+      "crawledAt": "2026-12-23T23:17:24.490Z",
       "addressRegion": "BE",
       "addressCountry": "CH",
       "country": "CH",
@@ -453,7 +453,7 @@
       "addressLocality": "Raum Bern",
       "streetAddress": "Raum Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T14:50:53.403Z",
+      "validThrough": "2027-03-15T23:17:24.490Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -475,7 +475,7 @@
       "url": "https://www.p3b.ch/jobs/senior-requirements-engineer-w-m-d-60-100",
       "source": "p3b ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:50:53.400Z",
+      "crawledAt": "2026-12-23T23:17:24.484Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -498,7 +498,7 @@
       "salaryMax": 160000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T14:50:53.400Z",
+      "validThrough": "2027-03-15T23:17:24.484Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -520,7 +520,7 @@
       "url": "https://www.p3b.ch/jobs/senior-devops-engineer-w-m-d-80-100",
       "source": "p3b ag Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:50:53.397Z",
+      "crawledAt": "2026-12-23T23:17:24.482Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -543,7 +543,7 @@
       "salaryMax": 160000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T14:50:53.397Z",
+      "validThrough": "2027-03-15T23:17:24.482Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -554,5 +554,5 @@
       }
     }
   ],
-  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
+  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
 }

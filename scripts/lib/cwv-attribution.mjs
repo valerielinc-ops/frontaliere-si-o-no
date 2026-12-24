@@ -187,7 +187,8 @@ export function parseAttributionRows(data) {
 /**
  * `details` is either the historical `<selector>|ac<N>|cc<M>` or the current
  * `cwv:<section>:<component>:<action>:<selector>|ac<N>|cc<M>`. `ac`/`cc` are
- * the Auto Ads containers present and collapsed.
+ * the Auto Ads containers present and collapsed. INP rows may end with
+ * `|ph<in|pr|pd>` (longest phase) and `|ls<l|i|d|c>` (load state).
  */
 export function parseDetails(details) {
   const [selector = '', ...rest] = String(details ?? '').split('|');
@@ -195,6 +196,7 @@ export function parseDetails(details) {
     const part = rest.find((p) => new RegExp(`^${prefix}\\d+$`).test(p));
     return part == null ? null : Number(part.slice(prefix.length));
   };
+  const code = (pattern) => rest.map((p) => pattern.exec(p)?.[1]).find(Boolean) ?? null;
   const marker = /^cwv:(cls|inp):([^:]+):([^:]+):(.*)$/u.exec(selector);
   return {
     selector: marker ? marker[4] : selector,
@@ -205,6 +207,8 @@ export function parseDetails(details) {
     } : null,
     ac: pick('ac'),
     cc: pick('cc'),
+    phase: code(/^ph(in|pr|pd)$/u),
+    loadState: code(/^ls([lidc])$/u),
   };
 }
 
@@ -251,6 +255,8 @@ export function parseValuedSelectorRows(data) {
       selector: parsed.selector,
       ac: parsed.ac,
       cc: parsed.cc,
+      phase: parsed.phase,
+      loadState: parsed.loadState,
       value: embedded.section === ATTRIBUTION_SECTIONS[0] ? raw / 1000 : raw,
       device,
       count,
@@ -390,6 +396,23 @@ export function inpTargetsByTemplate(rows, limit = 15) {
     count: observations.reduce((sum, o) => sum + o.count, 0),
   })).sort((a, b) => b.count - a.count || a.selector.localeCompare(b.selector)
     || a.template.localeCompare(b.template) || a.device.localeCompare(b.device)).slice(0, limit);
+}
+
+/** template x device x longest phase x load state, p75 and events. Rows older than the phases are left out. */
+export function inpPhasesByTemplate(rows, limit = 20) {
+  const grouped = new Map();
+  for (const row of rows) {
+    if (row.section !== ATTRIBUTION_SECTIONS[1] || !row.phase) continue;
+    const group = { template: templateOfPath(row.path), device: row.device, phase: row.phase, loadState: row.loadState };
+    const key = Object.values(group).join('\u0000');
+    if (!grouped.has(key)) grouped.set(key, { ...group, observations: [] });
+    grouped.get(key).observations.push({ value: row.value, count: row.count });
+  }
+  return [...grouped.values()].map(({ observations, ...group }) => ({
+    ...group,
+    inpP75: weightedQuantile(observations, 0.75),
+    count: observations.reduce((sum, o) => sum + o.count, 0),
+  })).sort((a, b) => b.count - a.count || b.inpP75 - a.inpP75 || a.template.localeCompare(b.template)).slice(0, limit);
 }
 
 /** Slowest INP targets, now carrying their own p75, count and GA4 device. */

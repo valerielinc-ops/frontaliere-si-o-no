@@ -1,7 +1,7 @@
 {
   "crawlerKey": "asanti-ch",
-  "assembledAt": "2026-12-23T15:04:02.279Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T23:32:35.848Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "asanti-ch-0b8e9fd065f3",
@@ -96,12 +96,12 @@
     },
     {
       "id": "asanti-ch-992baedbc28e",
-      "slug": "funzionario-amministrativo-80-100-asanti-ag-8000-zurich",
+      "slug": "funzionario-amministrativo-80-100-asanti-ag-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch",
-        "it": "funzionario-amministrativo-80-100-asanti-ag-8000-zurich",
-        "en": "administrative-officer-80-100-asanti-ag-8000-zurich",
-        "fr": "responsable-administratif-80-100-asanti-ag-8000-zurich"
+        "it": "funzionario-amministrativo-80-100-asanti-ag-zurich",
+        "en": "administrative-officer-80-100-asanti-ag-zurich",
+        "fr": "responsable-administratif-80-100-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -169,32 +169,37 @@
       "previousSlugsByLocale": {
         "it": [
           "sachbearbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch",
-          "funzionario-amministrativo-80-100-asanti-ag-zurich"
+          "funzionario-amministrativo-80-100-asanti-ag-8000-zurich"
         ],
         "en": [
+          "funzionario-amministrativo-80-100-asanti-ag-8000-zurich",
           "sachbearbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch",
-          "administrative-officer-80-100-asanti-ag-zurich"
+          "administrative-officer-80-100-asanti-ag-8000-zurich"
         ],
         "fr": [
+          "funzionario-amministrativo-80-100-asanti-ag-8000-zurich",
           "sachbearbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch",
-          "responsable-administratif-80-100-asanti-ag-zurich"
+          "responsable-administratif-80-100-asanti-ag-8000-zurich"
+        ],
+        "de": [
+          "funzionario-amministrativo-80-100-asanti-ag-8000-zurich"
         ]
       },
       "previousSlugs": [
+        "funzionario-amministrativo-80-100-asanti-ag-8000-zurich",
         "sachbearbeiter-in-administration-80-100-8000-zurich-asanti-ch-ch",
-        "funzionario-amministrativo-80-100-asanti-ag-zurich",
-        "administrative-officer-80-100-asanti-ag-zurich",
-        "responsable-administratif-80-100-asanti-ag-zurich"
+        "administrative-officer-80-100-asanti-ag-8000-zurich",
+        "responsable-administratif-80-100-asanti-ag-8000-zurich"
       ]
     },
     {
       "id": "asanti-ch-4d37eab08705",
-      "slug": "assistente-amministrativo-80-100-asanti-ag-8000-zurich",
+      "slug": "assistente-amministrativo-80-100-asanti-ag-zurich",
       "slugByLocale": {
         "de": "assistent-in-administration-80-100-8000-zurich-asanti-ch-ch",
-        "it": "assistente-amministrativo-80-100-asanti-ag-8000-zurich",
+        "it": "assistente-amministrativo-80-100-asanti-ag-zurich",
         "en": "administration-assistant-80-100-asanti-ag-zurich",
-        "fr": "assistant-administratif-80-100-asanti-ag-8000-zurich"
+        "fr": "assistant-administratif-80-100-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -262,20 +267,25 @@
       "previousSlugsByLocale": {
         "it": [
           "assistent-in-administration-80-100-8000-zurich-asanti-ch-ch",
-          "assistente-amministrativo-80-100-asanti-ag-zurich"
+          "assistente-amministrativo-80-100-asanti-ag-8000-zurich"
         ],
         "en": [
+          "assistente-amministrativo-80-100-asanti-ag-8000-zurich",
           "assistent-in-administration-80-100-8000-zurich-asanti-ch-ch"
         ],
         "fr": [
+          "assistente-amministrativo-80-100-asanti-ag-8000-zurich",
           "assistent-in-administration-80-100-8000-zurich-asanti-ch-ch",
-          "assistant-administratif-80-100-asanti-ag-zurich"
+          "assistant-administratif-80-100-asanti-ag-8000-zurich"
+        ],
+        "de": [
+          "assistente-amministrativo-80-100-asanti-ag-8000-zurich"
         ]
       },
       "previousSlugs": [
+        "assistente-amministrativo-80-100-asanti-ag-8000-zurich",
         "assistent-in-administration-80-100-8000-zurich-asanti-ch-ch",
-        "assistente-amministrativo-80-100-asanti-ag-zurich",
-        "assistant-administratif-80-100-asanti-ag-zurich"
+        "assistant-administratif-80-100-asanti-ag-8000-zurich"
       ]
     },
     {
@@ -309,7 +319,7 @@
       "url": "https://asanti.ch/job/logistiker-efz-m-w-d-100/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T15:02:51.229Z",
+      "crawledAt": "2026-12-23T23:32:25.126Z",
       "addressLocality": "Kloten",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -365,7 +375,7 @@
       "postalCode": "8302",
       "streetAddress": "Kloten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T15:02:51.229Z",
+      "validThrough": "2027-01-25T23:32:25.126Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -374,7 +384,7 @@
       "slugByLocale": {
         "it": "m-f-d-asanti-ag-zurich",
         "en": "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch",
-        "de": "plattenleger-m-w-d-asanti-ag-zurich",
+        "de": "plattenleger-m-w-d-8000-zurich-asanti-ch-ch",
         "fr": "h-f-d-asanti-ag-8000-zurich-aarau"
       },
       "company": "Asanti AG",
@@ -399,7 +409,7 @@
       "url": "https://asanti.ch/job/plattenleger-m-w-d/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T15:02:51.227Z",
+      "crawledAt": "2026-12-23T23:32:25.127Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -417,13 +427,11 @@
       "applyUrl": "https://asanti.ch/job/plattenleger-m-w-d/",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch",
-        "plattenleger-m-w-d-8000-zurich-asanti-ch-ch",
-        "m-f-d-asanti-ag-8000-zurich-aarau",
-        "m-f-d-asanti-ag-8000-zurich"
-      ],
       "previousSlugsByLocale": {
+        "de": [
+          "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch",
+          "plattenleger-m-w-d-asanti-ag-zurich"
+        ],
         "it": [
           "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch",
           "plattenleger-m-w-d-8000-zurich-asanti-ch-ch",
@@ -433,15 +441,18 @@
         "en": [
           "plattenleger-m-w-d-8000-zurich-asanti-ch-ch"
         ],
-        "de": [
-          "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch",
-          "plattenleger-m-w-d-8000-zurich-asanti-ch-ch"
-        ],
         "fr": [
           "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch",
           "plattenleger-m-w-d-8000-zurich-asanti-ch-ch"
         ]
       },
+      "previousSlugs": [
+        "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch",
+        "plattenleger-m-w-d-8000-zurich-asanti-ch-ch",
+        "m-f-d-asanti-ag-8000-zurich-aarau",
+        "m-f-d-asanti-ag-8000-zurich",
+        "plattenleger-m-w-d-asanti-ag-zurich"
+      ],
       "firstSeenAt": "2026-12-02T15:27:36.573Z",
       "salaryMin": 83000,
       "salaryMax": 126000,
@@ -459,7 +470,7 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T15:02:51.227Z",
+      "validThrough": "2027-03-02T23:32:25.127Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -493,7 +504,7 @@
       "url": "https://asanti.ch/job/beraterin-privatkunden-80-100-bankenbereich/",
       "source": "Asanti AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T15:02:51.223Z",
+      "crawledAt": "2026-12-23T23:32:25.125Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -549,356 +560,8 @@
       "postalCode": "8001",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T15:02:51.223Z",
+      "validThrough": "2027-03-08T23:32:25.125Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "asanti-ch-cf5b17cd8360",
-      "slug": "addetto-agli-acquisti-approvvigionamenti-80-100-asanti-ag-zurich",
-      "slugByLocale": {
-        "de": "sachbearbeiter-in-einkauf-beschaffung-80-100-8000-zurich-asanti-ch-ch",
-        "it": "addetto-agli-acquisti-approvvigionamenti-80-100-asanti-ag-zurich",
-        "en": "clerk-for-purchasing-procurement-80-100-asanti-ag-zurich",
-        "fr": "commis-aux-achats-achats-80-100-asanti-ag-zurich"
-      },
-      "company": "Asanti AG",
-      "companyKey": "asanti-ch",
-      "companyDomain": "asanti.ch",
-      "title": "Sachbearbeiter*in Einkauf/Beschaffung 80-100%",
-      "titleByLocale": {
-        "de": "Sachbearbeiter*in Einkauf/Beschaffung 80-100%",
-        "it": "Addetto agli acquisti/approvvigionamenti 80-100%",
-        "en": "Clerk for Purchasing/Procurement 80-100%",
-        "fr": "Commis aux achats/achats 80-100 %"
-      },
-      "description": "J e t z t b e w e r b e n\nSeit 2002 markterprobt und very personal suchen wir für unsere Kunden Persönlichkeiten die flexibel und unkompliziert sind und ein fröhliches Naturell besitzen.\nGanz aktuell suchen wir für unseren Kunden im Raum Zürich als Ergänzung zu einem bestehenden Team eine motivierte, kommunikative Persönlichkeit als\nSachbearbeiter*in Einkauf/Beschaffung 80-100%\nHauptaufgaben:\n- Unterstützung bei Einkaufs-/Beschaffungsaktivitäten\n- Assistenzarbeiten für den direkten Vorgesetzten\n- Erfassung/Pflege von Artikelstammdaten inkl. Preismutationen\n- Statistiken, Kalkulationen und Auswertungen aufbereiten\n- Beobachtung des Warenflusses und Mitarbeit bei laufenden Projekten\n- Allgemeine Korrespondenz mit Lieferanten und Partnern\nIhr Profil:\n- Abschluss als Kauffrau/Kaufmann und/oder gleichwertige Weiterbildung\n- Nachweisbare Berufserfahrung im Einkauf/Beschaffungsmanagement\n- Dienstleistungsorientiert und Organisationstalent\n- Vertraut mit MS-Office Anwendungen\n- Deutsch verhandlungssicher, FR/EN/IT von grossem Vorteil\nGerne beantworte ich Ihre Fragen:\nDANIELE SESSO\nSenior Personalberater\nkaufmännische und technische Berufe\nTel. 079 876 41 87\ndaniele.sesso@asanti.ch\nLinkedin",
-      "descriptionByLocale": {
-        "de": "J e t z t b e w e r b e n\nSeit 2002 markterprobt und very personal suchen wir für unsere Kunden Persönlichkeiten die flexibel und unkompliziert sind und ein fröhliches Naturell besitzen.\nGanz aktuell suchen wir für unseren Kunden im Raum Zürich als Ergänzung zu einem bestehenden Team eine motivierte, kommunikative Persönlichkeit als\nSachbearbeiter*in Einkauf/Beschaffung 80-100%\nHauptaufgaben:\n- Unterstützung bei Einkaufs-/Beschaffungsaktivitäten\n- Assistenzarbeiten für den direkten Vorgesetzten\n- Erfassung/Pflege von Artikelstammdaten inkl. Preismutationen\n- Statistiken, Kalkulationen und Auswertungen aufbereiten\n- Beobachtung des Warenflusses und Mitarbeit bei laufenden Projekten\n- Allgemeine Korrespondenz mit Lieferanten und Partnern\nIhr Profil:\n- Abschluss als Kauffrau/Kaufmann und/oder gleichwertige Weiterbildung\n- Nachweisbare Berufserfahrung im Einkauf/Beschaffungsmanagement\n- Dienstleistungsorientiert und Organisationstalent\n- Vertraut mit MS-Office Anwendungen\n- Deutsch verhandlungssicher, FR/EN/IT von grossem Vorteil\nGerne beantworte ich Ihre Fragen:\nDANIELE SESSO\nSenior Personalberater\nkaufmännische und technische Berufe\nTel. 079 876 41 87\ndaniele.sesso@asanti.ch\nLinkedin",
-        "it": "J e t z t b e r b\nDal 2002 mercato collaudato e molto personale stiamo cercando le nostre personalità clienti che sono flessibili e semplici e hanno una natura allegra.\nSiamo attualmente alla ricerca di una personalità motivata e comunicativa per i nostri clienti nella zona di Zurigo come integratore per un team esistente.\nPersonale nell'acquisto/acquisto 80-100 %\nPrincipali compiti:\n- Supporto per attività di acquisto/acquisto\n- Lavori di assistenza per il supervisore diretto\n- Raccolta/manutenzione dei dati master incl. Mutazioni di prezzo\n- Preparare statistiche, calcoli e valutazioni\n- Osservazione del flusso delle merci e della cooperazione nei progetti in corso\n- Corrispondenza generale con fornitori e partner\nIl tuo profilo:\n- Laurea come mercante e/o formazione equivalente\n- Esperienza professionale dimostrabile nella gestione dell'acquisto/acquisto\n- Talenti organizzativi e orientati al servizio\n- Familiare con applicazioni MS-Office\n- A prova di negoziazione tedesca, FR/EN/IT di grande vantaggio\nSono felice di rispondere alle vostre domande:\nDANIELE SESSO\nConsulenti di reclutamento senior\nProfessioni commerciali e tecniche\nTel. 079 876 41 87\ndaniele.sesso@asanti.ch\nIodio",
-        "en": "J e t z t b e w e r b e n\nSince 2002 market-proven and very personal we are looking for our customers personalities who are flexible and uncomplicated and have a cheerful nature.\nWe are currently looking for a motivated, communicative personality for our customers in the Zurich area as a supplement to an existing team.\nPersonnel in purchasing/procurement 80-100 %\nMain tasks:\n- Support for purchasing/procurement activities\n- Assistance work for the direct supervisor\n- Collection/maintenance of article master data incl. Price mutations\n- Prepare statistics, calculations and evaluations\n- Observation of the flow of goods and cooperation in ongoing projects\n- General correspondence with suppliers and partners\nYour profile:\n- Degree as a merchant and/or equivalent training\n- Demonstrable professional experience in purchasing/procurement management\n- Service-oriented and organizational talent\n- Familiar with MS-Office applications\n- German negotiation-proof, FR/EN/IT of great advantage\nI am happy to answer your questions:\nDANIELE SESSO\nSenior recruitment consultants\nCommercial and technical professions\nTel. 079 876 41 87\ndaniele.sesso@asanti.ch\nlindine",
-        "fr": "J e t z t b e w e r b e n\nDepuis 2002, le marché est éprouvé et très personnel, nous recherchons des personnalités de nos clients qui sont flexibles et simples et ont un caractère joyeux.\nNous recherchons actuellement une personnalité de communication motivée pour nos clients de la région de Zurich en complément d'une équipe existante.\nPersonnel en achats/approvisionnements 80-100 %\nPrincipales tâches:\n- Appui aux activités d ' achat et d ' achat\n- Travail d'assistance pour le superviseur direct\n- Collecte/entretien des données de base de l'article, y compris Mutations de prix\n- Préparer les statistiques, les calculs et les évaluations\n- Observation des flux de marchandises et coopération dans les projets en cours\n- Correspondance générale avec les fournisseurs et partenaires\nVotre profil:\n- Diplôme de commerçant et/ou formation équivalente\n- Expérience professionnelle démontrée dans la gestion des achats et des achats\n- Compétences en matière de services et d ' organisation\n- Familiariser avec les applications MS-Office\n- La négociation allemande, FR/EN/IT d'un grand avantage\nJe suis heureux de répondre à vos questions:\nDANIELE SESSO\nConseillers principaux en recrutement\nProfessions commerciales et techniques\nTél. 079 876 41 87\ndaniele.sesso@asanti.ch\nlindine"
-      },
-      "location": "8000 Zürich",
-      "canton": "ZH",
-      "url": "https://asanti.ch/job/sachbearbeiterin-einkauf-beschaffung-80-100-2/",
-      "source": "Asanti AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:29:32.331Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "admin",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-01-12T07:33:16+01:00",
-      "postedDate": "2026-01-12T07:33:16+01:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://asanti.ch/job/sachbearbeiterin-einkauf-beschaffung-80-100-2/",
-      "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
-      "salaryMin": 73500,
-      "salaryMax": 111500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8001",
-      "streetAddress": "Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:29:32.331Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T11:29:32.331Z",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T23:54:15.596Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "sachbearbeiter-in-einkauf-beschaffung-80-100-8000-zurich-asanti-ch-ch"
-        ],
-        "en": [
-          "sachbearbeiter-in-einkauf-beschaffung-80-100-8000-zurich-asanti-ch-ch"
-        ],
-        "fr": [
-          "sachbearbeiter-in-einkauf-beschaffung-80-100-8000-zurich-asanti-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "sachbearbeiter-in-einkauf-beschaffung-80-100-8000-zurich-asanti-ch-ch"
-      ]
-    },
-    {
-      "id": "asanti-ch-5ada78940339",
-      "slug": "addetto-alla-contabilita-80-100-asanti-ag-zurich",
-      "slugByLocale": {
-        "de": "sachbearbeiter-in-accounting-80-100-8000-zurich-asanti-ch-ch",
-        "it": "addetto-alla-contabilita-80-100-asanti-ag-zurich",
-        "en": "accounting-clerk-80-100-asanti-ag-zurich",
-        "fr": "comptable-80-100-asanti-ag-zurich"
-      },
-      "company": "Asanti AG",
-      "companyKey": "asanti-ch",
-      "companyDomain": "asanti.ch",
-      "title": "Sachbearbeiter*in Accounting 80-100%",
-      "titleByLocale": {
-        "de": "Sachbearbeiter*in Accounting 80-100%",
-        "it": "Addetto alla contabilità 80-100%",
-        "en": "Accounting Clerk 80-100%",
-        "fr": "Comptable 80-100 %"
-      },
-      "description": "J e t z t b e w e r b e n\nSeit 2002 markterprobt und very personal suchen wir für unsere Kunden Persönlichkeiten die flexibel, unkompliziert sind und ein fröhliches Naturell besitzen.\nGanz aktuell suchen wir für unseren Kunden als Ergänzung zu einem bestehenden Team eine zuverlässige und zahlenaffine Persönlichkeit als\nSachbearbeiter*in Accounting 80-100%\nHauptaufgaben:\n- Div. Buchhaltungsaufgaben inkl. Unterstützung des Buchhaltungsteams\n- Mitwirkung bei Periodenabschlüsse\n- Debitoren- und Kreditorenbuchhaltung\n- Erstellen von Auswertungen, Reportings etc.\n- Allg. administrative Tätigkeiten\nIhr Profil:\n- Kaufmännische Ausbildung und Weiterbildung als Sachbearbeiter/in Rechnungswesen\n- Berufserfahrung in Finanz-/Rechnungswesen\n- Versiert mit MS-Office Anwendungen (u.a. auch Excel)\n- Sehr gute Deutschkenntnisse\n- Flexible und teamfähige Persönlichkeit mit vernetztem Denken\nGerne beantworte ich Ihre Fragen:\nDANIELE SESSO\nSenior Personalberater\nkaufmännische und technische Berufe\nTel. 079 876 41 87\ndaniele.sesso@asanti.ch\nLinkedin",
-      "descriptionByLocale": {
-        "de": "J e t z t b e w e r b e n\nSeit 2002 markterprobt und very personal suchen wir für unsere Kunden Persönlichkeiten die flexibel, unkompliziert sind und ein fröhliches Naturell besitzen.\nGanz aktuell suchen wir für unseren Kunden als Ergänzung zu einem bestehenden Team eine zuverlässige und zahlenaffine Persönlichkeit als\nSachbearbeiter*in Accounting 80-100%\nHauptaufgaben:\n- Div. Buchhaltungsaufgaben inkl. Unterstützung des Buchhaltungsteams\n- Mitwirkung bei Periodenabschlüsse\n- Debitoren- und Kreditorenbuchhaltung\n- Erstellen von Auswertungen, Reportings etc.\n- Allg. administrative Tätigkeiten\nIhr Profil:\n- Kaufmännische Ausbildung und Weiterbildung als Sachbearbeiter/in Rechnungswesen\n- Berufserfahrung in Finanz-/Rechnungswesen\n- Versiert mit MS-Office Anwendungen (u.a. auch Excel)\n- Sehr gute Deutschkenntnisse\n- Flexible und teamfähige Persönlichkeit mit vernetztem Denken\nGerne beantworte ich Ihre Fragen:\nDANIELE SESSO\nSenior Personalberater\nkaufmännische und technische Berufe\nTel. 079 876 41 87\ndaniele.sesso@asanti.ch\nLinkedin",
-        "it": "J e t z t b e r b\nDal 2002 mercato collaudato e molto personale stiamo cercando le nostre personalità clienti che sono flessibili, semplici e hanno una natura allegra.\nSiamo attualmente alla ricerca di una personalità affidabile e numerica per il nostro cliente come integratore per un team esistente.\nPersonale in Contabilità 80-100 %\nPrincipali compiti:\n- Div. Compiti contabili incl. Supporto del team contabile\n- Partecipazione al bilancio\n- Conti pagabili e pagabili\n- Creazione di valutazioni, report, ecc.\n- Attività amministrative generali\nIl tuo profilo:\n- Formazione commerciale e contabile\n- Esperienza professionale in finanza/contabilità\n- Attivato con applicazioni MS-Office (incluso Excel)\n- Molto buona conoscenza del tedesco\n- Personalità flessibile e compatibile con il pensiero in rete\nSono felice di rispondere alle vostre domande:\nDANIELE SESSO\nConsulenti di reclutamento senior\nProfessioni commerciali e tecniche\nTel. 079 876 41 87\ndaniele.sesso@asanti.ch\nIodio",
-        "en": "J e t z t b e w e r b e n\nSince 2002 market-proven and very personal we are looking for our customers personalities who are flexible, uncomplicated and have a cheerful nature.\nWe are currently looking for a reliable and numerical personality for our customer as a supplement to an existing team.\nPersonnel in Accounting 80-100 %\nMain tasks:\n- Div. Accounting tasks incl. Support of the accounting team\n- Participation in financial statements\n- Accounts payable and payable\n- Creating evaluations, reporting, etc.\n- General Administrative activities\nYour profile:\n- Commercial and accounting training\n- Professional experience in finance/accounting\n- Enabled with MS-Office applications (including Excel)\n- Very good knowledge of German\n- Flexible and team-capable personality with networked thinking\nI am happy to answer your questions:\nDANIELE SESSO\nSenior recruitment consultants\nCommercial and technical professions\nTel. 079 876 41 87\ndaniele.sesso@asanti.ch\nlindine",
-        "fr": "J e t z t b e w e r b e n\nDepuis 2002, le marché est éprouvé et très personnel, nous recherchons des personnalités de nos clients qui sont flexibles, simples et ont un caractère joyeux.\nNous recherchons actuellement une personnalité fiable et numérique pour notre client en complément d'une équipe existante.\nPersonnel en comptabilité 80-100 %\nPrincipales tâches:\n- Div. Tâches comptables, y compris Appui à l ' équipe de comptabilité\n- Participation aux états financiers\n- Créditeurs\n- Créer des évaluations, des rapports, etc.\n- Activités administratives générales\nVotre profil:\n- Formation commerciale et comptable\n- Expérience professionnelle en finance/comptabilité\n- Activé avec les applications MS-Office (y compris Excel)\n- Très bonne connaissance de l'allemand\n- Personnalité flexible et capable d'équipe avec une pensée en réseau\nJe suis heureux de répondre à vos questions:\nDANIELE SESSO\nConseillers principaux en recrutement\nProfessions commerciales et techniques\nTél. 079 876 41 87\ndaniele.sesso@asanti.ch\nlindine"
-      },
-      "location": "8000 Zürich",
-      "canton": "ZH",
-      "url": "https://asanti.ch/job/sachbearbeiterin-accounting-80-100/",
-      "source": "Asanti AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:29:32.330Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Amministrazione",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-01-12T07:33:43+01:00",
-      "postedDate": "2026-01-12T07:33:43+01:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://asanti.ch/job/sachbearbeiterin-accounting-80-100/",
-      "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
-      "salaryMin": 73500,
-      "salaryMax": 111500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8001",
-      "streetAddress": "Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:29:32.330Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T11:29:32.330Z",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T23:54:15.596Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "sachbearbeiter-in-accounting-80-100-8000-zurich-asanti-ch-ch"
-        ],
-        "en": [
-          "sachbearbeiter-in-accounting-80-100-8000-zurich-asanti-ch-ch"
-        ],
-        "fr": [
-          "sachbearbeiter-in-accounting-80-100-8000-zurich-asanti-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "sachbearbeiter-in-accounting-80-100-8000-zurich-asanti-ch-ch"
-      ]
-    },
-    {
-      "id": "asanti-ch-b0aec89d9b20",
-      "slug": "all-rounder-commerciale-80-100-asanti-ag-zurich",
-      "slugByLocale": {
-        "de": "kaufmannische-r-allrounder-in-80-100-8000-zurich-asanti-ch-ch",
-        "it": "all-rounder-commerciale-80-100-asanti-ag-zurich",
-        "en": "commercial-all-rounder-80-100-asanti-ag-zurich",
-        "fr": "tout-terrain-commercial-80-100-asanti-ag-zurich"
-      },
-      "company": "Asanti AG",
-      "companyKey": "asanti-ch",
-      "companyDomain": "asanti.ch",
-      "title": "Kaufmännische*r Allrounder*in 80-100%",
-      "titleByLocale": {
-        "de": "Kaufmännische*r Allrounder*in 80-100%",
-        "it": "All-rounder commerciale 80-100%",
-        "en": "Commercial all-rounder 80-100%",
-        "fr": "Tout-terrain commercial 80-100 %"
-      },
-      "description": "J e t z t b e w e r b e n\nSeit 2002 markterprobt und very personal suchen wir für unsere Kunden Persönlichkeiten die unkompliziert sind und ein fröhliches Naturell besitzen.\nKaufmännische*r Allrounder*in 80-100%\nWenn Sie sich beruflich neu orientieren möchten, dann sind dies gute Gründe, dass wir uns kennenlernen müssen.\nWir begleiten Sie auf Ihrem Berufsweg, solange Sie es wünschen. Gerne unterstützen wir Sie bei Ihrer Stellensuche und der professionellen Vermarktung Ihrer Person, vermitteln Ihnen Kontakte zu interessanten Unternehmen und moderieren das erste Kennenlernen.\nIhr Dossier überzeugt mit den unten aufgeführten Anforderungen:\n- Kaufmännische Grundausbildung / Maturaabschluss / Handelsdiplom\n- Berufserfahrung im kaufmännischen Bereich (Administration, Kundendienst, Verkaufsinnendienst, Buchhaltung oder Product Management)\n- Stilsicher in Deutsch, von grossem Vorteil gute Französisch- und/oder Italienischkenntnisse\n- Vertraut mit MS-Office Anwendungen\n- Sie sind bereit ca. 3-6 Monate temporär zu arbeiten\nGerne beantworte ich Ihre Fragen:\nDANIELE SESSO\nSenior Personalberater\nkaufmännische und technische Berufe\nTel. 079 876 41 87\ndaniele.sesso@asanti.ch\nLinkedin",
-      "descriptionByLocale": {
-        "de": "J e t z t b e w e r b e n\nSeit 2002 markterprobt und very personal suchen wir für unsere Kunden Persönlichkeiten die unkompliziert sind und ein fröhliches Naturell besitzen.\nKaufmännische*r Allrounder*in 80-100%\nWenn Sie sich beruflich neu orientieren möchten, dann sind dies gute Gründe, dass wir uns kennenlernen müssen.\nWir begleiten Sie auf Ihrem Berufsweg, solange Sie es wünschen. Gerne unterstützen wir Sie bei Ihrer Stellensuche und der professionellen Vermarktung Ihrer Person, vermitteln Ihnen Kontakte zu interessanten Unternehmen und moderieren das erste Kennenlernen.\nIhr Dossier überzeugt mit den unten aufgeführten Anforderungen:\n- Kaufmännische Grundausbildung / Maturaabschluss / Handelsdiplom\n- Berufserfahrung im kaufmännischen Bereich (Administration, Kundendienst, Verkaufsinnendienst, Buchhaltung oder Product Management)\n- Stilsicher in Deutsch, von grossem Vorteil gute Französisch- und/oder Italienischkenntnisse\n- Vertraut mit MS-Office Anwendungen\n- Sie sind bereit ca. 3-6 Monate temporär zu arbeiten\nGerne beantworte ich Ihre Fragen:\nDANIELE SESSO\nSenior Personalberater\nkaufmännische und technische Berufe\nTel. 079 876 41 87\ndaniele.sesso@asanti.ch\nLinkedin",
-        "it": "J e t z t b e r b\nDal 2002 mercato collaudato e molto personale stiamo cercando le nostre personalità clienti che sono semplici e hanno una natura allegra.\nAllrounder commerciale in 80-100 %\nSe vuoi riorientarti professionalmente, questi sono buoni motivi per cui dobbiamo conoscerci.\nVi accompagniamo nel vostro percorso di carriera, purché lo desideriate. Siamo lieti di supportarvi nella vostra ricerca di lavoro e la commercializzazione professionale della vostra persona, fornire i contatti a aziende interessanti e moderare il primo arrivare a conoscersi.\nIl tuo dossier convince con i requisiti elencati di seguito:\n- Istruzione di base commerciale / laurea in Matura / diploma commerciale\n- Esperienza professionale nel settore commerciale (amministrazione, servizio clienti, vendite interne, contabilità o gestione del prodotto)\n- Fiducia stilistica in tedesco, di grande vantaggio buona conoscenza del francese e/o italiano\n- Familiare con applicazioni MS-Office\n- Siete pronti ca. 3-6 mesi di lavoro temporaneo\nSono felice di rispondere alle vostre domande:\nDANIELE SESSO\nConsulenti di reclutamento senior\nProfessioni commerciali e tecniche\nTel. 079 876 41 87\ndaniele.sesso@asanti.ch\nIodio",
-        "en": "J e t z t b e w e r b e n\nSince 2002 market-proven and very personal we are looking for our customers personalities who are uncomplicated and have a cheerful nature.\nCommercial Allrounder in 80-100 %\nIf you want to reorient yourself professionally, these are good reasons that we have to get to know each other.\nWe accompany you on your career path as long as you wish. We are happy to support you in your job search and the professional marketing of your person, provide you with contacts to interesting companies and moderate the first get to know each other.\nYour dossier convinces with the requirements listed below:\n- Commercial basic education / Matura degree / Commercial diploma\n- Professional experience in the commercial sector (administration, customer service, internal sales, accounting or product management)\n- Stylistic confident in German, of great advantage good knowledge of French and/or Italian\n- Familiar with MS-Office applications\n- You are ready approx. 3-6 months of temporary work\nI am happy to answer your questions:\nDANIELE SESSO\nSenior recruitment consultants\nCommercial and technical professions\nTel. 079 876 41 87\ndaniele.sesso@asanti.ch\nlindine",
-        "fr": "J e t z t b e w e r b e n\nDepuis 2002 le marché prouvé et très personnel, nous recherchons des personnalités de nos clients qui sont simples et ont un caractère joyeux.\nAllrounder commercial en 80-100 %\nSi vous voulez vous réorienter professionnellement, ce sont de bonnes raisons que nous devons apprendre à nous connaître.\nNous vous accompagnons sur votre parcours de carrière aussi longtemps que vous le souhaitez. Nous sommes heureux de vous soutenir dans votre recherche d'emploi et le marketing professionnel de votre personne, vous fournir des contacts avec des entreprises intéressantes et modérer le premier apprendre à se connaître.\nVotre dossier convainc des exigences suivantes:\n- Enseignement professionnel de base / Diplôme Matura / Diplôme professionnel\n- Expérience professionnelle dans le secteur commercial (administration, service à la clientèle, ventes internes, comptabilité ou gestion de produits)\n- Stylistique confiance en l'allemand, d'un grand avantage bonne connaissance du français et/ou de l'italien\n- Familiariser avec les applications MS-Office\n- Vous êtes prêt env. 3 à 6 mois de travail temporaire\nJe suis heureux de répondre à vos questions:\nDANIELE SESSO\nConseillers principaux en recrutement\nProfessions commerciales et techniques\nTél. 079 876 41 87\ndaniele.sesso@asanti.ch\nlindine"
-      },
-      "location": "8000 Zürich",
-      "canton": "ZH",
-      "url": "https://asanti.ch/job/kaufmaennischer-allrounderin-80-100/",
-      "source": "Asanti AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:29:32.329Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "admin",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-21T07:11:59+01:00",
-      "postedDate": "2026-12-21T07:11:59+01:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://asanti.ch/job/kaufmaennischer-allrounderin-80-100/",
-      "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
-      "salaryMin": 73500,
-      "salaryMax": 111500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8001",
-      "streetAddress": "Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T11:29:32.329Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T11:29:32.329Z",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T23:54:15.596Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "kaufmannische-r-allrounder-in-80-100-8000-zurich-asanti-ch-ch"
-        ],
-        "en": [
-          "kaufmannische-r-allrounder-in-80-100-8000-zurich-asanti-ch-ch"
-        ],
-        "fr": [
-          "kaufmannische-r-allrounder-in-80-100-8000-zurich-asanti-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "kaufmannische-r-allrounder-in-80-100-8000-zurich-asanti-ch-ch"
-      ]
-    },
-    {
-      "id": "asanti-ch-957dc7134eb3",
-      "slug": "assistente-hr-80-100-asanti-ag-zurich",
-      "slugByLocale": {
-        "de": "personalassistent-in-80-100-8000-zurich-asanti-ch-ch",
-        "it": "assistente-hr-80-100-asanti-ag-zurich",
-        "en": "hr-assistant-80-100-asanti-ag-zurich",
-        "fr": "assistant-rh-80-100-asanti-ag-zurich"
-      },
-      "company": "Asanti AG",
-      "companyKey": "asanti-ch",
-      "companyDomain": "asanti.ch",
-      "title": "Personalassistent*in 80-100%",
-      "titleByLocale": {
-        "de": "Personalassistent*in 80-100%",
-        "it": "Assistente HR 80-100%",
-        "en": "HR Assistant 80-100%",
-        "fr": "Assistant RH 80-100 %"
-      },
-      "description": "J e t z t b e w e r b e n\nSeit 2002 markterprobt und very personal suchen wir für unsere Kunden Persönlichkeiten die flexibel und unkompliziert sind und ein fröhliches Naturell besitzen.\nGanz aktuell suchen wir für unseren Kunden als Ergänzung zu einem bestehenden Team eine kommunikative und dienstleistungsorientierte Persönlichkeit als\nPersonalassistent*in 80-100%\nHauptaufgaben:\n- Übernahme der gesamten Personaladministration, ohne Payroll\n- Koordination und Selektion inkl. Vorstellungsgespräche\n- Schnittstelle zwischen Linienvorgesetzten, Behörden und Mitarbeitenden\n- Kommunikation und Korrespondenz mit internen und externen Stellen\n- Mitarbeit innerhalb des HR-Teams und deren Stellvertretung\nIhr Profil:\n- Abgeschlossene kaufmännische Grundausbildung mit Weiterbildung als Personalassistent/in oder Sachbearbeiter/in Personalwesen\n- Mindestens zwei Jahre Berufserfahrung in der Personaladministration/HR\n- Selbständige, speditive, exakte und prozessorientierte Arbeitsweise (hohes Arbeitsvolumen)\n- Sattelfester Umgang mit SAP und MS Office Anwendungen\n- Deutsch als Muttersprache und gute Englischkenntnisse in W+S, Französisch oder Italienisch von grossem Vorteil\nGerne beantworte ich Ihre Fragen:\nDANIELE SESSO\nSenior Personalberater\nkaufmännische und technische Berufe\nTel. 079 876 41 87\ndaniele.sesso@asanti.ch\nLinkedin",
-      "descriptionByLocale": {
-        "de": "J e t z t b e w e r b e n\nSeit 2002 markterprobt und very personal suchen wir für unsere Kunden Persönlichkeiten die flexibel und unkompliziert sind und ein fröhliches Naturell besitzen.\nGanz aktuell suchen wir für unseren Kunden als Ergänzung zu einem bestehenden Team eine kommunikative und dienstleistungsorientierte Persönlichkeit als\nPersonalassistent*in 80-100%\nHauptaufgaben:\n- Übernahme der gesamten Personaladministration, ohne Payroll\n- Koordination und Selektion inkl. Vorstellungsgespräche\n- Schnittstelle zwischen Linienvorgesetzten, Behörden und Mitarbeitenden\n- Kommunikation und Korrespondenz mit internen und externen Stellen\n- Mitarbeit innerhalb des HR-Teams und deren Stellvertretung\nIhr Profil:\n- Abgeschlossene kaufmännische Grundausbildung mit Weiterbildung als Personalassistent/in oder Sachbearbeiter/in Personalwesen\n- Mindestens zwei Jahre Berufserfahrung in der Personaladministration/HR\n- Selbständige, speditive, exakte und prozessorientierte Arbeitsweise (hohes Arbeitsvolumen)\n- Sattelfester Umgang mit SAP und MS Office Anwendungen\n- Deutsch als Muttersprache und gute Englischkenntnisse in W+S, Französisch oder Italienisch von grossem Vorteil\nGerne beantworte ich Ihre Fragen:\nDANIELE SESSO\nSenior Personalberater\nkaufmännische und technische Berufe\nTel. 079 876 41 87\ndaniele.sesso@asanti.ch\nLinkedin",
-        "it": "J e t z t b e r b\nDal 2002 mercato collaudato e molto personale stiamo cercando le nostre personalità clienti che sono flessibili e semplici e hanno una natura allegra.\nIn questo momento stiamo cercando una personalità comunicativa e orientata al servizio per il nostro cliente come supplemento a un team esistente.\nAssistente personale* in 80-100 %\nPrincipali compiti:\n- Assumere l'intera amministrazione del personale, senza payroll\n- Coordinamento e selezione incl. Interviste di lavoro\n- Interfaccia tra dirigenti di linea, autorità e dipendenti\n- Comunicazione e corrispondenza con gli organismi interni ed esterni\n- Cooperazione all'interno del team HR e dei loro deputati\nIl tuo profilo:\n- Formazione commerciale completa con ulteriore formazione come assistente di risorse umane o impiegato\n- Almeno due anni di esperienza professionale nell'amministrazione del personale/HR\n- Modalità di funzionamento indipendente, previsionale, esatta e orientata al processo (alto volume di lavoro)\n- Gestione sicura delle applicazioni SAP e MS Office\n- Tedesco come lingua madre e buone competenze in inglese in W+S, francese o italiano di grande vantaggio\nSono felice di rispondere alle vostre domande:\nDANIELE SESSO\nConsulenti di reclutamento senior\nProfessioni commerciali e tecniche\nTel. 079 876 41 87\ndaniele.sesso@asanti.ch\nIodio",
-        "en": "J e t z t b e w e r b e n\nSince 2002 market-proven and very personal we are looking for our customers personalities who are flexible and uncomplicated and have a cheerful nature.\nRight now we are looking for a communicative and service-oriented personality for our customer as a supplement to an existing team.\nPersonal assistant* in 80-100 %\nMain tasks:\n- Taking over the entire personnel administration, without payroll\n- Coordination and selection incl. Job interviews\n- Interface between line managers, authorities and employees\n- Communication and correspondence with internal and external bodies\n- Cooperation within the HR team and their deputies\nYour profile:\n- Completed basic commercial training with further training as a human resources assistant or clerk\n- At least two years of professional experience in personnel administration/HR\n- Independent, forward-looking, exact and process-oriented mode of operation (high volume of work)\n- Saddle-proof handling of SAP and MS Office applications\n- German as a mother tongue and good English skills in W+S, French or Italian of great advantage\nI am happy to answer your questions:\nDANIELE SESSO\nSenior recruitment consultants\nCommercial and technical professions\nTel. 079 876 41 87\ndaniele.sesso@asanti.ch\nlindine",
-        "fr": "J e t z t b e w e r b e n\nDepuis 2002, le marché est éprouvé et très personnel, nous recherchons des personnalités de nos clients qui sont flexibles et simples et ont un caractère joyeux.\nEn ce moment, nous recherchons une personnalité communicative et orientée vers le service pour notre client en complément à une équipe existante.\nAssistant personnel* en 80-100 %\nPrincipales tâches:\n- Prise en charge de l'ensemble de l'administration du personnel, sans paie\n- Coordination et sélection Entretiens d'emplois\n- Interface entre les gestionnaires hiérarchiques, les autorités et les employés\n- Communication et correspondance avec les organismes internes et externes\n- Coopération au sein de l'équipe des RH et de leurs adjoints\nVotre profil:\n- Achevé une formation commerciale de base avec une formation continue comme assistant ou commis aux ressources humaines\n- Au moins deux ans d'expérience professionnelle en administration du personnel/RH\n- Mode de fonctionnement indépendant, tourné vers l'avenir, précis et axé sur le processus (volume élevé de travail)\n- Traitement des applications SAP et MS Office à l'épreuve des voiles\n- L'allemand comme langue maternelle et de bonnes compétences en anglais en W+S, français ou italien de grand avantage\nJe suis heureux de répondre à vos questions:\nDANIELE SESSO\nConseillers principaux en recrutement\nProfessions commerciales et techniques\nTél. 079 876 41 87\ndaniele.sesso@asanti.ch\nlindine"
-      },
-      "location": "8000 Zürich",
-      "canton": "ZH",
-      "url": "https://asanti.ch/job/personalassistentin-80-100-2/",
-      "source": "Asanti AG Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:29:32.328Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Risorse Umane",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-05-25T07:11:52+02:00",
-      "postedDate": "2026-05-25T07:11:52+02:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://asanti.ch/job/personalassistentin-80-100-2/",
-      "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
-      "salaryMin": 73500,
-      "salaryMax": 111500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "8001",
-      "streetAddress": "Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T11:29:32.328Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T11:29:32.328Z",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T23:54:15.596Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "personalassistent-in-80-100-8000-zurich-asanti-ch-ch"
-        ],
-        "en": [
-          "personalassistent-in-80-100-8000-zurich-asanti-ch-ch"
-        ],
-        "fr": [
-          "personalassistent-in-80-100-8000-zurich-asanti-ch-ch"
-        ]
-      },
-      "previousSlugs": [
-        "personalassistent-in-80-100-8000-zurich-asanti-ch-ch"
-      ]
     },
     {
       "id": "asanti-ch-e0d0ccd60ca9",
@@ -906,8 +569,8 @@
       "slugByLocale": {
         "de": "mitarbeiter-in-inland-disposition-amp-038-customer-service-m-w-d-8180-bulach-asanti-ch-ch",
         "it": "collaboratore-trice-inland-disposition-servizio-clienti-m-w-d-asanti-ag-bulach",
-        "en": "mitarbeiter-in-inland-disposition-amp-038-customer-service-m-w-d-8180-bulach-asanti-ch-ch",
-        "fr": "mitarbeiter-in-inland-disposition-amp-038-customer-service-m-w-d-8180-bulach-asanti-ch-ch"
+        "en": "domestic-dispatch-customer-service-employee-m-f-d-asanti-ag-bulach",
+        "fr": "employee-en-expedition-interieure-et-service-client-h-f-d-asanti-ag-bulach"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -951,14 +614,23 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
           "mitarbeiter-in-inland-disposition-amp-038-customer-service-m-w-d-8180-bulach-asanti-ch-ch"
+        ],
+        "en": [
+          "mitarbeiter-in-inland-disposition-amp-038-customer-service-m-w-d-8180-bulach-asanti-ch-ch",
+          "domestic-dispatch-customer-service-employee-m-f-d-asanti-ag-8180-bulach"
+        ],
+        "fr": [
+          "mitarbeiter-in-inland-disposition-amp-038-customer-service-m-w-d-8180-bulach-asanti-ch-ch",
+          "employee-en-expedition-interieure-et-service-client-h-f-d-asanti-ag-8180-bulach"
         ]
       },
       "previousSlugs": [
-        "mitarbeiter-in-inland-disposition-amp-038-customer-service-m-w-d-8180-bulach-asanti-ch-ch"
+        "mitarbeiter-in-inland-disposition-amp-038-customer-service-m-w-d-8180-bulach-asanti-ch-ch",
+        "domestic-dispatch-customer-service-employee-m-f-d-asanti-ag-8180-bulach",
+        "employee-en-expedition-interieure-et-service-client-h-f-d-asanti-ag-8180-bulach"
       ],
       "salaryMin": 73500,
       "salaryMax": 111500,
@@ -978,7 +650,9 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T15:02:51.236Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T15:02:51.236Z"
+      "firstSeenAt": "2026-12-23T15:02:51.236Z",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-23T23:32:25.134Z"
     },
     {
       "id": "asanti-ch-7d9e720a889a",
@@ -987,7 +661,7 @@
         "de": "gl-und-team-assistent-in-100-8000-zurich-asanti-ch-ch",
         "it": "gl-e-team-assistent-in-100-asanti-ag-zurich",
         "en": "gl-und-team-assistent-in-100-8000-zurich-asanti-ch-ch",
-        "fr": "gl-und-team-assistent-in-100-8000-zurich-asanti-ch-ch"
+        "fr": "gl-et-assistant-d-equipe-a-100-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -1031,9 +705,11 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "gl-und-team-assistent-in-100-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
           "gl-und-team-assistent-in-100-8000-zurich-asanti-ch-ch"
         ]
       },
@@ -1058,16 +734,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-22T15:02:51.234Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T15:02:51.234Z"
+      "firstSeenAt": "2026-12-23T15:02:51.234Z",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-23T23:32:25.134Z"
     },
     {
       "id": "asanti-ch-fefe22f001b3",
-      "slug": "accountant-buchhalter-in-80-100-8000-zurich-asanti-ch-ch",
+      "slug": "contabile-contabile-80-100-asanti-ag-zurich",
       "slugByLocale": {
         "de": "accountant-buchhalter-in-80-100-8000-zurich-asanti-ch-ch",
-        "it": "accountant-buchhalter-in-80-100-8000-zurich-asanti-ch-ch",
-        "en": "accountant-buchhalter-in-80-100-8000-zurich-asanti-ch-ch",
-        "fr": "accountant-buchhalter-in-80-100-8000-zurich-asanti-ch-ch"
+        "it": "contabile-contabile-80-100-asanti-ag-zurich",
+        "en": "accountant-bookkeeper-80-100-asanti-ag-zurich",
+        "fr": "comptable-comptable-80-100-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -1111,7 +789,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -1130,16 +807,36 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-22T15:02:51.233Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T15:02:51.233Z"
+      "firstSeenAt": "2026-12-23T15:02:51.233Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "accountant-buchhalter-in-80-100-8000-zurich-asanti-ch-ch",
+          "contabile-contabile-80-100-asanti-ag-8000-zurich"
+        ],
+        "fr": [
+          "accountant-buchhalter-in-80-100-8000-zurich-asanti-ch-ch",
+          "comptable-comptable-80-100-asanti-ag-8000-zurich"
+        ],
+        "en": [
+          "accountant-buchhalter-in-80-100-8000-zurich-asanti-ch-ch"
+        ]
+      },
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-23T23:32:25.134Z",
+      "previousSlugs": [
+        "accountant-buchhalter-in-80-100-8000-zurich-asanti-ch-ch",
+        "contabile-contabile-80-100-asanti-ag-8000-zurich",
+        "comptable-comptable-80-100-asanti-ag-8000-zurich"
+      ]
     },
     {
       "id": "asanti-ch-f17fa30fbdb1",
-      "slug": "it-affine-r-business-analyst-in-mit-fokus-rechnungswesen-controlling-80-100-8000-zurich",
+      "slug": "analista-aziendale-esperto-di-it-con-un-focus-sulla-contabilita-controllo-80-100-asanti-ag-zurich",
       "slugByLocale": {
         "de": "it-affine-r-business-analyst-in-mit-fokus-rechnungswesen-controlling-80-100-8000-zurich",
-        "it": "it-affine-r-business-analyst-in-mit-fokus-rechnungswesen-controlling-80-100-8000-zurich",
-        "en": "it-affine-r-business-analyst-in-mit-fokus-rechnungswesen-controlling-80-100-8000-zurich",
-        "fr": "it-affine-r-business-analyst-in-mit-fokus-rechnungswesen-controlling-80-100-8000-zurich"
+        "it": "analista-aziendale-esperto-di-it-con-un-focus-sulla-contabilita-controllo-80-100-asanti-ag-zurich",
+        "en": "it-savvy-business-analyst-with-a-focus-on-accounting-controlling-80-100-asanti-ag-zurich",
+        "fr": "analyste-metier-a-l-aise-avec-une-specialisation-comptable-controle-a-80-a-100-asanti-ag-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -1183,7 +880,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 79000,
       "salaryMax": 134500,
       "salarySource": "estimated",
@@ -1202,7 +898,325 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-22T15:02:51.231Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T15:02:51.231Z"
+      "firstSeenAt": "2026-12-23T15:02:51.231Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "it-affine-r-business-analyst-in-mit-fokus-rechnungswesen-controlling-80-100-8000-zurich",
+          "analista-aziendale-esperto-di-it-con-un-focus-sulla-contabilita-controllo-80-100-asanti-ag-8000-zurich"
+        ],
+        "en": [
+          "it-affine-r-business-analyst-in-mit-fokus-rechnungswesen-controlling-80-100-8000-zurich",
+          "it-savvy-business-analyst-with-a-focus-on-accounting-controlling-80-100-asanti-ag-8000-zurich"
+        ],
+        "fr": [
+          "it-affine-r-business-analyst-in-mit-fokus-rechnungswesen-controlling-80-100-8000-zurich",
+          "analyste-metier-a-l-aise-avec-une-specialisation-comptable-controle-a-80-a-100-asanti-ag-8000-zurich"
+        ]
+      },
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-23T23:32:25.134Z",
+      "previousSlugs": [
+        "it-affine-r-business-analyst-in-mit-fokus-rechnungswesen-controlling-80-100-8000-zurich",
+        "analista-aziendale-esperto-di-it-con-un-focus-sulla-contabilita-controllo-80-100-asanti-ag-8000-zurich",
+        "it-savvy-business-analyst-with-a-focus-on-accounting-controlling-80-100-asanti-ag-8000-zurich",
+        "analyste-metier-a-l-aise-avec-une-specialisation-comptable-controle-a-80-a-100-asanti-ag-8000-zurich"
+      ]
+    },
+    {
+      "id": "asanti-ch-d20d7d0afd1b",
+      "slug": "lehrabganger-baunebengewerbe-efz-eba-m-w-d-zurich-aargau-asanti-ch-ch",
+      "slugByLocale": {
+        "de": "lehrabganger-baunebengewerbe-efz-eba-m-w-d-zurich-aargau-asanti-ch-ch",
+        "it": "lehrabganger-baunebengewerbe-efz-eba-m-w-d-zurich-aargau-asanti-ch-ch",
+        "en": "lehrabganger-baunebengewerbe-efz-eba-m-w-d-zurich-aargau-asanti-ch-ch",
+        "fr": "lehrabganger-baunebengewerbe-efz-eba-m-w-d-zurich-aargau-asanti-ch-ch"
+      },
+      "company": "Asanti AG",
+      "companyKey": "asanti-ch",
+      "companyDomain": "asanti.ch",
+      "title": "Lehrabgänger – Baunebengewerbe EFZ/EBA (m/w/d)",
+      "titleByLocale": {
+        "de": "Lehrabgänger – Baunebengewerbe EFZ/EBA (m/w/d)",
+        "it": "Lehrabgänger – Baunebengewerbe CFC/AFP (m/w/d)",
+        "en": "Lehrabgänger – Baunebengewerbe EFZ/EBA (m/w/d)",
+        "fr": "Lehrabgänger – Baunebengewerbe EFZ/EBA (m/w/d)"
+      },
+      "description": "J e t z t b e w e r b e n\nVery personal: Asanti ist ein spezialisierter Personaldienstleister aus Dietikon. Wir unterstützen Stellensuchende und Unternehmen rund um alle kaufmännischen, technischen und industriellen Berufe.\nVom Lernweg direkt ins Gewerk – handwerklich unschlagbar.\nWas wir dir bieten:\n- Temporär- und Festanstellung nach erfolgreichem Lehrabschluss\n- Kompetente Einarbeitung durch erfahrene Teammitglieder\n- Arbeit in einem modernen, sicheren Arbeitsumfeld\n- Weiterbildungs- und Entwicklungsmöglichkeiten\n- Leistungsgerechte Vergütung gemäss Branchentarif\n- Familienfreundliches, kollegiales Betriebsklima\n- Perspektiven zur Übernahme und Weiterentwicklung im Unternehmen\nDeine Aufgaben (je nach Fachrichtung):\n- Elektroinstallateur/in EFZ : Mitwirkung bei Installationen, Verdrahtungsläufe, Anschlüsse, Fehlersuche, Mess- und Prüftechnik\n- Schreiner/in EFZ : Zuschnitt, Montage, Oberflächenbearbeitung, Serien- bzw. Einzelprojekte, Montage vor Ort\n- Landschaftsgärtner/in EFZ : Boden- und Pflasterarbeiten, Bepflanzung, Bau von Treppen/Mauern, Pflegepläne, Einsatz von Maschinen\nDu bringst mit:\n- Erfolgreicher Lehrabschluss EFZ/EBA im Baunebengewerbe\n- Technisches Interesse, handwerkliches Geschick und Lernbereitschaft\n- Teamfähigkeit, Zuverlässigkeit und Sicherheitsbewusstsein\n- Gute Deutschkenntnisse\n- Flexibilität und Engagement\n- Führerausweis Katg. B von Vorteil\nInteressiert?\nDann freuen wir uns auf deine Bewerbung! Sende deine Unterlagen an sarah.kistler@asanti.ch oder ruf uns unter 043 317 85 85 an.\nIch bin gespannt auf deine Bewerbung.\nSARAH KISTLER\nSenior Personalberaterin\nTechnik / Handwerk\nTel. 043 317 85 85\nsarah.kistler@asanti.ch\nLinkedin",
+      "descriptionByLocale": {
+        "de": "J e t z t b e w e r b e n\nVery personal: Asanti ist ein spezialisierter Personaldienstleister aus Dietikon. Wir unterstützen Stellensuchende und Unternehmen rund um alle kaufmännischen, technischen und industriellen Berufe.\nVom Lernweg direkt ins Gewerk – handwerklich unschlagbar.\nWas wir dir bieten:\n- Temporär- und Festanstellung nach erfolgreichem Lehrabschluss\n- Kompetente Einarbeitung durch erfahrene Teammitglieder\n- Arbeit in einem modernen, sicheren Arbeitsumfeld\n- Weiterbildungs- und Entwicklungsmöglichkeiten\n- Leistungsgerechte Vergütung gemäss Branchentarif\n- Familienfreundliches, kollegiales Betriebsklima\n- Perspektiven zur Übernahme und Weiterentwicklung im Unternehmen\nDeine Aufgaben (je nach Fachrichtung):\n- Elektroinstallateur/in EFZ : Mitwirkung bei Installationen, Verdrahtungsläufe, Anschlüsse, Fehlersuche, Mess- und Prüftechnik\n- Schreiner/in EFZ : Zuschnitt, Montage, Oberflächenbearbeitung, Serien- bzw. Einzelprojekte, Montage vor Ort\n- Landschaftsgärtner/in EFZ : Boden- und Pflasterarbeiten, Bepflanzung, Bau von Treppen/Mauern, Pflegepläne, Einsatz von Maschinen\nDu bringst mit:\n- Erfolgreicher Lehrabschluss EFZ/EBA im Baunebengewerbe\n- Technisches Interesse, handwerkliches Geschick und Lernbereitschaft\n- Teamfähigkeit, Zuverlässigkeit und Sicherheitsbewusstsein\n- Gute Deutschkenntnisse\n- Flexibilität und Engagement\n- Führerausweis Katg. B von Vorteil\nInteressiert?\nDann freuen wir uns auf deine Bewerbung! Sende deine Unterlagen an sarah.kistler@asanti.ch oder ruf uns unter 043 317 85 85 an.\nIch bin gespannt auf deine Bewerbung.\nSARAH KISTLER\nSenior Personalberaterin\nTechnik / Handwerk\nTel. 043 317 85 85\nsarah.kistler@asanti.ch\nLinkedin",
+        "it": "J e t z t b e w e r b e n\nVery personal: Asanti ist ein spezialisierter Personaldienstleister aus Dietikon. Wir unterstützen Stellensuchende und Unternehmen rund um alle kaufmännischen, technischen und industriellen Berufe.\nVom Lernweg direkt ins Gewerk – handwerklich unschlagbar.\nWas wir dir bieten:\n- Temporär- und Festanstellung nach erfolgreichem Lehrabschluss\n- Kompetente Einarbeitung durch erfahrene Teammitglieder\n- Arbeit in einem modernen, sicheren Arbeitsumfeld\n- Weiterbildungs- und Entwicklungsmöglichkeiten\n- Leistungsgerechte Vergütung gemäss Branchentarif\n- Familienfreundliches, kollegiales Betriebsklima\n- Perspektiven zur Übernahme und Weiterentwicklung im Unternehmen\nDeine Aufgaben (je nach Fachrichtung):\n- Elektroinstallateur/in EFZ : Mitwirkung bei Installationen, Verdrahtungsläufe, Anschlüsse, Fehlersuche, Mess- und Prüftechnik\n- Schreiner/in EFZ : Zuschnitt, Montage, Oberflächenbearbeitung, Serien- bzw. Einzelprojekte, Montage vor Ort\n- Landschaftsgärtner/in EFZ : Boden- und Pflasterarbeiten, Bepflanzung, Bau von Treppen/Mauern, Pflegepläne, Einsatz von Maschinen\nDu bringst mit:\n- Erfolgreicher Lehrabschluss EFZ/EBA im Baunebengewerbe\n- Technisches Interesse, handwerkliches Geschick und Lernbereitschaft\n- Teamfähigkeit, Zuverlässigkeit und Sicherheitsbewusstsein\n- Gute Deutschkenntnisse\n- Flexibilität und Engagement\n- Führerausweis Katg. B von Vorteil\nInteressiert?\nDann freuen wir uns auf deine Bewerbung! Sende deine Unterlagen an sarah.kistler@asanti.ch oder ruf uns unter 043 317 85 85 an.\nIch bin gespannt auf deine Bewerbung.\nSARAH KISTLER\nSenior Personalberaterin\nTechnik / Handwerk\nTel. 043 317 85 85\nsarah.kistler@asanti.ch\nLinkedin",
+        "en": "J e t z t b e w e r b e n\nVery personal: Asanti ist ein spezialisierter Personaldienstleister aus Dietikon. Wir unterstützen Stellensuchende und Unternehmen rund um alle kaufmännischen, technischen und industriellen Berufe.\nVom Lernweg direkt ins Gewerk – handwerklich unschlagbar.\nWas wir dir bieten:\n- Temporär- und Festanstellung nach erfolgreichem Lehrabschluss\n- Kompetente Einarbeitung durch erfahrene Teammitglieder\n- Arbeit in einem modernen, sicheren Arbeitsumfeld\n- Weiterbildungs- und Entwicklungsmöglichkeiten\n- Leistungsgerechte Vergütung gemäss Branchentarif\n- Familienfreundliches, kollegiales Betriebsklima\n- Perspektiven zur Übernahme und Weiterentwicklung im Unternehmen\nDeine Aufgaben (je nach Fachrichtung):\n- Elektroinstallateur/in EFZ : Mitwirkung bei Installationen, Verdrahtungsläufe, Anschlüsse, Fehlersuche, Mess- und Prüftechnik\n- Schreiner/in EFZ : Zuschnitt, Montage, Oberflächenbearbeitung, Serien- bzw. Einzelprojekte, Montage vor Ort\n- Landschaftsgärtner/in EFZ : Boden- und Pflasterarbeiten, Bepflanzung, Bau von Treppen/Mauern, Pflegepläne, Einsatz von Maschinen\nDu bringst mit:\n- Erfolgreicher Lehrabschluss EFZ/EBA im Baunebengewerbe\n- Technisches Interesse, handwerkliches Geschick und Lernbereitschaft\n- Teamfähigkeit, Zuverlässigkeit und Sicherheitsbewusstsein\n- Gute Deutschkenntnisse\n- Flexibilität und Engagement\n- Führerausweis Katg. B von Vorteil\nInteressiert?\nDann freuen wir uns auf deine Bewerbung! Sende deine Unterlagen an sarah.kistler@asanti.ch oder ruf uns unter 043 317 85 85 an.\nIch bin gespannt auf deine Bewerbung.\nSARAH KISTLER\nSenior Personalberaterin\nTechnik / Handwerk\nTel. 043 317 85 85\nsarah.kistler@asanti.ch\nLinkedin",
+        "fr": "J e t z t b e w e r b e n\nVery personal: Asanti ist ein spezialisierter Personaldienstleister aus Dietikon. Wir unterstützen Stellensuchende und Unternehmen rund um alle kaufmännischen, technischen und industriellen Berufe.\nVom Lernweg direkt ins Gewerk – handwerklich unschlagbar.\nWas wir dir bieten:\n- Temporär- und Festanstellung nach erfolgreichem Lehrabschluss\n- Kompetente Einarbeitung durch erfahrene Teammitglieder\n- Arbeit in einem modernen, sicheren Arbeitsumfeld\n- Weiterbildungs- und Entwicklungsmöglichkeiten\n- Leistungsgerechte Vergütung gemäss Branchentarif\n- Familienfreundliches, kollegiales Betriebsklima\n- Perspektiven zur Übernahme und Weiterentwicklung im Unternehmen\nDeine Aufgaben (je nach Fachrichtung):\n- Elektroinstallateur/in EFZ : Mitwirkung bei Installationen, Verdrahtungsläufe, Anschlüsse, Fehlersuche, Mess- und Prüftechnik\n- Schreiner/in EFZ : Zuschnitt, Montage, Oberflächenbearbeitung, Serien- bzw. Einzelprojekte, Montage vor Ort\n- Landschaftsgärtner/in EFZ : Boden- und Pflasterarbeiten, Bepflanzung, Bau von Treppen/Mauern, Pflegepläne, Einsatz von Maschinen\nDu bringst mit:\n- Erfolgreicher Lehrabschluss EFZ/EBA im Baunebengewerbe\n- Technisches Interesse, handwerkliches Geschick und Lernbereitschaft\n- Teamfähigkeit, Zuverlässigkeit und Sicherheitsbewusstsein\n- Gute Deutschkenntnisse\n- Flexibilität und Engagement\n- Führerausweis Katg. B von Vorteil\nInteressiert?\nDann freuen wir uns auf deine Bewerbung! Sende deine Unterlagen an sarah.kistler@asanti.ch oder ruf uns unter 043 317 85 85 an.\nIch bin gespannt auf deine Bewerbung.\nSARAH KISTLER\nSenior Personalberaterin\nTechnik / Handwerk\nTel. 043 317 85 85\nsarah.kistler@asanti.ch\nLinkedin"
+      },
+      "location": "Zürich, Aargau",
+      "canton": "ZH",
+      "url": "https://asanti.ch/job/lehrabgaenger-baunebengewerbe-efz-eba-m-w-d/",
+      "source": "Asanti AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-23T23:32:25.130Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-21T09:18:48+01:00",
+      "postedDate": "2026-12-21T09:18:48+01:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://asanti.ch/job/lehrabgaenger-baunebengewerbe-efz-eba-m-w-d/",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "salaryMin": 83000,
+      "salaryMax": 126000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 126000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "8001",
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-21T23:32:25.130Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-23T23:32:25.130Z"
+    },
+    {
+      "id": "asanti-ch-8e57dac1c775",
+      "slug": "fachmann-frau-per-sonnenschutz-e-storentechnik-cfc-asanti-ag-zurich",
+      "slugByLocale": {
+        "de": "fachmann-frau-fur-sonnenschutz-und-storentechnik-efz-8000-zurich-asanti-ch-ch",
+        "it": "fachmann-frau-per-sonnenschutz-e-storentechnik-cfc-asanti-ag-zurich",
+        "en": "fachmann-frau-fur-sonnenschutz-und-storentechnik-efz-8000-zurich-asanti-ch-ch",
+        "fr": "fachmann-frau-fur-sonnenschutz-und-storentechnik-efz-8000-zurich-asanti-ch-ch"
+      },
+      "company": "Asanti AG",
+      "companyKey": "asanti-ch",
+      "companyDomain": "asanti.ch",
+      "title": "Fachmann/-frau für Sonnenschutz und Storentechnik EFZ",
+      "titleByLocale": {
+        "de": "Fachmann/-frau für Sonnenschutz und Storentechnik EFZ",
+        "it": "Fachmann/-frau per Sonnenschutz e Storentechnik CFC",
+        "en": "Fachmann/-frau für Sonnenschutz und Storentechnik EFZ",
+        "fr": "Fachmann/-frau für Sonnenschutz und Storentechnik EFZ"
+      },
+      "description": "J e t z t b e w e r b e n\nVery personal: Asanti ist ein spezialisierter Personaldienstleister aus Dietikon. Wir unterstützen Stellensuchende und Unternehmen rund um alle kaufmännischen, technischen und industriellen Berufe.\nIhre Aufgabe – Schutz, der bleibt – Technik, die überzeugt .\nUnser Kunde bietet eine Vielzahl an hochwertigen Storen-Lösungen für Kunden in der ganzen Schweiz. Unser Angebot umfasst Lamellenstoren, Rollladen, Markisen und Insektenschutz. Für unser Team suchen wir eine/n erfahrene/n Fachmann/-frau für Sonnenschutz- und Storentechnik EFZ zur Verstärkung.\nIhre Aufgaben:\n- Selbständige Montage von Storensystemen, Lamellenstoren, Rollläden, Markisen, Sonnenschirmen\n- Installation, Wartung und Reparatur von Insektenschutzgittern\n- Fachkundige Beratung und Betreuung unserer Kunden vor Ort\n- Durchführung von Funktions- und Qualitätstests\n- Erstellung von Montage- und Serviceberichten\n- Zusammenarbeit mit dem Team zur Realisierung von Kundenprojekten\nIhr Profil:\n- Abgeschlossene Berufsausbildung als Fachmann/-frau für Sonnenschutz- und Storentechnik EFZ\n- Fundierte Erfahrung in Montage und Wartung von Sonnenschutzsystemen\n- Handwerkliches Geschick, gutes räumliches Vorstellungsvermögen\n- Selbständige, zuverlässige und kundenorientierte Arbeitsweise\n- Führerschein Kategorie B (weitere Kategorie BE)\n- Sehr gute Deutschkenntnisse\n- Teamfähigkeit\nWir bieten:\n- Abwechslungsreiche Projekte und eigenverantwortliches Arbeiten\n- Firmenwagen/oder Reisekostenzuschuss\n- Weiterbildungsangebote\n- Ein kollegiales Arbeitsumfeld und Unterstützung durch erfahrene Kollegen\nInteressiert?\nDann freuen wir uns auf deine Bewerbung! Sende deine Unterlagen an sarah.kistler@asanti.ch oder ruf uns unter 043 317 85 85 an.\nIch bin gespannt auf deine Bewerbung.\nSARAH KISTLER\nSenior Personalberaterin\nTechnik / Handwerk\nTel. 043 317 85 85\nsarah.kistler@asanti.ch\nLinkedin",
+      "descriptionByLocale": {
+        "de": "J e t z t b e w e r b e n\nVery personal: Asanti ist ein spezialisierter Personaldienstleister aus Dietikon. Wir unterstützen Stellensuchende und Unternehmen rund um alle kaufmännischen, technischen und industriellen Berufe.\nIhre Aufgabe – Schutz, der bleibt – Technik, die überzeugt .\nUnser Kunde bietet eine Vielzahl an hochwertigen Storen-Lösungen für Kunden in der ganzen Schweiz. Unser Angebot umfasst Lamellenstoren, Rollladen, Markisen und Insektenschutz. Für unser Team suchen wir eine/n erfahrene/n Fachmann/-frau für Sonnenschutz- und Storentechnik EFZ zur Verstärkung.\nIhre Aufgaben:\n- Selbständige Montage von Storensystemen, Lamellenstoren, Rollläden, Markisen, Sonnenschirmen\n- Installation, Wartung und Reparatur von Insektenschutzgittern\n- Fachkundige Beratung und Betreuung unserer Kunden vor Ort\n- Durchführung von Funktions- und Qualitätstests\n- Erstellung von Montage- und Serviceberichten\n- Zusammenarbeit mit dem Team zur Realisierung von Kundenprojekten\nIhr Profil:\n- Abgeschlossene Berufsausbildung als Fachmann/-frau für Sonnenschutz- und Storentechnik EFZ\n- Fundierte Erfahrung in Montage und Wartung von Sonnenschutzsystemen\n- Handwerkliches Geschick, gutes räumliches Vorstellungsvermögen\n- Selbständige, zuverlässige und kundenorientierte Arbeitsweise\n- Führerschein Kategorie B (weitere Kategorie BE)\n- Sehr gute Deutschkenntnisse\n- Teamfähigkeit\nWir bieten:\n- Abwechslungsreiche Projekte und eigenverantwortliches Arbeiten\n- Firmenwagen/oder Reisekostenzuschuss\n- Weiterbildungsangebote\n- Ein kollegiales Arbeitsumfeld und Unterstützung durch erfahrene Kollegen\nInteressiert?\nDann freuen wir uns auf deine Bewerbung! Sende deine Unterlagen an sarah.kistler@asanti.ch oder ruf uns unter 043 317 85 85 an.\nIch bin gespannt auf deine Bewerbung.\nSARAH KISTLER\nSenior Personalberaterin\nTechnik / Handwerk\nTel. 043 317 85 85\nsarah.kistler@asanti.ch\nLinkedin",
+        "it": "J e t z t b e w e r b e n\nVery personal: Asanti ist ein spezialisierter Personaldienstleister aus Dietikon. Wir unterstützen Stellensuchende und Unternehmen rund um alle kaufmännischen, technischen und industriellen Berufe.\nIhre Aufgabe – Schutz, der bleibt – Technik, die überzeugt .\nUnser Kunde bietet eine Vielzahl an hochwertigen Storen-Lösungen für Kunden in der ganzen Schweiz. Unser Angebot umfasst Lamellenstoren, Rollladen, Markisen und Insektenschutz. Für unser Team suchen wir eine/n erfahrene/n Fachmann/-frau für Sonnenschutz- und Storentechnik EFZ zur Verstärkung.\nIhre Aufgaben:\n- Selbständige Montage von Storensystemen, Lamellenstoren, Rollläden, Markisen, Sonnenschirmen\n- Installation, Wartung und Reparatur von Insektenschutzgittern\n- Fachkundige Beratung und Betreuung unserer Kunden vor Ort\n- Durchführung von Funktions- und Qualitätstests\n- Erstellung von Montage- und Serviceberichten\n- Zusammenarbeit mit dem Team zur Realisierung von Kundenprojekten\nIhr Profil:\n- Abgeschlossene Berufsausbildung als Fachmann/-frau für Sonnenschutz- und Storentechnik EFZ\n- Fundierte Erfahrung in Montage und Wartung von Sonnenschutzsystemen\n- Handwerkliches Geschick, gutes räumliches Vorstellungsvermögen\n- Selbständige, zuverlässige und kundenorientierte Arbeitsweise\n- Führerschein Kategorie B (weitere Kategorie BE)\n- Sehr gute Deutschkenntnisse\n- Teamfähigkeit\nWir bieten:\n- Abwechslungsreiche Projekte und eigenverantwortliches Arbeiten\n- Firmenwagen/oder Reisekostenzuschuss\n- Weiterbildungsangebote\n- Ein kollegiales Arbeitsumfeld und Unterstützung durch erfahrene Kollegen\nInteressiert?\nDann freuen wir uns auf deine Bewerbung! Sende deine Unterlagen an sarah.kistler@asanti.ch oder ruf uns unter 043 317 85 85 an.\nIch bin gespannt auf deine Bewerbung.\nSARAH KISTLER\nSenior Personalberaterin\nTechnik / Handwerk\nTel. 043 317 85 85\nsarah.kistler@asanti.ch\nLinkedin",
+        "en": "J e t z t b e w e r b e n\nVery personal: Asanti ist ein spezialisierter Personaldienstleister aus Dietikon. Wir unterstützen Stellensuchende und Unternehmen rund um alle kaufmännischen, technischen und industriellen Berufe.\nIhre Aufgabe – Schutz, der bleibt – Technik, die überzeugt .\nUnser Kunde bietet eine Vielzahl an hochwertigen Storen-Lösungen für Kunden in der ganzen Schweiz. Unser Angebot umfasst Lamellenstoren, Rollladen, Markisen und Insektenschutz. Für unser Team suchen wir eine/n erfahrene/n Fachmann/-frau für Sonnenschutz- und Storentechnik EFZ zur Verstärkung.\nIhre Aufgaben:\n- Selbständige Montage von Storensystemen, Lamellenstoren, Rollläden, Markisen, Sonnenschirmen\n- Installation, Wartung und Reparatur von Insektenschutzgittern\n- Fachkundige Beratung und Betreuung unserer Kunden vor Ort\n- Durchführung von Funktions- und Qualitätstests\n- Erstellung von Montage- und Serviceberichten\n- Zusammenarbeit mit dem Team zur Realisierung von Kundenprojekten\nIhr Profil:\n- Abgeschlossene Berufsausbildung als Fachmann/-frau für Sonnenschutz- und Storentechnik EFZ\n- Fundierte Erfahrung in Montage und Wartung von Sonnenschutzsystemen\n- Handwerkliches Geschick, gutes räumliches Vorstellungsvermögen\n- Selbständige, zuverlässige und kundenorientierte Arbeitsweise\n- Führerschein Kategorie B (weitere Kategorie BE)\n- Sehr gute Deutschkenntnisse\n- Teamfähigkeit\nWir bieten:\n- Abwechslungsreiche Projekte und eigenverantwortliches Arbeiten\n- Firmenwagen/oder Reisekostenzuschuss\n- Weiterbildungsangebote\n- Ein kollegiales Arbeitsumfeld und Unterstützung durch erfahrene Kollegen\nInteressiert?\nDann freuen wir uns auf deine Bewerbung! Sende deine Unterlagen an sarah.kistler@asanti.ch oder ruf uns unter 043 317 85 85 an.\nIch bin gespannt auf deine Bewerbung.\nSARAH KISTLER\nSenior Personalberaterin\nTechnik / Handwerk\nTel. 043 317 85 85\nsarah.kistler@asanti.ch\nLinkedin",
+        "fr": "J e t z t b e w e r b e n\nVery personal: Asanti ist ein spezialisierter Personaldienstleister aus Dietikon. Wir unterstützen Stellensuchende und Unternehmen rund um alle kaufmännischen, technischen und industriellen Berufe.\nIhre Aufgabe – Schutz, der bleibt – Technik, die überzeugt .\nUnser Kunde bietet eine Vielzahl an hochwertigen Storen-Lösungen für Kunden in der ganzen Schweiz. Unser Angebot umfasst Lamellenstoren, Rollladen, Markisen und Insektenschutz. Für unser Team suchen wir eine/n erfahrene/n Fachmann/-frau für Sonnenschutz- und Storentechnik EFZ zur Verstärkung.\nIhre Aufgaben:\n- Selbständige Montage von Storensystemen, Lamellenstoren, Rollläden, Markisen, Sonnenschirmen\n- Installation, Wartung und Reparatur von Insektenschutzgittern\n- Fachkundige Beratung und Betreuung unserer Kunden vor Ort\n- Durchführung von Funktions- und Qualitätstests\n- Erstellung von Montage- und Serviceberichten\n- Zusammenarbeit mit dem Team zur Realisierung von Kundenprojekten\nIhr Profil:\n- Abgeschlossene Berufsausbildung als Fachmann/-frau für Sonnenschutz- und Storentechnik EFZ\n- Fundierte Erfahrung in Montage und Wartung von Sonnenschutzsystemen\n- Handwerkliches Geschick, gutes räumliches Vorstellungsvermögen\n- Selbständige, zuverlässige und kundenorientierte Arbeitsweise\n- Führerschein Kategorie B (weitere Kategorie BE)\n- Sehr gute Deutschkenntnisse\n- Teamfähigkeit\nWir bieten:\n- Abwechslungsreiche Projekte und eigenverantwortliches Arbeiten\n- Firmenwagen/oder Reisekostenzuschuss\n- Weiterbildungsangebote\n- Ein kollegiales Arbeitsumfeld und Unterstützung durch erfahrene Kollegen\nInteressiert?\nDann freuen wir uns auf deine Bewerbung! Sende deine Unterlagen an sarah.kistler@asanti.ch oder ruf uns unter 043 317 85 85 an.\nIch bin gespannt auf deine Bewerbung.\nSARAH KISTLER\nSenior Personalberaterin\nTechnik / Handwerk\nTel. 043 317 85 85\nsarah.kistler@asanti.ch\nLinkedin"
+      },
+      "location": "8000 Zürich",
+      "canton": "ZH",
+      "url": "https://asanti.ch/job/fachmann-frau-fuer-sonnenschutz-und-storentechnik-efz/",
+      "source": "Asanti AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-23T23:32:25.129Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-21T10:00:28+01:00",
+      "postedDate": "2026-12-21T10:00:28+01:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://asanti.ch/job/fachmann-frau-fuer-sonnenschutz-und-storentechnik-efz/",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "previousSlugsByLocale": {
+        "it": [
+          "fachmann-frau-fur-sonnenschutz-und-storentechnik-efz-8000-zurich-asanti-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "fachmann-frau-fur-sonnenschutz-und-storentechnik-efz-8000-zurich-asanti-ch-ch"
+      ],
+      "salaryMin": 83000,
+      "salaryMax": 126000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 83000,
+          "maxValue": 126000,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "8001",
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-21T23:32:25.129Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-23T23:32:25.129Z"
+    },
+    {
+      "id": "asanti-ch-25fdcb48f620",
+      "slug": "buchhalter-in-80-100-8000-zurich-asanti-ch-ch",
+      "slugByLocale": {
+        "de": "buchhalter-in-80-100-8000-zurich-asanti-ch-ch",
+        "it": "buchhalter-in-80-100-8000-zurich-asanti-ch-ch",
+        "en": "buchhalter-in-80-100-8000-zurich-asanti-ch-ch",
+        "fr": "buchhalter-in-80-100-8000-zurich-asanti-ch-ch"
+      },
+      "company": "Asanti AG",
+      "companyKey": "asanti-ch",
+      "companyDomain": "asanti.ch",
+      "title": "Buchhalter*in 80-100%",
+      "titleByLocale": {
+        "de": "Buchhalter*in 80-100%",
+        "it": "Buchhalter*in 80-100%",
+        "en": "Buchhalter*in 80-100%",
+        "fr": "Buchhalter*in 80-100%"
+      },
+      "description": "J e t z t b e w e r b e n\nSeit 2002 markterprobt und very personal suchen wir für unsere Kunden Persönlichkeiten die flexibel, unkompliziert sind und ein fröhliches Naturell besitzen.\nGanz aktuell suchen wir ab sofort/nach Vereinbarung eine zahlenaffine, dienstleistungsorientierte und pflichtbewusste Persönlichkeit als\nBuchhalter*in 80-100%\nIhre Aufgaben:\n- Mitarbeit bei Monats-/Quartals- und Jahresabschlüsse\n- Erstellung von Reportings inkl. IC-Abstimmung\n- Controlling-Tätigkeiten\n- Debitoren und Kreditoren\n- Weiterentwicklung und Optimierung der Buchhaltungsprozesse und Projekte\n- Allgemeine Buchhaltungsaufgaben sowie Unterstützung der Finanzabteilung\nIhr Dossier überzeugt mit den unten aufgeführten Anforderungen:\n- Kaufmännische Grundausbildung mit Weiterbildung Sachbearbeiter*in Rechnungswesen, oder Fachfrau/Fachmann im Finanz- und Rechnungswesen mit eidg. FA (von Vorteil)\n- Nachweisbare Berufserfahrung im Accounting von grossem Vorteil im Finanzsektor\n- Offen für Neues und Freude an der operativen Tätigkeit\n- Vertraut mit MS-Office Anwendungen, u.a. Excel\n- Stilsicher in Deutsch und gute Englischkenntnisse\n- Flexible und teamfähige Persönlichkeit mit vernetztem Denken\nGerne beantworte ich Ihre Fragen:\nDANIELE SESSO\nSenior Personalberater\nkaufmännische und technische Berufe\nTel. 079 876 41 87\ndaniele.sesso@asanti.ch\nLinkedin",
+      "descriptionByLocale": {
+        "de": "J e t z t b e w e r b e n\nSeit 2002 markterprobt und very personal suchen wir für unsere Kunden Persönlichkeiten die flexibel, unkompliziert sind und ein fröhliches Naturell besitzen.\nGanz aktuell suchen wir ab sofort/nach Vereinbarung eine zahlenaffine, dienstleistungsorientierte und pflichtbewusste Persönlichkeit als\nBuchhalter*in 80-100%\nIhre Aufgaben:\n- Mitarbeit bei Monats-/Quartals- und Jahresabschlüsse\n- Erstellung von Reportings inkl. IC-Abstimmung\n- Controlling-Tätigkeiten\n- Debitoren und Kreditoren\n- Weiterentwicklung und Optimierung der Buchhaltungsprozesse und Projekte\n- Allgemeine Buchhaltungsaufgaben sowie Unterstützung der Finanzabteilung\nIhr Dossier überzeugt mit den unten aufgeführten Anforderungen:\n- Kaufmännische Grundausbildung mit Weiterbildung Sachbearbeiter*in Rechnungswesen, oder Fachfrau/Fachmann im Finanz- und Rechnungswesen mit eidg. FA (von Vorteil)\n- Nachweisbare Berufserfahrung im Accounting von grossem Vorteil im Finanzsektor\n- Offen für Neues und Freude an der operativen Tätigkeit\n- Vertraut mit MS-Office Anwendungen, u.a. Excel\n- Stilsicher in Deutsch und gute Englischkenntnisse\n- Flexible und teamfähige Persönlichkeit mit vernetztem Denken\nGerne beantworte ich Ihre Fragen:\nDANIELE SESSO\nSenior Personalberater\nkaufmännische und technische Berufe\nTel. 079 876 41 87\ndaniele.sesso@asanti.ch\nLinkedin",
+        "it": "J e t z t b e w e r b e n\nSeit 2002 markterprobt und very personal suchen wir für unsere Kunden Persönlichkeiten die flexibel, unkompliziert sind und ein fröhliches Naturell besitzen.\nGanz aktuell suchen wir ab sofort/nach Vereinbarung eine zahlenaffine, dienstleistungsorientierte und pflichtbewusste Persönlichkeit als\nBuchhalter*in 80-100%\nIhre Aufgaben:\n- Mitarbeit bei Monats-/Quartals- und Jahresabschlüsse\n- Erstellung von Reportings inkl. IC-Abstimmung\n- Controlling-Tätigkeiten\n- Debitoren und Kreditoren\n- Weiterentwicklung und Optimierung der Buchhaltungsprozesse und Projekte\n- Allgemeine Buchhaltungsaufgaben sowie Unterstützung der Finanzabteilung\nIhr Dossier überzeugt mit den unten aufgeführten Anforderungen:\n- Kaufmännische Grundausbildung mit Weiterbildung Sachbearbeiter*in Rechnungswesen, oder Fachfrau/Fachmann im Finanz- und Rechnungswesen mit eidg. FA (von Vorteil)\n- Nachweisbare Berufserfahrung im Accounting von grossem Vorteil im Finanzsektor\n- Offen für Neues und Freude an der operativen Tätigkeit\n- Vertraut mit MS-Office Anwendungen, u.a. Excel\n- Stilsicher in Deutsch und gute Englischkenntnisse\n- Flexible und teamfähige Persönlichkeit mit vernetztem Denken\nGerne beantworte ich Ihre Fragen:\nDANIELE SESSO\nSenior Personalberater\nkaufmännische und technische Berufe\nTel. 079 876 41 87\ndaniele.sesso@asanti.ch\nLinkedin",
+        "en": "J e t z t b e w e r b e n\nSeit 2002 markterprobt und very personal suchen wir für unsere Kunden Persönlichkeiten die flexibel, unkompliziert sind und ein fröhliches Naturell besitzen.\nGanz aktuell suchen wir ab sofort/nach Vereinbarung eine zahlenaffine, dienstleistungsorientierte und pflichtbewusste Persönlichkeit als\nBuchhalter*in 80-100%\nIhre Aufgaben:\n- Mitarbeit bei Monats-/Quartals- und Jahresabschlüsse\n- Erstellung von Reportings inkl. IC-Abstimmung\n- Controlling-Tätigkeiten\n- Debitoren und Kreditoren\n- Weiterentwicklung und Optimierung der Buchhaltungsprozesse und Projekte\n- Allgemeine Buchhaltungsaufgaben sowie Unterstützung der Finanzabteilung\nIhr Dossier überzeugt mit den unten aufgeführten Anforderungen:\n- Kaufmännische Grundausbildung mit Weiterbildung Sachbearbeiter*in Rechnungswesen, oder Fachfrau/Fachmann im Finanz- und Rechnungswesen mit eidg. FA (von Vorteil)\n- Nachweisbare Berufserfahrung im Accounting von grossem Vorteil im Finanzsektor\n- Offen für Neues und Freude an der operativen Tätigkeit\n- Vertraut mit MS-Office Anwendungen, u.a. Excel\n- Stilsicher in Deutsch und gute Englischkenntnisse\n- Flexible und teamfähige Persönlichkeit mit vernetztem Denken\nGerne beantworte ich Ihre Fragen:\nDANIELE SESSO\nSenior Personalberater\nkaufmännische und technische Berufe\nTel. 079 876 41 87\ndaniele.sesso@asanti.ch\nLinkedin",
+        "fr": "J e t z t b e w e r b e n\nSeit 2002 markterprobt und very personal suchen wir für unsere Kunden Persönlichkeiten die flexibel, unkompliziert sind und ein fröhliches Naturell besitzen.\nGanz aktuell suchen wir ab sofort/nach Vereinbarung eine zahlenaffine, dienstleistungsorientierte und pflichtbewusste Persönlichkeit als\nBuchhalter*in 80-100%\nIhre Aufgaben:\n- Mitarbeit bei Monats-/Quartals- und Jahresabschlüsse\n- Erstellung von Reportings inkl. IC-Abstimmung\n- Controlling-Tätigkeiten\n- Debitoren und Kreditoren\n- Weiterentwicklung und Optimierung der Buchhaltungsprozesse und Projekte\n- Allgemeine Buchhaltungsaufgaben sowie Unterstützung der Finanzabteilung\nIhr Dossier überzeugt mit den unten aufgeführten Anforderungen:\n- Kaufmännische Grundausbildung mit Weiterbildung Sachbearbeiter*in Rechnungswesen, oder Fachfrau/Fachmann im Finanz- und Rechnungswesen mit eidg. FA (von Vorteil)\n- Nachweisbare Berufserfahrung im Accounting von grossem Vorteil im Finanzsektor\n- Offen für Neues und Freude an der operativen Tätigkeit\n- Vertraut mit MS-Office Anwendungen, u.a. Excel\n- Stilsicher in Deutsch und gute Englischkenntnisse\n- Flexible und teamfähige Persönlichkeit mit vernetztem Denken\nGerne beantworte ich Ihre Fragen:\nDANIELE SESSO\nSenior Personalberater\nkaufmännische und technische Berufe\nTel. 079 876 41 87\ndaniele.sesso@asanti.ch\nLinkedin"
+      },
+      "location": "8000 Zürich",
+      "canton": "ZH",
+      "url": "https://asanti.ch/job/buchhalterin-80-100/",
+      "source": "Asanti AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-23T23:32:25.128Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Amministrazione",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-01-12T07:34:02+01:00",
+      "postedDate": "2026-01-12T07:34:02+01:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://asanti.ch/job/buchhalterin-80-100/",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "salaryMin": 73500,
+      "salaryMax": 111500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 73500,
+          "maxValue": 111500,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "8001",
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-22T23:32:25.128Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-23T23:32:25.128Z"
+    },
+    {
+      "id": "asanti-ch-2e0391124bca",
+      "slug": "sachbearbeiter-in-zahlungsverkehr-50-100-8000-zurich-asanti-ch-ch",
+      "slugByLocale": {
+        "de": "sachbearbeiter-in-zahlungsverkehr-50-100-8000-zurich-asanti-ch-ch",
+        "it": "sachbearbeiter-in-zahlungsverkehr-50-100-8000-zurich-asanti-ch-ch",
+        "en": "sachbearbeiter-in-zahlungsverkehr-50-100-8000-zurich-asanti-ch-ch",
+        "fr": "sachbearbeiter-in-zahlungsverkehr-50-100-8000-zurich-asanti-ch-ch"
+      },
+      "company": "Asanti AG",
+      "companyKey": "asanti-ch",
+      "companyDomain": "asanti.ch",
+      "title": "Sachbearbeiter*in Zahlungsverkehr 50-100%",
+      "titleByLocale": {
+        "de": "Sachbearbeiter*in Zahlungsverkehr 50-100%",
+        "it": "Sachbearbeiter*in Zahlungsverkehr 50-100%",
+        "en": "Sachbearbeiter*in Zahlungsverkehr 50-100%",
+        "fr": "Sachbearbeiter*in Zahlungsverkehr 50-100%"
+      },
+      "description": "J e t z t b e w e r b e n\nVery personal: Asanti ist ein spezialisierter Personaldienstleister aus Dietikon. Wir unterstützen Stellensuchende und Unternehmen rund um alle kaufmännischen, technischen und industriellen Berufe!\nGanz aktuell suchen wir für unseren Kunden eine zuverlässige, motivierte und sehr dienstleistungsorientierte Persönlichkeit als\nSachbearbeiter*in Zahlungsverkehr 50-100%\nHauptaufgaben:\n- Vorbereitung, Priorisierung, Erfassung, Kontrolle und Freigabe von Zahlungsein- und -ausgängen\n- Tagfertige Verarbeitung von Zahlungstransaktionen\n- Administrative Tätigkeiten und allgemeine Korrespondenz\n- Team-Unterstützung\nIhr Profil:\n- Abgeschlossene kaufmännische Ausbildung und/oder gleichwertige Weiterbildung\n- Berufserfahrung in der Sachbearbeitung\n- Vertraut mit MS Office Anwendungen\n- Stilsicher in Deutsch, von Vorteil Französisch- und/oder Italienischkenntnisse\n- Speditive und genaue Arbeitsweise\nGerne beantworte ich Ihre Fragen:\nDANIELE SESSO\nSenior Personalberater\nkaufmännische und technische Berufe\nTel. 079 876 41 87\ndaniele.sesso@asanti.ch\nLinkedin",
+      "descriptionByLocale": {
+        "de": "J e t z t b e w e r b e n\nVery personal: Asanti ist ein spezialisierter Personaldienstleister aus Dietikon. Wir unterstützen Stellensuchende und Unternehmen rund um alle kaufmännischen, technischen und industriellen Berufe!\nGanz aktuell suchen wir für unseren Kunden eine zuverlässige, motivierte und sehr dienstleistungsorientierte Persönlichkeit als\nSachbearbeiter*in Zahlungsverkehr 50-100%\nHauptaufgaben:\n- Vorbereitung, Priorisierung, Erfassung, Kontrolle und Freigabe von Zahlungsein- und -ausgängen\n- Tagfertige Verarbeitung von Zahlungstransaktionen\n- Administrative Tätigkeiten und allgemeine Korrespondenz\n- Team-Unterstützung\nIhr Profil:\n- Abgeschlossene kaufmännische Ausbildung und/oder gleichwertige Weiterbildung\n- Berufserfahrung in der Sachbearbeitung\n- Vertraut mit MS Office Anwendungen\n- Stilsicher in Deutsch, von Vorteil Französisch- und/oder Italienischkenntnisse\n- Speditive und genaue Arbeitsweise\nGerne beantworte ich Ihre Fragen:\nDANIELE SESSO\nSenior Personalberater\nkaufmännische und technische Berufe\nTel. 079 876 41 87\ndaniele.sesso@asanti.ch\nLinkedin",
+        "it": "J e t z t b e w e r b e n\nVery personal: Asanti ist ein spezialisierter Personaldienstleister aus Dietikon. Wir unterstützen Stellensuchende und Unternehmen rund um alle kaufmännischen, technischen und industriellen Berufe!\nGanz aktuell suchen wir für unseren Kunden eine zuverlässige, motivierte und sehr dienstleistungsorientierte Persönlichkeit als\nSachbearbeiter*in Zahlungsverkehr 50-100%\nHauptaufgaben:\n- Vorbereitung, Priorisierung, Erfassung, Kontrolle und Freigabe von Zahlungsein- und -ausgängen\n- Tagfertige Verarbeitung von Zahlungstransaktionen\n- Administrative Tätigkeiten und allgemeine Korrespondenz\n- Team-Unterstützung\nIhr Profil:\n- Abgeschlossene kaufmännische Ausbildung und/oder gleichwertige Weiterbildung\n- Berufserfahrung in der Sachbearbeitung\n- Vertraut mit MS Office Anwendungen\n- Stilsicher in Deutsch, von Vorteil Französisch- und/oder Italienischkenntnisse\n- Speditive und genaue Arbeitsweise\nGerne beantworte ich Ihre Fragen:\nDANIELE SESSO\nSenior Personalberater\nkaufmännische und technische Berufe\nTel. 079 876 41 87\ndaniele.sesso@asanti.ch\nLinkedin",
+        "en": "J e t z t b e w e r b e n\nVery personal: Asanti ist ein spezialisierter Personaldienstleister aus Dietikon. Wir unterstützen Stellensuchende und Unternehmen rund um alle kaufmännischen, technischen und industriellen Berufe!\nGanz aktuell suchen wir für unseren Kunden eine zuverlässige, motivierte und sehr dienstleistungsorientierte Persönlichkeit als\nSachbearbeiter*in Zahlungsverkehr 50-100%\nHauptaufgaben:\n- Vorbereitung, Priorisierung, Erfassung, Kontrolle und Freigabe von Zahlungsein- und -ausgängen\n- Tagfertige Verarbeitung von Zahlungstransaktionen\n- Administrative Tätigkeiten und allgemeine Korrespondenz\n- Team-Unterstützung\nIhr Profil:\n- Abgeschlossene kaufmännische Ausbildung und/oder gleichwertige Weiterbildung\n- Berufserfahrung in der Sachbearbeitung\n- Vertraut mit MS Office Anwendungen\n- Stilsicher in Deutsch, von Vorteil Französisch- und/oder Italienischkenntnisse\n- Speditive und genaue Arbeitsweise\nGerne beantworte ich Ihre Fragen:\nDANIELE SESSO\nSenior Personalberater\nkaufmännische und technische Berufe\nTel. 079 876 41 87\ndaniele.sesso@asanti.ch\nLinkedin",
+        "fr": "J e t z t b e w e r b e n\nVery personal: Asanti ist ein spezialisierter Personaldienstleister aus Dietikon. Wir unterstützen Stellensuchende und Unternehmen rund um alle kaufmännischen, technischen und industriellen Berufe!\nGanz aktuell suchen wir für unseren Kunden eine zuverlässige, motivierte und sehr dienstleistungsorientierte Persönlichkeit als\nSachbearbeiter*in Zahlungsverkehr 50-100%\nHauptaufgaben:\n- Vorbereitung, Priorisierung, Erfassung, Kontrolle und Freigabe von Zahlungsein- und -ausgängen\n- Tagfertige Verarbeitung von Zahlungstransaktionen\n- Administrative Tätigkeiten und allgemeine Korrespondenz\n- Team-Unterstützung\nIhr Profil:\n- Abgeschlossene kaufmännische Ausbildung und/oder gleichwertige Weiterbildung\n- Berufserfahrung in der Sachbearbeitung\n- Vertraut mit MS Office Anwendungen\n- Stilsicher in Deutsch, von Vorteil Französisch- und/oder Italienischkenntnisse\n- Speditive und genaue Arbeitsweise\nGerne beantworte ich Ihre Fragen:\nDANIELE SESSO\nSenior Personalberater\nkaufmännische und technische Berufe\nTel. 079 876 41 87\ndaniele.sesso@asanti.ch\nLinkedin"
+      },
+      "location": "8000 Zürich",
+      "canton": "ZH",
+      "url": "https://asanti.ch/job/sachbearbeiterin-zahlungsverkehr-50-100/",
+      "source": "Asanti AG Dedicated Parser",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-23T23:32:25.128Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "finance",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2025-08-13T07:28:10+02:00",
+      "postedDate": "2025-08-13T07:28:10+02:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://asanti.ch/job/sachbearbeiterin-zahlungsverkehr-50-100/",
+      "requirements": [],
+      "requirementsByLocale": {
+        "de": []
+      },
+      "needsRetranslation": true,
+      "salaryMin": 113000,
+      "salaryMax": 198500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 113000,
+          "maxValue": 198500,
+          "unitText": "YEAR"
+        }
+      },
+      "postalCode": "8001",
+      "streetAddress": "Zürich",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-22T23:32:25.128Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-02T15:27:36.579Z"
     }
   ]
 }

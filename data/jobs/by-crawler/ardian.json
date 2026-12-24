@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ardian",
-  "assembledAt": "2026-12-23T13:22:39.577Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T22:51:20.452Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "ardian-61b3219950d2",
@@ -34,7 +34,7 @@
       "url": "https://ardian.wd103.myworkdayjobs.com/en-US/ArdianCareers/job/Zurich/Customized-Solutions-Intern---March---July-2027---Zurich--M-F-_JR1002285",
       "source": "Ardian Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:22:32.081Z",
+      "crawledAt": "2026-12-23T22:51:17.909Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -67,23 +67,23 @@
         ]
       },
       "firstSeenAt": "2026-11-05T21:44:08.077Z",
-      "salaryMin": 79000,
-      "salaryMax": 138500,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 138500,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:22:32.081Z",
+      "validThrough": "2027-01-22T22:51:17.909Z",
       "validThroughSource": "last-observed-window"
     }
   ]

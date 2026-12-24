@@ -80,6 +80,29 @@ describe('useNavigationState', () => {
     window.history.replaceState({}, '', '/');
   });
 
+  it('scrolls to the top when the section changes, not over a page just opened', () => {
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    const { result } = renderHook(() => useNavigationState());
+    expect(scrollTo).not.toHaveBeenCalled();
+    act(() => result.current.setActiveTab('guida'));
+    expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'instant' });
+    scrollTo.mockRestore();
+  });
+
+  it('still opens an offer from its top', () => {
+    const parse = vi.mocked(parsePath);
+    const original = parse.getMockImplementation()!;
+    parse.mockImplementation(() => ({ route: { activeTab: 'job-board', jobSlug: 'custode' }, locale: 'it' }));
+    const scrollTo = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    try {
+      renderHook(() => useNavigationState());
+      expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'instant' });
+    } finally {
+      parse.mockImplementation(original);
+      scrollTo.mockRestore();
+    }
+  });
+
   it.each(['trusted', 'programmatic', 'query', 'different-section', 'different-entry'] as const)(
     'consumes an exact archive link only once for %s navigation',
     (navigation) => {

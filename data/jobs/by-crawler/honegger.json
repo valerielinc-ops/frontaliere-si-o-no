@@ -1,7 +1,7 @@
 {
   "crawlerKey": "honegger",
-  "assembledAt": "2026-12-22T23:07:43.533Z",
-  "runId": "179797323929966220",
+  "assembledAt": "2026-12-23T21:47:59.145Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "honegger-0823edf1fdcb",
@@ -34,7 +34,7 @@
       "url": "https://honegger.ch/job/fachfrau-fachmann-betriebsunterhalt-m-w-d-region-obwalden-nidwalden-luzern-80-100/",
       "source": "Honegger AG Dedicated Parser (custom WordPress board)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:07:35.542Z",
+      "crawledAt": "2026-12-23T21:47:55.851Z",
       "addressLocality": "Sarnen",
       "postalCode": "6060",
       "addressRegion": "OW",
@@ -107,7 +107,7 @@
       },
       "streetAddress": "Sarnen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:07:35.542Z",
+      "validThrough": "2027-01-22T21:47:55.851Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -141,7 +141,7 @@
       "url": "https://honegger.ch/job/gaertner-in-m-w-d-stadt-zuerich-umgebung-100/",
       "source": "Honegger AG Dedicated Parser (custom WordPress board)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:07:30.568Z",
+      "crawledAt": "2026-12-23T21:47:51.023Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressRegion": "ZH",
@@ -239,7 +239,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:07:30.568Z",
+      "validThrough": "2027-01-22T21:47:51.023Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -273,7 +273,7 @@
       "url": "https://honegger.ch/job/mitarbeiter-in-unterhaltsreinigung-m-w-d-25-50-zuerich/",
       "source": "Honegger AG Dedicated Parser (custom WordPress board)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:07:29.011Z",
+      "crawledAt": "2026-12-23T21:47:49.260Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "addressRegion": "ZH",
@@ -355,7 +355,7 @@
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:07:29.011Z",
+      "validThrough": "2027-01-22T21:47:49.260Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -389,7 +389,7 @@
       "url": "https://honegger.ch/job/vorarbeiter-in-spezialreinigung-m-w-d-region-bern-100-3/",
       "source": "Honegger AG Dedicated Parser (custom WordPress board)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:07:27.343Z",
+      "crawledAt": "2026-12-23T21:47:47.903Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "addressRegion": "BE",
@@ -491,7 +491,7 @@
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:07:27.343Z",
+      "validThrough": "2027-01-22T21:47:47.903Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -525,7 +525,7 @@
       "url": "https://honegger.ch/job/inspektor-in-unterhaltsreinigung-m-w-d-kanton-schwyz-von-thalwil-bis-uznach-100/",
       "source": "Honegger AG Dedicated Parser (custom WordPress board)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:07:25.441Z",
+      "crawledAt": "2026-12-23T21:47:46.445Z",
       "addressLocality": "Schwyz",
       "postalCode": "6430",
       "addressRegion": "SZ",
@@ -617,7 +617,7 @@
       },
       "streetAddress": "Schwyz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:07:25.441Z",
+      "validThrough": "2027-01-22T21:47:46.445Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -651,7 +651,7 @@
       "url": "https://honegger.ch/job/mitarbeiter-in-reinigung-m-w-d-stans-30/",
       "source": "Honegger AG Dedicated Parser (custom WordPress board)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:07:14.362Z",
+      "crawledAt": "2026-12-23T21:47:37.638Z",
       "addressLocality": "Stans",
       "postalCode": "6370",
       "addressRegion": "NW",
@@ -735,278 +735,8 @@
       },
       "streetAddress": "Stans",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:07:14.362Z",
+      "validThrough": "2027-01-22T21:47:37.638Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "honegger-82fb138412df",
-      "slug": "team-leader-pulizia-speciale-lavoro-ad-alta-quota-m-f-d-regione-aargau-e-zurigo-100-honegger-ag-zurich",
-      "slugByLocale": {
-        "it": "team-leader-pulizia-speciale-lavoro-ad-alta-quota-m-f-d-regione-aargau-e-zurigo-100-honegger-ag-zurich",
-        "en": "team-leader-special-cleaning-high-altitude-work-m-f-d-region-aargau-and-zurich-100-honegger-ag-zurich",
-        "de": "teamleiter-in-spezialreinigung-hohenarbeiten-m-w-d-region-aargau-und-zurich-100-honegger",
-        "fr": "chef-d-equipe-nettoyage-special-travail-a-haute-altitude-h-f-d-honegger-ag-zurich"
-      },
-      "company": "Honegger AG",
-      "companyKey": "honegger",
-      "companyDomain": "honegger.ch",
-      "title": "Teamleiter/-in Spezialreinigung / Höhenarbeiten (m/w/d) | Region Aargau und Zürich 100%",
-      "titleByLocale": {
-        "it": "Responsabile di squadra pulizie speciali / lavori in altezza (m/w/d) | Regione Argovia e Zurigo 100%",
-        "en": "Team Leader Special Cleaning / Work at Height (m/w/d) | Aargau and Zurich Region 100%",
-        "de": "Teamleiter/-in Spezialreinigung / Höhenarbeiten (m/w/d) | Region Aargau und Zürich 100%",
-        "fr": "Responsable d'équipe nettoyages spéciaux / travaux en hauteur (m/w/d) | Région Argovie et Zurich 100%"
-      },
-      "description": "**Eintritt:** Per 1. Februar 2027\n\n## Das kannst du bei uns bewirken\n- Führung, Motivation und Unterstützung eines kleinen Reinigungsteams\n- Planung und Organisation der täglichen Einsätze\n- Instruktion und Einarbeitung neuer Mitarbeiter\n- Verantwortung für Material, Maschinen und Spezialgeräte\n- Durchführung von Glas- Fenster – und Fassadenreinigungen\n- Bedienung von Hubarbeitsbühnen gemäss IPAF-Richtlinien\n- Ausführung von Bau, Grob-, Fein- und Sonderreinigungen\n- Maschinelle Reinigung, Beschichtung und Sanierung von Bodenbelägen\n- Selbstständige Abwicklung anspruchsvoller Spezialaufträge\n\n## Das bringst du mit\n- Ausbildung als Gebäudereiniger EFZ von Vorteil\n- Mehrjährige Erfahrung in der Spezialreinigung\n- Führungserfahrung als Teamleiter oder Vorarbeiter und eine sehr zuverlässige Arbeitsweise\n- Sehr gute Deutschkenntnisse\n- Eintragsfreier Strafregister- und Betreibungsauszug\n- Fahrausweis Kat. B zwingend/ BE von Vorteil\n- Gültiger IPAF-Bedienerausweis (1b, 3a oder 3b von Vorteil)\n\n## Wir als Arbeitgeber\n- Moderne, hochwertige Maschinen und Geräte\n- spannende, verantwortungsvolle und abwechslungsreiche Aufgaben in einem schweizweit tätigen Unternehmen, das den digitalen Wandel in der Branche prägt\n- die Möglichkeit, dir Fachwissen anzueignen, Ideen einzubringen und deine berufliche Erfahrung zu vertiefen\n- Kollegiales Team mit kurzen Entscheidungswegen\n- viel Freiraum bei der Erfüllung deiner Aufgaben und die Möglichkeit, flexibel und eigenständig zu arbeiten\n- eine wertschätzende Unternehmenskultur, in der wir uns in hektischen Zeiten gegenseitig unterstützen\n- immer wieder einen guten Grund, gemeinsam zu lachen",
-      "descriptionByLocale": {
-        "it": "Inizio: Dal 1° febbraio 2027\n\nCosa potrai realizzare da noi\n- Direzione, motivazione e sostegno di una piccola squadra di pulizie\n- Pianificazione e organizzazione delle attività quotidiane\n- Istruzione e inserimento dei nuovi dipendenti\n- Responsabilità per materiali, macchine e apparecchiature speciali\n- Esecuzione di pulizie di vetri, finestre e facciate\n- Conduzione di piattaforme aeree secondo le linee guida IPAF\n- Esecuzione di pulizie di cantiere, pulizie grossolane, fini e speciali\n- Pulizia meccanizzata, rivestimento e risanamento di pavimenti\n- Gestione autonoma di incarichi speciali complessi\n\nCosa porti con te\n- Formazione di addetto/addetta alle pulizie di edifici CFP advantageous (di vantaggio)\n- Pluriennale esperienza nelle pulizie speciali\n- Esperienza di direzione come responsabile di squadra o caposquadra e un modo di lavorare molto affidabile\n- Ottime conoscenze della lingua tedesca\n- Estratto del casellario giudiziale e del registro dei debiti (poursuites) senza annotazioni\n- Patente categoria B obbligatoria / categoria BE di vantaggio\n- Attestato IPAF di operatore valido (1b, 3a o 3b di vantaggio)\n\nNoi come datore di lavoro\n- Macchine e apparecchiature moderne e di alta qualità\n- Attività stimolanti, responsabili e variegate in un'azienda attiva in tutta la Svizzera, che guida la trasformazione digitale nel settore\n- la possibilità di acquisire competenze, di portare idee e di approfondire la tua esperienza professionale\n- Team collegiale con percorsi decisionali brevi\n- molto spazio nell'adempimento dei tuoi compiti e la possibilità di lavorare in modo flessibile e autonomo\n- una cultura aziendale di riconoscimento, in cui ci sosteniamo a vicenda nei momenti frenetici\n- sempre un buon motivo per ridere insieme",
-        "en": "Start date: As of 1 February 2027\n\nWhat you can achieve with us\n- Leading, motivating and supporting a small cleaning team\n- Planning and organising daily assignments\n- Instructing and onboarding new employees\n- Responsibility for materials, machines and special equipment\n- Carrying out glass, window and facade cleaning\n- Operating aerial work platforms in accordance with IPAF guidelines\n- Performing construction, rough, fine and special cleaning\n- Machine cleaning, coating and restoration of floor coverings\n- Independent handling of demanding special assignments\n\nWhat you bring with you\n- Training as a building cleaner with Federal Vocational Certificate (EFZ) is an advantage\n- Several years of experience in special cleaning\n- Leadership experience as a team leader or foreman and a very reliable way of working\n- Very good German language skills\n- Clean criminal record extract and debt collection register extract\n- Driving licence category B mandatory / category BE an advantage\n- Valid IPAF operator licence (1b, 3a or 3b an advantage)\n\nUs as an employer\n- Modern, high-quality machines and equipment\n- Exciting, responsible and varied tasks in a company operating throughout Switzerland that is shaping the digital transformation in the industry\n- the opportunity to acquire expertise, contribute ideas and deepen your professional experience\n- A collegial team with short decision-making paths\n- plenty of freedom in carrying out your tasks and the opportunity to work flexibly and independently\n- an appreciative corporate culture in which we support one another in hectic times\n- always a good reason to laugh together",
-        "de": "**Eintritt:** Per 1. Februar 2027\n\n## Das kannst du bei uns bewirken\n- Führung, Motivation und Unterstützung eines kleinen Reinigungsteams\n- Planung und Organisation der täglichen Einsätze\n- Instruktion und Einarbeitung neuer Mitarbeiter\n- Verantwortung für Material, Maschinen und Spezialgeräte\n- Durchführung von Glas- Fenster – und Fassadenreinigungen\n- Bedienung von Hubarbeitsbühnen gemäss IPAF-Richtlinien\n- Ausführung von Bau, Grob-, Fein- und Sonderreinigungen\n- Maschinelle Reinigung, Beschichtung und Sanierung von Bodenbelägen\n- Selbstständige Abwicklung anspruchsvoller Spezialaufträge\n\n## Das bringst du mit\n- Ausbildung als Gebäudereiniger EFZ von Vorteil\n- Mehrjährige Erfahrung in der Spezialreinigung\n- Führungserfahrung als Teamleiter oder Vorarbeiter und eine sehr zuverlässige Arbeitsweise\n- Sehr gute Deutschkenntnisse\n- Eintragsfreier Strafregister- und Betreibungsauszug\n- Fahrausweis Kat. B zwingend/ BE von Vorteil\n- Gültiger IPAF-Bedienerausweis (1b, 3a oder 3b von Vorteil)\n\n## Wir als Arbeitgeber\n- Moderne, hochwertige Maschinen und Geräte\n- spannende, verantwortungsvolle und abwechslungsreiche Aufgaben in einem schweizweit tätigen Unternehmen, das den digitalen Wandel in der Branche prägt\n- die Möglichkeit, dir Fachwissen anzueignen, Ideen einzubringen und deine berufliche Erfahrung zu vertiefen\n- Kollegiales Team mit kurzen Entscheidungswegen\n- viel Freiraum bei der Erfüllung deiner Aufgaben und die Möglichkeit, flexibel und eigenständig zu arbeiten\n- eine wertschätzende Unternehmenskultur, in der wir uns in hektischen Zeiten gegenseitig unterstützen\n- immer wieder einen guten Grund, gemeinsam zu lachen",
-        "fr": "Entrée en fonction: Dès le 1er février 2027\n\nCe que vous pouvez réaliser chez nous\n- Direction, motivation et soutien d'une petite équipe de nettoyage\n- Planification et organisation des interventions quotidiennes\n- Instruction et intégration des nouveaux collaborateurs\n- Responsabilité des matériaux, des machines et des appareils spéciaux\n- Réalisation de nettoyages de vitres, de fenêtres et de façades\n- Conduite de plateformes élévatrices conformément aux directives IPAF\n- Exécution de nettoyages de chantier, grossiers, fins et spéciaux\n- Nettoyage mécanique, revêtement et remise en état de revêtements de sol\n- Traitement autonome de missions spéciales exigeantes\n\nCe que vous apportez\n- Formation d'agent/nettoyeur d'immeubles CFC avantageuse\n- Pluriannuelle expérience dans les nettoyages spéciaux\n- Expérience de direction comme responsable d'équipe ou contremaître et une manière de travailler très fiable\n- Très bonnes connaissances en allemand\n- Extrait du casier judiciaire et extrait du registre des poursuites sans inscription\n- Permis de conduire catégorie B obligatoire / catégorie BE avantageuse\n- Attestation IPAF d'opérateur valide (1b, 3a ou 3b avantageuse)\n\nNous comme employeur\n- Des machines et des appareils modernes et de haute qualité\n- Des tâches passionnantes, responsabilisantes et variées au sein d'une entreprise active dans toute la Suisse, qui façonne la transformation numérique du secteur\n- la possibilité d'acquérir des connaissances, de contribuer avec des idées et d'approfondir votre expérience professionnelle\n- Une équipe collaborative avec des chemins de décision courts\n- beaucoup de liberté dans l'exécution de vos tâches et la possibilité de travailler de manière flexible et autonome\n- une culture d'entreprise bienveillante, dans laquelle nous nous soutenons mutuellement dans les périodes chargées\n- toujours une bonne raison de rire ensemble"
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://honegger.ch/job/teamleiter-in-spezialreinigung-hoehenarbeiten-m-w-d-region-aargau-und-zuerich-100/",
-      "source": "Honegger AG Dedicated Parser (custom WordPress board)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:24:34.334Z",
-      "addressLocality": "Zürich",
-      "postalCode": "8001",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Pulizie Specializzate",
-      "contract": "permanent",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "senior",
-      "sector": "Facility Management / Pulizie",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://honegger.ch/job/teamleiter-in-spezialreinigung-hoehenarbeiten-m-w-d-region-aargau-und-zuerich-100/",
-      "requirements": [
-        "Ausbildung als Gebäudereiniger EFZ von Vorteil",
-        "Mehrjährige Erfahrung in der Spezialreinigung",
-        "Führungserfahrung als Teamleiter oder Vorarbeiter und eine sehr zuverlässige Arbeitsweise",
-        "Sehr gute Deutschkenntnisse",
-        "Eintragsfreier Strafregister- und Betreibungsauszug",
-        "Fahrausweis Kat. B zwingend/ BE von Vorteil",
-        "Gültiger IPAF-Bedienerausweis (1b, 3a oder 3b von Vorteil)"
-      ],
-      "requirementsByLocale": {
-        "it": [
-          "Formazione di addetto/addetta alle pulizie di edifici CFP di vantaggio",
-          "Pluriennale esperienza nelle pulizie speciali",
-          "Esperienza di direzione come responsabile di squadra o caposquadra e un modo di lavorare molto affidabile",
-          "Ottime conoscenze della lingua tedesca",
-          "Estratto del casellario giudiziale e del registro dei debiti senza annotazioni",
-          "Patente categoria B obbligatoria / categoria BE di vantaggio",
-          "Attestato IPAF di operatore valido (1b, 3a o 3b di vantaggio)"
-        ],
-        "en": [
-          "Training as a building cleaner with Federal Vocational Certificate (EFZ) is an advantage",
-          "Several years of experience in special cleaning",
-          "Leadership experience as a team leader or foreman and a very reliable way of working",
-          "Very good German language skills",
-          "Clean criminal record extract and debt collection register extract",
-          "Driving licence category B mandatory / category BE an advantage",
-          "Valid IPAF operator licence (1b, 3a or 3b an advantage)"
-        ],
-        "de": [
-          "Ausbildung als Gebäudereiniger EFZ von Vorteil",
-          "Mehrjährige Erfahrung in der Spezialreinigung",
-          "Führungserfahrung als Teamleiter oder Vorarbeiter und eine sehr zuverlässige Arbeitsweise",
-          "Sehr gute Deutschkenntnisse",
-          "Eintragsfreier Strafregister- und Betreibungsauszug",
-          "Fahrausweis Kat. B zwingend/ BE von Vorteil",
-          "Gültiger IPAF-Bedienerausweis (1b, 3a oder 3b von Vorteil)"
-        ],
-        "fr": [
-          "Formation d'agent/nettoyeur d'immeubles CFC avantageuse",
-          "Pluriannuelle expérience dans les nettoyages spéciaux",
-          "Expérience de direction comme responsable d'équipe ou contremaître et une manière de travailler très fiable",
-          "Très bonnes connaissances en allemand",
-          "Extrait du casier judiciaire et extrait du registre des poursuites sans inscription",
-          "Permis de conduire catégorie B obligatoire / catégorie BE avantageuse",
-          "Attestation IPAF d'opérateur valide (1b, 3a ou 3b avantageuse)"
-        ]
-      },
-      "pensumMin": 100,
-      "pensumMax": 100,
-      "pensum": "100%",
-      "previousSlugs": [
-        "teamleiter-in-spezialreinigung-hohenarbeiten-m-w-d-region-aargau-e-zurich-100-honegger-ag-zurich",
-        "teamleiter-in-spezialreinigung-hohenarbeiten-m-w-d-region-aargau-und-zurich-100-honegger"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "teamleiter-in-spezialreinigung-hohenarbeiten-m-w-d-region-aargau-e-zurich-100-honegger-ag-zurich",
-          "teamleiter-in-spezialreinigung-hohenarbeiten-m-w-d-region-aargau-und-zurich-100-honegger"
-        ],
-        "en": [
-          "teamleiter-in-spezialreinigung-hohenarbeiten-m-w-d-region-aargau-und-zurich-100-honegger"
-        ],
-        "fr": [
-          "teamleiter-in-spezialreinigung-hohenarbeiten-m-w-d-region-aargau-und-zurich-100-honegger"
-        ]
-      },
-      "firstSeenAt": "2026-09-23T23:37:06.489Z",
-      "salaryMin": 73000,
-      "salaryMax": 98000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73000,
-          "maxValue": 98000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:24:34.334Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T23:07:35.558Z"
-    },
-    {
-      "id": "honegger-a5c493870c4c",
-      "slug": "personale-di-pulizia-specializzato-m-f-d-honegger-ag-zurich",
-      "slugByLocale": {
-        "it": "personale-di-pulizia-specializzato-m-f-d-honegger-ag-zurich",
-        "en": "specialist-cleaning-staff-m-f-d-honegger-ag-zurich",
-        "de": "mitarbeiter-in-spezialreinigung-m-w-d-honegger-ag-zurich",
-        "fr": "personnel-de-nettoyage-specialise-h-f-d-honegger-ag-zurich"
-      },
-      "company": "Honegger AG",
-      "companyKey": "honegger",
-      "companyDomain": "honegger.ch",
-      "title": "Mitarbeiter/-in Spezialreinigung (m/w/d)",
-      "titleByLocale": {
-        "it": "Addetto/a alle pulizie speciali (m/f/d)",
-        "en": "Special Cleaning Employee (m/f/d)",
-        "de": "Mitarbeiter/-in Spezialreinigung (m/w/d)",
-        "fr": "Employé/Employée nettoyage spécialisé (m/f/d)"
-      },
-      "description": "**Eintritt:** Per 1. Februar 2027\n\n## Das kannst du bei uns bewirken\n- Ausführung der Spezialreinigungsaufträge wie Fenster-, Fassaden- und Storenreinigung\n- Grundreinigung von Böden, Nasszellen und Büros\n- Bedienung von Reinigungsapparaten\n\n## Das bringst du mit\n- Erfahrung in der Spezialreinigung\n- Deutsche Sprachkenntnisse\n- Dienstleitungsorientiert und zuverlässig\n- Selbstständige Arbeitsweise\n- Gepflegtes Erscheinungsbild\n- Führerausweis Kat. B\n- Einwandfreier Leumund\n\n## Wir als Arbeitgeber\n- spannende und verantwortungsvolle Aufgaben in einem schweizweit tätigen Unternehmen, das den digitalen Wandel in der Branche prägt\n- die Möglichkeit, dir Fachwissen anzueignen, Ideen einzubringen und deine berufliche Erfahrung zu vertiefen\n- viel Freiraum bei der Erfüllung deiner Aufgaben und die Möglichkeit, flexibel und eigenständig zu arbeiten\n- eine wertschätzende Unternehmenskultur, in der wir uns in hektischen Zeiten gegenseitig unterstützen\n- immer wieder einen guten Grund, gemeinsam zu lachen",
-      "descriptionByLocale": {
-        "it": "Inizio: A partire dal 1° febbraio 2027\n\nCosa potrai realizzare da noi\n- Esecuzione degli incarichi di pulizia speciali come la pulizia di finestre, facciate e tende da sole\n- Pulizia approfondita di pavimenti, servizi igienici e uffici\n- Utilizzo di macchine e apparecchi per la pulizia\n\nCosa porti con te\n- Esperienza nelle pulizie speciali\n- Conoscenze della lingua tedesca\n- Orientamento al servizio e affidabilità\n- Modo di lavorare autonomo\n- Aspetto curato\n- Patente di guida cat. B\n- Fedina penale irreprensibile\n\nNoi come datore di lavoro\n- Attività stimolanti e responsabilizzanti in un'azienda attiva in tutta la Svizzera, che plasma la trasformazione digitale del settore\n- la possibilità di acquisire competenze, di portare idee e di approfondire la tua esperienza professionale\n- molto spazio per lo svolgimento dei tuoi compiti e la possibilità di lavorare in modo flessibile e autonomo\n- una cultura aziendale di riconoscimento, in cui ci sosteniamo a vicenda nei momenti più frenetici\n- sempre un buon motivo per ridere insieme",
-        "en": "Start date: From 1 February 2027\n\nWhat you can achieve with us\n- Carrying out special cleaning assignments such as window, façade and blind cleaning\n- Deep cleaning of floors, sanitary areas and offices\n- Operation of cleaning machines and equipment\n\nWhat you bring\n- Experience in special cleaning\n- German language skills\n- Service-oriented and reliable\n- Independent way of working\n- Well-groomed appearance\n- Driving licence category B\n- Spotless record\n\nUs as an employer\n- exciting and responsible tasks in a company operating across Switzerland that is shaping the digital transformation in the industry\n- the opportunity to acquire expertise, contribute ideas and deepen your professional experience\n- plenty of freedom in carrying out your tasks and the opportunity to work flexibly and independently\n- an appreciative company culture in which we support each other in hectic times\n- always a good reason to laugh together",
-        "de": "**Eintritt:** Per 1. Februar 2027\n\n## Das kannst du bei uns bewirken\n- Ausführung der Spezialreinigungsaufträge wie Fenster-, Fassaden- und Storenreinigung\n- Grundreinigung von Böden, Nasszellen und Büros\n- Bedienung von Reinigungsapparaten\n\n## Das bringst du mit\n- Erfahrung in der Spezialreinigung\n- Deutsche Sprachkenntnisse\n- Dienstleitungsorientiert und zuverlässig\n- Selbstständige Arbeitsweise\n- Gepflegtes Erscheinungsbild\n- Führerausweis Kat. B\n- Einwandfreier Leumund\n\n## Wir als Arbeitgeber\n- spannende und verantwortungsvolle Aufgaben in einem schweizweit tätigen Unternehmen, das den digitalen Wandel in der Branche prägt\n- die Möglichkeit, dir Fachwissen anzueignen, Ideen einzubringen und deine berufliche Erfahrung zu vertiefen\n- viel Freiraum bei der Erfüllung deiner Aufgaben und die Möglichkeit, flexibel und eigenständig zu arbeiten\n- eine wertschätzende Unternehmenskultur, in der wir uns in hektischen Zeiten gegenseitig unterstützen\n- immer wieder einen guten Grund, gemeinsam zu lachen",
-        "fr": "Entrée en fonction: Dès le 1er février 2027\n\nCe que tu peux réaliser chez nous\n- Exécution des missions de nettoyage spécialisé telles que le nettoyage de vitres, de façades et de stores\n- Nettoyage en profondeur des sols, des sanitaires et des bureaux\n- Utilisation d'appareils de nettoyage\n\nCe que tu apportes\n- Expérience dans le nettoyage spécialisé\n- Connaissances de la langue allemande\n- Sens du service et fiabilité\n- Manière de travailler autonome\n- Apparence soignée\n- Permis de conduire cat. B\n- Casier judiciaire vierge\n\nNous comme employeur\n- des tâches passionnantes et responsabilisantes au sein d'une entreprise active dans toute la Suisse, qui façonne la transformation numérique du secteur\n- la possibilité d'acquérir des connaissances, de contribuer à des idées et d'approfondir ton expérience professionnelle\n- une grande liberté dans l'exécution de tes tâches et la possibilité de travailler de manière flexible et autonome\n- une culture d'entreprise d'appréciation, dans laquelle nous nous soutenons mutuellement dans les périodes chargées\n- toujours une bonne raison de rire ensemble"
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://honegger.ch/job/mitarbeiter-in-spezialreinigung-m-w-d-region-aargau-und-zuerich-100/",
-      "source": "Honegger AG Dedicated Parser (custom WordPress board)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:24:32.835Z",
-      "addressLocality": "Zürich",
-      "postalCode": "8001",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Pulizie Specializzate",
-      "contract": "permanent",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Facility Management / Pulizie",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://honegger.ch/job/mitarbeiter-in-spezialreinigung-m-w-d-region-aargau-und-zuerich-100/",
-      "requirements": [
-        "Erfahrung in der Spezialreinigung",
-        "Deutsche Sprachkenntnisse",
-        "Dienstleitungsorientiert und zuverlässig",
-        "Selbstständige Arbeitsweise",
-        "Gepflegtes Erscheinungsbild",
-        "Führerausweis Kat. B",
-        "Einwandfreier Leumund"
-      ],
-      "requirementsByLocale": {
-        "it": [
-          "Esperienza nelle pulizie speciali",
-          "Conoscenze della lingua tedesca",
-          "Orientamento al servizio e affidabilità",
-          "Modo di lavorare autonomo",
-          "Aspetto curato",
-          "Patente di guida cat. B",
-          "Fedina penale irreprensibile"
-        ],
-        "en": [
-          "Experience in special cleaning",
-          "German language skills",
-          "Service-oriented and reliable",
-          "Independent way of working",
-          "Well-groomed appearance",
-          "Driving licence category B",
-          "Spotless record"
-        ],
-        "de": [
-          "Erfahrung in der Spezialreinigung",
-          "Deutsche Sprachkenntnisse",
-          "Dienstleitungsorientiert und zuverlässig",
-          "Selbstständige Arbeitsweise",
-          "Gepflegtes Erscheinungsbild",
-          "Führerausweis Kat. B",
-          "Einwandfreier Leumund"
-        ],
-        "fr": [
-          "Expérience dans le nettoyage spécialisé",
-          "Connaissances de la langue allemande",
-          "Sens du service et fiabilité",
-          "Manière de travailler autonome",
-          "Apparence soignée",
-          "Permis de conduire cat. B",
-          "Casier judiciaire vierge"
-        ]
-      },
-      "pensumMin": 100,
-      "pensumMax": 100,
-      "pensum": "100%",
-      "previousSlugs": [
-        "collaboratore-trice-in-spezialreinigung-m-w-d-honegger-ag-zurich",
-        "mitarbeiter-in-spezialreinigung-m-w-d-honegger-ag-zurich"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "collaboratore-trice-in-spezialreinigung-m-w-d-honegger-ag-zurich",
-          "mitarbeiter-in-spezialreinigung-m-w-d-honegger-ag-zurich"
-        ],
-        "en": [
-          "mitarbeiter-in-spezialreinigung-m-w-d-honegger-ag-zurich"
-        ],
-        "fr": [
-          "mitarbeiter-in-spezialreinigung-m-w-d-honegger-ag-zurich"
-        ]
-      },
-      "firstSeenAt": "2026-09-23T23:37:05.297Z",
-      "salaryMin": 56500,
-      "salaryMax": 75500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 56500,
-          "maxValue": 75500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Zürich",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:24:32.835Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T23:07:35.558Z"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "vf-international-the-north-face-timberland",
-  "assembledAt": "2026-12-22T21:39:38.562Z",
-  "runId": "179797323929966220",
+  "assembledAt": "2026-12-23T22:46:00.171Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "company-oivjz5",
@@ -1548,8 +1548,8 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-23T21:17:55.091Z",
-      "validThroughSource": "last-observed-window",
+      "validThrough": "2027-03-23T22:45:59.591Z",
+      "validThroughSource": "build-clock-fallback",
       "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--vf-campus-vf2/senior-designer--global-apparel_r-20260723-0019",
       "experienceLevel": "senior"
     },
@@ -1644,8 +1644,8 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-23T21:17:55.091Z",
-      "validThroughSource": "last-observed-window",
+      "validThrough": "2027-03-23T22:45:59.591Z",
+      "validThroughSource": "build-clock-fallback",
       "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--stabio---vf-campus-vf1/director--pos--omnichannel--marketplace-engineering_r-20260729-0018",
       "experienceLevel": "senior"
     },
@@ -1750,8 +1750,8 @@
       "postingDateSource": "unknown",
       "streetAddress": "Landquart",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-23T21:17:55.091Z",
-      "validThroughSource": "last-observed-window",
+      "validThrough": "2027-03-23T22:45:59.591Z",
+      "validThroughSource": "build-clock-fallback",
       "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--landquart--landquart-s759---tnf/sales-associate--part-time-and-full-time-_r-20230817-0010-2",
       "experienceLevel": "junior"
     },
@@ -1822,16 +1822,16 @@
       "previousSlugs": [
         "merchandising-intern-vans-emea-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1"
       ],
-      "salaryMin": 59500,
-      "salaryMax": 104000,
-      "salarySource": "reported",
+      "salaryMin": 34500,
+      "salaryMax": 54000,
+      "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 59500,
-          "maxValue": 104000,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
@@ -1839,8 +1839,8 @@
       "employmentType": "FULL_TIME",
       "applyUrl": "https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/EMEA--CHE--Stabio--Stabio---VF-Campus-VF1/Merchandising-Intern--Vans-EMEA-_R-20261022-0013-1",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2026-12-23T21:17:55.091Z",
-      "validThroughSource": "last-observed-window",
+      "validThrough": "2027-02-06T22:45:59.591Z",
+      "validThroughSource": "build-clock-fallback",
       "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--stabio---vf-campus-vf1/merchandising-intern--vans-emea-_r-20261022-0013-1",
       "experienceLevel": "intern"
     },
@@ -2038,8 +2038,8 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-23T21:17:55.091Z",
-      "validThroughSource": "last-observed-window",
+      "validThrough": "2027-03-23T22:45:59.591Z",
+      "validThroughSource": "build-clock-fallback",
       "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--vf-campus-vf1/ecommerce-product-data-specialist--maternity-cover-9-months-_r-20260901-0022-1",
       "experienceLevel": "mid"
     },
@@ -2129,8 +2129,8 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-23T21:44:17.102Z",
-      "validThroughSource": "last-observed-window",
+      "validThrough": "2027-03-23T22:45:59.591Z",
+      "validThroughSource": "build-clock-fallback",
       "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--stabio---vf-campus-vf1/senior-manager--supply-chain-fp-a---global-adjustments-to-standards_r-20260921-0012",
       "experienceLevel": "senior"
     },
@@ -2295,16 +2295,16 @@
         "product-development-intern-apparel-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1",
         "responsabile-product-development-and-materials-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-4te11j"
       ],
-      "salaryMin": 41600,
-      "salaryMax": 63000,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 41600,
-          "maxValue": 63000,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
@@ -2387,16 +2387,16 @@
         "tirocinante-in-ecommerce-merchandising-programma-di-tirocinio-emea-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1",
         "tirocinante-merchandising-ecommerce-programma-di-stage-emea-vf-international-the-north-face-timberland-stabio"
       ],
-      "salaryMin": 46000,
-      "salaryMax": 78500,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 46000,
-          "maxValue": 78500,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
@@ -2521,16 +2521,16 @@
         "tirocinante-allocator-programma-di-tirocinio-emea-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1",
         "tirocinante-crm-loyalty-programma-di-stage-emea-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1"
       ],
-      "salaryMin": 41600,
-      "salaryMax": 63000,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 41600,
-          "maxValue": 63000,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
@@ -2613,16 +2613,16 @@
         "assistant-merchandiser-intern-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1",
         "tirocinante-merchandiser-programma-di-tirocinio-emea-vf-international-the-north-face-timberland-stabio"
       ],
-      "salaryMin": 41600,
-      "salaryMax": 63000,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 41600,
-          "maxValue": 63000,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
@@ -2703,16 +2703,16 @@
       "previousSlugs": [
         "graphic-design-intern-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1"
       ],
-      "salaryMin": 41600,
-      "salaryMax": 63000,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 41600,
-          "maxValue": 63000,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
@@ -2808,16 +2808,16 @@
         "digital-retail-technology-gen-ai-intern-emea-internship-program-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-wu63sp",
         "digital-retail-technology-gen-ai-stagiaire-emea-programme-de-stage-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1-wu63sp"
       ],
-      "salaryMin": 46000,
-      "salaryMax": 78500,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 46000,
-          "maxValue": 78500,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
@@ -3537,16 +3537,16 @@
       "previousSlugs": [
         "design-material-intern-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1"
       ],
-      "salaryMin": 42640,
-      "salaryMax": 61000,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 42640,
-          "maxValue": 61000,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
@@ -3635,16 +3635,16 @@
       "previousSlugs": [
         "corporate-affairs-communication-emea-intern-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1"
       ],
-      "salaryMin": 41600,
-      "salaryMax": 63000,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 41600,
-          "maxValue": 63000,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
@@ -3730,16 +3730,16 @@
         "product-merchandising-tirocinante-emea-programma-di-stage-vf-international-the-north-face-timberland-emea-che-stabio-vf-",
         "product-merchandising-tirocinante-emea-programma-di-stage-vf-international-the-north-face-timberland-stabio"
       ],
-      "salaryMin": 59500,
-      "salaryMax": 104000,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 59500,
-          "maxValue": 104000,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
@@ -3939,8 +3939,8 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "streetAddressSource": "listing-source",
-      "validThrough": "2026-12-23T21:24:11.319Z",
-      "validThroughSource": "last-observed-window",
+      "validThrough": "2027-03-23T22:45:59.591Z",
+      "validThroughSource": "build-clock-fallback",
       "sourceIdentity": "url:https://vfc.wd5.myworkdayjobs.com/vfc_careers/job/emea--che--stabio--stabio---vf-campus-vf1/senior-analyst--gtm-pricing--costing-and-margin--temp-9-months-_r-20260922-0012-1",
       "experienceLevel": "mid"
     },
@@ -4007,16 +4007,16 @@
       "previousSlugs": [
         "security-health-safety-intern-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1"
       ],
-      "salaryMin": 46000,
-      "salaryMax": 78500,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 46000,
-          "maxValue": 78500,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
@@ -4095,16 +4095,16 @@
       "previousSlugs": [
         "sales-support-intern-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1"
       ],
-      "salaryMin": 46000,
-      "salaryMax": 78500,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 46000,
-          "maxValue": 78500,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
@@ -4220,16 +4220,16 @@
         "pr-marketing-praktikant-emea-praktikumsprogramm-vf-international-the-north-face-timberland-stabio",
         "retail-marketing-praktikant-emea-praktikumsprogramm-vf-international-the-north-face-timberland-stabio"
       ],
-      "salaryMin": 46000,
-      "salaryMax": 78500,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 46000,
-          "maxValue": 78500,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
@@ -4310,16 +4310,16 @@
         "gtm-sample-management-intern-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1",
         "go-to-market-sample-management-intern-vf-international-the-north-face-timberland-emea-che-stabio-vf-campus-vf1"
       ],
-      "salaryMin": 59500,
-      "salaryMax": 104000,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 59500,
-          "maxValue": 104000,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },

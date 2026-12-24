@@ -18,7 +18,7 @@ const translations: Record<string, string> = {
   'jobMarket.cityBreakdown': 'City breakdown',
   'jobMarket.trend': 'Last 12 weeks trend',
   'jobMarket.trendEmpty':
-    'The 12-week history is still being collected: the chart will fill in as we accumulate weekly snapshots.',
+    'The 12-week history is still being collected: the chart will fill in as we add weekly figures.',
   'jobMarket.degraded':
     'We are just starting to collect the weekly history of the Ticino market.',
   'jobMarket.methodology': 'Methodology',

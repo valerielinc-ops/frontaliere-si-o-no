@@ -141,6 +141,20 @@ describe('installNavOverlayGuard', () => {
  document.body.innerHTML = '';
  });
 
+ it('looks for overlays after the frame, not inside the one that answers a tap', async () => {
+ const nav = mountNav();
+ stubHitTesting([]);
+ const hitTest = vi.spyOn(document, 'elementFromPoint');
+ let runFrame: FrameRequestCallback = () => {};
+ vi.mocked(window.requestAnimationFrame).mockImplementation((callback) => { runFrame = callback; return 1; });
+ const stop = installNavOverlayGuard(nav);
+ runFrame(0);
+ expect(hitTest).not.toHaveBeenCalled();
+ await flushFrames();
+ expect(hitTest).toHaveBeenCalled();
+ stop();
+ });
+
  it('moves a chip that covers the nav below it without hiding it, and restores it on teardown', async () => {
  setViewport(1540, 900);
  const nav = mountNav();

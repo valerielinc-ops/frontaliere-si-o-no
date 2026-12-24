@@ -87,6 +87,38 @@ describe('retranslationSourceHash and the slice writer clean-up', () => {
   });
 });
 
+describe('retranslationSourceHash when one clean-up pass is not enough', () => {
+  // 2026-12-21/23, burkhalter-group: 22 records identical but for their
+  // timestamps were flagged by every crawl. The writer turns «## Ihr Profil:»
+  // into «## \n• Ihr Profil:»; a second pass over the stored text also trims the
+  // trailing space, so the baseline and the crawl hashed differently.
+  const raw = 'Wir suchen eine Fachperson für den Service.\n\n## Ihr Profil:\n\nSie haben eine abgeschlossene Ausbildung.';
+  const written = (text: string) => normalizeDescriptionBullets(cleanCrawlerArtifacts(text));
+  const stored = written(raw);
+  const job = (description: string) => ({
+    id: 'service-1', sourceLang: 'de', title: 'Servicemonteur (100%)', description, needsRetranslation: true,
+  });
+
+  it('premise: a second pass rewrites the stored text', () => {
+    expect(written(stored)).not.toBe(stored);
+  });
+
+  it('hashes the crawl like its stored copy', () => {
+    expect(retranslationSourceHash(job(raw))).toBe(retranslationSourceHash(job(stored)));
+  });
+
+  it('drops the flag the crawl raises on the unchanged record', () => {
+    const crawled: Job = job(raw);
+    const report = dropSpuriousRetranslationFlags(
+      [crawled],
+      [{ ...job(stored), needsRetranslation: undefined }],
+      { isIncomplete: () => false },
+    );
+    expect(report).toMatchObject({ dropped: 1, keptSourceChanged: 0 });
+    expect(crawled.needsRetranslation).toBeUndefined();
+  });
+});
+
 describe('fixture premises (what the crawler wrote on 2026-09-26)', () => {
   it.each(['source-unchanged', 'source-formal-only', 'source-changed'])(
     '%s: flag raised by the crawler on a record translate-pending calls complete',

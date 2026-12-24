@@ -16,7 +16,7 @@ describe('fuel collection provenance', () => {
     expect(fuelObservation([{ updatedAt: collected, sp95PriceChf: 1.8 }], 'benzina', daysAgo(0)).collectedAt).toBe(collected);
   });
   it('never invents a diesel observation from the petrol price', () => {
-    expect(fuelObservation([{ sp95PriceChf: 1.8 }], 'diesel')).toEqual({ collectedAt: null, count: 0, min: null, max: null });
+    expect(fuelObservation([{ sp95PriceChf: 1.8 }], 'diesel')).toMatchObject({ collectedAt: null, priceAt: null, count: 0, min: null, max: null });
     expect(fuelObservation([{ sp95PriceChf: 1.8, dieselPriceChf: 2 }], 'diesel').min).toBe(2);
   });
 });

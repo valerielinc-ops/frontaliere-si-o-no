@@ -175,6 +175,14 @@ export async function acquireShardWriterLeases(scopes, options = {}) {
   }
 }
 
+/** Keys of the scopes another writer holds right now. Reads only: acquiring stays the guard. */
+export async function readHeldShardWriterScopes({ now = Date.now, db } = {}) {
+  const { docs } = await (db || (await getFirestoreDb())).collection(COLLECTION).get();
+  return new Set(docs.map(asLease)
+    .filter((lease) => lease.expiresAtMs > now())
+    .map((lease) => lease.scope));
+}
+
 export async function renewShardWriterLeases(
   leaseSet,
   { now = Date.now } = {},

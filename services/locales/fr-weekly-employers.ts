@@ -41,7 +41,7 @@ const translations: Record<string, string> = {
   'weeklyEmployers.faq.title': 'Questions fréquentes',
   'weeklyEmployers.faq.howOften.q': 'À quelle fréquence ce classement est-il mis à jour ?',
   'weeklyEmployers.faq.howOften.a':
-    'Le classement est régénéré automatiquement chaque lundi matin à partir des données agrégées des sites d\'offres d\'emploi suivis par notre pipeline.',
+    'Le classement est régénéré automatiquement chaque lundi matin à partir des données agrégées des sites d\'offres d\'emploi que nous suivons.',
   'weeklyEmployers.faq.whatIsDelta.q':
     'Que signifie la "variation" à côté du nom de l\'entreprise ?',
   'weeklyEmployers.faq.whatIsDelta.a':

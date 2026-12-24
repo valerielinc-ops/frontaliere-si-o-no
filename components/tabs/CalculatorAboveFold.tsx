@@ -6,6 +6,8 @@ import { useTranslation } from '@/services/i18n';
 import { isLocaleRoot } from '@/services/router';
 import { calculatorEntryCopy } from '@/services/calculatorEntryCopy';
 import { calculatorIndexPath, isCalculatorIndexPath } from '@/services/calculatorIndexPath';
+import { withYear } from '@/services/seo/tariffYearTitle';
+import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
 
 // Keep the GPT/manual-ad lifecycle out of the calculator entry chunk. The
 // fallback reserves the same 90px desktop footprint so it does not shift the
@@ -33,7 +35,7 @@ export default function CalculatorAboveFold() {
    {showCalculatorHeading && (
     <div className="space-y-8">
      <h1 className="text-xl sm:text-2xl font-extrabold font-display text-heading tracking-tight mb-1">
-      {t(onCalculatorIndex ? 'seoContent.calculatorIndex.title' : 'seoContent.calculator.title')}
+      {withYear(t(onCalculatorIndex ? 'seoContent.calculatorIndex.title' : 'seoContent.calculator.title'), defaultTicinoCalculatorTaxYear())}
      </h1>
      <p className="text-sm text-muted mb-4">
       {onCalculatorIndex ? calculatorEntryCopy[locale].intro : t('seoContent.calculator.subtitle')}

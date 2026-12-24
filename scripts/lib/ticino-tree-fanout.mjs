@@ -178,57 +178,67 @@ function gitIndex(stage, args, { env = process.env, stdoutFd = 'ignore', stdinFd
   }
 }
 
-/** Rewrite only the section subtree in the active Git index, streaming paths to disk. */
+/**
+ * Rewrite only the section subtree in the active Git index.
+ *
+ * When something moves, the index is emptied and written again in Git's own
+ * byte order. Deleting and inserting the moved entries in place shifts the
+ * index array once per entry: on a 400k-page section that took three minutes
+ * per locale, while appending sorted entries takes seconds.
+ */
 export function rewriteSectionTreeIndex(stage, section, prefix, targetLayout) {
   if (!['hash-v1', 'canonical'].includes(targetLayout)) throw new Error(`unsupported target layout: ${targetLayout}`);
   const work = mkdtempSync(join(tmpdir(), 'section-tree-index-'));
   const listed = join(work, 'index-records.z');
-  const deletions = join(work, 'deletions.info');
-  const updates = join(work, 'updates.info');
-  const listedFd = openSync(listed, 'w');
-  let deleteFd;
-  let updateFd;
-  let moved = 0;
+  const rewritten = join(work, 'rewritten.info');
   try {
-    gitIndex(stage, ['ls-files', '--stage', '-z'], { stdoutFd: listedFd });
-    closeSync(listedFd);
-    deleteFd = openSync(deletions, 'w');
-    updateFd = openSync(updates, 'w');
+    const listedFd = openSync(listed, 'w');
+    try { gitIndex(stage, ['ls-files', '--stage', '-z'], { stdoutFd: listedFd }); }
+    finally { closeSync(listedFd); }
     const sectionPrefix = `${prefix.replace(/\/+$/u, '')}/`;
+    const kept = [];
+    const moved = [];
     forEachNulRecord(listed, (record) => {
       const tab = record.indexOf(9);
       if (tab < 0) throw new Error('invalid git ls-files index record');
-      const metadata = record.subarray(0, tab).toString('ascii').split(' ');
-      const [mode, oid, stageNumber] = metadata;
+      const metadata = record.subarray(0, tab).toString('ascii');
+      const [mode, oid, stageNumber] = metadata.split(' ');
       if (!mode || !/^[0-9a-f]{40,64}$/u.test(oid ?? '') || stageNumber !== '0') {
         throw new Error('refusing to rewrite an unmerged or malformed Git index entry');
       }
       const pathBuffer = record.subarray(tab + 1);
       const path = pathBuffer.toString('utf8');
-      if (!path.startsWith(sectionPrefix)) return;
-      const relative = path.slice(sectionPrefix.length);
-      const mappedRelative = mapSectionRelativePath(section, relative, targetLayout);
-      if (mappedRelative === relative) return;
-      const mappedPath = `${sectionPrefix}${mappedRelative}`;
-      writeAll(deleteFd, Buffer.from(`0 ${'0'.repeat(oid.length)} 0\t${path}\0`));
-      writeAll(updateFd, Buffer.from(`${mode} ${oid} 0\t${mappedPath}\0`));
-      moved += 1;
+      if (path.startsWith(sectionPrefix)) {
+        const relative = path.slice(sectionPrefix.length);
+        const mappedRelative = mapSectionRelativePath(section, relative, targetLayout);
+        if (mappedRelative !== relative) {
+          moved.push({ metadata, path: Buffer.from(`${sectionPrefix}${mappedRelative}`) });
+          return;
+        }
+      }
+      // Copied: `record` is a view on a buffer the reader reuses.
+      kept.push({ metadata, path: Buffer.from(pathBuffer) });
     });
-    closeSync(deleteFd);
-    closeSync(updateFd);
-    if (moved > 0) {
-      const inputDelete = openSync(deletions, 'r');
-      try { gitIndex(stage, ['update-index', '-z', '--index-info'], { stdinFd: inputDelete }); }
-      finally { closeSync(inputDelete); }
-      const inputUpdate = openSync(updates, 'r');
-      try { gitIndex(stage, ['update-index', '-z', '--index-info'], { stdinFd: inputUpdate }); }
-      finally { closeSync(inputUpdate); }
+    if (moved.length > 0) {
+      // The sort is stable and Git keeps the last of two equal paths, so a moved
+      // entry still replaces one already stored at its target.
+      const entries = [...kept, ...moved].sort((a, b) => Buffer.compare(a.path, b.path));
+      const rewrittenFd = openSync(rewritten, 'w');
+      try {
+        for (let start = 0; start < entries.length; start += 10_000) {
+          writeAll(rewrittenFd, Buffer.concat(entries.slice(start, start + 10_000)
+            .flatMap(({ metadata, path }) => [Buffer.from(`${metadata}\t`), path, Buffer.from([0])])));
+        }
+      } finally {
+        closeSync(rewrittenFd);
+      }
+      gitIndex(stage, ['read-tree', '--empty']);
+      const input = openSync(rewritten, 'r');
+      try { gitIndex(stage, ['update-index', '-z', '--index-info'], { stdinFd: input }); }
+      finally { closeSync(input); }
     }
-    return moved;
+    return moved.length;
   } finally {
-    try { closeSync(listedFd); } catch { /* already closed */ }
-    if (deleteFd !== undefined) { try { closeSync(deleteFd); } catch { /* already closed */ } }
-    if (updateFd !== undefined) { try { closeSync(updateFd); } catch { /* already closed */ } }
     rmSync(work, { recursive: true, force: true });
   }
 }

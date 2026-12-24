@@ -501,8 +501,10 @@ describe('static job-board root visibility — issue 13044', () => {
       /const keepJobBoardSnapshotOutsideRoot = parsedRoute\.activeTab === 'job-board'\s*\|\|\s*shouldWaitForJobBoardLcp\(window\.innerWidth\);/,
     );
     expect(app).toMatch(
-      /const keepJobBoardSnapshotOutsideRoot = typeof window === 'undefined'\s*\|\| activeTab === 'job-board'\s*\|\|\s*shouldWaitForJobBoardLcp\(window\.innerWidth\);/,
+      /const keepJobBoardSnapshotOutsideRoot = typeof window === 'undefined'\s*\|\| activeTab === 'job-board'\s*\|\|\s*openedNarrow;/,
     );
+    // Same rule as the entry, with the width read once instead of at every render.
+    expect(app).toMatch(/const \[openedNarrow\] = useState\(\(\) => typeof window === 'undefined' \|\| shouldWaitForJobBoardLcp\(window\.innerWidth\)\);/);
     expect(shouldKeepStaticFallbackOutsideRoot(
       route,
       'job-board',

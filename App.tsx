@@ -264,6 +264,8 @@ import type { NavigationContextType } from '@/services/NavigationContext';
 import type { UserProfileData } from '@/components/pages/UserProfile';
 import type { ContactPrefill } from '@/components/pages/ContactPage';
 import { SubTabNav } from '@/components/navigation/SubTabNav';
+import { MobileMenuButton, MobileMenuPanel, setMobileMenuOpen } from '@/components/navigation/MobileMenu';
+import { RotatingItems } from '@/components/shared/RotatingItems';
 import type { SubTabItem } from '@/components/navigation/SubTabNav';
 import { ArticleSectionNavigation } from '@/components/navigation/ArticleSectionNav';
 import {
@@ -323,7 +325,7 @@ import {
  Home, Timer, Users, Calendar, Shield, Mountain, GraduationCap,
  LifeBuoy, Rocket, Mail, Bug, Sunrise, User as UserIcon, LogIn,
  FileText, Gift, Hammer, BookA, School, Database, Clock, Receipt, Languages, BarChart3,
- Banknote, Fuel, Scale, Loader2, Menu, X, ScrollText, Info, Send, Gavel
+ Banknote, Fuel, Scale, Loader2, ScrollText, Info, Send, Gavel
 } from 'lucide-react';
 import { TELEGRAM_CHANNEL_URL, isTelegramChannelConfigured } from '@/services/telegramChannel';
 import { isSiteAdminUid } from '@/services/adminIdentity';
@@ -332,6 +334,8 @@ import { FOOTER_LINK_GROUP_CLASS } from '@/components/footer/footerLinkGroup';
 import type { FuelStationMapPayload } from '@/components/pages/FuelStationMap';
 
 import StaticPrefooterSlot from '@/components/shared/StaticPrefooterSlot';
+import { StaticPageBody, StaticPageFrameProvider, StaticPageHeading, StaticPagePending, StaticPageTool, ToolSuspense, useServedPageFrame } from '@/components/shared/StaticPageFrame';
+import { isReleasedStaticPage } from '@/services/staticPageFrame';
 import SkeletonFallback, { SkeletonPageShell, SkeletonComparator, SkeletonGuide, SkeletonDashboard, SkeletonFisco, SkeletonStats, SkeletonBlog, SkeletonVita, SkeletonNewsTicker, SkeletonWeeklyFact, SkeletonInputCard, SkeletonFooterSlot } from '@/components/shared/Skeletons';
 
 const LazyFallback = () => <SkeletonFallback />;
@@ -414,6 +418,10 @@ const App: React.FC = () => {
  // the linked content immediately instead of a redundant sign-in prompt.
  const newsletterAutologinInFlight = useNewsletterAutologinInFlight();
 
+ // Read once: `innerWidth` makes the browser lay the page out on the spot, and
+ // here it did so in the middle of every render of App.
+ const [openedNarrow] = useState(() => typeof window === 'undefined' || shouldWaitForJobBoardLcp(window.innerWidth));
+
  // Navigation state: tabs, sub-tabs, deep links, popstate, SEO effects, etc.
  const {
  locationSearch,
@@ -435,9 +443,21 @@ const App: React.FC = () => {
   ? parsePath(window.location.pathname).route
   : null;
  const contextualPath = typeof window !== 'undefined' ? window.location.pathname : '/';
+ // What the served HTML of this very page already showed (H1, copy, FAQ, cards).
+ const servedPageFrame = useServedPageFrame(contextualPath, JSON.stringify([
+  activeTab,
+  ({ calculator: calcolatoreSubTab, confronti: confrontiSubTab, fisco: fiscoSubTab, guida: guidaSubTab, vita: vitaSubTab, stats: statsSubTab } as Partial<Record<ActiveTab, string>>)[activeTab],
+  activeTab === 'blog'
+   ? [blogSection, blogArticle, swissArticle, cantonArticle, cantonTopic, blogPage]
+   : [borderCrossing, taxReturnCountry, pharmacyPath, glossaryTerm],
+ ]));
+ const staticPageFrame = notFoundPath ? null : servedPageFrame;
+ // Above that copy the section menu moved the whole page down by its 70px.
+ const sectionMenuHost = staticOverlay && isReleasedStaticPage(contextualPath) ? document.getElementById('footer-root') : null;
+ const placeSectionMenu = (menu: React.ReactNode) => (sectionMenuHost ? createPortal(menu, sectionMenuHost) : menu);
  const keepJobBoardSnapshotOutsideRoot = typeof window === 'undefined'
   || activeTab === 'job-board'
-  || shouldWaitForJobBoardLcp(window.innerWidth);
+  || openedNarrow;
  const isArticleDetailForAuth = activeTab === 'blog' && Boolean(
   blogArticle || swissArticle || cantonArticle || articleStaticFallbackKey
   || currentArticleRoute?.blogSlug || currentArticleRoute?.blogArticle
@@ -2354,8 +2374,6 @@ const App: React.FC = () => {
 
  const ctaItems = useMemo(() => buildCtaItems(ctaItemsBase), [ctaItemsBase, activeTab, t]);
 
- // Rotate the 3 CTA items when more are available (no animation; long interval to avoid test noise).
- const [ctaRotationIndex, setCtaRotationIndex] = useState(0);
  const ctaRotationKey = useMemo(() => ctaItems.map(i => i.analyticsLabel).join('|'), [ctaItems]);
 
  // Memoize footer date string — avoids new Date() + toLocaleDateString() on every render (Vercel rule 5.1)
@@ -2366,31 +2384,6 @@ const App: React.FC = () => {
  const display = now.toLocaleDateString(localeTag, { month: 'long', year: 'numeric' });
  return { dateTimeAttr, display };
  }, [locale]);
-
- useEffect(() => {
- setCtaRotationIndex(0);
- }, [ctaRotationKey]);
-
- const visibleCtaItems = useMemo((): CtaItem[] => {
- if (ctaItems.length <= 3) return ctaItems;
- return [0, 1, 2].map((offset) => ctaItems[(ctaRotationIndex + offset) % ctaItems.length]);
- }, [ctaItems, ctaRotationIndex]);
-
- useEffect(() => {
- if (ctaItems.length <= 3) return;
- // Avoid timers/state updates during tests (pre-push hook runs vitest).
- if (typeof import.meta !== 'undefined' && (import.meta as any).env?.MODE === 'test') return;
- const prefersReducedMotion = typeof window !== 'undefined'
- && typeof window.matchMedia === 'function'
- && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
- if (prefersReducedMotion) return;
-
- const interval = window.setInterval(() => {
- setCtaRotationIndex((idx) => (idx + 1) % ctaItems.length);
- }, 15000);
-
- return () => window.clearInterval(interval);
- }, [ctaItems.length, ctaRotationKey]);
 
  const handleCtaClick = useCallback((item: CtaItem) => {
  Analytics.trackUIInteraction('cta', 'internal-link', 'click', 'navigate', item.analyticsLabel);
@@ -2419,15 +2412,6 @@ const App: React.FC = () => {
  const logoClickCountRef = useRef(0);
  const logoClickTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
  const [showWhatsNew, setShowWhatsNew] = useState(false);
- const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
- // Close mobile menu on Escape key or route change
- useEffect(() => {
- if (!mobileMenuOpen) return;
- const close = (e: KeyboardEvent) => { if (e.key === 'Escape') setMobileMenuOpen(false); };
- window.addEventListener('keydown', close);
- return () => window.removeEventListener('keydown', close);
- }, [mobileMenuOpen]);
 
  const handleLogoClick = useCallback(() => {
  logoClickCountRef.current += 1;
@@ -2959,22 +2943,14 @@ const App: React.FC = () => {
  )}
 
  {/* Hamburger — mobile only */}
- <button
- onClick={() => setMobileMenuOpen(prev => !prev)}
- className="md:hidden p-2 rounded-xl text-muted hover:bg-surface-raised transition-colors shrink-0 min-w-[44px] min-h-[44px] flex items-center justify-center"
- aria-label={mobileMenuOpen ? 'Chiudi menu' : 'Apri menu'}
- aria-expanded={mobileMenuOpen}
- >
- {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
- </button>
+ <MobileMenuButton />
  </div>
  </SilentErrorBoundary>
  </div>
 
  {/* Mobile slide-down drawer */}
- {mobileMenuOpen && (
- <div className="md:hidden border-t border-edge bg-surface px-4 py-3 animate-slide-down">
- <div className="flex flex-col gap-1">
+ <MobileMenuPanel>{() => (
+ <>
  {/* Dark mode toggle */}
  <button
  onClick={() => { toggleTheme(); setMobileMenuOpen(false); }}
@@ -3033,9 +3009,8 @@ const App: React.FC = () => {
  <span className="text-sm font-medium">Pannello amministrazione</span>
  </button>
  )}
- </div>
- </div>
- )}
+ </>
+ )}</MobileMenuPanel>
  </div>
  </nav>
 
@@ -3045,7 +3020,7 @@ const App: React.FC = () => {
   * remains visible underneath; nav + sub-tab nav + footer give the user a
   * working SPA shell on top. See CLAUDE.md rule #14.
   */}
- {(<>
+ {placeSectionMenu(<>
  {/* Sub-navigation for Calcolatore */}
  {activeTab === 'calculator' && (
  <SubTabNav
@@ -3239,7 +3214,10 @@ const App: React.FC = () => {
  <main id="main-content" tabIndex={-1} className={`flex-grow min-h-dvh mx-auto py-4 lg:py-8 scroll-mt-20 focus:outline-none transition-[max-width,padding] duration-300 ease-out relative z-10${activeTab === 'plate-auctions' ? ' plate-auctions-main' : ''} ${
  activeTab === 'admin' ? 'w-full px-3 sm:px-6' : activeTab === 'job-board' ? '!max-w-[2400px] w-full min-w-0 px-3 sm:px-4' : `!max-w-[2400px] !w-[95%] px-3 sm:px-4${(sideRailEligible || activeTab === 'plate-auctions') ? ' xlw:!w-full' : ''}`
  }`}>
- <Suspense fallback={staticSnapshotOwnsBody ? null : <LazyFallback />}>
+ <StaticPageFrameProvider value={staticPageFrame}>
+ <StaticPageHeading />
+ <Suspense fallback={staticSnapshotOwnsBody ? null : <StaticPagePending fallback={<LazyFallback />} />}>
+ <StaticPageTool view={activeTab === 'calculator' ? calcolatoreSubTab : activeTab}>
  {notFoundPath ? (
  <div className="max-w-2xl mx-auto">
  <NotFoundSuggestions
@@ -3263,7 +3241,7 @@ const App: React.FC = () => {
    ? 'mt-8'
    : ''
  }>
- <Suspense fallback={staticSnapshotOwnsBody ? null : <LazyFallback />}>
+ <ToolSuspense fallback={staticSnapshotOwnsBody ? null : <LazyFallback />}>
  <CalcolatoreTabContent />
  {calcolatoreSubTab === 'calculator' && !seoLanding && (
  <>
@@ -3278,7 +3256,7 @@ const App: React.FC = () => {
  </SafeLazy>
  </>
  )}
- </Suspense>
+ </ToolSuspense>
  </div>
  </>
  ) : activeTab === 'confronti' ? (
@@ -3591,6 +3569,8 @@ const App: React.FC = () => {
  <FeedbackSection />
  </div>
  )}
+ </StaticPageTool>
+ <StaticPageBody />
 
  {!staticOverlay && contextualConversion && (
   <SafeLazy boundary="contextual-conversion">
@@ -3610,7 +3590,7 @@ const App: React.FC = () => {
  <h2 className="text-lg font-bold text-heading">{t('cta.tryAlso')}</h2>
  </div>
  <div className="mt-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
- {visibleCtaItems.map((item) => (
+ <RotatingItems items={ctaItems} listKey={ctaRotationKey} size={3}>{(item) => (
  <button
  key={item.analyticsLabel}
  onClick={() => handleCtaClick(item)}
@@ -3621,12 +3601,13 @@ const App: React.FC = () => {
  <span className="text-subtle" aria-hidden>→</span>
  </div>
  </button>
- ))}
+ )}</RotatingItems>
  </div>
  </div>
  </div>
  )}
  </Suspense>
+ </StaticPageFrameProvider>
 
  {/* Visible"last updated" date — AI freshness signal + user trust */}
  {!(['admin', 'profile', 'email-confirmed', 'newsletter-preferences', 'followed-companies', 'privacy', 'terms', 'data-deletion'] as string[]).includes(activeTab) && (

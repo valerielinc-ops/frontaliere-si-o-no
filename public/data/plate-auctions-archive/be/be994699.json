@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "be-232012",
+      "sourceKey": "BE",
+      "sourceRecordId": "232012",
+      "canton": "Berna",
+      "platePrefix": "BE",
+      "plateNumber": "994699",
+      "normalizedPlate": "BE994699",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 390,
+      "bidCount": 0,
+      "endsAt": "2026-12-23T20:00:00.000Z",
+      "closedAt": "2026-12-23T20:00:00.000Z",
+      "officialAuctionUrl": "https://auktion-be.ch/de/",
+      "officialDetailUrl": "https://auktion-be.ch/de/auction/232012",
+      "sourceFetchedAt": "2026-12-23T19:16:32.523Z",
+      "lastVerifiedAt": "2026-12-23T19:16:32.523Z",
+      "firstSeenAt": "2026-12-17T13:06:34.579Z",
+      "lastSeenAt": "2026-12-23T19:16:32.523Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "3e6326a8d0c1"
+    }
+  ]
+}

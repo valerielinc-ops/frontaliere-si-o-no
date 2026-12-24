@@ -18,6 +18,9 @@ import {
 import { DEFAULT_INPUTS } from '../../constants';
 import { calculateSimulation } from '../../services/calculationService';
 
+// Cifre attese scritte per la tariffa 2026: la build dei test resta su quell'anno.
+vi.mock('@/build-plugins/shared/buildTariffYear', () => ({ BUILD_TARIFF_YEAR: 2026 }));
+
 describe('salaryLandingShell · resolver', () => {
   it('matches every IT hub path emitted under /calcola-stipendio/* (per sitemap-pages.xml)', () => {
     const cases: Array<{ path: string; eyebrowSubstr: string }> = [

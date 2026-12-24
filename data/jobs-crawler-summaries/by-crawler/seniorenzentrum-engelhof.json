@@ -1,7 +1,7 @@
 {
   "key": "seniorenzentrum-engelhof",
   "label": "Seniorenzentrum Engelhof",
-  "generatedAt": "2026-12-23T13:23:22.715Z",
+  "generatedAt": "2026-12-23T22:52:20.527Z",
   "total": 3,
   "discovered": 5,
   "parsed": 3,
@@ -17,18 +17,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 3,
-  "durationMs": 13483,
-  "avgDurationMs": 13483,
+  "unchangedCount": 2,
+  "durationMs": 10507,
+  "avgDurationMs": 10507,
   "durationHistory": [
-    13483
+    10507
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "seniorenzentrum-engelhof-bdb1625ddc45",
       "slug": "assistente-apprendista-salute-e-affari-sociali-eba-seniorenzentrum-engelhof-altendorf",
@@ -41,7 +39,7 @@
       "url": "https://www.sozjobs.ch/job/lernende-r-assistent-in-gesundheit-soziales-eba/J993249/partnerDetail/easypublish/widgetid/C340F41D-F9B5-4321-9E415FE28675D925",
       "source": "Seniorenzentrum Engelhof Dedicated Parser (official career board)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:23:16.499Z",
+      "crawledAt": "2026-12-23T22:52:17.785Z",
       "addressLocality": "Altendorf",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -60,8 +58,8 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://www.sozjobs.ch/job/lernende-r-assistent-in-gesundheit-soziales-eba/J993249/partnerDetail/easypublish/widgetid/C340F41D-F9B5-4321-9E415FE28675D925",
       "firstSeenAt": "2026-10-20T21:42:48.664Z",
-      "salaryMin": 77500,
-      "salaryMax": 108000,
+      "salaryMin": 8900,
+      "salaryMax": 11900,
       "salarySource": "estimated",
       "companyRegisteredAddress": {
         "status": "matched",
@@ -78,7 +76,7 @@
         "checkedAt": "2026-11-16T15:23:25.631Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T13:23:16.499Z",
+      "validThrough": "2027-01-22T22:52:17.785Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -87,7 +85,10 @@
         "translation": 25,
         "completeness": 23
       }
-    },
+    }
+  ],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "seniorenzentrum-engelhof-e1da8125d677",
       "slug": "assistente-infermieristico-assistente-infermieristico-srk-60-100-seniorenzentrum-engelhof-altendorf",
@@ -100,7 +101,7 @@
       "url": "https://www.sozjobs.ch/job/pflegehelferin-pflegehelfer-srk-60-100-prozent/J983414/partnerDetail/easypublish/widgetid/FC0873CE-1182-45F0-B8F989A584E8271E",
       "source": "Seniorenzentrum Engelhof Dedicated Parser (official career board)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:23:16.495Z",
+      "crawledAt": "2026-12-23T22:52:17.783Z",
       "addressLocality": "Altendorf",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -137,7 +138,7 @@
         "checkedAt": "2026-11-16T15:23:25.631Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T13:23:16.495Z",
+      "validThrough": "2027-01-22T22:52:17.783Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -159,7 +160,7 @@
       "url": "https://www.sozjobs.ch/job/pflegefachperson-hf-oder-fachfrau-fachmann-gesundheit-efz-40-100-prozent/J983412/partnerDetail/easypublish/widgetid/FC0873CE-1182-45F0-B8F989A584E8271E",
       "source": "Seniorenzentrum Engelhof Dedicated Parser (official career board)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:23:16.492Z",
+      "crawledAt": "2026-12-23T22:52:17.782Z",
       "addressLocality": "Altendorf",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -196,7 +197,7 @@
         "checkedAt": "2026-11-16T15:23:25.631Z"
       },
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T13:23:16.492Z",
+      "validThrough": "2027-01-22T22:52:17.782Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -207,5 +208,5 @@
       }
     }
   ],
-  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
+  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
 }

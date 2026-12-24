@@ -20,6 +20,7 @@ import {
   selectorRequest,
   templateRequest,
   valuedSelectorRequest,
+  parseDetails,
   parseTemplateRows,
 } from '../scripts/lib/cwv-attribution.mjs';
 import { ga4DateRange, weightedQuantile } from '../scripts/lib/ga4-service-account.mjs';
@@ -266,6 +267,30 @@ describe('GA4 requests', () => {
     const code = await main({ argv: ['--comment'], env: {}, fetchImpl, getToken: async () => null, gh: vi.fn(), log: () => {}, logError: () => {} });
     expect(code).toBe(1);
     expect(fetchImpl).not.toHaveBeenCalled();
+  });
+});
+
+describe('INP phases', () => {
+  const detail = (suffix: string) => `cwv:inp:main:pointer:button.cta|ac2|cc0${suffix}`;
+
+  it('reads the phase and the load state, and leaves older rows without them', () => {
+    expect(parseDetails(detail('|phin|lsi'))).toMatchObject({ selector: 'button.cta', ac: 2, cc: 0, phase: 'in', loadState: 'i' });
+    expect(parseDetails(detail(''))).toMatchObject({ ac: 2, phase: null, loadState: null });
+  });
+
+  it('groups the values by template, device, phase and load state', async () => {
+    const { out } = await run(['--dry-run'], {
+      ...FULL,
+      valuedSelectors: [
+        row(['/cerca-lavoro-ticino/', detail('|phin|lsi'), '480', 'mobile'], 6),
+        row(['/cerca-lavoro-ticino/', detail('|phpr|lsc'), '220', 'mobile'], 2),
+        row(['/cerca-lavoro-ticino/', detail(''), '900', 'mobile'], 9),
+      ],
+    });
+    const section = out.slice(out.indexOf('#### INP per fase'), out.indexOf('#### p75 INP per bersaglio'));
+    expect(section).toMatch(/\| mobile \| attesa prima del codice \| HTML letto \| 480[^|]*\| 6 \|/);
+    expect(section).toMatch(/\| mobile \| codice \| caricata \| 220[^|]*\| 2 \|/);
+    expect(section).not.toContain('900');
   });
 });
 

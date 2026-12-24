@@ -79,6 +79,7 @@ vi.mock('@/services/calculationService', async (importOriginal) => {
       itResident: { ...mockTaxResult, currency: 'EUR' as const },
       savingsCHF: 0,
       savingsEUR: 0,
+      ticinoWithholdingTaxYear: 2026,
       exchangeRate: 0.92,
       monthsBasis: 12,
     })),
@@ -114,15 +115,14 @@ describe('NewFrontierOver20KmHub — striking-distance content', () => {
     expect(container.textContent).not.toContain('tassazione esclusiva svizzera');
   });
 
-  it('includes the worked CHF 60\'000 example with concrete net figures', async () => {
+  it('fills the worked CHF 60\'000 example from the calculation', async () => {
     const { default: NewFrontierOver20KmHub } = await import(
       '@/components/calculator/NewFrontierOver20KmHub'
     );
     const { container } = render(<NewFrontierOver20KmHub />);
     const text = container.textContent ?? '';
     expect(text).toContain("60'000");
-    expect(text).toContain("3'820");
-    expect(text).toContain("3'880");
+    expect(text).not.toMatch(/\{\w+\}/);
   });
 });
 

@@ -742,19 +742,19 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
     body: (locale) => {
       const copy = {
         it: {
-          intro: 'Dal 1° gennaio 2027 verifica prima il gruppo fiscale e poi la lettera sulla busta paga. Il Cantone usa W/X/Y/Z per i residenti all’estero fuori dai regimi dei vecchi e dei nuovi frontalieri fiscali. In Italia, ad esempio, il gruppo include chi abita fuori dall’elenco 1 dei comuni, oppure vi abita e rientra settimanalmente.',
+          intro: 'Dal 1° gennaio 2027 verifica prima il gruppo fiscale e poi la lettera sulla busta paga. Il Cantone usa W/X/Y/Z per i residenti all’estero fuori dai regimi dei vecchi e dei nuovi frontalieri fiscali. In Italia, ad esempio, il gruppo include chi abita fuori dall’elenco 1 dei comuni, oppure vi abita e rientra settimanalmente. Le tabelle W, X, Y e Z valgono anche per chi sceglie in Italia l\'imposta sostitutiva del 25%.',
           source: 'Indice ufficiale delle tabelle del Cantone Ticino',
         },
         en: {
-          intro: 'From 1 January 2027, check your tax group first and then the letter on your payslip. Ticino uses W/X/Y/Z for residents abroad outside the old and new cross-border tax regimes. In Italy, examples include people who live outside the List 1 municipalities or live in one of them and return home weekly.',
+          intro: 'From 1 January 2027, check your tax group first and then the letter on your payslip. Ticino uses W/X/Y/Z for residents abroad outside the old and new cross-border tax regimes. In Italy, examples include people who live outside the List 1 municipalities or live in one of them and return home weekly. Tables W, X, Y and Z also apply to people who choose the 25% substitute tax in Italy.',
           source: 'Canton Ticino’s official index of withholding tax tables',
         },
         de: {
-          intro: 'Prüfen Sie ab 1. Januar 2027 zuerst Ihre Tarifgruppe und dann den Buchstaben auf der Lohnabrechnung. Der Kanton Tessin verwendet W/X/Y/Z für im Ausland Ansässige ausserhalb der alten und neuen Grenzgänger-Steuerregelung. Dazu zählen in Italien etwa Personen ausserhalb der Gemeinden der Liste 1 und Personen in diesen Gemeinden, die wöchentlich heimkehren.',
+          intro: 'Prüfen Sie ab 1. Januar 2027 zuerst Ihre Tarifgruppe und dann den Buchstaben auf der Lohnabrechnung. Der Kanton Tessin verwendet W/X/Y/Z für im Ausland Ansässige ausserhalb der alten und neuen Grenzgänger-Steuerregelung. Dazu zählen in Italien etwa Personen ausserhalb der Gemeinden der Liste 1 und Personen in diesen Gemeinden, die wöchentlich heimkehren. Die Tarife W, X, Y und Z gelten auch für alle, die in Italien die Ersatzsteuer von 25 % wählen.',
           source: 'Amtliches Verzeichnis der Quellensteuertabellen des Kantons Tessin',
         },
         fr: {
-          intro: 'Dès le 1er janvier 2027, vérifiez d’abord votre groupe fiscal, puis la lettre sur votre fiche de salaire. Le Tessin applique W/X/Y/Z aux résidents à l’étranger hors des régimes des anciens et nouveaux frontaliers fiscaux. En Italie, ce groupe comprend notamment les personnes hors des communes de la liste 1 et celles qui y résident mais rentrent chaque semaine.',
+          intro: 'Dès le 1er janvier 2027, vérifiez d’abord votre groupe fiscal, puis la lettre sur votre fiche de salaire. Le Tessin applique W/X/Y/Z aux résidents à l’étranger hors des régimes des anciens et nouveaux frontaliers fiscaux. En Italie, ce groupe comprend notamment les personnes hors des communes de la liste 1 et celles qui y résident mais rentrent chaque semaine. Les barèmes W, X, Y et Z valent aussi pour qui choisit en Italie l\'impôt substitutif de 25 %.',
           source: 'Index officiel des barèmes du canton du Tessin',
         },
       }[locale];
@@ -821,35 +821,39 @@ export const EVERGREEN_ARTICLES: EvergreenArticle[] = [
         <h2>Assegni familiari in Ticino</h2>
         <p>In Canton Ticino, ogni figlio a carico dà diritto a un assegno familiare di CHF ${CHILD_ALLOWANCE_MONTHLY} al mese (CHF ${fmtCHF(SWISS_CHILD_ALLOWANCE_ANNUAL)} all'anno; 268 al mese in formazione). L'assegno è soggetto all'imposta alla fonte svizzera ed entra nella base della tariffa, ma non è reddito IRPEF in Italia. Per 2 figli l'assegno annuo è di CHF ${fmtCHF(2 * SWISS_CHILD_ALLOWANCE_ANNUAL)}, per 3 figli CHF ${fmtCHF(3 * SWISS_CHILD_ALLOWANCE_ANNUAL)}.</p>
         <h2>Confronto netto con CHF 80'000 lordi (sposato)</h2>
-        <p>Ecco come cambia il netto annuo per un frontaliere sposato con CHF 80'000 lordi in base al numero di figli:</p>
+        <p>Ecco come cambia il netto annuo, con la tariffa 2026, per un nuovo frontaliere sposato con CHF 80'000 lordi in base al numero di figli:</p>
         <ul>
           <li><strong>0 figli:</strong> CHF ${net0} netti/anno</li>
           <li><strong>1 figlio:</strong> CHF ${net1} netti/anno</li>
           <li><strong>2 figli:</strong> CHF ${net2} netti/anno</li>
           <li><strong>3 figli:</strong> CHF ${net3} netti/anno</li>
         </ul>
+        <h2>Che cosa cambia dal 2027</h2>
+        <p>Dal 1° gennaio 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale e comunale per i figli. La perdono anche chi vive all'estero fuori dall'accordo e chi sceglie in Italia il 25%. I vecchi frontalieri la mantengono, con aliquote quasi uguali, e la deduzione federale resta per tutti. Con 65'000 franchi lordi, assegni familiari compresi, un coniuge senza reddito e due figli, un nuovo frontaliere passa dallo 0,8% al 3,3%: da 520 a 2'145 franchi l'anno. Di solito una parte dell'aumento si recupera con il credito nella dichiarazione italiana, ma lo stipendio mensile è più basso già da gennaio.</p>
         <h2>L'effetto combinato su tutti i redditi</h2>
         <p>L'impatto dei figli è relativamente costante in valore assoluto (gli assegni sono fissi), ma diventa percentualmente più significativo per redditi bassi. Per un frontaliere con CHF 40'000 lordi, 2 figli rappresentano un incremento netto molto più rilevante in percentuale rispetto a chi guadagna CHF 150'000.</p>`;
       return `
         <p>For a married cross-border worker, the number of dependent children affects net salary in three ways: it changes the withholding tariff (the number of children is already part of the official tariff code, for example S2 or T2 for new cross-border workers), determines eligibility for Swiss family allowances (CHF ${CHILD_ALLOWANCE_MONTHLY}/month per child), and in Italy the child deduction applies only from age 21 to 29.</p>
         <h2>Family allowances in Ticino</h2>
         <p>In Canton Ticino, each dependent child entitles the worker to a family allowance of CHF ${CHILD_ALLOWANCE_MONTHLY} per month (CHF ${fmtCHF(SWISS_CHILD_ALLOWANCE_ANNUAL)} per year; CHF 268 per month in training). The allowance is subject to Swiss withholding tax and enters the tariff base, but it is not Italian IRPEF income.</p>
-        <h2>Net comparison with CHF 80,000 gross (married)</h2>
+        <h2>Net comparison with CHF 80,000 gross (married, 2026 tariff)</h2>
         <ul>
           <li><strong>0 children:</strong> CHF ${net0} net/year</li>
           <li><strong>1 child:</strong> CHF ${net1} net/year</li>
           <li><strong>2 children:</strong> CHF ${net2} net/year</li>
           <li><strong>3 children:</strong> CHF ${net3} net/year</li>
-        </ul>`;
+        </ul>
+        <h2>What changes in 2027</h2>
+        <p>From 1 January 2027, new cross-border workers in Ticino lose the cantonal and municipal child deduction. So do people living abroad outside the agreement and those who choose the 25% option in Italy. Old cross-border workers keep it, at almost the same rates, and the federal deduction stays for everyone. On CHF 65,000 gross including family allowances, with a spouse with no income and two children, a new cross-border worker goes from 0.8% to 3.3%: from CHF 520 to CHF 2,145 a year. Part of the increase usually comes back as a credit in the Italian tax return, but monthly take-home pay is lower from January.</p>`;
     },
     faqItems: (locale, _data) => {
       if (locale === 'it') return [
         { q: 'Quanto valgono gli assegni familiari in Ticino?', a: `In Canton Ticino gli assegni familiari sono di CHF ${CHILD_ALLOWANCE_MONTHLY} al mese per figlio (CHF ${fmtCHF(SWISS_CHILD_ALLOWANCE_ANNUAL)} all'anno). Sono soggetti all'imposta alla fonte svizzera e non sono reddito IRPEF.` },
-        { q: 'I figli influiscono sulla tabella fiscale?', a: 'Sì, ma attraverso la tariffa: il numero di figli è già nel codice della tariffa ufficiale (per esempio S2 o T2 per i nuovi frontalieri, B2 o C2 per gli altri), non c\'è una riduzione fissa per figlio da sottrarre.' },
+        { q: 'I figli influiscono sulla tabella fiscale?', a: 'Sì, ma attraverso la tariffa: il numero di figli è già nel codice della tariffa ufficiale (per esempio S2 o T2 per i nuovi frontalieri, B2 o C2 per i vecchi; dal 2027 X2 o Y2 fuori dall\'accordo), non c\'è una riduzione fissa per figlio da sottrarre.' },
       ];
       return [
         { q: 'How much are family allowances in Ticino?', a: `In Canton Ticino, family allowances are CHF ${CHILD_ALLOWANCE_MONTHLY} per month per child (CHF ${fmtCHF(SWISS_CHILD_ALLOWANCE_ANNUAL)} per year). They are subject to Swiss withholding tax and are not Italian IRPEF income.` },
-        { q: 'Do children affect the tax table?', a: 'Yes, but through the tariff: the number of children is already part of the official tariff code (for example S2 or T2 for new cross-border workers, B2 or C2 for the others); there is no fixed reduction per child to subtract.' },
+        { q: 'Do children affect the tax table?', a: 'Yes, but through the tariff: the number of children is already part of the official tariff code (for example S2 or T2 for new cross-border workers, B2 or C2 for old ones; from 2027 X2 or Y2 outside the agreement); there is no fixed reduction per child to subtract.' },
       ];
     },
     relatedScenarioFilter: (s) => s.salary === 80_000 && s.maritalStatus === 'MARRIED' && s.frontierType === 'NEW',

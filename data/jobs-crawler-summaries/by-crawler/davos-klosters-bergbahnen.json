@@ -1,65 +1,20 @@
 {
   "key": "davos-klosters-bergbahnen",
   "label": "Davos Klosters Bergbahnen",
-  "generatedAt": "2026-12-23T14:49:15.304Z",
+  "generatedAt": "2026-12-23T23:15:48.454Z",
   "total": 5,
   "newCount": 0,
   "updatedCount": 0,
-  "removedCount": 1,
+  "removedCount": 0,
   "unchangedCount": 5,
-  "durationMs": 11063,
-  "avgDurationMs": 11063,
+  "durationMs": 3979,
+  "avgDurationMs": 3979,
   "durationHistory": [
-    11063
+    3979
   ],
   "newJobs": [],
   "updatedJobs": [],
-  "removedJobs": [
-    {
-      "id": "davos-klosters-bergbahnen-8c46406c01e3",
-      "slug": "collaboratore-trice-skilift-rinerhorn-100-davos-klosters-bergbahnen-ag-davos",
-      "company": "Davos Klosters Bergbahnen AG",
-      "companyKey": "davos-klosters-bergbahnen-ag",
-      "companyDomain": "davosklosters.ch",
-      "title": "Mitarbeiter:in Skilift - Rinerhorn - 100%",
-      "location": "Davos",
-      "canton": "GR",
-      "addressLocality": "Davos",
-      "addressCountry": "CH",
-      "category": "tourism",
-      "contract": "full-time",
-      "employmentType": "TEMPORARY",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Mitarbeiter-in-Skilift-Rinerhorn-100_j_4048053",
-      "source": "Davos Klosters Bergbahnen Dedicated Parser",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-21T22:54:20.494Z",
-      "firstSeenAt": "2026-12-18T14:43:19.270Z",
-      "salaryMin": 62000,
-      "salaryMax": 78000,
-      "salarySource": "estimated",
-      "postalCode": "7270",
-      "applyUrl": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Mitarbeiter-in-Skilift-Rinerhorn-100_j_4048053",
-      "addressRegion": "GR",
-      "streetAddress": "Davos",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T22:54:20.494Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T11:49:14.972Z",
-      "_qualityScore": 91,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 18,
-        "translation": 25,
-        "completeness": 23
-      }
-    }
-  ],
+  "removedJobs": [],
   "unchangedJobs": [
     {
       "id": "davos-klosters-bergbahnen-708b780574e3",
@@ -83,7 +38,7 @@
       "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Service-Restaurant-Bolgen-Plaza-100_j_3958627",
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:49:03.844Z",
+      "crawledAt": "2026-12-23T23:15:44.681Z",
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-02T15:04:03.244Z",
       "salaryMin": 62000,
@@ -94,7 +49,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:49:03.844Z",
+      "validThrough": "2027-01-22T23:15:44.681Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -126,7 +81,7 @@
       "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Seilbahnmechatroniker-in-Parsenn-100_j_3958639",
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:49:03.743Z",
+      "crawledAt": "2026-12-23T23:15:44.595Z",
       "firstSeenAt": "2026-11-04T09:27:08.619Z",
       "salaryMin": 62000,
       "salaryMax": 78000,
@@ -136,7 +91,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:49:03.743Z",
+      "validThrough": "2027-01-22T23:15:44.595Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -168,7 +123,7 @@
       "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Paechter-in-Bergrestaurant-Hubelhuette-Rinerhorn_j_4066125",
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:49:03.639Z",
+      "crawledAt": "2026-12-23T23:15:44.509Z",
       "needsRetranslation": true,
       "firstSeenAt": "2026-12-22T11:49:14.792Z",
       "salaryMin": 62000,
@@ -179,7 +134,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T14:49:03.639Z",
+      "validThrough": "2027-02-05T23:15:44.509Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 86,
       "_qualityBreakdown": {
@@ -211,7 +166,7 @@
       "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Betriebselektriker-in-Immobilienunterhalt-100_j_3958640",
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:49:03.527Z",
+      "crawledAt": "2026-12-23T23:15:44.419Z",
       "firstSeenAt": "2026-11-04T09:27:07.823Z",
       "salaryMin": 62000,
       "salaryMax": 78000,
@@ -221,7 +176,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:49:03.527Z",
+      "validThrough": "2027-01-22T23:15:44.419Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -253,7 +208,7 @@
       "url": "https://www.davosklostersmountains.ch/de/mountains/stellenangebote/Betriebs-Mechaniker-in-Parsenn-100_j_3958638",
       "source": "Davos Klosters Bergbahnen Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:49:03.391Z",
+      "crawledAt": "2026-12-23T23:15:44.329Z",
       "firstSeenAt": "2026-11-03T21:58:55.152Z",
       "salaryMin": 62000,
       "salaryMax": 78000,
@@ -263,7 +218,7 @@
       "addressRegion": "GR",
       "streetAddress": "Davos",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:49:03.391Z",
+      "validThrough": "2027-01-22T23:15:44.329Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -274,5 +229,5 @@
       }
     }
   ],
-  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
+  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
 }

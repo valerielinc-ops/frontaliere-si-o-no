@@ -753,9 +753,9 @@ const COPY: Record<JobMarketSnapshotLocale, LocalisedCopy> = {
     statClosedJobs: 'Offerte chiuse',
     statActiveEmployers: 'Aziende attive',
     trendEmpty:
-      'Lo storico a 12 settimane è in costruzione: il grafico si popola man mano che accumuliamo nuovi snapshot settimanali.',
+      'Lo storico a 12 settimane è in costruzione: il grafico si popola man mano che accumuliamo nuove rilevazioni settimanali.',
     degradedNote:
-      'Stiamo iniziando a raccogliere lo storico settimanale del mercato ticinese. Questo primo report è basato sullo snapshot corrente delle offerte: i confronti week-over-week compariranno non appena avremo almeno due settimane complete di dati.',
+      'Stiamo iniziando a raccogliere lo storico settimanale del mercato ticinese. Questo primo report è basato sull’elenco del giorno delle offerte: i confronti da una settimana all’altra compariranno non appena avremo almeno due settimane complete di dati.',
     relatedLinksHeading: 'Approfondimenti',
     relatedLinks: [
       { href: `/${LEGACY_TI_SECTION.it}/lugano/`, label: 'Lavoro a Lugano' },
@@ -786,9 +786,9 @@ const COPY: Record<JobMarketSnapshotLocale, LocalisedCopy> = {
     statClosedJobs: 'Closed postings',
     statActiveEmployers: 'Active employers',
     trendEmpty:
-      'The 12-week history is still being collected: the chart will fill in as we accumulate weekly snapshots.',
+      'The 12-week history is still being collected: the chart will fill in as we add weekly figures.',
     degradedNote:
-      'We are just starting to collect the weekly history of the Ticino market. This first report is based on the current postings snapshot: week-over-week comparisons will appear as soon as we have at least two complete weeks of data.',
+      'We are just starting to collect the weekly history of the Ticino market. This first report is based on today’s list of postings: week-over-week comparisons will appear as soon as we have at least two complete weeks of data.',
     relatedLinksHeading: 'Related reading',
     relatedLinks: [
       { href: `/en/${LEGACY_TI_SECTION.en}/lugano/`, label: 'Jobs in Lugano' },
@@ -819,9 +819,9 @@ const COPY: Record<JobMarketSnapshotLocale, LocalisedCopy> = {
     statClosedJobs: 'Geschlossene Stellen',
     statActiveEmployers: 'Aktive Arbeitgeber',
     trendEmpty:
-      'Die 12-Wochen-Historie wird noch aufgebaut: Die Grafik füllt sich mit jedem neuen Wochen-Snapshot.',
+      'Die 12-Wochen-Historie wird noch aufgebaut: Die Grafik füllt sich mit jeder neuen Wochenerhebung.',
     degradedNote:
-      'Wir beginnen gerade, die Wochenhistorie des Tessiner Marktes zu erfassen. Dieser erste Bericht basiert auf dem aktuellen Snapshot der Anzeigen: Wochenvergleiche erscheinen, sobald mindestens zwei vollständige Wochen vorliegen.',
+      'Wir beginnen gerade, die Wochenhistorie des Tessiner Marktes zu erfassen. Dieser erste Bericht basiert auf der heutigen Liste der Anzeigen: Wochenvergleiche erscheinen, sobald mindestens zwei vollständige Wochen vorliegen.',
     relatedLinksHeading: 'Weiterführende Seiten',
     relatedLinks: [
       { href: `/de/${LEGACY_TI_SECTION.de}/lugano/`, label: 'Jobs in Lugano' },
@@ -852,9 +852,9 @@ const COPY: Record<JobMarketSnapshotLocale, LocalisedCopy> = {
     statClosedJobs: 'Offres fermées',
     statActiveEmployers: 'Employeurs actifs',
     trendEmpty:
-      'L\'historique sur 12 semaines est en construction : le graphique se remplira au fur et à mesure que nous accumulons des snapshots hebdomadaires.',
+      'L\'historique sur 12 semaines est en construction : le graphique se remplira au fur et à mesure que nous accumulons des relevés hebdomadaires.',
     degradedNote:
-      'Nous commençons à peine à collecter l\'historique hebdomadaire du marché tessinois. Ce premier rapport est basé sur le snapshot actuel des offres : les comparaisons d\'une semaine sur l\'autre apparaîtront dès que nous aurons au moins deux semaines complètes de données.',
+      'Nous commençons à peine à collecter l\'historique hebdomadaire du marché tessinois. Ce premier rapport est basé sur la liste du jour des offres : les comparaisons d\'une semaine sur l\'autre apparaîtront dès que nous aurons au moins deux semaines complètes de données.',
     relatedLinksHeading: 'Pour aller plus loin',
     relatedLinks: [
       { href: `/fr/${LEGACY_TI_SECTION.fr}/lugano/`, label: 'Emploi à Lugano' },
@@ -1753,10 +1753,10 @@ function renderHubPage(inp: HubPageInputs): string {
   // to the body paragraph block, paired with hubParagraph, preserving
   // text-to-HTML ratio.
   const taglineByLocale: Record<JobMarketSnapshotLocale, string> = {
-    it: `Snapshot settimanale del mercato del lavoro ticinese — nuove offerte, datori più attivi, ruoli richiesti.`,
-    en: `Weekly snapshot of the Ticino job market — new openings, most-active employers, top-demanded roles.`,
-    de: `Wöchentlicher Snapshot des Tessiner Arbeitsmarkts — neue Stellen, aktivste Arbeitgeber, gefragte Rollen.`,
-    fr: `Snapshot hebdomadaire du marché du travail tessinois — nouvelles offres, employeurs les plus actifs, métiers demandés.`,
+    it: `Il punto settimanale sul mercato del lavoro ticinese — nuove offerte, datori più attivi, ruoli richiesti.`,
+    en: `A weekly look at the Ticino job market — new openings, most-active employers, top-demanded roles.`,
+    de: `Der Tessiner Arbeitsmarkt Woche für Woche — neue Stellen, aktivste Arbeitgeber, gefragte Rollen.`,
+    fr: `Le point hebdomadaire sur le marché du travail tessinois — nouvelles offres, employeurs les plus actifs, métiers demandés.`,
   };
 
   const bodyHtml = `<article class="s-xzWvwM">

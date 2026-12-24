@@ -1,7 +1,7 @@
 {
   "key": "idorsia",
   "label": "Idorsia Pharmaceuticals",
-  "generatedAt": "2026-12-23T13:08:12.448Z",
+  "generatedAt": "2026-12-23T22:40:22.909Z",
   "total": 5,
   "discovered": null,
   "parsed": 5,
@@ -17,10 +17,10 @@
   "updatedCount": 1,
   "removedCount": 0,
   "unchangedCount": 4,
-  "durationMs": 125738,
-  "avgDurationMs": 125738,
+  "durationMs": 5040,
+  "avgDurationMs": 5040,
   "durationHistory": [
-    125738
+    5040
   ],
   "newJobs": [],
   "updatedJobs": [
@@ -31,12 +31,13 @@
       "companyKey": "idorsia",
       "companyDomain": "idorsia.com",
       "title": "Senior Manager, Global Supply Chain Operations",
+      "needsRetranslation": true,
       "location": "Basel",
       "canton": "BS",
       "url": "https://careers.idorsia.com/job/Basel-Senior-Manager%2C-Global-Supply-Chain-Operations/1468757433/",
       "source": "Idorsia Pharmaceuticals Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:06:05.691Z",
+      "crawledAt": "2026-12-23T22:40:17.925Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -59,7 +60,7 @@
       "salarySource": "estimated",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T13:06:05.691Z",
+      "validThrough": "2027-03-22T22:40:17.925Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -84,7 +85,7 @@
       "url": "https://careers.idorsia.com/job/Allschwil%2C-Basel-Area-Senior-Global-Medical-Director-BL/1444192433/",
       "source": "Idorsia Pharmaceuticals Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:06:07.402Z",
+      "crawledAt": "2026-12-23T22:40:19.010Z",
       "addressLocality": "Allschwil, Basel Area",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -107,7 +108,7 @@
       "salarySource": "estimated",
       "streetAddress": "Allschwil, Basel Area",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:06:07.402Z",
+      "validThrough": "2027-01-22T22:40:19.010Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -130,7 +131,7 @@
       "url": "https://careers.idorsia.com/job/Allschwil%2C-Basel-Area-Drug-Safety-Physician-BL/1435848933/",
       "source": "Idorsia Pharmaceuticals Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:06:07.076Z",
+      "crawledAt": "2026-12-23T22:40:18.664Z",
       "addressLocality": "Allschwil, Basel Area",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -153,7 +154,7 @@
       "salarySource": "estimated",
       "streetAddress": "Allschwil, Basel Area",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:06:07.076Z",
+      "validThrough": "2027-01-22T22:40:18.664Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -175,7 +176,7 @@
       "url": "https://careers.idorsia.com/job/Allschwil%2C-Basel-Area-Senior-SAP-Business-Analyst-Finance-Specialist-BL/1446562533/",
       "source": "Idorsia Pharmaceuticals Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:06:06.630Z",
+      "crawledAt": "2026-12-23T22:40:18.301Z",
       "addressLocality": "Allschwil, Basel Area",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -198,7 +199,7 @@
       "salarySource": "estimated",
       "streetAddress": "Allschwil, Basel Area",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T13:06:06.630Z",
+      "validThrough": "2027-01-22T22:40:18.301Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -220,7 +221,7 @@
       "url": "https://careers.idorsia.com/job/Basel-Payroll-Specialist/1464132933/",
       "source": "Idorsia Pharmaceuticals Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:06:06.168Z",
+      "crawledAt": "2026-12-23T22:40:17.570Z",
       "addressLocality": "Allschwil",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -254,7 +255,7 @@
       },
       "streetAddress": "Hegenheimermattweg 91",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-08T13:06:06.168Z",
+      "validThrough": "2027-03-08T22:40:17.570Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -265,5 +266,5 @@
       }
     }
   ],
-  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
+  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
 }

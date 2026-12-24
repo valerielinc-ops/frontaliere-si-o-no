@@ -50,8 +50,10 @@ import {
   mergeNewJobsSitemap,
 } from "./lib/new-jobs-sitemap.mjs";
 import { notifyFastNewJobs } from "./lib/new-jobs-search-notify.mjs";
+import { fastPublishPriority } from "./lib/indexing-priority-file.mjs";
 import {
   acquireShardWriterLeases,
+  readHeldShardWriterScopes,
   releaseShardWriterLeases,
   renewShardWriterLeases,
   SHARD_WRITER_LOCK_DEFAULTS,
@@ -76,6 +78,7 @@ import {
   normalizeListingIdentity,
 } from "../services/jobBoardInventory.ts";
 import { SPA_ENTRY_JS_FILENAME } from "../build-plugins/shared/spaEntryFilenames.ts";
+import { takesPublicAdminSlug } from "../build-plugins/shared/publicAdminPaths.ts";
 import { validateMandatoryJobPostingFields } from "./lib/jobposting-mandatory-fields.mjs";
 import { APEX_HOST } from "./lib/cf-worker-routes.mjs";
 import { MAX_TARGETED_FILES } from "./lib/cf-purge-limits.mjs";
@@ -97,6 +100,13 @@ const MAX_OFFERS_PER_RUN = 50;
 const BACKLOG_SHARE_DIVISOR = 5;
 const REQUEST_TIMEOUT_MS = 15_000;
 const RENDER_RECEIPT_SCHEMA = "jobs-fast-render/v1";
+// The full publish runs the same shard script on one runner with this many slots.
+export const SHARD_PUSH_CONCURRENCY = 4;
+// Commits a shard may hold before this lane stops writing to it. The full
+// publish flattens at 50 (push-section-shard.sh): with the same number here, a
+// shard that reached it took no fast offer until the next full publish, hours
+// later. Never below 50, or a stopped shard would never be flattened.
+export const FAST_LANE_HISTORY_CAP = 100;
 const FAST_LANE_USER_AGENT =
   "FrontaliereJobsFastPublisher/1.0 (+https://frontaliereticino.ch)";
 
@@ -1703,7 +1713,9 @@ export function fastBatchSplit(offers) {
 export async function selectBatch(candidates, pageCountForId, planHubUpdates, history = null) {
   const selected = [];
   const skippedShards = new Set();
+  const heldShards = new Set();
   let skippedOffers = 0;
+  let heldOffers = 0;
   let dailyRetries = 0;
   for (const candidate of fastBatchQueue(candidates, selected)) {
     if (selected.length >= MAX_OFFERS_PER_RUN) break;
@@ -1718,9 +1730,15 @@ export async function selectBatch(candidates, pageCountForId, planHubUpdates, hi
     // its affected hubs. Its old sitemap entries wait for the full deploy.
     if (candidatePageCount < 1 && !sitemapOnlyOwnershipChange) continue;
     if (history) {
-      const blocked = await findFastShardsAtHistoryCap(
-        history.routesForCandidate(candidate), history.scopeForRoute, history,
-      );
+      const routes = history.routesForCandidate(candidate);
+      const held = routes.map((route) => scopeKey(history.scopeForRoute(route)))
+        .filter((key) => history.heldScopes?.has(key));
+      if (held.length > 0) {
+        heldOffers++;
+        for (const shard of held) heldShards.add(shard);
+        continue;
+      }
+      const blocked = await findFastShardsAtHistoryCap(routes, history.scopeForRoute, history);
       if (blocked.size > 0) {
         skippedOffers++;
         for (const shard of blocked) skippedShards.add(shard);
@@ -1743,6 +1761,10 @@ export async function selectBatch(candidates, pageCountForId, planHubUpdates, hi
   if (history) {
     const shards = [...skippedShards].sort().map((key) => key.replace(":", "-"));
     console.log(`[jobs-fast] skipped-at-selection offers=${skippedOffers} reason=shard-history-cap shards=${shards.join(",")}`);
+    if (heldOffers > 0) {
+      const writers = [...heldShards].sort().map((key) => key.replace(":", "-"));
+      console.log(`[jobs-fast] skipped-at-selection offers=${heldOffers} reason=shard-writer-busy shards=${writers.join(",")}`);
+    }
   }
   const queued = fastBatchSplit(candidates);
   const split = fastBatchSplit(selected);
@@ -1959,7 +1981,7 @@ async function findFastShardsAtHistoryCap(routes, scopeForRoute, { readHistory, 
   }
   const blocked = new Set();
   for (const [key, scope] of scopes) {
-    // Same threshold as the full deploy's flatten: a shard deferred below the cap
+    // Never below the full deploy's flatten threshold: a shard deferred earlier
     // would take one more full push before it is flattened.
     if (await readHistory(scope) >= cap) blocked.add(key);
   }
@@ -1968,7 +1990,7 @@ async function findFastShardsAtHistoryCap(routes, scopeForRoute, { readHistory, 
 
 export async function deferFastShardHistoryCap(receipt, scopeForRoute, {
   readHistory = readFastShardHistory,
-  cap = positiveIntFromEnv("SHARD_HISTORY_CAP", 50),
+  cap = positiveIntFromEnv("SHARD_HISTORY_CAP", FAST_LANE_HISTORY_CAP),
 } = {}) {
   const routes = [...receipt.pages, ...(receipt.hubUpdates || [])].map(({ path }) => path);
   const blocked = await findFastShardsAtHistoryCap(routes, scopeForRoute, { readHistory, cap });
@@ -2073,25 +2095,30 @@ function runChild(command, args, onSpawn = () => {}, env = process.env) {
   });
 }
 
-function startLeaseHeartbeat(leaseSet) {
+export function startLeaseHeartbeat(leaseSet, {
+  renew = renewShardWriterLeases, intervalMs = SHARD_WRITER_LOCK_DEFAULTS.heartbeatMs,
+} = {}) {
   let renewalError = null;
   let renewing = false;
   let activeChild = null;
+  const shardPushes = new Set();
   const interval = setInterval(async () => {
     if (renewing || renewalError) return;
     renewing = true;
     try {
-      await renewShardWriterLeases(leaseSet);
+      await renew(leaseSet);
     } catch (error) {
       renewalError = error;
       console.error(
         `[jobs-fast] writer lease renewal failed: ${error?.message || error}`,
       );
-      if (activeChild?.exitCode === null) activeChild.kill("SIGTERM");
+      for (const child of [activeChild, ...shardPushes]) {
+        if (child?.exitCode === null) child.kill("SIGTERM");
+      }
     } finally {
       renewing = false;
     }
-  }, SHARD_WRITER_LOCK_DEFAULTS.heartbeatMs);
+  }, intervalMs);
   interval.unref?.();
   return {
     assertHealthy() {
@@ -2100,6 +2127,12 @@ function startLeaseHeartbeat(leaseSet) {
     setChild(child) {
       activeChild = child;
       if (renewalError && child?.exitCode === null) child.kill("SIGTERM");
+    },
+    // Shard pushes run together: a lost lease must stop every one of them.
+    addShardPush(child) {
+      shardPushes.add(child);
+      child.once("exit", () => shardPushes.delete(child));
+      if (renewalError && child.exitCode === null) child.kill("SIGTERM");
     },
     async close() {
       clearInterval(interval);
@@ -2120,9 +2153,32 @@ export function fastShardOriginUrl(section, locale, route, layout) {
   return `https://${SECTION_ORIGIN[section][locale]}${sectionRoute}${physical.slice(0, -"index.html".length)}`;
 }
 
+/**
+ * Push the shards a few at a time and return the results in input order. The
+ * first failure starts no other push, but the ones already running are awaited:
+ * the caller releases the writer leases as soon as this returns or throws.
+ */
+export async function runShardPushes(shards, push, concurrency = SHARD_PUSH_CONCURRENCY) {
+  const queue = [...shards].entries();
+  const results = [];
+  const errors = [];
+  const slot = async () => {
+    for (const [index, shard] of queue) {
+      try {
+        results[index] = await push(shard);
+      } catch (error) {
+        errors.push(error);
+      }
+      if (errors.length > 0) return;
+    }
+  };
+  await Promise.all(Array.from({ length: concurrency }, slot));
+  if (errors.length > 0) throw errors[0];
+  return results;
+}
+
 async function publishSectionPayloads(sections, markers, heartbeat, runnerTemp, fallbackFile, historyCap) {
-  const pushes = [];
-  for (const [key, { section, locale, distDir, routes }] of sections) {
+  return runShardPushes(sections, async ([key, { section, locale, distDir, routes }]) => {
     heartbeat.assertHealthy();
     const env = {
       ...process.env,
@@ -2135,13 +2191,9 @@ async function publishSectionPayloads(sections, markers, heartbeat, runnerTemp, 
     const result = await runChild(
       "bash",
       ["scripts/lib/push-section-shard.sh", section, locale, distDir],
-      (running) => {
-        heartbeat.setChild(running);
-        heartbeat.assertHealthy();
-      },
+      (running) => heartbeat.addShardPush(running),
       env,
     );
-    heartbeat.setChild(null);
     heartbeat.assertHealthy();
     if (result.error) throw result.error;
     if (result.code !== 0)
@@ -2160,9 +2212,8 @@ async function publishSectionPayloads(sections, markers, heartbeat, runnerTemp, 
       url: originUrls.get(route),
       marker: markers.get(route),
     }));
-    pushes.push({ key, pushedAt, originUrls, sentinels });
-  }
-  return pushes;
+    return { key, pushedAt, originUrls, sentinels };
+  });
 }
 
 function parseJobInput(data) {
@@ -2233,7 +2284,7 @@ export async function runJobsFastPublish({
     .filter((job) => !isFixtureJob(job))
     .filter((job) => isListingInventoryJob(job))
     .map((job) => normalizeListingIdentity(job))
-    .filter((job) => Boolean(job.slug));
+    .filter((job) => Boolean(job.slug) && !takesPublicAdminSlug(job));
   const validJobs = dedupeListingInventoryById(
     eligibleJobs.sort(compareActiveJobsByStableOrder),
   );
@@ -2335,7 +2386,7 @@ export async function runJobsFastPublish({
     section: sectionForRoute(route, slugToSection),
     locale: localeForRoute(route),
   });
-  const historyCap = positiveIntFromEnv("SHARD_HISTORY_CAP", 50);
+  const historyCap = positiveIntFromEnv("SHARD_HISTORY_CAP", FAST_LANE_HISTORY_CAP);
   const readHistory = cacheFastShardHistory();
   const offerHolds = await readFastPublishOfferHolds();
   const held = splitHeldOffers(
@@ -2353,7 +2404,14 @@ export async function runJobsFastPublish({
       extractJobPosting(await fetchLiveText(`${BASE_URL}${route}`))?.validThrough,
   });
   const ready = held.ready.filter(({ id }) => !settledDeadlines.has(id));
+  // An offer on a shard the full publish is writing would be rendered and then
+  // dropped when the leases are taken, leaving its place in the batch empty.
+  const heldScopes = dryRun ? new Set() : await readHeldShardWriterScopes().catch((error) => {
+    console.warn(`[jobs-fast] writer leases unreadable at selection: ${error?.message || error}`);
+    return new Set();
+  });
   let candidates = await selectBatch(ready, detailPagesForId, plannedHubs, {
+    heldScopes,
     cap: historyCap,
     readHistory,
     scopeForRoute,
@@ -2788,18 +2846,12 @@ export async function runJobsFastPublish({
       });
       const verifiedAtMs = Date.now();
       if (process.env.JOBS_FAST_PRIORITY_FILE) {
-        const priorityUrls = (receipt.sitemapEntries || [])
-          .flatMap((entry) => [
-            entry.loc,
-            ...(entry.variants || []).map((variant) => variant.loc),
-          ])
-          .filter((url) => typeof url === "string");
         fs.mkdirSync(path.dirname(process.env.JOBS_FAST_PRIORITY_FILE), {
           recursive: true,
         });
         fs.writeFileSync(
           process.env.JOBS_FAST_PRIORITY_FILE,
-          `${JSON.stringify({ urls: [...new Set(priorityUrls)] })}\n`,
+          `${JSON.stringify(fastPublishPriority(receipt.sitemapEntries || [], candidates))}\n`,
         );
       }
       await publishNewJobsSitemap({

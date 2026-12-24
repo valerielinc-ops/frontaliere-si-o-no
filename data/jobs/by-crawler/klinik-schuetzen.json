@@ -1,7 +1,7 @@
 {
   "crawlerKey": "klinik-schuetzen",
-  "assembledAt": "2026-12-23T14:40:47.565Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T23:01:41.252Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "klinik-schuetzen-a12cef6fc64c",
@@ -35,7 +35,7 @@
       "url": "https://www.klinikschuetzen.ch/ueber-uns/arbeiten-in-der-klinik#job-O08R04ND",
       "source": "Klinik Schützen Rheinfelden Dedicated Parser (HTML in-page anchors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:40:38.198Z",
+      "crawledAt": "2026-12-23T23:01:31.028Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -78,7 +78,7 @@
       },
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:40:38.198Z",
+      "validThrough": "2027-01-22T23:01:31.028Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -112,7 +112,7 @@
       "url": "https://www.klinikschuetzen.ch/ueber-uns/arbeiten-in-der-klinik#job-XH88AO1H",
       "source": "Klinik Schützen Rheinfelden Dedicated Parser (HTML in-page anchors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:40:38.197Z",
+      "crawledAt": "2026-12-23T23:01:31.027Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -175,7 +175,7 @@
       },
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:40:38.197Z",
+      "validThrough": "2027-01-22T23:01:31.027Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -210,7 +210,7 @@
       "url": "https://www.klinikschuetzen.ch/ueber-uns/arbeiten-in-der-klinik#job-3FT3QW17",
       "source": "Klinik Schützen Rheinfelden Dedicated Parser (HTML in-page anchors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:40:38.195Z",
+      "crawledAt": "2026-12-23T23:01:31.026Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -261,7 +261,7 @@
       },
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T14:40:38.195Z",
+      "validThrough": "2027-01-25T23:01:31.026Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -295,7 +295,7 @@
       "url": "https://www.klinikschuetzen.ch/ueber-uns/arbeiten-in-der-klinik#job-2E34LVQ9",
       "source": "Klinik Schützen Rheinfelden Dedicated Parser (HTML in-page anchors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:40:38.194Z",
+      "crawledAt": "2026-12-23T23:01:31.025Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -326,10 +326,15 @@
           "assistenzarztinnen-assistenzarzte-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-2"
         ],
         "en": [
-          "assistenzarztinnen-assistenzarzte-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium"
+          "assistenzarztinnen-assistenzarzte-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium",
+          "assistenzarztinnen-assistenzarzte-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-2"
         ],
         "fr": [
-          "assistenzarztinnen-assistenzarzte-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium"
+          "assistenzarztinnen-assistenzarzte-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium",
+          "assistenzarztinnen-assistenzarzte-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-2"
+        ],
+        "de": [
+          "assistenzarztinnen-assistenzarzte-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-2"
         ]
       },
       "firstSeenAt": "2026-10-28T09:14:49.188Z",
@@ -348,7 +353,7 @@
       },
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T14:40:38.194Z",
+      "validThrough": "2027-01-26T23:01:31.025Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -382,7 +387,7 @@
       "url": "https://www.klinikschuetzen.ch/ueber-uns/arbeiten-in-der-klinik#job-79Z21YVW",
       "source": "Klinik Schützen Rheinfelden Dedicated Parser (HTML in-page anchors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:40:38.193Z",
+      "crawledAt": "2026-12-23T23:01:31.025Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -413,13 +418,15 @@
           "assistenzarztinnen-assistenzarzte-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium"
         ],
         "en": [
-          "assistenzarztinnen-assistenzarzte-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-2"
+          "assistenzarztinnen-assistenzarzte-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-2",
+          "assistenzarztinnen-assistenzarzte-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium"
         ],
         "de": [
           "assistenzarztinnen-assistenzarzte-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-2"
         ],
         "fr": [
-          "assistenzarztinnen-assistenzarzte-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-2"
+          "assistenzarztinnen-assistenzarzte-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium-2",
+          "assistenzarztinnen-assistenzarzte-fur-psychiatrie-und-psychotherapie-60-100-ambulatorium"
         ]
       },
       "firstSeenAt": "2026-11-26T21:15:26.486Z",
@@ -438,7 +445,7 @@
       },
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T14:40:38.193Z",
+      "validThrough": "2027-02-24T23:01:31.025Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -473,7 +480,7 @@
       "url": "https://www.klinikschuetzen.ch/ueber-uns/arbeiten-in-der-klinik#job-ZD453799",
       "source": "Klinik Schützen Rheinfelden Dedicated Parser (HTML in-page anchors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:40:38.192Z",
+      "crawledAt": "2026-12-23T23:01:31.024Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -522,7 +529,7 @@
       },
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-26T14:40:38.192Z",
+      "validThrough": "2027-02-25T23:01:31.024Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -557,7 +564,7 @@
       "url": "https://www.klinikschuetzen.ch/ueber-uns/arbeiten-in-der-klinik#job-6HFZK2A2",
       "source": "Klinik Schützen Rheinfelden Dedicated Parser (HTML in-page anchors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:40:38.190Z",
+      "crawledAt": "2026-12-23T23:01:31.023Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -608,7 +615,7 @@
       },
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T14:40:38.190Z",
+      "validThrough": "2027-03-02T23:01:31.023Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -643,7 +650,7 @@
       "url": "https://www.klinikschuetzen.ch/ueber-uns/arbeiten-in-der-klinik#job-M3C0TH7R",
       "source": "Klinik Schützen Rheinfelden Dedicated Parser (HTML in-page anchors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:40:38.188Z",
+      "crawledAt": "2026-12-23T23:01:31.022Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -699,16 +706,16 @@
       },
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T14:40:38.188Z",
+      "validThrough": "2027-03-02T23:01:31.022Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "klinik-schuetzen-5976b9ae60a9",
-      "slug": "dipl-pflegefachfrau-pflegefachmann-hf-fh-klinik-schuetzen-rheinfelden",
+      "slug": "dipl-infermiera-infermiera-specialista-hf-fh-klinik-schutzen-rheinfelden-rheinfelden",
       "slugByLocale": {
-        "de": "dipl-pflegefachfrau-pflegefachmann-hf-fh-klinik-schuetzen-rheinfelden",
-        "it": "dipl-pflegefachfrau-pflegefachmann-hf-fh-klinik-schuetzen-rheinfelden",
+        "it": "dipl-infermiera-infermiera-specialista-hf-fh-klinik-schutzen-rheinfelden-rheinfelden",
         "en": "dipl-pflegefachfrau-pflegefachmann-hf-fh-klinik-schuetzen-rheinfelden",
+        "de": "dipl-pflegefachfrau-pflegefachmann-hf-fh-klinik-schuetzen-rheinfelden",
         "fr": "dipl-pflegefachfrau-pflegefachmann-hf-fh-klinik-schuetzen-rheinfelden"
       },
       "company": "Klinik Schützen Rheinfelden",
@@ -733,7 +740,7 @@
       "url": "https://www.klinikschuetzen.ch/ueber-uns/arbeiten-in-der-klinik#job-QT3WL84C",
       "source": "Klinik Schützen Rheinfelden Dedicated Parser (HTML in-page anchors)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:40:38.185Z",
+      "crawledAt": "2026-12-23T23:01:31.020Z",
       "addressLocality": "Rheinfelden",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -751,9 +758,7 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://www.klinikschuetzen.ch/ueber-uns/arbeiten-in-der-klinik#job-QT3WL84C",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
       "salaryMin": 88000,
       "salaryMax": 123000,
       "salarySource": "estimated",
@@ -769,9 +774,18 @@
       },
       "streetAddress": "Rheinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T14:40:38.185Z",
+      "validThrough": "2027-03-23T23:01:31.020Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T14:40:38.185Z"
+      "firstSeenAt": "2026-12-23T14:40:38.185Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachfrau-pflegefachmann-hf-fh-klinik-schuetzen-rheinfelden"
+        ]
+      },
+      "needsRetranslation": false,
+      "previousSlugs": [
+        "dipl-pflegefachfrau-pflegefachmann-hf-fh-klinik-schuetzen-rheinfelden"
+      ]
     }
   ]
 }

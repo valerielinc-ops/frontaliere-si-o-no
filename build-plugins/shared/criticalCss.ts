@@ -407,7 +407,13 @@ export const SEO_STATIC_HERO_RESERVE_CSS =
  */
 export const ROOT_HEADER_RESERVE_CSS =
   '.ft-hdr-reserve{height:56px}' +
-  '@media(min-width:768px){.ft-hdr-reserve{height:80px}}';
+  '@media(min-width:768px){.ft-hdr-reserve{height:80px}}' +
+  // The pages served with their content inside #root have no spacer: the header
+  // pushed the text down 56 px (CLS 0.2 when the copy is moved, not remounted).
+  // React's own <main> is never a direct child of #root.
+  '#root:has(>main#main-content:first-child){padding-top:56px}' +
+  '#root>main#main-content:first-child{margin-inline:auto}' +
+  '@media(min-width:768px){#root:has(>main#main-content:first-child){padding-top:80px}}';
 
 /**
  * Search-index hub layout, mirrored from the ASYNC `seo-static.css` into this

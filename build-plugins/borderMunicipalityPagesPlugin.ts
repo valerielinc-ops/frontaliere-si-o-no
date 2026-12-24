@@ -305,7 +305,7 @@ const COPY = {
     scenario2: '...lavorassi a Lugano o Mendrisio?',
     scenario3: '...volessi ottimizzare tasse e affitto?',
     customsTitle: 'Dogana più vicina',
-    currentWait: 'Snapshot attuale',
+    currentWait: 'Attesa all’ultima rilevazione',
     morning: 'Mattina',
     evening: 'Sera',
     hours: 'Orari',
@@ -374,7 +374,7 @@ const COPY = {
     scenario2: '...you worked in Lugano or Mendrisio?',
     scenario3: '...you wanted to balance tax and rent?',
     customsTitle: 'Nearest border crossing',
-    currentWait: 'Current snapshot',
+    currentWait: 'Wait at the last reading',
     morning: 'Morning',
     evening: 'Evening',
     hours: 'Hours',
@@ -443,7 +443,7 @@ const COPY = {
     scenario2: '...du in Lugano oder Mendrisio arbeitest?',
     scenario3: '...du Steuern und Miete ausbalancieren willst?',
     customsTitle: 'Nächster Grenzübergang',
-    currentWait: 'Aktuelle Momentaufnahme',
+    currentWait: 'Wartezeit bei der letzten Messung',
     morning: 'Morgen',
     evening: 'Abend',
     hours: 'Öffnung',
@@ -512,7 +512,7 @@ const COPY = {
     scenario2: '...vous travailliez à Lugano ou Mendrisio?',
     scenario3: '...vous vouliez équilibrer impôts et loyer?',
     customsTitle: 'Douane la plus proche',
-    currentWait: 'Instantané actuel',
+    currentWait: 'Attente au dernier relevé',
     morning: 'Matin',
     evening: 'Soir',
     hours: 'Horaires',
@@ -1194,7 +1194,7 @@ export function renderPage(params: {
         <h2 class="text-xl font-bold text-heading">${esc(copy.customsTitle)}</h2>
         <div class="mt-4 rounded-md border ${trafficTone(crossing.trafficLevel)} p-4">
           <p class="text-lg font-bold">${esc(crossing.name)}</p>
-          <p class="mt-1 text-sm">${esc(copy.currentWait)}: <strong>${esc(liveWait)}</strong></p>
+          ${hasLiveWait ? `<p class="mt-1 text-sm">${esc(copy.currentWait)}: <strong>${esc(liveWait)}</strong></p>` : ''}
         </div>
         <dl class="mt-4 grid grid-cols-2 gap-3 text-sm">
           <div><dt class="font-medium text-subtle">${esc(copy.morning)}</dt><dd class="text-heading">${esc(typicalWaitLabel(crossing.avgWaitMorning, locale))}</dd></div>

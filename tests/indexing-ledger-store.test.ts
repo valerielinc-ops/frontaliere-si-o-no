@@ -11,12 +11,14 @@ import { generateKeyPairSync, randomBytes } from 'node:crypto';
 import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { gzipSync } from 'node:zlib';
 import {
   CHUNK_BYTES,
   CHUNK_DOC_PREFIX,
   LEDGER_DOC,
   MAX_CHUNKS,
   MAX_COMMIT_REQUEST_BYTES,
+  SIZE_WARNING_BYTES,
   assertCommitFits,
   buildCommitWrites,
   commitRequestBytes,
@@ -25,6 +27,7 @@ import {
   encodeLedger,
   receiptPath,
   runCli,
+  sha256Hex,
 } from '../scripts/lib/indexing-ledger-store.mjs';
 
 const PROJECT = 'test-project';
@@ -56,17 +59,39 @@ describe('encode/decode', () => {
   });
 });
 
-/** A ledger whose gzip needs `chunks` chunks: random bytes do not compress. */
+/** A ledger that, compressed, needs `chunks` chunks: random bytes do not compress. */
 function incompressibleLedger(chunks: number) {
-  // base64 of random bytes gzips to ~76% of its length.
+  // base64 of random bytes compresses to ~76% of its length.
   const pad = randomBytes(Math.ceil((chunks - 0.5) * CHUNK_BYTES)).toString('base64');
   return JSON.stringify({ version: 1, createdAt: '2026-11-01', days: {}, urls: {}, notifications: {}, pad });
 }
 
+/**
+ * The production shape that filled the store: the four locale pages of a job
+ * share most of their slug but are listed far apart (one sitemap per locale).
+ */
+function localizedLedger(jobs: number) {
+  const slugs = Array.from({ length: jobs }, () => randomBytes(24).toString('hex'));
+  const urls: Record<string, object> = {};
+  for (const prefix of ['cerca-lavoro-ticino', 'en/find-jobs-ticino', 'de/jobs-im-tessin', 'fr/trouver-emploi-tessin']) {
+    for (const slug of slugs) urls[`https://frontaliereticino.ch/${prefix}/${slug}/`] = { f: '2026-12-01', m: '2026-12-01' };
+  }
+  return JSON.stringify({ version: 1, createdAt: '2026-11-10', days: {}, urls, notifications: {} });
+}
+
+describe('compressed size', () => {
+  it('stores the slug shared by the locale pages of a job once, not four times', () => {
+    const json = localizedLedger(10_000);
+    const { packedBytes } = encodeLedger(json);
+    // gzip's 32 KB window cannot see the same slug in another locale's block.
+    expect(packedBytes).toBeLessThan(gzipSync(json, { level: 9 }).length / 2);
+  });
+});
+
 describe('Firestore commit size limit (10 MiB per request)', () => {
   it('a commit with the maximum number of full chunks fits the request limit', () => {
     const full = randomBytes(CHUNK_BYTES).toString('base64');
-    const encoded = { chunks: Array.from({ length: MAX_CHUNKS }, () => full), sha256: 'a'.repeat(64), rawBytes: 1, gzBytes: 1 };
+    const encoded = { chunks: Array.from({ length: MAX_CHUNKS }, () => full), sha256: 'a'.repeat(64), rawBytes: 1, packedBytes: 1 };
     const writes = buildCommitWrites({
       projectId: PROJECT, encoded, previousChunks: MAX_CHUNKS, precondition: { exists: false }, writer: 'w', urlCount: 1,
     });
@@ -77,7 +102,7 @@ describe('Firestore commit size limit (10 MiB per request)', () => {
 
   it('12 chunks (over 10 MiB once base64 + JSON) are refused by the size guard', () => {
     const full = randomBytes(CHUNK_BYTES).toString('base64');
-    const encoded = { chunks: Array.from({ length: 12 }, () => full), sha256: 'a'.repeat(64), rawBytes: 1, gzBytes: 1 };
+    const encoded = { chunks: Array.from({ length: 12 }, () => full), sha256: 'a'.repeat(64), rawBytes: 1, packedBytes: 1 };
     const writes = buildCommitWrites({
       projectId: PROJECT, encoded, previousChunks: 0, precondition: { exists: false }, writer: 'w', urlCount: 1,
     });
@@ -183,6 +208,39 @@ describe('pull / push CLI against Firestore', () => {
     rmSync(receiptPath(ledgerPath()));
     expect(await runCli(['pull', '--ledger', ledgerPath()], env)).toBe(0);
     expect(readFileSync(ledgerPath(), 'utf8')).toBe(ledger);
+  });
+
+  it('reads the gzip ledger stored before brotli and replaces it on the next push', async () => {
+    const old = bigLedger(40_000);
+    const gz = gzipSync(old, { level: 9 });
+    const fields = {
+      chunks: { integerValue: '1' }, sha256: { stringValue: sha256Hex(Buffer.from(old)) },
+      rawBytes: { integerValue: String(old.length) }, gzBytes: { integerValue: String(gz.length) },
+    };
+    google.docs.set(LEDGER_DOC, { fields, updateTime: 't0' });
+    google.docs.set(`${CHUNK_DOC_PREFIX}0`, { fields: { data: { bytesValue: gz.toString('base64') } }, updateTime: 't0' });
+
+    expect(await runCli(['pull', '--ledger', ledgerPath()], env)).toBe(0);
+    expect(readFileSync(ledgerPath(), 'utf8')).toBe(old);
+
+    const next = bigLedger(40_001);
+    writeFileSync(ledgerPath(), next);
+    expect(await runCli(['push', '--ledger', ledgerPath()], env)).toBe(0);
+    expect(google.docs.get(LEDGER_DOC)!.fields.encoding).toEqual({ stringValue: 'br' });
+    await runCli(['pull', '--ledger', ledgerPath()], env);
+    expect(readFileSync(ledgerPath(), 'utf8')).toBe(next);
+  });
+
+  it.each([
+    { chunks: 7, warned: false },
+    { chunks: 9, warned: true },
+  ])('a push of $chunks chunks is accepted, with a size warning: $warned', async ({ chunks, warned }) => {
+    await runCli(['pull', '--ledger', ledgerPath()], env);
+    writeFileSync(ledgerPath(), incompressibleLedger(chunks));
+    expect(await runCli(['push', '--ledger', ledgerPath()], env)).toBe(0);
+    expect(SIZE_WARNING_BYTES).toBeLessThan(MAX_CHUNKS * CHUNK_BYTES);
+    const logged = (console.log as unknown as { mock: { calls: unknown[][] } }).mock.calls.flat().join('\n');
+    expect(logged.includes('::warning title=Indexing API ledger::')).toBe(warned);
   });
 
   it('refuses to push without the receipt of a pull, before any network call', async () => {
