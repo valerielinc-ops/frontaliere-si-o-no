@@ -160,7 +160,8 @@ describe('condizioni che un frontaliere deve leggere nelle quattro lingue', () =
 
   it.each(LOCALES)('la franchigia vale solo con il rientro quotidiano, in %s', locale => {
     const html = render(locale, '', NewFrontierTaxSimHub);
-    const answer = html.split(/<[^>]+>/).find(text => text.includes('25/E'));
+    // La 25/E e' citata anche per il credito d'imposta (art. 165): qui serve la risposta sulla franchigia.
+    const answer = html.split(/<[^>]+>/).find(text => text.includes('25/E') && !text.includes('165'));
     expect(answer).toContain(DAILY[locale]);
     expect(html).toContain(MONTHLY_RATE[locale]);
   });
