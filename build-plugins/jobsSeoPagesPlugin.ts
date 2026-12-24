@@ -16139,6 +16139,9 @@ ${staticAnalyticsHtml}
   const canton = resolveCantonFromSection(locale as CantonLocale, section);
   return canton !== null && canton !== AGGREGATE_KEY;
  };
+ // The sweep reads a disk record once per alias, and the aliases of one record
+ // are scattered: keep the last parsed ones, within a budget of JSON bytes.
+ archiveOverflow.keepParsed(intFromEnv('EXPIRED_SWEEP_PARSED_BYTES', 8_000_000));
  expiredSweepTiming = newExpiredSweepTiming();
  expiredSweepClock = new ExpiredSweepClock();
  const sweepStartCounters = expiredSweepTiming;
@@ -17456,6 +17459,7 @@ ${staticAnalyticsHtml}
   pendingRecords: expiredSweepRouteClaims.pendingRecords,
  };
  expiredSweepRouteClaims.clear();
+ archiveOverflow.keepParsed(0);
  console.log(`\x1b[36m[jobs-seo-pages]\x1b[0m Expired sweep route claims: ${JSON.stringify(expiredSweepClaimStats)}`);
 
  // Release the final partial chunk before the retained-set checkpoint. The
