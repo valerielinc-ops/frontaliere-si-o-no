@@ -34942,7 +34942,7 @@ const RAW_ARTICLES_CHUNK_13: Article[] = [
  id: 'telelavoro-frontalieri-2026',
  category: 'novita',
  date: '2026-08-11T20:47:51.754Z',
- updatedAt: '2026-11-08',
+ updatedAt: '2026-12-24',
  image: '/images/blog/telelavoro-frontalieri-2026.webp',
  hasCalculator: true,
  authorSlug: 'redazione',
