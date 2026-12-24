@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "groupCount": 25,
-  "crawlerCount": 775,
+  "crawlerCount": 777,
   "groups": {
     "10": [
       "atec-personal",
@@ -398,6 +398,7 @@
       "bps-suisse",
       "cambiavalute",
       "clinique-le-noirmont",
+      "coople-com",
       "dormakaba",
       "flury-stiftung",
       "galderma",
@@ -433,6 +434,7 @@
       "ariston-group",
       "bachtelen",
       "bossard",
+      "chrampfcheibe-ch-2",
       "clinica-holistica-engiadina",
       "corner-banca",
       "dekra-arbeit-ch",
@@ -960,6 +962,7 @@
     "cham-swiss-properties": "data/jobs/by-crawler/cham-swiss-properties.json",
     "chicco-doro": "data/jobs/by-crawler/chicco-doro.json",
     "chopard": "data/jobs/by-crawler/chopard.json",
+    "chrampfcheibe-ch-2": "data/jobs/by-crawler/chrampfcheibe-ch-2.json",
     "christinavassalli": "data/jobs/by-crawler/christinavassalli.json",
     "cippatrasporti": "data/jobs/by-crawler/cippatrasporti.json",
     "citta-di-bellinzona": "data/jobs/by-crawler/citta-di-bellinzona.json",
@@ -997,6 +1000,7 @@
     "convit-holding": "data/jobs/by-crawler/convit-holding.json",
     "coop-ticino": "data/jobs/by-crawler/coop-ticino.json",
     "coopers": "data/jobs/by-crawler/coopers.json",
+    "coople-com": "data/jobs/by-crawler/coople-com.json",
     "cordenpharma": "data/jobs/by-crawler/cordenpharma.json",
     "corealis-consulting-ag": "data/jobs/by-crawler/corealis-consulting-ag.json",
     "corner-banca": "data/jobs/by-crawler/corner-banca.json",
@@ -1606,5 +1610,5 @@
     "zurich-insurance-sede-ticino": "data/jobs/by-crawler/zurich-insurance-sede-ticino.json",
     "zurzach-care": "data/jobs/by-crawler/zurzach-care.json"
   },
-  "digest": "sha256:7dd40bad996e81c2ff11881898d7dfefd7071814ceadcf3d5cb98576dbb5c714"
+  "digest": "sha256:7f2dde08149672f88cd19449d46b92cc05c904e1579a3c3da4468d305bd4bfaf"
 }

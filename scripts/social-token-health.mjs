@@ -15,8 +15,10 @@ const STATES = new Set(['ok', 'missing-config', 'expiry-unknown', 'invalid', 'ex
 const DAY_MS = 86_400_000;
 
 async function facebook(env, now, fetchImpl) {
-  const { FB_PAGE_ACCESS_TOKEN: token, FB_PAGE_ID: page, SOCIAL_TOKEN_HEALTH_FACEBOOK_DEBUG_TOKEN: debug } = env;
-  if (!token || !page || !debug) return 'missing-config';
+  const { FB_PAGE_ACCESS_TOKEN: token, FB_PAGE_ID: page } = env;
+  if (!token || !page) return 'missing-config';
+  // A Page token may inspect itself (verified on Graph 2026-12-24); the dedicated secret stays optional.
+  const debug = env.SOCIAL_TOKEN_HEALTH_FACEBOOK_DEBUG_TOKEN || token;
   const url = new URL(GRAPH_API + '/debug_token');
   url.searchParams.set('input_token', token);
   const { data } = await apiJson(fetchImpl, 'Verifica Facebook', url, { headers: { Authorization: 'Bearer ' + debug } });

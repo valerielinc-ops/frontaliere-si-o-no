@@ -6,13 +6,13 @@
  * `audit:max-bfs-depth`'s MAX_DEPTH=4 (epic #4301/#4488). This plugin links
  * them from pages that already exist, after every producer has flushed:
  *
- *   1. each city hub `/cerca-lavoro-{canton}/{city}/` → up to 12 professions of
- *      that city, by openings;
+ *   1. each city hub `/cerca-lavoro-{canton}/{city}/` → every profession of that
+ *      city with a page, by openings;
  *   2. each full canton page of a profession (and each Ticino landing) → up to
  *      12 municipalities of the canton with that profession's page;
  *   3. the HTML sitemap page of each locale (in the main navigation) → the hubs
- *      of the municipalities that have a page, plus a direct link to every pair
- *      its hub does not link.
+ *      of the municipalities that have a page, plus direct links to the pairs
+ *      of a municipality whose hub is not in the build.
  *
  * Idempotent through one marker per block, see `shared/injectAfterMain.ts`.
  */
@@ -23,7 +23,6 @@ import type { Plugin } from 'vite';
 import {
   PROFESSION_LOCALES,
   buildProfessionLandingPath,
-  type AnyProfessionId,
   type ProfessionId,
   type ProfessionLocale,
 } from './professionLandingsData';
@@ -35,6 +34,7 @@ import {
   getProfessionCityPages,
   type ProfessionCityPageRef,
 } from './professionCityData';
+import { isCityOnlyProfessionId, type ProfessionCityId } from './professionCityRoles';
 import { buildProfessionCantonPath, isProfessionCantonPath } from './professionCantonData';
 import { professionCityHubPath } from './professionCityLandings';
 import { fitPlacePrepositions, professionCityName, professionCityRoleInSentence, professionCityRoleName } from './professionCityNames';
@@ -54,7 +54,7 @@ import { SITE_MAP_PAGE_DIR as SITEMAP_PAGE_DIR } from './shared/siteMapPageDir';
 const MARKER = 'data-profession-cities-links';
 const HUB_MARKER = 'data-profession-city-hub-links';
 const TOWNS_MARKER = 'data-profession-city-towns';
-/** Professions on a city hub, municipalities on a canton page. */
+/** Municipalities on a canton page; a city hub lists all its professions. */
 export const MAX_BLOCK_LINKS = 12;
 
 const BLOCK_COPY: Record<ProfessionLocale, {
@@ -241,18 +241,17 @@ export function professionCityLinksPlugin(rootDir: string): Plugin {
           const def = getProfessionCityDef(cityKey)!;
           const city = professionCityName(locale, cityKey, def.display);
           const hubPath = professionCityHubPath(locale, def);
-          const top = links.slice(0, MAX_BLOCK_LINKS);
-          if (patchPage(distDir, hubPath, renderCompactBlock(HUB_MARKER, fitPlacePrepositions(locale, copy.hubHeading(city), city), top), HUB_MARKER, failures)) {
+          if (patchPage(distDir, hubPath, renderCompactBlock(HUB_MARKER, fitPlacePrepositions(locale, copy.hubHeading(city), city), links), HUB_MARKER, failures)) {
             hubs++;
             hubLinks.push({ href: hubPath, label: city });
-            direct.push(...links.slice(MAX_BLOCK_LINKS).map((l) => l.href));
           } else {
             direct.push(...links.map((l) => l.href));
           }
         }
 
         for (const [key, links] of byCantonProfession) {
-          const [canton, id] = key.split(' ') as [string, AnyProfessionId];
+          const [canton, id] = key.split(' ') as [string, ProfessionCityId];
+          if (isCityOnlyProfessionId(id)) continue; // no canton page
           // Ticino has its own landings, for the 24 first professions only.
           const target = canton !== 'TI'
             ? buildProfessionCantonPath(locale, canton, id)

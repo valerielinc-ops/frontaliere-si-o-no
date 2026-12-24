@@ -56,6 +56,12 @@ const INVENTORY: Record<string, ReadonlyArray<{ html: RegExp; why: string }>> = 
   'components/community/SalaryPercentileCard.tsx': [
     { html: /^inlineScriptJson\(structuredData\)$/, why: 'JSON-LD dei percentili osservati serializzato per lo script inline' },
   ],
+  'components/calculator/FiscalExamplesSection.tsx': [
+    { html: /^renderFiscalExamplesTable\(locale\)$/, why: 'tabella di prima parte dal motore fiscale, testi con escape in build-plugins/shared/fiscalExamplesTable.ts' },
+  ],
+  'components/shared/ComparisonBlocks.tsx': [
+    { html: /^blocks\.join\(''\)$/, why: 'HTML di prima parte da build-plugins/comparisons, lo stesso della pagina servita, senza dati dell’utente' },
+  ],
   'components/guide/TrafficAlerts.tsx': [
     { html: /^t\('/, why: 'stringhe i18n di prima parte' },
   ],

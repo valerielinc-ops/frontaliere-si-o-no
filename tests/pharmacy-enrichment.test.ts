@@ -296,6 +296,49 @@ describe('pharmacy enrichment', () => {
   });
 
   it.each([
+    { name: 'first-party phone on its own row', expected: true },
+    { name: 'mixed contact labels on the same row', separator: ' ', expected: false },
+    { name: 'municipal footer telephone', sourceType: 'official', expected: false },
+    { name: 'another telephone elsewhere', extra: '<footer><a href="tel:0000000003">Altro</a></footer>', expected: false },
+    { name: 'conflicting accessible label', attributes: 'aria-label="Mobile"', expected: false },
+    { name: 'matching accessible label in an ambiguous paragraph', attributes: 'aria-label="Telefono"', expected: false },
+    { name: 'same pharmacy name with another civic number', address: 'Via degli Esempi 88', expected: false },
+    { name: 'page unavailable', unavailable: true, expected: false },
+  ])('limits the separate-row phone fallback to a $name', async ({
+    expected, separator = '<br>\n', sourceType = 'pharmacy', extra = '', attributes = '',
+    address = 'Via degli Esempi 8', unavailable = false,
+  }) => {
+    const branch = {
+      ...pharmacy, id: 'synthetic-phone-branch', name: 'Farmacia Esempio',
+      city: 'Esempi', address: 'Via degli Esempi 8', postalCode: '00000', phone: undefined,
+    };
+    const source = {
+      id: 'synthetic-phone-branch', pharmacyId: branch.id, url: 'https://pharmacy.example/',
+      label: 'Sede sintetica', kind: 'html', sourceType, fields: ['phone'], status: 'active',
+    };
+    const result = await enrichPharmacyRecords([branch], localConfig({ sources: [source] }), {
+      checkedAt,
+      fetchDocument: async () => {
+        if (unavailable) throw new Error('HTTP 404');
+        return '<h1>Farmacia Esempio</h1><div>' + address + ', 00000 Esempi</div>'
+          + '<p>Contatti<br>\ntel <a href="tel:0000000001" ' + attributes + '>0000000001</a>'
+          + separator + 'WhatsApp <a href="https://wa.me/0000000002">0000000002</a></p>' + extra
+          + '<section><h2>Festivi</h2><p>25 dicembre: chiuso</p><p>Turni di guardia</p></section>';
+      },
+    });
+    const record = result.records[branch.id];
+    if (expected) {
+      expect(record.phone).toBe('0000000001');
+      expect(record.fieldSources).toEqual({ phone: { url: source.url, sourceType, checkedAt } });
+    } else {
+      expect(record).not.toHaveProperty('phone');
+      expect(record).not.toHaveProperty('fieldSources');
+    }
+    expect(record).not.toHaveProperty('openingHours');
+    expect(record).not.toHaveProperty('duty');
+  });
+
+  it.each([
     { primaryLabel: 'Telefono', secondaryLabel: 'Cellulare' },
     { primaryLabel: 'Telefon', secondaryLabel: 'Mobil' },
     { primaryLabel: 'Téléphone', secondaryLabel: 'Portable' },

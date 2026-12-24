@@ -750,9 +750,9 @@ export function applyTicinoMunicipalMultiplier(
  *
  * THRESHOLD/MAX_MONTHLY per Circolare INPS n.4 del 28/1/2026 (rivalutati
  * annualmente — verificare i valori correnti al momento dell'implementazione).
- * MIN_WEEKS_REQUIRED innalzato da 13 a 18 settimane dalla Legge di Bilancio
- * 2026 (requisito minimo di contribuzione nel quadriennio per aver diritto
- * alla NASpI).
+ * MIN_WEEKS_REQUIRED: 13 settimane nei quattro anni precedenti (D.Lgs. 22/2015
+ * art. 3 e scheda INPS sulla NASpI aggiornata al 2.2.2026). Il valore 18 usato
+ * qui in precedenza non ha riscontro in quella scheda.
  */
 export const NASPI_2026 = {
   THRESHOLD: NASPI_AMOUNTS_BY_YEAR[2026].referenceWageEUR, // € — soglia retribuzione mensile
@@ -764,7 +764,7 @@ export const NASPI_2026 = {
   DECALAGE_START_SENIOR: 8, // dall'8° mese (≥ 55 anni)
   MAX_DURATION_MONTHS: 24,
   WEEKS_PER_MONTH: 4.33,
-  MIN_WEEKS_REQUIRED: 18, // requisito minimo di contribuzione nel quadriennio (Legge di Bilancio 2026)
+  MIN_WEEKS_REQUIRED: 13, // requisito minimo di contribuzione nel quadriennio
 };
 
 export interface NaspiMonthRow {
@@ -779,7 +779,7 @@ export interface NaspiResult {
   duration: number;
   rows: NaspiMonthRow[];
   totalGross: number;
-  /** False when net contributed weeks fall below the 18-week minimum requirement (Legge di Bilancio 2026) — no NASpI entitlement at all, distinct from a short-but-nonzero duration. */
+  /** False when net contributed weeks fall below the 13-week minimum requirement — no NASpI entitlement at all, distinct from a short-but-nonzero duration. */
   eligible: boolean;
 }
 
@@ -812,7 +812,7 @@ export function calculateNaspi(
 
   // Duration: half the weeks contributed in last 4 years (net of weeks already
   // indemnified by a prior NASpI in the same quadriennio), capped at 24 months.
-  // Below the 18-week minimum requirement there is no entitlement at all.
+  // Below the 13-week minimum requirement there is no entitlement at all.
   const weeksContributed = Math.round(monthsWorked * WEEKS_PER_MONTH);
   const weeksAlreadyIndemnified = Math.round(monthsAlreadyIndemnifiedInQuadriennio * WEEKS_PER_MONTH);
   const netWeeksContributed = Math.max(0, weeksContributed - weeksAlreadyIndemnified);

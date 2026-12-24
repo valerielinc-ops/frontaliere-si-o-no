@@ -4,7 +4,8 @@
  * DE `/de/arbeit-lugano-pflegefachperson/`, FR `/fr/travail-lugano-infirmier/`).
  *
  * The family covers every Swiss municipality (data/swiss-municipality-map.json)
- * × the professions of the canton family. Never import this module from code
+ * × the professions of the canton family and the city-only ones
+ * (professionCityRoles.ts). Never import this module from code
  * that reaches the browser: the router recognises the addresses by their shape
  * (scripts/lib/professionCityShape.mjs), and only the build knows the cities.
  *
@@ -18,16 +19,16 @@ import municipalityFile from '../data/swiss-municipality-map.json';
 import {
   ALL_CANTON_PROFESSION_IDS,
   PROFESSION_LOCALE_PREFIX,
-  professionRoleKeywordAny,
   type AnyProfessionId,
   type ProfessionLocale,
 } from './professionLandingsData';
+import { ALL_PROFESSION_CITY_IDS, professionCityRoleSlug, type ProfessionCityId } from './professionCityRoles';
 import { normalizeCitySlug, resolveCantonCityHub } from './shared/cantonCities';
 import { resolveCantonGroup, TI_LEGACY_CITY_HUB_SLUGS } from './shared/cantonSection';
 import { matchProfessionCityShape } from '../scripts/lib/professionCityShape.mjs';
 
-/** Professions a city page exists for: the same set as the canton family. */
-export const PROFESSION_CITY_IDS: readonly AnyProfessionId[] = ALL_CANTON_PROFESSION_IDS;
+/** Professions a city page exists for: the canton family's and the city-only ones. */
+export const PROFESSION_CITY_IDS: readonly ProfessionCityId[] = ALL_PROFESSION_CITY_IDS;
 
 export interface ProfessionCityDef {
   /** URL city segment and aggregation key (locale-independent), e.g. 'zurich', 'wil-sg'. */
@@ -132,9 +133,9 @@ export const PROFESSION_CITY_AREA_WORD: Record<ProfessionLocale, string> = {
 export function buildProfessionCityPath(
   locale: ProfessionLocale,
   cityKey: string,
-  id: AnyProfessionId,
+  id: ProfessionCityId,
 ): string {
-  const role = professionRoleKeywordAny(locale, id);
+  const role = professionCityRoleSlug(locale, id);
   return `${PROFESSION_LOCALE_PREFIX[locale]}/${PROFESSION_CITY_AREA_WORD[locale]}-${cityKey}-${role}/`
     .replace(/\/{2,}/g, '/');
 }
@@ -142,7 +143,7 @@ export function buildProfessionCityPath(
 export interface ProfessionCityPath {
   locale: ProfessionLocale;
   cityKey: string;
-  id: AnyProfessionId;
+  id: ProfessionCityId;
   path: string;
 }
 
@@ -150,7 +151,7 @@ export interface ProfessionCityPath {
 export function parseProfessionCityPath(urlPath: string): ProfessionCityPath | null {
   const match = matchProfessionCityShape(urlPath);
   if (!match || !DEF_BY_KEY.has(match.citySlug)) return null;
-  const id = ALL_CANTON_PROFESSION_IDS.find((other) => professionRoleKeywordAny(match.locale, other) === match.role);
+  const id = PROFESSION_CITY_IDS.find((other) => professionCityRoleSlug(match.locale, other) === match.role);
   if (!id) return null;
   return { locale: match.locale, cityKey: match.citySlug, id, path: buildProfessionCityPath(match.locale, match.citySlug, id) };
 }
@@ -163,7 +164,7 @@ let writtenPaths: ReadonlySet<string> = new Set();
 
 export interface ProfessionCityPageRef {
   readonly cityKey: string;
-  readonly id: AnyProfessionId;
+  readonly id: ProfessionCityId;
   /** Openings the page lists. */
   readonly count: number;
 }
