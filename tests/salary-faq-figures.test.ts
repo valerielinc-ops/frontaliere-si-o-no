@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 
 import { SECTION_EDITORIAL } from '@/build-plugins/editorialContent';
+import { regionWageSentence } from '@/build-plugins/shared/lseSentences';
 import { LSE_WAGES } from '@/build-plugins/shared/lseWages.generated';
 import { getTicinoTaxRate } from '@/services/calculationService';
 import { FAQ_TRANSLATIONS } from '@/services/seo/faq-translations';
@@ -112,5 +113,21 @@ describe('FAQ sugli stipendi: le cifre sono quelle della rilevazione UST', () =>
     for (const file of ['services/seo/seo-pages.ts', 'services/seo/faq-translations.ts', 'build-plugins/editorialContent.ts']) {
       expect(readFileSync(file, 'utf8'), file).not.toMatch(wrong);
     }
+  });
+});
+
+describe('fasce salariali nelle pagine generate', () => {
+  it('nessuna forbice scritta a mano resta nel job board, negli hub e nelle pagine aziendali', () => {
+    const invented = /8\\?'200-9\\?'500|8,200-9,500|60[.,' ]000-72[.,' ]000|4[,']200 (e|and|und|et) CHF 5[,']400|35-45 ?%|15[-–]25 ?% (sulla|over|über|sur)/;
+    for (const file of ['build-plugins/seoHubsPlugin.ts', 'build-plugins/staticPagesPlugin.ts', 'build-plugins/jobsSeoPagesPlugin.ts']) {
+      expect(readFileSync(file, 'utf8'), file).not.toMatch(invented);
+    }
+  });
+
+  it('la pagina di un’azienda cita la regione del suo cantone', () => {
+    expect(regionWageSentence('TI', 'it')).toContain('CHF 5.708 (Ticino)');
+    expect(regionWageSentence('ZH', 'en')).toContain(`CHF ${grouped(LSE_WAGES.regions.zurich.total, 'en')}`);
+    expect(regionWageSentence('BASILEA', 'de')).toContain(`CHF ${grouped(LSE_WAGES.regions.nordwest.total, 'de')}`);
+    expect(regionWageSentence('??', 'fr')).toContain(`CHF ${grouped(LSE_WAGES.regions.switzerland.total, 'fr')} (Suisse)`);
   });
 });
