@@ -11,9 +11,10 @@
 // What this module owns (pure, no I/O, light imports: the SPA router imports
 // the path helpers):
 //   - the membership rule (`expiredSitemapClusterLocales`): exactly the
-//     languages `buildExpiredSitemapClusterEntries` writes a `<loc>` for, so
-//     the archive of a language is, by construction, the sitemap of that
-//     language (the test compares the two outputs);
+//     languages `buildExpiredSitemapClusterEntries` writes a `<loc>` for on the
+//     same input (the test compares the two outputs). The caller then takes the
+//     former addresses of a closed job out of the sitemap only
+//     (`expiredJobAddressLocales`, 2026-12-24): the archive keeps linking them;
 //   - the plan: rows -> groups by canton + expiry month -> pages of at most
 //     250 links, with STABLE urls (a job never changes group; inside a group
 //     the order is oldest expiry first, so a new expiry appends to the last
@@ -83,8 +84,9 @@ const MONTH_KEY_RE = /^\d{4}-(?:0[1-9]|1[0-2])$/u;
 // ── Membership ────────────────────────────────────────────────────────────
 
 /**
- * Languages of ONE expired job that get a `<loc>` in `sitemap-jobs-expired-*`:
- * the locales with a path, still unclaimed by this cluster, that F4 keeps.
+ * Languages of ONE expired job that get an archive row: the locales with a
+ * path, still unclaimed by this cluster, that F4 keeps. The sitemap lists the
+ * same ones minus former addresses (`expiredJobAddressLocales`).
  * Same three conditions, in the same terms, as `buildExpiredSitemapClusterEntries`
  * (`localeAlternateBlock.ts`); tests/expired-archive-index.test.ts asserts the
  * two agree on the same inputs.

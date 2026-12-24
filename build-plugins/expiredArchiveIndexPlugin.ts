@@ -5,8 +5,9 @@
  * URL of every window group that is empty today. Also writes one small sitemap
  * per language, which sitemapAliasPlugin lists in the index of sitemaps.
  *
- * The population is exactly the one `sitemap-jobs-expired-*` lists for that
- * language: jobsSeoPagesPlugin collects the rows where it decides the sitemap
+ * The population is the one `sitemap-jobs-expired-*` lists for that language,
+ * plus the former addresses of closed jobs, which left the sitemap only
+ * (2026-12-24): jobsSeoPagesPlugin collects the rows where it decides the sitemap
  * `<loc>` (same predicate, same Search Console evidence, inside the build of
  * each language) and hands them over through buildSignals. Nothing travels
  * between builds. See build-plugins/shared/expiredArchiveIndex.ts for the plan.
