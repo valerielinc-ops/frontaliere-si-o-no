@@ -72,6 +72,8 @@ export const SITE_ONLY_RC_KEYS = new Set([
   'APPLICATION_INTENT_FINISH_EMAIL_ENABLED',
   'ASSISTED_APPLICATION_OFFERWALL_FALLBACK',
   'KILL_ASSISTED_APPLICATION_REWARDED_AD',
+  // Switch of the /video/ publisher, a site-only workflow.
+  'VIDEO_PAGES_MODE',
 ]);
 
 // ─── RC Param → Env Var Mapping ──────────────────────────────────────────
@@ -522,6 +524,9 @@ export const RC_TO_ENV = {
   // Every explainer video also as a story (off | dry | live, default off): the
   // queue entry and the slot record carry `story: true`. Values < 6 chars.
   SOCIAL_STORY_MODE:                   ['SOCIAL_STORY_MODE'],
+  // /video/ section publisher (off | dry | live, default off), read by
+  // scripts/publish-video-pages.mjs. A plain word, listed in PLAIN_WORD_RC_KEYS.
+  VIDEO_PAGES_MODE:                    ['VIDEO_PAGES_MODE'],
 
   // CODEX_AUTH_JSON lives in Remote Config but is deliberately NOT mapped,
   // the one exception to "every secret in RC is mapped here" (DECISIONS.md
@@ -823,6 +828,7 @@ export const PLAIN_WORD_RC_KEYS = new Set([
   'DECISION_CRAWLER_TASKS',
   'TIKTOK_VIDEO_CREATIVE_MODE',
   'SOCIAL_EXPLAINER_VOICE_PROVIDER',
+  'VIDEO_PAGES_MODE',
   // Rollout words of the job-alert perf switches (`shadow`, `manifest`): masking
   // them would turn every such word in the run's log into `***`.
   'JOB_ALERT_CANDIDATE_INDEX_MODE',
