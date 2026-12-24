@@ -1,7 +1,7 @@
 {
   "crawlerKey": "medartis",
-  "assembledAt": "2026-12-23T13:07:20.960Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T09:22:02.177Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "medartis-c87bb31fd547",
@@ -35,7 +35,7 @@
       "url": "https://careers.medartis.com/job/Inspection-Equipment-Manager/1459759333/",
       "source": "Medartis Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:07:11.586Z",
+      "crawledAt": "2026-12-24T09:21:58.319Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -66,22 +66,22 @@
         ]
       },
       "firstSeenAt": "2026-11-23T21:47:11.840Z",
-      "salaryMin": 99500,
-      "salaryMax": 151000,
+      "salaryMin": 122000,
+      "salaryMax": 179000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99500,
-          "maxValue": 151000,
+          "minValue": 122000,
+          "maxValue": 179000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T13:07:11.586Z",
+      "validThrough": "2027-02-21T09:21:58.319Z",
       "validThroughSource": "last-observed-window"
     }
   ]

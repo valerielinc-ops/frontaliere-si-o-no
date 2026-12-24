@@ -2114,12 +2114,12 @@
     },
     {
       "id": "bls-d0f1122d0f59",
-      "slug": "lokfuhrer-in-cargo-bls-ch",
+      "slug": "macchinista-merci-bls-ag-bern",
       "slugByLocale": {
         "de": "lokfuhrer-in-cargo-bls-ch",
-        "it": "lokfuhrer-in-cargo-bls-ch",
-        "en": "lokfuhrer-in-cargo-bls-ch",
-        "fr": "lokfuhrer-in-cargo-bls-ch"
+        "it": "macchinista-merci-bls-ag-bern",
+        "en": "freight-train-driver-bls-ag-bern",
+        "fr": "conducteur-conductrice-de-train-de-marchandises-bls-ag-bern"
       },
       "company": "BLS AG",
       "companyKey": "bls",
@@ -2196,7 +2196,18 @@
       "addressRegion": "BE",
       "streetAddressSource": "listing-source",
       "validThroughSource": "source",
-      "firstSeenAt": "2026-12-23T22:24:23.646Z"
+      "firstSeenAt": "2026-12-23T22:24:23.646Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "lokfuhrer-in-cargo-bls-ch"
+        ],
+        "en": [
+          "lokfuhrer-in-cargo-bls-ch"
+        ],
+        "fr": [
+          "lokfuhrer-in-cargo-bls-ch"
+        ]
+      }
     },
     {
       "id": "bls-ab5797eae16a",

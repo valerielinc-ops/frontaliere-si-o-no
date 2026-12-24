@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ecam",
-  "assembledAt": "2026-12-23T21:06:25.473Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:05:05.937Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "ecam-590be7c475e5",
@@ -34,7 +34,7 @@
       "url": "https://www.ecam.swiss/wp-content/uploads/2026/01/Concorso-generale-sito-ECAM-2026.pdf",
       "source": "ECAM Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T21:06:13.792Z",
+      "crawledAt": "2026-12-24T09:04:55.617Z",
       "addressLocality": "Mendrisio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -56,7 +56,7 @@
       "postingDateSource": "unknown",
       "firstSeenAt": "2026-09-24T14:54:38.347Z",
       "salaryMin": 49500,
-      "salaryMax": 75000,
+      "salaryMax": 74500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -64,7 +64,7 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 49500,
-          "maxValue": 75000,
+          "maxValue": 74500,
           "unitText": "YEAR"
         }
       },
@@ -124,16 +124,16 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "firstSeenAt": "2026-11-24T09:45:19.361Z",
-      "salaryMin": 70500,
-      "salaryMax": 98500,
+      "salaryMin": 69500,
+      "salaryMax": 99000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 70500,
-          "maxValue": 98500,
+          "minValue": 69500,
+          "maxValue": 99000,
           "unitText": "YEAR"
         }
       },

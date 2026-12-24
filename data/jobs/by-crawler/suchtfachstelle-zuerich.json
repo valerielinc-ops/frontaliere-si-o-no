@@ -1,7 +1,7 @@
 {
   "crawlerKey": "suchtfachstelle-zuerich",
-  "assembledAt": "2026-12-23T13:05:03.008Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T09:21:55.714Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "suchtfachstelle-zuerich-2bdba83adb5a",
@@ -35,7 +35,7 @@
       "url": "https://www.suchtfachstelle.zuerich/stellenausschreibung-fachperson-fuer-psychosoziale-suchtberatung-80",
       "source": "Suchtfachstelle Zürich Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:04:52.823Z",
+      "crawledAt": "2026-12-24T09:21:52.492Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -104,22 +104,22 @@
         ]
       },
       "firstSeenAt": "2026-12-15T10:57:48.190Z",
-      "salaryMin": 63200,
-      "salaryMax": 107600,
+      "salaryMin": 75200,
+      "salaryMax": 130000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 63200,
-          "maxValue": 107600,
+          "minValue": 75200,
+          "maxValue": 130000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T13:04:52.823Z",
+      "validThrough": "2027-03-16T09:21:52.492Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -120,11 +120,11 @@ export const AD_SLOTS = {
  placeholderMinHeight: 400,
  },
  /** Job listing: end-of-list display, the treatment of listend-v1
-  *  (services/jobListEndExperiment.ts). The unit does not exist in the console
-  *  yet: while `slot` is empty the list keeps JOBLIST_END_MULTIPLEX and the
-  *  test enrols nobody. */
+  *  (services/jobListEndExperiment.ts). Dedicated responsive console unit
+  *  `FT_JOBLIST_END_DISPLAY`. With an empty `slot` the list keeps
+  *  JOBLIST_END_MULTIPLEX and the test enrols nobody. */
  JOBLIST_END_DISPLAY: {
- slot: '' as string,
+ slot: '3924505233' as string,
  format: 'auto',
  fullWidthResponsive: true,
  placeholderMinHeight: 336,

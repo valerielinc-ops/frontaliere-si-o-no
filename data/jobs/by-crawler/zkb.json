@@ -384,7 +384,7 @@
       "title": "Product Manager Workplace Client Engineering (m/w/d)",
       "titleByLocale": {
         "it": "Responsabile di prodotto, ingegneria delle postazioni di lavoro (m/f/d)",
-        "en": "Product Manager Workplace Client Engineering",
+        "en": "Product Manager Workplace Client Engineering (m/f/d)",
         "de": "Product Manager Workplace Client Engineering (m/w/d)",
         "fr": "Responsable produit, ingénierie des postes de travail (H/F/D)"
       },
@@ -466,7 +466,8 @@
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-01-22T23:17:51.464Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "retranslationAttempts": 1
     },
     {
       "id": "zkb-d89f1c6e6915",
@@ -706,7 +707,7 @@
       "title": "Solution Architect Workplace Client Engineering (m/w/d)",
       "titleByLocale": {
         "it": "Architetto di soluzioni per l’ingegneria dei client nell’ambiente di lavoro digitale",
-        "en": "Solution Architect, Workplace Client Engineering (m/f/d)",
+        "en": "Solution Architect Workplace Client Engineering (m/f/d)",
         "de": "Solution Architect Workplace Client Engineering (m/w/d)",
         "fr": "Architecte de solutions en ingénierie des postes de travail"
       },
@@ -795,7 +796,8 @@
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-02-03T23:17:50.482Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "retranslationAttempts": 1
     },
     {
       "id": "zkb-ddf88de57042",
@@ -905,7 +907,7 @@
       "title": "Privileged Access Management (PAM) Security Engineer (m/w/d)",
       "titleByLocale": {
         "it": "Ingegnere della sicurezza per la gestione degli accessi privilegiati (PAM)",
-        "en": "Privileged Access Management (PAM) Security Engineer (m/f/d)",
+        "en": "Privileged Access Management (PAM) Security Engineer",
         "de": "Privileged Access Management (PAM) Security Engineer (m/w/d)",
         "fr": "Ingénieur en sécurité de la gestion des accès privilégiés (PAM)"
       },
@@ -1014,7 +1016,8 @@
       "streetAddress": "Bahnhofstrasse 9",
       "streetAddressSource": "curated-company-city",
       "validThrough": "2027-03-15T23:17:49.757Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "retranslationAttempts": 1
     },
     {
       "id": "zkb-c5aceadb028d",
@@ -6217,12 +6220,12 @@
     },
     {
       "id": "zkb-dce53ceb72cd",
-      "slug": "devops-engineer-sap-bw-sap-papm-m-w-d-zkb-zurich",
+      "slug": "devops-ingegnere-sap-bw-m-w-d-zurcher-kantonalbank-zurich",
       "slugByLocale": {
         "de": "devops-engineer-sap-bw-m-w-d-zkb-zurich",
-        "it": "devops-engineer-sap-bw-sap-papm-m-w-d-zkb-zurich",
+        "it": "devops-ingegnere-sap-bw-m-w-d-zurcher-kantonalbank-zurich",
         "en": "devops-engineer-sap-bw-sap-papm-m-w-d-zkb-zurich",
-        "fr": "devops-engineer-sap-bw-sap-papm-m-w-d-zkb-zurich"
+        "fr": "devops-ingenieur-sap-bw-m-w-d-zurcher-kantonalbank-zurich"
       },
       "company": "Zürcher Kantonalbank",
       "companyKey": "zkb",
@@ -6271,12 +6274,12 @@
       "previousSlugsByLocale": {
         "it": [
           "devops-engineer-sap-bw-m-w-d-zkb-zurich",
-          "devops-ingegnere-sap-bw-m-w-d-zurcher-kantonalbank-zurich"
+          "devops-engineer-sap-bw-sap-papm-m-w-d-zkb-zurich"
         ],
         "fr": [
           "devops-engineer-sap-bw-m-w-d-zkb-zurich",
           "devops-ingegnere-sap-bw-m-w-d-zurcher-kantonalbank-zurich",
-          "devops-ingenieur-sap-bw-m-w-d-zurcher-kantonalbank-zurich"
+          "devops-engineer-sap-bw-sap-papm-m-w-d-zkb-zurich"
         ],
         "en": [
           "devops-ingegnere-sap-bw-m-w-d-zurcher-kantonalbank-zurich",
@@ -6290,7 +6293,6 @@
       "previousSlugs": [
         "devops-engineer-sap-bw-m-w-d-zkb-zurich",
         "devops-ingegnere-sap-bw-m-w-d-zurcher-kantonalbank-zurich",
-        "devops-ingenieur-sap-bw-m-w-d-zurcher-kantonalbank-zurich",
         "devops-engineer-sap-bw-sap-papm-m-w-d-zkb-zurich"
       ],
       "salaryMin": 79000,

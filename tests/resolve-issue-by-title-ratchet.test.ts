@@ -142,8 +142,8 @@ const TITLE_DECIDERS: Record<string, Entry> = {
     why: 'sonde sintetiche del matcher tutte verdi → chiude il titolo stabile del monitor',
   },
   'scripts/social-robot/run.mjs': {
-    calls: 1,
-    why: 'pubblicazione live riuscita su una piattaforma → chiude il titolo stabile esatto «Robot social: pubblicazione <piattaforma> non riuscita» che lo stesso robot apre (issue 11755); nessun numero valutato',
+    calls: 2,
+    why: 'pubblicazione live riuscita su una piattaforma → chiude il titolo stabile esatto «Robot social: pubblicazione <piattaforma> non riuscita» che lo stesso robot apre (issue 11755); il post Threads confermato sul profilo chiude allo stesso modo «Robot social: pubblicazione Threads non riuscita»; nessun numero valutato',
   },
   'scripts/social-token-health.mjs': {
     // L'unico uso passa dal default iniettabile `closeIssue = resolveGithubIssue`.

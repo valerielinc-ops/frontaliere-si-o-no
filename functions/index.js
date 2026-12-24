@@ -384,12 +384,15 @@ export const geminiGenerate = onRequest(
  },
 );
 
-// Live CHF/EUR rate (keeps TWELVEDATA_API_KEY server-side). Edge-cached.
+// Live CHF/EUR rate (keeps TWELVEDATA_API_KEY server-side) and the writer of the
+// shared cached rate. Few instances, so simultaneous callers mostly share one
+// provider call (functions/src/exchangeRate.js).
 export const getExchangeRate = onRequest(
  {
  region: 'europe-west6',
  memory: '256MiB',
  timeoutSeconds: 15,
+ maxInstances: 2,
  cors: true,
  },
  async (req, res) => {

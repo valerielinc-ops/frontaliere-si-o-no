@@ -1,7 +1,7 @@
 {
   "crawlerKey": "blatters-hotel",
-  "assembledAt": "2026-12-23T21:11:37.091Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:53:02.765Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "blatters-hotel-d039008de76a",
@@ -34,7 +34,7 @@
       "url": "https://www.hotelcareer.ch/jobs/blatter-s-hotel-arosa-4340/commis-de-rang-f%C3%BCr-die-wintersaison-4037731?rltr=comp",
       "source": "Blatter's Arosa Hotel Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:11:34.673Z",
+      "crawledAt": "2026-12-24T09:52:59.920Z",
       "addressLocality": "Arosa",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -67,23 +67,23 @@
         ]
       },
       "firstSeenAt": "2026-12-15T07:12:17.273Z",
-      "salaryMin": 62000,
-      "salaryMax": 78000,
+      "salaryMin": 63500,
+      "salaryMax": 79000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 78000,
+          "minValue": 63500,
+          "maxValue": 79000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "7050",
       "streetAddress": "Arosa",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T21:11:34.673Z",
+      "validThrough": "2027-03-19T09:52:59.920Z",
       "validThroughSource": "last-observed-window"
     }
   ]

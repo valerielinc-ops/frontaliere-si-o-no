@@ -21,7 +21,7 @@ function fixture() {
   fs.mkdirSync(publicDir);
   fs.mkdirSync(distDir);
   fs.mkdirSync(path.join(rootDir, 'data'));
-  fs.writeFileSync(path.join(rootDir, 'data', 'exchange-rate-snapshot.json'), JSON.stringify({ currentRate: 1.0874, rateDate: '2026-10-30' }));
+  fs.writeFileSync(path.join(rootDir, 'data', 'exchange-rate-snapshot.json'), JSON.stringify({ currentRate: 1.0874, rateDate: '2026-10-30', source: 'twelvedata' }));
   const sourceDate = new Date(Date.now() - 400 * 86400000);
   const date = sourceDate.toISOString().slice(0, 10);
   const month = sourceDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -88,6 +88,17 @@ describe('AI reference source provenance', () => {
       expect(output).toContain(expected[locale][1]);
       expect(output).not.toContain('{{CHF_EUR_SNAPSHOT}}');
     }
+  });
+
+  it('names no rate provider when the snapshot does not record one', async () => {
+    const f = fixture();
+    fs.writeFileSync(path.join(f.rootDir, 'data', 'exchange-rate-snapshot.json'), JSON.stringify({ currentRate: 1.0874, rateDate: '2026-10-30', source: 'firestore' }));
+    fs.mkdirSync(path.join(f.publicDir, 'en'), { recursive: true });
+    fs.writeFileSync(path.join(f.publicDir, 'en/llms.txt'), '# Seed\n{{CHF_EUR_SNAPSHOT}}\n');
+    await generateLlmsTxtFamily(f);
+    const locale = fs.readFileSync(path.join(f.distDir, 'en/llms.txt'), 'utf8');
+    expect(locale).toContain('1 CHF = 1.0874 EUR · observed 2026-10-30');
+    expect(locale).not.toMatch(/TwelveData|Frankfurter/);
   });
 
   it('does not renew verification dates when the same content is built in a later month', async () => {
@@ -263,5 +274,31 @@ describe('AI fiscal reference consistency', () => {
     expect(text).toContain(period);
     expect(text).toContain(contribution);
     expect(text).not.toMatch(/ODER wohnhaft über 20 km|OU résidant au-delà de 20 km/);
+  });
+});
+
+describe('AI reference exchange-rate sources', () => {
+  const FILES = [
+    'public/llms.txt', 'public/llms-full.txt', 'public/en/llms.txt',
+    'public/en/llms-full.txt', 'public/de/llms.txt', 'public/fr/llms.txt',
+  ];
+
+  it.each(FILES)('%s attributes the historical series to the provider that builds it', (file) => {
+    // The committed history is written from Frankfurter; no code reads SNB rates.
+    expect(fs.readFileSync(path.resolve('scripts/update-exchange-history.mjs'), 'utf8')).toContain("source: 'frankfurter'");
+    const rows = fs.readFileSync(path.resolve(file), 'utf8').split('\n').filter((line) => line.startsWith('|'));
+    expect(rows.filter((line) => line.startsWith('| Frankfurter |'))).toHaveLength(1);
+    expect(rows.filter((line) => /\b(SNB|BNS)\b/.test(line))).toEqual([]);
+    expect(rows.find((line) => line.startsWith('| TwelveData'))).not.toMatch(/real-?time|Echtzeit|temps réel/i);
+    expect(fs.readFileSync(path.resolve(file), 'utf8')).not.toContain('BNS/SNB published reference rates');
+  });
+
+  // The rate is cached for 10 minutes and the chart is a daily series.
+  it.each(FILES)('%s never calls the exchange rate or its chart live', (file) => {
+    const exchange = /chf[-_/ ]?eur|exchange|currency|compare \w+ rates|cambio|wechselkurs|währung|devises|franc\b/i;
+    const realTime = /real[- ]?time|\blive\b|tempo reale|temps r[eé]el|en direct|echtzeit/i;
+    const lines = fs.readFileSync(path.resolve(file), 'utf8').split('\n').filter((line) => exchange.test(line));
+    expect(lines.length).toBeGreaterThan(0);
+    expect(lines.filter((line) => realTime.test(line))).toEqual([]);
   });
 });

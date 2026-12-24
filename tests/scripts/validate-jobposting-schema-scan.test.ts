@@ -27,6 +27,7 @@ function posting(i: number): Record<string, unknown> {
     title: 'Ruolo ' + i,
     description: 'Descrizione abbastanza lunga da superare il minimo di cinquanta caratteri richiesto.',
     datePosted: daysAgoIso(3),
+    validThrough: daysAgoIso(-30),
     employmentType: 'FULL_TIME',
     hiringOrganization: { name: 'Azienda ' + i },
     jobLocation: {
@@ -68,6 +69,9 @@ function makeDist(): string {
   fs.writeFileSync(path.join(dist, 'sitemap.xml'), '<urlset/>');
   // A symlinked page is still a stat()-regular *.html file and is read.
   fs.symlinkSync(path.join(dist, 'fr', 'g0', 'job-1', 'index.html'), path.join(dist, 'linked.html'));
+  // So is every page below a symlinked directory; a dangling link is skipped.
+  fs.symlinkSync(path.join(dist, 'fr', 'g1'), path.join(dist, 'linked-dir'));
+  fs.symlinkSync(path.join(dist, 'missing'), path.join(dist, 'dangling.html'));
   return tmp;
 }
 

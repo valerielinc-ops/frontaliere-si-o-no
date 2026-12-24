@@ -1,7 +1,7 @@
 {
   "key": "suchtfachstelle-zuerich",
   "label": "Suchtfachstelle Zürich",
-  "generatedAt": "2026-12-23T21:51:51.803Z",
+  "generatedAt": "2026-12-24T09:21:56.058Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 4641,
-  "avgDurationMs": 4641,
+  "unchangedCount": 0,
+  "durationMs": 3552,
+  "avgDurationMs": 3552,
   "durationHistory": [
-    4641
+    3552
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "suchtfachstelle-zuerich-2bdba83adb5a",
       "slug": "specialista-in-psicoterapia-e-consulenza-per-le-dipendenze-80-suchtfachstelle-zurich-zurich",
@@ -39,7 +37,7 @@
       "url": "https://www.suchtfachstelle.zuerich/stellenausschreibung-fachperson-fuer-psychosoziale-suchtberatung-80",
       "source": "Suchtfachstelle Zürich Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:51:47.532Z",
+      "crawledAt": "2026-12-24T09:21:52.492Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -57,12 +55,12 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://www.suchtfachstelle.zuerich/stellenausschreibung-fachperson-fuer-psychosoziale-suchtberatung-80",
       "firstSeenAt": "2026-12-15T10:57:48.190Z",
-      "salaryMin": 63200,
-      "salaryMax": 107600,
+      "salaryMin": 75200,
+      "salaryMax": 130000,
       "salarySource": "estimated",
       "streetAddress": "Zürich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T21:51:47.532Z",
+      "validThrough": "2027-03-16T09:21:52.492Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -73,5 +71,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

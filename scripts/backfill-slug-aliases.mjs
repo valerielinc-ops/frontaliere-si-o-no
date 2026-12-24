@@ -17,7 +17,7 @@ import { readJsonFile } from './lib/read-large-json.mjs';
 import { listSliceFileNames } from './lib/crawler-slice-files.mjs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { fingerprintJob, loadSlugRegistry } from './lib/dedicated-crawler-common.mjs';
+import { getRegisteredSlug, loadSlugRegistry } from './lib/dedicated-crawler-common.mjs';
 import { writeJsonAtomic } from './lib/atomic-write-json.mjs';
 import { iterateCompatPaths } from './lib/compat-paths-store.mjs';
 import { JOB_BOARD_SEGMENT_RX } from './lib/jobBoardSections.mjs';
@@ -268,10 +268,10 @@ function main() {
   console.log(`\n── Registry reconciliation (${registryEntries.length} entries) ──`);
 
   for (const job of jobs) {
-    const fp = fingerprintJob(job);
-    if (!fp || !registry[fp]) continue;
-
-    const registryEntry = registry[fp];
+    // Through the helper, not `registry[fingerprint]`: it also finds an entry
+    // still filed under an older key, and only when it is this job's.
+    const registryEntry = getRegisteredSlug(job, registry);
+    if (!registryEntry) continue;
     const registrySlugs = registryEntry.slugByLocale || {};
 
     // Collect locale-specific slugs the job currently knows about.

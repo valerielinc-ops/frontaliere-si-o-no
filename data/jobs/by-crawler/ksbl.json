@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ksbl",
-  "assembledAt": "2026-12-23T22:38:58.201Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:04:36.351Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "ksbl-b6dd62b19a6a",
@@ -35,7 +35,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-expertin-experte-intensivpflege-nds-hf-a/324cb08a-5cde-4192-bd17-1c909eede284",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:47.227Z",
+      "crawledAt": "2026-12-24T09:04:24.023Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -66,22 +66,22 @@
         ]
       },
       "firstSeenAt": "2026-05-29T13:02:15.097Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:47.227Z",
+      "validThrough": "2027-01-23T09:04:24.023Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -115,7 +115,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/praktikum-pflege-liestal-a/9f22d34c-1dd8-48a1-8043-0907fc5b365b",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:46.944Z",
+      "crawledAt": "2026-12-24T09:04:23.753Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -170,7 +170,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:46.944Z",
+      "validThrough": "2027-01-23T09:04:23.753Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -204,7 +204,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/unterassistentin-unterassistent-medizin-a/8b994331-9ea4-4b5a-88e7-7becab94873d",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:46.630Z",
+      "crawledAt": "2026-12-24T09:04:23.486Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -271,22 +271,22 @@
         ]
       },
       "firstSeenAt": "2026-08-12T10:38:13.824Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:46.630Z",
+      "validThrough": "2027-01-23T09:04:23.486Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -320,7 +320,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/unterassistentin-unterassistent-zentrum-altersmedizin-rehabilitation-a/ee7762a6-6528-4678-b67b-ae40ff590e7e",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:46.258Z",
+      "crawledAt": "2026-12-24T09:04:23.206Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -373,22 +373,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T10:23:57.308Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:46.258Z",
+      "validThrough": "2027-01-23T09:04:23.206Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -422,7 +422,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/beleghebamme-frauenklinik-a/5d43a3c3-d117-4bbe-a4fb-b7cc66364cf6",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:45.926Z",
+      "crawledAt": "2026-12-24T09:04:22.937Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -456,22 +456,22 @@
         ]
       },
       "firstSeenAt": "2026-05-22T22:46:09.066Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:45.926Z",
+      "validThrough": "2027-01-23T09:04:22.937Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -505,7 +505,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/unterassistentin-unterassistent-orthopaedie-traumatologie-a/f1f8a2d5-92e4-4b73-8497-e5bad6be4a45",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:45.563Z",
+      "crawledAt": "2026-12-24T09:04:22.538Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -575,22 +575,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T10:23:56.762Z",
-      "salaryMin": 79000,
-      "salaryMax": 110500,
+      "salaryMin": 75500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 110500,
+          "minValue": 75500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:45.563Z",
+      "validThrough": "2027-01-23T09:04:22.538Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -624,7 +624,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/praktikum-pflege-bruderholz-a/ce558e3f-dfde-4011-8102-3eeb7365cbe6",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:45.104Z",
+      "crawledAt": "2026-12-24T09:04:22.262Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -679,7 +679,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:45.104Z",
+      "validThrough": "2027-01-23T09:04:22.262Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -713,7 +713,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fage-medizin-a/82659565-a6b5-4248-8d43-411c334e10f4",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:44.678Z",
+      "crawledAt": "2026-12-24T09:04:21.991Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -779,22 +779,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T10:23:54.066Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:44.678Z",
+      "validThrough": "2027-01-23T09:04:21.991Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -828,7 +828,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fage-a/d1280895-fe9c-42c1-a6bf-6629902b2597",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:44.301Z",
+      "crawledAt": "2026-12-24T09:04:21.730Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -913,22 +913,22 @@
         "assco-a-kantonsspital-baselland-ksbl-liestal-1c25cb"
       ],
       "firstSeenAt": "2026-05-19T10:23:52.062Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:44.301Z",
+      "validThrough": "2027-01-23T09:04:21.730Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -962,7 +962,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-a/dfe8b4a9-14d9-4cb8-81d2-18014492bda7",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:43.925Z",
+      "crawledAt": "2026-12-24T09:04:21.443Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1070,22 +1070,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T10:23:51.599Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:43.925Z",
+      "validThrough": "2027-01-23T09:04:21.443Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1119,7 +1119,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-rettungssanitaeterin-rettungssanitaeter-hf-a/1f4e4a18-4dba-4f3c-aa5c-e143856e0904",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:43.545Z",
+      "crawledAt": "2026-12-24T09:04:21.156Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1161,22 +1161,22 @@
         ]
       },
       "firstSeenAt": "2026-08-04T22:25:26.587Z",
-      "salaryMin": 64500,
-      "salaryMax": 110000,
+      "salaryMin": 77500,
+      "salaryMax": 133500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 64500,
-          "maxValue": 110000,
+          "minValue": 77500,
+          "maxValue": 133500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:43.545Z",
+      "validThrough": "2027-01-23T09:04:21.156Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1211,7 +1211,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-spital-zuhause-a/95fb63fb-c33b-4acb-b87d-248f15a45db7",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:43.205Z",
+      "crawledAt": "2026-12-24T09:04:20.885Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1249,22 +1249,22 @@
         ]
       },
       "firstSeenAt": "2026-07-30T11:34:38.185Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:43.205Z",
+      "validThrough": "2027-01-23T09:04:20.885Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1299,7 +1299,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/leitende-aerztin-leitender-arzt-beckenbodenzentrum-a/fbede501-f9f7-4995-9eaf-c5e75e474d0c",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:42.798Z",
+      "crawledAt": "2026-12-24T09:04:20.613Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1346,22 +1346,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T10:23:47.517Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:42.798Z",
+      "validThrough": "2027-01-23T09:04:20.613Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1395,7 +1395,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-a/a2d46c8a-d8a3-435a-90e8-ffdb914f6b69",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:42.421Z",
+      "crawledAt": "2026-12-24T09:04:20.342Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1416,18 +1416,19 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
-        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-ic6caj"
+        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-ic6caj",
+        "dipl-pflegefachfrau-pflegefachmann-a-kantonsspital-baselland-ksbl-liestal-ic6caj"
       ],
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
           "dipl-pflegefachfrau-pflegefachmann-a-kantonsspital-baselland-ksbl-liestal-ic6caj"
         ],
-        "de": [
-          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-ic6caj",
+        "en": [
           "dipl-pflegefachfrau-pflegefachmann-a-kantonsspital-baselland-ksbl-liestal-ic6caj"
         ],
-        "en": [
+        "de": [
+          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-ic6caj",
           "dipl-pflegefachfrau-pflegefachmann-a-kantonsspital-baselland-ksbl-liestal-ic6caj"
         ],
         "fr": [
@@ -1435,22 +1436,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T10:23:51.599Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:42.421Z",
+      "validThrough": "2027-01-23T09:04:20.342Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1485,7 +1486,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/oberaerztin-oberarzt-pneumologie-a/9ba8aec7-dee6-49c3-9413-e1b1856b208c",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:42.000Z",
+      "crawledAt": "2026-12-24T09:04:20.058Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1550,22 +1551,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T10:23:38.304Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:42.000Z",
+      "validThrough": "2027-01-23T09:04:20.058Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1600,7 +1601,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-expertin-experte-anaesthesiepflege-nds-hf-a/c012f280-0451-49af-95ea-eacf5655b3f5",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:41.543Z",
+      "crawledAt": "2026-12-24T09:04:19.790Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1664,22 +1665,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T10:23:37.862Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:41.543Z",
+      "validThrough": "2027-01-23T09:04:19.790Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1714,7 +1715,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/mitarbeiterin-mitarbeiter-gebaeudetechnik-hlkks-a/c719ad83-e926-4f6a-ae05-fae193d5958e",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:41.207Z",
+      "crawledAt": "2026-12-24T09:04:19.518Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1742,22 +1743,22 @@
         ]
       },
       "firstSeenAt": "2026-12-04T21:54:39.980Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T22:38:41.207Z",
+      "validThrough": "2027-03-05T09:04:19.518Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1791,7 +1792,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-a/b9907a4c-02f3-4d83-a9cb-7d15fe6489bf",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:40.875Z",
+      "crawledAt": "2026-12-24T09:04:19.245Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1812,18 +1813,19 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
-        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-80pbrv"
+        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-80pbrv",
+        "dipl-pflegefachfrau-pflegefachmann-a-kantonsspital-baselland-ksbl-liestal-80pbrv"
       ],
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
           "dipl-pflegefachfrau-pflegefachmann-a-kantonsspital-baselland-ksbl-liestal-80pbrv"
         ],
-        "de": [
-          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-80pbrv",
+        "en": [
           "dipl-pflegefachfrau-pflegefachmann-a-kantonsspital-baselland-ksbl-liestal-80pbrv"
         ],
-        "en": [
+        "de": [
+          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-80pbrv",
           "dipl-pflegefachfrau-pflegefachmann-a-kantonsspital-baselland-ksbl-liestal-80pbrv"
         ],
         "fr": [
@@ -1831,22 +1833,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T10:23:51.599Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:40.875Z",
+      "validThrough": "2027-01-23T09:04:19.245Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1880,7 +1882,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-a/eced2dc8-dc97-48ca-9b4b-1b8a182013aa",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:40.540Z",
+      "crawledAt": "2026-12-24T09:04:18.963Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1901,18 +1903,19 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
-        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-sw546p"
+        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-sw546p",
+        "dipl-pflegefachfrau-pflegefachmann-a-kantonsspital-baselland-ksbl-liestal-sw546p"
       ],
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
           "dipl-pflegefachfrau-pflegefachmann-a-kantonsspital-baselland-ksbl-liestal-sw546p"
         ],
-        "de": [
-          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-sw546p",
+        "en": [
           "dipl-pflegefachfrau-pflegefachmann-a-kantonsspital-baselland-ksbl-liestal-sw546p"
         ],
-        "en": [
+        "de": [
+          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-sw546p",
           "dipl-pflegefachfrau-pflegefachmann-a-kantonsspital-baselland-ksbl-liestal-sw546p"
         ],
         "fr": [
@@ -1920,22 +1923,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T10:23:51.599Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:40.540Z",
+      "validThrough": "2027-01-23T09:04:18.963Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1970,7 +1973,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/vorpraktikantin-vorpraktikant-physiotherapie-bruderholz-herbst-2027-a/dcbc24ca-48f5-4ba0-98f9-112db4f42a4b",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:40.195Z",
+      "crawledAt": "2026-12-24T09:04:18.641Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2063,7 +2066,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "physiotherapie-prepraticante-prepraticante-bruderholz-automne-2027-a-kantonsspital-baselland-ksbl-liestal-24e2bc95",
           "physiotherapie-prepraticante-prepraticante-bruderholz-automne-2027-a-kantonsspital-baselland-ksbl-liestal-c07540a1",
           "vorpraktikantin-vorpraktikant-physiotherapie-bruderholz-herbst-2027-a-ksbl-liestal",
           "physiotherapie-prepraticante-prepraticante-bruderholz-automne-2027-a-kantonsspital-baselland-ksbl-liestal-052b115f",
@@ -2082,7 +2084,8 @@
           "physiotherapie-prepraticante-prepraticante-bruderholz-automne-2027-a-kantonsspital-baselland-ksbl-liestal-3eca2cf7",
           "physiotherapie-prepraticante-prepraticante-bruderholz-automne-2027-a-kantonsspital-baselland-ksbl-liestal-fb862e2b",
           "physiotherapie-prepraticante-prepraticante-bruderholz-automne-2027-a-kantonsspital-baselland-ksbl-liestal-f43b8a15",
-          "physiotherapie-prepraticante-prepraticante-bruderholz-automne-2027-a-kantonsspital-baselland-ksbl-liestal-28f4a23e"
+          "physiotherapie-prepraticante-prepraticante-bruderholz-automne-2027-a-kantonsspital-baselland-ksbl-liestal-28f4a23e",
+          "physiotherapie-prepraticante-prepraticante-bruderholz-automne-2027-a-kantonsspital-baselland-ksbl-liestal-24e2bc95"
         ],
         "en": [
           "vorpraktikantin-vorpraktikant-physiotherapie-bruderholz-herbst-2027-a-ksbl-liestal"
@@ -2107,7 +2110,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:40.195Z",
+      "validThrough": "2027-01-23T09:04:18.641Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2141,7 +2144,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-a/27e35763-70bc-4abb-9a4b-85565f19ac1f",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:39.857Z",
+      "crawledAt": "2026-12-24T09:04:18.353Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2162,18 +2165,19 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
-        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-9p2nll"
+        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-9p2nll",
+        "dipl-pflegefachfrau-pflegefachmann-a-kantonsspital-baselland-ksbl-liestal-9p2nll"
       ],
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
           "dipl-pflegefachfrau-pflegefachmann-a-kantonsspital-baselland-ksbl-liestal-9p2nll"
         ],
-        "de": [
-          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-9p2nll",
+        "en": [
           "dipl-pflegefachfrau-pflegefachmann-a-kantonsspital-baselland-ksbl-liestal-9p2nll"
         ],
-        "en": [
+        "de": [
+          "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-9p2nll",
           "dipl-pflegefachfrau-pflegefachmann-a-kantonsspital-baselland-ksbl-liestal-9p2nll"
         ],
         "fr": [
@@ -2181,22 +2185,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T10:23:51.599Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:39.857Z",
+      "validThrough": "2027-01-23T09:04:18.353Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2231,7 +2235,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-hf-a/8540a5f8-09f0-405e-9344-0805c929d3da",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:39.508Z",
+      "crawledAt": "2026-12-24T09:04:18.041Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2278,22 +2282,22 @@
         ]
       },
       "firstSeenAt": "2026-06-16T23:10:34.593Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:39.508Z",
+      "validThrough": "2027-01-23T09:04:18.041Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2328,7 +2332,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/mpa-ambulatorium-universitaere-innere-medizin-a/2098cfc3-0e13-4f7a-b3ac-cfdedafd3cd5",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:39.039Z",
+      "crawledAt": "2026-12-24T09:04:17.721Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2364,22 +2368,22 @@
         ]
       },
       "firstSeenAt": "2026-12-16T21:02:58.740Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:38:39.039Z",
+      "validThrough": "2027-03-17T09:04:17.721Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2414,7 +2418,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fachverantwortliche-fachverantwortlicher-pflege-privatstation-a/56d057cc-c57c-498f-8f02-feaa6573a46f",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:38.617Z",
+      "crawledAt": "2026-12-24T09:04:17.442Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2448,22 +2452,22 @@
         ]
       },
       "firstSeenAt": "2026-05-22T22:44:45.558Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:38.617Z",
+      "validThrough": "2027-01-23T09:04:17.442Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2497,7 +2501,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-a/9c4567ad-4375-43f2-bfa0-040fda7adc34",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:38.145Z",
+      "crawledAt": "2026-12-24T09:04:17.149Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2518,7 +2522,13 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal",
-        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-fapojd"
+        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-fapojd",
+        "infermiera-a-kantonsspital-baselland-ksbl-liestal-b13e95",
+        "dipl-pflegefachfrau-pflegefachmann-a-ksbl-liestal-8",
+        "dipl-care-specialist-a-kantonsspital-baselland-ksbl-liestal",
+        "specialiste-des-soins-a-kantonsspital-baselland-ksbl-liestal",
+        "dipl-career-a-kantonsspital-baselland-ksbl-liestal",
+        "dipl-carriere-a-kantonsspital-baselland-ksbl-liestal"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -2562,22 +2572,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T10:23:51.599Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:38.145Z",
+      "validThrough": "2027-01-23T09:04:17.149Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2612,7 +2622,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/mitarbeiterin-mitarbeiter-zentrallager-logistik-a/c70f5018-a986-4e21-ba6c-fac66a162f8c",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:37.640Z",
+      "crawledAt": "2026-12-24T09:04:16.860Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2647,22 +2657,22 @@
           "mitarbeiterin-mitarbeiter-zentrallager-logistik-a-ksbl-liestal"
         ]
       },
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 62500,
+      "salaryMax": 93500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 62500,
+          "maxValue": 93500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T22:38:37.640Z",
+      "validThrough": "2027-03-24T09:04:16.860Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2697,7 +2707,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fage-a-walk-in-permanence/c310373f-dacb-49a0-8b8d-0b13f5b61046",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:37.293Z",
+      "crawledAt": "2026-12-24T09:04:16.590Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2731,22 +2741,22 @@
         ]
       },
       "firstSeenAt": "2026-10-22T21:36:31.255Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:37.293Z",
+      "validThrough": "2027-01-23T09:04:16.590Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2781,7 +2791,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/oberaerztin-oberarzt-gastroenterologie-und-hepatologie-a/d290530b-098f-4813-a170-632e85c0b648",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:36.993Z",
+      "crawledAt": "2026-12-24T09:04:16.323Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2828,22 +2838,22 @@
         ]
       },
       "firstSeenAt": "2026-06-30T22:48:14.677Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:36.993Z",
+      "validThrough": "2027-01-23T09:04:16.323Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2878,7 +2888,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-privatstation-a/f99d7273-a638-4a3e-aab5-c4ff51618a65",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:36.590Z",
+      "crawledAt": "2026-12-24T09:04:16.050Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2921,22 +2931,22 @@
         ]
       },
       "firstSeenAt": "2026-07-10T13:25:57.911Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:36.590Z",
+      "validThrough": "2027-01-23T09:04:16.050Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2970,7 +2980,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fachverantwortliche-fachverantwortlicher-kardiologie-lunge-a/5a02b8f1-fe2c-441a-be6b-b67200bdbb0b",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:36.050Z",
+      "crawledAt": "2026-12-24T09:04:15.777Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3022,22 +3032,22 @@
         "fachverantwortliche-fachverantwortlicher-kardiologie-lunge-a-ksbl-liestal"
       ],
       "firstSeenAt": "2026-08-27T20:13:21.065Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:36.050Z",
+      "validThrough": "2027-01-23T09:04:15.777Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3072,7 +3082,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fachexpertin-fachexperte-fuer-infektionspraevention-a/82ba940e-b5b5-4f9b-898c-cddeda4f231b",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:35.561Z",
+      "crawledAt": "2026-12-24T09:04:15.509Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3106,22 +3116,22 @@
         ]
       },
       "firstSeenAt": "2026-07-31T22:30:04.370Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:35.561Z",
+      "validThrough": "2027-01-23T09:04:15.509Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3155,7 +3165,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fage-efz-in-ausbildung-2027-a/d0da3607-cf37-4697-a79c-181a963d458b",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:34.977Z",
+      "crawledAt": "2026-12-24T09:04:15.242Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3204,7 +3214,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:34.977Z",
+      "validThrough": "2027-01-23T09:04:15.242Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3238,7 +3248,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fachfrau-fachmann-hotellerie-hauswirtschaft-efz-in-ausbildung-2027-a/27d3f083-53cd-413b-b0ca-93178c092369",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:34.501Z",
+      "crawledAt": "2026-12-24T09:04:14.966Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3287,7 +3297,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:34.501Z",
+      "validThrough": "2027-01-23T09:04:14.966Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3321,7 +3331,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fachfrau-fachmann-betriebsunterhalt-efz-in-ausbildung-2027-a/1c0eeced-fd79-4b53-9fca-8734c2a2b74f",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:34.038Z",
+      "crawledAt": "2026-12-24T09:04:14.694Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3405,7 +3415,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:34.038Z",
+      "validThrough": "2027-01-23T09:04:14.694Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3440,7 +3450,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/ags-eba-in-ausbildung-2027-a/8ecc2e38-ea70-4b44-92ad-4eaae5662dbb",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:33.697Z",
+      "crawledAt": "2026-12-24T09:04:14.421Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3489,7 +3499,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:33.697Z",
+      "validThrough": "2027-01-23T09:04:14.421Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3524,7 +3534,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/stv-stationsleiterin-stv-stationsleiter-zentrum-gefaess-thorax-und-hno-a/58af7b94-3ee0-417f-92ee-6620f2fe15ce",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:33.295Z",
+      "crawledAt": "2026-12-24T09:04:14.148Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3568,22 +3578,22 @@
         ]
       },
       "firstSeenAt": "2026-08-06T11:59:09.310Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:33.295Z",
+      "validThrough": "2027-01-23T09:04:14.148Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3618,7 +3628,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fachspezialistin-fachspezialist-fakturierung-a/591ca679-0ca6-44eb-a0bd-4e87ae272324",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:32.858Z",
+      "crawledAt": "2026-12-24T09:04:13.874Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3652,22 +3662,22 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:36:02.016Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-19T22:38:32.858Z",
+      "validThrough": "2027-02-20T09:04:13.874Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3702,7 +3712,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/mpa-oder-fage-an-der-notfallporte-a/8b253533-ba4e-49f9-a02b-767440b84c31",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:32.522Z",
+      "crawledAt": "2026-12-24T09:04:13.582Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3736,22 +3746,22 @@
         ]
       },
       "firstSeenAt": "2026-08-18T21:49:59.771Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:32.522Z",
+      "validThrough": "2027-01-23T09:04:13.582Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3786,7 +3796,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/op-lagerungspflegerin-op-lagerungspfleger/d2d478d0-76b2-43bb-94cf-85f3588f9cb6",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:32.141Z",
+      "crawledAt": "2026-12-24T09:04:13.312Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3820,22 +3830,22 @@
         ]
       },
       "firstSeenAt": "2026-09-03T23:36:13.416Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:32.141Z",
+      "validThrough": "2027-01-23T09:04:13.312Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3870,7 +3880,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-walk-in-permanence-a/254c8f8f-7534-4024-bdd5-9c130f6615af",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:31.843Z",
+      "crawledAt": "2026-12-24T09:04:13.046Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3904,22 +3914,22 @@
         ]
       },
       "firstSeenAt": "2026-09-19T23:11:51.510Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:31.843Z",
+      "validThrough": "2027-01-23T09:04:13.046Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3954,7 +3964,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/stv-stationsleiterin-stationsleiter-frauenklinik-a/c930825b-fc1f-4cd7-b0e9-ee6c284af8ca",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:31.469Z",
+      "crawledAt": "2026-12-24T09:04:12.777Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3998,22 +4008,22 @@
         ]
       },
       "firstSeenAt": "2026-09-11T13:50:52.501Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:31.469Z",
+      "validThrough": "2027-01-23T09:04:12.777Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4048,7 +4058,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/oberaerztin-oberarzt-palliative-care-a/c25168df-f4bf-42c3-b166-058f95ddc722",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:31.035Z",
+      "crawledAt": "2026-12-24T09:04:12.458Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -4082,22 +4092,22 @@
         ]
       },
       "firstSeenAt": "2026-09-30T21:31:41.313Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:31.035Z",
+      "validThrough": "2027-01-23T09:04:12.458Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4132,7 +4142,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/stv-stationsleiterin-stationsleiter-a/9b35358c-2a23-4b2f-bb40-b84ec4ef8648",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:30.618Z",
+      "crawledAt": "2026-12-24T09:04:12.157Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -4179,22 +4189,22 @@
         ]
       },
       "firstSeenAt": "2026-05-27T13:02:53.197Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:30.618Z",
+      "validThrough": "2027-01-23T09:04:12.157Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4229,7 +4239,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fage-herz-gefaess-thorax-und-hno-a/3294ead5-a210-431d-8596-80d9d22a3f57",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:30.175Z",
+      "crawledAt": "2026-12-24T09:04:11.879Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -4263,22 +4273,22 @@
         ]
       },
       "firstSeenAt": "2026-10-01T09:29:19.663Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:30.175Z",
+      "validThrough": "2027-01-23T09:04:11.879Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4313,7 +4323,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fage-privatstation-a/b7c0faf5-1b39-4d01-86a1-68cb231c1799",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:29.804Z",
+      "crawledAt": "2026-12-24T09:04:11.564Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -4363,22 +4373,22 @@
         ]
       },
       "firstSeenAt": "2026-10-01T09:29:18.927Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:29.804Z",
+      "validThrough": "2027-01-23T09:04:11.564Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4413,7 +4423,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/disponentin-disponent-therapien-a/f8ffc9fa-f322-411e-9b08-ba523d02c995",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:29.254Z",
+      "crawledAt": "2026-12-24T09:04:11.255Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -4465,22 +4475,22 @@
         ]
       },
       "firstSeenAt": "2026-10-27T21:38:52.939Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:38:29.254Z",
+      "validThrough": "2027-01-26T09:04:11.255Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4514,7 +4524,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/kliniksekretaerin-kliniksekretaer-a/bb59dca0-c65b-4c79-b976-4a35837a93cc",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:28.816Z",
+      "crawledAt": "2026-12-24T09:04:10.939Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -4542,22 +4552,22 @@
         ]
       },
       "firstSeenAt": "2026-12-22T09:03:54.061Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T22:38:28.816Z",
+      "validThrough": "2027-03-22T09:04:10.939Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4592,7 +4602,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/stv-stationsleiterin-stationsleiter-a/7c80e992-1187-45e7-9ebe-573cc96b2077",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:28.428Z",
+      "crawledAt": "2026-12-24T09:04:10.666Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -4629,22 +4639,22 @@
         ]
       },
       "firstSeenAt": "2026-05-27T13:02:53.197Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:28.428Z",
+      "validThrough": "2027-01-23T09:04:10.666Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4679,7 +4689,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fage-innere-medizin-a/798b7f93-2b5b-42d2-ad60-b6682e5f52f8",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:27.957Z",
+      "crawledAt": "2026-12-24T09:04:10.351Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -4713,22 +4723,22 @@
         ]
       },
       "firstSeenAt": "2026-10-14T21:38:53.074Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:27.957Z",
+      "validThrough": "2027-01-23T09:04:10.351Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4763,7 +4773,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/berufsbildnerin-berufsbildner-expertin-experte-ips-a/eb8ce51a-6d38-4402-86cd-8b973734de6a",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:27.530Z",
+      "crawledAt": "2026-12-24T09:04:10.009Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -4799,22 +4809,22 @@
         ]
       },
       "firstSeenAt": "2026-10-19T21:50:50.319Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:27.530Z",
+      "validThrough": "2027-01-23T09:04:10.009Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4849,7 +4859,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/pflegeexpertin-pflegeexperte-als-advanced-practice-nurse-apn-altersmedizin-a/3819f1fa-dcf7-43f3-8820-c48ac7335a57",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:27.038Z",
+      "crawledAt": "2026-12-24T09:04:09.698Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -4892,22 +4902,22 @@
         ]
       },
       "firstSeenAt": "2026-10-21T09:56:30.349Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:27.038Z",
+      "validThrough": "2027-01-23T09:04:09.698Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4942,7 +4952,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fachverantwortliche-fachverantwortlicher-pflege-altersmedizin-a/4432c5f8-3852-4871-8912-4e26603e5943",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:26.330Z",
+      "crawledAt": "2026-12-24T09:04:09.313Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -4976,22 +4986,22 @@
         ]
       },
       "firstSeenAt": "2026-10-21T09:56:29.683Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:26.330Z",
+      "validThrough": "2027-01-23T09:04:09.313Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5026,7 +5036,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-radiologiefachfrau-radiologiefachmann-hf-a/709662fb-872b-493c-afce-180eb33942cc",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:25.858Z",
+      "crawledAt": "2026-12-24T09:04:08.987Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5082,22 +5092,22 @@
         ]
       },
       "firstSeenAt": "2026-10-27T21:38:45.124Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:38:25.858Z",
+      "validThrough": "2027-01-26T09:04:08.987Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5132,7 +5142,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-radiologiefachfrau-radiologiefachmann-hf-a/ad085868-19a5-42f3-bd35-4e9a1733528f",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:25.466Z",
+      "crawledAt": "2026-12-24T09:04:08.679Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5152,7 +5162,8 @@
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "dipl-radiologiefachfrau-radiologiefachmann-hf-a-ksbl-liestal"
+        "dipl-radiologiefachfrau-radiologiefachmann-hf-a-ksbl-liestal",
+        "dipl-radiologiefachfrau-radiologiefachmann-hf-a-ksbl-liestal-u1374x"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -5163,31 +5174,31 @@
           "dipl-radiologiefachfrau-radiologiefachmann-hf-a-ksbl-liestal",
           "dipl-radiologiefachfrau-radiologiefachmann-hf-a-ksbl-liestal-u1374x"
         ],
-        "fr": [
-          "dipl-radiologiefachfrau-radiologiefachmann-hf-a-ksbl-liestal",
+        "de": [
           "dipl-radiologiefachfrau-radiologiefachmann-hf-a-ksbl-liestal-u1374x"
         ],
-        "de": [
+        "fr": [
+          "dipl-radiologiefachfrau-radiologiefachmann-hf-a-ksbl-liestal",
           "dipl-radiologiefachfrau-radiologiefachmann-hf-a-ksbl-liestal-u1374x"
         ]
       },
       "firstSeenAt": "2026-10-27T21:38:45.124Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:38:25.466Z",
+      "validThrough": "2027-01-26T09:04:08.679Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5221,7 +5232,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-a/a5519236-276e-4df1-bc6a-2f0e429f9ad2",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:24.980Z",
+      "crawledAt": "2026-12-24T09:04:08.351Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5240,24 +5251,6 @@
       "applyUrl": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-a/a5519236-276e-4df1-bc6a-2f0e429f9ad2",
       "requirements": [],
       "requirementsByLocale": {},
-      "firstSeenAt": "2026-05-19T10:23:51.599Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Liestal",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:24.980Z",
-      "validThroughSource": "last-observed-window",
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-pflegefachmann-a-kantonsspital-baselland-ksbl-liestal-dac867c6d8"
@@ -5271,7 +5264,28 @@
         "fr": [
           "dipl-pflegefachfrau-pflegefachmann-a-kantonsspital-baselland-ksbl-liestal-dac867c6d8"
         ]
-      }
+      },
+      "previousSlugs": [
+        "dipl-pflegefachfrau-pflegefachmann-a-kantonsspital-baselland-ksbl-liestal-dac867c6d8"
+      ],
+      "firstSeenAt": "2026-05-19T10:23:51.599Z",
+      "salaryMin": 87500,
+      "salaryMax": 124000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 87500,
+          "maxValue": 124000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Liestal",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-23T09:04:08.351Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "ksbl-a9ff0b8938e0",
@@ -5304,7 +5318,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/stationsassistentin-stationsassistent-a/27fb5442-62f8-42e8-a116-4c301859db3a",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:24.500Z",
+      "crawledAt": "2026-12-24T09:04:08.026Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5348,22 +5362,22 @@
         ]
       },
       "firstSeenAt": "2026-10-27T09:52:28.979Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:38:24.500Z",
+      "validThrough": "2027-01-26T09:04:08.026Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5398,7 +5412,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fachspezialistin-fachspezialist-zeitwirtschaft-a/e63cb112-d53f-45c7-b69b-65bb3867a44b",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:24.100Z",
+      "crawledAt": "2026-12-24T09:04:07.749Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5432,22 +5446,22 @@
         ]
       },
       "firstSeenAt": "2026-10-27T21:38:40.169Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 62500,
+      "salaryMax": 93500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 62500,
+          "maxValue": 93500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:38:24.100Z",
+      "validThrough": "2027-01-26T09:04:07.749Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5482,7 +5496,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/oberaerztin-oberarzt-altersmedizin-rehabilitation-a/5761ecd0-7ca5-40f8-be79-fd14d3c9f605",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:23.637Z",
+      "crawledAt": "2026-12-24T09:04:07.248Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5523,22 +5537,22 @@
         ]
       },
       "firstSeenAt": "2026-10-27T21:38:39.456Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:38:23.637Z",
+      "validThrough": "2027-01-26T09:04:07.248Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5573,7 +5587,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/ernaehrungsberaterin-ernaehrungsberater-hf-fh-a/88874bf0-2454-415b-9d02-ccb0d277e59d",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:23.158Z",
+      "crawledAt": "2026-12-24T09:04:06.835Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5606,22 +5620,22 @@
           "ernahrungsberaterin-ernahrungsberater-hf-fh-a-ksbl-liestal"
         ]
       },
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 62500,
+      "salaryMax": 93500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 62500,
+          "maxValue": 93500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T22:38:23.158Z",
+      "validThrough": "2027-03-24T09:04:06.835Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5656,7 +5670,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/physician-associate-zentrum-bauch-viszeralchirurgie-a/882de0e5-8da9-4c07-a298-587a2677acd4",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:22.585Z",
+      "crawledAt": "2026-12-24T09:04:06.448Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5690,22 +5704,22 @@
         ]
       },
       "firstSeenAt": "2026-10-28T20:15:34.835Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T22:38:22.585Z",
+      "validThrough": "2027-01-27T09:04:06.448Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5739,7 +5753,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-physiotherapeutin-physiotherapeut-a/9ff24d45-4ef0-406e-a588-d7cbb1633a9a",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:22.162Z",
+      "crawledAt": "2026-12-24T09:04:06.116Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5806,22 +5820,22 @@
         ]
       },
       "firstSeenAt": "2026-10-28T20:15:34.180Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T22:38:22.162Z",
+      "validThrough": "2027-01-27T09:04:06.116Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5856,7 +5870,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/oberaerztin-oberarzt-allgemeine-innere-medizin-a/3c010ec7-d8a2-403e-8365-bd3d2a0ae462",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:21.564Z",
+      "crawledAt": "2026-12-24T09:04:05.814Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5904,22 +5918,22 @@
         ]
       },
       "firstSeenAt": "2026-10-30T21:49:22.060Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T22:38:21.564Z",
+      "validThrough": "2027-01-29T09:04:05.814Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5953,7 +5967,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/praktikantin-praktikant-operationstechnik-a/2e83ac99-e9aa-4355-89b6-9eafcf44e9db",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:20.572Z",
+      "crawledAt": "2026-12-24T09:04:05.503Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -6002,7 +6016,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T22:38:20.572Z",
+      "validThrough": "2027-02-01T09:04:05.503Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6037,7 +6051,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-hebamme-gebaerabteilung-a/f23c45f0-5461-4d4c-9833-71208117a718",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:19.949Z",
+      "crawledAt": "2026-12-24T09:04:05.208Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -6071,22 +6085,22 @@
         ]
       },
       "firstSeenAt": "2026-11-05T21:40:31.542Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T22:38:19.949Z",
+      "validThrough": "2027-02-04T09:04:05.208Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6121,7 +6135,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/wms-praktikum-2027-beschaffung-a/396caaba-31c1-40d1-aad4-217a70761730",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:19.447Z",
+      "crawledAt": "2026-12-24T09:04:04.921Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -6177,7 +6191,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T22:38:19.447Z",
+      "validThrough": "2027-02-04T09:04:04.921Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6211,7 +6225,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/mpa-ambulatorium-onkologie-haematologie-a/4a7b45ef-29b1-4336-afa6-d8cd58097030",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:18.668Z",
+      "crawledAt": "2026-12-24T09:04:04.624Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -6255,22 +6269,22 @@
         ]
       },
       "firstSeenAt": "2026-11-05T21:40:29.933Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T22:38:18.668Z",
+      "validThrough": "2027-02-04T09:04:04.624Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6305,7 +6319,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fage-mit-zusatzfunktion-berufsbildnerin-berufsbildner-a/5c7c1e0e-4041-41f1-90cf-7012e7a43cb6",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:17.548Z",
+      "crawledAt": "2026-12-24T09:04:04.334Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -6341,22 +6355,22 @@
         ]
       },
       "firstSeenAt": "2026-11-11T09:35:55.281Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T22:38:17.548Z",
+      "validThrough": "2027-02-10T09:04:04.334Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6391,7 +6405,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fage-privatstation-a/2b3711fc-6092-4ec2-a644-d9cb3b7363ef",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:15.798Z",
+      "crawledAt": "2026-12-24T09:04:03.983Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -6425,22 +6439,22 @@
         ]
       },
       "firstSeenAt": "2026-10-01T09:29:18.927Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:15.798Z",
+      "validThrough": "2027-01-23T09:04:03.983Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6475,7 +6489,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/oberaerztin-oberarzt-notfall-a/11bfe819-bf58-459c-aa07-e711681ace4e",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:14.821Z",
+      "crawledAt": "2026-12-24T09:04:03.624Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -6509,22 +6523,22 @@
         ]
       },
       "firstSeenAt": "2026-11-17T21:41:04.636Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T22:38:14.821Z",
+      "validThrough": "2027-02-16T09:04:03.624Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6559,7 +6573,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/gaertnerin-gaertner-mitarbeiterin-mitarbeiter-arealdienst-a/a625de60-9fd2-4e61-a450-e9ad7254e9bf",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:14.083Z",
+      "crawledAt": "2026-12-24T09:04:03.291Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -6604,22 +6618,22 @@
         "gartnerin-gartner-mitarbeiterin-mitarbeiter-arealdienst-a-ksbl-liestal"
       ],
       "firstSeenAt": "2026-11-18T09:44:19.879Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T22:38:14.083Z",
+      "validThrough": "2027-02-17T09:04:03.291Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6654,7 +6668,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/stv-stationsleiterin-stationsleiter-zentrum-bauch-und-onkologie-haematologie-a/7d1e4144-7307-4bb5-b88e-2955fd5a35b8",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:12.930Z",
+      "crawledAt": "2026-12-24T09:04:02.775Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -6690,22 +6704,22 @@
         ]
       },
       "firstSeenAt": "2026-11-18T21:50:20.566Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T22:38:12.930Z",
+      "validThrough": "2027-02-17T09:04:02.775Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6740,7 +6754,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fage-zentrum-bauch-und-onkologie-haematologie-a/db4ecbc5-9236-4080-9584-e9bc9e4a8fd9",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:12.500Z",
+      "crawledAt": "2026-12-24T09:04:02.390Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -6776,22 +6790,22 @@
         ]
       },
       "firstSeenAt": "2026-11-18T21:50:20.014Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T22:38:12.500Z",
+      "validThrough": "2027-02-17T09:04:02.390Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6825,7 +6839,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fage-akutgeriatrie-a/48d3bb7c-819a-418e-b403-ff1128302cae",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:11.891Z",
+      "crawledAt": "2026-12-24T09:04:01.890Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -6928,7 +6942,6 @@
       ],
       "previousSlugsByLocale": {
         "it": [
-          "stage-dans-les-soins-a-kantonsspital-baselland-ksbl-liestal",
           "praktica-assistenza-a-kantonsspital-baselland-ksbl-liestal",
           "fage-akutgeriatrie-a-ksbl-liestal",
           "praktikum-pflege-a-ksbl-liestal-569d63b8",
@@ -6947,7 +6960,8 @@
           "praktikum-assistenza-a-kantonsspital-baselland-ksbl-liestal-37c5c340",
           "healthcare-internship-a-kantonsspital-baselland-ksbl-liestal-1196ea11",
           "healthcare-internship-a-kantonsspital-baselland-ksbl-liestal",
-          "praktikum-pflege-a-ksbl-liestal"
+          "praktikum-pflege-a-ksbl-liestal",
+          "stage-dans-les-soins-a-kantonsspital-baselland-ksbl-liestal"
         ],
         "en": [
           "fage-acute-care-a-kantonsspital-baselland-ksbl-liestal",
@@ -6959,22 +6973,22 @@
         ]
       },
       "firstSeenAt": "2026-09-08T23:41:16.273Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:11.891Z",
+      "validThrough": "2027-01-23T09:04:01.890Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7009,7 +7023,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fage-a/17424e6d-840b-44d0-ac3d-45db11ec19d2",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:11.505Z",
+      "crawledAt": "2026-12-24T09:04:01.595Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -7043,22 +7057,22 @@
         ]
       },
       "firstSeenAt": "2026-05-19T10:23:52.062Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:11.505Z",
+      "validThrough": "2027-01-23T09:04:01.595Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7092,7 +7106,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/stationsassistentin-stationsassistent-a/02af5b53-e72d-4549-a5d2-edda3e365706",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:11.054Z",
+      "crawledAt": "2026-12-24T09:04:01.206Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -7126,22 +7140,22 @@
         ]
       },
       "firstSeenAt": "2026-10-27T09:52:28.979Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T22:38:11.054Z",
+      "validThrough": "2027-01-26T09:04:01.206Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7176,7 +7190,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/teamleiterin-teamleiter-sekretariat-universitaeres-zentrum-bewegungsapparat-a/967cf5c8-8310-4b01-9162-4b6b34516e32",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:10.695Z",
+      "crawledAt": "2026-12-24T09:04:00.890Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -7210,22 +7224,22 @@
         ]
       },
       "firstSeenAt": "2026-11-20T22:17:05.943Z",
-      "salaryMin": 64500,
-      "salaryMax": 110000,
+      "salaryMin": 77500,
+      "salaryMax": 133500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 64500,
-          "maxValue": 110000,
+          "minValue": 77500,
+          "maxValue": 133500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T22:38:10.695Z",
+      "validThrough": "2027-02-19T09:04:00.890Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7260,7 +7274,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fage-a/9fa75a64-7119-4af9-b1c1-d7d2221330ea",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:10.095Z",
+      "crawledAt": "2026-12-24T09:04:00.602Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -7291,22 +7305,22 @@
         "fage-a-ksbl-liestal"
       ],
       "firstSeenAt": "2026-05-19T10:23:52.062Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:10.095Z",
+      "validThrough": "2027-01-23T09:04:00.602Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7341,7 +7355,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-endoskopie-a/83d4cebe-1dd5-474f-b09f-73f6728c3a50",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:09.463Z",
+      "crawledAt": "2026-12-24T09:04:00.244Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -7377,22 +7391,22 @@
         ]
       },
       "firstSeenAt": "2026-06-24T22:28:36.685Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:38:09.463Z",
+      "validThrough": "2027-01-23T09:04:00.244Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7427,7 +7441,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fachverantwortliche-fachverantwortlicher-zentrum-bauch-onkologie-a/6a02bb8f-d7cc-4bfb-838b-50bbebdba602",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:07.714Z",
+      "crawledAt": "2026-12-24T09:03:59.928Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -7461,22 +7475,22 @@
         ]
       },
       "firstSeenAt": "2026-11-26T21:51:48.299Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T22:38:07.714Z",
+      "validThrough": "2027-02-25T09:03:59.928Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7511,7 +7525,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-rettungssanitaeterin-rettungssanitaeter-hf-in-ausbildung-a/42d5289f-d995-4f3c-acb1-7036f5d2a8d1",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:06.334Z",
+      "crawledAt": "2026-12-24T09:03:59.602Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -7545,22 +7559,22 @@
         ]
       },
       "firstSeenAt": "2026-12-02T15:28:10.743Z",
-      "salaryMin": 64500,
-      "salaryMax": 110000,
+      "salaryMin": 77500,
+      "salaryMax": 133500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 64500,
-          "maxValue": 110000,
+          "minValue": 77500,
+          "maxValue": 133500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T22:38:06.334Z",
+      "validThrough": "2027-03-03T09:03:59.602Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7594,7 +7608,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/kliniksekretaerin-kliniksekretaer-chirurgie-a/c5e7214b-0ad6-4ac1-9022-2ef8b661fad8",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:04.457Z",
+      "crawledAt": "2026-12-24T09:03:59.251Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -7628,22 +7642,22 @@
         ]
       },
       "firstSeenAt": "2026-12-02T15:28:09.887Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T22:38:04.457Z",
+      "validThrough": "2027-03-03T09:03:59.251Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7678,7 +7692,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-imc-mit-zusatzfunktion-berufsbildnerin-berufsbildner-a/fdfb4cbf-05fe-4195-a492-706c7b0800b9",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:03.175Z",
+      "crawledAt": "2026-12-24T09:03:58.863Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -7712,22 +7726,22 @@
         ]
       },
       "firstSeenAt": "2026-12-03T09:24:38.560Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T22:38:03.175Z",
+      "validThrough": "2027-03-04T09:03:58.863Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7762,7 +7776,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/oberaerztin-oberarzt-allgemeine-innere-medizin-a/50d6ec7d-e2d9-4ed7-abb5-1c6df5f31a17",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:02.140Z",
+      "crawledAt": "2026-12-24T09:03:58.525Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -7796,22 +7810,22 @@
         ]
       },
       "firstSeenAt": "2026-10-30T21:49:22.060Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T22:38:02.140Z",
+      "validThrough": "2027-01-29T09:03:58.525Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7845,7 +7859,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/mpa-ambulatorium-onkologie-haematologie-a/b7e719b2-d982-47d3-b4f3-d3d164d01264",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:00.917Z",
+      "crawledAt": "2026-12-24T09:03:58.237Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -7879,22 +7893,22 @@
         ]
       },
       "firstSeenAt": "2026-11-05T21:40:29.933Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-03T22:38:00.917Z",
+      "validThrough": "2027-02-04T09:03:58.237Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7929,7 +7943,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fachfrau-fachmann-operationstechnik-hf-in-ausbildung-fruehling-2028-a/d02d24c5-3ccf-453a-82a8-9ca28f4fd378",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:38:00.157Z",
+      "crawledAt": "2026-12-24T09:03:57.847Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -7963,22 +7977,22 @@
         ]
       },
       "firstSeenAt": "2026-12-08T21:27:16.991Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T22:38:00.157Z",
+      "validThrough": "2027-03-09T09:03:57.847Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8012,7 +8026,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/fachfrau-fachmann-operationstechnik-hf-in-ausbildung-herbst-2028-a/81bebec1-19a3-44a1-ab70-29010657ac80",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:37:59.128Z",
+      "crawledAt": "2026-12-24T09:03:57.468Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -8046,22 +8060,22 @@
         ]
       },
       "firstSeenAt": "2026-12-08T21:27:16.423Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T22:37:59.128Z",
+      "validThrough": "2027-03-09T09:03:57.468Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8096,7 +8110,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-dipl-pflegefachmann-onkologie-haematologie-a/dac64666-4a10-4cc1-a365-b8664cd3b9c9",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:37:58.008Z",
+      "crawledAt": "2026-12-24T09:03:57.135Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -8130,22 +8144,22 @@
         ]
       },
       "firstSeenAt": "2026-12-16T21:02:37.325Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:37:58.008Z",
+      "validThrough": "2027-03-17T09:03:57.135Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8179,7 +8193,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/wms-praktikum-2027-projektmanagement-unternehmensprozesse-a/a6fd718f-cf27-4e15-ad84-48101f9b5d5c",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:37:57.284Z",
+      "crawledAt": "2026-12-24T09:03:56.685Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -8228,7 +8242,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:37:57.284Z",
+      "validThrough": "2027-03-17T09:03:56.685Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8262,7 +8276,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/stationsleiterin-stationsleiter-zentrum-onkologie-haematologie-a/02787b04-c900-4868-8835-ad0061bcb643",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:37:56.085Z",
+      "crawledAt": "2026-12-24T09:03:56.365Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -8296,22 +8310,22 @@
         ]
       },
       "firstSeenAt": "2026-12-16T21:02:36.789Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:37:56.085Z",
+      "validThrough": "2027-03-17T09:03:56.365Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8346,7 +8360,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-privatstation-a/7ac08728-f6d9-46a2-ac13-17886cc1669a",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:37:55.165Z",
+      "crawledAt": "2026-12-24T09:03:55.941Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -8380,22 +8394,22 @@
         ]
       },
       "firstSeenAt": "2026-07-10T13:25:57.911Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:37:55.165Z",
+      "validThrough": "2027-01-23T09:03:55.941Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8430,7 +8444,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/mpa-universitaeres-zentrum-bewegungsapparat-a/3d0bb597-8095-4370-a1be-bcad06f42e4b",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:37:53.823Z",
+      "crawledAt": "2026-12-24T09:03:55.529Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -8464,22 +8478,22 @@
         ]
       },
       "firstSeenAt": "2026-12-16T21:02:36.245Z",
-      "salaryMin": 64500,
-      "salaryMax": 110000,
+      "salaryMin": 77500,
+      "salaryMax": 133500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 64500,
-          "maxValue": 110000,
+          "minValue": 77500,
+          "maxValue": 133500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T22:37:53.823Z",
+      "validThrough": "2027-03-17T09:03:55.529Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8514,7 +8528,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-kardiologie-lunge-a/be6065f6-4f45-4413-ab59-45f966392927",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:37:53.134Z",
+      "crawledAt": "2026-12-24T09:03:55.139Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -8555,22 +8569,22 @@
         "dipl-pflegefachfrau-pflegefachmann-kardiologie-lunge-a-ksbl-liestal"
       ],
       "firstSeenAt": "2026-08-27T20:13:21.065Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:37:53.134Z",
+      "validThrough": "2027-01-23T09:03:55.139Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8604,7 +8618,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-chirurgie-a/5124a04e-1541-4428-a29b-3748efbc7488",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:37:52.133Z",
+      "crawledAt": "2026-12-24T09:03:54.753Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -8638,22 +8652,22 @@
         ]
       },
       "firstSeenAt": "2026-12-17T22:44:10.541Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:37:52.133Z",
+      "validThrough": "2027-03-18T09:03:54.753Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8687,7 +8701,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-im-nachtdienst-a/315b0302-6735-4e94-9a6c-5b7035cd4fe9",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:37:51.727Z",
+      "crawledAt": "2026-12-24T09:03:54.386Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -8721,22 +8735,22 @@
         ]
       },
       "firstSeenAt": "2026-12-17T22:44:10.254Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:37:51.727Z",
+      "validThrough": "2027-03-18T09:03:54.386Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8771,7 +8785,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/vorpraktikantin-vorpraktikant-handtherapie-bruderholz-herbst-2027-a/c9c283cd-e9b9-4573-b7ba-e3a492c3a560",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:37:51.209Z",
+      "crawledAt": "2026-12-24T09:03:53.469Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -8820,7 +8834,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:37:51.209Z",
+      "validThrough": "2027-03-18T09:03:53.469Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8855,7 +8869,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/dipl-pflegefachfrau-pflegefachmann-innere-medizin-a/f07a1f99-fa03-4d01-b192-315b6e88aa1f",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:37:50.756Z",
+      "crawledAt": "2026-12-24T09:03:52.691Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -8883,22 +8897,22 @@
         ]
       },
       "firstSeenAt": "2026-07-30T22:28:17.157Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:37:50.756Z",
+      "validThrough": "2027-01-23T09:03:52.691Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8933,7 +8947,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/vorpraktikantin-vorpraktikant-handtherapie-liestal-herbst-2027-a/ab2aa60e-da7f-404a-91fa-e1a9fdaccb92",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:37:50.299Z",
+      "crawledAt": "2026-12-24T09:03:51.201Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -8982,7 +8996,7 @@
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T22:37:50.299Z",
+      "validThrough": "2027-03-18T09:03:51.201Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9017,7 +9031,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/sous-chefin-sous-chef-kueche-a/0c3e6263-7670-432a-b751-ae832edd7bc0",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:37:49.646Z",
+      "crawledAt": "2026-12-24T09:03:49.962Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -9051,22 +9065,22 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:52:23.202Z",
-      "salaryMin": 67500,
-      "salaryMax": 84500,
+      "salaryMin": 68500,
+      "salaryMax": 85500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67500,
-          "maxValue": 84500,
+          "minValue": 68500,
+          "maxValue": 85500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T22:37:49.646Z",
+      "validThrough": "2027-03-19T09:03:49.962Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9101,7 +9115,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/stv-stationsleiterin-stationsleiter-zentrum-onkologie-haematologie-a/0b89f576-d774-48e7-85e7-6dea0a62d1eb",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:37:49.051Z",
+      "crawledAt": "2026-12-24T09:03:48.412Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -9135,22 +9149,22 @@
         ]
       },
       "firstSeenAt": "2026-12-21T21:48:29.075Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:37:49.051Z",
+      "validThrough": "2027-03-22T09:03:48.412Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9184,7 +9198,7 @@
       "url": "https://karriere.ksbl.ch/de/offene-stellen/jobs/detail/job/mpa-oder-fage-aufwachraum-med-diagnostik-a/bc46723b-a164-4325-9602-247611e3a7e3",
       "source": "KSBL Dedicated Parser (TYPO3 cs2jobs)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T22:37:47.841Z",
+      "crawledAt": "2026-12-24T09:03:45.906Z",
       "addressLocality": "Liestal",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -9225,22 +9239,22 @@
         ]
       },
       "firstSeenAt": "2026-11-26T21:51:49.736Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Liestal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T22:37:47.841Z",
+      "validThrough": "2027-02-25T09:03:45.906Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -9308,16 +9322,16 @@
         ]
       },
       "firstSeenAt": "2026-05-19T10:23:58.402Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -9420,16 +9434,16 @@
         ]
       },
       "firstSeenAt": "2026-05-19T10:23:33.769Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },
@@ -9506,16 +9520,16 @@
         ]
       },
       "firstSeenAt": "2026-09-24T00:05:10.437Z",
-      "salaryMin": 119000,
-      "salaryMax": 166000,
+      "salaryMin": 118500,
+      "salaryMax": 168000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 119000,
-          "maxValue": 166000,
+          "minValue": 118500,
+          "maxValue": 168000,
           "unitText": "YEAR"
         }
       },

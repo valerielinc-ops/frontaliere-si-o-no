@@ -1,7 +1,7 @@
 {
   "key": "fornoni",
   "label": "Fornoni Elettrodomestici",
-  "generatedAt": "2026-12-23T21:09:19.199Z",
+  "generatedAt": "2026-12-24T09:08:19.038Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 5493,
-  "avgDurationMs": 5493,
+  "unchangedCount": 0,
+  "durationMs": 4831,
+  "avgDurationMs": 4831,
   "durationHistory": [
-    5493
+    4831
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "fornoni-5362954016390bb1",
       "slug": "tecnico-di-elettrodomestici-fornoni-lugano",
@@ -42,16 +40,16 @@
       "applyUrl": "https://fornoni.ch/it/lavora-con-noi/?jobid=dbe3a5bb709cbb02#:~:text=Tecnico%20di%20Elettrodomestici",
       "source": "fornoni-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T21:09:15.106Z",
+      "crawledAt": "2026-12-24T09:08:15.042Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T21:09:15.106Z",
+      "validThrough": "2027-03-21T09:08:15.042Z",
       "firstSeenAt": "2026-12-20T09:23:55.105Z",
       "category": "engineering",
       "experienceLevel": "mid",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "currency": "CHF",
       "salarySource": "estimated",
       "employmentType": "FULL_TIME",
@@ -69,5 +67,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

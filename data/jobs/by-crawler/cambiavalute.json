@@ -1,7 +1,7 @@
 {
   "crawlerKey": "cambiavalute",
-  "assembledAt": "2026-12-23T13:23:36.103Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T09:11:03.043Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "company-a24znt",
@@ -58,15 +58,15 @@
       },
       "country": "CH",
       "sourceLang": "it",
-      "salaryMin": 51500,
-      "salaryMax": 88000,
+      "salaryMin": 61500,
+      "salaryMax": 106500,
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51500,
-          "maxValue": 88000,
+          "minValue": 61500,
+          "maxValue": 106500,
           "unitText": "YEAR"
         }
       },
@@ -81,7 +81,11 @@
         "assistant-ventes-marketing-et-service-clientele-marche-francais-cambiavalute-ch-ticino-a24znt",
         "sales-marketing-customer-support-assistant-marche-francais-cambiavalute-ch-ticino",
         "sales-marketing-customer-support-assistant-mercato-francese-cambiavalute-ch-chiasso-svizzera-posizione-esclusivamente-in",
-        "sales-marketing-customer-support-assistant-mercato-francese-cambiavalute-ch-lugano"
+        "sales-marketing-customer-support-assistant-mercato-francese-cambiavalute-ch-lugano",
+        "assistente-vendite-marketing-e-assistenza-clienti-mercato-francese-cambiavalute-ch-ticino",
+        "assistant-ventes-marketing-service-clientele-mercato-francese-cambiavalute-ch-chiasso-svizzera-posizione-esclusivamente-in-presenza-no-remot-a24znt",
+        "vendite-marketing-e-assistenza-clienti-mercato-francese-cambiavalute-ch-ticino",
+        "vendite-marketing-e-assistenza-clienti-mercato-francese-cambiavalute-ch-chiasso-svizzera-posizione-esclusivamente-in"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -182,15 +186,15 @@
       },
       "country": "CH",
       "sourceLang": "it",
-      "salaryMin": 51500,
-      "salaryMax": 88000,
+      "salaryMin": 61500,
+      "salaryMax": 106500,
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51500,
-          "maxValue": 88000,
+          "minValue": 61500,
+          "maxValue": 106500,
           "unitText": "YEAR"
         }
       },
@@ -203,7 +207,13 @@
         "sales-marketing-customer-support-assistant-german-market-cambiavalute-ch-ticino",
         "assistant-commercial-marketing-et-support-a-la-clientele-marche-allemand-cambiavalute-ch-ticino",
         "assistente-sales-marketing-customer-support-mercato-tedesco-cambiavalute-ch-ticino",
-        "sales-marketing-customer-support-assistant-mercato-tedesco-cambiavalute-ch-lugano"
+        "sales-marketing-customer-support-assistant-mercato-tedesco-cambiavalute-ch-lugano",
+        "assistant-ventes-marketing-et-support-client-marche-allemand-cambiavalute-ch-ticino",
+        "sales-marketing-customer-support-assistant-marche-allemand-cambiavalute-ch-ticino",
+        "assistant-de-vente-marketing-et-support-a-la-clientele-marche-allemand-cambiavalute-ch-chiasso-svizzera-posizione-esclus",
+        "vendite-marketing-e-assistenza-clienti-mercato-tedesco-cambiavalute-ch-ticino",
+        "vendite-marketing-e-assistenza-clienti-mercato-tedesco-cambiavalute-ch-chiasso-svizzera-posizione-esclusivamente-in",
+        "sales-marketing-customer-support-assistant-mercato-tedesco-cambiavalute-ch-chiasso-svizzera-posizione-esclusivamente-in-"
       ],
       "previousSlugsByLocale": {
         "it": [

@@ -1,7 +1,7 @@
 {
   "key": "ecam",
   "label": "Ente Case Anziani Mendrisiotto (ECAM)",
-  "generatedAt": "2026-12-23T21:06:26.572Z",
+  "generatedAt": "2026-12-24T09:05:06.580Z",
   "total": 2,
   "discovered": null,
   "parsed": 1,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 2,
   "removedCount": 0,
-  "unchangedCount": 2,
-  "durationMs": 11577,
-  "avgDurationMs": 11577,
+  "unchangedCount": 0,
+  "durationMs": 10446,
+  "avgDurationMs": 10446,
   "durationHistory": [
-    11577
+    10446
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "ecam-590be7c475e5",
       "slug": "concorso-generale-permanente-2026-ecam-mendrisio",
@@ -38,7 +36,7 @@
       "url": "https://www.ecam.swiss/wp-content/uploads/2026/01/Concorso-generale-sito-ECAM-2026.pdf",
       "source": "ECAM Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T21:06:13.792Z",
+      "crawledAt": "2026-12-24T09:04:55.617Z",
       "addressLocality": "Mendrisio",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -58,7 +56,7 @@
       "postingDateSource": "unknown",
       "firstSeenAt": "2026-09-24T14:54:38.347Z",
       "salaryMin": 49500,
-      "salaryMax": 75000,
+      "salaryMax": 74500,
       "salarySource": "estimated",
       "streetAddress": "Mendrisio",
       "streetAddressSource": "to-enrich",
@@ -102,8 +100,8 @@
       "datePosted": "",
       "postingDateSource": "unknown",
       "firstSeenAt": "2026-11-24T09:45:19.361Z",
-      "salaryMin": 70500,
-      "salaryMax": 98500,
+      "salaryMin": 69500,
+      "salaryMax": 99000,
       "salarySource": "estimated",
       "streetAddress": "Mendrisio",
       "streetAddressSource": "to-enrich",
@@ -119,5 +117,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

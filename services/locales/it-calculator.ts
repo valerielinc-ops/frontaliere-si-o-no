@@ -250,6 +250,7 @@ const translations: Record<string, string> = {
  'results.monthlyReservesChart': 'Grafico delle Riserve Mensili',
  'results.swissPayslipNet': 'Netto Busta Paga Svizzera (Pre-Tasse IT)',
  'results.concurrentTax': 'Tassazione concorrente (Accordo 2023)',
+ 'results.concurrentTaxConvention': 'Tassazione concorrente (Convenzione Italia-Svizzera, art. 15)',
  'results.exclusiveSwissTax': 'Tassazione esclusiva Svizzera',
  'results.switzerland': 'Svizzera',
  'results.italy': 'Italia',

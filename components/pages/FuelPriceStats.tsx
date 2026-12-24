@@ -621,7 +621,7 @@ export default function FuelPriceStats() {
   ? tt('fuelPrices.sourceMemory', 'cache locale')
   : data?.fetchStatus?.source === 'static-json'
     ? tt('fuelPrices.sourceStatic', 'snapshot statico')
-    : tt('fuelPrices.sourceFirestore', 'Firestore');
+    : tt('fuelPrices.sourceFirestore', 'archivio online');
  const dataStatusLabel = dataStatus === 'current'
   ? tt('fuelPrices.statusCurrent', 'Dati correnti')
   : dataStatus === 'stale'

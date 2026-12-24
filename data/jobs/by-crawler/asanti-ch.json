@@ -384,7 +384,7 @@
       "slugByLocale": {
         "it": "m-f-d-asanti-ag-zurich",
         "en": "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch",
-        "de": "plattenleger-m-w-d-8000-zurich-asanti-ch-ch",
+        "de": "plattenleger-m-w-d-asanti-ag-zurich",
         "fr": "h-f-d-asanti-ag-8000-zurich-aarau"
       },
       "company": "Asanti AG",
@@ -430,7 +430,7 @@
       "previousSlugsByLocale": {
         "de": [
           "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch",
-          "plattenleger-m-w-d-asanti-ag-zurich"
+          "plattenleger-m-w-d-8000-zurich-asanti-ch-ch"
         ],
         "it": [
           "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch",
@@ -450,8 +450,7 @@
         "plattenleger-m-w-d-8000-zurich-aarau-asanti-ch-ch",
         "plattenleger-m-w-d-8000-zurich-asanti-ch-ch",
         "m-f-d-asanti-ag-8000-zurich-aarau",
-        "m-f-d-asanti-ag-8000-zurich",
-        "plattenleger-m-w-d-asanti-ag-zurich"
+        "m-f-d-asanti-ag-8000-zurich"
       ],
       "firstSeenAt": "2026-12-02T15:27:36.573Z",
       "salaryMin": 83000,
@@ -924,12 +923,12 @@
     },
     {
       "id": "asanti-ch-d20d7d0afd1b",
-      "slug": "lehrabganger-baunebengewerbe-efz-eba-m-w-d-zurich-aargau-asanti-ch-ch",
+      "slug": "laureati-in-apprendistato-settore-ausiliario-delle-costruzioni-efz-eba-m-f-d-asanti-ag-zurich-aargau",
       "slugByLocale": {
         "de": "lehrabganger-baunebengewerbe-efz-eba-m-w-d-zurich-aargau-asanti-ch-ch",
-        "it": "lehrabganger-baunebengewerbe-efz-eba-m-w-d-zurich-aargau-asanti-ch-ch",
-        "en": "lehrabganger-baunebengewerbe-efz-eba-m-w-d-zurich-aargau-asanti-ch-ch",
-        "fr": "lehrabganger-baunebengewerbe-efz-eba-m-w-d-zurich-aargau-asanti-ch-ch"
+        "it": "laureati-in-apprendistato-settore-ausiliario-delle-costruzioni-efz-eba-m-f-d-asanti-ag-zurich-aargau",
+        "en": "apprenticeship-graduates-construction-industry-efz-eba-m-f-d-asanti-ag-zurich-aargau",
+        "fr": "diplomes-d-apprentissage-industrie-de-la-construction-efz-eba-h-f-d-asanti-ag-zurich-aargau"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -973,7 +972,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 83000,
       "salaryMax": 126000,
       "salarySource": "estimated",
@@ -992,16 +990,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-21T23:32:25.130Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T23:32:25.130Z"
+      "firstSeenAt": "2026-12-23T23:32:25.130Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "lehrabganger-baunebengewerbe-efz-eba-m-w-d-zurich-aargau-asanti-ch-ch"
+        ],
+        "en": [
+          "lehrabganger-baunebengewerbe-efz-eba-m-w-d-zurich-aargau-asanti-ch-ch"
+        ],
+        "fr": [
+          "lehrabganger-baunebengewerbe-efz-eba-m-w-d-zurich-aargau-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-8e57dac1c775",
-      "slug": "fachmann-frau-per-sonnenschutz-e-storentechnik-cfc-asanti-ag-zurich",
+      "slug": "specialista-nella-protezione-solare-e-nella-tecnologia-di-magazzino-efz-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "fachmann-frau-fur-sonnenschutz-und-storentechnik-efz-8000-zurich-asanti-ch-ch",
-        "it": "fachmann-frau-per-sonnenschutz-e-storentechnik-cfc-asanti-ag-zurich",
-        "en": "fachmann-frau-fur-sonnenschutz-und-storentechnik-efz-8000-zurich-asanti-ch-ch",
-        "fr": "fachmann-frau-fur-sonnenschutz-und-storentechnik-efz-8000-zurich-asanti-ch-ch"
+        "it": "specialista-nella-protezione-solare-e-nella-tecnologia-di-magazzino-efz-asanti-ag-8000-zurich",
+        "en": "specialist-in-sun-protection-and-storer-technology-efz-asanti-ag-8000-zurich",
+        "fr": "specialiste-en-protection-solaire-et-technologie-de-stockage-efz-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -1045,13 +1054,25 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "fachmann-frau-fur-sonnenschutz-und-storentechnik-efz-8000-zurich-asanti-ch-ch",
+          "fachmann-frau-per-sonnenschutz-e-storentechnik-cfc-asanti-ag-zurich"
+        ],
+        "en": [
+          "fachmann-frau-per-sonnenschutz-e-storentechnik-cfc-asanti-ag-zurich",
           "fachmann-frau-fur-sonnenschutz-und-storentechnik-efz-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "fachmann-frau-per-sonnenschutz-e-storentechnik-cfc-asanti-ag-zurich",
+          "fachmann-frau-fur-sonnenschutz-und-storentechnik-efz-8000-zurich-asanti-ch-ch"
+        ],
+        "de": [
+          "fachmann-frau-per-sonnenschutz-e-storentechnik-cfc-asanti-ag-zurich"
         ]
       },
       "previousSlugs": [
+        "fachmann-frau-per-sonnenschutz-e-storentechnik-cfc-asanti-ag-zurich",
         "fachmann-frau-fur-sonnenschutz-und-storentechnik-efz-8000-zurich-asanti-ch-ch"
       ],
       "salaryMin": 83000,
@@ -1076,12 +1097,12 @@
     },
     {
       "id": "asanti-ch-25fdcb48f620",
-      "slug": "buchhalter-in-80-100-8000-zurich-asanti-ch-ch",
+      "slug": "contabile-80-100-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "buchhalter-in-80-100-8000-zurich-asanti-ch-ch",
-        "it": "buchhalter-in-80-100-8000-zurich-asanti-ch-ch",
-        "en": "buchhalter-in-80-100-8000-zurich-asanti-ch-ch",
-        "fr": "buchhalter-in-80-100-8000-zurich-asanti-ch-ch"
+        "it": "contabile-80-100-asanti-ag-8000-zurich",
+        "en": "accountant-80-100-asanti-ag-zurich",
+        "fr": "comptable-80-100-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -1125,7 +1146,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 73500,
       "salaryMax": 111500,
       "salarySource": "estimated",
@@ -1144,16 +1164,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-22T23:32:25.128Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T23:32:25.128Z"
+      "firstSeenAt": "2026-12-23T23:32:25.128Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "buchhalter-in-80-100-8000-zurich-asanti-ch-ch"
+        ],
+        "en": [
+          "buchhalter-in-80-100-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "buchhalter-in-80-100-8000-zurich-asanti-ch-ch"
+        ]
+      }
     },
     {
       "id": "asanti-ch-2e0391124bca",
-      "slug": "sachbearbeiter-in-zahlungsverkehr-50-100-8000-zurich-asanti-ch-ch",
+      "slug": "addetto-ai-pagamenti-50-100-asanti-ag-8000-zurich",
       "slugByLocale": {
         "de": "sachbearbeiter-in-zahlungsverkehr-50-100-8000-zurich-asanti-ch-ch",
-        "it": "sachbearbeiter-in-zahlungsverkehr-50-100-8000-zurich-asanti-ch-ch",
-        "en": "sachbearbeiter-in-zahlungsverkehr-50-100-8000-zurich-asanti-ch-ch",
-        "fr": "sachbearbeiter-in-zahlungsverkehr-50-100-8000-zurich-asanti-ch-ch"
+        "it": "addetto-ai-pagamenti-50-100-asanti-ag-8000-zurich",
+        "en": "payment-clerk-50-100-asanti-ag-8000-zurich",
+        "fr": "caissier-de-paiement-50-100-asanti-ag-8000-zurich"
       },
       "company": "Asanti AG",
       "companyKey": "asanti-ch",
@@ -1197,7 +1228,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 113000,
       "salaryMax": 198500,
       "salarySource": "estimated",
@@ -1216,7 +1246,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-22T23:32:25.128Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-02T15:27:36.579Z"
+      "firstSeenAt": "2026-12-02T15:27:36.579Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-zahlungsverkehr-50-100-8000-zurich-asanti-ch-ch"
+        ],
+        "en": [
+          "sachbearbeiter-in-zahlungsverkehr-50-100-8000-zurich-asanti-ch-ch"
+        ],
+        "fr": [
+          "sachbearbeiter-in-zahlungsverkehr-50-100-8000-zurich-asanti-ch-ch"
+        ]
+      }
     }
   ]
 }

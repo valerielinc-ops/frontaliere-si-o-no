@@ -502,11 +502,11 @@ describe('every EDGE_PUSHED_FILES path has an automatically-triggered publisher'
     .filter(([, entry]) => entry.producer === 'build')
     .map(([pathname]) => pathname);
 
-  it('accounts for every registered path across the five known producer classes', () => {
+  it('accounts for every registered path across the six known producer classes', () => {
     // A future entry with a typo'd or unhandled `producer` value would
     // otherwise silently fall out of ALL the coverage assertions below
     // (in-repo, corpus, and hub-render) rather than failing loudly.
-    const known = new Set(['build', 'sync', 'corpus', 'hub-render', 'jobs-fast']);
+    const known = new Set(['build', 'sync', 'corpus', 'hub-render', 'jobs-fast', 'video']);
     for (const [pathname, entry] of Object.entries(EDGE_PUSHED_FILES)) {
       expect(known.has(entry.producer), `${pathname} has an unrecognized producer: '${entry.producer}'`).toBe(true);
     }
@@ -525,6 +525,24 @@ describe('every EDGE_PUSHED_FILES path has an automatically-triggered publisher'
     expect(runner).toContain('`--only=${only}`');
     expect(fullPublisher).toContain('node scripts/publish-edge-files.mjs --producer=jobs-fast --from-dir="$GITHUB_WORKSPACE/dist"');
     expect(Object.values(EDGE_PUSHED_FILES).filter((entry) => entry.producer === 'jobs-fast').length).toBeGreaterThan(1);
+  });
+
+  // producer: 'video' — the sitemap is rendered next to the /video/ pages, so
+  // the publisher script calls publish-edge-files.mjs itself and no workflow
+  // line names it.
+  it('publishes the video sitemap from the automatically-triggered video workflow', () => {
+    const workflow = readFileSync(path.join(WORKFLOWS_DIR, 'video-pages-publish.yml'), 'utf-8');
+    const runner = readFileSync(path.resolve(__dirname, '..', 'scripts', 'publish-video-pages.mjs'), 'utf-8');
+    const toml = readFileSync(path.resolve(__dirname, '..', 'infra', 'cloudflare-worker', 'wrangler.toml'), 'utf-8');
+
+    expect(hasAutomaticTrigger(workflow)).toBe(true);
+    expect(workflow).toMatch(/node --import tsx scripts\/publish-video-pages\.mjs/);
+    expect(runner).toContain('scripts/publish-edge-files.mjs');
+    expect(runner).toContain('`--only=${SITEMAP_PATH}`');
+    expect(
+      Object.entries(EDGE_PUSHED_FILES).filter(([, entry]) => entry.producer === 'video').map(([pathname]) => pathname),
+    ).toEqual(['/sitemap-video.xml']);
+    expect(toml).toContain('{ pattern = "frontaliereticino.ch/sitemap-video.xml*", zone_name');
   });
 
   const deploySource = readFileSync(path.join(WORKFLOWS_DIR, 'deploy.yml'), 'utf-8');

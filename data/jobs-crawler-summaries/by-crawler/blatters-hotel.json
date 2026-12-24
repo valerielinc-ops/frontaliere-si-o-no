@@ -1,7 +1,7 @@
 {
   "key": "blatters-hotel",
   "label": "Blatter",
-  "generatedAt": "2026-12-23T21:11:37.358Z",
+  "generatedAt": "2026-12-24T09:53:03.019Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -39,18 +39,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 2573,
-  "avgDurationMs": 2573,
+  "unchangedCount": 0,
+  "durationMs": 3022,
+  "avgDurationMs": 3022,
   "durationHistory": [
-    2573
+    3022
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "blatters-hotel-d039008de76a",
       "slug": "commis-de-rang-m-w-d-per-la-wintersaison-blatter-arosa",
@@ -63,7 +61,7 @@
       "url": "https://www.hotelcareer.ch/jobs/blatter-s-hotel-arosa-4340/commis-de-rang-f%C3%BCr-die-wintersaison-4037731?rltr=comp",
       "source": "Blatter's Arosa Hotel Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:11:34.673Z",
+      "crawledAt": "2026-12-24T09:52:59.920Z",
       "addressLocality": "Arosa",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -80,13 +78,13 @@
       "postingDateSource": "reported",
       "applyUrl": "https://www.hotelcareer.ch/jobs/blatter-s-hotel-arosa-4340/commis-de-rang-f%C3%BCr-die-wintersaison-4037731?rltr=comp",
       "firstSeenAt": "2026-12-15T07:12:17.273Z",
-      "salaryMin": 62000,
-      "salaryMax": 78000,
+      "salaryMin": 63500,
+      "salaryMax": 79000,
       "salarySource": "estimated",
       "postalCode": "7050",
       "streetAddress": "Arosa",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T21:11:34.673Z",
+      "validThrough": "2027-03-19T09:52:59.920Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -97,5 +95,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

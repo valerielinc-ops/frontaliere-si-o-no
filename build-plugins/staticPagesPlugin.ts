@@ -305,6 +305,7 @@ import {
 // the #4828 regression suite can assert the 66-char cap over every id in
 // ALL_BORDER_CROSSING_IDS without importing this plugin's data graph.
 import { borderCrossingLabel, buildBorderCrossingTitle, buildBorderCrossingDescription } from './shared/borderCrossingTitle';
+import { ARTICLE_HUB_LANDING_HEAD, articleHubLandingHead } from '../packages/articles/engine/shared/articleHubLandingHead';
 import { differentiateH1FromTitle, esc } from './shared/seoContentTokens';
 import { renderPlainTextLinks } from './shared/plainTextLinks';
 import { inlineScriptJson } from './shared/inlineJsonScript';
@@ -3717,13 +3718,15 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
   if (localized) return { ...localized, sd: italianSeo.sd };
  }
 
- // The German article archive has a translated route but no separate SEO-map
- // entry. Give it a descriptive title that names both the audience and the
- // Switzerland–Italy context instead of title-casing the slug alone.
- if (sourceCanonicalPath === '/articoli-frontaliere/' && locale === 'de') {
-  const title = buildTitleWithBrand('Grenzgänger-Artikel Schweiz-Italien');
-  const desc = 'Praktische Artikel und Ratgeber für Grenzgänger zwischen der Schweiz und Italien: Steuern, Arbeit, Vorsorge und Alltag.';
-  return { title, desc, ogT: title, ogD: desc, sd: italianSeo.sd };
+ // The article landings have translated routes but no SEO-map entry: the slug
+ // fallback named them «Cross Border Articles» with a generic description. Their
+ // copy is shared with the refresh of the landings published by the corpus.
+ const articleHub = sourceCanonicalPath === '/articoli-frontaliere/' ? 'frontaliere'
+  : sourceCanonicalPath === '/articoli-svizzera/' ? 'svizzera' : null;
+ const articleHubHead = articleHub && articleHubLandingHead(articleHub, locale);
+ if (articleHubHead) {
+  const { title, description, ogTitle, ogDescription, h1 } = articleHubHead;
+  return { title, desc: description, ogT: ogTitle, ogD: ogDescription, h1, sd: italianSeo.sd };
  }
 
  // Keep the static head in lockstep with the SPA's localized Guide metadata.
@@ -4009,9 +4012,8 @@ function buildStaticPagesPlugin(rootDir: string): Plugin {
  // This archive is a first-class index even when its route is not present in
  // the Italian SEO registry. Keep the fallback useful for crawlers instead of
  // deriving a short title and a generic one-line description from the slug.
- const title = 'Articoli sulla Svizzera 2026 | Frontaliere Ticino';
- const desc = 'Notizie, analisi e guide aggiornate sulla Svizzera per frontalieri: lavoro, fisco, previdenza, trasporti, vita quotidiana e opportunità nei cantoni.';
- seo = { title, desc, ogT: title, ogD: desc };
+ const { title, description, ogTitle, ogDescription, h1 } = ARTICLE_HUB_LANDING_HEAD.svizzera.it;
+ seo = { title, desc: description, ogT: ogTitle, ogD: ogDescription, h1 };
  }
  if (!seo) {
  // Derive a basic page from URL path so every sitemap URL gets a static HTML file

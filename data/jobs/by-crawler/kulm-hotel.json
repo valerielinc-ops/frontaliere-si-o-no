@@ -1,7 +1,7 @@
 {
   "crawlerKey": "kulm-hotel",
-  "assembledAt": "2026-12-23T21:04:36.097Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:04:49.416Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "kulm-hotel-e033c6a0f08d",
@@ -34,7 +34,7 @@
       "url": "https://careers.kulm.com/en/vacancies/756",
       "source": "Kulm Hotel St. Moritz Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:04:32.169Z",
+      "crawledAt": "2026-12-24T09:04:45.091Z",
       "addressLocality": "Pontresina",
       "postalCode": "7504",
       "addressRegion": "GR",
@@ -72,22 +72,22 @@
         ]
       },
       "firstSeenAt": "2026-12-22T11:48:51.567Z",
-      "salaryMin": 62000,
-      "salaryMax": 78000,
+      "salaryMin": 63500,
+      "salaryMax": 79000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 78000,
+          "minValue": 63500,
+          "maxValue": 79000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Pontresina",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-05T21:04:32.169Z",
+      "validThrough": "2027-02-06T09:04:45.091Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://careers.kulm.com/en/vacancies/762",
       "source": "Kulm Hotel St. Moritz Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:04:32.092Z",
+      "crawledAt": "2026-12-24T09:04:44.948Z",
       "addressLocality": "Pontresina",
       "postalCode": "7504",
       "addressRegion": "GR",
@@ -159,22 +159,22 @@
         ]
       },
       "firstSeenAt": "2026-12-22T11:48:51.473Z",
-      "salaryMin": 62000,
-      "salaryMax": 78000,
+      "salaryMin": 63500,
+      "salaryMax": 79000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 78000,
+          "minValue": 63500,
+          "maxValue": 79000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Pontresina",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T21:04:32.092Z",
+      "validThrough": "2027-03-23T09:04:44.948Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -208,7 +208,7 @@
       "url": "https://careers.kulm.com/en/vacancies/749",
       "source": "Kulm Hotel St. Moritz Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:04:31.212Z",
+      "crawledAt": "2026-12-24T09:04:44.072Z",
       "addressLocality": "St. Moritz",
       "postalCode": "7500",
       "addressRegion": "GR",
@@ -232,22 +232,22 @@
       "department": "Kulm Hotel",
       "pensum": "100%",
       "firstSeenAt": "2026-11-13T21:24:19.101Z",
-      "salaryMin": 83500,
-      "salaryMax": 105000,
+      "salaryMin": 79500,
+      "salaryMax": 99000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83500,
-          "maxValue": 105000,
+          "minValue": 79500,
+          "maxValue": 99000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "St. Moritz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T21:04:31.212Z",
+      "validThrough": "2027-02-12T09:04:44.072Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -281,7 +281,7 @@
       "url": "https://careers.kulm.com/en/vacancies/742",
       "source": "Kulm Hotel St. Moritz Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:04:30.320Z",
+      "crawledAt": "2026-12-24T09:04:43.188Z",
       "addressLocality": "St. Moritz",
       "postalCode": "7500",
       "addressRegion": "GR",
@@ -319,22 +319,22 @@
         ]
       },
       "firstSeenAt": "2026-12-20T21:37:15.050Z",
-      "salaryMin": 57500,
-      "salaryMax": 87000,
+      "salaryMin": 58000,
+      "salaryMax": 86500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 57500,
-          "maxValue": 87000,
+          "minValue": 58000,
+          "maxValue": 86500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "St. Moritz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T21:04:30.320Z",
+      "validThrough": "2027-03-21T09:04:43.188Z",
       "validThroughSource": "last-observed-window"
     }
   ]

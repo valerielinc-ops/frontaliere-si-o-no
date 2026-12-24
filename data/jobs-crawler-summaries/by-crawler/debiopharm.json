@@ -1,21 +1,19 @@
 {
   "key": "debiopharm",
   "label": "Debiopharm",
-  "generatedAt": "2026-12-23T21:08:34.265Z",
+  "generatedAt": "2026-12-24T09:07:46.756Z",
   "total": 5,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 3,
   "removedCount": 0,
-  "unchangedCount": 5,
-  "durationMs": 2438,
-  "avgDurationMs": 2438,
+  "unchangedCount": 2,
+  "durationMs": 2574,
+  "avgDurationMs": 2574,
   "durationHistory": [
-    2438
+    2574
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "title": "P2622 - Audit & CAPA Lead",
       "slug": "p2622-responsabilita-audit-e-capa-debiopharm-lausanne",
@@ -37,7 +35,7 @@
       "source": "debiopharm-dedicated-crawler",
       "sourceLang": "en",
       "postedDate": "2026-09-07T00:00:00.000Z",
-      "validThrough": "2027-01-22T21:08:33.654Z",
+      "validThrough": "2027-01-23T09:07:46.081Z",
       "benefits": [
         "Being part of a company where innovation, collaboration, and impact aren’t just values — they’re how we work every day",
         "Partner with teams across disciplines, at the forefront of oncology and anti-infective development",
@@ -46,8 +44,8 @@
         "A chance to grow, share, and shape the future of healthcare"
       ],
       "id": "debiopharm-4235ae2758a9",
-      "salaryMin": 174500,
-      "salaryMax": 306000,
+      "salaryMin": 141500,
+      "salaryMax": 300500,
       "currency": "CHF",
       "firstSeenAt": "2026-07-10T22:17:27.323Z",
       "salarySource": "estimated",
@@ -58,7 +56,7 @@
       "postingDateSource": "reported",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-23T21:08:33.654Z",
+      "crawledAt": "2026-12-24T09:07:46.081Z",
       "crawledAtSource": "slice-writer",
       "_qualityScore": 100,
       "_qualityBreakdown": {
@@ -89,7 +87,7 @@
       "source": "debiopharm-dedicated-crawler",
       "sourceLang": "en",
       "postedDate": "2026-09-07T00:00:00.000Z",
-      "validThrough": "2027-01-22T21:08:33.654Z",
+      "validThrough": "2027-01-23T09:07:46.081Z",
       "benefits": [
         "International, highly dynamic environment with a long-term vision.",
         "Cross-functional collaboration at the forefront of the most advanced scientific developments in oncology and anti-bacterial industry",
@@ -99,8 +97,8 @@
         "Proud to be an Equal-Pay certified, we ensure offering to all our employees the same opportunities"
       ],
       "id": "debiopharm-5597e6d10fe7",
-      "salaryMin": 83500,
-      "salaryMax": 126500,
+      "salaryMin": 81500,
+      "salaryMax": 122000,
       "currency": "CHF",
       "firstSeenAt": "2026-07-10T22:17:27.323Z",
       "salarySource": "estimated",
@@ -111,7 +109,7 @@
       "postingDateSource": "reported",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-23T21:08:33.654Z",
+      "crawledAt": "2026-12-24T09:07:46.081Z",
       "crawledAtSource": "slice-writer",
       "_qualityScore": 100,
       "_qualityBreakdown": {
@@ -142,11 +140,11 @@
       "source": "debiopharm-dedicated-crawler",
       "sourceLang": "en",
       "postedDate": "2026-09-07T00:00:00.000Z",
-      "validThrough": "2027-01-22T21:08:33.654Z",
+      "validThrough": "2027-01-23T09:07:46.081Z",
       "benefits": [],
       "id": "debiopharm-60b50584043a",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85000,
+      "salaryMax": 121000,
       "currency": "CHF",
       "firstSeenAt": "2026-07-10T22:17:27.323Z",
       "salarySource": "estimated",
@@ -157,7 +155,7 @@
       "postingDateSource": "reported",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-23T21:08:33.654Z",
+      "crawledAt": "2026-12-24T09:07:46.081Z",
       "crawledAtSource": "slice-writer",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -166,7 +164,10 @@
         "translation": 25,
         "completeness": 25
       }
-    },
+    }
+  ],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "title": "P2612 - Senior Manager Statistical Programming",
       "slug": "p2612-programmazione-statistica-senior-manager-debiopharm-lausanne",
@@ -188,7 +189,7 @@
       "source": "debiopharm-dedicated-crawler",
       "sourceLang": "en",
       "postedDate": "2026-09-07T00:00:00.000Z",
-      "validThrough": "2027-01-22T21:08:33.654Z",
+      "validThrough": "2027-01-23T09:07:46.081Z",
       "benefits": [],
       "id": "debiopharm-da23c8b1f25f",
       "salaryMin": 68000,
@@ -203,7 +204,7 @@
       "postingDateSource": "reported",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-23T21:08:33.654Z",
+      "crawledAt": "2026-12-24T09:07:46.081Z",
       "crawledAtSource": "slice-writer",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -234,7 +235,7 @@
       "source": "debiopharm-dedicated-crawler",
       "sourceLang": "en",
       "postedDate": "2026-09-07T00:00:00.000Z",
-      "validThrough": "2027-01-22T21:08:33.654Z",
+      "validThrough": "2027-01-23T09:07:46.081Z",
       "benefits": [
         "Being part of a company where innovation, collaboration, and impact aren’t just values — they’re how we work every day",
         "Partner with teams across disciplines, at the forefront of oncology and anti-infective development",
@@ -255,7 +256,7 @@
       "postingDateSource": "reported",
       "streetAddressSource": "to-enrich",
       "validThroughSource": "last-observed-window",
-      "crawledAt": "2026-12-23T21:08:33.654Z",
+      "crawledAt": "2026-12-24T09:07:46.081Z",
       "crawledAtSource": "slice-writer",
       "_qualityScore": 100,
       "_qualityBreakdown": {
@@ -266,5 +267,5 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

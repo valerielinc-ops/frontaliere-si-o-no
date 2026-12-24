@@ -1,7 +1,7 @@
 {
   "key": "villa-castagnola",
   "label": "Grand Hotel Villa Castagnola",
-  "generatedAt": "2026-12-23T21:12:16.726Z",
+  "generatedAt": "2026-12-24T09:53:36.461Z",
   "total": 1,
   "discovered": null,
   "parsed": 1,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 3964,
-  "avgDurationMs": 3964,
+  "unchangedCount": 0,
+  "durationMs": 3459,
+  "avgDurationMs": 3459,
   "durationHistory": [
-    3964
+    3459
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "villa-castagnola-9c099a1ceac5602e",
       "slug": "concierge-notturno-night-auditor-50-villa-castagnola-lugano",
@@ -42,16 +40,16 @@
       "applyUrl": "https://www.villacastagnola.com/lavora-con-noi?jobid=cc822222db47349f#:~:text=Concierge%20notturno%20%2F%20Night%20Auditor%2050%25",
       "source": "villa-castagnola-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T21:12:13.550Z",
+      "crawledAt": "2026-12-24T09:53:33.799Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T21:12:13.550Z",
+      "validThrough": "2027-03-20T09:53:33.799Z",
       "firstSeenAt": "2026-12-20T09:17:33.695Z",
       "category": "hospitality",
       "experienceLevel": "junior",
-      "salaryMin": 26800,
-      "salaryMax": 33500,
+      "salaryMin": 27500,
+      "salaryMax": 34300,
       "currency": "CHF",
       "salarySource": "estimated",
       "employmentType": "FULL_TIME",
@@ -69,5 +67,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "jsafrasarasin",
-  "assembledAt": "2026-12-23T21:48:17.589Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:03:52.498Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "jsafrasarasin-9c72c25f05c4",
@@ -34,7 +34,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/496/Description/2",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:48:14.203Z",
+      "crawledAt": "2026-12-24T09:03:48.814Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -67,23 +67,23 @@
         "senior-fix-engineer-specialist-jsafrasarasin-ch"
       ],
       "firstSeenAt": "2026-08-23T09:42:49.241Z",
-      "salaryMin": 113500,
-      "salaryMax": 172000,
+      "salaryMin": 138000,
+      "salaryMax": 202000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113500,
-          "maxValue": 172000,
+          "minValue": 138000,
+          "maxValue": 202000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:48:14.203Z",
+      "validThrough": "2027-01-23T09:03:48.814Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/532/Description/2",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:48:13.900Z",
+      "crawledAt": "2026-12-24T09:03:48.513Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -154,23 +154,23 @@
         "lead-auditor-j-safra-sarasin-basel"
       ],
       "firstSeenAt": "2026-10-08T09:15:49.289Z",
-      "salaryMin": 178000,
-      "salaryMax": 313000,
+      "salaryMin": 145000,
+      "salaryMax": 307500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 178000,
-          "maxValue": 313000,
+          "minValue": 145000,
+          "maxValue": 307500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:48:13.900Z",
+      "validThrough": "2027-01-23T09:03:48.513Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -204,7 +204,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/547/Description/2",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:48:13.599Z",
+      "crawledAt": "2026-12-24T09:03:48.212Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -241,23 +241,23 @@
         "senior-devops-platform-engineer-j-safra-sarasin-basel"
       ],
       "firstSeenAt": "2026-11-09T21:17:06.751Z",
-      "salaryMin": 99500,
-      "salaryMax": 151000,
+      "salaryMin": 122000,
+      "salaryMax": 179000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99500,
-          "maxValue": 151000,
+          "minValue": 122000,
+          "maxValue": 179000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T21:48:13.599Z",
+      "validThrough": "2027-02-08T09:03:48.212Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -291,7 +291,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/558/Description/2",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:48:13.298Z",
+      "crawledAt": "2026-12-24T09:03:47.907Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -328,23 +328,23 @@
         "regulatory-tax-compliance-officer-j-safra-sarasin-geneva"
       ],
       "firstSeenAt": "2026-12-02T14:54:11.131Z",
-      "salaryMin": 104500,
-      "salaryMax": 183500,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 104500,
-          "maxValue": 183500,
+          "minValue": 85000,
+          "maxValue": 180500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T21:48:13.298Z",
+      "validThrough": "2027-03-03T09:03:47.907Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -378,7 +378,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/559/Description/2",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:48:12.996Z",
+      "crawledAt": "2026-12-24T09:03:47.605Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -414,23 +414,23 @@
         "treasury-operations-specialist-jsafrasarasin-ch",
         "treasury-operations-specialist-j-safra-sarasin-basel"
       ],
-      "salaryMin": 69500,
-      "salaryMax": 93500,
+      "salaryMin": 71000,
+      "salaryMax": 97500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 93500,
+          "minValue": 71000,
+          "maxValue": 97500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T21:48:12.996Z",
+      "validThrough": "2027-03-24T09:03:47.605Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -464,7 +464,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/508/Description/1",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:48:12.694Z",
+      "crawledAt": "2026-12-24T09:03:47.302Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -500,23 +500,23 @@
         "spezialist-in-reconciliation-geld-und-titelabstimmung-jsafrasarasin-ch"
       ],
       "firstSeenAt": "2026-12-03T21:19:14.648Z",
-      "salaryMin": 107000,
-      "salaryMax": 187500,
+      "salaryMin": 87000,
+      "salaryMax": 184500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 107000,
-          "maxValue": 187500,
+          "minValue": 87000,
+          "maxValue": 184500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T21:48:12.694Z",
+      "validThrough": "2027-03-04T09:03:47.302Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -550,7 +550,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/564/Description/2",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:48:12.392Z",
+      "crawledAt": "2026-12-24T09:03:46.999Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -587,23 +587,23 @@
         "head-of-cyber-enabled-fraud-j-safra-sarasin-basel"
       ],
       "firstSeenAt": "2026-12-18T01:06:28.970Z",
-      "salaryMin": 85500,
-      "salaryMax": 129500,
+      "salaryMin": 83500,
+      "salaryMax": 124500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85500,
-          "maxValue": 129500,
+          "minValue": 83500,
+          "maxValue": 124500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:48:12.392Z",
+      "validThrough": "2027-03-18T09:03:46.999Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -637,7 +637,7 @@
       "url": "https://jsafrasarasin.umantis.com/Vacancies/566/Description/2",
       "source": "J. Safra Sarasin Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:48:12.089Z",
+      "crawledAt": "2026-12-24T09:03:46.695Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "addressCountry": "CH",
@@ -675,7 +675,7 @@
       ],
       "firstSeenAt": "2026-12-18T01:06:28.666Z",
       "salaryMin": 99500,
-      "salaryMax": 169500,
+      "salaryMax": 172000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -683,14 +683,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 99500,
-          "maxValue": 169500,
+          "maxValue": 172000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "4001",
       "streetAddress": "Basel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T21:48:12.089Z",
+      "validThrough": "2027-03-18T09:03:46.695Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -760,16 +760,16 @@
         ]
       },
       "firstSeenAt": "2026-11-03T21:27:34.177Z",
-      "salaryMin": 64500,
-      "salaryMax": 110000,
+      "salaryMin": 77500,
+      "salaryMax": 133500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 64500,
-          "maxValue": 110000,
+          "minValue": 77500,
+          "maxValue": 133500,
           "unitText": "YEAR"
         }
       },
@@ -848,16 +848,16 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:06:29.275Z",
-      "salaryMin": 113000,
-      "salaryMax": 198500,
+      "salaryMin": 106000,
+      "salaryMax": 225000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113000,
-          "maxValue": 198500,
+          "minValue": 106000,
+          "maxValue": 225000,
           "unitText": "YEAR"
         }
       },

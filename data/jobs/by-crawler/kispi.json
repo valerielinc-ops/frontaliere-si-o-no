@@ -4488,12 +4488,12 @@
     },
     {
       "id": "kispi-b1452d62642b",
-      "slug": "leitende-arztin-arzt-m-w-d-60-100-allgemeinpadiatrie-universitats-kinderspital-zurich-zurich",
+      "slug": "principale-medico-m-f-d-60-100-generale-pediatrico-universitats-kinderspital-zurich-zurich",
       "slugByLocale": {
         "de": "leitende-arztin-arzt-m-w-d-60-100-allgemeinpadiatrie-kispi-zurich",
-        "it": "leitende-arztin-arzt-m-w-d-60-100-allgemeinpadiatrie-universitats-kinderspital-zurich-zurich",
-        "en": "leitende-arztin-arzt-m-w-d-60-100-allgemeinpadiatrie-universitats-kinderspital-zurich-zurich",
-        "fr": "leitende-arztin-arzt-m-w-d-60-100-allgemeinpadiatrie-universitats-kinderspital-zurich-zurich"
+        "it": "principale-medico-m-f-d-60-100-generale-pediatrico-universitats-kinderspital-zurich-zurich",
+        "en": "chief-physician-m-f-d-60-100-general-paediatrics-universitats-kinderspital-zurich-zurich",
+        "fr": "medecin-chef-h-f-d-60-100-pediatrie-generale-universitats-kinderspital-zurich-zurich"
       },
       "company": "Universitäts-Kinderspital Zürich",
       "companyKey": "kispi",
@@ -4541,16 +4541,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
-          "leitende-arztin-arzt-m-w-d-60-100-allgemeinpadiatrie-kispi-zurich"
+          "leitende-arztin-arzt-m-w-d-60-100-allgemeinpadiatrie-kispi-zurich",
+          "leitende-arztin-arzt-m-w-d-60-100-allgemeinpadiatrie-universitats-kinderspital-zurich-zurich"
         ],
         "en": [
-          "leitende-arztin-arzt-m-w-d-60-100-allgemeinpadiatrie-kispi-zurich"
+          "leitende-arztin-arzt-m-w-d-60-100-allgemeinpadiatrie-kispi-zurich",
+          "leitende-arztin-arzt-m-w-d-60-100-allgemeinpadiatrie-universitats-kinderspital-zurich-zurich"
         ],
         "fr": [
-          "leitende-arztin-arzt-m-w-d-60-100-allgemeinpadiatrie-kispi-zurich"
+          "leitende-arztin-arzt-m-w-d-60-100-allgemeinpadiatrie-kispi-zurich",
+          "leitende-arztin-arzt-m-w-d-60-100-allgemeinpadiatrie-universitats-kinderspital-zurich-zurich"
+        ],
+        "de": [
+          "leitende-arztin-arzt-m-w-d-60-100-allgemeinpadiatrie-universitats-kinderspital-zurich-zurich"
         ]
       },
       "previousSlugs": [
+        "leitende-arztin-arzt-m-w-d-60-100-allgemeinpadiatrie-universitats-kinderspital-zurich-zurich",
         "leitende-arztin-arzt-m-w-d-60-100-allgemeinpadiatrie-kispi-zurich"
       ],
       "salaryMin": 91500,

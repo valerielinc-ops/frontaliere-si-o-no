@@ -38,7 +38,7 @@
 
 import path from 'node:path';
 
-import { EDGE_PUSHED_FILES, SECTION_ROUTES } from '../../infra/cloudflare-worker/locale-router.js';
+import { EDGE_PUSHED_FILES, SECTION_ROUTES, VIDEO_SECTION_PREFIX } from '../../infra/cloudflare-worker/locale-router.js';
 
 /**
  * Sitemap files the corpus itself publishes (`producer: 'corpus'` in the
@@ -78,13 +78,15 @@ export const EXTERNALLY_SERVED_SECTIONS = new Set([
 ]);
 
 /**
- * URL-path prefixes routed away from this build, e.g.
- * `/articoli-frontaliere`, `/en/cross-border-articles`, … — 8 entries, one per
- * section per locale, straight from the Worker's routing table.
+ * URL-path prefixes routed away from this build, straight from the Worker's
+ * routing table: the article sections (`/articoli-frontaliere`,
+ * `/en/cross-border-articles`, … one per section per locale) and `/video`,
+ * whose pages scripts/publish-video-pages.mjs puts on R2.
  */
-export const EXTERNALLY_SERVED_PREFIXES = SECTION_ROUTES
-  .filter((r) => EXTERNALLY_SERVED_SECTIONS.has(r.section))
-  .map((r) => r.prefix);
+export const EXTERNALLY_SERVED_PREFIXES = [
+  ...SECTION_ROUTES.filter((r) => EXTERNALLY_SERVED_SECTIONS.has(r.section)).map((r) => r.prefix),
+  VIDEO_SECTION_PREFIX,
+];
 
 /**
  * True when `pathname` (a URL path, leading slash, no origin) belongs to a

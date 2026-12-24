@@ -244,6 +244,7 @@ const enCalculator: Record<string, string> = {
  'results.monthlyReservesChart': 'Monthly Reserves Chart',
  'results.swissPayslipNet': 'Swiss Payslip Net (Pre-IT Tax)',
  'results.concurrentTax': 'Concurrent taxation (2023 Agreement)',
+ 'results.concurrentTaxConvention': 'Concurrent taxation (Italy-Switzerland tax treaty, art. 15)',
  'results.exclusiveSwissTax': 'Exclusive Swiss taxation',
  'results.switzerland': 'Switzerland',
  'results.italy': 'Italy',

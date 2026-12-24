@@ -9131,12 +9131,12 @@
     },
     {
       "id": "upd-560e4bd071bf",
-      "slug": "aktivierungstherapeutin-aktivierungstherapeut-station-freiburghaus-upd-bern",
+      "slug": "terapista-di-attivazione-stazione-terapeuta-di-attivazione-freiburghaus-universitare-psychiatrische-dienste-bern-upd",
       "slugByLocale": {
         "de": "aktivierungstherapeutin-aktivierungstherapeut-station-freiburghaus-upd-bern",
-        "it": "aktivierungstherapeutin-aktivierungstherapeut-station-freiburghaus-upd-bern",
-        "en": "aktivierungstherapeutin-aktivierungstherapeut-station-freiburghaus-upd-bern",
-        "fr": "aktivierungstherapeutin-aktivierungstherapeut-station-freiburghaus-upd-bern"
+        "it": "terapista-di-attivazione-stazione-terapeuta-di-attivazione-freiburghaus-universitare-psychiatrische-dienste-bern-upd",
+        "en": "activation-therapist-activation-therapist-station-freiburghaus-universitare-psychiatrische-dienste-bern-upd-bern",
+        "fr": "therapeute-d-activation-therapeute-d-activation-station-freiburghaus-universitare-psychiatrische-dienste-bern-upd-bern"
       },
       "company": "Universitäre Psychiatrische Dienste Bern (UPD)",
       "companyKey": "upd",
@@ -9198,7 +9198,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T22:47:25.570Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:47:25.570Z"
+      "firstSeenAt": "2026-12-23T22:47:25.570Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "aktivierungstherapeutin-aktivierungstherapeut-station-freiburghaus-upd-bern"
+        ],
+        "en": [
+          "aktivierungstherapeutin-aktivierungstherapeut-station-freiburghaus-upd-bern"
+        ],
+        "fr": [
+          "aktivierungstherapeutin-aktivierungstherapeut-station-freiburghaus-upd-bern"
+        ]
+      }
     },
     {
       "id": "upd-c34f36786868",
