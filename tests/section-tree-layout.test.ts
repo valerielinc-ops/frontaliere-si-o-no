@@ -631,6 +631,29 @@ describe('automatic section tree fan-out policy', () => {
     expect(order).toEqual(['probe']);
   });
 
+  it('accepts an unmeasured section only while the durable registry lists it', async () => {
+    const stderr: string[] = [];
+    const run = (sections: Record<string, unknown>) => stageSectionTreeLayout({
+      section: 'grigioni',
+      locale: 'fr',
+      percent: 100,
+      threshold: 40,
+      stage: '/unused',
+      sub: 'fr/emplois-grisons',
+      mode: 'index',
+      workerLayoutConfirmed: true,
+      registeredUnmeasured: true,
+      readRegistry: async () => ({ version: 1, sections }),
+      applyIndexFanout: () => 3,
+      stderr: (message: string) => { stderr.push(message); },
+    });
+    await expect(run({
+      grigioni: { layout: 'hash-v1', since: '2026-11-12T12:00:00.000Z', reason: { locale: 'fr', pct: 82 } },
+    })).resolves.toMatchObject({ decision: 'already', moved: 3 });
+    expect(stderr).toContain('[tree-fanout] section=grigioni locale=fr pct=not-measured decision=already');
+    await expect(run({})).rejects.toThrow(/was not measured in fr because it was registered/u);
+  });
+
   describe('waits until every Worker isolate knows a new promotion', () => {
     const since = Date.parse('2026-12-23T08:00:00.000Z');
     const entry = { layout: 'hash-v1', since: new Date(since).toISOString(), reason: { locale: 'de', pct: 41 } };
