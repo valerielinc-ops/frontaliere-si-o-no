@@ -174,7 +174,7 @@ describe('keepUnlistedStillOpen', () => {
   });
 
   it('is on for the sources where a closed vacancy is shown, unless a run turns it off', () => {
-    for (const key of ['asanti-ch', 'medimeo', 'medimeo-ch', 'assura-ch']) {
+    for (const key of ['asanti-ch', 'medimeo', 'assura-ch']) {
       expect(closureCheckEnabled(key, { env: {} }), key).toBe(true);
     }
     // spitex-ch has no spec: its runner declares it

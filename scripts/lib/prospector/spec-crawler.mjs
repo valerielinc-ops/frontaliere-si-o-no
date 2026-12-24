@@ -1735,6 +1735,7 @@ export function normalizeSpecPagination(spec) {
   const nextHrefAttribute = /^data-[a-z-]+$/.test(String(raw.nextHrefAttribute || ''))
     ? raw.nextHrefAttribute
     : '';
+  const pageUrlTemplate = String(raw.pageUrlTemplate || '').includes('{page}') ? String(raw.pageUrlTemplate) : '';
   return {
     maxPages,
     minCoverage,
@@ -1747,6 +1748,7 @@ export function normalizeSpecPagination(spec) {
     selfNextIsTerminal,
     countDuplicateRowsForCoverage,
     nextHrefAttribute,
+    pageUrlTemplate,
   };
 }
 
@@ -1930,7 +1932,26 @@ export function findNextListingPageUrl(html, pageUrl, pagination) {
     return next.href;
   }
   return findDeclaredNextListingPageUrl(html, current, pagination)
+    || findCountedNextListingPageUrl(html, current, pagination)
     || findNumberedNextListingPageUrl(html, current.href, pagination);
+}
+
+/**
+ * The next address of a load-more listing that links no page: the source
+ * declares how many there are (`declaredPageCountPattern`) and answers on
+ * addresses built from the number (`pagination.pageUrlTemplate`).
+ */
+function findCountedNextListingPageUrl(html, current, pagination) {
+  if (!pagination?.pageUrlTemplate) return null;
+  const [prefix, suffix] = pagination.pageUrlTemplate.split('{page}');
+  const inside = current.href.startsWith(prefix) && current.href.endsWith(suffix)
+    ? current.href.slice(prefix.length, current.href.length - suffix.length)
+    : '';
+  const page = /^\d+$/.test(inside) ? Number(inside) : 1;
+  const total = readDeclaredListingPageCount(html, pagination);
+  if (total === null || page >= total) return null;
+  const next = new URL(pagination.pageUrlTemplate.replace('{page}', String(page + 1)), current);
+  return next.origin === current.origin ? next.href : null;
 }
 
 /**
@@ -2746,6 +2767,13 @@ export async function collectSpecListingRows(spec, runtime, validateUrl) {
           throw markSpecListingFailure(new Error(
             `[prospector:${spec.companyKey}] listing troncata: la pagina ${pageUrl} `
             + `ha ${pageCoverageRows} righe source ma nessun URL distinto nuovo`,
+          ), bySlug.size);
+        }
+        // An address built from a page number can answer with an earlier page
+        // again: the walk stops there, and the part read is not the listing.
+        if (pagination.pageUrlTemplate && pageDistinctRows === 0) {
+          throw markSpecListingFailure(new Error(
+            `[prospector:${spec.companyKey}] listing troncata: la pagina ${pageUrl} non porta nessun URL nuovo`,
           ), bySlug.size);
         }
         html = body;

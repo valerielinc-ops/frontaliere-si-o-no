@@ -17,6 +17,7 @@ import { inferSwissTargetCanton, normalizeSwissCantonCode } from './target-swiss
 import { mergeSourcePostingDates } from './source-posting-date.mjs';
 import { copySpecFetchMetadata, loadSpec, runSpecInProduction } from './prospector/spec-crawler.mjs';
 import { classifyCountryValue } from './prospector/country-inventory.mjs';
+import { extractDetailFields } from './prospector/extract.mjs';
 import {
   resolveSourceBackedSwissGeography,
   sourceBackedSwissGeographyFields,
@@ -54,9 +55,8 @@ function hasConflictingCountryEvidence(evidence) {
  * Used by the template to filter this company's jobs from the global dataset.
  */
 export function isMedimeoJob(job) {
-  // Both Medimeo crawlers share the company name and domain. Only the
-  // crawler key identifies which slice owns a record; company/url fallbacks
-  // would let the sibling crawler claim the same job.
+  // Only the crawler key says which slice owns a record: the company name and
+  // the domain are also on aggregator rows of the same vacancies.
   const key = normalize(job?.companyKey || '')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -156,6 +156,35 @@ export function resolveMedimeoGeography(listing = {}) {
   });
 }
 
+/* ── Location line ─────────────────────────────────────────── */
+
+const LOCATION_LINE_RE = /class="ion-ios-pin"><\/i><\/div>\s*<div class="content"><p>([\s\S]*?)<\/p>/;
+
+/** Canton named by the location line under the title; '' for none, or for two. */
+export function cantonOfMedimeoLocationLine(line = '') {
+  const resolved = resolveSourceBackedSwissGeography({ location: line, addressCountry: 'CH' })?.canton || '';
+  const named = inferSwissTargetCanton(line) || '';
+  if (resolved && named && resolved !== named) return '';
+  return resolved || named;
+}
+
+/**
+ * The structured data of many vacancies names only a region of several cantons
+ * ("Zentralschweiz"), while the line under the title names the place
+ * ("Kanton Schwyz am Zürichsee"). Employers are anonymous, so there is no
+ * company address to fall back on: a line naming no single canton stays out.
+ */
+export function extractMedimeoDetailFields(html, url, opts) {
+  const fields = extractDetailFields(html, url, opts);
+  // Only for a vacancy the structured data does not place: never overrule it.
+  if (resolveMedimeoGeography(fields)) return fields;
+  const location = normalizeSpace(stripHtml(LOCATION_LINE_RE.exec(String(html))?.[1] || ''));
+  const canton = location && cantonOfMedimeoLocationLine(location);
+  if (!canton) return fields;
+  const address = { location, addressCountry: 'CH', addressLocality: '', addressRegion: canton, postalCode: '', streetAddress: '' };
+  return { ...fields, location, addressRegion: canton, locationCandidates: [address] };
+}
+
 /* ── Category Detection ────────────────────────────────────── */
 
 function detectCategory(title = '') {
@@ -197,6 +226,7 @@ function detectEmploymentType(text = '') {
 async function fetchJobListings() {
   const spec = loadSpec(MEDIMEO_KEY);
   return runSpecInProduction(spec, {
+    detailExtractor: extractMedimeoDetailFields,
     isExpectedDetailFilter: isMedimeoExpectedDetailFilter,
   });
 }

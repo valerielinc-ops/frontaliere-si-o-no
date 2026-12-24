@@ -4,27 +4,27 @@
   "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
   "sourceRepository": "valerielinc-ops/frontaliere-si-o-no",
   "sourceRef": "main",
-  "sourceCommit": "e7f34c771d9b73eb009b8f49936c8097f30a55c2",
-  "sourceCommitVerified": true,
+  "sourceCommit": "0289d73adeccac0d5395387bae938b8dcade328b",
+  "sourceCommitVerified": false,
   "artifactObservation": {
     "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
     "sourceRef": "main",
-    "sourceCommit": "e7f34c771d9b73eb009b8f49936c8097f30a55c2"
+    "sourceCommit": "0289d73adeccac0d5395387bae938b8dcade328b"
   },
   "groupCount": 25,
   "artifactCount": 26,
   "observerCount": 8,
-  "crawlerCount": 778,
+  "crawlerCount": 777,
   "crawlerRosterCardinality": {
-    "sourceCommit": "e7f34c771d9b73eb009b8f49936c8097f30a55c2",
+    "sourceCommit": "0289d73adeccac0d5395387bae938b8dcade328b",
     "groupCount": 25,
     "artifactCount": 26,
-    "crawlerCount": 778
+    "crawlerCount": 777
   },
   "crawlerGeneration": {
     "mode": "shadow",
     "rosterPath": "scripts/ci/crawler-generation-roster.json",
-    "rosterDigest": "sha256:d6012ca948f9715bb69be2a86dadc0f2c0d16e2a97a61e54d2ea1c36ecf83f35",
+    "rosterDigest": "sha256:fbb16ace24fdb01c2fb9887c408d0544479e5303d3b5003eb0f03afcba919996",
     "artifactRetentionDays": 14,
     "dispatchesTranslation": false
   },
@@ -491,7 +491,6 @@
     "scripts/update-medbase-jobs.mjs",
     "scripts/update-mediamarkt-jobs.mjs",
     "scripts/update-medics-labor-jobs.mjs",
-    "scripts/update-medimeo-ch-jobs.mjs",
     "scripts/update-medimeo-jobs.mjs",
     "scripts/update-medtronic-jobs.mjs",
     "scripts/update-merian-iselin-jobs.mjs",
@@ -1660,8 +1659,8 @@
     {
       "file": "crawler-group-21.yml",
       "sourceLogic": "crawler-group-21-logic.yml",
-      "sourceSha256": "c4ca2ca8d196c6f5f2b12a3d70c08ee7af726dd210e03543b60023a7fdd4d2df",
-      "artifactSha256": "a794b12a88cd4bc95cf32aa39c148f15b964c815afa12e24302fd04eea609f8f",
+      "sourceSha256": "115369fba34191bb8d11332df56c35fc4e2290979a75f0726ca2016d465305b9",
+      "artifactSha256": "12f91e4c9f8917da60b28e0da4937bc5d542847ae10b196b6d14c5af09d72789",
       "generatorSha256": "663e7e290d194ee51248ccf3d482bea7eef7ad9f912215143c3e9e7ca1d8204d",
       "members": [
         "orell-fuessli-thalia",
@@ -1693,7 +1692,6 @@
         "lombard-odier",
         "kone",
         "seniorenzentrum-engelhof",
-        "medimeo-ch",
         "policelavaux-ch",
         "bernertagesschulen-ch",
         "info-centro",

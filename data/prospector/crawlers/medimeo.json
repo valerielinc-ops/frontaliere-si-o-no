@@ -9,7 +9,7 @@
   ],
   "detailTemplate": "/job/*/",
   "detailEnrichment": true,
-  "detailFetchWorkers": 4,
+  "detailFetchWorkers": 2,
   "sampleVacancyCount": 10,
   "sampleTitles": [
     "Oberarzt / Oberärztin Psychiatrie",
@@ -24,5 +24,10 @@
   "closureCheck": {
     "enabled": true,
     "reason": "Un posto chiuso risponde 404 (misura del 24-12)."
+  },
+  "pagination": {
+    "pageUrlTemplate": "https://medimeo.ch/offene-jobs/page/{page}/",
+    "declaredPageCountPattern": "data-max-pages=\"(\\d+)\"",
+    "maxPages": 30
   }
 }
