@@ -1,7 +1,7 @@
 {
   "key": "gipo",
   "label": "GIPO GISLER POWER AG",
-  "generatedAt": "2026-12-23T21:17:48.520Z",
+  "generatedAt": "2026-12-24T09:57:02.101Z",
   "total": 2,
   "discovered": 16,
   "parsed": 2,
@@ -17,6 +17,10 @@
       {
         "status": 200,
         "url": "https://gipo.ch/de/karriere-bei-gipo/stellenangebote-bei-gipo/"
+      },
+      {
+        "status": 200,
+        "url": "https://gipo.ch/de/offene_stellen/metallbauer-anlagen-apparatebauer-48d01943/"
       },
       {
         "status": 200,
@@ -76,10 +80,6 @@
       },
       {
         "status": 200,
-        "url": "https://gipo.ch/de/offene_stellen/teamleiter-schlosserei-65f98ba9/"
-      },
-      {
-        "status": 200,
         "url": "https://gipo.ch/de/offene_stellen/metallbauer-anlagen-und-apparatebauer-b3665564/"
       }
     ],
@@ -99,18 +99,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 2,
   "removedCount": 0,
-  "unchangedCount": 2,
-  "durationMs": 22344,
-  "avgDurationMs": 22344,
+  "unchangedCount": 0,
+  "durationMs": 22752,
+  "avgDurationMs": 22752,
   "durationHistory": [
-    22344
+    22752
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "gipo-d61ceb9f0a2f",
       "slug": "project-manager-electric-gipo-gisler-power-ag-seedorf-d61ceb9f",
@@ -124,7 +122,7 @@
       "url": "https://gipo.ch/de/offene_stellen/projektleiter-elektro-5b377502/",
       "source": "GIPO GISLER POWER AG Official Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:17:45.782Z",
+      "crawledAt": "2026-12-24T09:56:59.081Z",
       "addressLocality": "Seedorf",
       "addressRegion": "UR",
       "addressCountry": "CH",
@@ -143,11 +141,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://gipo.ch/de/offene_stellen/projektleiter-elektro-5b377502/",
       "firstSeenAt": "2026-10-15T21:23:40.684Z",
-      "salaryMin": 107000,
-      "salaryMax": 162500,
+      "salaryMin": 75000,
+      "salaryMax": 109500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:17:45.782Z",
+      "validThrough": "2027-01-23T09:56:59.081Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -170,7 +168,7 @@
       "url": "https://gipo.ch/de/offene_stellen/elektrotechniker-hf-automatiker-de7c79b4/",
       "source": "GIPO GISLER POWER AG Official Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:17:45.780Z",
+      "crawledAt": "2026-12-24T09:56:59.078Z",
       "addressLocality": "Seedorf",
       "addressRegion": "UR",
       "addressCountry": "CH",
@@ -189,11 +187,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://gipo.ch/de/offene_stellen/elektrotechniker-hf-automatiker-de7c79b4/",
       "firstSeenAt": "2026-12-19T21:20:28.173Z",
-      "salaryMin": 78500,
-      "salaryMax": 119000,
+      "salaryMin": 75000,
+      "salaryMax": 109500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-19T21:17:45.780Z",
+      "validThrough": "2027-03-19T09:56:59.078Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 93,
       "_qualityBreakdown": {
@@ -204,5 +202,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

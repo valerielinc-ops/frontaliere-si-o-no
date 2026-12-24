@@ -1,7 +1,7 @@
 {
   "crawlerKey": "wagerenhof",
-  "assembledAt": "2026-12-23T21:02:25.350Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:46:33.303Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "wagerenhof-2e54932ec5fb",
@@ -35,7 +35,7 @@
       "url": "https://www.wagerenhof.ch/wagerenhof/arbeiten-beim-wagerenhof/offene-stellen/vacancy-details?reference=2026-569&cHash=45393e76baad61bb128a1c447dd914b7",
       "source": "Wagerenhof Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:02:14.478Z",
+      "crawledAt": "2026-12-24T09:46:24.507Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -69,7 +69,7 @@
         ]
       },
       "firstSeenAt": "2026-11-24T09:23:23.781Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -77,14 +77,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Uster",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T21:02:14.478Z",
+      "validThrough": "2027-02-22T09:46:24.507Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -119,7 +119,7 @@
       "url": "https://www.wagerenhof.ch/wagerenhof/arbeiten-beim-wagerenhof/offene-stellen/vacancy-details?reference=2026-547&cHash=38a5c966d2c75a5e139852370a2fcc58",
       "source": "Wagerenhof Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:02:13.762Z",
+      "crawledAt": "2026-12-24T09:46:23.849Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -151,7 +151,7 @@
       },
       "firstSeenAt": "2026-10-06T09:24:38.423Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -159,13 +159,13 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Uster",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:02:13.762Z",
+      "validThrough": "2027-01-23T09:46:23.849Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -200,7 +200,7 @@
       "url": "https://www.wagerenhof.ch/wagerenhof/arbeiten-beim-wagerenhof/offene-stellen/vacancy-details?reference=2026-554&cHash=23a52bc913e6c8713584f230f50acaae",
       "source": "Wagerenhof Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:02:12.994Z",
+      "crawledAt": "2026-12-24T09:46:23.113Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -230,7 +230,7 @@
         ]
       },
       "firstSeenAt": "2026-09-11T13:40:35.202Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -238,14 +238,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Uster",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:02:12.994Z",
+      "validThrough": "2027-01-23T09:46:23.113Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -280,7 +280,7 @@
       "url": "https://www.wagerenhof.ch/wagerenhof/arbeiten-beim-wagerenhof/offene-stellen/vacancy-details?reference=2026-534&cHash=1ca4d2394dae9c08f74b599db4133869",
       "source": "Wagerenhof Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:02:12.267Z",
+      "crawledAt": "2026-12-24T09:46:22.480Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -311,22 +311,22 @@
         ]
       },
       "firstSeenAt": "2026-10-07T09:37:55.565Z",
-      "salaryMin": 124000,
-      "salaryMax": 173000,
+      "salaryMin": 122500,
+      "salaryMax": 174000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 124000,
-          "maxValue": 173000,
+          "minValue": 122500,
+          "maxValue": 174000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Uster",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:02:12.267Z",
+      "validThrough": "2027-01-23T09:46:22.480Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -361,7 +361,7 @@
       "url": "https://www.wagerenhof.ch/wagerenhof/arbeiten-beim-wagerenhof/offene-stellen/vacancy-details?reference=2026-542&cHash=cf5cc3f42159371e4211b602210ac0a0",
       "source": "Wagerenhof Dedicated Parser (TYPO3 HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:02:11.496Z",
+      "crawledAt": "2026-12-24T09:46:21.729Z",
       "addressLocality": "Uster",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -410,97 +410,8 @@
       },
       "streetAddress": "Uster",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:02:11.496Z",
+      "validThrough": "2027-01-23T09:46:21.729Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "wagerenhof-960e85b55337",
-      "slug": "educatore-sociale-come-capo-team-per-il-sito-di-steg-nel-tosstal-80-100-stiftung-wagerenhof-bauma",
-      "slugByLocale": {
-        "it": "educatore-sociale-come-capo-team-per-il-sito-di-steg-nel-tosstal-80-100-stiftung-wagerenhof-bauma",
-        "en": "social-worker-team-leader-for-the-steg-location-in-the-tosstal-80-100-stiftung-wagerenhof-bauma",
-        "de": "sozialpadagogin-sozialpadagoge-als-teamleitung-fur-den-standort-steg-im-tosstal-80-100",
-        "fr": "educateur-social-en-tant-que-chef-d-equipe-pour-le-site-de-steg-dans-la-vallee-de-tosstal-80-100-stiftung-wagerenhof"
-      },
-      "company": "Stiftung Wagerenhof",
-      "companyKey": "wagerenhof",
-      "companyDomain": "wagerenhof.ch",
-      "title": "Sozialpädagogin/ Sozialpädagoge als Teamleitung für den Standort Steg im Tösstal (80 – 100%)",
-      "titleByLocale": {
-        "it": "Sozialpädagogin/ Sozialpädagoge come Teamleitung per den Standort Steg im Tösstal (80 – 100%)",
-        "en": "Social pedagogue as team leader for the Steg im Tösstal location (80 – 100%)",
-        "de": "Sozialpädagogin/ Sozialpädagoge als Teamleitung für den Standort Steg im Tösstal (80 – 100%)",
-        "fr": "Pédagogue social comme chef d'équipe pour le site Steg im Tösstal (80 – 100 %)"
-      },
-      "description": "Unweit des Schnebelhorns im Zürcher Oberland betreiben wir in einer abgeschiedenen und naturnahen Umgebung auf der Strahlegg einen Aussenstandort für Menschen mit erhöhtem Strukturbedarf. Per sofort oder nach Vereinbarung als\nSozialpädagogin/ Sozialpädagoge als Teamleitung für den Standort Steg im Tösstal (80 – 100%)\nDu hast langjährige Erfahrung in der Betreuung von Menschen mit kognitiven Beeinträchtigungen, insbesondere mit Menschen mit herausforderndem Verhalten und erhöhtem Strukturbedarf. Mit deiner engagierten, natürlichen und den Menschen zugewandten Art leistest du einen wesentlichen Beitrag dafür, dass wir unseren Bewohnerinnen und Bewohnern ein genau auf ihre Bedürfnisse ausgerichtetes Zuhause bieten können.\nDie Stiftung Wagerenhof (liebevoll «Wagi» genannt) in Uster ist seit über 100 Jahren ein bleibendes Zuhause für rund 250 Menschen mit mehrfacher, kognitiver Beeinträchtigung und bietet über 50 Mitarbeitenden mit Unterstützungsbedarf begleitete Arbeitsplätze. Wir sind eine anerkannte, gemeinnützige Institution mit einem sozialen Auftrag. Mit einem bedarfsorientierten Angebot an Wohn- und Pflegeplätzen sowie verschiedenen Tages- und Freizeitangeboten fördern wir die Lebensqualität, Teilhabe und Selbstbestimmung unserer Bewohnenden. Zu den Besonderheiten des Wagerenhofs gehören Grösse und Dörflicharakter, der Raum für Begegnung ermöglicht. Für Mitarbeitende mit unterschiedlichstem Werdegang und Fachlichkeit ist die Stiftung Wagerenhof eine attraktive Arbeitgeberin mit vielseitigen Entwicklungsmöglichkeiten. Für Lernende ist der Wagerenhof eine kompetente Ausbildungspartnerin.\nDafür übergeben wir dir die Verantwortung:\n• Personelle, organisatorische und finanzielle Leitung der Wohngemeinschaft mit 6 Bewohnern\n• Agogische Verantwortung für das Wohnen und die Tagesstruktur\n• Mitarbeit in der Begleitung und Betreuung von Menschen mit kognitiven Beeinträchtigungen und herausforderndem Verhalten.\n• Interdisziplinäre und interprofessionelle Zusammenarbeit, auch mit den Fachpersonen der Stiftung Wagerenhof\nDu passt zu uns und zu dieser Stelle, wenn auch du unsere Bewohnerinnen und Bewohner ins Zentrum deines Tuns stellst und du folgendes mitbringst:\n• Abgeschlossenes Studium als Sozialpädagogin / Sozialpädagoge FH/HF\n• Erfahrungen in der Begleitung von Menschen mit kognitiven Beeinträchtigungen und herausforderndem Verhalten\n• Ausgewiesene Führungserfahrung\n• Hohe Kooperationsfähigkeit und Transparenz\n• Planungs- und Organisationskompetenz\n• Vorzugsweise eigenes Fahrzeug vorhanden\nDas macht uns zum Ort für deine Arbeit:\n• Mitarbeit im hochmotivierten Team des Wohnheimes auf der Strahlegg\n• Ein moderner Arbeitsplatz in idyllischer Umgebung, weitab von Hektik\n• Viele Möglichkeiten zur persönlichen und fachlichen Weiterentwicklung.\nFür Fragen wende dich bitte an Frau Susanne Scherrer, Human Resources, 044 905 13 91.\nKennziffer: 2026-511 Funktionsbezeichnung: Hausverbund F - Teamleiter/-in Strahlegg Vertragsart: unbefristet Mitarbeiterart: Führungsperson",
-      "descriptionByLocale": {
-        "it": "Descrizione\n\nNon lontano dallo Schnebelhorn nell'Oberland di Zurigo, gestiamo un sito all'aperto per persone con maggiori esigenze strutturali in un ambiente appartato e naturale sul via Strahlegg. Disponibile immediatamente o su accordo come\n\nPedagogia sociale come team leader per la sede Steg im Tösstal (80 – 100%)\n\nHai molti anni di esperienza nella cura di persone con disturbi cognitivi, in particolare quelli con comportamenti difficili e maggiore bisogno di struttura. Con il vostro carattere impegnato, naturale e attento alle persone date un contributo significativo a garantire che possiamo offrire ai nostri residenti una casa su misura per le loro esigenze.\n\nLa Fondazione Wagerenhof (affettuosamente chiamata “Wagi”) a Uster ospita da oltre 100 anni circa 250 persone con disturbi cognitivi multipli e offre posti di lavoro assistiti a oltre 50 dipendenti che necessitano di sostegno. Siamo un'istituzione riconosciuta, senza scopo di lucro, con una missione sociale. Con un'offerta di posti abitativi e di cura orientati alle esigenze, nonché diverse attività diurne e per il tempo libero, promuoviamo la qualità della vita, la partecipazione e l'autodeterminazione dei nostri ospiti. Le particolarità del Wagerenhof sono le sue dimensioni e il carattere di villaggio, che lascia spazio agli incontri. La Fondazione Wagerenhof è un datore di lavoro interessante con un'ampia gamma di opportunità di sviluppo per dipendenti con un'ampia gamma di background e competenze. Il Wagerenhof è un partner formativo competente per gli studenti.\n\nCompiti\n\nTi diamo la responsabilità di questo:\n\n- Gestione personale, organizzativa e finanziaria dell'appartamento condiviso con 6 residenti\n- Responsabilità agogica dell'abitare e struttura quotidiana\n- Partecipazione al sostegno e alla cura di persone con disturbi cognitivi e comportamenti problematici.\n- Collaborazione interdisciplinare e interprofessionale, anche con gli specialisti della Fondazione Wagerenhof\n\nRequisiti\n\nTi inserisci con noi e con questo luogo se metti anche i nostri residenti al centro delle tue azioni e porti quanto segue:\n\n- Studi completi come pedagogico sociale (FH/HF)\n- Esperienza nel supportare persone con deficit cognitivi e comportamenti difficili\n- Comprovata esperienza di leadership\n- Alto livello di cooperazione e trasparenza\n- Capacità di pianificazione e organizzazione\n- Preferibilmente avere il proprio veicolo\n\nOffriamo\n\nQuesto ci rende il luogo ideale per il tuo lavoro:\n\n- Lavoro nel team altamente motivato del dormitorio Strahlegg\n- Un luogo di lavoro moderno in un contesto idilliaco, lontano dal trambusto e dal trambusto\n- Molte opportunità di sviluppo personale e professionale.\n\ncontatto\n\nIn caso di domande rivolgersi alla Sig.ra Susanne Scherrer, Risorse umane, 044 905 13 91.\n\nMaggiori informazioni\n\nCodice: 2026-511 Titolo funzionale: Hausverbund F - Team leader Strahlegg Tipologia di contratto: a tempo indeterminato Tipologia di dipendente: Manager",
-        "en": "Description\n\nNot far from the Schnebelhorn in the Zurich Oberland, we operate an outdoor site for people with increased structural needs in a secluded and natural environment on the Strahlegg. Available immediately or by arrangement as\n\nSocial pedagogue as team leader for the Steg im Tösstal location (80 – 100%)\n\nYou have many years of experience in caring for people with cognitive impairments, especially those with challenging behavior and increased need for structure. With your committed, natural and people-oriented nature, you make a significant contribution to ensuring that we can offer our residents a home that is tailored precisely to their needs.\n\nThe Wagerenhof Foundation (affectionately known as “Wagi”) in Uster has been a permanent home for around 250 people with multiple cognitive impairments for over 100 years and offers supported jobs to over 50 employees who need support. We are a recognized, non-profit institution with a social mission. With a needs-oriented range of residential and care places as well as various day and leisure activities, we promote the quality of life, participation and self-determination of our residents. The special features of the Wagerenhof include its size and village character, which allows space for encounters. The Wagerenhof Foundation is an attractive employer with a wide range of development opportunities for employees with a wide range of backgrounds and expertise. The Wagerenhof is a competent training partner for learners.\n\nTasks\n\nWe give you responsibility for this:\n\n- Personnel, organizational and financial management of the shared apartment with 6 residents\n- Agogic responsibility for living and daily structure\n- Participation in the support and care of people with cognitive impairments and challenging behavior.\n- Interdisciplinary and interprofessional collaboration, also with the specialists at the Wagerenhof Foundation\n\nRequirements\n\nYou fit in with us and with this place if you also put our residents at the center of your actions and bring the following:\n\n- Completed studies as a social pedagogue (FH/HF)\n- Experience in supporting people with cognitive impairments and challenging behavior\n- Proven leadership experience\n- High cooperation capability and transparency\n- Planning and organizational skills\n- Preferably have your own vehicle\n\nWe offer\n\nThis makes us the place for your work:\n\n- Participation in the highly motivated team of the dormitory on Strahlegg\n- A modern workplace in an idyllic setting, far from the hustle and bustle\n- Many opportunities for personal and professional development.\n\ncontact\n\nIf you have any questions, please contact Ms. Susanne Scherrer, Human Resources, 044 905 13 91.\n\nMore information\n\nCode: 2026-511 Functional title: Hausverbund F - Team leader Strahlegg Contract type: permanent Employee type: Manager",
-        "de": "Unweit des Schnebelhorns im Zürcher Oberland betreiben wir in einer abgeschiedenen und naturnahen Umgebung auf der Strahlegg einen Aussenstandort für Menschen mit erhöhtem Strukturbedarf. Per sofort oder nach Vereinbarung als\nSozialpädagogin/ Sozialpädagoge als Teamleitung für den Standort Steg im Tösstal (80 – 100%)\nDu hast langjährige Erfahrung in der Betreuung von Menschen mit kognitiven Beeinträchtigungen, insbesondere mit Menschen mit herausforderndem Verhalten und erhöhtem Strukturbedarf. Mit deiner engagierten, natürlichen und den Menschen zugewandten Art leistest du einen wesentlichen Beitrag dafür, dass wir unseren Bewohnerinnen und Bewohnern ein genau auf ihre Bedürfnisse ausgerichtetes Zuhause bieten können.\nDie Stiftung Wagerenhof (liebevoll «Wagi» genannt) in Uster ist seit über 100 Jahren ein bleibendes Zuhause für rund 250 Menschen mit mehrfacher, kognitiver Beeinträchtigung und bietet über 50 Mitarbeitenden mit Unterstützungsbedarf begleitete Arbeitsplätze. Wir sind eine anerkannte, gemeinnützige Institution mit einem sozialen Auftrag. Mit einem bedarfsorientierten Angebot an Wohn- und Pflegeplätzen sowie verschiedenen Tages- und Freizeitangeboten fördern wir die Lebensqualität, Teilhabe und Selbstbestimmung unserer Bewohnenden. Zu den Besonderheiten des Wagerenhofs gehören Grösse und Dörflicharakter, der Raum für Begegnung ermöglicht. Für Mitarbeitende mit unterschiedlichstem Werdegang und Fachlichkeit ist die Stiftung Wagerenhof eine attraktive Arbeitgeberin mit vielseitigen Entwicklungsmöglichkeiten. Für Lernende ist der Wagerenhof eine kompetente Ausbildungspartnerin.\nDafür übergeben wir dir die Verantwortung:\n• Personelle, organisatorische und finanzielle Leitung der Wohngemeinschaft mit 6 Bewohnern\n• Agogische Verantwortung für das Wohnen und die Tagesstruktur\n• Mitarbeit in der Begleitung und Betreuung von Menschen mit kognitiven Beeinträchtigungen und herausforderndem Verhalten.\n• Interdisziplinäre und interprofessionelle Zusammenarbeit, auch mit den Fachpersonen der Stiftung Wagerenhof\nDu passt zu uns und zu dieser Stelle, wenn auch du unsere Bewohnerinnen und Bewohner ins Zentrum deines Tuns stellst und du folgendes mitbringst:\n• Abgeschlossenes Studium als Sozialpädagogin / Sozialpädagoge FH/HF\n• Erfahrungen in der Begleitung von Menschen mit kognitiven Beeinträchtigungen und herausforderndem Verhalten\n• Ausgewiesene Führungserfahrung\n• Hohe Kooperationsfähigkeit und Transparenz\n• Planungs- und Organisationskompetenz\n• Vorzugsweise eigenes Fahrzeug vorhanden\nDas macht uns zum Ort für deine Arbeit:\n• Mitarbeit im hochmotivierten Team des Wohnheimes auf der Strahlegg\n• Ein moderner Arbeitsplatz in idyllischer Umgebung, weitab von Hektik\n• Viele Möglichkeiten zur persönlichen und fachlichen Weiterentwicklung.\nFür Fragen wende dich bitte an Frau Susanne Scherrer, Human Resources, 044 905 13 91.\nKennziffer: 2026-511 Funktionsbezeichnung: Hausverbund F - Teamleiter/-in Strahlegg Vertragsart: unbefristet Mitarbeiterart: Führungsperson",
-        "fr": "Description\n\nNon loin du Schnebelhorn dans l'Oberland de Zurich, nous exploitons un terrain extérieur pour les personnes ayant des besoins structurels accrus, dans un environnement isolé et naturel sur la Strahlegg. Disponible immédiatement ou sur rendez-vous comme\n\nPédagogue social comme chef d'équipe pour le site Steg im Tösstal (80 – 100 %)\n\nVous possédez de nombreuses années d'expérience dans la prise en charge de personnes souffrant de déficiences cognitives, en particulier celles ayant un comportement difficile et un besoin accru de structure. Grâce à votre nature engagée, naturelle et humaine, vous contribuez de manière significative à ce que nous puissions offrir à nos résidents un logement parfaitement adapté à leurs besoins.\n\nLa Fondation Wagerenhof (affectueusement connue sous le nom de « Wagi ») à Uster accueille depuis plus de 100 ans environ 250 personnes atteintes de multiples déficiences cognitives et propose des emplois accompagnés à plus de 50 collaborateurs qui en ont besoin. Nous sommes une institution reconnue à but non lucratif et à mission sociale. Avec une offre de lieux d'hébergement et de soins adaptés aux besoins ainsi que diverses activités de jour et de loisirs, nous favorisons la qualité de vie, la participation et l'autodétermination de nos résidents. Les particularités du Wagerenhof résident dans sa taille et son caractère de village, qui permettent des espaces de rencontres. La Fondation Wagerenhof est un employeur attractif offrant de nombreuses possibilités de développement pour des collaborateurs issus d'horizons et de compétences variés. Le Wagerenhof est un partenaire de formation compétent pour les apprenants.\n\nTâches\n\nNous vous en donnons la responsabilité :\n\n- Gestion personnelle, organisationnelle et financière de la colocation avec 6 résidents\n- Responsabilité agogique de la vie et de la structure quotidienne\n- Participation à l'accompagnement et aux soins des personnes présentant des déficiences cognitives et des comportements difficiles.\n- Collaboration interdisciplinaire et interprofessionnelle, également avec les spécialistes de la Fondation Wagerenhof\n\nExigences\n\nVous vous intégrez à nous et à cet endroit si vous mettez aussi nos résidents au centre de vos actions et apportez ce qui suit :\n\n- Études achevées en pédagogue social (FH/HF)\n- Expérience dans le soutien aux personnes ayant des troubles cognitifs et des comportements difficiles\n- Expérience éprouvée en leadership\n- Haute capacité de coopération et transparence\n- Compétences en planification et en organisation\n- De préférence avoir votre propre véhicule\n\nNous offrons\n\nCela fait de nous le lieu idéal pour votre travail :\n\n- Participation à l'équipe très motivée du dortoir de Strahlegg\n- Un lieu de travail moderne dans un cadre idyllique, loin de l'agitation\n- De nombreuses opportunités de développement personnel et professionnel.\n\ncontact\n\nSi vous avez des questions, veuillez contacter Mme Susanne Scherrer, Ressources humaines, 044 905 13 91.\n\nPlus d'informations\n\nCode : 2026-511 Titre fonctionnel : Hausverbund F - Team leader Strahlegg Type de contrat : CDI Type de salarié : Manager"
-      },
-      "needsRetranslation": true,
-      "location": "Bauma",
-      "canton": "ZH",
-      "url": "https://www.wagerenhof.ch/wagerenhof/arbeiten-beim-wagerenhof/offene-stellen/vacancy-details?reference=2026-511&cHash=f2e20edb1dd6f065f8c6e62248937788",
-      "source": "Wagerenhof Dedicated Parser (TYPO3 HTML)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:03:59.625Z",
-      "addressLocality": "Bauma",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "8494",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "intern",
-      "sector": "Sociale / Educazione",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://www.wagerenhof.ch/wagerenhof/arbeiten-beim-wagerenhof/offene-stellen/vacancy-details?reference=2026-511&cHash=f2e20edb1dd6f065f8c6e62248937788",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "sozialpadagogin-sozialpadagoge-als-teamleitung-fur-den-standort-steg-im-tosstal-80-100"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "sozialpadagogin-sozialpadagoge-als-teamleitung-fur-den-standort-steg-im-tosstal-80-100"
-        ],
-        "en": [
-          "sozialpadagogin-sozialpadagoge-als-teamleitung-fur-den-standort-steg-im-tosstal-80-100"
-        ],
-        "fr": [
-          "sozialpadagogin-sozialpadagoge-als-teamleitung-fur-den-standort-steg-im-tosstal-80-100"
-        ]
-      },
-      "localeMismatchSuppressed": true,
-      "localeMismatchSuppressedLen": 3008,
-      "retranslationAttempts": 9,
-      "firstSeenAt": "2026-10-15T21:22:20.062Z",
-      "salaryMin": 91500,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 91500,
-          "maxValue": 128000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Bauma",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T21:03:59.625Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T09:04:50.574Z"
     }
   ]
 }

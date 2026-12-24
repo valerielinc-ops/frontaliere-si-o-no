@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ibsa-institut-biochimique",
-  "assembledAt": "2026-12-23T21:01:40.991Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:45:53.783Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "company-uxcw7b",
@@ -91,16 +91,16 @@
         "sr-drug-safet-special-ibsa-institut-biochimique-collina-d-oro",
         "sr-drug-safety-specialista-deputy-qppv-ibsa-institut-biochimique-collina-d-ti-uxcw7b"
       ],
-      "salaryMin": 95000,
-      "salaryMax": 132500,
+      "salaryMin": 94000,
+      "salaryMax": 133500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 95000,
-          "maxValue": 132500,
+          "minValue": 94000,
+          "maxValue": 133500,
           "unitText": "YEAR"
         }
       },
@@ -196,16 +196,16 @@
         "international-sales-specialista-ibsa-institut-biochimique-collina-d-ti-hovkr0",
         "international-sales-specialista-ibsa-institut-biochimique-collina-d-oro"
       ],
-      "salaryMin": 51500,
-      "salaryMax": 88000,
+      "salaryMin": 61500,
+      "salaryMax": 106500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51500,
-          "maxValue": 88000,
+          "minValue": 61500,
+          "maxValue": 106500,
           "unitText": "YEAR"
         }
       },
@@ -389,16 +389,16 @@
         "project-manager-r-d-ibsa-institut-biochimique-grancia-ti",
         "project-manager-r-d-ibsa-institut-biochimique-grancia-ti-uz2sd8"
       ],
-      "salaryMin": 95000,
-      "salaryMax": 132500,
+      "salaryMin": 69500,
+      "salaryMax": 99000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 95000,
-          "maxValue": 132500,
+          "minValue": 69500,
+          "maxValue": 99000,
           "unitText": "YEAR"
         }
       },
@@ -489,16 +489,16 @@
       "previousSlugs": [
         "project-management-specialist-ibsa-institut-biochimique-grancia-ti"
       ],
-      "salaryMin": 85500,
-      "salaryMax": 150000,
+      "salaryMin": 69500,
+      "salaryMax": 147500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85500,
-          "maxValue": 150000,
+          "minValue": 69500,
+          "maxValue": 147500,
           "unitText": "YEAR"
         }
       },
@@ -579,15 +579,15 @@
       "previousSlugs": [
         "lead-hr-operations-officer-ibsa-institut-biochimique-6926-working-area"
       ],
-      "salaryMin": 142000,
-      "salaryMax": 249500,
+      "salaryMin": 115500,
+      "salaryMax": 245000,
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 142000,
-          "maxValue": 249500,
+          "minValue": 115500,
+          "maxValue": 245000,
           "unitText": "YEAR"
         }
       },

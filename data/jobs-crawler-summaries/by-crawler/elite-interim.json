@@ -1,7 +1,7 @@
 {
   "key": "elite-interim",
   "label": "Elite Interim SA",
-  "generatedAt": "2026-12-23T21:17:23.734Z",
+  "generatedAt": "2026-12-24T09:56:37.014Z",
   "total": 2,
   "discovered": null,
   "parsed": 2,
@@ -14,18 +14,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 2,
   "removedCount": 0,
-  "unchangedCount": 2,
-  "durationMs": 2977,
-  "avgDurationMs": 2977,
+  "unchangedCount": 0,
+  "durationMs": 3102,
+  "avgDurationMs": 3102,
   "durationHistory": [
-    2977
+    3102
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "elite-interim-3587",
       "slug": "installatore-cfc-m-f-elite-interim-sa-neuchatel",
@@ -39,7 +37,7 @@
       "applyUrl": "https://eliteinterim.ch/installateur-electricien-cfc-h-f/",
       "source": "Elite Interim Dedicated Parser (official WordPress detail)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:17:20.639Z",
+      "crawledAt": "2026-12-24T09:56:34.027Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -58,11 +56,11 @@
       "postedDate": "2026-11-17T15:08:01Z",
       "postingDateSource": "reported",
       "firstSeenAt": "2026-11-17T21:33:22.913Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 66500,
+      "salaryMax": 107000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:17:20.639Z",
+      "validThrough": "2027-02-16T09:56:34.027Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -86,7 +84,7 @@
       "applyUrl": "https://eliteinterim.ch/electricien-de-montage-cfc-h-f/",
       "source": "Elite Interim Dedicated Parser (official WordPress detail)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:17:20.639Z",
+      "crawledAt": "2026-12-24T09:56:34.027Z",
       "addressLocality": "Neuchâtel",
       "addressRegion": "NE",
       "addressCountry": "CH",
@@ -105,11 +103,11 @@
       "postedDate": "2026-11-17T15:05:35Z",
       "postingDateSource": "reported",
       "firstSeenAt": "2026-11-17T21:33:22.913Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 66500,
+      "salaryMax": 107000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T21:17:20.639Z",
+      "validThrough": "2027-02-16T09:56:34.027Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -120,5 +118,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "klinik-adelheid",
-  "assembledAt": "2026-12-23T21:06:48.832Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:51:31.677Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "klinik-adelheid-0a2f0e21b5e4",
@@ -9,7 +9,7 @@
       "slugByLocale": {
         "it": "psicologo-60-80-klinik-adelheid-unterageri",
         "en": "psychologist-60-80-klinik-adelheid-unterageri",
-        "de": "psychologin-psychologe-60-80-klinik-adelheid-unterageri",
+        "de": "psychologin-psychologe-60-80-klinik-adelheid-unteraegeri",
         "fr": "psychologue-60-80-klinik-adelheid-unterageri"
       },
       "company": "Klinik Adelheid",
@@ -34,7 +34,7 @@
       "url": "https://link.ostendis.com/publication/psychologin-psychologe/3qeph7itpvzn4tvfnjtppqymb4hx2tegof7nnf2nbrssrzh3gwr6etxt6p1yt8pc",
       "source": "Klinik Adelheid Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:06:45.076Z",
+      "crawledAt": "2026-12-24T09:51:28.436Z",
       "addressLocality": "Unterägeri",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -56,7 +56,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "psychologin-psychologe-60-80-klinik-adelheid-unteraegeri"
+          "psychologin-psychologe-60-80-klinik-adelheid-unterageri"
         ],
         "it": [
           "psychologin-psychologe-60-80-klinik-adelheid-unteraegeri"
@@ -69,24 +69,25 @@
         ]
       },
       "previousSlugs": [
-        "psychologin-psychologe-60-80-klinik-adelheid-unteraegeri"
+        "psychologin-psychologe-60-80-klinik-adelheid-unteraegeri",
+        "psychologin-psychologe-60-80-klinik-adelheid-unterageri"
       ],
       "firstSeenAt": "2026-11-06T21:43:54.847Z",
-      "salaryMin": 69200,
-      "salaryMax": 96400,
+      "salaryMin": 68400,
+      "salaryMax": 97200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69200,
-          "maxValue": 96400,
+          "minValue": 68400,
+          "maxValue": 97200,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-04T21:06:45.076Z",
+      "validThrough": "2027-02-04T09:51:28.436Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -95,7 +96,7 @@
       "slugByLocale": {
         "it": "civilista-nel-settore-delle-cure-e-della-terapia-klinik-adelheid-unterageri",
         "en": "civil-service-providers-in-the-field-of-care-and-therapy-klinik-adelheid-unterageri",
-        "de": "zivildienstleistende-im-pflege-und-therapiebereich-klinik-adelheid-unterageri",
+        "de": "zivildienstleistende-im-pflege-und-therapiebereich-klinik-adelheid-unteraegeri",
         "fr": "fournisseurs-de-services-publics-dans-le-domaine-des-soins-et-de-la-therapie-klinik-adelheid-unterageri"
       },
       "company": "Klinik Adelheid",
@@ -121,7 +122,7 @@
       "url": "https://link.ostendis.com/publication/zivildienstleistende-im-pflege-und-therapiebereich/jm63m0vcmwbitrcjb33ytlskdqycc5ufynqoslx4ap63xdecec4yllgjosqbpcg4",
       "source": "Klinik Adelheid Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:06:44.776Z",
+      "crawledAt": "2026-12-24T09:51:28.142Z",
       "addressLocality": "Unterägeri",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -143,7 +144,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "zivildienstleistende-im-pflege-und-therapiebereich-klinik-adelheid-unteraegeri"
+          "zivildienstleistende-im-pflege-und-therapiebereich-klinik-adelheid-unterageri"
         ],
         "it": [
           "zivildienstleistende-im-pflege-und-therapiebereich-klinik-adelheid-unteraegeri",
@@ -167,21 +168,21 @@
       "classifierHints": {
         "crossBorder": "unfit"
       },
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:06:44.776Z",
+      "validThrough": "2027-01-23T09:51:28.142Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -216,7 +217,7 @@
       "url": "https://link.ostendis.com/publication/studium-zur-dipl-pflegefachperson-hf/poughkmwxvwzwqyhtvp22jfs7llu3emjn9qmdiw2ybz78ydv667fohq4jmmfzchh",
       "source": "Klinik Adelheid Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:06:44.478Z",
+      "crawledAt": "2026-12-24T09:51:27.844Z",
       "addressLocality": "Unterägeri",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -258,21 +259,21 @@
         ]
       },
       "firstSeenAt": "2026-05-19T13:03:34.916Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:06:44.478Z",
+      "validThrough": "2027-01-23T09:51:27.844Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -281,7 +282,7 @@
       "slugByLocale": {
         "it": "segretario-medico-capo-80-100-klinik-adelheid-unterageri",
         "en": "chief-medical-secretary-80-100-klinik-adelheid-unterageri",
-        "de": "chefarztsekretarin-chefarztsekretar-80-100-klinik-adelheid-unterageri",
+        "de": "chefarztsekretarin-chefarztsekretar-80-100-klinik-adelheid-unteraegeri",
         "fr": "secretaire-medical-principal-80-100-klinik-adelheid-unterageri"
       },
       "company": "Klinik Adelheid",
@@ -306,7 +307,7 @@
       "url": "https://link.ostendis.com/publication/chefarztsekretaerin-chefarztsekretaer/r3dfzwc08fityixtj0prdyzkqusll64qx12zlp7sr0lvdqqo3bdqeddr6psx2672",
       "source": "Klinik Adelheid Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:06:44.180Z",
+      "crawledAt": "2026-12-24T09:51:27.546Z",
       "addressLocality": "Unterägeri",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -328,7 +329,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "chefarztsekretarin-chefarztsekretar-80-100-klinik-adelheid-unteraegeri"
+          "chefarztsekretarin-chefarztsekretar-80-100-klinik-adelheid-unterageri"
         ],
         "it": [
           "chefarztsekretarin-chefarztsekretar-80-100-klinik-adelheid-unteraegeri",
@@ -348,21 +349,21 @@
         "chefarztsekretarin-chefarztsekretar-80-100-klinik-adelheid-unterageri"
       ],
       "firstSeenAt": "2026-12-02T15:00:54.895Z",
-      "salaryMin": 117000,
-      "salaryMax": 163000,
+      "salaryMin": 116000,
+      "salaryMax": 164500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 163000,
+          "minValue": 116000,
+          "maxValue": 164500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:06:44.180Z",
+      "validThrough": "2027-01-23T09:51:27.546Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -371,7 +372,7 @@
       "slugByLocale": {
         "it": "medica-dirigente-medico-dirigente-100-con-specializzazione-in-pmr-klinik-adelheid-unterageri",
         "en": "lead-doctor-lead-doctor-100-with-specialist-pmr-klinik-adelheid-unterageri",
-        "de": "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unterageri",
+        "de": "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unteraegeri",
         "fr": "medecin-en-chef-medecin-en-chef-100-avec-specialiste-pmr-klinik-adelheid-unterageri"
       },
       "company": "Klinik Adelheid",
@@ -397,7 +398,7 @@
       "url": "https://link.ostendis.com/publication/leitende-aerztin-leitender-arzt-mit-facharzt-pmr/yw4oorzoto351bbx3ik0tjo643cp3bv620nw5bdeny5asre2y7skprxbybue8kld",
       "source": "Klinik Adelheid Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:06:43.882Z",
+      "crawledAt": "2026-12-24T09:51:27.240Z",
       "addressLocality": "Unterägeri",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -420,7 +421,7 @@
       "previousSlugsByLocale": {
         "de": [
           "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unteraegeri-315faf14",
-          "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unteraegeri"
+          "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unterageri"
         ],
         "it": [
           "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unteraegeri",
@@ -446,24 +447,25 @@
         "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unteraegeri-f73ede90",
         "medica-dirigente-medico-dirigente-100-con-specializzazione-in-pmr-klinik-adelheid-unterageri-47b9f458",
         "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unteraegeri-52e3498c",
-        "lead-doctor-lead-doctor-100-with-specialist-pmr-klinik-adelheid-unterageri-7c5e42c8"
+        "lead-doctor-lead-doctor-100-with-specialist-pmr-klinik-adelheid-unterageri-7c5e42c8",
+        "leitende-arztin-leitender-arzt-100-mit-facharzt-pmr-klinik-adelheid-unterageri"
       ],
       "firstSeenAt": "2026-11-06T09:37:06.834Z",
-      "salaryMin": 117000,
-      "salaryMax": 163000,
+      "salaryMin": 116000,
+      "salaryMax": 164500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 117000,
-          "maxValue": 163000,
+          "minValue": 116000,
+          "maxValue": 164500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T21:06:43.882Z",
+      "validThrough": "2027-01-26T09:51:27.240Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -472,7 +474,7 @@
       "slugByLocale": {
         "it": "informatica-informatico-100-klinik-adelheid-unterageri",
         "en": "it-specialist-100-klinik-adelheid-unterageri",
-        "de": "informatikerin-informatiker-100-klinik-adelheid-unterageri",
+        "de": "informatikerin-informatiker-100-klinik-adelheid-unteraegeri",
         "fr": "informaticienne-informaticien-100-klinik-adelheid-unterageri"
       },
       "company": "Klinik Adelheid",
@@ -498,7 +500,7 @@
       "url": "https://link.ostendis.com/publication/informatikerin-informatiker/myymzoif8ekf0wl8uhnrykf453mx47p1cqtq652hterdp5vzo80yxcn1lsaaimz0",
       "source": "Klinik Adelheid Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:06:43.582Z",
+      "crawledAt": "2026-12-24T09:51:26.940Z",
       "addressLocality": "Unterägeri",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -520,7 +522,7 @@
       "requirementsByLocale": {},
       "previousSlugsByLocale": {
         "de": [
-          "informatikerin-informatiker-100-klinik-adelheid-unteraegeri"
+          "informatikerin-informatiker-100-klinik-adelheid-unterageri"
         ],
         "it": [
           "informatikerin-informatiker-100-klinik-adelheid-unteraegeri"
@@ -533,24 +535,25 @@
         ]
       },
       "previousSlugs": [
-        "informatikerin-informatiker-100-klinik-adelheid-unteraegeri"
+        "informatikerin-informatiker-100-klinik-adelheid-unteraegeri",
+        "informatikerin-informatiker-100-klinik-adelheid-unterageri"
       ],
       "firstSeenAt": "2026-12-18T23:07:11.545Z",
-      "salaryMin": 74500,
-      "salaryMax": 127000,
+      "salaryMin": 89000,
+      "salaryMax": 153500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 74500,
-          "maxValue": 127000,
+          "minValue": 89000,
+          "maxValue": 153500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T21:06:43.582Z",
+      "validThrough": "2027-03-18T09:51:26.940Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -559,7 +562,7 @@
       "slugByLocale": {
         "it": "sous-chef-100-klinik-adelheid-unterageri",
         "en": "sous-chef-100-klinik-adelheid-unterageri",
-        "de": "sous-chef-in-100-klinik-adelheid-unterageri",
+        "de": "sous-chef-in-100-klinik-adelheid-unteraegeri",
         "fr": "sous-chef-cheffe-a-100-klinik-adelheid-unterageri"
       },
       "company": "Klinik Adelheid",
@@ -585,7 +588,7 @@
       "url": "https://link.ostendis.com/publication/sous-chef-in/vsy1chyvd2lm0iwm35y4zisux53spisc40g3x2v0dwz7dqw0toz4mwofcvzt0jb3",
       "source": "Klinik Adelheid Dedicated Parser (Ostendis JobPublisher)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:06:43.293Z",
+      "crawledAt": "2026-12-24T09:51:26.656Z",
       "addressLocality": "Unterägeri",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -608,7 +611,7 @@
       "previousSlugsByLocale": {
         "de": [
           "sous-chef-in-100-klinik-adelheid-unteraegeri-1c68b85e",
-          "sous-chef-in-100-klinik-adelheid-unteraegeri"
+          "sous-chef-in-100-klinik-adelheid-unterageri"
         ],
         "it": [
           "sous-chef-in-100-klinik-adelheid-unteraegeri",
@@ -638,24 +641,25 @@
         "sous-chef-in-100-klinik-adelheid-unteraegeri-6cb6597f",
         "sous-chef-in-100-klinik-adelheid-unteraegeri-f8cc3579",
         "sous-chef-in-100-klinik-adelheid-unteraegeri-8de2759f",
-        "sous-chef-100-klinik-adelheid-unterageri-c0286d75"
+        "sous-chef-100-klinik-adelheid-unterageri-c0286d75",
+        "sous-chef-in-100-klinik-adelheid-unterageri"
       ],
       "firstSeenAt": "2026-11-06T09:37:06.437Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 72000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 72000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T21:06:43.293Z",
+      "validThrough": "2027-01-25T09:51:26.656Z",
       "validThroughSource": "last-observed-window"
     }
   ]
