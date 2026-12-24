@@ -72,6 +72,7 @@ import {
   trailingDigitRunFromLeaf,
 } from './job-url-key.mjs';
 import { recordSlugMutation, capSlugArray } from './slug-history-journal.mjs';
+import { applySlugRegistryCorrections } from './slug-registry-corrections.mjs';
 import {
   isAcceptableTranslation,
   hasConcatenatedWords,
@@ -6689,7 +6690,9 @@ export function loadSlugRegistry() {
   try {
     const registryPath = resolveSlugRegistryPath();
     if (fs.existsSync(registryPath)) {
-      return JSON.parse(fs.readFileSync(registryPath, 'utf-8'));
+      const registry = JSON.parse(fs.readFileSync(registryPath, 'utf-8'));
+      applySlugRegistryCorrections(registry);
+      return registry;
     }
   } catch { /* ignore malformed file */ }
   return {};
