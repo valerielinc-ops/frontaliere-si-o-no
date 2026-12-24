@@ -59,7 +59,7 @@ export function resolveVideoPagesMode(env = process.env) {
   return VIDEO_PAGES_MODES.includes(raw) ? /** @type {any} */ (raw) : 'off';
 }
 
-const APEX_ASSET_RE = /(?<![\w.@])\/assets\/[\w./-]+\.(?:css|js|mjs|woff2?)/u;
+const APEX_ASSET_RE = /(?<![\w.@])\/assets\/[\w./-]+\.[a-z0-9]{2,5}\b/u;
 const sha256 = (data) => createHash('sha256').update(data).digest('hex');
 const cdnUrl = (key) => `${MEDIA_ORIGIN}/${key.replace(/^\//, '')}`;
 
@@ -156,16 +156,25 @@ export async function socialImageFromCover(cover) {
   return sharp(cover).resize(1200, 630, { fit: 'cover' }).blur(24).composite([{ input: band }]).jpeg({ quality: 82 }).toBuffer();
 }
 
-async function copyMedia(video, { put, fetchImpl, renderSocialImage, log }) {
+async function copyMedia(video, { put, fetchImpl }) {
   const mp4 = await firstMatching(video.sources.video, (bytes) => sha256(bytes) === video.sha256, fetchImpl);
-  const cover = await firstMatching(video.sources.poster, (bytes) => bytes[0] === 0xff && bytes[1] === 0xd8, fetchImpl);
+  const cover = await firstMatching(video.sources.poster, isJpeg, fetchImpl);
   if (!mp4 || !cover) return false;
-  const copied = put(mp4, videoMediaKey(video.slug, video.sha256, 'mp4'), MEDIA_CACHE_CONTROL)
+  return put(mp4, videoMediaKey(video.slug, video.sha256, 'mp4'), MEDIA_CACHE_CONTROL)
     && put(cover, videoMediaKey(video.slug, video.sha256, 'jpg'), MEDIA_CACHE_CONTROL);
-  if (!copied) return false;
-  // Optional: without it the page declares the cover itself, and the next run tries again.
+}
+
+const isJpeg = (bytes) => bytes[0] === 0xff && bytes[1] === 0xd8;
+
+/**
+ * Optional, and apart from the media copy: without it the page declares the cover itself, and a failure costs the
+ * next run only the cover download, never the video upload.
+ */
+async function addSocialImage(video, { put, fetchImpl, renderSocialImage, log }) {
   try {
-    const key = videoMediaKey(video.slug, `${video.sha256}`, 'jpg').replace(/\.jpg$/, '-og.jpg');
+    const cover = await firstMatching(video.sources.poster, isJpeg, fetchImpl);
+    if (!cover) throw new Error('copertina non raggiungibile');
+    const key = videoMediaKey(video.slug, video.sha256, 'jpg').replace(/\.jpg$/, '-og.jpg');
     if (put(await renderSocialImage(cover), key, MEDIA_CACHE_CONTROL)) {
       video.socialImageUrl = cdnUrl(key);
       video.socialImageSha256 = video.sha256;
@@ -173,7 +182,6 @@ async function copyMedia(video, { put, fetchImpl, renderSocialImage, log }) {
   } catch (error) {
     log(`  anteprima social non creata per ${video.slug}: ${error.message}`);
   }
-  return true;
 }
 
 function defaultPublishSitemap(dir) {
@@ -264,8 +272,8 @@ export async function publishVideoPages({
   for (const candidate of merged) {
     const previous = previousBySource.get(candidate.sourceUrl);
     const video = { ...candidate };
-    if (video.mediaSha256 !== video.sha256 || video.socialImageSha256 !== video.sha256) {
-      if (!(await copyMedia(video, { put, fetchImpl, renderSocialImage, log }))) {
+    if (video.mediaSha256 !== video.sha256) {
+      if (!(await copyMedia(video, { put, fetchImpl }))) {
         failures.push(`${video.slug}: copia di video e copertina non riuscita`);
         // Keep what is already live; a video that never made it stays out of index and sitemap.
         if (previous) ready.push({ video: previous, previous });
@@ -273,6 +281,7 @@ export async function publishVideoPages({
       }
       video.mediaSha256 = video.sha256;
     }
+    if (video.socialImageSha256 !== video.sha256) await addSocialImage(video, { put, fetchImpl, renderSocialImage, log });
     ready.push({ video, previous });
   }
 

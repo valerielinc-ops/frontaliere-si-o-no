@@ -140,7 +140,9 @@ const STYLE = `<style>
 /** Il testo nasce per la voce («148200 franchi», «5.3 per cento»): in pagina i numeri vanno scritti per chi legge. */
 export const readableNumbers = (text: string): string => text
   .replace(/(\d)\.(\d{1,2})(?=\s*(?:%|per cento))/g, '$1,$2')
-  .replace(/(?<![\d.,'’])\d{5,}(?![\d.,])/g, (digits) => digits.replace(/\B(?=(\d{3})+$)/g, '.'));
+  // Solo importi e conteggi: un CAP o un numero di telefono restano come sono.
+  .replace(/(?<![\d.,'’])[1-9]\d{4,}(?=\s*(?:euro|franchi|CHF|EUR|€|persone|frontalieri|posti|abitanti))|(?<=(?:CHF|EUR|€)\s?)[1-9]\d{4,}/g,
+    (digits) => digits.replace(/\B(?=(\d{3})+$)/g, '.'));
 
 /**
  * Sotto i 120 caratteri la cornice aggiunge una frase generica uguale per tutto il sito: la coda detta qui che

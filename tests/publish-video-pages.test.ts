@@ -134,6 +134,7 @@ describe('publish-video-pages', () => {
 
   it('writes numbers for the reader and a description long enough to stay untouched', () => {
     expect(readableNumbers('Il 5.3 per cento fino a 148200 franchi nel 2026.')).toBe('Il 5,3 per cento fino a 148.200 franchi nel 2026.');
+    expect(readableNumbers('CHF 80000, 80000 frontalieri, 21100 Varese')).toBe('CHF 80.000, 80.000 frontalieri, 21100 Varese');
     const description = watchDescription({ description: 'Chi richiede il permesso G e a chi si presenta la domanda.', durationMs: 52_000 });
     expect(description.length).toBeGreaterThanOrEqual(120);
     expect(description.length).toBeLessThanOrEqual(150);
@@ -145,6 +146,16 @@ describe('publish-video-pages', () => {
     expect((await failed.result).failures).toHaveLength(1);
     expect(existsSync(libraryFile())).toBe(false);
     expect(failed.spies.publishSitemap).not.toHaveBeenCalled();
+  });
+
+  it('keeps the video upload when the social preview fails, and retries only the preview', async () => {
+    writeManifest(daysAgo(3));
+    const failing = async () => { throw new Error('no image'); };
+    const first = run('live', { renderSocialImage: failing });
+    expect((await first.result).failures).toEqual([]);
+    const second = run('live', { renderSocialImage: failing });
+    await second.result;
+    expect(second.spies.upload).not.toHaveBeenCalled();
   });
 
   it('refuses media whose bytes are not the ones of the manifest', async () => {
