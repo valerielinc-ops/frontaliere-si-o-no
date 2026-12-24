@@ -96,6 +96,39 @@ describe('placeholder guard outside the crawler writer', () => {
     expect(verifyScatterParity(assembled, [{ file: 'a.json', jobs: result.entries[0].slice.jobs }]).passed).toBe(true);
   });
 
+  it('translation scatter never copies the languages of a row with no usable title, and writes the other rows', () => {
+    const nameless = {
+      id: 'fixture-linea-2',
+      url: 'https://example.test/jobs/12345',
+      slug: 'esempio-industrie-sa-lugano',
+      title: '[object Object]',
+      titleByLocale: { it: '[object Object]' },
+      slugByLocale: { it: 'esempio-industrie-sa-lugano' },
+    };
+    const goodRow = job();
+    const namelessRow = job(nameless);
+    const assembled = [
+      job({ titleByLocale: { it: 'Operatore di linea', en: 'Line operator' } }),
+      job({
+        ...nameless,
+        titleByLocale: { it: '[object Object]', en: '[object Object]' },
+        descriptionByLocale: { it: DESCRIPTION, en: '[object Object]', fr: 'Missions du poste.' },
+        slugByLocale: { it: nameless.slug, en: 'object-object-esempio-industrie-sa-lugano' },
+      }),
+    ];
+    const entries = [{ file: 'a.json', filePath: '/unused/a.json', slice: { jobs: [namelessRow, goodRow] } }];
+
+    const result = scatterAssembledIntoSliceEntries(assembled, entries, { persist: false });
+
+    const [kept, written] = result.entries[0].slice.jobs;
+    expect(result.entries[0].slice.jobs).toHaveLength(2);
+    expect(written.titleByLocale.en).toBe('Line operator');
+    expect(kept.titleByLocale).toEqual({ it: '[object Object]' });
+    expect(kept.slugByLocale).toEqual({ it: nameless.slug });
+    expect(kept.descriptionByLocale).toEqual({ it: DESCRIPTION, fr: 'Missions du poste.' });
+    expect(verifyScatterParity(assembled, [{ file: 'a.json', jobs: result.entries[0].slice.jobs }]).passed).toBe(true);
+  });
+
   it('slug regeneration writes no program value and keeps the served address', () => {
     const served = `${SLUG}-object-object`;
     const { dir, slices, slicePath } = writeSlice([
