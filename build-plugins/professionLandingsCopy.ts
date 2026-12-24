@@ -301,7 +301,7 @@ const IT_PROFESSION_STRINGS: Record<ProfessionId, ProfessionStrings> = {
     roleSummary:
       'L\'equivalente svizzero dell\'OSS è l\'operatore sociosanitario AFC (FaGe nella Svizzera tedesca); il riconoscimento del titolo italiano passa dalla CRS. Case per anziani, EOC e spitex ticinesi assumono con continuità, con salari regolati da CCL EOC e ROCA.',
     requisiti:
-      'Qualifica OSS italiana (corso ≥1000 ore), riconoscimento CRS verso l\'AFC di operatore sociosanitario; per molte case per anziani basta il titolo italiano con esperienza documentata.',
+      'Qualifica OSS italiana e riconoscimento CRS, il cui esito dipende dal confronto tra le formazioni. Senza riconoscimento si può essere assunti in funzioni ausiliarie, con la relativa retribuzione.',
     typicalTasks:
       'Cure di base e igiene, mobilizzazione, rilevazione dei parametri vitali, supporto nelle attività quotidiane, documentazione delle cure, collaborazione con il personale infermieristico.',
   },
@@ -546,7 +546,7 @@ const EN_PROFESSION_STRINGS: Record<ProfessionId, ProfessionStrings> = {
     roleSummary:
       'The Swiss equivalent is the healthcare assistant AFC (FaGe): foreign title recognition goes through the SRC. Nursing homes, EOC and Spitex hire steadily, with pay set by EOC and ROCA collective agreements.',
     requisiti:
-      'Healthcare assistant qualification (≥1000 hours), SRC recognition toward the Swiss AFC; many nursing homes accept the foreign title with documented experience.',
+      'Italian OSS qualification and Swiss Red Cross recognition, whose outcome depends on how the training compares. Without recognition you can be hired as an auxiliary, at auxiliary pay.',
     typicalTasks:
       'Basic care and hygiene, mobilisation, vital-signs monitoring, support with daily activities, care documentation, collaboration with nursing staff.',
   },
@@ -789,7 +789,7 @@ const DE_PROFESSION_STRINGS: Record<ProfessionId, ProfessionStrings> = {
     roleSummary:
       'Das Schweizer Pendant zum italienischen OSS ist die Fachperson Gesundheit EFZ: die Titelanerkennung läuft über das SRK. Alters- und Pflegeheime, EOC und Spitex stellen laufend ein; die Löhne regeln GAV EOC und ROCA.',
     requisiti:
-      'OSS-Qualifikation (≥1000 Stunden), SRK-Anerkennung Richtung FaGe EFZ; viele Heime akzeptieren den ausländischen Titel mit belegter Erfahrung.',
+      'Italienische OSS-Qualifikation und SRK-Anerkennung, deren Ergebnis vom Vergleich der Ausbildungen abhängt. Ohne Anerkennung ist eine Anstellung als Hilfskraft zu deren Lohn möglich.',
     typicalTasks:
       'Grundpflege und Hygiene, Mobilisation, Vitalzeichenkontrolle, Unterstützung im Alltag, Pflegedokumentation, Zusammenarbeit mit dem Pflegefachpersonal.',
   },
@@ -1032,7 +1032,7 @@ const FR_PROFESSION_STRINGS: Record<ProfessionId, ProfessionStrings> = {
     roleSummary:
       'L\'équivalent suisse de l\'OSS italien est l\'assistant en soins et santé communautaire CFC: la reconnaissance du titre passe par la CRS. EMS, EOC et Spitex recrutent en continu, avec des salaires régis par les CCT EOC et ROCA.',
     requisiti:
-      'Qualification OSS (≥1000 heures), reconnaissance CRS vers le CFC d\'ASSC; beaucoup d\'EMS acceptent le titre étranger avec expérience documentée.',
+      'Qualification OSS italienne et reconnaissance CRS, dont le résultat dépend de la comparaison des formations. Sans reconnaissance, un engagement comme auxiliaire, au salaire correspondant, reste possible.',
     typicalTasks:
       'Soins de base et hygiène, mobilisation, contrôle des signes vitaux, aide aux activités quotidiennes, documentation des soins, collaboration avec le personnel infirmier.',
   },
@@ -1557,9 +1557,9 @@ function buildSections(
       {
         title: shell.sectionHeadings.permits,
         paragraphs: [
-          `G-permit (cross-border): Italian residence, weekly return, Swiss source tax + Italian declaration (new cross-borderers post-2023). Pros: keep Italian health insurance via LAMal opt-out, Italian SSN for family, lower relocation costs. Cons: smaller LPP balance, limited Swiss mortgage access, daily commute. [source: SEM — Work permits].`,
-          `B-permit (resident): Swiss residence, Swiss tax resident, mandatory LAMal, full LPP (2nd pillar), access to Swiss mortgages. Pros: frequently higher net at equal gross thanks to taxation, career stability, full welfare access. Cons: Ticino rent costs, mandatory LAMal (CHF 400–600/month adult), distance from Italian network.`,
-          `The choice depends on your life plan: below CHF 75,000 with family in Italy, G-permit almost always wins; above CHF 90,000 or with home-purchase plans, B-permit becomes more attractive.`,
+          `G permit (cross-border): you stay resident in Italy. The permit requires a return at least once a week; tax status as a cross-border worker under the 2020 agreement requires, in principle, a daily return, with at most 45 days a year without returning for work reasons. Switzerland withholds tax at source; new cross-border workers also declare the income in Italy. You may choose between LAMal and the Italian health service. [source: SEM — Work permits].`,
+          `B permit (resident): you live and are taxed in Switzerland and LAMal is compulsory. The occupational pension (LPP) is the same as with a G permit: it depends on your salary, not on the permit.`,
+          `The better option depends on where you want to live: compare the net of both cases with the calculator, then rent, health insurance and commuting costs.`,
         ],
       },
       {
@@ -1622,9 +1622,9 @@ function buildSections(
       {
         title: shell.sectionHeadings.permits,
         paragraphs: [
-          `G-Bewilligung (Grenzgänger): Wohnsitz in Italien, wöchentliche Heimkehr, Quellensteuer CH + Deklaration IT (neue Grenzgänger nach 2023). Vorteile: Beibehalt italienische Krankenkasse (LAMal-Optout), SSN für Familie, tiefere Umzugskosten. Nachteile: kleinere BVG-Reserve, beschränkter Zugang zu Schweizer Hypotheken. [Quelle: SEM — Arbeitsbewilligungen].`,
-          `B-Bewilligung (Aufenthalt): Wohnsitz CH, steuerpflichtig in CH, LAMal-Pflicht, volle BVG (2. Säule), Zugang zu Hypotheken. Vorteile: häufig höherer Netto-Lohn, Karrierestabilität. Nachteile: Mieten, LAMal (CHF 400–600/Monat Erwachsener), Distanz zu Familie in Italien.`,
-          `Die Wahl hängt vom Lebensprojekt ab: unter CHF 75'000 und Familie in Italien gewinnt fast immer die G-Bewilligung; über CHF 90'000 oder mit Hauskaufplänen ist die B-Bewilligung attraktiver.`,
+          `G-Bewilligung (Grenzgänger): Der Wohnsitz bleibt in Italien. Die Bewilligung verlangt mindestens die wöchentliche Rückkehr; der steuerliche Grenzgängerstatus nach dem Abkommen von 2020 verlangt grundsätzlich die tägliche Rückkehr, mit höchstens 45 Tagen pro Jahr ohne Rückkehr aus beruflichen Gründen. Die Schweiz erhebt Quellensteuer, neue Grenzgänger deklarieren das Einkommen auch in Italien. Zwischen KVG und italienischem Gesundheitsdienst kann gewählt werden. [Quelle: SEM — Arbeitsbewilligungen].`,
+          `B-Bewilligung (Aufenthalt): Wohnsitz und Steuerpflicht in der Schweiz, die KVG-Versicherung ist obligatorisch. Die berufliche Vorsorge (BVG) ist dieselbe wie mit G-Bewilligung: Sie hängt vom Lohn ab, nicht von der Bewilligung.`,
+          `Was besser passt, hängt vom gewünschten Wohnort ab: Netto beider Fälle mit dem Rechner vergleichen, dann Miete, Krankenkasse und Arbeitsweg.`,
         ],
       },
       {
@@ -1687,9 +1687,9 @@ function buildSections(
     {
       title: shell.sectionHeadings.permits,
       paragraphs: [
-        `Permis G (frontalier) : résidence en Italie, retour hebdomadaire, impôt à la source CH + déclaration IT (nouveaux frontaliers après 2023). Avantages : maintien de l'assurance santé italienne (option LAMal), SSN famille, coûts de déménagement réduits. Inconvénients : LPP plus faible, accès limité aux prêts suisses. [source : SEM].`,
-        `Permis B (résident) : résidence CH, contribuable suisse, LAMal obligatoire, LPP complet (2e pilier), accès aux prêts hypothécaires. Avantages : net souvent supérieur à brut égal, stabilité professionnelle. Inconvénients : loyers, LAMal (CHF 400–600/mois adulte), éloignement du réseau italien.`,
-        `Le choix dépend du projet : en dessous de CHF 75 000 avec famille en Italie, le permis G gagne presque toujours ; au-dessus de CHF 90 000 ou avec achat immobilier, le permis B devient plus intéressant.`,
+          `Permis G (frontalier) : vous restez domicilié en Italie. Le permis exige un retour au moins une fois par semaine; le statut fiscal de frontalier selon l’accord de 2020 suppose en principe un retour quotidien, avec au maximum 45 jours par an sans retour pour des raisons professionnelles. La Suisse prélève l’impôt à la source, les nouveaux frontaliers déclarent aussi le revenu en Italie. Vous pouvez choisir entre LAMal et service de santé italien. [source : SEM].`,
+          `Permis B (résident) : résidence et imposition en Suisse, LAMal obligatoire. La prévoyance professionnelle (LPP) est la même qu’avec un permis G : elle dépend du salaire, pas du permis.`,
+          `La meilleure option dépend du lieu de vie souhaité : comparez le net des deux cas avec le calculateur, puis le loyer, l’assurance-maladie et les trajets.`,
       ],
     },
     {
