@@ -160,7 +160,7 @@ const deFisco: Record<string, string> = {
  'pillar3.longContract': 'Lange Vertragsbindung',
  'pillar3.hiddenCosts': 'Hohe versteckte Kosten',
  'pillar3.earlyPenalties': 'Strafen bei vorzeitigem Rückkauf',
- 'pillar3.exampleBanks': 'Beispiel: UBS, Credit Suisse, PostFinance, Kantonalbanken',
+ 'pillar3.exampleBanks': 'Beispiel: UBS, PostFinance, Kantonalbanken',
  'pillar3.exampleFunds': 'Beispiel: VIAC, frankly (ZKB), finpension, Selma',
  'pillar3.exampleInsurance': 'Beispiel: Swiss Life, AXA, Helvetia, Zurich',
  'pillar3.provider': 'Anbieter',
