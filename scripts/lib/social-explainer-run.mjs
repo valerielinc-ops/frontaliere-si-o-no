@@ -103,7 +103,8 @@ export function isLongCutDay(env, todayIso) {
 function standardFallback({ kind, live, deps, todayIso, stage, log }) {
   if (kind !== 'article' || !live || stage.stop?.status !== 'failed' || !isLongCutDay(deps.env, todayIso)) return null;
   log(`↩️  ${kind}: il taglio lungo non è nato (${stage.stop.reason}), costruisco quello standard`);
-  return { ...deps, env: { ...deps.env, SOCIAL_LONG_CUT_WEEKDAY: 'off' } };
+  // its own folder: the failed long cut stays on disk for the experiment's review
+  return { ...deps, outSuffix: '-standard', env: { ...deps.env, SOCIAL_LONG_CUT_WEEKDAY: 'off' } };
 }
 
 // ───────────────────────── script per kind ─────────────────────────
@@ -296,7 +297,7 @@ function longDurationProblem(durationMs) {
 
 async function buildKindVideo({ ctx, outRoot }) {
   const { base, kind, slotDay, built, deps, live, log } = ctx;
-  const outDir = path.join(outRoot, `${kind}-${slotDay}`);
+  const outDir = path.join(outRoot, `${kind}-${slotDay}${deps.outSuffix ?? ''}`);
   let video;
   try {
     const kit = await deps.loadKit();
