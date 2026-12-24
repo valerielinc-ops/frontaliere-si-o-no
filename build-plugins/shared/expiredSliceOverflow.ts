@@ -17,7 +17,8 @@ import { hasRecordedJobIdentity } from './jobArchiveEvidence';
 import { identityUrlKey } from '../../scripts/lib/job-url-key.mjs';
 import { jobDetailOwnershipRouteClaimsFor } from '../../scripts/lib/published-slug-stability.mjs';
 
-type Entry = { offset: number; length: number; recency: number };
+/** `aliases`: how many keys still point at the record. */
+type Entry = { offset: number; length: number; recency: number; aliases: number };
 
 /** Disk-backed long tail: retain alias/recency metadata, not every description. */
 export class ExpiredSliceOverflow<T> {
@@ -25,7 +26,10 @@ export class ExpiredSliceOverflow<T> {
   private dir?: string;
   private fd?: number;
   private end = 0;
-  private cached?: { entry: Entry; job: T };
+  // Parsed records, least recently read first; see keepParsed().
+  private parsed = new Map<Entry, T>();
+  private parsedBytes = 0;
+  private parsedBudget = 0;
   private cacheMisses = 0;
   private diskReads = 0;
   private readMsTotal = 0;
@@ -42,14 +46,52 @@ export class ExpiredSliceOverflow<T> {
   get readMs(): number { return this.readMsTotal; }
   get parseMs(): number { return this.parseMsTotal; }
   get bytesRead(): number { return this.bytesReadTotal; }
+  /** JSON bytes of the parsed records held now; see keepParsed(). */
+  get parsedCacheBytes(): number { return this.parsedBytes; }
   /** Enumerate retained aliases without reading any spilled job record. */
   keys(): IterableIterator<string> { return this.entries.keys(); }
   has(slug: string): boolean { return this.entries.has(slug); }
   recency(slug: string): number | undefined { return this.entries.get(slug)?.recency; }
   delete(slug: string): void {
     const entry = this.entries.get(slug);
-    if (entry && this.cached?.entry === entry) this.cached = undefined;
+    if (!entry) return;
     this.entries.delete(slug);
+    entry.aliases--;
+    if (entry.aliases === 0 || this.parsedBudget === 0) this.dropParsed(entry);
+  }
+
+  /**
+   * Keep the last parsed records, up to `budgetBytes` of their JSON, until their
+   * last alias is deleted. The expired sweep reads a record once per alias and
+   * deletes the alias after each read, in an order that scatters the aliases of
+   * one posting: with a single record, dropped at every delete, nothing was ever
+   * reused, and a posting with thousands of aliases (whose history makes the
+   * record itself large) was parsed thousands of times: 65 GB per build leg.
+   *
+   * With a budget, the aliases of one record get the SAME object: readers must
+   * not change it. 0, the default, keeps only the last record and drops it when
+   * one of its aliases is deleted: the owner index, which compares rows by
+   * identity while it is built, relies on it. Every call starts from an empty
+   * cache, so no row handed out before it is handed out again.
+   */
+  keepParsed(budgetBytes: number): void {
+    this.parsed.clear();
+    this.parsedBytes = 0;
+    this.parsedBudget = budgetBytes;
+  }
+
+  private dropParsed(entry: Entry): void {
+    if (this.parsed.delete(entry)) this.parsedBytes -= entry.length;
+  }
+
+  private rememberParsed(entry: Entry, job: T): void {
+    this.parsed.set(entry, job);
+    this.parsedBytes += entry.length;
+    // The record just read always stays, even alone above the budget.
+    for (const oldest of this.parsed.keys()) {
+      if (this.parsedBytes <= this.parsedBudget || oldest === entry) break;
+      this.dropParsed(oldest);
+    }
   }
 
   /**
@@ -63,7 +105,10 @@ export class ExpiredSliceOverflow<T> {
   retain(slug: string, key: string): boolean {
     const entry = this.entries.get(slug);
     if (!entry) return false;
-    if (!this.entries.has(key)) this.entries.set(key, entry);
+    if (!this.entries.has(key)) {
+      this.entries.set(key, entry);
+      entry.aliases++;
+    }
     return true;
   }
 
@@ -76,7 +121,7 @@ export class ExpiredSliceOverflow<T> {
       this.fd = fs.openSync(path.join(this.dir, 'records.jsonl'), 'wx+', 0o600);
     }
     const bytes = Buffer.from(JSON.stringify(job) + '\n');
-    const entry = { offset: this.end, length: bytes.length, recency };
+    const entry = { offset: this.end, length: bytes.length, recency, aliases: missing.length };
     let written = 0;
     while (written < bytes.length) {
       const count = fs.writeSync(this.fd, bytes, written, bytes.length - written, this.end + written);
@@ -90,7 +135,13 @@ export class ExpiredSliceOverflow<T> {
   get(slug: string): T | undefined {
     const entry = this.entries.get(slug);
     if (!entry) return undefined;
-    if (this.cached?.entry === entry) return this.cached.job;
+    const parsed = this.parsed.get(entry);
+    if (parsed !== undefined) {
+      // Most recently read last: the budget drops from the front.
+      this.parsed.delete(entry);
+      this.parsed.set(entry, parsed);
+      return parsed;
+    }
     if (this.fd === undefined) throw new Error('Expired slice overflow is unavailable');
     this.cacheMisses++;
     const bytes = Buffer.allocUnsafe(entry.length);
@@ -107,16 +158,14 @@ export class ExpiredSliceOverflow<T> {
     this.parseMsTotal += performance.now() - parseStartedAt;
     this.readMsTotal += parseStartedAt - readStartedAt;
     this.bytesReadTotal += read;
-    // One record only; aliases often render consecutively, but a full cache
-    // would defeat the memory limit that required the spill in the first place.
-    this.cached = { entry, job };
+    this.rememberParsed(entry, job);
     return job;
   }
 
   close(): void {
     this.closed = true;
     this.entries.clear();
-    this.cached = undefined;
+    this.keepParsed(0);
     if (this.fd !== undefined) {
       fs.closeSync(this.fd);
       this.fd = undefined;

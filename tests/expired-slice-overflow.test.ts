@@ -803,6 +803,81 @@ describe('expired slice overflow', () => {
     } finally { read.mockRestore(); index.close(); }
   });
 
+  it('parses a record once for all its scattered aliases while a budget is set', () => {
+    const index = new ExpiredSliceOverflow<{ title: string }>();
+    try {
+      index.add(['a1', 'a2', 'a3'], { title: 'A' }, 0);
+      index.add(['b1', 'b2'], { title: 'B' }, 0);
+      index.keepParsed(1_000);
+      // The sweep's own sequence: read the alias, then delete it.
+      const titles = ['a1', 'b1', 'a2', 'b2', 'a3'].map((slug) => {
+        const title = index.get(slug)?.title;
+        index.delete(slug);
+        return title;
+      });
+      expect(titles).toEqual(['A', 'B', 'A', 'B', 'A']);
+      expect(index.cacheMissCount).toBe(2);
+      expect(index.parsedCacheBytes).toBe(0);
+      expect(index.size).toBe(0);
+    } finally { index.close(); }
+  });
+
+  it('never keeps more parsed JSON than the budget, dropping the least recently read record', () => {
+    const index = new ExpiredSliceOverflow<{ title: string }>();
+    try {
+      const record = Buffer.byteLength(`${JSON.stringify({ title: 'A' })}\n`);
+      for (const title of ['A', 'B', 'C']) index.add([`${title}1`, `${title}2`], { title }, 0);
+      index.add(['big'], { title: 'x'.repeat(10 * record) }, 0);
+      index.keepParsed(2 * record);
+      for (const slug of ['A1', 'B1', 'A2', 'C1']) {
+        index.get(slug);
+        expect(index.parsedCacheBytes).toBeLessThanOrEqual(2 * record);
+      }
+      expect(index.cacheMissCount).toBe(3);
+      index.get('A1'); // read after B: still there
+      expect(index.cacheMissCount).toBe(3);
+      index.get('B1'); // dropped by C
+      expect(index.cacheMissCount).toBe(4);
+      // A record above the budget alone replaces the others, as without a budget.
+      expect(index.get('big')?.title).toHaveLength(10 * record);
+      expect(index.parsedCacheBytes).toBeGreaterThan(10 * record);
+      index.get('A1');
+      expect(index.parsedCacheBytes).toBe(record);
+    } finally { index.close(); }
+  });
+
+  it('hands out no earlier row after a budget change, and holds a record a later consumer retained', () => {
+    const index = new ExpiredSliceOverflow<{ title: string }>();
+    try {
+      index.add(['a', 'b'], { title: 'A' }, 0);
+      const before = index.get('a');
+      index.keepParsed(1_000);
+      const during = index.get('a');
+      expect(during).not.toBe(before);
+      expect(index.retain('a', '\0/path')).toBe(true);
+      expect(index.retain('a', '\0/path')).toBe(true);
+      index.delete('a');
+      index.delete('a');
+      index.delete('b');
+      // Two aliases gone, one reference left: same record, no second parse.
+      expect(index.get('\0/path')).toBe(during);
+      index.keepParsed(0);
+      expect(index.parsedCacheBytes).toBe(0);
+      expect(index.get('\0/path')).toEqual({ title: 'A' });
+    } finally { index.close(); }
+  });
+
+  it('gives the expired sweep, and only the sweep, a parsed-record budget', () => {
+    const source = fs.readFileSync('build-plugins/jobsSeoPagesPlugin.ts', 'utf8');
+    const calls = [...source.matchAll(/archiveOverflow\.keepParsed\(([^;]*)\);/g)];
+    expect(calls.map(([, budget]) => budget)).toEqual(["intFromEnv('EXPIRED_SWEEP_PARSED_BYTES', 8_000_000)", '0']);
+    const loop = source.indexOf('expiredSlugIndex < expiredSweepTasks.length; expiredSlugIndex++');
+    expect(calls[0].index).toBeGreaterThan(source.indexOf('const expiredSweepTasks: ExpiredSweepTask[] = [];'));
+    expect(calls[0].index).toBeLessThan(loop);
+    expect(calls[1].index).toBeGreaterThan(loop);
+    expect(calls[1].index).toBeLessThan(source.indexOf('historicalArchivePayloads.finishRetention();'));
+  });
+
   it('sorts using metadata without any record IO', () => {
     const index = new ExpiredSliceOverflow();
     try {
