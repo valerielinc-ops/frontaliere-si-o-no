@@ -1,7 +1,7 @@
 {
   "crawlerKey": "bossard",
-  "assembledAt": "2026-12-23T21:54:15.438Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:15:50.162Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "bossard-40d3e5c1b987",
@@ -29,12 +29,13 @@
         "en": "The Bossard Group is atail strategic partner for Industrial Liaison and Army Technology, to OEM 001 withtailored and 001 withtailored and 001 withtailored. Bossard was up-to-date in Zug in 1831. The Bossard Group, to be found in the United States, is a leading supplier of equipment for the production of the new products.\n\nStaff:in customer service 100% (all genders), Bossard AG\n\nYou enjoy customer contact, are very service-oriented, like to organize and feel comfortable in a dynamic and varied turntable function? Then you will find an exciting task in which you can support customers, coordinate processes and actively contribute to the smooth operation of our Smart Factory Logistics solutions.\n\nYour Tasks\n\n• Contact person for our customers in German-speaking Switzerland by phone and e-mail\n\n• Coordination of customer concerns with internal departments and external partners\n\n• Supporting the smooth operation of our Smart Factory Logistics solutions\n\n• Creation of evaluations and reporting\n\n• Coordination of service and maintenance operations\n\n• Administrative tasks such as accounting controls and settlement\n\nYour professional requirement\n\n• Retail trade training or basic technical training with initial office experience\n\n• Enjoying customer contact and a strong service orientation\n\n• Organizational talent and pragmatic working methods\n\n• Versified handling of Microsoft 365 applications\n\n• Very good German knowledge, basic knowledge in English and French is advantageous\n\nYou support our customers holistically throughout the entire lifecycle of their logistics systems and thus make an important contribution to their operational safety. The task offers a lot of personal responsibility, direct customer contact and a varied working environment.",
         "fr": "Le groupe Bossard est un partenaire stratégique de l'industrie de liaison et de la technologie de l'armée, pour OEM 001 avec suraspiré et 001 avec suraspiré et 001 avec suraspiré. Bossard était à jour à Zug en 1831. Le groupe Bossard, qui se trouve aux États-Unis, est un fournisseur leader d'équipement pour la production des nouveaux produits.\n\nPersonnel:en service à la clientèle 100% (tous les genres), Bossard AG\n\nVous aimez le contact avec les clients, sont très orientés vers le service, comme organiser et se sentir à l'aise dans une fonction de platine dynamique et variée? Ensuite, vous trouverez une tâche passionnante dans laquelle vous pouvez soutenir les clients, coordonner les processus et contribuer activement au fonctionnement en douceur de nos solutions de logistique Smart Factory.\n\nVos tâches\n\n• Personne de contact pour nos clients en Suisse alémanique par téléphone et par e-mail\n\n• Coordination des préoccupations des clients avec les services internes et les partenaires externes\n\n• Soutenir le bon fonctionnement de nos solutions de logistique Smart Factory\n\n• Création d'évaluations et de rapports\n\n• Coordination des opérations de service et d'entretien\n\n• Tâches administratives telles que les contrôles comptables et le règlement\n\nVotre exigence professionnelle\n\n• Formation au commerce de détail ou formation technique de base avec expérience initiale de bureau\n\n• Profitez du contact client et d'une forte orientation vers le service\n\n• Compétences organisationnelles et méthodes de travail pragmatiques\n\n• Traitement des applications Microsoft 365\n\n• Très bonne connaissance allemande, connaissance de base en anglais et en français est avantageux\n\nVous soutenez nos clients de façon holistique tout au long du cycle de vie de leurs systèmes logistiques et ainsi apporter une contribution importante à leur sécurité opérationnelle. La tâche offre beaucoup de responsabilité personnelle, contact direct avec le client et un environnement de travail varié."
       },
+      "needsRetranslation": true,
       "location": "Zug",
       "canton": "ZG",
       "url": "https://bossard.wd103.myworkdayjobs.com/en/BossardJobs/job/Zug/Mitarbeiter-in-Kundenservice-100---all-genders----Bossard-AG_-2",
       "source": "Bossard Group Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:54:11.666Z",
+      "crawledAt": "2026-12-24T09:15:46.642Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "streetAddress": "Steinhauserstrasse 70",
@@ -136,24 +137,23 @@
         "customer-service-100-all-genders-bossard-ag-bossard-group-zug-a194eb3f",
         "service-a-la-clientele-100-tous-les-sexes-bossard-group-zug-ec41eba1"
       ],
-      "salaryMin": 79000,
-      "salaryMax": 121500,
+      "salaryMin": 79500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 121500,
+          "minValue": 79500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-25T21:54:11.666Z",
+      "validThrough": "2027-01-25T09:15:46.642Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-10-27T21:46:04.544Z",
-      "needsRetranslation": true
+      "firstSeenAt": "2026-10-27T21:46:04.544Z"
     },
     {
       "id": "bossard-631827d3a0e3",
@@ -186,7 +186,7 @@
       "url": "https://bossard.wd103.myworkdayjobs.com/en/BossardJobs/job/Zug/Commercial-Externe---Product-Manager-Industrie-100----Suisse-romande---Verkaufsberater-in---Produktmanager-Westschweiz-100-_",
       "source": "Bossard Group Dedicated Parser (Workday)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:54:11.261Z",
+      "crawledAt": "2026-12-24T09:15:46.237Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "streetAddress": "Steinhauserstrasse 70",
@@ -222,21 +222,21 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:12:49.153Z",
-      "salaryMin": 110500,
-      "salaryMax": 169500,
+      "salaryMin": 79500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 110500,
-          "maxValue": 169500,
+          "minValue": 79500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-22T21:54:11.261Z",
+      "validThrough": "2027-02-22T09:15:46.237Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -271,7 +271,7 @@
       "url": "https://bossard.wd103.myworkdayjobs.com/en/BossardJobs/job/Zug/Einkufer-in-Sonderteile-80--100---all-genders----Bossard-AG_",
       "source": "Bossard Group Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:54:10.450Z",
+      "crawledAt": "2026-12-24T09:15:45.427Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "streetAddress": "Steinhauserstrasse 70",
@@ -307,21 +307,21 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:12:48.306Z",
-      "salaryMin": 78500,
-      "salaryMax": 119000,
+      "salaryMin": 75000,
+      "salaryMax": 109500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 78500,
-          "maxValue": 119000,
+          "minValue": 75000,
+          "maxValue": 109500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T21:54:10.450Z",
+      "validThrough": "2027-03-04T09:15:45.427Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -356,7 +356,7 @@
       "url": "https://bossard.wd103.myworkdayjobs.com/en/BossardJobs/job/Zug/Gruppenleiter-Auftragsbearbeitung-100---all-genders----Bossard-AG_",
       "source": "Bossard Group Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:54:10.046Z",
+      "crawledAt": "2026-12-24T09:15:45.022Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "streetAddress": "Steinhauserstrasse 70",
@@ -392,21 +392,21 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:12:47.875Z",
-      "salaryMin": 96000,
-      "salaryMax": 146000,
+      "salaryMin": 72000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 96000,
-          "maxValue": 146000,
+          "minValue": 72000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T21:54:10.046Z",
+      "validThrough": "2027-03-16T09:15:45.022Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -441,7 +441,7 @@
       "url": "https://bossard.wd103.myworkdayjobs.com/en/BossardJobs/job/Zug/Teamleiter-in-Wareneingang-100---all-genders----Bossard-AG_",
       "source": "Bossard Group Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:54:09.641Z",
+      "crawledAt": "2026-12-24T09:15:44.616Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "streetAddress": "Steinhauserstrasse 70",
@@ -477,21 +477,21 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:12:47.454Z",
-      "salaryMin": 96000,
-      "salaryMax": 146000,
+      "salaryMin": 72000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 96000,
-          "maxValue": 146000,
+          "minValue": 72000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T21:54:09.641Z",
+      "validThrough": "2027-03-16T09:15:44.616Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -520,19 +520,20 @@
         "de": "The Bossard Group is a leading strategic partner for industrial fastening and assembly technology solutions to OEM customers globally with proven expertise in engineereing and logistic services. Bossard was founded in Zug in 1831. The Bossard Group employs over 3,000 people in 33 countires world-wide and is listed on the SIX Swiss Exchange. Choose Bossard as your employer and benefit from attractive employment conditions.\n\nSachbearbeiter:in Stammdatenpflege 80-100% (all genders) | Bossard AG\n\nDu arbeitest gerne strukturiert, packst an und schätzt klare, wiederkehrende Aufgaben? Dann bist du bei uns genau richtig! Wir suchen eine zuverlässige Persönlichkeit, die mit Genauigkeit und Ausdauer für eine hohe Datenqualität sorgt.\n\nDeine Aufgaben\n\n• Du erfasst neue Artikel und Produktdaten im ERP-System ein und pflegst bestehende Datensätze laufend nach definierten Vorgaben\n\n• Du bereinigst systematisch bestehende Stammdaten (Data Cleansing) und korrigierst fehlerhafte oder veraltete Einträge\n\n• Du prüfst Artikelinformationen auf Vollständigkeit, Richtigkeit und einheitliche Struktur und stellst eine konstant hohe Datenqualität sicher\n\n• Du erkennst doppelte, widersprüchliche oder fehlende Angaben und bereinigst diese sorgfältig und nachvollziehbar\n\n• Du beschaffst fehlende technische und kaufmännische Produktinformationen bei internen Ansprechpersonen aus Verkauf, Einkauf und Assortment\n\n• Du bearbeitest wiederkehrende Aufgaben rund um die Artikelanlage zuverlässig und hältst die festgelegten Daten- und Prozessstandards ein\n\nDein Profil\n\n• Technische Grundausbildung oder vergleichbarer Hintergrund mit Erfahrung in der Datenpflege\n\n• Erfahrung mit Stammdaten, ERP-Systemen oder strukturierten administrativen Abläufen; Microsoft Dynamics ist von Vorteil\n\n• Sehr gute MS-Office-Kenntnisse, insbesondere Excel, sowie Freude an der Arbeit mit Daten und Systemen\n\n• Sehr gute Deutschkenntnisse in Wort und Schrift; Englischkenntnisse sind von Vorteil\n\n• Du arbeitest exakt, systematisch, selbstständig und behältst auch bei grossen Datenmengen den Überblick\n\n• Du packst gerne selbst an, bleibst bei repetitiven Tätigkeiten konzentriert und schätzt klare, verlässliche Arbeitsabläufe.",
         "fr": "Le groupe Bossard est un partenaire stratégique de premier plan pour les solutions technologiques de fixation industrielle et d'assemblage pour les clients OEM dans le monde entier avec une expertise éprouvée dans l'ingénierie et les services logistiques. Bossard a été fondé à Zug en 1831. Le groupe Bossard emploie plus de 3 000 personnes dans 33 comtes du monde entier et est coté à la SIX Swiss Exchange. Choisissez Bossard comme employeur et profitez de conditions d'emploi attrayantes.\n\nGestionnaire de cas: Master data management 80-100% (tous les genres)\n\nVous aimez travailler structuré, aborder et apprécier des tâches claires et récurrentes? Alors tu as exactement raison avec nous ! Nous recherchons une personnalité fiable qui assure une qualité de données élevée avec précision et endurance.\n\nVos tâches\n\n• Vous collectez de nouveaux articles et données de produits dans le système ERP et conservez les données existantes en continu selon des spécifications définies\n\n• Vous nettoyez systématiquement les données principales existantes (nettoyage des données) et corrigez les entrées incorrectes ou obsolètes\n\n• Vous vérifiez l'exhaustivité, l'exactitude et la structure uniforme des informations de l'article et vous assurez une qualité de données élevée\n\n• Vous reconnaissez des informations dupliquées, contradictoires ou manquantes et corrigez-les soigneusement et de façon compréhensible.\n\n• Vous achetez des informations techniques et commerciales manquantes auprès de personnes-ressources internes de ventes, d'achat et d'assortiment\n\n• Vous pouvez gérer de manière fiable les tâches récurrentes autour du système d'article et respecter les normes de données et de processus spécifiées\n\nVotre profil\n\n• Formation technique de base ou expérience comparable en matière de maintenance des données\n\n• expérience avec les données de base, les systèmes ERP ou les processus administratifs structurés; Microsoft Dynamics est un avantage\n\n• Très bonne connaissance de MS Office, en particulier Excel, ainsi que la jouissance de travailler avec les données et les systèmes\n\n• Très bonne connaissance de l'allemand en paroles et en écriture; les compétences anglaises sont bénéfiques\n\n• Vous travaillez exactement, systématiquement, indépendamment et gardez une trace de grandes quantités de données\n\n• Vous aimez vous attaquer, rester concentré sur les activités répétitives et apprécier des flux de travail clairs et fiables."
       },
+      "needsRetranslation": false,
       "location": "Zug",
       "canton": "ZG",
       "url": "https://bossard.wd103.myworkdayjobs.com/en/BossardJobs/job/Zug/Sachbearbeiterin--Stammdatenpflege-80-100---all-genders----Bossard-AG_",
       "source": "Bossard Group Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:54:09.235Z",
+      "crawledAt": "2026-12-24T09:15:44.210Z",
       "addressLocality": "Zug",
       "addressRegion": "ZG",
       "streetAddress": "Steinhauserstrasse 70",
       "postalCode": "6300",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "admin",
+      "category": "Altro",
       "contract": "part-time",
       "employmentType": "PART_TIME",
       "experienceLevel": "mid",
@@ -568,21 +569,21 @@
         "sachbearbeiter-in-stammdatenpflege-80-100-all-genders-bossard-ag-bossard-zug"
       ],
       "firstSeenAt": "2026-12-22T22:03:07.068Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 72000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 72000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T21:54:09.235Z",
+      "validThrough": "2027-03-22T09:15:44.210Z",
       "validThroughSource": "last-observed-window"
     }
   ]

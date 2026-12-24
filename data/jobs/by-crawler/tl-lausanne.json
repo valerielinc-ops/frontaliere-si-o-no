@@ -1,7 +1,7 @@
 {
   "crawlerKey": "tl-lausanne",
-  "assembledAt": "2026-12-23T21:50:29.678Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:09:35.314Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "tl-lausanne-0464c436b597",
@@ -35,7 +35,7 @@
       "url": "https://carrieres.t-l.ch/job/Lausanne-Conductrices-et-conducteurs-de-bus-et-trolleybus-confirm%C3%A9_es-%28permis-D%29/1453382633/",
       "source": "tl (Transports publics de la région lausannoise) Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:50:25.586Z",
+      "crawledAt": "2026-12-24T09:09:30.681Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -73,21 +73,21 @@
       "classifierHints": {
         "crossBorder": "unfit"
       },
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 61000,
+      "salaryMax": 91000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 61000,
+          "maxValue": 91000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-31T21:50:25.586Z",
+      "validThrough": "2027-01-31T09:09:30.681Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -122,7 +122,7 @@
       "url": "https://carrieres.t-l.ch/job/Lausanne-Technicien%C2%B7ne-maintenance-route-%28M%C3%A9catronicien%C2%B7ne-M%C3%A9canicien%C2%B7ne%29-CDM-12-mois/1464180733/",
       "source": "tl (Transports publics de la région lausannoise) Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:50:25.217Z",
+      "crawledAt": "2026-12-24T09:09:30.326Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -157,21 +157,21 @@
         ]
       },
       "firstSeenAt": "2026-12-08T22:00:30.728Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T21:50:25.217Z",
+      "validThrough": "2027-03-08T09:09:30.326Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -206,7 +206,7 @@
       "url": "https://carrieres.t-l.ch/job/Lausanne-Directeur%C2%B7trice-Route-&-immobilier/1465114933/",
       "source": "tl (Transports publics de la région lausannoise) Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:50:24.889Z",
+      "crawledAt": "2026-12-24T09:09:29.944Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -252,21 +252,21 @@
         ]
       },
       "firstSeenAt": "2026-12-15T15:53:28.647Z",
-      "salaryMin": 83500,
-      "salaryMax": 126500,
+      "salaryMin": 91500,
+      "salaryMax": 147500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83500,
-          "maxValue": 126500,
+          "minValue": 91500,
+          "maxValue": 147500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T21:50:24.889Z",
+      "validThrough": "2027-03-10T09:09:29.944Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -301,7 +301,7 @@
       "url": "https://carrieres.t-l.ch/job/Lausanne-Apprenti%C2%B7es-automaticien%C2%B7nes/1428782833/",
       "source": "tl (Transports publics de la région lausannoise) Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:50:24.535Z",
+      "crawledAt": "2026-12-24T09:09:29.580Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -354,7 +354,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:50:24.535Z",
+      "validThrough": "2027-01-23T09:09:29.580Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -389,7 +389,7 @@
       "url": "https://carrieres.t-l.ch/job/Lausanne-Apprenti%C2%B7es-m%C3%A9canicien%C2%B7nes-en-maintenance-automobiles-v%C3%A9hicules-utilitaires/1428715533/",
       "source": "tl (Transports publics de la région lausannoise) Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:50:24.177Z",
+      "crawledAt": "2026-12-24T09:09:29.228Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -438,7 +438,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:50:24.177Z",
+      "validThrough": "2027-01-23T09:09:29.228Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -473,7 +473,7 @@
       "url": "https://carrieres.t-l.ch/job/Lausanne-Apprenti%C2%B7es-m%C3%A9catronicien%C2%B7nes-d'automobiles-v%C3%A9hicules-utilitaires-%28%C3%A9galement-RAC-3%C3%A8me%29/1428720633/",
       "source": "tl (Transports publics de la région lausannoise) Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:50:23.820Z",
+      "crawledAt": "2026-12-24T09:09:28.837Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -522,7 +522,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:50:23.820Z",
+      "validThrough": "2027-01-23T09:09:28.837Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -556,7 +556,7 @@
       "url": "https://carrieres.t-l.ch/job/Lausanne-Apprenti%C2%B7e-agent%C2%B7e-d'exploitation/1428728233/",
       "source": "tl (Transports publics de la région lausannoise) Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:50:23.440Z",
+      "crawledAt": "2026-12-24T09:09:28.438Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -609,7 +609,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:50:23.440Z",
+      "validThrough": "2027-01-23T09:09:28.438Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -644,7 +644,7 @@
       "url": "https://carrieres.t-l.ch/job/Lausanne-Apprenti%C2%B7e-vernisseur%C2%B7euse-industriel/1428725433/",
       "source": "tl (Transports publics de la région lausannoise) Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:50:23.096Z",
+      "crawledAt": "2026-12-24T09:09:28.008Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -695,7 +695,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:50:23.096Z",
+      "validThrough": "2027-01-23T09:09:28.008Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -730,7 +730,7 @@
       "url": "https://carrieres.t-l.ch/job/Lausanne-Apprenti%C2%B7es-agent%C2%B7es-de-transports-publics/1429059433/",
       "source": "tl (Transports publics de la région lausannoise) Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:50:22.751Z",
+      "crawledAt": "2026-12-24T09:09:27.598Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -781,7 +781,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:50:22.751Z",
+      "validThrough": "2027-01-23T09:09:27.598Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -816,7 +816,7 @@
       "url": "https://carrieres.t-l.ch/job/Lausanne-Stage-pratique-RH-dans-les-projets-d'am%C3%A9nagement-et-de-qualit%C3%A9-de-vie-au-travail-%2860-100%29/1454574233/",
       "source": "tl (Transports publics de la région lausannoise) Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:50:22.391Z",
+      "crawledAt": "2026-12-24T09:09:27.206Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -865,7 +865,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-03T21:50:22.391Z",
+      "validThrough": "2027-02-03T09:09:27.206Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -900,7 +900,7 @@
       "url": "https://carrieres.t-l.ch/job/Lausanne-Responsable-domaine-projets-et-expertises-B%C3%A2timents-et-Immobilier/1468160833/",
       "source": "tl (Transports publics de la région lausannoise) Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:50:22.015Z",
+      "crawledAt": "2026-12-24T09:09:26.872Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -935,21 +935,21 @@
         ]
       },
       "firstSeenAt": "2026-12-21T21:14:39.813Z",
-      "salaryMin": 83500,
-      "salaryMax": 126500,
+      "salaryMin": 67000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83500,
-          "maxValue": 126500,
+          "minValue": 67000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T21:50:22.015Z",
+      "validThrough": "2027-03-21T09:09:26.872Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -984,7 +984,7 @@
       "url": "https://carrieres.t-l.ch/job/Lausanne-Conductrices-et-conducteurs-de-bus-et-trolleybus/1281245901/",
       "source": "tl (Transports publics de la région lausannoise) Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T21:50:21.654Z",
+      "crawledAt": "2026-12-24T09:09:26.496Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1043,21 +1043,21 @@
       "classifierHints": {
         "crossBorder": "unfit"
       },
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 61000,
+      "salaryMax": 91000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 61000,
+          "maxValue": 91000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:50:21.654Z",
+      "validThrough": "2027-01-23T09:09:26.496Z",
       "validThroughSource": "last-observed-window"
     }
   ]

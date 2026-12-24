@@ -1,7 +1,7 @@
 {
   "key": "4-b-ch",
   "label": "4B AG",
-  "generatedAt": "2026-12-23T21:55:32.149Z",
+  "generatedAt": "2026-12-24T09:16:37.987Z",
   "total": 1,
   "discovered": 1,
   "parsed": 1,
@@ -35,18 +35,16 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 3561,
-  "avgDurationMs": 3561,
+  "unchangedCount": 0,
+  "durationMs": 3441,
+  "avgDurationMs": 3441,
   "durationHistory": [
-    3561
+    3441
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "id": "4-b-ch-888158835ed4",
       "slug": "specialista-payroll-m-f-d-40-nella-condivisione-del-lavoro-4b-ag-hochdorf",
@@ -59,7 +57,7 @@
       "url": "https://jobs.4-b.ch/fachspezialist-payroll-mwd-40-im-job-sharing-de-j736.html",
       "source": "4B AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:55:29.290Z",
+      "crawledAt": "2026-12-24T09:16:35.294Z",
       "addressLocality": "Hochdorf",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -78,11 +76,11 @@
       "postingDateSource": "reported",
       "applyUrl": "https://jobs.4-b.ch/fachspezialist-payroll-mwd-40-im-job-sharing-de-j736.html",
       "firstSeenAt": "2026-12-07T21:38:38.272Z",
-      "salaryMin": 27800,
-      "salaryMax": 42400,
+      "salaryMin": 28800,
+      "salaryMax": 43000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-11T21:55:29.290Z",
+      "validThrough": "2027-02-11T09:16:35.294Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -93,5 +91,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }

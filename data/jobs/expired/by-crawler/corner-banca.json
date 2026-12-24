@@ -1500,7 +1500,43 @@
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR",
     "sourceIdentity": "url:https://jobs.corner.ch/o/online-campaign-manager-ref-1102",
-    "firstSeenAt": "2026-08-25T21:51:32.218Z"
+    "firstSeenAt": "2026-08-25T21:51:32.218Z",
+    "previousSlugsByLocale": {
+      "it": [],
+      "en": [
+        "online-campaign-manager-ref-1102-corner-banca-lugano"
+      ],
+      "de": [],
+      "fr": []
+    },
+    "previousSlugCantonByLocale": {
+      "it": {
+        "online-campaign-manager-ref-1102-corner-banca-lugano": "TI"
+      },
+      "en": {
+        "online-campaign-manager-ref-1102-corner-banca-lugano": "TI"
+      },
+      "de": {
+        "online-kampagnenmanager-ref-1102-corner-banca-lugano": "TI"
+      },
+      "fr": {
+        "gestionnaire-de-campagne-en-ligne-ref-1102-corner-banca-lugano": "TI"
+      }
+    },
+    "routeOwners": [
+      {
+        "locale": "de",
+        "slug": "online-campaign-manager-ref-1102-corner-banca-lugano",
+        "path": "/de/jobs-im-tessin/online-campaign-manager-ref-1102-corner-banca-lugano",
+        "canton": "TI"
+      },
+      {
+        "locale": "fr",
+        "slug": "online-campaign-manager-ref-1102-corner-banca-lugano",
+        "path": "/fr/trouver-emploi-tessin/online-campaign-manager-ref-1102-corner-banca-lugano",
+        "canton": "TI"
+      }
+    ]
   },
   {
     "slug": "information-security-specialista-ref-1108-corner-banca-lugano",
@@ -2174,7 +2210,9 @@
       "customer-advisor-100-team-zurich-corner-banca-wallisellen-d10ad487",
       "customer-advisor-100-team-zurich-corner-banca-wallisellen-1b23e350",
       "customer-advisor-100-team-zurich-corner-banca-wallisellen-5030fb1d",
-      "customer-advisor-100-team-zurich-corner-banca-wallisellen-09ea3a3d"
+      "customer-advisor-100-team-zurich-corner-banca-wallisellen-09ea3a3d",
+      "consulente-clienti-100-team-zurigo-corner-banca-wallisellen",
+      "customer-berater-40-corner-banca-wallisellen"
     ],
     "previousSlugsByLocale": {
       "it": [
