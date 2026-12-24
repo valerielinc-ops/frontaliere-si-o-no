@@ -1,7 +1,7 @@
 {
   "crawlerKey": "filippini-partner",
-  "assembledAt": "2026-12-23T21:07:29.318Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:07:10.778Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "filippini-partner-cdca30da5162c69f",
@@ -38,11 +38,11 @@
       "applyUrl": "https://filippini-ing.ch/jobs/specialista-in-trasformazione-digitale/",
       "source": "filippini-partner-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T21:07:25.720Z",
+      "crawledAt": "2026-12-24T10:07:07.712Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T21:07:25.720Z",
+      "validThrough": "2027-03-20T10:07:07.712Z",
       "previousSlugsByLocale": {
         "en": [
           "specialista-in-trasformazione-digitale-filippini-partner-biasca"
@@ -57,7 +57,7 @@
       "firstSeenAt": "2026-12-19T21:34:28.046Z",
       "experienceLevel": "mid",
       "salaryMin": 49500,
-      "salaryMax": 75000,
+      "salaryMax": 74500,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -66,7 +66,7 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 49500,
-          "maxValue": 75000,
+          "maxValue": 74500,
           "unitText": "YEAR"
         }
       },
@@ -112,11 +112,11 @@
       "applyUrl": "https://filippini-ing.ch/jobs/ingegnere-civile/",
       "source": "filippini-partner-dedicated-crawler",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T21:07:24.792Z",
+      "crawledAt": "2026-12-24T10:07:06.741Z",
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "validThrough": "2027-03-20T21:07:24.792Z",
+      "validThrough": "2027-03-20T10:07:06.741Z",
       "previousSlugsByLocale": {
         "en": [
           "ingegnere-civile-filippini-partner-lugano"
@@ -131,8 +131,8 @@
       "firstSeenAt": "2026-12-19T21:34:27.056Z",
       "category": "engineering",
       "experienceLevel": "junior",
-      "salaryMin": 58000,
-      "salaryMax": 88000,
+      "salaryMin": 56000,
+      "salaryMax": 82000,
       "currency": "CHF",
       "salarySource": "estimated",
       "baseSalary": {
@@ -140,8 +140,8 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 88000,
+          "minValue": 56000,
+          "maxValue": 82000,
           "unitText": "YEAR"
         }
       },

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hochgebirgsklinik-davos",
-  "assembledAt": "2026-12-23T21:51:55.724Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:04:49.258Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "hochgebirgsklinik-davos-5ff7d3c95a56",
@@ -34,7 +34,7 @@
       "url": "https://karriere.hochgebirgsklinik.ch/jobs/fachperson-gesundheit-w-m-d/14775039-62be-49b3-bf6f-6bfc07902e8d",
       "source": "Hochgebirgsklinik Davos Dedicated Parser (Connectoor/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:51:43.610Z",
+      "crawledAt": "2026-12-24T10:04:38.326Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -82,22 +82,22 @@
         ]
       },
       "firstSeenAt": "2026-07-06T14:58:53.519Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:51:43.610Z",
+      "validThrough": "2027-01-23T10:04:38.326Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -131,7 +131,7 @@
       "url": "https://karriere.hochgebirgsklinik.ch/jobs/assistenzarzt-innere-medizin-psychosomatik-m-w-d-100/b17fa840-9b4c-4c35-9cdc-cc8075fac34f",
       "source": "Hochgebirgsklinik Davos Dedicated Parser (Connectoor/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:51:43.311Z",
+      "crawledAt": "2026-12-24T10:04:38.091Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -157,7 +157,8 @@
       "contactPerson": "André Sutter",
       "contactPhone": "4022",
       "previousSlugs": [
-        "assistenzarzt-innere-medizin-psychosomatik-m-w-d-100-hochgebirgsklinik-davos-ch"
+        "assistenzarzt-innere-medizin-psychosomatik-m-w-d-100-hochgebirgsklinik-davos-ch",
+        "assistenzarzt-innere-medizin-psychosomatik-m-w-100-hochgebirgsklinik-davos-ch"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -168,31 +169,31 @@
           "assistenzarzt-innere-medizin-psychosomatik-m-w-d-100-hochgebirgsklinik-davos-ch",
           "assistenzarzt-innere-medizin-psychosomatik-m-w-100-hochgebirgsklinik-davos-ch"
         ],
-        "fr": [
-          "assistenzarzt-innere-medizin-psychosomatik-m-w-d-100-hochgebirgsklinik-davos-ch",
+        "de": [
           "assistenzarzt-innere-medizin-psychosomatik-m-w-100-hochgebirgsklinik-davos-ch"
         ],
-        "de": [
+        "fr": [
+          "assistenzarzt-innere-medizin-psychosomatik-m-w-d-100-hochgebirgsklinik-davos-ch",
           "assistenzarzt-innere-medizin-psychosomatik-m-w-100-hochgebirgsklinik-davos-ch"
         ]
       },
       "firstSeenAt": "2026-10-29T09:28:07.297Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T21:51:43.311Z",
+      "validThrough": "2027-01-27T10:04:38.091Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -226,7 +227,7 @@
       "url": "https://karriere.hochgebirgsklinik.ch/jobs/forschungspraktikum-kardiologie-100-w-m-d/18ac40eb-ec84-4dc0-b508-ed30a3cbab9c",
       "source": "Hochgebirgsklinik Davos Dedicated Parser (Connectoor/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:51:43.027Z",
+      "crawledAt": "2026-12-24T10:04:37.808Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -281,7 +282,7 @@
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:51:43.027Z",
+      "validThrough": "2027-01-23T10:04:37.808Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -315,7 +316,7 @@
       "url": "https://karriere.hochgebirgsklinik.ch/jobs/koch-diaetkoch-m-w-100/f71e0192-8cd4-4027-b7f3-f8c36d6a18ab",
       "source": "Hochgebirgsklinik Davos Dedicated Parser (Connectoor/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:51:42.760Z",
+      "crawledAt": "2026-12-24T10:04:37.566Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -361,22 +362,22 @@
         ]
       },
       "firstSeenAt": "2026-10-22T21:15:08.001Z",
-      "salaryMin": 62000,
-      "salaryMax": 78000,
+      "salaryMin": 63500,
+      "salaryMax": 79000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 78000,
+          "minValue": 63500,
+          "maxValue": 79000,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:51:42.760Z",
+      "validThrough": "2027-01-23T10:04:37.566Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -410,7 +411,7 @@
       "url": "https://karriere.hochgebirgsklinik.ch/jobs/sachbearbeiter-rehaplanung-m-w-d-80/97e8e6a0-3722-4975-b529-9298e584c4e2",
       "source": "Hochgebirgsklinik Davos Dedicated Parser (Connectoor/Typesense)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:51:42.502Z",
+      "crawledAt": "2026-12-24T10:04:37.331Z",
       "addressLocality": "Davos",
       "postalCode": "7270",
       "addressCountry": "CH",
@@ -474,22 +475,687 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:21:36.024Z",
-      "salaryMin": 46000,
-      "salaryMax": 69600,
+      "salaryMin": 46400,
+      "salaryMax": 69200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 46000,
-          "maxValue": 69600,
+          "minValue": 46400,
+          "maxValue": 69200,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T21:51:42.502Z",
+      "validThrough": "2027-03-10T10:04:37.331Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "hochgebirgsklinik-davos-d619d3087f25",
+      "slug": "medico-cardiovascolare-e-angiologia-60-100-hochgebirgsklinik-davos-davos",
+      "slugByLocale": {
+        "it": "medico-cardiovascolare-e-angiologia-60-100-hochgebirgsklinik-davos-davos",
+        "en": "vascular-medicine-and-angiology-60-100-hochgebirgsklinik-davos-davos",
+        "de": "oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-angiologie-60-100-hochgebirgsklinik-davos-davos",
+        "fr": "medecin-cardiovasculaire-et-angiologie-60-100-hochgebirgsklinik-davos-davos"
+      },
+      "company": "Hochgebirgsklinik Davos",
+      "companyKey": "hochgebirgsklinik-davos",
+      "companyDomain": "hochgebirgsklinik.ch",
+      "title": "Angiologin / Angiologe (80–100%)",
+      "titleByLocale": {
+        "it": "Angiologo (80–100%)",
+        "en": "Angiologist (80–100%)",
+        "de": "Angiologin / Angiologe (80–100%)",
+        "fr": "Angiologue (80-100%)"
+      },
+      "description": "Angiologie und Kardiologie arbeiten bei uns als Team. Gemeinsam betreuen wir Patientinnen und Patienten mit komplexen kardiovaskulären Erkrankungen ambulant und stationär. Die Hochgebirgsklinik Davos ist die einzige stationäre angiologische Rehabilitation der Schweiz. Wir behandeln Patientinnen und Patienten mit komplexen Gefässerkrankungen aus der ganzen Schweiz – vor allem auch, wenn eine ambulante Behandlung nicht mehr ausreicht. Unsere Angiologin bleibt über ihre Pensionierung hinaus, bis ihre Nachfolge da ist, und arbeitet dich sorgfältig ein. Du übernimmst eine laufende Angiologie und baust sie in den kommenden Jahren ambulant und stationär aus. Je nach Erfahrung steigst du als Oberärztin oder Oberarzt oder als Leitende Ärztin oder Leitender Arzt ein. | \n• Aufgaben: Komplexe Gefässerkrankungen behandeln Du behandelst Patientinnen und Patienten mit komplexen angiologischen Erkrankungen ambulant und stationär. Einen Schwerpunkt bildet die komplexe Entstauungstherapie, auch bei Patientinnen und Patienten der Kardiologie. Diagnostik führen Du arbeitest mit farbkodierter Duplexsonografie und elektronischer Segmentoszillografie. Angiologie ausbauen Gemeinsam mit der Kardiologie baust du die Angiologie ambulant und stationär aus. Konsile übernehmen Du führst Konsile für die Kardiologie, Pneumologie und gelegentlich auch für die Dermatologie durch und stimmst dich eng mit Pflege und Therapie ab. Verantwortung übernehmen Wir sind offen für beide Stufen und richten die Funktion nach deiner Erfahrung aus. Als Oberärztin oder Oberarzt trägst du die klinische Verantwortung im angiologischen Alltag. Als Leitende Ärztin oder Leitender Arzt führst du zusätzlich den Fachbereich Angiologie mit Budgetverantwortung und entwickelst ihn weiter. Hintergrunddienst teilen Du übernimmst einen Teil des ärztlichen Hintergrunddienstes der Klinik. Er gilt als Rufbereitschaft und wird nach Pensum auf alle Fachärztinnen und Fachärzte verteilt. | \n• Anforderungen: Fachärztliche Qualifikation Du verfügst über den Facharzttitel Angiologie oder eine äquivalente Qualifikation. Breite angiologische Expertise Du behandelst gerne komplexe Gefässerkrankungen, auch bei Patientinnen und Patienten, die ambulant nicht mehr ausreichend betreut werden können. Interesse an Entwicklung Du möchtest die Angiologie aufbauen und ihre Abläufe mitgestalten. Teamorientierung Du arbeitest gerne interdisziplinär und schätzt die Zusammenarbeit mit anderen Fachrichtungen. Von Vorteil Du hast Erfahrung mit endovenösen Verfahren oder möchtest sie lernen. | \n• Wir bieten: Fachliches Gegenüber Mit Frédéric Baumann arbeitet ein habilitierter Angiologe als Belegarzt bei uns. Er bietet ein breites angiologisches Spektrum an, arteriell und venös, und ist dein Gegenüber für schwierige Fälle. Wohnung und Wechsel Bei der Wohnungssuche in Davos helfen wir dir. Beim Wechsel in die Schweiz unterstützen wir dich von den Bewilligungen bis zum Start, und für deine Partnerin oder deinen Partner öffnen wir unser Netzwerk. Kita auf dem Areal Unsere Kita Glückspilz liegt auf dem Klinikareal, Mitarbeitende erhalten Vorzugsplätze. Pensum 80 bis 100 % Dein Pensum wählst du zwischen 80 und 100 %. Wir sind auch offen für zwei Fachärztinnen oder Fachärzte, die den Bereich gemeinsam aufbauen.",
+      "descriptionByLocale": {
+        "it": "Angiologia e cardiologia lavorano con noi come squadra. Insieme, forniamo cure ambulatoriale e apatia per i pazienti con malattie cardiovascolari complesse. Davos High Mountain Clinic è l'unica riabilitazione angiologica apatia in Svizzera. Trattiamo pazienti con malattie vascolari complesse da tutta la Svizzera – soprattutto se un trattamento ambulatoriale non è più sufficiente. Il nostro angiologo rimane al di là del suo ritiro fino a quando la sua successione è lì e vi lavora con attenzione. Si assume un'angiologia in corso e si espande nei prossimi anni su base ambulatoriale e stazionaria. A seconda della vostra esperienza, si entra come medico senior o medico senior o come medico senior o medico senior. #\n• Compiti: Trattamento di malattie vascolari complesse Tratta i pazienti con malattie angiologiche complesse su base ambulatoriale e ambulatorio. Un focus è sulla complessa decongestion terapia, anche per i pazienti in cardiologia. Lei lavora con la sonografia duplex codificata a colori e l'oscillografia del segmento elettronico. Insieme alla cardiologia, si espande l'angiologia su base ambulatoriale e stazionaria. Si esegue consili per cardiologia, pneumologia e occasionalmente anche per la dermatologia e coordinare a stretto contatto con la cura e la terapia. Siamo aperti a entrambi i livelli e allineiamo la funzione secondo la vostra esperienza. Come medico senior, si assume la responsabilità clinica nella vita angiologica quotidiana. Come medico principale, si guida anche il dipartimento di angiologia con responsabilità di bilancio e svilupparlo ulteriormente. Si prende il controllo di una parte del servizio di sfondo medico della clinica. È considerato come una volontà di chiamare ed è distribuito secondo il tempo tra tutti gli specialisti. #\n• Requisiti: qualifica specialistica Hai il titolo di specializzazione Angiologia o una qualifica equivalente. Competenze angiologiche Ti piace trattare malattie vascolari complesse, anche in pazienti che non possono più ricevere cure adeguate su base ambulatoriale. Si desidera costruire angiologia e modellare i suoi processi. Ti piace lavorare in modo interdisciplinare e apprezzare la cooperazione con altre discipline. Hai esperienza con procedure endovenose o vuoi impararle. #\n• Offriamo: Professional Opposite Frédéric Baumann è un angiologo abilitato che lavora con noi come medico documentario. Offre un ampio spettro angio, arterioso e venoso, ed è la vostra controparte per casi difficili. Appartamento e cambio Alla ricerca di un appartamento a Davos ti aiutiamo. Quando ci trasferiamo in Svizzera, ti supportiamo dai permessi all'inizio, e apriamo la nostra rete per il tuo partner. Il nostro centro di asilo nido fortunato si trova nella zona clinica, i dipendenti ricevono posti prioritari. Pensum 80 al 100% Scegli tra 80 e 100%. Siamo anche aperti a due specialisti che costruiscono la zona insieme.",
+        "en": "Angiology and cardiology work with us as a team. Together, we provide outpatient and inpatient care for patients with complex cardiovascular diseases. Davos High Mountain Clinic is the only inpatient angiological rehabilitation in Switzerland. We treat patients with complex vascular diseases from all over Switzerland – especially if an outpatient treatment is no longer sufficient. Our angiologist stays beyond her retirement until her succession is there and works you in carefully. You take on an ongoing angiology and expand it in the coming years on an outpatient and stationary basis. Depending on your experience, you enter as a senior physician or senior physician or as a senior physician or senior physician. |\n• Tasks: Treating complex vascular diseases You treat patients with complex angiological diseases on an outpatient and inpatient basis. One focus is on complex decongestion therapy, also for patients in cardiology. You work with color-coded duplex sonography and electronic segment oscillography. Together with cardiology, you expand angiology on an outpatient and stationary basis. You perform consiles for cardiology, pneumology and occasionally also for dermatology and coordinate closely with care and therapy. We are open to both levels and align the function according to your experience. As a senior physician, you bear clinical responsibility in everyday angiological life. As a leading physician, you also lead the department of angiology with budget responsibility and develop it further. You take over a part of the medical background service of the clinic. It is regarded as a willingness to call and is distributed according to time among all specialists. |\n• Requirements: Specialist qualification You have the specialist title Angiology or an equivalent qualification. Broad angiological expertise You like to treat complex vascular diseases, even in patients who can no longer receive adequate care on an outpatient basis. You want to build angiology and shape its processes. You enjoy working in an interdisciplinary manner and appreciate cooperation with other disciplines. You have experience with endovenous procedures or want to learn them. |\n• We offer: Professional Opposite Frédéric Baumann is a habilitated angiologist working with us as a documentary doctor. It offers a wide angiological spectrum, arterial and venous, and is your counterpart for difficult cases. Apartment and change In the search for apartment in Davos we help you. When moving to Switzerland, we support you from the permits to the start, and we open our network for your partner. Our lucky daycare center is located on the clinic area, employees receive priority places. Pensum 80 to 100% You choose between 80 and 100%. We are also open to two specialists who build up the area together.",
+        "de": "Angiologie und Kardiologie arbeiten bei uns als Team. Gemeinsam betreuen wir Patientinnen und Patienten mit komplexen kardiovaskulären Erkrankungen ambulant und stationär. Die Hochgebirgsklinik Davos ist die einzige stationäre angiologische Rehabilitation der Schweiz. Wir behandeln Patientinnen und Patienten mit komplexen Gefässerkrankungen aus der ganzen Schweiz – vor allem auch, wenn eine ambulante Behandlung nicht mehr ausreicht. Unsere Angiologin bleibt über ihre Pensionierung hinaus, bis ihre Nachfolge da ist, und arbeitet dich sorgfältig ein. Du übernimmst eine laufende Angiologie und baust sie in den kommenden Jahren ambulant und stationär aus. Je nach Erfahrung steigst du als Oberärztin oder Oberarzt oder als Leitende Ärztin oder Leitender Arzt ein. | \n• Aufgaben: Komplexe Gefässerkrankungen behandeln Du behandelst Patientinnen und Patienten mit komplexen angiologischen Erkrankungen ambulant und stationär. Einen Schwerpunkt bildet die komplexe Entstauungstherapie, auch bei Patientinnen und Patienten der Kardiologie. Diagnostik führen Du arbeitest mit farbkodierter Duplexsonografie und elektronischer Segmentoszillografie. Angiologie ausbauen Gemeinsam mit der Kardiologie baust du die Angiologie ambulant und stationär aus. Konsile übernehmen Du führst Konsile für die Kardiologie, Pneumologie und gelegentlich auch für die Dermatologie durch und stimmst dich eng mit Pflege und Therapie ab. Verantwortung übernehmen Wir sind offen für beide Stufen und richten die Funktion nach deiner Erfahrung aus. Als Oberärztin oder Oberarzt trägst du die klinische Verantwortung im angiologischen Alltag. Als Leitende Ärztin oder Leitender Arzt führst du zusätzlich den Fachbereich Angiologie mit Budgetverantwortung und entwickelst ihn weiter. Hintergrunddienst teilen Du übernimmst einen Teil des ärztlichen Hintergrunddienstes der Klinik. Er gilt als Rufbereitschaft und wird nach Pensum auf alle Fachärztinnen und Fachärzte verteilt. | \n• Anforderungen: Fachärztliche Qualifikation Du verfügst über den Facharzttitel Angiologie oder eine äquivalente Qualifikation. Breite angiologische Expertise Du behandelst gerne komplexe Gefässerkrankungen, auch bei Patientinnen und Patienten, die ambulant nicht mehr ausreichend betreut werden können. Interesse an Entwicklung Du möchtest die Angiologie aufbauen und ihre Abläufe mitgestalten. Teamorientierung Du arbeitest gerne interdisziplinär und schätzt die Zusammenarbeit mit anderen Fachrichtungen. Von Vorteil Du hast Erfahrung mit endovenösen Verfahren oder möchtest sie lernen. | \n• Wir bieten: Fachliches Gegenüber Mit Frédéric Baumann arbeitet ein habilitierter Angiologe als Belegarzt bei uns. Er bietet ein breites angiologisches Spektrum an, arteriell und venös, und ist dein Gegenüber für schwierige Fälle. Wohnung und Wechsel Bei der Wohnungssuche in Davos helfen wir dir. Beim Wechsel in die Schweiz unterstützen wir dich von den Bewilligungen bis zum Start, und für deine Partnerin oder deinen Partner öffnen wir unser Netzwerk. Kita auf dem Areal Unsere Kita Glückspilz liegt auf dem Klinikareal, Mitarbeitende erhalten Vorzugsplätze. Pensum 80 bis 100 % Dein Pensum wählst du zwischen 80 und 100 %. Wir sind auch offen für zwei Fachärztinnen oder Fachärzte, die den Bereich gemeinsam aufbauen.",
+        "fr": "L'angiologie et la cardiologie travaillent avec nous en équipe. Ensemble, nous fournissons des soins ambulatoires et hospitaliers aux patients atteints de maladies cardiovasculaires complexes. Davos High Mountain Clinic est la seule rééducation angiologique en Suisse. Nous traitons les patients atteints de maladies vasculaires complexes de toute la Suisse – surtout si un traitement ambulatoire n'est plus suffisant. Notre angiologiste reste au-delà de sa retraite jusqu'à ce que sa succession soit là et vous travaille soigneusement. Vous prenez une angiologie continue et l'agrandir dans les années à venir sur une base externe et stationnaire. Selon votre expérience, vous entrez en tant que médecin principal ou médecin principal ou en tant que médecin principal ou médecin principal. Autres\n• Tâches : Traitement des maladies vasculaires complexes Vous traitez les patients atteints de maladies angiologiques complexes en consultation externe et en hospitalisation. L'accent est mis sur le traitement de décongestion complexe, également pour les patients en cardiologie. Vous travaillez avec la sonographie duplex codée en couleurs et l'oscillographie segment électronique. Avec la cardiologie, vous développez l'angiologie sur une base externe et stationnaire. Vous effectuez des consiles pour la cardiologie, la pneumologie et parfois aussi pour la dermatologie et vous coordonnez étroitement avec les soins et la thérapie. Nous sommes ouverts aux deux niveaux et alignez la fonction en fonction de votre expérience. En tant que médecin principal, vous portez la responsabilité clinique dans la vie angiologique quotidienne. En tant que médecin chef de file, vous dirigez également le département d'angiologie avec responsabilité budgétaire et développez-le plus loin. Vous prenez en charge une partie du service médical de la clinique. Il est considéré comme une volonté d'appeler et est distribué selon le temps parmi tous les spécialistes. Autres\n• Exigences: qualification de spécialiste Vous avez le titre de spécialiste Angiologie ou une qualification équivalente. Grande expertise angiologique Vous aimez traiter des maladies vasculaires complexes, même chez les patients qui ne peuvent plus recevoir des soins adéquats en consultation externe. Vous voulez construire l'angiologie et façonner ses processus. Vous aimez travailler de manière interdisciplinaire et apprécier la coopération avec d'autres disciplines. Vous avez de l'expérience avec les procédures endoveneuses ou voulez les apprendre. Autres\n• Nous vous proposons : L'opposé professionnel Frédéric Baumann est un angiologiste habilité travaillant avec nous en tant que médecin documentaire. Il offre un large spectre angiologique, artériel et veineux, et est votre contrepartie pour les cas difficiles. Appartement et changement Dans la recherche d'un appartement à Davos, nous vous aidons. En déménageant en Suisse, nous vous accompagnons depuis les permis jusqu'au début, et nous ouvrons notre réseau pour votre partenaire. Notre centre de garderie chanceux est situé sur la zone clinique, les employés reçoivent des places prioritaires. Pensum 80 à 100% Vous choisissez entre 80 et 100%. Nous sommes également ouverts à deux spécialistes qui construisent la zone ensemble."
+      },
+      "location": "Davos",
+      "canton": "GR",
+      "url": "https://karriere.hochgebirgsklinik.ch/jobs/angiologin-angiologe-80-100/2b77f4b9-21fc-4d7e-a122-021827e42ea3",
+      "source": "Hochgebirgsklinik Davos Dedicated Parser (Connectoor/Typesense)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T10:04:37.063Z",
+      "addressLocality": "Davos",
+      "postalCode": "7270",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Medicina",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Assistenza",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-03-12",
+      "postedDate": "2026-03-12",
+      "postingDateSource": "reported",
+      "applyUrl": "https://recruitingapp-2932.umantis.com/Vacancies/632/Application/CheckLogin/1?lang=ger",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "department": "Ärztlicher/medizinischer Dienst",
+      "streetAddress": "Herman Burchard Strasse 1",
+      "pensumMin": 80,
+      "pensumMax": 100,
+      "pensum": "80 - 100%",
+      "contactPerson": "Thomas Fischer",
+      "contactPhone": "0814173078",
+      "previousSlugsByLocale": {
+        "de": [
+          "oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-angiologie-60-100",
+          "oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-angiologie-60-100-hochgebirgsklini",
+          "angiologin-angiologe-80-100-hochgebirgsklinik-davos-ch"
+        ],
+        "it": [
+          "oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-angiologie-60-100",
+          "oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-angiologie-60-100-hochgebirgsklini",
+          "assistente-medico-m-f-d-80-100-hochgebirgsklinik-davos-davos",
+          "oberarztin-oberarzt-o-leitende-arztin-leitender-arzt-angiologie-60-100-hochgebirgsklinik-davos",
+          "medico-cardiovascolare-e-angiologia-60-100-hochgebirgsklinik-davos-davos-a74wut",
+          "angiologin-angiologe-80-100-hochgebirgsklinik-davos-ch"
+        ],
+        "en": [
+          "oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-angiologie-60-100",
+          "angiologin-angiologe-80-100-hochgebirgsklinik-davos-ch"
+        ],
+        "fr": [
+          "oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-angiologie-60-100",
+          "angiologin-angiologe-80-100-hochgebirgsklinik-davos-ch"
+        ]
+      },
+      "previousSlugs": [
+        "oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-angiologie-60-100",
+        "oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-angiologie-60-100-hochgebirgsklini",
+        "assistente-medico-m-f-d-80-100-hochgebirgsklinik-davos-davos",
+        "oberarztin-oberarzt-o-leitende-arztin-leitender-arzt-angiologie-60-100-hochgebirgsklinik-davos",
+        "medico-cardiovascolare-e-angiologia-60-100-hochgebirgsklinik-davos-davos-a74wut",
+        "angiologin-angiologe-80-100-hochgebirgsklinik-davos-ch"
+      ],
+      "firstSeenAt": "2026-07-14T21:58:40.640Z",
+      "salaryMin": 81000,
+      "salaryMax": 114500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 81000,
+          "maxValue": 114500,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "GR",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-23T10:04:37.063Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "hochgebirgsklinik-davos-c634b3960b3a",
+      "slug": "assistente-sanitario-m-f-d-hochgebirgsklinik-davos-davos",
+      "slugByLocale": {
+        "it": "assistente-sanitario-m-f-d-hochgebirgsklinik-davos-davos",
+        "en": "nurse-f-m-d-hochgebirgsklinik-davos-davos",
+        "de": "pflegefachperson-w-m-d-hochgebirgsklinik-davos-ch",
+        "fr": "aide-soignant-m-f-d-hochgebirgsklinik-davos-davos"
+      },
+      "company": "Hochgebirgsklinik Davos",
+      "companyKey": "hochgebirgsklinik-davos",
+      "companyDomain": "hochgebirgsklinik.ch",
+      "title": "Pflegefachperson (w/m/d)",
+      "titleByLocale": {
+        "it": "Assistente sanitario (m/f/d)",
+        "en": "Nurse (f/m/d)",
+        "de": "Pflegefachperson (w/m/d)",
+        "fr": "Aide-soignant (m/f/d)"
+      },
+      "description": "Du möchtest Pflege leben, die wirkt? In unserer Rehabilitationsklinik begleitest du Patientinnen und Patienten auf ihrem Weg zurück in den Alltag – mit einem Mix aus Rehabilitationsmedizin und akutnaher Pflege. | Aufgaben:\n• Ganzheitlich pflegen: Du arbeitest medizinisch, sozial, emotional und funktionell.\n• Interdisziplinär handeln: Physio, Ergo, Sport, Psychologie, Ärzt:innen, Sozialdienst und weitere – gemeinsam für den Behandlungserfolg.\n• Selbstständigkeit fördern: Du begleitest die Patient:innen zurück in den Alltag und stärkst das Vertrauen der Patient:innen in ihre Fähigkeiten.\n• Akutnahe Pflege leben: Vielseitige Aufgaben mit spannenden Fällen aus dem Akutspital.\n• Mitgestalten: Du bringst Ideen ein und gestaltest Abläufe aktiv mit – auf Augenhöhe im Team. | Anforderungen:\n• Diplom als Pflegefachperson HF/FH oder gleichwertig\n• Freude an Akut- und Reha-Pflege\n• Selbstständiges, verantwortungsbewusstes Arbeiten\n• Interesse an Qualität, Entwicklung und interdisziplinärer Zusammenarbeit | Wir bieten:\n• Mehr Zeit für Beziehungspflege: Begleitpool und Apotheke entlasten Routineaufgaben.\n• Work-Life-Balance: Kaum Überstunden, planbare Dienste, wenig bis keine Nachtdienste\n• Familiäre Kultur: Zusammenarbeit auf Augenhöhe, Pflege in der Geschäftsleitung.\n• Energie auch nach dem Dienst: Mehr Fokus auf Beziehung als auf körperliche Belastung.\n• Gesund geniessen: mediterrane Küche zu kleinen Preisen.",
+      "descriptionByLocale": {
+        "it": "Vuoi fare attenzione che funzioni? Nella nostra clinica di riabilitazione, accompagnerete i pazienti nel loro ritorno alla vita quotidiana – con un mix di medicina di riabilitazione e cura acuta. | Compiti:\n• Cura olistica: Lavori in modo medico, sociale, emotivo e funzionale.\n• Azione interdisciplinare: Physio, ergo, sport, psicologia, medici, servizio sociale e altri – insieme per il successo del trattamento.\n• Promuovi il lavoro autonomo: accompagni i pazienti nella vita quotidiana e rafforzi la fiducia dei pazienti nelle loro capacità.\n• Vivere vicino alla cura acuta: compiti versatili con casi emozionanti dall'ospedale acuto.\n• Co-create: Porti idee e processi di progettazione attivamente – a livello degli occhi nel team. Requisiti:\n• Diploma come infermiera HF/FH o equivalente\n• Gioia della cura acuta e rehab\n• Lavoro indipendente, responsabile\n• Interessi di qualità, sviluppo e cooperazione interdisciplinare | Offriamo:\n• Più tempo per la cura delle relazioni: piscina di accompagnamento e farmacia alleviare compiti di routine.\n• Equilibrio della vita lavorativa: Difficilmente in qualsiasi momento, servizi programmati, poco o nessun servizio notturno\n• Cultura familiare: cooperazione a livello degli occhi, cura nella gestione.\n• Energia anche dopo il servizio: Più attenzione alla relazione che alla tensione fisica.\n• Divertimento: cucina mediterranea a prezzi ridotti.",
+        "en": "Do you want to live care that works? In our rehabilitation clinic, you will accompany patients on their way back to everyday life – with a mix of rehabilitation medicine and acute care. | Tasks:\n• Holistic care: You work medically, socially, emotionally and functionally.\n• Interdisciplinary action: Physio, ergo, sport, psychology, doctors, social service and others – together for the success of treatment.\n• Promote self-employment: You accompany the patients back into everyday life and strengthen the confidence of the patients in their abilities.\n• Living close to acute care: versatile tasks with exciting cases from the acute hospital.\n• Co-create: You bring in ideas and actively design processes – at eye level in the team. Requirements:\n• Diploma as nurse HF/FH or equivalent\n• Joy of acute and rehab care\n• Independent, responsible work\n• Interest in quality, development and interdisciplinary cooperation | We offer:\n• More time for relationship care: Accompanying pool and pharmacy relieve routine tasks.\n• Work-life balance: Hardly any overtime, scheduled services, little to no night services\n• Family culture: cooperation at eye level, care in the management.\n• Energy even after service: More focus on relationship than physical strain.\n• Healthily enjoy: Mediterranean cuisine at small prices.",
+        "de": "Du möchtest Pflege leben, die wirkt? In unserer Rehabilitationsklinik begleitest du Patientinnen und Patienten auf ihrem Weg zurück in den Alltag – mit einem Mix aus Rehabilitationsmedizin und akutnaher Pflege. | Aufgaben:\n• Ganzheitlich pflegen: Du arbeitest medizinisch, sozial, emotional und funktionell.\n• Interdisziplinär handeln: Physio, Ergo, Sport, Psychologie, Ärzt:innen, Sozialdienst und weitere – gemeinsam für den Behandlungserfolg.\n• Selbstständigkeit fördern: Du begleitest die Patient:innen zurück in den Alltag und stärkst das Vertrauen der Patient:innen in ihre Fähigkeiten.\n• Akutnahe Pflege leben: Vielseitige Aufgaben mit spannenden Fällen aus dem Akutspital.\n• Mitgestalten: Du bringst Ideen ein und gestaltest Abläufe aktiv mit – auf Augenhöhe im Team. | Anforderungen:\n• Diplom als Pflegefachperson HF/FH oder gleichwertig\n• Freude an Akut- und Reha-Pflege\n• Selbstständiges, verantwortungsbewusstes Arbeiten\n• Interesse an Qualität, Entwicklung und interdisziplinärer Zusammenarbeit | Wir bieten:\n• Mehr Zeit für Beziehungspflege: Begleitpool und Apotheke entlasten Routineaufgaben.\n• Work-Life-Balance: Kaum Überstunden, planbare Dienste, wenig bis keine Nachtdienste\n• Familiäre Kultur: Zusammenarbeit auf Augenhöhe, Pflege in der Geschäftsleitung.\n• Energie auch nach dem Dienst: Mehr Fokus auf Beziehung als auf körperliche Belastung.\n• Gesund geniessen: mediterrane Küche zu kleinen Preisen.",
+        "fr": "Tu veux vivre des soins qui marchent ? Dans notre clinique de réadaptation, vous accompagnerez les patients sur le chemin du retour à la vie quotidienne – avec un mélange de médecine de réadaptation et de soins actifs. Tâches :\n• Soins holistiques : Vous travaillez médicalement, socialement, émotionnellement et fonctionnellement.\n• Action interdisciplinaire : Physio, ergo, sport, psychologie, médecins, services sociaux et autres – ensemble pour le succès du traitement.\n• Promouvoir le travail indépendant : Vous accompagnez les patients dans leur vie quotidienne et renforcez la confiance des patients dans leurs capacités.\n• Vivre près des soins actifs : des tâches polyvalentes avec des cas passionnants de l'hôpital aigu.\n• Co-créer: Vous apportez des idées et des processus de conception active – au niveau des yeux dans l'équipe. Exigences:\n• Diplôme d'infirmière HF/FH ou équivalent\n• Joy de soins aigus et de rééducation\n• Travail indépendant et responsable\n• Intérêt pour la qualité, le développement et la coopération interdisciplinaire\n• Plus de temps pour les soins relationnels: Accompagner piscine et pharmacie soulage les tâches de routine.\n• Équilibre entre le travail et la vie personnelle : pratiquement toutes les heures supplémentaires, les services réguliers, peu ou pas de services de nuit\n• Culture familiale: coopération au niveau des yeux, soins dans la gestion.\n• L'énergie même après le service: Plus de concentration sur la relation que la contrainte physique.\n• Profitez bien : Cuisine méditerranéenne à petits prix."
+      },
+      "location": "Davos",
+      "canton": "GR",
+      "url": "https://karriere.hochgebirgsklinik.ch/jobs/pflegefachperson-w-m-d/52da1727-a83d-4832-96b0-36f5a4f523dd",
+      "source": "Hochgebirgsklinik Davos Dedicated Parser (Connectoor/Typesense)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T10:04:36.340Z",
+      "addressLocality": "Davos",
+      "postalCode": "7270",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Infermieristica",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Assistenza",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2025-11-17",
+      "postedDate": "2025-11-17",
+      "postingDateSource": "reported",
+      "applyUrl": "https://recruitingapp-2932.umantis.com/Vacancies/610/Application/CheckLogin/1?lang=ger",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "department": "Pflege",
+      "streetAddress": "Herman Burchard Strasse 1",
+      "contactPerson": "Remo Finschi",
+      "previousSlugs": [
+        "pflegefachperson-w-m-d-hochgebirgsklinik-davos-ch",
+        "infirmiere-f-m-j-hochgebirgsklinik-davos-davos",
+        "pflegefachpersonal-w-m-d-hochgebirgsklinik-davos-davos",
+        "infermiera-f-m-d-hochgebirgsklinik-davos-davos",
+        "pflegefachperson-m-w-d-hochgebirgsklinik-davos",
+        "pflegefachperson-w-m-d-hochgebirgsklinik-davos-davos"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegefachperson-w-m-d-hochgebirgsklinik-davos-ch",
+          "infermiera-f-m-d-hochgebirgsklinik-davos-davos"
+        ],
+        "en": [
+          "pflegefachperson-w-m-d-hochgebirgsklinik-davos-ch",
+          "pflegefachperson-m-w-d-hochgebirgsklinik-davos",
+          "pflegefachperson-w-m-d-hochgebirgsklinik-davos-davos"
+        ],
+        "de": [
+          "pflegefachpersonal-w-m-d-hochgebirgsklinik-davos-davos"
+        ],
+        "fr": [
+          "pflegefachperson-w-m-d-hochgebirgsklinik-davos-ch",
+          "infirmiere-f-m-j-hochgebirgsklinik-davos-davos"
+        ]
+      },
+      "firstSeenAt": "2026-07-06T14:58:53.521Z",
+      "salaryMin": 81000,
+      "salaryMax": 114500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 81000,
+          "maxValue": 114500,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "GR",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-23T10:04:36.340Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "hochgebirgsklinik-davos-f52808ccea06",
+      "slug": "infermiere-a-operatore-trice-sociosanitario-a-m-f-80-100-reparto-genitori-bambini-e-adolescenti-con-specializzazione-in",
+      "slugByLocale": {
+        "it": "infermiere-a-operatore-trice-sociosanitario-a-m-f-80-100-reparto-genitori-bambini-e-adolescenti-con-specializzazione-in",
+        "en": "health-care-specialist-m-f-80-100-parents-child-and-youth-unit-with-focus-on-psychosomatics-hochgebirgsklinik-davos",
+        "de": "pflegefachperson-fachperson-gesundheit-m-w-80-100-eltern-kind-und-jugendstation-mit",
+        "fr": "specialiste-des-soins-de-sante-h-f-80-100-parents-unite-pour-enfants-et-jeunes-avec-un-accent-sur-la-psychosomatique"
+      },
+      "company": "Hochgebirgsklinik Davos",
+      "companyKey": "hochgebirgsklinik-davos",
+      "companyDomain": "hochgebirgsklinik.ch",
+      "title": "Pflegefachperson / Fachperson Gesundheit (m/w) 80-100%, Eltern - Kind und Jugendstation mit Schwerpunkt Psychosomatik",
+      "titleByLocale": {
+        "it": "Infermiere/a / Operatore/trice sociosanitario/a (m/f) 80-100%, reparto genitori-bambini e adolescenti con specializzazione in psicosomatica",
+        "en": "Health care specialist (m/f) 80-100%, parents - child and youth unit with focus on psychosomatics",
+        "de": "Pflegefachperson / Fachperson Gesundheit (m/w) 80-100%, Eltern - Kind und Jugendstation mit Schwerpunkt Psychosomatik",
+        "fr": "Spécialiste des soins de santé (h/f) 80-100%, parents - unité pour enfants et jeunes avec un accent sur la psychosomatique"
+      },
+      "description": "Aufgaben:\n• Planung, Gestaltung und Dokumentation einer ganzheitlichen, professionellen Pflege\n• Verantwortlich für den Pflegeprozess der zugeteilten Patientinnen und Patienten\n• Zusammenarbeit mit Eltern, Angehörigen und weiterführenden Pflegeinstitutionen\n• Lösungsorientierte Zusammenarbeit mit intra- und interdisziplinären Fachbereichen\n• Mitarbeit bei der Weiterentwicklung der Kinder- und Jugendstation im Fachbereich Psychosomatik | Anforderungen:\n• Abgeschlossene Ausbildung als Dipl. Pflegefachfrau/-mann DNII/HF/FH oder gleichwertige Ausbildung mit SRK-Anerkennung\n• Abgeschlossene Ausbildung als Fachfrau/-mann Gesundheit EFZ\n• Hohe Sozialkompetenz sowie selbstständige und zuverlässige Arbeitsweise\n• Belastbarkeit, Leistungsbereitschaft, Flexibilität und teamorientiertes Verhalten\n• Einsatz in allen Schichten\n• Gute Deutschkenntnisse in Wort und Schrift\n• gute Informatikkenntnisse\n• Bereitschaft zur laufenden Fortbildung sowie Offenheit für Veränderungen\n• Erfahrung im Umgang mit Kindern, Jugendlichen und ihren Familien wünschenswert",
+      "descriptionByLocale": {
+        "it": "Compiti:\n• Pianificazione, progettazione e documentazione di una cura olistica e professionale\n• Responsabile del processo di cura dei pazienti assegnati\n• Cooperazione con genitori, parenti e istituti di assistenza secondaria\n• Cooperazione orientata alla soluzione con discipline intra- e interdisciplinari\n• Collaborazione nell'ulteriore sviluppo dell'unità per bambini e giovani nel dipartimento di psicosomatica | Requisiti:\n• Allenamento completato come Dipl. Infermieristica professionale DNII/HF/FH o formazione equivalente con riconoscimento SRC\n• Formazione completa come specialista in salute EFZ\n• Elevate competenze sociali e metodi di lavoro indipendenti e affidabili\n• Resilienza, disponibilità a svolgere, flessibilità e comportamento orientato al team\n• Utilizzare in tutti gli strati\n• Buona conoscenza del tedesco nelle parole e nella scrittura\n• Buone competenze informatiche\n• Prontezza per la formazione continua e apertura al cambiamento\n• Esperienza nel trattare bambini, giovani e le loro famiglie desiderabili",
+        "en": "Tasks:\n• Planning, design and documentation of a holistic, professional care\n• Responsible for the care process of the assigned patients\n• Cooperation with parents, relatives and secondary care institutions\n• Solution-oriented cooperation with intra- and interdisciplinary disciplines\n• Collaboration in the further development of the children’s and youth unit in the department of psychosomatics | Requirements:\n• Completed training as a Dipl. Nursing professional DNII/HF/FH or equivalent training with SRC recognition\n• Completed training as a specialist in health EFZ\n• High social skills and independent and reliable working methods\n• Resilience, willingness to perform, flexibility and team-oriented behaviour\n• Use in all layers\n• Good knowledge of German in words and writing\n• Good computer skills\n• Readiness for ongoing training and openness to change\n• Experience in dealing with children, young people and their families desirable",
+        "de": "Aufgaben:\n• Planung, Gestaltung und Dokumentation einer ganzheitlichen, professionellen Pflege\n• Verantwortlich für den Pflegeprozess der zugeteilten Patientinnen und Patienten\n• Zusammenarbeit mit Eltern, Angehörigen und weiterführenden Pflegeinstitutionen\n• Lösungsorientierte Zusammenarbeit mit intra- und interdisziplinären Fachbereichen\n• Mitarbeit bei der Weiterentwicklung der Kinder- und Jugendstation im Fachbereich Psychosomatik | Anforderungen:\n• Abgeschlossene Ausbildung als Dipl. Pflegefachfrau/-mann DNII/HF/FH oder gleichwertige Ausbildung mit SRK-Anerkennung\n• Abgeschlossene Ausbildung als Fachfrau/-mann Gesundheit EFZ\n• Hohe Sozialkompetenz sowie selbstständige und zuverlässige Arbeitsweise\n• Belastbarkeit, Leistungsbereitschaft, Flexibilität und teamorientiertes Verhalten\n• Einsatz in allen Schichten\n• Gute Deutschkenntnisse in Wort und Schrift\n• gute Informatikkenntnisse\n• Bereitschaft zur laufenden Fortbildung sowie Offenheit für Veränderungen\n• Erfahrung im Umgang mit Kindern, Jugendlichen und ihren Familien wünschenswert",
+        "fr": "Tâches :\n• Planification, conception et documentation d'un soin professionnel holistique\n• Responsable du processus de soins des patients assignés\n• Coopération avec les parents, les parents et les établissements de soins secondaires\n• Coopération axée sur la solution avec les disciplines intra et interdisciplinaires\n• Collaboration au développement de l'unité des enfants et des jeunes du département de psychosomatique.\n• Formation terminée en tant que diplômé. Formation professionnelle en soins infirmiers DNII/HF/FH ou formation équivalente avec reconnaissance SRC\n• Formation complète en tant que spécialiste de la santé EFZ\n• Compétences sociales élevées et méthodes de travail indépendantes et fiables\n• Résilience, volonté de performance, flexibilité et comportement d'équipe\n• Utilisation dans toutes les couches\n• Bonne connaissance de l'allemand en mots et en écriture\n• Bonnes compétences en informatique\n• Préparation à la formation continue et ouverture au changement\n• Expérience de la prise en charge des enfants, des jeunes et de leur famille souhaitable"
+      },
+      "location": "Davos",
+      "canton": "GR",
+      "url": "https://karriere.hochgebirgsklinik.ch/jobs/pflegefachperson-fachperson-gesundheit-m-w-80-100-eltern-kind-und-jugendstation-mit-schwerpunkt-psychosomatik/10c55560-2450-43c6-872e-aec80da21a7f",
+      "source": "Hochgebirgsklinik Davos Dedicated Parser (Connectoor/Typesense)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T10:04:36.090Z",
+      "addressLocality": "Davos",
+      "postalCode": "7270",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Infermieristica",
+      "contract": "full-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Assistenza",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-10-06",
+      "postedDate": "2026-10-06",
+      "postingDateSource": "reported",
+      "applyUrl": "https://recruitingapp-2932.umantis.com/Vacancies/668/Application/CheckLogin/1?lang=ger",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "department": "Pflege",
+      "streetAddress": "Herman Burchard Strasse 1",
+      "pensumMin": 80,
+      "pensumMax": 100,
+      "pensum": "80 - 100%",
+      "contactPerson": "Remo Finschi",
+      "previousSlugs": [
+        "pflegefachperson-fachperson-gesundheit-m-w-80-100-eltern-kind-und-jugendstation-mit",
+        "pflegefachperson-fachperson-gesundheit-m-w-d-80-100-eltern-kind-e-jugendstation-con-schwerpunkt-psychosomatik-hochgebirgsklinik-davos"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "pflegefachperson-fachperson-gesundheit-m-w-80-100-eltern-kind-und-jugendstation-mit",
+          "pflegefachperson-fachperson-gesundheit-m-w-d-80-100-eltern-kind-e-jugendstation-con-schwerpunkt-psychosomatik-hochgebirgsklinik-davos"
+        ],
+        "en": [
+          "pflegefachperson-fachperson-gesundheit-m-w-80-100-eltern-kind-und-jugendstation-mit"
+        ],
+        "fr": [
+          "pflegefachperson-fachperson-gesundheit-m-w-80-100-eltern-kind-und-jugendstation-mit"
+        ]
+      },
+      "firstSeenAt": "2026-10-06T09:12:00.012Z",
+      "salaryMin": 81000,
+      "salaryMax": 114500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 81000,
+          "maxValue": 114500,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "GR",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-23T10:04:36.090Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "hochgebirgsklinik-davos-121ce812a93c",
+      "slug": "sozialpadagoge-m-w-d-o-fachperson-betreuung-m-w-d-abteilung-eltern-kind-e-jugend-schwerpunkt-psychosomatik-hochgebirgsklinik-davos",
+      "slugByLocale": {
+        "it": "sozialpadagoge-m-w-d-o-fachperson-betreuung-m-w-d-abteilung-eltern-kind-e-jugend-schwerpunkt-psychosomatik-hochgebirgsklinik-davos",
+        "en": "sozialpadagoge-m-w-d-o-fachperson-betreuung-m-w-d-abteilung-eltern-kind-e-jugend-schwerpunkt-psychosomatik-hochgebirgsklinik-davos",
+        "de": "sozialpadagoge-w-m-d-oder-fachperson-betreuung-w-m-d-abteilung-eltern-kind-und-jugend",
+        "fr": "sozialpadagoge-m-w-d-o-fachperson-betreuung-m-w-d-abteilung-eltern-kind-e-jugend-schwerpunkt-psychosomatik-hochgebirgsklinik-davos"
+      },
+      "company": "Hochgebirgsklinik Davos",
+      "companyKey": "hochgebirgsklinik-davos",
+      "companyDomain": "hochgebirgsklinik.ch",
+      "title": "Sozialpädagoge (w/m/d) oder Fachperson Betreuung (w/m/d) - Abteilung Eltern- Kind und Jugend, Schwerpunkt Psychosomatik",
+      "titleByLocale": {
+        "it": "Educatore sociale (m/f/d) o operatore/trice socioassistenziale (m/f/d) - Reparto genitori-bambini e giovani, con specializzazione in psicosomatica",
+        "en": "Social pedagogue (m/f/d) or specialist care (m/f/d) - Department of parent-child and youth, focus on psychosomatics",
+        "de": "Sozialpädagoge (w/m/d) oder Fachperson Betreuung (w/m/d) - Abteilung Eltern- Kind und Jugend, Schwerpunkt Psychosomatik",
+        "fr": "Pédagogue social (h/f/d) ou soins spécialisés (h/f/d) - Département parents-enfants et jeunes, focalisé sur la psychosomatique"
+      },
+      "description": "Aufgaben:\n• Organisation, Gestaltung und Begleitung der Aktivitäten gemeinsam mit der Fachperson\n• Begleitung von Kindern und Jugendlichen mit einem erhöhten Unterstützungsbedarf, Krisenintervention\n• Bezugspersonenarbeit, Entwicklungsbegleitung einzelner Kinder und Jugendlicher\n• Interdisziplinäre Zusammenarbeit\n• Administrative Aufgaben | Anforderungen:\n• Abgeschlossene Ausbildung im pädagogischen oder sozialpädagogischen Bereich\n• Freude an der Arbeit mit kranken Kindern, Jugendlichen und deren Familien\n• Hohe Sozialkompetenz sowie selbstständige und zuverlässige Arbeitsweise\n• Belastbarkeit, Leistungsbereitschaft, Flexibilität und Teamfähigkeit\n• Verantwortungsbewusstsein, Gelassenheit und Geduld\n• Bereitschaft zu Spät-, Wochenend- und Feiertagsdiensten\n• Sehr gute mündliche und schriftliche Deutschkenntnisse",
+      "descriptionByLocale": {
+        "it": "Compiti:\n• Organizzazione, progettazione e supporto delle attività insieme allo specialista\n• Accompagnamento di bambini e adolescenti con una maggiore necessità di sostegno, intervento di crisi\n• Lavoro di riferimento, sostegno allo sviluppo per i singoli bambini e adolescenti\n• Cooperazione interdisciplinare\n• Funzioni amministrative | Requisiti:\n• Formazione educativa o socio-educativa completata\n• Gioia di lavorare con bambini malati, adolescenti e le loro famiglie\n• Alte competenze sociali e metodi di lavoro indipendenti e affidabili\n• Resilienza, disponibilità a svolgere, flessibilità e lavoro di squadra\n• Responsabilità, serenità e pazienza\n• Prontezza per servizi di fine settimana e vacanza\n• Molto buona conoscenza orale e scritta del tedesco",
+        "en": "Tasks:\n• Organisation, design and support of activities together with the specialist\n• Accompaniment of children and adolescents with an increased need for support, crisis intervention\n• Reference work, development support for individual children and adolescents\n• Interdisciplinary cooperation\n• Administrative tasks | Requirements:\n• Educational or socio-educational training completed\n• Joy of working with sick children, adolescents and their families\n• High social skills and independent and reliable working methods\n• Resilience, willingness to perform, flexibility and teamwork\n• Responsibility, serenity and patience\n• Readiness for late, weekend and holiday services\n• Very good oral and written knowledge of German",
+        "de": "Aufgaben:\n• Organisation, Gestaltung und Begleitung der Aktivitäten gemeinsam mit der Fachperson\n• Begleitung von Kindern und Jugendlichen mit einem erhöhten Unterstützungsbedarf, Krisenintervention\n• Bezugspersonenarbeit, Entwicklungsbegleitung einzelner Kinder und Jugendlicher\n• Interdisziplinäre Zusammenarbeit\n• Administrative Aufgaben | Anforderungen:\n• Abgeschlossene Ausbildung im pädagogischen oder sozialpädagogischen Bereich\n• Freude an der Arbeit mit kranken Kindern, Jugendlichen und deren Familien\n• Hohe Sozialkompetenz sowie selbstständige und zuverlässige Arbeitsweise\n• Belastbarkeit, Leistungsbereitschaft, Flexibilität und Teamfähigkeit\n• Verantwortungsbewusstsein, Gelassenheit und Geduld\n• Bereitschaft zu Spät-, Wochenend- und Feiertagsdiensten\n• Sehr gute mündliche und schriftliche Deutschkenntnisse",
+        "fr": "Tâches :\n• Organisation, conception et soutien d'activités avec le spécialiste\n• Accompagnement des enfants et des adolescents ayant un besoin accru de soutien, intervention en cas de crise\n• Travail de référence, soutien au développement des enfants et des adolescents\n• Coopération interdisciplinaire\n• Tâches administratives\n• Formation éducative ou socio-éducative terminée\n• Joy de travailler avec des enfants malades, des adolescents et leur famille\n• Compétences sociales élevées et méthodes de travail indépendantes et fiables\n• Résilience, volonté de performance, flexibilité et travail d'équipe\n• Responsabilité, sérénité et patience\n• Préparation pour les services tard, week-end et vacances\n• Très bonne connaissance orale et écrite de l'allemand"
+      },
+      "location": "Davos",
+      "canton": "GR",
+      "url": "https://karriere.hochgebirgsklinik.ch/jobs/sozialpaedagoge-w-m-d-oder-fachperson-betreuung-w-m-d-abteilung-eltern-kind-und-jugend-schwerpunkt-psychosomatik/ed55dec7-5df4-4a5a-a095-4af48a6c5f8b",
+      "source": "Hochgebirgsklinik Davos Dedicated Parser (Connectoor/Typesense)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T10:04:35.808Z",
+      "addressLocality": "Davos",
+      "postalCode": "7270",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Pediatria",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Assistenza",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-19",
+      "postedDate": "2026-11-19",
+      "postingDateSource": "reported",
+      "applyUrl": "https://recruitingapp-2932.umantis.com/Vacancies/660/Application/CheckLogin/1?lang=ger",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "department": "Eltern-Kind und Jugendliche",
+      "streetAddress": "Herman Burchard Strasse 1",
+      "contactPerson": "Remo Finschi",
+      "previousSlugs": [
+        "sozialpadagoge-w-m-d-oder-fachperson-betreuung-w-m-d-abteilung-eltern-kind-und-jugend",
+        "social-pedagogue-m-f-d-or-specialist-care-m-f-d-department-of-parent-child-and-youth-focus-on-psychosomatics",
+        "pedagogue-social-h-f-d-ou-soins-specialises-h-f-d-departement-parents-enfants-et-jeunes-se-concentrer-sur-la"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "sozialpadagoge-w-m-d-oder-fachperson-betreuung-w-m-d-abteilung-eltern-kind-und-jugend",
+          "social-pedagogue-m-f-d-or-specialist-care-m-f-d-department-of-parent-child-and-youth-focus-on-psychosomatics",
+          "pedagogue-social-h-f-d-ou-soins-specialises-h-f-d-departement-parents-enfants-et-jeunes-se-concentrer-sur-la"
+        ],
+        "en": [
+          "social-pedagogue-m-f-d-or-specialist-care-m-f-d-department-of-parent-child-and-youth-focus-on-psychosomatics"
+        ],
+        "fr": [
+          "pedagogue-social-h-f-d-ou-soins-specialises-h-f-d-departement-parents-enfants-et-jeunes-se-concentrer-sur-la"
+        ]
+      },
+      "firstSeenAt": "2026-08-11T10:09:17.281Z",
+      "salaryMin": 81000,
+      "salaryMax": 114500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 81000,
+          "maxValue": 114500,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "GR",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-02-17T10:04:35.808Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "hochgebirgsklinik-davos-75ce39c36e63",
+      "slug": "fisioterapista-m-f-50-hochgebirgsklinik-davos-davos",
+      "slugByLocale": {
+        "it": "fisioterapista-m-f-50-hochgebirgsklinik-davos-davos",
+        "en": "physiotherapist-m-f-50-hochgebirgsklinik-davos-davos",
+        "de": "physiotherapeut-m-w-50-hochgebirgsklinik-davos-ch",
+        "fr": "kinesitherapeute-h-f-d-50-hochgebirgsklinik-davos-davos"
+      },
+      "company": "Hochgebirgsklinik Davos",
+      "companyKey": "hochgebirgsklinik-davos",
+      "companyDomain": "hochgebirgsklinik.ch",
+      "title": "Physiotherapeut (m/w/d) 50%",
+      "titleByLocale": {
+        "it": "Fisioterapista (m/f/d) 50%",
+        "en": "Physiotherapist (m/f/d) 50%",
+        "de": "Physiotherapeut (m/w/d) 50%",
+        "fr": "Kinésithérapeute (h/f/d) 50 %"
+      },
+      "description": "In der Hochgebirgsklinik Davos behandelst du Patientinnen und Patienten aus den unterschiedlichen Disziplinen, von Kardiologie bis Psychosomatik, stationär und ambulant. Für jede Behandlung bleiben dir 20 Minuten mit der Patientin oder dem Patienten und 10 Minuten für Dokumentation und Vorbereitung. Die meisten Behandlungen finden in unseren Therapieräumen statt, denn unsere Patientinnen und Patienten sind weitgehend selbstständig. | \n• Aufgaben: Vielseitig behandeln Du übernimmst Akutbehandlungen stationärer Patientinnen und Patienten aller Fachrichtungen inkl. Durchführung von komplexer physikalischer Entstauungstherapien/Lymphdrainagen Einzeln und in der Gruppe Du leitest Einzel- und Gruppentherapien, stationär und ambulant Modern trainieren Du arbeitest mit deinen Patientinnen und Patienten im Kraftraum und an der D-Wall, einem digitalen Trainingssystem mit 3D-Bewegungsanalyse in Echtzeit Draussen therapieren Mit deinen Patientinnen und Patienten gehst du auch nach draussen, im Sommer zum Nordic Walking, im Winter zum Schneeschuhwandern Eigenständig planen Du planst Termine und Therapien selbst und dokumentierst auf deinem eigenen iPad Am Wochenende im Einsatz Du übernimmst auch Wochenenddienste Im Team austauschen Du arbeitest im interdisziplinären Team der Physikalischen Therapie und tauschst dich regelmässig fachlich aus | \n• Anforderungen: Gut ausgebildet Du hast ein abgeschlossenes Studium in Physiotherapie und bist ausgebildet in manueller Lymphdrainage; bei einem ausländischen Abschluss mit SRK-Anerkennung Sicher auf Deutsch Du verständigst dich mündlich und schriftlich gut mit Patientinnen, Patienten und dem Team Selbstständig und zugewandt Du organisierst deinen Therapiealltag selbst und gehst auf deine Patientinnen und Patienten ein | \n• Wir bieten: Vorsorge Die Klinik übernimmt 60 % der Pensionskassenbeiträge, ohne Koordinationsabzug Kita Unsere Kita Glückspilz liegt auf dem Klinikareal, Mitarbeitende erhalten Vorzugsplätze Wohnen Auf dem Klinikareal vermieten wir Personalzimmer für 300 bis 800 Fr. im Monat Willkommensgeschenk Zum Start erhältst du die Jahreskarte für die Bergbahnen Mittag Das Mittagsmenü mit Salat, Suppe und Dessert kostet CHF 7.50 Ferien Du erhältst fünf Wochen Ferien im Jahr",
+      "descriptionByLocale": {
+        "it": "Descrizione\nPresso la High Mountain Clinic Davos tratti pazienti di varie discipline, dalla cardiologia alla psicosomatica, sia in regime di ricovero che ambulatoriale. Per ogni trattamento hai 20 minuti con il paziente e 10 minuti per la documentazione e la preparazione. La maggior parte dei trattamenti avviene nelle nostre sale di terapia, poiché i nostri pazienti sono in gran parte indipendenti.\n\nCompiti\n- Trattamento versatile Prendi in carico trattamenti acuti per pazienti ricoverati di tutte le specialità, inclusi l'esecuzione di terapie fisiche complesse di decongestione/drenaggio linfatico\n- Individualmente e in gruppo Conduci terapie individuali e di gruppo, sia in regime di ricovero che ambulatoriale\n- Allenamento moderno Lavori con i tuoi pazienti nella sala pesi e sul D-Wall, un sistema di allenamento digitale con analisi 3D del movimento in tempo reale\n- Terapia all'aperto Con i tuoi pazienti esci anche all'aperto, camminate nordiche d'estate, trekking con le racchette da neve in inverno\n- Pianifica in modo indipendente Tu programmi appuntamenti e terapie da solo e documenti sul tuo iPad\n- Durante il turno del fine settimana ti occupi anche dei turni del fine settimana\n- Scambio nel team Lavori nel team interdisciplinare di Fisioterapia e scambi regolarmente conoscenze professionali\n\nRequisiti\n- Ben preparato Hai una laurea in fisioterapia e sei addestrato al drenaggio linfatico manuale; per un titolo estero con riconoscimento SRK\n- Sicuro in tedesco Comunichi bene con i pazienti e con il team sia verbalmente che per iscritto\n- Indipendente e disponibile, organizzi tu stesso la tua routine terapeutica quotidiana e rispondi ai tuoi pazienti\n\nOffriamo\n- Prevenzione La clinica copre il 60% dei contributi della cassa pensione, senza alcuna trattenuta di coordinamento\n- Asilo nido Il nostro asilo nido Glückspilz si trova nei locali dell'ospedale e i dipendenti ricevono posti preferenziali\n- Abitare Diamo in affitto stanze per il personale nell'edificio dell'ospedale per una cifra compresa tra 300 e 800 franchi al mese\n- Regalo di benvenuto Alla partenza riceverete il biglietto annuale per gli impianti di risalita\n- Pranzo Il menù del pranzo con insalata, zuppa e dessert costa CHF 7,50\n- Festività Hai cinque settimane di ferie all'anno",
+        "en": "Description\nAt the High Mountain Clinic Davos, you treat patients from various disciplines, from cardiology to psychosomatics, both inpatient and outpatient. For each treatment, you have 20 minutes with the patient and 10 minutes for documentation and preparation. Most treatments take place in our therapy rooms, as our patients are largely independent.\n\nTasks\n- Versatile treatment You take on acute treatments for inpatient patients of all specialties, including performing complex physical decongestion therapies/lymphatic drainage\n- Individually and in groups You lead individual and group therapies, both inpatient and outpatient\n- Modern training You work with your patients in the weight room and on the D-Wall, a digital training system with real-time 3D movement analysis\n- Therapy outdoors With your patients, you also go outside, Nordic walking in summer, snowshoe hiking in winter\n- Plan independently You schedule appointments and therapies yourself and document on your own iPad\n- On weekend duty You also take over weekend shifts\n- Exchange in the team You work in the interdisciplinary team of Physical Therapy and regularly exchange professional knowledge\n\nRequirements\n- Well trained You have a completed degree in physiotherapy and are trained in manual lymphatic drainage; with a foreign degree with SRK recognition\n- Confident in German You communicate well orally and in writing with patients and the team\n- Independent and attentive You organize your daily therapy routine yourself and respond to your patients\n\nWe offer\n- Pension provision The clinic covers 60% of pension fund contributions, without coordination deduction\n- Daycare Our Lucky Devil's Daycare is located on the hospital grounds, and staff receive priority places\n- Living On the hospital grounds, we rent out staff rooms for 300 to 800 CHF per month\n- Welcome gift At the start, you receive the annual pass for the mountain railways\n- Lunch The lunch menu with salad, soup, and dessert costs CHF 7.50\n- Holidays You receive five weeks of vacation per year",
+        "de": "In der Hochgebirgsklinik Davos behandelst du Patientinnen und Patienten aus den unterschiedlichen Disziplinen, von Kardiologie bis Psychosomatik, stationär und ambulant. Für jede Behandlung bleiben dir 20 Minuten mit der Patientin oder dem Patienten und 10 Minuten für Dokumentation und Vorbereitung. Die meisten Behandlungen finden in unseren Therapieräumen statt, denn unsere Patientinnen und Patienten sind weitgehend selbstständig. | \n• Aufgaben: Vielseitig behandeln Du übernimmst Akutbehandlungen stationärer Patientinnen und Patienten aller Fachrichtungen inkl. Durchführung von komplexer physikalischer Entstauungstherapien/Lymphdrainagen Einzeln und in der Gruppe Du leitest Einzel- und Gruppentherapien, stationär und ambulant Modern trainieren Du arbeitest mit deinen Patientinnen und Patienten im Kraftraum und an der D-Wall, einem digitalen Trainingssystem mit 3D-Bewegungsanalyse in Echtzeit Draussen therapieren Mit deinen Patientinnen und Patienten gehst du auch nach draussen, im Sommer zum Nordic Walking, im Winter zum Schneeschuhwandern Eigenständig planen Du planst Termine und Therapien selbst und dokumentierst auf deinem eigenen iPad Am Wochenende im Einsatz Du übernimmst auch Wochenenddienste Im Team austauschen Du arbeitest im interdisziplinären Team der Physikalischen Therapie und tauschst dich regelmässig fachlich aus | \n• Anforderungen: Gut ausgebildet Du hast ein abgeschlossenes Studium in Physiotherapie und bist ausgebildet in manueller Lymphdrainage; bei einem ausländischen Abschluss mit SRK-Anerkennung Sicher auf Deutsch Du verständigst dich mündlich und schriftlich gut mit Patientinnen, Patienten und dem Team Selbstständig und zugewandt Du organisierst deinen Therapiealltag selbst und gehst auf deine Patientinnen und Patienten ein | \n• Wir bieten: Vorsorge Die Klinik übernimmt 60 % der Pensionskassenbeiträge, ohne Koordinationsabzug Kita Unsere Kita Glückspilz liegt auf dem Klinikareal, Mitarbeitende erhalten Vorzugsplätze Wohnen Auf dem Klinikareal vermieten wir Personalzimmer für 300 bis 800 Fr. im Monat Willkommensgeschenk Zum Start erhältst du die Jahreskarte für die Bergbahnen Mittag Das Mittagsmenü mit Salat, Suppe und Dessert kostet CHF 7.50 Ferien Du erhältst fünf Wochen Ferien im Jahr",
+        "fr": "Description\nÀ la High Mountain Clinic Davos, vous traitez des patients issus de diverses disciplines, de la cardiologie à la psychosomatique, en hospitalisation et en ambulatoire. Pour chaque traitement, vous disposez de 20 minutes avec le patient et de 10 minutes pour la documentation et la préparation. La plupart des traitements ont lieu dans nos salles de thérapie, car nos patients sont en grande partie indépendants.\n\nTâches\n- Traitement polyvalent Vous prenez en charge des traitements aigus pour les patients hospitalisés de toutes spécialités, notamment en réalisant des thérapies complexes de décongestion physique / drainage lymphatique\n- Individuellement et en groupe Vous dirigez des thérapies individuelles et de groupe, en hospitalisation et en ambulatoire\n- Entraînement moderne Vous travaillez avec vos patients en salle de musculation et sur le D-Wall, un système d'entraînement numérique avec analyse 3D des mouvements en temps réel\n- Thérapie en extérieur Vous sortez également avec vos patients, pour la marche nordique en été et les raquettes en hiver.\n- Planifiez de manière autonome Vous planifiez vous-même les rendez-vous et les thérapies et les documentez sur votre propre iPad\n- En service le week-end Vous assumez également des tâches le week-end\n- Échange au sein de l'équipe Vous travaillez au sein de l'équipe interdisciplinaire de kinésithérapie et échangez régulièrement des idées\n\nExigences\n- Bien formé Vous êtes titulaire d'un diplôme en physiothérapie et êtes formé au drainage lymphatique manuel ; pour un diplôme étranger avec reconnaissance SRK\n- Confiance en allemand Vous communiquez bien avec les patients et l'équipe verbalement et par écrit\n- Indépendant et accessible, vous organisez vous-même votre routine thérapeutique quotidienne et répondez à vos patients.\n\nNous proposons\n- Provision de retraite La clinique couvre 60 % des cotisations des fonds de pension, sans déduction de coordination\n- Garderie Notre Lucky Devil's Daycare est située sur le site de l'hôpital, et le personnel bénéficie d'une place prioritaire\n- Vivre Sur le terrain de l'hôpital, nous louons des chambres pour le personnel pour 300 à 800 CHF par mois\n- Cadeau de bienvenue Au départ, vous recevrez le billet annuel pour les remontées mécaniques\n- Déjeuner Le menu du déjeuner avec salade, soupe et dessert coûte 7,50 CHF\n- Jours fériés Vous bénéficiez de cinq semaines de vacances par an"
+      },
+      "location": "Davos",
+      "canton": "GR",
+      "url": "https://karriere.hochgebirgsklinik.ch/jobs/physiotherapeut-m-w-d-50/ef802fdb-7602-426c-90ad-122ac8472bac",
+      "source": "Hochgebirgsklinik Davos Dedicated Parser (Connectoor/Typesense)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T10:04:35.548Z",
+      "addressLocality": "Davos",
+      "postalCode": "7270",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Terapia",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Assistenza",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-10",
+      "postedDate": "2026-11-10",
+      "postingDateSource": "reported",
+      "applyUrl": "https://recruitingapp-2932.umantis.com/Vacancies/677/Application/CheckLogin/1?lang=ger",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "department": "Therapie",
+      "streetAddress": "Herman Burchard Strasse 1",
+      "pensumMin": 50,
+      "pensumMax": 50,
+      "pensum": "50%",
+      "contactPerson": "André Sutter",
+      "contactPhone": "4022",
+      "previousSlugs": [
+        "physiotherapeut-m-w-50-hochgebirgsklinik-davos-ch",
+        "physiotherapeut-m-w-d-50-hochgebirgsklinik-davos-ch",
+        "physiotherapeute-h-f-50-hochgebirgsklinik-davos-davos"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "physiotherapeut-m-w-50-hochgebirgsklinik-davos-ch",
+          "physiotherapeut-m-w-d-50-hochgebirgsklinik-davos-ch"
+        ],
+        "en": [
+          "physiotherapeut-m-w-50-hochgebirgsklinik-davos-ch",
+          "physiotherapeut-m-w-d-50-hochgebirgsklinik-davos-ch"
+        ],
+        "de": [
+          "physiotherapeut-m-w-d-50-hochgebirgsklinik-davos-ch"
+        ],
+        "fr": [
+          "physiotherapeut-m-w-50-hochgebirgsklinik-davos-ch",
+          "physiotherapeute-h-f-50-hochgebirgsklinik-davos-davos",
+          "physiotherapeut-m-w-d-50-hochgebirgsklinik-davos-ch"
+        ]
+      },
+      "firstSeenAt": "2026-11-10T09:14:56.968Z",
+      "salaryMin": 40500,
+      "salaryMax": 57300,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 40500,
+          "maxValue": 57300,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "GR",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-02-08T10:04:35.548Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "hochgebirgsklinik-davos-ddbf419e1fb0",
+      "slug": "massaggiatore-medico-m-f-60-80-hochgebirgsklinik-davos-davos",
+      "slugByLocale": {
+        "it": "massaggiatore-medico-m-f-60-80-hochgebirgsklinik-davos-davos",
+        "en": "medical-masseur-m-f-60-80-hochgebirgsklinik-davos-davos",
+        "de": "medizinischer-masseur-m-w-60-80-hochgebirgsklinik-davos-ch",
+        "fr": "masseur-medical-h-f-60-80-hochgebirgsklinik-davos-davos"
+      },
+      "company": "Hochgebirgsklinik Davos",
+      "companyKey": "hochgebirgsklinik-davos",
+      "companyDomain": "hochgebirgsklinik.ch",
+      "title": "Medizinischer Masseur (m/w) 50%",
+      "titleByLocale": {
+        "it": "Massaggiatore medico (m/f) 60 - 80 %",
+        "en": "Medical masseur (m/f) 60 - 80 %",
+        "de": "Medizinischer Masseur (m/w) 50%",
+        "fr": "Masseur médical (h/f) 60 - 80 %"
+      },
+      "description": "Aufgaben: In der Physikalischen Therapie begleitest du unsere Reha-Patientinnen und -Patienten zurück in den Alltag, mit einem Schwerpunkt auf Lymphdrainage und Entstauungstherapie.\n• Behandeln: Du behandelst mit klassischer Massage und Lymphdrainage\n• Entstauen: Du führst komplexe Lymphdrainage und Entstauungstherapie durch\n• Schulen: Du leitest Patientenschulungen und bringst dich in Teamsitzungen ein\n• Dokumentieren: Du dokumentierst Befund, Verlauf und Therapieplanung und erfasst deine Leistungen\n• Anleiten: Du betreust Praktikantinnen und Praktikanten | Anforderungen:\n• Ausbildung: Du bist Medizinische Masseurin oder Medizinischer Masseur mit eidgenössischem Fachausweis oder SRK-Anerkennung\n• Lymphdrainage: Du hast eine Ausbildung in manueller Lymphdrainage\n• Sprache: Du sprichst gut Deutsch, Niveau B2\n• Arbeitsweise: Du arbeitest selbstständig und gehst auf die Bedürfnisse deiner Patientinnen und Patienten ein",
+      "descriptionByLocale": {
+        "it": "Compiti: Nella terapia fisica, accompagni i nostri pazienti di riabilitazione nella vita di tutti i giorni, con un focus su drenaggio linfatico e decongestion terapia.\n• Trattamenti: Siete trattati con massaggio classico, elettroterapia, drenaggio linfatico e bagni medici\n• Displacement: si esegue drenaggio linfatico complesso e la terapia dislocazione\n• Scuole: Conduci sessioni di formazione dei pazienti e ti impegni in riunioni di squadra\n• Documento: documenta i risultati, la pianificazione del corso e della terapia e registra le tue prestazioni\n• Istruzioni: Supporti gli stagisti | Requisiti:\n• Istruzione: Lei è una massaggiatrice medica o massaggiatore medico con un certificato federale o il riconoscimento SRC\n• drenaggio linfa: si dispone di formazione nel drenaggio linfa manuale\n• Lingua: Parli bene tedesco, livello B2\n• Metodo di lavoro: Lei lavora in modo indipendente e risponde alle esigenze dei suoi pazienti",
+        "en": "Tasks: In physical therapy, you accompany our rehab patients back into everyday life, with a focus on lymphatic drainage and decongestion therapy.\n• Treat: You are treated with classic massage, electrotherapy, lymphatic drainage and medical baths\n• Displacement: You perform complex lymphatic drainage and dislocation therapy\n• Schools: You lead patient training sessions and engage in team meetings\n• Document: You document your findings, course and therapy planning and record your performance\n• Instructions: You support interns | Requirements:\n• Education: You are a medical masseuse or medical masseur with a federal certificate or SRC recognition\n• Lymph drainage: You have training in manual lymph drainage\n• Language: You speak good German, level B2\n• Working method: You work independently and respond to the needs of your patients",
+        "de": "Aufgaben: In der Physikalischen Therapie begleitest du unsere Reha-Patientinnen und -Patienten zurück in den Alltag, mit einem Schwerpunkt auf Lymphdrainage und Entstauungstherapie.\n• Behandeln: Du behandelst mit klassischer Massage und Lymphdrainage\n• Entstauen: Du führst komplexe Lymphdrainage und Entstauungstherapie durch\n• Schulen: Du leitest Patientenschulungen und bringst dich in Teamsitzungen ein\n• Dokumentieren: Du dokumentierst Befund, Verlauf und Therapieplanung und erfasst deine Leistungen\n• Anleiten: Du betreust Praktikantinnen und Praktikanten | Anforderungen:\n• Ausbildung: Du bist Medizinische Masseurin oder Medizinischer Masseur mit eidgenössischem Fachausweis oder SRK-Anerkennung\n• Lymphdrainage: Du hast eine Ausbildung in manueller Lymphdrainage\n• Sprache: Du sprichst gut Deutsch, Niveau B2\n• Arbeitsweise: Du arbeitest selbstständig und gehst auf die Bedürfnisse deiner Patientinnen und Patienten ein",
+        "fr": "Tâches : En thérapie physique, vous accompagnez nos patients en désintox dans la vie quotidienne, en mettant l'accent sur le drainage lymphatique et la décongestion.\n• Traitement: Vous êtes traité avec massage classique, électrothérapie, drainage lymphatique et bains médicaux\n• Déplacement: Vous effectuez un drainage lymphatique complexe et un traitement de dislocation\n• Écoles: Vous dirigez des séances de formation des patients et participez à des réunions d'équipe\n• Document : Vous documentez vos constatations, vos cours et vos plans thérapeutiques et enregistrez votre rendement\n• Instructions : Vous soutenez les stagiaires.\n• Éducation : Vous êtes une masseuse médicale ou un masseur médical ayant un certificat fédéral ou une reconnaissance SRC\n• Drainage lymphatique: Vous avez une formation dans le drainage lymphatique manuel\n• Langue: Vous parlez bon allemand, niveau B2\n• Méthode de travail: Vous travaillez de manière indépendante et répondez aux besoins de vos patients"
+      },
+      "location": "Davos",
+      "canton": "GR",
+      "url": "https://karriere.hochgebirgsklinik.ch/jobs/medizinischer-masseur-m-w-50/ea6b1aaf-095a-43a5-a026-9d52c2889f09",
+      "source": "Hochgebirgsklinik Davos Dedicated Parser (Connectoor/Typesense)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T10:04:35.276Z",
+      "addressLocality": "Davos",
+      "postalCode": "7270",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Medicina",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Assistenza",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-05",
+      "postedDate": "2026-11-05",
+      "postingDateSource": "reported",
+      "applyUrl": "https://recruitingapp-2932.umantis.com/Vacancies/676/Application/CheckLogin/1?lang=ger",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "department": "Therapie",
+      "streetAddress": "Herman Burchard Strasse 1",
+      "pensumMin": 50,
+      "pensumMax": 50,
+      "pensum": "50%",
+      "contactPerson": "André Sutter",
+      "contactPhone": "4022",
+      "previousSlugs": [
+        "medizinischer-masseur-m-w-60-80-hochgebirgsklinik-davos-ch",
+        "medizinischer-masseur-m-w-50-hochgebirgsklinik-davos-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "medizinischer-masseur-m-w-60-80-hochgebirgsklinik-davos-ch",
+          "medizinischer-masseur-m-w-50-hochgebirgsklinik-davos-ch"
+        ],
+        "en": [
+          "medizinischer-masseur-m-w-60-80-hochgebirgsklinik-davos-ch",
+          "medizinischer-masseur-m-w-50-hochgebirgsklinik-davos-ch"
+        ],
+        "de": [
+          "medizinischer-masseur-m-w-50-hochgebirgsklinik-davos-ch"
+        ],
+        "fr": [
+          "medizinischer-masseur-m-w-60-80-hochgebirgsklinik-davos-ch",
+          "medizinischer-masseur-m-w-50-hochgebirgsklinik-davos-ch"
+        ]
+      },
+      "firstSeenAt": "2026-11-05T21:19:00.468Z",
+      "salaryMin": 64800,
+      "salaryMax": 91600,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 64800,
+          "maxValue": 91600,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "GR",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-02-03T10:04:35.276Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "hochgebirgsklinik-davos-455df865aaa1",
+      "slug": "assistenti-farmaceutici-drogatori-m-f-40-60-hochgebirgsklinik-davos-davos",
+      "slugByLocale": {
+        "it": "assistenti-farmaceutici-drogatori-m-f-40-60-hochgebirgsklinik-davos-davos",
+        "en": "pharmaceutical-assistants-drugists-m-f-40-60-hochgebirgsklinik-davos-davos",
+        "de": "pharma-assistenten-drogisten-w-m-40-60-hochgebirgsklinik-davos-ch",
+        "fr": "assistants-medicaments-pharmaceutiques-h-f-40-60-hochgebirgsklinik-davos-davos"
+      },
+      "company": "Hochgebirgsklinik Davos",
+      "companyKey": "hochgebirgsklinik-davos",
+      "companyDomain": "hochgebirgsklinik.ch",
+      "title": "Pharma-Assistenten / Drogisten (w/m) 40 - 60%",
+      "titleByLocale": {
+        "it": "Assistenti farmaceutici/drogatori (m/f) 40 - 60 %",
+        "en": "Pharmaceutical assistants/drugists (m/f) 40 - 60 %",
+        "de": "Pharma-Assistenten / Drogisten (w/m) 40 - 60%",
+        "fr": "Assistants/médicaments pharmaceutiques (h/f) 40 - 60 %"
+      },
+      "description": "Aufgaben:\n• Medikamenten- und Materialbewirtschaftung der Stationen\n• Bearbeiten der Bestellungen der Stationen, Führung der Lagerbestände, Ausführung von Bestellungen und Kontrolle der Bestände innerhalb der Apotheke\n• Überwachen und organisieren der klinikinternen Apotheke nach betriebswirtschaftlichen Grundsätzen\n• Durchführen von Preis- und Konditionsverhandlungen\n• Regelmässiges Überprüfen der Notfallkoffer\n• Rüsten der Medikamente für unsere stationären Patientinnen und Patienten | Anforderungen:\n• Abgeschlossene Berufsausbildung als Pharma-Assistent/in / Drogist/in\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n• Hohe Sozial- und Kommunikationskompetenz\n• Ausgeprägte Kundenorientierung sowie selbständige und zuverlässige Arbeitsweise\n• Belastbarkeit, Leistungsbereitschaft, Flexibilität und Teamfähigkeit\n• Gute PC-Anwenderkenntnisse",
+      "descriptionByLocale": {
+        "it": "Compiti:\n• Gestione medica e materiale delle stazioni\n• Elaborazione degli ordini delle stazioni, gestione delle scorte, esecuzione degli ordini e controllo delle scorte all'interno della farmacia\n• Monitorare e organizzare la farmacia interna clinica secondo i principi aziendali\n• Negoziati sui prezzi e sulle condizioni\n• Controllo regolare dei casi di emergenza\n• Attrezzatura per i nostri pazienti | Requisiti:\n• Formazione professionale completa come assistente farmaceutico / farmacista\n• Molto buona conoscenza del tedesco in parola e scrittura\n• Elevate competenze sociali e di comunicazione\n• Forte orientamento al cliente e metodi di lavoro indipendenti e affidabili\n• Resilienza, disponibilità a svolgere, flessibilità e lavoro di squadra\n• Buona conoscenza dell'utente del PC",
+        "en": "Tasks:\n• Medical and material management of stations\n• Processing the orders of the stations, management of the stocks, execution of orders and control of the stocks within the pharmacy\n• Monitor and organize the clinic-internal pharmacy according to business principles\n• Carrying out price and condition negotiations\n• Regular checking of emergency cases\n• Equipment for our inpatients | Requirements:\n• Completed vocational training as a pharmaceutical assistant / drugist\n• Very good knowledge of German in word and writing\n• High social and communication skills\n• Strong customer orientation as well as independent and reliable working methods\n• Resilience, willingness to perform, flexibility and teamwork\n• Good PC user knowledge",
+        "de": "Aufgaben:\n• Medikamenten- und Materialbewirtschaftung der Stationen\n• Bearbeiten der Bestellungen der Stationen, Führung der Lagerbestände, Ausführung von Bestellungen und Kontrolle der Bestände innerhalb der Apotheke\n• Überwachen und organisieren der klinikinternen Apotheke nach betriebswirtschaftlichen Grundsätzen\n• Durchführen von Preis- und Konditionsverhandlungen\n• Regelmässiges Überprüfen der Notfallkoffer\n• Rüsten der Medikamente für unsere stationären Patientinnen und Patienten | Anforderungen:\n• Abgeschlossene Berufsausbildung als Pharma-Assistent/in / Drogist/in\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n• Hohe Sozial- und Kommunikationskompetenz\n• Ausgeprägte Kundenorientierung sowie selbständige und zuverlässige Arbeitsweise\n• Belastbarkeit, Leistungsbereitschaft, Flexibilität und Teamfähigkeit\n• Gute PC-Anwenderkenntnisse",
+        "fr": "Tâches :\n• Gestion médicale et matérielle des stations\n• Traitement des ordres des stations, gestion des stocks, exécution des ordres et contrôle des stocks dans la pharmacie\n• Surveiller et organiser la pharmacie interne-clinique selon les principes commerciaux\n• Négociations sur les prix et les conditions\n• Contrôle régulier des cas d'urgence\n• Équipement pour nos patients hospitalisés\n• Achevé la formation professionnelle comme assistant pharmaceutique / pharmacien\n• Très bonne connaissance de l'allemand en paroles et en écriture\n• Compétences sociales et de communication élevées\n• Une forte orientation client ainsi que des méthodes de travail indépendantes et fiables\n• Résilience, volonté de performance, flexibilité et travail d'équipe\n• Bonne connaissance des utilisateurs de PC"
+      },
+      "location": "Davos",
+      "canton": "GR",
+      "url": "https://karriere.hochgebirgsklinik.ch/jobs/pharma-assistenten-drogisten-w-m-40-60/498e2145-ab63-4d98-8103-3d5f4c636c82",
+      "source": "Hochgebirgsklinik Davos Dedicated Parser (Connectoor/Typesense)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T10:04:35.031Z",
+      "addressLocality": "Davos",
+      "postalCode": "7270",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "Medicina",
+      "contract": "part-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Sanità / Assistenza",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-11-17",
+      "postedDate": "2026-11-17",
+      "postingDateSource": "reported",
+      "applyUrl": "https://recruitingapp-2932.umantis.com/Vacancies/680/Application/CheckLogin/1?lang=ger",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "department": "Ärztlicher/medizinischer Dienst",
+      "streetAddress": "Herman Burchard Strasse 1",
+      "pensumMin": 40,
+      "pensumMax": 60,
+      "pensum": "40 - 60%",
+      "contactPerson": "André Sutter",
+      "contactPhone": "4022",
+      "previousSlugs": [
+        "pharma-assistenten-drogisten-w-m-40-60-hochgebirgsklinik-davos-ch"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "pharma-assistenten-drogisten-w-m-40-60-hochgebirgsklinik-davos-ch"
+        ],
+        "en": [
+          "pharma-assistenten-drogisten-w-m-40-60-hochgebirgsklinik-davos-ch"
+        ],
+        "fr": [
+          "pharma-assistenten-drogisten-w-m-40-60-hochgebirgsklinik-davos-ch"
+        ]
+      },
+      "firstSeenAt": "2026-11-17T09:14:27.400Z",
+      "salaryMin": 48600,
+      "salaryMax": 68700,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 48600,
+          "maxValue": 68700,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "GR",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-02-15T10:04:35.031Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -564,688 +1230,25 @@
         ]
       },
       "firstSeenAt": "2026-10-06T09:12:01.754Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "addressRegion": "GR",
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-22T21:51:42.175Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "hochgebirgsklinik-davos-d619d3087f25",
-      "slug": "medico-cardiovascolare-e-angiologia-60-100-hochgebirgsklinik-davos-davos",
-      "slugByLocale": {
-        "it": "medico-cardiovascolare-e-angiologia-60-100-hochgebirgsklinik-davos-davos",
-        "en": "vascular-medicine-and-angiology-60-100-hochgebirgsklinik-davos-davos",
-        "de": "oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-angiologie-60-100-hochgebirgsklinik-davos-davos",
-        "fr": "medecin-cardiovasculaire-et-angiologie-60-100-hochgebirgsklinik-davos-davos"
-      },
-      "company": "Hochgebirgsklinik Davos",
-      "companyKey": "hochgebirgsklinik-davos",
-      "companyDomain": "hochgebirgsklinik.ch",
-      "title": "Angiologin / Angiologe (80–100%)",
-      "titleByLocale": {
-        "it": "Angiologo (80–100%)",
-        "en": "Angiologist (80–100%)",
-        "de": "Angiologin / Angiologe (80–100%)",
-        "fr": "Angiologue (80-100%)"
-      },
-      "description": "Angiologie und Kardiologie arbeiten bei uns als Team. Gemeinsam betreuen wir Patientinnen und Patienten mit komplexen kardiovaskulären Erkrankungen ambulant und stationär. Die Hochgebirgsklinik Davos ist die einzige stationäre angiologische Rehabilitation der Schweiz. Wir behandeln Patientinnen und Patienten mit komplexen Gefässerkrankungen aus der ganzen Schweiz – vor allem auch, wenn eine ambulante Behandlung nicht mehr ausreicht. Unsere Angiologin bleibt über ihre Pensionierung hinaus, bis ihre Nachfolge da ist, und arbeitet dich sorgfältig ein. Du übernimmst eine laufende Angiologie und baust sie in den kommenden Jahren ambulant und stationär aus. Je nach Erfahrung steigst du als Oberärztin oder Oberarzt oder als Leitende Ärztin oder Leitender Arzt ein. | \n• Aufgaben: Komplexe Gefässerkrankungen behandeln Du behandelst Patientinnen und Patienten mit komplexen angiologischen Erkrankungen ambulant und stationär. Einen Schwerpunkt bildet die komplexe Entstauungstherapie, auch bei Patientinnen und Patienten der Kardiologie. Diagnostik führen Du arbeitest mit farbkodierter Duplexsonografie und elektronischer Segmentoszillografie. Angiologie ausbauen Gemeinsam mit der Kardiologie baust du die Angiologie ambulant und stationär aus. Konsile übernehmen Du führst Konsile für die Kardiologie, Pneumologie und gelegentlich auch für die Dermatologie durch und stimmst dich eng mit Pflege und Therapie ab. Verantwortung übernehmen Wir sind offen für beide Stufen und richten die Funktion nach deiner Erfahrung aus. Als Oberärztin oder Oberarzt trägst du die klinische Verantwortung im angiologischen Alltag. Als Leitende Ärztin oder Leitender Arzt führst du zusätzlich den Fachbereich Angiologie mit Budgetverantwortung und entwickelst ihn weiter. Hintergrunddienst teilen Du übernimmst einen Teil des ärztlichen Hintergrunddienstes der Klinik. Er gilt als Rufbereitschaft und wird nach Pensum auf alle Fachärztinnen und Fachärzte verteilt. | \n• Anforderungen: Fachärztliche Qualifikation Du verfügst über den Facharzttitel Angiologie oder eine äquivalente Qualifikation. Breite angiologische Expertise Du behandelst gerne komplexe Gefässerkrankungen, auch bei Patientinnen und Patienten, die ambulant nicht mehr ausreichend betreut werden können. Interesse an Entwicklung Du möchtest die Angiologie aufbauen und ihre Abläufe mitgestalten. Teamorientierung Du arbeitest gerne interdisziplinär und schätzt die Zusammenarbeit mit anderen Fachrichtungen. Von Vorteil Du hast Erfahrung mit endovenösen Verfahren oder möchtest sie lernen. | \n• Wir bieten: Fachliches Gegenüber Mit Frédéric Baumann arbeitet ein habilitierter Angiologe als Belegarzt bei uns. Er bietet ein breites angiologisches Spektrum an, arteriell und venös, und ist dein Gegenüber für schwierige Fälle. Wohnung und Wechsel Bei der Wohnungssuche in Davos helfen wir dir. Beim Wechsel in die Schweiz unterstützen wir dich von den Bewilligungen bis zum Start, und für deine Partnerin oder deinen Partner öffnen wir unser Netzwerk. Kita auf dem Areal Unsere Kita Glückspilz liegt auf dem Klinikareal, Mitarbeitende erhalten Vorzugsplätze. Pensum 80 bis 100 % Dein Pensum wählst du zwischen 80 und 100 %. Wir sind auch offen für zwei Fachärztinnen oder Fachärzte, die den Bereich gemeinsam aufbauen.",
-      "descriptionByLocale": {
-        "it": "Angiologia e cardiologia lavorano con noi come squadra. Insieme, forniamo cure ambulatoriale e apatia per i pazienti con malattie cardiovascolari complesse. Davos High Mountain Clinic è l'unica riabilitazione angiologica apatia in Svizzera. Trattiamo pazienti con malattie vascolari complesse da tutta la Svizzera – soprattutto se un trattamento ambulatoriale non è più sufficiente. Il nostro angiologo rimane al di là del suo ritiro fino a quando la sua successione è lì e vi lavora con attenzione. Si assume un'angiologia in corso e si espande nei prossimi anni su base ambulatoriale e stazionaria. A seconda della vostra esperienza, si entra come medico senior o medico senior o come medico senior o medico senior. #\n• Compiti: Trattamento di malattie vascolari complesse Tratta i pazienti con malattie angiologiche complesse su base ambulatoriale e ambulatorio. Un focus è sulla complessa decongestion terapia, anche per i pazienti in cardiologia. Lei lavora con la sonografia duplex codificata a colori e l'oscillografia del segmento elettronico. Insieme alla cardiologia, si espande l'angiologia su base ambulatoriale e stazionaria. Si esegue consili per cardiologia, pneumologia e occasionalmente anche per la dermatologia e coordinare a stretto contatto con la cura e la terapia. Siamo aperti a entrambi i livelli e allineiamo la funzione secondo la vostra esperienza. Come medico senior, si assume la responsabilità clinica nella vita angiologica quotidiana. Come medico principale, si guida anche il dipartimento di angiologia con responsabilità di bilancio e svilupparlo ulteriormente. Si prende il controllo di una parte del servizio di sfondo medico della clinica. È considerato come una volontà di chiamare ed è distribuito secondo il tempo tra tutti gli specialisti. #\n• Requisiti: qualifica specialistica Hai il titolo di specializzazione Angiologia o una qualifica equivalente. Competenze angiologiche Ti piace trattare malattie vascolari complesse, anche in pazienti che non possono più ricevere cure adeguate su base ambulatoriale. Si desidera costruire angiologia e modellare i suoi processi. Ti piace lavorare in modo interdisciplinare e apprezzare la cooperazione con altre discipline. Hai esperienza con procedure endovenose o vuoi impararle. #\n• Offriamo: Professional Opposite Frédéric Baumann è un angiologo abilitato che lavora con noi come medico documentario. Offre un ampio spettro angio, arterioso e venoso, ed è la vostra controparte per casi difficili. Appartamento e cambio Alla ricerca di un appartamento a Davos ti aiutiamo. Quando ci trasferiamo in Svizzera, ti supportiamo dai permessi all'inizio, e apriamo la nostra rete per il tuo partner. Il nostro centro di asilo nido fortunato si trova nella zona clinica, i dipendenti ricevono posti prioritari. Pensum 80 al 100% Scegli tra 80 e 100%. Siamo anche aperti a due specialisti che costruiscono la zona insieme.",
-        "en": "Angiology and cardiology work with us as a team. Together, we provide outpatient and inpatient care for patients with complex cardiovascular diseases. Davos High Mountain Clinic is the only inpatient angiological rehabilitation in Switzerland. We treat patients with complex vascular diseases from all over Switzerland – especially if an outpatient treatment is no longer sufficient. Our angiologist stays beyond her retirement until her succession is there and works you in carefully. You take on an ongoing angiology and expand it in the coming years on an outpatient and stationary basis. Depending on your experience, you enter as a senior physician or senior physician or as a senior physician or senior physician. |\n• Tasks: Treating complex vascular diseases You treat patients with complex angiological diseases on an outpatient and inpatient basis. One focus is on complex decongestion therapy, also for patients in cardiology. You work with color-coded duplex sonography and electronic segment oscillography. Together with cardiology, you expand angiology on an outpatient and stationary basis. You perform consiles for cardiology, pneumology and occasionally also for dermatology and coordinate closely with care and therapy. We are open to both levels and align the function according to your experience. As a senior physician, you bear clinical responsibility in everyday angiological life. As a leading physician, you also lead the department of angiology with budget responsibility and develop it further. You take over a part of the medical background service of the clinic. It is regarded as a willingness to call and is distributed according to time among all specialists. |\n• Requirements: Specialist qualification You have the specialist title Angiology or an equivalent qualification. Broad angiological expertise You like to treat complex vascular diseases, even in patients who can no longer receive adequate care on an outpatient basis. You want to build angiology and shape its processes. You enjoy working in an interdisciplinary manner and appreciate cooperation with other disciplines. You have experience with endovenous procedures or want to learn them. |\n• We offer: Professional Opposite Frédéric Baumann is a habilitated angiologist working with us as a documentary doctor. It offers a wide angiological spectrum, arterial and venous, and is your counterpart for difficult cases. Apartment and change In the search for apartment in Davos we help you. When moving to Switzerland, we support you from the permits to the start, and we open our network for your partner. Our lucky daycare center is located on the clinic area, employees receive priority places. Pensum 80 to 100% You choose between 80 and 100%. We are also open to two specialists who build up the area together.",
-        "de": "Angiologie und Kardiologie arbeiten bei uns als Team. Gemeinsam betreuen wir Patientinnen und Patienten mit komplexen kardiovaskulären Erkrankungen ambulant und stationär. Die Hochgebirgsklinik Davos ist die einzige stationäre angiologische Rehabilitation der Schweiz. Wir behandeln Patientinnen und Patienten mit komplexen Gefässerkrankungen aus der ganzen Schweiz – vor allem auch, wenn eine ambulante Behandlung nicht mehr ausreicht. Unsere Angiologin bleibt über ihre Pensionierung hinaus, bis ihre Nachfolge da ist, und arbeitet dich sorgfältig ein. Du übernimmst eine laufende Angiologie und baust sie in den kommenden Jahren ambulant und stationär aus. Je nach Erfahrung steigst du als Oberärztin oder Oberarzt oder als Leitende Ärztin oder Leitender Arzt ein. | \n• Aufgaben: Komplexe Gefässerkrankungen behandeln Du behandelst Patientinnen und Patienten mit komplexen angiologischen Erkrankungen ambulant und stationär. Einen Schwerpunkt bildet die komplexe Entstauungstherapie, auch bei Patientinnen und Patienten der Kardiologie. Diagnostik führen Du arbeitest mit farbkodierter Duplexsonografie und elektronischer Segmentoszillografie. Angiologie ausbauen Gemeinsam mit der Kardiologie baust du die Angiologie ambulant und stationär aus. Konsile übernehmen Du führst Konsile für die Kardiologie, Pneumologie und gelegentlich auch für die Dermatologie durch und stimmst dich eng mit Pflege und Therapie ab. Verantwortung übernehmen Wir sind offen für beide Stufen und richten die Funktion nach deiner Erfahrung aus. Als Oberärztin oder Oberarzt trägst du die klinische Verantwortung im angiologischen Alltag. Als Leitende Ärztin oder Leitender Arzt führst du zusätzlich den Fachbereich Angiologie mit Budgetverantwortung und entwickelst ihn weiter. Hintergrunddienst teilen Du übernimmst einen Teil des ärztlichen Hintergrunddienstes der Klinik. Er gilt als Rufbereitschaft und wird nach Pensum auf alle Fachärztinnen und Fachärzte verteilt. | \n• Anforderungen: Fachärztliche Qualifikation Du verfügst über den Facharzttitel Angiologie oder eine äquivalente Qualifikation. Breite angiologische Expertise Du behandelst gerne komplexe Gefässerkrankungen, auch bei Patientinnen und Patienten, die ambulant nicht mehr ausreichend betreut werden können. Interesse an Entwicklung Du möchtest die Angiologie aufbauen und ihre Abläufe mitgestalten. Teamorientierung Du arbeitest gerne interdisziplinär und schätzt die Zusammenarbeit mit anderen Fachrichtungen. Von Vorteil Du hast Erfahrung mit endovenösen Verfahren oder möchtest sie lernen. | \n• Wir bieten: Fachliches Gegenüber Mit Frédéric Baumann arbeitet ein habilitierter Angiologe als Belegarzt bei uns. Er bietet ein breites angiologisches Spektrum an, arteriell und venös, und ist dein Gegenüber für schwierige Fälle. Wohnung und Wechsel Bei der Wohnungssuche in Davos helfen wir dir. Beim Wechsel in die Schweiz unterstützen wir dich von den Bewilligungen bis zum Start, und für deine Partnerin oder deinen Partner öffnen wir unser Netzwerk. Kita auf dem Areal Unsere Kita Glückspilz liegt auf dem Klinikareal, Mitarbeitende erhalten Vorzugsplätze. Pensum 80 bis 100 % Dein Pensum wählst du zwischen 80 und 100 %. Wir sind auch offen für zwei Fachärztinnen oder Fachärzte, die den Bereich gemeinsam aufbauen.",
-        "fr": "L'angiologie et la cardiologie travaillent avec nous en équipe. Ensemble, nous fournissons des soins ambulatoires et hospitaliers aux patients atteints de maladies cardiovasculaires complexes. Davos High Mountain Clinic est la seule rééducation angiologique en Suisse. Nous traitons les patients atteints de maladies vasculaires complexes de toute la Suisse – surtout si un traitement ambulatoire n'est plus suffisant. Notre angiologiste reste au-delà de sa retraite jusqu'à ce que sa succession soit là et vous travaille soigneusement. Vous prenez une angiologie continue et l'agrandir dans les années à venir sur une base externe et stationnaire. Selon votre expérience, vous entrez en tant que médecin principal ou médecin principal ou en tant que médecin principal ou médecin principal. Autres\n• Tâches : Traitement des maladies vasculaires complexes Vous traitez les patients atteints de maladies angiologiques complexes en consultation externe et en hospitalisation. L'accent est mis sur le traitement de décongestion complexe, également pour les patients en cardiologie. Vous travaillez avec la sonographie duplex codée en couleurs et l'oscillographie segment électronique. Avec la cardiologie, vous développez l'angiologie sur une base externe et stationnaire. Vous effectuez des consiles pour la cardiologie, la pneumologie et parfois aussi pour la dermatologie et vous coordonnez étroitement avec les soins et la thérapie. Nous sommes ouverts aux deux niveaux et alignez la fonction en fonction de votre expérience. En tant que médecin principal, vous portez la responsabilité clinique dans la vie angiologique quotidienne. En tant que médecin chef de file, vous dirigez également le département d'angiologie avec responsabilité budgétaire et développez-le plus loin. Vous prenez en charge une partie du service médical de la clinique. Il est considéré comme une volonté d'appeler et est distribué selon le temps parmi tous les spécialistes. Autres\n• Exigences: qualification de spécialiste Vous avez le titre de spécialiste Angiologie ou une qualification équivalente. Grande expertise angiologique Vous aimez traiter des maladies vasculaires complexes, même chez les patients qui ne peuvent plus recevoir des soins adéquats en consultation externe. Vous voulez construire l'angiologie et façonner ses processus. Vous aimez travailler de manière interdisciplinaire et apprécier la coopération avec d'autres disciplines. Vous avez de l'expérience avec les procédures endoveneuses ou voulez les apprendre. Autres\n• Nous vous proposons : L'opposé professionnel Frédéric Baumann est un angiologiste habilité travaillant avec nous en tant que médecin documentaire. Il offre un large spectre angiologique, artériel et veineux, et est votre contrepartie pour les cas difficiles. Appartement et changement Dans la recherche d'un appartement à Davos, nous vous aidons. En déménageant en Suisse, nous vous accompagnons depuis les permis jusqu'au début, et nous ouvrons notre réseau pour votre partenaire. Notre centre de garderie chanceux est situé sur la zone clinique, les employés reçoivent des places prioritaires. Pensum 80 à 100% Vous choisissez entre 80 et 100%. Nous sommes également ouverts à deux spécialistes qui construisent la zone ensemble."
-      },
-      "location": "Davos",
-      "canton": "GR",
-      "url": "https://karriere.hochgebirgsklinik.ch/jobs/angiologin-angiologe-80-100/2b77f4b9-21fc-4d7e-a122-021827e42ea3",
-      "source": "Hochgebirgsklinik Davos Dedicated Parser (Connectoor/Typesense)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:51:41.881Z",
-      "addressLocality": "Davos",
-      "postalCode": "7270",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Medicina",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Assistenza",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-03-12",
-      "postedDate": "2026-03-12",
-      "postingDateSource": "reported",
-      "applyUrl": "https://recruitingapp-2932.umantis.com/Vacancies/632/Application/CheckLogin/1?lang=ger",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Ärztlicher/medizinischer Dienst",
-      "streetAddress": "Herman Burchard Strasse 1",
-      "pensumMin": 80,
-      "pensumMax": 100,
-      "pensum": "80 - 100%",
-      "contactPerson": "Thomas Fischer",
-      "contactPhone": "0814173078",
-      "previousSlugsByLocale": {
-        "de": [
-          "oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-angiologie-60-100",
-          "oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-angiologie-60-100-hochgebirgsklini",
-          "angiologin-angiologe-80-100-hochgebirgsklinik-davos-ch"
-        ],
-        "it": [
-          "oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-angiologie-60-100",
-          "oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-angiologie-60-100-hochgebirgsklini",
-          "assistente-medico-m-f-d-80-100-hochgebirgsklinik-davos-davos",
-          "oberarztin-oberarzt-o-leitende-arztin-leitender-arzt-angiologie-60-100-hochgebirgsklinik-davos",
-          "medico-cardiovascolare-e-angiologia-60-100-hochgebirgsklinik-davos-davos-a74wut",
-          "angiologin-angiologe-80-100-hochgebirgsklinik-davos-ch"
-        ],
-        "en": [
-          "oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-angiologie-60-100",
-          "angiologin-angiologe-80-100-hochgebirgsklinik-davos-ch"
-        ],
-        "fr": [
-          "oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-angiologie-60-100",
-          "angiologin-angiologe-80-100-hochgebirgsklinik-davos-ch"
-        ]
-      },
-      "previousSlugs": [
-        "oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-angiologie-60-100",
-        "oberarztin-oberarzt-oder-leitende-arztin-leitender-arzt-angiologie-60-100-hochgebirgsklini",
-        "assistente-medico-m-f-d-80-100-hochgebirgsklinik-davos-davos",
-        "oberarztin-oberarzt-o-leitende-arztin-leitender-arzt-angiologie-60-100-hochgebirgsklinik-davos",
-        "medico-cardiovascolare-e-angiologia-60-100-hochgebirgsklinik-davos-davos-a74wut",
-        "angiologin-angiologe-80-100-hochgebirgsklinik-davos-ch"
-      ],
-      "firstSeenAt": "2026-07-14T21:58:40.640Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "GR",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:51:41.881Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "hochgebirgsklinik-davos-c634b3960b3a",
-      "slug": "assistente-sanitario-m-f-d-hochgebirgsklinik-davos-davos",
-      "slugByLocale": {
-        "it": "assistente-sanitario-m-f-d-hochgebirgsklinik-davos-davos",
-        "en": "nurse-f-m-d-hochgebirgsklinik-davos-davos",
-        "de": "pflegefachperson-w-m-d-hochgebirgsklinik-davos-ch",
-        "fr": "aide-soignant-m-f-d-hochgebirgsklinik-davos-davos"
-      },
-      "company": "Hochgebirgsklinik Davos",
-      "companyKey": "hochgebirgsklinik-davos",
-      "companyDomain": "hochgebirgsklinik.ch",
-      "title": "Pflegefachperson (w/m/d)",
-      "titleByLocale": {
-        "it": "Assistente sanitario (m/f/d)",
-        "en": "Nurse (f/m/d)",
-        "de": "Pflegefachperson (w/m/d)",
-        "fr": "Aide-soignant (m/f/d)"
-      },
-      "description": "Du möchtest Pflege leben, die wirkt? In unserer Rehabilitationsklinik begleitest du Patientinnen und Patienten auf ihrem Weg zurück in den Alltag – mit einem Mix aus Rehabilitationsmedizin und akutnaher Pflege. | Aufgaben:\n• Ganzheitlich pflegen: Du arbeitest medizinisch, sozial, emotional und funktionell.\n• Interdisziplinär handeln: Physio, Ergo, Sport, Psychologie, Ärzt:innen, Sozialdienst und weitere – gemeinsam für den Behandlungserfolg.\n• Selbstständigkeit fördern: Du begleitest die Patient:innen zurück in den Alltag und stärkst das Vertrauen der Patient:innen in ihre Fähigkeiten.\n• Akutnahe Pflege leben: Vielseitige Aufgaben mit spannenden Fällen aus dem Akutspital.\n• Mitgestalten: Du bringst Ideen ein und gestaltest Abläufe aktiv mit – auf Augenhöhe im Team. | Anforderungen:\n• Diplom als Pflegefachperson HF/FH oder gleichwertig\n• Freude an Akut- und Reha-Pflege\n• Selbstständiges, verantwortungsbewusstes Arbeiten\n• Interesse an Qualität, Entwicklung und interdisziplinärer Zusammenarbeit | Wir bieten:\n• Mehr Zeit für Beziehungspflege: Begleitpool und Apotheke entlasten Routineaufgaben.\n• Work-Life-Balance: Kaum Überstunden, planbare Dienste, wenig bis keine Nachtdienste\n• Familiäre Kultur: Zusammenarbeit auf Augenhöhe, Pflege in der Geschäftsleitung.\n• Energie auch nach dem Dienst: Mehr Fokus auf Beziehung als auf körperliche Belastung.\n• Gesund geniessen: mediterrane Küche zu kleinen Preisen.",
-      "descriptionByLocale": {
-        "it": "Vuoi fare attenzione che funzioni? Nella nostra clinica di riabilitazione, accompagnerete i pazienti nel loro ritorno alla vita quotidiana – con un mix di medicina di riabilitazione e cura acuta. | Compiti:\n• Cura olistica: Lavori in modo medico, sociale, emotivo e funzionale.\n• Azione interdisciplinare: Physio, ergo, sport, psicologia, medici, servizio sociale e altri – insieme per il successo del trattamento.\n• Promuovi il lavoro autonomo: accompagni i pazienti nella vita quotidiana e rafforzi la fiducia dei pazienti nelle loro capacità.\n• Vivere vicino alla cura acuta: compiti versatili con casi emozionanti dall'ospedale acuto.\n• Co-create: Porti idee e processi di progettazione attivamente – a livello degli occhi nel team. Requisiti:\n• Diploma come infermiera HF/FH o equivalente\n• Gioia della cura acuta e rehab\n• Lavoro indipendente, responsabile\n• Interessi di qualità, sviluppo e cooperazione interdisciplinare | Offriamo:\n• Più tempo per la cura delle relazioni: piscina di accompagnamento e farmacia alleviare compiti di routine.\n• Equilibrio della vita lavorativa: Difficilmente in qualsiasi momento, servizi programmati, poco o nessun servizio notturno\n• Cultura familiare: cooperazione a livello degli occhi, cura nella gestione.\n• Energia anche dopo il servizio: Più attenzione alla relazione che alla tensione fisica.\n• Divertimento: cucina mediterranea a prezzi ridotti.",
-        "en": "Do you want to live care that works? In our rehabilitation clinic, you will accompany patients on their way back to everyday life – with a mix of rehabilitation medicine and acute care. | Tasks:\n• Holistic care: You work medically, socially, emotionally and functionally.\n• Interdisciplinary action: Physio, ergo, sport, psychology, doctors, social service and others – together for the success of treatment.\n• Promote self-employment: You accompany the patients back into everyday life and strengthen the confidence of the patients in their abilities.\n• Living close to acute care: versatile tasks with exciting cases from the acute hospital.\n• Co-create: You bring in ideas and actively design processes – at eye level in the team. Requirements:\n• Diploma as nurse HF/FH or equivalent\n• Joy of acute and rehab care\n• Independent, responsible work\n• Interest in quality, development and interdisciplinary cooperation | We offer:\n• More time for relationship care: Accompanying pool and pharmacy relieve routine tasks.\n• Work-life balance: Hardly any overtime, scheduled services, little to no night services\n• Family culture: cooperation at eye level, care in the management.\n• Energy even after service: More focus on relationship than physical strain.\n• Healthily enjoy: Mediterranean cuisine at small prices.",
-        "de": "Du möchtest Pflege leben, die wirkt? In unserer Rehabilitationsklinik begleitest du Patientinnen und Patienten auf ihrem Weg zurück in den Alltag – mit einem Mix aus Rehabilitationsmedizin und akutnaher Pflege. | Aufgaben:\n• Ganzheitlich pflegen: Du arbeitest medizinisch, sozial, emotional und funktionell.\n• Interdisziplinär handeln: Physio, Ergo, Sport, Psychologie, Ärzt:innen, Sozialdienst und weitere – gemeinsam für den Behandlungserfolg.\n• Selbstständigkeit fördern: Du begleitest die Patient:innen zurück in den Alltag und stärkst das Vertrauen der Patient:innen in ihre Fähigkeiten.\n• Akutnahe Pflege leben: Vielseitige Aufgaben mit spannenden Fällen aus dem Akutspital.\n• Mitgestalten: Du bringst Ideen ein und gestaltest Abläufe aktiv mit – auf Augenhöhe im Team. | Anforderungen:\n• Diplom als Pflegefachperson HF/FH oder gleichwertig\n• Freude an Akut- und Reha-Pflege\n• Selbstständiges, verantwortungsbewusstes Arbeiten\n• Interesse an Qualität, Entwicklung und interdisziplinärer Zusammenarbeit | Wir bieten:\n• Mehr Zeit für Beziehungspflege: Begleitpool und Apotheke entlasten Routineaufgaben.\n• Work-Life-Balance: Kaum Überstunden, planbare Dienste, wenig bis keine Nachtdienste\n• Familiäre Kultur: Zusammenarbeit auf Augenhöhe, Pflege in der Geschäftsleitung.\n• Energie auch nach dem Dienst: Mehr Fokus auf Beziehung als auf körperliche Belastung.\n• Gesund geniessen: mediterrane Küche zu kleinen Preisen.",
-        "fr": "Tu veux vivre des soins qui marchent ? Dans notre clinique de réadaptation, vous accompagnerez les patients sur le chemin du retour à la vie quotidienne – avec un mélange de médecine de réadaptation et de soins actifs. Tâches :\n• Soins holistiques : Vous travaillez médicalement, socialement, émotionnellement et fonctionnellement.\n• Action interdisciplinaire : Physio, ergo, sport, psychologie, médecins, services sociaux et autres – ensemble pour le succès du traitement.\n• Promouvoir le travail indépendant : Vous accompagnez les patients dans leur vie quotidienne et renforcez la confiance des patients dans leurs capacités.\n• Vivre près des soins actifs : des tâches polyvalentes avec des cas passionnants de l'hôpital aigu.\n• Co-créer: Vous apportez des idées et des processus de conception active – au niveau des yeux dans l'équipe. Exigences:\n• Diplôme d'infirmière HF/FH ou équivalent\n• Joy de soins aigus et de rééducation\n• Travail indépendant et responsable\n• Intérêt pour la qualité, le développement et la coopération interdisciplinaire\n• Plus de temps pour les soins relationnels: Accompagner piscine et pharmacie soulage les tâches de routine.\n• Équilibre entre le travail et la vie personnelle : pratiquement toutes les heures supplémentaires, les services réguliers, peu ou pas de services de nuit\n• Culture familiale: coopération au niveau des yeux, soins dans la gestion.\n• L'énergie même après le service: Plus de concentration sur la relation que la contrainte physique.\n• Profitez bien : Cuisine méditerranéenne à petits prix."
-      },
-      "location": "Davos",
-      "canton": "GR",
-      "url": "https://karriere.hochgebirgsklinik.ch/jobs/pflegefachperson-w-m-d/52da1727-a83d-4832-96b0-36f5a4f523dd",
-      "source": "Hochgebirgsklinik Davos Dedicated Parser (Connectoor/Typesense)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:51:41.586Z",
-      "addressLocality": "Davos",
-      "postalCode": "7270",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Infermieristica",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Assistenza",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2025-11-17",
-      "postedDate": "2025-11-17",
-      "postingDateSource": "reported",
-      "applyUrl": "https://recruitingapp-2932.umantis.com/Vacancies/610/Application/CheckLogin/1?lang=ger",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Pflege",
-      "streetAddress": "Herman Burchard Strasse 1",
-      "contactPerson": "Remo Finschi",
-      "previousSlugs": [
-        "pflegefachperson-w-m-d-hochgebirgsklinik-davos-ch",
-        "infirmiere-f-m-j-hochgebirgsklinik-davos-davos",
-        "pflegefachpersonal-w-m-d-hochgebirgsklinik-davos-davos",
-        "infermiera-f-m-d-hochgebirgsklinik-davos-davos",
-        "pflegefachperson-m-w-d-hochgebirgsklinik-davos",
-        "pflegefachperson-w-m-d-hochgebirgsklinik-davos-davos"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "pflegefachperson-w-m-d-hochgebirgsklinik-davos-ch",
-          "infermiera-f-m-d-hochgebirgsklinik-davos-davos"
-        ],
-        "en": [
-          "pflegefachperson-w-m-d-hochgebirgsklinik-davos-ch",
-          "pflegefachperson-m-w-d-hochgebirgsklinik-davos",
-          "pflegefachperson-w-m-d-hochgebirgsklinik-davos-davos"
-        ],
-        "de": [
-          "pflegefachpersonal-w-m-d-hochgebirgsklinik-davos-davos"
-        ],
-        "fr": [
-          "pflegefachperson-w-m-d-hochgebirgsklinik-davos-ch",
-          "infirmiere-f-m-j-hochgebirgsklinik-davos-davos"
-        ]
-      },
-      "firstSeenAt": "2026-07-06T14:58:53.521Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "GR",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:51:41.586Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "hochgebirgsklinik-davos-f52808ccea06",
-      "slug": "infermiere-a-operatore-trice-sociosanitario-a-m-f-80-100-reparto-genitori-bambini-e-adolescenti-con-specializzazione-in",
-      "slugByLocale": {
-        "it": "infermiere-a-operatore-trice-sociosanitario-a-m-f-80-100-reparto-genitori-bambini-e-adolescenti-con-specializzazione-in",
-        "en": "health-care-specialist-m-f-80-100-parents-child-and-youth-unit-with-focus-on-psychosomatics-hochgebirgsklinik-davos",
-        "de": "pflegefachperson-fachperson-gesundheit-m-w-80-100-eltern-kind-und-jugendstation-mit",
-        "fr": "specialiste-des-soins-de-sante-h-f-80-100-parents-unite-pour-enfants-et-jeunes-avec-un-accent-sur-la-psychosomatique"
-      },
-      "company": "Hochgebirgsklinik Davos",
-      "companyKey": "hochgebirgsklinik-davos",
-      "companyDomain": "hochgebirgsklinik.ch",
-      "title": "Pflegefachperson / Fachperson Gesundheit (m/w) 80-100%, Eltern - Kind und Jugendstation mit Schwerpunkt Psychosomatik",
-      "titleByLocale": {
-        "it": "Infermiere/a / Operatore/trice sociosanitario/a (m/f) 80-100%, reparto genitori-bambini e adolescenti con specializzazione in psicosomatica",
-        "en": "Health care specialist (m/f) 80-100%, parents - child and youth unit with focus on psychosomatics",
-        "de": "Pflegefachperson / Fachperson Gesundheit (m/w) 80-100%, Eltern - Kind und Jugendstation mit Schwerpunkt Psychosomatik",
-        "fr": "Spécialiste des soins de santé (h/f) 80-100%, parents - unité pour enfants et jeunes avec un accent sur la psychosomatique"
-      },
-      "description": "Aufgaben:\n• Planung, Gestaltung und Dokumentation einer ganzheitlichen, professionellen Pflege\n• Verantwortlich für den Pflegeprozess der zugeteilten Patientinnen und Patienten\n• Zusammenarbeit mit Eltern, Angehörigen und weiterführenden Pflegeinstitutionen\n• Lösungsorientierte Zusammenarbeit mit intra- und interdisziplinären Fachbereichen\n• Mitarbeit bei der Weiterentwicklung der Kinder- und Jugendstation im Fachbereich Psychosomatik | Anforderungen:\n• Abgeschlossene Ausbildung als Dipl. Pflegefachfrau/-mann DNII/HF/FH oder gleichwertige Ausbildung mit SRK-Anerkennung\n• Abgeschlossene Ausbildung als Fachfrau/-mann Gesundheit EFZ\n• Hohe Sozialkompetenz sowie selbstständige und zuverlässige Arbeitsweise\n• Belastbarkeit, Leistungsbereitschaft, Flexibilität und teamorientiertes Verhalten\n• Einsatz in allen Schichten\n• Gute Deutschkenntnisse in Wort und Schrift\n• gute Informatikkenntnisse\n• Bereitschaft zur laufenden Fortbildung sowie Offenheit für Veränderungen\n• Erfahrung im Umgang mit Kindern, Jugendlichen und ihren Familien wünschenswert",
-      "descriptionByLocale": {
-        "it": "Compiti:\n• Pianificazione, progettazione e documentazione di una cura olistica e professionale\n• Responsabile del processo di cura dei pazienti assegnati\n• Cooperazione con genitori, parenti e istituti di assistenza secondaria\n• Cooperazione orientata alla soluzione con discipline intra- e interdisciplinari\n• Collaborazione nell'ulteriore sviluppo dell'unità per bambini e giovani nel dipartimento di psicosomatica | Requisiti:\n• Allenamento completato come Dipl. Infermieristica professionale DNII/HF/FH o formazione equivalente con riconoscimento SRC\n• Formazione completa come specialista in salute EFZ\n• Elevate competenze sociali e metodi di lavoro indipendenti e affidabili\n• Resilienza, disponibilità a svolgere, flessibilità e comportamento orientato al team\n• Utilizzare in tutti gli strati\n• Buona conoscenza del tedesco nelle parole e nella scrittura\n• Buone competenze informatiche\n• Prontezza per la formazione continua e apertura al cambiamento\n• Esperienza nel trattare bambini, giovani e le loro famiglie desiderabili",
-        "en": "Tasks:\n• Planning, design and documentation of a holistic, professional care\n• Responsible for the care process of the assigned patients\n• Cooperation with parents, relatives and secondary care institutions\n• Solution-oriented cooperation with intra- and interdisciplinary disciplines\n• Collaboration in the further development of the children’s and youth unit in the department of psychosomatics | Requirements:\n• Completed training as a Dipl. Nursing professional DNII/HF/FH or equivalent training with SRC recognition\n• Completed training as a specialist in health EFZ\n• High social skills and independent and reliable working methods\n• Resilience, willingness to perform, flexibility and team-oriented behaviour\n• Use in all layers\n• Good knowledge of German in words and writing\n• Good computer skills\n• Readiness for ongoing training and openness to change\n• Experience in dealing with children, young people and their families desirable",
-        "de": "Aufgaben:\n• Planung, Gestaltung und Dokumentation einer ganzheitlichen, professionellen Pflege\n• Verantwortlich für den Pflegeprozess der zugeteilten Patientinnen und Patienten\n• Zusammenarbeit mit Eltern, Angehörigen und weiterführenden Pflegeinstitutionen\n• Lösungsorientierte Zusammenarbeit mit intra- und interdisziplinären Fachbereichen\n• Mitarbeit bei der Weiterentwicklung der Kinder- und Jugendstation im Fachbereich Psychosomatik | Anforderungen:\n• Abgeschlossene Ausbildung als Dipl. Pflegefachfrau/-mann DNII/HF/FH oder gleichwertige Ausbildung mit SRK-Anerkennung\n• Abgeschlossene Ausbildung als Fachfrau/-mann Gesundheit EFZ\n• Hohe Sozialkompetenz sowie selbstständige und zuverlässige Arbeitsweise\n• Belastbarkeit, Leistungsbereitschaft, Flexibilität und teamorientiertes Verhalten\n• Einsatz in allen Schichten\n• Gute Deutschkenntnisse in Wort und Schrift\n• gute Informatikkenntnisse\n• Bereitschaft zur laufenden Fortbildung sowie Offenheit für Veränderungen\n• Erfahrung im Umgang mit Kindern, Jugendlichen und ihren Familien wünschenswert",
-        "fr": "Tâches :\n• Planification, conception et documentation d'un soin professionnel holistique\n• Responsable du processus de soins des patients assignés\n• Coopération avec les parents, les parents et les établissements de soins secondaires\n• Coopération axée sur la solution avec les disciplines intra et interdisciplinaires\n• Collaboration au développement de l'unité des enfants et des jeunes du département de psychosomatique.\n• Formation terminée en tant que diplômé. Formation professionnelle en soins infirmiers DNII/HF/FH ou formation équivalente avec reconnaissance SRC\n• Formation complète en tant que spécialiste de la santé EFZ\n• Compétences sociales élevées et méthodes de travail indépendantes et fiables\n• Résilience, volonté de performance, flexibilité et comportement d'équipe\n• Utilisation dans toutes les couches\n• Bonne connaissance de l'allemand en mots et en écriture\n• Bonnes compétences en informatique\n• Préparation à la formation continue et ouverture au changement\n• Expérience de la prise en charge des enfants, des jeunes et de leur famille souhaitable"
-      },
-      "location": "Davos",
-      "canton": "GR",
-      "url": "https://karriere.hochgebirgsklinik.ch/jobs/pflegefachperson-fachperson-gesundheit-m-w-80-100-eltern-kind-und-jugendstation-mit-schwerpunkt-psychosomatik/10c55560-2450-43c6-872e-aec80da21a7f",
-      "source": "Hochgebirgsklinik Davos Dedicated Parser (Connectoor/Typesense)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:51:41.315Z",
-      "addressLocality": "Davos",
-      "postalCode": "7270",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Infermieristica",
-      "contract": "full-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Assistenza",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-10-06",
-      "postedDate": "2026-10-06",
-      "postingDateSource": "reported",
-      "applyUrl": "https://recruitingapp-2932.umantis.com/Vacancies/668/Application/CheckLogin/1?lang=ger",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Pflege",
-      "streetAddress": "Herman Burchard Strasse 1",
-      "pensumMin": 80,
-      "pensumMax": 100,
-      "pensum": "80 - 100%",
-      "contactPerson": "Remo Finschi",
-      "previousSlugs": [
-        "pflegefachperson-fachperson-gesundheit-m-w-80-100-eltern-kind-und-jugendstation-mit",
-        "pflegefachperson-fachperson-gesundheit-m-w-d-80-100-eltern-kind-e-jugendstation-con-schwerpunkt-psychosomatik-hochgebirgsklinik-davos"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "pflegefachperson-fachperson-gesundheit-m-w-80-100-eltern-kind-und-jugendstation-mit",
-          "pflegefachperson-fachperson-gesundheit-m-w-d-80-100-eltern-kind-e-jugendstation-con-schwerpunkt-psychosomatik-hochgebirgsklinik-davos"
-        ],
-        "en": [
-          "pflegefachperson-fachperson-gesundheit-m-w-80-100-eltern-kind-und-jugendstation-mit"
-        ],
-        "fr": [
-          "pflegefachperson-fachperson-gesundheit-m-w-80-100-eltern-kind-und-jugendstation-mit"
-        ]
-      },
-      "firstSeenAt": "2026-10-06T09:12:00.012Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "GR",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T21:51:41.315Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "hochgebirgsklinik-davos-121ce812a93c",
-      "slug": "sozialpadagoge-m-w-d-o-fachperson-betreuung-m-w-d-abteilung-eltern-kind-e-jugend-schwerpunkt-psychosomatik-hochgebirgsklinik-davos",
-      "slugByLocale": {
-        "it": "sozialpadagoge-m-w-d-o-fachperson-betreuung-m-w-d-abteilung-eltern-kind-e-jugend-schwerpunkt-psychosomatik-hochgebirgsklinik-davos",
-        "en": "sozialpadagoge-m-w-d-o-fachperson-betreuung-m-w-d-abteilung-eltern-kind-e-jugend-schwerpunkt-psychosomatik-hochgebirgsklinik-davos",
-        "de": "sozialpadagoge-w-m-d-oder-fachperson-betreuung-w-m-d-abteilung-eltern-kind-und-jugend",
-        "fr": "sozialpadagoge-m-w-d-o-fachperson-betreuung-m-w-d-abteilung-eltern-kind-e-jugend-schwerpunkt-psychosomatik-hochgebirgsklinik-davos"
-      },
-      "company": "Hochgebirgsklinik Davos",
-      "companyKey": "hochgebirgsklinik-davos",
-      "companyDomain": "hochgebirgsklinik.ch",
-      "title": "Sozialpädagoge (w/m/d) oder Fachperson Betreuung (w/m/d) - Abteilung Eltern- Kind und Jugend, Schwerpunkt Psychosomatik",
-      "titleByLocale": {
-        "it": "Educatore sociale (m/f/d) o operatore/trice socioassistenziale (m/f/d) - Reparto genitori-bambini e giovani, con specializzazione in psicosomatica",
-        "en": "Social pedagogue (m/f/d) or specialist care (m/f/d) - Department of parent-child and youth, focus on psychosomatics",
-        "de": "Sozialpädagoge (w/m/d) oder Fachperson Betreuung (w/m/d) - Abteilung Eltern- Kind und Jugend, Schwerpunkt Psychosomatik",
-        "fr": "Pédagogue social (h/f/d) ou soins spécialisés (h/f/d) - Département parents-enfants et jeunes, focalisé sur la psychosomatique"
-      },
-      "description": "Aufgaben:\n• Organisation, Gestaltung und Begleitung der Aktivitäten gemeinsam mit der Fachperson\n• Begleitung von Kindern und Jugendlichen mit einem erhöhten Unterstützungsbedarf, Krisenintervention\n• Bezugspersonenarbeit, Entwicklungsbegleitung einzelner Kinder und Jugendlicher\n• Interdisziplinäre Zusammenarbeit\n• Administrative Aufgaben | Anforderungen:\n• Abgeschlossene Ausbildung im pädagogischen oder sozialpädagogischen Bereich\n• Freude an der Arbeit mit kranken Kindern, Jugendlichen und deren Familien\n• Hohe Sozialkompetenz sowie selbstständige und zuverlässige Arbeitsweise\n• Belastbarkeit, Leistungsbereitschaft, Flexibilität und Teamfähigkeit\n• Verantwortungsbewusstsein, Gelassenheit und Geduld\n• Bereitschaft zu Spät-, Wochenend- und Feiertagsdiensten\n• Sehr gute mündliche und schriftliche Deutschkenntnisse",
-      "descriptionByLocale": {
-        "it": "Compiti:\n• Organizzazione, progettazione e supporto delle attività insieme allo specialista\n• Accompagnamento di bambini e adolescenti con una maggiore necessità di sostegno, intervento di crisi\n• Lavoro di riferimento, sostegno allo sviluppo per i singoli bambini e adolescenti\n• Cooperazione interdisciplinare\n• Funzioni amministrative | Requisiti:\n• Formazione educativa o socio-educativa completata\n• Gioia di lavorare con bambini malati, adolescenti e le loro famiglie\n• Alte competenze sociali e metodi di lavoro indipendenti e affidabili\n• Resilienza, disponibilità a svolgere, flessibilità e lavoro di squadra\n• Responsabilità, serenità e pazienza\n• Prontezza per servizi di fine settimana e vacanza\n• Molto buona conoscenza orale e scritta del tedesco",
-        "en": "Tasks:\n• Organisation, design and support of activities together with the specialist\n• Accompaniment of children and adolescents with an increased need for support, crisis intervention\n• Reference work, development support for individual children and adolescents\n• Interdisciplinary cooperation\n• Administrative tasks | Requirements:\n• Educational or socio-educational training completed\n• Joy of working with sick children, adolescents and their families\n• High social skills and independent and reliable working methods\n• Resilience, willingness to perform, flexibility and teamwork\n• Responsibility, serenity and patience\n• Readiness for late, weekend and holiday services\n• Very good oral and written knowledge of German",
-        "de": "Aufgaben:\n• Organisation, Gestaltung und Begleitung der Aktivitäten gemeinsam mit der Fachperson\n• Begleitung von Kindern und Jugendlichen mit einem erhöhten Unterstützungsbedarf, Krisenintervention\n• Bezugspersonenarbeit, Entwicklungsbegleitung einzelner Kinder und Jugendlicher\n• Interdisziplinäre Zusammenarbeit\n• Administrative Aufgaben | Anforderungen:\n• Abgeschlossene Ausbildung im pädagogischen oder sozialpädagogischen Bereich\n• Freude an der Arbeit mit kranken Kindern, Jugendlichen und deren Familien\n• Hohe Sozialkompetenz sowie selbstständige und zuverlässige Arbeitsweise\n• Belastbarkeit, Leistungsbereitschaft, Flexibilität und Teamfähigkeit\n• Verantwortungsbewusstsein, Gelassenheit und Geduld\n• Bereitschaft zu Spät-, Wochenend- und Feiertagsdiensten\n• Sehr gute mündliche und schriftliche Deutschkenntnisse",
-        "fr": "Tâches :\n• Organisation, conception et soutien d'activités avec le spécialiste\n• Accompagnement des enfants et des adolescents ayant un besoin accru de soutien, intervention en cas de crise\n• Travail de référence, soutien au développement des enfants et des adolescents\n• Coopération interdisciplinaire\n• Tâches administratives\n• Formation éducative ou socio-éducative terminée\n• Joy de travailler avec des enfants malades, des adolescents et leur famille\n• Compétences sociales élevées et méthodes de travail indépendantes et fiables\n• Résilience, volonté de performance, flexibilité et travail d'équipe\n• Responsabilité, sérénité et patience\n• Préparation pour les services tard, week-end et vacances\n• Très bonne connaissance orale et écrite de l'allemand"
-      },
-      "location": "Davos",
-      "canton": "GR",
-      "url": "https://karriere.hochgebirgsklinik.ch/jobs/sozialpaedagoge-w-m-d-oder-fachperson-betreuung-w-m-d-abteilung-eltern-kind-und-jugend-schwerpunkt-psychosomatik/ed55dec7-5df4-4a5a-a095-4af48a6c5f8b",
-      "source": "Hochgebirgsklinik Davos Dedicated Parser (Connectoor/Typesense)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:51:41.016Z",
-      "addressLocality": "Davos",
-      "postalCode": "7270",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Pediatria",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Assistenza",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-19",
-      "postedDate": "2026-11-19",
-      "postingDateSource": "reported",
-      "applyUrl": "https://recruitingapp-2932.umantis.com/Vacancies/660/Application/CheckLogin/1?lang=ger",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Eltern-Kind und Jugendliche",
-      "streetAddress": "Herman Burchard Strasse 1",
-      "contactPerson": "Remo Finschi",
-      "previousSlugs": [
-        "sozialpadagoge-w-m-d-oder-fachperson-betreuung-w-m-d-abteilung-eltern-kind-und-jugend",
-        "social-pedagogue-m-f-d-or-specialist-care-m-f-d-department-of-parent-child-and-youth-focus-on-psychosomatics",
-        "pedagogue-social-h-f-d-ou-soins-specialises-h-f-d-departement-parents-enfants-et-jeunes-se-concentrer-sur-la"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "sozialpadagoge-w-m-d-oder-fachperson-betreuung-w-m-d-abteilung-eltern-kind-und-jugend",
-          "social-pedagogue-m-f-d-or-specialist-care-m-f-d-department-of-parent-child-and-youth-focus-on-psychosomatics",
-          "pedagogue-social-h-f-d-ou-soins-specialises-h-f-d-departement-parents-enfants-et-jeunes-se-concentrer-sur-la"
-        ],
-        "en": [
-          "social-pedagogue-m-f-d-or-specialist-care-m-f-d-department-of-parent-child-and-youth-focus-on-psychosomatics"
-        ],
-        "fr": [
-          "pedagogue-social-h-f-d-ou-soins-specialises-h-f-d-departement-parents-enfants-et-jeunes-se-concentrer-sur-la"
-        ]
-      },
-      "firstSeenAt": "2026-08-11T10:09:17.281Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "GR",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-17T21:51:41.016Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "hochgebirgsklinik-davos-75ce39c36e63",
-      "slug": "fisioterapista-m-f-50-hochgebirgsklinik-davos-davos",
-      "slugByLocale": {
-        "it": "fisioterapista-m-f-50-hochgebirgsklinik-davos-davos",
-        "en": "physiotherapist-m-f-50-hochgebirgsklinik-davos-davos",
-        "de": "physiotherapeut-m-w-50-hochgebirgsklinik-davos-ch",
-        "fr": "kinesitherapeute-h-f-d-50-hochgebirgsklinik-davos-davos"
-      },
-      "company": "Hochgebirgsklinik Davos",
-      "companyKey": "hochgebirgsklinik-davos",
-      "companyDomain": "hochgebirgsklinik.ch",
-      "title": "Physiotherapeut (m/w/d) 50%",
-      "titleByLocale": {
-        "it": "Fisioterapista (m/f/d) 50%",
-        "en": "Physiotherapist (m/f/d) 50%",
-        "de": "Physiotherapeut (m/w/d) 50%",
-        "fr": "Kinésithérapeute (h/f/d) 50 %"
-      },
-      "description": "In der Hochgebirgsklinik Davos behandelst du Patientinnen und Patienten aus den unterschiedlichen Disziplinen, von Kardiologie bis Psychosomatik, stationär und ambulant. Für jede Behandlung bleiben dir 20 Minuten mit der Patientin oder dem Patienten und 10 Minuten für Dokumentation und Vorbereitung. Die meisten Behandlungen finden in unseren Therapieräumen statt, denn unsere Patientinnen und Patienten sind weitgehend selbstständig. | \n• Aufgaben: Vielseitig behandeln Du übernimmst Akutbehandlungen stationärer Patientinnen und Patienten aller Fachrichtungen inkl. Durchführung von komplexer physikalischer Entstauungstherapien/Lymphdrainagen Einzeln und in der Gruppe Du leitest Einzel- und Gruppentherapien, stationär und ambulant Modern trainieren Du arbeitest mit deinen Patientinnen und Patienten im Kraftraum und an der D-Wall, einem digitalen Trainingssystem mit 3D-Bewegungsanalyse in Echtzeit Draussen therapieren Mit deinen Patientinnen und Patienten gehst du auch nach draussen, im Sommer zum Nordic Walking, im Winter zum Schneeschuhwandern Eigenständig planen Du planst Termine und Therapien selbst und dokumentierst auf deinem eigenen iPad Am Wochenende im Einsatz Du übernimmst auch Wochenenddienste Im Team austauschen Du arbeitest im interdisziplinären Team der Physikalischen Therapie und tauschst dich regelmässig fachlich aus | \n• Anforderungen: Gut ausgebildet Du hast ein abgeschlossenes Studium in Physiotherapie und bist ausgebildet in manueller Lymphdrainage; bei einem ausländischen Abschluss mit SRK-Anerkennung Sicher auf Deutsch Du verständigst dich mündlich und schriftlich gut mit Patientinnen, Patienten und dem Team Selbstständig und zugewandt Du organisierst deinen Therapiealltag selbst und gehst auf deine Patientinnen und Patienten ein | \n• Wir bieten: Vorsorge Die Klinik übernimmt 60 % der Pensionskassenbeiträge, ohne Koordinationsabzug Kita Unsere Kita Glückspilz liegt auf dem Klinikareal, Mitarbeitende erhalten Vorzugsplätze Wohnen Auf dem Klinikareal vermieten wir Personalzimmer für 300 bis 800 Fr. im Monat Willkommensgeschenk Zum Start erhältst du die Jahreskarte für die Bergbahnen Mittag Das Mittagsmenü mit Salat, Suppe und Dessert kostet CHF 7.50 Ferien Du erhältst fünf Wochen Ferien im Jahr",
-      "descriptionByLocale": {
-        "it": "Descrizione\nPresso la High Mountain Clinic Davos tratti pazienti di varie discipline, dalla cardiologia alla psicosomatica, sia in regime di ricovero che ambulatoriale. Per ogni trattamento hai 20 minuti con il paziente e 10 minuti per la documentazione e la preparazione. La maggior parte dei trattamenti avviene nelle nostre sale di terapia, poiché i nostri pazienti sono in gran parte indipendenti.\n\nCompiti\n- Trattamento versatile Prendi in carico trattamenti acuti per pazienti ricoverati di tutte le specialità, inclusi l'esecuzione di terapie fisiche complesse di decongestione/drenaggio linfatico\n- Individualmente e in gruppo Conduci terapie individuali e di gruppo, sia in regime di ricovero che ambulatoriale\n- Allenamento moderno Lavori con i tuoi pazienti nella sala pesi e sul D-Wall, un sistema di allenamento digitale con analisi 3D del movimento in tempo reale\n- Terapia all'aperto Con i tuoi pazienti esci anche all'aperto, camminate nordiche d'estate, trekking con le racchette da neve in inverno\n- Pianifica in modo indipendente Tu programmi appuntamenti e terapie da solo e documenti sul tuo iPad\n- Durante il turno del fine settimana ti occupi anche dei turni del fine settimana\n- Scambio nel team Lavori nel team interdisciplinare di Fisioterapia e scambi regolarmente conoscenze professionali\n\nRequisiti\n- Ben preparato Hai una laurea in fisioterapia e sei addestrato al drenaggio linfatico manuale; per un titolo estero con riconoscimento SRK\n- Sicuro in tedesco Comunichi bene con i pazienti e con il team sia verbalmente che per iscritto\n- Indipendente e disponibile, organizzi tu stesso la tua routine terapeutica quotidiana e rispondi ai tuoi pazienti\n\nOffriamo\n- Prevenzione La clinica copre il 60% dei contributi della cassa pensione, senza alcuna trattenuta di coordinamento\n- Asilo nido Il nostro asilo nido Glückspilz si trova nei locali dell'ospedale e i dipendenti ricevono posti preferenziali\n- Abitare Diamo in affitto stanze per il personale nell'edificio dell'ospedale per una cifra compresa tra 300 e 800 franchi al mese\n- Regalo di benvenuto Alla partenza riceverete il biglietto annuale per gli impianti di risalita\n- Pranzo Il menù del pranzo con insalata, zuppa e dessert costa CHF 7,50\n- Festività Hai cinque settimane di ferie all'anno",
-        "en": "Description\nAt the High Mountain Clinic Davos, you treat patients from various disciplines, from cardiology to psychosomatics, both inpatient and outpatient. For each treatment, you have 20 minutes with the patient and 10 minutes for documentation and preparation. Most treatments take place in our therapy rooms, as our patients are largely independent.\n\nTasks\n- Versatile treatment You take on acute treatments for inpatient patients of all specialties, including performing complex physical decongestion therapies/lymphatic drainage\n- Individually and in groups You lead individual and group therapies, both inpatient and outpatient\n- Modern training You work with your patients in the weight room and on the D-Wall, a digital training system with real-time 3D movement analysis\n- Therapy outdoors With your patients, you also go outside, Nordic walking in summer, snowshoe hiking in winter\n- Plan independently You schedule appointments and therapies yourself and document on your own iPad\n- On weekend duty You also take over weekend shifts\n- Exchange in the team You work in the interdisciplinary team of Physical Therapy and regularly exchange professional knowledge\n\nRequirements\n- Well trained You have a completed degree in physiotherapy and are trained in manual lymphatic drainage; with a foreign degree with SRK recognition\n- Confident in German You communicate well orally and in writing with patients and the team\n- Independent and attentive You organize your daily therapy routine yourself and respond to your patients\n\nWe offer\n- Pension provision The clinic covers 60% of pension fund contributions, without coordination deduction\n- Daycare Our Lucky Devil's Daycare is located on the hospital grounds, and staff receive priority places\n- Living On the hospital grounds, we rent out staff rooms for 300 to 800 CHF per month\n- Welcome gift At the start, you receive the annual pass for the mountain railways\n- Lunch The lunch menu with salad, soup, and dessert costs CHF 7.50\n- Holidays You receive five weeks of vacation per year",
-        "de": "In der Hochgebirgsklinik Davos behandelst du Patientinnen und Patienten aus den unterschiedlichen Disziplinen, von Kardiologie bis Psychosomatik, stationär und ambulant. Für jede Behandlung bleiben dir 20 Minuten mit der Patientin oder dem Patienten und 10 Minuten für Dokumentation und Vorbereitung. Die meisten Behandlungen finden in unseren Therapieräumen statt, denn unsere Patientinnen und Patienten sind weitgehend selbstständig. | \n• Aufgaben: Vielseitig behandeln Du übernimmst Akutbehandlungen stationärer Patientinnen und Patienten aller Fachrichtungen inkl. Durchführung von komplexer physikalischer Entstauungstherapien/Lymphdrainagen Einzeln und in der Gruppe Du leitest Einzel- und Gruppentherapien, stationär und ambulant Modern trainieren Du arbeitest mit deinen Patientinnen und Patienten im Kraftraum und an der D-Wall, einem digitalen Trainingssystem mit 3D-Bewegungsanalyse in Echtzeit Draussen therapieren Mit deinen Patientinnen und Patienten gehst du auch nach draussen, im Sommer zum Nordic Walking, im Winter zum Schneeschuhwandern Eigenständig planen Du planst Termine und Therapien selbst und dokumentierst auf deinem eigenen iPad Am Wochenende im Einsatz Du übernimmst auch Wochenenddienste Im Team austauschen Du arbeitest im interdisziplinären Team der Physikalischen Therapie und tauschst dich regelmässig fachlich aus | \n• Anforderungen: Gut ausgebildet Du hast ein abgeschlossenes Studium in Physiotherapie und bist ausgebildet in manueller Lymphdrainage; bei einem ausländischen Abschluss mit SRK-Anerkennung Sicher auf Deutsch Du verständigst dich mündlich und schriftlich gut mit Patientinnen, Patienten und dem Team Selbstständig und zugewandt Du organisierst deinen Therapiealltag selbst und gehst auf deine Patientinnen und Patienten ein | \n• Wir bieten: Vorsorge Die Klinik übernimmt 60 % der Pensionskassenbeiträge, ohne Koordinationsabzug Kita Unsere Kita Glückspilz liegt auf dem Klinikareal, Mitarbeitende erhalten Vorzugsplätze Wohnen Auf dem Klinikareal vermieten wir Personalzimmer für 300 bis 800 Fr. im Monat Willkommensgeschenk Zum Start erhältst du die Jahreskarte für die Bergbahnen Mittag Das Mittagsmenü mit Salat, Suppe und Dessert kostet CHF 7.50 Ferien Du erhältst fünf Wochen Ferien im Jahr",
-        "fr": "Description\nÀ la High Mountain Clinic Davos, vous traitez des patients issus de diverses disciplines, de la cardiologie à la psychosomatique, en hospitalisation et en ambulatoire. Pour chaque traitement, vous disposez de 20 minutes avec le patient et de 10 minutes pour la documentation et la préparation. La plupart des traitements ont lieu dans nos salles de thérapie, car nos patients sont en grande partie indépendants.\n\nTâches\n- Traitement polyvalent Vous prenez en charge des traitements aigus pour les patients hospitalisés de toutes spécialités, notamment en réalisant des thérapies complexes de décongestion physique / drainage lymphatique\n- Individuellement et en groupe Vous dirigez des thérapies individuelles et de groupe, en hospitalisation et en ambulatoire\n- Entraînement moderne Vous travaillez avec vos patients en salle de musculation et sur le D-Wall, un système d'entraînement numérique avec analyse 3D des mouvements en temps réel\n- Thérapie en extérieur Vous sortez également avec vos patients, pour la marche nordique en été et les raquettes en hiver.\n- Planifiez de manière autonome Vous planifiez vous-même les rendez-vous et les thérapies et les documentez sur votre propre iPad\n- En service le week-end Vous assumez également des tâches le week-end\n- Échange au sein de l'équipe Vous travaillez au sein de l'équipe interdisciplinaire de kinésithérapie et échangez régulièrement des idées\n\nExigences\n- Bien formé Vous êtes titulaire d'un diplôme en physiothérapie et êtes formé au drainage lymphatique manuel ; pour un diplôme étranger avec reconnaissance SRK\n- Confiance en allemand Vous communiquez bien avec les patients et l'équipe verbalement et par écrit\n- Indépendant et accessible, vous organisez vous-même votre routine thérapeutique quotidienne et répondez à vos patients.\n\nNous proposons\n- Provision de retraite La clinique couvre 60 % des cotisations des fonds de pension, sans déduction de coordination\n- Garderie Notre Lucky Devil's Daycare est située sur le site de l'hôpital, et le personnel bénéficie d'une place prioritaire\n- Vivre Sur le terrain de l'hôpital, nous louons des chambres pour le personnel pour 300 à 800 CHF par mois\n- Cadeau de bienvenue Au départ, vous recevrez le billet annuel pour les remontées mécaniques\n- Déjeuner Le menu du déjeuner avec salade, soupe et dessert coûte 7,50 CHF\n- Jours fériés Vous bénéficiez de cinq semaines de vacances par an"
-      },
-      "location": "Davos",
-      "canton": "GR",
-      "url": "https://karriere.hochgebirgsklinik.ch/jobs/physiotherapeut-m-w-d-50/ef802fdb-7602-426c-90ad-122ac8472bac",
-      "source": "Hochgebirgsklinik Davos Dedicated Parser (Connectoor/Typesense)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:51:40.742Z",
-      "addressLocality": "Davos",
-      "postalCode": "7270",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Terapia",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Assistenza",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-10",
-      "postedDate": "2026-11-10",
-      "postingDateSource": "reported",
-      "applyUrl": "https://recruitingapp-2932.umantis.com/Vacancies/677/Application/CheckLogin/1?lang=ger",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Therapie",
-      "streetAddress": "Herman Burchard Strasse 1",
-      "pensumMin": 50,
-      "pensumMax": 50,
-      "pensum": "50%",
-      "contactPerson": "André Sutter",
-      "contactPhone": "4022",
-      "previousSlugs": [
-        "physiotherapeut-m-w-50-hochgebirgsklinik-davos-ch",
-        "physiotherapeut-m-w-d-50-hochgebirgsklinik-davos-ch",
-        "physiotherapeute-h-f-50-hochgebirgsklinik-davos-davos"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "physiotherapeut-m-w-50-hochgebirgsklinik-davos-ch",
-          "physiotherapeut-m-w-d-50-hochgebirgsklinik-davos-ch"
-        ],
-        "en": [
-          "physiotherapeut-m-w-50-hochgebirgsklinik-davos-ch",
-          "physiotherapeut-m-w-d-50-hochgebirgsklinik-davos-ch"
-        ],
-        "de": [
-          "physiotherapeut-m-w-d-50-hochgebirgsklinik-davos-ch"
-        ],
-        "fr": [
-          "physiotherapeut-m-w-50-hochgebirgsklinik-davos-ch",
-          "physiotherapeute-h-f-50-hochgebirgsklinik-davos-davos",
-          "physiotherapeut-m-w-d-50-hochgebirgsklinik-davos-ch"
-        ]
-      },
-      "firstSeenAt": "2026-11-10T09:14:56.968Z",
-      "salaryMin": 40800,
-      "salaryMax": 57000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 40800,
-          "maxValue": 57000,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "GR",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-08T21:51:40.742Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "hochgebirgsklinik-davos-ddbf419e1fb0",
-      "slug": "massaggiatore-medico-m-f-60-80-hochgebirgsklinik-davos-davos",
-      "slugByLocale": {
-        "it": "massaggiatore-medico-m-f-60-80-hochgebirgsklinik-davos-davos",
-        "en": "medical-masseur-m-f-60-80-hochgebirgsklinik-davos-davos",
-        "de": "medizinischer-masseur-m-w-60-80-hochgebirgsklinik-davos-ch",
-        "fr": "masseur-medical-h-f-60-80-hochgebirgsklinik-davos-davos"
-      },
-      "company": "Hochgebirgsklinik Davos",
-      "companyKey": "hochgebirgsklinik-davos",
-      "companyDomain": "hochgebirgsklinik.ch",
-      "title": "Medizinischer Masseur (m/w) 50%",
-      "titleByLocale": {
-        "it": "Massaggiatore medico (m/f) 60 - 80 %",
-        "en": "Medical masseur (m/f) 60 - 80 %",
-        "de": "Medizinischer Masseur (m/w) 50%",
-        "fr": "Masseur médical (h/f) 60 - 80 %"
-      },
-      "description": "Aufgaben: In der Physikalischen Therapie begleitest du unsere Reha-Patientinnen und -Patienten zurück in den Alltag, mit einem Schwerpunkt auf Lymphdrainage und Entstauungstherapie.\n• Behandeln: Du behandelst mit klassischer Massage und Lymphdrainage\n• Entstauen: Du führst komplexe Lymphdrainage und Entstauungstherapie durch\n• Schulen: Du leitest Patientenschulungen und bringst dich in Teamsitzungen ein\n• Dokumentieren: Du dokumentierst Befund, Verlauf und Therapieplanung und erfasst deine Leistungen\n• Anleiten: Du betreust Praktikantinnen und Praktikanten | Anforderungen:\n• Ausbildung: Du bist Medizinische Masseurin oder Medizinischer Masseur mit eidgenössischem Fachausweis oder SRK-Anerkennung\n• Lymphdrainage: Du hast eine Ausbildung in manueller Lymphdrainage\n• Sprache: Du sprichst gut Deutsch, Niveau B2\n• Arbeitsweise: Du arbeitest selbstständig und gehst auf die Bedürfnisse deiner Patientinnen und Patienten ein",
-      "descriptionByLocale": {
-        "it": "Compiti: Nella terapia fisica, accompagni i nostri pazienti di riabilitazione nella vita di tutti i giorni, con un focus su drenaggio linfatico e decongestion terapia.\n• Trattamenti: Siete trattati con massaggio classico, elettroterapia, drenaggio linfatico e bagni medici\n• Displacement: si esegue drenaggio linfatico complesso e la terapia dislocazione\n• Scuole: Conduci sessioni di formazione dei pazienti e ti impegni in riunioni di squadra\n• Documento: documenta i risultati, la pianificazione del corso e della terapia e registra le tue prestazioni\n• Istruzioni: Supporti gli stagisti | Requisiti:\n• Istruzione: Lei è una massaggiatrice medica o massaggiatore medico con un certificato federale o il riconoscimento SRC\n• drenaggio linfa: si dispone di formazione nel drenaggio linfa manuale\n• Lingua: Parli bene tedesco, livello B2\n• Metodo di lavoro: Lei lavora in modo indipendente e risponde alle esigenze dei suoi pazienti",
-        "en": "Tasks: In physical therapy, you accompany our rehab patients back into everyday life, with a focus on lymphatic drainage and decongestion therapy.\n• Treat: You are treated with classic massage, electrotherapy, lymphatic drainage and medical baths\n• Displacement: You perform complex lymphatic drainage and dislocation therapy\n• Schools: You lead patient training sessions and engage in team meetings\n• Document: You document your findings, course and therapy planning and record your performance\n• Instructions: You support interns | Requirements:\n• Education: You are a medical masseuse or medical masseur with a federal certificate or SRC recognition\n• Lymph drainage: You have training in manual lymph drainage\n• Language: You speak good German, level B2\n• Working method: You work independently and respond to the needs of your patients",
-        "de": "Aufgaben: In der Physikalischen Therapie begleitest du unsere Reha-Patientinnen und -Patienten zurück in den Alltag, mit einem Schwerpunkt auf Lymphdrainage und Entstauungstherapie.\n• Behandeln: Du behandelst mit klassischer Massage und Lymphdrainage\n• Entstauen: Du führst komplexe Lymphdrainage und Entstauungstherapie durch\n• Schulen: Du leitest Patientenschulungen und bringst dich in Teamsitzungen ein\n• Dokumentieren: Du dokumentierst Befund, Verlauf und Therapieplanung und erfasst deine Leistungen\n• Anleiten: Du betreust Praktikantinnen und Praktikanten | Anforderungen:\n• Ausbildung: Du bist Medizinische Masseurin oder Medizinischer Masseur mit eidgenössischem Fachausweis oder SRK-Anerkennung\n• Lymphdrainage: Du hast eine Ausbildung in manueller Lymphdrainage\n• Sprache: Du sprichst gut Deutsch, Niveau B2\n• Arbeitsweise: Du arbeitest selbstständig und gehst auf die Bedürfnisse deiner Patientinnen und Patienten ein",
-        "fr": "Tâches : En thérapie physique, vous accompagnez nos patients en désintox dans la vie quotidienne, en mettant l'accent sur le drainage lymphatique et la décongestion.\n• Traitement: Vous êtes traité avec massage classique, électrothérapie, drainage lymphatique et bains médicaux\n• Déplacement: Vous effectuez un drainage lymphatique complexe et un traitement de dislocation\n• Écoles: Vous dirigez des séances de formation des patients et participez à des réunions d'équipe\n• Document : Vous documentez vos constatations, vos cours et vos plans thérapeutiques et enregistrez votre rendement\n• Instructions : Vous soutenez les stagiaires.\n• Éducation : Vous êtes une masseuse médicale ou un masseur médical ayant un certificat fédéral ou une reconnaissance SRC\n• Drainage lymphatique: Vous avez une formation dans le drainage lymphatique manuel\n• Langue: Vous parlez bon allemand, niveau B2\n• Méthode de travail: Vous travaillez de manière indépendante et répondez aux besoins de vos patients"
-      },
-      "location": "Davos",
-      "canton": "GR",
-      "url": "https://karriere.hochgebirgsklinik.ch/jobs/medizinischer-masseur-m-w-50/ea6b1aaf-095a-43a5-a026-9d52c2889f09",
-      "source": "Hochgebirgsklinik Davos Dedicated Parser (Connectoor/Typesense)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:51:40.406Z",
-      "addressLocality": "Davos",
-      "postalCode": "7270",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Medicina",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Assistenza",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-05",
-      "postedDate": "2026-11-05",
-      "postingDateSource": "reported",
-      "applyUrl": "https://recruitingapp-2932.umantis.com/Vacancies/676/Application/CheckLogin/1?lang=ger",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Therapie",
-      "streetAddress": "Herman Burchard Strasse 1",
-      "pensumMin": 50,
-      "pensumMax": 50,
-      "pensum": "50%",
-      "contactPerson": "André Sutter",
-      "contactPhone": "4022",
-      "previousSlugs": [
-        "medizinischer-masseur-m-w-60-80-hochgebirgsklinik-davos-ch",
-        "medizinischer-masseur-m-w-50-hochgebirgsklinik-davos-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "medizinischer-masseur-m-w-60-80-hochgebirgsklinik-davos-ch",
-          "medizinischer-masseur-m-w-50-hochgebirgsklinik-davos-ch"
-        ],
-        "en": [
-          "medizinischer-masseur-m-w-60-80-hochgebirgsklinik-davos-ch",
-          "medizinischer-masseur-m-w-50-hochgebirgsklinik-davos-ch"
-        ],
-        "de": [
-          "medizinischer-masseur-m-w-50-hochgebirgsklinik-davos-ch"
-        ],
-        "fr": [
-          "medizinischer-masseur-m-w-60-80-hochgebirgsklinik-davos-ch",
-          "medizinischer-masseur-m-w-50-hochgebirgsklinik-davos-ch"
-        ]
-      },
-      "firstSeenAt": "2026-11-05T21:19:00.468Z",
-      "salaryMin": 65200,
-      "salaryMax": 91200,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 65200,
-          "maxValue": 91200,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "GR",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-03T21:51:40.406Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "hochgebirgsklinik-davos-455df865aaa1",
-      "slug": "assistenti-farmaceutici-drogatori-m-f-40-60-hochgebirgsklinik-davos-davos",
-      "slugByLocale": {
-        "it": "assistenti-farmaceutici-drogatori-m-f-40-60-hochgebirgsklinik-davos-davos",
-        "en": "pharmaceutical-assistants-drugists-m-f-40-60-hochgebirgsklinik-davos-davos",
-        "de": "pharma-assistenten-drogisten-w-m-40-60-hochgebirgsklinik-davos-ch",
-        "fr": "assistants-medicaments-pharmaceutiques-h-f-40-60-hochgebirgsklinik-davos-davos"
-      },
-      "company": "Hochgebirgsklinik Davos",
-      "companyKey": "hochgebirgsklinik-davos",
-      "companyDomain": "hochgebirgsklinik.ch",
-      "title": "Pharma-Assistenten / Drogisten (w/m) 40 - 60%",
-      "titleByLocale": {
-        "it": "Assistenti farmaceutici/drogatori (m/f) 40 - 60 %",
-        "en": "Pharmaceutical assistants/drugists (m/f) 40 - 60 %",
-        "de": "Pharma-Assistenten / Drogisten (w/m) 40 - 60%",
-        "fr": "Assistants/médicaments pharmaceutiques (h/f) 40 - 60 %"
-      },
-      "description": "Aufgaben:\n• Medikamenten- und Materialbewirtschaftung der Stationen\n• Bearbeiten der Bestellungen der Stationen, Führung der Lagerbestände, Ausführung von Bestellungen und Kontrolle der Bestände innerhalb der Apotheke\n• Überwachen und organisieren der klinikinternen Apotheke nach betriebswirtschaftlichen Grundsätzen\n• Durchführen von Preis- und Konditionsverhandlungen\n• Regelmässiges Überprüfen der Notfallkoffer\n• Rüsten der Medikamente für unsere stationären Patientinnen und Patienten | Anforderungen:\n• Abgeschlossene Berufsausbildung als Pharma-Assistent/in / Drogist/in\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n• Hohe Sozial- und Kommunikationskompetenz\n• Ausgeprägte Kundenorientierung sowie selbständige und zuverlässige Arbeitsweise\n• Belastbarkeit, Leistungsbereitschaft, Flexibilität und Teamfähigkeit\n• Gute PC-Anwenderkenntnisse",
-      "descriptionByLocale": {
-        "it": "Compiti:\n• Gestione medica e materiale delle stazioni\n• Elaborazione degli ordini delle stazioni, gestione delle scorte, esecuzione degli ordini e controllo delle scorte all'interno della farmacia\n• Monitorare e organizzare la farmacia interna clinica secondo i principi aziendali\n• Negoziati sui prezzi e sulle condizioni\n• Controllo regolare dei casi di emergenza\n• Attrezzatura per i nostri pazienti | Requisiti:\n• Formazione professionale completa come assistente farmaceutico / farmacista\n• Molto buona conoscenza del tedesco in parola e scrittura\n• Elevate competenze sociali e di comunicazione\n• Forte orientamento al cliente e metodi di lavoro indipendenti e affidabili\n• Resilienza, disponibilità a svolgere, flessibilità e lavoro di squadra\n• Buona conoscenza dell'utente del PC",
-        "en": "Tasks:\n• Medical and material management of stations\n• Processing the orders of the stations, management of the stocks, execution of orders and control of the stocks within the pharmacy\n• Monitor and organize the clinic-internal pharmacy according to business principles\n• Carrying out price and condition negotiations\n• Regular checking of emergency cases\n• Equipment for our inpatients | Requirements:\n• Completed vocational training as a pharmaceutical assistant / drugist\n• Very good knowledge of German in word and writing\n• High social and communication skills\n• Strong customer orientation as well as independent and reliable working methods\n• Resilience, willingness to perform, flexibility and teamwork\n• Good PC user knowledge",
-        "de": "Aufgaben:\n• Medikamenten- und Materialbewirtschaftung der Stationen\n• Bearbeiten der Bestellungen der Stationen, Führung der Lagerbestände, Ausführung von Bestellungen und Kontrolle der Bestände innerhalb der Apotheke\n• Überwachen und organisieren der klinikinternen Apotheke nach betriebswirtschaftlichen Grundsätzen\n• Durchführen von Preis- und Konditionsverhandlungen\n• Regelmässiges Überprüfen der Notfallkoffer\n• Rüsten der Medikamente für unsere stationären Patientinnen und Patienten | Anforderungen:\n• Abgeschlossene Berufsausbildung als Pharma-Assistent/in / Drogist/in\n• Sehr gute Deutschkenntnisse in Wort und Schrift\n• Hohe Sozial- und Kommunikationskompetenz\n• Ausgeprägte Kundenorientierung sowie selbständige und zuverlässige Arbeitsweise\n• Belastbarkeit, Leistungsbereitschaft, Flexibilität und Teamfähigkeit\n• Gute PC-Anwenderkenntnisse",
-        "fr": "Tâches :\n• Gestion médicale et matérielle des stations\n• Traitement des ordres des stations, gestion des stocks, exécution des ordres et contrôle des stocks dans la pharmacie\n• Surveiller et organiser la pharmacie interne-clinique selon les principes commerciaux\n• Négociations sur les prix et les conditions\n• Contrôle régulier des cas d'urgence\n• Équipement pour nos patients hospitalisés\n• Achevé la formation professionnelle comme assistant pharmaceutique / pharmacien\n• Très bonne connaissance de l'allemand en paroles et en écriture\n• Compétences sociales et de communication élevées\n• Une forte orientation client ainsi que des méthodes de travail indépendantes et fiables\n• Résilience, volonté de performance, flexibilité et travail d'équipe\n• Bonne connaissance des utilisateurs de PC"
-      },
-      "location": "Davos",
-      "canton": "GR",
-      "url": "https://karriere.hochgebirgsklinik.ch/jobs/pharma-assistenten-drogisten-w-m-40-60/498e2145-ab63-4d98-8103-3d5f4c636c82",
-      "source": "Hochgebirgsklinik Davos Dedicated Parser (Connectoor/Typesense)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:51:40.092Z",
-      "addressLocality": "Davos",
-      "postalCode": "7270",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Medicina",
-      "contract": "part-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Sanità / Assistenza",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-17",
-      "postedDate": "2026-11-17",
-      "postingDateSource": "reported",
-      "applyUrl": "https://recruitingapp-2932.umantis.com/Vacancies/680/Application/CheckLogin/1?lang=ger",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Ärztlicher/medizinischer Dienst",
-      "streetAddress": "Herman Burchard Strasse 1",
-      "pensumMin": 40,
-      "pensumMax": 60,
-      "pensum": "40 - 60%",
-      "contactPerson": "André Sutter",
-      "contactPhone": "4022",
-      "previousSlugs": [
-        "pharma-assistenten-drogisten-w-m-40-60-hochgebirgsklinik-davos-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "pharma-assistenten-drogisten-w-m-40-60-hochgebirgsklinik-davos-ch"
-        ],
-        "en": [
-          "pharma-assistenten-drogisten-w-m-40-60-hochgebirgsklinik-davos-ch"
-        ],
-        "fr": [
-          "pharma-assistenten-drogisten-w-m-40-60-hochgebirgsklinik-davos-ch"
-        ]
-      },
-      "firstSeenAt": "2026-11-17T09:14:27.400Z",
-      "salaryMin": 48900,
-      "salaryMax": 68400,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 48900,
-          "maxValue": 68400,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "GR",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-15T21:51:40.092Z",
-      "validThroughSource": "last-observed-window"
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-24T10:04:38.439Z"
     },
     {
       "id": "hochgebirgsklinik-davos-0126ef355dbd",
@@ -1318,16 +1321,16 @@
         ]
       },
       "firstSeenAt": "2026-11-05T21:19:01.007Z",
-      "salaryMin": 46000,
-      "salaryMax": 69600,
+      "salaryMin": 50400,
+      "salaryMax": 81600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 46000,
-          "maxValue": 69600,
+          "minValue": 50400,
+          "maxValue": 81600,
           "unitText": "YEAR"
         }
       },

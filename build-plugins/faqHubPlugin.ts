@@ -48,6 +48,7 @@ import {
   type SeoHeroImageOpts,
 } from './shared/seoHeroImage';
 import { buildLocaleAlternateBlock } from './shared/localeAlternateBlock';
+import { fiscalReviewLd, fiscalReviewLineHtml, isReviewedFaqEntry } from './shared/fiscalReview';
 import { endOfContentMultiplexHtml } from './lib/adSlotHtml';
 import { formatSourcesCheckedSentence, formatUpdatedSentence } from './shared/humanDate';
 import { faqEntryUpdatedAt } from '../services/contentDates';
@@ -102,7 +103,7 @@ const COPY: Record<FaqHubLocale, FaqHubCopy> = {
       `10 categorie, ${TOTAL_FAQ_COUNT} risposte, quattro lingue. Ogni risposta cita la fonte primaria (AFC, Fedlex, UFAS, SEM, Agenzia Entrate, INPS).`,
     tldrTitle: 'In sintesi',
     tldrParagraphs: [
-      `Questo hub raccoglie ${TOTAL_FAQ_COUNT} risposte alle domande più ricorrenti dei frontalieri italiani che lavorano in Ticino, con attenzione alla nuova legge 2024 (Accordo CH-IT del 23/12/2020 ratificato dalla Legge italiana 83/2023) e alle scadenze fiscali 2026.`,
+      `Questo hub raccoglie ${TOTAL_FAQ_COUNT} risposte alle domande più ricorrenti dei frontalieri italiani che lavorano in Ticino, con attenzione alle regole applicate dal 2024 (Accordo CH-IT del 23/12/2020 ratificato dalla Legge italiana 83/2023) e alle scadenze fiscali 2026.`,
       "Ogni risposta è lunga 80-180 parole, cita la norma applicabile (LAMal, LAVS, LPP, CO, LStrI, TUIR, dlgs 230/2021) e rinvia a fonti ufficiali Fedlex, AFC Ticino, UFAS, SEM, Agenzia Entrate, INPS. Il contenuto è aggiornato ai dati 2026 (aliquote, massimali, premi, minimi).",
     ],
     tocTitle: 'Categorie trattate',
@@ -131,7 +132,7 @@ const COPY: Record<FaqHubLocale, FaqHubCopy> = {
       `10 categories, ${TOTAL_FAQ_COUNT} answers, four languages. Every answer cites its primary source (AFC, Fedlex, UFAS, SEM, Agenzia Entrate, INPS).`,
     tldrTitle: 'In a nutshell',
     tldrParagraphs: [
-      `This hub gathers ${TOTAL_FAQ_COUNT} answers to the most recurrent questions of Italian cross-border workers employed in Ticino, with focus on the 2024 new law (CH-IT Agreement of 23/12/2020 ratified by Italian Law 83/2023) and the 2026 tax deadlines.`,
+      `This hub gathers ${TOTAL_FAQ_COUNT} answers to the most recurrent questions of Italian cross-border workers employed in Ticino, with focus on the rules applied since 2024 (CH-IT Agreement of 23/12/2020 ratified by Italian Law 83/2023) and the 2026 tax deadlines.`,
       "Every answer is 80-180 words long, cites the applicable statute (LAMal, LAVS, LPP, CO, FNA, TUIR, dlgs 230/2021) and links to official sources on Fedlex, AFC Ticino, UFAS, SEM, Agenzia Entrate and INPS. Content is updated to 2026 data (rates, ceilings, premiums, minima).",
     ],
     tocTitle: 'Covered categories',
@@ -158,7 +159,7 @@ const COPY: Record<FaqHubLocale, FaqHubCopy> = {
       `10 Kategorien, ${TOTAL_FAQ_COUNT} Antworten, vier Sprachen. Jede Antwort nennt die Primärquelle (AFC, Fedlex, BSV, SEM, Agenzia Entrate, INPS).`,
     tldrTitle: 'Kurz gefasst',
     tldrParagraphs: [
-      `Dieser Hub sammelt ${TOTAL_FAQ_COUNT} Antworten auf die häufigsten Fragen italienischer Grenzgänger im Tessin, mit Schwerpunkt auf dem neuen Gesetz 2024 (CH-IT-Abkommen vom 23.12.2020, ratifiziert durch das italienische Gesetz 83/2023) und den Steuerfristen 2026.`,
+      `Dieser Hub sammelt ${TOTAL_FAQ_COUNT} Antworten auf die häufigsten Fragen italienischer Grenzgänger im Tessin, mit Schwerpunkt auf den seit 2024 angewendeten Regeln (CH-IT-Abkommen vom 23.12.2020, ratifiziert durch das italienische Gesetz 83/2023) und den Steuerfristen 2026.`,
       'Jede Antwort umfasst 80-180 Wörter, nennt die anwendbare Norm (KVG, AHVG, BVG, OR, AIG, TUIR, GD 230/2021) und verweist auf offizielle Quellen (Fedlex, AFC Tessin, BSV, SEM, Agenzia Entrate, INPS). Inhalte entsprechen dem Stand 2026 (Sätze, Obergrenzen, Prämien, Mindestlöhne).',
     ],
     tocTitle: 'Behandelte Kategorien',
@@ -185,7 +186,7 @@ const COPY: Record<FaqHubLocale, FaqHubCopy> = {
       `10 catégories, ${TOTAL_FAQ_COUNT} réponses, quatre langues. Chaque réponse cite sa source primaire (AFC, Fedlex, OFAS, SEM, Agenzia Entrate, INPS).`,
     tldrTitle: 'En bref',
     tldrParagraphs: [
-      `Ce hub rassemble ${TOTAL_FAQ_COUNT} réponses aux questions les plus fréquentes des frontaliers italiens employés au Tessin, avec un focus sur la nouvelle loi 2024 (Accord CH-IT du 23/12/2020 ratifié par la loi italienne 83/2023) et les échéances fiscales 2026.`,
+      `Ce hub rassemble ${TOTAL_FAQ_COUNT} réponses aux questions les plus fréquentes des frontaliers italiens employés au Tessin, avec un focus sur les règles appliquées depuis 2024 (Accord CH-IT du 23/12/2020 ratifié par la loi italienne 83/2023) et les échéances fiscales 2026.`,
       "Chaque réponse compte 80-180 mots, cite la norme applicable (LAMal, LAVS, LPP, CO, LEI, TUIR, décret 230/2021) et renvoie aux sources officielles Fedlex, AFC Tessin, OFAS, SEM, Agenzia Entrate, INPS. Contenu à jour 2026 (taux, plafonds, primes, minima).",
     ],
     tocTitle: 'Catégories traitées',
@@ -1033,6 +1034,7 @@ function renderEntryPage(
       <div class="fh-entry-meta">
         <span class="fh-entry-topic">${esc(categoryLabel)}</span>
         <p class="fh-eyebrow">${renderDates(updatedAt, entry.sourcesCheckedAt, locale)}</p>
+        ${isReviewedFaqEntry(entry.id) ? fiscalReviewLineHtml(locale) : ''}
       </div>
     </header>
     ${renderSeoHeroImage(hero)}
@@ -1081,6 +1083,7 @@ function renderEntryPage(
     '@type': 'FAQPage',
     inLanguage: locale,
     url: canonicalUrl,
+    ...(isReviewedFaqEntry(entry.id) ? fiscalReviewLd(BASE_URL) : {}),
     mainEntity: [
       {
         '@type': 'Question',

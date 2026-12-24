@@ -1,7 +1,7 @@
 {
   "crawlerKey": "sonnweid",
-  "assembledAt": "2026-12-23T21:02:04.545Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:02:09.502Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "sonnweid-1c414d3bb8dd",
@@ -34,7 +34,7 @@
       "url": "https://www.sonnweid.ch/karriere/job/fachperson-gesundheit-oder-betreuung-efz/",
       "source": "Pflegezentrum Sonnweid Dedicated Parser (Custom HTML — WordPress)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:02:00.915Z",
+      "crawledAt": "2026-12-24T10:02:06.263Z",
       "addressLocality": "Wetzikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -81,7 +81,7 @@
         ]
       },
       "firstSeenAt": "2026-05-19T15:19:24.514Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -89,14 +89,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:02:00.915Z",
+      "validThrough": "2027-01-23T10:02:06.263Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -131,7 +131,7 @@
       "url": "https://www.sonnweid.ch/karriere/job/fachperson-gesundheit-fuer-die-oase/",
       "source": "Pflegezentrum Sonnweid Dedicated Parser (Custom HTML — WordPress)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:02:00.357Z",
+      "crawledAt": "2026-12-24T10:02:05.603Z",
       "addressLocality": "Wetzikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -176,7 +176,7 @@
         ]
       },
       "firstSeenAt": "2026-05-22T13:00:38.068Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -184,14 +184,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:02:00.357Z",
+      "validThrough": "2027-01-23T10:02:05.603Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -226,7 +226,7 @@
       "url": "https://www.sonnweid.ch/karriere/job/dipl-pflegefachperson-hf/",
       "source": "Pflegezentrum Sonnweid Dedicated Parser (Custom HTML — WordPress)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:59.829Z",
+      "crawledAt": "2026-12-24T10:02:05.072Z",
       "addressLocality": "Wetzikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -264,7 +264,7 @@
         ]
       },
       "firstSeenAt": "2026-05-19T15:19:25.130Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -272,14 +272,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:01:59.829Z",
+      "validThrough": "2027-01-23T10:02:05.072Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -314,7 +314,7 @@
       "url": "https://www.sonnweid.ch/karriere/job/pflegefachperson-hf-als-stellvertretende-stationsleitung/",
       "source": "Pflegezentrum Sonnweid Dedicated Parser (Custom HTML — WordPress)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:01:59.277Z",
+      "crawledAt": "2026-12-24T10:02:04.589Z",
       "addressLocality": "Wetzikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -350,22 +350,22 @@
         ]
       },
       "firstSeenAt": "2026-12-07T21:16:23.595Z",
-      "salaryMin": 124000,
-      "salaryMax": 173000,
+      "salaryMin": 90500,
+      "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 124000,
-          "maxValue": 173000,
+          "minValue": 90500,
+          "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Wetzikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T21:01:59.277Z",
+      "validThrough": "2027-03-08T10:02:04.589Z",
       "validThroughSource": "last-observed-window"
     }
   ]

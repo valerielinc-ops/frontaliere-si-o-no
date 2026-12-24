@@ -1,7 +1,7 @@
 {
   "crawlerKey": "bachem",
-  "assembledAt": "2026-12-23T21:16:40.313Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T09:55:54.141Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "bachem-3d459e59a118",
@@ -35,7 +35,7 @@
       "url": "https://careers.bachem.com/job/Stein-AG-Senior-Process-Specialist-Manufacturing-&-Process-Technology-Sisslerfeld-Site-Development-%28a%29-100-AG-4332/1447517733/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:29.111Z",
+      "crawledAt": "2026-12-24T09:55:43.015Z",
       "addressLocality": "Stein AG",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -67,7 +67,7 @@
       },
       "firstSeenAt": "2026-10-15T09:27:53.567Z",
       "salaryMin": 99500,
-      "salaryMax": 169500,
+      "salaryMax": 172000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -75,13 +75,13 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 99500,
-          "maxValue": 169500,
+          "maxValue": 172000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Stein AG",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T21:16:29.111Z",
+      "validThrough": "2027-02-10T09:55:43.015Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -116,7 +116,7 @@
       "url": "https://careers.bachem.com/job/Stein-AG-PI-Server-Data-Historian-Engineer-Sisslerfeld-Site-Development-%28a%29-100-AG-4332/1402184733/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:28.735Z",
+      "crawledAt": "2026-12-24T09:55:42.690Z",
       "addressLocality": "Stein AG",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -161,22 +161,22 @@
         ]
       },
       "firstSeenAt": "2026-06-09T12:22:47.371Z",
-      "salaryMin": 64500,
-      "salaryMax": 110000,
+      "salaryMin": 77500,
+      "salaryMax": 133500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 64500,
-          "maxValue": 110000,
+          "minValue": 77500,
+          "maxValue": 133500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Stein AG",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:16:28.735Z",
+      "validThrough": "2027-01-23T09:55:42.690Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -211,7 +211,7 @@
       "url": "https://careers.bachem.com/job/Stein-AG-Schichtmeister-Sisslerfeld-Site-Development-%28a%29-100-AG-4332/1468305933/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:28.384Z",
+      "crawledAt": "2026-12-24T09:55:42.364Z",
       "addressLocality": "Stein AG",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -245,22 +245,22 @@
         ]
       },
       "firstSeenAt": "2026-12-21T21:21:57.358Z",
-      "salaryMin": 64500,
-      "salaryMax": 110000,
+      "salaryMin": 77500,
+      "salaryMax": 133500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 64500,
-          "maxValue": 110000,
+          "minValue": 77500,
+          "maxValue": 133500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Stein AG",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T21:16:28.384Z",
+      "validThrough": "2027-03-21T09:55:42.364Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -294,7 +294,7 @@
       "url": "https://careers.bachem.com/job/Stein-AG-Head-Facility-Management-and-Site-Services-Sisslerfeld-Site-Development-%28a%29-100-AG-4332/1399950233/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:28.032Z",
+      "crawledAt": "2026-12-24T09:55:42.042Z",
       "addressLocality": "Stein AG",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -333,22 +333,22 @@
         ]
       },
       "firstSeenAt": "2026-07-30T22:33:33.054Z",
-      "salaryMin": 99500,
-      "salaryMax": 151000,
+      "salaryMin": 122000,
+      "salaryMax": 179000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99500,
-          "maxValue": 151000,
+          "minValue": 122000,
+          "maxValue": 179000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Stein AG",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T21:16:28.032Z",
+      "validThrough": "2027-01-24T09:55:42.042Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -383,7 +383,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Storage-Technician-Technical-%28a%29-100-BL-4416/1467640533/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:27.674Z",
+      "crawledAt": "2026-12-24T09:55:30.891Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -411,16 +411,16 @@
         ]
       },
       "firstSeenAt": "2026-12-18T23:11:54.688Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
@@ -437,7 +437,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-18T21:16:27.674Z",
+      "validThrough": "2027-03-18T09:55:30.891Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -472,7 +472,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Dispensing-&-Sampling-Expert-%28a%29-80-100-BL-4416/1466355133/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:27.313Z",
+      "crawledAt": "2026-12-24T09:55:36.656Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -503,16 +503,16 @@
         ]
       },
       "firstSeenAt": "2026-12-15T21:57:59.876Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
@@ -529,7 +529,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T21:16:27.313Z",
+      "validThrough": "2027-03-15T09:55:36.656Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -564,7 +564,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Plant-Engineering-Specialist-BL-4416/1461403033/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:26.977Z",
+      "crawledAt": "2026-12-24T09:55:41.388Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -595,16 +595,16 @@
         ]
       },
       "firstSeenAt": "2026-11-27T21:50:46.510Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
@@ -621,7 +621,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-25T21:16:26.977Z",
+      "validThrough": "2027-02-25T09:55:41.388Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -656,7 +656,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Plant-Engineering-Specialist-%28a%29%2C-%28100%29-BL-4416/1461393833/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:26.633Z",
+      "crawledAt": "2026-12-24T09:55:41.027Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -692,16 +692,16 @@
         ]
       },
       "firstSeenAt": "2026-11-27T21:50:41.965Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
@@ -718,7 +718,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-25T21:16:26.633Z",
+      "validThrough": "2027-02-25T09:55:41.027Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -753,7 +753,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Lehrstelle-als-KauffrauKaufmann-%28Branche-Dienstleistung-&-Administration%29%2C-%28a%29-BL-4416/1419046733/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:26.292Z",
+      "crawledAt": "2026-12-24T09:55:41.705Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -813,7 +813,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:16:26.292Z",
+      "validThrough": "2027-01-23T09:55:41.705Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -848,7 +848,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Production-Support-%28a%29-BL-4416/1447234533/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:25.934Z",
+      "crawledAt": "2026-12-24T09:55:29.876Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -879,16 +879,16 @@
         ]
       },
       "firstSeenAt": "2026-10-14T09:42:56.967Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
@@ -905,7 +905,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:16:25.934Z",
+      "validThrough": "2027-01-23T09:55:29.876Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -940,7 +940,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Senior-Process-Specialist-MPT-%28a%29-100-BL-4416/1465821533/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:25.586Z",
+      "crawledAt": "2026-12-24T09:55:29.536Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -960,16 +960,16 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-12-15T21:58:00.236Z",
-      "salaryMin": 99500,
-      "salaryMax": 151000,
+      "salaryMin": 122000,
+      "salaryMax": 179000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99500,
-          "maxValue": 151000,
+          "minValue": 122000,
+          "maxValue": 179000,
           "unitText": "YEAR"
         }
       },
@@ -986,7 +986,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-14T21:16:25.586Z",
+      "validThrough": "2027-03-14T09:55:29.536Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1021,7 +1021,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Plant-Engineer-%28a%29%2C-%2880-100%29-BL-4416/1461035833/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:25.244Z",
+      "crawledAt": "2026-12-24T09:55:40.668Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1041,16 +1041,16 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-11-26T21:32:33.162Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
@@ -1067,7 +1067,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-24T21:16:25.244Z",
+      "validThrough": "2027-02-24T09:55:40.668Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1102,7 +1102,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Lab-Support-QC-Sampling-&-Environmental-Monitoring-%28GMP%29-%28a%29-100-BL-4416/1414785333/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:24.886Z",
+      "crawledAt": "2026-12-24T09:55:38.661Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1136,16 +1136,16 @@
         ]
       },
       "firstSeenAt": "2026-07-14T12:24:02.657Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
@@ -1162,7 +1162,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:16:24.886Z",
+      "validThrough": "2027-01-23T09:55:38.661Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1196,7 +1196,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Plant-Engineering-Specialist-Infrastructure-Reinwassersysteme-%28a%29-%2880-100%29-BL-4416/1462973433/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:24.519Z",
+      "crawledAt": "2026-12-24T09:55:39.662Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1228,16 +1228,16 @@
         ]
       },
       "firstSeenAt": "2026-12-15T21:57:59.170Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
@@ -1254,7 +1254,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T21:16:24.519Z",
+      "validThrough": "2027-03-03T09:55:39.662Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1288,7 +1288,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Construction-Management-Lead-%28a%29%2C-100-BL-4416/1398896633/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:24.161Z",
+      "crawledAt": "2026-12-24T09:55:39.312Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1325,16 +1325,16 @@
         ]
       },
       "firstSeenAt": "2026-05-29T22:11:27.435Z",
-      "salaryMin": 99500,
-      "salaryMax": 151000,
+      "salaryMin": 122000,
+      "salaryMax": 179000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99500,
-          "maxValue": 151000,
+          "minValue": 122000,
+          "maxValue": 179000,
           "unitText": "YEAR"
         }
       },
@@ -1351,7 +1351,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:16:24.161Z",
+      "validThrough": "2027-01-23T09:55:39.312Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1386,7 +1386,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Plant-Engineering-Specialist-Infrastructure-W%C3%A4rmeversorgungs-und-Energiesysteme-%28a%29-%2880-100%29-BL-4416/1462862833/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:23.787Z",
+      "crawledAt": "2026-12-24T09:55:30.567Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1448,16 +1448,16 @@
         ]
       },
       "firstSeenAt": "2026-12-03T09:24:36.168Z",
-      "salaryMin": 64500,
-      "salaryMax": 110000,
+      "salaryMin": 77500,
+      "salaryMax": 133500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 64500,
-          "maxValue": 110000,
+          "minValue": 77500,
+          "maxValue": 133500,
           "unitText": "YEAR"
         }
       },
@@ -1474,7 +1474,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T21:16:23.787Z",
+      "validThrough": "2027-03-03T09:55:30.567Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1509,7 +1509,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Supply-Chain-Application-Manager-SAP-Ariba-%28a%29%2C-80-100-BL-4416/1456829033/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:23.432Z",
+      "crawledAt": "2026-12-24T09:55:31.900Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1540,16 +1540,16 @@
         ]
       },
       "firstSeenAt": "2026-11-17T08:25:48.350Z",
-      "salaryMin": 99500,
-      "salaryMax": 151000,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99500,
-          "maxValue": 151000,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
@@ -1566,7 +1566,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-10T21:16:23.432Z",
+      "validThrough": "2027-02-10T09:55:31.900Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1601,7 +1601,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Automation-Engineer-MSRE-%28a%29%2C-%28100%29-BL-4416/1459311333/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:23.041Z",
+      "crawledAt": "2026-12-24T09:55:32.929Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1621,16 +1621,16 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-11-20T21:48:44.440Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
@@ -1647,7 +1647,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-18T21:16:23.041Z",
+      "validThrough": "2027-02-18T09:55:32.929Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1682,7 +1682,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Plant-Engineering-Specialist-Bereich-Reinr%C3%A4ume-und-Lyophilisatoren-%28a%29%2C-100-BL-4416/1464327433/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:22.685Z",
+      "crawledAt": "2026-12-24T09:55:35.616Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1718,16 +1718,16 @@
         ]
       },
       "firstSeenAt": "2026-12-08T21:39:55.921Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
@@ -1744,7 +1744,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-08T21:16:22.685Z",
+      "validThrough": "2027-03-08T09:55:35.616Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1779,7 +1779,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Nutzervertretung-User-Support-Neubauprojekt-Lyophilisation-%28a%29%2C-100-BL-4416/1468190533/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:22.331Z",
+      "crawledAt": "2026-12-24T09:55:33.947Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1813,16 +1813,16 @@
         ]
       },
       "firstSeenAt": "2026-12-21T21:21:55.873Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
@@ -1839,7 +1839,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-21T21:16:22.331Z",
+      "validThrough": "2027-03-21T09:55:33.947Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1874,7 +1874,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Plant-Engineering-Specialist-Infrastructure-L%C3%BCftungs-%2C-Klima-und-Entfeuchtungssyste-%28a%29-%2880-100%29-BL-4416/1462857733/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:21.987Z",
+      "crawledAt": "2026-12-24T09:55:36.310Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -1914,16 +1914,16 @@
         ]
       },
       "firstSeenAt": "2026-12-15T21:57:58.205Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
@@ -1940,7 +1940,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T21:16:21.987Z",
+      "validThrough": "2027-03-03T09:55:36.310Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1974,7 +1974,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-HR-Assistant-%28a%29%2C-100-befristet-12-Monate-ab-sofort-BL-4416/1467460533/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:21.599Z",
+      "crawledAt": "2026-12-24T09:55:31.537Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2010,16 +2010,16 @@
         ]
       },
       "firstSeenAt": "2026-12-17T21:12:49.534Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 62500,
+      "salaryMax": 93500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 62500,
+          "maxValue": 93500,
           "unitText": "YEAR"
         }
       },
@@ -2036,7 +2036,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-17T21:16:21.599Z",
+      "validThrough": "2027-03-17T09:55:31.537Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2070,7 +2070,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Lehrstelle-als-Laborantin-Laborant-EFZ-Fachrichtung-Chemie-mit-Schwerpunkt-Synthese-oder-Analytik-BL-4416/1419038933/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:21.269Z",
+      "crawledAt": "2026-12-24T09:55:34.271Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2130,7 +2130,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:16:21.269Z",
+      "validThrough": "2027-01-23T09:55:34.271Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2165,7 +2165,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-CMT-Leader-%28a%29%2C-100-BL-4416/1462861333/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:20.933Z",
+      "crawledAt": "2026-12-24T09:55:38.992Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2196,16 +2196,16 @@
         ]
       },
       "firstSeenAt": "2026-12-03T09:24:37.365Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
@@ -2222,7 +2222,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T21:16:20.933Z",
+      "validThrough": "2027-03-03T09:55:38.992Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2257,7 +2257,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Head-Nutzervertreter-Manufacturing-%28CAPEX-Oligonucleotides%29-%28a%29-80-100-BL-4416/1451786933/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:20.585Z",
+      "crawledAt": "2026-12-24T09:55:34.616Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2300,16 +2300,16 @@
         "head-nutzervertreter-manufacturing-capex-oligonucleotides-a-80-100-bachem-bubendorf"
       ],
       "firstSeenAt": "2026-10-28T09:27:22.666Z",
-      "salaryMin": 99500,
-      "salaryMax": 151000,
+      "salaryMin": 122000,
+      "salaryMax": 179000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99500,
-          "maxValue": 151000,
+          "minValue": 122000,
+          "maxValue": 179000,
           "unitText": "YEAR"
         }
       },
@@ -2326,7 +2326,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-25T21:16:20.585Z",
+      "validThrough": "2027-01-25T09:55:34.616Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2361,7 +2361,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Schnuppertag-Laborantin-Fachrichtung-Chemie-%28a%29-BL-4416/1419532933/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:20.213Z",
+      "crawledAt": "2026-12-24T09:55:37.328Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2421,7 +2421,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:16:20.213Z",
+      "validThrough": "2027-01-23T09:55:37.328Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2456,7 +2456,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Scientist-QC-%28a%29%2C-100-BL-4416/1464494133/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:19.867Z",
+      "crawledAt": "2026-12-24T09:55:40.320Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2487,16 +2487,16 @@
         ]
       },
       "firstSeenAt": "2026-12-15T21:57:47.993Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
@@ -2513,7 +2513,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-09T21:16:19.867Z",
+      "validThrough": "2027-03-09T09:55:40.320Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2548,7 +2548,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Lehrstelle-als-Chemie-und-Pharmatechnologe-in-mit-dem-Schwerpunkt-Chemietechnologie-%28a%29-BL-4416/1419045933/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:19.524Z",
+      "crawledAt": "2026-12-24T09:55:34.944Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2608,7 +2608,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:16:19.524Z",
+      "validThrough": "2027-01-23T09:55:34.944Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2637,12 +2637,13 @@
         "de": "Um unser kontinuierliches organisches Wachstum voranzutreiben, suchen wir ständig nach hochqualifizierten Fachkräften. Zur Verstärkung unseres Teams in der Abteilung Engineering suchen wir eine/n engagierte/n Plant Engineering Specialist Infrastructure Prozessgas- und Druckluftsysteme (a) (80 – 100%)\n\nIhre Aufgaben:\n\n• Übernahme der Systemowner- und Betreiberverantwortung für Prozessgas- und Druckluftsysteme über den gesamten Lebenszyklus\n\n• Sicherstellung eines sicheren, zuverlässigen, wirtschaftlichen und GMP-konformen Anlagenbetriebs\n\n• Planung und Steuerung des Lifecycle-Managements inklusive Erneuerungs-, Investitions- und Massnahmenplanung\n\n• Definition und Überwachung von Wartungs-, Inspektions- und Instandhaltungsstrategien zur Sicherstellung der Anlagenverfügbarkeit\n\n• Analyse, Priorisierung und Behebung von Störungen sowie Koordination von Ursachenanalysen und Wiederinbetriebnahmen\n\n• Planung, Engineering und Umsetzung von CAPEX- und OPEX-Projekten sowie technische Vertretung der Betreiberanforderungen\n\n• Mitarbeit bei Spezifikationen, Risikoanalysen, Design Reviews, Inbetriebnahmen, Qualifizierungen und Anlagenübergaben\n\n• Technische Betreuung und Optimierung von Stickstoff-, Wasserstoff-, Helium-, Druckluft- und Atemluftsystemen\n\n• Überwachung relevanter Betriebs- und Qualitätsparameter sowie Einleitung von Verbesserungsmassnahmen hinsichtlich Sicherheit, Qualität, Effizienz und Verfügbarkeit\n\n• Fachliche Koordination von internen Mitarbeitenden, externen Servicepartnern und Lieferanten sowie Sicherstellung einer vollständigen technischen Dokumentation und regulatorischen Compliance\n\n• Bereitschaft zum Pikettdienst\n\nIhr Profil:\n\n• Bachelor- oder Masterabschluss in Verfahrenstechnik, Maschinenbau, Energie-, Versorgungs- oder Pharmatechnik; alternativ höhere technische Ausbildung mit entsprechender Praxiserfahrung\n\n• 5 bis 7 Jahre Berufserfahrung in der technischen Infrastruktur, Prozessversorgung oder in einem regulierten Industrieumfeld (z. B. Pharma, Chemie oder Biotechnologie)\n\n• Fundierte Kenntnisse im Betrieb, in der Instandhaltung und im Lifecycle-Management technischer Anlagen und Systeme\n\n• Erfahrung in der Planung und Umsetzung technischer Projekte sowie in der Analyse und Behebung von Betriebsstörungen\n\n• Gute Kenntnisse der GMP-Anforderungen sowie relevanter technischer und regulatorischer Standards\n\n• Erfahrung in der Erstellung und Pflege technischer sowie GMP-konformer Dokumentationen\n\n• Sicherer Umgang mit MS Office (Word, Excel, PowerPoint) sowie idealerweise MS Project und technischen Datenbanksystemen\n\n• Deutsch: fliessend; Englisch: fliessend\n\n• Ausgeprägte Kommunikations- und Koordinationsfähigkeiten sowie Erfahrung in der interdisziplinären Zusammenarbeit\n\n• Selbstständige, strukturierte und verantwortungsbewusste Arbeitsweise mit einem souveränen Auftreten und Durchsetzungsvermögen\n\nUnser Angebot:\n\n• Ein dynamisches und stark wachsendes Arbeitsumfeld mit internen Weiterentwicklungs- und Weiterbildungsmöglichkeiten\n\n• Eine ausgewogene Work-Life-Balance. Daher bieten wir eine flexible Arbeitszeitgestaltung mit Möglichkeit für Home-Office und Option zum Bezug zusätzlicher Ferientage mit reduziertem Arbeitspensum\n\n• Zusätzliche freie Tage (Brückentage), welche jeweils im Herbst durch die Bachem festgelegt werden\n\n• Firmeninterne KITA und Personalrestaurant auf dem Bachem Campus Bubendorf\n\n• 60%-ige Übernahme der Pensionskassenbeiträge durch Bachem sowie Möglichkeit für überobligatorische Vorsorge mit unserem Wahlsparplan\n\n• Zugang zu Vorteilsplattformen mit Rabatten bei externen Partnern\n\n• Vielfältige kostenlose Sportaktivitäten auf dem Bachem Campus\n\nMöchten Sie gemeinsam mit uns Innovationen vorantreiben?\n\nHaben wir Ihr Interesse geweckt? Dann freuen wir uns auf Ihre vollständigen Bewerbungsunterlagen über unser Bewerbungsportal.\n\nErfahren Sie mehr über die Bachem Gruppe und lassen Sie sich von unserem inspirierenden Arbeitsumfeld an unserem Standort in Bubendorf begeistern!",
         "fr": "Afin de stimuler notre croissance organique continue, nous recherchons constamment des professionnels hautement qualifiés. Pour renforcer notre équipe dans le département de l'ingénierie, nous recherchons un spécialiste de l'ingénierie des installations spécialisé Infrastructure process gaz et systèmes d'air comprimé (a) (80 – 100%)\n\nLeurs tâches:\n\n• Responsabilité du propriétaire et de l'exploitant du système de traitement du gaz et de l'air comprimé pendant tout le cycle de vie\n\n• Assurer des installations sûres, fiables, économiques et conformes aux BPF\n\n• Planification et gestion de la gestion du cycle de vie, y compris le renouvellement, l'investissement et la planification d'action\n\n• Définition et surveillance des stratégies d'entretien, d'inspection et d'entretien pour assurer la disponibilité des installations\n\n• Analyse, hiérarchisation et résolution des perturbations et coordination de l'analyse et de la remise en service des causes profondes\n\n• Planification, ingénierie et mise en œuvre des projets CAPEX et OPEX ainsi que représentation technique des exigences des opérateurs\n\n• Coopération dans les spécifications, les analyses de risques, les examens de conception, la mise en service, les qualifications et les transferts d'usines\n\n• Support technique et optimisation des systèmes d'azote, d'hydrogène, d'hélium, d'air comprimé et d'air respirable\n\n• Suivi des paramètres opérationnels et qualitatifs pertinents et amélioration de la sécurité, de la qualité, de l'efficacité et de la disponibilité\n\n• Coordination professionnelle des employés internes, des partenaires de services externes et des fournisseurs ainsi que d'assurer la documentation technique complète et la conformité réglementaire\n\n• Préparation au picetting\n\nVotre profil:\n\n• Baccalauréat ou maîtrise en génie des procédés, génie mécanique, énergie, approvisionnement ou génie pharmaceutique; alternativement une formation technique supérieure avec une expérience pratique appropriée\n\n• 5 à 7 ans d'expérience professionnelle dans l'infrastructure technique, l'approvisionnement en procédés ou dans un environnement industriel réglementé (p. ex. produits pharmaceutiques, chimiques ou biotechnologies)\n\n• Connaissance approfondie de l'exploitation, de la maintenance et de la gestion du cycle de vie des installations et systèmes techniques\n\n• Expérience dans la planification et la mise en œuvre de projets techniques ainsi que dans l'analyse et la correction des perturbations opérationnelles\n\n• Bonne connaissance des exigences des BPF et des normes techniques et réglementaires pertinentes\n\n• Expérience dans la préparation et la tenue de documents techniques et conformes aux BPF\n\n• Gestion sécurisée des systèmes MS Office (Word, Excel, PowerPoint) et idéalement MS Project et des bases de données techniques\n\n• en allemand: enfoiré; anglais: couramment\n\n• Compétences solides en matière de communication et de coordination et expérience en matière de coopération interdisciplinaire\n\n• Méthodes de travail indépendantes, structurées et responsables ayant une apparence souveraine et une assurance\n\nNotre offre :\n\n• Un environnement de travail dynamique et en croissance rapide avec développement interne et possibilités de formation continue\n\n• Un équilibre entre le travail et la vie personnelle. Par conséquent, nous offrons un arrangement de temps de travail flexible avec la possibilité de bureau à domicile et la possibilité d'acheter des vacances supplémentaires avec une charge de travail réduite\n\n• Jours gratuits supplémentaires (jours de pont), qui sont fixés en automne par le Bachem\n\n• KITA interne et restaurant du personnel sur le campus Bachem Bubendorf\n\n• Prise en charge de 60% des cotisations des caisses de retraite par Bachem ainsi que possibilité de provision sur-obligatoire avec notre plan d'épargne électorale\n\n• Accès à des plates-formes avantageuses avec des réductions de partenaires externes\n\n• Diverses activités sportives gratuites sur le campus de Bachem\n\nVoulez-vous stimuler l'innovation avec nous ?\n\nAvons-nous suscité votre intérêt ? Ensuite, nous attendons avec impatience vos documents de candidature complets via notre portail d'applications.\n\nEn savoir plus sur le groupe Bachem et être inspiré par notre environnement de travail inspirant à notre emplacement à Bubendorf!"
       },
+      "needsRetranslation": false,
       "location": "Bubendorf",
       "canton": "BL",
       "url": "https://careers.bachem.com/job/Bubendorf-Plant-Engineering-Specialist-Infrastructure-Prozessgas-und-Druckluftsysteme-%28a%29-%2880-100%29-BL-4416/1462977933/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:19.178Z",
+      "crawledAt": "2026-12-24T09:55:30.216Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2680,16 +2681,16 @@
         ]
       },
       "firstSeenAt": "2026-12-15T21:57:58.842Z",
-      "salaryMin": 64500,
-      "salaryMax": 110000,
+      "salaryMin": 77500,
+      "salaryMax": 133500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 64500,
-          "maxValue": 110000,
+          "minValue": 77500,
+          "maxValue": 133500,
           "unitText": "YEAR"
         }
       },
@@ -2706,7 +2707,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T21:16:19.178Z",
+      "validThrough": "2027-03-03T09:55:30.216Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2741,7 +2742,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Schnuppertag-Chemie-und-Pharmatechnologe-login-%28a%29-BL-4416/1419530733/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:18.844Z",
+      "crawledAt": "2026-12-24T09:55:39.996Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2801,7 +2802,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:16:18.844Z",
+      "validThrough": "2027-01-23T09:55:39.996Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2836,7 +2837,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Scientific-Writer-QC-%28a%29-100-BL-4416/1449439533/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:18.508Z",
+      "crawledAt": "2026-12-24T09:55:31.210Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2867,16 +2868,16 @@
         ]
       },
       "firstSeenAt": "2026-10-20T21:26:58.457Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
@@ -2893,7 +2894,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:16:18.508Z",
+      "validThrough": "2027-01-23T09:55:31.210Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2927,7 +2928,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Director-Project-Large-CAPEX-%28a%29-100-BL-4416/1388636633/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:18.173Z",
+      "crawledAt": "2026-12-24T09:55:37.656Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -2968,16 +2969,16 @@
         "director-project-large-capex-a-100-bachem-bubendorf"
       ],
       "firstSeenAt": "2026-05-19T19:53:25.529Z",
-      "salaryMin": 99500,
-      "salaryMax": 151000,
+      "salaryMin": 122000,
+      "salaryMax": 179000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99500,
-          "maxValue": 151000,
+          "minValue": 122000,
+          "maxValue": 179000,
           "unitText": "YEAR"
         }
       },
@@ -2994,7 +2995,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:16:18.173Z",
+      "validThrough": "2027-01-23T09:55:37.656Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3028,7 +3029,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Chemie-&-Pharmatechnologe-im-Schichtbetrieb-Chromatographie-%28a%29-100-%28PMC-III%29-BL-4416/1462034633/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:17.811Z",
+      "crawledAt": "2026-12-24T09:55:35.276Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3056,16 +3057,16 @@
         ]
       },
       "firstSeenAt": "2026-05-19T19:53:44.522Z",
-      "salaryMin": 62000,
-      "salaryMax": 94000,
+      "salaryMin": 62500,
+      "salaryMax": 93500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 62000,
-          "maxValue": 94000,
+          "minValue": 62500,
+          "maxValue": 93500,
           "unitText": "YEAR"
         }
       },
@@ -3082,7 +3083,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-01T21:16:17.811Z",
+      "validThrough": "2027-03-01T09:55:35.276Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3117,7 +3118,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-%28Senior%29-Project-Manager-Engineering-%28a%29%2C-%28100%29-BL-4416/1455094033/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:17.472Z",
+      "crawledAt": "2026-12-24T09:55:35.977Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3137,16 +3138,16 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-11-06T21:47:05.724Z",
-      "salaryMin": 99500,
-      "salaryMax": 151000,
+      "salaryMin": 122000,
+      "salaryMax": 179000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99500,
-          "maxValue": 151000,
+          "minValue": 122000,
+          "maxValue": 179000,
           "unitText": "YEAR"
         }
       },
@@ -3163,7 +3164,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-04T21:16:17.472Z",
+      "validThrough": "2027-02-04T09:55:35.977Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3198,7 +3199,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Associate-Scientist-%28QC-Sample-Management%29-100-%28a%29-BL-4416/1411677133/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:17.128Z",
+      "crawledAt": "2026-12-24T09:55:32.602Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3232,16 +3233,16 @@
         ]
       },
       "firstSeenAt": "2026-05-19T19:53:53.011Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
@@ -3258,7 +3259,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:16:17.128Z",
+      "validThrough": "2027-01-23T09:55:32.602Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3293,7 +3294,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Cluster-Specialist-%28a%29%2C-100-BL-4416/1440644233/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:16.755Z",
+      "crawledAt": "2026-12-24T09:55:33.610Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3324,16 +3325,16 @@
         ]
       },
       "firstSeenAt": "2026-09-23T23:47:54.120Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
@@ -3350,7 +3351,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:16:16.755Z",
+      "validThrough": "2027-01-23T09:55:33.610Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3384,7 +3385,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Category-Manager-Capex-%28a%29-100%2C-f%C3%BCr-den-Bereich-Bauleistungen-BL-4416/1287275401/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:16.412Z",
+      "crawledAt": "2026-12-24T09:55:38.002Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3430,16 +3431,16 @@
         ]
       },
       "firstSeenAt": "2026-05-19T19:53:35.131Z",
-      "salaryMin": 99500,
-      "salaryMax": 151000,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99500,
-          "maxValue": 151000,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
@@ -3456,7 +3457,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:16:16.412Z",
+      "validThrough": "2027-01-23T09:55:38.002Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3490,7 +3491,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Lab-Technician-QC-IPC-%28a%29%2C-100-247-Schichtbetrieb-BL-4416/1466016933/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:16.063Z",
+      "crawledAt": "2026-12-24T09:55:38.345Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3524,16 +3525,16 @@
         ]
       },
       "firstSeenAt": "2026-12-15T21:58:00.609Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
@@ -3550,7 +3551,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-14T21:16:16.063Z",
+      "validThrough": "2027-03-14T09:55:38.345Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3579,13 +3580,12 @@
         "de": "Um unser kontinuierliches organisches Wachstum voranzutreiben, suchen wir ständig nach hochqualifizierten Fachkräften. Zur Verstärkung unseres Teams in der Abteilung Engineering im Gebäude K suchen wir eine/n engagierte/n Process Engineer Lyophilization (Freeze Drying) (a), (100%)\n\nIhre Aufgaben:\n\n• Sicherstellung einer wirtschaftlichen, effizienten und sicheren Betriebsbereitschaft von Lyophilisatoren, Reinrauminfrastruktur, Isolatoren und pharmazeutische Waschanlagen unter Einhaltung aller HSE- und GMP-Anforderungen.\n\n• Sie entwickeln Instandhaltungsstrategien und -pläne und stimmen Wartungen, Reparaturen, Kalibrierungen und Requalifizierungen mit Produktion und Fachstellen ab.\n\n• Organisation, Durchführung und Überwachung der ordentlichen und außerordentlichen Instandhaltungsmassnahmen.\n\n• Sie grenzen die Ursache vor Ort ein und beheben Fehler mit Instandhaltung, Elektrotechnik und OT/Automation.\n\n• Identifikation technischer Schwachstellen sowie Umsetzung von Verbesserungen, Standardisierungen und Innovationen zur Steigerung der Anlagenverfügbarkeit.\n\n• Sie bearbeiten Meldungen und Aufträge im CMMS, pflegen die relevanten Stammdaten und Stellen die Ersatzteilverfügbarkeit sicher.\n\n• Erstellung, Pflege und Bearbeitung von MOC-Dokumenten.\n\n• Budgetkontrolle und Sicherstellung der Einhaltung relevanter Kostenrahmen.\n\n• Gewährleistung einer vollständigen und regelkonformen GMP-Dokumentation sowie eines gepflegten Anlagenumfelds (Good Housekeeping).\n\n• Leitung kleiner und mittlerer Engineering-Projekte von der Konzeptphase bis zur Qualifizierung (URS, IQ, OQ).\n\n• Führung und Koordination externer Dienstleister sowie enge Zusammenarbeit mit Produktion, Produktionsplanung, QA, HSE und weiteren Schnittstellen.\n\n• In Investitionsprojekten (CAPEX) bringen Sie die betrieblichen Anforderungen an Wartbarkeit, technische Dokumentation und Bachem-Standards ein und begleiten die Anlagenübergabe.\n\n• Sie leisten technischen Pikettdienst und unterstützen die Produktion bei dringenden technischen Anliegen.\n\nIhr Profil:\n\n• Bachelor- oder Masterabschluss im Bereich Maschinenbau, Verfahrenstechnik, Pharmatechnik, Chemieingenieurwesen oder vergleichbar\n\n• Mehrjährige Berufserfahrung in Instandhaltung oder Engineering innerhalb eines GMP-regulierten Produktionsumfelds\n\n• Erfahrung in der Planung, Organisation und Überwachung von präventiven und korrektiven Instandhaltungsmassnahmen\n\n• Erfahrung im Projektmanagement sowie in der Leitung kleiner bis mittlerer Engineering-Projekte von der Konzeptphase bis zur Qualifizierung (URS, IQ, OQ)\n\n• Sicherer Umgang mit SAP PM (CMMS)\n\n• Kenntnisse im Änderungsmanagement (MOC) und Deviation Management\n\n• Fundierte Kenntnisse der GMP-Anforderungen sowie der geltenden HSE-Richtlinien in der pharmazeutischen oder chemischen Industrie\n\n• Deutsch: fliessend; Englisch: fliessend\n\n• Ausgeprägte analytische Fähigkeiten sowie eine strukturierte und lösungsorientierte Arbeitsweise\n\n• Hohes Verantwortungsbewusstsein, Kostenbewusstsein und Qualitätsverständnis\n\n• Kommunikationsstarke Persönlichkeit mit der Fähigkeit, externe Dienstleister sowie verschiedene interne Stakeholder effektiv zu koordinieren und zu steuern\n\nUnser Angebot:\n\n• Ein dynamisches und stark wachsendes Arbeitsumfeld mit internen Weiterentwicklungs- und Weiterbildungsmöglichkeiten\n\n• Zusätzliche freie Tage (Brückentage), welche jeweils im Herbst durch die Bachem festgelegt werden\n\n• Firmeninterne KITA und Personalrestaurant auf dem Bachem Campus Bubendorf\n\n• 60%-ige Übernahme der Pensionskassenbeiträge durch Bachem sowie Möglichkeit für überobligatorische Vorsorge mit unserem Wahlsparplan\n\n• Zugang zu Vorteilsplattformen mit Rabatten bei externen Partnern\n\n• Vielfältige kostenlose Sportaktivitäten auf dem Bachem Campus\n\nMöchten Sie gemeinsam mit uns Innovationen vorantreiben?\n\nHaben wir Ihr Interesse geweckt? Dann freuen wir uns auf Ihre vollständigen Bewerbungsunterlagen über unser Bewerbungsportal.\n\nErfahren Sie mehr über die Bachem Gruppe und lassen Sie sich von unserem inspirierenden Arbeitsumfeld an unserem Standort in Bubendorf begeistern!",
         "fr": "Afin de stimuler notre croissance organique continue, nous recherchons constamment des professionnels hautement qualifiés. Pour renforcer notre équipe dans le département d'ingénierie du bâtiment K, nous sommes à la recherche d'un ingénieur de processus dédié à la lyophilisation (freez le séchage) (a), (100%)\n\nLeurs tâches:\n\n• Assurer une préparation opérationnelle économique, efficace et sécuritaire des lyophiliseurs, de l'infrastructure des salles propres, des isolateurs et des systèmes de lavage pharmaceutique, conformément à toutes les exigences en matière de SSE et de BPF.\n\n• Ils élaborent des stratégies et des plans d'entretien et coordonnent l'entretien, les réparations, les calibrages et les requalifications avec les organismes de production et les organismes spécialisés.\n\n• l'organisation, la mise en œuvre et la surveillance des mesures d'entretien ordinaires et extraordinaires.\n\n• Ils limitent la cause sur place et corrigent les erreurs avec la maintenance, le génie électrique et l'OT/automation.\n\n• Identification des vulnérabilités techniques et mise en œuvre d'améliorations, de normalisations et d'innovations pour accroître la disponibilité des installations.\n\n• Ils traitent les messages et les commandes dans le SGCM, tiennent à jour les données principales pertinentes et assurent la disponibilité des pièces de rechange.\n\n• Création, maintenance et traitement des documents du MOC.\n\n• Contrôle budgétaire et respect des budgets pertinents.\n\n• Assurer une documentation complète et conforme sur les BPF et un environnement végétal bien entretenu (Good Housekeeping).\n\n• Gestion de petits et moyens projets d'ingénierie de la phase de concept à la qualification (URS, IQ, OQ).\n\n• Gestion et coordination des prestataires de services externes ainsi qu'une coopération étroite avec la production, la planification de la production, l'AQ, le HSE et d'autres interfaces.\n\n• Dans les projets d'investissement (CAPEX), vous introduisez les exigences opérationnelles pour la maintenance, la documentation technique et les normes Bachem et accompagnez le transfert d'usine.\n\n• Ils fournissent des services techniques de piquetage et de soutien à la production pour répondre à des préoccupations techniques urgentes.\n\nVotre profil:\n\n• Baccalauréat ou maîtrise en génie mécanique, génie des procédés, génie pharmaceutique, génie chimique ou comparable\n\n• Plusieurs années d'expérience professionnelle en maintenance ou en ingénierie dans un environnement de production réglementé par les BPF\n\n• Expérience en matière de planification, d'organisation et de surveillance des mesures d'entretien préventif et correctif\n\n• Expérience en gestion de projet et en gestion de projets d'ingénierie de petite ou moyenne taille, de la phase de concept à la qualification (URS, IQ, OQ)\n\n• Gestion sécurisée des systèmes SAP PM (CMMS)\n\n• Connaissance de la gestion du changement et de la gestion des écarts\n\n• Connaissance approfondie des exigences en matière de BPF et des lignes directrices applicables en matière d'EST dans l'industrie pharmaceutique ou chimique\n\n• en allemand: enfoiré; anglais: couramment\n\n• Des compétences analytiques solides et un mode de travail structuré et axé sur les solutions\n\n• Sens des responsabilités, sensibilisation aux coûts et compréhension de la qualité\n\n• Communication forte personnalité avec la capacité de coordonner et de contrôler efficacement les prestataires de services externes et les différentes parties prenantes internes\n\nNotre offre :\n\n• Un environnement de travail dynamique et en croissance rapide avec développement interne et possibilités de formation continue\n\n• Jours gratuits supplémentaires (jours de pont), qui sont fixés en automne par le Bachem\n\n• KITA interne et restaurant du personnel sur le campus Bachem Bubendorf\n\n• Prise en charge de 60% des cotisations des caisses de retraite par Bachem ainsi que possibilité de provision sur-obligatoire avec notre plan d'épargne électorale\n\n• Accès à des plates-formes avantageuses avec des réductions de partenaires externes\n\n• Diverses activités sportives gratuites sur le campus de Bachem\n\nVoulez-vous stimuler l'innovation avec nous ?\n\nAvons-nous suscité votre intérêt ? Ensuite, nous attendons avec impatience vos documents de candidature complets via notre portail d'applications.\n\nEn savoir plus sur le groupe Bachem et être inspiré par notre environnement de travail inspirant à notre emplacement à Bubendorf!"
       },
-      "needsRetranslation": false,
       "location": "Bubendorf",
       "canton": "BL",
       "url": "https://careers.bachem.com/job/Bubendorf-Process-Engineer-Lyophilization-%28Freeze-Drying%29-%28a%29%2C-%28100%29-BL-4416/1461683833/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:15.716Z",
+      "crawledAt": "2026-12-24T09:55:36.976Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3622,16 +3622,16 @@
         "process-engineer-lyophilization-freeze-drying-a-100-bachem-bubendorf"
       ],
       "firstSeenAt": "2026-12-15T21:57:54.496Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
@@ -3648,7 +3648,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-28T21:16:15.716Z",
+      "validThrough": "2027-02-28T09:55:36.976Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3682,7 +3682,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Senior-Documentation-Manager-und-eDMS-Key-User-%28a%29%2C-%2880-100%29-BL-4416/1440824133/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:15.342Z",
+      "crawledAt": "2026-12-24T09:55:33.277Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3722,16 +3722,16 @@
         "senior-documentation-manager-und-edms-key-user-a-80-100-bachem-bubendorf"
       ],
       "firstSeenAt": "2026-09-24T14:27:05.576Z",
-      "salaryMin": 99500,
-      "salaryMax": 151000,
+      "salaryMin": 122000,
+      "salaryMax": 179000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99500,
-          "maxValue": 151000,
+          "minValue": 122000,
+          "maxValue": 179000,
           "unitText": "YEAR"
         }
       },
@@ -3748,7 +3748,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:16:15.342Z",
+      "validThrough": "2027-01-23T09:55:33.277Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3783,7 +3783,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Lab-Technician-QC-Early-Phase-100-%28a%29-BL-4416/1434837833/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:14.990Z",
+      "crawledAt": "2026-12-24T09:55:32.248Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -3817,16 +3817,16 @@
         ]
       },
       "firstSeenAt": "2026-09-08T13:47:38.070Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
@@ -3843,7 +3843,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-03T21:16:14.990Z",
+      "validThrough": "2027-02-03T09:55:32.248Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3878,7 +3878,7 @@
       "url": "https://careers.bachem.com/job/Stein-AG-ITOT-Network-Engineer-%28a%29%2C-%2880-100%29-AG-4332/1404097333/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:16:14.635Z",
+      "crawledAt": "2026-12-24T09:55:28.839Z",
       "addressLocality": "Stein AG",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3898,22 +3898,22 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-06-13T10:28:08.292Z",
-      "salaryMin": 64500,
-      "salaryMax": 110000,
+      "salaryMin": 77500,
+      "salaryMax": 133500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 64500,
-          "maxValue": 110000,
+          "minValue": 77500,
+          "maxValue": 133500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Stein AG",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:16:14.635Z",
+      "validThrough": "2027-01-23T09:55:28.839Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3948,7 +3948,7 @@
       "url": "https://careers.bachem.com/job/Stein-AG-Quality-Engineering-%28QE%29-Manager-Downstream-Sisslerfeld-%28a%29-100-AG-4332/1446143833/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:16:14.288Z",
+      "crawledAt": "2026-12-24T09:55:27.787Z",
       "addressLocality": "Stein AG",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -3976,22 +3976,22 @@
         ]
       },
       "firstSeenAt": "2026-10-09T21:30:05.732Z",
-      "salaryMin": 99500,
-      "salaryMax": 151000,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99500,
-          "maxValue": 151000,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Stein AG",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:16:14.288Z",
+      "validThrough": "2027-01-23T09:55:27.787Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4026,7 +4026,7 @@
       "url": "https://careers.bachem.com/job/Stein-AG-Quality-Engineering-%28QE%29-Manager-Facility-&-Utility-Systems-Sisslerfeld-%28a%29-100-AG-4332/1446144533/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:16:13.956Z",
+      "crawledAt": "2026-12-24T09:55:27.452Z",
       "addressLocality": "Stein AG",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4060,22 +4060,22 @@
         ]
       },
       "firstSeenAt": "2026-10-09T21:30:05.113Z",
-      "salaryMin": 99500,
-      "salaryMax": 151000,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99500,
-          "maxValue": 151000,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Stein AG",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:16:13.956Z",
+      "validThrough": "2027-01-23T09:55:27.452Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4109,7 +4109,7 @@
       "url": "https://careers.bachem.com/job/Stein-AG-HSE-Specialist-with-a-focus-on-Process-Safety-%28a%29%2C-%2880-100%29-AG-4332/1466656433/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:16:13.611Z",
+      "crawledAt": "2026-12-24T09:55:28.122Z",
       "addressLocality": "Stein AG",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4129,22 +4129,22 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-12-16T23:12:49.747Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Stein AG",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T21:16:13.611Z",
+      "validThrough": "2027-03-16T09:55:28.122Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4179,7 +4179,7 @@
       "url": "https://careers.bachem.com/job/Stein-AG-SAP-Solution-&-Implementation-Lead-%28a%29%2C-%2880-100%29-AG-4332/1404096933/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:16:13.216Z",
+      "crawledAt": "2026-12-24T09:55:27.125Z",
       "addressLocality": "Stein AG",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4213,22 +4213,22 @@
         ]
       },
       "firstSeenAt": "2026-06-13T10:28:07.820Z",
-      "salaryMin": 99500,
-      "salaryMax": 151000,
+      "salaryMin": 122000,
+      "salaryMax": 179000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99500,
-          "maxValue": 151000,
+          "minValue": 122000,
+          "maxValue": 179000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Stein AG",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:16:13.216Z",
+      "validThrough": "2027-01-23T09:55:27.125Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4263,7 +4263,7 @@
       "url": "https://careers.bachem.com/job/Stein-AG-MES-System-Engineer-%28a%29%2C-%2880-100%29-AG-4332/1402497333/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:16:12.876Z",
+      "crawledAt": "2026-12-24T09:55:26.794Z",
       "addressLocality": "Stein AG",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4283,22 +4283,22 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-06-09T21:59:07.310Z",
-      "salaryMin": 64500,
-      "salaryMax": 110000,
+      "salaryMin": 77500,
+      "salaryMax": 133500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 64500,
-          "maxValue": 110000,
+          "minValue": 77500,
+          "maxValue": 133500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Stein AG",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:16:12.876Z",
+      "validThrough": "2027-01-23T09:55:26.794Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4333,7 +4333,7 @@
       "url": "https://careers.bachem.com/job/Stein-AG-Data-Engineer-%28a%29%2C-%2880-100%29-AG-4332/1437412233/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:16:12.518Z",
+      "crawledAt": "2026-12-24T09:55:29.178Z",
       "addressLocality": "Stein AG",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4368,22 +4368,22 @@
         ]
       },
       "firstSeenAt": "2026-09-17T06:56:01.445Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Stein AG",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:16:12.518Z",
+      "validThrough": "2027-01-23T09:55:29.178Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4418,7 +4418,7 @@
       "url": "https://careers.bachem.com/job/Stein-AG-Senior-Commissioning-&-Qualification-%28C&Q%29-Lead-Sisslerfeld-CAPEX-%28a%29%2C-100-AG-4332/1378356333/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:16:12.157Z",
+      "crawledAt": "2026-12-24T09:55:28.482Z",
       "addressLocality": "Stein AG",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -4457,22 +4457,22 @@
         "senior-commissioning-qualification-c-q-lead-sisslerfeld-capex-a-100-bachem-stein-ag"
       ],
       "firstSeenAt": "2026-05-19T19:53:48.251Z",
-      "salaryMin": 99500,
-      "salaryMax": 151000,
+      "salaryMin": 122000,
+      "salaryMax": 179000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99500,
-          "maxValue": 151000,
+          "minValue": 122000,
+          "maxValue": 179000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Stein AG",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T21:16:12.157Z",
+      "validThrough": "2027-01-23T09:55:28.482Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4507,7 +4507,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Lead-of-CoE-Industrial-Hygiene-&-Occupational-Health-%28a%29%2C-100-BL-4416/1456934333/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:16:11.728Z",
+      "crawledAt": "2026-12-24T09:55:22.778Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -4541,16 +4541,16 @@
         ]
       },
       "firstSeenAt": "2026-11-17T08:25:38.303Z",
-      "salaryMin": 99500,
-      "salaryMax": 151000,
+      "salaryMin": 122000,
+      "salaryMax": 179000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99500,
-          "maxValue": 151000,
+          "minValue": 122000,
+          "maxValue": 179000,
           "unitText": "YEAR"
         }
       },
@@ -4567,7 +4567,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-10T21:16:11.728Z",
+      "validThrough": "2027-02-10T09:55:22.778Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4602,7 +4602,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Lead-of-CoE-Process-Safety-%28a%29%2C-100-BL-4416/1456938133/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:16:11.296Z",
+      "crawledAt": "2026-12-24T09:55:22.425Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -4636,16 +4636,16 @@
         ]
       },
       "firstSeenAt": "2026-11-17T08:25:39.330Z",
-      "salaryMin": 99500,
-      "salaryMax": 151000,
+      "salaryMin": 122000,
+      "salaryMax": 179000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99500,
-          "maxValue": 151000,
+          "minValue": 122000,
+          "maxValue": 179000,
           "unitText": "YEAR"
         }
       },
@@ -4662,7 +4662,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-10T21:16:11.296Z",
+      "validThrough": "2027-02-10T09:55:22.425Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4696,7 +4696,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Senior-CAPEX-Controller-%28a%29%2C-100-BL-4416/1441606833/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:10.940Z",
+      "crawledAt": "2026-12-24T09:55:24.114Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -4730,16 +4730,16 @@
         ]
       },
       "firstSeenAt": "2026-09-26T14:05:42.429Z",
-      "salaryMin": 85500,
-      "salaryMax": 129500,
+      "salaryMin": 83500,
+      "salaryMax": 124500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85500,
-          "maxValue": 129500,
+          "minValue": 83500,
+          "maxValue": 124500,
           "unitText": "YEAR"
         }
       },
@@ -4756,7 +4756,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:16:10.940Z",
+      "validThrough": "2027-01-23T09:55:24.114Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4791,7 +4791,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Head-of-MES-&-PI-Competence-Center-%28a%29%2C-80-100-BL-4416/1441371333/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:16:10.610Z",
+      "crawledAt": "2026-12-24T09:55:26.477Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -4811,16 +4811,16 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-09-25T14:54:10.347Z",
-      "salaryMin": 99500,
-      "salaryMax": 151000,
+      "salaryMin": 122000,
+      "salaryMax": 179000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99500,
-          "maxValue": 151000,
+          "minValue": 122000,
+          "maxValue": 179000,
           "unitText": "YEAR"
         }
       },
@@ -4837,7 +4837,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:16:10.610Z",
+      "validThrough": "2027-01-23T09:55:26.477Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4872,7 +4872,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Senior-Manager%2C-Global-Quality-%28a%29%2C-100-BL-4416/1458332533/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:16:10.256Z",
+      "crawledAt": "2026-12-24T09:55:23.438Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -4900,16 +4900,16 @@
         ]
       },
       "firstSeenAt": "2026-11-18T09:26:17.271Z",
-      "salaryMin": 99500,
-      "salaryMax": 151000,
+      "salaryMin": 122000,
+      "salaryMax": 179000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99500,
-          "maxValue": 151000,
+          "minValue": 122000,
+          "maxValue": 179000,
           "unitText": "YEAR"
         }
       },
@@ -4926,7 +4926,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-16T21:16:10.256Z",
+      "validThrough": "2027-02-16T09:55:23.438Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4960,7 +4960,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Senior-Manager-Global-QMS-Transformation-%28a%29-100-BL-4416/1410380233/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:16:09.892Z",
+      "crawledAt": "2026-12-24T09:55:24.798Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -4994,16 +4994,16 @@
         ]
       },
       "firstSeenAt": "2026-07-01T21:49:04.588Z",
-      "salaryMin": 99500,
-      "salaryMax": 151000,
+      "salaryMin": 122000,
+      "salaryMax": 179000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99500,
-          "maxValue": 151000,
+          "minValue": 122000,
+          "maxValue": 179000,
           "unitText": "YEAR"
         }
       },
@@ -5020,7 +5020,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:16:09.892Z",
+      "validThrough": "2027-01-23T09:55:24.798Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5055,7 +5055,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Data-Platform-Owner-Databricks-%28a%29%2C-%2880-100%29-BL-4416/1442345233/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:16:09.539Z",
+      "crawledAt": "2026-12-24T09:55:25.160Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5089,16 +5089,16 @@
         ]
       },
       "firstSeenAt": "2026-09-29T21:22:55.495Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
@@ -5115,7 +5115,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:16:09.539Z",
+      "validThrough": "2027-01-23T09:55:25.160Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5149,7 +5149,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Lab-Technician-R&D-%28a%29%2C-100-BL-4416/1463273933/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:09.192Z",
+      "crawledAt": "2026-12-24T09:55:24.467Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5199,16 +5199,16 @@
         ]
       },
       "firstSeenAt": "2026-05-19T19:53:20.771Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
@@ -5225,7 +5225,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-04T21:16:09.192Z",
+      "validThrough": "2027-03-04T09:55:24.467Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5259,7 +5259,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Site-Management-Specialist-%28a%29%2C-80-100-BL-4416/1468321133/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:08.864Z",
+      "crawledAt": "2026-12-24T09:55:23.109Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5279,16 +5279,16 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-12-21T21:21:39.615Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
@@ -5305,7 +5305,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-21T21:16:08.864Z",
+      "validThrough": "2027-03-21T09:55:23.109Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5340,7 +5340,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-QE-Shopfloor-Manager-%28a%29%2C-100-BL-4416/1464690933/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:16:08.510Z",
+      "crawledAt": "2026-12-24T09:55:21.093Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5371,16 +5371,16 @@
         ]
       },
       "firstSeenAt": "2026-12-15T21:57:41.229Z",
-      "salaryMin": 99500,
-      "salaryMax": 151000,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99500,
-          "maxValue": 151000,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
@@ -5397,7 +5397,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-09T21:16:08.510Z",
+      "validThrough": "2027-03-09T09:55:21.093Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5431,7 +5431,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Lab-Technician-R&D-%28a%29%2C-100-BL-4416/1463048233/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T21:16:08.153Z",
+      "crawledAt": "2026-12-24T09:55:21.745Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5472,16 +5472,16 @@
         ]
       },
       "firstSeenAt": "2026-05-19T19:53:20.771Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
@@ -5498,7 +5498,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-03T21:16:08.153Z",
+      "validThrough": "2027-03-03T09:55:21.745Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5527,12 +5527,13 @@
         "de": "Um unser kontinuierliches organisches Wachstum voranzutreiben, sind wir ständig auf der Suche nach hochqualifizierten Fachkräften. Um unser Team in der Abteilung Global IT Infrastructure zu stärken, suchen wir einen dedizierten IT/OT Network Engineer (a), (100)\n\nBei Bachem gewährleisten Sie eine zuverlässige und sichere IT/OT-Netzwerkverbindung in unserem globalen Betrieb. Als praxisorientierter Netzwerkingenieur verwalten, beheben und verbessern Sie wichtige Netzwerkdienste in einer regulierten Fertigungsumgebung kontinuierlich.\n\nIhre Aufgaben:\n\n• Entwickeln, konfigurieren, bereitstellen und pflegen Sie die globale IT/OT-Netzwerkinfrastruktur, einschließlich LAN, WAN, SD-WAN, WLAN, Switching, Routing, VPN und sicherer Fernzugriff\n\n• Sicherstellen eines zuverlässigen Netzwerkbetriebs durch Behebung komplexer Vorfälle, Durchführung einer Ursachenanalyse und Wiederherstellung kritischer Dienste\n\n• Implementieren und pflegen Sie sichere, belastbare und segmentierte industrielle Netzwerke gemäß dem Purdue-Modell\n\n• Gewährleistung einer zuverlässigen Konnektivität für Fertigungssysteme, einschließlich SPS, SCADA, DCS, MES und HMI, in enger Zusammenarbeit mit Automatisierungs- und Fertigungsteams\n\n• Planen und Ausführen von Netzwerkänderungen, Upgrades, Migrationen und Wartungsaktivitäten bei gleichzeitiger Minimierung von Störungen im Fertigungsbetrieb\n\n• Überwachung der Netzwerkverfügbarkeit, -leistung, -kapazität und -sicherheit, um proaktiv Probleme zu identifizieren und kontinuierliche Verbesserungen voranzutreiben\n\n• Pflegen Sie genaue Netzwerkdokumentationen, Konfigurationen, Diagramme, Inventare und Betriebsverfahren und tragen Sie gleichzeitig zu globalen Netzwerkstandards bei\n\n• Gewährleistung der Einhaltung von Cybersicherheitsanforderungen und GxP-Vorschriften, einschließlich Änderungsmanagement, Dokumentation, Test und Audit-Unterstützung\n\n• Zusammenarbeit mit internen Stakeholdern, externen Anbietern und Dienstleistern, um eine effektive Bereitstellung und den Betrieb globaler Netzwerkdienste zu gewährleisten\n\n• Teilnahme an Betriebsunterstützung und Bereitschaftsdiensten zur Gewährleistung der Stabilität und Verfügbarkeit kritischer Netzdienste\n\nIhr Profil:\n\n• Bachelor / Master-Abschluss in Informatik, Informationstechnologie, Network Engineering oder einem verwandten Bereich oder gleichwertige berufliche Qualifikationen\n\n• Mehrjährige praktische Erfahrung in den Bereichen Engineering, Betrieb und Wartung von IT/OT-Netzwerken für Unternehmen und Industrie\n\n• Bewährte Erfahrung mit industriellen OT-Netzwerken und sicherer IT/OT-Konnektivität, vorzugsweise in der pharmazeutischen oder biowissenschaftlichen Fertigung\n\n• Erfahrung in GxP-regulierten Umgebungen und Management von Netzwerkdiensten in geschäftskritischen Operationen\n\n• Starke technische Expertise in Routing, Switching, TCP/IP, VLANs, drahtlosen Netzwerken, VPNs und Netzwerksegmentierung\n\n• Solides Wissen über Netzwerküberwachung, Fehlerbehebung, Incident- und Change-Management, Konfigurationsdokumentation und kontrollierte Implementierungen\n\n• Vertrautheit mit industriellen Cybersicherheitsstandards wie IEC 62443 und Erfahrung mit Netzwerkautomatisierung, Konfigurationsmanagement und Lebenszyklusplanung\n\n• Englisch: fließend; Deutsch ist ein Plus\n\n• Starke Zusammenarbeit und Kommunikationsfähigkeiten mit der Fähigkeit, effektiv in Fertigung, Automatisierung, Cybersicherheit und globalen IT-Teams zu arbeiten\n\n• Unabhängige, praxisorientierte und lösungsorientierte Persönlichkeit mit starken Problemlösungsfähigkeiten, einem Gefühl von Eigenverantwortung und einer Denkweise zur kontinuierlichen Verbesserung\n\nUnser Angebot:\n\n• Ein dynamisches und schnell wachsendes Arbeitsumfeld mit internen Möglichkeiten mit internen Entwicklungsmöglichkeiten und Weiterbildung\n\n• Zusätzliche freie Tage (Brückentage), die jeden Herbst von Bachem festgelegt werden\n\n• Vor Ort Kindertagesstätte und Personalrestaurant am Bachem Campus in Bubendorf\n\n• 60% Deckung der Pensionskassenbeiträge durch Bachem sowie Option auf extraobligatorische Altersvorsorge durch unseren optionalen Pensionsplan Plus\n\n• Zugang zu Leistungsplattformen, die Rabatte von externen Partnern anbieten\n\n• Breites Angebot an kostenlosen Sportangeboten auf dem Bachem Campus\n\nMöchten Sie gemeinsam mit uns Innovationen vorantreiben?\n\nWir freuen uns auf Ihre vollständigen Bewerbungsunterlagen über unser Bewerbungsportal.\n\nErfahren Sie mehr über die Bachem Group und lassen Sie sich von unserem spannenden Arbeitsumfeld an unserem Standort in Bubendorf inspirieren!",
         "fr": "Pour stimuler notre croissance organique continue, nous recherchons constamment des professionnels hautement qualifiés. Pour renforcer notre équipe dans le département Infrastructure informatique globale, nous recherchons un ingénieur de réseau IT/OT dédié (a), (100)\n\nChez Bachem, vous assurerez une connectivité informatique/OT fiable et sécurisée dans nos opérations mondiales. En tant qu'ingénieur réseau pratique, vous gérerez, dépannerez et améliorerez continuellement les services réseau essentiels dans un environnement de fabrication réglementé.\n\nVos tâches:\n\n• Ingénieur, configurer, déployer et maintenir l'infrastructure réseau globale IT/OT, y compris LAN, WAN, SD-WAN, WLAN, commutation, routage, VPN et accès à distance sécurisé\n\n• Assurer des opérations réseau fiables en dépannant les incidents complexes, en effectuant une analyse des causes profondes et en rétablissant les services essentiels\n\n• Mettre en place et maintenir des réseaux industriels sûrs, résistants et segmentés conformément au modèle Purdue\n\n• Assurer une connectivité fiable pour les systèmes de fabrication, y compris PLC, SCADA, DCS, MES et HMI, en étroite collaboration avec les équipes d'automatisation et de fabrication\n\n• Planifier et exécuter des changements de réseau, des mises à niveau, des migrations et des activités d'entretien tout en minimisant les perturbations des opérations de fabrication\n\n• Surveiller la disponibilité, la performance, la capacité et la sécurité du réseau afin d'identifier les problèmes de façon proactive et d'encourager des améliorations continues\n\n• Maintenir la documentation exacte du réseau, les configurations, les diagrammes, les inventaires et les procédures opérationnelles tout en contribuant aux normes mondiales du réseau\n\n• Veiller au respect des exigences en matière de cybersécurité et des règlements GxP, y compris la gestion du changement, la documentation, les essais et le soutien à la vérification\n\n• Collaborer avec les intervenants internes, les fournisseurs externes et les fournisseurs de services pour assurer la prestation et le fonctionnement efficaces des services de réseau mondial\n\n• Participer à l'appui opérationnel et aux arrangements d'appel pour assurer la stabilité et la disponibilité des services de réseau essentiels\n\nVotre profil:\n\n• Baccalauréat/maîtrise en informatique, en technologie de l'information, en génie réseau ou dans un domaine connexe, ou qualifications professionnelles équivalentes\n\n• Plusieurs années d'expérience pratique dans le domaine de l'ingénierie, de l'exploitation et de l'entretien des réseaux IT/OT industriels et d'entreprises\n\n• Expérience éprouvée de la mise en réseau industrielle d'OT et de la connectivité informatique/OT sécurisée, de préférence dans la fabrication de produits pharmaceutiques ou de sciences de la vie\n\n• Expérience de travail dans les environnements réglementés par GxP et gestion des services de réseau dans les opérations critiques pour les entreprises\n\n• Forte expertise technique en routage, commutation, TCP/IP, VLAN, réseaux sans fil, VPN et segmentation réseau\n\n• Connaissance approfondie de la surveillance du réseau, du dépannage, de la gestion des incidents et des changements, de la documentation de configuration et des implémentations contrôlées\n\n• Connaissance des normes de cybersécurité industrielle, comme la norme CEI 62443, et expérience en matière d'automatisation de réseau, de gestion de configuration et de planification du cycle de vie\n\n• Anglais: couramment; l'allemand est un plus\n\n• Forte capacité de collaboration et de communication, avec la capacité de travailler efficacement dans les équipes de fabrication, d'automatisation, de cybersécurité et d'informatique mondiale\n\n• Personnalité indépendante, pratique et orientée vers la solution avec de solides compétences en résolution de problèmes, un sentiment d'appropriation et un état d'esprit en constante amélioration\n\nNotre offre :\n\n• Un environnement de travail dynamique et en croissance rapide avec des possibilités internes avec des possibilités de développement interne et de formation continue\n\n• Jours supplémentaires (jours de pont), qui sont déterminés chaque chute par Bachem\n\n• Centre de garderie et restaurant du personnel sur place au campus Bachem à Bubendorf\n\n• 60 % de la couverture des cotisations des caisses de retraite par Bachem, ainsi que l'option d'épargne-retraite extra-obligatoire par l'intermédiaire de notre régime de retraite optionnel Plus\n\n• Accès aux plateformes d'avantages offrant des rabais de partenaires externes\n\n• Un large éventail d'activités sportives gratuites sur le campus de Bachem\n\nAimeriez-vous stimuler l'innovation avec nous ?\n\nNous sommes impatients de recevoir vos documents de candidature complets via notre portail d'applications.\n\nEn savoir plus sur le groupe Bachem et s'inspirer de notre environnement de travail passionnant à Bubendorf!"
       },
+      "needsRetranslation": false,
       "location": "Bubendorf",
       "canton": "BL",
       "url": "https://careers.bachem.com/job/Bubendorf-ITOT-Network-Engineer-%28a%29%2C-%28100%29-BL-4416/1466279933/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:16:07.734Z",
+      "crawledAt": "2026-12-24T09:55:21.421Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5566,16 +5567,16 @@
         ]
       },
       "firstSeenAt": "2026-12-15T21:57:44.276Z",
-      "salaryMin": 64500,
-      "salaryMax": 110000,
+      "salaryMin": 77500,
+      "salaryMax": 133500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 64500,
-          "maxValue": 110000,
+          "minValue": 77500,
+          "maxValue": 133500,
           "unitText": "YEAR"
         }
       },
@@ -5592,7 +5593,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T21:16:07.734Z",
+      "validThrough": "2027-03-15T09:55:21.421Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5627,7 +5628,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-SAP-Solution-Architect-%28a%29-80-100-BL-4416/1388672433/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:16:07.392Z",
+      "crawledAt": "2026-12-24T09:55:22.103Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5664,16 +5665,16 @@
         ]
       },
       "firstSeenAt": "2026-05-19T19:53:26.074Z",
-      "salaryMin": 72500,
-      "salaryMax": 110500,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 72500,
-          "maxValue": 110500,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
@@ -5690,7 +5691,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:16:07.392Z",
+      "validThrough": "2027-01-23T09:55:22.103Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5725,7 +5726,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Senior-Commissioning-&-Qualification-%28C&Q%29-Lead-%28a%29%2C-100-BL-4416/1398900433/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:16:07.037Z",
+      "crawledAt": "2026-12-24T09:55:23.795Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5745,16 +5746,16 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-05-29T22:10:39.793Z",
-      "salaryMin": 99500,
-      "salaryMax": 151000,
+      "salaryMin": 122000,
+      "salaryMax": 179000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99500,
-          "maxValue": 151000,
+          "minValue": 122000,
+          "maxValue": 179000,
           "unitText": "YEAR"
         }
       },
@@ -5771,7 +5772,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T21:16:07.037Z",
+      "validThrough": "2027-01-23T09:55:23.795Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5805,7 +5806,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Manager-QA-Projects-%28a%29%2C-100-BL-4416/1443374433/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:16:06.677Z",
+      "crawledAt": "2026-12-24T09:55:25.830Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5845,16 +5846,16 @@
         ]
       },
       "firstSeenAt": "2026-10-01T21:21:55.393Z",
-      "salaryMin": 99500,
-      "salaryMax": 151000,
+      "salaryMin": 70000,
+      "salaryMax": 102500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99500,
-          "maxValue": 151000,
+          "minValue": 70000,
+          "maxValue": 102500,
           "unitText": "YEAR"
         }
       },
@@ -5871,7 +5872,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-12T21:16:06.677Z",
+      "validThrough": "2027-02-12T09:55:25.830Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5905,7 +5906,7 @@
       "url": "https://careers.bachem.com/job/Bubendorf-Lead-of-CoE-HSE-Digital-Systems-%28a%29%2C-100-BL-4416/1456936233/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:16:06.352Z",
+      "crawledAt": "2026-12-24T09:55:26.157Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -5937,7 +5938,7 @@
       },
       "firstSeenAt": "2026-11-17T08:25:37.757Z",
       "salaryMin": 99500,
-      "salaryMax": 169500,
+      "salaryMax": 172000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -5945,7 +5946,7 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 99500,
-          "maxValue": 169500,
+          "maxValue": 172000,
           "unitText": "YEAR"
         }
       },
@@ -5962,7 +5963,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-10T21:16:06.352Z",
+      "validThrough": "2027-02-10T09:55:26.157Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5997,7 +5998,7 @@
       "url": "https://careers.bachem.com/job/Vionnaz-Head-of-Quality-Assurance-Site-Vionnaz-&-Responsible-Person-%28a%29%2C-100-Vala-1895/1460747933/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:16:06.006Z",
+      "crawledAt": "2026-12-24T09:55:25.504Z",
       "addressLocality": "Vionnaz",
       "addressRegion": "VS",
       "addressCountry": "CH",
@@ -6039,22 +6040,22 @@
         ]
       },
       "firstSeenAt": "2026-11-26T09:50:23.725Z",
-      "salaryMin": 97500,
-      "salaryMax": 148000,
+      "salaryMin": 119500,
+      "salaryMax": 175000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 97500,
-          "maxValue": 148000,
+          "minValue": 119500,
+          "maxValue": 175000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Vionnaz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T21:16:06.006Z",
+      "validThrough": "2027-02-23T09:55:25.504Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6083,12 +6084,13 @@
         "de": "Um unser kontinuierliches Wachstum voranzutreiben, suchen wir einen Global Head of Product Portfolio, um unsere globale kommerzielle Organisation zu stärken. In dieser einflussreichen Rolle leiten Sie die strategische Optimierung und das aktive Management des globalen TIDES-Portfolios von Bachem. Sie übersetzen kaufmännische, finanzielle und operative Erkenntnisse in ein klares Portfolio, um sicherzustellen, dass die Ressourcen auf einen differenzierten Kundenwert und nachhaltiges profitables Wachstum ausgerichtet sind.\n\nIhre Aufgaben:\n\n• Die Optimierung des bestehenden globalen TIDES-Portfolios von Bachem wird vorangetrieben, indem Möglichkeiten zur Verbesserung der Rentabilität, Reduzierung der Komplexität und effektiven Ressourcenallokation identifiziert werden.\n\n• Entwickeln Sie die Portfoliostrategie, die Segmentierung und die Lifecycle-Prioritäten, indem Sie die kommerzielle Attraktivität, den Kundenwert, die Rentabilität und die operativen Überlegungen in Einklang bringen.\n\n• Festlegung klarer Portfoliobewertungskriterien für Marktattraktivität, Differenzierung, Rentabilität, Kapazität, Risiko und Komplexität.\n\n• Aufbau einer transparenten, entscheidungsbereiten Portfolio-Faktenbasis in Zusammenarbeit mit Commercial Finance, Operations und relevanten Dateneigentümern.\n\n• Führen Sie funktionsübergreifende Portfolioüberprüfungen und entwickeln Sie evidenzbasierte Empfehlungen und Szenarien für die Entscheidungsfindung der Führungskräfte.\n\n• Führen Sie die funktionsübergreifende Implementierungsplanung für genehmigte Portfolioentscheidungen voran und gewährleisten Sie eine klare Rechenschaftspflicht, transparente Fortschrittsverfolgung und messbare Ergebnisse.\n\n• Etablierung und Aufrechterhaltung einer effektiven Portfolio-Governance, Entscheidungskriterien, KPIs und Management-Reporting.\n\n• Bewerten Sie potenzielle neue Portfolioeinträge und Wachstumsmöglichkeiten in Zusammenarbeit mit Business Development, Sales, Marketing und technischen Teams.\n\nIhr Profil:\n\n• Master-Abschluss oder PhD in Wirtschaft, Wirtschaft, Finanzen, Biowissenschaften, Chemie, Chemieingenieurwesen oder einer verwandten Disziplin; ein fortgeschrittener Abschluss oder MBA ist von Vorteil.\n\n• Mindestens acht Jahre einschlägige Erfahrung im Portfoliomanagement, in der Geschäftsstrategie, im Produktmanagement, in der Geschäftsentwicklung oder in der kommerziellen Finanzierung in den Bereichen Pharmazie, Biotechnologie, CDMO-Dienstleistungen oder komplexe B2B-Fertigung.\n\n• Starker kommerzieller und finanzieller Scharfsinn mit Erfahrung bei der Bewertung von Produktrentabilität, Kundenwert, Portfoliokomplexität und Ressourcenallokation.\n\n• Nachgewiesene Fähigkeit, komplexe Analysen in klare strategische Empfehlungen und greifbare Geschäftsergebnisse zu übersetzen.\n\n• Verständnis von regulierten Fertigungsumgebungen; Erfahrung in Peptiden, Oligonukleotiden, TIDES oder dem CDMO-Geschäftsmodell ist ein großer Vorteil.\n\n• Hervorragende analytische und strategische Problemlösungsfähigkeiten mit der Fähigkeit, aus unvollständigen oder konkurrierenden Informationen fundierte Empfehlungen zu geben.\n\n• Demonstrierte Fähigkeit, Interessengruppen in globalen, funktionsübergreifenden Teams zu beeinflussen, auszurichten und konstruktiv herauszufordern, ohne sich auf formale Autorität zu verlassen.\n\n• Pragmatischer, entschlossener und kollaborativer Arbeitsstil mit der Beharrlichkeit, die Umsetzung und messbare Ergebnisse voranzutreiben.\n\n• Englisch: ausgezeichnete Geschäftsfähigkeiten. Deutsch: Grundkenntnisse als Vorteil.\n\nUnser Angebot:\n\n• Ein dynamisches und schnell wachsendes Arbeitsumfeld mit internen Möglichkeiten mit internen Entwicklungsmöglichkeiten und Weiterbildung\n\n• Zusätzliche freie Tage (Brückentage), die jeden Herbst von Bachem festgelegt werden\n\n• Vor Ort Kindertagesstätte und Personalrestaurant am Bachem Campus in Bubendorf\n\n• 60% Deckung der Pensionskassenbeiträge durch Bachem sowie Option auf extraobligatorische Altersvorsorge durch unseren optionalen Pensionsplan Plus\n\n• Zugang zu Leistungsplattformen, die Rabatte von externen Partnern anbieten\n\n• Breites Angebot an kostenlosen Sportangeboten auf dem Bachem Campus\n\nMöchten Sie gemeinsam mit uns Innovationen vorantreiben?\n\nWir freuen uns auf Ihre vollständigen Bewerbungsunterlagen über unser Bewerbungsportal.\n\nErfahren Sie mehr über die Bachem Group und lassen Sie sich von unserem spannenden Arbeitsumfeld an unserem Standort in Bubendorf inspirieren!",
         "fr": "Pour stimuler notre croissance continue, nous sommes à la recherche d'un Global Head of Product Portfolio pour renforcer notre organisation commerciale mondiale. Dans ce rôle influent, vous dirigerez l'optimisation stratégique et la gestion active du portefeuille TIDES global de Bachem. Vous allez traduire des perspectives commerciales, financières et opérationnelles en portefeuille clair, en veillant à ce que les ressources soient axées sur la valeur client différenciée et une croissance rentable durable.\n\nVos tâches:\n\n• Conduire l'optimisation du portefeuille TIDES mondial existant de Bachem, identifier les opportunités d'améliorer la rentabilité, réduire la complexité et répartir efficacement les ressources.\n\n• Élaborer la stratégie du portefeuille, la segmentation et les priorités du cycle de vie, en conciliant l'attractivité commerciale, la valeur client, la rentabilité et les considérations opérationnelles.\n\n• Établir des critères clairs d'évaluation du portefeuille couvrant l'attractivité du marché, la différenciation, la rentabilité, la capacité, le risque et la complexité.\n\n• Établir une base de données transparente et prête à prendre des décisions en collaboration avec le ministère des Finances commerciales, les Opérations et les détenteurs de données pertinents.\n\n• Diriger les examens interfonctionnels du portefeuille et élaborer des recommandations et des scénarios fondés sur des données probantes pour la prise de décisions par les cadres.\n\n• Diriger la planification de la mise en oeuvre interfonctionnelle pour les décisions approuvées du portefeuille, en assurant une responsabilisation claire, un suivi transparent des progrès et des résultats mesurables.\n\n• Établir et maintenir une gouvernance efficace du portefeuille, des critères de décision, des ICR et des rapports de gestion.\n\n• Évaluer les nouvelles entrées potentielles de portefeuille et les possibilités de croissance en collaboration avec des équipes de développement des affaires, de ventes, de marketing et de techniques.\n\nVotre profil:\n\n• Maîtrise ou doctorat en affaires, en économie, en finance, en sciences de la vie, en chimie, en génie chimique ou dans une discipline connexe.\n\n• Au moins huit années d'expérience pertinente dans la gestion de portefeuille, la stratégie commerciale, la gestion de produits, le développement d'entreprises ou le financement commercial au sein des produits pharmaceutiques, de la biotechnologie, des services CDMO ou de la fabrication complexe B2B.\n\n• Forte acuité commerciale et financière, avec une expérience d'évaluation de la rentabilité des produits, de la valeur des clients, de la complexité du portefeuille et de l'affectation des ressources.\n\n• Capacité éprouvée de traduire des analyses complexes en recommandations stratégiques claires et en résultats opérationnels tangibles.\n\n• Compréhension des environnements de fabrication réglementés; l'expérience dans les peptides, les oligonucléotides, les TIDES ou le modèle commercial CDMO est un avantage important.\n\n• Excellentes compétences analytiques et stratégiques en résolution de problèmes, avec la capacité de faire des recommandations solides à partir d'informations incomplètes ou concurrentes.\n\n• Capacité démontrée d'influencer, d'harmoniser et de défier de manière constructive les parties prenantes au sein des équipes interfonctionnelles mondiales sans compter sur l'autorité formelle.\n\n• Style de travail pragmatique, décisif et collaboratif, avec la persévérance de conduire la mise en œuvre et des résultats mesurables.\n\n• Anglais : excellentes compétences en affaires. Allemand: la connaissance de base comme avantage.\n\nNotre offre :\n\n• Un environnement de travail dynamique et en croissance rapide avec des possibilités internes avec des possibilités de développement interne et de formation continue\n\n• Jours supplémentaires (jours de pont), qui sont déterminés chaque chute par Bachem\n\n• Centre de garderie et restaurant du personnel sur place au campus Bachem à Bubendorf\n\n• 60 % de la couverture des cotisations des caisses de retraite par Bachem, ainsi que l'option d'épargne-retraite extra-obligatoire par l'intermédiaire de notre régime de retraite optionnel Plus\n\n• Accès aux plateformes d'avantages offrant des rabais de partenaires externes\n\n• Un large éventail d'activités sportives gratuites sur le campus de Bachem\n\nAimeriez-vous stimuler l'innovation avec nous ?\n\nNous sommes impatients de recevoir vos documents de candidature complets via notre portail d'applications.\n\nEn savoir plus sur le groupe Bachem et s'inspirer de notre environnement de travail passionnant à Bubendorf!"
       },
+      "needsRetranslation": false,
       "location": "Bubendorf",
       "canton": "BL",
       "url": "https://careers.bachem.com/job/Bubendorf-Global-Head-of-Product-Portfolio-%2880-100%29-BL-4416/1468350333/",
       "source": "Bachem AG Dedicated Parser (SuccessFactors CSB)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T21:16:05.614Z",
+      "crawledAt": "2026-12-24T09:55:20.723Z",
       "addressLocality": "Bubendorf",
       "addressRegion": "BL",
       "addressCountry": "CH",
@@ -6108,16 +6110,16 @@
       "requirements": [],
       "requirementsByLocale": {},
       "firstSeenAt": "2026-12-21T21:21:39.971Z",
-      "salaryMin": 99500,
-      "salaryMax": 151000,
+      "salaryMin": 122000,
+      "salaryMax": 179000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 99500,
-          "maxValue": 151000,
+          "minValue": 122000,
+          "maxValue": 179000,
           "unitText": "YEAR"
         }
       },
@@ -6134,7 +6136,7 @@
       },
       "streetAddress": "Hauptstrasse 144",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-21T21:16:05.614Z",
+      "validThrough": "2027-03-21T09:55:20.723Z",
       "validThroughSource": "last-observed-window"
     }
   ]

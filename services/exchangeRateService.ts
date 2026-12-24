@@ -7,13 +7,12 @@
  * Flow:
  * 1. In-memory cache (instant, same session)
  * 2. Firestore cache (config/exchange_rate doc, shared across all clients)
- * 3. If stale (>5 min) → fetch live from TwelveData API
- * 4. Save new rate to Firestore + localStorage
+ * 3. If stale (>10 min) → ask the getExchangeRate function (TwelveData, server-side)
+ * 4. Keep it in memory + localStorage (the function stores the shared copy)
  * 5. Fallback: expired Firestore → expired localStorage → hardcoded default
  */
 
 import { readPublicDocument } from '@/services/firestorePublicRead';
-import { runOnFirstEngagement } from '@/services/runOnFirstEngagement';
 import { useState, useEffect, useCallback } from 'react';
 import { reportCaughtError } from '@/services/errorReporter';
 import { resilientImport } from '@/services/resilientImport';
@@ -141,47 +140,6 @@ async function getFirestoreRate(): Promise<CacheEntry | null> {
  return null;
 }
 
-// Cache Firestore write permission failures to avoid repeated attempts
-let firestoreWriteBlocked = false;
-
-async function saveFirestoreRate(rate: number): Promise<void> {
- if (IS_TEST_ENV || firestoreWriteBlocked) return;
- try {
- const { getFirestore, doc, getDoc, setDoc, serverTimestamp } = await resilientImport(
- () => import('firebase/firestore'),
- (m) => typeof m.getFirestore === 'function' && typeof m.doc === 'function' && typeof m.getDoc === 'function'
- && typeof m.setDoc === 'function' && typeof m.serverTimestamp === 'function',
- );
- const { getApp } = await resilientImport(
- () => import('@/services/firebase'),
- (m) => typeof m.getApp === 'function',
- );
- const db = getFirestore(await getApp());
- const ref = doc(db, 'config', 'exchange_rate');
- // Preserve previous rate for weekly comparison
- let previousRate: number | null = null;
- try {
- const snap = await getDoc(ref);
- if (snap.exists()) {
- previousRate = snap.data()?.rate ?? null;
- }
- } catch { /* proceed without previousRate */ }
- await setDoc(ref, {
- rate,
- ...(previousRate !== null && { previousRate }),
- timestamp: serverTimestamp(),
- updatedAt: new Date().toISOString(),
- source: 'twelvedata',
- });
- } catch (e) {
- const msg = e instanceof Error ? e.message : String(e);
- if (msg.includes('permission') || msg.includes('Permission') || msg.includes('PERMISSION_DENIED')) {
- firestoreWriteBlocked = true;
- console.warn('[ExchangeRate] Firestore write blocked: insufficient permissions');
- }
- }
-}
-
 // ─── Live rate (via getExchangeRate Cloud Function) ──────────
 
 // Live rate now comes from the getExchangeRate Cloud Function, which calls
@@ -237,7 +195,7 @@ async function fetchFromTwelveData(): Promise<number | null> {
  * 1. In-memory cache (if < 10 min old)
  * 2. localStorage cache (if < 10 min old) — avoids a Firestore read on every fresh page load
  * 3. Firestore cache (if < 10 min old) — shared across all clients
- * 4. TwelveData API → save to Firestore + localStorage
+ * 4. getExchangeRate function (it refreshes the Firestore copy) → localStorage
  * 5. Expired Firestore / localStorage cache
  * 6. DEFAULT_RATE — the shared CHF→EUR default from '@/constants'
  */
@@ -287,11 +245,6 @@ export async function fetchExchangeRate(): Promise<number> {
  memoryRate = liveRate;
  memoryTimestamp = now;
  setLocalCache(liveRate, 'twelvedata');
- // Save to Firestore (fire-and-forget, don't block the user)
- // The shared rate is refreshed by whoever finds it stale. That write does need
- // the Firestore client, so it waits for engagement instead of competing with
- // hydration on the home page.
- if (!IS_TEST_ENV) runOnFirstEngagement(() => { saveFirestoreRate(liveRate).catch(() => {}); });
  return liveRate;
  }
 

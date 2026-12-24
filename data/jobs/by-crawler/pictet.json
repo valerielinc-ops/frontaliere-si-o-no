@@ -1,7 +1,7 @@
 {
   "crawlerKey": "pictet",
-  "assembledAt": "2026-12-23T22:20:03.547Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:25:47.636Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "pictet-0b2cedfd1d18",
@@ -34,7 +34,7 @@
       "url": "https://career012.successfactors.eu/career?career_ns=job_listing&company=banquepict&navBarLevel=JOB_SEARCH&career_job_req_id=125533&selected_lang=en_GB",
       "source": "Pictet Group Dedicated Parser (SuccessFactors career5)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:19:52.868Z",
+      "crawledAt": "2026-12-24T10:25:35.543Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -99,23 +99,23 @@
         ]
       },
       "firstSeenAt": "2026-12-15T08:58:01.167Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:19:52.868Z",
+      "validThrough": "2027-03-15T10:25:35.543Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -149,7 +149,7 @@
       "url": "https://career012.successfactors.eu/career?career_ns=job_listing&company=banquepict&navBarLevel=JOB_SEARCH&career_job_req_id=125539&selected_lang=en_GB",
       "source": "Pictet Group Dedicated Parser (SuccessFactors career5)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T22:19:52.505Z",
+      "crawledAt": "2026-12-24T10:25:35.193Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -214,7 +214,7 @@
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T22:19:52.505Z",
+      "validThrough": "2027-03-15T10:25:35.193Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -248,7 +248,7 @@
       "url": "https://career012.successfactors.eu/career?career_ns=job_listing&company=banquepict&navBarLevel=JOB_SEARCH&career_job_req_id=125195&selected_lang=en_GB",
       "source": "Pictet Group Dedicated Parser (SuccessFactors career5)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:19:51.742Z",
+      "crawledAt": "2026-12-24T10:25:34.488Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -276,23 +276,23 @@
         ]
       },
       "firstSeenAt": "2026-10-08T21:26:12.846Z",
-      "salaryMin": 104500,
-      "salaryMax": 183500,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 104500,
-          "maxValue": 183500,
+          "minValue": 85000,
+          "maxValue": 180500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T22:19:51.742Z",
+      "validThrough": "2027-01-23T10:25:34.488Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -326,7 +326,7 @@
       "url": "https://career012.successfactors.eu/career?career_ns=job_listing&company=banquepict&navBarLevel=JOB_SEARCH&career_job_req_id=125308&selected_lang=en_GB",
       "source": "Pictet Group Dedicated Parser (SuccessFactors career5)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:19:50.988Z",
+      "crawledAt": "2026-12-24T10:25:33.645Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -362,23 +362,23 @@
         ]
       },
       "firstSeenAt": "2026-10-28T20:35:04.612Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
+          "minValue": 69000,
+          "maxValue": 101000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T22:19:50.988Z",
+      "validThrough": "2027-01-27T10:25:33.645Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -412,7 +412,7 @@
       "url": "https://career012.successfactors.eu/career?career_ns=job_listing&company=banquepict&navBarLevel=JOB_SEARCH&career_job_req_id=125604&selected_lang=en_GB",
       "source": "Pictet Group Dedicated Parser (SuccessFactors career5)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T22:19:50.112Z",
+      "crawledAt": "2026-12-24T10:25:32.942Z",
       "addressLocality": "Geneva",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -447,198 +447,24 @@
       "classifierHints": {
         "crossBorder": "unfit"
       },
-      "salaryMin": 104500,
-      "salaryMax": 183500,
+      "salaryMin": 85000,
+      "salaryMax": 180500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 104500,
-          "maxValue": 183500,
+          "minValue": 85000,
+          "maxValue": 180500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "1204",
       "streetAddress": "Geneva",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T22:19:50.112Z",
+      "validThrough": "2027-03-22T10:25:32.942Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "pictet-ae25ab40e2d8",
-      "slug": "master-s-thesis-ai-innovation-ingegnere-tirocinante-12-months-contract-pictet-group-geneva",
-      "slugByLocale": {
-        "it": "master-s-thesis-ai-innovation-ingegnere-tirocinante-12-months-contract-pictet-group-geneva",
-        "en": "master-s-thesis-ai-innovation-engineer-intern-12-months-contract-pictet-geneva",
-        "de": "master-s-thesis-ai-innovation-ingenieur-praktikant-12-months-contract-pictet-group-geneva",
-        "fr": "master-s-thesis-ai-innovation-ingenieur-stagiaire-12-months-contract-pictet-group-geneva"
-      },
-      "company": "Pictet Group",
-      "companyKey": "pictet",
-      "companyDomain": "pictet.com",
-      "title": "Master's Thesis - AI Innovation Engineer Intern (12 months contract)",
-      "titleByLocale": {
-        "it": "Master's Thesis - AI Innovation Ingegnere Tirocinante (12 months contract)",
-        "en": "Master's Thesis - AI Innovation Engineer Intern (12 months contract)",
-        "de": "Master's Thesis - AI Innovation Ingenieur Praktikant (12 months contract)",
-        "fr": "Master's Thesis - AI Innovation Ingénieur Stagiaire (12 months contract)"
-      },
-      "description": "Your team\n\nPWM Customized Solutions team enables business innovation within Pictet Wealth Management (PWM) by helping business users leverage modern technologies, including AI, low-code platforms, and data solutions. The team acts as a bridge between business needs and technology teams, delivering or enabling innovative and compliant solutions that create tangible business value.\n\nInternship Overview\n\nWe are looking for a highly motivated student to join the Customized Solutions team for a 12-month internship focused on the design and implementation of PWM's next-generation Agentic AI Platform.\n\nThis strategic initiative aims to provide business users with secure, scalable, and governed AI agents capable of supporting knowledge discovery, process automation, decision support, and productivity enhancement across PWM.\n\nThe intern will contribute to both the research and implementation aspects of the platform, combining academic work with practical delivery in a real-world banking environment.\n\nYour role\n\nAgentic AI Platform Strategy and Architecture\n\n• Evaluate emerging AI agent technologies, frameworks, and patterns.\n\n• Collaborate with business, IT, security, and data teams to define requirements.\n\n• Support the design of secure, scalable, and reusable platform components.\n\nGovernance and Risk Management\n\n• Identify policies, standards, and control mechanisms for responsible AI adoption.\n\n• Help define monitoring, auditability, security, and compliance requirements.\n\n• Research best practices related to AI governance in highly regulated environments.\n\nPlatform Implementation\n\n• Participate in the development and configuration of AI agents.\n\n• Build prototypes and proof-of-concepts addressing real business use cases.\n\n• Integrating AI capabilities with enterprise data sources and business applications.\n\nResearch and Innovation\n\n• Conduct academic research related to agentic AI systems and enterprise AI platforms.\n\n• Evaluate industry trends and benchmark solutions adopted within the financial services sector.\n\n• Translate research findings into practical recommendations and platform improvements.\n\nExpected Deliverables\n\n• Design recommendations for the PWM Agentic AI Platform architecture.\n\n• AI governance framework proposals and implementation guidelines.\n\n• Prototypes of AI agents addressing business use cases and technical documentation.\n\nYour profile\n\nEducation\n\n• Computer Science or Software Engineering\n\n• Artificial Intelligence\n\n• Data Science\n\n• Or a related discipline\n\nTechnical Skills\n\n• Understanding AI and LLMs.\n\n• Knowledge of software architecture concepts.\n\n• Familiarity with cloud technologies, APIs, and programming languages.\n\n• Interest in AI governance, and security.\n\nPersonal Skills\n\n• Strong analytical and problem-solving abilities.\n\n• Curiosity and willingness to learn emerging technologies.\n\n• Ability to communicate effectively with both technical and business stakeholders.\n\n• Autonomous, organized, and collaborative mindset.\n\nWhat the Intern Will Gain\n\n• Hands-on experience building an enterprise-grade AI platform in a leading private bank.\n\n• Exposure to cutting-edge Agentic AI technologies and governance practices.\n\n• Opportunity to collaborate with experts across technology, security, data, and business domains.\n\n• Ability to transform academic research into tangible business impact.\n\n• Participate in a highly strategic initiative shaping the future use of AI within Wealth Management.\n\nStart date: February / March 2027\n\nThis opportunity is intended for students completing a Master’s thesis required by their academic programme. Only candidates whose Master’s degree requires an internship are eligible to apply.\n\nRef: MTCS/RS/LMM\n\nNote\n\nWe will not accept any CVs via agencies\n\nDiversity & Inclusion\n\nPictet is an equal opportunity employer and is committed to creating a diverse environment. We respect all individuals and seek their inclusion in the workplace.\n\nApply\n\nSave Job\n\nEmail to a contact\n\nReturn to List\n\n\n\n\n\nThe job has been sent to\n\nPlease provide the information below",
-      "descriptionByLocale": {
-        "it": "Il tuo team\n\nIl team Customized Solutions di PWM favorisce l’innovazione aziendale in Pictet Wealth Management (PWM), aiutando gli utenti aziendali a sfruttare le tecnologie moderne, tra cui l’IA, le piattaforme low-code e le soluzioni per i dati. Il team funge da ponte tra le esigenze aziendali e i team tecnologici, fornendo o rendendo possibili soluzioni innovative e conformi che creano valore tangibile per l’azienda.\n\nPanoramica dello stage\n\nCerchiamo uno studente altamente motivato che entri a far parte del team Customized Solutions per uno stage di 12 mesi incentrato sulla progettazione e sull’implementazione della piattaforma di IA agentica di nuova generazione di PWM.\n\nQuesta iniziativa strategica mira a fornire agli utenti aziendali agenti di IA sicuri, scalabili e soggetti a governance, in grado di supportare la scoperta di conoscenze, l’automazione dei processi, il supporto alle decisioni e il miglioramento della produttività in tutta PWM.\n\nLo stagista contribuirà sia agli aspetti di ricerca sia a quelli di implementazione della piattaforma, combinando il lavoro accademico con la realizzazione pratica in un ambiente bancario reale.\n\nIl tuo ruolo\n\nStrategia e architettura della piattaforma di IA agentica\n\n• Valutare le tecnologie, i framework e i modelli emergenti per gli agenti di IA.\n\n• Collaborare con i team aziendali, IT, sicurezza e dati per definire i requisiti.\n\n• Supportare la progettazione di componenti della piattaforma sicuri, scalabili e riutilizzabili.\n\nGovernance e gestione dei rischi\n\n• Individuare politiche, standard e meccanismi di controllo per un’adozione responsabile dell’IA.\n\n• Contribuire a definire i requisiti di monitoraggio, verificabilità, sicurezza e conformità.\n\n• Fare ricerca sulle migliori pratiche relative alla governance dell’IA in ambienti altamente regolamentati.\n\nImplementazione della piattaforma\n\n• Partecipare allo sviluppo e alla configurazione di agenti di IA.\n\n• Realizzare prototipi e prove di concetto che rispondano a casi d’uso aziendali reali.\n\n• Integrare le capacità di IA con le fonti di dati aziendali e le applicazioni aziendali.\n\nRicerca e innovazione\n\n• Condurre ricerche accademiche sui sistemi di IA agentica e sulle piattaforme di IA aziendali.\n\n• Valutare le tendenze del settore e confrontare le soluzioni adottate nel settore dei servizi finanziari.\n\n• Tradurre i risultati della ricerca in raccomandazioni pratiche e miglioramenti della piattaforma.\n\nRisultati attesi\n\n• Raccomandazioni progettuali per l’architettura della piattaforma di IA agentica di PWM.\n\n• Proposte di framework per la governance dell’IA e linee guida per l’implementazione.\n\n• Prototipi di agenti IA per casi d’uso aziendali e documentazione tecnica.\n\nIl tuo profilo\n\nFormazione\n\n• Informatica o ingegneria del software\n\n• Intelligenza artificiale\n\n• Scienza dei dati\n\n• O una disciplina correlata\n\nCompetenze tecniche\n\n• Comprensione dell’IA e degli LLM.\n\n• Conoscenza dei concetti di architettura software.\n\n• Familiarità con le tecnologie cloud, le API e i linguaggi di programmazione.\n\n• Interesse per la governance e la sicurezza dell’IA.\n\nCompetenze personali\n\n• Spiccate capacità analitiche e di risoluzione dei problemi.\n\n• Curiosità e desiderio di apprendere le tecnologie emergenti.\n\n• Capacità di comunicare efficacemente sia con interlocutori tecnici sia con interlocutori aziendali.\n\n• Mentalità autonoma, organizzata e collaborativa.\n\nCosa acquisirà il tirocinante\n\n• Esperienza pratica nella creazione di una piattaforma di IA di livello enterprise presso una banca privata leader.\n\n• Esposizione a tecnologie di IA agentica all’avanguardia e a pratiche di governance.\n\n• Opportunità di collaborare con esperti nei settori della tecnologia, della sicurezza, dei dati e del business.\n\n• Capacità di trasformare la ricerca accademica in un impatto concreto sul business.\n\n• Partecipare a un’iniziativa altamente strategica che plasmerà il futuro utilizzo dell’IA nell’ambito della gestione patrimoniale.\n\nData di inizio: febbraio / marzo 2027\n\nQuesta opportunità è rivolta agli studenti che svolgono una tesi di master prevista dal proprio percorso accademico. Possono candidarsi solo i candidati il cui corso di laurea magistrale prevede un tirocinio.\n\nRif.: MTCS/RS/LMM\n\nNota\n\nNon accetteremo CV tramite agenzie\n\nDiversità e inclusione\n\nPictet offre pari opportunità di lavoro e si impegna a creare un ambiente diversificato. Rispettiamo tutti e ci impegniamo a favorire l’inclusione di ogni persona sul luogo di lavoro.\n\nCandidati\n\nSalva l’offerta di lavoro\n\nInvia un’e-mail a un contatto\n\nTorna all’elenco\n\n\n\n\n\nL’offerta di lavoro è stata inviata a\n\nFornisci le informazioni seguenti",
-        "en": "Your team\n\nPWM Customized Solutions team enables business innovation within Pictet Wealth Management (PWM) by helping business users leverage modern technologies, including AI, low-code platforms, and data solutions. The team acts as a bridge between business needs and technology teams, delivering or enabling innovative and compliant solutions that create tangible business value.\n\nInternship Overview\n\nWe are looking for a highly motivated student to join the Customized Solutions team for a 12-month internship focused on the design and implementation of PWM's next-generation Agentic AI Platform.\n\nThis strategic initiative aims to provide business users with secure, scalable, and governed AI agents capable of supporting knowledge discovery, process automation, decision support, and productivity enhancement across PWM.\n\nThe intern will contribute to both the research and implementation aspects of the platform, combining academic work with practical delivery in a real-world banking environment.\n\nYour role\n\nAgentic AI Platform Strategy and Architecture\n\n• Evaluate emerging AI agent technologies, frameworks, and patterns.\n\n• Collaborate with business, IT, security, and data teams to define requirements.\n\n• Support the design of secure, scalable, and reusable platform components.\n\nGovernance and Risk Management\n\n• Identify policies, standards, and control mechanisms for responsible AI adoption.\n\n• Help define monitoring, auditability, security, and compliance requirements.\n\n• Research best practices related to AI governance in highly regulated environments.\n\nPlatform Implementation\n\n• Participate in the development and configuration of AI agents.\n\n• Build prototypes and proof-of-concepts addressing real business use cases.\n\n• Integrating AI capabilities with enterprise data sources and business applications.\n\nResearch and Innovation\n\n• Conduct academic research related to agentic AI systems and enterprise AI platforms.\n\n• Evaluate industry trends and benchmark solutions adopted within the financial services sector.\n\n• Translate research findings into practical recommendations and platform improvements.\n\nExpected Deliverables\n\n• Design recommendations for the PWM Agentic AI Platform architecture.\n\n• AI governance framework proposals and implementation guidelines.\n\n• Prototypes of AI agents addressing business use cases and technical documentation.\n\nYour profile\n\nEducation\n\n• Computer Science or Software Engineering\n\n• Artificial Intelligence\n\n• Data Science\n\n• Or a related discipline\n\nTechnical Skills\n\n• Understanding AI and LLMs.\n\n• Knowledge of software architecture concepts.\n\n• Familiarity with cloud technologies, APIs, and programming languages.\n\n• Interest in AI governance, and security.\n\nPersonal Skills\n\n• Strong analytical and problem-solving abilities.\n\n• Curiosity and willingness to learn emerging technologies.\n\n• Ability to communicate effectively with both technical and business stakeholders.\n\n• Autonomous, organized, and collaborative mindset.\n\nWhat the Intern Will Gain\n\n• Hands-on experience building an enterprise-grade AI platform in a leading private bank.\n\n• Exposure to cutting-edge Agentic AI technologies and governance practices.\n\n• Opportunity to collaborate with experts across technology, security, data, and business domains.\n\n• Ability to transform academic research into tangible business impact.\n\n• Participate in a highly strategic initiative shaping the future use of AI within Wealth Management.\n\nStart date: February / March 2027\n\nThis opportunity is intended for students completing a Master’s thesis required by their academic programme. Only candidates whose Master’s degree requires an internship are eligible to apply.\n\nRef: MTCS/RS/LMM\n\nNote\n\nWe will not accept any CVs via agencies\n\nDiversity & Inclusion\n\nPictet is an equal opportunity employer and is committed to creating a diverse environment. We respect all individuals and seek their inclusion in the workplace.\n\nApply\n\nSave Job\n\nEmail to a contact\n\nReturn to List\n\n\n\n\n\nThe job has been sent to\n\nPlease provide the information below",
-        "de": "Ihr Team\n\nDas Team Customized Solutions von PWM ermöglicht geschäftliche Innovationen innerhalb von Pictet Wealth Management (PWM), indem es Geschäftsanwendern hilft, moderne Technologien wie KI, Low-Code-Plattformen und Datenlösungen zu nutzen. Das Team fungiert als Brücke zwischen geschäftlichen Anforderungen und den Technologieteams und liefert innovative und konforme Lösungen, die einen konkreten geschäftlichen Mehrwert schaffen, oder ermöglicht deren Umsetzung.\n\nÜberblick über das Praktikum\n\nWir suchen eine hochmotivierte studierende Person, die das Team Customized Solutions für ein 12-monatiges Praktikum mit Schwerpunkt auf der Konzeption und Implementierung der Agentic-AI-Plattform der nächsten Generation von PWM verstärkt.\n\nDiese strategische Initiative zielt darauf ab, Geschäftsanwendern sichere, skalierbare und kontrollierte KI-Agenten bereitzustellen, die die Wissenserschließung, Prozessautomatisierung, Entscheidungsunterstützung und Produktivitätssteigerung bei PWM unterstützen können.\n\nDie Praktikantin oder der Praktikant wirkt sowohl an der Forschung als auch an der Implementierung der Plattform mit und verbindet akademische Arbeit mit praktischer Umsetzung in einem realen Bankenumfeld.\n\nIhre Rolle\n\nStrategie und Architektur der Agentic-AI-Plattform\n\n• Bewertung neuer Technologien, Frameworks und Muster für KI-Agenten.\n\n• Zusammenarbeit mit Geschäfts-, IT-, Sicherheits- und Datenteams bei der Definition der Anforderungen.\n\n• Unterstützung bei der Konzeption sicherer, skalierbarer und wiederverwendbarer Plattformkomponenten.\n\nGovernance und Risikomanagement\n\n• Ermittlung von Richtlinien, Standards und Kontrollmechanismen für eine verantwortungsvolle Einführung von KI.\n\n• Unterstützung bei der Definition von Anforderungen an Überwachung, Auditierbarkeit, Sicherheit und Compliance.\n\n• Recherche zu Best Practices im Bereich KI-Governance in stark regulierten Umgebungen.\n\nImplementierung der Plattform\n\n• Mitwirkung an der Entwicklung und Konfiguration von KI-Agenten.\n\n• Entwicklung von Prototypen und Proofs of Concept für konkrete geschäftliche Anwendungsfälle.\n\n• Integration von KI-Funktionen in Unternehmensdatenquellen und Geschäftsanwendungen.\n\nForschung und Innovation\n\n• Durchführung akademischer Forschung zu agentenbasierten KI-Systemen und KI-Plattformen für Unternehmen.\n\n• Bewertung von Branchentrends und Benchmarking von Lösungen, die im Finanzdienstleistungssektor eingesetzt werden.\n\n• Überführung von Forschungsergebnissen in praktische Empfehlungen und Verbesserungen der Plattform.\n\nErwartete Arbeitsergebnisse\n\n• Konzeptionsempfehlungen für die Architektur der Agentic-AI-Plattform von PWM.\n\n• Vorschläge für einen KI-Governance-Rahmen und Umsetzungsrichtlinien.\n\n• Prototypen von KI-Agenten für geschäftliche Anwendungsfälle und technische Dokumentation.\n\nIhr Profil\n\nAusbildung\n\n• Informatik oder Softwaretechnik\n\n• Künstliche Intelligenz\n\n• Datenwissenschaft\n\n• Oder ein verwandtes Fachgebiet\n\nTechnische Fähigkeiten\n\n• Verständnis von KI und LLMs.\n\n• Kenntnisse von Konzepten der Softwarearchitektur.\n\n• Vertrautheit mit Cloud-Technologien, APIs und Programmiersprachen.\n\n• Interesse an KI-Governance und Sicherheit.\n\nPersönliche Fähigkeiten\n\n• Ausgeprägte analytische Fähigkeiten und Problemlösungskompetenz.\n\n• Neugier und Bereitschaft, neue Technologien kennenzulernen.\n\n• Fähigkeit, effektiv mit technischen und geschäftlichen Stakeholdern zu kommunizieren.\n\n• Selbstständige, organisierte und teamorientierte Arbeitsweise.\n\nWas Sie als Praktikant gewinnen\n\n• Praktische Erfahrung beim Aufbau einer unternehmenstauglichen KI-Plattform bei einer führenden Privatbank.\n\n• Einblicke in modernste agentische KI-Technologien und Governance-Praktiken.\n\n• Gelegenheit, mit Fachleuten aus den Bereichen Technologie, Sicherheit, Daten und Geschäft zusammenzuarbeiten.\n\n• Möglichkeit, akademische Forschung in konkrete geschäftliche Wirkung umzusetzen.\n\n• An einer hochstrategischen Initiative mitzuwirken, die die künftige Nutzung von KI in der Vermögensverwaltung gestaltet.\n\nStartdatum: Februar / März 2027\n\nDiese Möglichkeit richtet sich an Studierende, die eine für ihr Studienprogramm vorgeschriebene Masterarbeit verfassen. Bewerbungsberechtigt sind nur Personen, deren Masterstudium ein Praktikum voraussetzt.\n\nRef.: MTCS/RS/LMM\n\nHinweis\n\nWir akzeptieren keine Lebensläufe über Personalvermittlungen.\n\nVielfalt & Inklusion\n\nPictet ist ein Arbeitgeber, der Chancengleichheit bietet, und setzt sich für die Schaffung eines vielfältigen Umfelds ein. Wir respektieren alle Personen und fördern ihre Einbeziehung am Arbeitsplatz.\n\nBewerben\n\nStelle speichern\n\nE-Mail an einen Kontakt\n\nZurück zur Liste\n\n\n\n\n\nDie Stellenanzeige wurde gesendet an\n\nBitte geben Sie die untenstehenden Informationen an",
-        "fr": "Votre équipe\n\nL'équipe Customized Solutions de PWM favorise l'innovation métier au sein de Pictet Wealth Management (PWM) en aidant les utilisateurs métier à tirer parti des technologies modernes, notamment l'IA, les plateformes low-code et les solutions de données. L'équipe fait le lien entre les besoins métier et les équipes technologiques, en fournissant ou en permettant la mise en place de solutions innovantes et conformes qui créent une valeur métier tangible.\n\nAperçu du stage\n\nNous recherchons un étudiant très motivé pour rejoindre l'équipe Customized Solutions dans le cadre d'un stage de 12 mois axé sur la conception et la mise en œuvre de la plateforme d'IA agentique de nouvelle génération de PWM.\n\nCette initiative stratégique vise à fournir aux utilisateurs métier des agents d'IA sécurisés, évolutifs et encadrés, capables de favoriser la découverte des connaissances, l'automatisation des processus, l'aide à la décision et l'amélioration de la productivité au sein de PWM.\n\nLe stagiaire contribuera à la fois aux travaux de recherche et à la mise en œuvre de la plateforme, en alliant travail universitaire et réalisation concrète dans un environnement bancaire réel.\n\nVotre rôle\n\nStratégie et architecture de la plateforme d'IA agentique\n\n• Évaluer les technologies, cadres et modèles émergents pour les agents d'IA.\n\n• Collaborer avec les équipes métier, informatiques, de sécurité et de données afin de définir les exigences.\n\n• Contribuer à la conception de composants de plateforme sécurisés, évolutifs et réutilisables.\n\nGouvernance et gestion des risques\n\n• Identifier les politiques, normes et mécanismes de contrôle nécessaires à une adoption responsable de l'IA.\n\n• Contribuer à la définition des exigences en matière de surveillance, d'auditabilité, de sécurité et de conformité.\n\n• Étudier les bonnes pratiques en matière de gouvernance de l'IA dans les environnements fortement réglementés.\n\nMise en œuvre de la plateforme\n\n• Participer au développement et à la configuration d'agents d'IA.\n\n• Créer des prototypes et des preuves de concept répondant à de véritables cas d'usage métier.\n\n• Intégrer des fonctionnalités d'IA aux sources de données d'entreprise et aux applications métier.\n\nRecherche et innovation\n\n• Mener des recherches universitaires sur les systèmes d'IA agentique et les plateformes d'IA d'entreprise.\n\n• Évaluer les tendances du secteur et comparer les solutions adoptées dans le secteur des services financiers.\n\n• Traduire les résultats de recherche en recommandations pratiques et en améliorations de la plateforme.\n\nLivrables attendus\n\n• Recommandations de conception pour l'architecture de la plateforme d'IA agentique de PWM.\n\n• Propositions de cadre de gouvernance de l’IA et lignes directrices de mise en œuvre.\n\n• Prototypes d’agents IA répondant à des cas d’usage métier et documentation technique.\n\nVotre profil\n\nFormation\n\n• Informatique ou ingénierie logicielle\n\n• Intelligence artificielle\n\n• Science des données\n\n• Ou discipline connexe\n\nCompétences techniques\n\n• Compréhension de l’IA et des LLM.\n\n• Connaissance des concepts d’architecture logicielle.\n\n• Familiarité avec les technologies cloud, les API et les langages de programmation.\n\n• Intérêt pour la gouvernance de l’IA et la sécurité.\n\nQualités personnelles\n\n• Fortes capacités d’analyse et de résolution de problèmes.\n\n• Curiosité et volonté d’apprendre à maîtriser les technologies émergentes.\n\n• Capacité à communiquer efficacement avec les parties prenantes techniques et métier.\n\n• État d’esprit autonome, organisé et collaboratif.\n\nCe que le ou la stagiaire va acquérir\n\n• Une expérience pratique dans la création d’une plateforme d’IA de niveau entreprise au sein d’une banque privée de premier plan.\n\n• Une exposition aux technologies d’IA agentique de pointe et aux pratiques de gouvernance.\n\n• L’occasion de collaborer avec des experts des domaines de la technologie, de la sécurité, des données et des affaires.\n\n• La capacité de transformer la recherche universitaire en retombées concrètes pour l’entreprise.\n\n• Participer à une initiative hautement stratégique qui façonne l’avenir de l’utilisation de l’IA au sein de la gestion de patrimoine.\n\nDate de début : février / mars 2027\n\nCette opportunité s’adresse aux étudiants qui réalisent un mémoire de master requis par leur programme universitaire. Seuls les candidats dont le master exige un stage peuvent postuler.\n\nRéf. : MTCS/RS/LMM\n\nRemarque\n\nNous n’accepterons aucun CV transmis par des agences.\n\nDiversité et inclusion\n\nPictet est un employeur qui souscrit au principe de l’égalité des chances et s’engage à créer un environnement diversifié. Nous respectons chacun et favorisons l’inclusion de tous sur le lieu de travail.\n\nPostuler\n\nEnregistrer l’offre d’emploi\n\nEnvoyer un e-mail à un contact\n\nRetour à la liste\n\n\n\n\n\nL’offre d’emploi a été envoyée à\n\nVeuillez fournir les informations ci-dessous"
-      },
-      "location": "Geneva",
-      "canton": "GE",
-      "url": "https://career012.successfactors.eu/career?career_ns=job_listing&company=banquepict&navBarLevel=JOB_SEARCH&career_job_req_id=125179&selected_lang=en_GB",
-      "source": "Pictet Group Dedicated Parser (SuccessFactors career5)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:33:00.436Z",
-      "addressLocality": "Geneva",
-      "addressRegion": "GE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ingegneria",
-      "contract": "full-time",
-      "employmentType": "INTERN",
-      "experienceLevel": "intern",
-      "sector": "Finanza / Banca privata",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://career012.successfactors.eu/career?career_ns=job_listing&company=banquepict&navBarLevel=JOB_SEARCH&career_job_req_id=125179&selected_lang=en_GB",
-      "jobReqId": "125179",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "master-s-thesis-ai-innovation-engineer-intern-12-months-contract-pictet-geneva"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "master-s-thesis-ai-innovation-engineer-intern-12-months-contract-pictet-geneva"
-        ],
-        "de": [
-          "master-s-thesis-ai-innovation-engineer-intern-12-months-contract-pictet-geneva"
-        ],
-        "fr": [
-          "master-s-thesis-ai-innovation-engineer-intern-12-months-contract-pictet-geneva"
-        ]
-      },
-      "firstSeenAt": "2026-10-05T21:28:51.824Z",
-      "salaryMin": 48200,
-      "salaryMax": 57800,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 48200,
-          "maxValue": 57800,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "1204",
-      "streetAddress": "Geneva",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T23:33:00.436Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T14:02:40.144Z"
-    },
-    {
-      "id": "pictet-ba5d636b928b",
-      "slug": "junior-analista-real-estate-pictet-group-geneva",
-      "slugByLocale": {
-        "en": "junior-analyst-real-estate-pictet-geneva",
-        "it": "junior-analista-real-estate-pictet-group-geneva",
-        "de": "junior-analyst-immobilien-pictet-group-geneva",
-        "fr": "junior-analyste-real-estate-pictet-group-geneva"
-      },
-      "company": "Pictet Group",
-      "companyKey": "pictet",
-      "companyDomain": "pictet.com",
-      "title": "Junior Analyst - Real Estate",
-      "titleByLocale": {
-        "en": "Junior Analyst - Real Estate",
-        "it": "Junior Analista - Real Estate",
-        "de": "Junior Analyst - Immobilien",
-        "fr": "Junior Analyste - Real Estate"
-      },
-      "description": "Your team\n\nPlease insert the text for the job ad to be then published internally/externally\n\nYour role\n\nYour profile\n\nNote\n\nWe will not accept any CVs via agencies\n\nDiversity & Inclusion\n\nPictet is an equal opportunity employer and is committed to creating a diverse environment. We respect all individuals and seek their inclusion in the workplace.\n\nApply\n\nSave Job\n\nEmail to a contact\n\nReturn to List\n\n\n\n\n\nThe job has been sent to\n\nPlease provide the information below",
-      "descriptionByLocale": {
-        "en": "Your team\n\nPlease insert the text for the job ad to be then published internally/externally\n\nYour role\n\nYour profile\n\nNote\n\nWe will not accept any CVs via agencies\n\nDiversity & Inclusion\n\nPictet is an equal opportunity employer and is committed to creating a diverse environment. We respect all individuals and seek their inclusion in the workplace.\n\nApply\n\nSave Job\n\nEmail to a contact\n\nReturn to List\n\n\n\n\n\nThe job has been sent to\n\nPlease provide the information below",
-        "it": "La tua squadra\n\nSi prega di inserire il testo per la pubblicità del lavoro per essere poi pubblicato internamente/esterno\n\nIl tuo ruolo\n\nIl tuo profilo\n\nNota\n\nNon accetteremo alcun CV tramite agenzie\n\nDiversità e inclusione\n\nPictet è un datore di lavoro pari opportunità e si impegna a creare un ambiente diverso. Rispettiamo tutti gli individui e cerchiamo la loro inclusione sul posto di lavoro.\n\nApplicare\n\nSalva lavoro\n\nEmail a un contatto\n\nTorna alla lista\n\n\n\n\n\nIl lavoro è stato inviato\n\nSi prega di fornire le informazioni qui sotto",
-        "de": "Dein Team\n\nBitte fügen Sie den Text für die Stellenanzeige ein, die dann intern / extern veröffentlicht wird\n\nDeine Rolle\n\nDein Profil\n\nAnmerkung:\n\nWir akzeptieren keine CVs über Agenturen\n\nVielfalt & Inklusion\n\nPictet ist ein Arbeitgeber für Chancengleichheit und engagiert sich für die Schaffung eines vielfältigen Umfelds. Wir respektieren alle Menschen und suchen ihre Einbeziehung in den Arbeitsplatz.\n\nBeantragen\n\nSave Job\n\nE-Mail an einen Kontakt\n\nZurück zur Liste\n\n\n\n\n\nDer Job wurde geschickt an\n\nBitte geben Sie die nachstehenden Informationen an:",
-        "fr": "Votre équipe\n\nVeuillez insérer le texte de l'annonce d'emploi à publier ensuite en interne/externe\n\nVotre rôle\n\nVotre profil\n\nRemarque\n\nNous n'accepterons aucun CV par l'intermédiaire des agences\n\nDiversité et inclusion\n\nPictet est un employeur à chances égales et s'engage à créer un environnement diversifié. Nous respectons toutes les personnes et nous cherchons à les inclure dans le milieu de travail.\n\nAppliquer\n\nEnregistrer l'emploi\n\nCourriel à un contact\n\nRetour à la liste\n\n\n\n\n\nLe travail a été envoyé à\n\nVeuillez fournir les informations ci-dessous."
-      },
-      "location": "Geneva",
-      "canton": "GE",
-      "url": "https://career012.successfactors.eu/career?career_ns=job_listing&company=banquepict&navBarLevel=JOB_SEARCH&career_job_req_id=125156&selected_lang=en_GB",
-      "source": "Pictet Group Dedicated Parser (SuccessFactors career5)",
-      "sourceLang": "en",
-      "crawledAt": "2026-12-22T23:32:57.813Z",
-      "addressLocality": "Geneva",
-      "addressRegion": "GE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Finanza",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "junior",
-      "sector": "Finanza / Banca privata",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://career012.successfactors.eu/career?career_ns=job_listing&company=banquepict&navBarLevel=JOB_SEARCH&career_job_req_id=125156&selected_lang=en_GB",
-      "jobReqId": "125156",
-      "requirements": [],
-      "requirementsByLocale": {
-        "en": []
-      },
-      "salaryMin": 73000,
-      "salaryMax": 128000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73000,
-          "maxValue": 128000,
-          "unitText": "YEAR"
-        }
-      },
-      "postalCode": "1204",
-      "streetAddress": "Geneva",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T23:32:57.813Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T23:32:57.813Z",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T14:02:40.144Z",
-      "previousSlugsByLocale": {
-        "it": [
-          "junior-analyst-real-estate-pictet-geneva"
-        ],
-        "de": [
-          "junior-analyst-real-estate-pictet-geneva"
-        ],
-        "fr": [
-          "junior-analyst-real-estate-pictet-geneva"
-        ]
-      },
-      "previousSlugs": [
-        "junior-analyst-real-estate-pictet-geneva"
-      ]
     }
   ]
 }

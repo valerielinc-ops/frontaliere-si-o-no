@@ -162,3 +162,40 @@ describe('a corrected pin through the crawl path', () => {
     expect(saved[listed.key].canonicalSlug).toBe(to);
   });
 });
+
+describe('pins of slugs that name no job, or the wrong one', () => {
+  it.each([
+    ['id|so-h.ch|a69ae1bd-0c6d-4bde-9d59-924e4e7ca79b', 'it',
+      'dottore-di-discorso-medico-di-discorso-f-m-d-solothurner-spitaler-ag-soh-olten'],
+    ['id|job-room.ch|3b970283-00b2-4c01-9869-0e37ac3ce58c', 'it',
+      'macchina-fotografica-con-pianoforte-boutique-hotel-la-rocca-porto-ronco-3b970283'],
+    ['id|pbl.ch|80c07f87-4e58-4f7c-af0b-a3481fb4308f', 'fr',
+      'consultant-principal-m-m-j-80-100-psychiatrie-baselland-liestal'],
+    ['id|schindler.com|1410234933', 'de', 'manager-fur-cookie-einwilligungen-schindler-basel'],
+  ])('%s: the %s pin no longer holds the wrong slug', (key, locale, wrong) => {
+    const registry = { [key]: { canonicalSlug: wrong, slugByLocale: { [locale]: wrong } } };
+
+    applySlugRegistryCorrections(registry);
+
+    expect(registry[key].slugByLocale[locale]).not.toBe(wrong);
+    expect(registry[key].canonicalSlug).not.toBe(wrong);
+  });
+
+  // The canonical slug is the Italian route. A pin can hold the banner there
+  // while `it` is already right: correcting `en` alone would write the English
+  // slug as canonical.
+  it.each([
+    ['id|schindler.com|1375687533', 'manager-per-cookie-einwilligungen-schindler-st-gallen'],
+    ['id|schindler.com|1410234933', 'manager-per-cookie-einwilligungen-schindler-basel'],
+  ])('%s: a banner canonical becomes the Italian slug, the Italian pin stays', (key, banner) => {
+    const italian = 'apprendistato-come-polimeccanico-schindler';
+    const registry = {
+      [key]: { canonicalSlug: banner, slugByLocale: { it: italian, en: banner, de: banner } },
+    };
+
+    applySlugRegistryCorrections(registry);
+
+    expect(registry[key].canonicalSlug).toMatch(/^apprendistato-/);
+    expect(registry[key].slugByLocale.it).toBe(italian);
+  });
+});

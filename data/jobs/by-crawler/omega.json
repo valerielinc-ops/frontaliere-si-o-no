@@ -1,7 +1,7 @@
 {
   "crawlerKey": "omega",
-  "assembledAt": "2026-12-23T23:07:56.574Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:35:47.353Z",
+  "runId": "179810659521517263",
   "jobs": [
     {
       "id": "omega-34846",
@@ -34,7 +34,7 @@
       "url": "https://www.swatchgroup.com/fr/job/34846",
       "source": "OMEGA SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:07:52.920Z",
+      "crawledAt": "2026-12-24T10:35:42.348Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -92,21 +92,21 @@
         ]
       },
       "firstSeenAt": "2026-11-26T22:29:25.608Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 70500,
+      "salaryMax": 105500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 70500,
+          "maxValue": 105500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T23:07:52.920Z",
+      "validThrough": "2027-02-25T10:35:42.348Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -140,7 +140,7 @@
       "url": "https://www.swatchgroup.com/de/job/34856",
       "source": "OMEGA SA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:06:23.262Z",
+      "crawledAt": "2026-12-24T10:34:13.276Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -215,7 +215,7 @@
       },
       "firstSeenAt": "2026-10-27T21:51:01.359Z",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -223,12 +223,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T23:06:23.262Z",
+      "validThrough": "2027-02-25T10:34:13.276Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -262,7 +262,7 @@
       "url": "https://www.swatchgroup.com/fr/job/35481",
       "source": "OMEGA SA Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T23:04:52.718Z",
+      "crawledAt": "2026-12-24T10:32:43.574Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -359,7 +359,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T23:04:52.718Z",
+      "validThrough": "2027-03-10T10:32:43.574Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -393,7 +393,7 @@
       "url": "https://www.swatchgroup.com/de/job/35936",
       "source": "OMEGA SA Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:21.312Z",
+      "crawledAt": "2026-12-24T10:31:13.251Z",
       "addressLocality": "Berne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -463,7 +463,7 @@
       },
       "firstSeenAt": "2026-09-19T23:17:22.823Z",
       "salaryMin": 62000,
-      "salaryMax": 94800,
+      "salaryMax": 96800,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -471,13 +471,109 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 62000,
-          "maxValue": 94800,
+          "maxValue": 96800,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T23:03:21.312Z",
+      "validThrough": "2027-03-19T10:31:13.251Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "omega-36211",
+      "slug": "product-management-leader-h-f-omega-biel-bienne",
+      "slugByLocale": {
+        "fr": "product-management-leader-h-f-omega-biel-bienne",
+        "it": "product-management-leader-h-f-omega-biel-bienne",
+        "en": "product-management-leader-h-f-omega-biel-bienne",
+        "de": "product-management-leader-h-f-omega-biel-bienne"
+      },
+      "company": "OMEGA SA",
+      "companyKey": "omega",
+      "companyDomain": "omegawatches.com",
+      "title": "PRODUCT MANAGEMENT LEADER (H/F)",
+      "titleByLocale": {
+        "fr": "PRODUCT MANAGEMENT LEADER (H/F)",
+        "it": "PRODUCT MANAGEMENT LEADER (H/F)",
+        "en": "PRODUCT MANAGEMENT LEADER (H/F)",
+        "de": "PRODUCT MANAGEMENT LEADER (H/F)"
+      },
+      "description": "## Introduction de la société\nOMEGA est une prestigieuse marque horlogère mondialement connue pour ses exigences de qualité, précision et innovation depuis plus de 170 ans. Nos montres comptent parmi les plus belles au monde et se caractérisent par leur technologie de pointe et leur style intemporel.\n\nAu cours de notre longue histoire, nous avons battu des records de précision, redéfini le chronométrage sportif et maintenu notre position à la pointe de la Haute Horlogerie.\n\nEn tant que marque internationale, nous sommes toujours intéressés à rencontrer de futurs collègues souhaitant contribuer au travail de nos équipes sur presque chaque continent à l'aide de leurs talents, ambitions et inspirations.\n\n## Description du poste\n• Assurer le leadership opérationnel de l’équipe Product Management, coordonner ses activités et accompagner les Product Managers dans leur quotidien ;\n\n• Piloter le portefeuille des projets Montres, assurer une vision globale de son avancement et garantir la bonne gestion des priorités ;\n\n• Accompagner et challenger les Product Managers dans le développement de leurs produits, de la définition du projet jusqu’à son industrialisation ;\n\n• Identifier et anticiper les risques, dépendances et points de blocage, et coordonner les actions nécessaires à leur résolution ;\n\n• Garantir la qualité et la fiabilité des reportings du Product Management à destination du Head of Product et du Product Committee ;\n\n• Maintenir et développer un haut niveau d’excellence opérationnelle au sein du Product Management à travers les processus, outils, méthodes de travail et standards de suivi ;\n\n• Représenter le Product Management et assurer une collaboration étroite avec le Bureau Technique, l’Industrialisation, la Qualité et la Supply Chain ;\n\n• Participer activement aux différentes instances de coordination liées au développement produit : suivi des homologations, soumissions industrielles, suivi qualité, industrialisation et autres jalons clés ;\n\n• Encadrer, accompagner et développer les Product Managers, favoriser leur autonomie et contribuer à une dynamique d’équipe exigeante, collaborative et orientée résultats.\n\n## Profil\n• Expérience confirmée en Product Management et développement produit, idéalement dans un environnement industriel exigeant;\n\n• Diplôme d’une haute école de gestion, d’ingénieur ou formation jugée équivalente;\n\n• Bonne compréhension des processus de développement et d’industrialisation d’un produit et capacité à collaborer efficacement avec des équipes multidisciplinaires.\n\n## Compétences requises\n• Leadership naturel, avec la capacité d’accompagner, challenger, développer et fédérer une équipe;\n\n• Excellentes capacités d’organisation et de priorisation, permettant de conserver une vision globale tout en restant proche des enjeux opérationnels;\n\n• Forte capacité d’analyse, de résolution de problèmes et de prise de décision;\n\n• À l’aise dans un environnement exigeant et sous pression, avec la capacité à gérer plusieurs priorités simultanément tout en restant structuré, pragmatique et orienté solutions;\n\n• Excellentes compétences en communication, avec la capacité à interagir aussi bien avec les équipes opérationnelles qu’avec les instances de gouvernance;\n\n• Sens des responsabilités, esprit d’initiative et forte orientation vers l’exécution et les résultats.\n\n## Langues\n• Parfaite maîtrise du français et de l’anglais;\n\n• L'allemand est un atout.",
+      "descriptionByLocale": {
+        "fr": "## Introduction de la société\nOMEGA est une prestigieuse marque horlogère mondialement connue pour ses exigences de qualité, précision et innovation depuis plus de 170 ans. Nos montres comptent parmi les plus belles au monde et se caractérisent par leur technologie de pointe et leur style intemporel.\n\nAu cours de notre longue histoire, nous avons battu des records de précision, redéfini le chronométrage sportif et maintenu notre position à la pointe de la Haute Horlogerie.\n\nEn tant que marque internationale, nous sommes toujours intéressés à rencontrer de futurs collègues souhaitant contribuer au travail de nos équipes sur presque chaque continent à l'aide de leurs talents, ambitions et inspirations.\n\n## Description du poste\n• Assurer le leadership opérationnel de l’équipe Product Management, coordonner ses activités et accompagner les Product Managers dans leur quotidien ;\n\n• Piloter le portefeuille des projets Montres, assurer une vision globale de son avancement et garantir la bonne gestion des priorités ;\n\n• Accompagner et challenger les Product Managers dans le développement de leurs produits, de la définition du projet jusqu’à son industrialisation ;\n\n• Identifier et anticiper les risques, dépendances et points de blocage, et coordonner les actions nécessaires à leur résolution ;\n\n• Garantir la qualité et la fiabilité des reportings du Product Management à destination du Head of Product et du Product Committee ;\n\n• Maintenir et développer un haut niveau d’excellence opérationnelle au sein du Product Management à travers les processus, outils, méthodes de travail et standards de suivi ;\n\n• Représenter le Product Management et assurer une collaboration étroite avec le Bureau Technique, l’Industrialisation, la Qualité et la Supply Chain ;\n\n• Participer activement aux différentes instances de coordination liées au développement produit : suivi des homologations, soumissions industrielles, suivi qualité, industrialisation et autres jalons clés ;\n\n• Encadrer, accompagner et développer les Product Managers, favoriser leur autonomie et contribuer à une dynamique d’équipe exigeante, collaborative et orientée résultats.\n\n## Profil\n• Expérience confirmée en Product Management et développement produit, idéalement dans un environnement industriel exigeant;\n\n• Diplôme d’une haute école de gestion, d’ingénieur ou formation jugée équivalente;\n\n• Bonne compréhension des processus de développement et d’industrialisation d’un produit et capacité à collaborer efficacement avec des équipes multidisciplinaires.\n\n## Compétences requises\n• Leadership naturel, avec la capacité d’accompagner, challenger, développer et fédérer une équipe;\n\n• Excellentes capacités d’organisation et de priorisation, permettant de conserver une vision globale tout en restant proche des enjeux opérationnels;\n\n• Forte capacité d’analyse, de résolution de problèmes et de prise de décision;\n\n• À l’aise dans un environnement exigeant et sous pression, avec la capacité à gérer plusieurs priorités simultanément tout en restant structuré, pragmatique et orienté solutions;\n\n• Excellentes compétences en communication, avec la capacité à interagir aussi bien avec les équipes opérationnelles qu’avec les instances de gouvernance;\n\n• Sens des responsabilités, esprit d’initiative et forte orientation vers l’exécution et les résultats.\n\n## Langues\n• Parfaite maîtrise du français et de l’anglais;\n\n• L'allemand est un atout.",
+        "it": "## Introduction de la société\nOMEGA est une prestigieuse marque horlogère mondialement connue pour ses exigences de qualité, précision et innovation depuis plus de 170 ans. Nos montres comptent parmi les plus belles au monde et se caractérisent par leur technologie de pointe et leur style intemporel.\n\nAu cours de notre longue histoire, nous avons battu des records de précision, redéfini le chronométrage sportif et maintenu notre position à la pointe de la Haute Horlogerie.\n\nEn tant que marque internationale, nous sommes toujours intéressés à rencontrer de futurs collègues souhaitant contribuer au travail de nos équipes sur presque chaque continent à l'aide de leurs talents, ambitions et inspirations.\n\n## Description du poste\n• Assurer le leadership opérationnel de l’équipe Product Management, coordonner ses activités et accompagner les Product Managers dans leur quotidien ;\n\n• Piloter le portefeuille des projets Montres, assurer une vision globale de son avancement et garantir la bonne gestion des priorités ;\n\n• Accompagner et challenger les Product Managers dans le développement de leurs produits, de la définition du projet jusqu’à son industrialisation ;\n\n• Identifier et anticiper les risques, dépendances et points de blocage, et coordonner les actions nécessaires à leur résolution ;\n\n• Garantir la qualité et la fiabilité des reportings du Product Management à destination du Head of Product et du Product Committee ;\n\n• Maintenir et développer un haut niveau d’excellence opérationnelle au sein du Product Management à travers les processus, outils, méthodes de travail et standards de suivi ;\n\n• Représenter le Product Management et assurer une collaboration étroite avec le Bureau Technique, l’Industrialisation, la Qualité et la Supply Chain ;\n\n• Participer activement aux différentes instances de coordination liées au développement produit : suivi des homologations, soumissions industrielles, suivi qualité, industrialisation et autres jalons clés ;\n\n• Encadrer, accompagner et développer les Product Managers, favoriser leur autonomie et contribuer à une dynamique d’équipe exigeante, collaborative et orientée résultats.\n\n## Profil\n• Expérience confirmée en Product Management et développement produit, idéalement dans un environnement industriel exigeant;\n\n• Diplôme d’une haute école de gestion, d’ingénieur ou formation jugée équivalente;\n\n• Bonne compréhension des processus de développement et d’industrialisation d’un produit et capacité à collaborer efficacement avec des équipes multidisciplinaires.\n\n## Compétences requises\n• Leadership naturel, avec la capacité d’accompagner, challenger, développer et fédérer une équipe;\n\n• Excellentes capacités d’organisation et de priorisation, permettant de conserver une vision globale tout en restant proche des enjeux opérationnels;\n\n• Forte capacité d’analyse, de résolution de problèmes et de prise de décision;\n\n• À l’aise dans un environnement exigeant et sous pression, avec la capacité à gérer plusieurs priorités simultanément tout en restant structuré, pragmatique et orienté solutions;\n\n• Excellentes compétences en communication, avec la capacité à interagir aussi bien avec les équipes opérationnelles qu’avec les instances de gouvernance;\n\n• Sens des responsabilités, esprit d’initiative et forte orientation vers l’exécution et les résultats.\n\n## Langues\n• Parfaite maîtrise du français et de l’anglais;\n\n• L'allemand est un atout.",
+        "en": "## Introduction de la société\nOMEGA est une prestigieuse marque horlogère mondialement connue pour ses exigences de qualité, précision et innovation depuis plus de 170 ans. Nos montres comptent parmi les plus belles au monde et se caractérisent par leur technologie de pointe et leur style intemporel.\n\nAu cours de notre longue histoire, nous avons battu des records de précision, redéfini le chronométrage sportif et maintenu notre position à la pointe de la Haute Horlogerie.\n\nEn tant que marque internationale, nous sommes toujours intéressés à rencontrer de futurs collègues souhaitant contribuer au travail de nos équipes sur presque chaque continent à l'aide de leurs talents, ambitions et inspirations.\n\n## Description du poste\n• Assurer le leadership opérationnel de l’équipe Product Management, coordonner ses activités et accompagner les Product Managers dans leur quotidien ;\n\n• Piloter le portefeuille des projets Montres, assurer une vision globale de son avancement et garantir la bonne gestion des priorités ;\n\n• Accompagner et challenger les Product Managers dans le développement de leurs produits, de la définition du projet jusqu’à son industrialisation ;\n\n• Identifier et anticiper les risques, dépendances et points de blocage, et coordonner les actions nécessaires à leur résolution ;\n\n• Garantir la qualité et la fiabilité des reportings du Product Management à destination du Head of Product et du Product Committee ;\n\n• Maintenir et développer un haut niveau d’excellence opérationnelle au sein du Product Management à travers les processus, outils, méthodes de travail et standards de suivi ;\n\n• Représenter le Product Management et assurer une collaboration étroite avec le Bureau Technique, l’Industrialisation, la Qualité et la Supply Chain ;\n\n• Participer activement aux différentes instances de coordination liées au développement produit : suivi des homologations, soumissions industrielles, suivi qualité, industrialisation et autres jalons clés ;\n\n• Encadrer, accompagner et développer les Product Managers, favoriser leur autonomie et contribuer à une dynamique d’équipe exigeante, collaborative et orientée résultats.\n\n## Profil\n• Expérience confirmée en Product Management et développement produit, idéalement dans un environnement industriel exigeant;\n\n• Diplôme d’une haute école de gestion, d’ingénieur ou formation jugée équivalente;\n\n• Bonne compréhension des processus de développement et d’industrialisation d’un produit et capacité à collaborer efficacement avec des équipes multidisciplinaires.\n\n## Compétences requises\n• Leadership naturel, avec la capacité d’accompagner, challenger, développer et fédérer une équipe;\n\n• Excellentes capacités d’organisation et de priorisation, permettant de conserver une vision globale tout en restant proche des enjeux opérationnels;\n\n• Forte capacité d’analyse, de résolution de problèmes et de prise de décision;\n\n• À l’aise dans un environnement exigeant et sous pression, avec la capacité à gérer plusieurs priorités simultanément tout en restant structuré, pragmatique et orienté solutions;\n\n• Excellentes compétences en communication, avec la capacité à interagir aussi bien avec les équipes opérationnelles qu’avec les instances de gouvernance;\n\n• Sens des responsabilités, esprit d’initiative et forte orientation vers l’exécution et les résultats.\n\n## Langues\n• Parfaite maîtrise du français et de l’anglais;\n\n• L'allemand est un atout.",
+        "de": "## Introduction de la société\nOMEGA est une prestigieuse marque horlogère mondialement connue pour ses exigences de qualité, précision et innovation depuis plus de 170 ans. Nos montres comptent parmi les plus belles au monde et se caractérisent par leur technologie de pointe et leur style intemporel.\n\nAu cours de notre longue histoire, nous avons battu des records de précision, redéfini le chronométrage sportif et maintenu notre position à la pointe de la Haute Horlogerie.\n\nEn tant que marque internationale, nous sommes toujours intéressés à rencontrer de futurs collègues souhaitant contribuer au travail de nos équipes sur presque chaque continent à l'aide de leurs talents, ambitions et inspirations.\n\n## Description du poste\n• Assurer le leadership opérationnel de l’équipe Product Management, coordonner ses activités et accompagner les Product Managers dans leur quotidien ;\n\n• Piloter le portefeuille des projets Montres, assurer une vision globale de son avancement et garantir la bonne gestion des priorités ;\n\n• Accompagner et challenger les Product Managers dans le développement de leurs produits, de la définition du projet jusqu’à son industrialisation ;\n\n• Identifier et anticiper les risques, dépendances et points de blocage, et coordonner les actions nécessaires à leur résolution ;\n\n• Garantir la qualité et la fiabilité des reportings du Product Management à destination du Head of Product et du Product Committee ;\n\n• Maintenir et développer un haut niveau d’excellence opérationnelle au sein du Product Management à travers les processus, outils, méthodes de travail et standards de suivi ;\n\n• Représenter le Product Management et assurer une collaboration étroite avec le Bureau Technique, l’Industrialisation, la Qualité et la Supply Chain ;\n\n• Participer activement aux différentes instances de coordination liées au développement produit : suivi des homologations, soumissions industrielles, suivi qualité, industrialisation et autres jalons clés ;\n\n• Encadrer, accompagner et développer les Product Managers, favoriser leur autonomie et contribuer à une dynamique d’équipe exigeante, collaborative et orientée résultats.\n\n## Profil\n• Expérience confirmée en Product Management et développement produit, idéalement dans un environnement industriel exigeant;\n\n• Diplôme d’une haute école de gestion, d’ingénieur ou formation jugée équivalente;\n\n• Bonne compréhension des processus de développement et d’industrialisation d’un produit et capacité à collaborer efficacement avec des équipes multidisciplinaires.\n\n## Compétences requises\n• Leadership naturel, avec la capacité d’accompagner, challenger, développer et fédérer une équipe;\n\n• Excellentes capacités d’organisation et de priorisation, permettant de conserver une vision globale tout en restant proche des enjeux opérationnels;\n\n• Forte capacité d’analyse, de résolution de problèmes et de prise de décision;\n\n• À l’aise dans un environnement exigeant et sous pression, avec la capacité à gérer plusieurs priorités simultanément tout en restant structuré, pragmatique et orienté solutions;\n\n• Excellentes compétences en communication, avec la capacité à interagir aussi bien avec les équipes opérationnelles qu’avec les instances de gouvernance;\n\n• Sens des responsabilités, esprit d’initiative et forte orientation vers l’exécution et les résultats.\n\n## Langues\n• Parfaite maîtrise du français et de l’anglais;\n\n• L'allemand est un atout."
+      },
+      "location": "Biel/Bienne",
+      "canton": "BE",
+      "url": "https://www.swatchgroup.com/fr/job/36211",
+      "source": "OMEGA SA Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-24T10:29:42.664Z",
+      "addressLocality": "Biel/Bienne",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "2502",
+      "streetAddress": "Rue Jakob-Stämpfli - Jakob-Stämpfli-Strasse 96",
+      "category": "IT",
+      "contract": "permanent",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "senior",
+      "sector": "Orologeria di lusso",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-24T00:15:05+01:00",
+      "postedDate": "2026-12-24T00:15:05+01:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://apply5.lumessetalentlink.com/apply-app/pages/application-form?jobId=PQVFK026203F3VBQB8NLO79O6-285446&langCode=fr_FR&source=swatchgroup.com",
+      "requirements": [
+        "Expérience confirmée en Product Management et développement produit, idéalement dans un environnement industriel exigeant;",
+        "Diplôme d’une haute école de gestion, d’ingénieur ou formation jugée équivalente;",
+        "Bonne compréhension des processus de développement et d’industrialisation d’un produit et capacité à collaborer efficacement avec des équipes multidisciplinaires.",
+        "Leadership naturel, avec la capacité d’accompagner, challenger, développer et fédérer une équipe;",
+        "Excellentes capacités d’organisation et de priorisation, permettant de conserver une vision globale tout en restant proche des enjeux opérationnels;",
+        "Forte capacité d’analyse, de résolution de problèmes et de prise de décision;",
+        "À l’aise dans un environnement exigeant et sous pression, avec la capacité à gérer plusieurs priorités simultanément tout en restant structuré, pragmatique et orienté solutions;",
+        "Excellentes compétences en communication, avec la capacité à interagir aussi bien avec les équipes opérationnelles qu’avec les instances de gouvernance;",
+        "Sens des responsabilités, esprit d’initiative et forte orientation vers l’exécution et les résultats.",
+        "Parfaite maîtrise du français et de l’anglais;",
+        "L'allemand est un atout."
+      ],
+      "requirementsByLocale": {
+        "fr": [
+          "Expérience confirmée en Product Management et développement produit, idéalement dans un environnement industriel exigeant;",
+          "Diplôme d’une haute école de gestion, d’ingénieur ou formation jugée équivalente;",
+          "Bonne compréhension des processus de développement et d’industrialisation d’un produit et capacité à collaborer efficacement avec des équipes multidisciplinaires.",
+          "Leadership naturel, avec la capacité d’accompagner, challenger, développer et fédérer une équipe;",
+          "Excellentes capacités d’organisation et de priorisation, permettant de conserver une vision globale tout en restant proche des enjeux opérationnels;",
+          "Forte capacité d’analyse, de résolution de problèmes et de prise de décision;",
+          "À l’aise dans un environnement exigeant et sous pression, avec la capacité à gérer plusieurs priorités simultanément tout en restant structuré, pragmatique et orienté solutions;",
+          "Excellentes compétences en communication, avec la capacité à interagir aussi bien avec les équipes opérationnelles qu’avec les instances de gouvernance;",
+          "Sens des responsabilités, esprit d’initiative et forte orientation vers l’exécution et les résultats.",
+          "Parfaite maîtrise du français et de l’anglais;",
+          "L'allemand est un atout."
+        ]
+      },
+      "needsRetranslation": true,
+      "salaryMin": 87500,
+      "salaryMax": 151000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 87500,
+          "maxValue": 151000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-24T10:29:42.664Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-24T10:29:42.664Z"
     }
   ]
 }

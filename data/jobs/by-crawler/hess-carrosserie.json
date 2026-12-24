@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hess-carrosserie",
-  "assembledAt": "2026-12-23T14:05:59.905Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T10:27:27.170Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "hess-carrosserie-0c1d25adc7b5",
@@ -34,7 +34,7 @@
       "url": "https://jobs.hess-ag.ch/publication/automobilmechatroniker-nutzfahrzeuge/ibfe6zdqn4jc2lz3rjac2zhe8abdx3onblfx2k0p7cgtcett0g2agz3zf5pq78mi",
       "source": "Carrosserie HESS AG Dedicated Parser (Ostendis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:05:50.787Z",
+      "crawledAt": "2026-12-24T10:27:22.796Z",
       "addressLocality": "Bellach",
       "addressRegion": "SO",
       "streetAddress": "Bielstrasse 7",
@@ -71,21 +71,21 @@
         ]
       },
       "firstSeenAt": "2026-08-25T10:19:42.133Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:05:50.787Z",
+      "validThrough": "2027-01-23T10:27:22.796Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -119,7 +119,7 @@
       "url": "https://jobs.hess-ag.ch/publication/mechatroniker-oder-automatiker-inbetriebnahme-elektrobusse/ou0ygiwfa5jyc4ve8a4s7cyzgl3c3t9t6ed6215t44faqq7xmcqr5irr58qzzvt0",
       "source": "Carrosserie HESS AG Dedicated Parser (Ostendis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:05:50.429Z",
+      "crawledAt": "2026-12-24T10:27:22.445Z",
       "addressLocality": "Bellach",
       "addressRegion": "SO",
       "streetAddress": "Bielstrasse 7",
@@ -156,21 +156,21 @@
         ]
       },
       "firstSeenAt": "2026-07-04T10:53:34.936Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:05:50.429Z",
+      "validThrough": "2027-01-23T10:27:22.445Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -204,7 +204,7 @@
       "url": "https://jobs.hess-ag.ch/publication/projektleiter-homologation/6qwlim2ob7h4ammxdyhx6uq20bmw7knsf3s1gipjwop0nvcf5z7hryffxbo2frif",
       "source": "Carrosserie HESS AG Dedicated Parser (Ostendis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:05:50.074Z",
+      "crawledAt": "2026-12-24T10:27:22.087Z",
       "addressLocality": "Bellach",
       "addressRegion": "SO",
       "streetAddress": "Bielstrasse 7",
@@ -255,21 +255,21 @@
         ]
       },
       "firstSeenAt": "2026-07-04T10:53:33.724Z",
-      "salaryMin": 105500,
-      "salaryMax": 160000,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 160000,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:05:50.074Z",
+      "validThrough": "2027-01-23T10:27:22.087Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -303,7 +303,7 @@
       "url": "https://jobs.hess-ag.ch/publication/stv-leiter-einkauf/0y7700v54crw3bokpo1qn5ouia9tkt5synnydvl6dm6d1lfs1segirasojmfsh2i",
       "source": "Carrosserie HESS AG Dedicated Parser (Ostendis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:05:49.722Z",
+      "crawledAt": "2026-12-24T10:27:21.705Z",
       "addressLocality": "Bellach",
       "addressRegion": "SO",
       "streetAddress": "Bielstrasse 7",
@@ -359,7 +359,7 @@
       },
       "firstSeenAt": "2026-08-04T11:43:01.090Z",
       "salaryMin": 94500,
-      "salaryMax": 143000,
+      "salaryMax": 141000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -367,12 +367,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 94500,
-          "maxValue": 143000,
+          "maxValue": 141000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:05:49.722Z",
+      "validThrough": "2027-01-23T10:27:21.705Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -406,7 +406,7 @@
       "url": "https://jobs.hess-ag.ch/publication/system-detektiv-als-traktionsingenieur/75fm335fhsz46mn1hpbz3v6vtgd0aymh7gz6q50qa7sqiklo5ucttz0f7yv7e33t",
       "source": "Carrosserie HESS AG Dedicated Parser (Ostendis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:05:49.377Z",
+      "crawledAt": "2026-12-24T10:27:21.358Z",
       "addressLocality": "Bellach",
       "addressRegion": "SO",
       "streetAddress": "Bielstrasse 7",
@@ -447,21 +447,21 @@
         ]
       },
       "firstSeenAt": "2026-07-04T10:53:31.087Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:05:49.377Z",
+      "validThrough": "2027-01-23T10:27:21.358Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -495,7 +495,7 @@
       "url": "https://jobs.hess-ag.ch/publication/projektleiter-process-improvement/r5sxjy5ssjl8l6jlou5lmroom36onphwjiceef5c2lbmfq440cx3pd2cfbd1jkzg",
       "source": "Carrosserie HESS AG Dedicated Parser (Ostendis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:05:49.022Z",
+      "crawledAt": "2026-12-24T10:27:20.999Z",
       "addressLocality": "Bellach",
       "addressRegion": "SO",
       "streetAddress": "Bielstrasse 7",
@@ -535,21 +535,21 @@
         ]
       },
       "firstSeenAt": "2026-07-04T10:53:30.219Z",
-      "salaryMin": 105500,
-      "salaryMax": 160000,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 160000,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:05:49.022Z",
+      "validThrough": "2027-01-23T10:27:20.999Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -583,7 +583,7 @@
       "url": "https://jobs.hess-ag.ch/publication/techniker-fuer-die-inbetriebnahme-von-elektrobussen/sw38ulglko7lv4etrdkxtakqu3mn556v4b8ue9f8awm563ascbyi6dix4i8fcz8w",
       "source": "Carrosserie HESS AG Dedicated Parser (Ostendis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:05:48.677Z",
+      "crawledAt": "2026-12-24T10:27:20.655Z",
       "addressLocality": "Bellach",
       "addressRegion": "SO",
       "streetAddress": "Bielstrasse 7",
@@ -620,21 +620,21 @@
         ]
       },
       "firstSeenAt": "2026-07-04T10:53:27.581Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:05:48.677Z",
+      "validThrough": "2027-01-23T10:27:20.655Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -668,7 +668,7 @@
       "url": "https://jobs.hess-ag.ch/publication/spezialist-aftersales-garantieabwicklung/wdcc2kcqzoi5oyxaqpzj9d0jx0gt7mbdk0r8u4ipjwkb0axdg7h2wkl0v6fh3gjv",
       "source": "Carrosserie HESS AG Dedicated Parser (Ostendis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:05:48.326Z",
+      "crawledAt": "2026-12-24T10:27:20.299Z",
       "addressLocality": "Bellach",
       "addressRegion": "SO",
       "streetAddress": "Bielstrasse 7",
@@ -710,7 +710,7 @@
       },
       "firstSeenAt": "2026-07-04T10:53:26.240Z",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -718,12 +718,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:05:48.326Z",
+      "validThrough": "2027-01-23T10:27:20.299Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -757,7 +757,7 @@
       "url": "https://jobs.hess-ag.ch/publication/servicetechniker-international-inbetriebnahme-spezialist-elektrobusse/cuwbzf30l5dbo0dpvywcpzrme217y1wyimkprryrzyuf7ts3zqfruz47lfbq2lze",
       "source": "Carrosserie HESS AG Dedicated Parser (Ostendis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:05:47.966Z",
+      "crawledAt": "2026-12-24T10:27:19.943Z",
       "addressLocality": "Bellach",
       "addressRegion": "SO",
       "streetAddress": "Bielstrasse 7",
@@ -796,21 +796,21 @@
         ]
       },
       "firstSeenAt": "2026-10-09T21:26:22.711Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:05:47.966Z",
+      "validThrough": "2027-01-23T10:27:19.943Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -844,7 +844,7 @@
       "url": "https://jobs.hess-ag.ch/publication/projekteinkaeufer-scm/8j554cjigcpv8x6kcr5e6sdhsqpqpb2gth14lkr1covm8q3w2kkv516kq4sz7g2h",
       "source": "Carrosserie HESS AG Dedicated Parser (Ostendis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:05:47.591Z",
+      "crawledAt": "2026-12-24T10:27:19.581Z",
       "addressLocality": "Bellach",
       "addressRegion": "SO",
       "streetAddress": "Bielstrasse 7",
@@ -881,21 +881,21 @@
         ]
       },
       "firstSeenAt": "2026-07-31T22:27:18.405Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
+      "salaryMin": 70500,
+      "salaryMax": 105500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
+          "minValue": 70500,
+          "maxValue": 105500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:05:47.591Z",
+      "validThrough": "2027-01-23T10:27:19.581Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -929,7 +929,7 @@
       "url": "https://jobs.hess-ag.ch/publication/montageelektriker-fuer-den-busbau/gptinsnsbxk9qvv28avd0s72oil64dol3xs7oxqv6xtez5c7ufm2dycwfvctbcvk",
       "source": "Carrosserie HESS AG Dedicated Parser (Ostendis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:05:47.229Z",
+      "crawledAt": "2026-12-24T10:27:19.230Z",
       "addressLocality": "Bellach",
       "addressRegion": "SO",
       "streetAddress": "Bielstrasse 7",
@@ -992,21 +992,21 @@
         ]
       },
       "firstSeenAt": "2026-08-19T09:55:26.346Z",
-      "salaryMin": 71000,
-      "salaryMax": 95500,
+      "salaryMin": 72500,
+      "salaryMax": 100000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 95500,
+          "minValue": 72500,
+          "maxValue": 100000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:05:47.229Z",
+      "validThrough": "2027-01-23T10:27:19.230Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1040,7 +1040,7 @@
       "url": "https://jobs.hess-ag.ch/publication/projektleiter-industrialisierung/edeccfft5u2cnddmmlyaqxdbqca7ebgsf6nrqydcfgps9y1q5xre5c7lrwyltqvq",
       "source": "Carrosserie HESS AG Dedicated Parser (Ostendis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:05:46.885Z",
+      "crawledAt": "2026-12-24T10:27:18.891Z",
       "addressLocality": "Bellach",
       "addressRegion": "SO",
       "streetAddress": "Bielstrasse 7",
@@ -1079,21 +1079,21 @@
         ]
       },
       "firstSeenAt": "2026-08-20T21:55:22.213Z",
-      "salaryMin": 105500,
-      "salaryMax": 160000,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 160000,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:05:46.885Z",
+      "validThrough": "2027-01-23T10:27:18.891Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1127,7 +1127,7 @@
       "url": "https://jobs.hess-ag.ch/publication/schreiner-im-busbau/wgc8qx5a91sweb5zgy1ujnu40tf3lvpi4tvjn2e5zpz548826iwp5knetqn3lg40",
       "source": "Carrosserie HESS AG Dedicated Parser (Ostendis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:05:46.529Z",
+      "crawledAt": "2026-12-24T10:27:18.540Z",
       "addressLocality": "Bellach",
       "addressRegion": "SO",
       "streetAddress": "Bielstrasse 7",
@@ -1164,21 +1164,21 @@
         ]
       },
       "firstSeenAt": "2026-09-04T13:33:46.958Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:05:46.529Z",
+      "validThrough": "2027-01-23T10:27:18.540Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1212,7 +1212,7 @@
       "url": "https://jobs.hess-ag.ch/publication/carrosseriespengler-pw-reparaturen/l2nfz1hyfcacxszs4ywntjusc33t5ikfwf1x3i5ovc1s7fnvgrkoooux1p7pyqfq",
       "source": "Carrosserie HESS AG Dedicated Parser (Ostendis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:05:46.181Z",
+      "crawledAt": "2026-12-24T10:27:18.203Z",
       "addressLocality": "Bellach",
       "addressRegion": "SO",
       "streetAddress": "Bielstrasse 7",
@@ -1249,21 +1249,21 @@
         ]
       },
       "firstSeenAt": "2026-09-04T13:33:46.532Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:05:46.181Z",
+      "validThrough": "2027-01-23T10:27:18.203Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1297,7 +1297,7 @@
       "url": "https://jobs.hess-ag.ch/publication/leiter-avor/j114r00ocfevqlcj8fq46xi5epoc4rxyipc6vcjxlidpzjlkz8mtibn1ek4u86jz",
       "source": "Carrosserie HESS AG Dedicated Parser (Ostendis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:05:45.829Z",
+      "crawledAt": "2026-12-24T10:27:17.857Z",
       "addressLocality": "Bellach",
       "addressRegion": "SO",
       "streetAddress": "Bielstrasse 7",
@@ -1334,21 +1334,21 @@
         ]
       },
       "firstSeenAt": "2026-09-19T22:54:25.794Z",
-      "salaryMin": 105500,
-      "salaryMax": 160000,
+      "salaryMin": 128000,
+      "salaryMax": 187500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 105500,
-          "maxValue": 160000,
+          "minValue": 128000,
+          "maxValue": 187500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:05:45.829Z",
+      "validThrough": "2027-01-23T10:27:17.857Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1382,7 +1382,7 @@
       "url": "https://jobs.hess-ag.ch/publication/elektroinstallateur-oder-elektromonteur-mit-lust-zur-veraenderung/5v4q42fwxq7tqmrimtlb9t080v6cmwxq4l4dfclw6zbau012ecvbzuxjva8vmadh",
       "source": "Carrosserie HESS AG Dedicated Parser (Ostendis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:05:45.478Z",
+      "crawledAt": "2026-12-24T10:27:17.507Z",
       "addressLocality": "Bellach",
       "addressRegion": "SO",
       "streetAddress": "Bielstrasse 7",
@@ -1419,21 +1419,21 @@
         ]
       },
       "firstSeenAt": "2026-07-04T10:53:27.136Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:05:45.478Z",
+      "validThrough": "2027-01-23T10:27:17.507Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1467,7 +1467,7 @@
       "url": "https://jobs.hess-ag.ch/publication/technischer-verkaufskoordinator-nutzfahrzeuge/lw38h5kadhl2kvok1xyjxjxai3x72pjjcgx2ie60jtwj57f4cbonqi4jjy82zsot",
       "source": "Carrosserie HESS AG Dedicated Parser (Ostendis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:05:45.092Z",
+      "crawledAt": "2026-12-24T10:27:17.159Z",
       "addressLocality": "Bellach",
       "addressRegion": "SO",
       "streetAddress": "Bielstrasse 7",
@@ -1505,7 +1505,7 @@
       },
       "firstSeenAt": "2026-10-28T22:01:52.967Z",
       "salaryMin": 77500,
-      "salaryMax": 118500,
+      "salaryMax": 121000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1513,12 +1513,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 77500,
-          "maxValue": 118500,
+          "maxValue": 121000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:05:45.092Z",
+      "validThrough": "2027-01-23T10:27:17.159Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1552,7 +1552,7 @@
       "url": "https://jobs.hess-ag.ch/publication/montagemitarbeiter-nutzfahrzeuge/n1psdztmhbgdzetllghu0ay1sq5f3sa70p6ib21umvb9ldeop5ykfldilaawih3s",
       "source": "Carrosserie HESS AG Dedicated Parser (Ostendis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:05:44.724Z",
+      "crawledAt": "2026-12-24T10:27:16.796Z",
       "addressLocality": "Bellach",
       "addressRegion": "SO",
       "streetAddress": "Bielstrasse 7",
@@ -1589,21 +1589,21 @@
         ]
       },
       "firstSeenAt": "2026-10-30T09:38:27.677Z",
-      "salaryMin": 71000,
-      "salaryMax": 95500,
+      "salaryMin": 72500,
+      "salaryMax": 100000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 95500,
+          "minValue": 72500,
+          "maxValue": 100000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T14:05:44.724Z",
+      "validThrough": "2027-01-23T10:27:16.796Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1637,7 +1637,7 @@
       "url": "https://jobs.hess-ag.ch/publication/gestalter-werbetechnik/zukqf28hwrzaz0q2rzpedstnvabru2b3kxkuph4n4vx35yrsfg2k722lbqm78rlr",
       "source": "Carrosserie HESS AG Dedicated Parser (Ostendis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:05:44.334Z",
+      "crawledAt": "2026-12-24T10:27:16.461Z",
       "addressLocality": "Bellach",
       "addressRegion": "SO",
       "streetAddress": "Bielstrasse 7",
@@ -1685,21 +1685,21 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:32:06.781Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-27T14:05:44.334Z",
+      "validThrough": "2027-01-27T10:27:16.461Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1733,7 +1733,7 @@
       "url": "https://jobs.hess-ag.ch/publication/technischer-projektspezialist-avor/fxotxhfsz47i5fp2liy1z8plwworv0swu6m2tm4134xq4kshgsdtez68ed54ddqg",
       "source": "Carrosserie HESS AG Dedicated Parser (Ostendis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:05:43.942Z",
+      "crawledAt": "2026-12-24T10:27:16.107Z",
       "addressLocality": "Bellach",
       "addressRegion": "SO",
       "streetAddress": "Bielstrasse 7",
@@ -1770,21 +1770,21 @@
         ]
       },
       "firstSeenAt": "2026-10-30T09:38:25.955Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-28T14:05:43.942Z",
+      "validThrough": "2027-01-28T10:27:16.107Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1818,7 +1818,7 @@
       "url": "https://jobs.hess-ag.ch/publication/carrosseriespengler-fahrzeugrestaurator/vtjg6qacqj1iru3hgvxa6fwc2ai3lboalbynrg34mozzfiaactmwldlxzms6wplf",
       "source": "Carrosserie HESS AG Dedicated Parser (Ostendis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:05:43.590Z",
+      "crawledAt": "2026-12-24T10:27:15.753Z",
       "addressLocality": "Bellach",
       "addressRegion": "SO",
       "streetAddress": "Bielstrasse 7",
@@ -1863,21 +1863,21 @@
         ]
       },
       "firstSeenAt": "2026-11-21T21:32:03.560Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-07T14:05:43.590Z",
+      "validThrough": "2027-02-07T10:27:15.753Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1911,7 +1911,7 @@
       "url": "https://jobs.hess-ag.ch/publication/gestalter-werbetechnik-als-stv-leiter-beschriftungen/xselmh7h6qpqzug4bwtlvj6w4r4sf8hk8xc5hgsdoeevh082lzvquj44ndhgb8bx",
       "source": "Carrosserie HESS AG Dedicated Parser (Ostendis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:05:43.250Z",
+      "crawledAt": "2026-12-24T10:27:15.411Z",
       "addressLocality": "Bellach",
       "addressRegion": "SO",
       "streetAddress": "Bielstrasse 7",
@@ -1951,7 +1951,7 @@
       },
       "firstSeenAt": "2026-12-04T21:26:30.124Z",
       "salaryMin": 94500,
-      "salaryMax": 143000,
+      "salaryMax": 141000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1959,12 +1959,12 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 94500,
-          "maxValue": 143000,
+          "maxValue": 141000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T14:05:43.250Z",
+      "validThrough": "2027-03-03T10:27:15.411Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1998,7 +1998,7 @@
       "url": "https://jobs.hess-ag.ch/publication/entwicklungsingenieur-systeme-schwerpunkt-software/7v9rcpz6jn4jmpv9wzfmoypff2hil66l4mkkvptww3b1u783b1x4qrlbtqf8p1ow",
       "source": "Carrosserie HESS AG Dedicated Parser (Ostendis)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:05:42.876Z",
+      "crawledAt": "2026-12-24T10:27:15.046Z",
       "addressLocality": "Bellach",
       "addressRegion": "SO",
       "streetAddress": "Bielstrasse 7",
@@ -2035,109 +2035,22 @@
         ]
       },
       "firstSeenAt": "2026-12-08T21:25:12.097Z",
-      "salaryMin": 77000,
-      "salaryMax": 116500,
+      "salaryMin": 73500,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77000,
-          "maxValue": 116500,
+          "minValue": 73500,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T14:05:42.876Z",
+      "validThrough": "2027-03-08T10:27:15.046Z",
       "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "hess-carrosserie-d0f9b2209463",
-      "slug": "ufficiale-tecnico-avor-acquisizione-veicoli-commerciali-m-f-d-carrosserie-hess-ag-bellach",
-      "slugByLocale": {
-        "it": "ufficiale-tecnico-avor-acquisizione-veicoli-commerciali-m-f-d-carrosserie-hess-ag-bellach",
-        "en": "technical-officer-avor-purchasing-commercial-vehicles-m-f-d-carrosserie-hess-ag-bellach",
-        "de": "technischer-sachbearbeiter-avor-einkauf-nutzfahrzeuge-m-w-d-hess-bellach",
-        "fr": "agent-technique-avor-achat-de-vehicules-commerciaux-h-f-d-carrosserie-hess-ag-bellach"
-      },
-      "company": "Carrosserie HESS AG",
-      "companyKey": "hess-carrosserie",
-      "companyDomain": "hess-ag.ch",
-      "title": "Technischer Sachbearbeiter AVOR / Einkauf Nutzfahrzeuge (m/w/d)",
-      "titleByLocale": {
-        "it": "Ufficiale tecnico AVOR / Acquisizione veicoli commerciali (m/f/d)",
-        "en": "Technical officer AVOR / Purchasing Commercial Vehicles (m/f/d)",
-        "de": "Technischer Sachbearbeiter AVOR / Einkauf Nutzfahrzeuge (m/w/d)",
-        "fr": "Agent technique AVOR / Achat de véhicules commerciaux (h/f/d)"
-      },
-      "description": "Technischer Sachbearbeiter AVOR / Einkauf Nutzfahrzeuge\n (m/w/d | 100%)\n\nHESS - Der Schweizer Pionier im Fahrzeugbau\n Als führendes Schweizer Unternehmen für Entwicklung, Herstellung und Reparatur von Fahrzeugen und Bausätzen beschäftigen wir in Bellach (SO) 600 MitarbeiterInnen. Nebst unserer lokalen Produktion betreuen und beliefern wir Lizenzpartner auf fünf Kontinenten mit unserem Baukasten-System \"Co-Bolt\". Als einziger Schweizer Bushersteller bewegen wir uns weit über die Grenzen mit unseren hochwertigen Elektro- und Trolleybussen. Die Innovationskultur ist der Treibstoff unserer Firma.\n\nZur Ergänzung unseres Teams im Bereich Nutzfahrzeuge suchen wir für die AVOR und den Einkauf einen fachkundigen Technischen Sachbearbeiter.\n Als Technischer Sachbearbeiter AVOR / Einkauf sind Sie das Bindeglied zwischen der Konstruktion und der Produktion unserer Nutzfahrzeuge. Haben Sie eine technische Grundausbildung abgeschlossen, weisen Sie eine Affinität zum Fahrzeugbau auf und bevorzugen Sie eine Tätigkeit im Büro? - Dann werden Sie diesen Job lieben!\n Ihre Aufgaben\n\n• Erstellen von Produktionsaufträgen im ERP-System\n\n• Artikelerfassung und Stammdatenpflege im ERP-System\n\n• Vornehmen von Materialbestellungen und - Buchungen\n\n• Abschliessen der Produktionsaufträge und Mithilfe bei der Fakturierung\n\n• Enge Zusammenarbeit mit der Produktion, dem Engineering und dem Verkauf betreffend Rohstoffverfügbarkeiten, Lieferterminen und Produktionskapazitäten\n\n• Mithilfe im kontinuierlichen Verbesserungsprozess bezüglich Materialpreise und Materialverfügbarkeit bei Standardprodukten sowie bei Grossprojekten\n\n• Vorkalkulationen von Standartprodukten aktuell halten\n\n• Bei Bedarf Unterstützung der Konstruktion\n\nUnsere Anforderungen\n\n• Abgeschlossene technische Grundausbildung mit einer Affinität zum Fahrzeugbau\n\n• Weiterbildung zum Prozessfachmann, Betriebstechniker oder Techn. Kaufmann\n\n• Mehrjährige Erfahrung in einer vergleichbaren Funktion\n\n• Gute PC-Kenntnisse (MS Office, ERP und iedealerweise auch Kenntnisse im 3D-CAD)\n\n• Deutsch in Wort und Schrift\n\n• Teamfähigkeit und Flexibilität\n\nWir bieten Ihnen\n\n• Abwechslungsreiche und verantwortungsvolle Tätigkeit\n\n• Festanstellung in einem erfolgreichen Traditionsunternehmen\n\n• Gleitende Arbeitszeit\n\n• Leistungsgerechte Anstellungsbedingungen\n\n• Unterstützung von Weiterbildung und Weiterentwicklung\n\nWenn Sie sich angesprochen fühlen, senden Sie uns Ihre kompletten Bewerbungsunterlagen inklusive Motivationsschreiben per Link (Jetzt bewerben).\n\nIhre FRAGEN zu dieser Stelle beantwortet Ihnen\n Christoph Wenger (Leiter Personal)\n+41 32 617 34 33\n\nJetzt bewerben\n\nCarrosserie HESS AG | Bielstrasse 7 | 4512 Bellach\n jobs@hess-ag.ch | www.hess-ag.ch",
-      "descriptionByLocale": {
-        "it": "Ufficiale tecnico AVOR / Acquisizione di veicoli commerciali\n(m/f/d | 100%)\n\nHESS - Il pioniere svizzero nella costruzione di veicoli\nCome azienda svizzera leader per lo sviluppo, la produzione e la riparazione di veicoli e kit, utilizziamo 600 persone a Bellach (SO). Oltre alla nostra produzione locale, supportiamo e forniamo partner di licenza in cinque continenti con il nostro sistema modulare \"Co-Bolt\". Come unico produttore di autobus svizzero, ci muoviamo ben oltre i confini con i nostri autobus elettrici e carrelli di alta qualità. La cultura dell'innovazione è il combustibile della nostra azienda.\n\nPer completare il nostro team di veicoli commerciali, stiamo cercando uno specialista tecnico esperto per AVOR e l'acquisto.\nCome specialista tecnico AVOR / Acquisti, sei il collegamento tra la progettazione e la produzione dei nostri veicoli commerciali. Hai completato una formazione tecnica di base, hai un'affinità per la costruzione del veicolo e preferisci un lavoro in ufficio? - No. Allora vi piacerà questo lavoro!\nI loro compiti\n\n• Creazione di ordini di produzione nel sistema ERP\n\n• Raccolta e manutenzione dei dati master nel sistema ERP\n\n• Effettuare ordini e prenotazioni materiali\n\n• Completamento degli ordini di produzione e assistenza in fatturazione\n\n• stretta collaborazione con la produzione, l'ingegneria e le vendite per quanto riguarda la disponibilità delle materie prime, le date di consegna e le capacità produttive\n\n• Assistenza nel processo di miglioramento continuo rispetto ai prezzi materiali e alla disponibilità dei materiali per i prodotti standard e i progetti su larga scala\n\n• Mantenere i precalcoli dei prodotti standard fino ad oggi\n\n• Se necessario, supporto per la costruzione\n\nI nostri requisiti\n\n• Formazione tecnica completa con affinità per la costruzione di veicoli\n\n• Ulteriori formazione come specialista di processo, tecnico operativo o techn. Uomo d'affari\n\n• Diversi anni di esperienza in una funzione paragonabile\n\n• Buona conoscenza del PC (MS Office, ERP e idealmente anche la conoscenza del CAD 3D)\n\n• tedesco in parola e scrittura\n\n• Lavoro di squadra e flessibilità\n\nNoi li offriamo\n\n• Lavori vari e responsabili\n\n• Lavoro permanente in una società tradizionale di successo\n\n• Tempo di lavoro mobile\n\n• Prestazioni basate sull'occupazione\n\n• Supporto per la formazione e lo sviluppo\n\nSe ti senti indirizzato, inviaci i tuoi documenti applicativi completi, comprese le lettere di motivazione tramite link (Applica ora).\n\nLe vostre domande a questo punto vi risponderanno\nChristoph Wenger (Capo di Personale)\n+41 32 617 34 33\n\nApplicare ora\n\nCarrosserie HESS AG | Bielstrasse 7 | 4512 Bellach\njob@hess-ag.ch | www.hess-ag.ch",
-        "en": "Technical officer AVOR / Purchasing Commercial Vehicles\n(m/f/d | 100%)\n\nHESS - The Swiss pioneer in vehicle construction\nAs a leading Swiss company for the development, manufacture and repair of vehicles and kits, we employ 600 people in Bellach (SO). In addition to our local production, we support and supply license partners on five continents with our \"Co-Bolt\" modular system. As the only Swiss bus manufacturer, we move far beyond the borders with our high-quality electric and trolley buses. The innovation culture is the fuel of our company.\n\nTo complement our commercial vehicle team, we are looking for an expert technical specialist for AVOR and purchasing.\nAs a technical specialist AVOR / Purchasing, you are the link between the design and production of our commercial vehicles. Have you completed a basic technical training, do you have an affinity for vehicle construction and prefer a job in the office? - Then you will love this job!\nTheir tasks\n\n• Creating production orders in the ERP system\n\n• Article collection and master data maintenance in the ERP system\n\n• Making material orders and bookings\n\n• Completion of production orders and assistance in billing\n\n• Close cooperation with production, engineering and sales regarding raw material availability, delivery dates and production capacities\n\n• Assistance in the continuous improvement process regarding material prices and material availability for standard products and large-scale projects\n\n• Keeping pre-calculations of standard products up to date\n\n• If necessary, support for construction\n\nOur requirements\n\n• Completed basic technical training with an affinity for vehicle construction\n\n• Further training as process specialist, operational technician or techn. Businessman\n\n• Several years of experience in a comparable function\n\n• Good PC knowledge (MS Office, ERP and ideally also knowledge of 3D CAD)\n\n• German in Word and Writing\n\n• Teamwork and flexibility\n\nWe offer them\n\n• Varied and responsible work\n\n• Permanent employment in a successful traditional company\n\n• Moving working time\n\n• Performance-based conditions of employment\n\n• Support for training and development\n\nIf you feel addressed, send us your complete application documents including letters of motivation via link (Apply now).\n\nYour questions at this point will answer you\nChristoph Wenger (Head of Staff)\n+41 32 617 34 33\n\nApply now\n\nCarrosserie HESS AG | Bielstrasse 7 | 4512 Bellach\njobs@hess-ag.ch | www.hess-ag.ch",
-        "de": "Technischer Sachbearbeiter AVOR / Einkauf Nutzfahrzeuge\n(m/w/d | 100%)\n\nHESS - Der Schweizer Pionier im Fahrzeugbau\nAls führendes Schweizer Unternehmen für Entwicklung, Herstellung und Reparatur von Fahrzeugen und Bausätzen beschäftigen wir in Bellach (SO) 600 MitarbeiterInnen. Nebst unserer lokalen Produktion betreuen und beliefern wir Lizenzpartner auf fünf Kontinenten mit unserem Baukasten-System \"Co-Bolt\". Als einziger Schweizer Bushersteller bewegen wir uns weit über die Grenzen mit unseren hochwertigen Elektro- und Trolleybussen. Die Innovationskultur ist der Treibstoff unserer Firma.\n\nZur Ergänzung unseres Teams im Bereich Nutzfahrzeuge suchen wir für die AVOR und den Einkauf einen fachkundigen Technischen Sachbearbeiter.\nAls Technischer Sachbearbeiter AVOR / Einkauf sind Sie das Bindeglied zwischen der Konstruktion und der Produktion unserer Nutzfahrzeuge. Haben Sie eine technische Grundausbildung abgeschlossen, weisen Sie eine Affinität zum Fahrzeugbau auf und bevorzugen Sie eine Tätigkeit im Büro? - Dann werden Sie diesen Job lieben!\nIhre Aufgaben\n\n• Erstellen von Produktionsaufträgen im ERP-System\n\n• Artikelerfassung und Stammdatenpflege im ERP-System\n\n• Vornehmen von Materialbestellungen und - Buchungen\n\n• Abschliessen der Produktionsaufträge und Mithilfe bei der Fakturierung\n\n• Enge Zusammenarbeit mit der Produktion, dem Engineering und dem Verkauf betreffend Rohstoffverfügbarkeiten, Lieferterminen und Produktionskapazitäten\n\n• Mithilfe im kontinuierlichen Verbesserungsprozess bezüglich Materialpreise und Materialverfügbarkeit bei Standardprodukten sowie bei Grossprojekten\n\n• Vorkalkulationen von Standartprodukten aktuell halten\n\n• Bei Bedarf Unterstützung der Konstruktion\n\nUnsere Anforderungen\n\n• Abgeschlossene technische Grundausbildung mit einer Affinität zum Fahrzeugbau\n\n• Weiterbildung zum Prozessfachmann, Betriebstechniker oder Techn. Kaufmann\n\n• Mehrjährige Erfahrung in einer vergleichbaren Funktion\n\n• Gute PC-Kenntnisse (MS Office, ERP und iedealerweise auch Kenntnisse im 3D-CAD)\n\n• Deutsch in Wort und Schrift\n\n• Teamfähigkeit und Flexibilität\n\nWir bieten Ihnen\n\n• Abwechslungsreiche und verantwortungsvolle Tätigkeit\n\n• Festanstellung in einem erfolgreichen Traditionsunternehmen\n\n• Gleitende Arbeitszeit\n\n• Leistungsgerechte Anstellungsbedingungen\n\n• Unterstützung von Weiterbildung und Weiterentwicklung\n\nWenn Sie sich angesprochen fühlen, senden Sie uns Ihre kompletten Bewerbungsunterlagen inklusive Motivationsschreiben per Link (Jetzt bewerben).\n\nIhre FRAGEN zu dieser Stelle beantwortet Ihnen\nChristoph Wenger (Leiter Personal)\n+41 32 617 34 33\n\nJetzt bewerben\n\nCarrosserie HESS AG | Bielstrasse 7 | 4512 Bellach\njobs@hess-ag.ch | www.hess-ag.ch",
-        "fr": "Agent technique AVOR / Achat de véhicules commerciaux\n(m/f/d=100 %)\n\nHESS - Le pionnier suisse de la construction de véhicules\nEn tant que leader suisse pour le développement, la fabrication et la réparation de véhicules et de kits, nous employons 600 personnes à Bellach (SO). En plus de notre production locale, nous soutenons et fournissons des partenaires de licence sur cinq continents avec notre système modulaire \"Co-Bolt\". En tant que seul constructeur suisse de bus, nous déambulons bien au-delà des frontières avec nos bus électriques et chariots de haute qualité. La culture de l'innovation est le carburant de notre entreprise.\n\nPour compléter notre équipe de véhicules commerciaux, nous recherchons un spécialiste technique expert pour AVOR et l'achat.\nEn tant que spécialiste technique AVOR / Achat, vous êtes le lien entre la conception et la production de nos véhicules utilitaires. Avez-vous suivi une formation technique de base, avez-vous une affinité pour la construction de véhicules et préférez-vous un emploi au bureau? - Oui. Alors vous allez adorer ce travail !\nLeurs tâches\n\n• Création de commandes de production dans le système ERP\n\n• Collecte d ' articles et gestion des données dans le système PGI\n\n• Commandes matérielles et réservations\n\n• Achèvement des commandes de production et aide à la facturation\n\n• Coopération étroite avec la production, l'ingénierie et les ventes concernant la disponibilité des matières premières, les dates de livraison et les capacités de production\n\n• Assistance au processus d'amélioration continue des prix des matériaux et de la disponibilité des matériaux pour les produits standard et les projets à grande échelle\n\n• Mise à jour des précalculs des produits standard\n\n• Si nécessaire, soutien à la construction\n\nNos exigences\n\n• Formation technique de base complétée avec une affinité pour la construction de véhicules\n\n• Formation continue en tant que spécialiste des procédés, technicien opérationnel ou technicien technique. Homme d'affaires\n\n• Plusieurs années d'expérience dans une fonction comparable\n\n• Bonne connaissance de PC (Bureau du SM, ERP et idéalement aussi connaissance de CAO 3D)\n\n• Allemand en paroles et en écriture\n\n• Travail d'équipe et flexibilité\n\nNous leur offrons\n\n• Travail varié et responsable\n\n• Emploi permanent dans une entreprise traditionnelle réussie\n\n• Déplacement du temps de travail\n\n• Conditions d'emploi fondées sur les résultats\n\n• Appui à la formation et au développement\n\nSi vous vous sentez adressé, envoyez-nous vos documents de candidature complets, y compris les lettres de motivation, via un lien (Appliquer maintenant).\n\nVos questions à ce stade vous répondront\nChristoph Wenger (chef d'état-major)\n+41 32 617 34 33\n\nAppliquer maintenant\n\nCarrosserie HESS AG-Bielstrasse 7-4512 Bellach\nemplois@hess-ag.ch"
-      },
-      "location": "Bellach",
-      "canton": "SO",
-      "url": "https://jobs.hess-ag.ch/publication/technischer-sachbearbeiter-avor-einkauf-nutzfahrzeuge/i5xjchl4flgfxmeyqypdxx2bbwozlmowy3xekuo4ypis7itjojgsiimrutox003d",
-      "source": "Carrosserie HESS AG Dedicated Parser (Ostendis)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:07:00.870Z",
-      "addressLocality": "Bellach",
-      "addressRegion": "SO",
-      "streetAddress": "Bielstrasse 7",
-      "postalCode": "4512",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Industria / Manifattura",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-02",
-      "postedDate": "2026-12-02",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.hess-ag.ch/publication/technischer-sachbearbeiter-avor-einkauf-nutzfahrzeuge/i5xjchl4flgfxmeyqypdxx2bbwozlmowy3xekuo4ypis7itjojgsiimrutox003d",
-      "jobReqId": "84096",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "department": "Nutzfahrzeuge",
-      "previousSlugs": [
-        "technischer-sachbearbeiter-avor-einkauf-nutzfahrzeuge-m-w-d-hess-bellach"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "technischer-sachbearbeiter-avor-einkauf-nutzfahrzeuge-m-w-d-hess-bellach"
-        ],
-        "en": [
-          "technischer-sachbearbeiter-avor-einkauf-nutzfahrzeuge-m-w-d-hess-bellach"
-        ],
-        "fr": [
-          "technischer-sachbearbeiter-avor-einkauf-nutzfahrzeuge-m-w-d-hess-bellach"
-        ]
-      },
-      "firstSeenAt": "2026-12-02T15:01:51.533Z",
-      "salaryMin": 68500,
-      "salaryMax": 104000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 68500,
-          "maxValue": 104000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T09:07:00.870Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T14:05:50.803Z"
     }
   ]
 }

@@ -16,7 +16,7 @@ const PAYSLIP_KEY = 'payslip';
 const HOWTO_NAME =
  'Come simulare la busta paga del nuovo frontaliere Svizzera-Italia';
 const FAQ_QUESTIONS = [
- "Che cos'è il Nuovo Accordo frontalieri 2026?",
+ "Che cos'è il nuovo accordo frontalieri in vigore nel 2026?",
  "Quando si è considerati 'nuovo frontaliere'?",
  "Come si calcola l'imposta alla fonte in Ticino nel 2026?",
  'Cosa cambia se vivo oltre 20 km dal confine svizzero?',
