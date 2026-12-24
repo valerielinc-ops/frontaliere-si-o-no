@@ -56,6 +56,7 @@ import {
 } from './shared/articleAtfAdExperiment';
 import { ARTICLE_LAYOUT_STYLE, renderArticleLayoutPrefixCommit, renderArticleLayoutPreviewBootstrap } from './shared/articleLayoutExperiment';
 import { extractArticleEditorialSummary } from './shared/articleEditorialSummary';
+import { ARTICLE_BREADCRUMB_ARIA_LABEL, ARTICLE_BREADCRUMB_CLASS, ARTICLE_BREADCRUMB_SECTION_NAME, ARTICLE_BREADCRUMB_STYLE, articleBreadcrumbHomePath } from './shared/articleBreadcrumbs';
 import { createImageCreditReader, imageObjectCreditFields, renderImageCreditHtml } from './shared/imageCredits.mjs';
 import { computeSectionTopicAssignment } from './articleHubPagesPlugin';
 import { TOPIC_CLUSTERS, TOPIC_HUB_SEGMENT, type TopicLocale } from './topicTaxonomy';
@@ -1943,7 +1944,7 @@ export async function renderArticlePages(opts: RenderArticlePagesOptions): Promi
  // sections keep their generic label and point at their localized landing.
  const sectionName = SECTION.kind === 'canton'
  ? cantonSectionLabel(SECTION.name, breadcrumbLocale)
- : locale === 'en' ? 'Articles' : locale === 'de' ? 'Artikel' : locale === 'fr' ? 'Articles' : 'Articoli';
+ : ARTICLE_BREADCRUMB_SECTION_NAME[breadcrumbLocale];
  const sectionSlug = blogIndexSlug[locale] || SECTION.indexSlug[breadcrumbLocale];
  const sectionCrumbUrl = SECTION.kind === 'canton'
  ? `${BASE_URL}${cantonSectionLandingPath(SECTION.name, breadcrumbLocale)}`
@@ -1952,11 +1953,14 @@ export async function renderArticlePages(opts: RenderArticlePagesOptions): Promi
  '@context': 'https://schema.org',
  '@type': 'BreadcrumbList',
  itemListElement: [
- { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}${breadcrumbLocale === 'it' ? '/' : `/${breadcrumbLocale}/`}` },
+ { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}${articleBreadcrumbHomePath(breadcrumbLocale)}` },
  { '@type': 'ListItem', position: 2, name: sectionName, item: sectionCrumbUrl },
  { '@type': 'ListItem', position: 3, name: localizedTitle },
  ],
  });
+
+ // The same trail, visible above the title.
+ const breadcrumbNavHtml = `<nav class="${ARTICLE_BREADCRUMB_CLASS}" aria-label="${ARTICLE_BREADCRUMB_ARIA_LABEL[breadcrumbLocale]}"><a href="${articleBreadcrumbHomePath(breadcrumbLocale)}">Home</a><span aria-hidden="true">/</span><a href="${esc(sectionCrumbUrl.slice(BASE_URL.length))}">${esc(sectionName)}</a><span aria-hidden="true">/</span><span aria-current="page">${esc(localizedTitle)}</span></nav>`;
 
  // Article-specific FAQPage schema: prefer structured `faq` key from body data,
  // fall back to heuristic extraction from H2 headings for evergreen articles.
@@ -2200,6 +2204,7 @@ ${href}
  <head>
 ${headTags}
  ${ARTICLE_NARROW_AD_LAYOUT_STYLE}
+ <style>${ARTICLE_BREADCRUMB_STYLE}</style>
  ${isEvent ? '' : `<style>${ARTICLE_LAYOUT_STYLE}</style>${renderArticleLayoutPreviewBootstrap(layoutMode)}`}
  ${articleAtfDiagMarker}
  ${CDN_PRECONNECT_HINT ? `${CDN_PRECONNECT_HINT}\n ` : ''}${blogPreloads}
@@ -2219,7 +2224,7 @@ ${headTags}
  ${OFFERWALL_FC_SNIPPET}
  </head>
  <body class="bg-surface-alt text-heading overflow-x-hidden">
-${articleRootShell(true)}<main class="seo-static-content"><article class="ft-blog-article"${isEvent ? '' : ' data-ft-layout-static'}>${isEvent ? '' : `<div data-ft-layout-opening${reflowAttribute}><div data-ft-layout-header>`}<h1>${esc(h1Display)}</h1>${isEvent ? '' : '</div>'}<p class="article-byline s-L_lk4l">${ARTICLE_BYLINE[disclosureLocale(locale)].by} ${en.authorSlug && en.authorName ? `<a href="/autori/${en.authorSlug}/" rel="author">${esc(en.authorName)}</a>` : esc(en.authorName || 'Redazione Frontaliere Ticino')}${articleBylineNote ? ` (${esc(articleBylineNote)})` : ''}${dateByline ? ` · ${dateByline}` : ''}</p>${heroFigureHtml}<p>${esc(localizedVisibleExcerpt)}</p>${isEvent ? '' : '</div>'}${articleAtfMarkup}${displayArticleBodyHtml}${visibleFaqHtml}${imageCreditHtml}${buildArticleTransparencyAside(locale, articleTransparencyAuthorName, articleProvenance, articleBodyHtml)}${buildRelatedArticlesHtml(en.articleId, articleCategoryById[en.articleId] || '', locale, { title: localizedTitle, excerpt: localizedDesc, keywords: en.keywords })}${articleLocaleNav}${renderArticleSiteNav(SECTION, locale, articleSectionNavPath)}${buildArticleLegalNav(locale)}${treatmentShareHtml}</article></main>${ARTICLE_FOOTER_ROOT}
+${articleRootShell(true)}<main class="seo-static-content"><article class="ft-blog-article"${isEvent ? '' : ' data-ft-layout-static'}>${breadcrumbNavHtml}${isEvent ? '' : `<div data-ft-layout-opening${reflowAttribute}><div data-ft-layout-header>`}<h1>${esc(h1Display)}</h1>${isEvent ? '' : '</div>'}<p class="article-byline s-L_lk4l">${ARTICLE_BYLINE[disclosureLocale(locale)].by} ${en.authorSlug && en.authorName ? `<a href="/autori/${en.authorSlug}/" rel="author">${esc(en.authorName)}</a>` : esc(en.authorName || 'Redazione Frontaliere Ticino')}${articleBylineNote ? ` (${esc(articleBylineNote)})` : ''}${dateByline ? ` · ${dateByline}` : ''}</p>${heroFigureHtml}<p>${esc(localizedVisibleExcerpt)}</p>${isEvent ? '' : '</div>'}${articleAtfMarkup}${displayArticleBodyHtml}${visibleFaqHtml}${imageCreditHtml}${buildArticleTransparencyAside(locale, articleTransparencyAuthorName, articleProvenance, articleBodyHtml)}${buildRelatedArticlesHtml(en.articleId, articleCategoryById[en.articleId] || '', locale, { title: localizedTitle, excerpt: localizedDesc, keywords: en.keywords })}${articleLocaleNav}${renderArticleSiteNav(SECTION, locale, articleSectionNavPath)}${buildArticleLegalNav(locale)}${treatmentShareHtml}</article></main>${ARTICLE_FOOTER_ROOT}
  <script type="module" crossorigin fetchpriority="high" src="/assets/${entryJs}"></script>
  </body>
 </html>`;
@@ -2237,6 +2242,7 @@ ${articleRootShell(true)}<main class="seo-static-content"><article class="ft-blo
  <head>
 ${headTags}
  ${ARTICLE_NARROW_AD_LAYOUT_STYLE}
+ <style>${ARTICLE_BREADCRUMB_STYLE}</style>
  <noscript><meta http-equiv="refresh" content="0;url=/?p=${pp}"></noscript>
  ${GTAG_SNIPPET}
  ${ADSENSE_SNIPPET}
@@ -2245,7 +2251,7 @@ ${headTags}
  ${OFFERWALL_FC_SNIPPET}
  </head>
  <body>
- ${articleRootShell(false)}<main class="seo-static-content"><article class="ft-blog-article"><h1>${esc(h1Display)}</h1>${heroFigureHtml}<p>${esc(localizedVisibleExcerpt)}</p>${imageCreditHtml}${articleLocaleNav}${renderArticleSiteNav(SECTION, locale, articleSectionNavPath)}${buildArticleLegalNav(locale)}</article></main>${ARTICLE_FOOTER_ROOT}
+ ${articleRootShell(false)}<main class="seo-static-content"><article class="ft-blog-article">${breadcrumbNavHtml}<h1>${esc(h1Display)}</h1>${heroFigureHtml}<p>${esc(localizedVisibleExcerpt)}</p>${imageCreditHtml}${articleLocaleNav}${renderArticleSiteNav(SECTION, locale, articleSectionNavPath)}${buildArticleLegalNav(locale)}</article></main>${ARTICLE_FOOTER_ROOT}
  </body>
 </html>`;
  };

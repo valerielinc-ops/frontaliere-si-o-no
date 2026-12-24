@@ -50,6 +50,7 @@ import { articleSourceDate, articleSchemaDates, compareArticleSourceDates } from
 import { resolveArticleAdDensity, inlineSlotIndex, STANDARD_ARTICLE_AD_DENSITY, AD_ELIGIBLE_MIN_WORDS, AD_ELIGIBLE_MIN_CHARS, type ArticleAdDensityProfile } from '@/services/articleAdDensity';
 import { collectArticleBodySegments, countArticleBodyChars, countArticleBodyWords } from '@/services/articleBodySegments';
 import { extractArticleEditorialSummary } from '@/packages/articles/engine/shared/articleEditorialSummary';
+import ArticleBreadcrumbs from '@/components/community/ArticleBreadcrumbs';
 import { ARTICLE_LAYOUT_STYLE, ARTICLE_LAYOUT_VERSION, claimArticleLayoutExposure, isArticleLayoutTreatment, resolveArticleLayoutExposure } from '@/packages/articles/engine/shared/articleLayoutExperiment';
 import { isAdStraddleBlock, isListBlock, isTableBlock, LIST_ITEM_RE, TABLE_SEPARATOR_RE } from '@/services/adPlacement';
 import { CDN_BLOG_BASE } from '@/services/seo/blogImageCdn';
@@ -2781,15 +2782,12 @@ function BlogArticlesContent({
  aria-label={t('blog.toc.readingProgress')}
  />
 
- {/* Back button — prominent */}
- <button
- onClick={handleBackToList}
- className="mb-6 inline-flex items-center gap-2 px-4 py-2 min-h-[44px] bg-surface border border-edge rounded-xl text-sm font-semibold text-body hover:bg-surface-raised transition-colors shadow-sm"
- aria-label={t('blog.backToList')}
- >
- <ArrowLeft size={16} />
- {t('blog.backToList')}
- </button>
+ <ArticleBreadcrumbs
+  section={section}
+  locale={locale}
+  title={t(`blog.article.${article.id}.title`)}
+  onSectionClick={handleBackToList}
+ />
 
  {/* 3-column grid: left rail | article | right rail. The article adds a
      compact 160px rail tier at 1200–1279px, keeps the existing 180px tier at
