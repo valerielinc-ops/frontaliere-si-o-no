@@ -38,6 +38,8 @@ const REMOVED: Array<[string, RegExp]> = [
   ['services/seo/seo-pages.ts', /[Dd]eduzione (italiana )?(fino a |di )10\.000|La deduzione si applica al reddito qualificato/],
   // Il cambio del sito è di mercato (TwelveData), non della Banca nazionale.
   ['build-plugins/shared/salaryLandingShell.ts', /tasso BNS|SNB rate|SNB-Kurs|taux BNS|CHF\/EUR BNS/],
+  ['build-plugins/staticPagesPlugin.ts', /Banca Nazionale Svizzera \(BNS\)|CET dalla BNS/],
+  ['build-plugins/frSalaireNetLandingPlugin.ts', /officiel BNS/],
 ];
 
 describe('testi statici: le frasi smentite non tornano', () => {
