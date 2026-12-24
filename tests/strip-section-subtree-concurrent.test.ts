@@ -265,3 +265,74 @@ bash scripts/lib/tally-stripped-sections.sh ${loc} >/dev/null
     expect(left.filter((p) => p.startsWith(`de/${ticinoSub}/`))).toHaveLength(f.counts.ticino);
   });
 });
+
+/**
+ * Unlinking ~2 million files took 450 s of the `en` tail (publish run
+ * 51608154898). With enough free space the subtree is renamed out of dist
+ * instead. dist and the tally must not be able to tell the difference.
+ */
+describe('strip by rename (SECTION_STRIP_MOVE_MIN_FREE_GIB)', () => {
+  /** A `df` that reports the same filesystem and `availKb` free, whatever the host has. */
+  function fakeDf(tmp: string, body: string): string {
+    const bin = path.join(tmp, 'bin');
+    fs.mkdirSync(bin, { recursive: true });
+    fs.writeFileSync(path.join(bin, 'df'), `#!/usr/bin/env bash\n${body}\n`, { mode: 0o755 });
+    return `${bin}:${process.env.PATH}`;
+  }
+  const dfOutput = (fsName: string, availKb: number) =>
+    `echo "Filesystem 1024-blocks Used Available Capacity Mounted"; echo "${fsName} 151000000 1 ${availKb} 1% /"`;
+  const GIB = 1048576;
+
+  function strip(dfBody: string, extra: NodeJS.ProcessEnv = {}) {
+    const f = makeFixture();
+    const workspace = path.join(f.tmp, 'runner-workspace');
+    fs.mkdirSync(workspace);
+    runBash(PARALLEL, {
+      ...liveEnv(f.runnerTemp),
+      TARGET: f.distDir,
+      PATH: fakeDf(f.tmp, dfBody),
+      RUNNER_WORKSPACE: workspace,
+      SECTION_STRIP_MOVE_MIN_FREE_GIB: '40',
+      ...extra,
+    });
+    // Same dist and same tally in every case below, renamed or deleted.
+    expect(survivors(f.distDir)).toEqual(['calcolatore/index.html', 'sitemap.xml']);
+    expect(Number(tally(f.runnerTemp))).toBe(f.total);
+    return { ...f, moved: fileCount(path.join(workspace, 'stripped-subtrees-it')) };
+  }
+
+  it('renames every subtree out of dist, and never into RUNNER_TEMP, which the runner empties', () => {
+    const f = strip(dfOutput('/dev/root', 40 * GIB));
+    expect(f.moved).toBe(f.total);
+    expect(fs.existsSync(path.join(f.runnerTemp, 'stripped-subtrees-it'))).toBe(false);
+  });
+
+  it('deletes as before when space is short, unreadable or on another filesystem', () => {
+    expect(strip(dfOutput('/dev/root', 40 * GIB - 1)).moved).toBe(0);
+    expect(strip('exit 1').moved).toBe(0);
+    expect(strip(`case "$2" in *runner-workspace*) n=/dev/sdb1 ;; *) n=/dev/root ;; esac; ${dfOutput('$n', 90 * GIB)}`).moved).toBe(0);
+  });
+
+  it('deletes as before without the variable or without a runner workspace', () => {
+    expect(strip(dfOutput('/dev/root', 90 * GIB), { SECTION_STRIP_MOVE_MIN_FREE_GIB: '' }).moved).toBe(0);
+    expect(strip(dfOutput('/dev/root', 90 * GIB), { RUNNER_WORKSPACE: '' }).moved).toBe(0);
+  });
+
+  it('deletes as before when the rename itself fails', () => {
+    const f = makeFixture();
+    const workspace = path.join(f.tmp, 'runner-workspace');
+    fs.mkdirSync(workspace);
+    const PATH = fakeDf(f.tmp, dfOutput('/dev/root', 90 * GIB));
+    fs.writeFileSync(path.join(f.tmp, 'bin', 'mv'), '#!/usr/bin/env bash\nexit 1\n', { mode: 0o755 });
+    runBash(PARALLEL, {
+      ...liveEnv(f.runnerTemp),
+      TARGET: f.distDir,
+      PATH,
+      RUNNER_WORKSPACE: workspace,
+      SECTION_STRIP_MOVE_MIN_FREE_GIB: '40',
+    });
+    expect(survivors(f.distDir)).toEqual(['calcolatore/index.html', 'sitemap.xml']);
+    expect(Number(tally(f.runnerTemp))).toBe(f.total);
+    expect(fileCount(path.join(workspace, 'stripped-subtrees-it'))).toBe(0);
+  });
+});

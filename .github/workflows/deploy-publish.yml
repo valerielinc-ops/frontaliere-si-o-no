@@ -3852,6 +3852,10 @@ jobs:
       - name: Strip section subtrees (non-IT)
         if: matrix.locale != 'it'
         env:
+          # Rename the pushed subtrees out of dist instead of unlinking them, as
+          # long as this much space is left. What still writes after this step is
+          # the locale tar (Pages caps it at 10 GB) and the locale shard clone.
+          SECTION_STRIP_MOVE_MIN_FREE_GIB: '40'
           TICINO_SHARD_LIVE: ${{ vars.TICINO_SHARD_LIVE }}
           SVIZZERA_SHARD_LIVE: ${{ vars.SVIZZERA_SHARD_LIVE }}
           ZURIGO_SHARD_LIVE: ${{ vars.ZURIGO_SHARD_LIVE }}
