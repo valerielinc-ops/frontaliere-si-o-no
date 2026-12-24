@@ -1,7 +1,7 @@
 {
   "crawlerKey": "ipersonal",
-  "assembledAt": "2026-12-23T23:03:32.455Z",
-  "runId": "179805961629967660",
+  "assembledAt": "2026-12-24T10:52:06.633Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "ipersonal-b14d0297131a",
@@ -34,7 +34,7 @@
       "url": "https://med-ipersonal.ch/jobs/offene-stellen-fuer-fachpersonen-langzeitpflege-betreuung-in-littenheid-jetzt-bewerben/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:26.655Z",
+      "crawledAt": "2026-12-24T10:52:00.528Z",
       "addressLocality": "Littenheid",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -77,22 +77,22 @@
         ]
       },
       "firstSeenAt": "2026-11-04T09:17:18.530Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Littenheid",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T23:03:26.655Z",
+      "validThrough": "2027-01-24T10:52:00.528Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -126,7 +126,7 @@
       "url": "https://med-ipersonal.ch/jobs/advanced-practice-nurse-apn-master-of-science-in-pflege-80-100-in-sursee-und-umgebung-gesucht/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:26.354Z",
+      "crawledAt": "2026-12-24T10:52:00.227Z",
       "addressLocality": "Sursee",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -190,22 +190,22 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-11-04T09:17:18.228Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Sursee",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T23:03:26.354Z",
+      "validThrough": "2027-01-24T10:52:00.227Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -239,7 +239,7 @@
       "url": "https://med-ipersonal.ch/jobs/offene-stellen-fuer-betreuung-in-aarberg-werde-teil-eines-engagierten-teams/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:26.053Z",
+      "crawledAt": "2026-12-24T10:51:59.926Z",
       "addressLocality": "Aarberg",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -304,7 +304,7 @@
         ]
       },
       "firstSeenAt": "2026-11-04T09:17:17.925Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -312,7 +312,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
@@ -320,7 +320,7 @@
       "postalCode": "3270",
       "streetAddress": "Aarberg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T23:03:26.053Z",
+      "validThrough": "2027-01-24T10:51:59.926Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -354,7 +354,7 @@
       "url": "https://med-ipersonal.ch/jobs/offene-stellen-fuer-pflege-in-langenthal-dein-engagement-zaehlt/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:25.752Z",
+      "crawledAt": "2026-12-24T10:51:59.625Z",
       "addressLocality": "Langenthal",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -416,7 +416,7 @@
         ]
       },
       "firstSeenAt": "2026-11-04T09:17:17.624Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -424,14 +424,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Langenthal",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T23:03:25.752Z",
+      "validThrough": "2027-01-24T10:51:59.625Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -465,7 +465,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-fachfrau-gesundheit-efz-m-w-d-temporaerstellen-fuer-pflege-st-gallen-mit-zukunft/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:25.451Z",
+      "crawledAt": "2026-12-24T10:51:59.324Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -519,23 +519,23 @@
         ]
       },
       "firstSeenAt": "2026-11-04T09:17:17.019Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "9000",
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T23:03:25.451Z",
+      "validThrough": "2027-01-24T10:51:59.324Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -569,7 +569,7 @@
       "url": "https://med-ipersonal.ch/jobs/offene-stellen-fuer-betreuung-in-bern-werde-teil-eines-engagierten-teams/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:25.150Z",
+      "crawledAt": "2026-12-24T10:51:59.022Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -634,7 +634,7 @@
         ]
       },
       "firstSeenAt": "2026-11-04T09:17:16.716Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -642,7 +642,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
@@ -650,7 +650,7 @@
       "postalCode": "3004",
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T23:03:25.150Z",
+      "validThrough": "2027-01-24T10:51:59.022Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -684,7 +684,7 @@
       "url": "https://med-ipersonal.ch/jobs/offene-stellen-fuer-pflege-in-frauenfeld-dein-engagement-zaehlt/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:24.848Z",
+      "crawledAt": "2026-12-24T10:51:58.721Z",
       "addressLocality": "Frauenfeld",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -744,22 +744,22 @@
         ]
       },
       "firstSeenAt": "2026-11-04T09:17:16.415Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Frauenfeld",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T23:03:24.848Z",
+      "validThrough": "2027-01-24T10:51:58.721Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -793,7 +793,7 @@
       "url": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-100-bern-i-2026-0006/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:24.547Z",
+      "crawledAt": "2026-12-24T10:51:58.420Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -840,7 +840,7 @@
         ]
       },
       "firstSeenAt": "2026-11-04T09:17:16.112Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -848,14 +848,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T23:03:24.547Z",
+      "validThrough": "2027-01-27T10:51:58.420Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -889,7 +889,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-100-flawil-i-2026-0009/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:24.246Z",
+      "crawledAt": "2026-12-24T10:51:58.119Z",
       "addressLocality": "Flawil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -938,22 +938,22 @@
         ]
       },
       "firstSeenAt": "2026-11-04T09:17:15.809Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Flawil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T23:03:24.246Z",
+      "validThrough": "2027-02-01T10:51:58.119Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -987,7 +987,7 @@
       "url": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-80-100-stein-am-rhein-i-2026-0026/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:23.945Z",
+      "crawledAt": "2026-12-24T10:51:57.818Z",
       "addressLocality": "Stein am Rhein",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -1040,22 +1040,22 @@
         ]
       },
       "firstSeenAt": "2026-11-06T21:22:17.118Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Stein am Rhein",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T23:03:23.945Z",
+      "validThrough": "2027-02-04T10:51:57.818Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1089,7 +1089,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-biel-bienne-i-2026-0027/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:23.644Z",
+      "crawledAt": "2026-12-24T10:51:57.517Z",
       "addressLocality": "Biel/Bienne",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1138,7 +1138,7 @@
         ]
       },
       "firstSeenAt": "2026-11-06T21:22:16.816Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1146,14 +1146,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Biel/Bienne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T23:03:23.644Z",
+      "validThrough": "2027-02-04T10:51:57.517Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1187,7 +1187,7 @@
       "url": "https://med-ipersonal.ch/jobs/medizinische-r-praxisassistent-in-efz-80-100-rain-i-2026-0045/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:23.343Z",
+      "crawledAt": "2026-12-24T10:51:57.215Z",
       "addressLocality": "Rain",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1221,22 +1221,22 @@
         ]
       },
       "firstSeenAt": "2026-11-12T09:20:05.876Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Rain",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T23:03:23.343Z",
+      "validThrough": "2027-02-09T10:51:57.215Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1270,7 +1270,7 @@
       "url": "https://med-ipersonal.ch/jobs/medizinische-r-praxisassistent-in-efz-50-70-koppigen-i-2026-0044/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:23.042Z",
+      "crawledAt": "2026-12-24T10:51:56.913Z",
       "addressLocality": "Koppigen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1304,7 +1304,7 @@
         ]
       },
       "firstSeenAt": "2026-11-12T09:20:05.575Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1312,14 +1312,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Koppigen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T23:03:23.042Z",
+      "validThrough": "2027-02-09T10:51:56.913Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1353,7 +1353,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-langnau-im-emmental-i-2026-0046/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:22.741Z",
+      "crawledAt": "2026-12-24T10:51:56.612Z",
       "addressLocality": "Langnau im Emmental",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1389,7 +1389,7 @@
         ]
       },
       "firstSeenAt": "2026-11-12T09:20:05.274Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1397,14 +1397,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Langnau im Emmental",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T23:03:22.741Z",
+      "validThrough": "2027-02-09T10:51:56.612Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1438,7 +1438,7 @@
       "url": "https://med-ipersonal.ch/jobs/personalvermittler-in-100-personalberater-in-gesundheitswesen-wallisellen-i-2026-0039/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:22.440Z",
+      "crawledAt": "2026-12-24T10:51:56.311Z",
       "addressLocality": "Wallisellen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1476,23 +1476,23 @@
         ]
       },
       "firstSeenAt": "2026-11-12T09:20:04.972Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8304",
       "streetAddress": "Wallisellen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T23:03:22.440Z",
+      "validThrough": "2027-02-10T10:51:56.311Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1526,7 +1526,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-stein-am-rhein-i-2026-0059/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:22.139Z",
+      "crawledAt": "2026-12-24T10:51:56.009Z",
       "addressLocality": "Stein am Rhein",
       "addressRegion": "SH",
       "addressCountry": "CH",
@@ -1562,22 +1562,22 @@
         ]
       },
       "firstSeenAt": "2026-11-17T21:23:02.282Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Stein am Rhein",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T23:03:22.139Z",
+      "validThrough": "2027-02-15T10:51:56.009Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1611,7 +1611,7 @@
       "url": "https://med-ipersonal.ch/jobs/experte-in-anaesthesiepflege-nds-hf-50-brugg-ag-i-2026-0062/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:21.838Z",
+      "crawledAt": "2026-12-24T10:51:55.708Z",
       "addressLocality": "Brugg AG",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1642,23 +1642,23 @@
         ]
       },
       "firstSeenAt": "2026-11-18T21:16:53.594Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "5000",
       "streetAddress": "Brugg AG",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-16T23:03:21.838Z",
+      "validThrough": "2027-02-16T10:51:55.708Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1692,7 +1692,7 @@
       "url": "https://med-ipersonal.ch/jobs/medizinische-r-praxisassistent-in-efz-80-100-olten-i-2026-0067/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:21.537Z",
+      "crawledAt": "2026-12-24T10:51:55.407Z",
       "addressLocality": "Olten",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -1737,7 +1737,7 @@
         ]
       },
       "firstSeenAt": "2026-11-20T21:20:17.790Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1745,33 +1745,33 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Olten",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T23:03:21.537Z",
+      "validThrough": "2027-02-18T10:51:55.407Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "ipersonal-3c004d57a3f7",
-      "slug": "assistente-medico-a-afc-medipersonal-ziefen-bl",
+      "slug": "assistente-medico-a-afc-medipersonal-region-ziefen-bl",
       "slugByLocale": {
-        "it": "assistente-medico-a-afc-medipersonal-ziefen-bl",
-        "en": "medical-practice-assistant-efz-swiss-federal-vet-diploma-medipersonal-ziefen-bl",
-        "de": "medizinische-r-praxisassistent-in-efz-medipersonal-ziefen-bl",
-        "fr": "assistant-e-medical-e-cfc-medipersonal-ziefen-bl"
+        "it": "assistente-medico-a-afc-medipersonal-region-ziefen-bl",
+        "en": "medical-practice-assistant-efz-swiss-federal-vet-diploma-medipersonal-region-ziefen-bl",
+        "de": "medizinische-r-praxisassistent-in-efz-80-100-medipersonal-region-ziefen-bl",
+        "fr": "assistant-e-medical-e-cfc-medipersonal-region-ziefen-bl"
       },
       "company": "MediPersonal",
       "companyKey": "ipersonal",
       "companyDomain": "med-ipersonal.ch",
-      "title": "Medizinische/r Praxisassistent/in EFZ",
+      "title": "Medizinische/r Praxisassistent/in EFZ 80-100 %",
       "titleByLocale": {
         "it": "Assistente medico/a AFC",
         "en": "Medical Practice Assistant EFZ (Swiss Federal VET Diploma)",
-        "de": "Medizinische/r Praxisassistent/in EFZ",
+        "de": "Medizinische/r Praxisassistent/in EFZ 80-100 %",
         "fr": "Assistant(e) médical(e) CFC"
       },
       "description": "Aus dem Ausland? Diplom noch nicht anerkannt? Bewerben Sie sich trotzdem. Wir helfen Ihnen bei der Anerkennung beim Schweizerischen Roten Kreuz (SRK) oder bei der MEBEKO und bei der Bewilligung.\nBesonderheiten der Stelle\n• Röntgen können\n• Blut abnehmen\n• Infusionen geben\nDiese Tätigkeiten erwarten Sie\n• Röntgenaufnahmen selbständig erstellen\n• Blut abnehmen und die Proben fachgerecht vorbereiten\n• Infusionen verabreichen\n• Patientendossiers korrekt und vollständig führen\n• Instrumente reinigen und sterilisieren\n• Verbände wechseln und Wunden gemäss Vorgaben versorgen\nIhre Stärken\n• Abschluss als Medizinische/r Praxisassistent/in EFZ\n• Sie können Röntgenaufnahmen eigenständig durchführen\n• Selbständige, sorgfältige Arbeitsweise\n• Belastbarkeit auch bei hohem Betrieb\n• Diskretion und Zuverlässigkeit im Umgang mit Patientendaten\nIhre Vorteile mit MediPersonal\n• Lohnauszahlung jede Woche, auch bei kurzen Einsätzen\n• Persönliche Begleitung durch Ihre Kontaktperson bei MediPersonal, vom ersten Gespräch bis zum letzten Einsatz\n• Dienste, Pensum und Einsatzort planen wir gemeinsam mit Ihnen\n• Eine spätere Festanstellung in der Institution ist möglich, sofern beide Seiten dies wünschen\n• Unterstützung bei der Anerkennung Ihres Diploms und bei der Bewilligung\n• Vertrag, Lohnabrechnung und Versicherungen werden über den Verleih abgewickelt\n• Die Vermittlung ist für Fachpersonen kostenlos\n• Persönliche Begleitung durch Ihre Kontaktperson bei MediPersonal\nIhr Arbeitsumfeld\nBerufsgruppe Praxis und MPA\nDienste nach Dienstplan der Institution, wir besprechen ihn vorher mit Ihnen\nDen Namen der Institution erfahren Sie im persönlichen Gespräch.\nIhr Beruf: Medizinische/r Praxisassistent/in\nAls Medizinische Praxisassistentin oder Medizinischer Praxisassistent EFZ sind Sie in der Arztpraxis die Verbindung zwischen Patientinnen, Ärzten und Administration.",
@@ -1781,17 +1781,16 @@
         "de": "Aus dem Ausland? Diplom noch nicht anerkannt? Bewerben Sie sich trotzdem. Wir helfen Ihnen bei der Anerkennung beim Schweizerischen Roten Kreuz (SRK) oder bei der MEBEKO und bei der Bewilligung.\nBesonderheiten der Stelle\n• Röntgen können\n• Blut abnehmen\n• Infusionen geben\nDiese Tätigkeiten erwarten Sie\n• Röntgenaufnahmen selbständig erstellen\n• Blut abnehmen und die Proben fachgerecht vorbereiten\n• Infusionen verabreichen\n• Patientendossiers korrekt und vollständig führen\n• Instrumente reinigen und sterilisieren\n• Verbände wechseln und Wunden gemäss Vorgaben versorgen\nIhre Stärken\n• Abschluss als Medizinische/r Praxisassistent/in EFZ\n• Sie können Röntgenaufnahmen eigenständig durchführen\n• Selbständige, sorgfältige Arbeitsweise\n• Belastbarkeit auch bei hohem Betrieb\n• Diskretion und Zuverlässigkeit im Umgang mit Patientendaten\nIhre Vorteile mit MediPersonal\n• Lohnauszahlung jede Woche, auch bei kurzen Einsätzen\n• Persönliche Begleitung durch Ihre Kontaktperson bei MediPersonal, vom ersten Gespräch bis zum letzten Einsatz\n• Dienste, Pensum und Einsatzort planen wir gemeinsam mit Ihnen\n• Eine spätere Festanstellung in der Institution ist möglich, sofern beide Seiten dies wünschen\n• Unterstützung bei der Anerkennung Ihres Diploms und bei der Bewilligung\n• Vertrag, Lohnabrechnung und Versicherungen werden über den Verleih abgewickelt\n• Die Vermittlung ist für Fachpersonen kostenlos\n• Persönliche Begleitung durch Ihre Kontaktperson bei MediPersonal\nIhr Arbeitsumfeld\nBerufsgruppe Praxis und MPA\nDienste nach Dienstplan der Institution, wir besprechen ihn vorher mit Ihnen\nDen Namen der Institution erfahren Sie im persönlichen Gespräch.\nIhr Beruf: Medizinische/r Praxisassistent/in\nAls Medizinische Praxisassistentin oder Medizinischer Praxisassistent EFZ sind Sie in der Arztpraxis die Verbindung zwischen Patientinnen, Ärzten und Administration.",
         "fr": "De l'étranger ? Diplôme non encore reconnu? Veuillez postuler de toute façon. Nous vous aidons avec la reconnaissance de la Croix-Rouge Suisse (SRC) ou MEBEKO et l'approbation.\nSpécificités du corps\n• Les rayons X peuvent être:\n• Perte de sang\n• Apporter des perfusions\nCes activités vous attendent\n• Créer des images de rayons X indépendamment\n• Prenez du sang et préparez les échantillons correctement\n• Administrer les perfusions\n• Conserver les dossiers des patients correctement et complètement\n• Instruments de nettoyage et de stérilisation\n• Changer les pansements et fournir des blessures selon les spécifications\nLeurs forces\n• Diplôme d'assistant médical/assistant de pratique/EFZ\n• Vous pouvez faire des radios indépendamment\n• Indépendants, méthodes de travail prudentes\n• Résistance même en fonctionnement élevé\n• Discrétion et fiabilité dans le traitement des données du patient\nVos avantages avec MediPersonal\n• Paiement chaque semaine, même pour de courtes affectations\n• Soutien personnel de votre personne-ressource à Medipersonal, de la première entrevue à la dernière affectation\n• Services, charge de travail et emplacement que nous planifions avec vous\n• Une position permanente ultérieure dans l'institution est possible, si les deux parties le souhaitent.\n• Aide à la reconnaissance de votre diplôme et à l'octroi\n• Le contrat, la paie et l'assurance sont traités par le biais de la location\n• Le placement est gratuit pour les spécialistes\n• Support personnel de votre personne de contact à Medipersonal\nVotre environnement de travail\nPratique professionnelle de groupe et MPA\nServices selon le calendrier de l'institution, nous en discutons avec vous au préalable\nVous trouverez le nom de l'institution dans une conversation personnelle.\nVotre profession: Assistant médical/professionnel\nEn tant qu'assistant de pratique médicale ou assistant de pratique médicale EFZ, vous êtes le lien entre les patients, les médecins et l'administration dans la pratique médicale."
       },
-      "location": "Ziefen, BL",
+      "location": "Region Ziefen (BL)",
       "canton": "BL",
       "url": "https://med-ipersonal.ch/jobs/medizinische-r-praxisassistent-in-efz-80-100-ziefen-i-2026-0073/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:21.236Z",
+      "crawledAt": "2026-12-24T10:51:55.106Z",
       "addressLocality": "Ziefen",
       "addressRegion": "BL",
       "addressCountry": "CH",
       "country": "CH",
-      "postalCode": "4417",
       "category": "health",
       "contract": "full-time",
       "employmentType": "OTHER",
@@ -1805,37 +1804,54 @@
       "applyUrl": "https://med-ipersonal.ch/jobs/medizinische-r-praxisassistent-in-efz-80-100-ziefen-i-2026-0073/",
       "previousSlugs": [
         "medizinische-r-praxisassistent-in-efz-medipersonal-ziefen-bl",
-        "medizinische-r-praxisassistent-in-cfc-medipersonal-ziefen-bl"
+        "medizinische-r-praxisassistent-in-cfc-medipersonal-ziefen-bl",
+        "medizinische-r-praxisassistent-in-efz-80-100-medipersonal-region-ziefen-bl",
+        "medical-practice-assistant-efz-swiss-federal-vet-diploma-medipersonal-ziefen-bl",
+        "assistant-e-medical-e-cfc-medipersonal-ziefen-bl",
+        "assistente-medico-a-afc-medipersonal-ziefen-bl"
       ],
       "previousSlugsByLocale": {
         "it": [
           "medizinische-r-praxisassistent-in-efz-medipersonal-ziefen-bl",
-          "medizinische-r-praxisassistent-in-cfc-medipersonal-ziefen-bl"
+          "medizinische-r-praxisassistent-in-cfc-medipersonal-ziefen-bl",
+          "medizinische-r-praxisassistent-in-efz-80-100-medipersonal-region-ziefen-bl",
+          "assistente-medico-a-afc-medipersonal-ziefen-bl"
         ],
         "en": [
-          "medizinische-r-praxisassistent-in-efz-medipersonal-ziefen-bl"
+          "medizinische-r-praxisassistent-in-efz-medipersonal-ziefen-bl",
+          "medizinische-r-praxisassistent-in-efz-80-100-medipersonal-region-ziefen-bl",
+          "medical-practice-assistant-efz-swiss-federal-vet-diploma-medipersonal-ziefen-bl",
+          "assistente-medico-a-afc-medipersonal-ziefen-bl"
         ],
         "fr": [
-          "medizinische-r-praxisassistent-in-efz-medipersonal-ziefen-bl"
+          "medizinische-r-praxisassistent-in-efz-medipersonal-ziefen-bl",
+          "medizinische-r-praxisassistent-in-efz-80-100-medipersonal-region-ziefen-bl",
+          "assistant-e-medical-e-cfc-medipersonal-ziefen-bl",
+          "assistente-medico-a-afc-medipersonal-ziefen-bl"
+        ],
+        "de": [
+          "medizinische-r-praxisassistent-in-efz-medipersonal-ziefen-bl",
+          "assistente-medico-a-afc-medipersonal-ziefen-bl"
         ]
       },
       "firstSeenAt": "2026-11-24T21:17:33.395Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
+      "postalCode": "4417",
       "streetAddress": "Ziefen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T23:03:21.236Z",
+      "validThrough": "2027-02-22T10:51:55.106Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1869,7 +1885,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-evilard-i-2026-0074/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:20.935Z",
+      "crawledAt": "2026-12-24T10:51:54.805Z",
       "addressLocality": "Evilard",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1904,7 +1920,7 @@
         ]
       },
       "firstSeenAt": "2026-11-24T21:17:33.093Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1912,7 +1928,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
@@ -1920,7 +1936,7 @@
       "postalCode": "2533",
       "streetAddress": "Evilard",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T23:03:20.935Z",
+      "validThrough": "2027-02-22T10:51:54.805Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1954,7 +1970,7 @@
       "url": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-60-100-graenichen-i-2026-0081/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:20.633Z",
+      "crawledAt": "2026-12-24T10:51:54.504Z",
       "addressLocality": "Gränichen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -1988,22 +2004,22 @@
         ]
       },
       "firstSeenAt": "2026-12-02T14:54:54.227Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Gränichen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T23:03:20.633Z",
+      "validThrough": "2027-02-28T10:51:54.504Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2037,7 +2053,7 @@
       "url": "https://med-ipersonal.ch/jobs/medizinische-r-sekretaer-in-80-kuessnacht-am-rigi-i-2026-0084/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:20.332Z",
+      "crawledAt": "2026-12-24T10:51:54.203Z",
       "addressLocality": "Küssnacht am Rigi",
       "addressRegion": "SZ",
       "addressCountry": "CH",
@@ -2069,22 +2085,22 @@
         ]
       },
       "firstSeenAt": "2026-12-02T14:54:53.924Z",
-      "salaryMin": 69500,
-      "salaryMax": 106000,
+      "salaryMin": 72000,
+      "salaryMax": 107500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 69500,
-          "maxValue": 106000,
+          "minValue": 72000,
+          "maxValue": 107500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Küssnacht am Rigi",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T23:03:20.332Z",
+      "validThrough": "2027-02-28T10:51:54.203Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2118,7 +2134,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-aarau-i-2026-0082/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:20.032Z",
+      "crawledAt": "2026-12-24T10:51:53.902Z",
       "addressLocality": "Aarau",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2154,22 +2170,22 @@
         ]
       },
       "firstSeenAt": "2026-12-02T14:54:53.623Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Aarau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T23:03:20.032Z",
+      "validThrough": "2027-02-28T10:51:53.902Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2203,7 +2219,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-50-100-graenichen-i-2026-0080/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:19.731Z",
+      "crawledAt": "2026-12-24T10:51:53.601Z",
       "addressLocality": "Gränichen",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -2239,22 +2255,22 @@
         ]
       },
       "firstSeenAt": "2026-12-02T14:54:53.321Z",
-      "salaryMin": 88000,
-      "salaryMax": 123000,
+      "salaryMin": 87500,
+      "salaryMax": 124000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 88000,
-          "maxValue": 123000,
+          "minValue": 87500,
+          "maxValue": 124000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Gränichen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-28T23:03:19.731Z",
+      "validThrough": "2027-02-28T10:51:53.601Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2288,7 +2304,7 @@
       "url": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-60-100-ostermundigen-i-2026-0087/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:19.430Z",
+      "crawledAt": "2026-12-24T10:51:53.298Z",
       "addressLocality": "Ostermundigen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2322,7 +2338,7 @@
         ]
       },
       "firstSeenAt": "2026-12-02T14:54:53.016Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2330,14 +2346,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Ostermundigen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T23:03:19.430Z",
+      "validThrough": "2027-03-01T10:51:53.298Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2371,7 +2387,7 @@
       "url": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-100-wil-sg-i-2026-0085/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:19.128Z",
+      "crawledAt": "2026-12-24T10:51:52.997Z",
       "addressLocality": "Wil (SG)",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -2404,23 +2420,23 @@
         ]
       },
       "firstSeenAt": "2026-12-02T14:54:52.713Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "9500",
       "streetAddress": "Wil (SG)",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T23:03:19.128Z",
+      "validThrough": "2027-03-01T10:51:52.997Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2454,7 +2470,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-ostermundigen-i-2026-0086/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:18.827Z",
+      "crawledAt": "2026-12-24T10:51:52.696Z",
       "addressLocality": "Ostermundigen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2490,7 +2506,7 @@
         ]
       },
       "firstSeenAt": "2026-12-02T14:54:52.411Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2498,14 +2514,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Ostermundigen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T23:03:18.827Z",
+      "validThrough": "2027-03-01T10:51:52.696Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2539,7 +2555,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-60-100-bern-i-2026-0092/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:18.526Z",
+      "crawledAt": "2026-12-24T10:51:52.394Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2575,7 +2591,7 @@
         ]
       },
       "firstSeenAt": "2026-12-02T14:54:52.109Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2583,14 +2599,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Bern",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T23:03:18.526Z",
+      "validThrough": "2027-03-01T10:51:52.394Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2624,7 +2640,7 @@
       "url": "https://med-ipersonal.ch/jobs/medizinische-r-praxisassistent-in-efz-80-100-burgdorf-i-2026-0093/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:18.225Z",
+      "crawledAt": "2026-12-24T10:51:52.093Z",
       "addressLocality": "Burgdorf",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2657,7 +2673,7 @@
         ]
       },
       "firstSeenAt": "2026-12-02T14:54:51.805Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2665,7 +2681,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
@@ -2673,7 +2689,7 @@
       "postalCode": "3400",
       "streetAddress": "Burgdorf",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T23:03:18.225Z",
+      "validThrough": "2027-03-02T10:51:52.093Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2707,7 +2723,7 @@
       "url": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-80-100-zuchwil-i-2026-0112/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:17.924Z",
+      "crawledAt": "2026-12-24T10:51:51.792Z",
       "addressLocality": "Zuchwil",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -2741,7 +2757,7 @@
         ]
       },
       "firstSeenAt": "2026-12-07T21:18:21.719Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2749,14 +2765,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Zuchwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T23:03:17.924Z",
+      "validThrough": "2027-03-07T10:51:51.792Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2790,7 +2806,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-zuchwil-i-2026-0111/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:17.622Z",
+      "crawledAt": "2026-12-24T10:51:51.490Z",
       "addressLocality": "Zuchwil",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -2826,7 +2842,7 @@
         ]
       },
       "firstSeenAt": "2026-12-07T21:18:21.417Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2834,14 +2850,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Zuchwil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T23:03:17.622Z",
+      "validThrough": "2027-03-07T10:51:51.490Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2875,7 +2891,7 @@
       "url": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-80-100-unterseen-i-2026-0113/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:17.321Z",
+      "crawledAt": "2026-12-24T10:51:51.189Z",
       "addressLocality": "Unterseen",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2908,7 +2924,7 @@
         ]
       },
       "firstSeenAt": "2026-12-08T21:20:32.302Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -2916,7 +2932,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
@@ -2924,7 +2940,7 @@
       "postalCode": "3800",
       "streetAddress": "Unterseen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T23:03:17.321Z",
+      "validThrough": "2027-03-08T10:51:51.189Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2958,7 +2974,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-betreuung-efz-80-weinfelden-i-2026-0115/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:17.019Z",
+      "crawledAt": "2026-12-24T10:51:50.888Z",
       "addressLocality": "Weinfelden",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -2994,22 +3010,22 @@
         ]
       },
       "firstSeenAt": "2026-12-08T21:20:31.999Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Weinfelden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T23:03:17.019Z",
+      "validThrough": "2027-03-08T10:51:50.888Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3043,7 +3059,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-thun-i-2026-0126/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:16.718Z",
+      "crawledAt": "2026-12-24T10:51:50.586Z",
       "addressLocality": "Thun",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3101,7 +3117,7 @@
         ]
       },
       "firstSeenAt": "2026-12-15T12:48:39.975Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -3109,14 +3125,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Thun",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T23:03:16.718Z",
+      "validThrough": "2027-03-10T10:51:50.586Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3150,7 +3166,7 @@
       "url": "https://med-ipersonal.ch/jobs/medizinische-r-praxisassistent-in-efz-80-100-kreuzlingen-i-2026-0139/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:16.417Z",
+      "crawledAt": "2026-12-24T10:51:50.285Z",
       "addressLocality": "Kreuzlingen",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -3211,22 +3227,22 @@
         ]
       },
       "firstSeenAt": "2026-12-15T12:48:39.672Z",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Kreuzlingen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T23:03:16.417Z",
+      "validThrough": "2027-03-14T10:51:50.285Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3260,7 +3276,7 @@
       "url": "https://med-ipersonal.ch/jobs/medizinische-r-praxisassistent-in-efz-80-100-steinhausen-i-2026-0143/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:16.116Z",
+      "crawledAt": "2026-12-24T10:51:49.984Z",
       "addressLocality": "Steinhausen",
       "addressRegion": "ZG",
       "addressCountry": "CH",
@@ -3293,23 +3309,23 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:29:14.211Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "6312",
       "streetAddress": "Steinhausen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T23:03:16.116Z",
+      "validThrough": "2027-03-15T10:51:49.984Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3343,7 +3359,7 @@
       "url": "https://med-ipersonal.ch/jobs/pflegehelfer-in-80-100-wimmis-i-2026-0148/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:15.815Z",
+      "crawledAt": "2026-12-24T10:51:49.683Z",
       "addressLocality": "Wimmis",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3375,7 +3391,7 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:29:13.905Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -3383,14 +3399,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Wimmis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T23:03:15.815Z",
+      "validThrough": "2027-03-16T10:51:49.683Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3424,7 +3440,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-wimmis-i-2026-0149/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:15.513Z",
+      "crawledAt": "2026-12-24T10:51:49.381Z",
       "addressLocality": "Wimmis",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3459,7 +3475,7 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:29:13.596Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -3467,7 +3483,7 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
@@ -3475,7 +3491,7 @@
       "postalCode": "3752",
       "streetAddress": "Wimmis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T23:03:15.513Z",
+      "validThrough": "2027-03-16T10:51:49.381Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3509,7 +3525,7 @@
       "url": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-80-100-dietlikon-i-2026-0161/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:15.212Z",
+      "crawledAt": "2026-12-24T10:51:49.080Z",
       "addressLocality": "Dietlikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3543,7 +3559,7 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:29:13.294Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -3551,14 +3567,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Dietlikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T23:03:15.212Z",
+      "validThrough": "2027-03-17T10:51:49.080Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3592,7 +3608,7 @@
       "url": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-100-hergiswil-b-willisau-i-2026-0154/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:14.911Z",
+      "crawledAt": "2026-12-24T10:51:48.778Z",
       "addressLocality": "Hergiswil",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3632,23 +3648,23 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:29:12.974Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "6052",
       "streetAddress": "Hergiswil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T23:03:14.911Z",
+      "validThrough": "2027-03-17T10:51:48.778Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3682,7 +3698,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-hergiswil-b-willisau-i-2026-0153/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:14.610Z",
+      "crawledAt": "2026-12-24T10:51:48.476Z",
       "addressLocality": "Region Hergiswil b",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -3723,23 +3739,23 @@
         "fachmann-frau-gesundheit-efz-medipersonal-region-hergiswil-b"
       ],
       "firstSeenAt": "2026-12-18T01:29:12.667Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 85500,
+      "salaryMax": 121500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 85500,
+          "maxValue": 121500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "6003",
       "streetAddress": "Region Hergiswil b",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T23:03:14.610Z",
+      "validThrough": "2027-03-17T10:51:48.476Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3773,7 +3789,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-dietlikon-i-2026-0162/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:14.308Z",
+      "crawledAt": "2026-12-24T10:51:48.174Z",
       "addressLocality": "Dietlikon",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3809,7 +3825,7 @@
         ]
       },
       "firstSeenAt": "2026-12-18T01:29:12.364Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -3817,14 +3833,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Dietlikon",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T23:03:14.308Z",
+      "validThrough": "2027-03-17T10:51:48.174Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3858,7 +3874,7 @@
       "url": "https://med-ipersonal.ch/jobs/physiotherapeut-in-fh-80-100-horgen-i-2026-0165/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:14.007Z",
+      "crawledAt": "2026-12-24T10:51:47.873Z",
       "addressLocality": "Horgen",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3892,7 +3908,7 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:42:21.921Z",
-      "salaryMin": 91500,
+      "salaryMin": 90500,
       "salaryMax": 128000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -3900,14 +3916,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 91500,
+          "minValue": 90500,
           "maxValue": 128000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Horgen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:03:14.007Z",
+      "validThrough": "2027-03-18T10:51:47.873Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3941,7 +3957,7 @@
       "url": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-80-100-grenchen-i-2026-0167/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:13.706Z",
+      "crawledAt": "2026-12-24T10:51:47.572Z",
       "addressLocality": "Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -3975,7 +3991,7 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:42:21.618Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -3983,14 +3999,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:03:13.706Z",
+      "validThrough": "2027-03-18T10:51:47.572Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4024,7 +4040,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-grenchen-i-2026-0166/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:13.404Z",
+      "crawledAt": "2026-12-24T10:51:47.270Z",
       "addressLocality": "Grenchen",
       "addressRegion": "SO",
       "addressCountry": "CH",
@@ -4060,7 +4076,7 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:42:21.311Z",
-      "salaryMin": 85000,
+      "salaryMin": 84000,
       "salaryMax": 119000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -4068,23 +4084,23 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 85000,
+          "minValue": 84000,
           "maxValue": 119000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Grenchen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T23:03:13.404Z",
+      "validThrough": "2027-03-18T10:51:47.270Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "ipersonal-a61a264cf34d",
       "slug": "specialista-infermieristico-hf-medipersonal-st-gallen-sg",
       "slugByLocale": {
-        "de": "pflegefachmann-frau-hf-medipersonal-st-gallen-sg",
         "it": "specialista-infermieristico-hf-medipersonal-st-gallen-sg",
         "en": "nursing-specialist-hf-medipersonal-st-gallen-sg",
+        "de": "pflegefachmann-frau-hf-medipersonal-st-gallen-sg",
         "fr": "infirmiere-specialiste-en-hf-medipersonal-st-gallen-sg"
       },
       "company": "MediPersonal",
@@ -4092,16 +4108,16 @@
       "companyDomain": "med-ipersonal.ch",
       "title": "Pflegefachmann/frau HF",
       "titleByLocale": {
-        "de": "Pflegefachmann/frau HF",
         "it": "Specialista infermieristico HF",
         "en": "Nursing Specialist HF",
+        "de": "Pflegefachmann/frau HF",
         "fr": "Infirmière spécialiste en HF"
       },
       "description": "Aus dem Ausland? Diplom noch nicht anerkannt? Bewerben Sie sich trotzdem. Wir helfen Ihnen bei der Anerkennung beim Schweizerischen Roten Kreuz (SRK) oder bei der MEBEKO und bei der Bewilligung.\nDiese Tätigkeiten erwarten Sie\n• Verabreichen von Medikamenten und Umsetzen ärztlicher Anordnungen\n• Informieren und Begleiten von Patientinnen, Patienten und deren Angehörigen\n• Einarbeiten von Lernenden und Fachpersonen Gesundheit\n• Unterstützung beim Aufnehmen und Entlassen von Patientinnen und Patienten\nIhre Stärken\n• Schweizer Diplom als Pflegefachmann/frau HF oder ein durch das SRK anerkanntes Diplom\n• Sie verfügen über gute Deutschkenntnisse (mindestens B2)\n• Praxis im Umgang mit einer elektronischen Pflegedokumentation\n• Sie sind belastbar, selbst wenn es im Dienst hektisch zugeht\nIhre Vorteile mit MediPersonal\n• Die Lohnauszahlung erfolgt wöchentlich, auch bei kurzen Einsätzen.\n• Ihre Ansprechperson begleitet Sie persönlich von der ersten Besprechung bis zum letzten Einsatz.\n• Dienste, Pensum und Einsatzort stimmen wir gemeinsam mit Ihnen ab.\n• Eine spätere Festanstellung in der Institution ist möglich, sofern beide Seiten dies wünschen.\n• Wir unterstützen Sie bei der Anerkennung Ihres Diploms durch das SRK und bei der Bewilligung.\n• Vertrag, Lohnabrechnung und Versicherungen werden für Sie zentral abgewickelt.\n• Die Dienstleistung ist für Fachpersonen kostenlos.\nIhr Arbeitsumfeld\nBerufsgruppe Pflege\nDienste nach Dienstplan der Institution, wir besprechen ihn vorher mit Ihnen\nDen Namen der Institution erfahren Sie im persönlichen Gespräch.\nIhr Beruf: Pflegefachman n/frau\nAls diplomierte Pflegefachfrau oder diplomierter Pflegefachmann HF oder FH tragen Sie die Verantwortung für den Pflegeprozess. Sie erfassen den Pflegebedarf, planen Massnahmen, führen anspruchsvolle Pflege durch, überwachen Patientinnen und Patienten und arbeiten eng mit Ärzteschaft, Therapien und Angehörigen zusammen.",
       "descriptionByLocale": {
-        "de": "Aus dem Ausland? Diplom noch nicht anerkannt? Bewerben Sie sich trotzdem. Wir helfen Ihnen bei der Anerkennung beim Schweizerischen Roten Kreuz (SRK) oder bei der MEBEKO und bei der Bewilligung.\nDiese Tätigkeiten erwarten Sie\n• Verabreichen von Medikamenten und Umsetzen ärztlicher Anordnungen\n• Informieren und Begleiten von Patientinnen, Patienten und deren Angehörigen\n• Einarbeiten von Lernenden und Fachpersonen Gesundheit\n• Unterstützung beim Aufnehmen und Entlassen von Patientinnen und Patienten\nIhre Stärken\n• Schweizer Diplom als Pflegefachmann/frau HF oder ein durch das SRK anerkanntes Diplom\n• Sie verfügen über gute Deutschkenntnisse (mindestens B2)\n• Praxis im Umgang mit einer elektronischen Pflegedokumentation\n• Sie sind belastbar, selbst wenn es im Dienst hektisch zugeht\nIhre Vorteile mit MediPersonal\n• Die Lohnauszahlung erfolgt wöchentlich, auch bei kurzen Einsätzen.\n• Ihre Ansprechperson begleitet Sie persönlich von der ersten Besprechung bis zum letzten Einsatz.\n• Dienste, Pensum und Einsatzort stimmen wir gemeinsam mit Ihnen ab.\n• Eine spätere Festanstellung in der Institution ist möglich, sofern beide Seiten dies wünschen.\n• Wir unterstützen Sie bei der Anerkennung Ihres Diploms durch das SRK und bei der Bewilligung.\n• Vertrag, Lohnabrechnung und Versicherungen werden für Sie zentral abgewickelt.\n• Die Dienstleistung ist für Fachpersonen kostenlos.\nIhr Arbeitsumfeld\nBerufsgruppe Pflege\nDienste nach Dienstplan der Institution, wir besprechen ihn vorher mit Ihnen\nDen Namen der Institution erfahren Sie im persönlichen Gespräch.\nIhr Beruf: Pflegefachman n/frau\nAls diplomierte Pflegefachfrau oder diplomierter Pflegefachmann HF oder FH tragen Sie die Verantwortung für den Pflegeprozess. Sie erfassen den Pflegebedarf, planen Massnahmen, führen anspruchsvolle Pflege durch, überwachen Patientinnen und Patienten und arbeiten eng mit Ärzteschaft, Therapien und Angehörigen zusammen.",
         "it": "Dall'estero? Diploma non ancora riconosciuto? Si prega di applicare comunque. Vi aiutiamo con il riconoscimento della Croce Rossa svizzera (SRC) o MEBEKO e l'approvazione.\nQueste attività vi aspettano\n• Amministrazione di farmaci e implementazione di ordini medici\n• Informare e accompagnare i pazienti e i loro parenti\n• Introduzione di studenti e professionisti della salute\n• Assistenza nella ricezione e licenziamento dei pazienti\nLe loro forze\n• Diploma svizzero di infermieristica HF o diploma riconosciuto dalla SRC\n• Hai una buona conoscenza del tedesco (almeno B2)\n• Pratica nel trattare la documentazione di manutenzione elettronica\n• Essi sono resilienti anche quando è frenetico in servizio\nI tuoi vantaggi con MediPersonal\n• Il pagamento avviene settimanalmente, anche per brevi incarichi.\n• Il tuo referente ti accompagna personalmente dal primo incontro all'ultimo incarico.\n• Coorghiamo i servizi, il carico di lavoro e la posizione insieme a voi.\n• Una successiva posizione permanente nell'istituzione è possibile, se entrambe le parti lo desiderano.\n• Vi sosteniamo nel riconoscimento del vostro diploma da parte della SRC e nell'approvazione.\n• Contratto, payroll e assicurazione sono gestiti centralmente per voi.\n• Il servizio è gratuito per i professionisti.\nIl tuo ambiente di lavoro\nCura del gruppo professionale\nServizi secondo il calendario dell'istituzione, ne parliamo con voi in anticipo\nScoprirai il nome dell'istituzione in una conversazione personale.\nLa tua professione: infermiera n/donna\nCome infermiera qualificata o infermiera qualificata HF o FH, sei responsabile del processo di allattamento. Essi registrano la necessità di cure, misure di piano, effettuare cure esigenti, monitorare i pazienti e lavorare a stretto contatto con la professione medica, terapie e parenti.",
         "en": "From abroad? Diploma not yet recognized? Please apply anyway. We help you with the recognition of the Swiss Red Cross (SRC) or MEBEKO and the approval.\nThese activities await you\n• Administration of medication and implementation of medical orders\n• Inform and accompany patients and their relatives\n• Introduction of learners and health professionals\n• Assistance in receiving and dismissing patients\nTheir strengths\n• Swiss diploma as a nursing specialist HF or a diploma recognised by the SRC\n• You have a good knowledge of German (at least B2)\n• Practice in dealing with electronic maintenance documentation\n• They are resilient even when it is hectic in service\nYour advantages with MediPersonal\n• The payout takes place weekly, even for short assignments.\n• Your contact person accompanies you personally from the first meeting to the last assignment.\n• We coordinate services, workload and location together with you.\n• A later permanent position in the institution is possible, if both sides wish.\n• We support you in the recognition of your diploma by the SRC and in the approval.\n• Contract, payroll and insurance are handled centrally for you.\n• The service is free of charge for professionals.\nYour working environment\nProfessional group care\nServices according to the schedule of the institution, we discuss it with you beforehand\nYou will find out the name of the institution in a personal conversation.\nYour profession: nurse n/woman\nAs a qualified nurse or qualified nurse HF or FH, you are responsible for the nursing process. They record the need for care, plan measures, carry out demanding care, monitor patients and work closely with the medical profession, therapies and relatives.",
+        "de": "Aus dem Ausland? Diplom noch nicht anerkannt? Bewerben Sie sich trotzdem. Wir helfen Ihnen bei der Anerkennung beim Schweizerischen Roten Kreuz (SRK) oder bei der MEBEKO und bei der Bewilligung.\nDiese Tätigkeiten erwarten Sie\n• Verabreichen von Medikamenten und Umsetzen ärztlicher Anordnungen\n• Informieren und Begleiten von Patientinnen, Patienten und deren Angehörigen\n• Einarbeiten von Lernenden und Fachpersonen Gesundheit\n• Unterstützung beim Aufnehmen und Entlassen von Patientinnen und Patienten\nIhre Stärken\n• Schweizer Diplom als Pflegefachmann/frau HF oder ein durch das SRK anerkanntes Diplom\n• Sie verfügen über gute Deutschkenntnisse (mindestens B2)\n• Praxis im Umgang mit einer elektronischen Pflegedokumentation\n• Sie sind belastbar, selbst wenn es im Dienst hektisch zugeht\nIhre Vorteile mit MediPersonal\n• Die Lohnauszahlung erfolgt wöchentlich, auch bei kurzen Einsätzen.\n• Ihre Ansprechperson begleitet Sie persönlich von der ersten Besprechung bis zum letzten Einsatz.\n• Dienste, Pensum und Einsatzort stimmen wir gemeinsam mit Ihnen ab.\n• Eine spätere Festanstellung in der Institution ist möglich, sofern beide Seiten dies wünschen.\n• Wir unterstützen Sie bei der Anerkennung Ihres Diploms durch das SRK und bei der Bewilligung.\n• Vertrag, Lohnabrechnung und Versicherungen werden für Sie zentral abgewickelt.\n• Die Dienstleistung ist für Fachpersonen kostenlos.\nIhr Arbeitsumfeld\nBerufsgruppe Pflege\nDienste nach Dienstplan der Institution, wir besprechen ihn vorher mit Ihnen\nDen Namen der Institution erfahren Sie im persönlichen Gespräch.\nIhr Beruf: Pflegefachman n/frau\nAls diplomierte Pflegefachfrau oder diplomierter Pflegefachmann HF oder FH tragen Sie die Verantwortung für den Pflegeprozess. Sie erfassen den Pflegebedarf, planen Massnahmen, führen anspruchsvolle Pflege durch, überwachen Patientinnen und Patienten und arbeiten eng mit Ärzteschaft, Therapien und Angehörigen zusammen.",
         "fr": "De l'étranger ? Diplôme non encore reconnu? Veuillez postuler de toute façon. Nous vous aidons avec la reconnaissance de la Croix-Rouge Suisse (SRC) ou MEBEKO et l'approbation.\nCes activités vous attendent\n• Administration des médicaments et exécution des ordonnances médicales\n• Informer et accompagner les patients et leurs proches\n• Introduction des apprenants et des professionnels de la santé\n• Aide à la prise en charge et au licenciement des patients\nLeurs forces\n• Diplôme suisse de spécialiste en soins infirmiers HF ou diplôme reconnu par le SRC\n• Vous avez une bonne connaissance de l'allemand (au moins B2)\n• Pratique en matière de documentation électronique de maintenance\n• Ils sont résilients même lorsqu'il est agité dans le service\nVos avantages avec MediPersonal\n• Le paiement a lieu chaque semaine, même pour de courtes affectations.\n• Votre personne-ressource vous accompagne personnellement de la première réunion à la dernière affectation.\n• Nous coordonnons les services, la charge de travail et l'emplacement avec vous.\n• Il est possible, si les deux parties le souhaitent, d'occuper ultérieurement un poste permanent dans l'institution.\n• Nous vous soutenons dans la reconnaissance de votre diplôme par le SRC et dans l'approbation.\n• Le contrat, la paie et l'assurance sont gérés centralement pour vous.\n• Le service est gratuit pour les professionnels.\nVotre environnement de travail\nSoins de groupe professionnels\nServices selon le calendrier de l'institution, nous en discutons avec vous au préalable\nVous trouverez le nom de l'institution dans une conversation personnelle.\nVotre profession: infirmière n/femme\nEn tant qu'infirmière ou infirmière qualifiée HF ou FH, vous êtes responsable du processus infirmier. Ils enregistrent les besoins en soins, planifient les mesures, effectuent des soins exigeants, surveillent les patients et travaillent en étroite collaboration avec la profession médicale, les thérapies et les proches."
       },
       "location": "St. Gallen, SG",
@@ -4109,7 +4125,7 @@
       "url": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-80-100-st-gallen-i-2026-0176/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:13.103Z",
+      "crawledAt": "2026-12-24T10:51:46.968Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -4126,24 +4142,10 @@
       "postedDate": "2026-12-23",
       "postingDateSource": "reported",
       "applyUrl": "https://med-ipersonal.ch/jobs/pflegefachmann-frau-hf-80-100-st-gallen-i-2026-0176/",
-      "salaryMin": 81500,
-      "salaryMax": 114000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "St. Gallen",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T23:03:13.103Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T23:03:13.103Z",
+      "previousSlugs": [
+        "pflegefachmann-frau-hf-medipersonal-st-gallen",
+        "pflegefachmann-frau-hf-medipersonal-st-gallen-sg"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "pflegefachmann-frau-hf-medipersonal-st-gallen",
@@ -4161,18 +4163,32 @@
           "pflegefachmann-frau-hf-medipersonal-st-gallen-sg"
         ]
       },
-      "previousSlugs": [
-        "pflegefachmann-frau-hf-medipersonal-st-gallen",
-        "pflegefachmann-frau-hf-medipersonal-st-gallen-sg"
-      ]
+      "firstSeenAt": "2026-12-23T23:03:13.103Z",
+      "salaryMin": 81000,
+      "salaryMax": 114500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 81000,
+          "maxValue": 114500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "St. Gallen",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-23T10:51:46.968Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "ipersonal-d873540d3c84",
       "slug": "specialista-sanitario-efz-medipersonal-st-gallen-sg",
       "slugByLocale": {
-        "de": "fachmann-frau-gesundheit-efz-medipersonal-st-gallen-sg",
         "it": "specialista-sanitario-efz-medipersonal-st-gallen-sg",
         "en": "health-specialist-efz-medipersonal-st-gallen-sg",
+        "de": "fachmann-frau-gesundheit-efz-medipersonal-st-gallen-sg",
         "fr": "specialiste-de-la-sante-efz-medipersonal-st-gallen-sg"
       },
       "company": "MediPersonal",
@@ -4180,16 +4196,16 @@
       "companyDomain": "med-ipersonal.ch",
       "title": "Fachmann/frau Gesundheit EFZ",
       "titleByLocale": {
-        "de": "Fachmann/frau Gesundheit EFZ",
         "it": "Specialista sanitario EFZ",
         "en": "Health Specialist EFZ",
+        "de": "Fachmann/frau Gesundheit EFZ",
         "fr": "Spécialiste de la santé EFZ"
       },
       "description": "Aus dem Ausland? Diplom noch nicht anerkannt? Bewerben Sie sich trotzdem. Wir helfen Ihnen bei der Anerkennung beim Schweizerischen Roten Kreuz (SRK) oder bei der MEBEKO und bei der Bewilligung.\nBesonderheiten der Stelle\n• Erfahrung mit Perigon ist ein Vorteil.\nDiese Tätigkeiten erwarten Sie\n• Unterstützung beim Eintritt und Austritt von Patientinnen und Patienten\n• Erfassen der Angaben im Pflegeinformationssystem Perigon\n• Abstimmung der Arbeit mit dem Pflegeteam\n• Erledigung von Verwaltungsarbeiten auf der Abteilung\nIhre Stärken\n• Sie haben die Lehre als Fachmann/frau Gesundheit mit EFZ abgeschlossen\n• Zugewandtes Auftreten gegenüber Patientinnen, Patienten und Angehörigen\n• Deutsch auf gutem Niveau\n• Bereitschaft, Dienste gemäss Dienstplan zu leisten\nIhre Vorteile mit MediPersonal\n• Wöchentliche Auszahlung des Lohns, selbst wenn Einsätze kurz sind\n• Ihre Kontaktperson bei MediPersonal begleitet Sie persönlich vom Erstgespräch bis zum letzten Einsatztag\n• Dienste, Pensum und Einsatzort werden gemeinsam mit Ihnen geplant\n• Eine spätere Festanstellung bei der Institution ist möglich, sofern beide Seiten dies wünschen\n• Begleitung bei der Anerkennung Ihres Diploms durch das SRK sowie bei der Bewilligung\n• Vertrag, Lohnabrechnung und Versicherungen werden zentral abgewickelt\n• Die Dienstleistung ist für Fachpersonen kostenlos\nIhr Arbeitsumfeld\nBerufsgruppe Pflege\nDienste nach Dienstplan der Institution, wir besprechen ihn vorher mit Ihnen\nDen Namen der Institution erfahren Sie im persönlichen Gespräch.\nIhr Beruf: Fachmann/frau Gesundheit\nAls Fachfrau oder Fachmann Gesundheit EFZ sind Sie nah bei den Menschen. Sie unterstützen bei der Körperpflege, messen Vitalzeichen, richten und verabreichen Medikamente nach ärztlicher Verordnung, wechseln Verbände und dokumentieren sorgfältig, was Sie beobachten.",
       "descriptionByLocale": {
-        "de": "Aus dem Ausland? Diplom noch nicht anerkannt? Bewerben Sie sich trotzdem. Wir helfen Ihnen bei der Anerkennung beim Schweizerischen Roten Kreuz (SRK) oder bei der MEBEKO und bei der Bewilligung.\nBesonderheiten der Stelle\n• Erfahrung mit Perigon ist ein Vorteil.\nDiese Tätigkeiten erwarten Sie\n• Unterstützung beim Eintritt und Austritt von Patientinnen und Patienten\n• Erfassen der Angaben im Pflegeinformationssystem Perigon\n• Abstimmung der Arbeit mit dem Pflegeteam\n• Erledigung von Verwaltungsarbeiten auf der Abteilung\nIhre Stärken\n• Sie haben die Lehre als Fachmann/frau Gesundheit mit EFZ abgeschlossen\n• Zugewandtes Auftreten gegenüber Patientinnen, Patienten und Angehörigen\n• Deutsch auf gutem Niveau\n• Bereitschaft, Dienste gemäss Dienstplan zu leisten\nIhre Vorteile mit MediPersonal\n• Wöchentliche Auszahlung des Lohns, selbst wenn Einsätze kurz sind\n• Ihre Kontaktperson bei MediPersonal begleitet Sie persönlich vom Erstgespräch bis zum letzten Einsatztag\n• Dienste, Pensum und Einsatzort werden gemeinsam mit Ihnen geplant\n• Eine spätere Festanstellung bei der Institution ist möglich, sofern beide Seiten dies wünschen\n• Begleitung bei der Anerkennung Ihres Diploms durch das SRK sowie bei der Bewilligung\n• Vertrag, Lohnabrechnung und Versicherungen werden zentral abgewickelt\n• Die Dienstleistung ist für Fachpersonen kostenlos\nIhr Arbeitsumfeld\nBerufsgruppe Pflege\nDienste nach Dienstplan der Institution, wir besprechen ihn vorher mit Ihnen\nDen Namen der Institution erfahren Sie im persönlichen Gespräch.\nIhr Beruf: Fachmann/frau Gesundheit\nAls Fachfrau oder Fachmann Gesundheit EFZ sind Sie nah bei den Menschen. Sie unterstützen bei der Körperpflege, messen Vitalzeichen, richten und verabreichen Medikamente nach ärztlicher Verordnung, wechseln Verbände und dokumentieren sorgfältig, was Sie beobachten.",
         "it": "Dall'estero? Diploma non ancora riconosciuto? Si prega di applicare comunque. Vi aiutiamo con il riconoscimento della Croce Rossa svizzera (SRC) o MEBEKO e l'approvazione.\nSpecifiche del corpo\n• L'esperienza con Perigon è un vantaggio.\nQueste attività vi aspettano\n• Supporto per l'ingresso e l'uscita dei pazienti\n• Acquisizione di informazioni nel sistema informativo di assistenza Perigon\n• Coordinamento del lavoro con il team di assistenza\n• Completamento dei lavori amministrativi nel dipartimento\nLe loro forze\n• Hai completato il tuo apprendistato come professionista sanitario con EFZ\n• Approccio di pazienti, pazienti e parenti\n• Tedesco ad un buon livello\n• Volontà di fornire servizi secondo il programma\nI tuoi vantaggi con MediPersonal\n• Pagamento settimanale dei salari, anche se le scommesse sono brevi\n• Il tuo referente di MediPersonal ti accompagna personalmente dall'incontro iniziale all'ultimo giorno dell'assegnazione\n• Servizi, carico di lavoro e posizione sono pianificati insieme a voi\n• Una successiva posizione permanente presso l'istituzione è possibile, se entrambe le parti lo desiderano.\n• Accompagnamento nel riconoscimento del diploma da parte della SRC e nell'approvazione\n• Contratto, payroll e assicurazione sono gestiti centralmente\n• Il servizio è gratuito per i professionisti\nIl tuo ambiente di lavoro\nCura del gruppo professionale\nServizi secondo il calendario dell'istituzione, ne parliamo con voi in anticipo\nScoprirai il nome dell'istituzione in una conversazione personale.\nLa tua professione: salute professionale/donna\nCome specialista o assistenza sanitaria EFZ sei vicino alla gente. Aiutano con la cura personale, misurano segni vitali, diretti e amministrano farmaci secondo prescrizione medica, cambiano bende e documentano attentamente ciò che osservate.",
         "en": "From abroad? Diploma not yet recognized? Please apply anyway. We help you with the recognition of the Swiss Red Cross (SRC) or MEBEKO and the approval.\nSpecificities of the body\n• Experience with Perigon is an advantage.\nThese activities await you\n• Support for the entry and exit of patients\n• Acquisition of information in the care information system Perigon\n• Coordination of work with the care team\n• Completion of administrative work in the department\nTheir strengths\n• You have completed your apprenticeship as a health professional with EFZ\n• Approaching patients, patients and relatives\n• German at a good level\n• Willingness to provide services in accordance with the schedule\nYour advantages with MediPersonal\n• Weekly payout of wages, even if bets are short\n• Your contact person at MediPersonal accompanies you personally from the initial meeting to the last day of the assignment\n• Services, workload and location are planned together with you\n• A later permanent position at the institution is possible, if both sides wish so.\n• Accompaniment in the recognition of your diploma by the SRC as well as in the approval\n• Contract, payroll and insurance are handled centrally\n• The service is free of charge for professionals\nYour working environment\nProfessional group care\nServices according to the schedule of the institution, we discuss it with you beforehand\nYou will find out the name of the institution in a personal conversation.\nYour profession: professional/woman health\nAs a specialist or health care EFZ you are close to the people. They assist with personal care, measure vital signs, direct and administer medications according to medical prescription, change bandages and carefully document what you observe.",
+        "de": "Aus dem Ausland? Diplom noch nicht anerkannt? Bewerben Sie sich trotzdem. Wir helfen Ihnen bei der Anerkennung beim Schweizerischen Roten Kreuz (SRK) oder bei der MEBEKO und bei der Bewilligung.\nBesonderheiten der Stelle\n• Erfahrung mit Perigon ist ein Vorteil.\nDiese Tätigkeiten erwarten Sie\n• Unterstützung beim Eintritt und Austritt von Patientinnen und Patienten\n• Erfassen der Angaben im Pflegeinformationssystem Perigon\n• Abstimmung der Arbeit mit dem Pflegeteam\n• Erledigung von Verwaltungsarbeiten auf der Abteilung\nIhre Stärken\n• Sie haben die Lehre als Fachmann/frau Gesundheit mit EFZ abgeschlossen\n• Zugewandtes Auftreten gegenüber Patientinnen, Patienten und Angehörigen\n• Deutsch auf gutem Niveau\n• Bereitschaft, Dienste gemäss Dienstplan zu leisten\nIhre Vorteile mit MediPersonal\n• Wöchentliche Auszahlung des Lohns, selbst wenn Einsätze kurz sind\n• Ihre Kontaktperson bei MediPersonal begleitet Sie persönlich vom Erstgespräch bis zum letzten Einsatztag\n• Dienste, Pensum und Einsatzort werden gemeinsam mit Ihnen geplant\n• Eine spätere Festanstellung bei der Institution ist möglich, sofern beide Seiten dies wünschen\n• Begleitung bei der Anerkennung Ihres Diploms durch das SRK sowie bei der Bewilligung\n• Vertrag, Lohnabrechnung und Versicherungen werden zentral abgewickelt\n• Die Dienstleistung ist für Fachpersonen kostenlos\nIhr Arbeitsumfeld\nBerufsgruppe Pflege\nDienste nach Dienstplan der Institution, wir besprechen ihn vorher mit Ihnen\nDen Namen der Institution erfahren Sie im persönlichen Gespräch.\nIhr Beruf: Fachmann/frau Gesundheit\nAls Fachfrau oder Fachmann Gesundheit EFZ sind Sie nah bei den Menschen. Sie unterstützen bei der Körperpflege, messen Vitalzeichen, richten und verabreichen Medikamente nach ärztlicher Verordnung, wechseln Verbände und dokumentieren sorgfältig, was Sie beobachten.",
         "fr": "De l'étranger ? Diplôme non encore reconnu? Veuillez postuler de toute façon. Nous vous aidons avec la reconnaissance de la Croix-Rouge Suisse (SRC) ou MEBEKO et l'approbation.\nSpécificités du corps\n• L'expérience avec Perigon est un avantage.\nCes activités vous attendent\n• Soutien à l'entrée et à la sortie des patients\n• Acquisition de l'information dans le système d'information sur les soins Perigon\n• Coordination du travail avec l'équipe de soins\n• Achèvement des travaux administratifs dans le département\nLeurs forces\n• Vous avez terminé votre apprentissage en tant que professionnel de la santé avec EFZ\n• Approche des patients, des patients et de la famille\n• Allemand à un bon niveau\n• Volonté de fournir les services conformément au calendrier\nVos avantages avec MediPersonal\n• Paiement hebdomadaire des salaires, même si les paris sont courts\n• Votre contact chez MediPersonal vous accompagne personnellement de la réunion initiale au dernier jour de la mission\n• Les services, la charge de travail et l'emplacement sont planifiés avec vous\n• Une position permanente ultérieure à l'institution est possible, si les deux parties le souhaitent.\n• Accompagnement dans la reconnaissance de votre diplôme par le SRC ainsi que dans l'approbation\n• Les contrats, les états de paie et les assurances sont traités de façon centralisée.\n• Le service est gratuit pour les professionnels\nVotre environnement de travail\nSoins de groupe professionnels\nServices selon le calendrier de l'institution, nous en discutons avec vous au préalable\nVous trouverez le nom de l'institution dans une conversation personnelle.\nVotre profession: la santé professionnelle / féminine\nEn tant que spécialiste ou de soins de santé EFZ, vous êtes proche des gens. Ils aident aux soins personnels, mesurent les signes vitaux, dirigent et administrent les médicaments selon les prescriptions médicales, changent les bandages et documentent soigneusement ce que vous observez."
       },
       "location": "St. Gallen, SG",
@@ -4197,7 +4213,7 @@
       "url": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-st-gallen-i-2026-0175/",
       "source": "MediPersonal Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T23:03:12.801Z",
+      "crawledAt": "2026-12-24T10:51:46.666Z",
       "addressLocality": "St. Gallen",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -4214,6 +4230,11 @@
       "postedDate": "2026-12-23",
       "postingDateSource": "reported",
       "applyUrl": "https://med-ipersonal.ch/jobs/fachmann-frau-gesundheit-efz-80-100-st-gallen-i-2026-0175/",
+      "previousSlugs": [
+        "fachmann-frau-gesundheit-efz-medipersonal-st-gallen-sg",
+        "fachmann-frau-gesundheit-cfc-medipersonal-st-gallen",
+        "fachmann-frau-gesundheit-cfc-medipersonal-st-gallen-sg"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "fachmann-frau-gesundheit-efz-medipersonal-st-gallen-sg",
@@ -4235,29 +4256,24 @@
           "fachmann-frau-gesundheit-efz-medipersonal-st-gallen-sg"
         ]
       },
-      "previousSlugs": [
-        "fachmann-frau-gesundheit-efz-medipersonal-st-gallen-sg",
-        "fachmann-frau-gesundheit-cfc-medipersonal-st-gallen",
-        "fachmann-frau-gesundheit-cfc-medipersonal-st-gallen-sg"
-      ],
-      "salaryMin": 81500,
-      "salaryMax": 114000,
+      "firstSeenAt": "2026-12-23T23:03:12.801Z",
+      "salaryMin": 81000,
+      "salaryMax": 114500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 81500,
-          "maxValue": 114000,
+          "minValue": 81000,
+          "maxValue": 114500,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "St. Gallen",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T23:03:12.801Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T23:03:12.801Z"
+      "validThrough": "2027-03-23T10:51:46.666Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

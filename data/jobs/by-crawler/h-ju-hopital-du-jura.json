@@ -1,7 +1,7 @@
 {
   "crawlerKey": "h-ju-hopital-du-jura",
-  "assembledAt": "2026-12-23T14:47:19.537Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T10:50:52.178Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "h-ju-hopital-du-jura-1790b5832a75",
@@ -35,7 +35,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/4202/chef-ou-cheffe-de-clinique-service-des-urgences-delemont",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:44:48.285Z",
+      "crawledAt": "2026-12-24T10:50:48.925Z",
       "addressLocality": "Delémont",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -101,7 +101,7 @@
         ]
       },
       "firstSeenAt": "2026-07-08T06:33:36.519Z",
-      "salaryMin": 86000,
+      "salaryMin": 84500,
       "salaryMax": 120000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -109,14 +109,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86000,
+          "minValue": 84500,
           "maxValue": 120000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Delémont",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:48.285Z",
+      "validThrough": "2027-01-23T10:50:48.925Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -151,7 +151,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/4613/medecin-pediatre",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:44:47.836Z",
+      "crawledAt": "2026-12-24T10:50:48.466Z",
       "addressLocality": "Porrentruy",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -186,7 +186,7 @@
         ]
       },
       "firstSeenAt": "2026-10-23T09:20:50.865Z",
-      "salaryMin": 86000,
+      "salaryMin": 84500,
       "salaryMax": 120000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -194,14 +194,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86000,
+          "minValue": 84500,
           "maxValue": 120000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Porrentruy",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:47.836Z",
+      "validThrough": "2027-01-23T10:50:48.466Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -236,7 +236,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/4726/medecin-cadre-en-mpr-avec-expertise-en-neuro-reeducation-hf",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:44:47.367Z",
+      "crawledAt": "2026-12-24T10:50:47.989Z",
       "addressLocality": "Porrentruy",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -271,7 +271,7 @@
         ]
       },
       "firstSeenAt": "2026-10-09T21:15:45.542Z",
-      "salaryMin": 86000,
+      "salaryMin": 84500,
       "salaryMax": 120000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -279,14 +279,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86000,
+          "minValue": 84500,
           "maxValue": 120000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Porrentruy",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:47.367Z",
+      "validThrough": "2027-01-23T10:50:47.989Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -321,7 +321,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/4725/chef-de-clinique-en-medecine-physique-et-reeducation-musculosquelettique-hf",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:44:46.915Z",
+      "crawledAt": "2026-12-24T10:50:47.537Z",
       "addressLocality": "Porrentruy",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -356,22 +356,22 @@
         ]
       },
       "firstSeenAt": "2026-10-09T21:15:45.029Z",
-      "salaryMin": 116000,
-      "salaryMax": 162000,
+      "salaryMin": 115000,
+      "salaryMax": 163000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 116000,
-          "maxValue": 162000,
+          "minValue": 115000,
+          "maxValue": 163000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Porrentruy",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:46.915Z",
+      "validThrough": "2027-01-23T10:50:47.537Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -406,7 +406,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/4835/instrumentiste-de-bloc-operatoire",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:44:46.467Z",
+      "crawledAt": "2026-12-24T10:50:47.080Z",
       "addressLocality": "Delémont",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -427,7 +427,10 @@
       "requirementsByLocale": {},
       "externalId": "4835",
       "previousSlugs": [
-        "instrumentiste-de-bloc-operatoire-h-ju-hopital-du-jura-delemont"
+        "instrumentiste-de-bloc-operatoire-h-ju-hopital-du-jura-delemont",
+        "operatore-hopital-du-jura-h-ju-delemont-84303a",
+        "operator-hopital-du-jura-h-ju-delemont-84303a",
+        "betreiber-hopital-du-jura-h-ju-delemont-84303a"
       ],
       "previousSlugsByLocale": {
         "it": [
@@ -455,7 +458,7 @@
         ]
       },
       "firstSeenAt": "2026-09-09T23:03:34.932Z",
-      "salaryMin": 86000,
+      "salaryMin": 84500,
       "salaryMax": 120000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -463,14 +466,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86000,
+          "minValue": 84500,
           "maxValue": 120000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Delémont",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-31T14:44:46.467Z",
+      "validThrough": "2027-01-31T10:50:47.080Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -504,7 +507,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/4966/assistante-socio-educatifve-ase",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:44:46.009Z",
+      "crawledAt": "2026-12-24T10:50:46.632Z",
       "addressLocality": "Saignelégier",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -536,7 +539,7 @@
         ]
       },
       "firstSeenAt": "2026-12-04T21:16:14.036Z",
-      "salaryMin": 86000,
+      "salaryMin": 84500,
       "salaryMax": 120000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -544,14 +547,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86000,
+          "minValue": 84500,
           "maxValue": 120000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Saignelégier",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T14:44:46.009Z",
+      "validThrough": "2027-03-04T10:50:46.632Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -586,7 +589,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/5020/responsable-administratiftive",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:44:45.537Z",
+      "crawledAt": "2026-12-24T10:50:46.178Z",
       "addressLocality": "Delémont",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -651,22 +654,22 @@
         ]
       },
       "firstSeenAt": "2026-12-15T12:44:04.215Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 61000,
+      "salaryMax": 91000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 61000,
+          "maxValue": 91000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Delémont",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T14:44:45.537Z",
+      "validThrough": "2027-03-10T10:50:46.178Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -701,7 +704,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/5022/dieteticienne",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:44:45.075Z",
+      "crawledAt": "2026-12-24T10:50:45.723Z",
       "addressLocality": "Delémont",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -767,7 +770,7 @@
         ]
       },
       "firstSeenAt": "2026-12-15T12:44:03.728Z",
-      "salaryMin": 86000,
+      "salaryMin": 84500,
       "salaryMax": 120000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -775,14 +778,14 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86000,
+          "minValue": 84500,
           "maxValue": 120000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Delémont",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T14:44:45.075Z",
+      "validThrough": "2027-03-11T10:50:45.723Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -817,7 +820,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/5053/medecin-cheffe-du-service-du-centre-de-medecine-physique-et-readaptation",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:44:44.612Z",
+      "crawledAt": "2026-12-24T10:50:45.273Z",
       "addressLocality": "Porrentruy",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -852,22 +855,22 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:40:33.042Z",
-      "salaryMin": 116000,
-      "salaryMax": 162000,
+      "salaryMin": 115000,
+      "salaryMax": 163000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 116000,
-          "maxValue": 162000,
+          "minValue": 115000,
+          "maxValue": 163000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Porrentruy",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T14:44:44.612Z",
+      "validThrough": "2027-03-17T10:50:45.273Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -902,7 +905,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/5047/medecin-cheffe-en-chirurgie-chirurgie-generale-viscerale-et-traumatologie-delemont",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:44:44.127Z",
+      "crawledAt": "2026-12-24T10:50:44.803Z",
       "addressLocality": "Delémont",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -937,22 +940,22 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:40:32.568Z",
-      "salaryMin": 116000,
-      "salaryMax": 162000,
+      "salaryMin": 115000,
+      "salaryMax": 163000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 116000,
-          "maxValue": 162000,
+          "minValue": 115000,
+          "maxValue": 163000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Delémont",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T14:44:44.127Z",
+      "validThrough": "2027-03-17T10:50:44.803Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -987,7 +990,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/5044/medecin-cheffe-du-service-de-chirurgie-chirurgie-generale-viscerae-et-traumatologie",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:44:43.631Z",
+      "crawledAt": "2026-12-24T10:50:44.300Z",
       "addressLocality": "Delémont",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -1022,22 +1025,22 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:40:32.082Z",
-      "salaryMin": 116000,
-      "salaryMax": 162000,
+      "salaryMin": 115000,
+      "salaryMax": 163000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 116000,
-          "maxValue": 162000,
+          "minValue": 115000,
+          "maxValue": 163000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Delémont",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T14:44:43.631Z",
+      "validThrough": "2027-03-17T10:50:44.300Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1072,7 +1075,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/5060/medecin-pediatre-mediped-le-noirmont",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:44:43.125Z",
+      "crawledAt": "2026-12-24T10:50:43.813Z",
       "addressLocality": "Le Noirmont",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -1107,7 +1110,7 @@
         ]
       },
       "firstSeenAt": "2026-12-19T01:40:31.585Z",
-      "salaryMin": 86000,
+      "salaryMin": 84500,
       "salaryMax": 120000,
       "salarySource": "estimated",
       "baseSalary": {
@@ -1115,24 +1118,24 @@
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86000,
+          "minValue": 84500,
           "maxValue": 120000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Le Noirmont",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T14:44:43.125Z",
+      "validThrough": "2027-03-18T10:50:43.813Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "h-ju-hopital-du-jura-822894d50440",
       "slug": "manager-unita-operativa-delemont-hopital-du-jura-h-ju-delemont",
       "slugByLocale": {
-        "fr": "responsable-management-bloc-operatoire-delemont-h-ju-hopital-du-jura-delemont",
         "it": "manager-unita-operativa-delemont-hopital-du-jura-h-ju-delemont",
         "en": "manager-operating-unit-delemont-hopital-du-jura-h-ju-delemont",
-        "de": "manager-operating-unit-delemont-hopital-du-jura-h-ju-delemont"
+        "de": "manager-operating-unit-delemont-hopital-du-jura-h-ju-delemont",
+        "fr": "responsable-management-bloc-operatoire-delemont-h-ju-hopital-du-jura-delemont"
       },
       "company": "Hôpital du Jura (H-JU)",
       "companyKey": "h-ju-hopital-du-jura",
@@ -1156,7 +1159,7 @@
       "url": "https://www.h-ju.ch/fr/Carrieres/Emploi/Emploi.html#offer/5082/responsable-management-bloc-operatoire-delemont",
       "source": "H-JU Hôpital du Jura Dedicated Parser (Johdi Suite)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T14:44:42.659Z",
+      "crawledAt": "2026-12-24T10:50:43.337Z",
       "addressLocality": "Delémont",
       "addressRegion": "JU",
       "addressCountry": "CH",
@@ -1176,24 +1179,9 @@
       "requirements": [],
       "requirementsByLocale": {},
       "externalId": "5082",
-      "salaryMin": 116000,
-      "salaryMax": 162000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 116000,
-          "maxValue": 162000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddress": "Delémont",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T14:44:42.659Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-22T22:47:00.077Z",
+      "previousSlugs": [
+        "responsable-management-bloc-operatoire-delemont-h-ju-hopital-du-jura-delemont"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "responsable-management-bloc-operatoire-delemont-h-ju-hopital-du-jura-delemont"
@@ -1205,9 +1193,24 @@
           "responsable-management-bloc-operatoire-delemont-h-ju-hopital-du-jura-delemont"
         ]
       },
-      "previousSlugs": [
-        "responsable-management-bloc-operatoire-delemont-h-ju-hopital-du-jura-delemont"
-      ]
+      "firstSeenAt": "2026-12-22T22:47:00.077Z",
+      "salaryMin": 84500,
+      "salaryMax": 120000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 84500,
+          "maxValue": 120000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddress": "Delémont",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-22T10:50:43.337Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

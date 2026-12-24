@@ -1,7 +1,7 @@
 {
   "crawlerKey": "eraneos",
-  "assembledAt": "2026-12-23T14:45:04.224Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-24T10:51:07.931Z",
+  "runId": "179810281829968380",
   "jobs": [
     {
       "id": "eraneos-97297eb77392",
@@ -34,7 +34,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Lausanne/Senior-Manager---Principal-Industrial-Products---Consumer-Goods-80---100-_JR100212",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T14:44:48.688Z",
+      "crawledAt": "2026-12-24T10:51:03.084Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -68,16 +68,16 @@
         ]
       },
       "firstSeenAt": "2026-07-04T10:48:22.181Z",
-      "salaryMin": 92000,
-      "salaryMax": 163000,
+      "salaryMin": 93500,
+      "salaryMax": 151000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 92000,
-          "maxValue": 163000,
+          "minValue": 93500,
+          "maxValue": 151000,
           "unitText": "YEAR"
         }
       },
@@ -95,7 +95,7 @@
       },
       "streetAddress": "Avenue de la Rasude 5",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-22T14:44:48.688Z",
+      "validThrough": "2027-01-23T10:51:03.084Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -129,7 +129,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/Senior-Consultant-Solution----Integrations-Architektur-80-100-_JR100262",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:48.305Z",
+      "crawledAt": "2026-12-24T10:51:02.728Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -161,7 +161,7 @@
       },
       "firstSeenAt": "2026-07-04T10:48:20.587Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -169,14 +169,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:48.305Z",
+      "validThrough": "2027-01-23T10:51:02.728Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -211,7 +211,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/XMLNAME--Senior--Consultant-ERP-Strategy---Architecture--80-100---all-genders-_JR100037",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:47.932Z",
+      "crawledAt": "2026-12-24T10:51:02.369Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -245,23 +245,23 @@
       "localeMismatchSuppressedLen": 3538,
       "retranslationAttempts": 3,
       "firstSeenAt": "2026-07-04T10:48:19.769Z",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 134500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:47.932Z",
+      "validThrough": "2027-01-23T10:51:02.369Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -296,7 +296,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/Enterprise-Solution-Architect-80-100-_JR100263",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:47.559Z",
+      "crawledAt": "2026-12-24T10:51:02.011Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -327,23 +327,23 @@
         ]
       },
       "firstSeenAt": "2026-07-04T10:48:18.963Z",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 134500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:47.559Z",
+      "validThrough": "2027-01-23T10:51:02.011Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -378,7 +378,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/XMLNAME--Senior--Cloud-Solution-Architect-80-100-_JR100253",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:47.186Z",
+      "crawledAt": "2026-12-24T10:51:01.650Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -415,7 +415,7 @@
       },
       "firstSeenAt": "2026-07-04T10:48:17.447Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -423,14 +423,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:47.186Z",
+      "validThrough": "2027-01-23T10:51:01.650Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -464,7 +464,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/Consultant-Enterprise-Architektur--60-100---all-genders-_JR100018",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:46.814Z",
+      "crawledAt": "2026-12-24T10:51:01.291Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -498,7 +498,7 @@
       },
       "firstSeenAt": "2026-07-04T10:48:15.867Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -506,14 +506,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:46.814Z",
+      "validThrough": "2027-01-23T10:51:01.291Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -547,7 +547,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/XMLNAME--Senior--Consultant-Datacenter---Digitale-Infrastruktur---Real-Estate-80-100-_JR100254",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:46.439Z",
+      "crawledAt": "2026-12-24T10:51:00.932Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -584,7 +584,7 @@
       },
       "firstSeenAt": "2026-07-04T10:47:56.708Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -592,14 +592,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:46.439Z",
+      "validThrough": "2027-01-23T10:51:00.932Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -633,7 +633,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/Consultant-Identity---Access-Management--60-100---all-genders-_JR100067",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:46.066Z",
+      "crawledAt": "2026-12-24T10:51:00.571Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -667,23 +667,23 @@
         ]
       },
       "firstSeenAt": "2026-07-04T10:47:54.125Z",
-      "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 121500,
-          "maxValue": 206500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:46.066Z",
+      "validThrough": "2027-01-23T10:51:00.571Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -717,7 +717,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/AI-Security---Consultant---Manager-80-100-_JR100286",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:45.692Z",
+      "crawledAt": "2026-12-24T10:51:00.211Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -762,23 +762,23 @@
         ]
       },
       "firstSeenAt": "2026-07-04T10:47:52.499Z",
-      "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 121500,
-          "maxValue": 206500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:45.692Z",
+      "validThrough": "2027-01-23T10:51:00.211Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -813,7 +813,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/Medical-Affairs---Commercial-Expert-80--100-_JR100290",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T14:44:45.300Z",
+      "crawledAt": "2026-12-24T10:50:59.852Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -844,23 +844,23 @@
         ]
       },
       "firstSeenAt": "2026-07-13T12:17:39.234Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:45.300Z",
+      "validThrough": "2027-01-23T10:50:59.852Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -895,7 +895,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/Cloud-Security-Consultant---Manager-80-100-_JR100292-1",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:44.911Z",
+      "crawledAt": "2026-12-24T10:50:59.493Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -923,23 +923,23 @@
         ]
       },
       "firstSeenAt": "2026-07-20T22:28:13.777Z",
-      "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 121500,
-          "maxValue": 206500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:44.911Z",
+      "validThrough": "2027-01-23T10:50:59.493Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -973,7 +973,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/IT-Conusltant-PLM-und-R-D--80-100---all-genders-_JR100125",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:44.523Z",
+      "crawledAt": "2026-12-24T10:50:59.133Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1001,23 +1001,23 @@
         ]
       },
       "firstSeenAt": "2026-08-04T11:43:25.178Z",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 134500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:44.523Z",
+      "validThrough": "2027-01-23T10:50:59.133Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1052,7 +1052,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/Defence--Senior--Consultant--80-100---all-genders-_JR100012",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:44.144Z",
+      "crawledAt": "2026-12-24T10:50:58.775Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1086,7 +1086,7 @@
       },
       "firstSeenAt": "2026-07-04T10:48:07.977Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1094,14 +1094,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:44.144Z",
+      "validThrough": "2027-01-23T10:50:58.775Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1136,7 +1136,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/XMLNAME--Senior--Data---AI-Delivery-Lead-80-100-_JR100302",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:43.758Z",
+      "crawledAt": "2026-12-24T10:50:58.414Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1168,7 +1168,7 @@
       },
       "firstSeenAt": "2026-09-18T23:10:48.821Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1176,14 +1176,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:43.758Z",
+      "validThrough": "2027-01-23T10:50:58.414Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1217,7 +1217,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/XMLNAME--Senior--Forward-Deployed-Data---AI-Engineer-80-100-_JR100303",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:43.384Z",
+      "crawledAt": "2026-12-24T10:50:58.055Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1248,23 +1248,23 @@
         ]
       },
       "firstSeenAt": "2026-09-18T23:10:47.921Z",
-      "salaryMin": 113500,
-      "salaryMax": 172000,
+      "salaryMin": 138000,
+      "salaryMax": 202000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113500,
-          "maxValue": 172000,
+          "minValue": 138000,
+          "maxValue": 202000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:43.384Z",
+      "validThrough": "2027-01-23T10:50:58.055Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1298,7 +1298,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/Projektleiter-in--60-100---all-genders-_JR100054",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:42.962Z",
+      "crawledAt": "2026-12-24T10:50:57.696Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1333,7 +1333,7 @@
       },
       "firstSeenAt": "2026-07-04T10:48:27.275Z",
       "salaryMin": 101500,
-      "salaryMax": 154000,
+      "salaryMax": 152000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1341,14 +1341,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 101500,
-          "maxValue": 154000,
+          "maxValue": 152000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:42.962Z",
+      "validThrough": "2027-01-23T10:50:57.696Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1383,7 +1383,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/XMLNAME--Senior--Business-Analyst-ffentliche-Verwaltung-60-100-_JR100229",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:42.595Z",
+      "crawledAt": "2026-12-24T10:50:57.337Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1415,7 +1415,7 @@
       },
       "firstSeenAt": "2026-07-04T10:48:01.249Z",
       "salaryMin": 101500,
-      "salaryMax": 154000,
+      "salaryMax": 152000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1423,14 +1423,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 101500,
-          "maxValue": 154000,
+          "maxValue": 152000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:42.595Z",
+      "validThrough": "2027-01-23T10:50:57.337Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1465,7 +1465,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/Release-Train-Engineer-80-100-_JR100289",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:42.221Z",
+      "crawledAt": "2026-12-24T10:50:56.977Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1496,23 +1496,23 @@
         ]
       },
       "firstSeenAt": "2026-08-05T11:42:28.637Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:42.221Z",
+      "validThrough": "2027-01-23T10:50:56.977Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1547,7 +1547,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/XMLNAME--Senior--Manager-Government-80-100-_JR100183-1",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:41.830Z",
+      "crawledAt": "2026-12-24T10:50:56.618Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1579,7 +1579,7 @@
       },
       "firstSeenAt": "2026-07-04T10:48:02.908Z",
       "salaryMin": 101500,
-      "salaryMax": 154000,
+      "salaryMax": 152000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1587,14 +1587,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 101500,
-          "maxValue": 154000,
+          "maxValue": 152000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:41.830Z",
+      "validThrough": "2027-01-23T10:50:56.618Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1629,7 +1629,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/XMLNAME--Senior--Consultant-Taxes-60-100-_JR100269",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:41.453Z",
+      "crawledAt": "2026-12-24T10:50:56.259Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1669,23 +1669,23 @@
         "senior-project-manager-taxes-60-100-eraneos-ch"
       ],
       "firstSeenAt": "2026-07-04T10:48:02.087Z",
-      "salaryMin": 189000,
-      "salaryMax": 331500,
+      "salaryMin": 176500,
+      "salaryMax": 375000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 189000,
-          "maxValue": 331500,
+          "minValue": 176500,
+          "maxValue": 375000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:41.453Z",
+      "validThrough": "2027-01-23T10:50:56.259Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1720,7 +1720,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/Senior-Consultant---Manager-Cloud-Solution-Architecture---Cloud-Data-Platforms-80-100-_JR100309",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:41.071Z",
+      "crawledAt": "2026-12-24T10:50:55.901Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1758,7 +1758,7 @@
       },
       "firstSeenAt": "2026-10-12T21:12:16.193Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1766,14 +1766,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:41.071Z",
+      "validThrough": "2027-01-23T10:50:55.901Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1808,7 +1808,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/Senior-Consultant---Manager-Digital-Manufacturing-80-100-_JR100310",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:40.698Z",
+      "crawledAt": "2026-12-24T10:50:55.542Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1839,23 +1839,23 @@
         ]
       },
       "firstSeenAt": "2026-10-12T21:12:15.431Z",
-      "salaryMin": 113500,
-      "salaryMax": 172000,
+      "salaryMin": 138000,
+      "salaryMax": 202000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113500,
-          "maxValue": 172000,
+          "minValue": 138000,
+          "maxValue": 202000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:40.698Z",
+      "validThrough": "2027-01-23T10:50:55.542Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1890,7 +1890,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/XMLNAME--Senior--Consultant-Innere-Sicherheit-80-100-_JR100273",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:40.279Z",
+      "crawledAt": "2026-12-24T10:50:55.183Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -1925,7 +1925,7 @@
       },
       "firstSeenAt": "2026-07-04T10:48:10.978Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -1933,14 +1933,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:40.279Z",
+      "validThrough": "2027-01-23T10:50:55.183Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1975,7 +1975,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/Analyst-Digital-Manufacturing-80-100-_JR100311-1",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:39.886Z",
+      "crawledAt": "2026-12-24T10:50:54.824Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2017,23 +2017,23 @@
         ]
       },
       "firstSeenAt": "2026-10-14T21:12:54.878Z",
-      "salaryMin": 83000,
-      "salaryMax": 126000,
+      "salaryMin": 79000,
+      "salaryMax": 116000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 83000,
-          "maxValue": 126000,
+          "minValue": 79000,
+          "maxValue": 116000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:39.886Z",
+      "validThrough": "2027-01-23T10:50:54.824Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2068,7 +2068,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/Senior-Consultant---Manager-Change-Management-80-100-_JR100314-1",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:39.090Z",
+      "crawledAt": "2026-12-24T10:50:54.101Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2100,7 +2100,7 @@
       },
       "firstSeenAt": "2026-10-29T09:14:45.402Z",
       "salaryMin": 101500,
-      "salaryMax": 154000,
+      "salaryMax": 152000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -2108,14 +2108,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 101500,
-          "maxValue": 154000,
+          "maxValue": 152000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T14:44:39.090Z",
+      "validThrough": "2027-01-27T10:50:54.101Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2150,7 +2150,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/Cloud-Consultant---Cloud-Architect--60-100---all-genders-_JR100030",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:38.718Z",
+      "crawledAt": "2026-12-24T10:50:53.737Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2181,23 +2181,23 @@
         ]
       },
       "firstSeenAt": "2026-07-04T10:48:23.801Z",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 134500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:38.718Z",
+      "validThrough": "2027-01-23T10:50:53.737Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2232,7 +2232,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/Senior-Projektleiter-in-Public-Transportation-Schwerpunkt-Telekom-80-100-_JR100240",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:38.323Z",
+      "crawledAt": "2026-12-24T10:50:53.378Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2264,7 +2264,7 @@
       },
       "firstSeenAt": "2026-07-04T10:48:25.517Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -2272,14 +2272,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:38.323Z",
+      "validThrough": "2027-01-23T10:50:53.378Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2314,7 +2314,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/Senior-Data-Engineer---Azure-Databricks---DevOps-60-100-_JR100319",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:37.907Z",
+      "crawledAt": "2026-12-24T10:50:53.019Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2345,23 +2345,23 @@
         ]
       },
       "firstSeenAt": "2026-11-17T09:22:28.008Z",
-      "salaryMin": 113500,
-      "salaryMax": 172000,
+      "salaryMin": 138000,
+      "salaryMax": 202000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113500,
-          "maxValue": 172000,
+          "minValue": 138000,
+          "maxValue": 202000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T14:44:37.907Z",
+      "validThrough": "2027-02-14T10:50:53.019Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2395,7 +2395,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/Senior-Manager---Principal---Organisational-Excellence---Transformation-80-100-_JR100320",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T14:44:37.496Z",
+      "crawledAt": "2026-12-24T10:50:52.659Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2430,7 +2430,7 @@
       },
       "firstSeenAt": "2026-11-17T21:19:47.069Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -2438,14 +2438,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T14:44:37.496Z",
+      "validThrough": "2027-02-15T10:50:52.659Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2479,7 +2479,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/Senior-Consultant-CIO-Advisory-80-100-_JR100216",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:37.090Z",
+      "crawledAt": "2026-12-24T10:50:52.296Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2521,7 +2521,7 @@
       },
       "firstSeenAt": "2026-07-04T10:48:21.431Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -2529,14 +2529,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:37.090Z",
+      "validThrough": "2027-01-23T10:50:52.296Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2570,7 +2570,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/Senior-Manager-Digital-Manufacturing-Consulting-100-_JR100266",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:36.694Z",
+      "crawledAt": "2026-12-24T10:50:51.932Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2609,23 +2609,23 @@
         ]
       },
       "firstSeenAt": "2026-07-04T10:47:55.827Z",
-      "salaryMin": 113500,
-      "salaryMax": 172000,
+      "salaryMin": 138000,
+      "salaryMax": 202000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 113500,
-          "maxValue": 172000,
+          "minValue": 138000,
+          "maxValue": 202000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:36.694Z",
+      "validThrough": "2027-01-23T10:50:51.932Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2659,7 +2659,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/XMLNAME--Senior--Consultant-Life-Science-R-D-80-100-_JR100194",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T14:44:36.288Z",
+      "crawledAt": "2026-12-24T10:50:51.566Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2709,7 +2709,7 @@
       },
       "firstSeenAt": "2026-07-04T10:48:15.045Z",
       "salaryMin": 101500,
-      "salaryMax": 154000,
+      "salaryMax": 152000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -2717,14 +2717,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 101500,
-          "maxValue": 154000,
+          "maxValue": 152000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:36.288Z",
+      "validThrough": "2027-01-23T10:50:51.566Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2759,7 +2759,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/Business-Analyst-Transport---Logistics--80-100--_JR100299-1",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:35.837Z",
+      "crawledAt": "2026-12-24T10:50:51.201Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2790,23 +2790,23 @@
         ]
       },
       "firstSeenAt": "2026-08-27T19:50:30.683Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
+      "salaryMin": 76000,
+      "salaryMax": 113500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
+          "minValue": 76000,
+          "maxValue": 113500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:35.837Z",
+      "validThrough": "2027-01-23T10:50:51.201Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2841,7 +2841,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/XMLNAME--Senior--Manager-Taxes-80-100-_JR100321",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:35.444Z",
+      "crawledAt": "2026-12-24T10:50:50.835Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2872,23 +2872,23 @@
         ]
       },
       "firstSeenAt": "2026-12-19T22:46:07.980Z",
-      "salaryMin": 189000,
-      "salaryMax": 331500,
+      "salaryMin": 176500,
+      "salaryMax": 375000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 189000,
-          "maxValue": 331500,
+          "minValue": 176500,
+          "maxValue": 375000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T14:44:35.444Z",
+      "validThrough": "2027-02-24T10:50:50.835Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2923,7 +2923,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/XMLNAME--Senior--Manager-Public-IT-Procurement-80-100-_JR100322",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:35.035Z",
+      "crawledAt": "2026-12-24T10:50:50.475Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -2955,7 +2955,7 @@
       },
       "firstSeenAt": "2026-12-19T22:46:07.601Z",
       "salaryMin": 101500,
-      "salaryMax": 154000,
+      "salaryMax": 152000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -2963,14 +2963,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 101500,
-          "maxValue": 154000,
+          "maxValue": 152000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T14:44:35.035Z",
+      "validThrough": "2027-02-24T10:50:50.475Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3005,7 +3005,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/XMLNAME--Senior--Forward-Deployed-Data---AI-Solutions-Architect-80-100-_JR100304",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:34.633Z",
+      "crawledAt": "2026-12-24T10:50:50.110Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3045,7 +3045,7 @@
       },
       "firstSeenAt": "2026-09-18T23:10:47.133Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -3053,14 +3053,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:34.633Z",
+      "validThrough": "2027-01-23T10:50:50.110Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3095,7 +3095,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/Cyber-Security-Consultant--60-100---all-genders-_JR100068",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:34.227Z",
+      "crawledAt": "2026-12-24T10:50:49.745Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3126,23 +3126,23 @@
         ]
       },
       "firstSeenAt": "2026-12-19T22:46:06.823Z",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 134500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-02T14:44:34.227Z",
+      "validThrough": "2027-03-02T10:50:49.745Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3177,7 +3177,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/Security-Architecture---Zero-Trust----Senior--Consultant---Manager-80-100-_JR100267",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:33.830Z",
+      "crawledAt": "2026-12-24T10:50:49.380Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3208,23 +3208,23 @@
         ]
       },
       "firstSeenAt": "2026-07-04T10:47:53.312Z",
-      "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 121500,
-          "maxValue": 206500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:33.830Z",
+      "validThrough": "2027-01-23T10:50:49.380Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3259,7 +3259,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/Cybersecurity-Senior-Manager---Principal-80-100-_JR100323",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:33.418Z",
+      "crawledAt": "2026-12-24T10:50:49.014Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3291,7 +3291,7 @@
       },
       "firstSeenAt": "2026-12-19T22:46:06.055Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -3299,14 +3299,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T14:44:33.418Z",
+      "validThrough": "2027-03-11T10:50:49.014Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3341,7 +3341,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/XMLNAME--Senior--Consultant-Payments-80-100-_JR100316-1",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:33.020Z",
+      "crawledAt": "2026-12-24T10:50:48.654Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3375,23 +3375,23 @@
         ]
       },
       "firstSeenAt": "2026-11-06T21:23:17.314Z",
-      "salaryMin": 189000,
-      "salaryMax": 331500,
+      "salaryMin": 176500,
+      "salaryMax": 375000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 189000,
-          "maxValue": 331500,
+          "minValue": 176500,
+          "maxValue": 375000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T14:44:33.020Z",
+      "validThrough": "2027-02-04T10:50:48.654Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3426,7 +3426,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/XMLNAME--Senior--Consultant-Public-Procurement-80-100-_JR100315",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:32.620Z",
+      "crawledAt": "2026-12-24T10:50:48.294Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3461,7 +3461,7 @@
       },
       "firstSeenAt": "2026-10-30T21:15:50.487Z",
       "salaryMin": 101500,
-      "salaryMax": 154000,
+      "salaryMax": 152000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -3469,14 +3469,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 101500,
-          "maxValue": 154000,
+          "maxValue": 152000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-28T14:44:32.620Z",
+      "validThrough": "2027-01-28T10:50:48.294Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3511,7 +3511,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/Technical-Consultant-Banking-Tech-100-_JR100233-1",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:32.221Z",
+      "crawledAt": "2026-12-24T10:50:47.935Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3545,23 +3545,23 @@
         ]
       },
       "firstSeenAt": "2026-07-10T22:05:16.266Z",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 134500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:32.221Z",
+      "validThrough": "2027-01-23T10:50:47.935Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3596,7 +3596,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/Financial-Crime-Technology-Consultant---80-100-_JR100301",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:31.813Z",
+      "crawledAt": "2026-12-24T10:50:47.576Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3627,23 +3627,23 @@
         ]
       },
       "firstSeenAt": "2026-09-10T23:06:21.610Z",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 134500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:31.813Z",
+      "validThrough": "2027-01-23T10:50:47.576Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3678,7 +3678,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/Legal-Strategy--Senior--Consultant-80-100-_JR100300",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:31.411Z",
+      "crawledAt": "2026-12-24T10:50:47.217Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3725,7 +3725,7 @@
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:31.411Z",
+      "validThrough": "2027-01-23T10:50:47.217Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3759,7 +3759,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/XMLNAME--Senior--Manager-IT-Audits---Assessments-80-100-_JR100226",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:31.030Z",
+      "crawledAt": "2026-12-24T10:50:46.856Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3790,23 +3790,23 @@
         ]
       },
       "firstSeenAt": "2026-07-31T22:08:53.353Z",
-      "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 121500,
-          "maxValue": 206500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:31.030Z",
+      "validThrough": "2027-01-23T10:50:46.856Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3841,7 +3841,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/Einstieg-in-die-Beratung-fr-Hochschulabgnger-innen--80-100---all-genders-_JR100052",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:30.614Z",
+      "crawledAt": "2026-12-24T10:50:46.497Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3875,23 +3875,23 @@
         ]
       },
       "firstSeenAt": "2026-07-04T10:48:10.178Z",
-      "salaryMin": 71000,
-      "salaryMax": 120500,
+      "salaryMin": 80500,
+      "salaryMax": 139000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 120500,
+          "minValue": 80500,
+          "maxValue": 139000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:30.614Z",
+      "validThrough": "2027-01-23T10:50:46.497Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3925,7 +3925,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/Consultant-Telecom---Network-Transformation-70-100-_JR100277",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:30.211Z",
+      "crawledAt": "2026-12-24T10:50:46.138Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -3968,23 +3968,23 @@
         ]
       },
       "firstSeenAt": "2026-07-04T10:48:09.449Z",
-      "salaryMin": 79000,
-      "salaryMax": 134500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 79000,
-          "maxValue": 134500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:30.211Z",
+      "validThrough": "2027-01-23T10:50:46.138Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4018,7 +4018,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/Consultant-Utilities--60-100---all-genders-_JR100019",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:29.816Z",
+      "crawledAt": "2026-12-24T10:50:45.779Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4062,7 +4062,7 @@
       },
       "firstSeenAt": "2026-07-04T10:47:49.973Z",
       "salaryMin": 101500,
-      "salaryMax": 154000,
+      "salaryMax": 152000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -4070,14 +4070,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 101500,
-          "maxValue": 154000,
+          "maxValue": 152000,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:29.816Z",
+      "validThrough": "2027-01-23T10:50:45.779Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4112,7 +4112,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/XMLNAME--Senior--Manager-ERP-Consulting-80-100-_JR100151",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:29.410Z",
+      "crawledAt": "2026-12-24T10:50:45.420Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4144,7 +4144,7 @@
       },
       "firstSeenAt": "2026-07-04T10:47:49.148Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -4152,14 +4152,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:29.410Z",
+      "validThrough": "2027-01-23T10:50:45.420Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4194,7 +4194,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/Consultant-Operational-Technology--OT--Security-60-100-_JR100170",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:28.986Z",
+      "crawledAt": "2026-12-24T10:50:45.060Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4225,23 +4225,23 @@
         ]
       },
       "firstSeenAt": "2026-07-04T10:47:47.576Z",
-      "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMin": 94000,
+      "salaryMax": 162500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 121500,
-          "maxValue": 206500,
+          "minValue": 94000,
+          "maxValue": 162500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:28.986Z",
+      "validThrough": "2027-01-23T10:50:45.060Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4276,7 +4276,7 @@
       "url": "https://eraneos.wd3.myworkdayjobs.com/en-US/Eraneos_External_Career_Site/job/Zurich/XMLNAME--Senior--Consultant-Solution-Architect-Financial-Services--60-100---all-genders-_JR100116",
       "source": "Eraneos Switzerland AG Dedicated Parser (Workday)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T14:44:28.577Z",
+      "crawledAt": "2026-12-24T10:50:44.699Z",
       "addressLocality": "Zurich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -4308,7 +4308,7 @@
       },
       "firstSeenAt": "2026-07-04T10:47:48.362Z",
       "salaryMin": 121500,
-      "salaryMax": 206500,
+      "salaryMax": 209500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
@@ -4316,14 +4316,14 @@
         "value": {
           "@type": "QuantitativeValue",
           "minValue": 121500,
-          "maxValue": 206500,
+          "maxValue": 209500,
           "unitText": "YEAR"
         }
       },
       "postalCode": "8001",
       "streetAddress": "Zurich",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T14:44:28.577Z",
+      "validThrough": "2027-01-23T10:50:44.699Z",
       "validThroughSource": "last-observed-window"
     }
   ]

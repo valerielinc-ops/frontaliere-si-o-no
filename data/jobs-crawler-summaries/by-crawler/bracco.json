@@ -1,21 +1,19 @@
 {
   "key": "bracco",
   "label": "Bracco Suisse",
-  "generatedAt": "2026-12-23T23:02:46.103Z",
+  "generatedAt": "2026-12-24T10:51:19.110Z",
   "total": 2,
   "newCount": 0,
-  "updatedCount": 0,
+  "updatedCount": 2,
   "removedCount": 0,
-  "unchangedCount": 2,
-  "durationMs": 3879,
-  "avgDurationMs": 3879,
+  "unchangedCount": 0,
+  "durationMs": 3944,
+  "avgDurationMs": 3944,
   "durationHistory": [
-    3879
+    3944
   ],
   "newJobs": [],
-  "updatedJobs": [],
-  "removedJobs": [],
-  "unchangedJobs": [
+  "updatedJobs": [
     {
       "url": "https://bracco.wd103.myworkdayjobs.com/it-IT/BraccoCareers/job/CHE---Plan-les-Ouates/HSE-Manager_JR100494",
       "applyUrl": "https://bracco.wd103.myworkdayjobs.com/it-IT/BraccoCareers/job/CHE---Plan-les-Ouates/HSE-Manager_JR100494",
@@ -30,7 +28,7 @@
       "datePosted": "2026-11-17",
       "postedDate": "2026-11-17",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T23:02:45.911Z",
+      "crawledAt": "2026-12-24T10:51:18.909Z",
       "source": "bracco-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "SENIOR",
@@ -44,8 +42,8 @@
       "id": "bracco-2896a4802400",
       "needsRetranslation": true,
       "firstSeenAt": "2026-11-17T21:25:21.815Z",
-      "salaryMin": 83500,
-      "salaryMax": 126500,
+      "salaryMin": 67000,
+      "salaryMax": 107500,
       "currency": "CHF",
       "salarySource": "estimated",
       "addressLocality": "Plan-les-Ouates",
@@ -53,7 +51,7 @@
       "postalCode": "1228",
       "streetAddress": "Plan-les-Ouates",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-15T23:02:45.911Z",
+      "validThrough": "2027-02-15T10:51:18.909Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 92,
       "_qualityBreakdown": {
@@ -77,7 +75,7 @@
       "datePosted": "2026-10-27",
       "postedDate": "2026-10-27",
       "postingDateSource": "reported",
-      "crawledAt": "2026-12-23T23:02:45.911Z",
+      "crawledAt": "2026-12-24T10:51:18.909Z",
       "source": "bracco-workday-crawler",
       "employmentType": "FULL_TIME",
       "experienceLevel": "MID",
@@ -90,8 +88,8 @@
       "jobReqId": "JR100449",
       "id": "bracco-dd46c2a3eb14",
       "firstSeenAt": "2026-10-27T21:18:11.189Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
+      "salaryMin": 69000,
+      "salaryMax": 101000,
       "currency": "CHF",
       "salarySource": "estimated",
       "addressLocality": "Plan-les-Ouates",
@@ -99,7 +97,7 @@
       "postalCode": "1228",
       "streetAddress": "Plan-les-Ouates",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T23:02:45.911Z",
+      "validThrough": "2027-01-25T10:51:18.909Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 92,
       "_qualityBreakdown": {
@@ -110,5 +108,7 @@
       }
     }
   ],
-  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
+  "removedJobs": [],
+  "unchangedJobs": [],
+  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
 }
