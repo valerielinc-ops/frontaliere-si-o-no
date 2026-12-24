@@ -25,6 +25,10 @@ export const JOBS_SEO_REUSE_PROBE_RATE_ENV = 'JOBS_SEO_REUSE_PROBE_RATE';
 export const JOBS_SEO_REUSE_PROBE_MIN_ENV = 'JOBS_SEO_REUSE_PROBE_MIN';
 export const JOBS_SEO_REUSE_PROBE_MAX_ENV = 'JOBS_SEO_REUSE_PROBE_MAX';
 export const JOBS_SEO_REUSE_PROBE_PER_STRATUM_ENV = 'JOBS_SEO_REUSE_PROBE_PER_STRATUM';
+// Blocks that keep their manifest entries but neither read nor write cached
+// HTML (comma-separated `JOBS_SEO_REUSE_BLOCKS` names, `none` or unset = all
+// blocks active). A skipped block renders every page, exactly as on a miss.
+export const JOBS_SEO_REUSE_SKIP_BLOCKS_ENV = 'JOBS_SEO_REUSE_SKIP_BLOCKS';
 export const JOBS_SEO_REUSE_PROBE_DEFAULTS = Object.freeze({
   rate: 0.015,
   min: 200,
@@ -450,6 +454,17 @@ function parseVerifySample(rawValue) {
     throw new Error(`${JOBS_SEO_REUSE_VERIFY_SAMPLE_ENV} must be a number between 0 and 1`);
   }
   return value;
+}
+
+export function parseJobsSeoReuseSkipBlocks(rawValue = process.env[JOBS_SEO_REUSE_SKIP_BLOCKS_ENV]) {
+  const names = String(rawValue ?? '').split(',').map((name) => name.trim()).filter(Boolean);
+  if (names.length === 1 && names[0] === 'none') return new Set();
+  for (const name of names) {
+    if (!JOBS_SEO_REUSE_BLOCKS.includes(name)) {
+      throw new Error(`${JOBS_SEO_REUSE_SKIP_BLOCKS_ENV}: unknown block "${name}" (use ${JOBS_SEO_REUSE_BLOCKS.join(', ')} or none)`);
+    }
+  }
+  return new Set(names);
 }
 
 function verifySampleIncludes(locale, block, pagePath, sample) {
@@ -1522,9 +1537,11 @@ export class JobsSeoHtmlReuse {
     verifySample = 1,
     emitterFingerprints = {},
     probe = null,
+    skipBlocks = new Set(),
   }) {
     this.cacheRoot = cacheRoot;
     this.probe = probe;
+    this.skipBlocks = skipBlocks;
     this.probeStates = new Map();
     this.previousByLocale = previousByLocale;
     this.verify = verify;
@@ -1632,6 +1649,8 @@ export class JobsSeoHtmlReuse {
   lookup(locale, pagePath, kind, input, block, shapeHints = null, options = null) {
     const stats = this.stats.get(block);
     if (!stats) throw new Error(`Unknown jobs SEO reuse block: ${block}`);
+    // No candidate: the caller renders and `finish(null)` persists nothing.
+    if (this.skipBlocks.has(block)) return null;
     const normalizedPath = normalizeManifestPath(pagePath);
     const previous = this.previousByLocale.get(String(locale));
     const reuseInput = options && Object.prototype.hasOwnProperty.call(options, 'reuseInput')
@@ -1861,6 +1880,10 @@ export class JobsSeoHtmlReuse {
       } else if (!changed) {
         verdict = 'unchanged';
         reason = 'fingerprint-unchanged';
+      } else if (this.skipBlocks.has(block)) {
+        // Nothing was sampled: "no eligible pages" must not vouch for it.
+        verdict = 'invalidate';
+        reason = 'block-skipped';
       } else if (state.state === 'invalidate') {
         verdict = 'invalidate';
         reason = state.reason;
@@ -2068,11 +2091,12 @@ export class JobsSeoHtmlReuse {
     for (const [pagePath, entry] of manifestCacheEntries(manifest)) {
       const block = KIND_TO_REUSE_BLOCK[entry?.kind];
       const inputHash = entryReuseHash(entry);
-      if (!block || !inputHash) continue;
+      if (!block || !inputHash || this.skipBlocks.has(block)) continue;
       liveCacheNames.add(cacheFileName(pagePath, entry.kind, inputHash));
     }
     const storesByBlock = new Map();
     for (const block of JOBS_SEO_REUSE_BLOCKS) {
+      if (this.skipBlocks.has(block)) continue;
       const store = this.packStore(locale, block);
       storesByBlock.set(block, store);
       try {
@@ -2134,6 +2158,9 @@ export class JobsSeoHtmlReuse {
 
   logSummary() {
     if (this.verify) this.writeVerifyDiagnostics();
+    if (this.skipBlocks.size > 0) {
+      console.log(`[jobs-seo-reuse-skip] blocks=${[...this.skipBlocks].join(',')} (html cache neither read nor written)`);
+    }
     this.writeProbeVerdicts();
     for (const block of JOBS_SEO_REUSE_BLOCKS) {
       const stats = this.stats.get(block);
@@ -2209,6 +2236,21 @@ export class JobsSeoHtmlReuse {
 }
 
 /**
+ * A skipped block must not leave its old pack in the directory CI saves again:
+ * pages rendered while it is skipped advance the manifest, so a pack surviving
+ * until the block is re-enabled would answer a matching key with older HTML.
+ * Without the pack the first re-enabled build misses and rebuilds it.
+ */
+function discardSkippedBlockPacks(rootDir, cacheRoot, locales, skipBlocks) {
+  for (const locale of locales) {
+    for (const block of skipBlocks) {
+      fs.rmSync(htmlReusePackPath(rootDir, locale, block, cacheRoot), { force: true });
+      fs.rmSync(htmlReusePackIndexPath(rootDir, locale, block, cacheRoot), { force: true });
+    }
+  }
+}
+
+/**
  * Enable only when explicitly requested. Previous manifests are metadata-only
  * maps; HTML stays on disk and is read one page at a time.
  */
@@ -2229,6 +2271,8 @@ export async function createJobsSeoHtmlReuse(rootDir, locales, emitterFingerprin
   // build's verdicts. Discard them before anything can read them: only the
   // verdict written by this build at the end of jobs-seo may be consulted.
   discardJobsSeoReuseProbeVerdicts(rootDir, locales);
+  const skipBlocks = parseJobsSeoReuseSkipBlocks();
+  discardSkippedBlockPacks(rootDir, cacheRoot, locales, skipBlocks);
   const previousByLocale = new Map();
   for (const rawLocale of locales) {
     const locale = safeLocale(rawLocale);
@@ -2256,5 +2300,6 @@ export async function createJobsSeoHtmlReuse(rootDir, locales, emitterFingerprin
     verifySample: parseVerifySample(process.env[JOBS_SEO_REUSE_VERIFY_SAMPLE_ENV]),
     emitterFingerprints: currentEmitterFingerprints,
     probe: parseJobsSeoReuseProbeConfig(),
+    skipBlocks,
   });
 }

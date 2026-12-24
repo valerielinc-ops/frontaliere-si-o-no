@@ -36,7 +36,7 @@ const deNsPayslip: Record<string, string> = {
  'payslip.netAnnual': 'Netto jährlich',
  'payslip.disclaimer': 'Indikative Simulation: Quellensteuer nach dem Tessiner Tarif {year}, Schweizer Beiträge {parametersYear}. Die tatsächlichen Abzüge können je nach Arbeitgeber und Pensionskasse variieren.',
  'payslip.dataPrivacy': 'Ihre Daten bleiben in Ihrem Browser. Keine Daten werden an externe Server gesendet.',
- 'payslip.anniFiglio': 'Kinderzulagen nicht enthalten (variieren nach Kanton: ~200-300 CHF/Monat pro Kind)',
+ 'payslip.anniFiglio': 'Kinderzulagen nicht enthalten (variieren nach Kanton: mindestens 215 CHF pro Monat und Kind, 268 in Ausbildung)',
  'payslip.exportPdf': 'PDF exportieren',
  'payslip.lppAgeRates': 'BVG-Satz nach Alter: 25-34 (3,5%), 35-44 (5%), 45-54 (7,5%), 55-65 (9%)',
  'payslip.howto.title': 'So simulieren Sie die Lohnabrechnung eines neuen Grenzgängers',

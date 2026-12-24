@@ -2,9 +2,9 @@ import assert from 'node:assert/strict';
 import { execFile, spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { once } from 'node:events';
-import { chmod, lstat, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { chmod, lstat, mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
 import test from 'node:test';
@@ -185,4 +185,73 @@ test('launcher contends under a host lock and exits 75 without a network call', 
   }
   await chmod(state, 0o755);
   await assert.rejects(run(), { code: 1 });
+});
+
+const launcherFiles = {
+  'scripts/seo-pulse-drafts.mjs': `import { readFileSync, writeFileSync } from 'node:fs';
+import { marker } from './lib/is-invoked-directly.mjs';
+const schema = JSON.parse(readFileSync(new URL('./seo-pulse-drafts.schema.json', import.meta.url)));
+writeFileSync(process.env.HOME + '/ran.json', JSON.stringify({ marker, schema, args: process.argv.slice(2) }));
+`,
+  'scripts/seo-pulse-drafts.schema.json': '{"title":"fixture"}',
+  'scripts/lib/is-invoked-directly.mjs': "export const marker = 'from main';\n",
+  'data/unrelated.txt': 'blob che il launcher non deve scaricare',
+};
+
+/** A real blob:none clone of a repository holding `files`, and the launcher that runs on it. */
+async function partialClone(t, files) {
+  const base = await mkdtemp(join(tmpdir(), 'pulse-partial-'));
+  t.after(() => rm(base, { recursive: true, force: true }));
+  // A hook that runs this test exports GIT_DIR and friends, which would point these commands at the real repository.
+  const env = { ...Object.fromEntries(Object.entries(process.env).filter(([name]) => !name.startsWith('GIT_'))),
+    HOME: base, GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_SYSTEM: '/dev/null' };
+  const exec = (command, args) => promisify(execFile)(command, args, { env });
+  const git = async (directory, ...args) => (await exec('git', ['-C', directory, ...args])).stdout.trim();
+
+  const origin = join(base, 'origin');
+  for (const [path, content] of Object.entries(files)) {
+    await mkdir(join(origin, dirname(path)), { recursive: true });
+    await writeFile(join(origin, path), content);
+  }
+  await git(origin, 'init', '--quiet', '--initial-branch=main');
+  await git(origin, 'config', 'uploadpack.allowFilter', 'true');
+  await git(origin, 'config', 'uploadpack.allowAnySHA1InWant', 'true');
+  await git(origin, 'add', '.');
+  await git(origin, '-c', 'user.name=Fixture', '-c', 'user.email=fixture@example.invalid', 'commit', '--quiet', '-m', 'fixture');
+
+  const repo = join(base, 'frontaliere-si-o-no');
+  await exec('git', ['clone', '--quiet', '--no-checkout', '--filter=blob:none', 'file://' + origin, repo]);
+  const launcher = fileURLToPath(new URL('../scripts/seo-pulse-drafts-local.sh', import.meta.url));
+  await mkdir(join(base, '.config', 'frontaliere'), { recursive: true });
+  await mkdir(join(base, '.local', 'bin'), { recursive: true });
+  await symlink(process.execPath, join(base, '.local', 'bin', 'node'));
+  const state = join(base, '.config', 'frontaliere', 'seo-pulse-drafts');
+  return { base, origin, repo, state, git, run: () => exec('/bin/bash', [launcher, base, base, '--recover']) };
+}
+
+test('launcher runs the three files of origin/main and leaves every other blob on the remote', async t => {
+  const { base, origin, repo, state, git, run } = await partialClone(t, launcherFiles);
+  const missing = async () => (await git(repo, 'rev-list', '--objects', '--missing=print', 'origin/main'))
+    .split('\n').filter(line => line.startsWith('?')).map(line => line.slice(1)).sort();
+  const blobs = await Promise.all(Object.keys(launcherFiles).map(path => git(origin, 'rev-parse', 'main:' + path)));
+  assert.deepEqual(await missing(), blobs.toSorted());
+
+  await run();
+  assert.deepEqual(JSON.parse(await readFile(join(base, 'ran.json'))), { marker: 'from main', schema: { title: 'fixture' },
+    args: ['--workspace', base, '--directory', state, '--imports', base + '/dati/e3', '--dossiers', state + '/dossiers'] });
+  assert.match(await readFile(join(state, 'status.txt'), 'utf8'), /^complete \S+\n$/);
+  assert.deepEqual((await readdir(state)).filter(name => name.startsWith('runtime.')), []);
+  assert.deepEqual(await missing(), [blobs.at(-1)]);
+});
+
+test('launcher names the file it could not read, since its output goes to /dev/null', async t => {
+  const missing = 'scripts/seo-pulse-drafts.schema.json';
+  const { [missing]: _, ...files } = launcherFiles;
+  const { base, state, git, origin, run } = await partialClone(t, files);
+  await assert.rejects(run());
+  const revision = await git(origin, 'rev-parse', 'main');
+  assert.match(await readFile(join(state, 'status.txt'), 'utf8'),
+    new RegExp(`^retryable_runner \\S+ git_show_failed ${revision}:${missing}\n$`));
+  await assert.rejects(readFile(join(base, 'ran.json')), { code: 'ENOENT' });
+  assert.deepEqual((await readdir(state)).filter(name => name.startsWith('runtime.')), []);
 });

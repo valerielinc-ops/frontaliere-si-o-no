@@ -28,3 +28,4 @@ Righe tolte da `DECISIONS.md` (iniettato nel prompt di issue-fix con il tetto `D
 | 2026-06-24 | Moratorium SEO landing RIMOSSO; posizione GSC solo informativa | AGENTS.md → Static SEO Pages |
 | 2026-08-18 | Rotazione credenziali declinata (PAT e Gemini key restano) | sessione 18-08 |
 | 2026-09-24 | #1626 corpus: **SÌ, procedi** — mantenere il contratto attuale: il fast publisher aggiorna solo `.shard-filecount`; `.shard-deploys` resta riservato ai full/locale push e al cap di flatten della cronologia | istruzione diretta, sessione 24-09 |
+| 2026-09-05 | **Obiettivo `crawler-goal` RIATTIVATO** (#727 piano, #728 audit, corpus): rimesse in coda con `agent:fix-queued`; i numeri del 02-09 vanno rimisurati prima di lavorarci | istruzione diretta, sessione 05-09 |

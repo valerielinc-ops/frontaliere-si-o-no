@@ -36,7 +36,7 @@ const frNsPayslip: Record<string, string> = {
  'payslip.netAnnual': 'Net Annuel',
  'payslip.disclaimer': 'Simulation indicative : impôt à la source selon le barème tessinois {year}, cotisations suisses {parametersYear}. Les déductions effectives peuvent varier selon l\'employeur et la caisse de pension.',
  'payslip.dataPrivacy': 'Vos données restent dans votre navigateur. Aucune donnée n\'est envoyée à des serveurs externes.',
- 'payslip.anniFiglio': 'Allocations familiales non incluses (varient par canton : ~200-300 CHF/mois par enfant)',
+ 'payslip.anniFiglio': 'Allocations familiales non incluses (varient par canton : au moins 215 CHF par mois et par enfant, 268 en formation)',
  'payslip.exportPdf': 'Exporter PDF',
  'payslip.lppAgeRates': 'Taux LPP par âge : 25-34 (3,5%), 35-44 (5%), 45-54 (7,5%), 55-65 (9%)',
  'payslip.howto.title': 'Comment simuler la fiche de paie d\'un nouveau frontalier',

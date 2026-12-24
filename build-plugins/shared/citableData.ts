@@ -10,6 +10,7 @@
  *    (`data/ustat-rss-ticino.json`) next to the site estimate on the ads.
  */
 import fs from 'node:fs';
+import { dataLicenceUrl } from '../../services/legal/types';
 import np from 'node:path';
 
 import { borderCrossings } from '../../data/borderCrossings';
@@ -344,7 +345,10 @@ export function csvMetadata(series: keyof typeof DATA_CSV, meta: CsvMeta, wages:
     border: {
       title: 'Waiting time at the Ticino-Italy crossings',
       columns: BORDER_COLUMNS,
-      notes: [`Certified routing readings of the last ${BORDER_WINDOW_DAYS} days.`],
+      notes: [
+        `Certified routing readings of the last ${BORDER_WINDOW_DAYS} days.`,
+        'Computed from third-party routing services: not covered by the CC BY 4.0 licence of the site.',
+      ],
     },
     salaries: {
       title: 'Wages in Ticino by sector: official median and site estimate',
@@ -363,7 +367,10 @@ export function csvMetadata(series: keyof typeof DATA_CSV, meta: CsvMeta, wages:
     'dc:title': described.title,
     'dc:creator': 'Frontaliere Ticino',
     'dc:source': meta.pageUrl,
-    'dc:license': 'https://creativecommons.org/licenses/by/4.0/',
+    // Only the ads file holds nothing but the site's own figures.
+    'dc:license': series === 'ads'
+      ? 'https://creativecommons.org/licenses/by/4.0/'
+      : dataLicenceUrl('en'),
     'dc:modified': meta.generatedAt,
     notes: described.notes,
     tableSchema: {

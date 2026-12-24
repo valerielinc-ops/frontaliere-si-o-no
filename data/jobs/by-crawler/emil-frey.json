@@ -6387,7 +6387,6 @@
         ]
       },
       "firstSeenAt": "2026-12-16T23:25:51.789Z",
-      "needsRetranslation": true,
       "salaryMin": 77000,
       "salaryMax": 116500,
       "salarySource": "estimated",
@@ -7241,8 +7240,8 @@
       "slugByLocale": {
         "de": "leiter-in-verkauf-emil-frey-ostermundigen",
         "it": "responsabile-vendita-emil-frey-ostermundigen",
-        "en": "leiter-in-verkauf-emil-frey-ostermundigen",
-        "fr": "leiter-in-verkauf-emil-frey-ostermundigen"
+        "en": "head-of-sales-emil-frey-ostermundigen",
+        "fr": "responsable-des-ventes-emil-frey-ostermundigen"
       },
       "company": "Emil Frey",
       "companyKey": "emil-frey",
@@ -7288,9 +7287,14 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "leiter-in-verkauf-emil-frey-ostermundigen"
+        ],
+        "en": [
+          "leiter-in-verkauf-emil-frey-ostermundigen"
+        ],
+        "fr": [
           "leiter-in-verkauf-emil-frey-ostermundigen"
         ]
       },
@@ -7317,12 +7321,12 @@
     },
     {
       "id": "emil-frey-75651094650f",
-      "slug": "kundendienstberater-in-jaguar-land-rover-emil-frey-munchenstein",
+      "slug": "consulente-del-servizio-clienti-jaguar-land-rover-emil-frey-munchenstein",
       "slugByLocale": {
         "de": "kundendienstberater-in-jaguar-land-rover-emil-frey-munchenstein",
-        "it": "kundendienstberater-in-jaguar-land-rover-emil-frey-munchenstein",
-        "en": "kundendienstberater-in-jaguar-land-rover-emil-frey-munchenstein",
-        "fr": "kundendienstberater-in-jaguar-land-rover-emil-frey-munchenstein"
+        "it": "consulente-del-servizio-clienti-jaguar-land-rover-emil-frey-munchenstein",
+        "en": "jaguar-land-rover-customer-service-advisor-emil-frey-munchenstein",
+        "fr": "conseiller-conseillere-clientele-jaguar-land-rover-emil-frey-munchenstein"
       },
       "company": "Emil Frey",
       "companyKey": "emil-frey",
@@ -7368,7 +7372,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 74000,
       "salaryMax": 113500,
       "salarySource": "estimated",
@@ -7385,7 +7388,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T21:49:33.824Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:49:33.824Z"
+      "firstSeenAt": "2026-12-23T21:49:33.824Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kundendienstberater-in-jaguar-land-rover-emil-frey-munchenstein"
+        ],
+        "en": [
+          "kundendienstberater-in-jaguar-land-rover-emil-frey-munchenstein"
+        ],
+        "fr": [
+          "kundendienstberater-in-jaguar-land-rover-emil-frey-munchenstein"
+        ]
+      }
     },
     {
       "id": "emil-frey-8aa1c4d95214",
@@ -7394,7 +7408,7 @@
         "de": "product-manager-ai-workflows-delivery-emil-frey-zurich",
         "it": "product-manager-ai-workflows-delivery-emil-frey-zurich",
         "en": "product-manager-ai-workflows-delivery-emil-frey-zurich",
-        "fr": "product-manager-ai-workflows-delivery-emil-frey-zurich"
+        "fr": "chef-de-produit-workflows-ia-et-livraison-emil-frey-zurich"
       },
       "company": "Emil Frey",
       "companyKey": "emil-frey",
@@ -7457,16 +7471,21 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T21:49:33.814Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:49:33.814Z"
+      "firstSeenAt": "2026-12-23T21:49:33.814Z",
+      "previousSlugsByLocale": {
+        "fr": [
+          "product-manager-ai-workflows-delivery-emil-frey-zurich"
+        ]
+      }
     },
     {
       "id": "emil-frey-b90fa0dd96a3",
-      "slug": "instructional-designer-emil-frey-zurich",
+      "slug": "designer-didattico-emil-frey-zurich",
       "slugByLocale": {
         "de": "instructional-designer-emil-frey-zurich",
-        "it": "instructional-designer-emil-frey-zurich",
-        "en": "instructional-designer-emil-frey-zurich",
-        "fr": "instructional-designer-emil-frey-zurich"
+        "it": "designer-didattico-emil-frey-zurich",
+        "en": "instructional-designers-emil-frey-zurich",
+        "fr": "conception-pedagogique-emil-frey-zurich"
       },
       "company": "Emil Frey",
       "companyKey": "emil-frey",
@@ -7512,7 +7531,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 79000,
       "salaryMax": 134500,
       "salarySource": "estimated",
@@ -7529,16 +7547,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T21:49:33.812Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:49:33.812Z"
+      "firstSeenAt": "2026-12-23T21:49:33.812Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "instructional-designer-emil-frey-zurich"
+        ],
+        "en": [
+          "instructional-designer-emil-frey-zurich"
+        ],
+        "fr": [
+          "instructional-designer-emil-frey-zurich"
+        ]
+      }
     },
     {
       "id": "emil-frey-6c7d48bea67d",
-      "slug": "customer-support-manager-emil-frey-zurich",
+      "slug": "responsabile-del-supporto-clienti-emil-frey-zurich",
       "slugByLocale": {
         "de": "customer-support-manager-emil-frey-zurich",
-        "it": "customer-support-manager-emil-frey-zurich",
+        "it": "responsabile-del-supporto-clienti-emil-frey-zurich",
         "en": "customer-support-manager-emil-frey-zurich",
-        "fr": "customer-support-manager-emil-frey-zurich"
+        "fr": "gestionnaire-de-l-assistance-a-la-clientele-emil-frey-zurich"
       },
       "company": "Emil Frey",
       "companyKey": "emil-frey",
@@ -7601,16 +7630,24 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T21:49:33.810Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:49:33.810Z"
+      "firstSeenAt": "2026-12-23T21:49:33.810Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "customer-support-manager-emil-frey-zurich"
+        ],
+        "fr": [
+          "customer-support-manager-emil-frey-zurich"
+        ]
+      }
     },
     {
       "id": "emil-frey-d8facf9273e9",
-      "slug": "kundendienstberater-in-emil-frey-glattpark-opfikon",
+      "slug": "consulente-del-servizio-clienti-emil-frey-glattpark-opfikon",
       "slugByLocale": {
         "de": "kundendienstberater-in-emil-frey-glattpark-opfikon",
-        "it": "kundendienstberater-in-emil-frey-glattpark-opfikon",
-        "en": "kundendienstberater-in-emil-frey-glattpark-opfikon",
-        "fr": "kundendienstberater-in-emil-frey-glattpark-opfikon"
+        "it": "consulente-del-servizio-clienti-emil-frey-glattpark-opfikon",
+        "en": "customer-service-adviser-emil-frey-glattpark-opfikon",
+        "fr": "conseiller-conseillere-du-service-clientele-emil-frey-glattpark-opfikon"
       },
       "company": "Emil Frey",
       "companyKey": "emil-frey",
@@ -7656,7 +7693,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 83000,
       "salaryMax": 127500,
       "salarySource": "estimated",
@@ -7673,7 +7709,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T21:49:33.804Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T21:49:33.804Z"
+      "firstSeenAt": "2026-12-23T21:49:33.804Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "kundendienstberater-in-emil-frey-glattpark-opfikon"
+        ],
+        "en": [
+          "kundendienstberater-in-emil-frey-glattpark-opfikon"
+        ],
+        "fr": [
+          "kundendienstberater-in-emil-frey-glattpark-opfikon"
+        ]
+      }
     }
   ]
 }

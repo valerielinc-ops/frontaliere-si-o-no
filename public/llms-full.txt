@@ -66,7 +66,9 @@ The Italy-Switzerland bilateral agreement on cross-border worker taxation was fu
   - A **€10,000 annual tax exemption** (franchigia) — the first €10,000 of CHF income converted to EUR is not taxed in Italy. (Source: Italian Parliament, Article 4 of Law 83/2023: https://documenti.camera.it/leg19/dossier/testi/FI0093.htm)
   - A **tax credit** for the Swiss withholding tax already paid (to prevent double taxation). (Source: Swiss Federal Tax Administration, agreement FAQ (31 October 2023): https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf)
 - Must file an **Italian tax return** (Modello 730 or Modello Redditi PF) annually. (Source: Agenzia delle Entrate — Filing Requirements, 2026)
-- The Quadro RW (foreign financial assets) declaration may also be required for Swiss bank accounts and pension assets. (Source: Agenzia delle Entrate — Quadro RW Instructions, 2026)
+- As a rule, accounts and investments held in Switzerland do **not** have to be reported in the Quadro RW (foreign assets section; Quadro W in Modello 730) while the frontaliere works there continuously. For the salary account, and only for those sums, the law extends this to the holder's spouse and first-degree relatives who are joint holders or have a power of attorney. (Source: Italian Decree-Law 78/2010, Article 38, paragraphs 13 and 13.1)
+- According to the Agenzia delle Entrate instructions, the exemption applies only if the job abroad lasted for most of the year and if, within six months of its end, the assets are no longer held abroad; otherwise the whole year is declared. (Source: Redditi PF 2026 instructions, Quadro RW: https://www.agenziaentrate.gov.it/portale/documents/d/guest/pf2_istruzioni_2026)
+- The Quadro RW is still needed to calculate **IVAFE** (Italian tax on foreign financial assets): €34.20 a year per account when the average balance with the same intermediary exceeds €5,000. (Source: Agenzia delle Entrate — Redditi PF 2026 instructions, Quadro RW: https://www.agenziaentrate.gov.it/portale/documents/d/guest/pf2_istruzioni_2026)
 
 ### 2.3 Transition Timeline
 | Date | Event |
@@ -689,7 +691,7 @@ Frontaliere Ticino publishes a data page on Ticino for cross-border workers: thr
 - **Border waits, last 30 days**: https://cdn.frontaliereticino.ch/data/ticino-border-waits-30d.csv
 - **Wages by sector**: https://cdn.frontaliereticino.ch/data/jobs-salary-aggregate.csv
 - **Format**: each CSV starts with its header row; source, method, licence and column descriptions are in a CSVW file beside it (same name, `-metadata.json`, e.g. https://cdn.frontaliereticino.ch/data/ticino-job-ads-weekly-metadata.json)
-- **Licence**: the site's own data under CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/ ; official figures: cite the Swiss Earnings Structure Survey (FSO), processed by Ustat
+- **Licence**: the site's own data under CC BY 4.0 — https://creativecommons.org/licenses/by/4.0/ ; official figures: cite the Swiss Earnings Structure Survey (FSO), processed by Ustat; border waiting times come from third-party routing services and are not covered
 
 ### Languages
 Available in Italian (primary, https://frontaliereticino.ch/report/frontalieri-2026/), English (`/en/report/cross-border-workers-2026/`), German (`/de/report/grenzgaenger-2026/`), and French (`/fr/report/frontaliers-2026/`).

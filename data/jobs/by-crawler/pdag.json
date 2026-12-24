@@ -7129,10 +7129,10 @@
     },
     {
       "id": "pdag-19079f754fa1",
-      "slug": "arztsekretarin-arztsekretar-pdag-baden",
+      "slug": "segretario-medico-segretario-medico-psychiatrische-dienste-aargau-pdag-baden",
       "slugByLocale": {
         "de": "arztsekretarin-arztsekretar-pdag-baden",
-        "it": "arztsekretarin-arztsekretar-pdag-baden",
+        "it": "segretario-medico-segretario-medico-psychiatrische-dienste-aargau-pdag-baden",
         "en": "arztsekretarin-arztsekretar-pdag-baden",
         "fr": "arztsekretarin-arztsekretar-pdag-baden"
       },
@@ -7196,7 +7196,12 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T22:40:10.569Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:40:10.569Z"
+      "firstSeenAt": "2026-12-23T22:40:10.569Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "arztsekretarin-arztsekretar-pdag-baden"
+        ]
+      }
     },
     {
       "id": "pdag-770f246d8bc3",

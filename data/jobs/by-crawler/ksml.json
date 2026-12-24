@@ -9,8 +9,8 @@
       "slugByLocale": {
         "de": "lehrperson-fur-kurzfristige-unterstutzung-im-teamteaching-3-und-4-klasse-schwanden-schulen-52534",
         "it": "lehrperson-per-kurzfristige-unterstutzung-im-teamteaching-3-e-4-klasse-schwanden-schulen-sigriswil-schwanden",
-        "en": "lehrperson-fur-kurzfristige-unterstutzung-im-teamteaching-3-und-4-klasse-schwanden-schulen-52534",
-        "fr": "lehrperson-fur-kurzfristige-unterstutzung-im-teamteaching-3-und-4-klasse-schwanden-schulen-52534"
+        "en": "teacher-for-short-term-support-in-team-teaching-3rd-and-4th-class-schwanden-schulen-sigriswil-schwanden-52534",
+        "fr": "enseignant-pour-le-soutien-a-court-terme-dans-l-enseignement-en-equipe-3eme-et-4eme-classe-schwanden-schulen-52534"
       },
       "slugDisambiguator": "52534",
       "company": "Schulen Sigriswil",
@@ -57,9 +57,14 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "lehrperson-fur-kurzfristige-unterstutzung-im-teamteaching-3-und-4-klasse-schwanden-schulen-52534"
+        ],
+        "en": [
+          "lehrperson-fur-kurzfristige-unterstutzung-im-teamteaching-3-und-4-klasse-schwanden-schulen-52534"
+        ],
+        "fr": [
           "lehrperson-fur-kurzfristige-unterstutzung-im-teamteaching-3-und-4-klasse-schwanden-schulen-52534"
         ]
       },
@@ -86,12 +91,12 @@
     },
     {
       "id": "ksml-70861eda2b60",
-      "slug": "primarlehrperson-3-6-klasse-teamteaching-7-10-lektionen-schulen-sigriswil-merligen-52533",
+      "slug": "insegnante-primario-di-terza-6-grado-teamteaching-7-10-lezioni-schulen-sigriswil-merligen-52533",
       "slugByLocale": {
         "de": "primarlehrperson-3-6-klasse-teamteaching-7-10-lektionen-schulen-sigriswil-merligen-52533",
-        "it": "primarlehrperson-3-6-klasse-teamteaching-7-10-lektionen-schulen-sigriswil-merligen-52533",
-        "en": "primarlehrperson-3-6-klasse-teamteaching-7-10-lektionen-schulen-sigriswil-merligen-52533",
-        "fr": "primarlehrperson-3-6-klasse-teamteaching-7-10-lektionen-schulen-sigriswil-merligen-52533"
+        "it": "insegnante-primario-di-terza-6-grado-teamteaching-7-10-lezioni-schulen-sigriswil-merligen-52533",
+        "en": "primary-teacher-3rd-6th-grade-teamteaching-7-10-lessons-schulen-sigriswil-merligen-52533",
+        "fr": "professeur-primaire-3e-6e-annee-enseignement-en-equipe-7-10-lecons-schulen-sigriswil-merligen-52533"
       },
       "slugDisambiguator": "52533",
       "company": "Schulen Sigriswil",
@@ -154,7 +159,18 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T22:33:21.301Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:33:21.301Z"
+      "firstSeenAt": "2026-12-23T22:33:21.301Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "primarlehrperson-3-6-klasse-teamteaching-7-10-lektionen-schulen-sigriswil-merligen-52533"
+        ],
+        "en": [
+          "primarlehrperson-3-6-klasse-teamteaching-7-10-lektionen-schulen-sigriswil-merligen-52533"
+        ],
+        "fr": [
+          "primarlehrperson-3-6-klasse-teamteaching-7-10-lektionen-schulen-sigriswil-merligen-52533"
+        ]
+      }
     },
     {
       "id": "ksml-21e9755ac110",
@@ -162,8 +178,8 @@
       "slugByLocale": {
         "de": "mr-lehrperson-zyklus-3-13-lektionen-if-und-eu-plus-bis-zu-8-lektionen-stellvertretung-52532",
         "it": "mr-lehrperson-zyklus-3-13-lektionen-if-e-eu-plus-bis-zu-8-lektionen-stellvertretung-schulen-sigriswil",
-        "en": "mr-lehrperson-zyklus-3-13-lektionen-if-und-eu-plus-bis-zu-8-lektionen-stellvertretung-52532",
-        "fr": "mr-lehrperson-zyklus-3-13-lektionen-if-und-eu-plus-bis-zu-8-lektionen-stellvertretung-52532"
+        "en": "mr-teacher-cycle-3-13-lessons-if-and-eu-plus-up-to-8-lessons-deputy-schulen-sigriswil-sigriswil-52532",
+        "fr": "mr-enseignant-cycle-3-13-lecons-fi-et-ue-plus-jusqu-a-8-lecons-adjoint-schulen-sigriswil-sigriswil-52532"
       },
       "slugDisambiguator": "52532",
       "company": "Schulen Sigriswil",
@@ -210,9 +226,14 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "mr-lehrperson-zyklus-3-13-lektionen-if-und-eu-plus-bis-zu-8-lektionen-stellvertretung-52532"
+        ],
+        "en": [
+          "mr-lehrperson-zyklus-3-13-lektionen-if-und-eu-plus-bis-zu-8-lektionen-stellvertretung-52532"
+        ],
+        "fr": [
           "mr-lehrperson-zyklus-3-13-lektionen-if-und-eu-plus-bis-zu-8-lektionen-stellvertretung-52532"
         ]
       },
@@ -239,12 +260,12 @@
     },
     {
       "id": "ksml-21f869e25e9d",
-      "slug": "heilpadagogin-heilpadagoge-10-12-lektionen-schule-uetendorf-schulhaus-riedern-2-uetendorf-52531",
+      "slug": "insegnante-di-guarigione-insegnante-di-guarigione-10-12-lezioni-schule-uetendorf-schulhaus-riedern-2-uetendorf-52531",
       "slugByLocale": {
         "de": "heilpadagogin-heilpadagoge-10-12-lektionen-schule-uetendorf-schulhaus-riedern-2-uetendorf-52531",
-        "it": "heilpadagogin-heilpadagoge-10-12-lektionen-schule-uetendorf-schulhaus-riedern-2-uetendorf-52531",
-        "en": "heilpadagogin-heilpadagoge-10-12-lektionen-schule-uetendorf-schulhaus-riedern-2-uetendorf-52531",
-        "fr": "heilpadagogin-heilpadagoge-10-12-lektionen-schule-uetendorf-schulhaus-riedern-2-uetendorf-52531"
+        "it": "insegnante-di-guarigione-insegnante-di-guarigione-10-12-lezioni-schule-uetendorf-schulhaus-riedern-2-uetendorf-52531",
+        "en": "healing-teacher-healing-teacher-10-12-lessons-schule-uetendorf-schulhaus-riedern-2-uetendorf-52531",
+        "fr": "professeur-de-guerison-professeur-de-guerison-10-12-lecons-schule-uetendorf-schulhaus-riedern-2-uetendorf-52531"
       },
       "slugDisambiguator": "52531",
       "company": "Schule Uetendorf, Schulhaus Riedern 2",
@@ -307,16 +328,27 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T22:33:19.303Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:33:19.303Z"
+      "firstSeenAt": "2026-12-23T22:33:19.303Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "heilpadagogin-heilpadagoge-10-12-lektionen-schule-uetendorf-schulhaus-riedern-2-uetendorf-52531"
+        ],
+        "en": [
+          "heilpadagogin-heilpadagoge-10-12-lektionen-schule-uetendorf-schulhaus-riedern-2-uetendorf-52531"
+        ],
+        "fr": [
+          "heilpadagogin-heilpadagoge-10-12-lektionen-schule-uetendorf-schulhaus-riedern-2-uetendorf-52531"
+        ]
+      }
     },
     {
       "id": "ksml-e73fc1beeaac",
-      "slug": "logopadie-4-6-lektionen-schule-gotthelf-thun-52530",
+      "slug": "logopedia-4-6-lezioni-schule-gotthelf-thun-52530",
       "slugByLocale": {
         "de": "logopadie-4-6-lektionen-schule-gotthelf-thun-52530",
-        "it": "logopadie-4-6-lektionen-schule-gotthelf-thun-52530",
-        "en": "logopadie-4-6-lektionen-schule-gotthelf-thun-52530",
-        "fr": "logopadie-4-6-lektionen-schule-gotthelf-thun-52530"
+        "it": "logopedia-4-6-lezioni-schule-gotthelf-thun-52530",
+        "en": "speech-therapy-4-6-lessons-schule-gotthelf-thun-52530",
+        "fr": "4-6-lecons-de-orthophonie-schule-gotthelf-thun-52530"
       },
       "slugDisambiguator": "52530",
       "company": "Schule Gotthelf",
@@ -363,7 +395,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 59000,
       "salaryMax": 108500,
       "salarySource": "estimated",
@@ -380,16 +411,27 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-23T22:33:18.255Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:33:18.255Z"
+      "firstSeenAt": "2026-12-23T22:33:18.255Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "logopadie-4-6-lektionen-schule-gotthelf-thun-52530"
+        ],
+        "en": [
+          "logopadie-4-6-lektionen-schule-gotthelf-thun-52530"
+        ],
+        "fr": [
+          "logopadie-4-6-lektionen-schule-gotthelf-thun-52530"
+        ]
+      }
     },
     {
       "id": "ksml-5bd0abab3980",
-      "slug": "heilpadagog-in-mit-der-kraft-der-vielfalt-zukunft-gestalten-schule-gotthelf-thun-52529",
+      "slug": "educatore-educatrice-curativo-educativo-a-plasmare-il-futuro-con-la-forza-della-diversita-schule-gotthelf-thun-52529",
       "slugByLocale": {
         "de": "heilpadagog-in-mit-der-kraft-der-vielfalt-zukunft-gestalten-schule-gotthelf-thun-52529",
-        "it": "heilpadagog-in-mit-der-kraft-der-vielfalt-zukunft-gestalten-schule-gotthelf-thun-52529",
-        "en": "heilpadagog-in-mit-der-kraft-der-vielfalt-zukunft-gestalten-schule-gotthelf-thun-52529",
-        "fr": "heilpadagog-in-mit-der-kraft-der-vielfalt-zukunft-gestalten-schule-gotthelf-thun-52529"
+        "it": "educatore-educatrice-curativo-educativo-a-plasmare-il-futuro-con-la-forza-della-diversita-schule-gotthelf-thun-52529",
+        "en": "curative-educator-shaping-the-future-with-the-power-of-diversity-schule-gotthelf-thun-52529",
+        "fr": "educateur-rice-specialise-e-faconner-l-avenir-grace-a-la-force-de-la-diversite-schule-gotthelf-thun-52529"
       },
       "slugDisambiguator": "52529",
       "company": "Schule Gotthelf",
@@ -436,19 +478,21 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
-          "heilpadagog-in-mit-der-kraft-der-vielfalt-zukunft-gestalten-schule-gotthelf-thun-52528"
+          "heilpadagog-in-mit-der-kraft-der-vielfalt-zukunft-gestalten-schule-gotthelf-thun-52528",
+          "heilpadagog-in-mit-der-kraft-der-vielfalt-zukunft-gestalten-schule-gotthelf-thun-52529"
         ],
         "en": [
-          "heilpadagog-in-mit-der-kraft-der-vielfalt-zukunft-gestalten-schule-gotthelf-thun-52528"
+          "heilpadagog-in-mit-der-kraft-der-vielfalt-zukunft-gestalten-schule-gotthelf-thun-52528",
+          "heilpadagog-in-mit-der-kraft-der-vielfalt-zukunft-gestalten-schule-gotthelf-thun-52529"
         ],
         "de": [
           "heilpadagog-in-mit-der-kraft-der-vielfalt-zukunft-gestalten-schule-gotthelf-thun-52528"
         ],
         "fr": [
-          "heilpadagog-in-mit-der-kraft-der-vielfalt-zukunft-gestalten-schule-gotthelf-thun-52528"
+          "heilpadagog-in-mit-der-kraft-der-vielfalt-zukunft-gestalten-schule-gotthelf-thun-52528",
+          "heilpadagog-in-mit-der-kraft-der-vielfalt-zukunft-gestalten-schule-gotthelf-thun-52529"
         ]
       },
       "previousSlugs": [
@@ -474,12 +518,12 @@
     },
     {
       "id": "ksml-8b696b015919",
-      "slug": "fachlehrperson-zyklus-3-mit-13-19-unterrichtslektionen-sprachen-nt-schulzentrum-52527",
+      "slug": "insegnante-di-materia-del-ciclo-3-con-13-19-lezioni-lingue-scienze-naturali-schulzentrum-schlossmatt-munsingen-52527",
       "slugByLocale": {
         "de": "fachlehrperson-zyklus-3-mit-13-19-unterrichtslektionen-sprachen-nt-schulzentrum-52527",
-        "it": "fachlehrperson-zyklus-3-mit-13-19-unterrichtslektionen-sprachen-nt-schulzentrum-52527",
-        "en": "fachlehrperson-zyklus-3-mit-13-19-unterrichtslektionen-sprachen-nt-schulzentrum-52527",
-        "fr": "fachlehrperson-zyklus-3-mit-13-19-unterrichtslektionen-sprachen-nt-schulzentrum-52527"
+        "it": "insegnante-di-materia-del-ciclo-3-con-13-19-lezioni-lingue-scienze-naturali-schulzentrum-schlossmatt-munsingen-52527",
+        "en": "specialist-teacher-cycle-3-with-13-19-lessons-languages-nt-schulzentrum-schlossmatt-munsingen-52527",
+        "fr": "enseignant-specialise-cycle-3-avec-13-19-lecons-langues-nt-schulzentrum-schlossmatt-munsingen-52527"
       },
       "slugDisambiguator": "52527",
       "company": "Schulzentrum Schlossmatt",
@@ -526,7 +570,6 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "salaryMin": 59000,
       "salaryMax": 108500,
       "salarySource": "estimated",
@@ -543,7 +586,18 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T22:33:15.258Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:33:15.258Z"
+      "firstSeenAt": "2026-12-23T22:33:15.258Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachlehrperson-zyklus-3-mit-13-19-unterrichtslektionen-sprachen-nt-schulzentrum-52527"
+        ],
+        "en": [
+          "fachlehrperson-zyklus-3-mit-13-19-unterrichtslektionen-sprachen-nt-schulzentrum-52527"
+        ],
+        "fr": [
+          "fachlehrperson-zyklus-3-mit-13-19-unterrichtslektionen-sprachen-nt-schulzentrum-52527"
+        ]
+      }
     },
     {
       "id": "ksml-e01153dd9c90",
@@ -551,8 +605,8 @@
       "slugByLocale": {
         "de": "logopade-padin-25-28-lektionen-oder-auf-wunsch-auch-ein-kleineres-pensum-auch-52526",
         "it": "logopade-padin-25-28-lektionen-o-auf-wunsch-auch-ein-kleineres-pensum-auch-doppelbewerbungen-moglich-schulen-ruegsau-ruegsauschachen",
-        "en": "logopade-padin-25-28-lektionen-oder-auf-wunsch-auch-ein-kleineres-pensum-auch-52526",
-        "fr": "logopade-padin-25-28-lektionen-oder-auf-wunsch-auch-ein-kleineres-pensum-auch-52526"
+        "en": "speech-pediatrician-25-28-lessons-or-on-request-also-a-smaller-amount-also-double-applications-possible-schulen-52526",
+        "fr": "le-pediatre-de-la-parole-25-28-lecons-ou-aussi-sur-demande-une-plus-petite-quantite-egalement-double-demande-52526"
       },
       "slugDisambiguator": "52526",
       "company": "Schulen Rüegsau",
@@ -599,9 +653,14 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "logopade-padin-25-28-lektionen-oder-auf-wunsch-auch-ein-kleineres-pensum-auch-52526"
+        ],
+        "en": [
+          "logopade-padin-25-28-lektionen-oder-auf-wunsch-auch-ein-kleineres-pensum-auch-52526"
+        ],
+        "fr": [
           "logopade-padin-25-28-lektionen-oder-auf-wunsch-auch-ein-kleineres-pensum-auch-52526"
         ]
       },
@@ -1311,8 +1370,8 @@
       "slugByLocale": {
         "de": "stv-co-klassenlehrperson-fur-eine-basisstufe-14-20l-schule-liebefeld-hessgut-liebefeld-52509",
         "it": "stv-co-klassenlehrperson-per-eine-basisstufe-14-20l-schule-liebefeld-hessgut-liebefeld",
-        "en": "stv-co-klassenlehrperson-fur-eine-basisstufe-14-20l-schule-liebefeld-hessgut-liebefeld-52509",
-        "fr": "stv-co-klassenlehrperson-fur-eine-basisstufe-14-20l-schule-liebefeld-hessgut-liebefeld-52509"
+        "en": "deputy-co-form-teacher-for-a-foundation-stage-class-of-14-20-pupils-schule-liebefeld-hessgut-liebefeld-52509",
+        "fr": "enseignant-e-co-titulaire-suppleant-e-pour-un-cycle-fondamental-de-14-a-20-eleves-schule-liebefeld-hessgut-52509"
       },
       "slugDisambiguator": "52509",
       "company": "Schule Liebefeld Hessgut",
@@ -1359,9 +1418,14 @@
       "requirementsByLocale": {
         "de": []
       },
-      "needsRetranslation": true,
       "previousSlugsByLocale": {
         "it": [
+          "stv-co-klassenlehrperson-fur-eine-basisstufe-14-20l-schule-liebefeld-hessgut-liebefeld-52509"
+        ],
+        "en": [
+          "stv-co-klassenlehrperson-fur-eine-basisstufe-14-20l-schule-liebefeld-hessgut-liebefeld-52509"
+        ],
+        "fr": [
           "stv-co-klassenlehrperson-fur-eine-basisstufe-14-20l-schule-liebefeld-hessgut-liebefeld-52509"
         ]
       },

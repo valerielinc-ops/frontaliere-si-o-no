@@ -36,7 +36,7 @@ const translations: Record<string, string> = {
  'payslip.netAnnual': 'Netto Annuo',
  'payslip.disclaimer': 'Simulazione indicativa: imposta alla fonte con la tariffa ticinese {year}, contributi svizzeri {parametersYear}. Le trattenute effettive possono variare in base al datore di lavoro e alla cassa pensione.',
  'payslip.dataPrivacy': 'I dati inseriti restano nel tuo browser. Nessun dato viene inviato a server esterni.',
- 'payslip.anniFiglio': 'Assegni familiari non inclusi (variano per cantone: ~200-300 CHF/mese per figlio)',
+ 'payslip.anniFiglio': 'Assegni familiari non inclusi (variano per cantone: almeno 215 CHF al mese per figlio, 268 se in formazione)',
  'payslip.exportPdf': 'Esporta PDF',
  'payslip.lppAgeRates': 'Aliquota LPP per fascia d\'età: 25-34 (3.5%), 35-44 (5%), 45-54 (7.5%), 55-65 (9%)',
  'payslip.howto.title': 'Come simulare la busta paga del nuovo frontaliere',

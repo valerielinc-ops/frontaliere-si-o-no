@@ -2453,7 +2453,7 @@ const frCore: Record<string, string> = {
  'bonus.types.signing': 'Prime d\'embauche',
  'bonus.typesDesc.signing': 'Bonus unique versé à la signature du contrat de travail.',
  'bonus.types.childAllowance': 'Allocations familiales',
- 'bonus.typesDesc.childAllowance': 'Allocations pour enfants (CHF 200-300/mois) et de formation (CHF 250-350/mois).',
+ 'bonus.typesDesc.childAllowance': 'Allocations pour enfants (au moins CHF 215 par mois) et de formation (au moins CHF 268 par mois). Le Tessin verse le minimum, plusieurs cantons versent plus.',
  'bonus.types.mealVouchers': 'Bons repas',
  'bonus.typesDesc.mealVouchers': 'Compensation en nature exonérée jusqu\'à CHF 180/mois en Suisse.',
  'bonus.types.transport': 'Indemnité de transport',

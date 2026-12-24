@@ -6,12 +6,12 @@
     {
       "id": "stadt-schaffhausen-4896",
       "externalId": "4896",
-      "slug": "einsatzleitung-nachbarschaftshilfe-freiwilligenarbeit-100-stadt-schaffhausen-schaffhausen-4088e5c7",
+      "slug": "comando-operativo-di-assistenza-di-vicinato-volunteering-100-stadt-schaffhausen-schaffhausen-4088e5c7",
       "slugByLocale": {
         "de": "einsatzleitung-nachbarschaftshilfe-freiwilligenarbeit-100-stadt-schaffhausen-schaffhausen-4088e5c7",
-        "it": "einsatzleitung-nachbarschaftshilfe-freiwilligenarbeit-100-stadt-schaffhausen-schaffhausen-4088e5c7",
-        "en": "einsatzleitung-nachbarschaftshilfe-freiwilligenarbeit-100-stadt-schaffhausen-schaffhausen-4088e5c7",
-        "fr": "einsatzleitung-nachbarschaftshilfe-freiwilligenarbeit-100-stadt-schaffhausen-schaffhausen-4088e5c7"
+        "it": "comando-operativo-di-assistenza-di-vicinato-volunteering-100-stadt-schaffhausen-schaffhausen-4088e5c7",
+        "en": "neighbourhood-assistance-operation-command-volunteering-100-stadt-schaffhausen-schaffhausen-4088e5c7",
+        "fr": "commandement-de-l-operation-d-assistance-au-voisinage-volontariat-100-stadt-schaffhausen-schaffhausen-4088e5c7"
       },
       "slugDisambiguator": "4088e5c7",
       "company": "Stadt Schaffhausen",
@@ -77,17 +77,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-22T22:49:40.945Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:49:40.945Z"
+      "firstSeenAt": "2026-12-23T22:49:40.945Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "einsatzleitung-nachbarschaftshilfe-freiwilligenarbeit-100-stadt-schaffhausen-schaffhausen-4088e5c7"
+        ],
+        "en": [
+          "einsatzleitung-nachbarschaftshilfe-freiwilligenarbeit-100-stadt-schaffhausen-schaffhausen-4088e5c7"
+        ],
+        "fr": [
+          "einsatzleitung-nachbarschaftshilfe-freiwilligenarbeit-100-stadt-schaffhausen-schaffhausen-4088e5c7"
+        ]
+      }
     },
     {
       "id": "stadt-schaffhausen-4583",
       "externalId": "4583",
-      "slug": "zuruck-in-den-pflegeberuf-wir-unterstutzen-dich-dabei-stadt-schaffhausen-schaffhausen-fa853e50",
+      "slug": "torniamo-alla-professione-di-infermiera-ti-sosteniamo-in-questo-stadt-schaffhausen-schaffhausen-fa853e50",
       "slugByLocale": {
         "de": "zuruck-in-den-pflegeberuf-wir-unterstutzen-dich-dabei-stadt-schaffhausen-schaffhausen-fa853e50",
-        "it": "zuruck-in-den-pflegeberuf-wir-unterstutzen-dich-dabei-stadt-schaffhausen-schaffhausen-fa853e50",
-        "en": "zuruck-in-den-pflegeberuf-wir-unterstutzen-dich-dabei-stadt-schaffhausen-schaffhausen-fa853e50",
-        "fr": "zuruck-in-den-pflegeberuf-wir-unterstutzen-dich-dabei-stadt-schaffhausen-schaffhausen-fa853e50"
+        "it": "torniamo-alla-professione-di-infermiera-ti-sosteniamo-in-questo-stadt-schaffhausen-schaffhausen-fa853e50",
+        "en": "back-to-the-nursing-profession-we-support-you-in-this-stadt-schaffhausen-schaffhausen-fa853e50",
+        "fr": "retour-a-la-profession-d-infirmiere-nous-vous-soutenons-dans-cette-demarche-stadt-schaffhausen-schaffhausen-fa853e50"
       },
       "slugDisambiguator": "fa853e50",
       "company": "Stadt Schaffhausen",
@@ -153,17 +164,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-01-22T22:49:39.434Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:49:39.434Z"
+      "firstSeenAt": "2026-12-23T22:49:39.434Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "zuruck-in-den-pflegeberuf-wir-unterstutzen-dich-dabei-stadt-schaffhausen-schaffhausen-fa853e50"
+        ],
+        "en": [
+          "zuruck-in-den-pflegeberuf-wir-unterstutzen-dich-dabei-stadt-schaffhausen-schaffhausen-fa853e50"
+        ],
+        "fr": [
+          "zuruck-in-den-pflegeberuf-wir-unterstutzen-dich-dabei-stadt-schaffhausen-schaffhausen-fa853e50"
+        ]
+      }
     },
     {
       "id": "stadt-schaffhausen-5185",
       "externalId": "5185",
-      "slug": "landschaftsarchitektin-landschaftsarchitekt-stadt-schaffhausen-schaffhausen-3fefce23",
+      "slug": "architettura-del-paesaggio-stadt-schaffhausen-schaffhausen-3fefce23",
       "slugByLocale": {
         "de": "landschaftsarchitektin-landschaftsarchitekt-stadt-schaffhausen-schaffhausen-3fefce23",
-        "it": "landschaftsarchitektin-landschaftsarchitekt-stadt-schaffhausen-schaffhausen-3fefce23",
-        "en": "landschaftsarchitektin-landschaftsarchitekt-stadt-schaffhausen-schaffhausen-3fefce23",
-        "fr": "landschaftsarchitektin-landschaftsarchitekt-stadt-schaffhausen-schaffhausen-3fefce23"
+        "it": "architettura-del-paesaggio-stadt-schaffhausen-schaffhausen-3fefce23",
+        "en": "landscape-architect-stadt-schaffhausen-schaffhausen-3fefce23",
+        "fr": "architecte-paysagiste-stadt-schaffhausen-schaffhausen-3fefce23"
       },
       "slugDisambiguator": "3fefce23",
       "company": "Stadt Schaffhausen",
@@ -229,17 +251,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-22T22:49:37.940Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:49:37.940Z"
+      "firstSeenAt": "2026-12-23T22:49:37.940Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "landschaftsarchitektin-landschaftsarchitekt-stadt-schaffhausen-schaffhausen-3fefce23"
+        ],
+        "en": [
+          "landschaftsarchitektin-landschaftsarchitekt-stadt-schaffhausen-schaffhausen-3fefce23"
+        ],
+        "fr": [
+          "landschaftsarchitektin-landschaftsarchitekt-stadt-schaffhausen-schaffhausen-3fefce23"
+        ]
+      }
     },
     {
       "id": "stadt-schaffhausen-5202",
       "externalId": "5202",
-      "slug": "abteilungsleitung-bauprojektmanagement-100-stadt-schaffhausen-schaffhausen-3b5a9663",
+      "slug": "capo-dipartimento-costruzione-project-management-100-sh-power-schaffhausen-3b5a9663",
       "slugByLocale": {
         "de": "abteilungsleitung-bauprojektmanagement-100-stadt-schaffhausen-schaffhausen-3b5a9663",
-        "it": "abteilungsleitung-bauprojektmanagement-100-stadt-schaffhausen-schaffhausen-3b5a9663",
-        "en": "abteilungsleitung-bauprojektmanagement-100-stadt-schaffhausen-schaffhausen-3b5a9663",
-        "fr": "abteilungsleitung-bauprojektmanagement-100-stadt-schaffhausen-schaffhausen-3b5a9663"
+        "it": "capo-dipartimento-costruzione-project-management-100-sh-power-schaffhausen-3b5a9663",
+        "en": "head-of-department-construction-project-management-100-sh-power-schaffhausen-3b5a9663",
+        "fr": "chef-du-departement-gestion-des-projets-de-construction-100-sh-power-schaffhausen-3b5a9663"
       },
       "slugDisambiguator": "3b5a9663",
       "company": "SH POWER",
@@ -305,17 +338,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T22:49:36.780Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:49:36.780Z"
+      "firstSeenAt": "2026-12-23T22:49:36.780Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "abteilungsleitung-bauprojektmanagement-100-stadt-schaffhausen-schaffhausen-3b5a9663"
+        ],
+        "en": [
+          "abteilungsleitung-bauprojektmanagement-100-stadt-schaffhausen-schaffhausen-3b5a9663"
+        ],
+        "fr": [
+          "abteilungsleitung-bauprojektmanagement-100-stadt-schaffhausen-schaffhausen-3b5a9663"
+        ]
+      }
     },
     {
       "id": "stadt-schaffhausen-5219",
       "externalId": "5219",
-      "slug": "leitung-alterszentrum-kirchhofplatz-stadt-schaffhausen-schaffhausen-529cc12d",
+      "slug": "capo-del-centro-storico-kirchhofplatz-stadt-schaffhausen-schaffhausen-529cc12d",
       "slugByLocale": {
         "de": "leitung-alterszentrum-kirchhofplatz-stadt-schaffhausen-schaffhausen-529cc12d",
-        "it": "leitung-alterszentrum-kirchhofplatz-stadt-schaffhausen-schaffhausen-529cc12d",
-        "en": "leitung-alterszentrum-kirchhofplatz-stadt-schaffhausen-schaffhausen-529cc12d",
-        "fr": "leitung-alterszentrum-kirchhofplatz-stadt-schaffhausen-schaffhausen-529cc12d"
+        "it": "capo-del-centro-storico-kirchhofplatz-stadt-schaffhausen-schaffhausen-529cc12d",
+        "en": "head-of-the-old-centre-kirchhofplatz-stadt-schaffhausen-schaffhausen-529cc12d",
+        "fr": "chef-de-l-ancien-centre-kirchhofplatz-stadt-schaffhausen-schaffhausen-529cc12d"
       },
       "slugDisambiguator": "529cc12d",
       "company": "Stadt Schaffhausen",
@@ -382,17 +426,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-22T22:49:36.433Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:49:36.433Z"
+      "firstSeenAt": "2026-12-23T22:49:36.433Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitung-alterszentrum-kirchhofplatz-stadt-schaffhausen-schaffhausen-529cc12d"
+        ],
+        "en": [
+          "leitung-alterszentrum-kirchhofplatz-stadt-schaffhausen-schaffhausen-529cc12d"
+        ],
+        "fr": [
+          "leitung-alterszentrum-kirchhofplatz-stadt-schaffhausen-schaffhausen-529cc12d"
+        ]
+      }
     },
     {
       "id": "stadt-schaffhausen-5107",
       "externalId": "5107",
-      "slug": "vorlehrstelle-betreuung-alter-im-alterszentrum-breite-stadt-schaffhausen-schaffhausen-2e4445a1",
+      "slug": "pre-apprendistato-cura-eta-presso-il-centro-eta-breite-stadt-schaffhausen-schaffhausen-2e4445a1",
       "slugByLocale": {
         "de": "vorlehrstelle-betreuung-alter-im-alterszentrum-breite-stadt-schaffhausen-schaffhausen-2e4445a1",
-        "it": "vorlehrstelle-betreuung-alter-im-alterszentrum-breite-stadt-schaffhausen-schaffhausen-2e4445a1",
-        "en": "vorlehrstelle-betreuung-alter-im-alterszentrum-breite-stadt-schaffhausen-schaffhausen-2e4445a1",
-        "fr": "vorlehrstelle-betreuung-alter-im-alterszentrum-breite-stadt-schaffhausen-schaffhausen-2e4445a1"
+        "it": "pre-apprendistato-cura-eta-presso-il-centro-eta-breite-stadt-schaffhausen-schaffhausen-2e4445a1",
+        "en": "pre-apprenticeship-care-age-at-the-age-centre-breite-stadt-schaffhausen-schaffhausen-2e4445a1",
+        "fr": "soins-preapprentissage-age-au-centre-d-age-breite-stadt-schaffhausen-schaffhausen-2e4445a1"
       },
       "slugDisambiguator": "2e4445a1",
       "company": "Stadt Schaffhausen",
@@ -458,17 +513,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-22T22:49:34.933Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:49:34.933Z"
+      "firstSeenAt": "2026-12-23T22:49:34.933Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "vorlehrstelle-betreuung-alter-im-alterszentrum-breite-stadt-schaffhausen-schaffhausen-2e4445a1"
+        ],
+        "en": [
+          "vorlehrstelle-betreuung-alter-im-alterszentrum-breite-stadt-schaffhausen-schaffhausen-2e4445a1"
+        ],
+        "fr": [
+          "vorlehrstelle-betreuung-alter-im-alterszentrum-breite-stadt-schaffhausen-schaffhausen-2e4445a1"
+        ]
+      }
     },
     {
       "id": "stadt-schaffhausen-5126",
       "externalId": "5126",
-      "slug": "lernende-lernender-restaurationsangestellte-restaurationsangestellter-eba-im-alterszentrum-b1271384",
+      "slug": "apprendista-apprendista-dipendente-di-ristoro-dipendente-di-ristorante-eba-presso-il-centro-anziani-breite-b1271384",
       "slugByLocale": {
         "de": "lernende-lernender-restaurationsangestellte-restaurationsangestellter-eba-im-alterszentrum-b1271384",
-        "it": "lernende-lernender-restaurationsangestellte-restaurationsangestellter-eba-im-alterszentrum-b1271384",
-        "en": "lernende-lernender-restaurationsangestellte-restaurationsangestellter-eba-im-alterszentrum-b1271384",
-        "fr": "lernende-lernender-restaurationsangestellte-restaurationsangestellter-eba-im-alterszentrum-b1271384"
+        "it": "apprendista-apprendista-dipendente-di-ristoro-dipendente-di-ristorante-eba-presso-il-centro-anziani-breite-b1271384",
+        "en": "apprentice-apprentice-restaurant-employee-restaurant-employee-eba-at-the-elderly-center-breite-stadt-b1271384",
+        "fr": "apprenti-employe-de-restaurant-employe-de-restaurant-eba-au-centre-pour-personnes-agees-breite-stadt-b1271384"
       },
       "slugDisambiguator": "b1271384",
       "company": "Stadt Schaffhausen",
@@ -491,7 +557,6 @@
         "en": "You go into guest care and enjoy the service work in the guest room and behind the scenes? Direct contact with our residents and guests gives you pleasure and you like to take care of their well-being? You attach importance to competent advice and are happy to provide information about our food and drink offer. Do you invite our guests to stay with your friendly manner? Then you are one of the business cards of our restaurants in the Alterszentrum Breite.\n\nEntry Date: 1 August 2027\n\nYou want to...\n\n• creative work and enjoy advising and serving guests and residents.\n\n• Working with professionals who will be happy to pass on their knowledge and experience to you.\n\n• independent work as well as close cooperation in the team.\n\n• Assistance by a committed and competent team.\n This is what we need from you:\n\n• Letter of application\n\n• CVC\n\n• All existing certificate copies from upper school\n\n• Test gauge assessments (if available)\n\n• Interlocking test\n\nYou bring the following:\n\n• Completed real or secondary school\n\n• Good oral and written knowledge of German\n\n• Positive working attitude and an appreciative basic attitude in dealing with our guests and residents\n\n• Sense of order, cleanliness and hygiene\n\n• Readiness for irregular working hours and assignments on weekends and public holidays\n\n• High social competence and pleasure in learning self-employment",
         "fr": "Vous entrez dans les soins des clients et appréciez le travail de service dans la chambre d'amis et dans les coulisses ? Le contact direct avec nos résidents et clients vous donne plaisir et vous aimez prendre soin de leur bien-être? Vous attachez de l'importance à des conseils compétents et êtes heureux de fournir des informations sur notre offre de nourriture et de boissons. Invitez-vous nos invités à rester avec votre gentillesse? Ensuite, vous êtes l'une des cartes de visite de nos restaurants dans l'Alterszentrum Breite.\n\nDate d'entrée : 1er août 2027\n\nTu veux...\n\n• travail créatif et profiter conseiller et servir les clients et les résidents.\n\n• Travailler avec des professionnels qui seront heureux de vous transmettre leurs connaissances et leur expérience.\n\n• travail indépendant et coopération étroite au sein de l'équipe.\n\n• Assistance d'une équipe engagée et compétente.\n C'est ce que nous avons besoin de vous :\n\n• Lettre de demande\n\n• CVC\n\n• Toutes les copies de certificat existantes de l'école supérieure\n\n• Évaluation du gabarit d'essai (si disponible)\n\n• Essai de verrouillage\n\nVous apportez ce qui suit :\n\n• École réelle ou secondaire achevée\n\n• Bonne connaissance orale et écrite de l'allemand\n\n• Une attitude de travail positive et une attitude de base reconnaissante envers nos clients et nos résidents\n\n• Sens de l'ordre, propreté et hygiène\n\n• Préparation aux horaires de travail irréguliers et aux affectations le week-end et les jours fériés\n\n• Haute compétence sociale et plaisir à apprendre le travail indépendant"
       },
-      "needsRetranslation": true,
       "url": "https://jobs.stadt-schaffhausen.ch/jobs/lernende-lernender-restaurationsangestellte-restaurationsangestellter-eba-im-alterszentrum-breite-5126/",
       "applyUrl": "https://jobs.stadt-schaffhausen.ch/jobs/lernende-lernender-restaurationsangestellte-restaurationsangestellter-eba-im-alterszentrum-breite-5126/",
       "location": "Schaffhausen",
@@ -535,17 +600,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-22T22:49:33.434Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:49:33.434Z"
+      "firstSeenAt": "2026-12-23T22:49:33.434Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "lernende-lernender-restaurationsangestellte-restaurationsangestellter-eba-im-alterszentrum-b1271384"
+        ],
+        "en": [
+          "lernende-lernender-restaurationsangestellte-restaurationsangestellter-eba-im-alterszentrum-b1271384"
+        ],
+        "fr": [
+          "lernende-lernender-restaurationsangestellte-restaurationsangestellter-eba-im-alterszentrum-b1271384"
+        ]
+      }
     },
     {
       "id": "stadt-schaffhausen-5226",
       "externalId": "5226",
-      "slug": "abteilungsleiter-in-netze-gas-e-wasser-sh-power-schaffhausen",
+      "slug": "responsabile-delle-reti-di-gas-e-acqua-sh-power-schaffhausen-1f74fe9e",
       "slugByLocale": {
         "de": "abteilungsleiter-in-netze-gas-und-wasser-stadt-schaffhausen-schaffhausen-1f74fe9e",
-        "it": "abteilungsleiter-in-netze-gas-e-wasser-sh-power-schaffhausen",
-        "en": "abteilungsleiter-in-netze-gas-und-wasser-stadt-schaffhausen-schaffhausen-1f74fe9e",
-        "fr": "abteilungsleiter-in-netze-gas-und-wasser-stadt-schaffhausen-schaffhausen-1f74fe9e"
+        "it": "responsabile-delle-reti-di-gas-e-acqua-sh-power-schaffhausen-1f74fe9e",
+        "en": "head-of-gas-and-water-networks-sh-power-schaffhausen-1f74fe9e",
+        "fr": "responsable-des-reseaux-de-gaz-et-d-eau-sh-power-schaffhausen-1f74fe9e"
       },
       "slugDisambiguator": "1f74fe9e",
       "company": "SH POWER",
@@ -568,7 +644,6 @@
         "en": "Head of Department for Gas and Water Networks (100%)\n\nYour tasks\n• You lead and develop the Gas/Water Networks department in personnel, organizational and professional terms.\n• You ensure the safe, reliable and economical operation and maintenance of our gas and water distribution networks.\n• You are responsible for the planning, coordination and implementation of network construction, renewal and maintenance projects.\n• You will continue to develop medium- and long-term network and infrastructure planning and optimize existing processes.\n• You coordinate cooperation with internal departments, external partners, communities and authorities.\n• You are responsible for the operational readiness in the event of an incident and crisis, promote a lively safety culture and take on the function as head of the piquet.\n\nYou bring that with you\n• Basic technical training with higher education (HF/FH) or a comparable qualification, ideally in civil engineering, network construction or supply engineering.\n• Several years of professional experience, preferably at least five years in gas and water network construction, personnel management and project management.\n• In-depth knowledge in civil engineering and pipeline construction as well as ideally the SVGW regulations; Business understanding is an advantage.\n• Leader with strong social skills, analytical thinking skills and communication and negotiation skills.",
         "fr": "Chef du département des réseaux de gaz et d'eau (100%)\n\nVos tâches\n• Vous dirigez et développez le service des réseaux gaz/eau en termes personnels, organisationnels et professionnels.\n• Vous assurez le fonctionnement et l'entretien sûrs, fiables et économiques de nos réseaux de distribution de gaz et d'eau.\n• Vous êtes responsable de la planification, de la coordination et de la mise en œuvre des projets de construction, de renouvellement et d'entretien du réseau.\n• Vous continuerez à développer des réseaux et des infrastructures à moyen et à long terme et à optimiser les processus existants.\n• Vous coordonnez la coopération avec les ministères internes, les partenaires externes, les collectivités et les autorités.\n• Vous êtes responsable de la préparation opérationnelle en cas d'incident et de crise, de promouvoir une culture de sécurité vivante et d'assumer la fonction de chef du piquet.\n\nApporte ça avec toi.\n• Formation technique de base avec enseignement supérieur (HF/FH) ou une qualification comparable, idéalement dans le génie civil, la construction de réseaux ou l'ingénierie d'approvisionnement.\n• Plusieurs années d'expérience professionnelle, de préférence au moins cinq ans dans la construction de réseaux de gaz et d'eau, la gestion du personnel et la gestion de projets.\n• Connaissance approfondie du génie civil et de la construction de pipelines ainsi que, idéalement, des règlements SVGW; La compréhension des affaires est un avantage.\n• Leader possédant de solides compétences sociales, des compétences en pensée analytique et en communication et en négociation."
       },
-      "needsRetranslation": true,
       "url": "https://recruitingapp-2808.umantis.com/Vacancies/5226/Description/1?Reset=G&DesignID=10009&lang=ger",
       "applyUrl": "https://recruitingapp-2808.umantis.com/Vacancies/5226/Description/1?Reset=G&DesignID=10009&lang=ger",
       "location": "Schaffhausen",
@@ -597,10 +672,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "abteilungsleiter-in-netze-gas-und-wasser-stadt-schaffhausen-schaffhausen-1f74fe9e",
+          "abteilungsleiter-in-netze-gas-e-wasser-sh-power-schaffhausen"
+        ],
+        "en": [
+          "abteilungsleiter-in-netze-gas-e-wasser-sh-power-schaffhausen",
           "abteilungsleiter-in-netze-gas-und-wasser-stadt-schaffhausen-schaffhausen-1f74fe9e"
+        ],
+        "fr": [
+          "abteilungsleiter-in-netze-gas-e-wasser-sh-power-schaffhausen",
+          "abteilungsleiter-in-netze-gas-und-wasser-stadt-schaffhausen-schaffhausen-1f74fe9e"
+        ],
+        "de": [
+          "abteilungsleiter-in-netze-gas-e-wasser-sh-power-schaffhausen"
         ]
       },
       "previousSlugs": [
+        "abteilungsleiter-in-netze-gas-e-wasser-sh-power-schaffhausen",
         "abteilungsleiter-in-netze-gas-und-wasser-stadt-schaffhausen-schaffhausen-1f74fe9e"
       ],
       "salaryMin": 57500,
@@ -625,12 +713,12 @@
     {
       "id": "stadt-schaffhausen-5238",
       "externalId": "5238",
-      "slug": "dipl-pflegefachperson-hf-fh-stadt-schaffhausen-schaffhausen-5d908182",
+      "slug": "infermiera-hf-fh-stadt-schaffhausen-schaffhausen-5d908182",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-fh-stadt-schaffhausen-schaffhausen-5d908182",
-        "it": "dipl-pflegefachperson-hf-fh-stadt-schaffhausen-schaffhausen-5d908182",
-        "en": "dipl-pflegefachperson-hf-fh-stadt-schaffhausen-schaffhausen-5d908182",
-        "fr": "dipl-pflegefachperson-hf-fh-stadt-schaffhausen-schaffhausen-5d908182"
+        "it": "infermiera-hf-fh-stadt-schaffhausen-schaffhausen-5d908182",
+        "en": "dipl-nurse-hf-fh-stadt-schaffhausen-schaffhausen-5d908182",
+        "fr": "infirmiere-diplomee-hf-fh-stadt-schaffhausen-schaffhausen-5d908182"
       },
       "slugDisambiguator": "5d908182",
       "company": "Stadt Schaffhausen",
@@ -696,17 +784,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-07T22:49:31.936Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:49:31.936Z"
+      "firstSeenAt": "2026-12-23T22:49:31.936Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "dipl-pflegefachperson-hf-fh-stadt-schaffhausen-schaffhausen-5d908182"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-stadt-schaffhausen-schaffhausen-5d908182"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-fh-stadt-schaffhausen-schaffhausen-5d908182"
+        ]
+      }
     },
     {
       "id": "stadt-schaffhausen-5236",
       "externalId": "5236",
-      "slug": "fachbauleiter-in-gas-e-wasser-come-teamleiterin-teamleiter-sh-power-schaffhausen",
+      "slug": "responsabile-del-sito-di-gas-e-acqua-come-capo-squadra-sh-power-schaffhausen-a2d5e0c8",
       "slugByLocale": {
         "de": "fachbauleiter-in-gas-und-wasser-als-teamleiterin-teamleiter-stadt-schaffhausen-a2d5e0c8",
-        "it": "fachbauleiter-in-gas-e-wasser-come-teamleiterin-teamleiter-sh-power-schaffhausen",
-        "en": "fachbauleiter-in-gas-und-wasser-als-teamleiterin-teamleiter-stadt-schaffhausen-a2d5e0c8",
-        "fr": "fachbauleiter-in-gas-und-wasser-als-teamleiterin-teamleiter-stadt-schaffhausen-a2d5e0c8"
+        "it": "responsabile-del-sito-di-gas-e-acqua-come-capo-squadra-sh-power-schaffhausen-a2d5e0c8",
+        "en": "gas-and-water-site-manager-as-team-leader-sh-power-schaffhausen-a2d5e0c8",
+        "fr": "responsable-du-site-de-gaz-et-d-eau-en-tant-que-chef-d-equipe-sh-power-schaffhausen-a2d5e0c8"
       },
       "slugDisambiguator": "a2d5e0c8",
       "company": "SH POWER",
@@ -729,7 +828,6 @@
         "en": "Specialist construction manager/in gas and water as team leader/team leader (100%)\n\nYour tasks\n• Leading and organizing the assigned team\n• Compliance with occupational safety and health protection\n• Planning and coordination of daily work assignments and construction sites\n• Operational specialist construction management for new and conversion works and maintenance work in the gas and water network\n• Coordination of internal employees and external entrepreneurs\n• Disruption management and operational planning\n• Administrative tasks and material, equipment and vehicle management\n• Participation in the Pikettdienst on a regular basis with the other employees of the department\n• Readiness for education and training\n\nYour profile\n• Completed training as a pipe network fitter/FA\n• Several years of professional experience in the field of gas and water, ideally in a similar function\n• Experience in the management and coordination of employees\n• Independent, structured and reliable working method\n• Organizational skill and enjoyment of working together in a team\n• Good communication skills and safe appearance\n• Administrative knowledge and good IT user knowledge\n• Valid driving licence category B\n• Residence in the region (picquet service)",
         "fr": "Spécialiste de la construction, chef d ' équipe/chef d ' équipe (100 %)\n\nVos tâches\n• Diriger et organiser l'équipe assignée\n• Respect de la sécurité et de la santé au travail\n• Planification et coordination des travaux quotidiens et des chantiers\n• Gestion opérationnelle spécialisée de la construction pour les travaux de construction et de transformation et d'entretien dans le réseau gazier et eau\n• Coordination des employés internes et des entrepreneurs externes\n• Gestion des perturbations et planification opérationnelle\n• Tâches administratives et matériel, équipement et gestion des véhicules\n• Participation régulière au Pikettdienst avec les autres employés du ministère\n• Préparation à l'éducation et à la formation\n\nVotre profil\n• Formation terminée en tant qu'installateur de réseau de canalisations/FA\n• Plusieurs années d'expérience professionnelle dans le domaine du gaz et de l'eau, idéalement dans une fonction similaire\n• Expérience dans la gestion et la coordination des employés\n• Méthode de travail indépendante, structurée et fiable\n• Compétences organisationnelles et plaisir de travailler ensemble dans une équipe\n• Bonnes compétences en communication et apparence sûre\n• Connaissances administratives et bonne connaissance des utilisateurs de TI\n• Permis de conduire valide catégorie B\n• Résidence dans la région (service de picquet)"
       },
-      "needsRetranslation": true,
       "url": "https://recruitingapp-2808.umantis.com/Vacancies/5236/Description/1?Reset=G&DesignID=10009&lang=ger",
       "applyUrl": "https://recruitingapp-2808.umantis.com/Vacancies/5236/Description/1?Reset=G&DesignID=10009&lang=ger",
       "location": "Schaffhausen",
@@ -758,10 +856,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "fachbauleiter-in-gas-und-wasser-als-teamleiterin-teamleiter-stadt-schaffhausen-a2d5e0c8",
+          "fachbauleiter-in-gas-e-wasser-come-teamleiterin-teamleiter-sh-power-schaffhausen"
+        ],
+        "en": [
+          "fachbauleiter-in-gas-e-wasser-come-teamleiterin-teamleiter-sh-power-schaffhausen",
           "fachbauleiter-in-gas-und-wasser-als-teamleiterin-teamleiter-stadt-schaffhausen-a2d5e0c8"
+        ],
+        "fr": [
+          "fachbauleiter-in-gas-e-wasser-come-teamleiterin-teamleiter-sh-power-schaffhausen",
+          "fachbauleiter-in-gas-und-wasser-als-teamleiterin-teamleiter-stadt-schaffhausen-a2d5e0c8"
+        ],
+        "de": [
+          "fachbauleiter-in-gas-e-wasser-come-teamleiterin-teamleiter-sh-power-schaffhausen"
         ]
       },
       "previousSlugs": [
+        "fachbauleiter-in-gas-e-wasser-come-teamleiterin-teamleiter-sh-power-schaffhausen",
         "fachbauleiter-in-gas-und-wasser-als-teamleiterin-teamleiter-stadt-schaffhausen-a2d5e0c8"
       ],
       "salaryMin": 57500,
@@ -786,12 +897,12 @@
     {
       "id": "stadt-schaffhausen-5239",
       "externalId": "5239",
-      "slug": "fachfrau-fachmann-gesundheit-efz-pflege-betreuung-aktivierung-auf-unserer-kurzzeitstation-9f26ba11",
+      "slug": "specialista-sanitario-efz-cure-supporto-e-attivazione-nel-nostro-reparto-a-breve-termine-stadt-schaffhausen-9f26ba11",
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-efz-pflege-betreuung-aktivierung-auf-unserer-kurzzeitstation-9f26ba11",
-        "it": "fachfrau-fachmann-gesundheit-efz-pflege-betreuung-aktivierung-auf-unserer-kurzzeitstation-9f26ba11",
-        "en": "fachfrau-fachmann-gesundheit-efz-pflege-betreuung-aktivierung-auf-unserer-kurzzeitstation-9f26ba11",
-        "fr": "fachfrau-fachmann-gesundheit-efz-pflege-betreuung-aktivierung-auf-unserer-kurzzeitstation-9f26ba11"
+        "it": "specialista-sanitario-efz-cure-supporto-e-attivazione-nel-nostro-reparto-a-breve-termine-stadt-schaffhausen-9f26ba11",
+        "en": "health-efz-care-care-activation-on-our-short-term-station-stadt-schaffhausen-schaffhausen-9f26ba11",
+        "fr": "sante-efz-soins-soins-et-activation-sur-notre-station-de-courte-duree-stadt-schaffhausen-schaffhausen-9f26ba11"
       },
       "slugDisambiguator": "9f26ba11",
       "company": "Stadt Schaffhausen",
@@ -814,7 +925,6 @@
         "en": "Are you ready to help shape the future of Schaffhausen?\n\nThe Alterzentrum Emmersberg consists of the Künzle-Heim, the Haus Emmersberg and two other houses. These are located close to the center and are surrounded by a large park in the immediate vicinity of the Munot. For around 117 residents, the centre offers a warm home. We offer service apartments as well as nursing home groups.\n\nCare with heart – everyday life design with creative ideas!\n\nYou love the work in care, but also want to contribute your creative side? Do you enjoy not only nurturing people, but also making their everyday life varied and lively?\n\nThen you are exactly right with us!\n\nOn our short-term station with 12 beds we welcome day and holiday guests who are with us for a shorter or longer stay.\n\nIn this exciting job\n\n• You take over the individual care and care of our day and holiday guests.\n\n• carry out nursing and medical engineering activities within the scope of your competences.\n\n• Together with the team, you create a varied and lively everyday life.\n\n• You plan and accompany activation offers that are tailored to the needs and interests of our guests.\n\n• promote self-employment and strengthen the existing resources of our guests.\n\n• bring your own ideas and provide with small and large activities for beautiful moments.\n\nYou are successful here\n\n• with completed training as a health EFZ (FaGe) specialist.\n\n• If you enjoy the care, care and activation of older people.\n\n• through your creativity and desire to shape the everyday life of our guests.\n\n• thanks to your warm, open and sensitive personality.\n\n• with your independent and flexible working method and your team spirit.\n\n• because you value a varied work day.\n\n• if you already have experience or further education in the area of activation or are ready to complete an appropriate further education.",
         "fr": "Êtes-vous prêt à aider à façonner l'avenir de Schaffhausen?\n\nL'Alterzentrum Emmersberg se compose du Künzle-Heim, du Haus Emmersberg et de deux autres maisons. Ceux-ci sont situés à proximité du centre et sont entourés par un grand parc dans le voisinage immédiat du Munot. Pour environ 117 résidents, le centre offre une maison chaleureuse. Nous offrons des appartements de service ainsi que des groupes de maisons de soins infirmiers.\n\nSoin de cœur – conception de la vie quotidienne avec des idées créatives!\n\nVous aimez le travail dans les soins, mais voulez aussi contribuer à votre côté créatif? Vous aimez non seulement nourrir les gens, mais aussi rendre leur vie quotidienne variée et vivante?\n\nAlors tu as exactement raison avec nous !\n\nSur notre station de courte durée avec 12 lits, nous accueillons jour et vacances les clients qui sont avec nous pour un séjour plus court ou plus long.\n\nDans ce travail passionnant\n\n• Vous prenez en charge les soins individuels et les soins de nos hôtes de jour et de vacances.\n\n• Mener des activités de soins infirmiers et de génie médical dans le cadre de vos compétences.\n\n• Avec l'équipe, vous créez une vie quotidienne variée et animée.\n\n• Vous planifiez et accompagnez des offres d'activation adaptées aux besoins et aux intérêts de nos clients.\n\n• promouvoir le travail indépendant et renforcer les ressources existantes de nos clients.\n\n• apporter vos propres idées et fournir des petites et grandes activités pour de beaux moments.\n\nVous réussissez ici\n\n• avec une formation complète en tant que spécialiste EFZ (FaGe) de santé.\n\n• Si vous aimez les soins, les soins et l'activation des personnes âgées.\n\n• par votre créativité et votre désir de façonner la vie quotidienne de nos invités.\n\n• grâce à votre personnalité chaleureuse, ouverte et sensible.\n\n• avec votre méthode de travail indépendante et flexible et votre esprit d'équipe.\n\n• parce que vous appréciez une journée de travail variée.\n\n• si vous avez déjà une expérience ou une formation complémentaire dans le domaine de l'activation ou si vous êtes prêt à suivre une formation complémentaire appropriée."
       },
-      "needsRetranslation": true,
       "url": "https://jobs.stadt-schaffhausen.ch/jobs/fachfrau-fachmann-gesundheit-efz-pflege-betreuung-aktivierung-auf-unserer-kurzzeitstation-5239-alterszentrum-emmersberg/",
       "applyUrl": "https://jobs.stadt-schaffhausen.ch/jobs/fachfrau-fachmann-gesundheit-efz-pflege-betreuung-aktivierung-auf-unserer-kurzzeitstation-5239-alterszentrum-emmersberg/",
       "location": "Schaffhausen",
@@ -858,17 +968,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-08T22:49:30.434Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:49:30.434Z"
+      "firstSeenAt": "2026-12-23T22:49:30.434Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-gesundheit-efz-pflege-betreuung-aktivierung-auf-unserer-kurzzeitstation-9f26ba11"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-efz-pflege-betreuung-aktivierung-auf-unserer-kurzzeitstation-9f26ba11"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-efz-pflege-betreuung-aktivierung-auf-unserer-kurzzeitstation-9f26ba11"
+        ]
+      }
     },
     {
       "id": "stadt-schaffhausen-5140",
       "externalId": "5140",
-      "slug": "elektrikerin-elektriker-klaranlage-ara-roti-stadt-schaffhausen-neuhausen-23f82833",
+      "slug": "impianti-di-trattamento-acque-reflue-elettriche-elettrici-ara-roti-stadt-schaffhausen-neuhausen-23f82833",
       "slugByLocale": {
         "de": "elektrikerin-elektriker-klaranlage-ara-roti-stadt-schaffhausen-neuhausen-23f82833",
-        "it": "elektrikerin-elektriker-klaranlage-ara-roti-stadt-schaffhausen-neuhausen-23f82833",
-        "en": "elektrikerin-elektriker-klaranlage-ara-roti-stadt-schaffhausen-neuhausen-23f82833",
-        "fr": "elektrikerin-elektriker-klaranlage-ara-roti-stadt-schaffhausen-neuhausen-23f82833"
+        "it": "impianti-di-trattamento-acque-reflue-elettriche-elettrici-ara-roti-stadt-schaffhausen-neuhausen-23f82833",
+        "en": "electrician-electrician-wastewater-treatment-plant-ara-roti-stadt-schaffhausen-neuhausen-23f82833",
+        "fr": "electricien-electricien-station-de-traitement-des-eaux-usees-ara-roti-stadt-schaffhausen-neuhausen-23f82833"
       },
       "slugDisambiguator": "23f82833",
       "company": "Stadt Schaffhausen",
@@ -935,17 +1056,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-15T22:49:28.956Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:49:28.956Z"
+      "firstSeenAt": "2026-12-23T22:49:28.956Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "elektrikerin-elektriker-klaranlage-ara-roti-stadt-schaffhausen-neuhausen-23f82833"
+        ],
+        "en": [
+          "elektrikerin-elektriker-klaranlage-ara-roti-stadt-schaffhausen-neuhausen-23f82833"
+        ],
+        "fr": [
+          "elektrikerin-elektriker-klaranlage-ara-roti-stadt-schaffhausen-neuhausen-23f82833"
+        ]
+      }
     },
     {
       "id": "stadt-schaffhausen-5222",
       "externalId": "5222",
-      "slug": "netzelektriker-in-anlagenmonteur-in-trafostationen-stadt-schaffhausen-schaffhausen-bc37843c",
+      "slug": "elettricista-di-rete-installatore-di-sistema-per-stazioni-trasformatrici-sh-power-schaffhausen-bc37843c",
       "slugByLocale": {
         "de": "netzelektriker-in-anlagenmonteur-in-trafostationen-stadt-schaffhausen-schaffhausen-bc37843c",
-        "it": "netzelektriker-in-anlagenmonteur-in-trafostationen-stadt-schaffhausen-schaffhausen-bc37843c",
-        "en": "netzelektriker-in-anlagenmonteur-in-trafostationen-stadt-schaffhausen-schaffhausen-bc37843c",
-        "fr": "netzelektriker-in-anlagenmonteur-in-trafostationen-stadt-schaffhausen-schaffhausen-bc37843c"
+        "it": "elettricista-di-rete-installatore-di-sistema-per-stazioni-trasformatrici-sh-power-schaffhausen-bc37843c",
+        "en": "network-electrician-system-installer-for-transformer-stations-sh-power-schaffhausen-bc37843c",
+        "fr": "electricien-reseau-installateur-de-systeme-pour-stations-transformatrices-sh-power-schaffhausen-bc37843c"
       },
       "slugDisambiguator": "bc37843c",
       "company": "SH POWER",
@@ -968,7 +1100,6 @@
         "en": "Grid electrician / plant installer / transformer stations (80-100%)\n\nYour tasks\n• Construction and conversion of transformer stations and distribution cabins under direction\n• Maintenance and maintenance of transformer stations and distribution cabins (own and customer)\n• Recording of measured values\n• Creation of MS lines and paths incl. Connections in transformer stations and house connections\n• Creating provisional connections for major events such as fairs, circus, etc.\n• Picetting service on a regular basis with other employees in the department\n\nYour profile\n• Traineeship as a network electrician, electrical installer or equivalent\n• A few years of professional experience are beneficial\n• Resilient and enjoyable working outdoors and in every weather\n• Teamwork, sense of responsibility and good dealings with customers\n• Valid driving licence for passenger cars (advantageous for trucks)\n• Residence in the region (picquet service)",
         "fr": "Grille électricien / installation / stations de transformateur (80-100%)\n\nVos tâches\n• Construction et conversion de stations de transformation et de cabines de distribution sous direction\n• Entretien et entretien des stations de transformation et des cabines de distribution ( propres et clients)\n• Enregistrement des valeurs mesurées\n• Création de lignes et chemins MS incl. Connexions dans les stations de transformation et les connexions de la maison\n• Création de connexions provisoires pour des événements majeurs comme les foires, le cirque, etc.\n• Service de pistage régulier avec d'autres employés du ministère\n\nVotre profil\n• Traineeship comme électricien de réseau, installateur électrique ou équivalent\n• Quelques années d'expérience professionnelle sont bénéfiques\n• Travail résilient et agréable en plein air et par tous les temps\n• Travail d'équipe, sens des responsabilités et bonnes relations avec les clients\n• Permis de conduire valide pour les voitures particulières (avantage pour les camions)\n• Résidence dans la région (service de picquet)"
       },
-      "needsRetranslation": true,
       "url": "https://recruitingapp-2808.umantis.com/Vacancies/5222/Description/1?Reset=G&DesignID=10009&lang=ger",
       "applyUrl": "https://recruitingapp-2808.umantis.com/Vacancies/5222/Description/1?Reset=G&DesignID=10009&lang=ger",
       "location": "Schaffhausen",
@@ -1012,17 +1143,28 @@
       "streetAddressSource": "to-enrich",
       "validThrough": "2027-03-23T22:49:28.913Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:49:28.913Z"
+      "firstSeenAt": "2026-12-23T22:49:28.913Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "netzelektriker-in-anlagenmonteur-in-trafostationen-stadt-schaffhausen-schaffhausen-bc37843c"
+        ],
+        "en": [
+          "netzelektriker-in-anlagenmonteur-in-trafostationen-stadt-schaffhausen-schaffhausen-bc37843c"
+        ],
+        "fr": [
+          "netzelektriker-in-anlagenmonteur-in-trafostationen-stadt-schaffhausen-schaffhausen-bc37843c"
+        ]
+      }
     },
     {
       "id": "stadt-schaffhausen-5190",
       "externalId": "5190",
-      "slug": "pflegefachpersonen-hf-o-fachpersonen-gesundheit-cfc-stadt-schaffhausen",
+      "slug": "professionisti-infermieristici-hf-o-efz-per-professionisti-sanitari-stadt-schaffhausen-schaffhausen-93f0cf35",
       "slugByLocale": {
         "de": "pflegefachpersonen-hf-oder-fachpersonen-gesundheit-efz-stadt-schaffhausen-schaffhausen-93f0cf35",
-        "it": "pflegefachpersonen-hf-o-fachpersonen-gesundheit-cfc-stadt-schaffhausen",
-        "en": "pflegefachpersonen-hf-oder-fachpersonen-gesundheit-efz-stadt-schaffhausen-schaffhausen-93f0cf35",
-        "fr": "pflegefachpersonen-hf-oder-fachpersonen-gesundheit-efz-stadt-schaffhausen-schaffhausen-93f0cf35"
+        "it": "professionisti-infermieristici-hf-o-efz-per-professionisti-sanitari-stadt-schaffhausen-schaffhausen-93f0cf35",
+        "en": "nurses-hf-or-health-efz-stadt-schaffhausen-schaffhausen-93f0cf35",
+        "fr": "infirmieres-hf-ou-sante-efz-stadt-schaffhausen-schaffhausen-93f0cf35"
       },
       "slugDisambiguator": "93f0cf35",
       "company": "Stadt Schaffhausen",
@@ -1045,7 +1187,6 @@
         "en": "Are you ready to help shape the future of Schaffhausen?\n\nLiving at home despite restrictions? We make that possible. As Spitex region Schaffhausen, we support and promote the independence and autonomy of our population in 7 communities in terms of living and living at home. During 365 days a year we are working for our clients, for a life in familiar surroundings.\n\nTo complement our late service team, we are looking for care professionals HF/FH or health care professionals EFZ (20-60%) who will take care of our clients in the evening in the entire care area of the Spitex region Schaffhausen.\n\nEntry Date: As of now or by arrangement\n\nIn this exciting job\n\n• you are on tour during the evening and carry out medically prescribed measures as well as nursing and therapeutic services with the clients.\n\n• React professionally and thoughtfully in emergency situations and take responsibility for clear communication.\n\n• As a nurse HF, you take on the evening responsibility including pikettdienst or, as FaGe, support the responsible nurse HF.\n\n• Coordinate, document and evaluate the care process correctly.\n\n• You are committed to effective interdisciplinary cooperation.\n\nYou are successful here\n\n• thanks to your in-depth training: nursing diploma HF/FH or health professional EFZ.\n\n• thanks to at least two years of practical professional experience in psychiatry or somatics.\n\n• based on your expertise on current knowledge.\n\n• because you enjoy and are interested in complex, rapidly changing situations, as well as in organizational, coordinating and administrative work.\n\n• because you have a high level of professional and social competence in caring for people.\n\n• good IT knowledge / InterRAI knowledge / Spitex experience is an advantage.\n\n• because you are flexible and like to work independently.\n\n• with a driving licence Cat. B.",
         "fr": "Êtes-vous prêt à aider à façonner l'avenir de Schaffhausen?\n\nVivre à la maison malgré les restrictions ? Nous rendons cela possible. En tant que région de Spitex Schaffhausen, nous soutenons et promouvons l'indépendance et l'autonomie de notre population dans 7 communautés en termes de vie et de vie à domicile. Pendant 365 jours par an, nous travaillons pour nos clients, pour une vie dans un environnement familier.\n\nPour compléter notre équipe de service tardif, nous recherchons des professionnels de soins HF/FH ou des professionnels de la santé EFZ (20-60%) qui s'occuperont de nos clients le soir dans toute la zone de soins de la région de Spitex Schaffhausen.\n\nDate d'entrée : Dès maintenant ou par arrangement\n\nDans ce travail passionnant\n\n• vous êtes en tournée pendant la soirée et effectuez des mesures médicalement prescrites ainsi que des soins infirmiers et des services thérapeutiques avec les clients.\n\n• Réagissez de façon professionnelle et réfléchie dans les situations d'urgence et prenez la responsabilité d'une communication claire.\n\n• En tant qu'infirmière HF, vous assumez la responsabilité du soir, y compris le pikettdienst ou, en tant que FaGe, soutien de l'infirmière HF responsable.\n\n• Coordonner, documenter et évaluer correctement le processus de soins.\n\n• Vous êtes engagés dans une coopération interdisciplinaire efficace.\n\nVous réussissez ici\n\n• grâce à votre formation approfondie: diplôme d'infirmière HF/FH ou professionnel de la santé EFZ.\n\n• grâce à au moins deux ans d'expérience professionnelle pratique en psychiatrie ou en somatique.\n\n• en fonction de votre expertise sur les connaissances actuelles.\n\n• parce que vous aimez et êtes intéressé par des situations complexes et en évolution rapide, ainsi que par des travaux d'organisation, de coordination et d'administration.\n\n• parce que vous avez un haut niveau de compétence professionnelle et sociale dans la prise en charge des personnes.\n\n• bonne connaissance de l'informatique / connaissance InterRAI / expérience Spitex est un avantage.\n\n• parce que vous êtes flexible et aimez travailler indépendamment.\n\n• avec permis de conduire Cat. B."
       },
-      "needsRetranslation": true,
       "url": "https://jobs.stadt-schaffhausen.ch/jobs/pflegefachpersonen-hf-oder-fachpersonen-gesundheit-efz-5190-spitex-sh/",
       "applyUrl": "https://jobs.stadt-schaffhausen.ch/jobs/pflegefachpersonen-hf-oder-fachpersonen-gesundheit-efz-5190-spitex-sh/",
       "location": "Schaffhausen",
@@ -1075,10 +1216,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "pflegefachpersonen-hf-oder-fachpersonen-gesundheit-efz-stadt-schaffhausen-schaffhausen-93f0cf35",
+          "pflegefachpersonen-hf-o-fachpersonen-gesundheit-cfc-stadt-schaffhausen"
+        ],
+        "en": [
+          "pflegefachpersonen-hf-o-fachpersonen-gesundheit-cfc-stadt-schaffhausen",
           "pflegefachpersonen-hf-oder-fachpersonen-gesundheit-efz-stadt-schaffhausen-schaffhausen-93f0cf35"
+        ],
+        "fr": [
+          "pflegefachpersonen-hf-o-fachpersonen-gesundheit-cfc-stadt-schaffhausen",
+          "pflegefachpersonen-hf-oder-fachpersonen-gesundheit-efz-stadt-schaffhausen-schaffhausen-93f0cf35"
+        ],
+        "de": [
+          "pflegefachpersonen-hf-o-fachpersonen-gesundheit-cfc-stadt-schaffhausen"
         ]
       },
       "previousSlugs": [
+        "pflegefachpersonen-hf-o-fachpersonen-gesundheit-cfc-stadt-schaffhausen",
         "pflegefachpersonen-hf-oder-fachpersonen-gesundheit-efz-stadt-schaffhausen-schaffhausen-93f0cf35"
       ],
       "salaryMin": 57500,
@@ -1102,12 +1256,12 @@
     {
       "id": "stadt-schaffhausen-5249",
       "externalId": "5249",
-      "slug": "teamleiterin-teamleiter-erwachsenenschutz-stadt-schaffhausen-schaffhausen-a8d0f7f2",
+      "slug": "team-leader-protezione-per-adulti-stadt-schaffhausen-schaffhausen-a8d0f7f2",
       "slugByLocale": {
         "de": "teamleiterin-teamleiter-erwachsenenschutz-stadt-schaffhausen-schaffhausen-a8d0f7f2",
-        "it": "teamleiterin-teamleiter-erwachsenenschutz-stadt-schaffhausen-schaffhausen-a8d0f7f2",
-        "en": "teamleiterin-teamleiter-erwachsenenschutz-stadt-schaffhausen-schaffhausen-a8d0f7f2",
-        "fr": "teamleiterin-teamleiter-erwachsenenschutz-stadt-schaffhausen-schaffhausen-a8d0f7f2"
+        "it": "team-leader-protezione-per-adulti-stadt-schaffhausen-schaffhausen-a8d0f7f2",
+        "en": "team-leader-adult-protection-stadt-schaffhausen-schaffhausen-a8d0f7f2",
+        "fr": "protection-des-adultes-stadt-schaffhausen-schaffhausen-a8d0f7f2"
       },
       "slugDisambiguator": "a8d0f7f2",
       "company": "Stadt Schaffhausen",
@@ -1173,17 +1327,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-22T22:49:25.819Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:49:25.819Z"
+      "firstSeenAt": "2026-12-23T22:49:25.819Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "teamleiterin-teamleiter-erwachsenenschutz-stadt-schaffhausen-schaffhausen-a8d0f7f2"
+        ],
+        "en": [
+          "teamleiterin-teamleiter-erwachsenenschutz-stadt-schaffhausen-schaffhausen-a8d0f7f2"
+        ],
+        "fr": [
+          "teamleiterin-teamleiter-erwachsenenschutz-stadt-schaffhausen-schaffhausen-a8d0f7f2"
+        ]
+      }
     },
     {
       "id": "stadt-schaffhausen-5230",
       "externalId": "5230",
-      "slug": "fachfrau-fachmann-gesundheit-efz-stadt-schaffhausen-schaffhausen-04e5cad1",
+      "slug": "specialista-sanitario-efz-stadt-schaffhausen-schaffhausen-04e5cad1",
       "slugByLocale": {
         "de": "fachfrau-fachmann-gesundheit-efz-stadt-schaffhausen-schaffhausen-04e5cad1",
-        "it": "fachfrau-fachmann-gesundheit-efz-stadt-schaffhausen-schaffhausen-04e5cad1",
-        "en": "fachfrau-fachmann-gesundheit-efz-stadt-schaffhausen-schaffhausen-04e5cad1",
-        "fr": "fachfrau-fachmann-gesundheit-efz-stadt-schaffhausen-schaffhausen-04e5cad1"
+        "it": "specialista-sanitario-efz-stadt-schaffhausen-schaffhausen-04e5cad1",
+        "en": "professional-health-efz-stadt-schaffhausen-schaffhausen-04e5cad1",
+        "fr": "sante-professionnelle-efz-stadt-schaffhausen-schaffhausen-04e5cad1"
       },
       "slugDisambiguator": "04e5cad1",
       "company": "Stadt Schaffhausen",
@@ -1206,7 +1371,6 @@
         "en": "Are you ready to help shape the future of Schaffhausen?\n\nLiving at home despite restrictions? We make that possible. As Spitex region Schaffhausen, we support and promote the independence and autonomy of our population in 7 communities in terms of living and living at home. During 365 days a year we are working for our clients, for a life in familiar surroundings.\n\nFor the Spitex region Schaffhausen in the bases La Résidence and Emmersberg, we are looking for an expert health EFZ on 1 February 2027 or by agreement.\n\nEntry Date: 1 February 2027 or by arrangement\n\nIn this exciting job\n\n• ensure the care and support of clients in different complex situations.\n\n• You work as a caregiver.\n\n• orient yourself to the care planning and actively shape the care process.\n\n• You are committed to an interdisciplinary cooperation.\n\nYou are successful here\n\n• thanks to your EFZ professional health.\n\n• because you have a high level of professional and social competence in caring for people.\n\n• because you enjoy working with people of all ages and their relatives.\n\n• because the German language in word and writing is not a problem for you.\n\n• due to your good MS-Office knowledge.\n\n• with a category B driving licence.\n\n• because you are used to working flexibly and independently.\n\n• Also as a re-entry/re-entry.",
         "fr": "Êtes-vous prêt à aider à façonner l'avenir de Schaffhausen?\n\nVivre à la maison malgré les restrictions ? Nous rendons cela possible. En tant que région de Spitex Schaffhausen, nous soutenons et promouvons l'indépendance et l'autonomie de notre population dans 7 communautés en termes de vie et de vie à domicile. Pendant 365 jours par an, nous travaillons pour nos clients, pour une vie dans un environnement familier.\n\nPour la région Spitex Schaffhausen dans les bases La Résidence et Emmersberg, nous recherchons un expert en santé EFZ le 1er février 2027 ou par accord.\n\nDate d'entrée : 1er février 2027 ou par arrangement\n\nDans ce travail passionnant\n\n• assurer les soins et le soutien des clients dans différentes situations complexes.\n\n• Vous travaillez comme soignant.\n\n• vous orienter vers la planification des soins et façonner activement le processus de soins.\n\n• Vous êtes engagé dans une coopération interdisciplinaire.\n\nVous réussissez ici\n\n• grâce à votre santé professionnelle EFZ.\n\n• parce que vous avez un haut niveau de compétence professionnelle et sociale dans la prise en charge des personnes.\n\n• parce que vous aimez travailler avec des gens de tous âges et leurs parents.\n\n• parce que la langue allemande en paroles et en écriture n'est pas un problème pour vous.\n\n• en raison de votre bonne connaissance MS-Office.\n\n• avec un permis de conduire de catégorie B.\n\n• parce que vous êtes habitué à travailler de façon flexible et indépendante.\n\n• Aussi comme une rentrée/réentrée."
       },
-      "needsRetranslation": true,
       "url": "https://jobs.stadt-schaffhausen.ch/jobs/fachfrau-fachmann-gesundheit-efz-5230-spitex-sh/",
       "applyUrl": "https://jobs.stadt-schaffhausen.ch/jobs/fachfrau-fachmann-gesundheit-efz-5230-spitex-sh/",
       "location": "Schaffhausen",
@@ -1250,17 +1414,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-01-27T22:49:24.318Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:49:24.318Z"
+      "firstSeenAt": "2026-12-23T22:49:24.318Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "fachfrau-fachmann-gesundheit-efz-stadt-schaffhausen-schaffhausen-04e5cad1"
+        ],
+        "en": [
+          "fachfrau-fachmann-gesundheit-efz-stadt-schaffhausen-schaffhausen-04e5cad1"
+        ],
+        "fr": [
+          "fachfrau-fachmann-gesundheit-efz-stadt-schaffhausen-schaffhausen-04e5cad1"
+        ]
+      }
     },
     {
       "id": "stadt-schaffhausen-5240",
       "externalId": "5240",
-      "slug": "stellvertretende-stationsleitung-mit-zusatzfunktion-wundexpertin-wundexperte-stadt-439cfb01",
+      "slug": "vice-responsabile-di-reparto-con-ulteriore-ruolo-di-esperto-di-ferite-stadt-schaffhausen-schaffhausen-439cfb01",
       "slugByLocale": {
         "de": "stellvertretende-stationsleitung-mit-zusatzfunktion-wundexpertin-wundexperte-stadt-439cfb01",
-        "it": "stellvertretende-stationsleitung-mit-zusatzfunktion-wundexpertin-wundexperte-stadt-439cfb01",
-        "en": "stellvertretende-stationsleitung-mit-zusatzfunktion-wundexpertin-wundexperte-stadt-439cfb01",
-        "fr": "stellvertretende-stationsleitung-mit-zusatzfunktion-wundexpertin-wundexperte-stadt-439cfb01"
+        "it": "vice-responsabile-di-reparto-con-ulteriore-ruolo-di-esperto-di-ferite-stadt-schaffhausen-schaffhausen-439cfb01",
+        "en": "deputy-station-manager-with-additional-function-wound-expert-stadt-schaffhausen-schaffhausen-439cfb01",
+        "fr": "directeur-adjoint-de-station-avec-expert-supplementaire-en-blessure-fonctionnelle-stadt-schaffhausen-439cfb01"
       },
       "slugDisambiguator": "439cfb01",
       "company": "Stadt Schaffhausen",
@@ -1283,7 +1458,6 @@
         "en": "Are you ready to help shape the future of Schaffhausen?\n\nThe city of Schaffhausen is proud of its old age centre Breite with its two houses Wiesli and Steig. These have long-standing traditions and are constantly evolving. Make your contribution to the well-being of residents by keeping an eye on health care trends and quality development.\n\nYou combine pleasure in direct care with professional expertise and want to take on responsibility? Then you are exactly right with us!\n\nTo strengthen our team, we are looking for a committed and competent nurse who wants to contribute to both direct care and a professional and deputy leadership function.\n\nIn this versatile function, your focus is on ensuring and further developing nursing expertise on our dementia-specific nursing home group. You are not only a professional contact person, but also actively participate in everyday care and accompany our residents and employees directly on site.\n\nIn addition, you take on the in-house additional function as wound expert and support the further development of a professional and evidence-based wound care in close cooperation with our care expert.\n\nEntry Date: By immediate or by arrangement\n\nIn this exciting job\n\nIn your role as deputy station manager:\n• you are actively involved in the direct care and care of our residents.\n\n• ensure a professionally competent, individual and needs-oriented care on the dementia-specific nursing home group.\n\n• accompany and support the employees in their daily care.\n\n• promote a person-centered and dementia-sensitive nursing and care culture.\n\n• You contribute to ensuring and further developing the quality of care.\n\n• support the station management in management and organizational tasks and take over the deputy in their absence.\n\nIn your additional function as wound expert:\n• You are the professional contact person for wound management throughout the house.\n\n• accompany and advise the care teams actively in complex wound situations.\n\n• support the employees in the assessment, care and follow-up of wounds.\n\n• you contribute to the further development and implementation of in-house standards in wound management.\n\n• You pass on your knowledge and train the employees professionally.\n\n• You work closely with the care expert and promote a uniform and high-quality wound care.\n\nYou are successful here\n\n• with completed training as a qualified nurse HF/FH.\n\n• thanks to your further education as a wound expert or wound expert.\n\n• with leadership experience or the motivation to assume responsibility in a deputy leadership function.\n\n• through your enjoyment of direct care and working with people with dementia.\n\n• with your high level of expertise and the ability to pass on your knowledge in a practical manner.\n\n• thanks to your own initiative, your sense of responsibility and your solution-oriented way of working.\n\n• through your enjoyment of interdisciplinary cooperation and active participation in the quality of care.",
         "fr": "Êtes-vous prêt à aider à façonner l'avenir de Schaffhausen?\n\nLa ville de Schaffhausen est fière de son centre de vieillesse Breite avec ses deux maisons Wiesli et Steig. Ils ont des traditions de longue date et évoluent constamment. Faites votre contribution au bien-être des résidents en gardant un œil sur les tendances en matière de soins de santé et le développement de la qualité.\n\nVous combinez le plaisir en soins directs avec l'expertise professionnelle et voulez prendre des responsabilités? Alors tu as exactement raison avec nous !\n\nPour renforcer notre équipe, nous cherchons une infirmière engagée et compétente qui veut contribuer à la fois aux soins directs et à une fonction de leadership professionnel et adjoint.\n\nDans cette fonction polyvalente, vous vous concentrez sur l'assurance et le développement d'une expertise en soins infirmiers sur notre groupe de soins infirmiers spécifique à la démence. Vous n'êtes pas seulement une personne de contact professionnelle, mais participez activement aux soins quotidiens et accompagnez nos résidents et employés directement sur place.\n\nEn outre, vous assumez la fonction supplémentaire interne en tant qu'expert en blessure et soutenez le développement d'un professionnel et de soins de plaie fondés sur des preuves en étroite collaboration avec notre expert en soin.\n\nDate d'entrée : par accord immédiat ou par arrangement\n\nDans ce travail passionnant\n\nDans votre rôle de gestionnaire adjoint de poste :\n• vous participez activement aux soins directs de nos résidents.\n\n• assurer des soins professionnels compétents, individuels et axés sur les besoins au sein du groupe de soins infirmiers qui est spécifique à la démence.\n\n• accompagner et soutenir les employés dans leurs soins quotidiens.\n\n• promouvoir une culture de soins infirmiers et de soins axée sur la personne et sensible à la démence.\n\n• Vous contribuez à assurer et à développer la qualité des soins.\n\n• soutenir la direction de la station dans les tâches de gestion et d'organisation et prendre en charge l'adjoint en leur absence.\n\nDans votre fonction supplémentaire d'expert en blessure:\n• Vous êtes la personne-ressource professionnelle pour la gestion des blessures dans toute la maison.\n\n• accompagner et conseiller les équipes de soins activement dans des situations de blessure complexes.\n\n• soutenir les employés dans l'évaluation, les soins et le suivi des blessures.\n\n• vous contribuez au développement et à la mise en œuvre de normes internes en matière de gestion des blessures.\n\n• Vous transmettez vos connaissances et formez professionnellement les employés.\n\n• Vous travaillez en étroite collaboration avec l'expert en soins et favorisez un soin uniforme et de qualité.\n\nVous réussissez ici\n\n• avec une formation complète comme infirmière qualifiée HF/FH.\n\n• grâce à votre formation continue en tant qu'expert en blessure ou expert en blessure.\n\n• avec une expérience en leadership ou la motivation d'assumer la responsabilité d'une fonction de leadership adjoint.\n\n• par votre plaisir de soins directs et de travailler avec des personnes atteintes de démence.\n\n• avec votre haut niveau d'expertise et la capacité de transmettre vos connaissances de manière pratique.\n\n• grâce à votre propre initiative, à votre sens des responsabilités et à votre façon de travailler orientée vers la solution.\n\n• grâce à votre coopération interdisciplinaire et votre participation active à la qualité des soins."
       },
-      "needsRetranslation": true,
       "url": "https://jobs.stadt-schaffhausen.ch/jobs/stellvertretende-stationsleitung-mit-zusatzfunktion-wundexpertin-wundexperte-5240-alterszentrum-breite/",
       "applyUrl": "https://jobs.stadt-schaffhausen.ch/jobs/stellvertretende-stationsleitung-mit-zusatzfunktion-wundexpertin-wundexperte-5240-alterszentrum-breite/",
       "location": "Schaffhausen",
@@ -1327,17 +1501,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-02-10T22:49:22.823Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:49:22.823Z"
+      "firstSeenAt": "2026-12-23T22:49:22.823Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "stellvertretende-stationsleitung-mit-zusatzfunktion-wundexpertin-wundexperte-stadt-439cfb01"
+        ],
+        "en": [
+          "stellvertretende-stationsleitung-mit-zusatzfunktion-wundexpertin-wundexperte-stadt-439cfb01"
+        ],
+        "fr": [
+          "stellvertretende-stationsleitung-mit-zusatzfunktion-wundexpertin-wundexperte-stadt-439cfb01"
+        ]
+      }
     },
     {
       "id": "stadt-schaffhausen-5247",
       "externalId": "5247",
-      "slug": "dipl-pflegefachperson-hf-fh-per-unser-tagdienst-befristet-per-6-12-monate-con-option-zur-festanstellung-stadt-schaffhausen",
+      "slug": "dipl-infermieristico-specialista-hf-fh-per-il-nostro-turno-diurno-limitato-a-6-12-mesi-con-opzione-di-impiego-a04ebe01",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-fh-fur-unser-tagdienst-befristet-fur-6-12-monate-mit-option-zur-a04ebe01",
-        "it": "dipl-pflegefachperson-hf-fh-per-unser-tagdienst-befristet-per-6-12-monate-con-option-zur-festanstellung-stadt-schaffhausen",
-        "en": "dipl-pflegefachperson-hf-fh-fur-unser-tagdienst-befristet-fur-6-12-monate-mit-option-zur-a04ebe01",
-        "fr": "dipl-pflegefachperson-hf-fh-fur-unser-tagdienst-befristet-fur-6-12-monate-mit-option-zur-a04ebe01"
+        "it": "dipl-infermieristico-specialista-hf-fh-per-il-nostro-turno-diurno-limitato-a-6-12-mesi-con-opzione-di-impiego-a04ebe01",
+        "en": "dipl-nursing-professional-hf-fh-for-our-day-service-temporary-for-6-12-months-with-permanent-employment-option-a04ebe01",
+        "fr": "dipl-professionnel-infirmier-hf-fh-pour-notre-service-de-jour-temporaire-de-6-a-12-mois-avec-option-d-emploi-a04ebe01"
       },
       "slugDisambiguator": "a04ebe01",
       "company": "Stadt Schaffhausen",
@@ -1360,7 +1545,6 @@
         "en": "Are you ready to help shape the future of Schaffhausen?\n\nThe city of Schaffhausen is proud of its old age centre Breite with its two houses Wiesli and Steig. These have long-standing traditions and are constantly evolving. Make your contribution to the well-being of residents by keeping an eye on health care trends and quality development.\n\nYou enjoy the care, enjoy working as a team and would like to meet our residents every day with heart and expertise? Then you are exactly right with us!\n\nIn order to strengthen our nursing team, we are looking for a committed and motivated personality as a certified nurse for the day service (limited for 6 -12 months with permanent employment option).\n\nTogether we provide professional, individual and appreciative care and care for our residents. The focus is on the person with his personal needs, resources and his life story.\n\nAdmission Date: Temporary by immediate or by arrangement for 6 - 12 months with permanent employment option\n\nIn this exciting job\n\n• you design the care and care of our residents individually and professionally and accompany them in everyday life.\n\n• recognize and promote their resources and help them to maintain their independence as long as possible.\n\n• carry out nursing and medical measures according to your qualification and responsibility.\n\n• observe and assess the state of health of our residents and react to changes appropriate to the situation.\n\n• contribute to an appreciative and person-centered nursing and care culture.\n\n• You take responsibility in the care process and ensure careful and comprehensible care documentation.\n\n• work closely with relatives, doctors and other internal and external specialists.\n\n• contribute to the further development of care quality and a constructive team culture.\n\nYou are successful here\n\n• thanks to your completed training as a qualified nurse HF/FH.\n\n• because you enjoy accompanying older people and are interested in their individual life stories.\n\n• with your appreciative, empathetic and respectful attitude towards residents, relatives and employees.\n\n• by using your expertise responsibly and working independently.\n\n• through your openness and joy of interprofessional cooperation.\n\n• because you show initiative, are committed and are ready to develop professionally.\n\n• if you shape your daily care with humor, warmth and a positive attitude.",
         "fr": "Êtes-vous prêt à aider à façonner l'avenir de Schaffhausen?\n\nLa ville de Schaffhausen est fière de son centre de vieillesse Breite avec ses deux maisons Wiesli et Steig. Ils ont des traditions de longue date et évoluent constamment. Faites votre contribution au bien-être des résidents en gardant un œil sur les tendances en matière de soins de santé et le développement de la qualité.\n\nVous appréciez les soins, aimez travailler en équipe et souhaitez rencontrer nos résidents tous les jours avec cœur et expertise? Alors tu as exactement raison avec nous !\n\nAfin de renforcer notre équipe de soins infirmiers, nous recherchons une personnalité engagée et motivée en tant qu'infirmière agréée pour le service de jour (limitée pour 6 à 12 mois avec option d'emploi permanent).\n\nEnsemble, nous fournissons des soins professionnels, individuels et appréciatifs à nos résidents. L'accent est mis sur la personne avec ses besoins personnels, ses ressources et son histoire de vie.\n\nDate d'admission : Temporaire immédiate ou par arrangement pour 6 à 12 mois avec option d'emploi permanent\n\nDans ce travail passionnant\n\n• vous concevez les soins et soins de nos résidents individuellement et professionnellement et les accompagnez dans la vie quotidienne.\n\n• reconnaître et promouvoir leurs ressources et les aider à maintenir leur indépendance aussi longtemps que possible.\n\n• Mener des soins infirmiers et médicaux selon vos qualifications et vos responsabilités.\n\n• observer et évaluer l'état de santé de nos résidents et réagir aux changements appropriés à la situation.\n\n• contribuer à une culture de soins infirmiers et de soins reconnaissants et centrés sur la personne.\n\n• Vous assumez la responsabilité du processus de soins et vous assurez une documentation de soins soignée et compréhensible.\n\n• travailler en étroite collaboration avec les parents, les médecins et d'autres spécialistes internes et externes.\n\n• contribuer au développement de la qualité des soins et à une culture d'équipe constructive.\n\nVous réussissez ici\n\n• grâce à votre formation en tant qu'infirmière qualifiée HF/FH.\n\n• parce que vous aimez accompagner les personnes âgées et êtes intéressés par leurs histoires de vie individuelle.\n\n• avec votre attitude reconnaissante, empathique et respectueuse envers les résidents, les parents et les employés.\n\n• en utilisant votre expertise de manière responsable et en travaillant de manière indépendante.\n\n• par votre ouverture et votre joie de la coopération interprofessionnelle.\n\n• parce que vous montrez de l'initiative, êtes engagés et prêts à se développer professionnellement.\n\n• si vous façonnez vos soins quotidiens avec humour, chaleur et une attitude positive."
       },
-      "needsRetranslation": true,
       "url": "https://jobs.stadt-schaffhausen.ch/jobs/dipl-pflegefachperson-hf-fh-fuer-unser-tagdienst-befristet-fuer-6-12-monate-mit-option-zur-festanstellung-5247-alterszentrum-breite/",
       "applyUrl": "https://jobs.stadt-schaffhausen.ch/jobs/dipl-pflegefachperson-hf-fh-fuer-unser-tagdienst-befristet-fuer-6-12-monate-mit-option-zur-festanstellung-5247-alterszentrum-breite/",
       "location": "Schaffhausen",
@@ -1390,10 +1574,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachperson-hf-fh-fur-unser-tagdienst-befristet-fur-6-12-monate-mit-option-zur-a04ebe01",
+          "dipl-pflegefachperson-hf-fh-per-unser-tagdienst-befristet-per-6-12-monate-con-option-zur-festanstellung-stadt-schaffhausen"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-per-unser-tagdienst-befristet-per-6-12-monate-con-option-zur-festanstellung-stadt-schaffhausen",
           "dipl-pflegefachperson-hf-fh-fur-unser-tagdienst-befristet-fur-6-12-monate-mit-option-zur-a04ebe01"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-fh-per-unser-tagdienst-befristet-per-6-12-monate-con-option-zur-festanstellung-stadt-schaffhausen",
+          "dipl-pflegefachperson-hf-fh-fur-unser-tagdienst-befristet-fur-6-12-monate-mit-option-zur-a04ebe01"
+        ],
+        "de": [
+          "dipl-pflegefachperson-hf-fh-per-unser-tagdienst-befristet-per-6-12-monate-con-option-zur-festanstellung-stadt-schaffhausen"
         ]
       },
       "previousSlugs": [
+        "dipl-pflegefachperson-hf-fh-per-unser-tagdienst-befristet-per-6-12-monate-con-option-zur-festanstellung-stadt-schaffhausen",
         "dipl-pflegefachperson-hf-fh-fur-unser-tagdienst-befristet-fur-6-12-monate-mit-option-zur-a04ebe01"
       ],
       "salaryMin": 57500,
@@ -1417,12 +1614,12 @@
     {
       "id": "stadt-schaffhausen-5241",
       "externalId": "5241",
-      "slug": "dipl-pflegefachperson-hf-fh-per-unser-nachtdienstteam-befristet-per-6-12-monate-con-option-zur-festanstellung-stadt-schaffhausen",
+      "slug": "dipl-infermieristica-specialista-hf-fh-per-il-nostro-team-del-turno-di-notte-limitato-da-6-12-mesi-con-opzione-4c932eba",
       "slugByLocale": {
         "de": "dipl-pflegefachperson-hf-fh-fur-unser-nachtdienstteam-befristet-fur-6-12-monate-mit-option-4c932eba",
-        "it": "dipl-pflegefachperson-hf-fh-per-unser-nachtdienstteam-befristet-per-6-12-monate-con-option-zur-festanstellung-stadt-schaffhausen",
-        "en": "dipl-pflegefachperson-hf-fh-fur-unser-nachtdienstteam-befristet-fur-6-12-monate-mit-option-4c932eba",
-        "fr": "dipl-pflegefachperson-hf-fh-fur-unser-nachtdienstteam-befristet-fur-6-12-monate-mit-option-4c932eba"
+        "it": "dipl-infermieristica-specialista-hf-fh-per-il-nostro-team-del-turno-di-notte-limitato-da-6-12-mesi-con-opzione-4c932eba",
+        "en": "dipl-nurse-hf-fh-for-our-night-service-team-temporary-for-6-12-months-with-permanent-employment-option-stadt-4c932eba",
+        "fr": "infirmiere-diplomee-hf-fh-pour-notre-equipe-de-service-de-nuit-temporaire-de-6-a-12-mois-avec-option-d-emploi-4c932eba"
       },
       "slugDisambiguator": "4c932eba",
       "company": "Stadt Schaffhausen",
@@ -1445,7 +1642,6 @@
         "en": "Are you ready to help shape the future of Schaffhausen?\n\nThe city of Schaffhausen is proud of its old age centre Breite with its two houses Wiesli and Steig. These have long-standing traditions and are constantly evolving. Make your contribution to the well-being of residents by keeping an eye on health care trends and quality development.\n\nTo strengthen our night service team, we are looking for a committed and responsible qualified nurse who enjoys accompanying our residents professionally, individually and with great empathy even during the night.\n\nThe night offers space for peace, security and personal attention. With your expertise and commitment, you make a significant contribution to ensuring that our residents feel safe and well looked after.\n\nYou like to travel at night, appreciate independent work and provide with heart and expertise for the well-being of our residents? Then we are looking for you!\n\nAdmission Date: Temporary by immediate or by arrangement for 6 - 12 months with permanent employment option\n\nIn this exciting job\n\n• ensure professional, individual and needs-oriented care and care of our residents during the night.\n\n• take responsibility for professional care and assess care situations independently.\n\n• recognize changes in the state of health and respond to them in a situational manner.\n\n• carry out nursing and medical measures professionally.\n\n• You provide a calm, safe and pleasant atmosphere during the night.\n\n• ensure careful maintenance documentation as well as a complete information transfer to the day service.\n\n• Work closely with the night team as well as the internal and external contacts.\n\nYou are successful here\n\n• with your completed training as a qualified nurse HF/FH or a corresponding SRK recognition.\n\n• thanks to your enjoyment of working with older people and your understanding of their individual needs.\n\n• through your high level of technical and social competence as well as your independent and structured working method.\n\n• because you take responsibility and can also safely assess and cope with demanding care situations.\n\n• by maintaining calm, prudence and decision-making even in challenging situations.\n\n• thanks to your enjoyment of working together in the team and your constructive communication with the day service.",
         "fr": "Êtes-vous prêt à aider à façonner l'avenir de Schaffhausen?\n\nLa ville de Schaffhausen est fière de son centre de vieillesse Breite avec ses deux maisons Wiesli et Steig. Ils ont des traditions de longue date et évoluent constamment. Faites votre contribution au bien-être des résidents en gardant un œil sur les tendances en matière de soins de santé et le développement de la qualité.\n\nPour renforcer notre équipe de service de nuit, nous recherchons une infirmière qualifiée engagée et responsable qui aime accompagner nos résidents professionnellement, individuellement et avec une grande empathie même pendant la nuit.\n\nLa nuit offre un espace pour la paix, la sécurité et l'attention personnelle. Grâce à votre expertise et à votre engagement, vous contribuez de façon significative à assurer la sécurité et le bien-être de nos résidents.\n\nVous aimez voyager la nuit, apprécier le travail indépendant et fournir le cœur et l'expertise pour le bien-être de nos résidents? Alors nous vous cherchons !\n\nDate d'admission : Temporaire immédiate ou par arrangement pour 6 à 12 mois avec option d'emploi permanent\n\nDans ce travail passionnant\n\n• assurer des soins professionnels, individuels et axés sur les besoins de nos résidents pendant la nuit.\n\n• assumer la responsabilité des soins professionnels et évaluer les situations de soins de façon indépendante.\n\n• reconnaître les changements dans l'état de santé et y répondre de manière situationnelle.\n\n• Mener des soins infirmiers et des mesures médicales professionnelles.\n\n• Vous offrez une atmosphère calme, sûre et agréable pendant la nuit.\n\n• assurer une documentation de maintenance soignée ainsi qu'un transfert complet de l'information au service de jour.\n\n• Travaillez en étroite collaboration avec l'équipe de nuit ainsi qu'avec les contacts internes et externes.\n\nVous réussissez ici\n\n• avec votre formation complète comme infirmière qualifiée HF/FH ou une reconnaissance SRK correspondante.\n\n• grâce à votre plaisir de travailler avec des personnes âgées et à votre compréhension de leurs besoins individuels.\n\n• à travers votre niveau élevé de compétence technique et sociale ainsi que votre méthode de travail indépendante et structurée.\n\n• parce que vous prenez des responsabilités et pouvez également évaluer en toute sécurité et faire face à des situations de soins exigeants.\n\n• en maintenant le calme, la prudence et la prise de décisions, même dans des situations difficiles.\n\n• grâce à votre plaisir de travailler ensemble dans l'équipe et votre communication constructive avec le service de jour."
       },
-      "needsRetranslation": true,
       "url": "https://jobs.stadt-schaffhausen.ch/jobs/dipl-pflegefachperson-hf-fh-fuer-unser-nachtdienstteam-befristet-fuer-6-12-monate-mit-option-zur-festanstellung-5241-alterszentrum-breite/",
       "applyUrl": "https://jobs.stadt-schaffhausen.ch/jobs/dipl-pflegefachperson-hf-fh-fuer-unser-nachtdienstteam-befristet-fuer-6-12-monate-mit-option-zur-festanstellung-5241-alterszentrum-breite/",
       "location": "Schaffhausen",
@@ -1475,10 +1671,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "dipl-pflegefachperson-hf-fh-fur-unser-nachtdienstteam-befristet-fur-6-12-monate-mit-option-4c932eba",
+          "dipl-pflegefachperson-hf-fh-per-unser-nachtdienstteam-befristet-per-6-12-monate-con-option-zur-festanstellung-stadt-schaffhausen"
+        ],
+        "en": [
+          "dipl-pflegefachperson-hf-fh-per-unser-nachtdienstteam-befristet-per-6-12-monate-con-option-zur-festanstellung-stadt-schaffhausen",
           "dipl-pflegefachperson-hf-fh-fur-unser-nachtdienstteam-befristet-fur-6-12-monate-mit-option-4c932eba"
+        ],
+        "fr": [
+          "dipl-pflegefachperson-hf-fh-per-unser-nachtdienstteam-befristet-per-6-12-monate-con-option-zur-festanstellung-stadt-schaffhausen",
+          "dipl-pflegefachperson-hf-fh-fur-unser-nachtdienstteam-befristet-fur-6-12-monate-mit-option-4c932eba"
+        ],
+        "de": [
+          "dipl-pflegefachperson-hf-fh-per-unser-nachtdienstteam-befristet-per-6-12-monate-con-option-zur-festanstellung-stadt-schaffhausen"
         ]
       },
       "previousSlugs": [
+        "dipl-pflegefachperson-hf-fh-per-unser-nachtdienstteam-befristet-per-6-12-monate-con-option-zur-festanstellung-stadt-schaffhausen",
         "dipl-pflegefachperson-hf-fh-fur-unser-nachtdienstteam-befristet-fur-6-12-monate-mit-option-4c932eba"
       ],
       "salaryMin": 57500,
@@ -1502,12 +1711,12 @@
     {
       "id": "stadt-schaffhausen-5265",
       "externalId": "5265",
-      "slug": "mitarbeiterin-betreuung-kinder-e-jugend-kinderkrippe-lebensraum-stadt-schaffhausen",
+      "slug": "membro-dello-staff-per-l-assistenza-all-infanzia-e-ai-giovani-asilo-nido-lebensraum-stadt-schaffhausen-3b9cb137",
       "slugByLocale": {
         "de": "mitarbeiterin-betreuung-kinder-und-jugend-kinderkrippe-lebensraum-stadt-schaffhausen-3b9cb137",
-        "it": "mitarbeiterin-betreuung-kinder-e-jugend-kinderkrippe-lebensraum-stadt-schaffhausen",
-        "en": "mitarbeiterin-betreuung-kinder-und-jugend-kinderkrippe-lebensraum-stadt-schaffhausen-3b9cb137",
-        "fr": "mitarbeiterin-betreuung-kinder-und-jugend-kinderkrippe-lebensraum-stadt-schaffhausen-3b9cb137"
+        "it": "membro-dello-staff-per-l-assistenza-all-infanzia-e-ai-giovani-asilo-nido-lebensraum-stadt-schaffhausen-3b9cb137",
+        "en": "employee-care-for-children-and-youth-nursery-habitat-stadt-schaffhausen-schaffhausen-3b9cb137",
+        "fr": "prise-en-charge-des-enfants-et-des-jeunes-par-les-employes-milieu-de-pepiniere-stadt-schaffhausen-schaffhausen-3b9cb137"
       },
       "slugDisambiguator": "3b9cb137",
       "company": "Stadt Schaffhausen",
@@ -1530,7 +1739,6 @@
         "en": "Are you ready to shape the future of Schaffhausen?\n\nIn the urban nursery living space in the middle of the old town, we offer around 40 family-supplemented care places and accompany the children aged 4 months until kindergarten admission between 06.30-18.30. We design our work according to the infant concept, the pedagogical principles of the orientation framework for early childhood education, care and education and are QualiKita certified. A detached house with various functional rooms gives the children space to feel comfortable and safe. For play and movement in the fresh air we use our spacious garden, the nearby promenade park or our idyllic forest square.\n\nImportant note: Due to the holidays around Christmas and New Year, our feedback may take a little more time and takes place in January. Of course, you can submit your application now.\n\nEntry date: by immediate or by agreement\n\nIn this exciting job\n\n• accompany and promote infants in their development.\n\n• develop and document educational, support and education goals according to quality requirements of QualiKita and put them into practice.\n\n• design a stimulating, age-appropriate learning and development environment together with the children.\n\n• support the planning and design of the educational work and contribute your ideas.\n\n• You maintain a partnership with the guardians.\n\n• Do you carry out domestic activities.\n\nYou are successful here\n\n• due to your training as a specialist care EFZ specialty children or an equivalent qualification.\n\n• with your professional experience and your respectful, patient and person-centered attitude towards young children.\n\n• thanks to your strong team skills, social skills and conflict skills.\n\n• because you work quality-oriented, resilient and flexible and show full commitment.\n\n• because you have very good oral and written knowledge of German and you are well located in the MS-Office range.",
         "fr": "Êtes-vous prêt à façonner l'avenir de Schaffhausen ?\n\nDans l'espace de vie en pépinière urbaine au milieu de la vieille ville, nous offrons environ 40 places de soins en famille et accompagnons les enfants âgés de 4 mois jusqu'à l'admission à la maternelle entre 06.30-18.30. Nous concevons notre travail selon le concept de l'enfant, les principes pédagogiques du cadre d'orientation pour l'éducation, les soins et l'éducation de la petite enfance et sommes certifiés QualiKita. Une maison individuelle avec différentes chambres fonctionnelles permet aux enfants de se sentir à l'aise et en sécurité. Pour le jeu et le mouvement dans l'air frais, nous utilisons notre jardin spacieux, le parc de promenade à proximité ou notre place de forêt idyllique.\n\nRemarque importante : En raison des vacances autour de Noël et du Nouvel An, notre rétroaction peut prendre un peu plus de temps et a lieu en janvier. Bien sûr, vous pouvez soumettre votre candidature maintenant.\n\nDate d'entrée : par accord immédiat ou par accord\n\nDans ce travail passionnant\n\n• accompagner et promouvoir le développement des nourrissons.\n\n• élaborer et documenter des objectifs d'éducation, de soutien et d'éducation en fonction des exigences de qualité de QualiKita et les mettre en pratique.\n\n• concevoir avec les enfants un environnement d'apprentissage et de développement stimulant et adapté à l'âge.\n\n• soutenir la planification et la conception du travail éducatif et contribuer à vos idées.\n\n• Vous maintenez un partenariat avec les tuteurs.\n\n• Exécutez-vous des activités domestiques.\n\nVous réussissez ici\n\n• en raison de votre formation en tant que spécialiste des soins aux enfants spécialisés EFZ ou une qualification équivalente.\n\n• avec votre expérience professionnelle et votre attitude respectueuse, patiente et centrée sur la personne envers les jeunes enfants.\n\n• grâce à vos solides compétences en équipe, en social et en conflit.\n\n• parce que vous travaillez vers la qualité, résilient et flexible et montrez un engagement total.\n\n• parce que vous avez une très bonne connaissance orale et écrite de l'allemand et vous êtes bien situé dans la gamme MS-Office."
       },
-      "needsRetranslation": true,
       "url": "https://jobs.stadt-schaffhausen.ch/jobs/mitarbeiterin-betreuung-kinder-und-jugend-kinderkrippe-lebensraum-5265/",
       "applyUrl": "https://jobs.stadt-schaffhausen.ch/jobs/mitarbeiterin-betreuung-kinder-und-jugend-kinderkrippe-lebensraum-5265/",
       "location": "Schaffhausen",
@@ -1560,10 +1768,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-betreuung-kinder-und-jugend-kinderkrippe-lebensraum-stadt-schaffhausen-3b9cb137",
+          "mitarbeiterin-betreuung-kinder-e-jugend-kinderkrippe-lebensraum-stadt-schaffhausen"
+        ],
+        "en": [
+          "mitarbeiterin-betreuung-kinder-e-jugend-kinderkrippe-lebensraum-stadt-schaffhausen",
           "mitarbeiterin-betreuung-kinder-und-jugend-kinderkrippe-lebensraum-stadt-schaffhausen-3b9cb137"
+        ],
+        "fr": [
+          "mitarbeiterin-betreuung-kinder-e-jugend-kinderkrippe-lebensraum-stadt-schaffhausen",
+          "mitarbeiterin-betreuung-kinder-und-jugend-kinderkrippe-lebensraum-stadt-schaffhausen-3b9cb137"
+        ],
+        "de": [
+          "mitarbeiterin-betreuung-kinder-e-jugend-kinderkrippe-lebensraum-stadt-schaffhausen"
         ]
       },
       "previousSlugs": [
+        "mitarbeiterin-betreuung-kinder-e-jugend-kinderkrippe-lebensraum-stadt-schaffhausen",
         "mitarbeiterin-betreuung-kinder-und-jugend-kinderkrippe-lebensraum-stadt-schaffhausen-3b9cb137"
       ],
       "salaryMin": 57500,
@@ -1587,12 +1808,12 @@
     {
       "id": "stadt-schaffhausen-5251",
       "externalId": "5251",
-      "slug": "leitung-quartiergruppen-spitex-stadt-schaffhausen-schaffhausen-627b6d68",
+      "slug": "capo-dei-gruppi-trimestrali-spitex-stadt-schaffhausen-schaffhausen-627b6d68",
       "slugByLocale": {
         "de": "leitung-quartiergruppen-spitex-stadt-schaffhausen-schaffhausen-627b6d68",
-        "it": "leitung-quartiergruppen-spitex-stadt-schaffhausen-schaffhausen-627b6d68",
-        "en": "leitung-quartiergruppen-spitex-stadt-schaffhausen-schaffhausen-627b6d68",
-        "fr": "leitung-quartiergruppen-spitex-stadt-schaffhausen-schaffhausen-627b6d68"
+        "it": "capo-dei-gruppi-trimestrali-spitex-stadt-schaffhausen-schaffhausen-627b6d68",
+        "en": "head-of-quarterly-groups-spitex-stadt-schaffhausen-schaffhausen-627b6d68",
+        "fr": "chef-des-groupes-trimestriels-spitex-stadt-schaffhausen-schaffhausen-627b6d68"
       },
       "slugDisambiguator": "627b6d68",
       "company": "Stadt Schaffhausen",
@@ -1658,17 +1879,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-04T22:49:16.836Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:49:16.836Z"
+      "firstSeenAt": "2026-12-23T22:49:16.836Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "leitung-quartiergruppen-spitex-stadt-schaffhausen-schaffhausen-627b6d68"
+        ],
+        "en": [
+          "leitung-quartiergruppen-spitex-stadt-schaffhausen-schaffhausen-627b6d68"
+        ],
+        "fr": [
+          "leitung-quartiergruppen-spitex-stadt-schaffhausen-schaffhausen-627b6d68"
+        ]
+      }
     },
     {
       "id": "stadt-schaffhausen-4430",
       "externalId": "4430",
-      "slug": "pflegefachperson-hf-in-ausbildung-befristet-in-der-spitex-region-schaffhausen-stadt-schaffhausen",
+      "slug": "infermiera-hf-in-formazione-temporanea-nella-regione-spitex-schaffhausen-stadt-schaffhausen-schaffhausen-d1ba9be7",
       "slugByLocale": {
         "de": "pflegefachperson-hf-in-ausbildung-befristet-in-der-spitex-region-schaffhausen-stadt-d1ba9be7",
-        "it": "pflegefachperson-hf-in-ausbildung-befristet-in-der-spitex-region-schaffhausen-stadt-schaffhausen",
-        "en": "pflegefachperson-hf-in-ausbildung-befristet-in-der-spitex-region-schaffhausen-stadt-d1ba9be7",
-        "fr": "pflegefachperson-hf-in-ausbildung-befristet-in-der-spitex-region-schaffhausen-stadt-d1ba9be7"
+        "it": "infermiera-hf-in-formazione-temporanea-nella-regione-spitex-schaffhausen-stadt-schaffhausen-schaffhausen-d1ba9be7",
+        "en": "nurse-hf-in-temporary-training-in-the-spitex-region-schaffhausen-stadt-schaffhausen-schaffhausen-d1ba9be7",
+        "fr": "infirmiere-hf-en-formation-temporaire-dans-la-region-de-spitex-schaffhausen-stadt-schaffhausen-schaffhausen-d1ba9be7"
       },
       "slugDisambiguator": "d1ba9be7",
       "company": "Stadt Schaffhausen",
@@ -1720,10 +1952,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "pflegefachperson-hf-in-ausbildung-befristet-in-der-spitex-region-schaffhausen-stadt-d1ba9be7",
+          "pflegefachperson-hf-in-ausbildung-befristet-in-der-spitex-region-schaffhausen-stadt-schaffhausen"
+        ],
+        "en": [
+          "pflegefachperson-hf-in-ausbildung-befristet-in-der-spitex-region-schaffhausen-stadt-schaffhausen",
           "pflegefachperson-hf-in-ausbildung-befristet-in-der-spitex-region-schaffhausen-stadt-d1ba9be7"
+        ],
+        "fr": [
+          "pflegefachperson-hf-in-ausbildung-befristet-in-der-spitex-region-schaffhausen-stadt-schaffhausen",
+          "pflegefachperson-hf-in-ausbildung-befristet-in-der-spitex-region-schaffhausen-stadt-d1ba9be7"
+        ],
+        "de": [
+          "pflegefachperson-hf-in-ausbildung-befristet-in-der-spitex-region-schaffhausen-stadt-schaffhausen"
         ]
       },
       "previousSlugs": [
+        "pflegefachperson-hf-in-ausbildung-befristet-in-der-spitex-region-schaffhausen-stadt-schaffhausen",
         "pflegefachperson-hf-in-ausbildung-befristet-in-der-spitex-region-schaffhausen-stadt-d1ba9be7"
       ],
       "salaryMin": 57500,
@@ -1747,12 +1992,12 @@
     {
       "id": "stadt-schaffhausen-5284",
       "externalId": "5284",
-      "slug": "bereichsleiter-bereichsleiterin-finanzen-stadt-schaffhausen-schaffhausen-2a8f199e",
+      "slug": "capo-del-dipartimento-finanze-stadt-schaffhausen-schaffhausen-2a8f199e",
       "slugByLocale": {
         "de": "bereichsleiter-bereichsleiterin-finanzen-stadt-schaffhausen-schaffhausen-2a8f199e",
-        "it": "bereichsleiter-bereichsleiterin-finanzen-stadt-schaffhausen-schaffhausen-2a8f199e",
-        "en": "bereichsleiter-bereichsleiterin-finanzen-stadt-schaffhausen-schaffhausen-2a8f199e",
-        "fr": "bereichsleiter-bereichsleiterin-finanzen-stadt-schaffhausen-schaffhausen-2a8f199e"
+        "it": "capo-del-dipartimento-finanze-stadt-schaffhausen-schaffhausen-2a8f199e",
+        "en": "head-of-department-finance-stadt-schaffhausen-schaffhausen-2a8f199e",
+        "fr": "chef-du-departement-des-finances-stadt-schaffhausen-schaffhausen-2a8f199e"
       },
       "slugDisambiguator": "2a8f199e",
       "company": "Stadt Schaffhausen",
@@ -1775,7 +2020,6 @@
         "en": "Are you ready to help shape the future of Schaffhausen?\n\nThe city of Schaffhausen is an attractive business and living location with a wide range of development opportunities. With a forward-looking financial strategy, sustainable planning and entrepreneurial foresight, we are laying the foundation for a successful future for our city.\n\nIn this responsible key function, you are directly subordinate to the financial officer and shape the financial future of the city of Schaffhausen with your expertise, your strategic foresight and your creative leeway. Do you want to take advantage of this opportunity and actively shape the development of our city? Then we look for you within the framework of a succession arrangement.\n\nEntry Date: 1 July 2027 or by arrangement\n\nIn this exciting job\n\n• You will assume overall strategic and operational responsibility for the Finance department as well as the human and professional management of the Finance department.\n\n• Develop and represent a forward-looking financial strategy that takes into account the volatility of tax revenues of international companies and ensures the long-term financial capacity of the city.\n\n• advise the city council, the administrative departments and the municipal enterprises on financial strategy, financial policy and business management issues.\n\n• You will be responsible for the budget process, financial planning, forecasting, annual accounts and urban finance and accounting.\n\n• continuously develop controlling, project controlling and key figure-based control.\n\n• You take over the financial support and management of major cross-referendum projects and participate in strategic project and steering committees.\n\n• You are responsible for cash management, financing management and insurance.\n\n• represent the financial interests of the city in political bodies, especially towards the Business Audit Committee\n\nYou are successful here\n\n• with a completed university degree in business administration, finance and accounting or a comparable qualification.\n\n• with several years of leadership and management experience, in the management of finances or in a comparable demanding function.\n\n• if you quickly grasp complex financial contexts, anticipate developments and derive concrete strategic options for action from them.\n\n• with in-depth knowledge of financial strategy, financial planning, controlling and financing.\n\n• If you combine entrepreneurial thinking with a strong understanding of political and administrative framework conditions.\n\n• If you are also confident in challenging discussions, represent your position objectively and work constructively with different stakeholders.\n\n• with strong communication, consulting and leadership skills as well as high personal integrity.\n\n• ideally with knowledge of the public finance budget and experience in insurance.",
         "fr": "Êtes-vous prêt à aider à façonner l'avenir de Schaffhausen?\n\nLa ville de Schaffhausen est un lieu d'affaires et de vie attrayant avec un large éventail de possibilités de développement. Avec une stratégie financière tournée vers l'avenir, une planification durable et une prévoyance entrepreneuriale, nous jetons les bases d'un avenir prospère pour notre ville.\n\nDans cette fonction clé responsable, vous êtes directement subordonné à l'agent financier et façonnez l'avenir financier de la ville de Schaffhausen avec votre expertise, votre prospective stratégique et votre marge de manœuvre créative. Vous voulez profiter de cette opportunité et façonner activement le développement de notre ville? Ensuite, nous vous recherchons dans le cadre d'un arrangement de succession.\n\nDate d'entrée : 1er juillet 2027 ou par arrangement\n\nDans ce travail passionnant\n\n• Vous assumerez la responsabilité stratégique et opérationnelle globale du ministère des Finances ainsi que la gestion humaine et professionnelle du ministère des Finances.\n\n• Élaborer et représenter une stratégie financière tournée vers l'avenir qui tienne compte de la volatilité des recettes fiscales des entreprises internationales et assure la capacité financière à long terme de la ville.\n\n• conseiller le conseil municipal, les services administratifs et les entreprises municipales sur les questions de stratégie financière, de politique financière et de gestion des affaires.\n\n• Vous serez responsable du processus budgétaire, de la planification financière, des prévisions, des comptes annuels et des finances et comptes urbains.\n\n• développer continuellement le contrôle, le contrôle de projet et le contrôle par figure.\n\n• Vous prenez en charge le soutien financier et la gestion des grands projets interréférendaires et participez aux comités de projet et de pilotage stratégiques.\n\n• Vous êtes responsable de la gestion de trésorerie, de la gestion du financement et de l'assurance.\n\n• représenter les intérêts financiers de la ville dans les organes politiques, en particulier auprès du Comité d'audit des entreprises\n\nVous réussissez ici\n\n• avec un diplôme universitaire en administration des affaires, finances et comptabilité ou une qualification comparable.\n\n• avec plusieurs années d'expérience en leadership et en gestion, en gestion financière ou dans une fonction exigeante comparable.\n\n• si vous saisissez rapidement des contextes financiers complexes, anticipez les développements et tirez des options stratégiques concrètes d'action.\n\n• une connaissance approfondie de la stratégie financière, de la planification financière, du contrôle et du financement.\n\n• Si vous combinez la pensée entrepreneuriale avec une bonne compréhension des conditions-cadres politiques et administratives.\n\n• Si vous êtes également confiant dans des discussions difficiles, représentez votre position objectivement et travaillez de façon constructive avec les différents intervenants.\n\n• avec de solides compétences en communication, en consultation et en leadership ainsi qu'une grande intégrité personnelle.\n\n• idéalement avec une connaissance du budget des finances publiques et de l'expérience en assurance."
       },
-      "needsRetranslation": true,
       "url": "https://jobs.stadt-schaffhausen.ch/jobs/bereichsleiter-bereichsleiterin-finanzen-5284/",
       "applyUrl": "https://jobs.stadt-schaffhausen.ch/jobs/bereichsleiter-bereichsleiterin-finanzen-5284/",
       "location": "Schaffhausen",
@@ -1819,17 +2063,28 @@
       "streetAddressSource": "listing-source",
       "validThrough": "2027-03-22T22:49:13.825Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T22:49:13.825Z"
+      "firstSeenAt": "2026-12-23T22:49:13.825Z",
+      "previousSlugsByLocale": {
+        "it": [
+          "bereichsleiter-bereichsleiterin-finanzen-stadt-schaffhausen-schaffhausen-2a8f199e"
+        ],
+        "en": [
+          "bereichsleiter-bereichsleiterin-finanzen-stadt-schaffhausen-schaffhausen-2a8f199e"
+        ],
+        "fr": [
+          "bereichsleiter-bereichsleiterin-finanzen-stadt-schaffhausen-schaffhausen-2a8f199e"
+        ]
+      }
     },
     {
       "id": "stadt-schaffhausen-5244",
       "externalId": "5244",
-      "slug": "mitarbeiterin-collaboratore-trice-betreuung-kinder-e-jugend-schulerhort-breite-stadt-schaffhausen",
+      "slug": "membro-dello-staff-per-l-assistenza-all-infanzia-e-ai-giovani-schulerfried-breite-stadt-schaffhausen-8df4c57c",
       "slugByLocale": {
         "de": "mitarbeiterin-mitarbeiter-betreuung-kinder-und-jugend-schulerhort-breite-stadt-8df4c57c",
-        "it": "mitarbeiterin-collaboratore-trice-betreuung-kinder-e-jugend-schulerhort-breite-stadt-schaffhausen",
-        "en": "mitarbeiterin-mitarbeiter-betreuung-kinder-und-jugend-schulerhort-breite-stadt-8df4c57c",
-        "fr": "mitarbeiterin-mitarbeiter-betreuung-kinder-und-jugend-schulerhort-breite-stadt-8df4c57c"
+        "it": "membro-dello-staff-per-l-assistenza-all-infanzia-e-ai-giovani-schulerfried-breite-stadt-schaffhausen-8df4c57c",
+        "en": "employee-care-for-children-and-youth-student-hoard-width-stadt-schaffhausen-schaffhausen-8df4c57c",
+        "fr": "soins-aux-employes-pour-les-enfants-et-les-jeunes-largeur-de-garde-des-etudiants-stadt-schaffhausen-8df4c57c"
       },
       "slugDisambiguator": "8df4c57c",
       "company": "Stadt Schaffhausen",
@@ -1852,7 +2107,6 @@
         "en": "Are you ready to help shape the future of Schaffhausen?\n\nIn the Stadt Schülerhort Breite we offer the children in Quartier Breite a supportive setting outside of school hours and during school holidays from 06.30 - 18.30. According to current pedagogical principles of the orientation framework for early childhood education, care and education, we accompany up to 32 kindergarten and school children in their development in a resource- and solution-oriented manner. In the Schulehaus Breite, bright and open spaces offer children space to feel comfortable and safe. For play and exercise in the fresh air we use the schoolyard area, the surrounding playgrounds or the nearby forest. To complement the team, we are looking for you!\n\nImportant note: Due to the holidays around Christmas and New Year, our feedback may take a little more time and takes place in January. Of course, you can submit your application now.\n\nEntry Date: February 1, 2027 or by arrangement\n\nIn this exciting job\n\n• you are responsible for the education, care and education of kindergarten and school children.\n\n• support the planning and design of pedagogical work (day schedule, annual topics, activities).\n\n• develop and document educational, support and education goals and put them into practice.\n\n• design a stimulating and age-appropriate learning and development environment together with the children.\n\n• You work collaboratively and supportively with your team.\n\n• You maintain a partnership with the guardians.\n\n• Do you carry out domestic activities.\n\nYou are successful here\n\n• due to your training as a specialist care EFZ specialty children or an equivalent qualification.\n\n• if you have already gained professional experience in the education, care and education of kindergarten and school children.\n\n• due to your high degree of teamwork, social skills and commitment.\n\n• through your respectful, patient and person-centered attitude in dealing with children.\n\n• with your strong communication and conflict ability.\n\n• Thanks to your quality-oriented, resilient and flexible way of working.\n\n• because you have very good oral and written knowledge of German and you are well located in the MS-Office range.",
         "fr": "Êtes-vous prêt à aider à façonner l'avenir de Schaffhausen?\n\nDans le Stadt Schülerhort Breite nous offrons aux enfants du Quartier Breite un cadre de soutien en dehors des heures d'école et pendant les vacances scolaires de 06.30 à 18.30. Conformément aux principes pédagogiques actuels du cadre d'orientation pour l'éducation, la prise en charge et l'éducation de la petite enfance, nous accompagnons jusqu'à 32 enfants de la maternelle et de l'école dans leur développement d'une manière axée sur les ressources et les solutions. Dans le Schulehaus Breite, des espaces lumineux et ouverts offrent aux enfants un espace pour se sentir à l'aise et en sécurité. Pour le jeu et l'exercice dans l'air frais, nous utilisons la cour d'école, les terrains de jeux environnants ou la forêt voisine. Pour compléter l'équipe, nous vous recherchons !\n\nRemarque importante : En raison des vacances autour de Noël et du Nouvel An, notre rétroaction peut prendre un peu plus de temps et a lieu en janvier. Bien sûr, vous pouvez soumettre votre candidature maintenant.\n\nDate d'entrée : 1er février 2027 ou par arrangement\n\nDans ce travail passionnant\n\n• vous êtes responsable de l'éducation, des soins et de l'éducation des enfants de la maternelle et de l'école.\n\n• soutenir la planification et la conception du travail pédagogique (horaire de jour, thèmes annuels, activités).\n\n• élaborer et documenter les objectifs en matière d'éducation, de soutien et d'éducation et les mettre en pratique.\n\n• concevoir avec les enfants un environnement d'apprentissage et de développement stimulant et adapté à l'âge.\n\n• Vous travaillez en collaboration et en soutien avec votre équipe.\n\n• Vous maintenez un partenariat avec les tuteurs.\n\n• Exécutez-vous des activités domestiques.\n\nVous réussissez ici\n\n• en raison de votre formation en tant que spécialiste des soins aux enfants spécialisés EFZ ou une qualification équivalente.\n\n• si vous avez déjà acquis une expérience professionnelle dans l'éducation, les soins et l'éducation des enfants de la maternelle et de l'école.\n\n• en raison de votre degré élevé de travail d'équipe, de compétences sociales et d'engagement.\n\n• par votre attitude respectueuse, patiente et centrée sur la personne dans le traitement des enfants.\n\n• avec votre forte capacité de communication et de conflit.\n\n• Grâce à votre mode de travail flexible, souple et orienté vers la qualité.\n\n• parce que vous avez une très bonne connaissance orale et écrite de l'allemand et vous êtes bien situé dans la gamme MS-Office."
       },
-      "needsRetranslation": true,
       "url": "https://jobs.stadt-schaffhausen.ch/jobs/mitarbeiterin-mitarbeiter-betreuung-kinder-und-jugend-schuelerhort-breite-5244/",
       "applyUrl": "https://jobs.stadt-schaffhausen.ch/jobs/mitarbeiterin-mitarbeiter-betreuung-kinder-und-jugend-schuelerhort-breite-5244/",
       "location": "Schaffhausen",
@@ -1882,10 +2136,23 @@
       },
       "previousSlugsByLocale": {
         "it": [
+          "mitarbeiterin-mitarbeiter-betreuung-kinder-und-jugend-schulerhort-breite-stadt-8df4c57c",
+          "mitarbeiterin-collaboratore-trice-betreuung-kinder-e-jugend-schulerhort-breite-stadt-schaffhausen"
+        ],
+        "en": [
+          "mitarbeiterin-collaboratore-trice-betreuung-kinder-e-jugend-schulerhort-breite-stadt-schaffhausen",
           "mitarbeiterin-mitarbeiter-betreuung-kinder-und-jugend-schulerhort-breite-stadt-8df4c57c"
+        ],
+        "fr": [
+          "mitarbeiterin-collaboratore-trice-betreuung-kinder-e-jugend-schulerhort-breite-stadt-schaffhausen",
+          "mitarbeiterin-mitarbeiter-betreuung-kinder-und-jugend-schulerhort-breite-stadt-8df4c57c"
+        ],
+        "de": [
+          "mitarbeiterin-collaboratore-trice-betreuung-kinder-e-jugend-schulerhort-breite-stadt-schaffhausen"
         ]
       },
       "previousSlugs": [
+        "mitarbeiterin-collaboratore-trice-betreuung-kinder-e-jugend-schulerhort-breite-stadt-schaffhausen",
         "mitarbeiterin-mitarbeiter-betreuung-kinder-und-jugend-schulerhort-breite-stadt-8df4c57c"
       ],
       "salaryMin": 57500,

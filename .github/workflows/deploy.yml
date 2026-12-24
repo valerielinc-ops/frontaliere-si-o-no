@@ -729,6 +729,13 @@ jobs:
       # if every sampled page is byte-identical to its cached HTML; the post-walk
       # delta follows the same per-block verdict. The 2% verify stays active.
       JOBS_SEO_REUSE_PROBE: ${{ vars.JOBS_SEO_REUSE_PROBE == '1' && '1' || '' }}
+      # Blocks that neither read nor write cached HTML. Expired pages are ~1M
+      # per locale and the reuse of that block costs more than it returns: run
+      # 51454681554 spent 416-461 s per leg on lookup + store for 0 reused
+      # pages, run 51398226140 (en) reused 0 of 975,592. Manifest, input hashes
+      # and shard delta do not change. The repository variable
+      # JOBS_SEO_REUSE_SKIP_BLOCKS set to 'none' turns the block back on.
+      JOBS_SEO_REUSE_SKIP_BLOCKS: ${{ vars.JOBS_SEO_REUSE_SKIP_BLOCKS || 'expired-soft-landing' }}
       # Jobs SEO CPU flags, output-neutral (bench, frozen clock, run
       # 40135693877: base, an identical base2 and these flags differ only on
       # og/border-wait/*, an external live input): per-closeBundle sector
@@ -1993,7 +2000,9 @@ jobs:
       # workflow. The barrier remains fail-closed and checks the same run/attempt.
       - name: Hreflang index manifest (pre-barrier, no rewrite)
         id: hreflang-index-manifest-pre
-        timeout-minutes: 30
+        # The parallel scan falls back to the single-threaded one when a worker
+        # fails, so the step must have room for both.
+        timeout-minutes: 45
         env:
           UV_THREADPOOL_SIZE: '16'
           NODE_OPTIONS: --max-old-space-size=6144

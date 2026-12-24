@@ -1439,7 +1439,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Statistiche frontalieri e osservatorio offerte lavoro Ticino 2026",
  "description": "Dati statistici sui frontalieri svizzeri-italiani e osservatorio del job board Ticino: numero permessi G, aziende attive, localities, trend offerte e statistiche BFS 2026.",
  "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" },
- "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+ "license": `${BASE_URL}/termini-di-servizio/#licenza-dati`,
+ "isBasedOn": [{ "@type": "CreativeWork", "name": "Grenzgängerstatistik (UST/BFS)", "url": "https://statistik.admin.ch/de/daten-statistiken-verstehen/erhebungen/ggs" }, { "@type": "CreativeWork", "name": "Ufficio di statistica del Cantone Ticino (USTAT)", "url": "https://www4.ti.ch/dfe/dr/ustat/" }],
  "temporalCoverage": "2024/2026",
  "variableMeasured": [
  { "@type": "PropertyValue", "name": "Numero frontalieri (USTAT, I trimestre 2026)", "value": "78561" },
@@ -3909,7 +3910,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "@type": "HowToStep",
  "position": 5,
  "name": "Compilazione e invio",
- "text": "Nel modello 730 indica lo stipendio nel quadro C con il codice 4 e il credito per l'imposta svizzera nel rigo G4. Nel modello Redditi Persone fisiche usa i quadri RC e CE.",
+ "text": "Nel modello 730 indica lo stipendio nel quadro C con il codice 4 e il credito per l'imposta svizzera nel rigo G4. Nel modello Redditi Persone fisiche usa i quadri RC e CE. Se la giacenza media dei conti svizzeri presso lo stesso intermediario supera 5.000 euro, compila anche il quadro RW (quadro W nel 730) per l'IVAFE.",
  "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi/`
  }
  ]
@@ -3955,7 +3956,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Devo dichiarare il conto bancario svizzero?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Sì, il conto svizzero va dichiarato nel quadro RW per il monitoraggio fiscale. Non paghi IVAFE sui conti."
+ "text": "Di regola no: chi lavora in modo continuativo in zona di frontiera non deve segnalare i conti e gli investimenti che ha nel Paese in cui lavora. Secondo le istruzioni dell'Agenzia delle Entrate, l'esonero vale solo se hai lavorato lì per la maggior parte dell'anno e se, entro sei mesi dalla fine del lavoro, non hai più quelle attività all'estero: altrimenti dichiari tutto l'anno. Per il conto dove ricevi lo stipendio, e solo per quelle somme, la legge lo estende al coniuge e ai familiari di primo grado del titolare, come genitori e figli, se sono cointestatari o hanno una procura o una delega. Il quadro RW (quadro W nel 730) serve comunque per l'IVAFE: 34,20 euro l'anno per conto, se la giacenza media presso lo stesso intermediario supera 5.000 euro. Fonti: D.L. 78/2010, art. 38, commi 13 e 13.1; istruzioni Redditi Persone fisiche 2026, quadro RW. Dal 2027 l'esonero sta nell'art. 60 del testo unico approvato con D.Lgs. 141/2026."
  }
  }
  ]
@@ -3983,7 +3984,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  { "@type": "HowToStep", "position": 1, "name": "Verifica regime fiscale", "text": "Controlla il regime transitorio previsto dall'articolo 9 dell'accordo del 2020 e, separatamente, l'eventuale deduzione italiana di 10.000 € prevista dall'articolo 4 della legge 83/2023. La data di assunzione da sola non determina il regime.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-italia/` },
  { "@type": "HowToStep", "position": 2, "name": "Raccogli documenti", "text": "Lohnausweis, CU, attestato LPP, ricevute spese mediche e trasporti.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-italia/` },
  { "@type": "HowToStep", "position": 3, "name": "Calcola deduzioni", "text": "Verifica con le istruzioni del modello italiano quali contributi e spese sono deducibili o detraibili. Non trasferire nella dichiarazione italiana i limiti di deduzione svizzeri.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-italia/` },
- { "@type": "HowToStep", "position": 4, "name": "Compila e invia", "text": "Nel modello 730 usa il quadro C e il rigo G4; nel modello Redditi Persone fisiche i quadri RC e CE. Nel 2026 il 730 scadeva il 30 settembre, il modello Redditi il 2 novembre.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-italia/` }
+ { "@type": "HowToStep", "position": 4, "name": "Compila e invia", "text": "Nel modello 730 usa il quadro C e il rigo G4; nel modello Redditi Persone fisiche i quadri RC e CE. Se la giacenza media dei conti svizzeri presso lo stesso intermediario supera 5.000 euro, compila anche il quadro RW (quadro W nel 730) per l'IVAFE. Nel 2026 il 730 scadeva il 30 settembre, il modello Redditi il 2 novembre.", "url": `${BASE_URL}/tasse-e-pensione/dichiarazione-redditi-italia/` }
  ]
  },
  {
@@ -4011,7 +4012,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Come si compila il quadro RW per il conto svizzero?",
  "acceptedAnswer": {
  "@type": "Answer",
- "text": "Nel quadro RW si dichiara il conto corrente svizzero indicando: codice 1 (depositi), codice Stato 071 (Svizzera), valore massimo raggiunto nell'anno e saldo al 31/12. Se il saldo medio supera €5.000 si paga l'IVAFE (€34,20/anno)."
+ "text": "Prima verifica se ti serve: di regola chi lavora in modo continuativo in zona di frontiera non deve segnalare il conto che ha nel Paese in cui lavora, e compila il quadro solo se deve pagare l'IVAFE. Per il conto svizzero si indicano, tra l'altro, il codice 1 (conti correnti), il codice Stato 071, la quota di possesso, la giacenza media dell'anno come valore finale e i giorni di possesso. L'IVAFE è di 34,20 euro l'anno per conto, in proporzione alla quota e ai giorni, se la giacenza media presso lo stesso intermediario supera 5.000 euro. Nel 730 si usa il quadro W. Fonte: istruzioni Redditi Persone fisiche 2026, https://www.agenziaentrate.gov.it/portale/documents/d/guest/pf2_istruzioni_2026"
  }
  },
  {
@@ -4251,7 +4252,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Confronto Stipendi Frontalieri Svizzera-Italia 2026",
  "url": `${BASE_URL}/statistiche/confronta-stipendi/`,
  "description": "Database salariale con 60 professioni in 15 settori: range min-mediano-max per livello junior, mid e senior. Dati Svizzera (CHF) e Italia (EUR) per lavoratori frontalieri.",
- "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+ "license": `${BASE_URL}/termini-di-servizio/#licenza-dati`,
+ "isBasedOn": [{ "@type": "CreativeWork", "name": "Ufficio di statistica del Cantone Ticino (USTAT), struttura dei salari", "url": "https://www4.ti.ch/dfe/dr/ustat/" }, { "@type": "CreativeWork", "name": "Ufficio federale di statistica (UST/BFS)", "url": "https://www.bfs.admin.ch/bfs/en/home/statistics/work-income.html" }, { "@type": "CreativeWork", "name": "INPS", "url": "https://www.inps.it/" }, { "@type": "CreativeWork", "name": "ISTAT", "url": "https://www.istat.it/" }],
  "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" },
  "temporalCoverage": "2023/2026",
  "variableMeasured": [
@@ -4290,7 +4292,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Classifica Migliori Comuni di Frontiera 2026",
  "url": `${BASE_URL}/statistiche/migliori-comuni-frontiera/`,
  "description": "Classifica dei migliori comuni italiani di frontiera per qualità della vita, servizi e distanza dalla dogana",
- "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+ "license": `${BASE_URL}/termini-di-servizio/#licenza-dati`,
+ "isBasedOn": [{ "@type": "CreativeWork", "name": "ISTAT", "url": "https://www.istat.it/" }, { "@type": "CreativeWork", "name": "Dipartimento delle finanze (MEF)", "url": "https://www.finanze.gov.it/" }],
  "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" },
  "temporalCoverage": "2024/2026",
  "variableMeasured": [
@@ -4317,7 +4320,7 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Osservatorio stipendi e lavori in Ticino",
  "url": `${BASE_URL}/statistiche/osservatorio-stipendi-lavori-ticino/`,
  "description": "Osservatorio giornaliero del job board Frontaliere Ticino con trend annunci, aziende attive, localita piu dinamiche e salary range osservati nelle offerte.",
- "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+ "license": "https://creativecommons.org/licenses/by/4.0/",
  "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" },
  "temporalCoverage": "2024/2026",
  "variableMeasured": [
@@ -4353,7 +4356,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Storico Traffico Dogane Svizzera-Italia",
  "url": `${BASE_URL}/statistiche/storico-traffico-dogane/`,
  "description": "Attese medie misurate ai valichi di frontiera tra Svizzera e Italia, per giorno della settimana e ora svizzera",
- "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+ "license": `${BASE_URL}/termini-di-servizio/#licenza-dati`,
+ "isBasedOn": [{ "@type": "CreativeWork", "name": "TomTom", "url": "https://www.tomtom.com/" }, { "@type": "CreativeWork", "name": "HERE", "url": "https://www.here.com/" }, { "@type": "CreativeWork", "name": "Mapbox", "url": "https://www.mapbox.com/" }],
  "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" },
  "temporalCoverage": "2026/2026",
  "variableMeasured": [
@@ -4377,8 +4381,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Tasso di Disoccupazione Svizzera",
  "url": `${BASE_URL}/statistiche/disoccupazione-svizzera/`,
  "description": "Serie storica mensile del tasso di disoccupazione registrata in Svizzera (SECO) dal 2016",
- "license": "https://creativecommons.org/licenses/by-nc/4.0/",
- "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" },
+ "license": "https://www.arbeit.swiss/it/avvertenze-giuridiche",
+ "creator": { "@type": "Organization", "name": "Segreteria di Stato dell'economia (SECO)", "url": "https://www.arbeit.swiss/" },
  "isBasedOn": { "@type": "CreativeWork", "name": "Statistiche del mercato del lavoro della SECO", "url": "https://www.seco.admin.ch" },
  "temporalCoverage": "2016/2026",
  "variableMeasured": [
@@ -4422,7 +4426,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Prezzi benzina al confine Italia-Svizzera",
  "url": `${BASE_URL}/statistiche/prezzi-benzina-confine/`,
  "description": "Dataset comparativo dei prezzi benzina tra comuni di confine italiani e stazioni svizzere dell'area di frontiera.",
- "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+ "license": `${BASE_URL}/termini-di-servizio/#licenza-dati`,
+ "isBasedOn": [{ "@type": "CreativeWork", "name": "MIMIT Open Data", "url": "https://www.mimit.gov.it/it/open-data" }, { "@type": "CreativeWork", "name": "TCS Benzinpreis", "url": "https://benzin.tcs.ch/" }],
  "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" },
  "temporalCoverage": "2024/2026",
  "variableMeasured": [
@@ -4449,8 +4454,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Premi cassa malati per comune svizzero",
  "url": `${BASE_URL}/statistiche/premi-malattia-comuni/`,
  "description": "Dataset dei premi LAMal per comune e cantone svizzero, con evoluzione storica e confronto tra fasce d'età.",
- "license": "https://creativecommons.org/licenses/by-nc/4.0/",
- "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" },
+ "license": "https://opendata.swiss/terms-of-use",
+ "creator": { "@type": "Organization", "name": "Ufficio federale della sanità pubblica (UFSP)", "url": "https://www.priminfo.admin.ch/" },
  "temporalCoverage": "2024/2026",
  "variableMeasured": [
  { "@type": "PropertyValue", "name": "Premio mensile LAMal", "value": "CHF/mese per comune e fascia d'età" },
@@ -4477,7 +4482,8 @@ const SEO_PAGES_METADATA: Record<string, SEOMetadata> = {
  "name": "Ristorni Fiscali Frontalieri per Comune",
  "url": `${BASE_URL}/tasse-e-pensione/ristorni-fiscali/`,
  "description": "Statistiche sui ristorni fiscali versati ai comuni italiani di frontiera",
- "license": "https://creativecommons.org/licenses/by-nc/4.0/",
+ "license": `${BASE_URL}/termini-di-servizio/#licenza-dati`,
+ "isBasedOn": [{ "@type": "CreativeWork", "name": "Legge n. 83/2023 - Nuovo Accordo Fiscale Italia-Svizzera", "url": "https://www.gazzettaufficiale.it/eli/id/2023/07/10/23G00098/sg" }],
  "creator": { "@type": "Organization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" },
  "temporalCoverage": "2020/2026",
  "variableMeasured": [
