@@ -69,6 +69,15 @@ describe('articoli corretti', () => {
     for (const article of [resignation, notice]) expect(article).not.toMatch(invented);
   });
 
+  // Tabella UFAS 2027: ZH 215 (fino a 12 anni) e 268, GE 311/411 e 415/515. Il minimo federale è 215.
+  it.each(LOCALES)('%s: Zurigo e Ginevra non stanno sotto il minimo federale', (locale) => {
+    const text = body('blog-body-ch', locale, 'nascita-figlio-frontaliere-2026').split('.body3')[0];
+    const amounts = [...text.matchAll(/CHF (\d{3})\b|\b(\d{3})(?= (?:(?:et|und|and) \d{3} )?CHF)/g)].map(m => Number(m[1] ?? m[2]));
+    // 100 e 80 sono tasse consolari.
+    const allowances = amounts.filter(amount => amount !== 100);
+    expect(new Set(allowances)).toEqual(new Set([CHILD, TRAINING, 311, 411, 415, 515]));
+  });
+
   it.each(LOCALES)('%s: in Ticino gli assegni sono 215 e 268 franchi', (locale) => {
     const wrong = /(?:CHF|francs suisses) ?(?:250|2000|400)\b|\b(?:250|2000|400) (?:CHF|francs suisses)/;
     for (const id of ['assegni-familiari-frontalieri-ticino', 'formazione-riqualifica-frontaliere-figli']) {
@@ -78,7 +87,8 @@ describe('articoli corretti', () => {
       expect(article, id).not.toMatch(wrong);
     }
     // Totali ricavati dal vecchio importo di 400 franchi: due figli 9.600 l'anno, tre figli 1.200 al mese.
-    expect(body('blog-body', locale, 'assegni-familiari-frontalieri-ticino')).not.toMatch(/9[.,]600|1[.,]200/);
+    // Il separatore delle migliaia cambia con la lingua: in francese era «1 200».
+    expect(body('blog-body', locale, 'assegni-familiari-frontalieri-ticino')).not.toMatch(/\b(?:9\W?600|1\W?200) CHF|CHF (?:9\W?600|1\W?200)\b/);
     const ticino = body('blog-body-ch', locale, 'nascita-figlio-frontaliere-2026')
       .split(/(?<=\.) /).filter((sentence) => /Ticino|Tessin/.test(sentence) && /CHF/.test(sentence));
     expect(ticino).toHaveLength(1);
