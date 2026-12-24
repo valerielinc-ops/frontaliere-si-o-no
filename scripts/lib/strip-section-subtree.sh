@@ -98,7 +98,8 @@ if [ ! -d "$dist_dir/$sub" ]; then
   exit 0
 fi
 
-# Count the files, then add the tally to a per-locale accumulator marker. push-locale-shard.sh reads it so
+# Delete each file while printing it and count that stream, then add the tally
+# to a per-locale accumulator marker. push-locale-shard.sh reads it so
 # its >50% shrink guard can reconstruct the BUILT (pre-strip) shard size and
 # NOT mistake this PLANNED section split for a partial-build regression. This
 # strip only runs after BOTH gates above (section shard LIVE + push ok-marker),
@@ -107,20 +108,10 @@ fi
 # main-shard push refuses the (correctly) smaller shard and the locale freezes
 # stale (incident jul20: en/fr main shards stuck when svizzera+zurigo went live
 # — 403338→186096 read as a >50% regression).
-n_stripped="$(find "${dist_dir:?}/$sub" -type f 2>/dev/null | wc -l | tr -d ' ')"
+n_stripped="$(find "${dist_dir:?}/$sub" -type f -print -delete 2>/dev/null | wc -l | tr -d ' ')"
 [[ "$n_stripped" =~ ^[0-9]+$ ]] || n_stripped=0
-# The subtree leaves dist with a rename and is deleted in the background:
-# unlinking hundreds of thousands of pages one by one held the publish for
-# minutes. The trash sits in RUNNER_TEMP (same volume as the workspace on the
-# runners; across volumes mv copies, slower but still correct). The deleter's
-# output is closed so it cannot keep the step open.
 # Guarded `${dist_dir:?}` so an unset var can never expand `rm -rf /$sub`.
-trash="$(mktemp -d "${RUNNER_TEMP:-/tmp}/stripped-trash.XXXXXX")" || trash=''
-if [ -n "$trash" ] && mv "${dist_dir:?}/$sub" "$trash/"; then
-  (rm -rf "${trash:?}" >/dev/null 2>&1 &)
-else
-  rm -rf "${dist_dir:?}/$sub"
-fi
+rm -rf "${dist_dir:?}/$sub"
 # Per-section tally file, NOT a read-modify-write of the shared accumulator.
 # deploy.yml fans this script out over the sections, so `read $acc; write
 # $acc+n` would lose updates and UNDER-report the total — and this total is
