@@ -179,6 +179,52 @@ describe('pre-prep canonical owners', () => {
       ('de', old, destination)).toBe(false);
   });
 
+  it('keeps the previous slug of a record that prep renamed when its URL names no single posting', () => {
+    // A PDF vacancy notice: the slice holds the broken slug, prep publishes a clean one.
+    const url = 'https://careers.example/dam/open-positions/platform%20assistant.pdf';
+    const broken = 'platform-object-object-assistant';
+    const source = { id: 'careers-pdf-01', url, canton: 'BE', slug: broken, slugByLocale: { it: broken } };
+    const slugByLocale = { it: 'platform-assistant', en: 'platform-assistant-en',
+      de: 'platform-assistent', fr: 'assistant-plateforme' };
+    const previousSlugsByLocale = { it: [broken], en: [broken], de: [broken], fr: [broken] };
+    const final = { ...source, slug: slugByLocale.it, slugByLocale, previousSlugsByLocale };
+    const { root, slugmap, env } = setup([source], [final]);
+    const admit = loadJobCanonActiveOwnerAdmission(root, slugmap, () => true, env)!;
+    const bridges = buildActiveJobBridgePathPlan([final], {
+      winners: {}, reservedHubSlugs: new Set(), admitsHistoricalAlias: admit,
+    });
+    for (const locale of ['it', 'en', 'de', 'fr'] as const) {
+      expect(bridges.bridgePaths).toContainEqual(expect.objectContaining({
+        path: buildCanonicalJobDetailPath(locale, 'BE', broken),
+        targetPath: buildCanonicalJobDetailPath(locale, 'BE', slugByLocale[locale]),
+        kind: 'previousSlug',
+      }));
+    }
+    // Redirects only: no physical copy is claimed on this weaker identity.
+    expect(loadJobCanonSourceOwners(root, env)!
+      .admitsPhysicalBridge(buildCanonicalJobDetailPath('de', 'BE', broken), final)).toBe(false);
+    // The same careers URL under another id proves nothing: the route stays held.
+    const rival = setup([source], [{ ...final, id: 'careers-pdf-02' }]);
+    expect(loadJobCanonActiveOwnerAdmission(rival.root, rival.slugmap, () => true, rival.env)!
+      ('de', broken, buildCanonicalJobDetailPath('de', 'BE', slugByLocale.de),
+        buildCanonicalJobDetailPath('de', 'BE', broken))).toBe(false);
+  });
+
+  it('redirects the master-slug address of a record whose URL names no single posting', () => {
+    const job = { id: 'careers-pdf-03', url: 'https://careers.example/dam/open-positions/notice.pdf',
+      canton: 'BE', slug: 'platform-assistant', slugByLocale: { de: 'platform-assistent' },
+      previousSlugsByLocale: { de: [] as string[] } };
+    const { root, slugmap, env } = setup([job], [job]);
+    const admit = loadJobCanonActiveOwnerAdmission(root, slugmap, () => true, env)!;
+    const emitted: string[] = [];
+    emitActiveJobCanonAliases([job], {
+      winners: {}, reservedHubSlugs: new Set(), entryForSlug: () => undefined,
+      admitsEarlyBridge: admit, admitDestination: admit,
+      emitAlias: (slug, locale) => { if (slug === job.slug) emitted.push(locale); },
+    });
+    expect(emitted).toContain('de');
+  });
+
   it('claims locale fallbacks and master bridges by exact identity while leaving verified history bridges live', () => {
     const masterBridgeJob = {
       ...original,
