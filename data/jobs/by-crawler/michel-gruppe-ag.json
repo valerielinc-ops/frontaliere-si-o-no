@@ -5,12 +5,12 @@
   "jobs": [
     {
       "id": "michel-gruppe-ag-9d236499ebf2",
-      "slug": "stage-estivo-2026-apprendista-cuoco-a-efz-100-michel-gruppe-ag-meiringen",
+      "slug": "controller-junior-80-100-michel-gruppe-ag-meiringen",
       "slugByLocale": {
-        "it": "stage-estivo-2026-apprendista-cuoco-a-efz-100-michel-gruppe-ag-meiringen",
-        "en": "summer-2026-apprentice-chef-efz-100-michel-gruppe-ag-meiringen",
-        "de": "sommer-2026-lehrstelle-kochin-efz-koch-efz-100-michel-gruppe-ag-meiringen",
-        "fr": "stage-d-ete-2026-apprenti-e-cuisinier-e-efz-100-michel-gruppe-ag-meiringen"
+        "it": "controller-junior-80-100-michel-gruppe-ag-meiringen",
+        "en": "junior-controller-80-100-michel-gruppe-ag-meiringen",
+        "de": "junior-controller-80-100-michel-gruppe-ag-meiringen",
+        "fr": "controleur-de-gestion-junior-80-100-michel-gruppe-ag-meiringen"
       },
       "company": "Michel Gruppe AG",
       "companyKey": "michel-gruppe-ag",
@@ -59,20 +59,28 @@
       "department": "Administration",
       "previousSlugsByLocale": {
         "de": [
-          "junior-controller-80-100-michel-gruppe-ag-meiringen"
+          "junior-controller-80-100-michel-gruppe-ag-meiringen",
+          "sommer-2026-lehrstelle-kochin-efz-koch-efz-100-michel-gruppe-ag-meiringen"
         ],
         "it": [
-          "junior-controller-80-100-michel-gruppe-ag-meiringen"
+          "junior-controller-80-100-michel-gruppe-ag-meiringen",
+          "stage-estivo-2026-apprendista-cuoco-a-efz-100-michel-gruppe-ag-meiringen"
         ],
         "en": [
-          "junior-controller-80-100-michel-gruppe-ag-meiringen"
+          "junior-controller-80-100-michel-gruppe-ag-meiringen",
+          "summer-2026-apprentice-chef-efz-100-michel-gruppe-ag-meiringen"
         ],
         "fr": [
-          "junior-controller-80-100-michel-gruppe-ag-meiringen"
+          "junior-controller-80-100-michel-gruppe-ag-meiringen",
+          "stage-d-ete-2026-apprenti-e-cuisinier-e-efz-100-michel-gruppe-ag-meiringen"
         ]
       },
       "previousSlugs": [
-        "junior-controller-80-100-michel-gruppe-ag-meiringen"
+        "junior-controller-80-100-michel-gruppe-ag-meiringen",
+        "stage-estivo-2026-apprendista-cuoco-a-efz-100-michel-gruppe-ag-meiringen",
+        "summer-2026-apprentice-chef-efz-100-michel-gruppe-ag-meiringen",
+        "sommer-2026-lehrstelle-kochin-efz-koch-efz-100-michel-gruppe-ag-meiringen",
+        "stage-d-ete-2026-apprenti-e-cuisinier-e-efz-100-michel-gruppe-ag-meiringen"
       ],
       "firstSeenAt": "2026-12-18T14:43:36.884Z",
       "salaryMin": 61000,
@@ -182,12 +190,12 @@
     },
     {
       "id": "michel-gruppe-ag-e67bba77f50e",
-      "slug": "sommer-2027-apprendistato-fachfrau-gesundheit-cfc-fachmann-gesundheit-cfc-versorgungsbereich-psychiatrie-100-privatklinik-meiringen",
+      "slug": "cuoca-cuoco-afc-100-michel-gruppe-ag-hasliberg-hohfluh",
       "slugByLocale": {
-        "de": "sommer-2027-lehrstelle-fachfrau-gesundheit-efz-fachmann-gesundheit-efz-versorgungsbereich",
-        "it": "sommer-2027-apprendistato-fachfrau-gesundheit-cfc-fachmann-gesundheit-cfc-versorgungsbereich-psychiatrie-100-privatklinik-meiringen",
-        "en": "summer-2027-teaching-department-health-efz-professional-health-efz-care-area-psychiatry-100-privatklinik-meiringen",
-        "fr": "ete-2027-departement-d-enseignement-sante-efz-sante-professionnelle-efz-psychiatrie-de-la-zone-de-soins-100-privatklinik"
+        "de": "kochin-koch-efz-100-michel-gruppe-ag-hasliberg-hohfluh",
+        "it": "cuoca-cuoco-afc-100-michel-gruppe-ag-hasliberg-hohfluh",
+        "en": "chef-efz-100-michel-gruppe-ag-hasliberg-hohfluh",
+        "fr": "chef-efz-100-michel-gruppe-ag-hasliberg-hohfluh"
       },
       "company": "Michel Gruppe AG",
       "companyKey": "michel-gruppe-ag",
@@ -238,25 +246,29 @@
           "kochin-koch-efz-100-michel-gruppe-ag-hasliberg-hohfluh",
           "kochin-koch-efz-michel-gruppe-ag-hasliberg-hohfluh",
           "sommer-2027-apprendistato-fachfrau-gesundheit-cfc-fachmann-gesundheit-cfc-versorgungsbereich-psychiatrie-100-privatklinik-meiringen",
-          "estate-2027-apprenticeship-professional-health-efz-professional-health-efz-psychiatry-department-100-privatklinik-meiringen-277b89430b"
+          "estate-2027-apprenticeship-professional-health-efz-professional-health-efz-psychiatry-department-100-privatklinik-meiringen-277b89430b",
+          "sommer-2027-lehrstelle-fachfrau-gesundheit-efz-fachmann-gesundheit-efz-versorgungsbereich"
         ],
         "it": [
           "kochin-koch-efz-100-michel-gruppe-ag-hasliberg-hohfluh",
           "kochin-koch-efz-michel-gruppe-ag-hasliberg-hohfluh",
           "sommer-2027-lehrstelle-fachfrau-gesundheit-efz-fachmann-gesundheit-efz-versorgungsbereich",
-          "estate-2027-apprenticeship-professional-health-efz-professional-health-efz-psychiatry-department-100-privatklinik-meiringen-277b89430b"
+          "estate-2027-apprenticeship-professional-health-efz-professional-health-efz-psychiatry-department-100-privatklinik-meiringen-277b89430b",
+          "sommer-2027-apprendistato-fachfrau-gesundheit-cfc-fachmann-gesundheit-cfc-versorgungsbereich-psychiatrie-100-privatklinik-meiringen"
         ],
         "en": [
           "kochin-koch-efz-100-michel-gruppe-ag-hasliberg-hohfluh",
           "sommer-2027-lehrstelle-fachfrau-gesundheit-efz-fachmann-gesundheit-efz-versorgungsbereich",
           "sommer-2027-apprendistato-fachfrau-gesundheit-cfc-fachmann-gesundheit-cfc-versorgungsbereich-psychiatrie-100-privatklinik-meiringen",
-          "estate-2027-apprenticeship-professional-health-efz-professional-health-efz-psychiatry-department-100-privatklinik-meiringen-277b89430b"
+          "estate-2027-apprenticeship-professional-health-efz-professional-health-efz-psychiatry-department-100-privatklinik-meiringen-277b89430b",
+          "summer-2027-teaching-department-health-efz-professional-health-efz-care-area-psychiatry-100-privatklinik-meiringen"
         ],
         "fr": [
           "kochin-koch-efz-100-michel-gruppe-ag-hasliberg-hohfluh",
           "sommer-2027-lehrstelle-fachfrau-gesundheit-efz-fachmann-gesundheit-efz-versorgungsbereich",
           "sommer-2027-apprendistato-fachfrau-gesundheit-cfc-fachmann-gesundheit-cfc-versorgungsbereich-psychiatrie-100-privatklinik-meiringen",
-          "estate-2027-apprenticeship-professional-health-efz-professional-health-efz-psychiatry-department-100-privatklinik-meiringen-277b89430b"
+          "estate-2027-apprenticeship-professional-health-efz-professional-health-efz-psychiatry-department-100-privatklinik-meiringen-277b89430b",
+          "ete-2027-departement-d-enseignement-sante-efz-sante-professionnelle-efz-psychiatrie-de-la-zone-de-soins-100-privatklinik"
         ]
       },
       "previousSlugs": [
@@ -264,7 +276,9 @@
         "kochin-koch-efz-michel-gruppe-ag-hasliberg-hohfluh",
         "sommer-2027-lehrstelle-fachfrau-gesundheit-efz-fachmann-gesundheit-efz-versorgungsbereich",
         "estate-2027-apprenticeship-professional-health-efz-professional-health-efz-psychiatry-department-100-privatklinik-meiringen-277b89430b",
-        "sommer-2027-apprendistato-fachfrau-gesundheit-cfc-fachmann-gesundheit-cfc-versorgungsbereich-psychiatrie-100-privatklinik-meiringen"
+        "sommer-2027-apprendistato-fachfrau-gesundheit-cfc-fachmann-gesundheit-cfc-versorgungsbereich-psychiatrie-100-privatklinik-meiringen",
+        "summer-2027-teaching-department-health-efz-professional-health-efz-care-area-psychiatry-100-privatklinik-meiringen",
+        "ete-2027-departement-d-enseignement-sante-efz-sante-professionnelle-efz-psychiatrie-de-la-zone-de-soins-100-privatklinik"
       ],
       "firstSeenAt": "2026-10-09T09:23:51.860Z",
       "salaryMin": 68500,
@@ -473,12 +487,12 @@
     },
     {
       "id": "michel-gruppe-ag-9cefe1f6c67f",
-      "slug": "tecnico-di-servizio-per-impianti-di-ventilazione-e-condizionamento-80-100-michel-gruppe-ag-meiringen",
+      "slug": "estate-2027-apprendistato-chef-efz-cuoco-efz-100-michel-gruppe-ag-meiringen",
       "slugByLocale": {
-        "it": "tecnico-di-servizio-per-impianti-di-ventilazione-e-condizionamento-80-100-michel-gruppe-ag-meiringen",
-        "en": "hvac-service-technician-80-100-michel-gruppe-ag-meiringen",
-        "de": "servicetechniker-in-luftungs-und-kalteanlagen-80-100-michel-gruppe-ag-meiringen",
-        "fr": "technicien-de-service-en-ventilation-et-climatisation-80-100-michel-gruppe-ag-meiringen"
+        "it": "estate-2027-apprendistato-chef-efz-cuoco-efz-100-michel-gruppe-ag-meiringen",
+        "en": "summer-2027-apprenticeship-chef-efz-cook-efz-100-michel-gruppe-ag-meiringen",
+        "de": "sommer-2027-lehrstelle-kochin-efz-koch-efz-100-michel-gruppe-ag-meiringen",
+        "fr": "ete-2027-chef-d-apprentissage-efz-cuisinier-efz-100-michel-gruppe-ag-meiringen"
       },
       "company": "Michel Gruppe AG",
       "companyKey": "michel-gruppe-ag",
@@ -527,20 +541,24 @@
         "de": [
           "sommer-2027-lehrstelle-kochin-efz-koch-efz-100-michel-gruppe-ag-meiringen",
           "dipl-pflegefachperson-hf-fh-80-100-rehaklinik-hasliberg-hasliberg-hohfluh",
-          "sommer-2027-lehrstelle-kochin-efz-koch-efz-michel-gruppe-ag-meiringen"
+          "sommer-2027-lehrstelle-kochin-efz-koch-efz-michel-gruppe-ag-meiringen",
+          "servicetechniker-in-luftungs-und-kalteanlagen-80-100-michel-gruppe-ag-meiringen"
         ],
         "it": [
           "servicetechniker-in-luftungs-und-kalteanlagen-80-100-michel-gruppe-ag-meiringen",
           "sommer-2027-lehrstelle-kochin-efz-koch-efz-100-michel-gruppe-ag-meiringen",
           "dipl-pflegefachperson-hf-fh-80-100-rehaklinik-hasliberg-hasliberg-hohfluh",
           "infermiera-hf-fh-80-100-rehaklinik-hasliberg-hasliberg-hohfluh-6d07e27548",
-          "sommer-2027-lehrstelle-kochin-efz-koch-efz-michel-gruppe-ag-meiringen"
+          "sommer-2027-lehrstelle-kochin-efz-koch-efz-michel-gruppe-ag-meiringen",
+          "tecnico-di-servizio-per-impianti-di-ventilazione-e-condizionamento-80-100-michel-gruppe-ag-meiringen"
         ],
         "en": [
-          "sommer-2027-lehrstelle-kochin-efz-koch-efz-100-michel-gruppe-ag-meiringen"
+          "sommer-2027-lehrstelle-kochin-efz-koch-efz-100-michel-gruppe-ag-meiringen",
+          "hvac-service-technician-80-100-michel-gruppe-ag-meiringen"
         ],
         "fr": [
-          "sommer-2027-lehrstelle-kochin-efz-koch-efz-100-michel-gruppe-ag-meiringen"
+          "sommer-2027-lehrstelle-kochin-efz-koch-efz-100-michel-gruppe-ag-meiringen",
+          "technicien-de-service-en-ventilation-et-climatisation-80-100-michel-gruppe-ag-meiringen"
         ]
       },
       "previousSlugs": [
@@ -548,7 +566,10 @@
         "sommer-2027-lehrstelle-kochin-efz-koch-efz-100-michel-gruppe-ag-meiringen",
         "dipl-pflegefachperson-hf-fh-80-100-rehaklinik-hasliberg-hasliberg-hohfluh",
         "infermiera-hf-fh-80-100-rehaklinik-hasliberg-hasliberg-hohfluh-6d07e27548",
-        "sommer-2027-lehrstelle-kochin-efz-koch-efz-michel-gruppe-ag-meiringen"
+        "sommer-2027-lehrstelle-kochin-efz-koch-efz-michel-gruppe-ag-meiringen",
+        "tecnico-di-servizio-per-impianti-di-ventilazione-e-condizionamento-80-100-michel-gruppe-ag-meiringen",
+        "hvac-service-technician-80-100-michel-gruppe-ag-meiringen",
+        "technicien-de-service-en-ventilation-et-climatisation-80-100-michel-gruppe-ag-meiringen"
       ],
       "firstSeenAt": "2026-07-23T12:12:23.508Z",
       "salaryMin": 12200,

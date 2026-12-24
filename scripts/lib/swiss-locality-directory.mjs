@@ -177,6 +177,35 @@ export function resolveSwissPostalCodePlace(postalCode = '') {
   return Array.isArray(entry) && entry.length === 2 ? { canton: entry[0], locality: entry[1] } : null;
 }
 
+const localityName = (value) => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim().toLowerCase();
+
+/**
+ * «2501 Biel»: written alone the name is the Valais hamlet (3989), but the code
+ * is in the area of Biel/Bienne. Returns the canton of the double-named
+ * locality the postal area points to, or '' when the plain name has a code in
+ * that area itself, or nothing does.
+ *
+ * @param {string} name locality, without the code
+ * @param {string|number} postalCode
+ * @returns {string}
+ */
+export function cantonOfDoubleNamedLocality(name = '', postalCode = '') {
+  const area = String(postalCode ?? '').trim().match(/^(\d{2})\d{2}$/)?.[1];
+  const wanted = localityName(name);
+  if (!area || !wanted) return '';
+  const cantons = new Set();
+  for (const [canton, entry] of Object.entries(SWISS_LOCALITY_POSTAL_CODES?.cantons || {})) {
+    for (const [locality, code] of Object.entries(entry || {})) {
+      if (!String(code || '').startsWith(area)) continue;
+      const halves = locality.split('/').map(localityName);
+      if (!halves.includes(wanted)) continue;
+      if (halves.length === 1) return '';
+      cantons.add(canton);
+    }
+  }
+  return cantons.size === 1 ? [...cantons][0] : '';
+}
+
 /**
  * Return the canton shared by every official locality carrying a postal code,
  * even when the code is shared by several localities and therefore cannot
