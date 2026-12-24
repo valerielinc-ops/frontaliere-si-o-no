@@ -1767,16 +1767,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-ex-sede-banca-ditalia-vendita-varese': {
-    title: 'Ex sede Banca d\'Italia in vendita a Varese: quanto costa e perché non si vende',
+    title: 'Ex sede Banca d’Italia a Varese in vendita: perché non si vende',
     description: 'L\'ex sede della Banca d\'Italia a Varese è in vendita da anni. Scopriamo il prezzo e i motivi per cui non trova acquirenti.',
     keywords: 'frontalieri, ticino, svizzera, italia, sede, banca, vendita, varese',
-    ogTitle: 'Ex sede Banca d\'Italia in vendita a Varese: quanto costa e perché non si vende',
+    ogTitle: 'Ex sede Banca d’Italia a Varese in vendita: perché non si vende',
     ogDescription: 'L\'ex sede della Banca d\'Italia a Varese è in vendita da anni. Scopriamo il prezzo e i motivi per cui non trova acquirenti.',
     canonicalPath: '/articoli-frontaliere/ex-sede-banca-ditalia-vendita-varese/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Ex sede Banca d'Italia in vendita a Varese: quanto costa e perché non si vende",
+      "headline": "Ex sede Banca d’Italia a Varese in vendita: perché non si vende",
       "description": "L'ex sede della Banca d'Italia a Varese è in vendita da anni. Scopriamo il prezzo e i motivi per cui non trova acquirenti.",
       "image": {
         "@type": "ImageObject", "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "copyrightNotice": "© 2024–2026 Frontaliere Ticino. Tutti i diritti riservati.", "license": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini", "creator": { "@type": "NewsMediaOrganization", "@id": "https://frontaliereticino.ch/#organization", "name": "Frontaliere Ticino", "url": "https://frontaliereticino.ch/" }, "creditText": "Frontaliere Ticino", "url": `${BASE_URL}/images/blog/ex-sede-banca-ditalia-vendita-varese.webp`,
@@ -1785,7 +1785,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Veduta aerea dell'ex sede della Banca d'Italia a Varese, Italia, con particolare attenzione ai dettagli architettonici e al paesaggio urbano circostante."
       },
       "datePublished": "2026-04-28T12:46:47+00:00",
-      "dateModified": "2026-04-28T12:46:47+00:00",
+      "dateModified": "2026-12-24T01:00:00+00:00",
       "inLanguage": "it",
       "author": {"@id": "https://frontaliereticino.ch/#organization"},
       "publisher": {"@id": "https://frontaliereticino.ch/#organization"},
@@ -41160,17 +41160,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-ristorni-frontalieri-udc-ticino': {
-    title: 'Ristorni frontalieri: l\'UDC Ticino propone una soluzione concreta',
-    description: 'L\'UDC Ticino chiede di portare all\'ordine del giorno del Gran Consiglio l\'iniziativa 507, che prevede deduzioni sociali solo per figli residenti in Svizzera.',
+    title: 'Iniziativa 507: il Ticino taglia la deduzione figli dal 2027',
+    description: 'Dal 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale per i figli; i vecchi la mantengono. Nasce dall’iniziativa 507 del 2018.',
     keywords: 'frontalieri, ticino, svizzera, italia, ristorni, propone, soluzione, concreta',
-    ogTitle: 'Ristorni frontalieri: l\'UDC Ticino propone una soluzione concreta',
-    ogDescription: 'L\'UDC Ticino chiede di portare all\'ordine del giorno del Gran Consiglio l\'iniziativa 507, che prevede deduzioni sociali solo per figli residenti in Svizzera.',
+    ogTitle: 'Iniziativa 507: il Ticino taglia la deduzione figli dal 2027',
+    ogDescription: 'Dal 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale per i figli; i vecchi la mantengono. Nasce dall’iniziativa 507 del 2018.',
     canonicalPath: '/articoli-frontaliere/ristorni-frontalieri-udc-ticino/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Ristorni frontalieri: l'UDC Ticino propone una soluzione concreta",
-      "description": "L'UDC Ticino chiede di portare all'ordine del giorno del Gran Consiglio l'iniziativa 507, che prevede deduzioni sociali solo per figli residenti in Svizzera.",
+      "headline": "Iniziativa 507: il Ticino taglia la deduzione figli dal 2027",
+      "description": "Dal 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale per i figli; i vecchi la mantengono. Nasce dall’iniziativa 507 del 2018.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -41184,7 +41184,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Vista aerea di Bellinzona con le Alpi sullo sfondo"
       },
       "datePublished": "2026-05-26T09:42:50+00:00",
-      "dateModified": "2026-05-26T09:42:50+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -42110,17 +42110,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-detrazioni-figli-frontalieri-ticino': {
-    title: 'Detrazioni fiscali sui figli solo per residenti in Svizzera',
-    description: 'L\'UDC Ticino propone di limitare le detrazioni fiscali per figli ai residenti in Svizzera. Scopri l\'impatto sui frontalieri e le possibili conseguenze.',
+    title: 'Detrazioni figli in Ticino: dal 2027 conta dove risiedi',
+    description: 'Dal 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale per i figli; i vecchi la mantengono. La modifica è del 15 settembre 2026.',
     keywords: 'frontalieri, ticino, svizzera, italia, detrazioni, fiscali, figli, solo',
-    ogTitle: 'Detrazioni fiscali figli: novità per i frontalieri',
-    ogDescription: 'L\'UDC Ticino propone di limitare le detrazioni fiscali per figli ai residenti in Svizzera. Scopri l\'impatto sui frontalieri e le possibili conseguenze.',
+    ogTitle: 'Detrazioni figli in Ticino: dal 2027 conta dove risiedi',
+    ogDescription: 'Dal 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale per i figli; i vecchi la mantengono. La modifica è del 15 settembre 2026.',
     canonicalPath: '/articoli-frontaliere/detrazioni-figli-frontalieri-ticino',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Detrazioni fiscali sui figli solo per residenti in Svizzera",
-      "description": "L'UDC Ticino propone di limitare le detrazioni fiscali per figli ai residenti in Svizzera. Scopri l'impatto sui frontalieri e le possibili conseguenze.",
+      "headline": "Detrazioni figli in Ticino: dal 2027 conta dove risiedi",
+      "description": "Dal 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale per i figli; i vecchi la mantengono. La modifica è del 15 settembre 2026.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -42134,7 +42134,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Famiglia con bambini davanti al Monte Brè, Ticino"
       },
       "datePublished": "2026-05-29T11:44:47+00:00",
-      "dateModified": "2026-05-29T11:44:47+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -44654,17 +44654,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-caos-applicazione-decreto-omnibus': {
-    title: 'Frontalieri: caos sull\'applicazione del decreto Omnibus',
-    description: 'Caos sull\'applicazione del decreto Omnibus per i frontalieri: appello a governo e Regione per chiarezza immediata. Scopri le implicazioni. Dati aggiornati 2026.',
+    title: 'Decreto Omnibus: chi sceglie il 25% paga il 100% in Ticino',
+    description: 'Decreto Omnibus in Ticino: con il 25% italiano l’imposta alla fonte sale al 100%: su 100 franchi di imposta ordinaria, 100 in Ticino e 25 in Italia.',
     keywords: 'frontalieri, ticino, svizzera, italia, caos, sull, applicazione, decreto',
-    ogTitle: 'Frontalieri: caos sull\'applicazione del decreto Omnibus',
-    ogDescription: 'Incertezza sull\'applicazione del decreto Omnibus: appello a governo e Regione per i frontalieri.',
+    ogTitle: 'Decreto Omnibus: chi sceglie il 25% paga il 100% in Ticino',
+    ogDescription: 'Decreto Omnibus in Ticino: con il 25% italiano l’imposta alla fonte sale al 100%: su 100 franchi di imposta ordinaria, 100 in Ticino e 25 in Italia.',
     canonicalPath: '/articoli-frontaliere/caos-applicazione-decreto-omnibus',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Frontalieri: caos sull'applicazione del decreto Omnibus",
-      "description": "Caos sull'applicazione del decreto Omnibus per i frontalieri: appello a governo e Regione per chiarezza immediata. Scopri le implicazioni. Dati aggiornati 2026.",
+      "headline": "Decreto Omnibus: chi sceglie il 25% paga il 100% in Ticino",
+      "description": "Decreto Omnibus in Ticino: con il 25% italiano l’imposta alla fonte sale al 100%: su 100 franchi di imposta ordinaria, 100 in Ticino e 25 in Italia.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -44678,7 +44678,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Valico di frontiera tra Ticino e Italia"
       },
       "datePublished": "2026-06-14T02:19:18+00:00",
-      "dateModified": "2026-06-14T02:19:18+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -46723,17 +46723,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-deduzione-figli-frontalieri-2026': {
-    title: 'Frontalieri: possibile rimozione deduzione fiscale per figli',
-    description: 'Un\'iniziativa propone di eliminare la deduzione fiscale per i figli dei lavoratori frontalieri con figli all\'estero.',
+    title: 'Deduzione figli per frontalieri: che cosa cambia dal 2027',
+    description: 'Dal 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale per i figli; i vecchi la mantengono.',
     keywords: 'frontalieri, ticino, svizzera, italia, possibile, rimozione, deduzione, fiscale',
-    ogTitle: 'Frontalieri: possibile rimozione deduzione fiscale per figli',
-    ogDescription: 'Un\'iniziativa propone di eliminare la deduzione fiscale per i figli dei lavoratori frontalieri con figli all\'estero.',
+    ogTitle: 'Deduzione figli per frontalieri: che cosa cambia dal 2027',
+    ogDescription: 'Dal 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale per i figli; i vecchi la mantengono.',
     canonicalPath: '/articoli-frontaliere/deduzione-figli-frontalieri-2026',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Frontalieri: possibile rimozione deduzione fiscale per figli",
-"description": "Un'iniziativa propone di eliminare la deduzione fiscale per i figli dei lavoratori frontalieri con figli all'estero.",
+      "headline": "Deduzione figli per frontalieri: che cosa cambia dal 2027",
+"description": "Dal 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale per i figli; i vecchi la mantengono.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -46747,7 +46747,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Vista aerea del lungolago di Lugano con documenti fiscali in primo piano"
       },
       "datePublished": "2026-07-02T15:01:54+00:00",
-      "dateModified": "2026-07-02T15:01:54+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -48370,17 +48370,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-insegnanti-frontalieri-stipendio-requisiti-ticino': {
-    title: 'Frontaliere insegnante scuola Ticino stipendio requisiti',
-    description: 'La nuova convenzione italo-svizzera del 9 marzo 1976 evita la doppia imposizione con il credito d\'imposta (rigo G4 del 730).',
+    title: 'Insegnanti frontalieri in Ticino: concorsi, diploma, permesso',
+    description: 'Insegnare in Ticino abitando in Italia: concorso del DECS, riconoscimento del diploma, permesso G, contributi e imposte.',
     keywords: 'frontalieri, ticino, svizzera, italia, insegnante, scuola, stipendio, requisiti',
-    ogTitle: 'Frontaliere insegnante scuola Ticino stipendio requisiti',
-    ogDescription: 'La nuova convenzione italo-svizzera del 9 marzo 1976 evita la doppia imposizione con il credito d\'imposta (rigo G4 del 730).',
+    ogTitle: 'Insegnanti frontalieri in Ticino: concorsi, diploma, permesso',
+    ogDescription: 'Insegnare in Ticino abitando in Italia: concorso del DECS, riconoscimento del diploma, permesso G, contributi e imposte.',
     canonicalPath: '/articoli-frontaliere/insegnanti-frontalieri-stipendio-requisiti-ticino',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Frontaliere insegnante scuola Ticino stipendio requisiti",
-"description": "La nuova convenzione italo-svizzera del 9 marzo 1976 evita la doppia imposizione con il credito d'imposta (rigo G4 del 730).",
+      "headline": "Insegnanti frontalieri in Ticino: concorsi, diploma, permesso",
+"description": "Insegnare in Ticino abitando in Italia: concorso del DECS, riconoscimento del diploma, permesso G, contributi e imposte.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -48394,7 +48394,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Una scena di insegnamento in Ticino con la città sullo sfondo."
       },
       "datePublished": "2026-07-11T18:41:23+00:00",
-      "dateModified": "2026-07-11T18:41:23+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -50812,17 +50812,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-frontalieri-la-flat-tax-entra-nel-tuir-dal-2027-imposta-sostitutiva-pari-al-25-d': {
-    title: 'Frontalieri, la flat tax entra nel Tuir: dal 2027 imposta sostitutiva pari al 25% delle imposte pagate in Svizzera',
-    description: 'La flat tax entra nel Tuir: frontalieri possono optare per imposta sostitutiva al 25% delle imposte pagate in Svizzera a partire dal 2027. Dati aggiornati 2026.',
+    title: 'Frontalieri, il 25% entra nel Tuir: in Ticino si paga il 100%',
+    description: 'L’opzione, in vigore dal 2024, dal 2027 sta nel Tuir. In Ticino chi la sceglie paga il 100%.',
     keywords: 'frontalieri, ticino, svizzera, italia, flat, entra, tuir, 2027',
-    ogTitle: 'Frontalieri, la flat tax entra nel Tuir: dal 2027 imposta sostitutiva pari al 25% delle imposte pagate in Svizzera',
-    ogDescription: 'La flat tax entra nel Tuir: frontalieri possono optare per imposta sostitutiva al 25% delle imposte pagate in Svizzera a partire dal 2027. Dati aggiornati 2026.',
+    ogTitle: 'Frontalieri, il 25% entra nel Tuir: in Ticino si paga il 100%',
+    ogDescription: 'L’opzione, in vigore dal 2024, dal 2027 sta nel Tuir. In Ticino chi la sceglie paga il 100%.',
     canonicalPath: '/articoli-frontaliere/frontalieri-la-flat-tax-entra-nel-tuir-dal-2027-imposta-sostitutiva-pari-al-25-d',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Frontalieri, la flat tax entra nel Tuir: dal 2027 imposta sostitutiva pari al 25% delle imposte pagate in Svizzera",
-      "description": "La flat tax entra nel Tuir: frontalieri possono optare per imposta sostitutiva al 25% delle imposte pagate in Svizzera a partire dal 2027. Dati aggiornati 2026.",
+      "headline": "Frontalieri, il 25% entra nel Tuir: in Ticino si paga il 100%",
+      "description": "L’opzione, in vigore dal 2024, dal 2027 sta nel Tuir. In Ticino chi la sceglie paga il 100%.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -50836,7 +50836,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Immagine editoriale relativa a: Frontalieri, la flat tax entra nel Tuir: dal 2027 imposta sostitutiva pari al 25% delle imposte pagate in Svizzera"
       },
       "datePublished": "2026-07-16T18:09:55+00:00",
-      "dateModified": "2026-07-16T18:09:55+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -53303,17 +53303,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-frontaliere-gessatore-ticino-stipendio-requisiti': {
-    title: 'Gessatori in Ticino: stipendio, requisiti e riconoscimento',
-    description: 'Stipendio medio dei gessatori frontalieri in Ticino, requisiti per lavorare come gessatore in Ticino, eventuale riconoscimento del titolo di studio, permesso G.',
+    title: 'Gessatori in Ticino: requisiti, permesso e riconoscimento',
+    description: 'Lavorare come gessatore in Ticino abitando in Italia: contratto, permesso G, titolo di studio, contributi e imposte.',
     keywords: 'frontalieri, ticino, svizzera, italia, gessatori, stipendio, requisiti, riconoscimento',
-    ogTitle: 'Lavorare come gessatore in Ticino da frontaliere: stipendio medio, requisiti, eventuale riconoscimento del titolo di studio, permesso G',
-    ogDescription: 'Stipendio medio dei gessatori frontalieri in Ticino, requisiti per lavorare come gessatore in Ticino, eventuale riconoscimento del titolo di studio, permesso G.',
+    ogTitle: 'Gessatori in Ticino: requisiti, permesso e riconoscimento',
+    ogDescription: 'Lavorare come gessatore in Ticino abitando in Italia: contratto, permesso G, titolo di studio, contributi e imposte.',
     canonicalPath: '/articoli-frontaliere/frontaliere-gessatore-ticino-stipendio-requisiti',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Gessatori in Ticino: stipendio, requisiti e riconoscimento",
-      "description": "Stipendio medio dei gessatori frontalieri in Ticino, requisiti per lavorare come gessatore in Ticino, eventuale riconoscimento del titolo di studio, permesso G.",
+      "headline": "Gessatori in Ticino: requisiti, permesso e riconoscimento",
+      "description": "Lavorare come gessatore in Ticino abitando in Italia: contratto, permesso G, titolo di studio, contributi e imposte.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -53327,7 +53327,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Gessatore frontaliero a Lugano"
       },
       "datePublished": "2026-07-20T23:55:46+00:00",
-      "dateModified": "2026-07-20T23:55:46+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -53342,17 +53342,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-stipendio-gessatore-frontaliere-ticino': {
-    title: 'Quanto guadagna un gessatore frontaliere in Ticino: stipendi e tasse',
-    description: 'Scopri la fascia salariale netta dopo tasse e contributi, differenze con l\'Italia e come ottimizzare il reddito. Guida pratica 2024.',
+    title: 'Gessatore in Ticino: stipendio 2024 del gruppo professionale',
+    description: 'Gessatori in Ticino: CHF 5’317–6’430 lordi al mese per la metà centrale del gruppo, mediana CHF 5’728 (UST 2024). Trattenute e imposte.',
     keywords: 'frontalieri, ticino, svizzera, italia, quanto, guadagna, gessatore, stipendi',
-    ogTitle: 'Quanto guadagna un gessatore frontaliere in Ticino? Stipendio netto e tasse',
-    ogDescription: 'Guida verificata: stipendio reale dopo detrazioni, confronto Italia-Svizzera, consigli pratici per massimizzare il netto.',
+    ogTitle: 'Gessatore in Ticino: stipendio 2024 del gruppo professionale',
+    ogDescription: 'Gessatori in Ticino: CHF 5’317–6’430 lordi al mese per la metà centrale del gruppo, mediana CHF 5’728 (UST 2024). Trattenute e imposte.',
     canonicalPath: '/articoli-frontaliere/stipendio-gessatore-frontaliere-ticino',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Quanto guadagna un gessatore frontaliere in Ticino: stipendi e tasse",
-"description": "Scopri la fascia salariale netta dopo tasse e contributi, differenze con l'Italia e come ottimizzare il reddito. Guida pratica 2024.",
+      "headline": "Gessatore in Ticino: stipendio 2024 del gruppo professionale",
+"description": "Gessatori in Ticino: CHF 5’317–6’430 lordi al mese per la metà centrale del gruppo, mediana CHF 5’728 (UST 2024). Trattenute e imposte.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -53366,7 +53366,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Gessatore frontaliere al lavoro in un cantiere ticinese"
       },
       "datePublished": "2026-07-21T00:22:12+00:00",
-      "dateModified": "2026-07-21T00:22:12+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -55400,16 +55400,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-cuoco-frontaliere-ticino-guadagno': {
     title: 'Quanto guadagna un cuoco frontaliere in Ticino?',
-    description: 'Il Nuovo Accordo Frontalieri del 23/12/2020 prevede che i frontalieri siano trattati in modo simile ai lavoratori svizzeri. Ecco cosa cambia per i cuochi.',
+    description: 'Stipendio stimato di un cuoco frontaliere in Ticino e regole su imposte, contributi e salute per chi abita in Italia.',
     keywords: 'frontalieri, ticino, svizzera, italia, quanto, guadagna, cuoco, nuovo',
     ogTitle: 'Quanto guadagna un cuoco frontaliere in Ticino?',
-    ogDescription: 'Il Nuovo Accordo Frontalieri del 23/12/2020 prevede che i frontalieri siano trattati in modo simile ai lavoratori svizzeri. Ecco cosa cambia per i cuochi.',
+    ogDescription: 'Stipendio stimato di un cuoco frontaliere in Ticino e regole su imposte, contributi e salute per chi abita in Italia.',
     canonicalPath: '/articoli-frontaliere/cuoco-frontaliere-ticino-guadagno',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Quanto guadagna un cuoco frontaliere in Ticino?",
-      "description": "Il Nuovo Accordo Frontalieri del 23/12/2020 prevede che i frontalieri siano trattati in modo simile ai lavoratori svizzeri. Ecco cosa cambia per i cuochi.",
+      "description": "Stipendio stimato di un cuoco frontaliere in Ticino e regole su imposte, contributi e salute per chi abita in Italia.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -56174,17 +56174,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-vivere-a-trasquera-e-lavorare-in-ticino-da-frontaliere': {
-    title: 'Vivere a Trasquera, lavorare in Ticino: collegamenti e costo della vita',
-    description: 'La regione di Trasquera offre una qualità della vita elevata e un ambiente naturale unico.',
+    title: 'Vivere a Trasquera, lavorare in Ticino: guida frontaliere',
+    description: 'Trasquera e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, trasquera, lavorare, collegamenti',
-    ogTitle: 'Vivere a Trasquera e lavorare in Ticino da frontaliere',
-    ogDescription: 'La regione di Trasquera offre una qualità della vita elevata e un ambiente naturale unico.',
+    ogTitle: 'Vivere a Trasquera, lavorare in Ticino: guida frontaliere',
+    ogDescription: 'Trasquera e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     canonicalPath: '/articoli-frontaliere/vivere-a-trasquera-e-lavorare-in-ticino-da-frontaliere',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Vivere a Trasquera, lavorare in Ticino: collegamenti e costo della vita",
-"description": "La regione di Trasquera offre una qualità della vita elevata e un ambiente naturale unico.",
+      "headline": "Vivere a Trasquera, lavorare in Ticino: guida frontaliere",
+"description": "Trasquera e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -57462,16 +57462,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-frontalieri-altre-tasse-2026': {
     title: 'Nuove regole per i \'vecchi\' frontalieri del Canton Ticino: tasse in aumento',
-    description: 'Il Canton Ticino imporrà una imposta alla fonte del cento per cento ai \'vecchi\' frontalieri che opteranno per il Decreto Omnibus.',
+    description: 'Chi sceglie in Italia l’imposta sostitutiva del 25% paga in Ticino il 100% dell’imposta alla fonte. Chi non la sceglie resta all’80%.',
     keywords: 'frontalieri, ticino, svizzera, italia, nuove, regole, vecchi, canton',
     ogTitle: 'Nuove regole per i \'vecchi\' frontalieri del Canton Ticino: tasse in aumento',
-    ogDescription: 'Il Canton Ticino imporrà una imposta alla fonte del cento per cento ai \'vecchi\' frontalieri che opteranno per il Decreto Omnibus.',
+    ogDescription: 'Chi sceglie in Italia l’imposta sostitutiva del 25% paga in Ticino il 100% dell’imposta alla fonte. Chi non la sceglie resta all’80%.',
     canonicalPath: '/articoli-frontaliere/frontalieri-altre-tasse-2026',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Nuove regole per i 'vecchi' frontalieri del Canton Ticino: tasse in aumento",
-"description": "Il Canton Ticino imporrà una imposta alla fonte del cento per cento ai 'vecchi' frontalieri che opteranno per il Decreto Omnibus.",
+"description": "Chi sceglie in Italia l’imposta sostitutiva del 25% paga in Ticino il 100% dell’imposta alla fonte. Chi non la sceglie resta all’80%.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -57485,7 +57485,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Due frontaliere ticinesi a passeggio lungo il lago"
       },
       "datePublished": "2026-07-28T10:44:56+00:00",
-      "dateModified": "2026-07-28T10:44:56+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -59697,16 +59697,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-frontaliere-infortunio-lainf-2026-oltre-20-km': {
     title: 'Frontaliere: Infortunio sul lavoro e assicurazione LAINF nel 2026',
-    description: 'Scopri le novità sull\'assicurazione infortuni LAINF per i frontalieri nel 2026, con focus su \'oltre 20 km\' e checklist operativa.',
+    description: 'LAINF per frontalieri oltre 20 km dal confine: che cosa copre, come notificare un infortunio e come contestare una decisione.',
     keywords: 'frontalieri, ticino, svizzera, italia, infortunio, lavoro, assicurazione, lainf',
     ogTitle: 'Frontaliere: Infortunio sul lavoro e assicurazione LAINF nel 2026',
-    ogDescription: 'Scopri le novità sull\'assicurazione infortuni LAINF per i frontalieri nel 2026, con focus su \'oltre 20 km\' e checklist operativa.',
+    ogDescription: 'La distanza dal confine non cambia la copertura infortuni: prestazioni, premi, notifica e ricorsi per chi lavora in Svizzera.',
     canonicalPath: '/articoli-frontaliere/frontaliere-infortunio-lainf-2026-oltre-20-km',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Frontaliere: Infortunio sul lavoro e assicurazione LAINF nel 2026",
-"description": "Scopri le novità sull'assicurazione infortuni LAINF per i frontalieri nel 2026, con focus su 'oltre 20 km' e checklist operativa.",
+"description": "LAINF per frontalieri oltre 20 km dal confine: che cosa copre, come notificare un infortunio e come contestare una decisione.",
       "image": {
         "@type": "ImageObject",
         "url": `${BASE_URL}/images/blog/frontaliere-infortunio-lainf-2026-oltre-20-km.webp`,
@@ -62853,16 +62853,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-trasferirsi-a-germignaga-da-frontaliere-pro-e-contro': {
     title: 'Trasferirsi a Germignaga da frontaliere: pro e contro',
-    description: 'Imposta alla fonte e nuove regole per i frontalieri. Dati aggiornati 2026 per frontalieri in Ticino.',
+    description: 'Germignaga e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     keywords: 'frontalieri, ticino, svizzera, italia, trasferirsi, germignaga, contro, imposta',
     ogTitle: 'Trasferirsi a Germignaga da frontaliere: pro e contro',
-    ogDescription: 'Imposta alla fonte e nuove regole per i frontalieri.',
+    ogDescription: 'Germignaga e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     canonicalPath: '/articoli-frontaliere/trasferirsi-a-germignaga-da-frontaliere-pro-e-contro',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Trasferirsi a Germignaga da frontaliere: pro e contro",
-      "description": "Imposta alla fonte e nuove regole per i frontalieri. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "description": "Germignaga e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -62969,17 +62969,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-trasferirsi-tronzano-lago-maggiore-frontaliere': {
-    title: 'trasferirsi a Tronzano Lago Maggiore da frontaliere pro e contro',
-    description: 'Impostazione fiscale, nuovo accordo frontalieri, doppia imposizione. Dati aggiornati 2026 per frontalieri in Ticino.',
+    title: 'Trasferirsi a Tronzano Lago Maggiore da frontaliere: pro e contro',
+    description: 'Tronzano Lago Maggiore e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     keywords: 'frontalieri, ticino, svizzera, italia, trasferirsi, tronzano, lago, maggiore',
-    ogTitle: 'trasferirsi a Tronzano Lago Maggiore da frontaliere pro e contro',
-    ogDescription: 'Impostazione fiscale, nuovo accordo frontalieri, doppia imposizione.',
+    ogTitle: 'Trasferirsi a Tronzano Lago Maggiore da frontaliere: pro e contro',
+    ogDescription: 'Tronzano Lago Maggiore e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     canonicalPath: '/articoli-frontaliere/trasferirsi-tronzano-lago-maggiore-frontaliere',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "trasferirsi a Tronzano Lago Maggiore da frontaliere pro e contro",
-      "description": "Impostazione fiscale, nuovo accordo frontalieri, doppia imposizione. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "headline": "Trasferirsi a Tronzano Lago Maggiore da frontaliere: pro e contro",
+      "description": "Tronzano Lago Maggiore e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -63009,16 +63009,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-vivere-tronzano-lago-maggiore-lavorare-ticino-da-frontaliere': {
     title: 'Vivere a Tronzano Lago Maggiore e lavorare in Ticino da frontaliere',
-    description: 'Perché i frontalieri italiani che vivono a Tronzano Lago Maggiore possono lavorare in Ticino. Dati aggiornati 2026 per frontalieri in Ticino.',
+    description: 'Abitare a Tronzano Lago Maggiore e lavorare in Ticino: tragitto dal valico di Zenna, permesso G, imposte, contributi e assicurazione malattia.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, tronzano, lago, maggiore',
     ogTitle: 'Vivere a Tronzano Lago Maggiore e lavorare in Ticino da frontaliere',
-    ogDescription: 'Perché i frontalieri italiani che vivono a Tronzano Lago Maggiore possono lavorare in Ticino, grazie al Nuovo Accordo Fiscale tra Italia e Svizzera.',
+    ogDescription: 'Abitare a Tronzano Lago Maggiore e lavorare in Ticino: tragitto dal valico di Zenna, permesso G, imposte, contributi e assicurazione malattia.',
     canonicalPath: '/articoli-frontaliere/vivere-tronzano-lago-maggiore-lavorare-ticino-da-frontaliere',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Vivere a Tronzano Lago Maggiore e lavorare in Ticino da frontaliere",
-      "description": "Perché i frontalieri italiani che vivono a Tronzano Lago Maggiore possono lavorare in Ticino. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "description": "Abitare a Tronzano Lago Maggiore e lavorare in Ticino: tragitto dal valico di Zenna, permesso G, imposte, contributi e assicurazione malattia.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -63032,7 +63032,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Immagine editoriale relativa a: Vivere a Tronzano Lago Maggiore e lavorare in Ticino da frontaliere"
       },
       "datePublished": "2026-08-10T15:51:42+00:00",
-      "dateModified": "2026-08-10T15:51:42+00:00",
+      "dateModified": "2026-12-24T01:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -63592,7 +63592,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
     description: 'Perché Bisuschio è una delle migliori opzioni per i frontaliere che lavorano in Ticino e cosa si deve sapere prima di trasferirsi. Dati aggiornati 2026.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, bisuschio, lavorare, perché',
     ogTitle: 'Vivere a Bisuschio e lavorare in Ticino da frontaliere',
-    ogDescription: 'Bisuschio è un comune in Svizzera che offre una qualità della vita alta e un costo della vita moderato.',
+    ogDescription: 'Vivere a Bisuschio, in provincia di Varese, e lavorare in Ticino da frontaliere: che cosa controllare.',
     canonicalPath: '/articoli-frontaliere/vivere-bisuschio-lavorare-ticino',
     structuredData: {
       "@context": "https://schema.org",
@@ -63817,17 +63817,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-vivere-campodolcino-lavorare-grigioni-da-frontaliere': {
-    title: 'Vivere a Campodolcino, lavorare in Grigioni: collegamenti e costo della vita',
-    description: 'Gli ultimi aggiornamenti sugli spostamenti e le agevolazioni per i frontalieri in Svizzera. Dati aggiornati 2026 per frontalieri in Ticino.',
+    title: 'Vivere a Campodolcino, lavorare nei Grigioni: guida frontaliere',
+    description: 'Campodolcino e lavoro nei Grigioni: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, campodolcino, lavorare, grigioni',
-    ogTitle: 'Vivere a Campodolcino e lavorare in Grigioni da frontaliere: collegamenti, tempi di percorrenza, costo della vita, zone consigliate.',
-    ogDescription: 'Gli ultimi aggiornamenti sugli spostamenti e le agevolazioni per i frontalieri in Svizzera.',
+    ogTitle: 'Vivere a Campodolcino, lavorare nei Grigioni: guida frontaliere',
+    ogDescription: 'Campodolcino e lavoro nei Grigioni: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     canonicalPath: '/articoli-frontaliere/vivere-campodolcino-lavorare-grigioni-da-frontaliere',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Vivere a Campodolcino, lavorare in Grigioni: collegamenti e costo della vita",
-      "description": "Gli ultimi aggiornamenti sugli spostamenti e le agevolazioni per i frontalieri in Svizzera. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "headline": "Vivere a Campodolcino, lavorare nei Grigioni: guida frontaliere",
+      "description": "Campodolcino e lavoro nei Grigioni: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -64091,16 +64091,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-trasferirsi-a-villa-di-tirano-da-frontaliere-pro-e-contro': {
     title: 'Trasferirsi a Villa di Tirano da frontaliere: pro e contro',
-    description: 'Ecco cosa sapere sui vantaggi e svantaggi di trasferirsi a Villa di Tirano come frontaliere. Dati aggiornati 2026 per frontalieri in Ticino.',
+    description: 'Villa di Tirano e lavoro nei Grigioni: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     keywords: 'frontalieri, ticino, svizzera, italia, trasferirsi, villa, tirano, contro',
     ogTitle: 'Trasferirsi a Villa di Tirano da frontaliere: pro e contro',
-    ogDescription: 'Ecco cosa sapere sui vantaggi e svantaggi di trasferirsi a Villa di Tirano come frontaliere.',
+    ogDescription: 'Villa di Tirano e lavoro nei Grigioni: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     canonicalPath: '/articoli-frontaliere/trasferirsi-a-villa-di-tirano-da-frontaliere-pro-e-contro',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Trasferirsi a Villa di Tirano da frontaliere: pro e contro",
-      "description": "Ecco cosa sapere sui vantaggi e svantaggi di trasferirsi a Villa di Tirano come frontaliere. Dati aggiornati 2026 per frontalieri in Ticino.",
+      "description": "Villa di Tirano e lavoro nei Grigioni: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -66508,16 +66508,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-infortunio-in-itinere-confine-assicurazione-frontaliere': {
     title: 'Infortunio in itinere al confine: copertura LAINF e procedura di denuncia',
-    description: 'I frontalieri che subiscono un infortunio in itinere al confine tra Svizzera e Italia devono presentare denuncia entro 24 ore e ottenere un certificato.',
+    description: 'Infortunio in itinere al confine: la copertura LAINF vale anche in Italia. Chi paga, come notificarlo e che cosa spetta.',
     keywords: 'frontalieri, ticino, svizzera, italia, infortunio, itinere, confine, copertura',
     ogTitle: 'Infortunio in itinere al confine: copertura LAINF e procedura di denuncia',
-    ogDescription: 'I frontalieri che subiscono un infortunio in itinere al confine tra Svizzera e Italia devono presentare denuncia entro 24 ore e ottenere un certificato di malattia.',
+    ogDescription: 'Incidente tra casa e lavoro al confine? Non servono denunce entro 24 ore alla SECO: ecco a chi notificarlo e che cosa paga l’assicurazione.',
     canonicalPath: '/articoli-frontaliere/infortunio-in-itinere-confine-assicurazione-frontaliere',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Infortunio in itinere al confine: copertura LAINF e procedura di denuncia",
-      "description": "I frontalieri che subiscono un infortunio in itinere al confine tra Svizzera e Italia devono presentare denuncia entro 24 ore e ottenere un certificato.",
+      "description": "Infortunio in itinere al confine: la copertura LAINF vale anche in Italia. Chi paga, come notificarlo e che cosa spetta.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -71961,16 +71961,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-lezzeno-frontaliere-ticino': {
     title: 'Lezzeno frontaliere Ticino: costi e permessi | Frontaliere Ticino',
-    description: 'Vivere a Lezzeno e lavorare in Ticino da frontaliere: franchigia €10k, imposta fonte svizzera, LAMal, tempi pendolarismo e checklist trasferimento.',
+    description: 'Vivere a Lezzeno e lavorare in Ticino da frontaliere: imposte, contributi, cassa malati, permesso G e checklist per trasferirsi.',
     keywords: 'frontalieri, ticino, svizzera, italia, lezzeno, costi, permessi, vivere',
     ogTitle: 'Lezzeno frontaliere Ticino: costi e permessi',
-    ogDescription: 'Guida completa per vivere a Lezzeno e lavorare in Canton Ticino. Scopri la franchigia €10.000 del nuovo accordo frontalieri 2024, imposta alla fonte svizzera, LAMal, tempi di pendolarismo e documentazione necessaria per il trasferimento.',
+    ogDescription: 'Vivere a Lezzeno e lavorare in Ticino: vecchi e nuovi frontalieri, trattenute in busta paga, LAMal o servizio sanitario italiano, permesso G e scadenze.',
     canonicalPath: '/articoli-frontaliere/lezzeno-frontaliere-ticino',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Lezzeno frontaliere Ticino: costi e permessi",
-      "description": "Vivere a Lezzeno e lavorare in Ticino da frontaliere: franchigia €10k, imposta fonte svizzera, LAMal, tempi pendolarismo e checklist trasferimento.",
+      "description": "Vivere a Lezzeno e lavorare in Ticino da frontaliere: imposte, contributi, cassa malati, permesso G e checklist per trasferirsi.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -72385,16 +72385,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-vivere-mariano-comense-lavorare-ticino': {
     title: 'Mariano Comense: guida fiscale per frontalieri in Ticino',
-    description: 'Permesso G, tassazione 2024, AVS/LPP/LAMal e checklist pratica. Come trasferirsi da Mariano Comense e lavorare in Ticino. Calcola il tuo netto. Dati aggiornati.',
+    description: 'Da Mariano Comense al Ticino: imposte, contributi, cassa malati, permesso G e scadenze per chi lavora da frontaliere.',
     keywords: 'frontalieri, ticino, svizzera, italia, mariano, comense, fiscale, permesso',
     ogTitle: 'Mariano Comense: guida fiscale per frontalieri in Ticino',
-    ogDescription: 'Permesso G, tassazione 2024, AVS/LPP/LAMal e checklist pratica. Come trasferirsi da Mariano Comense e lavorare in Ticino. Calcola il tuo netto.',
+    ogDescription: 'Mariano Comense e Ticino: vecchi e nuovi frontalieri, trattenute in busta paga, LAMal o servizio sanitario italiano, permesso G.',
     canonicalPath: '/articoli-frontaliere/vivere-mariano-comense-lavorare-ticino',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Mariano Comense: guida fiscale per frontalieri in Ticino",
-      "description": "Permesso G, tassazione 2024, AVS/LPP/LAMal e checklist pratica. Come trasferirsi da Mariano Comense e lavorare in Ticino. Calcola il tuo netto. Dati aggiornati.",
+      "description": "Da Mariano Comense al Ticino: imposte, contributi, cassa malati, permesso G e scadenze per chi lavora da frontaliere.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -73711,16 +73711,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-vivere-comabbio-lavorare-ticino-frontaliere': {
     title: 'Vivere a Comabbio e lavorare in Ticino da frontaliere: cosa deve sapere e fare',
-    description: 'Il frontaliere deve sapere le nuove regole per la dichiarazione dei redditi e le imposte introdotte dal Nuovo Accordo Frontalieri. Dati aggiornati 2026.',
+    description: 'Comabbio e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, comabbio, lavorare, cosa',
     ogTitle: 'Vivere a Comabbio e lavorare in Ticino da frontaliere: cosa deve sapere e fare',
-    ogDescription: 'Il frontaliere deve sapere le nuove regole per la dichiarazione dei redditi e le imposte introdotte dal Nuovo Accordo Frontalieri.',
+    ogDescription: 'Comabbio e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     canonicalPath: '/articoli-frontaliere/vivere-comabbio-lavorare-ticino-frontaliere',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Vivere a Comabbio e lavorare in Ticino da frontaliere: cosa deve sapere e fare",
-      "description": "Il frontaliere deve sapere le nuove regole per la dichiarazione dei redditi e le imposte introdotte dal Nuovo Accordo Frontalieri. Dati aggiornati 2026.",
+      "description": "Comabbio e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -76562,16 +76562,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-lainf-infortunio-checklist-denunzia': {
     title: 'LAINF infortunio: checklist denunzia per frontalieri',
-    description: 'Guida pratica per denunciare un infortunio a LAINF da frontaliere. Procedure corrette, scadenze di 3 giorni, differenze con malattia professionale, checklist.',
+    description: 'Checklist per frontalieri dopo un infortunio: notifica immediata alla LAINF, documenti da raccogliere e termini per contestare una decisione.',
     keywords: 'frontalieri, ticino, svizzera, italia, lainf, infortunio, checklist, denunzia',
     ogTitle: 'LAINF infortunio: checklist denunzia per frontalieri',
-    ogDescription: 'Cosa fare se subisci un infortunio al lavoro in Svizzera? Guida completa su LAINF per frontalieri: procedure di denunzia, scadenze di 3 giorni, differenze con malattie professionali. Scarica la checklist operativa per proteggere i tuoi diritti.',
+    ogDescription: 'Infortunio sul lavoro o sul tragitto? La checklist per notificarlo subito, raccogliere i documenti e rispettare i termini per contestare.',
     canonicalPath: '/articoli-frontaliere/lainf-infortunio-checklist-denunzia',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "LAINF infortunio: checklist denunzia per frontalieri",
-      "description": "Guida pratica per denunciare un infortunio a LAINF da frontaliere. Procedure corrette, scadenze di 3 giorni, differenze con malattia professionale, checklist.",
+      "description": "Checklist per frontalieri dopo un infortunio: notifica immediata alla LAINF, documenti da raccogliere e termini per contestare una decisione.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -77966,16 +77966,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-vivere-prato-allo-lavorare-grigioni': {
     title: 'Vivere a Prato Allo Stelvio e lavorare in Grigioni',
-    description: 'Guida completa per frontalieri tra Italia e Svizzera: regimi fiscali, permessi, tassazione, AVS, LAMal, costi della vita e procedure prima di trasferirsi.',
+    description: 'Prato allo Stelvio e lavoro nei Grigioni: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, prato, allo, stelvio',
     ogTitle: 'Vivere a Prato Allo Stelvio e lavorare in Grigioni',
-    ogDescription: 'Scopri come funziona il regime frontaliere per chi vive a Prato Allo Stelvio e lavora nei Grigioni svizzeri. Tassazione, permessi, AVS, LAMal, costi della vita e tutto ciò che serve sapere prima di trasferirsi.',
+    ogDescription: 'Prato allo Stelvio e lavoro nei Grigioni: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     canonicalPath: '/articoli-frontaliere/vivere-prato-allo-lavorare-grigioni',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Vivere a Prato Allo Stelvio e lavorare in Grigioni",
-      "description": "Guida completa per frontalieri tra Italia e Svizzera: regimi fiscali, permessi, tassazione, AVS, LAMal, costi della vita e procedure prima di trasferirsi.",
+      "description": "Prato allo Stelvio e lavoro nei Grigioni: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -78512,16 +78512,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-vilminore-scalve-grigioni-frontaliere': {
     title: 'Vivere a Vilminore e lavorare in Grigioni: guida frontaliere',
-    description: 'Permesso G, tassazione, AVS e LAMal: guida completa per il frontaliere tra Vilminore di Scalve e Grigioni. Documenti, ristorni e procedura di avvio.',
+    description: 'Vilminore di Scalve e lavoro nei Grigioni: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, vilminore, lavorare, grigioni',
     ogTitle: 'Vivere a Vilminore e lavorare in Grigioni: guida frontaliere',
-    ogDescription: 'Scopri come funziona il trasferimento da Vilminore di Scalve per lavorare in Grigioni: permesso G, tassazione CH-IT, AVS/LPP, LAMal, ristorni fiscali e procedura di avvio. Tutti i dettagli per il frontaliere.',
+    ogDescription: 'Vilminore di Scalve e lavoro nei Grigioni: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     canonicalPath: '/articoli-frontaliere/vilminore-scalve-grigioni-frontaliere',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Vivere a Vilminore e lavorare in Grigioni: guida frontaliere",
-      "description": "Permesso G, tassazione, AVS e LAMal: guida completa per il frontaliere tra Vilminore di Scalve e Grigioni. Documenti, ristorni e procedura di avvio.",
+      "description": "Vilminore di Scalve e lavoro nei Grigioni: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -78551,16 +78551,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-vivere-pollein-lavorare-vallese-frontaliere': {
     title: 'Vivere a Pollein e lavorare in Vallese da frontaliere',
-    description: 'Guida completa per frontalieri che vivono a Pollein e lavorano nel Vallese svizzero: norme, tasse, permesso G, AVS, LPP, LAMal, procedure e scadenze 2024.',
+    description: 'Vivere a Pollein e lavorare in Vallese da frontaliere: imposte, contributi, cassa malati, permesso G e scadenze.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, pollein, lavorare, vallese',
     ogTitle: 'Vivere a Pollein e lavorare in Vallese da frontaliere',
-    ogDescription: 'Scopri come vivere a Pollein e lavorare nel Vallese svizzero: tutto sulla fiscalità frontaliera, permesso G, diritti AVS/LPP/LAMal, ristorni, doppia imposizione e procedure pratiche per il trasferimento. Guida 2024 per frontalieri Italia-Svizzera.',
+    ogDescription: 'Vivere a Pollein e lavorare in Vallese: vecchi e nuovi frontalieri, trattenute in busta paga, LAMal o servizio sanitario italiano, permesso G.',
     canonicalPath: '/articoli-frontaliere/vivere-pollein-lavorare-vallese-frontaliere',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Vivere a Pollein e lavorare in Vallese da frontaliere",
-      "description": "Guida completa per frontalieri che vivono a Pollein e lavorano nel Vallese svizzero: norme, tasse, permesso G, AVS, LPP, LAMal, procedure e scadenze 2024.",
+      "description": "Vivere a Pollein e lavorare in Vallese da frontaliere: imposte, contributi, cassa malati, permesso G e scadenze.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -78629,16 +78629,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-bionaz-lavorare-vallese-frontaliere': {
     title: 'Vivere a Bionaz e lavorare in Vallese: guida | Frontaliere Ticino',
-    description: 'Permesso G frontaliere, imposta alla fonte Svizzera, LAMal e tassazione italo-svizzera: la guida completa per trasferirsi a Bionaz e lavorare nella Vallese.',
+    description: 'Vivere a Bionaz e lavorare in Vallese da frontaliere: imposte, contributi, cassa malati, permesso G e scadenze.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, bionaz, lavorare, vallese',
     ogTitle: 'Vivere a Bionaz e lavorare in Vallese: guida',
-    ogDescription: 'Come trasferirsi a Bionaz e lavorare nella Vallese: Permesso G, fiscalità italo-svizzera, imposta alla fonte in Svizzera, LAMal, scadenze e procedure per il frontaliere. Guida pratica 2024–2025.',
+    ogDescription: 'Vivere a Bionaz e lavorare in Vallese: vecchi e nuovi frontalieri, trattenute in busta paga, LAMal o servizio sanitario italiano, permesso G.',
     canonicalPath: '/articoli-frontaliere/bionaz-lavorare-vallese-frontaliere',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Vivere a Bionaz e lavorare in Vallese: guida",
-      "description": "Permesso G frontaliere, imposta alla fonte Svizzera, LAMal e tassazione italo-svizzera: la guida completa per trasferirsi a Bionaz e lavorare nella Vallese.",
+      "description": "Vivere a Bionaz e lavorare in Vallese da frontaliere: imposte, contributi, cassa malati, permesso G e scadenze.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -78741,16 +78741,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-vivere-verrayes-lavorare-vallese-frontaliere': {
     title: 'Vivere a Verrayes e lavorare in Vallese da frontaliere',
-    description: 'Scopri come vivere a Verrayes e lavorare in Vallese da frontaliere. Informazioni su collegamenti, costo della vita, tasse e il Nuovo Accordo Fiscale.',
+    description: 'Verrayes e lavoro in Vallese: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, verrayes, lavorare, vallese',
     ogTitle: 'Vivere a Verrayes e lavorare in Vallese da frontaliere',
-    ogDescription: 'Pianifichi un trasferimento a Verrayes per lavorare in Vallese? Questa guida completa analizza collegamenti, costo della vita, fiscalità secondo il nuovo accordo e aspetti pratici per i frontalieri.',
+    ogDescription: 'Verrayes e lavoro in Vallese: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     canonicalPath: '/articoli-frontaliere/vivere-verrayes-lavorare-vallese-frontaliere',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Vivere a Verrayes e lavorare in Vallese da frontaliere",
-      "description": "Scopri come vivere a Verrayes e lavorare in Vallese da frontaliere. Informazioni su collegamenti, costo della vita, tasse e il Nuovo Accordo Fiscale.",
+      "description": "Verrayes e lavoro in Vallese: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -81188,16 +81188,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-cirimido-frontaliere-ticino-lavoro': {
     title: 'Vivere a Cirimido, lavorare in Ticino: guida frontaliere',
-    description: 'Trasferirsi a Cirimido e lavorare in Ticino da frontaliere: guida completa su Permesso G, imposta alla fonte, AVS/LPP, costi della vita, valichi di confine.',
+    description: 'Cirimido e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, cirimido, lavorare, scopri',
     ogTitle: 'Vivere a Cirimido: guida frontaliere per Ticino',
-    ogDescription: 'Scopri come vivere a Cirimido (Lombardia) e lavorare in Ticino da frontaliere: Permesso G obbligatorio, imposta alla fonte in Svizzera, AVS/LPP, LAMal, tempi ai valichi di Brogeda e Gaggiolo, confronto costi Italia-Svizzera, vantaggi economici.',
+    ogDescription: 'Cirimido e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     canonicalPath: '/articoli-frontaliere/cirimido-frontaliere-ticino-lavoro',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Vivere a Cirimido, lavorare in Ticino: guida frontaliere",
-      "description": "Trasferirsi a Cirimido e lavorare in Ticino da frontaliere: guida completa su Permesso G, imposta alla fonte, AVS/LPP, costi della vita, valichi di confine.",
+      "description": "Cirimido e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -83193,16 +83193,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-vivere-vilminore-scalve-lavorare-grigioni-frontaliere': {
     title: 'Vivere a Vilminore di Scalve e lavorare in Grigioni da frontaliere',
-    description: 'Scopri i collegamenti, i tempi di percorrenza, il costo della vita e i vantaggi del trasferimento da Vilminore di Scalve ai Grigioni. Dati aggiornati 2026.',
+    description: 'Abitare a Vilminore di Scalve e lavorare nei Grigioni: rientro quotidiano o settimanale, permesso G, imposte, contributi e salute.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, vilminore, scalve, lavorare',
     ogTitle: 'Vivere a Vilminore di Scalve e lavorare in Grigioni da frontaliere',
-    ogDescription: 'Scopri i collegamenti, i tempi di percorrenza, il costo della vita e i vantaggi del trasferimento da Vilminore di Scalve ai Grigioni. Informazioni pratiche e procedure per i frontalieri.',
+    ogDescription: 'Abitare a Vilminore di Scalve e lavorare nei Grigioni: rientro quotidiano o settimanale, permesso G, imposte, contributi e salute.',
     canonicalPath: '/articoli-frontaliere/vivere-vilminore-scalve-lavorare-grigioni-frontaliere',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Vivere a Vilminore di Scalve e lavorare in Grigioni da frontaliere",
-      "description": "Scopri i collegamenti, i tempi di percorrenza, il costo della vita e i vantaggi del trasferimento da Vilminore di Scalve ai Grigioni. Dati aggiornati 2026.",
+      "description": "Abitare a Vilminore di Scalve e lavorare nei Grigioni: rientro quotidiano o settimanale, permesso G, imposte, contributi e salute.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -83216,7 +83216,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Vista panoramica del Lago di Lugano con le montagne svizzere sullo sfondo"
       },
       "datePublished": "2026-09-03T02:32:54+00:00",
-      "dateModified": "2026-09-03T02:32:54+00:00",
+      "dateModified": "2026-12-24T01:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",
@@ -84298,16 +84298,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-lainf-denuncia-infortunio-confine': {
     title: 'Infortunio in itinere: denuncia LAINF per frontalieri',
-    description: 'Infortunio in itinere al confine per frontalieri: copertura LAINF, differenze tra tragitto casa-lavoro e trasferta, procedura denuncia SUVA e INPS.',
+    description: 'La LAINF copre il tragitto casa-lavoro dei frontalieri anche in Italia: infortunio professionale o no, a chi notificarlo, prestazioni e termini.',
     keywords: 'frontalieri, ticino, svizzera, italia, infortunio, itinere, denuncia, lainf',
-    ogTitle: 'Infortunio in itiniere: denuncia LAINF per frontalieri',
-    ogDescription: 'Frontaliere svizzero che si infortuna durante il tragitto verso l\'Italia? La LAINF copre questi casi fino al confine. Scopri le differenze con le trasferte e la procedura di denuncia a SUVA vs INPS.',
+    ogTitle: 'Infortunio in itinere: denuncia LAINF per frontalieri',
+    ogDescription: 'Infortunio sul tragitto tra Italia e Ticino? La LAINF non si ferma al confine: ecco a chi notificarlo, entro quando e che cosa paga l’assicurazione.',
     canonicalPath: '/articoli-frontaliere/lainf-denuncia-infortunio-confine',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Infortunio in itinere: denuncia LAINF per frontalieri",
-      "description": "Infortunio in itinere al confine per frontalieri: copertura LAINF, differenze tra tragitto casa-lavoro e trasferta, procedura denuncia SUVA e INPS.",
+      "description": "La LAINF copre il tragitto casa-lavoro dei frontalieri anche in Italia: infortunio professionale o no, a chi notificarlo, prestazioni e termini.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -87250,16 +87250,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-san-giacomo-lavorare-grigioni': {
     title: 'Vivere a San Giacomo Filippo e lavorare nei Grigioni',
-    description: 'Chi si trasferisce a San Giacomo Filippo pur mantenendo un\'occupazione nei Grigioni entra in un meccanismo fiscale duplice.',
+    description: 'San Giacomo Filippo e lavoro nei Grigioni: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, giacomo, filippo, lavorare',
     ogTitle: 'Vivere a San Giacomo Filippo e lavorare nei Grigioni',
-    ogDescription: 'Scopri come trasferirsi a San Giacomo Filippo e lavorare nei Grigioni: Nuovo Accordo 2024, imposta alla fonte, LAMal, AVS, Permesso G, franchigia CHF 10.000 e guida step-by-step completa.',
+    ogDescription: 'San Giacomo Filippo e lavoro nei Grigioni: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     canonicalPath: '/articoli-frontaliere/san-giacomo-lavorare-grigioni',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Vivere a San Giacomo Filippo e lavorare nei Grigioni",
-      "description": "Chi si trasferisce a San Giacomo Filippo pur mantenendo un'occupazione nei Grigioni entra in un meccanismo fiscale duplice.",
+      "description": "San Giacomo Filippo e lavoro nei Grigioni: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -90291,16 +90291,16 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
 
   'blog-vivere-brenta-lavorare-ticino': {
     title: 'Vivere a Brenta e lavorare in Ticino: la guida',
-    description: 'Tutto su vivere a Brenta e lavorare in Ticino da frontaliere: nuovo accordo fiscale, imposte, contributi, tempi di percorrenza e consigli pratici.',
+    description: 'Brenta e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     keywords: 'frontalieri, ticino, svizzera, italia, vivere, brenta, lavorare, scopri',
     ogTitle: 'Vivere a Brenta e lavorare in Ticino: guida completa',
-    ogDescription: 'Scopri le implicazioni del nuovo Accordo Frontalieri per chi vive a Brenta e lavora in Ticino. Analisi fiscale, contributi sociali, tempi di percorrenza e consigli pratici per ottimizzare la tua esperienza di frontaliere.',
+    ogDescription: 'Brenta e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.',
     canonicalPath: '/articoli-frontaliere/vivere-brenta-lavorare-ticino',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
       "headline": "Vivere a Brenta e lavorare in Ticino: la guida",
-      "description": "Tutto su vivere a Brenta e lavorare in Ticino da frontaliere: nuovo accordo fiscale, imposte, contributi, tempi di percorrenza e consigli pratici.",
+      "description": "Brenta e lavoro in Ticino: dove si trova il comune, che cosa verificare sul tragitto, permesso G, imposte e assicurazione malattia.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://frontaliereticino.ch/termini-di-servizio/#licenza-immagini",
@@ -115513,17 +115513,17 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
   },
 
   'blog-ticino-deduzioni-figli-gennaio': {
-    title: 'Ticino cancella le deduzioni per i figli da gennaio',
-    description: 'Il Giorno riferisce che il Canton Ticino cancella da gennaio le deduzioni per i figli; il titolo non indica anno, importi o platea.',
+    title: 'Ticino, via le deduzioni figli da gennaio 2027: chi le perde',
+    description: 'Dal 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale per i figli; i vecchi la mantengono. La deduzione federale resta per tutti.',
     keywords: 'frontalieri, ticino, svizzera, italia, cancella, deduzioni, figli, gennaio',
-    ogTitle: 'Ticino cancella le deduzioni per i figli da gennaio',
-    ogDescription: 'Il titolo del Giorno annuncia che il Canton Ticino cancella da gennaio le deduzioni per i figli e presenta la misura come una stangata per i frontalieri. Non indica però anno, importi o criteri per identificare i lavoratori interessati.',
+    ogTitle: 'Ticino, via le deduzioni figli da gennaio 2027: chi le perde',
+    ogDescription: 'Dal 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale per i figli; i vecchi la mantengono. La deduzione federale resta per tutti.',
     canonicalPath: '/articoli-frontaliere/ticino-deduzioni-figli-gennaio/',
     structuredData: {
       "@context": "https://schema.org",
       "@type": "NewsArticle",
-      "headline": "Ticino cancella le deduzioni per i figli da gennaio",
-      "description": "Il Giorno riferisce che il Canton Ticino cancella da gennaio le deduzioni per i figli; il titolo non indica anno, importi o platea.",
+      "headline": "Ticino, via le deduzioni figli da gennaio 2027: chi le perde",
+      "description": "Dal 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale per i figli; i vecchi la mantengono. La deduzione federale resta per tutti.",
       "image": {
         "@type": "ImageObject",
         "acquireLicensePage": "https://openai.com/policies/terms-of-use/",
@@ -115537,7 +115537,7 @@ const BLOG_SEO_METADATA_5: Record<string, SEOMetadata> = {
         "caption": "Immagine illustrativa pertinente al tema dell’articolo"
       },
       "datePublished": "2026-12-06T08:40:57+00:00",
-      "dateModified": "2026-12-06T08:40:57+00:00",
+      "dateModified": "2026-12-23T08:00:00+00:00",
       "inLanguage": "it",
       "author": {
         "@type": "Person",

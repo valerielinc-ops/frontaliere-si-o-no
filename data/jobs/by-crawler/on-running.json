@@ -1,7 +1,7 @@
 {
   "crawlerKey": "on-running",
-  "assembledAt": "2026-12-23T13:03:00.353Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T22:39:32.145Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "on-running-dc83e58b998c",
@@ -34,7 +34,7 @@
       "url": "https://boards.greenhouse.io/onrunning/jobs/7384378?gh_jid=7384378",
       "source": "On Running Dedicated Parser (Greenhouse)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:02:52.688Z",
+      "crawledAt": "2026-12-23T22:39:29.461Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Förrlibuckstrasse 190",
@@ -42,8 +42,8 @@
       "addressCountry": "CH",
       "country": "CH",
       "category": "Ingegneria",
-      "contract": "internship",
-      "employmentType": "INTERN",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
       "experienceLevel": "senior",
       "sector": "Sportswear / Calzature sportive",
       "currency": "CHF",
@@ -107,7 +107,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:02:52.688Z",
+      "validThrough": "2027-01-22T22:39:29.461Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -141,7 +141,7 @@
       "url": "https://boards.greenhouse.io/onrunning/jobs/8030127?gh_jid=8030127",
       "source": "On Running Dedicated Parser (Greenhouse)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T13:02:52.676Z",
+      "crawledAt": "2026-12-23T22:39:29.447Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "streetAddress": "Förrlibuckstrasse 190",
@@ -195,7 +195,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:02:52.676Z",
+      "validThrough": "2027-01-22T22:39:29.447Z",
       "validThroughSource": "last-observed-window"
     }
   ]

@@ -286,12 +286,12 @@ describe('buildCityHubSeo — non-TI cantonDisplay forwarded to title and meta',
     expect(describeWith(['infermieri', 'logistica'])).toContain('oggi: infermieri, logistica.');
     expect(describeWith(['operatori socio-sanitari', 'sviluppatori software', 'apprendistato', 'impiegati di commercio']))
       .toMatch(/oggi: operatori socio-sanitari[^.]*\. /);
-    expect(describeWith([])).toContain('aggiornate oggi, con sede, requisiti e data. ');
+    expect(describeWith([])).toMatch(/aggiornate oggi, con [^.:]*sede[^.:]*\. /);
     expect(describeWith()).toBe(describeWith([]));
   });
 
   it.each(['it', 'en', 'de', 'fr'] as const)('names no field and no update on the page of a town without jobs (%s)', (locale) => {
-    const usual = /sanità|banche|uffici|commercio|healthcare|banking|offices|retail|hospitality|Pflege|Banken|Büros|Handel|santé|banques|bureaux|commerce|infermieri|aggiornate oggi|updated|aktualisiert|mises à jour/i;
+    const usual = /sanità|banche|uffici|commercio|healthcare|banking|offices|retail|hospitality|Pflege|Banken|Büros|Handel|santé|banques|bureaux|commerce|infermieri|aggiornat|Oggi\.|updated|Today|Explore open|aktualisiert|Heute|Stellen entdecken|mises à jour|actualisées|À jour/i;
     for (const canton of ['TI', 'GR', 'BE', 'BASILEA', 'NE']) for (const name of getCantonCities(canton)) {
       const { desc } = buildCityHubSeo(locale, normalizeCitySlug(name) as never, 0, YEAR, {
         cantonDisplay: getCantonDisplayName(canton, locale), cityDisplay: name, fields: ['infermieri'],

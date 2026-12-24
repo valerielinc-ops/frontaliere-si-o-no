@@ -333,9 +333,10 @@ describe('Swiss national snapshot index', () => {
     const html = pages[buildFuelIndexPath('it', 'benzina', 'swissStations')]!;
     expect(html).toContain('TCS Zürich Nord');
     expect(html).toContain('Gruppo cantonale ZH');
-    expect(html).toMatch(/TCS Benzinpreis.*provider-snapshot/);
-    expect(html).toContain('inventoryCompleteness: not-verified');
-    expect(html).toMatch(/Acquisizione snapshot: 29[./]10[./]2026(?:,|\b)/);
+    // Source, reading day and limits in plain words, not in dataset jargon.
+    expect(html).toMatch(/Prezzi: TCS Benzinpreis, letti il 29[./]10[./]2026(?:,|\b)/);
+    expect(html).toContain('non è un censimento ufficiale');
+    expect(html).toMatch(/data-inventory-completeness=["']?not-verified/);
     expect(extractAnchorHrefs(html).some((href) => href.includes('zürich') || href.includes('zurich'))).toBe(false);
   });
 
@@ -678,7 +679,8 @@ describe('fuel-station index pages — preserve the text/HTML quality floor', ()
     const html = pages[buildFuelIndexPath('it', 'diesel', 'swissStations')]!;
     expect(html).toContain('Prezzo');
     expect(html).toContain('CHF/l');
-    expect(html).toContain('rilevato');
+    // The fixture dates petrol only: diesel says when it was read.
+    expect(html).toMatch(/Prezzo 1[.,]90 CHF\/l · letto 28[./]04/);
   });
 });
 

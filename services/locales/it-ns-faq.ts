@@ -85,7 +85,7 @@ const translations: Record<string, string> = {
  'faq.questions.daily.q7': 'Posso immatricolare l\'auto in Svizzera con il Permesso G?',
  'faq.questions.daily.a7': 'No, con il Permesso G devi usare un\'auto con targa italiana. Per veicoli aziendali con targa svizzera servono documenti specifici (modulo 15.20). L\'uso privato di un\'auto aziendale svizzera in Italia richiede l\'autorizzazione dell\'Agenzia delle Dogane.',
  'faq.questions.daily.q8': 'Quanto costa il carburante in Svizzera rispetto all\'Italia?',
- 'faq.questions.daily.a8': 'In media, la benzina in Svizzera costa CHF 1.75-1.85/L (≈ €1.80-1.90), in Italia circa €1.70-1.80/L. Il diesel svizzero è più caro: CHF 1.85-1.95/L vs €1.65-1.75/L in Italia. Molti frontalieri fanno il pieno in Italia prima del confine.',
+ 'faq.questions.daily.a8': 'Dipende dal giorno e dal distributore. Nella pagina dei prezzi del carburante confrontiamo i distributori italiani e svizzeri vicino al confine, con gli ultimi prezzi disponibili.',
  'faq.questions.family.q1': 'I figli di un frontaliere possono frequentare la scuola in Svizzera?',
  'faq.questions.family.a1': 'Solo se residenti in Svizzera (Permesso B). Con Permesso G, i figli frequentano la scuola in Italia.',
  'faq.questions.family.q2': 'Ho diritto agli assegni familiari svizzeri?',

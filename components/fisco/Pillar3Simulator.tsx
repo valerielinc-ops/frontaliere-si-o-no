@@ -9,6 +9,7 @@ import { PENSION_PARAMETERS_YEAR, PILLAR_3A_MAX_WITH_LPP_CHF, PILLAR_3A_MAX_WITH
 import { useTranslation } from '@/services/i18n';
 import { CHART_DATA_COLORS } from '@/hooks/useChartColors';
 import ChartWrapper from '@/components/shared/ChartWrapper';
+import { ToolTitle } from '@/components/shared/StaticPageFrame';
 
 interface Pillar3Inputs {
  type: '3a' | '3b';
@@ -95,7 +96,7 @@ const Pillar3Simulator: React.FC = () => {
  <div className="flex items-center gap-4 mb-4">
  <Landmark size={32} className="text-success" />
  <div>
- <h1 className="text-2xl sm:text-3xl font-extrabold font-display text-heading">{t('pillar3.title')}</h1>
+ <ToolTitle className="text-2xl sm:text-3xl font-extrabold font-display text-heading">{t('pillar3.title')}</ToolTitle>
  <p className="text-muted mt-1">{t('pillar3.subtitle')}</p>
  </div>
  </div>

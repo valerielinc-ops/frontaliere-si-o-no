@@ -1686,7 +1686,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
     heroSummaryNoDelta: (city, c, j) =>
       `A ${city} risultano ${c} aziende con ${j} offerte attive. Dati iniziali — il delta settimanale sarà disponibile dalla settimana prossima.`,
     intro: (city) =>
-      `Classifica aggiornata ogni lunedì mattina delle aziende con il maggior numero di nuove offerte pubblicate a ${city} nell'ultima settimana. Utile per capire chi sta assumendo davvero oggi, quali ruoli stanno crescendo e dove concentrare la candidatura spontanea prima della concorrenza. I dati sono aggregati dai job-board monitorati dalla nostra pipeline: portali aziendali, piattaforme ATS e API pubbliche.`,
+      `Classifica aggiornata ogni lunedì mattina delle aziende con il maggior numero di nuove offerte pubblicate a ${city} nell'ultima settimana. Utile per capire chi sta assumendo davvero oggi, quali ruoli stanno crescendo e dove concentrare la candidatura spontanea prima della concorrenza. I dati vengono dai siti di annunci che controlliamo: portali aziendali, piattaforme ATS e API pubbliche.`,
     topCompaniesTitle: 'Top aziende che stanno assumendo',
     topCompaniesEmpty: 'Nessuna nuova offerta rilevata in questa zona negli ultimi 7 giorni.',
     newcomersTitle: 'Aziende nuove — prima apparizione',
@@ -1708,10 +1708,10 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
     faqTitle: 'Domande frequenti',
     faqHowOftenQ: 'Ogni quanto viene aggiornata questa classifica?',
     faqHowOftenA:
-      'La classifica viene rigenerata automaticamente ogni lunedì mattina con i dati aggregati dei job-board monitorati dalla nostra pipeline.',
+      'La classifica viene rigenerata automaticamente ogni lunedì mattina con i dati raccolti dai siti di annunci che controlliamo.',
     faqDeltaQ: 'Cosa indica il "delta" accanto al nome azienda?',
     faqDeltaA:
-      'Indica quante offerte in più sono state pubblicate questa settimana rispetto allo snapshot precedente. Un delta alto significa che l\'azienda sta attivamente assumendo adesso.',
+      'Indica quante offerte in più sono state pubblicate questa settimana rispetto alla rilevazione precedente. Un delta alto significa che l\'azienda sta attivamente assumendo adesso.',
     faqApplyQ: 'Come ci si candida a queste aziende?',
     faqApplyA:
       'Ogni azienda porta alle sue offerte pubblicate sulla nostra bacheca, dove puoi candidarti direttamente o aprire il sito ufficiale dell\'azienda.',
@@ -1720,7 +1720,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
     editorialBlock: (city) =>
       `La fotografia settimanale delle aziende che assumono a ${city} è utile a più profili: frontalieri italiani che cercano il primo ingaggio, lavoratori già in Ticino che vogliono cambiare ruolo, residenti svizzeri che valutano offerte più competitive. Monitorare i picchi di pubblicazione aiuta a individuare i datori di lavoro che stanno espandendo l\'organico — e quindi quelli più aperti a candidature spontanee anche se al momento non c\'è una posizione esattamente in linea con il profilo.`,
     methodologyBlock:
-      'Metodologia: ogni lunedì mattina alle 06:00 UTC la nostra pipeline confronta lo snapshot delle offerte attive con quello della settimana precedente e calcola un delta per azienda. Aziende con delta positivo salgono in classifica. Le aziende "nuove" sono quelle mai viste negli snapshot delle ultime 12 settimane. Il breakdown dei ruoli è costruito raggruppando le prime 3 parole del titolo offerta, con piccola tolleranza per varianti di formattazione.',
+      'Metodologia: ogni lunedì mattina alle 06:00 UTC confrontiamo in automatico l’elenco delle offerte attive con quello della settimana precedente e calcoliamo un delta per azienda. Aziende con delta positivo salgono in classifica. Le aziende "nuove" sono quelle mai viste nelle rilevazioni delle ultime 12 settimane. Il breakdown dei ruoli è costruito raggruppando le prime 3 parole del titolo offerta, con piccola tolleranza per varianti di formattazione.',
     companyCityH1Current: (e, c) =>
       `Aziende che assumono — ${e} a ${c}, settimana corrente`,
     companyCityH1Archive: (e, c, w, y) =>
@@ -1764,7 +1764,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
           : '';
       const noRolesNote =
         topRoles.length === 0
-          ? ` Quando i ruoli non sono ancora classificati nei nostri snapshot — capita per aziende con titoli di offerta poco standardizzati o piccoli settori di nicchia — la classificazione testuale del job-board completa il quadro automaticamente entro 7-14 giorni dalla prima rilevazione.`
+          ? ` Quando i ruoli non sono ancora classificati nelle nostre rilevazioni — capita per aziende con titoli di offerta poco standardizzati o piccoli settori di nicchia — la classificazione testuale del job-board completa il quadro automaticamente entro 7-14 giorni dalla prima rilevazione.`
           : '';
       return `La scheda settimanale dedicata a ${employer} a ${city} serve a chi sta valutando l'azienda come potenziale datore di lavoro: permette di vedere in un colpo d'occhio quante posizioni sono effettivamente aperte oggi (${jobsCount}), quali famiglie di ruoli sono più rappresentate (${roles}) e come cambia la dimensione del piano assunzioni da una settimana all'altra. È utile soprattutto per chi punta alla candidatura spontanea: un incremento del numero di offerte è spesso il segnale che l'azienda sta espandendo l'organico e valuta con più attenzione i profili inviati fuori da una posizione specifica.${lowVolumeNote}${noRolesNote} Questa pagina è rigenerata automaticamente ogni lunedì mattina: il contenuto riflette lo stato delle offerte al momento della generazione. Per candidarti, apri il singolo annuncio e segui le istruzioni dell'azienda — oppure usa la scheda employer brand (quando disponibile) per un quadro completo di benefit, sedi e FAQ.`;
     },
@@ -1776,7 +1776,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
       `Ogni offerta in elenco porta alla pagina dettaglio sul nostro job-board, da cui si apre il link ufficiale ai canali di candidatura gestiti direttamente da ${e}. Non raccogliamo CV — la candidatura avviene sempre sul sito dell'azienda.`,
     companyCityFaqUpdateQ: 'Quando viene aggiornata questa pagina?',
     companyCityFaqUpdateA:
-      'Ogni lunedì mattina la pipeline genera un nuovo snapshot delle offerte attive e aggiorna delta, classifica e testo editoriale. Puoi tornare settimanalmente per vedere come evolve il quadro assunzioni.',
+      'Ogni lunedì mattina rifacciamo in automatico l’elenco delle offerte attive e aggiorna delta, classifica e testo editoriale. Puoi tornare settimanalmente per vedere come evolve il quadro assunzioni.',
     companyCityFaqTeleworkQ: (e) => `${e} consente il telelavoro per i frontalieri?`,
     companyCityFaqTeleworkA: (e, c) =>
       `La regola fiscale è chiara: dal 1° gennaio 2024 un frontaliere assunto a ${c} può lavorare da casa fino al 25 % dell'orario senza perdere lo status fiscale di frontaliere (circa 1 giorno a settimana su 5). La regola operativa di ${e} dipende invece dalla policy interna del singolo team: è una clausola da chiarire in fase di contratto, prima della firma, perché poche aziende ticinesi accettano di rinegoziarla a posteriori. Per ruoli desk-based (IT, contabilità, ufficio acquisti) il telelavoro 1 gg/settimana è standard; per ruoli operativi (produzione, sanità, magazzino) è raramente concesso. Verifica anche la richiesta del datore: alcune società richiedono che la postazione di telelavoro sia in Italia, altre la accettano solo in Svizzera per ragioni di privacy dati.`,
@@ -1788,11 +1788,11 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
       const deltaText = !hasHistoricalDelta
         ? `Per questa azienda il delta non è ancora disponibile (prima settimana di rilevazione): vedrai la variazione settimana su settimana dalla prossima generazione.`
         : delta > 0
-        ? `Questa settimana il delta è di +${delta} offerte rispetto allo snapshot precedente — segnale di una fase attiva di reclutamento.`
+        ? `Questa settimana il delta è di +${delta} offerte rispetto alla rilevazione precedente — segnale di una fase attiva di reclutamento.`
         : delta < 0
-        ? `Questa settimana il delta è di ${delta} offerte rispetto allo snapshot precedente — l'azienda potrebbe aver chiuso alcune posizioni o aver completato ricerche aperte da settimane.`
-        : `Questa settimana il delta è zero: stesso numero di offerte rispetto allo snapshot precedente, segnale di un piano di assunzione stabile e non urgente.`;
-      return `Aggreghiamo le offerte pubblicate da ${employer} attraverso pipeline automatizzate che monitorano portali aziendali, piattaforme ATS (Workday, SuccessFactors, SmartRecruiters, Greenhouse) e API pubbliche dei principali job-board attivi sul mercato ticinese. Ogni lunedì mattina alle 06:00 UTC confrontiamo lo snapshot corrente con quello della settimana precedente: il delta che vedi accanto al numero di offerte (${jobsCount} questa settimana a ${city}) è la differenza vs i sette giorni precedenti. ${deltaText} Per costruire questa scheda abbiamo filtrato le offerte attive di ${employer} che indicano ${city} come sede di lavoro o un comune limitrofo nel raggio del bacino di pendolarismo (Massagno, Paradiso, Pregassona, Vezia, Mendrisio per il Sottoceneri; Locarno, Ascona, Tenero per il Sopraceneri). Le offerte chiuse o riempite scompaiono dallo snapshot successivo, mantenendo questo elenco sempre aggiornato senza bisogno di intervento manuale.`;
+        ? `Questa settimana il delta è di ${delta} offerte rispetto alla rilevazione precedente — l'azienda potrebbe aver chiuso alcune posizioni o aver completato ricerche aperte da settimane.`
+        : `Questa settimana il delta è zero: stesso numero di offerte rispetto alla rilevazione precedente, segnale di un piano di assunzione stabile e non urgente.`;
+      return `Aggreghiamo le offerte pubblicate da ${employer} con controlli automatici su portali aziendali, piattaforme ATS (Workday, SuccessFactors, SmartRecruiters, Greenhouse) e API pubbliche dei principali job-board attivi sul mercato ticinese. Ogni lunedì mattina alle 06:00 UTC confrontiamo l’elenco del giorno con quello della settimana precedente: il delta che vedi accanto al numero di offerte (${jobsCount} questa settimana a ${city}) è la differenza vs i sette giorni precedenti. ${deltaText} Per costruire questa scheda abbiamo filtrato le offerte attive di ${employer} che indicano ${city} come sede di lavoro o un comune limitrofo nel raggio del bacino di pendolarismo (Massagno, Paradiso, Pregassona, Vezia, Mendrisio per il Sottoceneri; Locarno, Ascona, Tenero per il Sopraceneri). Le offerte chiuse o riempite scompaiono dalla rilevazione successiva, mantenendo questo elenco sempre aggiornato senza bisogno di intervento manuale.`;
     },
     companyCityFrontalierTitle: (e, c) => `Lavorare per ${e} a ${c} da frontaliere`,
     companyCityFrontalier: ({ employer, city, jobsCount }) => [
@@ -1817,7 +1817,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
     heroSummaryNoDelta: (city, c, j) =>
       `${c} companies in ${city} currently have ${j} active openings. Baseline data — weekly delta available starting next week.`,
     intro: (city) =>
-      `Leaderboard refreshed every Monday morning ranking the companies with the most new openings posted in ${city} over the last 7 days. Useful to see who is actually hiring right now, which roles are trending, and where to focus outreach before the competition. Data is aggregated from the job boards monitored by our pipeline: company career pages, ATS platforms, and public APIs.`,
+      `Leaderboard refreshed every Monday morning ranking the companies with the most new openings posted in ${city} over the last 7 days. Useful to see who is actually hiring right now, which roles are trending, and where to focus outreach before the competition. Data comes from the job sites we check: company career pages, ATS platforms, and public APIs.`,
     topCompaniesTitle: 'Top companies hiring',
     topCompaniesEmpty: 'No new openings detected in this area over the past 7 days.',
     newcomersTitle: 'New companies — first appearance',
@@ -1838,19 +1838,19 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
     faqTitle: 'Frequently asked questions',
     faqHowOftenQ: 'How often is this leaderboard updated?',
     faqHowOftenA:
-      'The leaderboard is regenerated automatically every Monday morning using aggregated data from the job boards monitored by our pipeline.',
+      'The leaderboard is regenerated automatically every Monday morning using data collected from the job sites we check.',
     faqDeltaQ: 'What does the "delta" next to each company name mean?',
     faqDeltaA:
-      'It shows how many more openings were published this week compared to the previous snapshot. A high delta means the company is actively hiring right now.',
+      'It shows how many more openings were published this week compared to the previous count. A high delta means the company is actively hiring right now.',
     faqApplyQ: 'How do I apply to these companies?',
     faqApplyA:
       'Each company links to its active openings on our job board, where you can apply directly or open the company\'s official page.',
     archiveNoindexNote: 'Historical archive — kept for continuity, no longer updated.',
     updatedLabel: 'Updated',
     editorialBlock: (city) =>
-      `The weekly snapshot of companies hiring in ${city} is useful for multiple profiles: Italian cross-border workers looking for their first role, workers already in Ticino aiming to switch positions, and Swiss residents evaluating more competitive offers. Tracking publication spikes helps spot employers actively growing their workforce — and therefore those most open to spontaneous applications even when there is no posting that perfectly matches the profile.`,
+      `The weekly list of companies hiring in ${city} is useful for multiple profiles: Italian cross-border workers looking for their first role, workers already in Ticino aiming to switch positions, and Swiss residents evaluating more competitive offers. Tracking publication spikes helps spot employers actively growing their workforce — and therefore those most open to spontaneous applications even when there is no posting that perfectly matches the profile.`,
     methodologyBlock:
-      'Methodology: every Monday morning at 06:00 UTC our pipeline compares the snapshot of active openings with the previous week\'s and computes a per-company delta. Companies with a positive delta move up the leaderboard. "New" companies are those never seen in the last 12 weekly snapshots. The role breakdown groups the first 3 words of the job title, with small tolerance for formatting variants.',
+      'Methodology: every Monday morning at 06:00 UTC we automatically compare the list of active openings with the previous week\'s and compute a per-company delta. Companies with a positive delta move up the leaderboard. "New" companies are those never seen in the last 12 weekly lists. The role breakdown groups the first 3 words of the job title, with small tolerance for formatting variants.',
     companyCityH1Current: (e, c) => `Companies hiring — ${e} in ${c}, current week`,
     companyCityH1Archive: (e, c, w, y) =>
       `Companies hiring — ${e} in ${c}, week ${w} ${y}`,
@@ -1862,7 +1862,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
         ? `This week ${employer} has ${jobsCount} open positions in ${city} (${delta} vs last week).`
         : `This week ${employer} has ${jobsCount} open positions in ${city} — unchanged vs last week.`,
     companyCityHeroNoDelta: ({ employer, city, jobsCount }) =>
-      `This week ${employer} has ${jobsCount} open positions in ${city}. Baseline data — the weekly delta will appear starting with the next snapshot.`,
+      `This week ${employer} has ${jobsCount} open positions in ${city}. Baseline data — the weekly delta will appear from the next update.`,
     companyCityIntro: ({ employer, city, topRoles, avgSalary }) => {
       const rolesText =
         topRoles.length > 0
@@ -1891,7 +1891,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
           : '';
       const noRolesNote =
         topRoles.length === 0
-          ? ` When roles aren't yet classified in our snapshots — common for employers with non-standard listing titles or small niche sectors — the job-board's text classifier completes the picture automatically within 7-14 days of the first observation.`
+          ? ` When roles aren’t yet classified in our data — common for employers with non-standard listing titles or small niche sectors — the job-board's text classifier completes the picture automatically within 7-14 days of the first observation.`
           : '';
       return `This weekly overview of ${employer} in ${city} is aimed at anyone evaluating the company as a potential employer: it shows at a glance how many positions are actually open today (${jobsCount}), which role families are most represented (${roles}), and how the hiring plan shifts from one week to the next. It's especially useful if you're targeting a spontaneous application: a rise in open positions often signals the company is growing its headcount and will take a closer look at profiles sent outside a specific posting.${lowVolumeNote}${noRolesNote} The page is regenerated automatically every Monday morning — the content reflects the state of the openings at generation time. To apply, open the individual listing and follow the company's instructions, or use the employer brand page (when available) for a full overview of benefits, locations and FAQ.`;
     },
@@ -1903,7 +1903,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
       `Every listing here links to the detail page on our job board, which in turn links to the official application channel managed by ${e}. We don't collect résumés — the application always happens on the company's website.`,
     companyCityFaqUpdateQ: 'How often is this page updated?',
     companyCityFaqUpdateA:
-      'Every Monday morning the pipeline regenerates the snapshot of active openings and updates the delta, ranking and editorial copy. Check back weekly to see how the hiring outlook shifts.',
+      'Every Monday morning the list of active openings is rebuilt automatically and updates the delta, ranking and editorial copy. Check back weekly to see how the hiring outlook shifts.',
     companyCityFaqTeleworkQ: (e) => `Does ${e} allow remote work for cross-border workers?`,
     companyCityFaqTeleworkA: (e, c) =>
       `The fiscal rule is clear: from 1 January 2024 a cross-border worker hired in ${c} can work remotely up to 25 % of their hours without losing their cross-border tax status (about 1 day per week out of 5). The operational rule at ${e} depends on the team's internal policy: it's a clause to clarify during the contract phase, before signing, because few Ticino employers will renegotiate it after the fact. For desk-based roles (IT, accounting, purchasing) one remote day per week is now standard; for operational roles (manufacturing, healthcare, warehouse) it is rarely granted. Also check the employer's location requirement: some companies require the home-office workstation to be in Italy, others accept only Switzerland for data-privacy reasons.`,
@@ -1915,18 +1915,18 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
       const deltaText = !hasHistoricalDelta
         ? `For this company the delta is not yet available (first observation week): you'll see the week-over-week change starting next generation.`
         : delta > 0
-        ? `This week the delta is +${delta} openings vs the previous snapshot — a signal of an active recruitment phase.`
+        ? `This week the delta is +${delta} openings vs the previous count — a signal of an active recruitment phase.`
         : delta < 0
-        ? `This week the delta is ${delta} openings vs the previous snapshot — the company may have closed some positions or completed long-running searches.`
-        : `This week the delta is zero: same number of openings as the previous snapshot, signalling a stable, non-urgent hiring plan.`;
-      return `We aggregate ${employer}'s listings through automated pipelines that monitor company career pages, ATS platforms (Workday, SuccessFactors, SmartRecruiters, Greenhouse) and the public APIs of the main job boards active on the Ticino market. Every Monday morning at 06:00 UTC we compare the current snapshot with the previous week's: the delta you see next to the openings count (${jobsCount} this week in ${city}) is the difference vs the prior seven days. ${deltaText} To build this page we filtered ${employer}'s active openings whose work location is ${city} or a neighbouring municipality within the typical commuter belt (Massagno, Paradiso, Pregassona, Vezia, Mendrisio for the Sottoceneri; Locarno, Ascona, Tenero for the Sopraceneri). Closed or filled openings drop out of the next snapshot, so this list stays current without any manual intervention.`;
+        ? `This week the delta is ${delta} openings vs the previous count — the company may have closed some positions or completed long-running searches.`
+        : `This week the delta is zero: same number of openings as the previous count, signalling a stable, non-urgent hiring plan.`;
+      return `We aggregate ${employer}'s listings with automatic checks on company career pages, ATS platforms (Workday, SuccessFactors, SmartRecruiters, Greenhouse) and the public APIs of the main job boards active on the Ticino market. Every Monday morning at 06:00 UTC we compare today’s list with the previous week’s: the delta you see next to the openings count (${jobsCount} this week in ${city}) is the difference vs the prior seven days. ${deltaText} To build this page we filtered ${employer}'s active openings whose work location is ${city} or a neighbouring municipality within the typical commuter belt (Massagno, Paradiso, Pregassona, Vezia, Mendrisio for the Sottoceneri; Locarno, Ascona, Tenero for the Sopraceneri). Closed or filled openings drop out of the next update, so this list stays current without any manual intervention.`;
     },
     companyCityFrontalierTitle: (e, c) => `Working for ${e} in ${c} as a cross-border worker`,
     companyCityFrontalier: ({ employer, city, jobsCount }) => [
       `Permit and commute. To apply to one of the ${jobsCount} active positions at ${employer} in ${city} as a cross-border worker you need residence in an EU/EFTA state and a return home at least once a week: border zones no longer apply to EU/EFTA citizens. The G permit is requested by the employer at the cantonal migration office after the contract is signed: first issuance takes 2-6 weeks and lasts five years with a contract over a year, otherwise for the contract term. From Como the commute to ${city} typically goes through the Brogeda crossing (A2 motorway) or Chiasso-strada, with 25-50 minutes at peak times depending on the queue. From Varese or Luino, the Stabio or Gaggiolo crossings offer alternatives. Check the live border-wait map before sizing the arrival time for an interview or your first day on site.`,
       `Net salary and what to read in the listings. ${employer} posts compensation as gross annual figures: for a cross-border worker hired in ${city} on or after 1 January 2024, the real take-home depends on the Italy-Switzerland fiscal agreement (Swiss withholding up to 80 % of the ordinary tax and an Italian credit limited to the proportional IRPEF share), social charges (AVS-AI-IPG 5.3 %, unemployment 1.1 % up to CHF 148,200/year, LPP rising from 7 % at 25 to 18 % over 55) and the cantonal tax regime. The typical gross-to-net gap is 18-28 %. Benchmark the average salary across these ${jobsCount} listings against your current Italian payslip, run the actual net figure in the <a href="/en/calculate-salary/">salary simulator</a>, and factor in commute costs (fuel, vehicle wear, time lost at the border) for an honest comparison.`,
       `Benefits, remote work and career outlook. Beyond the gross salary, always evaluate non-cash benefits when ${employer} invites you to interview in ${city}: pension (LPP) contribution above the legal minimum (8-12 % of gross is the benchmark for skilled roles), 13th and 14th-month payments, annual bonus tied to targets (5-15 % of gross), holiday entitlement beyond the legal 4-week minimum (competitive employers offer 5-6 weeks), continuous training (CHF 1,500-3,500/year budget for senior roles), supplementary LCA health insurance and remote-work flexibility. The latter is critical for cross-border workers: since 1 January 2024 you can work remotely up to 25 % of the time without losing fiscal status, but the employer must explicitly include it in the contract. For ${employer} in ${city} this potentially means one remote day per week — a real saving on fuel, travel time and vehicle wear that changes the cost-benefit math of commuting. Confirm the actual policy during contract negotiation, not after signing.`,
-      `Speculative applications and selection-process timing. When this snapshot shows ${jobsCount} open positions at ${employer} in ${city}, that's a signal the company is actively hiring: adding your CV through a speculative application — even outside an exactly aligned opening — has a much better hit rate than during a hiring freeze. The typical process for a cross-border worker hired by ${employer} in ${city} runs 3-5 steps: CV screening (1-2 weeks), first HR phone or video interview (45-60 minutes), 1-2 technical interviews with the future manager (90-120 minutes each), optional psychometric assessment or take-home case, written offer. Total time from application to offer: 4-8 weeks for Ticino SMEs, 6-12 weeks for multinationals with centralised HR. Add 2-6 weeks for G permit issuance once the contract is signed. For regulated roles (healthcare, school, finance) launch the Italian-title equivalence procedure with SBFI/SEFRI in parallel: it takes 3-6 months and should be started before sending the CV, not after.`,
+      `Speculative applications and selection-process timing. When this list shows ${jobsCount} open positions at ${employer} in ${city}, that's a signal the company is actively hiring: adding your CV through a speculative application — even outside an exactly aligned opening — has a much better hit rate than during a hiring freeze. The typical process for a cross-border worker hired by ${employer} in ${city} runs 3-5 steps: CV screening (1-2 weeks), first HR phone or video interview (45-60 minutes), 1-2 technical interviews with the future manager (90-120 minutes each), optional psychometric assessment or take-home case, written offer. Total time from application to offer: 4-8 weeks for Ticino SMEs, 6-12 weeks for multinationals with centralised HR. Add 2-6 weeks for G permit issuance once the contract is signed. For regulated roles (healthcare, school, finance) launch the Italian-title equivalence procedure with SBFI/SEFRI in parallel: it takes 3-6 months and should be started before sending the CV, not after.`,
       `Contract clauses to verify before signing. When ${employer} produces the written offer for a position in ${city}, read five clauses carefully — they affect take-home pay and future mobility: (1) Probation period — Switzerland allows up to 3 months with 7 days' notice; check the duration and termination conditions. (2) Notice period after probation — typically 1 month in the first year, then 2-3 months: this affects how fast you can change jobs later. (3) Non-compete clause — can bind for up to 3 years in Switzerland (max 2 in Lombardy if applicable); negotiate the geographic scope (Ticino only, or also bordering Lombardy) and the compensation owed. (4) Telework clause — must explicitly state days per week and location (Italy or Switzerland) so you don't lose cross-border tax status. (5) Travel allowance and commute reimbursement — some employers offer CHF 100-200/month towards fuel or rail subscription for the Como/Varese-${city} commute, others don't: ask explicitly during salary negotiation, not later when filing expenses. All these clauses are governed by the Swiss Code of Obligations (CO arts. 319-362) and the sector-specific collective agreement (CCL) when applicable.`,
     ],
   },
@@ -1944,7 +1944,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
     heroSummaryNoDelta: (city, c, j) =>
       `In ${city} haben aktuell ${c} Unternehmen ${j} aktive Stellen. Basisdaten — die Wochenveränderung ist ab nächster Woche verfügbar.`,
     intro: (city) =>
-      `Rangliste, jeden Montagmorgen aktualisiert, der Unternehmen mit den meisten neuen Stellen in ${city} in den letzten 7 Tagen. Hilfreich, um zu sehen, wer jetzt wirklich einstellt, welche Rollen im Trend liegen und wo sich eine Initiativbewerbung vor der Konkurrenz lohnt. Die Daten werden aus den von unserer Pipeline überwachten Job-Portalen aggregiert: Karriereseiten, ATS-Plattformen und öffentliche APIs.`,
+      `Rangliste, jeden Montagmorgen aktualisiert, der Unternehmen mit den meisten neuen Stellen in ${city} in den letzten 7 Tagen. Hilfreich, um zu sehen, wer jetzt wirklich einstellt, welche Rollen im Trend liegen und wo sich eine Initiativbewerbung vor der Konkurrenz lohnt. Die Daten stammen aus den Stellenportalen, die wir prüfen: Karriereseiten, ATS-Plattformen und öffentliche APIs.`,
     topCompaniesTitle: 'Top-Unternehmen mit offenen Stellen',
     topCompaniesEmpty:
       'In den letzten 7 Tagen wurden in diesem Gebiet keine neuen Stellen entdeckt.',
@@ -1966,10 +1966,10 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
     faqTitle: 'Häufige Fragen',
     faqHowOftenQ: 'Wie oft wird diese Rangliste aktualisiert?',
     faqHowOftenA:
-      'Die Rangliste wird automatisch jeden Montagmorgen mit aggregierten Daten der von unserer Pipeline überwachten Job-Portale neu generiert.',
+      'Die Rangliste wird automatisch jeden Montagmorgen mit den Daten der von uns geprüften Stellenportale neu erstellt.',
     faqDeltaQ: 'Was bedeutet die "Veränderung" neben dem Firmennamen?',
     faqDeltaA:
-      'Sie zeigt, wie viele Stellen diese Woche gegenüber dem vorherigen Snapshot mehr ausgeschrieben wurden. Eine hohe Veränderung bedeutet, dass das Unternehmen aktuell aktiv einstellt.',
+      'Sie zeigt, wie viele Stellen diese Woche gegenüber der vorherigen Erhebung mehr ausgeschrieben wurden. Eine hohe Veränderung bedeutet, dass das Unternehmen aktuell aktiv einstellt.',
     faqApplyQ: 'Wie bewerbe ich mich bei diesen Unternehmen?',
     faqApplyA:
       'Jedes Unternehmen verlinkt auf seine aktiven Stellen auf unserem Job-Board, wo Sie sich direkt bewerben oder die offizielle Firmenseite öffnen können.',
@@ -1978,7 +1978,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
     editorialBlock: (city) =>
       `Die wöchentliche Aufnahme der Unternehmen, die in ${city} einstellen, ist für mehrere Zielgruppen nützlich: italienische Grenzgänger auf Jobsuche, Personen mit Arbeitsplatz im Tessin, die wechseln möchten, und Schweizer Einheimische, die attraktivere Angebote prüfen. Publikationsspitzen helfen dabei, Arbeitgeber zu erkennen, die gerade ihre Belegschaft ausbauen — und daher offener für Initiativbewerbungen sind, auch wenn aktuell keine exakt passende Stelle ausgeschrieben ist.`,
     methodologyBlock:
-      'Methodik: Jeden Montagmorgen um 06:00 UTC vergleicht unsere Pipeline den Snapshot der aktiven Stellen mit dem der Vorwoche und berechnet eine firmenspezifische Veränderung. Unternehmen mit positiver Veränderung steigen in der Rangliste. "Neue" Unternehmen sind solche, die in den letzten 12 Wochen-Snapshots nie vorkamen. Die Rollenaufteilung gruppiert die ersten drei Wörter des Stellentitels mit geringer Toleranz für Formatvarianten.',
+      'Methodik: Jeden Montagmorgen um 06:00 UTC vergleichen wir automatisch die Liste der aktiven Stellen mit jener der Vorwoche und berechnen eine firmenspezifische Veränderung. Unternehmen mit positiver Veränderung steigen in der Rangliste. "Neue" Unternehmen sind solche, die in den letzten 12 Wochenlisten nie vorkamen. Die Rollenaufteilung gruppiert die ersten drei Wörter des Stellentitels mit geringer Toleranz für Formatvarianten.',
     companyCityH1Current: (e, c) =>
       `Unternehmen mit offenen Stellen — ${e} in ${c}, aktuelle Woche`,
     companyCityH1Archive: (e, c, w, y) =>
@@ -2022,7 +2022,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
           : '';
       const noRolesNote =
         topRoles.length === 0
-          ? ` Wenn die Rollen noch nicht in unseren Snapshots klassifiziert sind — was bei Arbeitgebern mit unkonventionellen Stellentiteln oder kleinen Nischenbranchen vorkommt — schliesst der Textklassifikator des Job-Boards die Lücke automatisch innerhalb von 7-14 Tagen nach der ersten Beobachtung.`
+          ? ` Wenn die Rollen in unseren Daten noch nicht klassifiziert sind — was bei Arbeitgebern mit unkonventionellen Stellentiteln oder kleinen Nischenbranchen vorkommt — schliesst der Textklassifikator des Job-Boards die Lücke automatisch innerhalb von 7-14 Tagen nach der ersten Beobachtung.`
           : '';
       return `Die wöchentliche Übersicht zu ${employer} in ${city} richtet sich an alle, die das Unternehmen als möglichen Arbeitgeber prüfen: Sie sehen auf einen Blick, wie viele Stellen aktuell offen sind (${jobsCount}), welche Rollenfamilien am stärksten vertreten sind (${roles}) und wie sich der Personalplan von Woche zu Woche verändert. Besonders hilfreich ist das für Initiativbewerbungen: Steigt die Zahl der Ausschreibungen, wächst meist der Personalbestand — und die Firma prüft Profile, die außerhalb einer konkreten Ausschreibung eingehen, genauer.${lowVolumeNote}${noRolesNote} Die Seite wird jeden Montagmorgen automatisch neu erstellt; der Inhalt spiegelt den Stand der Stellen zum Zeitpunkt der Erzeugung wider. Für eine Bewerbung die jeweilige Ausschreibung öffnen und den Anweisungen des Unternehmens folgen — oder die Arbeitgeberseite (sofern verfügbar) für einen Überblick zu Benefits, Standorten und FAQ nutzen.`;
     },
@@ -2034,7 +2034,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
       `Jede Ausschreibung verlinkt auf die Detailseite auf unserem Job-Board, die wiederum auf den offiziellen Bewerbungskanal von ${e} führt. Wir sammeln keine Lebensläufe — die Bewerbung läuft immer über die Unternehmenswebsite.`,
     companyCityFaqUpdateQ: 'Wie oft wird diese Seite aktualisiert?',
     companyCityFaqUpdateA:
-      'Jeden Montagmorgen erstellt die Pipeline einen neuen Snapshot der offenen Stellen und aktualisiert Veränderung, Rangliste und redaktionellen Text. Schauen Sie wöchentlich vorbei, um die Entwicklung zu verfolgen.',
+      'Jeden Montagmorgen wird die Liste der offenen Stellen automatisch neu erstellt, samt Veränderung, Rangliste und redaktionellen Text. Schauen Sie wöchentlich vorbei, um die Entwicklung zu verfolgen.',
     companyCityFaqTeleworkQ: (e) => `Erlaubt ${e} Telearbeit für Grenzgänger?`,
     companyCityFaqTeleworkA: (e, c) =>
       `Die steuerliche Regelung ist eindeutig: Seit dem 1. Januar 2024 darf ein in ${c} angestellter Grenzgänger bis zu 25 % der Arbeitszeit von zu Hause aus arbeiten, ohne den Grenzgängerstatus zu verlieren (rund ein Tag pro Woche bei Vollzeit). Die operative Regelung bei ${e} hängt jedoch von der internen Team-Policy ab: Diese Klausel ist vor Vertragsunterzeichnung zu klären, da nur wenige Tessiner Arbeitgeber bereit sind, sie nachträglich neu zu verhandeln. Für Bürorollen (IT, Buchhaltung, Einkauf) ist Homeoffice 1 Tag pro Woche heute Standard; für operative Rollen (Produktion, Pflege, Lager) wird es selten gewährt. Prüfen Sie zudem die Standortvorgabe des Arbeitgebers: Manche Unternehmen verlangen, dass der Homeoffice-Arbeitsplatz in Italien liegt, andere lassen ihn aus Datenschutzgründen nur in der Schweiz zu.`,
@@ -2046,11 +2046,11 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
       const deltaText = !hasHistoricalDelta
         ? `Für dieses Unternehmen ist die Veränderung noch nicht verfügbar (erste Beobachtungswoche): Die Veränderung Woche zu Woche sehen Sie ab der nächsten Generierung.`
         : delta > 0
-        ? `Diese Woche beträgt die Veränderung +${delta} Stellen gegenüber dem vorherigen Snapshot — ein Signal für eine aktive Rekrutierungsphase.`
+        ? `Diese Woche beträgt die Veränderung +${delta} Stellen gegenüber der vorherigen Erhebung — ein Signal für eine aktive Rekrutierungsphase.`
         : delta < 0
-        ? `Diese Woche beträgt die Veränderung ${delta} Stellen gegenüber dem vorherigen Snapshot — das Unternehmen hat möglicherweise einige Stellen geschlossen oder lange laufende Suchen abgeschlossen.`
-        : `Diese Woche beträgt die Veränderung null: gleiche Anzahl offener Stellen wie im vorherigen Snapshot, ein Zeichen für einen stabilen, nicht eiligen Personalplan.`;
-      return `Wir aggregieren die Stellen von ${employer} über automatisierte Pipelines, die Karriereseiten, ATS-Plattformen (Workday, SuccessFactors, SmartRecruiters, Greenhouse) und die öffentlichen APIs der wichtigsten im Tessiner Markt aktiven Job-Portale überwachen. Jeden Montagmorgen um 06:00 UTC vergleichen wir den aktuellen Snapshot mit dem der Vorwoche: Die Veränderung neben der Stellenanzahl (${jobsCount} diese Woche in ${city}) ist die Differenz zu den vorangegangenen sieben Tagen. ${deltaText} Für diese Seite haben wir die aktiven Stellen von ${employer} gefiltert, deren Arbeitsort ${city} oder eine Nachbargemeinde im typischen Pendlereinzugsgebiet ist (Massagno, Paradiso, Pregassona, Vezia, Mendrisio im Sottoceneri; Locarno, Ascona, Tenero im Sopraceneri). Geschlossene oder besetzte Stellen verschwinden im nächsten Snapshot, sodass diese Liste ohne manuellen Eingriff stets aktuell bleibt.`;
+        ? `Diese Woche beträgt die Veränderung ${delta} Stellen gegenüber der vorherigen Erhebung — das Unternehmen hat möglicherweise einige Stellen geschlossen oder lange laufende Suchen abgeschlossen.`
+        : `Diese Woche beträgt die Veränderung null: gleiche Anzahl offener Stellen wie in der vorherigen Erhebung, ein Zeichen für einen stabilen, nicht eiligen Personalplan.`;
+      return `Wir aggregieren die Stellen von ${employer} mit automatischen Abfragen von Karriereseiten, ATS-Plattformen (Workday, SuccessFactors, SmartRecruiters, Greenhouse) und den öffentlichen APIs der wichtigsten im Tessiner Markt aktiven Job-Portale. Jeden Montagmorgen um 06:00 UTC vergleichen wir die Liste des Tages mit jener der Vorwoche: Die Veränderung neben der Stellenanzahl (${jobsCount} diese Woche in ${city}) ist die Differenz zu den vorangegangenen sieben Tagen. ${deltaText} Für diese Seite haben wir die aktiven Stellen von ${employer} gefiltert, deren Arbeitsort ${city} oder eine Nachbargemeinde im typischen Pendlereinzugsgebiet ist (Massagno, Paradiso, Pregassona, Vezia, Mendrisio im Sottoceneri; Locarno, Ascona, Tenero im Sopraceneri). Geschlossene oder besetzte Stellen verschwinden in der nächsten Erhebung, sodass diese Liste ohne manuellen Eingriff stets aktuell bleibt.`;
     },
     companyCityFrontalierTitle: (e, c) => `Als Grenzgänger für ${e} in ${c} arbeiten`,
     companyCityFrontalier: ({ employer, city, jobsCount }) => [
@@ -2075,7 +2075,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
     heroSummaryNoDelta: (city, c, j) =>
       `À ${city}, ${c} entreprises ont actuellement ${j} offres actives. Données initiales — la variation hebdomadaire sera disponible dès la semaine prochaine.`,
     intro: (city) =>
-      `Classement mis à jour chaque lundi matin des entreprises ayant publié le plus de nouvelles offres à ${city} ces 7 derniers jours. Utile pour identifier qui recrute vraiment maintenant, quels rôles sont en hausse et où concentrer ses candidatures spontanées avant la concurrence. Les données sont agrégées depuis les sites d\'offres d\'emploi suivis par notre pipeline : pages carrière, plateformes ATS et API publiques.`,
+      `Classement mis à jour chaque lundi matin des entreprises ayant publié le plus de nouvelles offres à ${city} ces 7 derniers jours. Utile pour identifier qui recrute vraiment maintenant, quels rôles sont en hausse et où concentrer ses candidatures spontanées avant la concurrence. Les données sont tirées des sites d\'offres d\'emploi que nous consultons : pages carrière, plateformes ATS et API publiques.`,
     topCompaniesTitle: 'Meilleures entreprises qui recrutent',
     topCompaniesEmpty: 'Aucune nouvelle offre détectée dans cette zone ces 7 derniers jours.',
     newcomersTitle: 'Nouvelles entreprises — première apparition',
@@ -2096,10 +2096,10 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
     faqTitle: 'Questions fréquentes',
     faqHowOftenQ: 'À quelle fréquence ce classement est-il mis à jour ?',
     faqHowOftenA:
-      'Le classement est régénéré automatiquement chaque lundi matin à partir des données agrégées des sites d\'offres d\'emploi suivis par notre pipeline.',
+      'Le classement est régénéré automatiquement chaque lundi matin à partir des données des sites d\'offres d\'emploi que nous consultons.',
     faqDeltaQ: 'Que signifie la "variation" à côté du nom de l\'entreprise ?',
     faqDeltaA:
-      'Elle indique combien d\'offres supplémentaires ont été publiées cette semaine par rapport au snapshot précédent. Une variation élevée signifie que l\'entreprise recrute activement en ce moment.',
+      'Elle indique combien d\'offres supplémentaires ont été publiées cette semaine par rapport au relevé précédent. Une variation élevée signifie que l\'entreprise recrute activement en ce moment.',
     faqApplyQ: 'Comment postuler à ces entreprises ?',
     faqApplyA:
       'Chaque entreprise renvoie vers ses offres actives sur notre tableau, où vous pouvez postuler directement ou ouvrir le site officiel de l\'entreprise.',
@@ -2108,7 +2108,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
     editorialBlock: (city) =>
       `L\'image hebdomadaire des entreprises qui recrutent à ${city} est utile à plusieurs profils : frontaliers italiens en recherche de premier poste, personnes déjà installées au Tessin souhaitant changer de poste, et résidents suisses évaluant des offres plus compétitives. Surveiller les pics de publication aide à repérer les employeurs qui étoffent leurs équipes — et donc ceux qui sont les plus ouverts aux candidatures spontanées même lorsqu\'aucun poste ne correspond exactement au profil.`,
     methodologyBlock:
-      'Méthodologie : chaque lundi matin à 06:00 UTC, notre pipeline compare le snapshot des offres actives avec celui de la semaine précédente et calcule une variation par entreprise. Les entreprises avec une variation positive montent dans le classement. Les "nouvelles" entreprises sont celles jamais observées dans les 12 derniers snapshots hebdomadaires. La répartition par rôle regroupe les trois premiers mots du titre de l\'offre, avec une petite tolérance aux variantes de formatage.',
+      'Méthodologie : chaque lundi matin à 06:00 UTC, nous comparons automatiquement la liste des offres actives avec celle de la semaine précédente et calculons une variation par entreprise. Les entreprises avec une variation positive montent dans le classement. Les "nouvelles" entreprises sont celles jamais observées dans les 12 derniers relevés hebdomadaires. La répartition par rôle regroupe les trois premiers mots du titre de l\'offre, avec une petite tolérance aux variantes de formatage.',
     companyCityH1Current: (e, c) =>
       `Entreprises qui recrutent — ${e} à ${c}, semaine courante`,
     companyCityH1Archive: (e, c, w, y) =>
@@ -2121,7 +2121,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
         ? `Cette semaine ${employer} a ${jobsCount} offres ouvertes à ${city} (${delta} par rapport à la semaine dernière).`
         : `Cette semaine ${employer} a ${jobsCount} offres ouvertes à ${city} — inchangé par rapport à la semaine dernière.`,
     companyCityHeroNoDelta: ({ employer, city, jobsCount }) =>
-      `Cette semaine ${employer} a ${jobsCount} offres ouvertes à ${city}. Données initiales — la variation hebdomadaire apparaîtra dès le prochain snapshot.`,
+      `Cette semaine ${employer} a ${jobsCount} offres ouvertes à ${city}. Données initiales — la variation hebdomadaire apparaîtra dès le prochain relevé.`,
     companyCityIntro: ({ employer, city, topRoles, avgSalary }) => {
       const rolesText =
         topRoles.length > 0
@@ -2152,7 +2152,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
           : '';
       const noRolesNote =
         topRoles.length === 0
-          ? ` Lorsque les rôles ne sont pas encore classés dans nos snapshots — fréquent pour des employeurs aux titres d'offres atypiques ou de petits secteurs de niche — le classifieur textuel du tableau d'offres complète le tableau automatiquement dans les 7 à 14 jours suivant la première observation.`
+          ? ` Lorsque les rôles ne sont pas encore classés dans nos données — fréquent pour des employeurs aux titres d'offres atypiques ou de petits secteurs de niche — le classifieur textuel du tableau d'offres complète le tableau automatiquement dans les 7 à 14 jours suivant la première observation.`
           : '';
       return `Cette fiche hebdomadaire consacrée à ${employer} à ${city} s'adresse à celles et ceux qui évaluent l'entreprise comme employeur potentiel : elle montre d'un coup d'œil combien de postes sont réellement ouverts aujourd'hui (${jobsCount}), quelles familles de rôles sont les plus représentées (${roles}) et comment le plan de recrutement évolue d'une semaine à l'autre. Particulièrement utile pour les candidatures spontanées : une hausse du nombre d'offres signale souvent que l'entreprise accroît ses effectifs et examine avec plus d'attention les profils envoyés en dehors d'un poste précis.${lowVolumeNote}${noRolesNote} La page est régénérée automatiquement chaque lundi matin ; le contenu reflète l'état des offres au moment de la génération. Pour postuler, ouvrez l'annonce individuelle et suivez les instructions de l'entreprise — ou utilisez la page employeur (si disponible) pour un aperçu complet des avantages, des sites et de la FAQ.`;
     },
@@ -2164,7 +2164,7 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
       `Chaque annonce listée renvoie vers la page détail sur notre tableau d'offres, qui mène au canal de candidature officiel géré par ${e}. Nous ne collectons pas les CV — la candidature se fait toujours sur le site de l'entreprise.`,
     companyCityFaqUpdateQ: 'À quelle fréquence cette page est-elle mise à jour ?',
     companyCityFaqUpdateA:
-      'Chaque lundi matin, la pipeline régénère le snapshot des offres actives et met à jour la variation, le classement et le texte éditorial. Revenez chaque semaine pour voir comment évolue le plan d\'embauche.',
+      'Chaque lundi matin, la liste des offres actives est refaite automatiquement, avec la variation, le classement et le texte éditorial. Revenez chaque semaine pour voir comment évolue le plan d\'embauche.',
     companyCityFaqTeleworkQ: (e) => `${e} permet-il le télétravail aux frontaliers ?`,
     companyCityFaqTeleworkA: (e, c) =>
       `La règle fiscale est claire : depuis le 1er janvier 2024, un frontalier engagé à ${c} peut télétravailler jusqu'à 25 % du temps de travail sans perdre son statut fiscal de frontalier (environ 1 jour par semaine sur 5). La règle opérationnelle chez ${e} dépend en revanche de la politique interne de l'équipe : c'est une clause à clarifier au moment de la négociation contractuelle, avant la signature, car peu d'employeurs tessinois acceptent de la renégocier après coup. Pour les rôles de bureau (IT, comptabilité, achats), le télétravail 1 j/semaine est aujourd'hui la norme ; pour les rôles opérationnels (production, soins, magasin), il est rarement accordé. Vérifiez aussi l'exigence de localisation de l'employeur : certaines sociétés exigent que le poste de télétravail soit en Italie, d'autres ne l'acceptent qu'en Suisse pour des raisons de protection des données.`,
@@ -2176,11 +2176,11 @@ export const COPY: Record<WeeklyEmployersLocale, WeeklyCopy> = {
       const deltaText = !hasHistoricalDelta
         ? `Pour cette entreprise, la variation n'est pas encore disponible (première semaine d'observation) : la variation hebdomadaire apparaîtra dès la prochaine génération.`
         : delta > 0
-        ? `Cette semaine, la variation est de +${delta} offres par rapport au snapshot précédent — un signal de phase active de recrutement.`
+        ? `Cette semaine, la variation est de +${delta} offres par rapport au relevé précédent — un signal de phase active de recrutement.`
         : delta < 0
-        ? `Cette semaine, la variation est de ${delta} offres par rapport au snapshot précédent — l'entreprise a peut-être fermé certaines positions ou clôturé des recherches en cours depuis plusieurs semaines.`
-        : `Cette semaine, la variation est nulle : même nombre d'offres que dans le snapshot précédent, signe d'un plan d'embauche stable et non urgent.`;
-      return `Nous agrégeons les offres de ${employer} via des pipelines automatisés qui surveillent les pages carrière des entreprises, les plateformes ATS (Workday, SuccessFactors, SmartRecruiters, Greenhouse) et les API publiques des principaux sites d'offres actifs sur le marché tessinois. Chaque lundi matin à 06:00 UTC, nous comparons le snapshot courant à celui de la semaine précédente : la variation affichée à côté du nombre d'offres (${jobsCount} cette semaine à ${city}) est la différence par rapport aux sept jours précédents. ${deltaText} Pour cette page, nous avons filtré les offres actives de ${employer} dont le lieu de travail est ${city} ou une commune voisine située dans le bassin de pendularité (Massagno, Paradiso, Pregassona, Vezia, Mendrisio pour le Sottoceneri ; Locarno, Ascona, Tenero pour le Sopraceneri). Les offres clôturées ou pourvues disparaissent du snapshot suivant, si bien que cette liste reste à jour sans intervention manuelle.`;
+        ? `Cette semaine, la variation est de ${delta} offres par rapport au relevé précédent — l'entreprise a peut-être fermé certaines positions ou clôturé des recherches en cours depuis plusieurs semaines.`
+        : `Cette semaine, la variation est nulle : même nombre d'offres que dans le relevé précédent, signe d'un plan d'embauche stable et non urgent.`;
+      return `Nous agrégeons les offres de ${employer} au moyen de contrôles automatiques sur les pages carrière des entreprises, les plateformes ATS (Workday, SuccessFactors, SmartRecruiters, Greenhouse) et les API publiques des principaux sites d'offres actifs sur le marché tessinois. Chaque lundi matin à 06:00 UTC, nous comparons la liste du jour à celle de la semaine précédente : la variation affichée à côté du nombre d'offres (${jobsCount} cette semaine à ${city}) est la différence par rapport aux sept jours précédents. ${deltaText} Pour cette page, nous avons filtré les offres actives de ${employer} dont le lieu de travail est ${city} ou une commune voisine située dans le bassin de pendularité (Massagno, Paradiso, Pregassona, Vezia, Mendrisio pour le Sottoceneri ; Locarno, Ascona, Tenero pour le Sopraceneri). Les offres clôturées ou pourvues disparaissent du relevé suivant, si bien que cette liste reste à jour sans intervention manuelle.`;
     },
     companyCityFrontalierTitle: (e, c) => `Travailler pour ${e} à ${c} en tant que frontalier`,
     companyCityFrontalier: ({ employer, city, jobsCount }) => [
@@ -2307,13 +2307,13 @@ const WEEKLY_EMPLOYERS_TILE_LABELS: Record<
     adviceTopEmployer: (company, n) =>
       `Top datore di lavoro questa settimana: ${company} con ${n} ${n === 1 ? 'nuova offerta' : 'nuove offerte'}. Concentra qui la candidatura prima che il flusso si chiuda.`,
     adviceTopEmployerArchive: (company, n, w, y) =>
-      `Top datore di lavoro nella settimana ${w}/${y}: ${company} con ${n} ${n === 1 ? 'nuova offerta' : 'nuove offerte'}. Snapshot storico — verifica la situazione corrente.`,
+      `Top datore di lavoro nella settimana ${w}/${y}: ${company} con ${n} ${n === 1 ? 'nuova offerta' : 'nuove offerte'}. Dati di una settimana passata: verifica la situazione attuale.`,
     adviceColdStart:
       'Prima settimana di osservazione per questa città — il delta vs settimana scorsa apparirà nel prossimo aggiornamento (lunedì 06:00 UTC).',
     adviceStable:
       'Volume sostanzialmente stabile vs settimana scorsa. Apri la lista in basso e dai priorità ai datori con più offerte attive.',
     adviceStableArchive: (w, y) =>
-      `Snapshot della settimana ${w}/${y} — volume stabile rispetto alla settimana precedente. Per la situazione corrente apri la pagina della settimana in corso.`,
+      `Rilevazione della settimana ${w}/${y} — volume stabile rispetto alla settimana precedente. Per la situazione corrente apri la pagina della settimana in corso.`,
   },
   en: {
     jobs: 'Active openings',
@@ -2328,13 +2328,13 @@ const WEEKLY_EMPLOYERS_TILE_LABELS: Record<
     adviceTopEmployer: (company, n) =>
       `Top employer this week: ${company} with ${n} new opening${n === 1 ? '' : 's'}. Focus your application here before the window closes.`,
     adviceTopEmployerArchive: (company, n, w, y) =>
-      `Top employer in week ${w}/${y}: ${company} with ${n} new opening${n === 1 ? '' : 's'}. Historical snapshot — check the current situation.`,
+      `Top employer in week ${w}/${y}: ${company} with ${n} new opening${n === 1 ? '' : 's'}. Figures from a past week: check the current situation.`,
     adviceColdStart:
       "First observation week for this city — the delta vs last week will show up in the next refresh (Monday 06:00 UTC).",
     adviceStable:
       'Volume broadly stable vs last week. Open the list below and prioritise employers with the most active openings.',
     adviceStableArchive: (w, y) =>
-      `Snapshot of week ${w}/${y} — volume broadly stable vs the previous week. For the current situation open the live week page.`,
+      `Figures for week ${w}/${y} — volume broadly stable vs the previous week. For the current situation open the live week page.`,
   },
   de: {
     jobs: 'Aktive Stellen',
@@ -2349,13 +2349,13 @@ const WEEKLY_EMPLOYERS_TILE_LABELS: Record<
     adviceTopEmployer: (company, n) =>
       `Top-Arbeitgeber dieser Woche: ${company} mit ${n} neuen Stelle${n === 1 ? '' : 'n'}. Konzentrieren Sie Ihre Bewerbung hier, bevor das Fenster schliesst.`,
     adviceTopEmployerArchive: (company, n, w, y) =>
-      `Top-Arbeitgeber in Woche ${w}/${y}: ${company} mit ${n} neuen Stelle${n === 1 ? '' : 'n'}. Historischer Snapshot — prüfen Sie die aktuelle Situation.`,
+      `Top-Arbeitgeber in Woche ${w}/${y}: ${company} mit ${n} neuen Stelle${n === 1 ? '' : 'n'}. Zahlen einer vergangenen Woche: Prüfen Sie die aktuelle Lage.`,
     adviceColdStart:
       'Erste Beobachtungswoche für diese Stadt — das Delta zur Vorwoche erscheint beim nächsten Refresh (Montag 06:00 UTC).',
     adviceStable:
       'Volumen weitgehend stabil zur Vorwoche. Öffnen Sie die Liste unten und priorisieren Sie Arbeitgeber mit den meisten aktiven Stellen.',
     adviceStableArchive: (w, y) =>
-      `Snapshot der Woche ${w}/${y} — Volumen weitgehend stabil zur Vorwoche. Für die aktuelle Situation öffnen Sie die laufende Wochenseite.`,
+      `Stand der Woche ${w}/${y} — Volumen weitgehend stabil zur Vorwoche. Für die aktuelle Situation öffnen Sie die laufende Wochenseite.`,
   },
   fr: {
     jobs: 'Offres actives',
@@ -2370,13 +2370,13 @@ const WEEKLY_EMPLOYERS_TILE_LABELS: Record<
     adviceTopEmployer: (company, n) =>
       `Top employeur cette semaine : ${company} avec ${n} nouvelle${n === 1 ? '' : 's'} offre${n === 1 ? '' : 's'}. Concentrez votre candidature ici avant que la fenêtre ne se ferme.`,
     adviceTopEmployerArchive: (company, n, w, y) =>
-      `Top employeur de la semaine ${w}/${y} : ${company} avec ${n} nouvelle${n === 1 ? '' : 's'} offre${n === 1 ? '' : 's'}. Snapshot historique — vérifiez la situation actuelle.`,
+      `Top employeur de la semaine ${w}/${y} : ${company} avec ${n} nouvelle${n === 1 ? '' : 's'} offre${n === 1 ? '' : 's'}. Chiffres d’une semaine passée : vérifiez la situation actuelle.`,
     adviceColdStart:
       "Première semaine d'observation pour cette ville — le delta vs semaine précédente apparaîtra à la prochaine mise à jour (lundi 06:00 UTC).",
     adviceStable:
       'Volume globalement stable par rapport à la semaine précédente. Ouvrez la liste ci-dessous et priorisez les employeurs avec le plus de postes actifs.',
     adviceStableArchive: (w, y) =>
-      `Snapshot de la semaine ${w}/${y} — volume globalement stable par rapport à la semaine précédente. Pour la situation actuelle, ouvrez la page de la semaine en cours.`,
+      `Relevé de la semaine ${w}/${y} — volume globalement stable par rapport à la semaine précédente. Pour la situation actuelle, ouvrez la page de la semaine en cours.`,
   },
 };
 
@@ -2433,7 +2433,7 @@ const LINKING_COPY: Record<
     topHubTitle: 'Companies hiring in Ticino',
     topHubH1: 'Index of companies hiring in Ticino',
     cityHubsTitle: 'All cities',
-    leavesTitle: (c) => `Weekly company snapshots in ${c}`,
+    leavesTitle: (c) => `Weekly company lists in ${c}`,
     localeSwitchTitle: 'Also available in',
     parentHubLabel: 'All cities — companies hiring',
     localeLabels: { it: 'Italiano', en: 'English', de: 'Deutsch', fr: 'Français' },
@@ -2654,10 +2654,10 @@ export function renderTopHubPage(inp: TopHubPageInputs): string {
   // computed and how to read them as a frontaliere. Real page-relevant text,
   // not filler: it answers the question every visitor has on first arrival.
   const methodology: Record<WeeklyEmployersLocale, string> = {
-    it: `Come funziona. Ogni lunedì mattina alle 06:00 UTC la nostra pipeline confronta lo snapshot delle offerte attive in Ticino con quello della settimana precedente e calcola, per ciascuna azienda e ciascuna città, il numero di posizioni nuove (delta positivo) o chiuse (delta negativo). I sei centri principali del cantone — Lugano, Mendrisio, Chiasso, Stabio, Bellinzona, Locarno — più la pagina aggregata Ticino-wide hanno una scheda dedicata. Per il frontaliere italiano questo è il segnale operativo più rapido: un delta positivo per due settimane consecutive su una stessa azienda è il momento migliore per inviare una candidatura, anche fuori da una posizione esattamente in linea, perché HR e responsabili stanno valutando profili attivamente. Le sei città sono ordinate per visibilità GSC sulle query "aziende che assumono a {città}", e ciascuna apre la lista completa dei datori di lavoro con almeno tre offerte aperte.`,
-    en: `How it works. Every Monday at 06:00 UTC our pipeline compares the active-jobs snapshot for Ticino against the previous week's snapshot and computes, for each company and each city, the count of new openings (positive delta) and closed openings (negative delta). The canton's six main centres — Lugano, Mendrisio, Chiasso, Stabio, Bellinzona, Locarno — plus the Ticino-wide aggregated page each get a dedicated card. For Italian cross-border workers this is the fastest operational signal: a positive delta for two consecutive weeks on the same company is the best moment to send an application, even outside an exactly aligned opening, because HR and line managers are actively assessing profiles. The six cities are ordered by GSC visibility on "companies hiring in {city}" queries, and each opens the full list of employers with at least three live openings.`,
-    de: `So funktioniert es. Jeden Montag um 06:00 UTC vergleicht unsere Pipeline den Snapshot der aktiven Stellen im Tessin mit dem Snapshot der Vorwoche und berechnet je Unternehmen und Stadt die Zahl der neuen Stellen (positives Delta) und der geschlossenen Stellen (negatives Delta). Die sechs Hauptzentren des Kantons — Lugano, Mendrisio, Chiasso, Stabio, Bellinzona, Locarno — plus die Tessin-weite Aggregat-Seite haben jeweils eine eigene Karte. Für italienische Grenzgänger ist das das schnellste operative Signal: ein positives Delta über zwei aufeinanderfolgende Wochen bei demselben Unternehmen ist der beste Moment, eine Bewerbung zu senden — auch ausserhalb einer exakt passenden Stelle, weil HR und Linienvorgesetzte aktiv Profile prüfen. Die sechs Städte sind nach GSC-Sichtbarkeit für "Unternehmen, die in {Stadt} einstellen" sortiert, und jede öffnet die vollständige Liste der Arbeitgeber mit mindestens drei aktiven Stellen.`,
-    fr: `Comment ça marche. Chaque lundi à 06:00 UTC notre pipeline compare le panorama des offres actives au Tessin avec celui de la semaine précédente et calcule, pour chaque entreprise et chaque ville, le nombre de nouvelles offres (delta positif) et d'offres fermées (delta négatif). Les six centres principaux du canton — Lugano, Mendrisio, Chiasso, Stabio, Bellinzona, Locarno — plus la page Tessin-wide ont chacun une fiche dédiée. Pour les frontaliers italiens c'est le signal opérationnel le plus rapide : un delta positif sur deux semaines consécutives chez la même entreprise est le meilleur moment pour envoyer une candidature, même hors d'une offre exactement alignée, car les RH et les responsables hiérarchiques évaluent activement des profils. Les six villes sont triées par visibilité GSC sur les requêtes "entreprises qui recrutent à {ville}", et chacune ouvre la liste complète des employeurs avec au moins trois postes ouverts.`,
+    it: `Come funziona. Ogni lunedì mattina alle 06:00 UTC confrontiamo in automatico l’elenco delle offerte attive in Ticino con quello della settimana precedente e calcoliamo, per ciascuna azienda e ciascuna città, il numero di posizioni nuove (delta positivo) o chiuse (delta negativo). I sei centri principali del cantone — Lugano, Mendrisio, Chiasso, Stabio, Bellinzona, Locarno — più la pagina aggregata Ticino-wide hanno una scheda dedicata. Per il frontaliere italiano questo è il segnale operativo più rapido: un delta positivo per due settimane consecutive su una stessa azienda è il momento migliore per inviare una candidatura, anche fuori da una posizione esattamente in linea, perché HR e responsabili stanno valutando profili attivamente. Le sei città sono ordinate per visibilità GSC sulle query "aziende che assumono a {città}", e ciascuna apre la lista completa dei datori di lavoro con almeno tre offerte aperte.`,
+    en: `How it works. Every Monday at 06:00 UTC we automatically compare the list of active jobs in Ticino with the previous week's and compute, for each company and each city, the count of new openings (positive delta) and closed openings (negative delta). The canton's six main centres — Lugano, Mendrisio, Chiasso, Stabio, Bellinzona, Locarno — plus the Ticino-wide aggregated page each get a dedicated card. For Italian cross-border workers this is the fastest operational signal: a positive delta for two consecutive weeks on the same company is the best moment to send an application, even outside an exactly aligned opening, because HR and line managers are actively assessing profiles. The six cities are ordered by GSC visibility on "companies hiring in {city}" queries, and each opens the full list of employers with at least three live openings.`,
+    de: `So funktioniert es. Jeden Montag um 06:00 UTC vergleichen wir automatisch die Liste der aktiven Stellen im Tessin mit der Liste der Vorwoche und berechnen je Unternehmen und Stadt die Zahl der neuen Stellen (positives Delta) und der geschlossenen Stellen (negatives Delta). Die sechs Hauptzentren des Kantons — Lugano, Mendrisio, Chiasso, Stabio, Bellinzona, Locarno — plus die Tessin-weite Aggregat-Seite haben jeweils eine eigene Karte. Für italienische Grenzgänger ist das das schnellste operative Signal: ein positives Delta über zwei aufeinanderfolgende Wochen bei demselben Unternehmen ist der beste Moment, eine Bewerbung zu senden — auch ausserhalb einer exakt passenden Stelle, weil HR und Linienvorgesetzte aktiv Profile prüfen. Die sechs Städte sind nach GSC-Sichtbarkeit für "Unternehmen, die in {Stadt} einstellen" sortiert, und jede öffnet die vollständige Liste der Arbeitgeber mit mindestens drei aktiven Stellen.`,
+    fr: `Comment ça marche. Chaque lundi à 06:00 UTC nous comparons automatiquement le panorama des offres actives au Tessin avec celui de la semaine précédente et calculons, pour chaque entreprise et chaque ville, le nombre de nouvelles offres (delta positif) et d'offres fermées (delta négatif). Les six centres principaux du canton — Lugano, Mendrisio, Chiasso, Stabio, Bellinzona, Locarno — plus la page Tessin-wide ont chacun une fiche dédiée. Pour les frontaliers italiens c'est le signal opérationnel le plus rapide : un delta positif sur deux semaines consécutives chez la même entreprise est le meilleur moment pour envoyer une candidature, même hors d'une offre exactement alignée, car les RH et les responsables hiérarchiques évaluent activement des profils. Les six villes sont triées par visibilité GSC sur les requêtes "entreprises qui recrutent à {ville}", et chacune ouvre la liste complète des employeurs avec au moins trois postes ouverts.`,
   };
 
   // Per-locale frontaliere commute-context paragraph. Three of the six city
@@ -2988,18 +2988,18 @@ function renderWeeklyEmployersFrontalierContext(args: {
   const whereFr = isRegional ? '' : ` à ${cityDisplay}`;
   const copy: Record<WeeklyEmployersLocale, { h: string; p1: string; p2: string }> = {
     it: {
-      h: `Come leggere lo snapshot settimanale${where} da frontaliere`,
-      p1: `Le ${jobsCount} posizioni aperte distribuite su ${companiesCount} aziende${where} fotografate sopra non sono un valore statico: il delta settimanale (la differenza rispetto allo snapshot di sette giorni fa) è il segnale più informativo per chi cerca lavoro come frontaliere. Un delta positivo significa che l'azienda sta crescendo l'organico — è la finestra temporale ottimale per inviare un CV, anche fuori dalle posizioni esattamente in linea, perché HR e responsabili di linea stanno valutando profili attivamente. Un delta zero o negativo segnala saturazione: in questi periodi conviene puntare alle multinazionali con HR centralizzato (Lonza, Helsinn, Medacta, BancaStato) che fanno hiring continuativo, mentre le PMI ticinesi assumono in modo più discontinuo. Confronta sempre il delta con i picchi storici: marzo-aprile e settembre-ottobre concentrano il 40-55 % delle assunzioni annuali nel Sottoceneri.`,
+      h: `Come leggere la rilevazione settimanale${where} da frontaliere`,
+      p1: `Le ${jobsCount} posizioni aperte distribuite su ${companiesCount} aziende${where} fotografate sopra non sono un valore statico: il delta settimanale (la differenza rispetto alla rilevazione di sette giorni fa) è il segnale più informativo per chi cerca lavoro come frontaliere. Un delta positivo significa che l'azienda sta crescendo l'organico — è la finestra temporale ottimale per inviare un CV, anche fuori dalle posizioni esattamente in linea, perché HR e responsabili di linea stanno valutando profili attivamente. Un delta zero o negativo segnala saturazione: in questi periodi conviene puntare alle multinazionali con HR centralizzato (Lonza, Helsinn, Medacta, BancaStato) che fanno hiring continuativo, mentre le PMI ticinesi assumono in modo più discontinuo. Confronta sempre il delta con i picchi storici: marzo-aprile e settembre-ottobre concentrano il 40-55 % delle assunzioni annuali nel Sottoceneri.`,
       p2: `Per ottimizzare la candidatura usa questo elenco come "lista calda" e affianca tre azioni in parallelo: (1) apri la pagina hub di ogni top employer per leggere la sezione "Informazioni per frontalieri" (Permesso G, canton di ritenuta fonte, contributi sociali) e calcola il netto reale del lordo dichiarato nel <a class="s-IjpSYt" href="/calcola-stipendio/">simulatore stipendio</a>; (2) verifica i tempi di attesa sui valichi vicini (Brogeda, Chiasso, Stabio, Gaggiolo) per stimare l'orario di arrivo a ${cityDisplay} per il colloquio o il primo giorno di lavoro; (3) per ruoli regolamentati (sanità, scuole, finanza, sicurezza) avvia la pratica di equipollenza del titolo italiano presso SBFI/SEFRI prima dell'invio del CV — la pratica richiede 3-6 mesi e va fatta in parallelo, non dopo. Quando il delta settimanale di un'azienda passa da zero a positivo per due settimane consecutive, è il segnale più forte di una fase di crescita strutturale: il momento giusto per la candidatura spontanea, non solo per le offerte pubblicate.`,
     },
     en: {
-      h: `How to read the weekly snapshot${whereEn} as a cross-border worker`,
-      p1: `The ${jobsCount} open positions across ${companiesCount} companies${whereEn} captured above are not static numbers: the weekly delta (the difference vs the snapshot seven days ago) is the most informative signal for cross-border job seekers. A positive delta means the company is growing headcount — that's the optimal window to send a CV, even outside exactly aligned openings, because HR and line managers are actively assessing profiles. A zero or negative delta signals saturation: in those periods focus on multinationals with centralised HR (Lonza, Helsinn, Medacta, BancaStato) that hire continuously, while Ticino SMEs hire in bursts. Always benchmark the delta against historical peaks: March-April and September-October concentrate 40-55 % of annual hires in Sottoceneri.`,
+      h: `How to read the weekly figures${whereEn} as a cross-border worker`,
+      p1: `The ${jobsCount} open positions across ${companiesCount} companies${whereEn} captured above are not static numbers: the weekly delta (the difference vs the figure seven days ago) is the most informative signal for cross-border job seekers. A positive delta means the company is growing headcount — that's the optimal window to send a CV, even outside exactly aligned openings, because HR and line managers are actively assessing profiles. A zero or negative delta signals saturation: in those periods focus on multinationals with centralised HR (Lonza, Helsinn, Medacta, BancaStato) that hire continuously, while Ticino SMEs hire in bursts. Always benchmark the delta against historical peaks: March-April and September-October concentrate 40-55 % of annual hires in Sottoceneri.`,
       p2: `To optimise your application use this list as a "hot list" and run three parallel actions: (1) open each top employer's hub page for the "Information for cross-border workers" section (G permit, withholding canton, social charges) and run the actual net of the advertised gross in the <a class="s-IjpSYt" href="/en/calculate-salary/">salary simulator</a>; (2) check live wait times at nearby crossings (Brogeda, Chiasso, Stabio, Gaggiolo) to size the arrival time at ${cityDisplay} for the interview or first day on site; (3) for regulated roles (healthcare, schools, finance, security) launch the SBFI/SEFRI Italian-title equivalence procedure before sending the CV — it takes 3-6 months and should run in parallel, not after. When a company's weekly delta flips from zero to positive for two consecutive weeks, that's the strongest signal of a structural growth phase: the right moment for a speculative application, not just posted openings.`,
     },
     de: {
-      h: `Wie der wöchentliche Snapshot${whereDe} als Grenzgänger zu lesen ist`,
-      p1: `Die ${jobsCount} offenen Stellen verteilt auf ${companiesCount} Unternehmen${whereDe}, die oben abgebildet sind, sind keine statischen Werte: das wöchentliche Delta (der Unterschied zum Snapshot vor sieben Tagen) ist das aussagekräftigste Signal für stellensuchende Grenzgänger. Ein positives Delta bedeutet, dass das Unternehmen den Personalbestand ausbaut — das ist das optimale Zeitfenster für eine Bewerbung, auch ausserhalb exakt passender Stellen, weil HR und Linienvorgesetzte aktiv Profile prüfen. Ein null oder negatives Delta signalisiert Sättigung: in diesen Phasen fokussieren Sie sich auf Multinationals mit zentralisierter HR (Lonza, Helsinn, Medacta, BancaStato), die kontinuierlich einstellen, während Tessiner KMU schubweise einstellen. Vergleichen Sie das Delta immer mit historischen Spitzen: März-April und September-Oktober konzentrieren 40-55 % der jährlichen Anstellungen im Sottoceneri.`,
+      h: `Wie die Wochenzahlen${whereDe} als Grenzgänger zu lesen ist`,
+      p1: `Die ${jobsCount} offenen Stellen verteilt auf ${companiesCount} Unternehmen${whereDe}, die oben abgebildet sind, sind keine statischen Werte: das wöchentliche Delta (der Unterschied zum Stand vor sieben Tagen) ist das aussagekräftigste Signal für stellensuchende Grenzgänger. Ein positives Delta bedeutet, dass das Unternehmen den Personalbestand ausbaut — das ist das optimale Zeitfenster für eine Bewerbung, auch ausserhalb exakt passender Stellen, weil HR und Linienvorgesetzte aktiv Profile prüfen. Ein null oder negatives Delta signalisiert Sättigung: in diesen Phasen fokussieren Sie sich auf Multinationals mit zentralisierter HR (Lonza, Helsinn, Medacta, BancaStato), die kontinuierlich einstellen, während Tessiner KMU schubweise einstellen. Vergleichen Sie das Delta immer mit historischen Spitzen: März-April und September-Oktober konzentrieren 40-55 % der jährlichen Anstellungen im Sottoceneri.`,
       p2: `Um die Bewerbung zu optimieren, nutzen Sie diese Liste als "Hot List" und führen Sie drei Aktionen parallel aus: (1) öffnen Sie die Hub-Seite jedes Top-Arbeitgebers für den Abschnitt "Informationen für Grenzgänger" (G-Bewilligung, Quellenkanton, Sozialabgaben) und berechnen Sie das reale Netto des angegebenen Brutto im <a class="s-IjpSYt" href="/de/gehalt-berechnen/">Lohnsimulator</a>; (2) prüfen Sie die Live-Wartezeiten an den nahen Grenzübergängen (Brogeda, Chiasso, Stabio, Gaggiolo) zur Schätzung der Ankunftszeit in ${cityDisplay} für das Vorstellungsgespräch oder den ersten Arbeitstag; (3) für regulierte Rollen (Gesundheit, Schulen, Finanzen, Sicherheit) starten Sie das SBFI/SEFRI-Anerkennungsverfahren des italienischen Titels vor dem Versand des Lebenslaufs — es dauert 3-6 Monate und sollte parallel laufen, nicht danach. Wenn das Wochen-Delta eines Unternehmens zwei aufeinanderfolgende Wochen von null auf positiv springt, ist das das stärkste Signal einer strukturellen Wachstumsphase: der richtige Moment für eine Initiativbewerbung, nicht nur für ausgeschriebene Stellen.`,
     },
     fr: {
@@ -4516,7 +4516,7 @@ export function generateWeeklyEmployerPages(opts: GenerationOptions): GeneratedP
         // Force "active" to pass filter: supply 60-word description so
         // jobIsActive() is true in every locale.
         description:
-          'Snapshot storico: questa offerta era attiva nella settimana ' +
+          'Dato storico: questa offerta era attiva nella settimana ' +
           snap.week +
           ' secondo i dati pubblicati dai job-board monitorati. Utile per ricostruire il trend settimanale della settimana indicata e confrontare la dinamica delle aziende sul territorio.',
       }));

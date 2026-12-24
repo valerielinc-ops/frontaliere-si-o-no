@@ -244,9 +244,8 @@ function normaliseLiveStations(
       lat: station.lat,
       lng: station.lng,
       benzinaPriceChf: payload.fuel === 'benzina' ? price : (fallback?.benzinaPriceChf ?? null),
-      collectedAt: payload.fuel === 'diesel'
-        ? station.dieselUpdatedAt ?? station.updatedAt ?? station.observedAt
-        : station.updatedAt ?? station.observedAt,
+      // The map prints when the sample was read, not the day of each price.
+      collectedAt: station.observedAt ?? station.updatedAt,
       dieselPriceChf: payload.fuel === 'diesel' ? price : (fallback?.dieselPriceChf ?? null),
     });
   }

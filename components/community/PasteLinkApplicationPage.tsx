@@ -307,7 +307,9 @@ export default function PasteLinkApplicationPage({
   }
 
   if (switchState === 'loading') {
-    return <div className="mx-auto max-w-xl px-4 py-12" role="status" aria-busy="true"><span className="sr-only">{t('jobBoard.assisted.loading')}</span></div>;
+    // Same column as the page, one screen tall: a narrower box would be widened in place (CLS 0.49 on desktop)
+    // and whatever follows it would be on screen, then pushed away.
+    return <div className="mx-auto min-h-dvh w-full max-w-[1120px] px-4 py-12" role="status" aria-busy="true"><span className="sr-only">{t('jobBoard.assisted.loading')}</span></div>;
   }
   if (switchState === 'off') {
     return (

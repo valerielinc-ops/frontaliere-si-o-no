@@ -29,6 +29,9 @@ export function matchRoleKey(roleTitle) {
     .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase();
 
+  if (/\b(assicur\w*|versicher\w*|insurance|assurances?)\b/.test(t)) {
+    return 'insurance';
+  }
   if (/\b(cloud|devops|sre|site reliability engineer|system engineer|sistemista|network|infrastruttura)\b/.test(t)) {
     return 'devops_cloud_engineer';
   }
@@ -134,6 +137,19 @@ export function formatSalaryInterviewBriefing(benchmark, roleTitle = '') {
     : benchmark.canton === 'ZH' || benchmark.canton === 'BS'
     ? `Nel ${cantonStr} i livelli retributivi risentono del costo della vita più elevato e del fattore regionale BFS (>+25% rispetto al Ticino).`
     : `In ${cantonStr} si applicano i parametri salariali della regione con contratti svizzeri standard generalmente basati su 13 mensilità.`;
+
+  // A training post has its own band and nothing of the senior negotiation.
+  if (benchmark.seniority === 'training') {
+    return {
+      advice: `Per un posto di formazione (apprendistato o stage) come ${roleDisplay} in ${cantonStr} la paga usuale è tra ${rangeStr} lordi/anno. Nell'apprendistato la paga è di norma fissata per anno di formazione: chiedi l'importo di ogni anno e se c'è la tredicesima.`,
+      deferralScript: 'Per me contano soprattutto la formazione e l’affiancamento. Può indicarmi la paga prevista e, se si tratta di un apprendistato, come cresce da un anno all’altro?',
+      recruiterQuestions: [
+        'Qual è la paga prevista, e per quanti mesi all’anno?',
+        'Come è organizzato l’affiancamento?',
+        'Ci sono rimborsi per trasporto, pasti o materiale?',
+      ],
+    };
+  }
 
   const advice = `Per una posizione di ${roleDisplay} in ${cantonStr} (${benchmark.seniority}), il benchmark di mercato svizzero si colloca tra ${rangeStr} lordi/anno (mediana a ${medianStr}). ${cantonSpecifics} Nei colloqui in Svizzera, per un lavoratore frontaliere è consigliabile ancorare le aspettative all'estremità medio-alta di questa fascia per evitare svalutazioni salariali, considerando che il contratto standard svizzero prevede solitamente la 13esima mensilità.`;
 

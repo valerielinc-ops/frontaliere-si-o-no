@@ -1,7 +1,7 @@
 {
   "crawlerKey": "lipsuisse-ch",
-  "assembledAt": "2026-12-23T15:05:25.299Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T23:33:49.069Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "lipsuisse-ch-357db36f25f3",
@@ -10,7 +10,7 @@
         "it": "carpenter-in-legno-lip-suisse-geneve-fe746ab0bd",
         "en": "wood-carpenter-lip-suisse-geneve",
         "de": "holztischler-lip-suisse-geneve",
-        "fr": "charpentier-bois-lip-suisse-geneve"
+        "fr": "charpentier-bois-geneve-1227-lipsuisse-ch-ch"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -34,7 +34,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/charpentier-bois-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T15:05:18.273Z",
+      "crawledAt": "2026-12-23T23:33:44.625Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -54,25 +54,38 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/charpentier-bois-2",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "charpentier-bois-geneve-1227-lipsuisse-ch-ch",
-        "carpenter-in-legno-lip-suisse-geneve"
-      ],
       "previousSlugsByLocale": {
+        "fr": [
+          "charpentier-bois-lip-suisse-geneve",
+          "carpenter-in-legno-lip-suisse-geneve-1227",
+          "wood-carpenter-lip-suisse-geneve-1227",
+          "holztischler-lip-suisse-geneve-1227"
+        ],
         "it": [
           "charpentier-bois-geneve-1227-lipsuisse-ch-ch",
-          "carpenter-in-legno-lip-suisse-geneve"
+          "carpenter-in-legno-lip-suisse-geneve",
+          "carpenter-in-legno-lip-suisse-geneve-1227",
+          "wood-carpenter-lip-suisse-geneve-1227",
+          "holztischler-lip-suisse-geneve-1227"
         ],
         "en": [
-          "charpentier-bois-geneve-1227-lipsuisse-ch-ch"
+          "charpentier-bois-geneve-1227-lipsuisse-ch-ch",
+          "carpenter-in-legno-lip-suisse-geneve-1227",
+          "wood-carpenter-lip-suisse-geneve-1227",
+          "holztischler-lip-suisse-geneve-1227"
         ],
         "de": [
-          "charpentier-bois-geneve-1227-lipsuisse-ch-ch"
-        ],
-        "fr": [
-          "charpentier-bois-geneve-1227-lipsuisse-ch-ch"
+          "charpentier-bois-geneve-1227-lipsuisse-ch-ch",
+          "carpenter-in-legno-lip-suisse-geneve-1227",
+          "wood-carpenter-lip-suisse-geneve-1227",
+          "holztischler-lip-suisse-geneve-1227"
         ]
       },
+      "previousSlugs": [
+        "charpentier-bois-geneve-1227-lipsuisse-ch-ch",
+        "carpenter-in-legno-lip-suisse-geneve",
+        "charpentier-bois-lip-suisse-geneve"
+      ],
       "firstSeenAt": "2026-11-14T16:44:54.925Z",
       "salaryMin": 71000,
       "salaryMax": 107500,
@@ -88,93 +101,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T15:05:18.273Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "lipsuisse-ch-fa822f10ea3d",
-      "slug": "carpenter-del-laboratorio-lip-suisse-geneve",
-      "slugByLocale": {
-        "it": "carpenter-del-laboratorio-lip-suisse-geneve",
-        "en": "workshop-carpenter-lip-suisse-geneve",
-        "de": "werkstattzimmermann-lip-suisse-geneve",
-        "fr": "menuisier-atelier-lip-suisse-geneve"
-      },
-      "company": "LIP Suisse",
-      "companyKey": "lipsuisse-ch",
-      "companyDomain": "lipsuisse.ch",
-      "title": "Menuisier atelier",
-      "titleByLocale": {
-        "it": "Carpenter del laboratorio",
-        "en": "Workshop carpenter",
-        "de": "Werkstattzimmermann",
-        "fr": "Menuisier atelier"
-      },
-      "description": "Description du poste\nVotre agence LIP Suisse SA recherche pour l’un de ses clients un menuisier atelier H/F.\nVos principales missions :\n– Lecture de plan\n– Fabrication de portes et fenêtres sur machines traditionnelles\n– Pose de portes\n– Pose de cuisines\nVotre profil :\n– Minimum 5 ans d’expérience validé en tant que menuisier\n– Titulaire d’un CFC ou équivalent\n– Dynamique et autonome\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire",
-      "descriptionByLocale": {
-        "it": "Descrizione del post\nLa vostra agenzia LIP Svizzera SA è alla ricerca di un officina M/F per uno dei suoi clienti.\nLe vostre missioni principali:\n– lettura del piano\n– Fare porte e finestre su macchine tradizionali\n– Installazione di porte\n– Installazione di cucine\nIl tuo profilo:\n– Esperienza minima di 5 anni validata come falegname\n– Supporto CFC o equivalente\n– Dinamica e autonoma\n- Senior Assistant Building M/F\n- @ LIP Svizzera\n- Losanna\nFisso",
-        "en": "Description of post\nYour agency LIP Switzerland SA is looking for a M/F workshop carpenter for one of its customers.\nYour main missions:\n– Plan reading\n– Making doors and windows on traditional machines\n– Installation of doors\n– Installation of kitchens\nYour profile:\n– Minimum 5 years experience validated as a carpenter\n– CFC holder or equivalent\n– Dynamic and autonomous\n- Senior Assistant Building M/F\n- @ LIP Switzerland\n- Lausanne\nFixed",
-        "de": "Beschreibung der Post\nIhre Agentur LIP Switzerland SA sucht einen M/W Werkstatttischler für einen ihrer Kunden.\nIhre wichtigsten Missionen:\n– Planlesung\nTüren und Fenster auf traditionellen Maschinen\n– Einbau von Türen\n– Installation von Küchen\nIhr Profil:\n- Mindestens 5 Jahre Erfahrung als Schreiner validiert\n- FCKW-Inhaber oder gleichwertiges\nDynamisch und autonom\n- Senior Assistant Gebäude M/W\n- @ LIP Schweiz\n- Lausanne\nFestnetz",
-        "fr": "Description du poste\nVotre agence LIP Suisse SA recherche pour l’un de ses clients un menuisier atelier H/F.\nVos principales missions :\n– Lecture de plan\n– Fabrication de portes et fenêtres sur machines traditionnelles\n– Pose de portes\n– Pose de cuisines\nVotre profil :\n– Minimum 5 ans d’expérience validé en tant que menuisier\n– Titulaire d’un CFC ou équivalent\n– Dynamique et autonome\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire"
-      },
-      "location": "Genève",
-      "canton": "GE",
-      "url": "https://www.lipsuisse.ch/offres-emploi/menuisier-atelier-2",
-      "source": "LIP Suisse Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-23T15:05:18.272Z",
-      "addressLocality": "Genève",
-      "addressRegion": "GE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1201",
-      "streetAddress": "Genève",
-      "category": "engineering",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-18",
-      "postedDate": "2026-12-18",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.lipsuisse.ch/offres-emploi/menuisier-atelier-2",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "menuisier-atelier-geneve-lipsuisse-ch-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "menuisier-atelier-geneve-lipsuisse-ch-ch"
-        ],
-        "en": [
-          "menuisier-atelier-geneve-lipsuisse-ch-ch"
-        ],
-        "de": [
-          "menuisier-atelier-geneve-lipsuisse-ch-ch"
-        ],
-        "fr": [
-          "menuisier-atelier-geneve-lipsuisse-ch-ch"
-        ]
-      },
-      "firstSeenAt": "2026-11-14T16:44:54.924Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T15:05:18.272Z",
+      "validThrough": "2027-03-18T23:33:44.625Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -184,7 +111,7 @@
         "it": "carpenter-di-installazione-lip-suisse-geneve",
         "en": "installation-carpenter-lip-suisse-geneve",
         "de": "installation-zimmermann-lip-suisse-geneve",
-        "fr": "menuisier-poseur-d-agencement-lip-suisse-geneve"
+        "fr": "menuisier-poseur-d-agencement-geneve-lipsuisse-ch-ch"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -208,7 +135,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/menuisier-poseur-dagencement-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T15:05:18.271Z",
+      "crawledAt": "2026-12-23T23:33:44.624Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -228,10 +155,10 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/menuisier-poseur-dagencement-2",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "menuisier-poseur-d-agencement-geneve-lipsuisse-ch-ch"
-      ],
       "previousSlugsByLocale": {
+        "fr": [
+          "menuisier-poseur-d-agencement-lip-suisse-geneve"
+        ],
         "it": [
           "menuisier-poseur-d-agencement-geneve-lipsuisse-ch-ch"
         ],
@@ -240,11 +167,12 @@
         ],
         "de": [
           "menuisier-poseur-d-agencement-geneve-lipsuisse-ch-ch"
-        ],
-        "fr": [
-          "menuisier-poseur-d-agencement-geneve-lipsuisse-ch-ch"
         ]
       },
+      "previousSlugs": [
+        "menuisier-poseur-d-agencement-geneve-lipsuisse-ch-ch",
+        "menuisier-poseur-d-agencement-lip-suisse-geneve"
+      ],
       "firstSeenAt": "2026-11-14T16:44:54.922Z",
       "salaryMin": 71000,
       "salaryMax": 107500,
@@ -260,41 +188,41 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T15:05:18.271Z",
+      "validThrough": "2027-03-18T23:33:44.624Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "lipsuisse-ch-d106d4165fe4",
-      "slug": "carriera-lip-suisse-geneve-588a2c1137",
+      "id": "lipsuisse-ch-fa822f10ea3d",
+      "slug": "carpenter-del-laboratorio-lip-suisse-geneve",
       "slugByLocale": {
-        "it": "carriera-lip-suisse-geneve-588a2c1137",
-        "en": "carrier-lip-suisse-geneve",
-        "de": "beforderer-lip-suisse-geneve",
-        "fr": "carreleur-lip-suisse-geneve"
+        "it": "carpenter-del-laboratorio-lip-suisse-geneve",
+        "en": "workshop-carpenter-lip-suisse-geneve",
+        "de": "werkstattzimmermann-lip-suisse-geneve",
+        "fr": "menuisier-atelier-geneve-lipsuisse-ch-ch"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
       "companyDomain": "lipsuisse.ch",
-      "title": "Carreleur",
+      "title": "Menuisier atelier",
       "titleByLocale": {
-        "it": "Carriera",
-        "en": "Carrier",
-        "de": "Beförderer",
-        "fr": "Carreleur"
+        "it": "Carpenter del laboratorio",
+        "en": "Workshop carpenter",
+        "de": "Werkstattzimmermann",
+        "fr": "Menuisier atelier"
       },
-      "description": "Résumé\n- Expérience 5\nDescription du poste\nLes missions du poste :\n– Lecture de plans et calculs de surfaces\n– Chantiers neufs et rénovation\n– Pose de carreaux tout Format (Sol, Faïences, Mosaïque)\n– Réalisation de douche italienne\n– Préparation des supports (Petite maçonnerie, ragréage, Etanchéité)\nLe profil recherché :\n– CFC ou diplôme équivalent\n– 2 Ans d’expérience minimum dans la branche\n– Outillé\n– Véhiculé\n– Disponible rapidement\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire",
+      "description": "Description du poste\nVotre agence LIP Suisse SA recherche pour l’un de ses clients un menuisier atelier H/F.\nVos principales missions :\n– Lecture de plan\n– Fabrication de portes et fenêtres sur machines traditionnelles\n– Pose de portes\n– Pose de cuisines\nVotre profil :\n– Minimum 5 ans d’expérience validé en tant que menuisier\n– Titulaire d’un CFC ou équivalent\n– Dynamique et autonome\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire",
       "descriptionByLocale": {
-        "it": "Sintesi esecutiva\n- Esperienza 5\nDescrizione del post\nMissioni post:\n– Piani di lettura e calcoli superficiali\n– Nuovi edifici e ristrutturazioni\n– Lay piastrelle all-format (Sol, terracotta, Mosaico)\n– Fare la doccia italiana\n– Preparazione di supporti (piccola muratura, furia, sigillatura)\nIl profilo ricercato:\n– SWC o diploma equivalente\n– 2 anni esperienza minima nel ramo\n– Attrezzato\n– Veicolo\n– Disponibile rapidamente\n- Senior Assistant Building M/F\n- @ LIP Svizzera\n- Losanna\nFisso",
-        "en": "Executive summary\n- Experience 5\nDescription of post\nPost missions:\n– Reading plans and surface calculations\n– New buildings and renovation\n– Lay all-format tiles (Sol, earthenware, Mosaic)\n– Italian shower making\n– Preparation of supports (small masonry, raging, sealing)\nThe profile sought:\n– SWC or equivalent diploma\n– 2 Years minimum experience in the branch\n– Tooled\n– Vehicle\n– Available quickly\n- Senior Assistant Building M/F\n- @ LIP Switzerland\n- Lausanne\nFixed",
-        "de": "Zusammenfassung\n- Erfahrung 5\nBeschreibung der Post\nPostmissionen:\n- Lesepläne und Oberflächenberechnungen\n– Neubauten und Renovierung\n– Legen Sie alle Formatfliesen (Sol, Steingut, Mosaik)\nItalienische Dusche machen\n– Vorbereitung der Stützen (kleines Mauerwerk, tobend, versiegelnd)\nGesuchtes Profil:\nSWC oder gleichwertiges Diplom\n– 2 Jahre Mindesterfahrung in der Branche\n– Tooled\n– Fahrzeug\n- Schnell verfügbar\n- Senior Assistant Gebäude M/W\n- @ LIP Schweiz\n- Lausanne\nFestnetz",
-        "fr": "Résumé\n- Expérience 5\nDescription du poste\nLes missions du poste :\n– Lecture de plans et calculs de surfaces\n– Chantiers neufs et rénovation\n– Pose de carreaux tout Format (Sol, Faïences, Mosaïque)\n– Réalisation de douche italienne\n– Préparation des supports (Petite maçonnerie, ragréage, Etanchéité)\nLe profil recherché :\n– CFC ou diplôme équivalent\n– 2 Ans d’expérience minimum dans la branche\n– Outillé\n– Véhiculé\n– Disponible rapidement\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire"
+        "it": "Descrizione del post\nLa vostra agenzia LIP Svizzera SA è alla ricerca di un officina M/F per uno dei suoi clienti.\nLe vostre missioni principali:\n– lettura del piano\n– Fare porte e finestre su macchine tradizionali\n– Installazione di porte\n– Installazione di cucine\nIl tuo profilo:\n– Esperienza minima di 5 anni validata come falegname\n– Supporto CFC o equivalente\n– Dinamica e autonoma\n- Senior Assistant Building M/F\n- @ LIP Svizzera\n- Losanna\nFisso",
+        "en": "Description of post\nYour agency LIP Switzerland SA is looking for a M/F workshop carpenter for one of its customers.\nYour main missions:\n– Plan reading\n– Making doors and windows on traditional machines\n– Installation of doors\n– Installation of kitchens\nYour profile:\n– Minimum 5 years experience validated as a carpenter\n– CFC holder or equivalent\n– Dynamic and autonomous\n- Senior Assistant Building M/F\n- @ LIP Switzerland\n- Lausanne\nFixed",
+        "de": "Beschreibung der Post\nIhre Agentur LIP Switzerland SA sucht einen M/W Werkstatttischler für einen ihrer Kunden.\nIhre wichtigsten Missionen:\n– Planlesung\nTüren und Fenster auf traditionellen Maschinen\n– Einbau von Türen\n– Installation von Küchen\nIhr Profil:\n- Mindestens 5 Jahre Erfahrung als Schreiner validiert\n- FCKW-Inhaber oder gleichwertiges\nDynamisch und autonom\n- Senior Assistant Gebäude M/W\n- @ LIP Schweiz\n- Lausanne\nFestnetz",
+        "fr": "Description du poste\nVotre agence LIP Suisse SA recherche pour l’un de ses clients un menuisier atelier H/F.\nVos principales missions :\n– Lecture de plan\n– Fabrication de portes et fenêtres sur machines traditionnelles\n– Pose de portes\n– Pose de cuisines\nVotre profil :\n– Minimum 5 ans d’expérience validé en tant que menuisier\n– Titulaire d’un CFC ou équivalent\n– Dynamique et autonome\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire"
       },
-      "location": "Genève, 1200",
+      "location": "Genève",
       "canton": "GE",
-      "url": "https://www.lipsuisse.ch/offres-emploi/carreleur-2",
+      "url": "https://www.lipsuisse.ch/offres-emploi/menuisier-atelier-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T15:05:18.271Z",
+      "crawledAt": "2026-12-23T23:33:44.624Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -311,29 +239,28 @@
       "datePosted": "2026-12-18",
       "postedDate": "2026-12-18",
       "postingDateSource": "reported",
-      "applyUrl": "https://www.lipsuisse.ch/offres-emploi/carreleur-2",
+      "applyUrl": "https://www.lipsuisse.ch/offres-emploi/menuisier-atelier-2",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "carreleur-geneve-1200-lipsuisse-ch-ch",
-        "carriera-lip-suisse-geneve"
-      ],
       "previousSlugsByLocale": {
+        "fr": [
+          "menuisier-atelier-lip-suisse-geneve"
+        ],
         "it": [
-          "carreleur-geneve-1200-lipsuisse-ch-ch",
-          "carriera-lip-suisse-geneve"
+          "menuisier-atelier-geneve-lipsuisse-ch-ch"
         ],
         "en": [
-          "carreleur-geneve-1200-lipsuisse-ch-ch"
+          "menuisier-atelier-geneve-lipsuisse-ch-ch"
         ],
         "de": [
-          "carreleur-geneve-1200-lipsuisse-ch-ch"
-        ],
-        "fr": [
-          "carreleur-geneve-1200-lipsuisse-ch-ch"
+          "menuisier-atelier-geneve-lipsuisse-ch-ch"
         ]
       },
-      "firstSeenAt": "2026-11-04T21:49:56.499Z",
+      "previousSlugs": [
+        "menuisier-atelier-geneve-lipsuisse-ch-ch",
+        "menuisier-atelier-lip-suisse-geneve"
+      ],
+      "firstSeenAt": "2026-11-14T16:44:54.924Z",
       "salaryMin": 71000,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -348,7 +275,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T15:05:18.271Z",
+      "validThrough": "2027-03-18T23:33:44.624Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -382,7 +309,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/constructeur-metallique-atelier-et-pose-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T15:05:18.270Z",
+      "crawledAt": "2026-12-23T23:33:44.623Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -435,48 +362,48 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T15:05:18.270Z",
+      "validThrough": "2027-03-18T23:33:44.623Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "lipsuisse-ch-10398a7fc064",
-      "slug": "installatore-sanitario-m-f-lip-suisse-geneve",
+      "id": "lipsuisse-ch-d106d4165fe4",
+      "slug": "carriera-lip-suisse-geneve-588a2c1137",
       "slugByLocale": {
-        "it": "installatore-sanitario-m-f-lip-suisse-geneve",
-        "en": "m-f-sanitary-installer-lip-suisse-geneve",
-        "de": "sanitarinstallateur-m-w-lip-suisse-geneve",
-        "fr": "installateur-sanitaire-h-f-geneve-lipsuisse-ch-ch"
+        "it": "carriera-lip-suisse-geneve-588a2c1137",
+        "en": "carrier-lip-suisse-geneve",
+        "de": "beforderer-lip-suisse-geneve",
+        "fr": "carreleur-geneve-1200-lipsuisse-ch-ch"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
       "companyDomain": "lipsuisse.ch",
-      "title": "Installateur sanitaire H/F",
+      "title": "Carreleur",
       "titleByLocale": {
-        "it": "Installatore sanitario M/F",
-        "en": "M/F sanitary installer",
-        "de": "Sanitärinstallateur M/W",
-        "fr": "Installateur sanitaire H/F"
+        "it": "Carriera",
+        "en": "Carrier",
+        "de": "Beförderer",
+        "fr": "Carreleur"
       },
-      "description": "Résumé\n- Expérience 3 ans\nDescription du poste\nVotre agence LIP SUISSE SA recherche pour l’un de ses clients des installateurs sanitaires H/F.\nVotre mission :\n- Installation complète d’équipements sanitaires sur chantiers neufs et en rénovation\n- Lecture et interprétation de plans techniques\n- Pose et raccordement de réseaux d’eau, d’évacuation et d’appareils sanitaires\n- Travaux de sertissage, soudure et mise en service\n- Intervention en totale autonomie sur les chantiers\n- Respect des normes de qualité et de sécurité en vigueur\nVotre profil :\n- CFC d’installateur sanitaire ou formation jugée équivalente\n- Expérience confirmée sur des chantiers en Suisse\n- Excellente maîtrise des techniques d’installation sanitaire\n- Capacité à travailler de manière autonome\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire",
+      "description": "Résumé\n- Expérience 5\nDescription du poste\nLes missions du poste :\n– Lecture de plans et calculs de surfaces\n– Chantiers neufs et rénovation\n– Pose de carreaux tout Format (Sol, Faïences, Mosaïque)\n– Réalisation de douche italienne\n– Préparation des supports (Petite maçonnerie, ragréage, Etanchéité)\nLe profil recherché :\n– CFC ou diplôme équivalent\n– 2 Ans d’expérience minimum dans la branche\n– Outillé\n– Véhiculé\n– Disponible rapidement\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire",
       "descriptionByLocale": {
-        "it": "Sintesi esecutiva\n- Esperienza 3 anni\nDescrizione del post\nLIP SUISSE SA è alla ricerca di uno dei suoi clienti di installatore sanitario M/F.\nLa vostra missione:\n- Installazione completa di attrezzature sanitarie su nuovi cantieri e ristrutturazioni\n- Lettura e interpretazione dei piani tecnici\n- Installazione e connessione di sistemi idrici, di drenaggio e di sanificazione\n- Saldatura, saldatura e messa in servizio\n- Intervento totale autonomo sui cantieri\n- Rispetto degli standard di qualità e sicurezza esistenti\nIl tuo profilo:\n- Installatore di salute CFC o formazione equivalente\n- Esperienza confermata sui cantieri in Svizzera\n- Eccellente padronanza delle tecniche di installazione sanitaria\n- Capacità di lavorare in modo indipendente\n- Senior Assistant Building M/F\n- @ LIP Svizzera\n- Losanna\nFisso",
-        "en": "Executive summary\n- Experience 3 years\nDescription of post\nYour LIP SUISSE SA agency is looking for one of its M/F sanitary installer customers.\nYour mission:\n- Complete installation of sanitary equipment on new construction sites and renovations\n- Reading and interpreting technical plans\n- Installation and connection of water, drainage and sanitation systems\n- Welding, welding and commissioning\n- Totally autonomous intervention on construction sites\n- Compliance with existing quality and safety standards\nYour profile:\n- CFC health installer or equivalent training\n- Experience confirmed on construction sites in Switzerland\n- Excellent mastery of sanitary installation techniques\n- Ability to work independently\n- Senior Assistant Building M/F\n- @ LIP Switzerland\n- Lausanne\nFixed",
-        "de": "Zusammenfassung\n- Erfahrung 3 Jahre\nBeschreibung der Post\nIhre Agentur LIP SUISSE SA sucht einen Kunden ihrer Sanitärinstallateure M/W.\nIhre Mission:\n- Komplette Installation von Sanitäranlagen auf neuen Baustellen und Renovierungen\n- Lesen und Dolmetschen von technischen Plänen\n- Installation und Anschluss von Wasser-, Entwässerungs- und Sanitärsystemen\n- Schweißen, Schweißen und Inbetriebnahme\n- Völlig autonomes Eingreifen auf Baustellen\n- Einhaltung bestehender Qualitäts- und Sicherheitsstandards\nIhr Profil:\n- CFC-Gesundheitsinstallateur oder gleichwertige Schulung\n- Erfahrung bestätigt auf Baustellen in der Schweiz\n- Hervorragende Beherrschung von Sanitärinstallationstechniken\n- Fähigkeit, selbstständig zu arbeiten\n- Senior Assistant Gebäude M/W\n- @ LIP Schweiz\n- Lausanne\nFestnetz",
-        "fr": "Résumé\n- Expérience 3 ans\nDescription du poste\nVotre agence LIP SUISSE SA recherche pour l’un de ses clients des installateurs sanitaires H/F.\nVotre mission :\n- Installation complète d’équipements sanitaires sur chantiers neufs et en rénovation\n- Lecture et interprétation de plans techniques\n- Pose et raccordement de réseaux d’eau, d’évacuation et d’appareils sanitaires\n- Travaux de sertissage, soudure et mise en service\n- Intervention en totale autonomie sur les chantiers\n- Respect des normes de qualité et de sécurité en vigueur\nVotre profil :\n- CFC d’installateur sanitaire ou formation jugée équivalente\n- Expérience confirmée sur des chantiers en Suisse\n- Excellente maîtrise des techniques d’installation sanitaire\n- Capacité à travailler de manière autonome\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire"
+        "it": "Sintesi esecutiva\n- Esperienza 5\nDescrizione del post\nMissioni post:\n– Piani di lettura e calcoli superficiali\n– Nuovi edifici e ristrutturazioni\n– Lay piastrelle all-format (Sol, terracotta, Mosaico)\n– Fare la doccia italiana\n– Preparazione di supporti (piccola muratura, furia, sigillatura)\nIl profilo ricercato:\n– SWC o diploma equivalente\n– 2 anni esperienza minima nel ramo\n– Attrezzato\n– Veicolo\n– Disponibile rapidamente\n- Senior Assistant Building M/F\n- @ LIP Svizzera\n- Losanna\nFisso",
+        "en": "Executive summary\n- Experience 5\nDescription of post\nPost missions:\n– Reading plans and surface calculations\n– New buildings and renovation\n– Lay all-format tiles (Sol, earthenware, Mosaic)\n– Italian shower making\n– Preparation of supports (small masonry, raging, sealing)\nThe profile sought:\n– SWC or equivalent diploma\n– 2 Years minimum experience in the branch\n– Tooled\n– Vehicle\n– Available quickly\n- Senior Assistant Building M/F\n- @ LIP Switzerland\n- Lausanne\nFixed",
+        "de": "Zusammenfassung\n- Erfahrung 5\nBeschreibung der Post\nPostmissionen:\n- Lesepläne und Oberflächenberechnungen\n– Neubauten und Renovierung\n– Legen Sie alle Formatfliesen (Sol, Steingut, Mosaik)\nItalienische Dusche machen\n– Vorbereitung der Stützen (kleines Mauerwerk, tobend, versiegelnd)\nGesuchtes Profil:\nSWC oder gleichwertiges Diplom\n– 2 Jahre Mindesterfahrung in der Branche\n– Tooled\n– Fahrzeug\n- Schnell verfügbar\n- Senior Assistant Gebäude M/W\n- @ LIP Schweiz\n- Lausanne\nFestnetz",
+        "fr": "Résumé\n- Expérience 5\nDescription du poste\nLes missions du poste :\n– Lecture de plans et calculs de surfaces\n– Chantiers neufs et rénovation\n– Pose de carreaux tout Format (Sol, Faïences, Mosaïque)\n– Réalisation de douche italienne\n– Préparation des supports (Petite maçonnerie, ragréage, Etanchéité)\nLe profil recherché :\n– CFC ou diplôme équivalent\n– 2 Ans d’expérience minimum dans la branche\n– Outillé\n– Véhiculé\n– Disponible rapidement\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire"
       },
-      "location": "Genève",
+      "location": "Genève, 1200",
       "canton": "GE",
-      "url": "https://www.lipsuisse.ch/offres-emploi/installateur-sanitaire-h-f-2",
+      "url": "https://www.lipsuisse.ch/offres-emploi/carreleur-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T15:05:18.269Z",
+      "crawledAt": "2026-12-23T23:33:44.623Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
       "country": "CH",
       "postalCode": "1201",
       "streetAddress": "Genève",
-      "category": "Tecnica",
+      "category": "engineering",
       "contract": "other",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
@@ -486,28 +413,30 @@
       "datePosted": "2026-12-18",
       "postedDate": "2026-12-18",
       "postingDateSource": "reported",
-      "applyUrl": "https://www.lipsuisse.ch/offres-emploi/installateur-sanitaire-h-f-2",
+      "applyUrl": "https://www.lipsuisse.ch/offres-emploi/carreleur-2",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "installateur-sanitaire-h-f-geneve-lipsuisse-ch-ch",
-        "installateur-sanitaire-h-f-lip-suisse-geneve"
-      ],
       "previousSlugsByLocale": {
+        "fr": [
+          "carreleur-lip-suisse-geneve"
+        ],
         "it": [
-          "installateur-sanitaire-h-f-geneve-lipsuisse-ch-ch"
+          "carreleur-geneve-1200-lipsuisse-ch-ch",
+          "carriera-lip-suisse-geneve"
         ],
         "en": [
-          "installateur-sanitaire-h-f-geneve-lipsuisse-ch-ch"
+          "carreleur-geneve-1200-lipsuisse-ch-ch"
         ],
         "de": [
-          "installateur-sanitaire-h-f-geneve-lipsuisse-ch-ch"
-        ],
-        "fr": [
-          "installateur-sanitaire-h-f-lip-suisse-geneve"
+          "carreleur-geneve-1200-lipsuisse-ch-ch"
         ]
       },
-      "firstSeenAt": "2026-11-14T16:44:54.927Z",
+      "previousSlugs": [
+        "carreleur-geneve-1200-lipsuisse-ch-ch",
+        "carriera-lip-suisse-geneve",
+        "carreleur-lip-suisse-geneve"
+      ],
+      "firstSeenAt": "2026-11-04T21:49:56.499Z",
       "salaryMin": 71000,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -522,7 +451,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T15:05:18.269Z",
+      "validThrough": "2027-03-18T23:33:44.623Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -556,7 +485,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/monteur-depanneur-electricien-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T15:05:18.268Z",
+      "crawledAt": "2026-12-23T23:33:44.622Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -611,41 +540,41 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T15:05:18.268Z",
+      "validThrough": "2027-03-18T23:33:44.622Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "lipsuisse-ch-200c80ee34d2",
-      "slug": "aiuto-facilita-sanitaria-lip-suisse-geneve",
+      "id": "lipsuisse-ch-10398a7fc064",
+      "slug": "installatore-sanitario-m-f-lip-suisse-geneve",
       "slugByLocale": {
-        "it": "aiuto-facilita-sanitaria-lip-suisse-geneve",
-        "en": "help-sanitary-facility-lip-suisse-geneve",
-        "de": "hilfe-sanitareinrichtung-lip-suisse-geneve",
-        "fr": "aide-installateur-sanitaire-lip-suisse-geneve"
+        "it": "installatore-sanitario-m-f-lip-suisse-geneve",
+        "en": "m-f-sanitary-installer-lip-suisse-geneve",
+        "de": "sanitarinstallateur-m-w-lip-suisse-geneve",
+        "fr": "installateur-sanitaire-h-f-geneve-lipsuisse-ch-ch"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
       "companyDomain": "lipsuisse.ch",
-      "title": "Aide Installateur Sanitaire",
+      "title": "Installateur sanitaire H/F",
       "titleByLocale": {
-        "it": "Aiuto Facilità Sanitaria",
-        "en": "Help Sanitary Facility",
-        "de": "Hilfe Sanitäreinrichtung",
-        "fr": "Aide Installateur Sanitaire"
+        "it": "Installatore sanitario M/F",
+        "en": "M/F sanitary installer",
+        "de": "Sanitärinstallateur M/W",
+        "fr": "Installateur sanitaire H/F"
       },
-      "description": "Résumé\n- Expérience 2 ans\nDescription du poste\nVotre agence LIP SUISSE SA recherche pour l’un de nos clients spécialisé en sanitaire un aide.\nLa mission se déroulera à l’atelier et vous aurez comme principales tâches :\n– Lecture de plans\n– Prise de côtes\n– Soudure au GEBERIT\nVotre profil :\n– Vous justifiez d’au moins 2 ans d’expérience en soudure GEBERIT\nHoraires : 7h-16h30 du lundi au jeudi et 7h-12h le vendredi\nLongue mission temporaire voire embauche.\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire",
+      "description": "Résumé\n- Expérience 3 ans\nDescription du poste\nVotre agence LIP SUISSE SA recherche pour l’un de ses clients des installateurs sanitaires H/F.\nVotre mission :\n- Installation complète d’équipements sanitaires sur chantiers neufs et en rénovation\n- Lecture et interprétation de plans techniques\n- Pose et raccordement de réseaux d’eau, d’évacuation et d’appareils sanitaires\n- Travaux de sertissage, soudure et mise en service\n- Intervention en totale autonomie sur les chantiers\n- Respect des normes de qualité et de sécurité en vigueur\nVotre profil :\n- CFC d’installateur sanitaire ou formation jugée équivalente\n- Expérience confirmée sur des chantiers en Suisse\n- Excellente maîtrise des techniques d’installation sanitaire\n- Capacité à travailler de manière autonome\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire",
       "descriptionByLocale": {
-        "it": "Sintesi esecutiva\n- Esperienza 2 anni\nDescrizione del post\nLa vostra agenzia LIP SWISSE SA sta cercando uno dei nostri clienti specializzati in assistenza sanitaria.\nLa missione si svolgerà presso il workshop e si avrà come compiti principali:\n– Piani di lettura\n– Costante\n– saldatura a GEBERIT\nIl tuo profilo:\n– Lei giustifica almeno 2 anni di esperienza di saldatura GEBERIT\nOrario: 7h-16h30 dal lunedì al giovedì e 7h-12h il venerdì\nAssegnazione temporanea lunga o anche l'assunzione.\n- Senior Assistant Building M/F\n- @ LIP Svizzera\n- Losanna\nFisso",
-        "en": "Executive summary\n- Experience 2 years\nDescription of post\nYour agency LIP SWISSE SA is looking for one of our customers specialized in health care.\nThe mission will take place at the workshop and you will have as main tasks:\n– Reading plans\n– Coasting\n– Welding to GEBERIT\nYour profile:\n– You justify at least 2 years of GEBERIT welding experience\nHours: 7h-16h30 from Monday to Thursday and 7h-12h on Friday\nLong temporary assignment or even hiring.\n- Senior Assistant Building M/F\n- @ LIP Switzerland\n- Lausanne\nFixed",
-        "de": "Zusammenfassung\n- Erfahrung 2 Jahre\nBeschreibung der Post\nIhre Agentur LIP SWISSE SA sucht einen unserer auf das Gesundheitswesen spezialisierten Kunden.\nDie Mission wird im Workshop stattfinden und Sie haben als Hauptaufgaben:\n– Lesepläne\n– Coasting\nSchweißen mit GEBERIT\nIhr Profil:\n– Sie rechtfertigen mindestens 2 Jahre GEBERIT Schweißerfahrung\nStunden: 7h-16h30 von Montag bis Donnerstag und 7h-12h am Freitag\nLange temporäre Zuordnung oder sogar Einstellung.\n- Senior Assistant Gebäude M/W\n- @ LIP Schweiz\n- Lausanne\nFestnetz",
-        "fr": "Résumé\n- Expérience 2 ans\nDescription du poste\nVotre agence LIP SUISSE SA recherche pour l’un de nos clients spécialisé en sanitaire un aide.\nLa mission se déroulera à l’atelier et vous aurez comme principales tâches :\n– Lecture de plans\n– Prise de côtes\n– Soudure au GEBERIT\nVotre profil :\n– Vous justifiez d’au moins 2 ans d’expérience en soudure GEBERIT\nHoraires : 7h-16h30 du lundi au jeudi et 7h-12h le vendredi\nLongue mission temporaire voire embauche.\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire"
+        "it": "Sintesi esecutiva\n- Esperienza 3 anni\nDescrizione del post\nLIP SUISSE SA è alla ricerca di uno dei suoi clienti di installatore sanitario M/F.\nLa vostra missione:\n- Installazione completa di attrezzature sanitarie su nuovi cantieri e ristrutturazioni\n- Lettura e interpretazione dei piani tecnici\n- Installazione e connessione di sistemi idrici, di drenaggio e di sanificazione\n- Saldatura, saldatura e messa in servizio\n- Intervento totale autonomo sui cantieri\n- Rispetto degli standard di qualità e sicurezza esistenti\nIl tuo profilo:\n- Installatore di salute CFC o formazione equivalente\n- Esperienza confermata sui cantieri in Svizzera\n- Eccellente padronanza delle tecniche di installazione sanitaria\n- Capacità di lavorare in modo indipendente\n- Senior Assistant Building M/F\n- @ LIP Svizzera\n- Losanna\nFisso",
+        "en": "Executive summary\n- Experience 3 years\nDescription of post\nYour LIP SUISSE SA agency is looking for one of its M/F sanitary installer customers.\nYour mission:\n- Complete installation of sanitary equipment on new construction sites and renovations\n- Reading and interpreting technical plans\n- Installation and connection of water, drainage and sanitation systems\n- Welding, welding and commissioning\n- Totally autonomous intervention on construction sites\n- Compliance with existing quality and safety standards\nYour profile:\n- CFC health installer or equivalent training\n- Experience confirmed on construction sites in Switzerland\n- Excellent mastery of sanitary installation techniques\n- Ability to work independently\n- Senior Assistant Building M/F\n- @ LIP Switzerland\n- Lausanne\nFixed",
+        "de": "Zusammenfassung\n- Erfahrung 3 Jahre\nBeschreibung der Post\nIhre Agentur LIP SUISSE SA sucht einen Kunden ihrer Sanitärinstallateure M/W.\nIhre Mission:\n- Komplette Installation von Sanitäranlagen auf neuen Baustellen und Renovierungen\n- Lesen und Dolmetschen von technischen Plänen\n- Installation und Anschluss von Wasser-, Entwässerungs- und Sanitärsystemen\n- Schweißen, Schweißen und Inbetriebnahme\n- Völlig autonomes Eingreifen auf Baustellen\n- Einhaltung bestehender Qualitäts- und Sicherheitsstandards\nIhr Profil:\n- CFC-Gesundheitsinstallateur oder gleichwertige Schulung\n- Erfahrung bestätigt auf Baustellen in der Schweiz\n- Hervorragende Beherrschung von Sanitärinstallationstechniken\n- Fähigkeit, selbstständig zu arbeiten\n- Senior Assistant Gebäude M/W\n- @ LIP Schweiz\n- Lausanne\nFestnetz",
+        "fr": "Résumé\n- Expérience 3 ans\nDescription du poste\nVotre agence LIP SUISSE SA recherche pour l’un de ses clients des installateurs sanitaires H/F.\nVotre mission :\n- Installation complète d’équipements sanitaires sur chantiers neufs et en rénovation\n- Lecture et interprétation de plans techniques\n- Pose et raccordement de réseaux d’eau, d’évacuation et d’appareils sanitaires\n- Travaux de sertissage, soudure et mise en service\n- Intervention en totale autonomie sur les chantiers\n- Respect des normes de qualité et de sécurité en vigueur\nVotre profil :\n- CFC d’installateur sanitaire ou formation jugée équivalente\n- Expérience confirmée sur des chantiers en Suisse\n- Excellente maîtrise des techniques d’installation sanitaire\n- Capacité à travailler de manière autonome\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire"
       },
       "location": "Genève",
       "canton": "GE",
-      "url": "https://www.lipsuisse.ch/offres-emploi/aide-installateur-sanitaire-2",
+      "url": "https://www.lipsuisse.ch/offres-emploi/installateur-sanitaire-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T15:05:18.268Z",
+      "crawledAt": "2026-12-23T23:33:44.622Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -662,27 +591,28 @@
       "datePosted": "2026-12-18",
       "postedDate": "2026-12-18",
       "postingDateSource": "reported",
-      "applyUrl": "https://www.lipsuisse.ch/offres-emploi/aide-installateur-sanitaire-2",
+      "applyUrl": "https://www.lipsuisse.ch/offres-emploi/installateur-sanitaire-h-f-2",
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "aide-installateur-sanitaire-geneve-lipsuisse-ch-ch"
+        "installateur-sanitaire-h-f-geneve-lipsuisse-ch-ch",
+        "installateur-sanitaire-h-f-lip-suisse-geneve"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "aide-installateur-sanitaire-geneve-lipsuisse-ch-ch"
+          "installateur-sanitaire-h-f-geneve-lipsuisse-ch-ch"
         ],
         "en": [
-          "aide-installateur-sanitaire-geneve-lipsuisse-ch-ch"
+          "installateur-sanitaire-h-f-geneve-lipsuisse-ch-ch"
         ],
         "de": [
-          "aide-installateur-sanitaire-geneve-lipsuisse-ch-ch"
+          "installateur-sanitaire-h-f-geneve-lipsuisse-ch-ch"
         ],
         "fr": [
-          "aide-installateur-sanitaire-geneve-lipsuisse-ch-ch"
+          "installateur-sanitaire-h-f-lip-suisse-geneve"
         ]
       },
-      "firstSeenAt": "2026-11-14T16:44:54.925Z",
+      "firstSeenAt": "2026-11-14T16:44:54.927Z",
       "salaryMin": 71000,
       "salaryMax": 107500,
       "salarySource": "estimated",
@@ -697,7 +627,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T15:05:18.268Z",
+      "validThrough": "2027-03-18T23:33:44.622Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -707,7 +637,7 @@
         "it": "driver-lip-suisse-nyon",
         "en": "driver-lip-suisse-nyon",
         "de": "fahrer-lip-suisse-nyon",
-        "fr": "chauffagiste-lip-suisse-nyon"
+        "fr": "chauffagiste-nyon-lipsuisse-ch-ch"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -731,7 +661,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/chauffagiste",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T15:05:18.267Z",
+      "crawledAt": "2026-12-23T23:33:44.621Z",
       "addressLocality": "Nyon",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -751,10 +681,10 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/chauffagiste",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "chauffagiste-nyon-lipsuisse-ch-ch"
-      ],
       "previousSlugsByLocale": {
+        "fr": [
+          "chauffagiste-lip-suisse-nyon"
+        ],
         "it": [
           "chauffagiste-nyon-lipsuisse-ch-ch"
         ],
@@ -763,11 +693,12 @@
         ],
         "de": [
           "chauffagiste-nyon-lipsuisse-ch-ch"
-        ],
-        "fr": [
-          "chauffagiste-nyon-lipsuisse-ch-ch"
         ]
       },
+      "previousSlugs": [
+        "chauffagiste-nyon-lipsuisse-ch-ch",
+        "chauffagiste-lip-suisse-nyon"
+      ],
       "firstSeenAt": "2026-11-14T16:44:54.935Z",
       "salaryMin": 71000,
       "salaryMax": 107500,
@@ -783,7 +714,94 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T15:05:18.267Z",
+      "validThrough": "2027-03-18T23:33:44.621Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "lipsuisse-ch-200c80ee34d2",
+      "slug": "aiuto-facilita-sanitaria-lip-suisse-geneve",
+      "slugByLocale": {
+        "it": "aiuto-facilita-sanitaria-lip-suisse-geneve",
+        "en": "help-sanitary-facility-lip-suisse-geneve",
+        "de": "hilfe-sanitareinrichtung-lip-suisse-geneve",
+        "fr": "aide-installateur-sanitaire-geneve-lipsuisse-ch-ch"
+      },
+      "company": "LIP Suisse",
+      "companyKey": "lipsuisse-ch",
+      "companyDomain": "lipsuisse.ch",
+      "title": "Aide Installateur Sanitaire",
+      "titleByLocale": {
+        "it": "Aiuto Facilità Sanitaria",
+        "en": "Help Sanitary Facility",
+        "de": "Hilfe Sanitäreinrichtung",
+        "fr": "Aide Installateur Sanitaire"
+      },
+      "description": "Résumé\n- Expérience 2 ans\nDescription du poste\nVotre agence LIP SUISSE SA recherche pour l’un de nos clients spécialisé en sanitaire un aide.\nLa mission se déroulera à l’atelier et vous aurez comme principales tâches :\n– Lecture de plans\n– Prise de côtes\n– Soudure au GEBERIT\nVotre profil :\n– Vous justifiez d’au moins 2 ans d’expérience en soudure GEBERIT\nHoraires : 7h-16h30 du lundi au jeudi et 7h-12h le vendredi\nLongue mission temporaire voire embauche.\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire",
+      "descriptionByLocale": {
+        "it": "Sintesi esecutiva\n- Esperienza 2 anni\nDescrizione del post\nLa vostra agenzia LIP SWISSE SA sta cercando uno dei nostri clienti specializzati in assistenza sanitaria.\nLa missione si svolgerà presso il workshop e si avrà come compiti principali:\n– Piani di lettura\n– Costante\n– saldatura a GEBERIT\nIl tuo profilo:\n– Lei giustifica almeno 2 anni di esperienza di saldatura GEBERIT\nOrario: 7h-16h30 dal lunedì al giovedì e 7h-12h il venerdì\nAssegnazione temporanea lunga o anche l'assunzione.\n- Senior Assistant Building M/F\n- @ LIP Svizzera\n- Losanna\nFisso",
+        "en": "Executive summary\n- Experience 2 years\nDescription of post\nYour agency LIP SWISSE SA is looking for one of our customers specialized in health care.\nThe mission will take place at the workshop and you will have as main tasks:\n– Reading plans\n– Coasting\n– Welding to GEBERIT\nYour profile:\n– You justify at least 2 years of GEBERIT welding experience\nHours: 7h-16h30 from Monday to Thursday and 7h-12h on Friday\nLong temporary assignment or even hiring.\n- Senior Assistant Building M/F\n- @ LIP Switzerland\n- Lausanne\nFixed",
+        "de": "Zusammenfassung\n- Erfahrung 2 Jahre\nBeschreibung der Post\nIhre Agentur LIP SWISSE SA sucht einen unserer auf das Gesundheitswesen spezialisierten Kunden.\nDie Mission wird im Workshop stattfinden und Sie haben als Hauptaufgaben:\n– Lesepläne\n– Coasting\nSchweißen mit GEBERIT\nIhr Profil:\n– Sie rechtfertigen mindestens 2 Jahre GEBERIT Schweißerfahrung\nStunden: 7h-16h30 von Montag bis Donnerstag und 7h-12h am Freitag\nLange temporäre Zuordnung oder sogar Einstellung.\n- Senior Assistant Gebäude M/W\n- @ LIP Schweiz\n- Lausanne\nFestnetz",
+        "fr": "Résumé\n- Expérience 2 ans\nDescription du poste\nVotre agence LIP SUISSE SA recherche pour l’un de nos clients spécialisé en sanitaire un aide.\nLa mission se déroulera à l’atelier et vous aurez comme principales tâches :\n– Lecture de plans\n– Prise de côtes\n– Soudure au GEBERIT\nVotre profil :\n– Vous justifiez d’au moins 2 ans d’expérience en soudure GEBERIT\nHoraires : 7h-16h30 du lundi au jeudi et 7h-12h le vendredi\nLongue mission temporaire voire embauche.\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire"
+      },
+      "location": "Genève",
+      "canton": "GE",
+      "url": "https://www.lipsuisse.ch/offres-emploi/aide-installateur-sanitaire-2",
+      "source": "LIP Suisse Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-23T23:33:44.621Z",
+      "addressLocality": "Genève",
+      "addressRegion": "GE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1201",
+      "streetAddress": "Genève",
+      "category": "Tecnica",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-18",
+      "postedDate": "2026-12-18",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.lipsuisse.ch/offres-emploi/aide-installateur-sanitaire-2",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "fr": [
+          "aide-installateur-sanitaire-lip-suisse-geneve"
+        ],
+        "it": [
+          "aide-installateur-sanitaire-geneve-lipsuisse-ch-ch"
+        ],
+        "en": [
+          "aide-installateur-sanitaire-geneve-lipsuisse-ch-ch"
+        ],
+        "de": [
+          "aide-installateur-sanitaire-geneve-lipsuisse-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "aide-installateur-sanitaire-geneve-lipsuisse-ch-ch",
+        "aide-installateur-sanitaire-lip-suisse-geneve"
+      ],
+      "firstSeenAt": "2026-11-14T16:44:54.925Z",
+      "salaryMin": 71000,
+      "salaryMax": 107500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 71000,
+          "maxValue": 107500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-18T23:33:44.621Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -817,7 +835,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/parqueteur-h-f-lausanne-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T15:05:18.265Z",
+      "crawledAt": "2026-12-23T23:33:44.620Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -870,93 +888,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T15:05:18.265Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "lipsuisse-ch-7b9f360df7c4",
-      "slug": "macchinista-m2-lip-suisse-geneve",
-      "slugByLocale": {
-        "it": "macchinista-m2-lip-suisse-geneve",
-        "en": "machinist-m2-lip-suisse-geneve",
-        "de": "maschinist-m2-lip-suisse-geneve",
-        "fr": "machiniste-m2-lip-suisse-geneve"
-      },
-      "company": "LIP Suisse",
-      "companyKey": "lipsuisse-ch",
-      "companyDomain": "lipsuisse.ch",
-      "title": "Machiniste M2",
-      "titleByLocale": {
-        "it": "Macchinista M2",
-        "en": "Machinist M2",
-        "de": "Maschinist M2",
-        "fr": "Machiniste M2"
-      },
-      "description": "Description du poste\nVotre agence LIP SUISSE SA recherche pour l’un de ses clients un machiniste expérimenté titulaire du permis SUVA M2 , pour intervenir sur un gros chantier dans le canton de Genève.\nVos missions\n- Conduite de pelles à pneus\n- Travaux de terrassement, fouilles et nivellement\n- Chargement et déplacement de matériaux\n- Entretien courant et contrôle de la machine\n- Respect des règles de sécurité et des directives du chantier\n- Collaboration avec les équipes présentes sur le chantier\nVotre profil\n- Permis SUVA M2 obligatoire\n- Minimum 5 ans d’expérience en tant que machiniste\n- Expérience confirmée sur pelle à pneus\n- Bonne maîtrise de la machine et des différentes techniques de terrassement\n- Autonomie, précision et sens des responsabilités\n- Respect des consignes de sécurité sur les chantiers\n- Permis de conduire, un atout\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire",
-      "descriptionByLocale": {
-        "it": "Descrizione del post\nLa vostra agenzia LIP SUISSE SA sta cercando un esperto macchinista che detiene la licenza SUVA M2 per uno dei suoi clienti, per intervenire su un grande sito nel cantone di Ginevra.\nLe vostre missioni\n- Escavatori pneumatici di guida\n- Lavori terrestri, scavi e livellamento\n- Carico e movimentazione dei materiali\n- Manutenzione e controllo della macchina\n- Rispetto delle regole di sicurezza e delle linee guida del sito\n- Collaborazione con i team presenti sul sito\nIl tuo profilo\n- Licenza obbligatoria SUVA M2\n- Esperienza minima di 5 anni come macchinista\n- Esperienza confermata sulla pala gommata\n- Buon controllo della macchina e delle diverse tecniche di movimento terra\n- Autonomia, precisione e senso di responsabilità\n- conformità con le istruzioni di sicurezza del sito\n- Patente di guida, una risorsa\n- Senior Assistant Building M/F\n- @ LIP Svizzera\n- Losanna\nFisso",
-        "en": "Description of post\nYour LIP SUISSE SA agency is looking for an experienced machinist who holds the SUVA M2 licence for one of its customers, to intervene on a large site in the canton of Geneva.\nYour missions\n- Driving tire excavators\n- Earthworks, excavations and levelling\n- Loading and moving of materials\n- Current maintenance and machine control\n- Compliance with safety rules and site guidelines\n- Collaboration with the teams present on the site\nYour profile\n- Compulsory SUVA M2 licence\n- Minimum 5 years experience as a machinist\n- Experience confirmed on tire shovel\n- Good control of the machine and the different earth-moving techniques\n- Autonomy, accuracy and sense of responsibility\n- Compliance with site safety instructions\n- Driver's license, an asset\n- Senior Assistant Building M/F\n- @ LIP Switzerland\n- Lausanne\nFixed",
-        "de": "Beschreibung der Post\nIhre Agentur LIP SUISSE SA sucht einen erfahrenen Maschinisten, der für einen seiner Kunden die SUVA M2-Lizenz besitzt, um auf einem großen Gelände im Kanton Genf einzugreifen.\nIhre Missionen\n- Antrieb von Reifenbaggern\n- Erdarbeiten, Ausgrabungen und Plantagen\n- Beladen und Bewegen von Materialien\n- Aktuelle Wartung und Maschinensteuerung\n- Einhaltung von Sicherheitsvorschriften und Standortrichtlinien\n- Zusammenarbeit mit den auf der Website vorhandenen Teams\nDein Profil\n- Obligatorische SUVA-M2-Lizenz\n- Mindestens 5 Jahre Erfahrung als Maschinist\n- Erfahrung bestätigt auf Reifenschaufel\n- Gute Steuerung der Maschine und der verschiedenen Erdbewegungstechniken\n- Autonomie, Genauigkeit und Verantwortungsbewusstsein\n- Einhaltung der Betriebssicherheitsanweisungen\n- Führerschein, ein Asset\n- Senior Assistant Gebäude M/W\n- @ LIP Schweiz\n- Lausanne\nFestnetz",
-        "fr": "Description du poste\nVotre agence LIP SUISSE SA recherche pour l’un de ses clients un machiniste expérimenté titulaire du permis SUVA M2 , pour intervenir sur un gros chantier dans le canton de Genève.\nVos missions\n- Conduite de pelles à pneus\n- Travaux de terrassement, fouilles et nivellement\n- Chargement et déplacement de matériaux\n- Entretien courant et contrôle de la machine\n- Respect des règles de sécurité et des directives du chantier\n- Collaboration avec les équipes présentes sur le chantier\nVotre profil\n- Permis SUVA M2 obligatoire\n- Minimum 5 ans d’expérience en tant que machiniste\n- Expérience confirmée sur pelle à pneus\n- Bonne maîtrise de la machine et des différentes techniques de terrassement\n- Autonomie, précision et sens des responsabilités\n- Respect des consignes de sécurité sur les chantiers\n- Permis de conduire, un atout\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire"
-      },
-      "location": "Genève",
-      "canton": "GE",
-      "url": "https://www.lipsuisse.ch/offres-emploi/machiniste-m2-3",
-      "source": "LIP Suisse Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-23T15:05:18.265Z",
-      "addressLocality": "Genève",
-      "addressRegion": "GE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1201",
-      "streetAddress": "Genève",
-      "category": "engineering",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-18",
-      "postedDate": "2026-12-18",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.lipsuisse.ch/offres-emploi/machiniste-m2-3",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "machiniste-m2-geneve-lipsuisse-ch-ch"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "machiniste-m2-geneve-lipsuisse-ch-ch"
-        ],
-        "en": [
-          "machiniste-m2-geneve-lipsuisse-ch-ch"
-        ],
-        "de": [
-          "machiniste-m2-geneve-lipsuisse-ch-ch"
-        ],
-        "fr": [
-          "machiniste-m2-geneve-lipsuisse-ch-ch"
-        ]
-      },
-      "firstSeenAt": "2026-11-14T16:44:54.934Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T15:05:18.265Z",
+      "validThrough": "2027-03-18T23:33:44.620Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -966,7 +898,7 @@
         "it": "direttore-pubblicitario-pittore-in-lettere-lip-suisse-lonay",
         "en": "advertising-director-painter-in-letters-lip-suisse-lonay",
         "de": "werbedirektor-maler-in-briefen-lip-suisse-lonay",
-        "fr": "realisateur-publicitaire-peintre-en-lettres-lip-suisse-lonay"
+        "fr": "realisateur-publicitaire-peintre-en-lettres-lonay-lipsuisse-ch-ch"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -990,7 +922,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/realisateur-publicitaire-peintre-en-lettres-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T15:05:18.264Z",
+      "crawledAt": "2026-12-23T23:33:44.619Z",
       "addressLocality": "Lonay",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1010,10 +942,10 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/realisateur-publicitaire-peintre-en-lettres-2",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "realisateur-publicitaire-peintre-en-lettres-lonay-lipsuisse-ch-ch"
-      ],
       "previousSlugsByLocale": {
+        "fr": [
+          "realisateur-publicitaire-peintre-en-lettres-lip-suisse-lonay"
+        ],
         "it": [
           "realisateur-publicitaire-peintre-en-lettres-lonay-lipsuisse-ch-ch"
         ],
@@ -1022,11 +954,12 @@
         ],
         "de": [
           "realisateur-publicitaire-peintre-en-lettres-lonay-lipsuisse-ch-ch"
-        ],
-        "fr": [
-          "realisateur-publicitaire-peintre-en-lettres-lonay-lipsuisse-ch-ch"
         ]
       },
+      "previousSlugs": [
+        "realisateur-publicitaire-peintre-en-lettres-lonay-lipsuisse-ch-ch",
+        "realisateur-publicitaire-peintre-en-lettres-lip-suisse-lonay"
+      ],
       "firstSeenAt": "2026-11-14T16:44:54.933Z",
       "salaryMin": 83500,
       "salaryMax": 126500,
@@ -1042,7 +975,94 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T15:05:18.264Z",
+      "validThrough": "2027-03-18T23:33:44.619Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "lipsuisse-ch-7b9f360df7c4",
+      "slug": "macchinista-m2-lip-suisse-geneve",
+      "slugByLocale": {
+        "it": "macchinista-m2-lip-suisse-geneve",
+        "en": "machinist-m2-lip-suisse-geneve",
+        "de": "maschinist-m2-lip-suisse-geneve",
+        "fr": "machiniste-m2-geneve-lipsuisse-ch-ch"
+      },
+      "company": "LIP Suisse",
+      "companyKey": "lipsuisse-ch",
+      "companyDomain": "lipsuisse.ch",
+      "title": "Machiniste M2",
+      "titleByLocale": {
+        "it": "Macchinista M2",
+        "en": "Machinist M2",
+        "de": "Maschinist M2",
+        "fr": "Machiniste M2"
+      },
+      "description": "Description du poste\nVotre agence LIP SUISSE SA recherche pour l’un de ses clients un machiniste expérimenté titulaire du permis SUVA M2 , pour intervenir sur un gros chantier dans le canton de Genève.\nVos missions\n- Conduite de pelles à pneus\n- Travaux de terrassement, fouilles et nivellement\n- Chargement et déplacement de matériaux\n- Entretien courant et contrôle de la machine\n- Respect des règles de sécurité et des directives du chantier\n- Collaboration avec les équipes présentes sur le chantier\nVotre profil\n- Permis SUVA M2 obligatoire\n- Minimum 5 ans d’expérience en tant que machiniste\n- Expérience confirmée sur pelle à pneus\n- Bonne maîtrise de la machine et des différentes techniques de terrassement\n- Autonomie, précision et sens des responsabilités\n- Respect des consignes de sécurité sur les chantiers\n- Permis de conduire, un atout\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire",
+      "descriptionByLocale": {
+        "it": "Descrizione del post\nLa vostra agenzia LIP SUISSE SA sta cercando un esperto macchinista che detiene la licenza SUVA M2 per uno dei suoi clienti, per intervenire su un grande sito nel cantone di Ginevra.\nLe vostre missioni\n- Escavatori pneumatici di guida\n- Lavori terrestri, scavi e livellamento\n- Carico e movimentazione dei materiali\n- Manutenzione e controllo della macchina\n- Rispetto delle regole di sicurezza e delle linee guida del sito\n- Collaborazione con i team presenti sul sito\nIl tuo profilo\n- Licenza obbligatoria SUVA M2\n- Esperienza minima di 5 anni come macchinista\n- Esperienza confermata sulla pala gommata\n- Buon controllo della macchina e delle diverse tecniche di movimento terra\n- Autonomia, precisione e senso di responsabilità\n- conformità con le istruzioni di sicurezza del sito\n- Patente di guida, una risorsa\n- Senior Assistant Building M/F\n- @ LIP Svizzera\n- Losanna\nFisso",
+        "en": "Description of post\nYour LIP SUISSE SA agency is looking for an experienced machinist who holds the SUVA M2 licence for one of its customers, to intervene on a large site in the canton of Geneva.\nYour missions\n- Driving tire excavators\n- Earthworks, excavations and levelling\n- Loading and moving of materials\n- Current maintenance and machine control\n- Compliance with safety rules and site guidelines\n- Collaboration with the teams present on the site\nYour profile\n- Compulsory SUVA M2 licence\n- Minimum 5 years experience as a machinist\n- Experience confirmed on tire shovel\n- Good control of the machine and the different earth-moving techniques\n- Autonomy, accuracy and sense of responsibility\n- Compliance with site safety instructions\n- Driver's license, an asset\n- Senior Assistant Building M/F\n- @ LIP Switzerland\n- Lausanne\nFixed",
+        "de": "Beschreibung der Post\nIhre Agentur LIP SUISSE SA sucht einen erfahrenen Maschinisten, der für einen seiner Kunden die SUVA M2-Lizenz besitzt, um auf einem großen Gelände im Kanton Genf einzugreifen.\nIhre Missionen\n- Antrieb von Reifenbaggern\n- Erdarbeiten, Ausgrabungen und Plantagen\n- Beladen und Bewegen von Materialien\n- Aktuelle Wartung und Maschinensteuerung\n- Einhaltung von Sicherheitsvorschriften und Standortrichtlinien\n- Zusammenarbeit mit den auf der Website vorhandenen Teams\nDein Profil\n- Obligatorische SUVA-M2-Lizenz\n- Mindestens 5 Jahre Erfahrung als Maschinist\n- Erfahrung bestätigt auf Reifenschaufel\n- Gute Steuerung der Maschine und der verschiedenen Erdbewegungstechniken\n- Autonomie, Genauigkeit und Verantwortungsbewusstsein\n- Einhaltung der Betriebssicherheitsanweisungen\n- Führerschein, ein Asset\n- Senior Assistant Gebäude M/W\n- @ LIP Schweiz\n- Lausanne\nFestnetz",
+        "fr": "Description du poste\nVotre agence LIP SUISSE SA recherche pour l’un de ses clients un machiniste expérimenté titulaire du permis SUVA M2 , pour intervenir sur un gros chantier dans le canton de Genève.\nVos missions\n- Conduite de pelles à pneus\n- Travaux de terrassement, fouilles et nivellement\n- Chargement et déplacement de matériaux\n- Entretien courant et contrôle de la machine\n- Respect des règles de sécurité et des directives du chantier\n- Collaboration avec les équipes présentes sur le chantier\nVotre profil\n- Permis SUVA M2 obligatoire\n- Minimum 5 ans d’expérience en tant que machiniste\n- Expérience confirmée sur pelle à pneus\n- Bonne maîtrise de la machine et des différentes techniques de terrassement\n- Autonomie, précision et sens des responsabilités\n- Respect des consignes de sécurité sur les chantiers\n- Permis de conduire, un atout\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire"
+      },
+      "location": "Genève",
+      "canton": "GE",
+      "url": "https://www.lipsuisse.ch/offres-emploi/machiniste-m2-3",
+      "source": "LIP Suisse Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-23T23:33:44.619Z",
+      "addressLocality": "Genève",
+      "addressRegion": "GE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1201",
+      "streetAddress": "Genève",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-18",
+      "postedDate": "2026-12-18",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.lipsuisse.ch/offres-emploi/machiniste-m2-3",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "fr": [
+          "machiniste-m2-lip-suisse-geneve"
+        ],
+        "it": [
+          "machiniste-m2-geneve-lipsuisse-ch-ch"
+        ],
+        "en": [
+          "machiniste-m2-geneve-lipsuisse-ch-ch"
+        ],
+        "de": [
+          "machiniste-m2-geneve-lipsuisse-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "machiniste-m2-geneve-lipsuisse-ch-ch",
+        "machiniste-m2-lip-suisse-geneve"
+      ],
+      "firstSeenAt": "2026-11-14T16:44:54.934Z",
+      "salaryMin": 71000,
+      "salaryMax": 107500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 71000,
+          "maxValue": 107500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-18T23:33:44.619Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1076,7 +1096,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/chef-de-projet-electricite-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T15:05:18.263Z",
+      "crawledAt": "2026-12-23T23:33:44.617Z",
       "addressLocality": "Nyon",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1129,7 +1149,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T15:05:18.263Z",
+      "validThrough": "2027-03-18T23:33:44.617Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1163,7 +1183,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/planificateur-electricien-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T15:05:18.260Z",
+      "crawledAt": "2026-12-23T23:33:44.616Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1216,7 +1236,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T15:05:18.260Z",
+      "validThrough": "2027-03-18T23:33:44.616Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1250,7 +1270,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/depanneur-serrurier-polyvalent-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T15:05:18.257Z",
+      "crawledAt": "2026-12-23T23:33:44.614Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1303,7 +1323,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T15:05:18.257Z",
+      "validThrough": "2027-03-18T23:33:44.614Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1337,7 +1357,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/constructeur-aluminium-experimente-h-f",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T15:05:18.256Z",
+      "crawledAt": "2026-12-23T23:33:44.613Z",
       "addressLocality": "Fribourg",
       "addressRegion": "FR",
       "addressCountry": "CH",
@@ -1390,7 +1410,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T15:05:18.256Z",
+      "validThrough": "2027-03-18T23:33:44.613Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1400,7 +1420,7 @@
         "it": "fibra-ottica-supporto-lip-suisse-geneve-8c3fa3defb",
         "en": "fiber-optic-mount-aid-lip-suisse-geneve",
         "de": "faseroptische-montagehilfe-lip-suisse-geneve",
-        "fr": "aide-monteur-fibre-optique-lip-suisse-geneve"
+        "fr": "aide-monteur-fibre-optique-geneve-lipsuisse-ch-ch"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -1424,7 +1444,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/aide-monteur-fibre-optique-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T15:05:18.255Z",
+      "crawledAt": "2026-12-23T23:33:44.612Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1444,11 +1464,10 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/aide-monteur-fibre-optique-2",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "aide-monteur-fibre-optique-geneve-lipsuisse-ch-ch",
-        "fibra-ottica-supporto-lip-suisse-geneve"
-      ],
       "previousSlugsByLocale": {
+        "fr": [
+          "aide-monteur-fibre-optique-lip-suisse-geneve"
+        ],
         "it": [
           "aide-monteur-fibre-optique-geneve-lipsuisse-ch-ch",
           "fibra-ottica-supporto-lip-suisse-geneve"
@@ -1458,11 +1477,13 @@
         ],
         "de": [
           "aide-monteur-fibre-optique-geneve-lipsuisse-ch-ch"
-        ],
-        "fr": [
-          "aide-monteur-fibre-optique-geneve-lipsuisse-ch-ch"
         ]
       },
+      "previousSlugs": [
+        "aide-monteur-fibre-optique-geneve-lipsuisse-ch-ch",
+        "fibra-ottica-supporto-lip-suisse-geneve",
+        "aide-monteur-fibre-optique-lip-suisse-geneve"
+      ],
       "firstSeenAt": "2026-11-24T21:47:46.572Z",
       "salaryMin": 71000,
       "salaryMax": 107500,
@@ -1478,95 +1499,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T15:05:18.255Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "lipsuisse-ch-5a7e9f304bfc",
-      "slug": "chiusura-saldante-lip-suisse-geneve-7039685576",
-      "slugByLocale": {
-        "it": "chiusura-saldante-lip-suisse-geneve-7039685576",
-        "en": "welder-lock-lip-suisse-geneve",
-        "de": "schwei-schloss-lip-suisse-geneve",
-        "fr": "serrurier-soudeur-lip-suisse-geneve"
-      },
-      "company": "LIP Suisse",
-      "companyKey": "lipsuisse-ch",
-      "companyDomain": "lipsuisse.ch",
-      "title": "Serrurier soudeur",
-      "titleByLocale": {
-        "it": "Chiusura saldante",
-        "en": "Welder lock",
-        "de": "Schweißschloss",
-        "fr": "Serrurier soudeur"
-      },
-      "description": "Description du poste\nVotre agence LIP SUISSE SA recherche pour l’un de ses clients un serrurier / soudeur pour une mission ponctuelle ayant lieu les 3 et 4 décembre à Genève.\nC’est pour intervenir dans un jardin d’hiver au sein d’un hôtel de prestige.\nPour cela, vous devez être titulaire de la certification à jour :\nCertification de soudure 111 (électrode) EN1090\nPosition de soudage PD + PF (plafond + montant)\nVous justifiez d’une solide expérience et maîtrisez parfaitement ce procédé de soudure.\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire",
-      "descriptionByLocale": {
-        "it": "Descrizione del post\nLa vostra agenzia LIP SUISSE SA sta cercando un fabbro/welder per una missione una volta a Ginevra il 3 e 4 dicembre.\nSi tratta di intervenire in un giardino invernale in un hotel prestigioso.\nPer farlo, è necessario tenere la certificazione corrente:\nCertificazione di saldatura 111 (elettrodo) EN1090\nPD + PF posizione di saldatura (ceiling + altezza)\nSi giustifica una solida esperienza e padroneggiare questo processo di saldatura perfettamente.\n- Interruttore/apertura porta\n- @ LIP Svizzera\n- Ginevra\nTemporaneo",
-        "en": "Description of post\nYour LIP SUISSE SA agency is looking for a locksmith/welder for a one-time mission to Geneva on 3 and 4 December.\nThis is to intervene in a winter garden in a prestigious hotel.\nTo do so, you must hold the current certification:\nCertification of welding 111 (electrode) EN1090\nPD + PF welding position (ceiling + height)\nYou justify a solid experience and master this welding process perfectly.\n- Experienced Locker / Door Opening\n- @ LIP Switzerland\n- Geneva\nTemporary",
-        "de": "Beschreibung der Post\nIhre Agentur LIP SUISSE SA sucht einen Schlosser / Schweißer für eine einmalige Mission nach Genf am 3. und 4. Dezember.\nDies ist ein Eingriff in einen Wintergarten in einem renommierten Hotel.\nDazu müssen Sie die aktuelle Zertifizierung besitzen:\nSchweißzertifizierung 111 (Elektrode) EN1090\nPD + PF Schweißposition (Decke + Höhe)\nSie rechtfertigen eine solide Erfahrung und beherrschen diesen Schweißprozess perfekt.\n- Erfahrenes Schließfach / Türöffnung\n- @ LIP Schweiz\n- Genf\nVorübergehend",
-        "fr": "Description du poste\nVotre agence LIP SUISSE SA recherche pour l’un de ses clients un serrurier / soudeur pour une mission ponctuelle ayant lieu les 3 et 4 décembre à Genève.\nC’est pour intervenir dans un jardin d’hiver au sein d’un hôtel de prestige.\nPour cela, vous devez être titulaire de la certification à jour :\nCertification de soudure 111 (électrode) EN1090\nPosition de soudage PD + PF (plafond + montant)\nVous justifiez d’une solide expérience et maîtrisez parfaitement ce procédé de soudure.\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire"
-      },
-      "location": "Genève",
-      "canton": "GE",
-      "url": "https://www.lipsuisse.ch/offres-emploi/serrurier-soudeur-2",
-      "source": "LIP Suisse Dedicated Parser",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-23T15:05:18.254Z",
-      "addressLocality": "Genève",
-      "addressRegion": "GE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1201",
-      "streetAddress": "Genève",
-      "category": "engineering",
-      "contract": "other",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Altro",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-18",
-      "postedDate": "2026-12-18",
-      "postingDateSource": "reported",
-      "applyUrl": "https://www.lipsuisse.ch/offres-emploi/serrurier-soudeur-2",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "serrurier-soudeur-geneve-lipsuisse-ch-ch",
-        "chiusura-saldante-lip-suisse-geneve"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "serrurier-soudeur-geneve-lipsuisse-ch-ch",
-          "chiusura-saldante-lip-suisse-geneve"
-        ],
-        "en": [
-          "serrurier-soudeur-geneve-lipsuisse-ch-ch"
-        ],
-        "de": [
-          "serrurier-soudeur-geneve-lipsuisse-ch-ch"
-        ],
-        "fr": [
-          "serrurier-soudeur-geneve-lipsuisse-ch-ch"
-        ]
-      },
-      "firstSeenAt": "2026-11-24T09:45:17.671Z",
-      "salaryMin": 71000,
-      "salaryMax": 107500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 71000,
-          "maxValue": 107500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T15:05:18.254Z",
+      "validThrough": "2027-03-18T23:33:44.612Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1576,7 +1509,7 @@
         "it": "interruttore-apertura-della-porta-lip-suisse-geneve-0667c035f9",
         "en": "experienced-locker-door-opening-lip-suisse-geneve",
         "de": "erfahrenes-schlie-fach-turoffnung-lip-suisse-geneve",
-        "fr": "serrurier-experimente-ouverture-de-portes-lip-suisse-geneve"
+        "fr": "serrurier-experimente-ouverture-de-portes-geneve-lipsuisse-ch-ch"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -1600,7 +1533,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/serrurier-experimente-ouverture-de-portes-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T15:05:18.253Z",
+      "crawledAt": "2026-12-23T23:33:44.611Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1620,11 +1553,10 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/serrurier-experimente-ouverture-de-portes-2",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "serrurier-experimente-ouverture-de-portes-geneve-lipsuisse-ch-ch",
-        "interruttore-apertura-della-porta-lip-suisse-geneve"
-      ],
       "previousSlugsByLocale": {
+        "fr": [
+          "serrurier-experimente-ouverture-de-portes-lip-suisse-geneve"
+        ],
         "it": [
           "serrurier-experimente-ouverture-de-portes-geneve-lipsuisse-ch-ch",
           "interruttore-apertura-della-porta-lip-suisse-geneve"
@@ -1634,11 +1566,13 @@
         ],
         "de": [
           "serrurier-experimente-ouverture-de-portes-geneve-lipsuisse-ch-ch"
-        ],
-        "fr": [
-          "serrurier-experimente-ouverture-de-portes-geneve-lipsuisse-ch-ch"
         ]
       },
+      "previousSlugs": [
+        "serrurier-experimente-ouverture-de-portes-geneve-lipsuisse-ch-ch",
+        "interruttore-apertura-della-porta-lip-suisse-geneve",
+        "serrurier-experimente-ouverture-de-portes-lip-suisse-geneve"
+      ],
       "firstSeenAt": "2026-11-19T21:46:09.665Z",
       "salaryMin": 71000,
       "salaryMax": 107500,
@@ -1654,7 +1588,96 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T15:05:18.253Z",
+      "validThrough": "2027-03-18T23:33:44.611Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "lipsuisse-ch-5a7e9f304bfc",
+      "slug": "chiusura-saldante-lip-suisse-geneve-7039685576",
+      "slugByLocale": {
+        "it": "chiusura-saldante-lip-suisse-geneve-7039685576",
+        "en": "welder-lock-lip-suisse-geneve",
+        "de": "schwei-schloss-lip-suisse-geneve",
+        "fr": "serrurier-soudeur-geneve-lipsuisse-ch-ch"
+      },
+      "company": "LIP Suisse",
+      "companyKey": "lipsuisse-ch",
+      "companyDomain": "lipsuisse.ch",
+      "title": "Serrurier soudeur",
+      "titleByLocale": {
+        "it": "Chiusura saldante",
+        "en": "Welder lock",
+        "de": "Schweißschloss",
+        "fr": "Serrurier soudeur"
+      },
+      "description": "Description du poste\nVotre agence LIP SUISSE SA recherche pour l’un de ses clients un serrurier / soudeur pour une mission ponctuelle ayant lieu les 3 et 4 décembre à Genève.\nC’est pour intervenir dans un jardin d’hiver au sein d’un hôtel de prestige.\nPour cela, vous devez être titulaire de la certification à jour :\nCertification de soudure 111 (électrode) EN1090\nPosition de soudage PD + PF (plafond + montant)\nVous justifiez d’une solide expérience et maîtrisez parfaitement ce procédé de soudure.\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire",
+      "descriptionByLocale": {
+        "it": "Descrizione del post\nLa vostra agenzia LIP SUISSE SA sta cercando un fabbro/welder per una missione una volta a Ginevra il 3 e 4 dicembre.\nSi tratta di intervenire in un giardino invernale in un hotel prestigioso.\nPer farlo, è necessario tenere la certificazione corrente:\nCertificazione di saldatura 111 (elettrodo) EN1090\nPD + PF posizione di saldatura (ceiling + altezza)\nSi giustifica una solida esperienza e padroneggiare questo processo di saldatura perfettamente.\n- Interruttore/apertura porta\n- @ LIP Svizzera\n- Ginevra\nTemporaneo",
+        "en": "Description of post\nYour LIP SUISSE SA agency is looking for a locksmith/welder for a one-time mission to Geneva on 3 and 4 December.\nThis is to intervene in a winter garden in a prestigious hotel.\nTo do so, you must hold the current certification:\nCertification of welding 111 (electrode) EN1090\nPD + PF welding position (ceiling + height)\nYou justify a solid experience and master this welding process perfectly.\n- Experienced Locker / Door Opening\n- @ LIP Switzerland\n- Geneva\nTemporary",
+        "de": "Beschreibung der Post\nIhre Agentur LIP SUISSE SA sucht einen Schlosser / Schweißer für eine einmalige Mission nach Genf am 3. und 4. Dezember.\nDies ist ein Eingriff in einen Wintergarten in einem renommierten Hotel.\nDazu müssen Sie die aktuelle Zertifizierung besitzen:\nSchweißzertifizierung 111 (Elektrode) EN1090\nPD + PF Schweißposition (Decke + Höhe)\nSie rechtfertigen eine solide Erfahrung und beherrschen diesen Schweißprozess perfekt.\n- Erfahrenes Schließfach / Türöffnung\n- @ LIP Schweiz\n- Genf\nVorübergehend",
+        "fr": "Description du poste\nVotre agence LIP SUISSE SA recherche pour l’un de ses clients un serrurier / soudeur pour une mission ponctuelle ayant lieu les 3 et 4 décembre à Genève.\nC’est pour intervenir dans un jardin d’hiver au sein d’un hôtel de prestige.\nPour cela, vous devez être titulaire de la certification à jour :\nCertification de soudure 111 (électrode) EN1090\nPosition de soudage PD + PF (plafond + montant)\nVous justifiez d’une solide expérience et maîtrisez parfaitement ce procédé de soudure.\n- Technicien de maintenance industrielle / électromécanique\n- @ LIP Suisse\n- Genève\nTemporaire"
+      },
+      "location": "Genève",
+      "canton": "GE",
+      "url": "https://www.lipsuisse.ch/offres-emploi/serrurier-soudeur-2",
+      "source": "LIP Suisse Dedicated Parser",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-23T23:33:44.611Z",
+      "addressLocality": "Genève",
+      "addressRegion": "GE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1201",
+      "streetAddress": "Genève",
+      "category": "engineering",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-18",
+      "postedDate": "2026-12-18",
+      "postingDateSource": "reported",
+      "applyUrl": "https://www.lipsuisse.ch/offres-emploi/serrurier-soudeur-2",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugsByLocale": {
+        "fr": [
+          "serrurier-soudeur-lip-suisse-geneve"
+        ],
+        "it": [
+          "serrurier-soudeur-geneve-lipsuisse-ch-ch",
+          "chiusura-saldante-lip-suisse-geneve"
+        ],
+        "en": [
+          "serrurier-soudeur-geneve-lipsuisse-ch-ch"
+        ],
+        "de": [
+          "serrurier-soudeur-geneve-lipsuisse-ch-ch"
+        ]
+      },
+      "previousSlugs": [
+        "serrurier-soudeur-geneve-lipsuisse-ch-ch",
+        "chiusura-saldante-lip-suisse-geneve",
+        "serrurier-soudeur-lip-suisse-geneve"
+      ],
+      "firstSeenAt": "2026-11-24T09:45:17.671Z",
+      "salaryMin": 71000,
+      "salaryMax": 107500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 71000,
+          "maxValue": 107500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-18T23:33:44.611Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1688,7 +1711,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/assistant-de-direction-batiment-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T15:05:18.252Z",
+      "crawledAt": "2026-12-23T23:33:44.610Z",
       "addressLocality": "Lausanne",
       "addressRegion": "VD",
       "addressCountry": "CH",
@@ -1743,7 +1766,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T15:05:18.252Z",
+      "validThrough": "2027-03-18T23:33:44.610Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1753,7 +1776,7 @@
         "it": "progettista-progetto-manager-nella-costruzione-di-metalli-lip-suisse-geneve-aab22e42ff",
         "en": "drafter-project-manager-in-metal-construction-lip-suisse-geneve",
         "de": "zeichner-projektleiter-im-metallbau-lip-suisse-geneve",
-        "fr": "dessinateur-chef-de-projet-en-construction-metallique-lip-suisse-geneve"
+        "fr": "dessinateur-chef-de-projet-en-construction-metallique-geneve-lipsuisse-ch-ch"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -1777,7 +1800,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/dessinateur-chef-de-projet-en-construction-metallique",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T15:05:18.250Z",
+      "crawledAt": "2026-12-23T23:33:44.609Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1797,11 +1820,10 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/dessinateur-chef-de-projet-en-construction-metallique",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "dessinateur-chef-de-projet-en-construction-metallique-geneve-lipsuisse-ch-ch",
-        "progettista-progetto-manager-nella-costruzione-di-metalli-lip-suisse-geneve"
-      ],
       "previousSlugsByLocale": {
+        "fr": [
+          "dessinateur-chef-de-projet-en-construction-metallique-lip-suisse-geneve"
+        ],
         "it": [
           "dessinateur-chef-de-projet-en-construction-metallique-geneve-lipsuisse-ch-ch",
           "progettista-progetto-manager-nella-costruzione-di-metalli-lip-suisse-geneve"
@@ -1811,11 +1833,13 @@
         ],
         "de": [
           "dessinateur-chef-de-projet-en-construction-metallique-geneve-lipsuisse-ch-ch"
-        ],
-        "fr": [
-          "dessinateur-chef-de-projet-en-construction-metallique-geneve-lipsuisse-ch-ch"
         ]
       },
+      "previousSlugs": [
+        "dessinateur-chef-de-projet-en-construction-metallique-geneve-lipsuisse-ch-ch",
+        "progettista-progetto-manager-nella-costruzione-di-metalli-lip-suisse-geneve",
+        "dessinateur-chef-de-projet-en-construction-metallique-lip-suisse-geneve"
+      ],
       "firstSeenAt": "2026-11-14T16:44:54.936Z",
       "salaryMin": 97500,
       "salaryMax": 148000,
@@ -1831,7 +1855,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T15:05:18.250Z",
+      "validThrough": "2027-03-18T23:33:44.609Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1865,7 +1889,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/chef-de-projet-cvc-h-f-2",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T15:05:18.249Z",
+      "crawledAt": "2026-12-23T23:33:44.608Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1918,7 +1942,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T15:05:18.249Z",
+      "validThrough": "2027-03-18T23:33:44.608Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1928,7 +1952,7 @@
         "it": "tecnico-di-manutenzione-industriale-elettromeccanico-lip-suisse-geneve",
         "en": "industrial-electromechanical-maintenance-technician-lip-suisse-geneve",
         "de": "techniker-fur-industrielle-elektromechanische-instandhaltung-lip-suisse-geneve",
-        "fr": "technicien-de-maintenance-industrielle-electromecanique-lip-suisse-geneve"
+        "fr": "technicien-de-maintenance-industrielle-electromecanique-geneve-lipsuisse-ch-ch"
       },
       "company": "LIP Suisse",
       "companyKey": "lipsuisse-ch",
@@ -1952,7 +1976,7 @@
       "url": "https://www.lipsuisse.ch/offres-emploi/technicien-de-maintenance-industrielle-electromecanique",
       "source": "LIP Suisse Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T15:05:18.246Z",
+      "crawledAt": "2026-12-23T23:33:44.606Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "addressCountry": "CH",
@@ -1972,11 +1996,10 @@
       "applyUrl": "https://www.lipsuisse.ch/offres-emploi/technicien-de-maintenance-industrielle-electromecanique",
       "requirements": [],
       "requirementsByLocale": {},
-      "previousSlugs": [
-        "technicien-de-maintenance-industrielle-electromecanique-lip-suisse-geneve",
-        "technicien-de-maintenance-industrielle-electromecanique-geneve-lipsuisse-ch-ch"
-      ],
       "previousSlugsByLocale": {
+        "fr": [
+          "technicien-de-maintenance-industrielle-electromecanique-lip-suisse-geneve"
+        ],
         "it": [
           "technicien-de-maintenance-industrielle-electromecanique-geneve-lipsuisse-ch-ch",
           "technicien-de-maintenance-industrielle-electromecanique-lip-suisse-geneve"
@@ -1988,11 +2011,12 @@
         "de": [
           "technicien-de-maintenance-industrielle-electromecanique-lip-suisse-geneve",
           "technicien-de-maintenance-industrielle-electromecanique-geneve-lipsuisse-ch-ch"
-        ],
-        "fr": [
-          "technicien-de-maintenance-industrielle-electromecanique-geneve-lipsuisse-ch-ch"
         ]
       },
+      "previousSlugs": [
+        "technicien-de-maintenance-industrielle-electromecanique-lip-suisse-geneve",
+        "technicien-de-maintenance-industrielle-electromecanique-geneve-lipsuisse-ch-ch"
+      ],
       "firstSeenAt": "2026-12-22T11:31:44.273Z",
       "salaryMin": 71000,
       "salaryMax": 107500,
@@ -2008,7 +2032,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T15:05:18.246Z",
+      "validThrough": "2027-03-22T23:33:44.606Z",
       "validThroughSource": "last-observed-window"
     }
   ]

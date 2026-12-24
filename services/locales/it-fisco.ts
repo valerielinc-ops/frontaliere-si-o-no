@@ -74,7 +74,7 @@ const translations: Record<string, string> = {
  'pension.methodology.description': 'Calcolo basato sui parametri ufficiali AVS/AI (fonte: UFAS/BSV), tasso di conversione LPP minimo del 6.8% (fonte: LPP Art. 14), e contributi INPS secondo le tabelle vigenti. Le proiezioni utilizzano rendimenti storici dei fondi pensione svizzeri (fonte: Swisscanto, indice LPP 2024).',
  
  // Common
- 'calendar.title': 'Calendario Scadenze Fiscali {year}',
+ 'calendar.title': 'Calendario Scadenze Fiscali 2026 e 2027',
  'calendar.subtitle': 'Date chiave per frontalieri: 730, Redditi, IRPEF, imposta alla fonte e cassa malati',
  'calendar.tabFiscal': 'Scadenze Fiscali',
  'calendar.tabHolidays': 'Festività Ticino',
@@ -317,7 +317,7 @@ const translations: Record<string, string> = {
  'taxReturn.overview.title': 'Chi deve dichiarare',
  'taxReturn.overview.intro': 'Dipende da che frontaliere sei. Chi è tassato solo in Svizzera non dichiara quello stipendio in Italia; chi paga le imposte in tutti e due i Paesi sì.',
  'taxReturn.overview.whoMustFile': 'Quale modello usare',
- 'taxReturn.overview.whoMustFile1': 'Modello 730: stipendio per intero nel quadro C con il codice 4, credito per l\'imposta svizzera nel quadro G, rigo G4. La franchigia la toglie chi calcola l\'imposta. Chi sceglie l\'imposta sostitutiva italiana pari al 25% di quella svizzera, possibile solo in alcuni comuni, compila invece il rigo M38.',
+ 'taxReturn.overview.whoMustFile1': 'Modello 730: stipendio per intero nel quadro C con il codice 4, credito per l\'imposta svizzera nel quadro G, rigo G4. La franchigia la toglie chi calcola l\'imposta. Chi sceglie l\'imposta sostitutiva italiana pari al 25% di quella svizzera, possibile solo in alcuni comuni, compila invece il rigo M38. In Ticino chi sceglie questa opzione paga il 100% dell\'imposta alla fonte, non l\'80%: su 100 franchi di imposta ordinaria, 100 in Ticino e 25 in Italia.',
  'taxReturn.overview.whoMustFile2': 'Modello Redditi Persone fisiche: stipendio per intero nel quadro RC con il codice 4, franchigia nel rigo RC5, credito nel quadro CE.',
  'taxReturn.overview.whoMustFile3': 'Lo stipendio in franchi si converte con il cambio del giorno in cui lo hai ricevuto, o del giorno precedente più vicino. Solo se in quei giorni il cambio non è stato fissato si usa la media del mese.',
  'taxReturn.overview.oldAgreement': 'Vecchi frontalieri',
@@ -438,7 +438,7 @@ const translations: Record<string, string> = {
  'swissTaxReturn.quellensteuer.tableCDesc': 'Coniugi con due redditi.',
  'swissTaxReturn.quellensteuer.tableH': 'Tabella H (vecchi) o U (nuovi)',
  'swissTaxReturn.quellensteuer.tableHDesc': 'Persona sola con figli conviventi.',
- 'swissTaxReturn.quellensteuer.tableNote': 'La «N» finale significa senza imposta di culto: un celibe senza figli è A0N se è vecchio frontaliere, R0N se è nuovo. Chi abita fuori dai comuni dell\'elenco o rientra solo a fine settimana non rientra nell\'Accordo: dal 2027 in Ticino usa le tabelle W, X, Y e Z.',
+ 'swissTaxReturn.quellensteuer.tableNote': 'La «N» finale significa senza imposta di culto: un celibe senza figli è A0N se è vecchio frontaliere, R0N se è nuovo. Chi abita fuori dai comuni dell\'elenco o rientra solo a fine settimana non rientra nell\'Accordo: dal 2027 in Ticino usa le tabelle W, X, Y e Z. Le tabelle W, X, Y e Z valgono anche per chi sceglie in Italia l\'imposta sostitutiva del 25%.',
  'swissTaxReturn.quellensteuer.howItWorks': 'Come si calcola',
  'swissTaxReturn.quellensteuer.step1': 'Il datore di lavoro prende il salario lordo del mese.',
  'swissTaxReturn.quellensteuer.step2': 'Legge l\'aliquota nella tabella del Cantone.',
@@ -524,7 +524,7 @@ const translations: Record<string, string> = {
  'swissTaxReturn.faq.q7': 'Che cosa cambia tra vecchio e nuovo frontaliere?',
  'swissTaxReturn.faq.a7': 'Il vecchio frontaliere paga l\'imposta svizzera intera (tabelle A, B, C e H) e niente in Italia su quello stipendio. Il nuovo paga l\'80% (tabelle R, S, T e U) e dichiara lo stipendio anche in Italia.',
  'swissTaxReturn.faq.q8': 'Dal 2027 cambia qualcosa per chi ha figli?',
- 'swissTaxReturn.faq.a8': 'Sì. Dal 1° gennaio 2027 in Ticino la deduzione cantonale per i figli spetta solo a chi risiede fiscalmente in Svizzera. Per un nuovo frontaliere con 65\'000 franchi lordi, assegni familiari compresi, un coniuge senza reddito e due figli l\'imposta passa dallo 0,8% al 3,3%, cioè da 520 a 2\'145 franchi l\'anno. Per i vecchi frontalieri le aliquote restano quasi uguali.',
+ 'swissTaxReturn.faq.a8': 'Sì. Dal 2027 in Ticino i nuovi frontalieri perdono la deduzione cantonale per i figli; i vecchi la mantengono. Per un nuovo frontaliere con 65\'000 franchi lordi, assegni familiari compresi, un coniuge senza reddito e due figli l\'imposta passa dallo 0,8% al 3,3%, cioè da 520 a 2\'145 franchi l\'anno. Per i vecchi frontalieri le aliquote restano quasi uguali.',
 
  // ── NurseryComparator ──
  'capienza.title': 'Simulazione Capienza Fiscale',

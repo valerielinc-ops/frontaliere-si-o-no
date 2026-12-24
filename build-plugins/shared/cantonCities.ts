@@ -1,6 +1,7 @@
 import municipalitiesFile from '../../data/canton-municipalities.json';
 import cantonSlugFile from '../../data/canton-url-slugs.json';
 import { normalizeCitySlug as normalizeCitySlugCore } from './cantonResolvers.mjs';
+import { CITY_EXONYMS } from './cityExonyms';
 
 type CityFile = { cantons: Record<string, { municipalities: string[] }> };
 const data = municipalitiesFile as CityFile;
@@ -106,6 +107,10 @@ export function normalizeCitySlug(city: string): string {
   return normalizeCitySlugCore(city);
 }
 
+/** «Geneva», «Ginevra», «Genf» → `geneve`. */
+const CITY_BY_EXONYM = new Map(Object.entries(CITY_EXONYMS).flatMap(([slug, names]) => (
+  Object.values(names).map((name) => [normalizeCitySlugCore(name), slug] as const))));
+
 const CITY_HUB_LOOKUP = new Map<string, Map<string, { slug: string; display: string }>>();
 
 /**
@@ -138,7 +143,8 @@ export function resolveCantonCityHub(canton: string, location: string): { slug: 
     }
     CITY_HUB_LOOKUP.set(canton, lookup);
   }
-  const whole = lookup.get(rawSlug);
+  // Only as a whole name: «Neuenburg am Rhein» is in Germany.
+  const whole = lookup.get(rawSlug) ?? lookup.get(CITY_BY_EXONYM.get(rawSlug) ?? '');
   // The whole name is a town of another canton: a Bern job in «Biel-Benken» (BL)
   // is not in Biel/Bienne.
   if (whole || getCityCanton(place)) return whole ?? null;

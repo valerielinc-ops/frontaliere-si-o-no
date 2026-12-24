@@ -167,7 +167,7 @@ describe('FAQ della simulazione nuovi frontalieri', () => {
     const text = buildSimulationFaq('it')[3].a;
     expect(text).toMatch(/proposta/);
     expect(text).toMatch(/non legge/);
-    expect(text).toMatch(/tar27ti/);
+    expect(text).toMatch(/tariffa ticinese 2027 .* è pubblicata \(AFC, 10 dicembre 2026\)/);
   });
 
   it.each(['en', 'de', 'fr'] as const)('traduzione %s: stesse domande, nessun doppione, stessi numeri', (locale) => {

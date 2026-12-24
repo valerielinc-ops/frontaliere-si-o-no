@@ -518,7 +518,7 @@ function renderPage(opts: {
   });
 
   // DataDownload — links to the public salary CSV emitted by annualReportPlugin
-  // (docs/SEO-FEATURES.md + annualReportPlugin.ts → /data/jobs-salary-aggregate.csv).
+  // (annualReportPlugin.ts + shared/citableData.ts → /data/jobs-salary-aggregate.csv).
   const datasetLd = inlineScriptJson({
     '@context': 'https://schema.org',
     '@type': 'Dataset',
@@ -529,7 +529,7 @@ function renderPage(opts: {
       : locale === 'de'
       ? 'Tessin Grenzgänger-Löhne — öffentlicher Aggregat'
       : 'Salaires frontaliers Tessin — agrégat public',
-    description: copy.tSalaryFooter,
+    description: copy.salaryDatasetDescription,
     url: canonicalUrl,
     inLanguage: locale,
     license: 'https://creativecommons.org/licenses/by/4.0/',

@@ -1,7 +1,7 @@
 {
   "key": "vicollective-ag",
   "label": "ViCOLLECTIVE AG",
-  "generatedAt": "2026-12-23T10:12:02.568Z",
+  "generatedAt": "2026-12-23T22:02:15.714Z",
   "total": 3,
   "discovered": 3,
   "parsed": 3,
@@ -51,16 +51,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 2,
-  "durationMs": 71627,
-  "avgDurationMs": 71627,
+  "unchangedCount": 3,
+  "durationMs": 6983,
+  "avgDurationMs": 6983,
   "durationHistory": [
-    71627
+    6983
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "vicollective-ag-73e930e39d14",
       "slug": "imbottigliamento-bevande-aiuto-m-f-d-vicollective-ag-eglisau",
@@ -73,7 +75,7 @@
       "url": "https://vicollective.jobs.personio.com/job/2930101",
       "source": "ViCOLLECTIVE AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T10:10:55.083Z",
+      "crawledAt": "2026-12-23T22:02:13.107Z",
       "addressLocality": "Eglisau",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -96,7 +98,7 @@
       "salaryMax": 111500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T10:10:55.083Z",
+      "validThrough": "2027-03-22T22:02:13.107Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -105,10 +107,7 @@
         "translation": 25,
         "completeness": 25
       }
-    }
-  ],
-  "removedJobs": [],
-  "unchangedJobs": [
+    },
     {
       "id": "vicollective-ag-3ca6fa99ff62",
       "slug": "panettiere-a-80-100-vicollective-ag-zurich-zurich",
@@ -121,7 +120,7 @@
       "url": "https://vicollective.jobs.personio.com/job/2923875",
       "source": "ViCOLLECTIVE AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T10:10:55.081Z",
+      "crawledAt": "2026-12-23T22:02:13.106Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -144,7 +143,7 @@
       "salaryMax": 111500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-07T10:10:55.081Z",
+      "validThrough": "2027-03-07T22:02:13.106Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -166,7 +165,7 @@
       "url": "https://vicollective.jobs.personio.com/job/2900296",
       "source": "ViCOLLECTIVE AG Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T10:10:55.078Z",
+      "crawledAt": "2026-12-23T22:02:13.104Z",
       "addressLocality": "Zürich",
       "addressRegion": "ZH",
       "addressCountry": "CH",
@@ -189,7 +188,7 @@
       "salaryMax": 122500,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T10:10:55.078Z",
+      "validThrough": "2027-03-02T22:02:13.104Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -200,5 +199,5 @@
       }
     }
   ],
-  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
+  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
 }

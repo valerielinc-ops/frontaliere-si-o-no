@@ -73,6 +73,26 @@ describe('the town link of a job page', () => {
     expect(resolveJobCityHub(canton, { location })?.slug).toBe(slug);
   });
 
+  it.each([
+    ['GE', 'Geneva', 'geneve'], ['GE', 'Genf', 'geneve'], ['GE', 'Ginevra, Svizzera', 'geneve'], ['LU', 'Lucerne', 'luzern'],
+    ['NE', 'Neuenburg', 'neuchatel'], ['BASILEA', 'Bâle', 'basel'],
+  ])('knows a town by its name in another language: %s, %s', (canton, location, slug) => {
+    expect(resolveJobCityHub(canton, { location })?.slug).toBe(slug);
+  });
+
+  it('takes a name in another language only whole and in its own canton', () => {
+    // Neuenburg am Rhein is in Germany.
+    expect(resolveJobCityHub('NE', { location: 'Neuenburg am Rhein' })).toBeUndefined();
+    expect(resolveJobCityHub('VD', { location: 'Geneva' })).toBeUndefined();
+  });
+
+  it('gives «Biel» without a canton no link: there is one in Bern and one in Valais', () => {
+    const hub = (location: string) => resolveJobCityHub(resolveJobLinkCanton({ location }), { location })?.slug;
+    expect(hub('Biel')).toBeUndefined();
+    expect(hub('Bienne')).toBe('biel-bienne');
+    expect(hub('Biel/Bienne')).toBe('biel-bienne');
+  });
+
   it('does not take a town of another canton for the town its name begins with', () => {
     expect(resolveJobCityHub('BE', { location: 'Biel-Benken' })).toBeUndefined();
     expect(resolveJobCityHub('TI', { location: 'Lugano-Paradiso' })?.slug).toBe('lugano');

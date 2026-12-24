@@ -85,7 +85,7 @@ const enNsFaq: Record<string, string> = {
  'faq.questions.daily.q7': 'Can I register my car in Switzerland with a G Permit?',
  'faq.questions.daily.a7': 'No, with a G Permit you must use a car with Italian plates. For company vehicles with Swiss plates, specific documentation is needed (form 15.20). Private use of a Swiss company car in Italy requires authorization from the Customs Agency.',
  'faq.questions.daily.q8': 'How much does fuel cost in Switzerland compared to Italy?',
- 'faq.questions.daily.a8': 'On average, petrol in Switzerland costs CHF 1.75-1.85/L (≈ €1.80-1.90), in Italy about €1.70-1.80/L. Swiss diesel is more expensive: CHF 1.85-1.95/L vs €1.65-1.75/L in Italy. Many cross-border workers fill up in Italy before the border.',
+ 'faq.questions.daily.a8': 'It depends on the day and the station. On our fuel price page we compare Italian and Swiss stations near the border, with the latest prices available.',
  'faq.questions.family.q1': 'Can cross-border workers\' children attend school in Switzerland?',
  'faq.questions.family.a1': 'Only if residing in Switzerland (Permit B). With Permit G, children attend school in Italy.',
  'faq.questions.family.q2': 'Am I entitled to Swiss family allowances?',

@@ -166,6 +166,57 @@ export function tokenize(value) {
   return out;
 }
 
+// ── Queries that name one page ──────────────────────────────────────────────
+
+/**
+ * «calcola stipendio netto frontaliere» asks for the calculator, but the title and description of that page
+ * say little in three languages («Salary Calculator», «Gehaltsrechner»), and a guide or an article repeating
+ * the query word for word outranks it on BM25. A query made only of these words, naming both a salary and the
+ * act of computing it, puts the page first. One word outside the list (an amount, the thirteenth salary,
+ * unemployment) means the question is narrower, and the ranking is left alone.
+ */
+const wordSet = (words) => new Set(tokenize(words));
+export const INTENT_PAGES = Object.freeze([
+  Object.freeze({
+    url: `${SITE_ORIGIN}/calcola-stipendio/`,
+    languages: Object.freeze({
+      it: Object.freeze({
+        salary: wordSet('stipendio salario retribuzione'),
+        compute: wordSet('calcola calcolare calcolo calcolatore calcolatrice simula simulare simulatore simulazione'),
+        context: wordSet('netto netta lordo frontaliere frontalieri svizzera svizzero ticino mio tuo online gratis 2026 2027'),
+      }),
+      en: Object.freeze({
+        salary: wordSet('salary salaries wage wages pay'),
+        compute: wordSet('calculate calculator calculation simulate simulator'),
+        context: wordSet('net gross take home cross border worker workers frontier commuter switzerland swiss ticino your online free 2026 2027'),
+      }),
+      de: Object.freeze({
+        salary: wordSet('gehalt lohn nettogehalt nettolohn gehaltsrechner lohnrechner nettolohnrechner nettogehaltsrechner'),
+        compute: wordSet('berechnen berechnung rechner gehaltsrechner lohnrechner nettolohnrechner nettogehaltsrechner simulator'),
+        context: wordSet('netto brutto grenzgänger grenzgaenger grenzgängerin schweiz schweizer tessin mein online kostenlos 2026 2027'),
+      }),
+      fr: Object.freeze({
+        salary: wordSet('salaire salaires paie'),
+        compute: wordSet('calculer calcul calculateur calculatrice simuler simulateur simulation'),
+        context: wordSet('net brut frontalier frontaliers frontalière suisse tessin votre mon ligne gratuit 2026 2027'),
+      }),
+    }),
+  }),
+]);
+
+/** The page a query names, with the language it is written in, or null. */
+export function intentPage(query) {
+  const terms = tokenize(query);
+  if (!terms.length) return null;
+  for (const { url, languages } of INTENT_PAGES) {
+    for (const [language, { salary, compute, context }] of Object.entries(languages)) {
+      const known = terms.every((term) => salary.has(term) || compute.has(term) || context.has(term));
+      if (known && terms.some((term) => salary.has(term)) && terms.some((term) => compute.has(term))) return { url, language };
+    }
+  }
+  return null;
+}
+
 // ── Sources ─────────────────────────────────────────────────────────────────
 
 /**
@@ -512,6 +563,19 @@ export function hydrateIndex(data) {
 
 // ── Search ──────────────────────────────────────────────────────────────────
 
+/** The page the query names goes first, in the language asked for, else in the language of the query. */
+function putIntentPageFirst(index, ranked, query, lang) {
+  const intent = intentPage(query);
+  if (!intent) return ranked;
+  const articleIdx = index.articles.findIndex((row) => row[4] === intent.url);
+  if (articleIdx < 0) return ranked;
+  const localeIdx = LOCALES.indexOf(lang || intent.language);
+  const docIdx = index.docs.findIndex((doc) => doc[0] === articleIdx && doc[1] === localeIdx);
+  if (docIdx < 0) return ranked;
+  const score = (ranked[0]?.score ?? 0) + 0.01;
+  return [{ docIdx, score }, ...ranked.filter((hit) => index.docs[hit.docIdx][0] !== articleIdx)];
+}
+
 /**
  * BM25 over title (counted twice) + excerpt, scaled by the share of query
  * terms a document contains, one result per article (its best language).
@@ -546,8 +610,8 @@ export function searchIndex(index, query, { lang = '', limit = DEFAULT_LIMIT } =
     const best = bestByArticle.get(articleIdx);
     if (!best || score > best.score) bestByArticle.set(articleIdx, { docIdx, score });
   }
-  return [...bestByArticle.values()]
-    .sort((a, b) => b.score - a.score || a.docIdx - b.docIdx)
+  const ranked = [...bestByArticle.values()].sort((a, b) => b.score - a.score || a.docIdx - b.docIdx);
+  return putIntentPageFirst(index, ranked, query, lang)
     .slice(0, Math.max(1, Math.min(MAX_LIMIT, limit)))
     .map(({ docIdx, score }) => {
       const [articleIdx, localeIdx, title, excerpt] = index.docs[docIdx];

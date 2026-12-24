@@ -82,38 +82,41 @@
     },
     "slugByLocale": {
       "it": "assistente-amministrativo-a-universitat-zurich-zurich-362d775842",
-      "en": "administrative-assistant-universitat-zurich-zurich",
-      "de": "verwaltungsassistent-in-uzh-zurich",
-      "fr": "assistant-e-administratif-ve-universitat-zurich-zurich"
+      "en": "administrative-assistant-universitat-zurich-zurich-c84484f5",
+      "de": "verwaltungsassistent-in-uzh-zurich-33c39482",
+      "fr": "assistant-e-administratif-ve-universitat-zurich-zurich-4e6cc3ff"
     },
     "sector": "Sanità / Ospedali",
     "expiredAt": "2026-12-23T13:50:28.082Z",
     "previousSlugs": [
-      "verwaltungsassistent-in-uzh-zurich",
       "verwaltungsassistent-in-universitat-zurich-zurich",
       "verwaltungsassistent-in-universitat-zurich-zurich-462ab1ecc7",
       "verwaltungsassistent-in-universitat-zurich-zurich-xzhs20",
-      "assistente-amministrativo-a-universitat-zurich-zurich",
       "verwaltungsassistent-in-uzh-zurich-33c39482",
       "assistente-amministrativo-a-universitat-zurich-zurich-c51a5cd0",
       "administrative-assistant-universitat-zurich-zurich-c84484f5",
-      "assistant-e-administratif-ve-universitat-zurich-zurich-4e6cc3ff"
+      "assistant-e-administratif-ve-universitat-zurich-zurich-4e6cc3ff",
+      "verwaltungsassistent-in-uzh-zurich",
+      "assistente-amministrativo-a-universitat-zurich-zurich",
+      "administrative-assistant-universitat-zurich-zurich",
+      "assistant-e-administratif-ve-universitat-zurich-zurich"
     ],
     "previousSlugsByLocale": {
       "it": [
-        "verwaltungsassistent-in-uzh-zurich",
         "verwaltungsassistent-in-universitat-zurich-zurich",
         "verwaltungsassistent-in-universitat-zurich-zurich-462ab1ecc7",
-        "assistente-amministrativo-a-universitat-zurich-zurich",
         "verwaltungsassistent-in-uzh-zurich-33c39482",
-        "assistente-amministrativo-a-universitat-zurich-zurich-c51a5cd0"
+        "assistente-amministrativo-a-universitat-zurich-zurich-c51a5cd0",
+        "verwaltungsassistent-in-uzh-zurich",
+        "assistente-amministrativo-a-universitat-zurich-zurich"
       ],
       "en": [
         "verwaltungsassistent-in-universitat-zurich-zurich",
         "verwaltungsassistent-in-universitat-zurich-zurich-xzhs20",
         "administrative-assistant-universitat-zurich-zurich-c84484f5",
         "verwaltungsassistent-in-uzh-zurich-33c39482",
-        "assistente-amministrativo-a-universitat-zurich-zurich"
+        "assistente-amministrativo-a-universitat-zurich-zurich",
+        "administrative-assistant-universitat-zurich-zurich"
       ],
       "de": [
         "verwaltungsassistent-in-universitat-zurich-zurich",
@@ -126,7 +129,8 @@
         "verwaltungsassistent-in-universitat-zurich-zurich-xzhs20",
         "assistant-e-administratif-ve-universitat-zurich-zurich-4e6cc3ff",
         "verwaltungsassistent-in-uzh-zurich-33c39482",
-        "assistente-amministrativo-a-universitat-zurich-zurich"
+        "assistente-amministrativo-a-universitat-zurich-zurich",
+        "assistant-e-administratif-ve-universitat-zurich-zurich"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -305,6 +309,8 @@
         "wissenschaftliche-assistenz-uzh-zurich-63bde60e",
         "assistenza-scientifica-universitat-zurich-zurich-1bee9f04",
         "wissenschaftliche-assistenz-universitat-zurich-zurich-f14769e1",
+        "scientific-assistance-universitat-zurich-zurich",
+        "assistance-scientifique-universitat-zurich-zurich",
         "wissenschaftliche-assistenz-uzh-zurich",
         "assistenza-scientifica-universitat-zurich-zurich",
         "wissenschaftliche-assistenz-universitat-zurich-zurich"
@@ -313,6 +319,8 @@
         "wissenschaftliche-assistenz-universitat-zurich-zurich-f14769e1",
         "wissenschaftliche-assistenz-uzh-zurich-63bde60e",
         "assistenza-scientifica-universitat-zurich-zurich",
+        "scientific-assistance-universitat-zurich-zurich-f17773cf",
+        "assistance-scientifique-universitat-zurich-zurich",
         "wissenschaftliche-assistenz-universitat-zurich-zurich",
         "scientific-assistance-universitat-zurich-zurich"
       ],
@@ -320,12 +328,16 @@
         "wissenschaftliche-assistenz-universitat-zurich-zurich-f14769e1",
         "wissenschaftliche-assistenz-uzh-zurich-63bde60e",
         "assistenza-scientifica-universitat-zurich-zurich",
+        "assistance-scientifique-universitat-zurich-zurich-ee1e0465",
+        "scientific-assistance-universitat-zurich-zurich",
         "wissenschaftliche-assistenz-universitat-zurich-zurich",
         "assistance-scientifique-universitat-zurich-zurich"
       ],
       "de": [
         "assistenza-scientifica-universitat-zurich-zurich",
-        "wissenschaftliche-assistenz-universitat-zurich-zurich"
+        "wissenschaftliche-assistenz-universitat-zurich-zurich",
+        "scientific-assistance-universitat-zurich-zurich",
+        "assistance-scientifique-universitat-zurich-zurich"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -5511,8 +5523,6 @@
       "assistenza-scientifica-universitat-zurich-zurich-69f751a1",
       "scientific-assistance-universitat-zurich-zurich-11612699",
       "assistance-scientifique-universitat-zurich-zurich-ddd1a1bc",
-      "scientific-assistance-universitat-zurich-zurich",
-      "assistance-scientifique-universitat-zurich-zurich",
       "wissenschaftliche-assistenz-uzh-zurich"
     ],
     "previousSlugsByLocale": {
@@ -5531,9 +5541,7 @@
         "assistenza-scientifica-universitat-zurich-zurich-d1daad",
         "wissenschaftliche-assistenz-uzh-zurich-9a2f3613",
         "wissenschaftliche-assistenz-universitat-zurich-zurich-bb2b1aad",
-        "assistenza-scientifica-universitat-zurich-zurich-69f751a1",
-        "scientific-assistance-universitat-zurich-zurich",
-        "assistance-scientifique-universitat-zurich-zurich"
+        "assistenza-scientifica-universitat-zurich-zurich-69f751a1"
       ],
       "en": [
         "scientific-assistance-universitat-zurich-zurich-11612699",
@@ -5545,16 +5553,13 @@
         "scientific-assistance-universitat-zurich-zurich-d1daad",
         "wissenschaftliche-assistenz-uzh-zurich",
         "wissenschaftliche-assistenz-universitat-zurich-zurich-bb2b1aad",
-        "assistenza-scientifica-universitat-zurich-zurich-69f751a1",
-        "assistance-scientifique-universitat-zurich-zurich"
+        "assistenza-scientifica-universitat-zurich-zurich-69f751a1"
       ],
       "de": [
         "wissenschaftliche-assistenz-uzh-zurich-4m9ykj",
         "wissenschaftliche-assistenz-uzh-zurich-85ibdk",
         "wissenschaftliche-assistenz-uzh-zurich-ngruom",
-        "assistenza-scientifica-universitat-zurich-zurich-69f751a1",
-        "scientific-assistance-universitat-zurich-zurich",
-        "assistance-scientifique-universitat-zurich-zurich"
+        "assistenza-scientifica-universitat-zurich-zurich-69f751a1"
       ],
       "fr": [
         "assistance-scientifique-universitat-zurich-zurich-ddd1a1bc",
@@ -5566,8 +5571,7 @@
         "assistance-scientifique-universitat-zurich-zurich-d1daad",
         "wissenschaftliche-assistenz-uzh-zurich",
         "wissenschaftliche-assistenz-universitat-zurich-zurich-bb2b1aad",
-        "assistenza-scientifica-universitat-zurich-zurich-69f751a1",
-        "scientific-assistance-universitat-zurich-zurich"
+        "assistenza-scientifica-universitat-zurich-zurich-69f751a1"
       ]
     },
     "previousSlugCantonByLocale": {
@@ -5587,7 +5591,9 @@
         "wissenschaftliche-assistenz-uzh-zurich-4m9ykj": "ZH",
         "wissenschaftliche-assistenz-universitat-zurich-zurich-bb2b1aad": "ZH",
         "wissenschaftliche-assistenz-uzh-zurich-9a2f3613": "ZH",
-        "assistenza-scientifica-universitat-zurich-zurich-69f751a1": "ZH"
+        "assistenza-scientifica-universitat-zurich-zurich-69f751a1": "ZH",
+        "scientific-assistance-universitat-zurich-zurich-11612699": "ZH",
+        "assistance-scientifique-universitat-zurich-zurich-ddd1a1bc": "ZH"
       },
       "en": {
         "scientific-assistance-universitat-zurich-zurich-6efc07": "ZH",
@@ -5600,7 +5606,8 @@
         "wissenschaftliche-assistenz-universitat-zurich-zurich-mfmk9b": "ZH",
         "wissenschaftliche-assistenz-universitat-zurich-zurich-bb2b1aad": "ZH",
         "scientific-assistance-universitat-zurich-zurich-11612699": "ZH",
-        "assistenza-scientifica-universitat-zurich-zurich-69f751a1": "ZH"
+        "assistenza-scientifica-universitat-zurich-zurich-69f751a1": "ZH",
+        "assistance-scientifique-universitat-zurich-zurich-ddd1a1bc": "ZH"
       },
       "fr": {
         "assistance-scientifique-universitat-zurich-zurich-6efc07": "ZH",
@@ -5613,7 +5620,8 @@
         "wissenschaftliche-assistenz-universitat-zurich-zurich-mfmk9b": "ZH",
         "wissenschaftliche-assistenz-universitat-zurich-zurich-bb2b1aad": "ZH",
         "assistance-scientifique-universitat-zurich-zurich-ddd1a1bc": "ZH",
-        "assistenza-scientifica-universitat-zurich-zurich-69f751a1": "ZH"
+        "assistenza-scientifica-universitat-zurich-zurich-69f751a1": "ZH",
+        "scientific-assistance-universitat-zurich-zurich-11612699": "ZH"
       },
       "de": {
         "wissenschaftliche-assistenz-uzh-zurich-2": "ZH",
@@ -5622,7 +5630,9 @@
         "wissenschaftliche-assistenz-uzh-zurich-ngruom": "ZH",
         "wissenschaftliche-assistenz-uzh-zurich-9a2f3613": "ZH",
         "wissenschaftliche-assistenz-universitat-zurich-zurich-bb2b1aad": "ZH",
-        "assistenza-scientifica-universitat-zurich-zurich-69f751a1": "ZH"
+        "assistenza-scientifica-universitat-zurich-zurich-69f751a1": "ZH",
+        "scientific-assistance-universitat-zurich-zurich-11612699": "ZH",
+        "assistance-scientifique-universitat-zurich-zurich-ddd1a1bc": "ZH"
       }
     },
     "postalCode": "8001",
@@ -12591,7 +12601,8 @@
         "assistenza-universitat-zurich-zurich-c816332f",
         "hilfsassistenz-uzh-zurich-63bee57e",
         "assistenza-universitat-zurich-zurich-5155b2dc",
-        "hilfsassistenz-uzh-zurich-f8f861b0"
+        "hilfsassistenz-uzh-zurich-f8f861b0",
+        "hilfsassistenz-universitat-zurich"
       ],
       "en": [
         "assistance-universitat-zurich-zurich-59b8ce3e",
@@ -12778,7 +12789,8 @@
         "assistance-universitat-zurich-zurich-99a52582",
         "hilfsassistenz-uzh-zurich-53952caf",
         "assistance-universitat-zurich-zurich-086d6fd5",
-        "assistance-universitat-zurich-zurich-aca47a3b"
+        "assistance-universitat-zurich-zurich-aca47a3b",
+        "hilfsassistenz-universitat-zurich"
       ],
       "de": [
         "hilfsassistenz-uzh-zurich-4ji9rt",
@@ -12835,7 +12847,8 @@
         "hilfsassistenz-uzh-zurich-3d251ba0",
         "hilfsassistenz-uzh-zurich-53952caf",
         "hilfsassistenz-uzh-zurich-0f861291",
-        "hilfsassistenz-uzh-zurich-f8f861b0"
+        "hilfsassistenz-uzh-zurich-f8f861b0",
+        "hilfsassistenz-universitat-zurich"
       ],
       "fr": [
         "concours-universitat-zurich-zurich-7c3a958a",
@@ -13022,7 +13035,8 @@
         "concours-universitat-zurich-zurich-32e293a3",
         "hilfsassistenz-uzh-zurich-53952caf",
         "concours-universitat-zurich-zurich-61799006",
-        "concours-universitat-zurich-zurich-388320c3"
+        "concours-universitat-zurich-zurich-388320c3",
+        "hilfsassistenz-universitat-zurich"
       ]
     },
     "postalCode": "8001",
@@ -26603,5 +26617,107 @@
     "salaryMax": 111500,
     "salaryCurrency": "CHF",
     "salaryPeriod": "YEAR"
+  },
+  {
+    "id": "uzh-55cb90eb9153",
+    "slug": "neuropsycholog-in-universitat-zurich-zurich",
+    "title": "Neuropsycholog:in",
+    "titleByLocale": {
+      "it": "Neuropsicologo:",
+      "en": "Neuropsychologist:",
+      "de": "Neuropsycholog:in",
+      "fr": "Neuropsychologue:"
+    },
+    "company": "Universität Zürich",
+    "companyKey": "uzh",
+    "location": "Zürich",
+    "canton": "ZH",
+    "addressLocality": "Zürich",
+    "descriptionByLocale": {
+      "it": "Come la più grande università in Svizzera, l'Università di Zurigo offre un gran numero di posizioni attraenti in varie discipline e campi professionali. Con circa 10.000 dipendenti e attualmente 12 profili professionali per gli studenti, l'università offre un ambiente di lavoro stimolante nella ricerca e nell'istruzione all'avanguardia. Usa il tuo talento e le tue abilità con noi. Scopri di più su UZH come datore di lavoro!\n\nCompiti:\nIntroducono la nostra piattaforma a nuove cliniche e team neuropsicologici per due anni, con la possibilità di estendere e organizzare progetti pilota dall'inizio alla fine – dal contatto iniziale all'implementazione e alla valutazione. Si assume una funzione di collegamento centrale tra gli utenti clinici e il nostro team di software: Capisci le esigenze della neuropsicologia, raccogli feedback dalla pratica e traduci in miglioramenti concreti dei prodotti.\n\nRequisiti\n• Master in Psicologia\n\n• almeno 2 anni di esperienza professionale in neuropsicologia\n\n• Conoscenza approfondita delle prove neuropsicologiche e delle batterie di prova (ad esempio CERAD, MNND, NAB, D-KEFS), le loro norme e interpretazione\n\n• Gioia dello scambio con cliniche e utenti: dentro\n\n• Interessi in Digital Health, AI, Ricerca e Sviluppo Prodotto\n\n• Proprio iniziativa e desiderio di aiutare a plasmare una giovane startup\nUn grande vantaggio:\n• Flair per strumenti digitali e nuove tecnologie\n\n• Esperienza o interesse nelle vendite, marketing o sviluppo commerciale\n\n• Altre competenze linguistiche, in particolare inglese, francese e/o italiano\n\n• Esperienza con sistemi CRM come HubSpot\n\nOffriamo:\nI nostri dipendenti beneficiano di offerte diverse e attraenti. Per saperne di più: https://www.uzh.ch/en/explore/work.html",
+      "en": "As the largest university in Switzerland, the University of Zurich offers a large number of attractive positions in various disciplines and professional fields. With around 10,000 employees and currently 12 professional profiles for learners, the university offers an inspiring working environment in cutting-edge research and education. Use your talent and skills with us. Find out more about UZH as an employer!\n\nTasks:\nThey introduce our platform to new clinics and neuropsychological teams for two years, with the possibility of extension, and organize pilot projects from start to finish – from initial contact to implementation and evaluation. You take on a central bridging function between clinical users and our software team: You understand the needs of neuropsychology, collect feedback from practice and translate into concrete product improvements.\n\nRequirements\n• Master Degree in Psychology\n\n• at least 2 years of professional experience in neuropsychology\n\n• In-depth knowledge of neuropsychological tests and test batteries (e.g. CERAD, MNND, NAB, D-KEFS), their norms and interpretation\n\n• Joy of the exchange with clinics and users: inside\n\n• Interest in Digital Health, AI, Research and Product Development\n\n• Own initiative and desire to help shape a young startup\nA big plus:\n• Flair for digital tools and new technologies\n\n• Experience or interest in sales, marketing or business development\n\n• Further language skills, in particular English, French and/or Italian\n\n• Experience with CRM systems such as HubSpot\n\nWe offer:\nOur employees benefit from diverse and attractive offers. Find out more at: https://www.uzh.ch/en/explore/work.html",
+      "de": "Als grösste Universität der Schweiz bietet die Universität Zürich eine Vielzahl von attraktiven Positionen in verschiedenen Fachbereichen und Berufsfeldern. Mit rund 10'000 Mitarbeitenden und aktuell 12 Berufsprofilen für Lernende bietet die Universität ein inspirierendes Arbeitsumfeld in der Spitzenforschung und Bildung. Setzen Sie Ihr Talent und Ihre Fähigkeiten bei uns ein. Erfahren Sie mehr über die UZH als Arbeitgeberin!\n\nAufgaben:\nSie stellen für zwei Jahre, mit der Möglichkeit auf Verlängerung, unsere Plattform neuen Kliniken und neuropsychologischen Teams vor und organisieren Pilotprojekte von Anfang bis Ende – von der ersten Kontaktaufnahme über die Implementierung bis zur Evaluation. Dabei übernehmen Sie eine zentrale Brückenfunktion zwischen klinischen Anwender:innen und unserem Softwareteam: Sie verstehen die Bedürfnisse der Neuropsychologie, sammeln Feedback aus der Praxis und übersetzen in konkrete Produktverbesserungen.\n\nAnforderungen:\n• Masterabschluss in Psychologie\n\n• mindestens 2 Jahre Berufserfahrung in der Neuropsychologie\n\n• fundierte Kenntnisse neuropsychologischer Tests und Testbatterien (z. B. CERAD, MNND, NAB, D-KEFS), ihrer Normen und Interpretation\n\n• Freude am Austausch mit Kliniken und Anwender:innen\n\n• Interesse an Digital Health, KI, Forschung und Produktentwicklung\n\n• Eigeninitiative und Lust, ein junges Startup mitzugestalten\nEin grosses Plus:\n• Flair für digitale Tools und neue Technologien\n\n• Erfahrung oder Interesse an Sales, Marketing oder Business Development\n\n• Weitere Sprachkenntnisse, insbesondere Englisch, Französisch und/oder Italienisch\n\n• Erfahrung mit CRM-Systemen wie HubSpot\n\nWir bieten:\nUnsere Mitarbeitenden profitieren von vielfältigen und attraktiven Angeboten. Erfahre mehr unter: https://www.uzh.ch/de/explore/work.html.",
+      "fr": "En tant que plus grande université de Suisse, l'Université de Zurich offre un grand nombre de postes attrayants dans différentes disciplines et domaines professionnels. Avec environ 10 000 employés et actuellement 12 profils professionnels pour les apprenants, l'université offre un environnement de travail inspirant dans la recherche et l'éducation de pointe. Utilisez votre talent et vos compétences avec nous. En savoir plus sur UZH en tant qu'employeur!\n\nTâches :\nIls présentent notre plateforme à de nouvelles cliniques et équipes neuropsychologiques pendant deux ans, avec possibilité d'extension, et organisent des projets pilotes du début à la fin – du contact initial à la mise en œuvre et l'évaluation. Vous assumez une fonction de pont central entre les utilisateurs cliniques et notre équipe logicielle : Vous comprenez les besoins de la neuropsychologie, recueillez les commentaires de la pratique et traduisez en améliorations concrètes des produits.\n\nExigences\n• Maîtrise en psychologie\n\n• au moins 2 ans d'expérience professionnelle en neuropsychologie\n\n• Connaissance approfondie des tests neuropsychologiques et des batteries d'essai (par exemple CERAD, MNND, NAB, D-KEFS), de leurs normes et de leur interprétation\n\n• Joy de l'échange avec les cliniques et les utilisateurs: à l'intérieur\n\n• Intérêt pour la santé numérique, l'IA, la recherche et le développement de produits\n\n• Son initiative et son désir d'aider à former une jeune start-up\nUn grand plus:\n• Flair pour outils numériques et nouvelles technologies\n\n• Expérience ou intérêt pour les ventes, la commercialisation ou le développement des entreprises\n\n• Autres compétences linguistiques, en particulier l'anglais, le français et/ou l'italien\n\n• Expérience avec les systèmes CRM tels que HubSpot\n\nNous offrons:\nNos employés bénéficient d'offres variées et attrayantes. Pour en savoir plus: https://www.uzh.ch/fr/explore/work.html"
+    },
+    "slugByLocale": {
+      "de": "neuropsycholog-in-universitat-zurich-zurich"
+    },
+    "sector": "Sanità / Ospedali",
+    "expiredAt": "2026-09-09T23:02:46.068Z",
+    "postalCode": "8050",
+    "streetAddress": "Binzmühlestrasse 14",
+    "salaryMin": 91500,
+    "salaryMax": 128000,
+    "salaryCurrency": "CHF",
+    "sourceIdentity": "url:https://jobs.uzh.ch/offene-stellen/neuropsycholog-in/52ee680b-3c45-4c9e-8f9a-e7633cfc532d",
+    "firstSeenAt": "2026-08-24T21:29:38.142Z"
+  },
+  {
+    "id": "uzh-bfbd489184cd",
+    "slug": "training-position-in-veterinary-pathology-universitat-zurich-institut-fur-veterinarpathologie",
+    "title": "Training Position in Veterinary Pathology",
+    "titleByLocale": {
+      "it": "Posizione di formazione in Patologia Veterinaria",
+      "en": "Training Position in Veterinary Pathology",
+      "de": "Ausbildungsposition in der Veterinärpathologie",
+      "fr": "Poste de formation en pathologie vétérinaire"
+    },
+    "company": "Universität Zürich",
+    "companyKey": "uzh",
+    "location": "Institut für Veterinärpathologie",
+    "canton": "ZH",
+    "addressLocality": "Institut für Veterinärpathologie",
+    "descriptionByLocale": {
+      "it": "L'Università di Zurigo, la più grande università della Svizzera, offre una gamma di posizioni interessanti in diverse aree tematiche e campi professionali. Con circa 10.000 dipendenti e attualmente 12 flussi di apprendistato professionale, l'Università offre un ambiente di lavoro stimolante sulla ricerca all'avanguardia e un'istruzione di alto livello. Metti il ​​tuo talento e le tue competenze a lavorare con noi. Scopri di più su UZH come datore di lavoro! Aufgaben:\n• Contributo al servizio diagnostico post mortem dell'Istituto\n• Contributo al servizio diagnostico di biopsia e citologia dell'Istituto\n• Contributo a progetti di ricerca collaborativa e all'insegnamento universitario Anforderungen:\n• Diploma veterinario riconosciuto dall'UE\n• Almeno 12 mesi di lavoro veterinario post-laurea (ad es. nella pratica o lavorando per un dottorato)\n• Interesse per la patologia e per la formazione post-laurea in questa disciplina; l'esperienza di base nel settore costituisce un vantaggio\n• Pubblicazioni scientifiche ottimali, ad es. nell'ambito di una tesi completata (Dr. med. vet., PhD)\n• Ottime conoscenze della lingua inglese e tedesca (parlata e scritta) Offriamo\n• Formazione su tutti gli aspetti della patologia diagnostica veterinaria, compresa la patologia forense e la documentazione fotografica digitale\n• Lavoro in un ampio team diagnostico e con un'ampia gamma di specie\n• Qualifica per l'esame di certificazione del Collegio Europeo dei Patologi Veterinari\n• Salario secondo i requisiti cantonali Wir bieten: I nostri dipendenti beneficiano di una vasta gamma di offerte interessanti. Di più",
+      "en": "The University of Zurich, Switzerland's largest university, offers a range of attractive positions in various subject areas and professional fields. With around 10,000 employees and currently 12 professional apprenticeship streams the University offers an inspiring working environment on cutting-edge research and top-class education. Put your talent and skills to work with us. Find out more about UZH as an employer!\n\nAufgaben:\n• Contribution to the Institute's post mortem diagnostic service\n\n• Contribution to the Institute's biopsy and cytology diagnostic service\n\n• Contribution to collaborative research projects and undergraduate teaching\n\nAnforderungen:\n• EU-recognised veterinary degree\n\n• At least 12 months postgraduate veterinary work (eg. in practice or by working towards a doctoral degree)\n\n• Interest in pathology and in postgraduate training in this discipline; basic experience in the field is an advantage\n\n• Optimally scientific publication(s), eg. as part of a completed dissertation (Dr. med. vet., PhD)\n\n• Very good English and German skills (spoken and written)\nWe offer\n• Training in all aspects of diagnostic veterinary pathology, including forensic pathology and digital photodocumentation\n\n• Work in a large diagnostic team and with a broad range of species\n\n• Qualification for the certifying examination of the European College of Veterinary Pathologists\n\n• Salary according to the cantonal requirements\n\nWir bieten:\nOur employees benefit from a wide range of attractive offers. More",
+      "de": "Die Universität Zürich, die größte Universität der Schweiz, bietet eine Reihe attraktiver Stellen in verschiedenen Fachgebieten und Berufsfeldern. Mit rund 10.000 Mitarbeitern und derzeit 12 Berufsausbildungsgängen bietet die Universität ein inspirierendes Arbeitsumfeld mit Spitzenforschung und erstklassiger Ausbildung. Setzen Sie Ihr Talent und Ihre Fähigkeiten bei uns ein. Erfahren Sie mehr über die UZH als Arbeitgeberin! Aufgaben:\n• Mitarbeit am Post-Mortem-Diagnostikdienst des Instituts\n• Mitarbeit im Biopsie- und Zytologiediagnostikdienst des Instituts\n• Mitarbeit an Verbundforschungsprojekten und Bachelor-Lehre Anforderungen:\n• EU-anerkannter Veterinärabschluss\n• Mindestens 12 Monate postgraduale Veterinärarbeit (z. B. in der Praxis oder durch Anstreben eines Doktorgrades)\n• Interesse an Pathologie und an einer postgradualen Ausbildung in dieser Disziplin; Grundkenntnisse auf dem Gebiet sind von Vorteil.\n• Optimalerweise wissenschaftliche Veröffentlichung(en), z. im Rahmen einer abgeschlossenen Dissertation (Dr. med. vet., PhD)\n• Sehr gute Englisch- und Deutschkenntnisse (mündlich und schriftlich) Wir bieten\n• Ausbildung in allen Aspekten der diagnostischen Veterinärpathologie, einschließlich forensischer Pathologie und digitaler Fotodokumentation\n• Arbeit in einem großen Diagnostikteam und mit einem breiten Spektrum an Tierarten\n• Qualifikation für die Zertifizierungsprüfung des European College of Veterinary Pathologists\n• Gehalt entsprechend den kantonalen Anforderungen Wir bieten: Unsere Mitarbeiter profitieren von einem breiten Spektrum Auswahl an attraktiven Angeboten. Mehr",
+      "fr": "L'Université de Zurich, la plus grande université de Suisse, propose une gamme de postes attractifs dans diverses disciplines et domaines professionnels. Avec environ 10 000 employés et actuellement 12 filières d'apprentissage professionnel, l'université offre un environnement de travail inspirant en matière de recherche de pointe et d'enseignement de haut niveau. Mettez votre talent et vos compétences à notre service. Apprenez-en davantage sur l’UZH en tant qu’employeur ! Aufgaben :\n• Contribution au service de diagnostic post mortem de l'Institut\n• Contribution au service de diagnostic de biopsie et de cytologie de l'Institut\n• Contribution à des projets de recherche collaboratifs et à l'enseignement de premier cycle Anforderungen :\n• Diplôme vétérinaire reconnu par l'UE\n• Au moins 12 mois de travail vétérinaire postuniversitaire (par exemple en pratique ou en vue d'un doctorat)\n• Intérêt pour la pathologie et pour la formation postuniversitaire dans cette discipline ; une expérience de base dans le domaine est un avantage.\n• Publication(s) scientifique(s) optimale(s), par ex. dans le cadre d'un mémoire complété (Dr. med. vet., PhD)\n• Très bonnes compétences en anglais et en allemand (parlé et écrit) Nous proposons\n• Une formation dans tous les aspects de la pathologie vétérinaire diagnostique, y compris la médecine légale et la photodocumentation numérique\n• Travail dans une grande équipe de diagnostic et avec un large éventail d'espèces\n• Qualification pour l'examen certifiant du Collège européen des pathologistes vétérinaires\n• Salaire selon les exigences cantonales Wir bieten: Nos collaborateurs bénéficient d'un large éventail d'offres attractives. Plus"
+    },
+    "slugByLocale": {
+      "en": "training-position-in-veterinary-pathology-universitat-zurich-institut-fur-veterinarpathologie"
+    },
+    "sector": "Sanità / Ospedali",
+    "expiredAt": "2026-07-13T21:56:57.988Z",
+    "postalCode": "8057",
+    "streetAddress": "Winterthurerstrasse 268",
+    "salaryMin": 73500,
+    "salaryMax": 111500,
+    "salaryCurrency": "CHF",
+    "sourceIdentity": "url:https://jobs.uzh.ch/job-vacancies/training-position-in-veterinary-pathology/e3875a1b-6628-44d5-bdb3-00f37c5259a2",
+    "firstSeenAt": "2026-06-23T12:36:12.784Z"
+  },
+  {
+    "id": "uzh-8f3d7f215ed7",
+    "slug": "assistierendenstelle-kleintiermedizin-2-jahre-universitat-zurich-winterthurerstrasse-260",
+    "title": "Assistierendenstelle Kleintiermedizin (2 Jahre)",
+    "titleByLocale": {
+      "it": "Centro di assistenza per la piccola medicina animale (2 anni)",
+      "en": "Assisting Centre for Small Animal Medicine (2 years)",
+      "de": "Assistierendenstelle Kleintiermedizin (2 Jahre)",
+      "fr": "Centre d'assistance en médecine des petits animaux (2 ans)"
+    },
+    "company": "Universität Zürich",
+    "companyKey": "uzh",
+    "location": "Winterthurerstrasse 260",
+    "canton": "ZH",
+    "addressLocality": "Winterthurerstrasse 260",
+    "descriptionByLocale": {
+      "it": "Essendo la più grande università della Svizzera, l'Università di Zurigo offre una varietà di posizioni interessanti in vari dipartimenti e campi professionali. Con circa 10.000 dipendenti e attualmente 12 profili professionali per studenti, l'università offre un ambiente di lavoro stimolante nella ricerca e nell'istruzione all'avanguardia. Usa il tuo talento e le tue abilità con noi. Scopri di più su UZH come datore di lavoro! Compiti: Ti prendi cura di cani e gatti nella medicina interna generale, nonché nei settori specialistici della gastroenterologia, endocrinologia, nefrologia/urologia e infettiologia. I vari reparti sono guidati ciascuno da medici senior specializzati (Dipl. ACVIM o Dipl. ECVIM-CA). Il lavoro clinico quotidiano si svolge in stretta collaborazione e sotto la supervisione di esperti in un team interno dedicato. Inoltre, sarai attivamente coinvolto nella formazione clinica degli studenti e supporterai la cura dei pazienti ricoverati nei turni del fine settimana.\n• Requisiti:\n• Cerchiamo una personalità motivata con un grande interesse per le problematiche interne della medicina interna dei piccoli animali, un elevato livello di impegno e flessibilità, spirito di squadra e piacere della collaborazione interdisciplinare e un'ottima conoscenza teorica della medicina interna dei piccoli animali. Costituisce titolo preferenziale l'esperienza pratica nel settore dei piccoli animali.\n• Cosa offriamo Lavorare nel nostro team di medicina interna offre un'eccellente opportunità per acquisire esperienza clinica ad alto livello professionale e può fornire una preziosa base per una successiva residenza (ECVIM-CA o ACVIM). Oltre all'ampia formazione clinica, beneficerai di attrezzature diagnostiche e terapeutiche all'avanguardia, supervisione intensiva e tutoraggio individuale, club di riviste regolari, turni e formazione interna, lavoro scientifico come parte di un progetto di ricerca e un ambiente universitario dinamico con una stretta collaborazione interdisciplinare. La posizione offre condizioni interessanti anche al di fuori dell'ambiente professionale: Zurigo è regolarmente una delle città con la più alta qualità di vita a livello internazionale. Nonostante il costo della vita relativamente elevato in Svizzera, la retribuzione è interessante rispetto ad altri paesi e garantisce condizioni di vita complessivamente molto buone.\n• Offriamo: i nostri dipendenti beneficiano di un'ampia gamma di offerte interessanti. Maggiori informazioni su: https://www.uzh.ch/de/explore/work.html.",
+      "en": "As the largest university in Switzerland, the University of Zurich offers a variety of attractive positions in various departments and professional fields. With around 10,000 employees and currently 12 professional profiles for learners, the university offers an inspiring working environment in cutting-edge research and education. Use your talent and skills with us. Find out more about UZH as an employer!\n• Responsibilities: You look after dogs and cats in general internal medicine as well as in the specialist areas of gastroenterology, endocrinology, nephrology/urology and infectiology. The various departments are each led by specialized senior physicians (Dipl. ACVIM or Dipl. ECVIM-CA). The daily clinical work takes place in close cooperation and under expert supervision in a dedicated internal team. In addition, you will be actively involved in the clinical training of students and support the care of inpatients on weekend shifts.\n• Requirements: We are looking for a motivated personality with a great interest in internal issues in small animal medicine, a high level of commitment and flexibility, team spirit and enjoyment of interdisciplinary collaboration and very good theoretical knowledge of internal medicine in small animals. Practical experience in the small animal sector is an advantage.\n• What we offer Working in our internal medicine team offers an excellent opportunity to gain clinical experience at a high professional level and can provide a valuable basis for a later residency (ECVIM-CA or ACVIM). In addition to broad clinical training, you benefit from state-of-the-art diagnostic and therapeutic equipment, intensive supervision and individual mentoring, regular journal clubs, rounds and internal training, scientific work as part of a research project, and a dynamic university environment with close interdisciplinary collaboration. The position also offers attractive conditions outside of the professional environment: Zurich is regularly one of the cities with the highest quality of life internationally. Despite the comparatively high cost of living in Switzerland, the pay is attractive compared to other countries and provides very good living conditions overall.\n• We offer: Our employees benefit from a wide range of attractive offers. Find out more at: https://www.uzh.ch/de/explore/work.html.",
+      "de": "Als grösste Universität der Schweiz bietet die Universität Zürich eine Vielzahl von attraktiven Positionen in verschiedenen Fachbereichen und Berufsfeldern. Mit rund 10'000 Mitarbeitenden und aktuell 12 Berufsprofilen für Lernende bietet die Universität ein inspirierendes Arbeitsumfeld in der Spitzenforschung und Bildung. Setzen Sie Ihr Talent und Ihre Fähigkeiten bei uns ein. Erfahren Sie mehr über die UZH als Arbeitgeberin!\n\nAufgaben:\nSie betreuen Hunde und Katzen in der Allgemeinen Inneren Medizin sowie in den Spezialgebieten Gastroenterologie, Endokrinologie, Nephrologie/Urologie und Infektiologie.\nDie verschiedenen Fachbereiche werden jeweils von spezialisierten Oberärztinnen und Oberärzten (Dipl. ACVIM oder Dipl. ECVIM-CA) geleitet. Die tägliche klinische Tätigkeit erfolgt in enger Zusammenarbeit und unter fachkundiger Supervision in einem engagierten internistischen Team.\nDarüber hinaus wirken Sie aktiv an der klinischen Ausbildung der Studierenden mit und unterstützen die Betreuung stationärer Patienten im Wochenenddienst.\n\nAnforderungen:\nWir suchen eine motivierte Persönlichkeit mit grossem Interesse an internistischen Fragestellungen der Kleintiermedizin, hoher Einsatzbereitschaft und Flexibilität, Teamgeist und Freude an interdisziplinärer Zusammenarbeit und sehr guten theoretischen Kenntnissen in der Inneren Medizin der Kleintiere. Praktische Erfahrung im Kleintierbereich ist von Vorteil.\n\nUnser Angebot\nDie Mitarbeit in unserem internistischen Team bietet eine hervorragende Möglichkeit, klinische Erfahrung auf hohem fachlichem Niveau zu sammeln und kann eine wertvolle Grundlage für eine spätere Residency (ECVIM-CA oder ACVIM) darstellen.\n\nNeben einer breiten klinischen Ausbildung profitieren Sie von modernster diagnostischer und therapeutischer Ausstattung, intensiver Supervision und individuellem Mentoring, regelmässigen Journal Clubs, Rounds und internen Weiterbildungen, wissenschaftlicher Arbeit im Rahmen eines Forschungsprojekts, einem dynamischen universitären Umfeld mit enger interdisziplinärer Zusammenarbeit.\n\nAuch ausserhalb des beruflichen Umfelds bietet die Position attraktive Rahmenbedingungen: Zürich zählt international regelmässig zu den Städten mit der höchsten Lebensqualität. Trotz der vergleichsweisen hohen Lebenshaltungskosten in der Schweiz ist die Entlohnung im internationalen Vergleich attraktiv und ermöglicht insgesamt sehr gute Lebensbedingungen.\n\nWir bieten:\nUnsere Mitarbeitenden profitieren von vielfältigen und attraktiven Angeboten. Erfahre mehr unter: https://www.uzh.ch/de/explore/work.html.",
+      "fr": "En tant que plus grande université de Suisse, l'Université de Zurich propose une variété de postes attractifs dans divers départements et domaines professionnels. Avec environ 10 000 employés et actuellement 12 profils professionnels pour les apprenants, l'université offre un environnement de travail inspirant dans la recherche et l'enseignement de pointe. Utilisez votre talent et vos compétences avec nous. Apprenez-en davantage sur l’UZH en tant qu’employeur ! Responsabilités : Vous vous occupez de chiens et de chats en médecine interne générale ainsi que dans les domaines spécialisés de gastro-entérologie, d'endocrinologie, de néphrologie/urologie et d'infectiologie. Les différents services sont dirigés chacun par des médecins seniors spécialisés (Dipl. ACVIM ou Dipl. ECVIM-CA). Le travail clinique quotidien se déroule en étroite collaboration et sous la supervision d’experts au sein d’une équipe interne dédiée. De plus, vous participerez activement à la formation clinique des étudiants et soutiendrez les soins aux patients hospitalisés sur les quarts de fin de semaine.\n• Exigences : Nous recherchons une personnalité motivée présentant un grand intérêt pour les problématiques internes de la médecine interne des petits animaux, un haut niveau d'engagement et de flexibilité, un esprit d'équipe et un goût de la collaboration interdisciplinaire et de très bonnes connaissances théoriques en médecine interne des petits animaux. Une expérience pratique dans le secteur des petits animaux est un avantage. Ce que nous offrons Travailler au sein de notre équipe de médecine interne offre une excellente opportunité d'acquérir une expérience clinique à un niveau professionnel élevé et peut constituer une base précieuse pour une résidence ultérieure (ECVIM-CA ou ACVIM). En plus d'une large formation clinique, vous bénéficiez d'équipements diagnostiques et thérapeutiques de pointe, d'un encadrement intensif et d'un mentorat individuel, de clubs de lecture réguliers, de tournées et de formations internes, de travaux scientifiques dans le cadre d'un projet de recherche et d'un environnement universitaire dynamique avec une étroite collaboration interdisciplinaire. Le poste offre également des conditions attractives en dehors du monde professionnel : Zurich fait régulièrement partie des villes offrant la meilleure qualité de vie au niveau international. Malgré le coût de la vie relativement élevé en Suisse, le salaire est attractif par rapport à d'autres pays et offre dans l'ensemble de très bonnes conditions de vie.\n• Nous proposons : Nos collaborateurs bénéficient d'une large gamme d'offres attractives. Pour en savoir plus : https://www.uzh.ch/de/explore/work.html."
+    },
+    "slugByLocale": {
+      "de": "assistierendenstelle-kleintiermedizin-2-jahre-universitat-zurich-winterthurerstrasse-260"
+    },
+    "sector": "Sanità / Ospedali",
+    "expiredAt": "2026-07-13T21:56:57.955Z",
+    "postalCode": "8057",
+    "streetAddress": "Winterthurerstrasse 260",
+    "salaryMin": 73500,
+    "salaryMax": 111500,
+    "salaryCurrency": "CHF",
+    "sourceIdentity": "url:https://jobs.uzh.ch/offene-stellen/assistierendenstelle-kleintiermedizin-2-jahre/be217bf8-dd5a-4b9a-8b08-d2df7d26715c",
+    "firstSeenAt": "2026-06-23T12:36:12.729Z"
   }
 ]

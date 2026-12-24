@@ -1108,15 +1108,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "In quale quadro della dichiarazione si indica il credito d'imposta?": {
  en: {
  q: "In which section of the tax return is the tax credit declared?",
- a: "It depends on the form. In the 730 form the credit goes in section G, line G4; in the Redditi Persone fisiche form it goes in section CE. Those who opt for the Italian substitute tax equal to 25% of the Swiss tax, possible only in certain municipalities, fill in line M38 instead."
+ a: "It depends on the form. In the 730 form the credit goes in section G, line G4; in the Redditi Persone fisiche form it goes in section CE. Those who opt for the Italian substitute tax equal to 25% of the Swiss tax, possible only in certain municipalities, fill in line M38 instead. In Ticino, anyone who chooses this option pays 100% of the tax at source, not 80%: for every CHF 100 of ordinary tax, 100 in Ticino and 25 in Italy."
  },
  de: {
  q: "In welchem Abschnitt der Steuererklärung wird die Steuergutschrift angegeben?",
- a: "Das hängt vom Formular ab. Im Formular 730 kommt die Anrechnung in Abschnitt G, Zeile G4; im Formular Redditi Persone fisiche in Abschnitt CE. Wer die italienische Ersatzsteuer in Höhe von 25 % der Schweizer Steuer wählt, was nur in bestimmten Gemeinden möglich ist, füllt stattdessen die Zeile M38 aus."
+ a: "Das hängt vom Formular ab. Im Formular 730 kommt die Anrechnung in Abschnitt G, Zeile G4; im Formular Redditi Persone fisiche in Abschnitt CE. Wer die italienische Ersatzsteuer in Höhe von 25 % der Schweizer Steuer wählt, was nur in bestimmten Gemeinden möglich ist, füllt stattdessen die Zeile M38 aus. Wer diese Option wählt, zahlt im Tessin 100 % der Quellensteuer und nicht 80 %: Auf 100 Franken ordentliche Steuer kommen 100 im Tessin und 25 in Italien."
  },
  fr: {
  q: "Dans quelle section de la déclaration fiscale le crédit d'impôt est-il indiqué ?",
- a: "Cela dépend du formulaire. Dans le formulaire 730, le crédit va dans le cadre G, ligne G4 ; dans le formulaire Redditi Persone fisiche, il va dans le cadre CE. Ceux qui optent pour l'impôt substitutif italien égal à 25 % de l'impôt suisse, possible seulement dans certaines communes, remplissent plutôt la ligne M38."
+ a: "Cela dépend du formulaire. Dans le formulaire 730, le crédit va dans le cadre G, ligne G4 ; dans le formulaire Redditi Persone fisiche, il va dans le cadre CE. Ceux qui optent pour l'impôt substitutif italien égal à 25 % de l'impôt suisse, possible seulement dans certaines communes, remplissent plutôt la ligne M38. Au Tessin, qui choisit cette option paie 100 % de l'impôt à la source, et non 80 % : pour 100 francs d'impôt ordinaire, 100 au Tessin et 25 en Italie."
  }
  },
 
@@ -1316,15 +1316,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Devo dichiarare il reddito svizzero in Italia?": {
  en: {
  q: "Do I have to declare Swiss income in Italy?",
- a: "Yes, all foreign income must be declared in Section RW and in Section RC/RL of the tax return."
+ a: "A new cross-border worker does. In the 730 form you enter the Swiss salary in full in section C with code 4, and the credit for Swiss tax in section G, line G4. In the Redditi Persone fisiche form you use sections RC and CE instead. An old cross-border worker does not declare in Italy a salary that is taxed only in Switzerland, but must declare any other income."
  },
  de: {
  q: "Muss ich Schweizer Einkommen in Italien deklarieren?",
- a: "Ja, alle ausländischen Einkünfte müssen im Abschnitt RW und im Abschnitt RC/RL der Steuererklärung deklariert werden."
+ a: "Neue Grenzgänger ja. Im Formular 730 tragen sie den Schweizer Lohn vollständig in den Abschnitt C mit Code 4 ein und die Anrechnung der Schweizer Steuer in den Abschnitt G, Zeile G4. Im Formular Redditi Persone fisiche verwenden sie stattdessen die Abschnitte RC und CE. Alte Grenzgänger deklarieren einen nur in der Schweiz besteuerten Lohn nicht in Italien, andere Einkünfte aber schon."
  },
  fr: {
  q: "Dois-je déclarer le revenu suisse en Italie ?",
- a: "Oui, tous les revenus étrangers doivent être déclarés dans la section RW et dans la section RC/RL de la déclaration fiscale."
+ a: "Un nouveau frontalier, oui. Dans le formulaire 730, il inscrit le salaire suisse en entier dans le cadre C avec le code 4 et le crédit pour l'impôt suisse dans le cadre G, ligne G4. Dans le formulaire Redditi Persone fisiche, il utilise les cadres RC et CE. Un ancien frontalier ne déclare pas en Italie un salaire imposé uniquement en Suisse, mais il doit déclarer ses autres revenus."
  }
  },
 
@@ -1978,15 +1978,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Come funziona la simulazione tasse per nuovi frontalieri?": {
  en: {
  q: "How does the tax simulation work for new cross-border workers?",
- a: "The simulator calculates net pay from annual gross salary in CHF. It applies Swiss deductions (AVS 5.3%, AC 1.1%, LPP by age), Ticino withholding tax using 2026 tables, and then Italian IRPEF with the €10,000 exemption under the new agreement. The result shows a comparison between Swiss residence (Permit B) and commuting from Italy (Permit G)."
+ a: "The simulator calculates net pay from annual gross salary in CHF. It applies Swiss deductions (AVS 5.3%, AC 1.1%, LPP by age), Ticino withholding tax using the tables in force, and then Italian IRPEF with the €10,000 exemption under the new agreement. The result shows a comparison between Swiss residence (Permit B) and commuting from Italy (Permit G)."
  },
  de: {
  q: "Wie funktioniert die Steuersimulation für neue Grenzgänger?",
- a: "Der Simulator berechnet den Nettolohn ausgehend vom jährlichen Bruttolohn in CHF. Er wendet die Schweizer Abzüge (AHV 5,3 %, ALV 1,1 %, BVG nach Alter), die Tessiner Quellensteuer mit den Tabellen 2026 und dann die italienische IRPEF mit dem Freibetrag von 10.000 € gemäss dem neuen Abkommen an. Das Ergebnis zeigt einen Vergleich zwischen Wohnsitz in der Schweiz (Bewilligung B) und Pendeln aus Italien (Bewilligung G)."
+ a: "Der Simulator berechnet den Nettolohn ausgehend vom jährlichen Bruttolohn in CHF. Er wendet die Schweizer Abzüge (AHV 5,3 %, ALV 1,1 %, BVG nach Alter), die Tessiner Quellensteuer mit den geltenden Tabellen und dann die italienische IRPEF mit dem Freibetrag von 10.000 € gemäss dem neuen Abkommen an. Das Ergebnis zeigt einen Vergleich zwischen Wohnsitz in der Schweiz (Bewilligung B) und Pendeln aus Italien (Bewilligung G)."
  },
  fr: {
  q: "Comment fonctionne la simulation fiscale pour les nouveaux frontaliers ?",
- a: "Le simulateur calcule le salaire net à partir du brut annuel en CHF. Il applique les déductions suisses (AVS 5,3 %, AC 1,1 %, LPP selon l'âge), l'impôt à la source tessinois avec les barèmes 2026, puis l'IRPEF italienne avec la franchise de 10 000 € prévue par le nouvel accord. Le résultat montre une comparaison entre la résidence en Suisse (permis B) et le pendulaire depuis l'Italie (permis G)."
+ a: "Le simulateur calcule le salaire net à partir du brut annuel en CHF. Il applique les déductions suisses (AVS 5,3 %, AC 1,1 %, LPP selon l'âge), l'impôt à la source tessinois avec les barèmes en vigueur, puis l'IRPEF italienne avec la franchise de 10 000 € prévue par le nouvel accord. Le résultat montre une comparaison entre la résidence en Suisse (permis B) et le pendulaire depuis l'Italie (permis G)."
  }
  },
  "Cosa cambia con il nuovo accordo frontalieri 2026?": {
@@ -2552,18 +2552,18 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  a: "Saisissez votre salaire brut annuel en CHF, état civil, nombre d'enfants, commune de résidence et type de frontalier (nouveau ou ancien). Le simulateur calcule automatiquement les cotisations suisses (AVS, LPP, AC), l'impôt à la source tessinois, l'IRPEF italienne avec franchise, et affiche le net mensuel en CHF et EUR."
  }
  },
- "Il calcolatore è aggiornato al 2026?": {
+ "Quale tariffa usa il calcolatore?": {
  en: {
- q: "Is the calculator updated for 2026?",
- a: "Yes, the calculator uses 2026 rates: Ticino withholding tax tables, IRPEF brackets, AVS contributions at 5.3%, LPP by age group, and the real-time CHF/EUR exchange rate. The new tax agreement (€10,000 exemption for new cross-border workers) is fully integrated. In the «Ticino withholding tax estimate» panel you can also select tax year 2027, with the official tariff; the net pay comparison stays on 2026 rates."
+ q: "Which tariff does the calculator use?",
+ a: "Until 31 December 2026 the calculator uses the Ticino 2026 withholding tax tariff; from 1 January 2027 it switches to the 2027 tariff by itself. Contributions (AVS 5.3%, LPP by age group) and IRPEF brackets used are those published for 2026; the CHF/EUR exchange rate is updated frequently. The new tax agreement (€10,000 exemption for new cross-border workers) is fully integrated. In the «Ticino withholding tax estimate» panel you can choose the tax year yourself, 2026 or 2027, with the official tariff."
  },
  de: {
- q: "Ist der Rechner auf dem Stand von 2026?",
- a: "Ja, der Rechner verwendet die Sätze 2026: Tessiner Quellensteuertabellen, IRPEF-Stufen, AHV-Beiträge von 5,3 %, BVG nach Altersgruppe und den Echtzeit-Wechselkurs CHF/EUR. Das neue Steuerabkommen (Freibetrag 10.000 € für neue Grenzgänger) ist vollständig integriert. Im Bereich «Schätzung der Quellensteuer im Tessin» lässt sich auch das Steuerjahr 2027 mit dem offiziellen Tarif auswählen; der Nettovergleich bleibt bei den Tarifen 2026."
+ q: "Welchen Tarif verwendet der Rechner?",
+ a: "Bis zum 31. Dezember 2026 verwendet der Rechner den Tessiner Quellensteuertarif 2026; ab dem 1. Januar 2027 wechselt er von selbst zum Tarif 2027. Beiträge (AHV 5,3 %, BVG nach Altersgruppe) und die verwendeten IRPEF-Stufen sind die für 2026 veröffentlichten; der Wechselkurs CHF/EUR wird häufig aktualisiert. Das neue Steuerabkommen (Freibetrag 10.000 € für neue Grenzgänger) ist vollständig integriert. Im Bereich «Schätzung der Quellensteuer im Tessin» können Sie das Steuerjahr selbst wählen, 2026 oder 2027, mit dem offiziellen Tarif."
  },
  fr: {
- q: "Le calculateur est-il mis à jour pour 2026 ?",
- a: "Oui, le calculateur utilise les taux 2026 : barèmes d'imposition à la source du Tessin, tranches IRPEF, cotisations AVS à 5,3 %, LPP par groupe d'âge et le taux de change CHF/EUR en temps réel. Le nouvel accord fiscal (franchise de 10 000 € pour les nouveaux frontaliers) est pleinement intégré. Dans le panneau «Estimation de l’impôt à la source au Tessin», l'année fiscale 2027 est aussi sélectionnable, avec le barème officiel ; la comparaison du net reste sur les barèmes 2026."
+ q: "Quel barème utilise le calculateur ?",
+ a: "Jusqu'au 31 décembre 2026, le calculateur utilise le barème tessinois 2026 de l'impôt à la source ; dès le 1er janvier 2027, il passe de lui-même à celui de 2027. Les cotisations (AVS 5,3 %, LPP par groupe d'âge) et les tranches IRPEF utilisées sont celles publiées pour 2026 ; le taux de change CHF/EUR est actualisé fréquemment. Le nouvel accord fiscal (franchise de 10 000 € pour les nouveaux frontaliers) est pleinement intégré. Dans le panneau «Estimation de l’impôt à la source au Tessin», vous pouvez choisir vous-même l'année fiscale, 2026 ou 2027, avec le barème officiel."
  }
  },
  "Qual è la differenza tra gli strumenti disponibili?": {
@@ -2627,15 +2627,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "La simulazione What-If è affidabile?": {
  en: {
  q: "Is the What-If simulation reliable?",
- a: "The simulation uses the same tax tables as the main calculator: Ticino withholding tax rates 2026, IRPEF brackets, AVS/LPP/AC contributions. Results are indicative estimates, not professional tax advice."
+ a: "The simulation uses the same tax tables as the main calculator: the Ticino withholding tax rates in force, IRPEF brackets, AVS/LPP/AC contributions. Results are indicative estimates, not professional tax advice."
  },
  de: {
  q: "Ist die What-If-Simulation zuverlässig?",
- a: "Die Simulation verwendet dieselben Steuertabellen wie der Hauptrechner: Tessiner Quellensteuersätze 2026, IRPEF-Stufen, AHV/BVG/ALV-Beiträge. Die Ergebnisse sind orientierende Schätzungen, keine professionelle Steuerberatung."
+ a: "Die Simulation verwendet dieselben Steuertabellen wie der Hauptrechner: geltende Tessiner Quellensteuersätze, IRPEF-Stufen, AHV/BVG/ALV-Beiträge. Die Ergebnisse sind orientierende Schätzungen, keine professionelle Steuerberatung."
  },
  fr: {
  q: "La simulation What-If est-elle fiable ?",
- a: "La simulation utilise les mêmes barèmes fiscaux que le calculateur principal : taux d'imposition à la source du Tessin 2026, tranches IRPEF, cotisations AVS/LPP/AC. Les résultats sont des estimations indicatives, pas un conseil fiscal professionnel."
+ a: "La simulation utilise les mêmes barèmes fiscaux que le calculateur principal : taux d'imposition à la source du Tessin en vigueur, tranches IRPEF, cotisations AVS/LPP/AC. Les résultats sont des estimations indicatives, pas un conseil fiscal professionnel."
  }
  },
 
@@ -2674,15 +2674,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Come si calcola l'imposta alla fonte in Canton Ticino nel 2026?": {
  en: {
  q: "How is the withholding tax calculated in Canton Ticino in 2026?",
- a: "The withholding tax in Ticino is calculated on the gross annual salary with progressive rates: 0% below CHF 18,000, from 4% to 24% for higher incomes, varying by marital status (tables A single, B married single-income, C married dual-income, H single parent) and number of children. Each child reduces the rate by about 1-2 percentage points."
+ a: "The withholding tax in Ticino is calculated on gross salary with progressive rates, varying by marital status (tables A single, B married single-income, C married dual-income, H single parent) and number of children. The rate depends on monthly gross income: in 2026, with no children and table A, it is 3.8% on CHF 3,000 a month, 8.4% on CHF 5,000 and 19.1% on CHF 15,000. Children reduce the tax at source by an amount that varies with salary and table."
  },
  de: {
  q: "Wie wird die Quellensteuer im Kanton Tessin 2026 berechnet?",
- a: "Die Quellensteuer im Tessin wird auf dem Bruttojahresgehalt mit progressiven Sätzen berechnet: 0 % unter CHF 18.000, von 4 % bis 24 % für höhere Einkommen, je nach Familienstand (Tabelle A ledig, B verheiratet Alleinverdiener, C verheiratet Doppelverdiener, H alleinerziehend) und Kinderzahl. Jedes Kind reduziert den Satz um ca. 1-2 Prozentpunkte."
+ a: "Die Quellensteuer im Tessin wird auf dem Bruttolohn mit progressiven Sätzen berechnet, je nach Familienstand (Tabelle A ledig, B verheiratet Alleinverdiener, C verheiratet Doppelverdiener, H alleinerziehend) und Kinderzahl. Der Satz hängt vom monatlichen Bruttolohn ab: 2026 beträgt er ohne Kinder im Tarif A 3,8 % bei 3000 Franken pro Monat, 8,4 % bei 5000 und 19,1 % bei 15'000. Kinder senken die Quellensteuer je nach Lohn und Tarif unterschiedlich stark."
  },
  fr: {
  q: "Comment est calculé l'impôt à la source au Tessin en 2026 ?",
- a: "L'impôt à la source au Tessin est calculé sur le salaire brut annuel avec des taux progressifs : 0 % en dessous de CHF 18 000, de 4 % à 24 % pour les revenus supérieurs, selon la situation familiale (barème A célibataire, B marié revenu unique, C marié double revenu, H parent isolé) et le nombre d'enfants. Chaque enfant réduit le taux d'environ 1 à 2 points."
+ a: "L'impôt à la source au Tessin est calculé sur le salaire brut avec des taux progressifs, selon la situation familiale (barème A célibataire, B marié revenu unique, C marié double revenu, H parent isolé) et le nombre d'enfants. Le taux dépend du revenu mensuel brut : en 2026, sans enfant et avec le barème A, il est de 3,8 % avec 3 000 francs par mois, 8,4 % avec 5 000 et 19,1 % avec 15 000. Les enfants réduisent l'impôt à la source de façon variable selon le salaire et le barème."
  }
  },
 
@@ -2826,15 +2826,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Come calcolo lo stipendio netto come nuovo frontaliere?": {
  en: {
  q: "How do I calculate my net salary as a new cross-border worker?",
- a: "Use the free simulator on frontaliereticino.ch: enter gross salary, marital status, children, type of cross-border worker and residence zone. The tool applies the official Ticino 2026 withholding tariff (R, S, T, U for new cross-border workers), social contributions (AVS, AC, LPP), Italian IRPEF with EUR 10,000 exemption, and tax credit to estimate your net salary."
+ a: "Use the free simulator on frontaliereticino.ch: enter gross salary, marital status, children, type of cross-border worker and residence zone. The tool applies the official Ticino withholding tariff in force (R, S, T, U for new cross-border workers), social contributions (AVS, AC, LPP), Italian IRPEF with EUR 10,000 exemption, and tax credit to estimate your net salary."
  },
  de: {
  q: "Wie berechne ich mein Nettogehalt als neuer Grenzgänger?",
- a: "Nutzen Sie den kostenlosen Simulator auf frontaliereticino.ch: Geben Sie Bruttogehalt, Familienstand, Kinder, Grenzgängertyp und Wohnzone ein. Das Tool wendet den offiziellen Tessiner Quellensteuertarif 2026 (R, S, T, U für neue Grenzgänger), Sozialabgaben (AHV, ALV, BVG), italienische IRPEF mit Freibetrag 10.000 EUR und Steuergutschrift an und schätzt Ihr Nettogehalt."
+ a: "Nutzen Sie den kostenlosen Simulator auf frontaliereticino.ch: Geben Sie Bruttogehalt, Familienstand, Kinder, Grenzgängertyp und Wohnzone ein. Das Tool wendet den geltenden offiziellen Tessiner Quellensteuertarif (R, S, T, U für neue Grenzgänger), Sozialabgaben (AHV, ALV, BVG), italienische IRPEF mit Freibetrag 10.000 EUR und Steuergutschrift an und schätzt Ihr Nettogehalt."
  },
  fr: {
  q: "Comment calculer mon salaire net en tant que nouveau frontalier ?",
- a: "Utilisez le simulateur gratuit sur frontaliereticino.ch : entrez le salaire brut, la situation familiale, les enfants, le type de frontalier et la zone de résidence. L'outil applique le barème officiel du Tessin 2026 (R, S, T, U pour les nouveaux frontaliers), les cotisations sociales (AVS, AC, LPP), l'IRPEF italienne avec franchise de 10 000 EUR et le crédit d'impôt pour estimer votre salaire net."
+ a: "Utilisez le simulateur gratuit sur frontaliereticino.ch : entrez le salaire brut, la situation familiale, les enfants, le type de frontalier et la zone de résidence. L'outil applique le barème officiel du Tessin en vigueur (R, S, T, U pour les nouveaux frontaliers), les cotisations sociales (AVS, AC, LPP), l'IRPEF italienne avec franchise de 10 000 EUR et le crédit d'impôt pour estimer votre salaire net."
  }
  },
 
@@ -2994,15 +2994,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Come si calcola l'imposta alla fonte in Ticino nel 2026?": {
  en: {
  q: "How is the withholding tax calculated in Ticino in 2026?",
- a: "The Ticino withholding tax is applied by the employer using the cantonal schedule: A (single, no children), B (married, single-earner), C (married, dual-earner) and H (single-parent family). The rate depends on monthly gross income and ranges from about 2% (CHF 3,000/month) to 16% (above CHF 15,000/month). Each dependent child reduces the rate by about one percentage point."
+ a: "The Ticino withholding tax is applied by the employer using the cantonal schedule: A (single, no children), B (married, single-earner), C (married, dual-earner) and H (single-parent family). The rate depends on monthly gross income: in 2026, with no children and table A, it is 3.8% on CHF 3,000 a month, 8.4% on CHF 5,000 and 19.1% on CHF 15,000. Children reduce the tax at source by an amount that varies with salary and table."
  },
  de: {
  q: "Wie wird die Quellensteuer im Tessin 2026 berechnet?",
- a: "Die Tessiner Quellensteuer wird vom Arbeitgeber nach dem kantonalen Tarif angewendet: A (ledig, ohne Kinder), B (verheiratet, Einzelverdiener), C (verheiratet, Doppelverdiener) und H (Alleinerziehende). Der Satz haengt vom monatlichen Bruttoeinkommen ab und reicht von ca. 2% (CHF 3'000/Monat) bis 16% (ueber CHF 15'000/Monat). Jedes Kind reduziert den Satz um etwa einen Prozentpunkt."
+ a: "Die Tessiner Quellensteuer wird vom Arbeitgeber nach dem kantonalen Tarif angewendet: A (ledig, ohne Kinder), B (verheiratet, Einzelverdiener), C (verheiratet, Doppelverdiener) und H (Alleinerziehende). Der Satz hängt vom monatlichen Bruttolohn ab: 2026 beträgt er ohne Kinder im Tarif A 3,8 % bei 3000 Franken pro Monat, 8,4 % bei 5000 und 19,1 % bei 15'000. Kinder senken die Quellensteuer je nach Lohn und Tarif unterschiedlich stark."
  },
  fr: {
  q: "Comment l'impot a la source est-il calcule au Tessin en 2026 ?",
- a: "L'impot a la source tessinois est applique par l'employeur selon le bareme cantonal : A (celibataire, sans enfants), B (marie, revenu unique), C (marie, double revenu) et H (famille monoparentale). Le taux depend du revenu mensuel brut et varie d'environ 2% (CHF 3 000/mois) a 16% (au-dela de CHF 15 000/mois). Chaque enfant a charge reduit le taux d'environ un point de pourcentage."
+ a: "L'impot a la source tessinois est applique par l'employeur selon le bareme cantonal : A (celibataire, sans enfants), B (marie, revenu unique), C (marie, double revenu) et H (famille monoparentale). Le taux dépend du revenu mensuel brut : en 2026, sans enfant et avec le barème A, il est de 3,8 % avec 3 000 francs par mois, 8,4 % avec 5 000 et 19,1 % avec 15 000. Les enfants réduisent l'impôt à la source de façon variable selon le salaire et le barème."
  }
  },
 
@@ -3024,15 +3024,15 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "I contributi AVS e LPP sono deducibili in Italia?": {
  en: {
  q: "Are AVS and LPP contributions deductible in Italy?",
- a: "Yes. Mandatory Swiss social security contributions AVS/AI/IPG (5.3%) and LPP (2nd pillar) withheld in Switzerland are deductible from the IRPEF taxable income of new cross-border workers when they file their Italian tax return, effectively lowering the Italian taxable base. Keep the annual Swiss salary certificate (Lohnausweis) for your accountant."
+ a: "Italian Law 83/2023 (art. 5) makes contributions to Swiss sector early-retirement schemes deductible. For AVS and the second pillar, being withheld or deductible in Switzerland is not enough: take your Swiss salary certificate (Lohnausweis) to a tax adviser or CAF and ask how to report them in your return. Payments into pillar 3a are voluntary and are assessed separately."
  },
  de: {
- q: "Sind AHV- und BVG-Beitraege in Italien abzugsfaehig?",
- a: "Ja. Die obligatorischen Schweizer Sozialversicherungsbeitraege AHV/IV/EO (5,3%) und BVG (2. Saeule), die in der Schweiz einbehalten werden, sind vom IRPEF-steuerpflichtigen Einkommen neuer Grenzgaenger in der italienischen Steuererklaerung abzugsfaehig und senken damit die italienische Bemessungsgrundlage. Bewahren Sie den jaehrlichen Schweizer Lohnausweis fuer Ihren Steuerberater auf."
+ q: "Sind AHV- und BVG-Beiträge in Italien abzugsfähig?",
+ a: "Das italienische Gesetz 83/2023 (Art. 5) erlaubt den Abzug der Beiträge an Schweizer Branchenlösungen für die Frühpensionierung. Bei AHV und zweiter Säule genügt es nicht, dass sie in der Schweiz abgezogen werden oder abzugsfähig sind: Zeigen Sie den Lohnausweis Ihrem Steuerberater oder einem CAF und fragen Sie, wie die Beiträge in Ihrer Erklärung anzugeben sind. Einzahlungen in die Säule 3a sind freiwillig und werden separat beurteilt."
  },
  fr: {
- q: "Les cotisations AVS et LPP sont-elles deductibles en Italie ?",
- a: "Oui. Les cotisations suisses obligatoires AVS/AI/APG (5,3%) et LPP (2e pilier) retenues en Suisse sont deductibles du revenu imposable IRPEF des nouveaux frontaliers dans la declaration fiscale italienne, ce qui reduit la base imposable italienne. Conservez le certificat de salaire annuel suisse (Lohnausweis) pour votre comptable."
+ q: "Les cotisations AVS et LPP sont-elles déductibles en Italie ?",
+ a: "La loi italienne 83/2023 (art. 5) rend déductibles les cotisations aux régimes suisses de préretraite de branche. Pour l'AVS et le deuxième pilier, il ne suffit pas qu'elles soient retenues ou déductibles en Suisse : montrez votre certificat de salaire (Lohnausweis) à un conseiller fiscal ou à un CAF et demandez comment les indiquer dans votre déclaration. Les versements au pilier 3a sont volontaires et s'évaluent à part."
  }
  },
 
@@ -3069,30 +3069,30 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  "Il simulatore include la tredicesima e gli assegni familiari?": {
  en: {
  q: "Does the simulator include the 13th month and family allowances?",
- a: "The annual gross salary entered already includes the 13th month (divided by 13 to get the monthly gross). Cantonal family allowances (approximately CHF 200-300 per month per child in Ticino) are not included in the simulation because they are not subject to social deductions and withholding tax: add them to the net computed."
+ a: "The annual gross salary you enter already includes the 13th month (it is divided by 13 to get the monthly gross). Family allowances are not included: in Ticino, in 2026, they are CHF 215 a month per child and CHF 268 for a child in training. No social contributions are due on them, but they count for tax at source."
  },
  de: {
  q: "Beinhaltet der Simulator den 13. Monatslohn und die Familienzulagen?",
- a: "Das eingegebene Bruttojahresgehalt enthaelt bereits den 13. Monatslohn (durch 13 geteilt, um das Monatsbrutto zu erhalten). Die kantonalen Familienzulagen (ca. CHF 200-300 pro Monat und Kind im Tessin) sind in der Simulation nicht enthalten, da sie nicht den Sozialabzuegen und der Quellensteuer unterliegen: Addieren Sie sie zum berechneten Netto."
+ a: "Der eingegebene Bruttojahreslohn enthält bereits den 13. Monatslohn (für das Monatsbrutto wird durch 13 geteilt). Die Familienzulagen sind nicht enthalten: Im Tessin betragen sie 2026 215 Franken pro Monat und Kind und 268 Franken für ein Kind in Ausbildung. Darauf sind keine Sozialabgaben geschuldet, sie zählen aber für die Quellensteuer."
  },
  fr: {
  q: "Le simulateur inclut-il le 13e mois et les allocations familiales ?",
- a: "Le salaire brut annuel saisi inclut deja le 13e mois (divise par 13 pour obtenir le brut mensuel). Les allocations familiales cantonales (environ CHF 200-300 par mois et par enfant au Tessin) ne sont pas incluses dans la simulation car elles ne sont pas soumises aux cotisations sociales ni a l'impot a la source : ajoutez-les au net calcule."
+ a: "Le salaire brut annuel saisi comprend déjà le 13e mois (on divise par 13 pour obtenir le brut mensuel). Les allocations familiales ne sont pas incluses : au Tessin, en 2026, elles sont de 215 francs par mois et par enfant et de 268 francs pour un enfant en formation. Elles ne sont pas soumises aux cotisations sociales, mais comptent pour l'impôt à la source."
  }
  },
  // ── New coverage: seo-pages.ts (tax/cost/stats/jobs/13th/maternity/comparison) ──
  "Come si calcolano le tasse per i nuovi frontalieri 2026?": {
  en: {
  q: "How are taxes calculated for new cross-border workers in 2026?",
- a: "The calculation follows three steps: first, Swiss social contributions are deducted (AVS 5.3%, unemployment insurance 1.1%, BVG based on age), then the withholding tax is read in the official Ticino 2026 tariff (R, S, T or U for new cross-border workers, which already includes the 80% cap of the ordinary rate), finally Italian IRPEF is calculated on the EUR-converted income minus the €10,000 exemption, with a tax credit for taxes already paid in Switzerland."
+ a: "The calculation follows three steps: first, Swiss social contributions are deducted (AVS 5.3%, unemployment insurance 1.1%, BVG based on age), then the withholding tax is read in the official Ticino tariff in force (R, S, T or U for new cross-border workers, which already includes the 80% cap of the ordinary rate), finally Italian IRPEF is calculated on the EUR-converted income minus the €10,000 exemption, with a tax credit for taxes already paid in Switzerland."
  },
  de: {
  q: "Wie werden die Steuern fuer neue Grenzgaenger 2026 berechnet?",
- a: "Die Berechnung erfolgt in drei Schritten: zuerst werden die Schweizer Sozialabgaben abgezogen (AHV 5,3 %, ALV 1,1 %, BVG je nach Alter), dann wird die Quellensteuer im offiziellen Tessiner Tarif 2026 abgelesen (R, S, T oder U für neue Grenzgänger, der die 80-%-Grenze des ordentlichen Satzes bereits enthält), zum Schluss wird die italienische IRPEF auf das in EUR umgerechnete Einkommen abzueglich des Freibetrags von 10.000 EUR berechnet, unter Anrechnung der in der Schweiz bereits gezahlten Steuern."
+ a: "Die Berechnung erfolgt in drei Schritten: zuerst werden die Schweizer Sozialabgaben abgezogen (AHV 5,3 %, ALV 1,1 %, BVG je nach Alter), dann wird die Quellensteuer im geltenden offiziellen Tessiner Tarif abgelesen (R, S, T oder U für neue Grenzgänger, der die 80-%-Grenze des ordentlichen Satzes bereits enthält), zum Schluss wird die italienische IRPEF auf das in EUR umgerechnete Einkommen abzueglich des Freibetrags von 10.000 EUR berechnet, unter Anrechnung der in der Schweiz bereits gezahlten Steuern."
  },
  fr: {
  q: "Comment sont calculees les impots pour les nouveaux frontaliers en 2026 ?",
- a: "Le calcul suit trois etapes : d'abord les cotisations sociales suisses sont deduites (AVS 5,3 %, AC 1,1 %, LPP selon l'age), puis l'impot a la source est lu dans le bareme officiel du Tessin 2026 (R, S, T ou U pour les nouveaux frontaliers, qui inclut deja le plafond de 80 % du taux ordinaire), enfin l'IRPEF italien est calcule sur le revenu converti en EUR diminue de la franchise de 10 000 EUR, avec un credit d'impot pour les impots deja payes en Suisse."
+ a: "Le calcul suit trois etapes : d'abord les cotisations sociales suisses sont deduites (AVS 5,3 %, AC 1,1 %, LPP selon l'age), puis l'impot a la source est lu dans le bareme officiel du Tessin en vigueur (R, S, T ou U pour les nouveaux frontaliers, qui inclut deja le plafond de 80 % du taux ordinaire), enfin l'IRPEF italien est calcule sur le revenu converti en EUR diminue de la franchise de 10 000 EUR, avec un credit d'impot pour les impots deja payes en Suisse."
  }
  },
 
@@ -4249,9 +4249,9 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  fr: { q: "Frontalier : quel est le total d'impots paye entre Suisse et Italie ?", a: "Il n’existe pas de taux total universel : statut fiscal, revenu et situation familiale comptent. Les nouveaux frontaliers fiscaux paient 80% du taux suisse ordinaire et l’impôt italien avec crédit de l’impôt suisse. Les anciens admissibles à l’article 9 conservent l’imposition exclusivement suisse du salaire concerné. https://www.estv.admin.ch/dam/it/sd-web/Zbr5Jb-40aYm/int-laender-it-faktenblatt-faqs-it.pdf" }
  },
  "Come si compila il modello 730 da frontaliere?": {
- en: { q: "How do you fill in the 730 tax form as a cross-border worker?", a: "In the Italian 730 form, a new cross-border worker enters the Swiss salary in section C with code 4, in full: whoever calculates the tax deducts the €10,000 allowance. The credit for Swiss tax goes in section G, line G4. Section CE is only for people who use the Redditi Persone fisiche form. Those who opt for the Italian substitute tax equal to 25% of the Swiss tax, possible only in certain municipalities, fill in line M38 instead. The deadline for the 730/2026 was 30 September 2026. Instructions: https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026" },
- de: { q: "Wie füllen Grenzgänger das italienische Formular 730 aus?", a: "Im italienischen Formular 730 trägt ein neuer Grenzgänger den Schweizer Lohn vollständig in den Abschnitt C mit Code 4 ein: Den Freibetrag von 10'000 Euro zieht ab, wer die Steuer berechnet. Die Anrechnung der Schweizer Steuer kommt in Abschnitt G, Zeile G4. Der Abschnitt CE gilt nur für das Formular Redditi Persone fisiche. Wer die italienische Ersatzsteuer in Höhe von 25 % der Schweizer Steuer wählt, was nur in bestimmten Gemeinden möglich ist, füllt stattdessen die Zeile M38 aus. Die Frist für das Formular 730/2026 lief am 30. September 2026 ab. Anleitung: https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026" },
- fr: { q: "Comment remplir le formulaire 730 quand on est frontalier ?", a: "Dans le formulaire italien 730, un nouveau frontalier inscrit le salaire suisse en entier dans le cadre C avec le code 4 : c'est la personne qui calcule l'impôt qui déduit l'abattement de 10 000 euros. Le crédit pour l'impôt suisse va dans le cadre G, ligne G4. Le cadre CE ne concerne que le formulaire Redditi Persone fisiche. Ceux qui optent pour l'impôt substitutif italien égal à 25 % de l'impôt suisse, possible seulement dans certaines communes, remplissent plutôt la ligne M38. Le délai du 730/2026 était le 30 septembre 2026. Instructions : https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026" }
+ en: { q: "How do you fill in the 730 tax form as a cross-border worker?", a: "In the Italian 730 form, a new cross-border worker enters the Swiss salary in section C with code 4, in full: whoever calculates the tax deducts the €10,000 allowance. The credit for Swiss tax goes in section G, line G4. Section CE is only for people who use the Redditi Persone fisiche form. Those who opt for the Italian substitute tax equal to 25% of the Swiss tax, possible only in certain municipalities, fill in line M38 instead. In Ticino, anyone who chooses this option pays 100% of the tax at source, not 80%: for every CHF 100 of ordinary tax, 100 in Ticino and 25 in Italy. The deadline for the 730/2026 was 30 September 2026. Instructions: https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026" },
+ de: { q: "Wie füllen Grenzgänger das italienische Formular 730 aus?", a: "Im italienischen Formular 730 trägt ein neuer Grenzgänger den Schweizer Lohn vollständig in den Abschnitt C mit Code 4 ein: Den Freibetrag von 10'000 Euro zieht ab, wer die Steuer berechnet. Die Anrechnung der Schweizer Steuer kommt in Abschnitt G, Zeile G4. Der Abschnitt CE gilt nur für das Formular Redditi Persone fisiche. Wer die italienische Ersatzsteuer in Höhe von 25 % der Schweizer Steuer wählt, was nur in bestimmten Gemeinden möglich ist, füllt stattdessen die Zeile M38 aus. Wer diese Option wählt, zahlt im Tessin 100 % der Quellensteuer und nicht 80 %: Auf 100 Franken ordentliche Steuer kommen 100 im Tessin und 25 in Italien. Die Frist für das Formular 730/2026 lief am 30. September 2026 ab. Anleitung: https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026" },
+ fr: { q: "Comment remplir le formulaire 730 quand on est frontalier ?", a: "Dans le formulaire italien 730, un nouveau frontalier inscrit le salaire suisse en entier dans le cadre C avec le code 4 : c'est la personne qui calcule l'impôt qui déduit l'abattement de 10 000 euros. Le crédit pour l'impôt suisse va dans le cadre G, ligne G4. Le cadre CE ne concerne que le formulaire Redditi Persone fisiche. Ceux qui optent pour l'impôt substitutif italien égal à 25 % de l'impôt suisse, possible seulement dans certaines communes, remplissent plutôt la ligne M38. Au Tessin, qui choisit cette option paie 100 % de l'impôt à la source, et non 80 % : pour 100 francs d'impôt ordinaire, 100 au Tessin et 25 en Italie. Le délai du 730/2026 était le 30 septembre 2026. Instructions : https://www.agenziaentrate.gov.it/portale/documents/d/guest/730_-istruzioni_2026" }
  },
  "Quali sanzioni rischia il frontaliere che omette la dichiarazione del reddito svizzero?": {
  en: { q: "What penalties does a cross-border worker face for omitting the declaration of Swiss income?", a: "If you do not file the return, the penalty is 120% of the tax due in Italy, with a minimum of €250, plus interest. If you file it but leave out your Swiss salary, it is 70% of the additional tax. A return filed within 90 days of the deadline is still valid, and the penalties are lower if you put things right before an audit. If the tax evaded exceeds €50,000, failing to file can be a criminal offence. Anyone who has to report foreign accounts in section RW and does not do so pays 3% to 15% of the undeclared amounts; as a rule, a cross-border worker does not have to report an account held in the country where they work. An old cross-border worker does not declare the Swiss salary in Italy. Sources (Italian law): D.Lgs. 471/1997 art. 1; D.L. 167/1990 art. 5; D.Lgs. 74/2000 art. 5. From 2027 these rules are in D.Lgs. 173/2024." },
@@ -4311,9 +4311,9 @@ const FAQ_TRANSLATION_BASE: FaqLocaleMap = {
  fr: { q: "Les impots suisses sont-ils plus bas que les impots italiens ?", a: "Oui, en moyenne les taux suisses sont plus bas, surtout sur les revenus moyens et eleves. CHF 80 000 bruts donnent environ CHF 65 000 nets au Tessin (environ 18 % de prelevement total), alors qu'un brut equivalent en euros en Italie subirait 35–38 % d'IRPEF plus INPS. L'avantage fiscal est la principale raison de devenir frontalier." }
  },
  "Come si calcola l'imposta alla fonte in Ticino?": {
- en: { q: "How is Ticino withholding tax calculated?", a: "Ticino withholding tax is a monthly deduction applied by the Swiss employer under tables A/B/C/H: A for singles without children, B for singles with children, C for married couples, H for single parents. The rate is progressive and depends on monthly gross income, religious affiliation and number of dependent children." },
- de: { q: "Wie wird die Quellensteuer im Tessin berechnet?", a: "Die Quellensteuer im Tessin ist ein monatlicher Abzug des Schweizer Arbeitgebers gemaess den Tarifen A/B/C/H: A fuer Alleinstehende ohne Kinder, B fuer Alleinstehende mit Kindern, C fuer Verheiratete, H fuer Alleinerziehende. Der Satz ist progressiv und haengt vom monatlichen Bruttolohn, der Konfession und der Zahl der unterhaltsberechtigten Kinder ab." },
- fr: { q: "Comment se calcule l'impot a la source au Tessin ?", a: "L'impot a la source au Tessin est une retenue mensuelle effectuee par l'employeur suisse selon les bareme A/B/C/H : A pour les celibataires sans enfants, B pour les celibataires avec enfants, C pour les couples maries, H pour les familles monoparentales. Le taux est progressif et depend du revenu brut mensuel, de la confession religieuse et du nombre d'enfants a charge." }
+ en: { q: "How is Ticino withholding tax calculated?", a: "Ticino withholding tax is a monthly deduction applied by the Swiss employer using the canton's tables. For old cross-border workers: A (single), B (married, one income), C (married, two incomes) and H (single parent). For new ones: R, S, T and U, equal to 80%. The rate is progressive and depends on monthly gross income and number of dependent children." },
+ de: { q: "Wie wird die Quellensteuer im Tessin berechnet?", a: "Die Quellensteuer im Tessin ist ein monatlicher Abzug des Schweizer Arbeitgebers nach den Tarifen des Kantons. Für alte Grenzgänger: A (ledig), B (verheiratet, ein Einkommen), C (verheiratet, zwei Einkommen) und H (alleinerziehend). Für neue: R, S, T und U, das sind 80 %. Der Satz ist progressiv und hängt vom monatlichen Bruttolohn und von der Zahl der Kinder ab." },
+ fr: { q: "Comment se calcule l'impot a la source au Tessin ?", a: "L'impot a la source au Tessin est une retenue mensuelle effectuee par l'employeur suisse selon les barèmes du canton. Pour les anciens frontaliers : A (célibataire), B (marié, un revenu), C (marié, deux revenus) et H (parent seul). Pour les nouveaux : R, S, T et U, soit 80 %. Le taux est progressif et dépend du revenu brut mensuel et du nombre d'enfants à charge." }
  },
  "Quali settori assumono di più a Lugano?": {
  en: { q: "Which sectors hire most in Lugano?", a: "In Lugano the most active sectors are: banking and finance (UBS, Credit Suisse, BancaStato, EFG), public and private healthcare (Ente Ospedaliero Cantonale, Clinica Moncucco, Clinica Sant'Anna), logistics and transport (Rhenus, DHL, Planzer), luxury retail (via Nassa), ICT, and international accounting and law firms." },

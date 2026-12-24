@@ -1,7 +1,7 @@
 {
   "crawlerKey": "nishcom",
-  "assembledAt": "2026-12-22T22:37:43.705Z",
-  "runId": "179797323929966220",
+  "assembledAt": "2026-12-23T23:21:50.261Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "nishcom-3827dca93d1b",
@@ -34,7 +34,7 @@
       "url": "https://nishcom.jobs.personio.de/job/2633226",
       "source": "nishcom Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:37:38.869Z",
+      "crawledAt": "2026-12-23T23:21:47.823Z",
       "addressLocality": "Langenthal",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -83,7 +83,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:37:38.869Z",
+      "validThrough": "2027-01-22T23:21:47.823Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://nishcom.jobs.personio.de/job/2915541",
       "source": "nishcom Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:37:38.866Z",
+      "crawledAt": "2026-12-23T23:21:47.821Z",
       "addressLocality": "Langenthal",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -166,7 +166,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T22:37:38.866Z",
+      "validThrough": "2027-03-01T23:21:47.821Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -200,7 +200,7 @@
       "url": "https://nishcom.jobs.personio.de/job/2936437",
       "source": "nishcom Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:37:38.864Z",
+      "crawledAt": "2026-12-23T23:21:47.820Z",
       "addressLocality": "Langenthal",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -249,7 +249,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:37:38.864Z",
+      "validThrough": "2027-03-15T23:21:47.820Z",
       "validThroughSource": "last-observed-window"
     }
   ]

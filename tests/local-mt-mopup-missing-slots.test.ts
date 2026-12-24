@@ -9,6 +9,8 @@ import {
   queueableMopupSlots,
   rescueMopupRejects,
 } from '../scripts/local-mt-mopup.mjs';
+import { getRetranslationLocales } from '../scripts/lib/translation-incomplete.mjs';
+import { reconcileRetranslationState } from '../scripts/relocalize-pending-jobs.mjs';
 
 describe('local-mt-mopup missingSlots()', () => {
   it('versions negative cache keys by field and translation input', () => {
@@ -308,6 +310,103 @@ describe('local-mt-mopup missingSlots()', () => {
     );
 
     expect(selected.map((job: any) => job.slug)).toEqual(['fresh-general']);
+  });
+});
+
+// Every defect that keeps a job in the translation queue must give the local MT
+// lane a slot to fill. On 2026-12-23, 460 of 2235 flagged jobs had none: broken
+// accents, thin texts and German descriptions on the IT/EN/FR pages (median age
+// 106 days) were judged incomplete here and invisible there.
+describe('local-mt-mopup and the completeness predicate agree on descriptions', () => {
+  const de = [
+    'Wir suchen eine engagierte Fachperson für unser Team in der Pflege und Betreuung von Patientinnen und Patienten.',
+    'Sie übernehmen die Planung der täglichen Arbeiten und sorgen für eine hohe Qualität in der Zusammenarbeit mit den Angehörigen.',
+    'Sie bringen eine abgeschlossene Ausbildung und mehrere Jahre Erfahrung mit und arbeiten gerne selbständig.',
+    'Wir bieten Ihnen moderne Arbeitsbedingungen, regelmässige Weiterbildung und eine sorgfältige Einführung in Ihr neues Aufgabengebiet.',
+    'Ihre Bewerbung senden Sie bitte mit den üblichen Unterlagen an unsere Personalabteilung, die Ihnen gerne weitere Auskünfte gibt.',
+  ].join(' ');
+  const it_ = [
+    'Cerchiamo una persona qualificata e motivata per il nostro gruppo che si occupa della cura e della presa a carico dei pazienti.',
+    'Lei pianifica il lavoro quotidiano e garantisce una qualità elevata nella collaborazione con i familiari.',
+    'Ha concluso una formazione professionale, porta diversi anni di esperienza e lavora volentieri in modo autonomo.',
+    'Le offriamo condizioni di lavoro moderne, una formazione continua regolare e una introduzione accurata al nuovo settore di attività.',
+    'La sua candidatura va inviata con la documentazione abituale al nostro ufficio del personale, che fornisce volentieri altre informazioni.',
+  ].join(' ');
+  const en = [
+    'We are looking for a committed professional for our team in the care and support of patients.',
+    'You plan the daily work and ensure a high level of quality in the cooperation with the relatives.',
+    'You have completed your training, bring several years of experience and enjoy working independently.',
+    'We offer you modern working conditions, regular further training and a careful introduction to your new area of responsibility.',
+    'Please send your application with the usual documents to our human resources department, which will be happy to give you more information.',
+  ].join(' ');
+  const fr = [
+    'Nous cherchons une personne qualifiée et motivée pour notre équipe chargée des soins et de la prise en charge des patients.',
+    'Vous planifiez le travail quotidien et garantissez une qualité élevée dans la collaboration avec les proches.',
+    'Vous avez terminé votre formation, disposez de plusieurs années d’expérience et travaillez volontiers de manière autonome.',
+    'Nous vous offrons des conditions de travail modernes, une formation continue régulière et une introduction soignée à votre nouveau domaine.',
+    'Veuillez envoyer votre candidature avec les documents habituels à notre service du personnel, qui vous donnera volontiers des informations.',
+  ].join(' ');
+  const jobWith = (descriptionByLocale: Record<string, string>): any => ({
+    id: 'pflege-1',
+    sourceLang: 'de',
+    title: 'Pflegefachperson HF',
+    description: de,
+    needsRetranslation: true,
+    titleByLocale: {
+      de: 'Pflegefachperson HF', it: 'Infermiere dipl. SSS', en: 'Registered nurse', fr: 'Infirmier diplômé ES',
+    },
+    descriptionByLocale: { de, it: it_, en, fr, ...descriptionByLocale },
+  });
+  // A German text of another posting: long, not a copy of this source.
+  const otherGerman = `Für unsere Klinik suchen wir per sofort eine erfahrene Persönlichkeit. ${de.split('. ').slice(1).reverse().join('. ')}`;
+
+  const defects: Array<[string, Record<string, string>, string[]]> = [
+    ['the text is in another language', { it: otherGerman }, ['it']],
+    ['the encoding is broken', { fr: fr.replace('qualité', 'qualitÃ') }, ['fr']],
+    ['the text is less than half of the source', { en: en.slice(0, 200) }, ['en']],
+    ['two locales are defective', { it: otherGerman, en: en.slice(0, 200) }, ['it', 'en']],
+  ];
+
+  it('premise: the translated record is complete and offers no slot', () => {
+    expect(getRetranslationLocales(jobWith({}))).toEqual([]);
+    expect(missingSlots(jobWith({}))).toEqual([]);
+  });
+
+  it.each(defects)('offers exactly the defective locales when %s', (_name, stored, locales) => {
+    const job = jobWith(stored);
+    expect(getRetranslationLocales(job)).toEqual(locales);
+    expect(missingSlots(job)).toEqual(locales.map((locale) => ({ locale, field: 'description' })));
+  });
+
+  it('replaces the defective text and the flag does not come back', () => {
+    const job = jobWith({ it: otherGerman });
+    const result = classifyMopupStructure({ job, locale: 'it', field: 'description', rawText: it_ });
+    expect(result.decision).toBe('write');
+    job.descriptionByLocale.it = result.incoming;
+    expect(reconcileRetranslationState(job, { attempted: false })).toBe('cleared');
+    expect(job.needsRetranslation).toBeUndefined();
+    expect(getRetranslationLocales(job)).toEqual([]);
+    expect(missingSlots(job)).toEqual([]);
+  });
+
+  it('writes the accent Argos breaks, so the repaired slot is not flagged again', () => {
+    const job = jobWith({ it: '' });
+    const rawText = it_.replace('qualità', 'qualitÃ').replace('attività', 'attivitÃ');
+    const result = classifyMopupStructure({ job, locale: 'it', field: 'description', rawText });
+    expect(result).toMatchObject({ decision: 'write', incoming: it_ });
+  });
+
+  it('does not store a candidate that would be flagged again', () => {
+    const job = jobWith({ it: otherGerman });
+    expect(classifyMopupStructure({
+      job, locale: 'it', field: 'description', rawText: it_.slice(0, 200),
+    })).toMatchObject({ decision: 'skip:candidate-incomplete', reason: 'thin' });
+  });
+
+  it('keeps a good stored description', () => {
+    expect(classifyMopupStructure({
+      job: jobWith({}), locale: 'it', field: 'description', rawText: `${it_} Grazie.`,
+    }).decision).toBe('skip:existing-good');
   });
 });
 

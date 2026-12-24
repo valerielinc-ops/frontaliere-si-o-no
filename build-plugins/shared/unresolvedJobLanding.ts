@@ -35,7 +35,7 @@ import { cantonScopeText, openVacanciesHeading, provenSectionCanton } from '../.
 import { cantonsOfName } from './archivedRecordCanton';
 import { resolveCantonFromSection } from './cantonSection';
 import { normalizeCitySlug } from './cantonResolvers.mjs';
-import { CITY_EXONYMS } from './cityDisplayName';
+import { CITY_EXONYMS } from './cityExonyms';
 import { JOB_ROLE_LABELS } from './jobRoleLabels';
 
 export type LandingLocale = 'it' | 'en' | 'de' | 'fr';

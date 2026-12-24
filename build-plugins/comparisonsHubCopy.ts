@@ -38,6 +38,8 @@ export interface ComparisonsHubCopy {
   tSalaryColIt: string;
   tSalaryColRatio: string;
   tSalaryFooter: string;
+  /** Description of the CSV of /report/frontalieri-2026/ linked as Dataset. */
+  salaryDatasetDescription: string;
 
   tTaxCaption: string;
   tTaxColScenario: string;
@@ -125,7 +127,8 @@ const IT: ComparisonsHubCopy = {
   tSalaryColCh: 'Mediana CH (CHF)',
   tSalaryColIt: `Mediana IT (non disponibile)`,
   tSalaryColRatio: 'Ratio IT/CH',
-  tSalaryFooter: `Fonte: panel degli annunci ticinesi del 2026, condiviso con il CSV del report annuale. Solo range dichiarati, CHF e periodo annuale espliciti; almeno dieci osservazioni per settore. Le colonne italiane e il rapporto restano indisponibili senza un panel comparabile. Nessun cambio o rapporto di settore viene presunto.`,
+  tSalaryFooter: `Fonte: annunci ticinesi del 2026. Solo range dichiarati, CHF e periodo annuale espliciti; almeno dieci osservazioni per settore. Le colonne italiane e il rapporto restano indisponibili senza un panel comparabile. Nessun cambio o rapporto di settore viene presunto.`,
+  salaryDatasetDescription: `Salari in Ticino per settore: mediana ufficiale UST/RSS per divisione economica e stima del sito sugli annunci.`,
 
   tTaxCaption: `Tabella 2 — Scenari da simulare: prelievo fiscale non calcolato in questa tabella`,
   tTaxColScenario: 'Scenario',
@@ -249,7 +252,8 @@ const EN: ComparisonsHubCopy = {
   tSalaryColCh: 'Median CH (CHF)',
   tSalaryColIt: `IT median (unavailable)`,
   tSalaryColRatio: 'Ratio IT/CH',
-  tSalaryFooter: `Source: 2026 Ticino listings, shared with the annual report CSV. Only reported ranges with explicit CHF currency and annual period; at least ten observations per sector. Italian values and ratios remain unavailable without a comparable panel. No exchange rate or sector ratio is assumed.`,
+  tSalaryFooter: `Source: 2026 Ticino listings. Only reported ranges with explicit CHF currency and annual period; at least ten observations per sector. Italian values and ratios remain unavailable without a comparable panel. No exchange rate or sector ratio is assumed.`,
+  salaryDatasetDescription: `Wages in Ticino by sector: official FSO/RSS median by economic division and the site estimate from job ads.`,
 
   tTaxCaption: `Table 2 — Scenarios to simulate: tax burden not calculated in this table`,
   tTaxColScenario: 'Scenario',
@@ -373,7 +377,8 @@ const DE: ComparisonsHubCopy = {
   tSalaryColCh: 'Median CH (CHF)',
   tSalaryColIt: `IT-Median (nicht verfügbar)`,
   tSalaryColRatio: 'Verhältnis IT/CH',
-  tSalaryFooter: `Quelle: Tessiner Anzeigen aus 2026, entsprechend dem CSV des Jahresberichts. Nur deklarierte Spannen mit ausdrücklicher CHF-Währung und Jahresperiode; mindestens zehn Beobachtungen je Branche. Italienische Werte und Verhältnisse fehlen ohne vergleichbares Panel. Kein Wechselkurs oder Branchenverhältnis wird unterstellt.`,
+  tSalaryFooter: `Quelle: Tessiner Anzeigen aus 2026. Nur deklarierte Spannen mit ausdrücklicher CHF-Währung und Jahresperiode; mindestens zehn Beobachtungen je Branche. Italienische Werte und Verhältnisse fehlen ohne vergleichbares Panel. Kein Wechselkurs oder Branchenverhältnis wird unterstellt.`,
+  salaryDatasetDescription: `Löhne im Tessin nach Branche: amtlicher Median BFS/LSE nach Wirtschaftsabteilung und Schätzung der Website aus Anzeigen.`,
 
   tTaxCaption: `Tabelle 2 — Zu simulierende Szenarien: Steuerlast hier nicht berechnet`,
   tTaxColScenario: 'Szenario',
@@ -497,7 +502,8 @@ const FR: ComparisonsHubCopy = {
   tSalaryColCh: 'Médiane CH (CHF)',
   tSalaryColIt: `Médiane IT (indisponible)`,
   tSalaryColRatio: 'Ratio IT/CH',
-  tSalaryFooter: `Source : annonces tessinoises de 2026, identiques au panel du CSV annuel. Uniquement des fourchettes déclarées en CHF et à période annuelle explicites ; au moins dix observations par secteur. Valeurs italiennes et ratios restent indisponibles sans panel comparable. Aucun change ou ratio sectoriel n’est supposé.`,
+  tSalaryFooter: `Source : annonces tessinoises de 2026. Uniquement des fourchettes déclarées en CHF et à période annuelle explicites ; au moins dix observations par secteur. Valeurs italiennes et ratios restent indisponibles sans panel comparable. Aucun change ou ratio sectoriel n’est supposé.`,
+  salaryDatasetDescription: `Salaires au Tessin par secteur : médiane officielle OFS/ESS par division économique et estimation du site sur les annonces.`,
 
   tTaxCaption: `Tableau 2 — Scénarios à simuler : fiscalité non calculée dans ce tableau`,
   tTaxColScenario: 'Scénario',

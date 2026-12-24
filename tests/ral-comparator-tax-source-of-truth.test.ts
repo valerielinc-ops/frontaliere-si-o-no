@@ -92,21 +92,21 @@ function sourceWithoutComments(): string {
 describe('RalComparator — Ticino barème comes from the single source of truth (#5374)', () => {
  it('SINGLE (barème A) rates match the calculationService golden master', () => {
   for (const [income, expected] of GOLDEN_A) {
-   expect(pct(getRalComparatorSwissTaxRate(income, 'SINGLE')), `barème A at CHF ${income}`).toBe(expected);
+   expect(pct(getRalComparatorSwissTaxRate(income, 'SINGLE', 2026)), `barème A at CHF ${income}`).toBe(expected);
   }
  });
 
  it('MARRIED (barème B) rates match the calculationService golden master', () => {
   for (const [income, expected] of GOLDEN_B) {
-   expect(pct(getRalComparatorSwissTaxRate(income, 'MARRIED')), `barème B at CHF ${income}`).toBe(expected);
+   expect(pct(getRalComparatorSwissTaxRate(income, 'MARRIED', 2026)), `barème B at CHF ${income}`).toBe(expected);
   }
  });
 
  it('agrees with getTicinoTaxRate at every income from 0 to 300k', () => {
   const mismatches: string[] = [];
   for (let income = 0; income <= 300_000; income += 500) {
-   const single = getRalComparatorSwissTaxRate(income, 'SINGLE');
-   const married = getRalComparatorSwissTaxRate(income, 'MARRIED');
+   const single = getRalComparatorSwissTaxRate(income, 'SINGLE', 2026);
+   const married = getRalComparatorSwissTaxRate(income, 'MARRIED', 2026);
    const refA = getTicinoTaxRate(income, 'SINGLE', 0, false).rate;
    const refB = getTicinoTaxRate(income, 'MARRIED', 0, false).rate;
    if (single !== refA) mismatches.push(`A@${income}: ${pct(single)} vs ${pct(refA)}`);

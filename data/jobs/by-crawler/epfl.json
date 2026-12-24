@@ -1,7 +1,7 @@
 {
   "crawlerKey": "epfl",
-  "assembledAt": "2026-12-23T09:58:03.395Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T22:46:46.772Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "epfl-5272fbcfa60a",
@@ -34,7 +34,7 @@
       "url": "https://careers.epfl.ch/job/Neuch%C3%A2tel-Postdoctoral-Research-Fellow-in-Crystal-Growth-Process-Monitoring-and-Modelling/1458298874/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:28.831Z",
+      "crawledAt": "2026-12-23T22:46:41.081Z",
       "addressLocality": "Neuchâtel",
       "addressCountry": "CH",
       "country": "CH",
@@ -86,7 +86,7 @@
       "addressRegion": "NE",
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-23T09:56:28.831Z",
+      "validThrough": "2027-02-23T22:46:41.081Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -120,7 +120,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-PostDoc-Position-at-EPFL-on-Multimodal-Foundation-Models-in-Collaboration-with-Novartis/1165521055/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:28.247Z",
+      "crawledAt": "2026-12-23T22:46:40.596Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -172,7 +172,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:56:28.247Z",
+      "validThrough": "2027-01-22T22:46:40.596Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -206,7 +206,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Coordinateur%C2%B7rice-du-programme-d&apos;adaptation-des-campus-aux-changements-climatiques-%28AC%C2%B3%29/1458308574/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T09:56:27.701Z",
+      "crawledAt": "2026-12-23T22:46:40.101Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -257,7 +257,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T09:56:27.701Z",
+      "validThrough": "2027-02-24T22:46:40.101Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -291,7 +291,7 @@
       "url": "https://careers.epfl.ch/job/Neuch%C3%A2tel-Postdoctoral-Research-Fellow-in-Photonics-Integration/1458311774/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:27.070Z",
+      "crawledAt": "2026-12-23T22:46:39.614Z",
       "addressLocality": "Neuchâtel",
       "addressCountry": "CH",
       "country": "CH",
@@ -329,7 +329,7 @@
       "addressRegion": "NE",
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T09:56:27.070Z",
+      "validThrough": "2027-02-24T22:46:39.614Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -363,7 +363,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Postdoctoral-Position-in-Molecular-and-Circuit-Neuroscience-Mitochondrial-Mechanisms-of-Anxiety/1458313074/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:26.517Z",
+      "crawledAt": "2026-12-23T22:46:39.125Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -415,7 +415,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-24T09:56:26.517Z",
+      "validThrough": "2027-02-24T22:46:39.125Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -449,7 +449,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Apprenti%C2%B7e-Informaticien%C2%B7ne-ou-op%C3%A9rateur%C2%B7trice-en-informatique/1165693255/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T09:56:25.931Z",
+      "crawledAt": "2026-12-23T22:46:38.636Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -484,16 +484,16 @@
         ]
       },
       "firstSeenAt": "2026-10-28T20:05:22.437Z",
-      "salaryMin": 63000,
-      "salaryMax": 107500,
+      "salaryMin": 6600,
+      "salaryMax": 15000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 63000,
-          "maxValue": 107500,
+          "minValue": 6600,
+          "maxValue": 15000,
           "unitText": "YEAR"
         }
       },
@@ -501,7 +501,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:56:25.931Z",
+      "validThrough": "2027-01-22T22:46:38.636Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -535,7 +535,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Technician-for-the-L%C3%A9XPLORE-platform/1165691855/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:25.276Z",
+      "crawledAt": "2026-12-23T22:46:38.149Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -587,7 +587,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-26T09:56:25.276Z",
+      "validThrough": "2027-01-26T22:46:38.149Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -621,7 +621,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Postdoctoral-Researcher-in-Physics-Grounded-Agentic-AI-for-Power-System-Resilience-Across-Timescales/1165706555/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:24.693Z",
+      "crawledAt": "2026-12-23T22:46:37.664Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -673,7 +673,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T09:56:24.693Z",
+      "validThrough": "2027-01-27T22:46:37.664Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -707,7 +707,7 @@
       "url": "https://careers.epfl.ch/job/Neuch%C3%A2tel-PhD-position-in-Aerodynamic-Design-of-Small-Scale-Turbomachinery-2/1165538555/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:24.112Z",
+      "crawledAt": "2026-12-23T22:46:37.146Z",
       "addressLocality": "Neuchâtel",
       "addressCountry": "CH",
       "country": "CH",
@@ -759,7 +759,7 @@
       "addressRegion": "NE",
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:56:24.112Z",
+      "validThrough": "2027-01-22T22:46:37.146Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -793,7 +793,7 @@
       "url": "https://careers.epfl.ch/job/Neuch%C3%A2tel-PhD-position-in-Integrated-Design-and-Optimization/1165538755/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:23.516Z",
+      "crawledAt": "2026-12-23T22:46:36.666Z",
       "addressLocality": "Neuchâtel",
       "addressCountry": "CH",
       "country": "CH",
@@ -842,7 +842,7 @@
       "addressRegion": "NE",
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:56:23.516Z",
+      "validThrough": "2027-01-22T22:46:36.666Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -876,7 +876,7 @@
       "url": "https://careers.epfl.ch/job/Neuch%C3%A2tel-PhD-position-in-Aerodynamic-Design-of-Small-Scale-Turbomachinery/1165538855/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:22.931Z",
+      "crawledAt": "2026-12-23T22:46:36.161Z",
       "addressLocality": "Neuchâtel",
       "addressCountry": "CH",
       "country": "CH",
@@ -928,7 +928,7 @@
       "addressRegion": "NE",
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:56:22.931Z",
+      "validThrough": "2027-01-22T22:46:36.161Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -962,7 +962,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-2-PhD-Positions-in-Mechanics-of-Reinforced-Concrete-%28ENACCONSTRUCT%29/1165376555/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:22.349Z",
+      "crawledAt": "2026-12-23T22:46:35.671Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -1014,7 +1014,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:56:22.349Z",
+      "validThrough": "2027-01-22T22:46:35.671Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1048,7 +1048,7 @@
       "url": "https://careers.epfl.ch/job/Gen%C3%A8ve-Postdoctoral-Position-in-Computational-Genomics%2C-Machine-Learning-&-Single-Cell-Biology/1164206755/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:21.817Z",
+      "crawledAt": "2026-12-23T22:46:35.179Z",
       "addressLocality": "Genève",
       "addressCountry": "CH",
       "country": "CH",
@@ -1108,7 +1108,7 @@
       "addressRegion": "GE",
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:56:21.817Z",
+      "validThrough": "2027-01-22T22:46:35.179Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1142,7 +1142,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Partenaire-Exp%C3%A9rience-Employ%C3%A9%C2%B7e/1458335574/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T09:56:21.234Z",
+      "crawledAt": "2026-12-23T22:46:34.694Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -1194,7 +1194,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T09:56:21.234Z",
+      "validThrough": "2027-03-01T22:46:34.694Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1228,7 +1228,7 @@
       "url": "https://careers.epfl.ch/job/Gen%C3%A8ve-Charg%C3%A9%C2%B7e-de-communication%2C-EPFL-Neuro-Institute/1458335474/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T09:56:20.638Z",
+      "crawledAt": "2026-12-23T22:46:34.203Z",
       "addressLocality": "Genève",
       "addressCountry": "CH",
       "country": "CH",
@@ -1280,7 +1280,7 @@
       "addressRegion": "GE",
       "streetAddress": "Genève",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T09:56:20.638Z",
+      "validThrough": "2027-03-01T22:46:34.203Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1314,7 +1314,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Partenaire-Exp%C3%A9rience-Employ%C3%A9%C2%B7e-P%C3%B4le-Doctorant%C2%B7es/1458335374/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T09:56:20.033Z",
+      "crawledAt": "2026-12-23T22:46:33.711Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -1366,7 +1366,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-01T09:56:20.033Z",
+      "validThrough": "2027-03-01T22:46:33.711Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1400,7 +1400,7 @@
       "url": "https://careers.epfl.ch/job/Neuch%C3%A2tel-Postdoctoral-Researcher-in-Advanced-Flexure-Mechanism-Design-%28WM%29/1165552555/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:19.425Z",
+      "crawledAt": "2026-12-23T22:46:33.222Z",
       "addressLocality": "Neuchâtel",
       "addressCountry": "CH",
       "country": "CH",
@@ -1449,7 +1449,7 @@
       "addressRegion": "NE",
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:56:19.425Z",
+      "validThrough": "2027-01-22T22:46:33.222Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1483,7 +1483,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Chef-de-projets-MCR-%28Mesure-Commande-R%C3%A9gulation%29/1458348274/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T09:56:18.821Z",
+      "crawledAt": "2026-12-23T22:46:32.713Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -1535,7 +1535,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T09:56:18.821Z",
+      "validThrough": "2027-03-03T22:46:32.713Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1569,7 +1569,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Chef%C2%B7fe-de-projet-sanitaire%2C-gaz-techniques-et-sprinkler/1458348074/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T09:56:18.175Z",
+      "crawledAt": "2026-12-23T22:46:32.224Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -1621,7 +1621,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T09:56:18.175Z",
+      "validThrough": "2027-03-03T22:46:32.224Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1655,7 +1655,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Chef%C2%B7fe-de-projet-CVC-senior-r%C3%A9seaux-thermiques/1458348174/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T09:56:17.534Z",
+      "crawledAt": "2026-12-23T22:46:31.739Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -1707,7 +1707,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T09:56:17.534Z",
+      "validThrough": "2027-03-03T22:46:31.739Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1741,7 +1741,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Postdoc-position-in-Integrated-Lithium-Niobate-Photonics/1165562255/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:16.949Z",
+      "crawledAt": "2026-12-23T22:46:31.242Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -1787,7 +1787,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:56:16.949Z",
+      "validThrough": "2027-01-22T22:46:31.242Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1821,7 +1821,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Postdoctoral-Position-%2860%29/1458362874/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:16.387Z",
+      "crawledAt": "2026-12-23T22:46:30.745Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -1870,7 +1870,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T09:56:16.387Z",
+      "validThrough": "2027-03-04T22:46:30.745Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1904,7 +1904,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Administrative-Assistant-at-40/1458367274/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:15.816Z",
+      "crawledAt": "2026-12-23T22:46:30.248Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -1953,7 +1953,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T09:56:15.816Z",
+      "validThrough": "2027-03-04T22:46:30.248Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1987,7 +1987,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Apprenti%C2%B7e-automaticien%C2%B7ne/1165754555/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T09:56:15.249Z",
+      "crawledAt": "2026-12-23T22:46:29.747Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2039,16 +2039,16 @@
         ]
       },
       "firstSeenAt": "2026-11-06T22:04:42.381Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 6800,
+      "salaryMax": 15200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 6800,
+          "maxValue": 15200,
           "unitText": "YEAR"
         }
       },
@@ -2056,7 +2056,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:56:15.249Z",
+      "validThrough": "2027-01-22T22:46:29.747Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2090,7 +2090,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-PostDoc-Position-at-EPFL-on-Frontier-Artificial-Intelligence-Research/1164911255/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:14.678Z",
+      "crawledAt": "2026-12-23T22:46:29.256Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2160,7 +2160,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:56:14.678Z",
+      "validThrough": "2027-01-22T22:46:29.256Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2194,7 +2194,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-2-PostDoc-Positions-at-EPFL-on-Biological-Foundation-Models/1164911155/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:14.107Z",
+      "crawledAt": "2026-12-23T22:46:28.762Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2276,7 +2276,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:56:14.107Z",
+      "validThrough": "2027-01-22T22:46:28.762Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2310,7 +2310,7 @@
       "url": "https://careers.epfl.ch/job/Fribourg-PhD-in-Healthy-and-Sustainable-Indoor-Environments-Human-Oriented-Built-Environment-Lab/1458373674/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:13.435Z",
+      "crawledAt": "2026-12-23T22:46:28.251Z",
       "addressLocality": "Fribourg",
       "addressCountry": "CH",
       "country": "CH",
@@ -2362,7 +2362,7 @@
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T09:56:13.435Z",
+      "validThrough": "2027-03-07T22:46:28.251Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2396,7 +2396,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Sp%C3%A9cialiste-en-sant%C3%A9-et-s%C3%A9curit%C3%A9-au-travail%2C-s%C3%A9curit%C3%A9-chimie-physique/1458373174/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T09:56:12.810Z",
+      "crawledAt": "2026-12-23T22:46:27.721Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2448,7 +2448,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-07T09:56:12.810Z",
+      "validThrough": "2027-03-07T22:46:27.721Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2482,7 +2482,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Sp%C3%A9cialiste-en-gestion-des-risques-&-conformit%C3%A9-%2890%29/1458383374/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T09:56:12.207Z",
+      "crawledAt": "2026-12-23T22:46:27.201Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2545,7 +2545,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T09:56:12.207Z",
+      "validThrough": "2027-03-08T22:46:27.201Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2579,7 +2579,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Postdoc/1165276655/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:11.558Z",
+      "crawledAt": "2026-12-23T22:46:26.702Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2629,7 +2629,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:56:11.558Z",
+      "validThrough": "2027-01-22T22:46:26.702Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2663,7 +2663,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Lecturer-in-Computer-Science/1165765555/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:10.979Z",
+      "crawledAt": "2026-12-23T22:46:26.206Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2715,7 +2715,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-07T09:56:10.979Z",
+      "validThrough": "2027-02-07T22:46:26.206Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2749,7 +2749,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Postdoctoral-Position-International-Macroeconomics-and-Finance-at-EPFL/1165774355/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:10.415Z",
+      "crawledAt": "2026-12-23T22:46:25.693Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2787,7 +2787,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T09:56:10.415Z",
+      "validThrough": "2027-02-08T22:46:25.693Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2821,7 +2821,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Postdoctoral-Position-in-International-Macroeconomics-and-Finance/1165774255/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:09.843Z",
+      "crawledAt": "2026-12-23T22:46:25.205Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2859,7 +2859,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T09:56:09.843Z",
+      "validThrough": "2027-02-08T22:46:25.205Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2893,7 +2893,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-PhD-Position-in-Computational-Fluid-Dynamics-of-Hydrokinetic-Turbines-and-Rivers/1458403374/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:09.251Z",
+      "crawledAt": "2026-12-23T22:46:24.697Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -2953,7 +2953,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T09:56:09.251Z",
+      "validThrough": "2027-03-10T22:46:24.697Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2987,7 +2987,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-PostDoc-in-cryo-ET-in-Lausanne/1458397574/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:08.656Z",
+      "crawledAt": "2026-12-23T22:46:24.206Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -3033,7 +3033,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T09:56:08.656Z",
+      "validThrough": "2027-03-10T22:46:24.206Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3067,7 +3067,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Scientific-Coordinator-Global-Stress-&-Resilience-Network-%28GSRNet%29/1458398774/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:08.054Z",
+      "crawledAt": "2026-12-23T22:46:23.716Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -3122,7 +3122,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-10T09:56:08.054Z",
+      "validThrough": "2027-03-10T22:46:23.716Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3156,7 +3156,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-PhD-position-in-biomineralization-of-digitally-fabricated-granular-materials/1165609255/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:07.461Z",
+      "crawledAt": "2026-12-23T22:46:23.229Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -3208,7 +3208,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:56:07.461Z",
+      "validThrough": "2027-01-22T22:46:23.229Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3242,7 +3242,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Postdoctoral-position-in-multiplexed-single-cell-RNAseq-based-antibody-discovery/1165432855/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:06.827Z",
+      "crawledAt": "2026-12-23T22:46:22.733Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -3294,7 +3294,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:56:06.827Z",
+      "validThrough": "2027-01-22T22:46:22.733Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3328,7 +3328,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Postdoctoral-position-in-microfluidic-RNAseq-based-screening-for-optimal-T-cell-expansion-protocols/1165432755/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:06.255Z",
+      "crawledAt": "2026-12-23T22:46:22.235Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -3380,7 +3380,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:56:06.255Z",
+      "validThrough": "2027-01-22T22:46:22.235Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3414,7 +3414,7 @@
       "url": "https://careers.epfl.ch/job/Neuch%C3%A2tel-Technicien_ne-ES%2C-ing%C3%A9nieur_e-HES-en-%C3%A9lectrotechnique-%C3%A9lectronique-automation-%28ou-%C3%A9quivalent%29/1165777955/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T09:56:05.576Z",
+      "crawledAt": "2026-12-23T22:46:21.754Z",
       "addressLocality": "Neuchâtel",
       "addressCountry": "CH",
       "country": "CH",
@@ -3466,7 +3466,7 @@
       "addressRegion": "NE",
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:56:05.576Z",
+      "validThrough": "2027-02-09T22:46:21.754Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3500,7 +3500,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Postdoctoral-Position-in-Stochastic-Analysis/1165777755/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:04.987Z",
+      "crawledAt": "2026-12-23T22:46:21.241Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -3562,7 +3562,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-09T09:56:04.987Z",
+      "validThrough": "2027-02-09T22:46:21.241Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3596,7 +3596,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Software-engineer-in-control-system-development/1458412874/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:04.412Z",
+      "crawledAt": "2026-12-23T22:46:20.759Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -3649,7 +3649,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T09:56:04.412Z",
+      "validThrough": "2027-03-11T22:46:20.759Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3683,7 +3683,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Technician-Technicien%28ne%29-Mammalian-Cell-Culture-&-Immunoengineering/1165788355/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:03.830Z",
+      "crawledAt": "2026-12-23T22:46:20.282Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -3740,7 +3740,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T09:56:03.830Z",
+      "validThrough": "2027-02-10T22:46:20.282Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3774,7 +3774,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Postdoctoral-position-in-the-Theory-Group/1165788555/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:03.197Z",
+      "crawledAt": "2026-12-23T22:46:19.770Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -3826,7 +3826,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T09:56:03.197Z",
+      "validThrough": "2027-02-10T22:46:19.770Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3860,7 +3860,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Postdoc-in-Cancer-Neuroscience/1165146555/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:02.567Z",
+      "crawledAt": "2026-12-23T22:46:19.273Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -3909,7 +3909,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:56:02.567Z",
+      "validThrough": "2027-01-22T22:46:19.273Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3943,7 +3943,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Space-instrument-project-manager/1458425374/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:01.991Z",
+      "crawledAt": "2026-12-23T22:46:18.787Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -3993,7 +3993,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T09:56:01.991Z",
+      "validThrough": "2027-03-14T22:46:18.787Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4027,7 +4027,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Space-Systems-Engineer/1458425474/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:01.342Z",
+      "crawledAt": "2026-12-23T22:46:18.297Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -4073,7 +4073,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T09:56:01.342Z",
+      "validThrough": "2027-03-14T22:46:18.297Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4107,7 +4107,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-STI-Philanthropy-Manager/1458418474/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:00.735Z",
+      "crawledAt": "2026-12-23T22:46:17.816Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -4161,7 +4161,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T09:56:00.735Z",
+      "validThrough": "2027-03-14T22:46:17.816Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4195,7 +4195,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Astrodynamics-specialist/1458425274/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:56:00.106Z",
+      "crawledAt": "2026-12-23T22:46:17.321Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -4252,7 +4252,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-14T09:56:00.106Z",
+      "validThrough": "2027-03-14T22:46:17.321Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4286,7 +4286,7 @@
       "url": "https://careers.epfl.ch/job/Fribourg-Postdoctoral-researcher-in-building-technology/1164294755/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:55:59.529Z",
+      "crawledAt": "2026-12-23T22:46:16.819Z",
       "addressLocality": "Fribourg",
       "addressCountry": "CH",
       "country": "CH",
@@ -4354,7 +4354,7 @@
       "addressRegion": "FR",
       "streetAddress": "Fribourg",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:55:59.529Z",
+      "validThrough": "2027-01-22T22:46:16.819Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4388,7 +4388,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Postdoctoral-researcher-in-experimental-particle-laden-flows/1458437174/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:55:58.939Z",
+      "crawledAt": "2026-12-23T22:46:16.321Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -4434,7 +4434,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T09:55:58.939Z",
+      "validThrough": "2027-03-15T22:46:16.321Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4468,7 +4468,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Postdoctoral-Researcher-in-Experimental-Fluid-Mechanics-%28PIV%29-for-Hydrokinetic-Turbines-in-Rivers/1458432174/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:55:58.298Z",
+      "crawledAt": "2026-12-23T22:46:15.833Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -4517,7 +4517,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T09:55:58.298Z",
+      "validThrough": "2027-03-15T22:46:15.833Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4551,7 +4551,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-PhD-Student-in-FCC-ee-Energy-Calibration-Studies-and-Polarization-on-Colliding-Beams/1165808155/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:55:57.712Z",
+      "crawledAt": "2026-12-23T22:46:15.345Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -4603,7 +4603,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-14T09:55:57.712Z",
+      "validThrough": "2027-02-14T22:46:15.345Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4637,7 +4637,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Apprenti%C2%B7e-Polym%C3%A9canicien%C2%B7ne/1458445774/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T09:55:57.054Z",
+      "crawledAt": "2026-12-23T22:46:14.848Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -4669,16 +4669,16 @@
         ]
       },
       "firstSeenAt": "2026-12-16T22:29:07.711Z",
-      "salaryMin": 51000,
-      "salaryMax": 77500,
+      "salaryMin": 6800,
+      "salaryMax": 15200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51000,
-          "maxValue": 77500,
+          "minValue": 6800,
+          "maxValue": 15200,
           "unitText": "YEAR"
         }
       },
@@ -4686,7 +4686,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-30T09:55:57.054Z",
+      "validThrough": "2027-01-30T22:46:14.848Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4720,7 +4720,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Postdoctoral-Position-in-Stochastic-Analysis/1458444674/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:55:56.375Z",
+      "crawledAt": "2026-12-23T22:46:14.352Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -4766,7 +4766,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-16T09:55:56.375Z",
+      "validThrough": "2027-03-16T22:46:14.352Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4800,7 +4800,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-System-Engineer/1165642655/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:55:55.696Z",
+      "crawledAt": "2026-12-23T22:46:13.869Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -4849,7 +4849,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:55:55.696Z",
+      "validThrough": "2027-01-22T22:46:13.869Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4883,7 +4883,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Postdoc-position-in-3D-Computer-Vision%2C-remote-sensing-_/1164622455/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:55:55.083Z",
+      "crawledAt": "2026-12-23T22:46:13.378Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -4957,7 +4957,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:55:55.083Z",
+      "validThrough": "2027-01-22T22:46:13.378Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4991,7 +4991,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Postdoc-position-in-Gen-AI/1164622355/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:55:54.469Z",
+      "crawledAt": "2026-12-23T22:46:12.883Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -5058,7 +5058,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:55:54.469Z",
+      "validThrough": "2027-01-22T22:46:12.883Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5092,7 +5092,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Postdoc-in-ML-Based-Co-Design-at-EPFL/1164989055/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:55:53.907Z",
+      "crawledAt": "2026-12-23T22:46:12.393Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -5141,7 +5141,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:55:53.907Z",
+      "validThrough": "2027-01-22T22:46:12.393Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5175,7 +5175,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Senior-Data-Scientist/1458462274/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:55:53.301Z",
+      "crawledAt": "2026-12-23T22:46:11.882Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -5221,7 +5221,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T09:55:53.301Z",
+      "validThrough": "2027-03-17T22:46:11.882Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5255,7 +5255,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Scientific-Data-Manager/1458462174/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T09:55:52.633Z",
+      "crawledAt": "2026-12-23T22:46:11.368Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -5302,7 +5302,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T09:55:52.633Z",
+      "validThrough": "2027-03-17T22:46:11.368Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5336,7 +5336,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Programme-Manager/1458462474/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:55:51.960Z",
+      "crawledAt": "2026-12-23T22:46:10.871Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -5384,7 +5384,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T09:55:51.960Z",
+      "validThrough": "2027-03-17T22:46:10.871Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5418,7 +5418,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Mission-Manager-EPFL-Space-Center/1458463874/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:55:51.378Z",
+      "crawledAt": "2026-12-23T22:46:10.371Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -5464,7 +5464,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T09:55:51.378Z",
+      "validThrough": "2027-03-17T22:46:10.371Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5498,7 +5498,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Nanofabrication-engineer-for-development-of-novel-photonic-integrated-circuits/1165647355/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:55:50.754Z",
+      "crawledAt": "2026-12-23T22:46:09.874Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -5550,7 +5550,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:55:50.754Z",
+      "validThrough": "2027-01-22T22:46:09.874Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5584,7 +5584,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Knowledge-Security-Officer/1458468374/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:55:50.144Z",
+      "crawledAt": "2026-12-23T22:46:09.359Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -5633,7 +5633,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T09:55:50.144Z",
+      "validThrough": "2027-03-18T22:46:09.359Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5667,7 +5667,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-PhD-position-in-Management-at-EPFL/1458467174/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:55:49.519Z",
+      "crawledAt": "2026-12-23T22:46:08.846Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -5716,7 +5716,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T09:55:49.519Z",
+      "validThrough": "2027-03-18T22:46:08.846Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5750,7 +5750,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Conseiller_%C3%A8re-p%C3%A9dagogique-pour-l&apos;accr%C3%A9ditation-des-programmes/1458466974/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T09:55:48.936Z",
+      "crawledAt": "2026-12-23T22:46:08.362Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -5810,7 +5810,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T09:55:48.936Z",
+      "validThrough": "2027-03-18T22:46:08.362Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5844,7 +5844,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Responsable-comptabilit%C3%A9-g%C3%A9n%C3%A9rale/1458468874/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T09:55:48.313Z",
+      "crawledAt": "2026-12-23T22:46:07.871Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -5893,7 +5893,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T09:55:48.313Z",
+      "validThrough": "2027-03-18T22:46:07.871Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5927,7 +5927,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Ing%C3%A9nieur%C2%B7e-IA-senior/1165833755/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T09:55:47.706Z",
+      "crawledAt": "2026-12-23T22:46:07.382Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -5979,7 +5979,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T09:55:47.706Z",
+      "validThrough": "2027-02-17T22:46:07.382Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6013,7 +6013,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Postdoc-Networked-Systems-Abstractions-Lab-%28LASeR%29/1165481555/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:55:47.082Z",
+      "crawledAt": "2026-12-23T22:46:06.884Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -6065,7 +6065,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:55:47.082Z",
+      "validThrough": "2027-01-22T22:46:06.884Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6099,7 +6099,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-PostDoctoral-researcher-in-Geometry/1165325555/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:55:46.523Z",
+      "crawledAt": "2026-12-23T22:46:06.364Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -6145,7 +6145,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:55:46.523Z",
+      "validThrough": "2027-01-22T22:46:06.364Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6179,7 +6179,7 @@
       "url": "https://careers.epfl.ch/job/Neuch%C3%A2tel-Postdoctoral-Research-Fellow-in-Ultrafast-Laser-Matter-Interaction/1165833255/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:55:45.941Z",
+      "crawledAt": "2026-12-23T22:46:05.875Z",
       "addressLocality": "Neuchâtel",
       "addressCountry": "CH",
       "country": "CH",
@@ -6231,7 +6231,7 @@
       "addressRegion": "NE",
       "streetAddress": "Neuchâtel",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T09:55:45.941Z",
+      "validThrough": "2027-02-17T22:46:05.875Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6265,7 +6265,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Post-docScientific-collaborator-Bio-and-Nano-Instrumentation-1/1165489355/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:55:45.370Z",
+      "crawledAt": "2026-12-23T22:46:05.393Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -6317,7 +6317,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:55:45.370Z",
+      "validThrough": "2027-01-22T22:46:05.393Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6351,7 +6351,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Postdoctoral-Researcher-in-RFmm-Wave-IC-Design-for-a-Wafer-Scale-Ion-Accelerator-NanoLab-EPFL/1458273874/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:55:44.838Z",
+      "crawledAt": "2026-12-23T22:46:04.905Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -6403,7 +6403,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T09:55:44.838Z",
+      "validThrough": "2027-02-18T22:46:04.905Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6437,7 +6437,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Research-Ethics-Compliance-Officer-Sensitive-Data/1458271274/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:55:44.244Z",
+      "crawledAt": "2026-12-23T22:46:04.416Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -6475,7 +6475,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-18T09:55:44.244Z",
+      "validThrough": "2027-02-18T22:46:04.416Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6509,7 +6509,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Software-Research-&-Development-Engineer/1458491374/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:55:43.643Z",
+      "crawledAt": "2026-12-23T22:46:03.923Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -6558,7 +6558,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T09:55:43.643Z",
+      "validThrough": "2027-03-21T22:46:03.923Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6592,7 +6592,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Responsable-communication-Recherche-et-Initiatives-strat%C3%A9giques/1458489174/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T09:55:43.033Z",
+      "crawledAt": "2026-12-23T22:46:03.418Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -6641,7 +6641,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T09:55:43.033Z",
+      "validThrough": "2027-03-21T22:46:03.418Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6675,7 +6675,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-SB-Industrial-Internship-Coordinator-30/1458479474/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:55:42.454Z",
+      "crawledAt": "2026-12-23T22:46:02.922Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -6695,6 +6695,17 @@
       "department": "Administratif",
       "contractType": "Administratif",
       "externalId": "1458479474",
+      "previousSlugsByLocale": {
+        "it": [
+          "sb-industrial-internship-coordinator-30-epfl-lausanne"
+        ],
+        "de": [
+          "sb-industrial-internship-coordinator-30-epfl-lausanne"
+        ],
+        "fr": [
+          "sb-industrial-internship-coordinator-30-epfl-lausanne"
+        ]
+      },
       "firstSeenAt": "2026-12-21T10:28:32.452Z",
       "salaryMin": 18200,
       "salaryMax": 27500,
@@ -6713,19 +6724,8 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T09:55:42.454Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugsByLocale": {
-        "it": [
-          "sb-industrial-internship-coordinator-30-epfl-lausanne"
-        ],
-        "de": [
-          "sb-industrial-internship-coordinator-30-epfl-lausanne"
-        ],
-        "fr": [
-          "sb-industrial-internship-coordinator-30-epfl-lausanne"
-        ]
-      }
+      "validThrough": "2027-02-04T22:46:02.922Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "epfl-3c18d21ee25b",
@@ -6758,7 +6758,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Ing%C3%A9nieur-e-%C3%A9lectronicien-ne-et-Responsable-de-l&apos;atelier-ACI-%28Atelier-de-Circuits-Imprim%C3%A9s%29-%C3%A0-100/1458480974/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T09:55:41.833Z",
+      "crawledAt": "2026-12-23T22:46:02.436Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -6807,7 +6807,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T09:55:41.833Z",
+      "validThrough": "2027-03-21T22:46:02.436Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6841,7 +6841,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Assistant_e-administratif_ve-60/1458480574/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T09:55:41.220Z",
+      "crawledAt": "2026-12-23T22:46:01.942Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -6890,7 +6890,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T09:55:41.220Z",
+      "validThrough": "2027-03-21T22:46:01.942Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6924,7 +6924,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Software-Engineer-Keystone-Project-%28Machine-Verified-LLM-Inference%29/1165508255/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:55:40.600Z",
+      "crawledAt": "2026-12-23T22:46:01.431Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -6973,7 +6973,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:55:40.600Z",
+      "validThrough": "2027-01-22T22:46:01.431Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7007,7 +7007,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Postdoc-Keystone-Project-%28Machine-Verified-LLM-Inference%29/1165508355/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:55:39.949Z",
+      "crawledAt": "2026-12-23T22:46:00.944Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -7045,7 +7045,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:55:39.949Z",
+      "validThrough": "2027-01-22T22:46:00.944Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7079,7 +7079,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Apprenti%C2%B7e-Laborantin%C2%B7e-Orientation-Chimie/1165510355/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T09:55:39.342Z",
+      "crawledAt": "2026-12-23T22:46:00.441Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -7114,16 +7114,16 @@
         ]
       },
       "firstSeenAt": "2026-05-13T22:08:25.162Z",
-      "salaryMin": 49000,
-      "salaryMax": 74500,
+      "salaryMin": 10000,
+      "salaryMax": 18200,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 49000,
-          "maxValue": 74500,
+          "minValue": 10000,
+          "maxValue": 18200,
           "unitText": "YEAR"
         }
       },
@@ -7131,7 +7131,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:55:39.342Z",
+      "validThrough": "2027-01-22T22:46:00.441Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7165,7 +7165,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Postdoctoral-researcher-in-fly-neuroscience-and-robotics/1165009655/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:55:38.756Z",
+      "crawledAt": "2026-12-23T22:45:59.946Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -7221,7 +7221,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:55:38.756Z",
+      "validThrough": "2027-01-22T22:45:59.946Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7255,7 +7255,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Postdoc-Position-in-Quantitative-Finance-at-EPFL/1164712155/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:55:38.101Z",
+      "crawledAt": "2026-12-23T22:45:59.435Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -7343,7 +7343,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:55:38.101Z",
+      "validThrough": "2027-01-22T22:45:59.435Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7377,7 +7377,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Postdoctoral-Position-in-Scientific-Machine-Learning-for-Solid-Mechanics-and-Architected-Materials/1458506574/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:55:37.529Z",
+      "crawledAt": "2026-12-23T22:45:58.932Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -7397,6 +7397,17 @@
       "department": "Post-doc / Collab. scientifique",
       "contractType": "Post-doc / Collab. scientifique",
       "externalId": "1458506574",
+      "previousSlugsByLocale": {
+        "it": [
+          "postdoctoral-position-in-scientific-machine-learning-for-solid-mechanics-and-architected"
+        ],
+        "de": [
+          "postdoctoral-position-in-scientific-machine-learning-for-solid-mechanics-and-architected"
+        ],
+        "fr": [
+          "postdoctoral-position-in-scientific-machine-learning-for-solid-mechanics-and-architected"
+        ]
+      },
       "firstSeenAt": "2026-12-22T22:54:45.077Z",
       "salaryMin": 60500,
       "salaryMax": 91500,
@@ -7415,19 +7426,8 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T09:55:37.529Z",
-      "validThroughSource": "last-observed-window",
-      "previousSlugsByLocale": {
-        "it": [
-          "postdoctoral-position-in-scientific-machine-learning-for-solid-mechanics-and-architected"
-        ],
-        "de": [
-          "postdoctoral-position-in-scientific-machine-learning-for-solid-mechanics-and-architected"
-        ],
-        "fr": [
-          "postdoctoral-position-in-scientific-machine-learning-for-solid-mechanics-and-architected"
-        ]
-      }
+      "validThrough": "2027-03-22T22:45:58.932Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "epfl-120bf78eb1d3",
@@ -7460,7 +7460,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-PhD-student-in-biosensing-Nanolab-EPFL/1458280574/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:55:36.920Z",
+      "crawledAt": "2026-12-23T22:45:58.433Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -7512,7 +7512,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T09:55:36.920Z",
+      "validThrough": "2027-02-21T22:45:58.433Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7546,7 +7546,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Postdoctoral-researchers-for-ARC-%28Algorithms-and-Representations-for-Continual-Learning%29/1458287174/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:55:36.344Z",
+      "crawledAt": "2026-12-23T22:45:57.934Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -7598,7 +7598,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T09:55:36.344Z",
+      "validThrough": "2027-02-21T22:45:57.934Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7632,7 +7632,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-PhD-students-for-ARC-%28Algorithms-and-Representations-for-Continual-Learning%29/1458287074/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:55:35.754Z",
+      "crawledAt": "2026-12-23T22:45:57.432Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -7684,7 +7684,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-21T09:55:35.754Z",
+      "validThrough": "2027-02-21T22:45:57.432Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7718,7 +7718,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Computer-Vision-Engineer-Ground-Truth-Trajectory-Reconstruction-for-In-Orbit-Capture-Demonstration/1458293874/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:55:35.171Z",
+      "crawledAt": "2026-12-23T22:45:56.907Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -7770,7 +7770,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-22T09:55:35.171Z",
+      "validThrough": "2027-02-22T22:45:56.907Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7804,7 +7804,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Stage-Durabilit%C3%A9-et-r%C3%A9emploi-pour-la-construction/1165681855/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T09:55:34.566Z",
+      "crawledAt": "2026-12-23T22:45:56.390Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -7839,16 +7839,16 @@
         ]
       },
       "firstSeenAt": "2026-10-26T21:32:55.045Z",
-      "salaryMin": 51000,
-      "salaryMax": 77500,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51000,
-          "maxValue": 77500,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
@@ -7856,7 +7856,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:55:34.566Z",
+      "validThrough": "2027-01-22T22:45:56.390Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7890,7 +7890,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-PhD-Position-in-Experimental-Quantum-Magnetism_-Microwave-Spectroscopy-of-Rare-Earth-Magnets/1165679755/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:55:33.917Z",
+      "crawledAt": "2026-12-23T22:45:55.876Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -7942,7 +7942,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T09:55:33.917Z",
+      "validThrough": "2027-01-24T22:45:55.876Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7976,7 +7976,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Polym%C3%A9canicienne/1165677155/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T09:55:33.311Z",
+      "crawledAt": "2026-12-23T22:45:55.354Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -8028,7 +8028,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T09:55:33.311Z",
+      "validThrough": "2027-01-24T22:45:55.354Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8062,7 +8062,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Responsable-Hypervision/1165679855/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T09:55:32.715Z",
+      "crawledAt": "2026-12-23T22:45:54.832Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -8111,7 +8111,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-24T09:55:32.715Z",
+      "validThrough": "2027-01-24T22:45:54.832Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8145,7 +8145,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-PhD-Student-Position-in-Operations%2C-Economics-and-Strategy/1164674255/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:55:32.023Z",
+      "crawledAt": "2026-12-23T22:45:54.296Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -8191,7 +8191,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:55:32.023Z",
+      "validThrough": "2027-01-22T22:45:54.296Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -8225,7 +8225,7 @@
       "url": "https://careers.epfl.ch/job/Lausanne-Postdoctoral-Researcher/1163582855/",
       "source": "EPFL Dedicated Parser",
       "sourceLang": "en",
-      "crawledAt": "2026-12-23T09:55:31.333Z",
+      "crawledAt": "2026-12-23T22:45:53.723Z",
       "addressLocality": "Lausanne",
       "addressCountry": "CH",
       "country": "CH",
@@ -8286,7 +8286,7 @@
       "addressRegion": "VD",
       "streetAddress": "Lausanne",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:55:31.333Z",
+      "validThrough": "2027-01-22T22:45:53.723Z",
       "validThroughSource": "last-observed-window"
     }
   ]

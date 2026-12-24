@@ -78,6 +78,16 @@ describe('stima della sola ritenuta ticinese', () => {
   expect(status()).toHaveTextContent(/CHF/);
  });
 
+ it('ricorda le tabelle W-Z a chi sceglie il 25% in Italia, solo dal 2027 e solo per chi abita in Italia', () => {
+  start('it');
+  expect(screen.getByText(label('substituteTax'))).toHaveTextContent(/25 ?%.*W, X, Y o Z/);
+  choose('year', '2026');
+  expect(screen.queryByText(label('substituteTax'))).toBeNull();
+  choose('year', '2027');
+  choose('residence', 'ch');
+  expect(screen.queryByText(label('substituteTax'))).toBeNull();
+ });
+
  it('ricalcola il fuori accordo sulla tariffa ordinaria dopo la selezione manuale del 2026', () => {
   start();
   italy('no', 'daily', 'yes');
@@ -198,16 +208,17 @@ describe('proiezione esplicita del netto transitorio', () => {
   year, annualTaxableIncomeCHF: 72_000, profile: oldProfile, confirmedPayrollCode: 'A0',
  });
 
- it('applica una sola ritenuta agli importi CHF ed EUR, conservando il confronto storico', () => {
-  const legacy = calculateSimulation(oldInputs);
+ it('applica una sola ritenuta agli importi CHF ed EUR, con le due colonne sullo stesso anno', () => {
+  const simulated = (ticinoWithholdingTaxYear: 2026 | 2027) => calculateSimulation({ ...oldInputs, ticinoWithholdingTaxYear });
   const a = calculateTransitionalFrontierNet(oldInputs, a0(2026), 72_000, true)!.comparison;
   const b = calculateTransitionalFrontierNet(oldInputs, a0(2027), 72_000, true)!.comparison;
-  expect(a).toEqual(legacy);
+  expect(a).toEqual(simulated(2026));
+  expect([a.ticinoWithholdingTaxYear, b.ticinoWithholdingTaxYear]).toEqual([2026, 2027]);
   expect(a.itResident.taxes).toBeCloseTo(7272);
   expect(b.itResident.taxes).toBeCloseTo(7344);
   expect(a.itResident.netIncomeAnnual - b.itResident.netIncomeAnnual).toBeCloseTo(72);
   expect(a.itResident.netIncomeMonthly - b.itResident.netIncomeMonthly).toBeCloseTo(6);
-  expect(b.chResident).toEqual(legacy.chResident);
+  expect(b.chResident).toEqual(simulated(2027).chResident);
   expect(b.itResident.details.irpefDetails).toBeUndefined();
   expect(b.itResident.breakdown.filter(row => row.label === 'calc.sourceChFull')).toEqual([
    expect.objectContaining({ amount: expect.closeTo(-7344), amountEUR: expect.closeTo(-8078.4) }),
@@ -279,10 +290,12 @@ describe('proiezione esplicita del netto transitorio', () => {
   fillIncome('6000');
   unmarried('0');
   expect(screen.queryByText(t('calc.ticinoWithholding.netItaly', { year: 2027 }))).toBeNull();
+  expect(screen.getByText(t('calc.ticinoWithholding.scope', { year: 2027 }))).toBeInTheDocument();
   fireEvent.click(screen.getByLabelText(label('netConfirm')));
   const net = screen.getByText(t('calc.ticinoWithholding.netItaly', { year: 2027 }));
   expect(net.closest('.ph-no-capture')).toHaveAttribute('data-clarity-mask', 'true');
   const postedWithholding = within(net.closest('section')!).getByText(t('calc.sourceChFull'));
+  expect(within(net.closest('section')!).getByText(t('calc.ticinoWithholding.netSwiss', { year: 2027 }))).toBeInTheDocument();
   expect(postedWithholding.nextElementSibling).toHaveTextContent(/7[’'\s]?344/);
   expect(postedWithholding.nextElementSibling).toHaveTextContent(/8078,40/);
   choose('year', '2026');

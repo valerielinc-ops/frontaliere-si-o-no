@@ -86,6 +86,7 @@ import { salaryProfessionCantonPages } from './build-plugins/salaryProfessionCan
 import { salaryBadgeEmbedPlugin } from './build-plugins/salaryBadgeEmbedPlugin';
 import { professionCityLandings } from './build-plugins/professionCityLandings';
 import { professionCityLinksPlugin } from './build-plugins/professionCityLinksPlugin';
+import { publicAdminCantonPages } from './build-plugins/publicAdminCantonPages';
 import { healthPremiumsLandingPlugin } from './build-plugins/healthPremiumsLandingPlugin';
 import { exchangeRatePagesPlugin } from './build-plugins/exchangeRatePagesPlugin';
 // blogContextualLinksPlugin import retained for tests / type re-exports.
@@ -276,6 +277,9 @@ export default defineConfig(({ mode, command }) => {
  // dist/embed/salary-badge-data.json from data/profession-salary-medians.json.
  salaryBadgeEmbedPlugin(__dirname),
  professionCityLandings(__dirname),
+ // «Public administration» page per canton (Ticino excluded). Reads
+ // data/jobs.json; the links to it come from jobsSeoPagesPlugin.
+ publicAdminCantonPages(__dirname),
  healthPremiumsLandingPlugin(__dirname),
  // CHF/EUR exchange vertical (epic #4452): hub + amount long-tail pages
  // from the committed data/exchange-rate-snapshot.json (daily cron refresh).

@@ -49,6 +49,32 @@ export function dominant(jobs, field) {
   return best || null;
 }
 
+/**
+ * Job boards crawled under ONE key for many unrelated employers: the federal
+ * Job-Room, the Bern teachers' board and the Spitex association's board. Their
+ * key says where an ad was read, not who is hiring. Groups that publish their
+ * own subsidiaries (Burkhalter, fenaco) are employers and do not belong here.
+ */
+export const MULTI_EMPLOYER_SOURCE_KEYS = new Set(['seco-jobroom', 'ksml', 'spitex-ch']);
+
+/**
+ * True when a group of same-named ads carries two different employer keys: the
+ * name alone cannot tell one employer read twice from two homonyms. Board keys
+ * and empty keys prove nothing either way.
+ *
+ * @param {readonly { companyKey?: string | null }[]} jobs
+ */
+export function hasMixedEmployerKeys(jobs) {
+  let first = '';
+  for (const { companyKey } of jobs) {
+    const key = String(companyKey || '').trim();
+    if (!key || MULTI_EMPLOYER_SOURCE_KEYS.has(key)) continue;
+    if (first && key !== first) return true;
+    first = key;
+  }
+  return false;
+}
+
 /** Aggregate a field into [{ name, count }] sorted by count desc, name asc. */
 export function topBy(jobs, pick, limit) {
   const counts = new Map();

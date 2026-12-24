@@ -1,7 +1,7 @@
 {
   "crawlerKey": "cereneo",
-  "assembledAt": "2026-12-22T09:27:23.630Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-23T21:50:33.610Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "cereneo-fff8ea24c29c",
@@ -35,7 +35,7 @@
       "url": "https://jobs.dualoo.com/portal/muy5swcr/72f97d28-0cf9-40a7-a6f5-d2dcf5de31c0/detail?lang=DE",
       "source": "Cereneo Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:27:19.316Z",
+      "crawledAt": "2026-12-23T21:50:30.333Z",
       "addressLocality": "Weggis",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -71,22 +71,22 @@
         ]
       },
       "firstSeenAt": "2026-10-05T21:25:05.474Z",
-      "salaryMin": 77500,
-      "salaryMax": 108000,
+      "salaryMin": 8900,
+      "salaryMax": 15100,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 77500,
-          "maxValue": 108000,
+          "minValue": 8900,
+          "maxValue": 15100,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Weggis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:27:19.316Z",
+      "validThrough": "2027-01-22T21:50:30.333Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -121,7 +121,7 @@
       "url": "https://jobs.dualoo.com/portal/muy5swcr/36b90089-e903-4c1a-9b85-4434fd0b44f6/detail?lang=DE",
       "source": "Cereneo Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:27:18.973Z",
+      "crawledAt": "2026-12-23T21:50:29.992Z",
       "addressLocality": "Weggis",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -149,11 +149,11 @@
           "logopade-in-a-60-100-cereneo-weggis",
           "logopade-in-a-cereneo-weggis"
         ],
-        "de": [
-          "logopade-in-a-60-100-cereneo-weggis"
-        ],
         "en": [
           "logopade-in-a-cereneo-weggis"
+        ],
+        "de": [
+          "logopade-in-a-60-100-cereneo-weggis"
         ],
         "fr": [
           "logopade-in-a-cereneo-weggis"
@@ -175,7 +175,7 @@
       },
       "streetAddress": "Weggis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:27:18.973Z",
+      "validThrough": "2027-01-22T21:50:29.992Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -210,7 +210,7 @@
       "url": "https://jobs.dualoo.com/portal/muy5swcr/c8705b31-bcaf-4258-90d1-e1f7dd6487b3/detail?lang=DE",
       "source": "Cereneo Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:27:18.630Z",
+      "crawledAt": "2026-12-23T21:50:29.651Z",
       "addressLocality": "Weggis",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -297,7 +297,7 @@
       },
       "streetAddress": "Weggis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:27:18.630Z",
+      "validThrough": "2027-01-22T21:50:29.651Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -332,7 +332,7 @@
       "url": "https://jobs.dualoo.com/portal/muy5swcr/d3f62f11-9c8d-4c27-82d1-948762cd4186/detail?lang=EN",
       "source": "Cereneo Dedicated Parser (Dualoo)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T09:27:18.286Z",
+      "crawledAt": "2026-12-23T21:50:29.305Z",
       "addressLocality": "Vitznau",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -381,7 +381,7 @@
       },
       "streetAddress": "Vitznau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-01T09:27:18.286Z",
+      "validThrough": "2027-01-31T21:50:29.305Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -416,7 +416,7 @@
       "url": "https://jobs.dualoo.com/portal/muy5swcr/2ab39b3a-b5a1-442c-80b6-187c84fa0a4b/detail?lang=DE",
       "source": "Cereneo Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:27:17.937Z",
+      "crawledAt": "2026-12-23T21:50:28.936Z",
       "addressLocality": "Weggis",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -465,7 +465,7 @@
       },
       "streetAddress": "Weggis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T09:27:17.937Z",
+      "validThrough": "2027-02-08T21:50:28.936Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -500,7 +500,7 @@
       "url": "https://jobs.dualoo.com/portal/muy5swcr/0c95e082-7f8c-42e3-9fff-744b00eade88/detail?lang=EN",
       "source": "Cereneo Dedicated Parser (Dualoo)",
       "sourceLang": "en",
-      "crawledAt": "2026-12-22T09:27:17.599Z",
+      "crawledAt": "2026-12-23T21:50:28.583Z",
       "addressLocality": "Weggis",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -549,7 +549,7 @@
       },
       "streetAddress": "Weggis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T09:27:17.599Z",
+      "validThrough": "2027-03-10T21:50:28.583Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -584,7 +584,7 @@
       "url": "https://jobs.dualoo.com/portal/muy5swcr/ffaa9e26-ec92-47f3-8a57-fc99775590cc/detail?lang=DE",
       "source": "Cereneo Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:27:17.253Z",
+      "crawledAt": "2026-12-23T21:50:28.226Z",
       "addressLocality": "Weggis",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -639,7 +639,7 @@
       },
       "streetAddress": "Weggis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:27:17.253Z",
+      "validThrough": "2027-01-22T21:50:28.226Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -674,7 +674,7 @@
       "url": "https://jobs.dualoo.com/portal/muy5swcr/b303bafb-11ef-4528-8d6d-c499c28e527d/detail?lang=DE",
       "source": "Cereneo Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:27:16.893Z",
+      "crawledAt": "2026-12-23T21:50:27.823Z",
       "addressLocality": "Vitznau",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -763,7 +763,7 @@
       },
       "streetAddress": "Vitznau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:27:16.893Z",
+      "validThrough": "2027-01-22T21:50:27.823Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -798,7 +798,7 @@
       "url": "https://jobs.dualoo.com/portal/muy5swcr/6f2dbd58-a94a-4387-adbb-0fafce8e3952/detail?lang=DE",
       "source": "Cereneo Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:27:16.530Z",
+      "crawledAt": "2026-12-23T21:50:27.435Z",
       "addressLocality": "Weggis",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -847,7 +847,7 @@
       },
       "streetAddress": "Weggis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-11T09:27:16.530Z",
+      "validThrough": "2027-03-10T21:50:27.435Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -882,7 +882,7 @@
       "url": "https://jobs.dualoo.com/portal/muy5swcr/8fd59027-87ef-462f-943a-12eb7e93508a/detail?lang=DE",
       "source": "Cereneo Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:27:16.189Z",
+      "crawledAt": "2026-12-23T21:50:27.057Z",
       "addressLocality": "Weggis",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -916,22 +916,22 @@
         ]
       },
       "firstSeenAt": "2026-10-22T21:14:34.648Z",
-      "salaryMin": 86500,
-      "salaryMax": 120500,
+      "salaryMin": 8900,
+      "salaryMax": 15100,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 86500,
-          "maxValue": 120500,
+          "minValue": 8900,
+          "maxValue": 15100,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Weggis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:27:16.189Z",
+      "validThrough": "2027-01-22T21:50:27.057Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -966,7 +966,7 @@
       "url": "https://jobs.dualoo.com/portal/muy5swcr/d77dfdbc-8360-433d-9264-5605bf7899cc/detail?lang=DE",
       "source": "Cereneo Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:27:15.838Z",
+      "crawledAt": "2026-12-23T21:50:26.693Z",
       "addressLocality": "Vitznau",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1030,14 +1030,14 @@
           "dipl-pflegefachperson-50-100-cereneo-vitznau",
           "dipl-pflegefachperson-cereneo-vitznau"
         ],
-        "fr": [
-          "dipl-specialiste-des-soins-50-100-cereneo-vitznau",
-          "dipl-pflegefachperson-cereneo-vitznau"
-        ],
         "en": [
           "dipl-pflegefachperson-cereneo-vitznau"
         ],
         "de": [
+          "dipl-pflegefachperson-cereneo-vitznau"
+        ],
+        "fr": [
+          "dipl-specialiste-des-soins-50-100-cereneo-vitznau",
           "dipl-pflegefachperson-cereneo-vitznau"
         ]
       },
@@ -1057,7 +1057,7 @@
       },
       "streetAddress": "Vitznau",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:27:15.838Z",
+      "validThrough": "2027-01-22T21:50:26.693Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1092,7 +1092,7 @@
       "url": "https://jobs.dualoo.com/portal/muy5swcr/18f4dfef-73bb-4877-afae-b5209428c208/detail?lang=DE",
       "source": "Cereneo Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:27:15.479Z",
+      "crawledAt": "2026-12-23T21:50:26.326Z",
       "addressLocality": "Weggis",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1161,7 +1161,7 @@
       },
       "streetAddress": "Weggis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:27:15.479Z",
+      "validThrough": "2027-01-22T21:50:26.326Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1196,7 +1196,7 @@
       "url": "https://jobs.dualoo.com/portal/muy5swcr/1ed80bac-4c09-40c7-8cf2-a6a602a2c844/detail?lang=DE",
       "source": "Cereneo Dedicated Parser (Dualoo)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T09:27:15.132Z",
+      "crawledAt": "2026-12-23T21:50:25.950Z",
       "addressLocality": "Weggis",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -1258,7 +1258,7 @@
       },
       "streetAddress": "Weggis",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-21T09:27:15.132Z",
+      "validThrough": "2027-01-22T21:50:25.950Z",
       "validThroughSource": "last-observed-window"
     }
   ]

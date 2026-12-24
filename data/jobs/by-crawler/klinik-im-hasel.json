@@ -1,7 +1,7 @@
 {
   "crawlerKey": "klinik-im-hasel",
-  "assembledAt": "2026-12-22T23:13:49.928Z",
-  "runId": "179797323929966220",
+  "assembledAt": "2026-12-23T21:50:09.551Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "klinik-im-hasel-b4882cfaff23",
@@ -35,7 +35,7 @@
       "url": "https://recruitingapp-2912.umantis.com/Vacancies/330/Description/1",
       "source": "Klinik im Hasel Dedicated Parser (Umantis listing tenant 2912)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:13:43.959Z",
+      "crawledAt": "2026-12-23T21:50:06.235Z",
       "addressLocality": "Gontenschwil",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -127,7 +127,7 @@
       },
       "streetAddress": "Hasel 837",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:13:43.959Z",
+      "validThrough": "2027-01-22T21:50:06.235Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -162,7 +162,7 @@
       "url": "https://recruitingapp-2912.umantis.com/Vacancies/475/Description/1",
       "source": "Klinik im Hasel Dedicated Parser (Umantis listing tenant 2912)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:13:43.447Z",
+      "crawledAt": "2026-12-23T21:50:05.752Z",
       "addressLocality": "Gontenschwil",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -222,7 +222,7 @@
       },
       "streetAddress": "Hasel 837",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:13:43.447Z",
+      "validThrough": "2027-01-22T21:50:05.752Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -257,7 +257,7 @@
       "url": "https://recruitingapp-2912.umantis.com/Vacancies/493/Description/1",
       "source": "Klinik im Hasel Dedicated Parser (Umantis listing tenant 2912)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:13:42.901Z",
+      "crawledAt": "2026-12-23T21:50:05.271Z",
       "addressLocality": "Gontenschwil",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -318,7 +318,7 @@
       },
       "streetAddress": "Hasel 837",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-09T23:13:42.901Z",
+      "validThrough": "2027-02-09T21:50:05.271Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -353,7 +353,7 @@
       "url": "https://recruitingapp-2912.umantis.com/Vacancies/496/Description/1",
       "source": "Klinik im Hasel Dedicated Parser (Umantis listing tenant 2912)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:13:42.386Z",
+      "crawledAt": "2026-12-23T21:50:04.792Z",
       "addressLocality": "Gontenschwil",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -416,7 +416,7 @@
       },
       "streetAddress": "Hasel 837",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-02-22T23:13:42.386Z",
+      "validThrough": "2027-02-22T21:50:04.792Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -451,7 +451,7 @@
       "url": "https://recruitingapp-2912.umantis.com/Vacancies/413/Description/1",
       "source": "Klinik im Hasel Dedicated Parser (Umantis listing tenant 2912)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:13:41.824Z",
+      "crawledAt": "2026-12-23T21:50:04.304Z",
       "addressLocality": "Gontenschwil",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -516,16 +516,16 @@
         ]
       },
       "firstSeenAt": "2026-05-19T16:17:58.820Z",
-      "salaryMin": 22300,
-      "salaryMax": 41300,
+      "salaryMin": 17300,
+      "salaryMax": 27000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 22300,
-          "maxValue": 41300,
+          "minValue": 17300,
+          "maxValue": 27000,
           "unitText": "YEAR"
         }
       },
@@ -542,7 +542,7 @@
       },
       "streetAddress": "Hasel 837",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-01-21T23:13:41.824Z",
+      "validThrough": "2027-01-22T21:50:04.304Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -577,7 +577,7 @@
       "url": "https://recruitingapp-2912.umantis.com/Vacancies/497/Description/1",
       "source": "Klinik im Hasel Dedicated Parser (Umantis listing tenant 2912)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:13:41.335Z",
+      "crawledAt": "2026-12-23T21:50:03.797Z",
       "addressLocality": "Gontenschwil",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -638,7 +638,7 @@
       },
       "streetAddress": "Hasel 837",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-08T23:13:41.335Z",
+      "validThrough": "2027-03-08T21:50:03.797Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -672,7 +672,7 @@
       "url": "https://recruitingapp-2912.umantis.com/Vacancies/498/Description/1",
       "source": "Klinik im Hasel Dedicated Parser (Umantis listing tenant 2912)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:13:40.743Z",
+      "crawledAt": "2026-12-23T21:50:03.281Z",
       "addressLocality": "Gontenschwil",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -727,11 +727,11 @@
           "psychotherapeutin-psychotherapeut-w-m-d-50-80-klinik-im-hasel-gontenschwil",
           "psychotherapeut-in-w-m-d-50-80-klinik-im-hasel-gontenschwil"
         ],
-        "fr": [
-          "psychotherapeutin-psychotherapeut-w-m-d-50-80-klinik-im-hasel-gontenschwil",
+        "de": [
           "psychotherapeut-in-w-m-d-50-80-klinik-im-hasel-gontenschwil"
         ],
-        "de": [
+        "fr": [
+          "psychotherapeutin-psychotherapeut-w-m-d-50-80-klinik-im-hasel-gontenschwil",
           "psychotherapeut-in-w-m-d-50-80-klinik-im-hasel-gontenschwil"
         ]
       },
@@ -762,16 +762,16 @@
       },
       "streetAddress": "Hasel 837",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-15T23:13:40.743Z",
+      "validThrough": "2027-03-15T21:50:03.281Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "klinik-im-hasel-821d8681ac1b",
       "slug": "segretario-a-medico-a-o-assistente-medico-a-m-f-d-80-100-klinik-im-hasel-gontenschwil",
       "slugByLocale": {
-        "de": "arztsekretar-in-oder-mpa-w-m-d-80-100-klinik-im-hasel-gontenschwil",
         "it": "segretario-a-medico-a-o-assistente-medico-a-m-f-d-80-100-klinik-im-hasel-gontenschwil",
         "en": "medical-secretary-or-medical-practice-assistant-m-f-d-80-100-klinik-im-hasel-gontenschwil",
+        "de": "arztsekretar-in-oder-mpa-w-m-d-80-100-klinik-im-hasel-gontenschwil",
         "fr": "secretaire-medical-e-ou-amm-h-f-d-80-100-klinik-im-hasel-gontenschwil"
       },
       "company": "Klinik im Hasel",
@@ -779,16 +779,16 @@
       "companyDomain": "klinikimhasel.ch",
       "title": "Arztsekretär:in oder MPA (w/m/d), 80-100%",
       "titleByLocale": {
-        "de": "Arztsekretär:in oder MPA (w/m/d), 80-100%",
         "it": "Segretario/a medico/a o assistente medico/a (m/f/d), 80-100%",
         "en": "Medical Secretary or Medical Practice Assistant (m/f/d), 80–100%",
+        "de": "Arztsekretär:in oder MPA (w/m/d), 80-100%",
         "fr": "Secrétaire médical(e) ou AMM (h/f/d), 80-100 %"
       },
       "description": "Die Klinik Im Hasel AG ist eine psychiatrisch-psychotherapeutische Fachklinik mit kantonalem Leistungsauftrag zur Behandlung von Sucht- und Traumafolgestörungen. Als krankenkassenanerkannte Einrichtung und Teil der kantonalen Spitalliste bieten wir eine hochwertige, evidenzbasierte und menschlich zugewandte Behandlung für unsere Patient:innen.\nMit rund 170 engagierten Mitarbeitenden an drei Standorten – unserer stationären Klinik in Gontenschwil, dem Ambulatorium und der Tagesklinik in Lenzburg sowie dem traumaspezifischen Ambulatorium in Baden – verbinden wir fachliche Kompetenz mit einer wertschätzenden und interdisziplinären Zusammenarbeit.\n\nArztsekretär:in oder MPA (w/m/d), 80-100%\n\nWir suchen per sofort oder nach Vereinbarung eine:n Arztsekretär:in oder MPA für unseren Standort in Lenzburg.\n\nDeine Aufgaben\n\n• Patientenempfang, Erfassen der aktuell korrekten Patientendaten, Erstellen des Patientendossiers anhand des EWZ\n• Selbständige Planung der Patiententermine inkl. Aufgebot (Terminplanung im RAP)\n• Planung der Tagesklinischen Aufenthalte und dazugehörende Administration\n• Sprechstundenassistenz (BD-Kontrolle, Alcomat, BZ-Kontrolle, Urinkontrolle, Buvidal-Injektionen)\n• Bearbeitung von Telefonanrufen, E-Mail-Nachrichten\n• Telefonische und schriftliche Korrespondenzen\n• Erfassen von Verlaufseinträgen im KIS (Sekr. Infos)\n• Vorbereiten von BTM-Rezepten, allgemeinen Rezepten, und AUF-Zeugnissen\n• Erledigen der physischen Tagespost\n• Scannen von Dokumenten und dessen Weiterverarbeitung\n• Mutationen auf der Substitutionsliste durchführen, sowie Erstellen von Kantonsarztanträgen in Zusammenarbeit mit dem jeweiligen Arzt\n• Ansprechperson für Ärzte, Psychotherapeuten, Zuweiser, Beratungsstellen und andere Dienstleister\n\nDein Profil\n\n• abgeschlossene Ausbildung als Arztsekretär:in oder Medizinische:r Praxisassistent:in mit Berufserfahrung im Spital-/Klinikumfeld\n• Ausgeprägte Organisationsfähigkeit\n• fundierte Office-/ERP-/KIS Anwenderkenntnisse\n• Stilsicheres Deutsch\n• flexible und belastbare Person mit Verantwortungsbewusstsein und Eigeninitiative\n• Verschwiegenheit und Vertrauenswürdigkeit\n• Wir wünschen uns eine Grundhaltung, die geprägt ist von Wertschätzung und Respekt im Umgang mit unseren Patient:innen.\n\nUnser Angebot\n\n• Selbstständige und verantwortungsvolle Tätigkeiten\n• Engagiertes und aufgestelltes Team\n• Weiterbildungsmöglichkeiten und Mitarbeitenden-Benefits\n• 5 Wochen Ferien (ab dem 60. Altersjahr 6 Wochen)\n• Gut ausgebautes Betriebliches Gesundheitsmanagement",
       "descriptionByLocale": {
-        "de": "Die Klinik Im Hasel AG ist eine psychiatrisch-psychotherapeutische Fachklinik mit kantonalem Leistungsauftrag zur Behandlung von Sucht- und Traumafolgestörungen. Als krankenkassenanerkannte Einrichtung und Teil der kantonalen Spitalliste bieten wir eine hochwertige, evidenzbasierte und menschlich zugewandte Behandlung für unsere Patient:innen.\nMit rund 170 engagierten Mitarbeitenden an drei Standorten – unserer stationären Klinik in Gontenschwil, dem Ambulatorium und der Tagesklinik in Lenzburg sowie dem traumaspezifischen Ambulatorium in Baden – verbinden wir fachliche Kompetenz mit einer wertschätzenden und interdisziplinären Zusammenarbeit.\n\nArztsekretär:in oder MPA (w/m/d), 80-100%\n\nWir suchen per sofort oder nach Vereinbarung eine:n Arztsekretär:in oder MPA für unseren Standort in Lenzburg.\n\nDeine Aufgaben\n\n• Patientenempfang, Erfassen der aktuell korrekten Patientendaten, Erstellen des Patientendossiers anhand des EWZ\n• Selbständige Planung der Patiententermine inkl. Aufgebot (Terminplanung im RAP)\n• Planung der Tagesklinischen Aufenthalte und dazugehörende Administration\n• Sprechstundenassistenz (BD-Kontrolle, Alcomat, BZ-Kontrolle, Urinkontrolle, Buvidal-Injektionen)\n• Bearbeitung von Telefonanrufen, E-Mail-Nachrichten\n• Telefonische und schriftliche Korrespondenzen\n• Erfassen von Verlaufseinträgen im KIS (Sekr. Infos)\n• Vorbereiten von BTM-Rezepten, allgemeinen Rezepten, und AUF-Zeugnissen\n• Erledigen der physischen Tagespost\n• Scannen von Dokumenten und dessen Weiterverarbeitung\n• Mutationen auf der Substitutionsliste durchführen, sowie Erstellen von Kantonsarztanträgen in Zusammenarbeit mit dem jeweiligen Arzt\n• Ansprechperson für Ärzte, Psychotherapeuten, Zuweiser, Beratungsstellen und andere Dienstleister\n\nDein Profil\n\n• abgeschlossene Ausbildung als Arztsekretär:in oder Medizinische:r Praxisassistent:in mit Berufserfahrung im Spital-/Klinikumfeld\n• Ausgeprägte Organisationsfähigkeit\n• fundierte Office-/ERP-/KIS Anwenderkenntnisse\n• Stilsicheres Deutsch\n• flexible und belastbare Person mit Verantwortungsbewusstsein und Eigeninitiative\n• Verschwiegenheit und Vertrauenswürdigkeit\n• Wir wünschen uns eine Grundhaltung, die geprägt ist von Wertschätzung und Respekt im Umgang mit unseren Patient:innen.\n\nUnser Angebot\n\n• Selbstständige und verantwortungsvolle Tätigkeiten\n• Engagiertes und aufgestelltes Team\n• Weiterbildungsmöglichkeiten und Mitarbeitenden-Benefits\n• 5 Wochen Ferien (ab dem 60. Altersjahr 6 Wochen)\n• Gut ausgebautes Betriebliches Gesundheitsmanagement",
         "it": "Klinik Im Hasel AG è una clinica specializzata psichiatrica-psicoterapeutica con un mandato di servizio cantonale per il trattamento di disturbi della dipendenza e del trauma. Come istituzione di assicurazione sanitaria approvata e parte della lista ospedaliera cantonale, offriamo trattamenti di alta qualità, basati su prove e orientati all'uomo per i nostri pazienti.\nCon circa 170 dipendenti dedicati in tre sedi – la nostra clinica ospedaliera a Gontenschwil, l'ambulatorium e la clinica diurna a Lenzburg e l'imboslatorium trauma-specifico a Baden – uniamo competenza professionale con una cooperazione apprezzativa e interdisciplinare.\n\nSegretario medico: in o MPA (m/f/d), 80-100 %\n\nStiamo cercando il segretario di un medico o MPA per la nostra posizione a Lenzburg.\n\nI tuoi compiti\n\n• Ricezione del paziente, acquisizione dei dati del paziente attualmente corretti, creazione del dossier del paziente basato sull'EEZ\n• Pianificazione indipendente degli appuntamenti dei pazienti incl. Contingent (data planning in RAP)\n• Pianificazione dei soggiorni clinici giornalieri e amministrazione associata\n• Ore di consultazione assistite (controllo BD, alcomat, controllo BZ, controllo delle urine, iniezioni Buvidal)\n• Gestione delle telefonate, messaggi e-mail\n• Telefono e corrispondenza scritta\n• Registrazione delle voci di storia nel CIS (Sekr. Infos)\n• Preparazione di ricette BTM, ricette generali e certificati AU\n• Completare la posta fisica\n• Scansione dei documenti e loro ulteriore elaborazione\n• Eseguire le mutazioni nell'elenco delle sostituzioni, nonché preparare le domande di medico cantonale in collaborazione con i rispettivi medici\n• Persona di contatto per medici, psicoterapeuti, referral, centri di consulenza e altri fornitori di servizi\n\nIl tuo profilo\n\n• formazione completa come segretaria medica:in o assistente medico:r pratica:in con esperienza professionale nel campo ospedaliero/clinico\n• Forte capacità organizzativa\n• Conoscenza degli utenti di Office/ERP/KIS\n• Stylistic tedesco\n• persona flessibile e resiliente con un senso di responsabilità e di iniziativa\n• Confidenza e affidabilità\n• Vogliamo un atteggiamento di base che è caratterizzato da apprezzamento e rispetto nel trattare con i nostri pazienti: dentro.\n\nLa nostra offerta\n\n• Attività indipendenti e responsabili\n• Team dedicato e consolidato\n• Ulteriori opportunità di istruzione e benefici per i dipendenti\n• 5 settimane di ferie (da 60 anni di età 6 settimane)\n• Gestione della salute professionale ben sviluppata",
         "en": "Klinik Im Hasel AG is a psychiatric-psychotherapeutic specialist clinic with a cantonal service mandate for the treatment of addiction and trauma disorders. As a health insurance-approved institution and part of the cantonal hospital list, we offer high-quality, evidence-based and human-oriented treatment for our patients.\nWith around 170 dedicated employees at three locations – our inpatient clinic in Gontenschwil, the ambulatorium and the day clinic in Lenzburg and the trauma-specific ambulatorium in Baden – we combine professional competence with an appreciative and interdisciplinary cooperation.\n\nMedical Secretary:in or MPA (m/f/d), 80-100 %\n\nWe are looking for a doctor's secretary or MPA for our location in Lenzburg.\n\nYour tasks\n\n• Patient reception, acquisition of the currently correct patient data, creation of the patient dossier based on the EEZ\n• Independent planning of patient appointments incl. Contingent (date planning in RAP)\n• Planning of daily clinical stays and associated administration\n• Assisted consultation hours (BD control, alcomat, BZ control, urine control, Buvidal injections)\n• Handling of telephone calls, e-mail messages\n• Telephone and written correspondence\n• Recording of history entries in the CIS (Sekr. Infos)\n• Preparation of BTM recipes, general recipes, and AU certificates\n• Complete the physical day mail\n• Scanning of documents and their further processing\n• Perform mutations on the substitution list, as well as prepare cantonal doctor applications in cooperation with the respective doctor\n• Contact person for doctors, psychotherapists, referrals, counselling centres and other service providers\n\nYour profile\n\n• completed training as medical secretary:in or medical:r practice assistant:in with professional experience in the hospital/clinical field\n• Strong organisational capacity\n• In-depth Office/ERP/KIS user knowledge\n• Stylistic German\n• flexible and resilient person with a sense of responsibility and initiative\n• Confidence and trustworthiness\n• We want a basic attitude that is characterized by appreciation and respect in dealing with our patients: inside.\n\nOur offer\n\n• Self-employed and responsible activities\n• Dedicated and established team\n• Further education opportunities and employee benefits\n• 5 weeks of holidays (from 60 years of age 6 weeks)\n• Well-developed occupational health management",
+        "de": "Die Klinik Im Hasel AG ist eine psychiatrisch-psychotherapeutische Fachklinik mit kantonalem Leistungsauftrag zur Behandlung von Sucht- und Traumafolgestörungen. Als krankenkassenanerkannte Einrichtung und Teil der kantonalen Spitalliste bieten wir eine hochwertige, evidenzbasierte und menschlich zugewandte Behandlung für unsere Patient:innen.\nMit rund 170 engagierten Mitarbeitenden an drei Standorten – unserer stationären Klinik in Gontenschwil, dem Ambulatorium und der Tagesklinik in Lenzburg sowie dem traumaspezifischen Ambulatorium in Baden – verbinden wir fachliche Kompetenz mit einer wertschätzenden und interdisziplinären Zusammenarbeit.\n\nArztsekretär:in oder MPA (w/m/d), 80-100%\n\nWir suchen per sofort oder nach Vereinbarung eine:n Arztsekretär:in oder MPA für unseren Standort in Lenzburg.\n\nDeine Aufgaben\n\n• Patientenempfang, Erfassen der aktuell korrekten Patientendaten, Erstellen des Patientendossiers anhand des EWZ\n• Selbständige Planung der Patiententermine inkl. Aufgebot (Terminplanung im RAP)\n• Planung der Tagesklinischen Aufenthalte und dazugehörende Administration\n• Sprechstundenassistenz (BD-Kontrolle, Alcomat, BZ-Kontrolle, Urinkontrolle, Buvidal-Injektionen)\n• Bearbeitung von Telefonanrufen, E-Mail-Nachrichten\n• Telefonische und schriftliche Korrespondenzen\n• Erfassen von Verlaufseinträgen im KIS (Sekr. Infos)\n• Vorbereiten von BTM-Rezepten, allgemeinen Rezepten, und AUF-Zeugnissen\n• Erledigen der physischen Tagespost\n• Scannen von Dokumenten und dessen Weiterverarbeitung\n• Mutationen auf der Substitutionsliste durchführen, sowie Erstellen von Kantonsarztanträgen in Zusammenarbeit mit dem jeweiligen Arzt\n• Ansprechperson für Ärzte, Psychotherapeuten, Zuweiser, Beratungsstellen und andere Dienstleister\n\nDein Profil\n\n• abgeschlossene Ausbildung als Arztsekretär:in oder Medizinische:r Praxisassistent:in mit Berufserfahrung im Spital-/Klinikumfeld\n• Ausgeprägte Organisationsfähigkeit\n• fundierte Office-/ERP-/KIS Anwenderkenntnisse\n• Stilsicheres Deutsch\n• flexible und belastbare Person mit Verantwortungsbewusstsein und Eigeninitiative\n• Verschwiegenheit und Vertrauenswürdigkeit\n• Wir wünschen uns eine Grundhaltung, die geprägt ist von Wertschätzung und Respekt im Umgang mit unseren Patient:innen.\n\nUnser Angebot\n\n• Selbstständige und verantwortungsvolle Tätigkeiten\n• Engagiertes und aufgestelltes Team\n• Weiterbildungsmöglichkeiten und Mitarbeitenden-Benefits\n• 5 Wochen Ferien (ab dem 60. Altersjahr 6 Wochen)\n• Gut ausgebautes Betriebliches Gesundheitsmanagement",
         "fr": "Klinik Im Hasel AG est une clinique spécialisée en psychothérapie psychiatrique ayant un mandat cantonal pour le traitement des toxicomanies et des traumatismes. En tant qu'institution agréée par l'assurance maladie et faisant partie de la liste des hôpitaux cantonaux, nous offrons un traitement de qualité, fondé sur des données probantes et axé sur l'humain à nos patients.\nAvec environ 170 employés dévoués dans trois sites – notre clinique d'hospitalisation à Gontenschwil, l'ambulatorium et la clinique de jour à Lenzburg et l'ambulatorium spécifique aux traumatismes à Baden – nous combinons compétence professionnelle avec une coopération appréciatrice et interdisciplinaire.\n\nSecrétaire médical:en ou MPA (h/f/d), 80-100 %\n\nNous sommes à la recherche d'un secrétaire de médecin ou MPA pour notre emplacement à Lenzburg.\n\nVos tâches\n\n• Réception du patient, acquisition des données du patient actuellement correctes, création du dossier patient basé sur la ZEE\n• Planification indépendante des rendez-vous des patients, y compris le contingent (planification de la date dans le PAR)\n• Planification des séjours cliniques quotidiens et administration associée\n• Heures de consultation assistées (contrôle BD, alcomat, contrôle BZ, contrôle urinaire, injections buvidales)\n• Traitement des appels téléphoniques, des messages électroniques\n• Correspondance téléphonique et écrite\n• Enregistrement des entrées d'histoire dans le CEI (Sekr. Infos)\n• Préparation des recettes BTM, des recettes générales et des certificats AU\n• Remplissez le courrier de jour physique\n• Scannage des documents et leur traitement ultérieur\n• Effectuer des mutations sur la liste de substitution, ainsi que préparer des applications médicales cantonales en collaboration avec le médecin respectif\n• Personne à contacter pour les médecins, les psychothérapeutes, les aiguillages, les centres de conseil et autres prestataires de services\n\nVotre profil\n\n• une formation complète en tant que secrétaire médical:en ou en tant qu'assistant d'exercice médical:en ayant une expérience professionnelle dans le domaine hospitalier/clinique\n• Forte capacité organisationnelle\n• Connaissances approfondies de l'utilisateur de l'Office/ERP/KIS\n• Allemand stylistique\n• personne flexible et résiliente ayant un sens des responsabilités et des initiatives\n• Confiance et fiabilité\n• Nous voulons une attitude de base caractérisée par l'appréciation et le respect de nos patients: à l'intérieur.\n\nNotre offre\n\n• Activités indépendantes et responsables\n• Équipe dédiée et établie\n• Possibilités de formation continue et avantages sociaux\n• 5 semaines de vacances (à partir de 60 ans 6 semaines)\n• Gestion bien développée de la santé au travail"
       },
       "location": "Gontenschwil",
@@ -796,7 +796,7 @@
       "url": "https://recruitingapp-2912.umantis.com/Vacancies/500/Description/1",
       "source": "Klinik im Hasel Dedicated Parser (Umantis listing tenant 2912)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T23:13:40.232Z",
+      "crawledAt": "2026-12-23T21:50:02.754Z",
       "addressLocality": "Gontenschwil",
       "addressRegion": "AG",
       "addressCountry": "CH",
@@ -815,9 +815,11 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://recruitingapp-2912.umantis.com/Vacancies/500/Application/CheckLogin/1",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "arztsekretar-in-o-mpa-m-w-d-80-100-klinik-im-hasel-gontenschwil",
+        "arztsekretar-in-oder-mpa-w-m-d-80-100-klinik-im-hasel-gontenschwil"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "arztsekretar-in-oder-mpa-w-m-d-80-100-klinik-im-hasel-gontenschwil",
@@ -827,18 +829,14 @@
           "arztsekretar-in-o-mpa-m-w-d-80-100-klinik-im-hasel-gontenschwil",
           "arztsekretar-in-oder-mpa-w-m-d-80-100-klinik-im-hasel-gontenschwil"
         ],
+        "de": [
+          "arztsekretar-in-o-mpa-m-w-d-80-100-klinik-im-hasel-gontenschwil"
+        ],
         "fr": [
           "arztsekretar-in-o-mpa-m-w-d-80-100-klinik-im-hasel-gontenschwil",
           "arztsekretar-in-oder-mpa-w-m-d-80-100-klinik-im-hasel-gontenschwil"
-        ],
-        "de": [
-          "arztsekretar-in-o-mpa-m-w-d-80-100-klinik-im-hasel-gontenschwil"
         ]
       },
-      "previousSlugs": [
-        "arztsekretar-in-o-mpa-m-w-d-80-100-klinik-im-hasel-gontenschwil",
-        "arztsekretar-in-oder-mpa-w-m-d-80-100-klinik-im-hasel-gontenschwil"
-      ],
       "salaryMin": 88000,
       "salaryMax": 123000,
       "salarySource": "estimated",
@@ -865,7 +863,7 @@
       },
       "streetAddress": "Hasel 837",
       "streetAddressSource": "zefix-registry",
-      "validThrough": "2027-03-22T23:13:40.232Z",
+      "validThrough": "2027-03-23T21:50:02.754Z",
       "validThroughSource": "last-observed-window"
     }
   ]

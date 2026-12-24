@@ -40,7 +40,7 @@ const translations: Record<string, string> = {
   'weeklyEmployers.faq.title': 'Häufige Fragen',
   'weeklyEmployers.faq.howOften.q': 'Wie oft wird diese Rangliste aktualisiert?',
   'weeklyEmployers.faq.howOften.a':
-    'Die Rangliste wird automatisch jeden Montagmorgen mit aggregierten Daten der von unserer Pipeline überwachten Job-Portale neu generiert.',
+    'Die Rangliste wird automatisch jeden Montagmorgen mit den zusammengefassten Daten der Stellenportale neu erstellt, die wir verfolgen.',
   'weeklyEmployers.faq.whatIsDelta.q':
     'Was bedeutet die "Veränderung" neben dem Firmennamen?',
   'weeklyEmployers.faq.whatIsDelta.a':

@@ -15,6 +15,7 @@ import { Users, TrendingUp, TrendingDown, Minus, AlertTriangle, Download, Info, 
 import { useExchangeRate } from '@/services/exchangeRateService';
 import { calculateEmployeeDeduction, calculateProportionalTaxCredit, calculateIrpefGross, getTicinoTaxRate } from '@/services/calculationService';
 import { lppCoordinatedSalaryCHF } from '@/services/pensionParameters';
+import { defaultTicinoCalculatorTaxYear, type TicinoWithholdingTaxYear } from '@/services/ticinoTariffYear';
 import { DEFAULT_EXCHANGE_RATE, FRANCHIGIA_NUOVI_FRONTALIERI } from '@/constants';
 import { readBestEffortLocalStorage, writeBestEffortLocalStorage } from '@/services/storageAvailability';
 
@@ -66,12 +67,13 @@ const socialContributionsCHF = (grossCHF: number): number =>
 // The G/B comparison is deliberately simplified: barème A for permit G (single),
 // barème B for permit B (married, spouse not working), no children. Those are the
 // arguments below — they are the simplification, not a duplicated table.
-// `newFrontierWithin20km`: tariffa R (gia' all'80% dell'ordinaria, Accordo 2020
-// art. 3) al posto di A; nessun fattore 0,8 da applicare in piu'.
-export const getPermitGSwissTaxRate = (grossCHF: number, newFrontierWithin20km: boolean = false): number =>
- getTicinoTaxRate(grossCHF, 'SINGLE', 0, false, newFrontierWithin20km).rate;
-export const getPermitBSwissTaxRate = (grossCHF: number): number =>
- getTicinoTaxRate(grossCHF, 'MARRIED', 0, false).rate;
+// Tipo G: nuovo entro 20 km, tariffa R (gia' all'80% dell'ordinaria, Accordo 2020
+// art. 3, nessun fattore 0,8 in piu'); nuovo oltre 20 km, fuori dall'Accordo, A nel
+// 2026 e W dal 2027; vecchio, A. L'anno e' quello della tariffa in vigore.
+export const getPermitGSwissTaxRate = (grossCHF: number, gType: GPermitType = 'old', year: TicinoWithholdingTaxYear = defaultTicinoCalculatorTaxYear()): number =>
+ getTicinoTaxRate(grossCHF, 'SINGLE', 0, false, gType === 'new_within_20km', year, gType === 'new_beyond_20km').rate;
+export const getPermitBSwissTaxRate = (grossCHF: number, year: TicinoWithholdingTaxYear = defaultTicinoCalculatorTaxYear()): number =>
+ getTicinoTaxRate(grossCHF, 'MARRIED', 0, false, false, year).rate;
 
 
 // The CHF→EUR fallback rate is imported from `@/constants` (see the import
@@ -130,8 +132,8 @@ function buildTemplateContent(
 function compare(grossCHF: number, muni: Municipality, swissCity: typeof SWISS_CITIES[0], EXCHANGE_RATE: number = DEFAULT_EXCHANGE_RATE, gType: GPermitType = 'new_beyond_20km'): ComparisonResult {
  // ── Permit G (frontaliere) ──
  const socialG = socialContributionsCHF(grossCHF);
- // single barème A for simplicity; NEW within 20km: tariffa R (80% incorporato), others: A al 100%
- const swissTaxRateG = getPermitGSwissTaxRate(grossCHF, gType === 'new_within_20km');
+ // persona sola senza figli, per semplicita'
+ const swissTaxRateG = getPermitGSwissTaxRate(grossCHF, gType);
  const swissTaxG = grossCHF * swissTaxRateG;
  
  // Italian taxes depend on permit type
@@ -222,7 +224,7 @@ function compare(grossCHF: number, muni: Municipality, swissCity: typeof SWISS_C
 function compare_simple_net(grossCHF: number, muni: Municipality, swissCity: typeof SWISS_CITIES[0], EXCHANGE_RATE: number = DEFAULT_EXCHANGE_RATE, gType: GPermitType = 'new_beyond_20km') {
  const grossEUR = grossCHF * EXCHANGE_RATE;
  const socialG = socialContributionsCHF(grossCHF);
- const swissTaxG = grossCHF * getPermitGSwissTaxRate(grossCHF, gType === 'new_within_20km');
+ const swissTaxG = grossCHF * getPermitGSwissTaxRate(grossCHF, gType);
 
  let italianTax = 0;
  if (gType !== 'old') {

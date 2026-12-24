@@ -1,7 +1,7 @@
 {
   "crawlerKey": "zfv-unternehmungen",
-  "assembledAt": "2026-12-23T13:08:20.031Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T22:40:48.757Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "zfv-unternehmungen-25fc15134bcb",
@@ -34,7 +34,7 @@
       "url": "https://jobs.zfv.ch/Junior-Kuechenchefin-de-j4824.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:06:03.266Z",
+      "crawledAt": "2026-12-23T22:40:34.907Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -83,7 +83,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-27T13:06:03.266Z",
+      "validThrough": "2027-02-27T22:40:34.907Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://jobs.zfv.ch/Anlassleiterin-Stv-Chef-de-Service-de-j4825.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:06:03.092Z",
+      "crawledAt": "2026-12-23T22:40:34.781Z",
       "needsRetranslation": true,
       "addressLocality": "Luzern",
       "postalCode": "6003",
@@ -166,7 +166,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-05T13:06:03.092Z",
+      "validThrough": "2027-03-05T22:40:34.781Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -200,7 +200,7 @@
       "url": "https://jobs.zfv.ch/Apprentissage-2027-Cuisinire-Cuisinier-CFC-de-j4593.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:06:02.687Z",
+      "crawledAt": "2026-12-23T22:40:34.392Z",
       "addressLocality": "Renens",
       "postalCode": "1020",
       "streetAddress": "Rue de la Gare de triage 7",
@@ -236,21 +236,21 @@
         ]
       },
       "firstSeenAt": "2026-07-31T22:13:40.150Z",
-      "salaryMin": 52500,
-      "salaryMax": 66000,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 52500,
-          "maxValue": 66000,
+          "minValue": 12200,
+          "maxValue": 18600,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:06:02.687Z",
+      "validThrough": "2027-01-22T22:40:34.392Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -284,7 +284,7 @@
       "url": "https://jobs.zfv.ch/Arbeitsversuch-Wiedereinstieg-ins-Berufsleben-de-j4756.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:06:02.203Z",
+      "crawledAt": "2026-12-23T22:40:33.983Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -333,7 +333,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T13:06:02.203Z",
+      "validThrough": "2027-02-21T22:40:33.983Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -367,7 +367,7 @@
       "url": "https://jobs.zfv.ch/Bankett-und-Seminarleiterin-de-j4813.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:06:01.788Z",
+      "crawledAt": "2026-12-23T22:40:33.602Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -416,7 +416,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-23T13:06:01.788Z",
+      "validThrough": "2027-02-23T22:40:33.602Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -450,7 +450,7 @@
       "url": "https://jobs.zfv.ch/Bar-Mitarbeiterin-Studentische-Aushilfe-de-j4871.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:06:01.361Z",
+      "crawledAt": "2026-12-23T22:40:33.218Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -495,7 +495,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T13:06:01.361Z",
+      "validThrough": "2027-03-18T22:40:33.218Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -529,7 +529,7 @@
       "url": "https://jobs.zfv.ch/Betriebsassistentin-20-Administration-de-j4867.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:06:00.966Z",
+      "crawledAt": "2026-12-23T22:40:32.838Z",
       "needsRetranslation": true,
       "addressLocality": "Cham",
       "postalCode": "6330",
@@ -578,7 +578,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T13:06:00.966Z",
+      "validThrough": "2027-03-17T22:40:32.838Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -612,7 +612,7 @@
       "url": "https://jobs.zfv.ch/Betriebsassistentin-60-80-de-j4771.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:06:00.555Z",
+      "crawledAt": "2026-12-23T22:40:32.462Z",
       "needsRetranslation": false,
       "addressLocality": "Murten",
       "postalCode": "3280",
@@ -668,7 +668,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:06:00.555Z",
+      "validThrough": "2027-01-22T22:40:32.462Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -702,7 +702,7 @@
       "url": "https://jobs.zfv.ch/Betriebstournante-30-40-de-j4853.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:06:00.157Z",
+      "crawledAt": "2026-12-23T22:40:32.076Z",
       "needsRetranslation": true,
       "addressLocality": "Allschwil",
       "postalCode": "4123",
@@ -751,7 +751,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T13:06:00.157Z",
+      "validThrough": "2027-03-15T22:40:32.076Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -785,7 +785,7 @@
       "url": "https://jobs.zfv.ch/Betriebstournante-50-de-j4852.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:59.757Z",
+      "crawledAt": "2026-12-23T22:40:31.699Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -836,7 +836,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T13:05:59.757Z",
+      "validThrough": "2027-03-15T22:40:31.699Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -870,7 +870,7 @@
       "url": "https://jobs.zfv.ch/Buffet-Mitarbeiterin-30-40-de-j4760.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:59.357Z",
+      "crawledAt": "2026-12-23T22:40:31.314Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "streetAddress": "Monbijoustrasse 74",
@@ -918,7 +918,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:05:59.357Z",
+      "validThrough": "2027-01-22T22:40:31.314Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -952,7 +952,7 @@
       "url": "https://jobs.zfv.ch/Buffet-Mitarbeiterin-40-de-j4839.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:58.950Z",
+      "crawledAt": "2026-12-23T22:40:30.920Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "streetAddress": "Waldeggstrasse 51",
@@ -1000,7 +1000,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T13:05:58.950Z",
+      "validThrough": "2027-02-10T22:40:30.920Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1034,7 +1034,7 @@
       "url": "https://jobs.zfv.ch/Buffet-Mitarbeiterin-50-de-j4687.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:58.160Z",
+      "crawledAt": "2026-12-23T22:40:30.169Z",
       "addressLocality": "Adliswil",
       "postalCode": "8134",
       "streetAddress": "Soodmattenstrasse 2 / 4 / 10",
@@ -1082,7 +1082,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-13T13:05:58.160Z",
+      "validThrough": "2027-03-13T22:40:30.169Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1116,7 +1116,7 @@
       "url": "https://jobs.zfv.ch/Catering-Mitarbeiterin-mit-Stv-Funktion-de-j4803.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:57.735Z",
+      "crawledAt": "2026-12-23T22:40:29.789Z",
       "needsRetranslation": true,
       "addressLocality": "Bern",
       "postalCode": "3004",
@@ -1167,7 +1167,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-17T13:05:57.735Z",
+      "validThrough": "2027-02-17T22:40:29.789Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1201,7 +1201,7 @@
       "url": "https://jobs.zfv.ch/Chef-de-Rang-50-60-de-j3840.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:57.331Z",
+      "crawledAt": "2026-12-23T22:40:29.409Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -1263,7 +1263,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:05:57.331Z",
+      "validThrough": "2027-01-22T22:40:29.409Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1297,7 +1297,7 @@
       "url": "https://jobs.zfv.ch/Chef-de-Rang-80-100-de-j4845.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:56.919Z",
+      "crawledAt": "2026-12-23T22:40:29.021Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -1343,7 +1343,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-13T13:05:56.919Z",
+      "validThrough": "2027-03-13T22:40:29.021Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1377,7 +1377,7 @@
       "url": "https://jobs.zfv.ch/Chef-de-Service-de-j4600.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:56.506Z",
+      "crawledAt": "2026-12-23T22:40:28.641Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Orellistrasse 21",
@@ -1424,7 +1424,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T13:05:56.506Z",
+      "validThrough": "2027-02-09T22:40:28.641Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1458,7 +1458,7 @@
       "url": "https://jobs.zfv.ch/Cuisinier-re-fr-j4850.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:05:56.071Z",
+      "crawledAt": "2026-12-23T22:40:28.263Z",
       "needsRetranslation": false,
       "addressLocality": "Lausanne, Ecublens",
       "postalCode": "1003",
@@ -1509,7 +1509,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-12T13:05:56.071Z",
+      "validThrough": "2027-03-12T22:40:28.263Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1543,7 +1543,7 @@
       "url": "https://jobs.zfv.ch/Digital-Platform-Managerin-de-j4858.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:55.639Z",
+      "crawledAt": "2026-12-23T22:40:27.846Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -1589,7 +1589,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T13:05:55.639Z",
+      "validThrough": "2027-03-10T22:40:27.846Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1623,7 +1623,7 @@
       "url": "https://jobs.zfv.ch/Director-Revenue-Distribution-de-j4854.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:55.239Z",
+      "crawledAt": "2026-12-23T22:40:27.458Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -1658,7 +1658,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T13:05:55.239Z",
+      "validThrough": "2027-03-10T22:40:27.458Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1692,7 +1692,7 @@
       "url": "https://jobs.zfv.ch/Fachfraumann-Hotellerie-Hauswirtschaft-EFZ-Lehrstelle-2027-de-j4528.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:54.840Z",
+      "crawledAt": "2026-12-23T22:40:27.082Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "streetAddress": "Laupenstrasse 15",
@@ -1726,21 +1726,21 @@
         ]
       },
       "firstSeenAt": "2026-07-31T22:13:26.064Z",
-      "salaryMin": 54000,
-      "salaryMax": 68000,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 54000,
-          "maxValue": 68000,
+          "minValue": 12200,
+          "maxValue": 18600,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:05:54.840Z",
+      "validThrough": "2027-01-22T22:40:27.082Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1774,7 +1774,7 @@
       "url": "https://jobs.zfv.ch/Hilfskoechin-Hilfskoch-de-j4849.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:54.403Z",
+      "crawledAt": "2026-12-23T22:40:26.676Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -1823,7 +1823,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-13T13:05:54.403Z",
+      "validThrough": "2027-03-13T22:40:26.676Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1857,7 +1857,7 @@
       "url": "https://jobs.zfv.ch/Hilfskoechin-Hilfskoch-80-100-4-Tage-pro-Woche-de-j4837.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:53.999Z",
+      "crawledAt": "2026-12-23T22:40:26.300Z",
       "needsRetranslation": true,
       "addressLocality": "Bern",
       "postalCode": "3004",
@@ -1906,7 +1906,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T13:05:53.999Z",
+      "validThrough": "2027-03-09T22:40:26.300Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1940,7 +1940,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-de-j4847.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:53.597Z",
+      "crawledAt": "2026-12-23T22:40:25.918Z",
       "needsRetranslation": true,
       "addressLocality": "Winterthur",
       "postalCode": "8400",
@@ -1988,7 +1988,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-13T13:05:53.597Z",
+      "validThrough": "2027-03-13T22:40:25.918Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2022,7 +2022,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-de-j4848.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:52.809Z",
+      "crawledAt": "2026-12-23T22:40:25.168Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -2077,7 +2077,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-09T13:05:52.809Z",
+      "validThrough": "2027-02-09T22:40:25.168Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2111,7 +2111,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-de-j4821.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:52.401Z",
+      "crawledAt": "2026-12-23T22:40:24.780Z",
       "needsRetranslation": true,
       "addressLocality": "Bern",
       "postalCode": "3004",
@@ -2160,7 +2160,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-17T13:05:52.401Z",
+      "validThrough": "2027-02-17T22:40:24.780Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2194,7 +2194,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-de-j4580.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:52.008Z",
+      "crawledAt": "2026-12-23T22:40:24.401Z",
       "needsRetranslation": true,
       "addressLocality": "Adliswil",
       "postalCode": "8134",
@@ -2243,7 +2243,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-13T13:05:52.008Z",
+      "validThrough": "2027-03-13T22:40:24.401Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2277,7 +2277,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-Chef-de-Partie-80-de-j4828.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:51.598Z",
+      "crawledAt": "2026-12-23T22:40:24.018Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -2326,7 +2326,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T13:05:51.598Z",
+      "validThrough": "2027-03-17T22:40:24.018Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2360,7 +2360,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-100-4-Tage-pro-Woche-de-j4827.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:51.173Z",
+      "crawledAt": "2026-12-23T22:40:23.641Z",
       "needsRetranslation": false,
       "addressLocality": "Baden",
       "postalCode": "5400",
@@ -2409,7 +2409,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-08T13:05:51.173Z",
+      "validThrough": "2027-03-08T22:40:23.641Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2443,7 +2443,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-100-befristet-de-j4823.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:50.772Z",
+      "crawledAt": "2026-12-23T22:40:23.258Z",
       "needsRetranslation": true,
       "addressLocality": "Baden",
       "postalCode": "5400",
@@ -2492,7 +2492,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T13:05:50.772Z",
+      "validThrough": "2027-03-04T22:40:23.258Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2526,7 +2526,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-60-de-j4730.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:50.359Z",
+      "crawledAt": "2026-12-23T22:40:22.865Z",
       "needsRetranslation": false,
       "addressLocality": "Baden",
       "postalCode": "5400",
@@ -2586,7 +2586,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:05:50.359Z",
+      "validThrough": "2027-01-22T22:40:22.865Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2620,7 +2620,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-80-100-de-j4843.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:49.960Z",
+      "crawledAt": "2026-12-23T22:40:22.480Z",
       "needsRetranslation": true,
       "addressLocality": "Bern",
       "postalCode": "3004",
@@ -2669,7 +2669,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T13:05:49.960Z",
+      "validThrough": "2027-03-09T22:40:22.480Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2703,7 +2703,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-80-100-4-Tage-pro-Woche-de-j4836.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:49.149Z",
+      "crawledAt": "2026-12-23T22:40:21.724Z",
       "needsRetranslation": true,
       "addressLocality": "Bern",
       "postalCode": "3004",
@@ -2752,7 +2752,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T13:05:49.149Z",
+      "validThrough": "2027-03-09T22:40:21.724Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2786,7 +2786,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-Chef-de-Partie-de-j4863.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:48.741Z",
+      "crawledAt": "2026-12-23T22:40:21.352Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -2821,7 +2821,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T13:05:48.741Z",
+      "validThrough": "2027-03-22T22:40:21.352Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2855,7 +2855,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-Chef-de-Partie-de-j4814.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:48.299Z",
+      "crawledAt": "2026-12-23T22:40:20.964Z",
       "needsRetranslation": false,
       "addressLocality": "Luzern",
       "postalCode": "6003",
@@ -2890,7 +2890,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:05:48.299Z",
+      "validThrough": "2027-01-22T22:40:20.964Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2924,7 +2924,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-Chef-de-Partie-de-j4795.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:47.899Z",
+      "crawledAt": "2026-12-23T22:40:20.354Z",
       "needsRetranslation": false,
       "addressLocality": "Bern",
       "postalCode": "3004",
@@ -2959,7 +2959,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T13:05:47.899Z",
+      "validThrough": "2027-02-10T22:40:20.354Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2993,7 +2993,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-Pizzaiola-Pizzaiolo-80-de-j4817.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:47.125Z",
+      "crawledAt": "2026-12-23T22:40:19.589Z",
       "needsRetranslation": true,
       "addressLocality": "Cham",
       "postalCode": "6330",
@@ -3042,7 +3042,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-25T13:05:47.125Z",
+      "validThrough": "2027-02-25T22:40:19.589Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3076,7 +3076,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-EFZ-Lehrstelle-2027-de-j4735.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:46.727Z",
+      "crawledAt": "2026-12-23T22:40:19.214Z",
       "addressLocality": "Murten",
       "postalCode": "3280",
       "streetAddress": "Löwenberg 45B",
@@ -3110,21 +3110,21 @@
         ]
       },
       "firstSeenAt": "2026-09-24T14:26:28.432Z",
-      "salaryMin": 54000,
-      "salaryMax": 68000,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 54000,
-          "maxValue": 68000,
+          "minValue": 12200,
+          "maxValue": 18600,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:05:46.727Z",
+      "validThrough": "2027-01-22T22:40:19.214Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3158,7 +3158,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-EFZ-Lehrstelle-2027-de-j4674.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:46.320Z",
+      "crawledAt": "2026-12-23T22:40:18.821Z",
       "addressLocality": "Luzern",
       "postalCode": "6003",
       "streetAddress": "Frohburgstrasse 3",
@@ -3192,21 +3192,21 @@
         ]
       },
       "firstSeenAt": "2026-08-11T22:07:17.825Z",
-      "salaryMin": 55000,
-      "salaryMax": 69000,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 55000,
-          "maxValue": 69000,
+          "minValue": 12200,
+          "maxValue": 18600,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:05:46.320Z",
+      "validThrough": "2027-01-22T22:40:18.821Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3240,7 +3240,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-EFZ-Lehrstelle-2027-de-j4563.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:45.922Z",
+      "crawledAt": "2026-12-23T22:40:18.424Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "streetAddress": "Klingelbergstrasse 48",
@@ -3274,21 +3274,21 @@
         ]
       },
       "firstSeenAt": "2026-07-31T22:12:55.898Z",
-      "salaryMin": 53500,
-      "salaryMax": 67000,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 53500,
-          "maxValue": 67000,
+          "minValue": 12200,
+          "maxValue": 18600,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:05:45.922Z",
+      "validThrough": "2027-01-22T22:40:18.424Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3322,7 +3322,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-EFZ-Lehrstelle-2027-de-j4560.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:45.522Z",
+      "crawledAt": "2026-12-23T22:40:18.018Z",
       "addressLocality": "Allschwil",
       "postalCode": "4123",
       "streetAddress": "Hegenheimermattweg 91",
@@ -3356,21 +3356,21 @@
         ]
       },
       "firstSeenAt": "2026-07-31T22:12:54.660Z",
-      "salaryMin": 53500,
-      "salaryMax": 67000,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 53500,
-          "maxValue": 67000,
+          "minValue": 12200,
+          "maxValue": 18600,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:05:45.522Z",
+      "validThrough": "2027-01-22T22:40:18.018Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3404,7 +3404,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-EFZ-Lehrstelle-2027-de-j4559.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:45.117Z",
+      "crawledAt": "2026-12-23T22:40:17.627Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "streetAddress": "Wölflistrasse 5",
@@ -3440,21 +3440,21 @@
         ]
       },
       "firstSeenAt": "2026-08-28T05:27:09.766Z",
-      "salaryMin": 54000,
-      "salaryMax": 68000,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 54000,
-          "maxValue": 68000,
+          "minValue": 12200,
+          "maxValue": 18600,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:05:45.117Z",
+      "validThrough": "2027-01-22T22:40:17.627Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3488,7 +3488,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-EFZ-Lehrstelle-2027-de-j4552.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:44.304Z",
+      "crawledAt": "2026-12-23T22:40:16.841Z",
       "addressLocality": "Rotkreuz",
       "postalCode": "6343",
       "streetAddress": "Suurstoffi 1",
@@ -3522,21 +3522,21 @@
         ]
       },
       "firstSeenAt": "2026-07-31T22:12:51.672Z",
-      "salaryMin": 58000,
-      "salaryMax": 73000,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 73000,
+          "minValue": 12200,
+          "maxValue": 18600,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:05:44.304Z",
+      "validThrough": "2027-01-22T22:40:16.841Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3570,7 +3570,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-EFZ-Lehrstelle-2027-de-j4547.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:43.432Z",
+      "crawledAt": "2026-12-23T22:40:16.011Z",
       "addressLocality": "Horw",
       "postalCode": "6048",
       "streetAddress": "Technikumstrasse 21",
@@ -3604,21 +3604,21 @@
         ]
       },
       "firstSeenAt": "2026-07-31T22:12:49.596Z",
-      "salaryMin": 55000,
-      "salaryMax": 69000,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 55000,
-          "maxValue": 69000,
+          "minValue": 12200,
+          "maxValue": 18600,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:05:43.432Z",
+      "validThrough": "2027-01-22T22:40:16.011Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3652,7 +3652,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-EFZ-Lehrstelle-2027-de-j4542.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:42.987Z",
+      "crawledAt": "2026-12-23T22:40:15.615Z",
       "addressLocality": "Winterthur",
       "postalCode": "8400",
       "streetAddress": "Pionierstrasse 3",
@@ -3686,21 +3686,21 @@
         ]
       },
       "firstSeenAt": "2026-07-31T22:12:57.502Z",
-      "salaryMin": 58000,
-      "salaryMax": 73000,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 73000,
+          "minValue": 12200,
+          "maxValue": 18600,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:05:42.987Z",
+      "validThrough": "2027-01-22T22:40:15.615Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3734,7 +3734,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-EFZ-Lehrstelle-2027-de-j4541.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:42.581Z",
+      "crawledAt": "2026-12-23T22:40:15.189Z",
       "addressLocality": "Adliswil",
       "postalCode": "8134",
       "streetAddress": "Soodmattenstrasse 2 / 4 / 10",
@@ -3768,21 +3768,21 @@
         ]
       },
       "firstSeenAt": "2026-07-31T22:12:48.201Z",
-      "salaryMin": 58000,
-      "salaryMax": 73000,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 73000,
+          "minValue": 12200,
+          "maxValue": 18600,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:05:42.581Z",
+      "validThrough": "2027-01-22T22:40:15.189Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3816,7 +3816,7 @@
       "url": "https://jobs.zfv.ch/Koechin-Koch-EFZ-Lehrstelle-2027-de-j4531.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:42.162Z",
+      "crawledAt": "2026-12-23T22:40:14.761Z",
       "addressLocality": "Dübendorf",
       "postalCode": "8600",
       "streetAddress": "Zürichstrasse 94 / 96",
@@ -3854,21 +3854,21 @@
         ]
       },
       "firstSeenAt": "2026-07-31T22:12:56.430Z",
-      "salaryMin": 58000,
-      "salaryMax": 73000,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 58000,
-          "maxValue": 73000,
+          "minValue": 12200,
+          "maxValue": 18600,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:05:42.162Z",
+      "validThrough": "2027-01-22T22:40:14.761Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3902,7 +3902,7 @@
       "url": "https://jobs.zfv.ch/Kuechenangestellter-EBA-Lehrstelle-2027-de-j4699.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:41.742Z",
+      "crawledAt": "2026-12-23T22:40:14.360Z",
       "needsRetranslation": false,
       "addressLocality": "Luzern",
       "postalCode": "6003",
@@ -3939,21 +3939,21 @@
         ]
       },
       "firstSeenAt": "2026-08-25T21:41:46.526Z",
-      "salaryMin": 51000,
-      "salaryMax": 93500,
+      "salaryMin": 12200,
+      "salaryMax": 15600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51000,
-          "maxValue": 93500,
+          "minValue": 12200,
+          "maxValue": 15600,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:05:41.742Z",
+      "validThrough": "2027-01-22T22:40:14.360Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3987,7 +3987,7 @@
       "url": "https://jobs.zfv.ch/Kuechenchefin-de-j4860.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:41.303Z",
+      "crawledAt": "2026-12-23T22:40:13.953Z",
       "needsRetranslation": true,
       "addressLocality": "Winterthur",
       "postalCode": "8400",
@@ -4036,7 +4036,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T13:05:41.303Z",
+      "validThrough": "2027-03-10T22:40:13.953Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4070,7 +4070,7 @@
       "url": "https://jobs.zfv.ch/Kuechenchefin-de-j4692.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:40.897Z",
+      "crawledAt": "2026-12-23T22:40:13.557Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -4141,7 +4141,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:05:40.897Z",
+      "validThrough": "2027-01-22T22:40:13.557Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4175,7 +4175,7 @@
       "url": "https://jobs.zfv.ch/Management-Praktikantin-de-j4862.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:40.465Z",
+      "crawledAt": "2026-12-23T22:40:13.173Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -4212,21 +4212,21 @@
         ]
       },
       "firstSeenAt": "2026-11-19T09:48:32.017Z",
-      "salaryMin": 53500,
-      "salaryMax": 98500,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 53500,
-          "maxValue": 98500,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-14T13:05:40.465Z",
+      "validThrough": "2027-03-14T22:40:13.173Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4260,7 +4260,7 @@
       "url": "https://jobs.zfv.ch/Mitarbeiterin-Hauswirtschaft-de-j4724.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:40.034Z",
+      "crawledAt": "2026-12-23T22:40:12.767Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -4309,7 +4309,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:05:40.034Z",
+      "validThrough": "2027-01-22T22:40:12.767Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4343,7 +4343,7 @@
       "url": "https://jobs.zfv.ch/Mitarbeiterin-Hauswirtschaft-80-de-j4829.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:39.628Z",
+      "crawledAt": "2026-12-23T22:40:12.391Z",
       "needsRetranslation": true,
       "addressLocality": "Bad Ragaz",
       "postalCode": "7310",
@@ -4398,7 +4398,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T13:05:39.628Z",
+      "validThrough": "2027-03-09T22:40:12.391Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4432,7 +4432,7 @@
       "url": "https://jobs.zfv.ch/Mitarbeiterin-Hauswirtschaft-80-100-de-j4838.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:39.214Z",
+      "crawledAt": "2026-12-23T22:40:12.017Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -4485,7 +4485,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T13:05:39.214Z",
+      "validThrough": "2027-03-09T22:40:12.017Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4519,7 +4519,7 @@
       "url": "https://jobs.zfv.ch/Mitarbeiterin-Hauswirtschaft-Aushilfe-de-j3970.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:38.799Z",
+      "crawledAt": "2026-12-23T22:40:11.639Z",
       "needsRetranslation": false,
       "addressLocality": "Rapperswil",
       "postalCode": "8640",
@@ -4568,7 +4568,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:05:38.799Z",
+      "validThrough": "2027-01-22T22:40:11.639Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4602,7 +4602,7 @@
       "url": "https://jobs.zfv.ch/Office-Mitarbeiterin-de-j4815.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:38.323Z",
+      "crawledAt": "2026-12-23T22:40:11.236Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Orellistrasse 21",
@@ -4650,7 +4650,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-10T13:05:38.323Z",
+      "validThrough": "2027-02-10T22:40:11.236Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4684,7 +4684,7 @@
       "url": "https://jobs.zfv.ch/Office-Mitarbeiterin-30-40-de-j4783.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:37.914Z",
+      "crawledAt": "2026-12-23T22:40:10.865Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Vulkanplatz 11 / 17",
@@ -4732,7 +4732,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-06T13:05:37.914Z",
+      "validThrough": "2027-02-06T22:40:10.865Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4766,7 +4766,7 @@
       "url": "https://jobs.zfv.ch/Office-Mitarbeiterin-30-40-de-j4757.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:37.521Z",
+      "crawledAt": "2026-12-23T22:40:10.487Z",
       "addressLocality": "Baden",
       "postalCode": "5400",
       "streetAddress": "Bruggerstrasse 72",
@@ -4814,7 +4814,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T13:05:37.521Z",
+      "validThrough": "2027-03-16T22:40:10.487Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4848,7 +4848,7 @@
       "url": "https://jobs.zfv.ch/Office-Mitarbeiterin-60-100-de-j4831.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:37.107Z",
+      "crawledAt": "2026-12-23T22:40:10.112Z",
       "needsRetranslation": true,
       "addressLocality": "Bern",
       "postalCode": "3004",
@@ -4894,7 +4894,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-09T13:05:37.107Z",
+      "validThrough": "2027-03-09T22:40:10.112Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -4928,7 +4928,7 @@
       "url": "https://jobs.zfv.ch/Office-Mitarbeiterin-80-de-j4816.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:36.720Z",
+      "crawledAt": "2026-12-23T22:40:09.739Z",
       "needsRetranslation": true,
       "addressLocality": "Bern",
       "postalCode": "3004",
@@ -4977,7 +4977,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-27T13:05:36.720Z",
+      "validThrough": "2027-02-27T22:40:09.739Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5011,7 +5011,7 @@
       "url": "https://jobs.zfv.ch/Office-Mitarbeiterin-90-de-j4655.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:36.297Z",
+      "crawledAt": "2026-12-23T22:40:09.367Z",
       "addressLocality": "Adliswil",
       "postalCode": "8134",
       "streetAddress": "Soodmattenstrasse 2 / 4 / 10",
@@ -5059,7 +5059,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-24T13:05:36.297Z",
+      "validThrough": "2027-02-24T22:40:09.367Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5093,7 +5093,7 @@
       "url": "https://jobs.zfv.ch/Pool-dtudiants-fr-j4729.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:05:35.756Z",
+      "crawledAt": "2026-12-23T22:40:08.970Z",
       "needsRetranslation": false,
       "addressLocality": "Lausanne",
       "postalCode": "1003",
@@ -5142,7 +5142,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:05:35.756Z",
+      "validThrough": "2027-01-22T22:40:08.970Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5176,7 +5176,7 @@
       "url": "https://jobs.zfv.ch/Rceptionistin-de-j4841.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:35.314Z",
+      "crawledAt": "2026-12-23T22:40:08.562Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -5222,7 +5222,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-13T13:05:35.314Z",
+      "validThrough": "2027-03-13T22:40:08.562Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5256,7 +5256,7 @@
       "url": "https://jobs.zfv.ch/Service-Mitarbeiterin-20-de-j3955.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:34.917Z",
+      "crawledAt": "2026-12-23T22:40:08.181Z",
       "addressLocality": "Bern",
       "postalCode": "3004",
       "streetAddress": "Fabrikstrasse 8",
@@ -5316,7 +5316,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:05:34.917Z",
+      "validThrough": "2027-01-22T22:40:08.181Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5350,7 +5350,7 @@
       "url": "https://jobs.zfv.ch/Service-Mitarbeiterin-Aushilfe-de-j4778.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:34.507Z",
+      "crawledAt": "2026-12-23T22:40:07.807Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -5435,7 +5435,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:05:34.507Z",
+      "validThrough": "2027-01-22T22:40:07.807Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5469,7 +5469,7 @@
       "url": "https://jobs.zfv.ch/Service-Mitarbeiterin-Fruehstueck-80-de-j4868.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:34.097Z",
+      "crawledAt": "2026-12-23T22:40:07.432Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -5518,7 +5518,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T13:05:34.097Z",
+      "validThrough": "2027-03-18T22:40:07.432Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5552,7 +5552,7 @@
       "url": "https://jobs.zfv.ch/Sous-chef-fr-j4877.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T13:05:33.695Z",
+      "crawledAt": "2026-12-23T22:40:07.066Z",
       "needsRetranslation": false,
       "addressLocality": "Lausanne, Ecublens",
       "postalCode": "1003",
@@ -5603,7 +5603,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T13:05:33.695Z",
+      "validThrough": "2027-03-21T22:40:07.066Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5637,7 +5637,7 @@
       "url": "https://jobs.zfv.ch/Sous-Chefin-de-j4874.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:33.234Z",
+      "crawledAt": "2026-12-23T22:40:06.660Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -5684,7 +5684,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-17T13:05:33.234Z",
+      "validThrough": "2027-02-17T22:40:06.660Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5718,7 +5718,7 @@
       "url": "https://jobs.zfv.ch/Sous-Chefin-de-j4820.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:32.803Z",
+      "crawledAt": "2026-12-23T22:40:06.280Z",
       "needsRetranslation": true,
       "addressLocality": "Bern",
       "postalCode": "3004",
@@ -5753,7 +5753,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T13:05:32.803Z",
+      "validThrough": "2027-02-21T22:40:06.280Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5787,7 +5787,7 @@
       "url": "https://jobs.zfv.ch/Sous-Chefin-de-j4770.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:32.377Z",
+      "crawledAt": "2026-12-23T22:40:05.903Z",
       "needsRetranslation": false,
       "addressLocality": "Murten",
       "postalCode": "3280",
@@ -5839,7 +5839,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:05:32.377Z",
+      "validThrough": "2027-01-22T22:40:05.903Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5873,7 +5873,7 @@
       "url": "https://jobs.zfv.ch/Sous-Chefin-80-100--de-j4880.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:31.538Z",
+      "crawledAt": "2026-12-23T22:40:05.145Z",
       "needsRetranslation": true,
       "addressLocality": "Luzern",
       "postalCode": "6003",
@@ -5908,7 +5908,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T13:05:31.538Z",
+      "validThrough": "2027-03-22T22:40:05.145Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -5942,7 +5942,7 @@
       "url": "https://jobs.zfv.ch/Sous-Chefin-80-100-de-j4835.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:31.106Z",
+      "crawledAt": "2026-12-23T22:40:04.764Z",
       "needsRetranslation": true,
       "addressLocality": "Bern",
       "postalCode": "3004",
@@ -5985,7 +5985,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-01T13:05:31.106Z",
+      "validThrough": "2027-03-01T22:40:04.764Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6019,7 +6019,7 @@
       "url": "https://jobs.zfv.ch/Sous-Chefin-90-100-de-j4788.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:30.271Z",
+      "crawledAt": "2026-12-23T22:40:04.008Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -6054,7 +6054,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-31T13:05:30.271Z",
+      "validThrough": "2027-01-31T22:40:04.008Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6088,7 +6088,7 @@
       "url": "https://jobs.zfv.ch/Spezialistin-Unternehmenssekretariat-80-100--de-j4840.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:29.845Z",
+      "crawledAt": "2026-12-23T22:40:03.624Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -6137,7 +6137,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T13:05:29.845Z",
+      "validThrough": "2027-03-10T22:40:03.624Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6171,7 +6171,7 @@
       "url": "https://jobs.zfv.ch/Stv-Betriebsleiterin-90-100-de-j4844.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:29.423Z",
+      "crawledAt": "2026-12-23T22:40:03.245Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -6226,7 +6226,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T13:05:29.423Z",
+      "validThrough": "2027-03-04T22:40:03.245Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6260,7 +6260,7 @@
       "url": "https://jobs.zfv.ch/Supporterin-POS-Systeme-de-j4859.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:28.992Z",
+      "crawledAt": "2026-12-23T22:40:02.846Z",
       "needsRetranslation": true,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -6306,7 +6306,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-10T13:05:28.992Z",
+      "validThrough": "2027-03-10T22:40:02.846Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6340,7 +6340,7 @@
       "url": "https://jobs.zfv.ch/Systemgastronomiefachfraumann-EFZ-Lehrstelle-2027-de-j4571.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:28.548Z",
+      "crawledAt": "2026-12-23T22:40:02.465Z",
       "addressLocality": "Winterthur",
       "postalCode": "8400",
       "streetAddress": "Technoramastrasse 1",
@@ -6374,21 +6374,21 @@
         ]
       },
       "firstSeenAt": "2026-07-31T22:12:22.674Z",
-      "salaryMin": 53500,
-      "salaryMax": 98500,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 53500,
-          "maxValue": 98500,
+          "minValue": 12200,
+          "maxValue": 18600,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:05:28.548Z",
+      "validThrough": "2027-01-22T22:40:02.465Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6422,7 +6422,7 @@
       "url": "https://jobs.zfv.ch/Systemgastronomiefachfraumann-EFZ-Lehrstelle-2027-de-j4568.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:28.110Z",
+      "crawledAt": "2026-12-23T22:40:02.052Z",
       "addressLocality": "Dübendorf",
       "postalCode": "8600",
       "streetAddress": "Zürichstrasse 130",
@@ -6456,21 +6456,21 @@
         ]
       },
       "firstSeenAt": "2026-07-31T22:12:21.978Z",
-      "salaryMin": 53500,
-      "salaryMax": 98500,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 53500,
-          "maxValue": 98500,
+          "minValue": 12200,
+          "maxValue": 18600,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:05:28.110Z",
+      "validThrough": "2027-01-22T22:40:02.052Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6504,7 +6504,7 @@
       "url": "https://jobs.zfv.ch/Systemgastronomiefachfraumann-EFZ-Lehrstelle-2027-de-j4564.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:27.667Z",
+      "crawledAt": "2026-12-23T22:40:01.644Z",
       "addressLocality": "Basel",
       "postalCode": "4001",
       "streetAddress": "Klingelbergstrasse 48",
@@ -6538,21 +6538,21 @@
         ]
       },
       "firstSeenAt": "2026-07-31T22:12:21.255Z",
-      "salaryMin": 44500,
-      "salaryMax": 82500,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 44500,
-          "maxValue": 82500,
+          "minValue": 12200,
+          "maxValue": 18600,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:05:27.667Z",
+      "validThrough": "2027-01-22T22:40:01.644Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6586,7 +6586,7 @@
       "url": "https://jobs.zfv.ch/Systemgastronomiefachfraumann-EFZ-Lehrstelle-2027-de-j4562.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:27.228Z",
+      "crawledAt": "2026-12-23T22:40:01.194Z",
       "addressLocality": "Allschwil",
       "postalCode": "4123",
       "streetAddress": "Hegenheimermattweg 91",
@@ -6620,21 +6620,21 @@
         ]
       },
       "firstSeenAt": "2026-07-31T22:12:19.867Z",
-      "salaryMin": 44500,
-      "salaryMax": 82500,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 44500,
-          "maxValue": 82500,
+          "minValue": 12200,
+          "maxValue": 18600,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:05:27.228Z",
+      "validThrough": "2027-01-22T22:40:01.194Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6668,7 +6668,7 @@
       "url": "https://jobs.zfv.ch/Systemgastronomiefachfraumann-EFZ-Lehrstelle-2027-de-j4554.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:26.742Z",
+      "crawledAt": "2026-12-23T22:40:00.785Z",
       "addressLocality": "Rotkreuz",
       "postalCode": "6343",
       "streetAddress": "Suurstoffi 1",
@@ -6702,21 +6702,21 @@
         ]
       },
       "firstSeenAt": "2026-07-31T22:12:19.180Z",
-      "salaryMin": 53500,
-      "salaryMax": 98500,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 53500,
-          "maxValue": 98500,
+          "minValue": 12200,
+          "maxValue": 18600,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:05:26.742Z",
+      "validThrough": "2027-01-22T22:40:00.785Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6750,7 +6750,7 @@
       "url": "https://jobs.zfv.ch/Systemgastronomiefachfraumann-EFZ-Lehrstelle-2027-de-j4550.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:26.136Z",
+      "crawledAt": "2026-12-23T22:40:00.363Z",
       "addressLocality": "Luzern",
       "postalCode": "6003",
       "streetAddress": "Walter-von-Moos-Promenade 2",
@@ -6784,21 +6784,21 @@
         ]
       },
       "firstSeenAt": "2026-07-31T22:12:17.747Z",
-      "salaryMin": 51000,
-      "salaryMax": 93500,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51000,
-          "maxValue": 93500,
+          "minValue": 12200,
+          "maxValue": 18600,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:05:26.136Z",
+      "validThrough": "2027-01-22T22:40:00.363Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6832,7 +6832,7 @@
       "url": "https://jobs.zfv.ch/Systemgastronomiefachfraumann-EFZ-Lehrstelle-2027-de-j4548.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:25.630Z",
+      "crawledAt": "2026-12-23T22:39:59.956Z",
       "addressLocality": "Horw",
       "postalCode": "6048",
       "streetAddress": "Technikumstrasse 21",
@@ -6866,21 +6866,21 @@
         ]
       },
       "firstSeenAt": "2026-07-31T22:12:17.040Z",
-      "salaryMin": 51000,
-      "salaryMax": 93500,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 51000,
-          "maxValue": 93500,
+          "minValue": 12200,
+          "maxValue": 18600,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:05:25.630Z",
+      "validThrough": "2027-01-22T22:39:59.956Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6914,7 +6914,7 @@
       "url": "https://jobs.zfv.ch/Systemgastronomiefachfraumann-EFZ-Lehrstelle-2027-de-j4543.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:25.174Z",
+      "crawledAt": "2026-12-23T22:39:59.551Z",
       "needsRetranslation": false,
       "addressLocality": "Bern",
       "postalCode": "3004",
@@ -6951,21 +6951,21 @@
         ]
       },
       "firstSeenAt": "2026-07-31T22:12:23.386Z",
-      "salaryMin": 49500,
-      "salaryMax": 91500,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 49500,
-          "maxValue": 91500,
+          "minValue": 12200,
+          "maxValue": 18600,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:05:25.174Z",
+      "validThrough": "2027-01-22T22:39:59.551Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -6999,7 +6999,7 @@
       "url": "https://jobs.zfv.ch/Systemgastronomiefachfraumann-EFZ-Lehrstelle-2027-de-j4540.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:24.725Z",
+      "crawledAt": "2026-12-23T22:39:59.172Z",
       "addressLocality": "Opfikon",
       "postalCode": "8152",
       "streetAddress": "Europastrasse 1",
@@ -7033,21 +7033,21 @@
         ]
       },
       "firstSeenAt": "2026-07-31T22:12:15.644Z",
-      "salaryMin": 53500,
-      "salaryMax": 98500,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 53500,
-          "maxValue": 98500,
+          "minValue": 12200,
+          "maxValue": 18600,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:05:24.725Z",
+      "validThrough": "2027-01-22T22:39:59.172Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7081,7 +7081,7 @@
       "url": "https://jobs.zfv.ch/Systemgastronomiefachfraumann-EFZ-Lehrstelle-2027-de-j4537.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:24.275Z",
+      "crawledAt": "2026-12-23T22:39:58.777Z",
       "needsRetranslation": false,
       "addressLocality": "Zürich",
       "postalCode": "8001",
@@ -7116,21 +7116,21 @@
         ]
       },
       "firstSeenAt": "2026-07-31T22:12:23.929Z",
-      "salaryMin": 53500,
-      "salaryMax": 98500,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 53500,
-          "maxValue": 98500,
+          "minValue": 12200,
+          "maxValue": 18600,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:05:24.275Z",
+      "validThrough": "2027-01-22T22:39:58.777Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7164,7 +7164,7 @@
       "url": "https://jobs.zfv.ch/Systemgastronomiepraktikerin-EBA-Lehrstelle-2027-de-j4575.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:23.781Z",
+      "crawledAt": "2026-12-23T22:39:58.385Z",
       "needsRetranslation": false,
       "addressLocality": "Bern",
       "postalCode": "3004",
@@ -7199,21 +7199,21 @@
         ]
       },
       "firstSeenAt": "2026-07-31T22:12:13.876Z",
-      "salaryMin": 49500,
-      "salaryMax": 91500,
+      "salaryMin": 12200,
+      "salaryMax": 15600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 49500,
-          "maxValue": 91500,
+          "minValue": 12200,
+          "maxValue": 15600,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-22T13:05:23.781Z",
+      "validThrough": "2027-01-22T22:39:58.385Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7247,7 +7247,7 @@
       "url": "https://jobs.zfv.ch/Vakanzpool-Koechin-Koch-Zuerich-de-j4740.html",
       "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T13:05:23.304Z",
+      "crawledAt": "2026-12-23T22:39:57.976Z",
       "addressLocality": "Zürich",
       "postalCode": "8001",
       "streetAddress": "Flüelastrasse 51",
@@ -7295,7 +7295,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-17T13:05:23.304Z",
+      "validThrough": "2027-03-17T22:39:57.976Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -7386,91 +7386,6 @@
       "validThroughSource": "last-observed-window",
       "crawlerMissStreak": 1,
       "crawlerMissAt": "2026-12-23T13:06:03.341Z"
-    },
-    {
-      "id": "zfv-unternehmungen-ce6583ff5b17",
-      "slug": "specialista-del-back-office-per-gli-acquisti-strategici-zfv-unternehmungen-zurich",
-      "slugByLocale": {
-        "it": "specialista-del-back-office-per-gli-acquisti-strategici-zfv-unternehmungen-zurich",
-        "en": "specialist-back-office-strategic-procurement-zfv-unternehmungen-zurich",
-        "de": "spezialist-in-backoffice-strategischer-einkauf-zfv-unternehmungen-zurich",
-        "fr": "specialiste-du-back-office-des-achats-strategiques-zfv-unternehmungen-zurich"
-      },
-      "company": "ZFV-Unternehmungen",
-      "companyKey": "zfv-unternehmungen",
-      "companyDomain": "zfv.ch",
-      "title": "Spezialist:in Backoffice strategischer Einkauf",
-      "titleByLocale": {
-        "it": "Specialista del back office per gli acquisti strategici",
-        "en": "Specialist, Back Office, Strategic Procurement",
-        "de": "Spezialist:in Backoffice strategischer Einkauf",
-        "fr": "Spécialiste du back-office des achats stratégiques"
-      },
-      "description": "Du organisierst gerne, hast ein Flair für Zahlen und behältst auch dann den Überblick, wenn vieles gleichzeitig läuft? Dann könnte diese Aufgabe genau zu dir passen! Im strategischen Einkauf der ZFV sorgst du dafür, dass Informationen, Daten und Abläufe zuverlässig zusammenkommen. Du arbeitest eng mit unseren Einkäufer:innen zusammen, bist Ansprechperson für unsere Betriebe und Lieferant:innen und übernimmst eigene Aufgaben und kleinere Projekte. Bist du unser neues Teammitglied, welches uns als Spezialistin Backoffice strategischer Einkauf per 1. März 2027 oder nach Vereinbarung unterstützt? Dein Aufgabenmenü\n• Das Einkaufsteam im Tagesgeschäft tatkräftig unterstützen und dafür sorgen, dass administrative Abläufe reibungslos funktionieren.\n• Lieferantenstammdaten pflegen, Auswertungen erstellen und Rückvergütungen bearbeiten.\n• Informationen aufbereiten, Lieferantenportfolios mitgestalten und aussagekräftige Präsentationen erstellen.\n• E-Mail-Anfragen koordinieren, Lieferantenschreiben vorbereiten und den Informationsfluss im Team sicherstellen.\n• Termine, Besprechungen und Workshops organisieren sowie Sitzungen begleiten und die wichtigsten Ergebnisse festhalten.\n• Anfragen und Tickets über unser Programm 4me koordinieren und deren Bearbeitung im Blick behalten.\n• Kleinere Projekte und Aufgaben selbstständig übernehmen und eigene Ideen zur Vereinfachung von Abläufen einbringen.\n• Mit Kolleg:innen aus unseren Betrieben und externen Geschäftspartner:innen einen unkomplizierten und verlässlichen Austausch pflegen. Dein Erfolgsrezept\n• Eine abgeschlossene kaufmännische Ausbildung EFZ oder eine vergleichbare Qualifikation.\n• Einige Jahre Berufserfahrung im kaufmännischen Bereich sowie Freude an administrativen und koordinativen Aufgaben.\n• Idealerweise erste Berührungspunkte mit Einkauf, Category Management, Warenwirtschaft, Lebensmittelhandel oder Gastronomie.\n• Ein gutes Zahlenverständnis und Freude daran, Daten sorgfältig aufzubereiten und Zusammenhänge zu erkennen.\n• Fundierte MS-Office-Kenntnisse, insbesondere in Excel, Word und PowerPoint.\n• Stilsichere Deutschkenntnisse in Wort und Schrift; Französischkenntnisse sind willkommen.\n• Eine selbstständige, strukturierte und zuverlässige Arbeitsweise mit einem guten Gespür für Prioritäten.\n• Freude an der Zusammenarbeit mit unterschiedlichen Menschen, eine ausgeprägte Dienstleistungsorientierung und Offenheit für Neues. Was dich bei uns erwartet Die Genossenschaft ZFV-Unternehmungen (ZFV) schafft gemeinsam mit Partner:innen inspirierende Begegnungsorte, begeistert mit Gastfreundschaft und authentischen Erlebnissen. 1894 von visionären Zürcher Bürgersfrauen gegründet, legt der ZFV auch heute besonderen Wert auf Innovation und Nachhaltigkeit. In schweizweit über 200 Betrieben kümmern sich die Mitarbeitenden des ZFV um die Bedürfnisse der Kund:innen und Gäste. Zu den Tätigkeitsbereichen gehören Restaurants, Mensen, Personalrestaurants, Hotels, mobile Verpflegungslösungen, Caterings, Bäckereien und Kindertagesstätten. Die Genossenschaft prägt die Gesellschaft aktiv mit und nimmt Haltung ein für Umwelt, Chancengerechtigkeit sowie Inklusion und lebt Gastfreundschaft für eine Gesellschaft, in der wir alle leben wollen. Gemeinsam wirksam – das ist die ZFV. Wir begegnen uns mit Vertrauen, Offenheit und Freude an der Zusammenarbeit. Wir unterstützen uns gegenseitig, bringen Ideen ein und machen andere erfolgreich. Denn wir sind überzeugt: Gut tut gut. Unter anderem legen wir dabei grossen Wert auf Lohntransparenz und Lohngleichheit. Für diese Position bieten wir bei einem 100%-Pensum, abhängig von deiner Erfahrung und Qualifikation, einen Jahreslohn zwischen CHF 75'000 bis CHF 80'000 (inkl. 13. Monatslohn).",
-      "descriptionByLocale": {
-        "it": "Ti piace organizzare, hai dimestichezza con i numeri e riesci a mantenere una visione d’insieme anche quando ci sono molte cose in corso contemporaneamente? Allora questo ruolo potrebbe fare proprio al caso tuo! Nell’ufficio acquisti strategici di ZFV fai in modo che informazioni, dati e processi si integrino in modo affidabile. Lavori a stretto contatto con i nostri buyer, sei il punto di riferimento per le nostre strutture e i nostri fornitori e ti occupi di attività autonome e piccoli progetti. Sei il nuovo membro del nostro team che ci supporterà come specialista back office acquisti strategici dal 1° marzo 2027 o da concordare? Il tuo menu di attività\n• Supportare attivamente il team acquisti nelle attività quotidiane e assicurare che i processi amministrativi si svolgano senza intoppi.\n• Gestire i dati anagrafici dei fornitori, elaborare analisi e occuparsi dei rimborsi.\n• Preparare le informazioni, contribuire alla definizione dei portafogli fornitori e realizzare presentazioni efficaci.\n• Coordinare le richieste via e-mail, preparare le comunicazioni ai fornitori e garantire il flusso di informazioni all’interno del team.\n• Organizzare appuntamenti, riunioni e workshop, assistere alle sedute e mettere a verbale i risultati più importanti.\n• Coordinare richieste e ticket tramite il nostro programma 4me e tenere sotto controllo la loro gestione.\n• Gestire autonomamente progetti e compiti più piccoli e contribuire con idee proprie per semplificare i processi.\n• Mantenere uno scambio semplice e affidabile con le colleghe e i colleghi delle nostre aziende e con i partner commerciali esterni. La tua ricetta per il successo\n• Una formazione commerciale EFZ completata o una qualifica equivalente.\n• Alcuni anni di esperienza professionale in ambito commerciale e piacere nello svolgimento di attività amministrative e di coordinamento.\n• Preferibilmente prime esperienze a contatto con gli acquisti, il category management, la gestione delle merci, il commercio alimentare o la ristorazione.\n• Una buona comprensione dei numeri e piacere nel preparare accuratamente i dati e individuare correlazioni.\n• Solide competenze in MS Office, in particolare in Excel, Word e PowerPoint.\n• Ottima padronanza del tedesco, parlato e scritto; la conoscenza del francese è gradita.\n• Un approccio al lavoro indipendente, strutturato e affidabile, con una buona capacità di definire le priorità.\n• Piacere di collaborare con persone diverse, spiccato orientamento al servizio e apertura alle novità. Cosa ti aspetta da noi La cooperativa Genossenschaft ZFV-Unternehmungen (ZFV) crea, insieme ai partner, luoghi d’incontro stimolanti, entusiasma con l’ospitalità e con esperienze autentiche. Fondata nel 1894 da visionarie cittadine zurighesi, ancora oggi ZFV attribuisce particolare importanza all’innovazione e alla sostenibilità. In oltre 200 esercizi in tutta la Svizzera, i dipendenti di ZFV si occupano delle esigenze dei clienti e degli ospiti. Le aree di attività comprendono ristoranti, mense, ristoranti aziendali, hotel, soluzioni di ristorazione mobile, catering, panetterie e asili nido. La cooperativa contribuisce attivamente a plasmare la società e si schiera a favore dell’ambiente, delle pari opportunità e dell’inclusione, incarnando l’ospitalità per una società in cui tutti vogliamo vivere. Insieme facciamo la differenza – questa è ZFV. Ci rapportiamo gli uni agli altri con fiducia, apertura e piacere di collaborare. Ci sosteniamo a vicenda, proponiamo idee e contribuiamo al successo degli altri. Perché siamo convinti: il bene fa bene. Tra le altre cose, attribuiamo grande importanza alla trasparenza retributiva e alla parità salariale. Per questa posizione, con un impiego al 100%, in base alla tua esperienza e qualifica, offriamo uno stipendio annuo compreso tra CHF 75'000 e CHF 80'000 (incl. 13. Stipendio mensile).",
-        "en": "Do you enjoy organizing, have a flair for numbers and keep track of everything even when many things are happening at once? Then this role could be just right for you! In ZFV's strategic procurement department, you ensure that information, data and processes come together reliably. You work closely with our procurement specialists, serve as a contact person for our operations and suppliers, and take on your own responsibilities and smaller projects. Are you our new team member, supporting us as a Back Office Specialist in Strategic Procurement from March 1, 2027, or by agreement? Your responsibilities\n• Provide hands-on support to the procurement team in day-to-day operations and ensure that administrative processes run smoothly.\n• Maintain supplier master data, prepare analyses and process rebates.\n• Prepare information, help shape supplier portfolios and create compelling presentations.\n• Coordinate email inquiries, prepare supplier letters, and ensure the flow of information within the team.\n• Organize appointments, meetings, and workshops, as well as attend sessions and record the key results.\n• Coordinate inquiries and tickets through our 4me program and keep track of their progress.\n• Independently take on smaller projects and tasks and contribute your own ideas to simplify processes.\n• Maintain straightforward and reliable communication with colleagues from our businesses and external business partners. Your recipe for success\n• A completed commercial apprenticeship (EFZ) or a comparable qualification.\n• Several years of professional experience in a commercial role, as well as an interest in administrative and coordination tasks.\n• Ideally, some initial exposure to procurement, category management, inventory management, food retail, or gastronomy.\n• A good aptitude for working with numbers and an interest in carefully preparing data and recognizing connections.\n• Strong MS Office skills, particularly in Excel, Word, and PowerPoint.\n• Excellent command of German, spoken and written; French skills are welcome.\n• An independent, structured and reliable approach to work, with a good sense of priorities.\n• Enjoyment of working with different people, a strong service orientation and openness to new things. What to expect from us The ZFV-Unternehmungen Cooperative (ZFV) creates inspiring places to meet together with its partners, delighting people with hospitality and authentic experiences. Founded in 1894 by visionary women citizens of Zurich, ZFV continues to place special emphasis on innovation and sustainability. At more than 200 locations across Switzerland, ZFV employees look after the needs of customers and guests. Its areas of activity include restaurants, cafeterias, staff restaurants, hotels, mobile food service solutions, catering, bakeries and daycare centres. The cooperative actively helps shape society and takes a stand for the environment, equal opportunities and inclusion, while embodying hospitality for a society in which we all want to live. Making a difference together—that is ZFV. We treat one another with trust, openness and a shared joy in working together. We support one another, contribute ideas and help others succeed. Because we believe that doing good feels good. Among other things, we place great importance on pay transparency and equal pay. For this position, at a 100% workload, we offer an annual salary between CHF 75'000 and CHF 80'000, depending on your experience and qualifications (incl. 13. Monthly salary).",
-        "de": "Du organisierst gerne, hast ein Flair für Zahlen und behältst auch dann den Überblick, wenn vieles gleichzeitig läuft? Dann könnte diese Aufgabe genau zu dir passen! Im strategischen Einkauf der ZFV sorgst du dafür, dass Informationen, Daten und Abläufe zuverlässig zusammenkommen. Du arbeitest eng mit unseren Einkäufer:innen zusammen, bist Ansprechperson für unsere Betriebe und Lieferant:innen und übernimmst eigene Aufgaben und kleinere Projekte. Bist du unser neues Teammitglied, welches uns als Spezialistin Backoffice strategischer Einkauf per 1. März 2027 oder nach Vereinbarung unterstützt? Dein Aufgabenmenü\n• Das Einkaufsteam im Tagesgeschäft tatkräftig unterstützen und dafür sorgen, dass administrative Abläufe reibungslos funktionieren.\n• Lieferantenstammdaten pflegen, Auswertungen erstellen und Rückvergütungen bearbeiten.\n• Informationen aufbereiten, Lieferantenportfolios mitgestalten und aussagekräftige Präsentationen erstellen.\n• E-Mail-Anfragen koordinieren, Lieferantenschreiben vorbereiten und den Informationsfluss im Team sicherstellen.\n• Termine, Besprechungen und Workshops organisieren sowie Sitzungen begleiten und die wichtigsten Ergebnisse festhalten.\n• Anfragen und Tickets über unser Programm 4me koordinieren und deren Bearbeitung im Blick behalten.\n• Kleinere Projekte und Aufgaben selbstständig übernehmen und eigene Ideen zur Vereinfachung von Abläufen einbringen.\n• Mit Kolleg:innen aus unseren Betrieben und externen Geschäftspartner:innen einen unkomplizierten und verlässlichen Austausch pflegen. Dein Erfolgsrezept\n• Eine abgeschlossene kaufmännische Ausbildung EFZ oder eine vergleichbare Qualifikation.\n• Einige Jahre Berufserfahrung im kaufmännischen Bereich sowie Freude an administrativen und koordinativen Aufgaben.\n• Idealerweise erste Berührungspunkte mit Einkauf, Category Management, Warenwirtschaft, Lebensmittelhandel oder Gastronomie.\n• Ein gutes Zahlenverständnis und Freude daran, Daten sorgfältig aufzubereiten und Zusammenhänge zu erkennen.\n• Fundierte MS-Office-Kenntnisse, insbesondere in Excel, Word und PowerPoint.\n• Stilsichere Deutschkenntnisse in Wort und Schrift; Französischkenntnisse sind willkommen.\n• Eine selbstständige, strukturierte und zuverlässige Arbeitsweise mit einem guten Gespür für Prioritäten.\n• Freude an der Zusammenarbeit mit unterschiedlichen Menschen, eine ausgeprägte Dienstleistungsorientierung und Offenheit für Neues. Was dich bei uns erwartet Die Genossenschaft ZFV-Unternehmungen (ZFV) schafft gemeinsam mit Partner:innen inspirierende Begegnungsorte, begeistert mit Gastfreundschaft und authentischen Erlebnissen. 1894 von visionären Zürcher Bürgersfrauen gegründet, legt der ZFV auch heute besonderen Wert auf Innovation und Nachhaltigkeit. In schweizweit über 200 Betrieben kümmern sich die Mitarbeitenden des ZFV um die Bedürfnisse der Kund:innen und Gäste. Zu den Tätigkeitsbereichen gehören Restaurants, Mensen, Personalrestaurants, Hotels, mobile Verpflegungslösungen, Caterings, Bäckereien und Kindertagesstätten. Die Genossenschaft prägt die Gesellschaft aktiv mit und nimmt Haltung ein für Umwelt, Chancengerechtigkeit sowie Inklusion und lebt Gastfreundschaft für eine Gesellschaft, in der wir alle leben wollen. Gemeinsam wirksam – das ist die ZFV. Wir begegnen uns mit Vertrauen, Offenheit und Freude an der Zusammenarbeit. Wir unterstützen uns gegenseitig, bringen Ideen ein und machen andere erfolgreich. Denn wir sind überzeugt: Gut tut gut. Unter anderem legen wir dabei grossen Wert auf Lohntransparenz und Lohngleichheit. Für diese Position bieten wir bei einem 100%-Pensum, abhängig von deiner Erfahrung und Qualifikation, einen Jahreslohn zwischen CHF 75'000 bis CHF 80'000 (inkl. 13. Monatslohn).",
-        "fr": "Vous aimez organiser, avez le sens des chiffres et gardez une vue d’ensemble même lorsque beaucoup de choses se déroulent en même temps ? Alors cette fonction pourrait vous convenir parfaitement ! Au sein des achats stratégiques de ZFV, vous veillez à ce que les informations, les données et les processus s’articulent de manière fiable. Vous travaillez en étroite collaboration avec nos acheteurs et acheteuses, êtes l’interlocuteur ou l’interlocutrice de nos établissements et fournisseurs et assumez vos propres tâches ainsi que de petits projets. Êtes-vous la personne qui rejoindra notre équipe et nous soutiendra en tant que spécialiste du back-office des achats stratégiques à partir du 1er mars 2027 ou à une date à convenir ? Votre menu des missions\n• Soutenir activement l’équipe des achats au quotidien et veiller au bon déroulement des processus administratifs.\n• Gérer les données de base des fournisseurs, établir des évaluations et traiter les ristournes.\n• Préparer des informations, contribuer à façonner les portefeuilles de fournisseurs et créer des présentations convaincantes.\n• Coordonner les demandes par e-mail, préparer les courriers aux fournisseurs et assurer la circulation de l’information au sein de l’équipe.\n• Organiser les rendez-vous, réunions et ateliers, accompagner les séances et consigner les principaux résultats.\n• Coordonner les demandes et les tickets via notre programme 4me et suivre leur traitement.\n• Prendre en charge de manière autonome de petits projets et tâches, et proposer vos propres idées pour simplifier les processus.\n• Entretenir des échanges simples et fiables avec les collègues de nos entreprises et les partenaires commerciaux externes. Votre recette du succès\n• Une formation commerciale achevée avec un CFC ou une qualification équivalente.\n• Quelques années d’expérience professionnelle dans le domaine commercial ainsi qu’un intérêt pour les tâches administratives et de coordination.\n• Idéalement, un premier contact avec les achats, la gestion de catégories, la gestion des marchandises, le commerce alimentaire ou la restauration.\n• Une bonne compréhension des chiffres et le goût de préparer soigneusement des données et d’en reconnaître les liens.\n• Bonne maîtrise de MS-Office, en particulier d’Excel, Word et PowerPoint.\n• Excellente maîtrise de l’allemand à l’oral comme à l’écrit ; la connaissance du français est un atout.\n• Une méthode de travail autonome, structurée et fiable, avec un bon sens des priorités.\n• Le plaisir de collaborer avec des personnes différentes, un sens aigu du service et une ouverture à la nouveauté. Ce qui vous attend chez nous La coopérative ZFV-Unternehmungen (ZFV) crée, avec ses partenaires, des lieux de rencontre inspirants, et séduit par son hospitalité et ses expériences authentiques. Fondée en 1894 par des citoyennes zurichoises visionnaires, la ZFV accorde encore aujourd’hui une importance particulière à l’innovation et à la durabilité. Dans plus de 200 établissements à travers la Suisse, les collaboratrices et collaborateurs de la ZFV répondent aux besoins des clientes, clients et des hôtes. Ses domaines d’activité comprennent les restaurants, les cantines, les restaurants d’entreprise, les hôtels, les solutions mobiles de restauration, les services traiteur, les boulangeries et les crèches. La coopérative contribue activement à façonner la société et prend position en faveur de l’environnement, de l’égalité des chances et de l’inclusion ; elle fait vivre l’hospitalité pour une société dans laquelle nous voulons toutes et tous vivre. Agir ensemble, avec impact : voilà la ZFV. Nous nous traitons avec confiance, ouverture et plaisir de collaborer. Nous nous soutenons mutuellement, proposons des idées et aidons les autres à réussir. Car nous en sommes convaincus : le bien fait du bien. Nous accordons notamment une grande importance à la transparence salariale et à l’égalité salariale. Pour ce poste à 100 %, selon votre expérience et vos qualifications, nous proposons un salaire annuel de CHF 75'000 à CHF 80'000 (incl. 13. Salaire mensuel)."
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://jobs.zfv.ch/Spezialistin-Backoffice-strategischer-Einkauf-de-j4802.html",
-      "source": "ZFV-Unternehmungen Dedicated Parser (rexx systems)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-22T10:49:35.654Z",
-      "needsRetranslation": false,
-      "addressLocality": "Zürich",
-      "postalCode": "8001",
-      "streetAddress": "Flüelastrasse 51",
-      "addressRegion": "ZH",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Ospitalità / Ristorazione",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Ospitalità / Ristorazione",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-11-17",
-      "postedDate": "2026-11-17",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.zfv.ch/Spezialistin-Backoffice-strategischer-Einkauf-de-j4802.html",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "spezialist-in-backoffice-strategischer-einkauf-zfv-unternehmungen-zurich"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "spezialist-in-backoffice-strategischer-einkauf-zfv-unternehmungen-zurich"
-        ],
-        "en": [
-          "spezialist-in-backoffice-strategischer-einkauf-zfv-unternehmungen-zurich"
-        ],
-        "fr": [
-          "spezialist-in-backoffice-strategischer-einkauf-zfv-unternehmungen-zurich"
-        ]
-      },
-      "firstSeenAt": "2026-11-17T09:18:07.926Z",
-      "salaryMin": 73000,
-      "salaryMax": 91500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73000,
-          "maxValue": 91500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-15T10:49:35.654Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-22T21:03:36.608Z"
     }
   ]
 }

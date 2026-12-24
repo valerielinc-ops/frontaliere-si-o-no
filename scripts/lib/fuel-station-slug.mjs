@@ -23,7 +23,8 @@ export function slugify(raw) {
     .replace(/['’]/g, '')
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
-    .slice(0, 80);
+    .slice(0, 80)
+    .replace(/-+$/, ''); // the cut can fall right after a hyphen
 }
 
 /**

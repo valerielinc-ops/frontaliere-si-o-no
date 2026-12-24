@@ -6,7 +6,6 @@
  * NewsletterPopup but appears inline rather than as a modal.
  *
  * Conversion optimisations:
- * - Dynamic subscriber count from Firestore (social proof)
  * - Next-Monday send countdown (urgency)
  * -"This week's preview" teaser content
  * - Animated entrance with staggered elements
@@ -18,7 +17,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import {
  Bell, Send, CheckCircle2, Loader2, AlertCircle, Mail,
- TrendingUp, FileText, Lightbulb, Users, X,
+ TrendingUp, FileText, Lightbulb, X,
  Clock, Zap, Shield, Sparkles,
 } from 'lucide-react';
 import { useTranslation } from '@/services/i18n';
@@ -289,12 +288,8 @@ const SubscriptionCTA: React.FC = () => {
  />
 
 
- {/* Footer: social proof + privacy */}
- <div className="flex items-center justify-between mt-3">
- <div className="flex items-center gap-1.5 text-xs text-muted">
- <Users className="w-3.5 h-3.5 text-accent" />
- <span>{t('newsletter.cta.subscriberCount')}</span>
- </div>
+ {/* Footer: privacy */}
+ <div className="flex items-center justify-end mt-3">
  <div className="flex items-center gap-1.5 text-sm text-success">
  <Shield className="w-3 h-3" />
  <span>{t('newsletter.dataPrivacy')}</span>

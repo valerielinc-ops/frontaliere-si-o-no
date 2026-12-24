@@ -230,7 +230,7 @@ const translations: Record<string, string> = {
  'guide.kmFromBorder': 'km dal confine',
  'guide.borderCrossing': 'Dogana',
  // Municipalities
- 'guide.municipalities.title': 'Comuni Frontalieri Lombardia',
+ 'guide.municipalities.title': 'Comuni di confine italiani',
  'guide.municipalities.subtitle': 'Distanze, dogane e popolazione dei comuni nell\'elenco ufficiale',
  'guide.municipalities.searchLabel': 'Cerca comune, provincia o dogana',
  'guide.municipalities.searchPlaceholder': 'Cerca comune, provincia o dogana...',
@@ -415,7 +415,7 @@ const translations: Record<string, string> = {
  'guide.livingCH.taxFreeProcedure': 'Procedura',
  'guide.livingCH.taxFreeProcedureDesc': 'Richiedi il modulo Tax Free nel negozio, fai timbrare in dogana al rientro in CH, invia per rimborso',
  'guide.livingCH.taxFreeRefund': 'Rimborso IVA',
- 'guide.livingCH.taxFreeRefundDesc': 'Circa 15-18% del valore dell\'acquisto (dopo commissioni operatore Tax Free)',
+ 'guide.livingCH.taxFreeRefundDesc': 'L\'IVA italiana al 22% è circa il 18% del prezzo pagato; l\'operatore Tax Free ne trattiene una parte',
  'guide.livingCH.taxFreeTiming': 'Tempi',
  'guide.livingCH.taxFreeTimingDesc': 'Rimborso entro 2-3 mesi su carta di credito o bonifico',
  'guide.livingCH.taxFreeTipsTitle': 'Consigli pratici',

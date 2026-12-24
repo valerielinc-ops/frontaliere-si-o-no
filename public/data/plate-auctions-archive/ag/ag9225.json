@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "ag-58865",
+      "sourceKey": "AG",
+      "sourceRecordId": "58865",
+      "canton": "Argovia",
+      "platePrefix": "AG",
+      "plateNumber": "9225",
+      "normalizedPlate": "AG9225",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 5800,
+      "bidCount": 19,
+      "endsAt": "2026-12-23T20:00:00.000Z",
+      "closedAt": "2026-12-23T20:00:00.000Z",
+      "officialAuctionUrl": "https://www.auktion-ag.ch/de/",
+      "officialDetailUrl": "https://www.auktion-ag.ch/de/auction/58865",
+      "sourceFetchedAt": "2026-12-23T19:16:28.542Z",
+      "lastVerifiedAt": "2026-12-23T19:16:28.542Z",
+      "firstSeenAt": "2026-12-10T14:28:51.535Z",
+      "lastSeenAt": "2026-12-23T19:16:28.542Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "953c9652c86c"
+    }
+  ]
+}

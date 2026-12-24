@@ -255,6 +255,29 @@ function countMatches(doc: Document, selector: string): number {
   }
 }
 
+/**
+ * Where a slow interaction spent its time, in two low-cardinality tokens: the
+ * longest of its three phases (`in`put delay, `pr`ocessing, `pd` presentation
+ * delay) and how far the page load was (`l`oading, `i`nteractive, `d`om content
+ * loaded, `c`omplete). The value itself is on the same event; the target alone
+ * could not say whether to fix the handler, the render or the startup.
+ */
+const INP_PHASES = [['in', 'inputDelay'], ['pr', 'processingDuration'], ['pd', 'presentationDelay']] as const;
+const LOAD_STATE_CODES: Readonly<Record<string, string>> = {
+  loading: 'l', 'dom-interactive': 'i', 'dom-content-loaded': 'd', complete: 'c',
+};
+
+function inpPhaseSuffix(a: Record<string, unknown>): string {
+  let longest = '';
+  let longestMs = 0;
+  for (const [code, key] of INP_PHASES) {
+    const ms = a[key];
+    if (typeof ms === 'number' && ms > longestMs) { longest = code; longestMs = ms; }
+  }
+  const loadState = typeof a.loadState === 'string' ? LOAD_STATE_CODES[a.loadState] : undefined;
+  return `${longest && `|ph${longest}`}${loadState ? `|ls${loadState}` : ''}`;
+}
+
 function buildDetails(
   section: CwvAttributionSection,
   component: CwvAttributionComponent,
@@ -262,9 +285,10 @@ function buildDetails(
   selector: string,
   autoAds: number,
   collapsedAutoAds: number,
+  phaseSuffix: string,
 ): string {
   const prefix = `${CWV_ATTRIBUTION_DETAILS_PREFIX}${section}:${component}:${action}:`;
-  const suffix = `|ac${Math.min(autoAds, 9999)}|cc${Math.min(collapsedAutoAds, 9999)}`;
+  const suffix = `|ac${Math.min(autoAds, 9999)}|cc${Math.min(collapsedAutoAds, 9999)}${phaseSuffix}`;
   const selectorBudget = Math.max(0, Math.min(SELECTOR_MAX_LENGTH, PARAM_MAX_LENGTH - prefix.length - suffix.length));
   return `${prefix}${selector.slice(0, selectorBudget)}${suffix}`;
 }
@@ -325,6 +349,6 @@ export function buildCwvAttributionEvent(
     // The marker lets the reader select only value-bearing CWV attribution
     // events without spending another GA4 dimension on eventName/cta_id. The
     // selector remains bounded and the suffix keeps the existing ad context.
-    details: buildDetails(section, component, action, selector, autoAds, collapsedAutoAds),
+    details: buildDetails(section, component, action, selector, autoAds, collapsedAutoAds, isCls ? '' : inpPhaseSuffix(a)),
   };
 }

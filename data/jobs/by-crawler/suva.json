@@ -1,7 +1,7 @@
 {
   "crawlerKey": "suva",
-  "assembledAt": "2026-12-23T09:03:58.180Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T21:40:30.121Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "suva-0125a406ec81",
@@ -34,7 +34,7 @@
       "url": "https://jobs.suva.ch/job/Z%C3%BCrich-Versicherungsmedizinerin-80-100-ZH-8002/1451170833/",
       "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:03:48.115Z",
+      "crawledAt": "2026-12-23T21:40:26.461Z",
       "addressLocality": "Winterthur, Zürich 8400 Schweiz Zürich, Zürich 8002 Schweiz",
       "addressCountry": "CH",
       "country": "CH",
@@ -83,7 +83,7 @@
       "addressRegion": "ZH",
       "streetAddress": "Winterthur, Zürich 8400 Schweiz Zürich, Zürich 8002 Schweiz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-25T09:03:48.115Z",
+      "validThrough": "2027-01-24T21:40:26.461Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -117,7 +117,7 @@
       "url": "https://jobs.suva.ch/job/Luzern-HR-Application-Manager-SAP-SuccessFactors-80-100-LU-6004/1466415033/",
       "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:03:47.252Z",
+      "crawledAt": "2026-12-23T21:40:25.610Z",
       "addressLocality": "Luzern, Luzern 6004 Schweiz",
       "addressCountry": "CH",
       "country": "CH",
@@ -153,95 +153,7 @@
       "addressRegion": "LU",
       "streetAddress": "Luzern, Luzern 6004 Schweiz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T09:03:47.252Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "suva-f89ddb1eb5d3",
-      "slug": "interno-mpe-100-suva-geneve",
-      "slugByLocale": {
-        "it": "interno-mpe-100-suva-geneve",
-        "en": "intern-mpe-100-suva-geneve",
-        "de": "interne-mpe-100-suva-geneve",
-        "fr": "stagiaire-mpe-100-suva-geneve"
-      },
-      "company": "Suva",
-      "companyKey": "suva",
-      "companyDomain": "suva.ch",
-      "title": "Stagiaire MPE 100 %",
-      "titleByLocale": {
-        "it": "Interno MPE 100 %",
-        "en": "Intern MPE 100 %",
-        "de": "Interne MPE 100 %",
-        "fr": "Stagiaire MPE 100 %"
-      },
-      "description": "Ce que tu accomplis\n• Tu découvriras le département qui s'occupe du suivi des cas d'accident.\n• Tu contribueras à l'accompagnement des personnes accidentées dans leur réinsertion professionnelle.\n• Tu conseilleras notre clientèle par téléphone, par écrit et à l'agence.\n• Tu développeras progressivement ton autonomie et tes compétences professionnelles dans un environnement stimulant. Ce que tu apportes\n• Tu es en 3e année d'école de commerce et à la recherche d'un stage de 52 semaines dès août 2027 pour obtenir la maturité professionnelle.\n• Tu es à l'aise avec les programmes MS Office.\n• Un très bonne capacité à communiquer et un comportement professionnel envers la clientèle sont des qualités que tu possèdes.\n• Tu es ouvert d’esprit, avec un fort esprit d’équipe et une grande volonté de t'investir.",
-      "descriptionByLocale": {
-        "it": "Che cosa fai\n• Scoprirai quale dipartimento e' responsabile degli incidenti.\n• Contribuirai all'accompagnamento delle persone ferite nella loro reintegrazione professionale.\n• Si consiglia ai nostri clienti per telefono, per iscritto e presso l'agenzia.\n• Si svilupperà gradualmente la vostra autonomia e competenze professionali in un ambiente stimolante. Cosa porti\n• Siete a Grade 3 della scuola di affari e alla ricerca di un tirocinio di 52 settimane a partire da agosto 2027 per raggiungere la maturità professionale.\n• Sei a tuo agio con i programmi di MS Office.\n• Molto buone capacità di comunicazione e comportamento professionale verso il cliente sono qualità che possiedi.\n• Sei aperta, con un forte spirito di squadra e una grande disponibilità a investire.",
-        "en": "What You Do\n• You'll find out which department is in charge of tracking accidents.\n• You will contribute to the accompaniment of injured persons in their professional reintegration.\n• You will advise our clients by phone, in writing and at the agency.\n• You will gradually develop your autonomy and professional skills in a stimulating environment. What you bring\n• You are in Grade 3 of business school and looking for a 52-week internship as early as August 2027 to achieve professional maturity.\n• You're comfortable with MS Office programs.\n• Very good communication skills and professional behaviour towards the client are qualities you possess.\n• You're open-minded, with a strong team spirit and a great willingness to invest.",
-        "de": "Was Sie tun\n• Sie werden herausfinden, welche Abteilung für die Verfolgung von Unfällen zuständig ist.\n• Sie tragen zur Begleitung von Verletzten bei ihrer beruflichen Wiedereingliederung bei.\n• Sie beraten unsere Kunden telefonisch, schriftlich und in der Agentur.\n• Sie werden nach und nach Ihre Autonomie und beruflichen Fähigkeiten in einem anregenden Umfeld zu entwickeln. Was du mitbringst\n• Sie sind in der 3. Klasse der Business School und suchen bereits im August 2027 ein 52-wöchiges Praktikum, um die berufliche Reife zu erreichen.\n• Sie sind mit MS Office-Programmen vertraut.\n• Sehr gute Kommunikationsfähigkeiten und professionelles Verhalten gegenüber dem Kunden sind Qualitäten, die Sie besitzen.\n• Sie sind aufgeschlossen, mit einem starken Teamgeist und einer großen Investitionsbereitschaft.",
-        "fr": "Ce que tu accomplis\n• Tu découvriras le département qui s'occupe du suivi des cas d'accident.\n• Tu contribueras à l'accompagnement des personnes accidentées dans leur réinsertion professionnelle.\n• Tu conseilleras notre clientèle par téléphone, par écrit et à l'agence.\n• Tu développeras progressivement ton autonomie et tes compétences professionnelles dans un environnement stimulant. Ce que tu apportes\n• Tu es en 3e année d'école de commerce et à la recherche d'un stage de 52 semaines dès août 2027 pour obtenir la maturité professionnelle.\n• Tu es à l'aise avec les programmes MS Office.\n• Un très bonne capacité à communiquer et un comportement professionnel envers la clientèle sont des qualités que tu possèdes.\n• Tu es ouvert d’esprit, avec un fort esprit d’équipe et une grande volonté de t'investir."
-      },
-      "location": "Genève, Genève 1207 Suisse",
-      "canton": "GE",
-      "url": "https://jobs.suva.ch/job/Gen%C3%A8ve-Stagiaire-MPE-100-GE-1207/1436461933/",
-      "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
-      "sourceLang": "fr",
-      "crawledAt": "2026-12-23T09:03:46.433Z",
-      "addressLocality": "Genève, Genève 1207 Suisse",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "1201",
-      "category": "Assicurazioni",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "intern",
-      "sector": "Assicurazioni",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.suva.ch/job/Gen%C3%A8ve-Stagiaire-MPE-100-GE-1207/1436461933/",
-      "pensum": "100%",
-      "sfJobId": "1436461933",
-      "previousSlugs": [
-        "stagiaire-mpe-100-suva-geneve",
-        "stagiaire-mpe-100-suva-geneve-geneve-1207-suisse"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "stagiaire-mpe-100-suva-geneve",
-          "stagiaire-mpe-100-suva-geneve-geneve-1207-suisse"
-        ],
-        "en": [
-          "stagiaire-mpe-100-suva-geneve-geneve-1207-suisse"
-        ],
-        "de": [
-          "stagiaire-mpe-100-suva-geneve-geneve-1207-suisse"
-        ],
-        "fr": [
-          "stagiaire-mpe-100-suva-geneve-geneve-1207-suisse"
-        ]
-      },
-      "firstSeenAt": "2026-09-19T22:52:01.337Z",
-      "salaryMin": 53000,
-      "salaryMax": 88500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 53000,
-          "maxValue": 88500,
-          "unitText": "YEAR"
-        }
-      },
-      "addressRegion": "GE",
-      "streetAddress": "Genève, Genève 1207 Suisse",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:03:46.433Z",
+      "validThrough": "2027-03-18T21:40:25.610Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -275,7 +187,7 @@
       "url": "https://jobs.suva.ch/job/Fribourg-Gestionnaire-centre-de-comp%C3%A9tence-80-100-FR-1700/1467873233/",
       "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T09:03:45.562Z",
+      "crawledAt": "2026-12-23T21:40:24.803Z",
       "addressLocality": "Friburgo",
       "addressCountry": "CH",
       "country": "CH",
@@ -293,11 +205,10 @@
       "applyUrl": "https://jobs.suva.ch/job/Fribourg-Gestionnaire-centre-de-comp%C3%A9tence-80-100-FR-1700/1467873233/",
       "pensum": "80-100%",
       "sfJobId": "1467873233",
-      "previousSlugs": [
-        "gestionnaire-centre-de-competence-80-100-suva-fribourg-fribourg-1700-suisse-la-chaux-de",
-        "gestionnaire-centre-de-competence-80-100-suva-fribourg-1700-suisse-la-chaux-de-fonds-neuchatel-2300-suisse"
-      ],
       "previousSlugsByLocale": {
+        "fr": [
+          "gestionnaire-centre-de-competence-80-100-suva-fribourg-fribourg-1700-suisse-la-chaux-de"
+        ],
         "it": [
           "gestionnaire-centre-de-competence-80-100-suva-fribourg-fribourg-1700-suisse-la-chaux-de",
           "gestionnaire-centre-de-competence-80-100-suva-fribourg-1700-suisse-la-chaux-de-fonds-neuchatel-2300-suisse"
@@ -307,11 +218,12 @@
         ],
         "de": [
           "gestionnaire-centre-de-competence-80-100-suva-fribourg-fribourg-1700-suisse-la-chaux-de"
-        ],
-        "fr": [
-          "gestionnaire-centre-de-competence-80-100-suva-fribourg-fribourg-1700-suisse-la-chaux-de"
         ]
       },
+      "previousSlugs": [
+        "gestionnaire-centre-de-competence-80-100-suva-fribourg-fribourg-1700-suisse-la-chaux-de",
+        "gestionnaire-centre-de-competence-80-100-suva-fribourg-1700-suisse-la-chaux-de-fonds-neuchatel-2300-suisse"
+      ],
       "firstSeenAt": "2026-12-21T10:26:24.269Z",
       "salaryMin": 94500,
       "salaryMax": 143000,
@@ -329,7 +241,7 @@
       "addressRegion": "FR",
       "streetAddress": "Friburgo",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T09:03:45.562Z",
+      "validThrough": "2027-03-21T21:40:24.803Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -363,7 +275,7 @@
       "url": "https://jobs.suva.ch/job/Luzern-Bauingenieurin-Baumeisterin-80%C2%A0-%C2%A0100%C2%A0-LU-6004/1383023233/",
       "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:03:44.729Z",
+      "crawledAt": "2026-12-23T21:40:24.140Z",
       "addressLocality": "Luzern, Luzern 6004 Schweiz",
       "addressCountry": "CH",
       "country": "CH",
@@ -417,7 +329,7 @@
       "addressRegion": "LU",
       "streetAddress": "Luzern, Luzern 6004 Schweiz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:03:44.729Z",
+      "validThrough": "2027-01-22T21:40:24.140Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -451,7 +363,7 @@
       "url": "https://jobs.suva.ch/job/Bern-Spezialistin-Fallf%C3%BChrung-80-100-BE-3008/1463510933/",
       "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:03:43.867Z",
+      "crawledAt": "2026-12-23T21:40:23.484Z",
       "addressLocality": "Bern, Bern 3008 Schweiz",
       "addressCountry": "CH",
       "country": "CH",
@@ -502,7 +414,7 @@
       "addressRegion": "BE",
       "streetAddress": "Bern, Bern 3008 Schweiz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:03:43.867Z",
+      "validThrough": "2027-01-22T21:40:23.484Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -536,7 +448,7 @@
       "url": "https://jobs.suva.ch/job/Lausanne-Psychiatre-80-100-VD-1003/1456320033/",
       "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-23T09:03:43.008Z",
+      "crawledAt": "2026-12-23T21:40:22.799Z",
       "addressLocality": "Vaud",
       "addressCountry": "CH",
       "country": "CH",
@@ -585,7 +497,7 @@
       "addressRegion": "VD",
       "streetAddress": "Vaud",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-10T09:03:43.008Z",
+      "validThrough": "2027-02-09T21:40:22.799Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -619,7 +531,7 @@
       "url": "https://jobs.suva.ch/job/Luzern-Versicherungsmedizinerin-80-LU-6004/1455450133/",
       "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:03:42.131Z",
+      "crawledAt": "2026-12-23T21:40:22.099Z",
       "addressLocality": "Bern, Bern 3008 Schweiz Luzern, Luzern 6004 Schweiz",
       "addressCountry": "CH",
       "country": "CH",
@@ -668,7 +580,7 @@
       "addressRegion": "LU",
       "streetAddress": "Bern, Bern 3008 Schweiz Luzern, Luzern 6004 Schweiz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T09:03:42.131Z",
+      "validThrough": "2027-02-07T21:40:22.099Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -702,7 +614,7 @@
       "url": "https://jobs.suva.ch/job/Luzern-System-Engineer-Linux-%28all-genders%29-80-100-LU-6004/1444401933/",
       "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:03:41.259Z",
+      "crawledAt": "2026-12-23T21:40:21.390Z",
       "addressLocality": "Luzern, Luzern 6004 Schweiz",
       "addressCountry": "CH",
       "country": "CH",
@@ -769,7 +681,7 @@
       "addressRegion": "LU",
       "streetAddress": "Luzern, Luzern 6004 Schweiz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:03:41.259Z",
+      "validThrough": "2027-01-22T21:40:21.390Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -803,7 +715,7 @@
       "url": "https://jobs.suva.ch/job/St_-Gallen-Fach%C3%A4rztin-Facharzt-Psychiatrie-%28alle-Geschlechter%29-80-100-SG-9000/1452152033/",
       "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:03:40.386Z",
+      "crawledAt": "2026-12-23T21:40:20.629Z",
       "addressLocality": "San Gallo",
       "addressCountry": "CH",
       "country": "CH",
@@ -852,7 +764,7 @@
       "addressRegion": "SG",
       "streetAddress": "San Gallo",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-27T09:03:40.386Z",
+      "validThrough": "2027-01-26T21:40:20.629Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -886,7 +798,7 @@
       "url": "https://jobs.suva.ch/job/Bern-Spezialistin-F%C3%BChrungs-und-Projektunterst%C3%BCtzung-50-%28befristet-bis-30_6_2029%29-BE-3008/1465753733/",
       "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:03:39.448Z",
+      "crawledAt": "2026-12-23T21:40:19.901Z",
       "addressLocality": "Bern, Bern 3008 Schweiz",
       "addressCountry": "CH",
       "country": "CH",
@@ -967,8 +879,98 @@
       "addressRegion": "BE",
       "streetAddress": "Bern, Bern 3008 Schweiz",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T09:03:39.448Z",
+      "validThrough": "2027-03-15T21:40:19.901Z",
       "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "suva-f89ddb1eb5d3",
+      "slug": "interno-mpe-100-suva-geneve",
+      "slugByLocale": {
+        "it": "interno-mpe-100-suva-geneve",
+        "en": "intern-mpe-100-suva-geneve",
+        "de": "interne-mpe-100-suva-geneve",
+        "fr": "stagiaire-mpe-100-suva-geneve"
+      },
+      "company": "Suva",
+      "companyKey": "suva",
+      "companyDomain": "suva.ch",
+      "title": "Stagiaire MPE 100 %",
+      "titleByLocale": {
+        "it": "Interno MPE 100 %",
+        "en": "Intern MPE 100 %",
+        "de": "Interne MPE 100 %",
+        "fr": "Stagiaire MPE 100 %"
+      },
+      "description": "Ce que tu accomplis\n• Tu découvriras le département qui s'occupe du suivi des cas d'accident.\n• Tu contribueras à l'accompagnement des personnes accidentées dans leur réinsertion professionnelle.\n• Tu conseilleras notre clientèle par téléphone, par écrit et à l'agence.\n• Tu développeras progressivement ton autonomie et tes compétences professionnelles dans un environnement stimulant. Ce que tu apportes\n• Tu es en 3e année d'école de commerce et à la recherche d'un stage de 52 semaines dès août 2027 pour obtenir la maturité professionnelle.\n• Tu es à l'aise avec les programmes MS Office.\n• Un très bonne capacité à communiquer et un comportement professionnel envers la clientèle sont des qualités que tu possèdes.\n• Tu es ouvert d’esprit, avec un fort esprit d’équipe et une grande volonté de t'investir.",
+      "descriptionByLocale": {
+        "it": "Che cosa fai\n• Scoprirai quale dipartimento e' responsabile degli incidenti.\n• Contribuirai all'accompagnamento delle persone ferite nella loro reintegrazione professionale.\n• Si consiglia ai nostri clienti per telefono, per iscritto e presso l'agenzia.\n• Si svilupperà gradualmente la vostra autonomia e competenze professionali in un ambiente stimolante. Cosa porti\n• Siete a Grade 3 della scuola di affari e alla ricerca di un tirocinio di 52 settimane a partire da agosto 2027 per raggiungere la maturità professionale.\n• Sei a tuo agio con i programmi di MS Office.\n• Molto buone capacità di comunicazione e comportamento professionale verso il cliente sono qualità che possiedi.\n• Sei aperta, con un forte spirito di squadra e una grande disponibilità a investire.",
+        "en": "What You Do\n• You'll find out which department is in charge of tracking accidents.\n• You will contribute to the accompaniment of injured persons in their professional reintegration.\n• You will advise our clients by phone, in writing and at the agency.\n• You will gradually develop your autonomy and professional skills in a stimulating environment. What you bring\n• You are in Grade 3 of business school and looking for a 52-week internship as early as August 2027 to achieve professional maturity.\n• You're comfortable with MS Office programs.\n• Very good communication skills and professional behaviour towards the client are qualities you possess.\n• You're open-minded, with a strong team spirit and a great willingness to invest.",
+        "de": "Was Sie tun\n• Sie werden herausfinden, welche Abteilung für die Verfolgung von Unfällen zuständig ist.\n• Sie tragen zur Begleitung von Verletzten bei ihrer beruflichen Wiedereingliederung bei.\n• Sie beraten unsere Kunden telefonisch, schriftlich und in der Agentur.\n• Sie werden nach und nach Ihre Autonomie und beruflichen Fähigkeiten in einem anregenden Umfeld zu entwickeln. Was du mitbringst\n• Sie sind in der 3. Klasse der Business School und suchen bereits im August 2027 ein 52-wöchiges Praktikum, um die berufliche Reife zu erreichen.\n• Sie sind mit MS Office-Programmen vertraut.\n• Sehr gute Kommunikationsfähigkeiten und professionelles Verhalten gegenüber dem Kunden sind Qualitäten, die Sie besitzen.\n• Sie sind aufgeschlossen, mit einem starken Teamgeist und einer großen Investitionsbereitschaft.",
+        "fr": "Ce que tu accomplis\n• Tu découvriras le département qui s'occupe du suivi des cas d'accident.\n• Tu contribueras à l'accompagnement des personnes accidentées dans leur réinsertion professionnelle.\n• Tu conseilleras notre clientèle par téléphone, par écrit et à l'agence.\n• Tu développeras progressivement ton autonomie et tes compétences professionnelles dans un environnement stimulant. Ce que tu apportes\n• Tu es en 3e année d'école de commerce et à la recherche d'un stage de 52 semaines dès août 2027 pour obtenir la maturité professionnelle.\n• Tu es à l'aise avec les programmes MS Office.\n• Un très bonne capacité à communiquer et un comportement professionnel envers la clientèle sont des qualités que tu possèdes.\n• Tu es ouvert d’esprit, avec un fort esprit d’équipe et une grande volonté de t'investir."
+      },
+      "location": "Genève, Genève 1207 Suisse",
+      "canton": "GE",
+      "url": "https://jobs.suva.ch/job/Gen%C3%A8ve-Stagiaire-MPE-100-GE-1207/1436461933/",
+      "source": "Suva Dedicated Parser (SuccessFactors — jobs2web/CSB)",
+      "sourceLang": "fr",
+      "crawledAt": "2026-12-23T09:03:46.433Z",
+      "addressLocality": "Genève, Genève 1207 Suisse",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "1201",
+      "category": "Assicurazioni",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "intern",
+      "sector": "Assicurazioni",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.suva.ch/job/Gen%C3%A8ve-Stagiaire-MPE-100-GE-1207/1436461933/",
+      "pensum": "100%",
+      "sfJobId": "1436461933",
+      "previousSlugs": [
+        "stagiaire-mpe-100-suva-geneve",
+        "stagiaire-mpe-100-suva-geneve-geneve-1207-suisse"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "stagiaire-mpe-100-suva-geneve",
+          "stagiaire-mpe-100-suva-geneve-geneve-1207-suisse"
+        ],
+        "en": [
+          "stagiaire-mpe-100-suva-geneve-geneve-1207-suisse"
+        ],
+        "de": [
+          "stagiaire-mpe-100-suva-geneve-geneve-1207-suisse"
+        ],
+        "fr": [
+          "stagiaire-mpe-100-suva-geneve-geneve-1207-suisse"
+        ]
+      },
+      "firstSeenAt": "2026-09-19T22:52:01.337Z",
+      "salaryMin": 25100,
+      "salaryMax": 30100,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 25100,
+          "maxValue": 30100,
+          "unitText": "YEAR"
+        }
+      },
+      "addressRegion": "GE",
+      "streetAddress": "Genève, Genève 1207 Suisse",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-01-22T09:03:46.433Z",
+      "validThroughSource": "last-observed-window",
+      "crawlerMissStreak": 1,
+      "crawlerMissAt": "2026-12-23T21:40:26.968Z"
     }
   ]
 }

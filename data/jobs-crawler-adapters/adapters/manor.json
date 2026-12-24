@@ -18,8 +18,6 @@
     "https://positions.manor.ch/job/Hinwil-Mitarbeiterin-Verkauf-Bijouterie-20/1380856355/",
     "https://positions.manor.ch/job/Hinwil-Mitarbeiterin-SpielwarenPapeterie-30-50/1381176855/",
     "https://positions.manor.ch/job/Hochdorf-Logistikerin-EFZEBA-100/1365430055/",
-    "https://positions.manor.ch/job/Rickenbach-b_-Wil-Mitarbeiterin-Kasse-40-50/1381558155/",
-    "https://positions.manor.ch/job/Zug-Mitarbeiterin-Verkauf-Damenkonfektion-40/1381794455/",
     "https://positions.manor.ch/job/Lausanne-Conseiller%C3%A8re-de-vente-%28Mode-Femme%29-50/1381886155/",
     "https://positions.manor.ch/job/Chavannes-de-Bogis-Collaborateurtrice-logistique-20/1381886755/",
     "https://positions.manor.ch/job/Gen%C3%A8ve-1-Assistante-responsable-secteur-%28Supermarch%C3%A9%29-100/1381884755/",
@@ -101,7 +99,6 @@
     "https://positions.manor.ch/job/Gen%C3%A8ve-1-Conseiller%C3%A8re-vente-%28Confection-Dames%29-70/1381179155/",
     "https://positions.manor.ch/job/Bern-Mitarbeiterin-Verkauf-Beauty-20/1375874055/",
     "https://positions.manor.ch/job/Basel-Mitarbeiterin-Merchandising-Fashion-100/1376037555/",
-    "https://positions.manor.ch/job/Z%C3%BCrich-Mitarbeiterin-Kasse-20/1381177955/",
     "https://positions.manor.ch/job/Basel-Mitarbeiterin-Verkauf-Parf%C3%BCmerie-90/1375698355/",
     "https://positions.manor.ch/job/Gen%C3%A8ve-1-Responsable-secteur-%28Charcuterie-&-Fromages%29-100/1368889855/",
     "https://positions.manor.ch/job/M%C3%B6hlin-Logistikerin-EFZ-EBA/1364601255/",
@@ -125,7 +122,6 @@
     "https://positions.manor.ch/job/Affoltern-am-Albis-Assistantin-Floor-Manager-100/1364485755/",
     "https://positions.manor.ch/job/M%C3%B6hlin-Mitarbeiterin-Logistik-30-100/962548755/",
     "https://positions.manor.ch/job/Basel-Mitarbeiterin-Verkauf-%28PME-Legend%29-20/1379038055/",
-    "https://positions.manor.ch/job/Fribourg-Collaborateurtrice-logistique-60/1380675655/",
     "https://positions.manor.ch/job/Locarno-Collaboratoretrice-logistica-%28Entrata-Merce%29-30/1381175555/",
     "https://positions.manor.ch/job/Fribourg-Collaborateurtrice-supermarch%C3%A9-%28Viande%29-50/1370968755/",
     "https://positions.manor.ch/job/Aarau-Mitarbeiterin-Verkauf-Lingerie-40-50/1380005355/",
@@ -154,11 +150,13 @@
     "https://positions.manor.ch/job/Chavannes-de-Bogis-Collaborateurtrice-supermarch%C3%A9-70/1369056355/",
     "https://positions.manor.ch/job/Basel-Procurement-Transformation-Specialist-100/1370742455/",
     "https://positions.manor.ch/job/Luzern-Mitarbeiterin-Verkauf-Bijouterie-30/1381178555/",
-    "https://positions.manor.ch/job/Sargans-Mitarbeiterin-Service-50/1381178755/",
-    "https://positions.manor.ch/job/Gen%C3%A8ve-1-Collaborateurtrice-Visual-Merchandising-%28Fashion%29-100/1381178155/"
+    "https://positions.manor.ch/job/Gen%C3%A8ve-1-Collaborateurtrice-Visual-Merchandising-%28Fashion%29-100/1381178155/",
+    "https://positions.manor.ch/job/Z%C3%BCrich-Mitarbeiterin-Kasse-20/1381177955/",
+    "https://positions.manor.ch/job/Zug-Mitarbeiterin-Verkauf-Damenkonfektion-40/1381794455/",
+    "https://positions.manor.ch/job/Sargans-Mitarbeiterin-Service-50/1381178755/"
   ],
   "notes": "Sitemap-based crawler — positions.manor.ch (SAP SuccessFactors / jobs2web). Manor AG national department-store chain (HQ Basel) — collects CH-wide across all target cantons.",
-  "updatedAt": "2026-12-23T10:03:01.010Z",
+  "updatedAt": "2026-12-23T22:52:28.565Z",
   "seedMetaByUrl": {
     "https://positions.manor.ch/job/Emmen-Mitarbeiterin-Verkauf-Parf%C3%BCmerie-30/1379038455/": {
       "company": "Manor AG",
@@ -197,14 +195,6 @@
       "companyDomain": "manor.ch"
     },
     "https://positions.manor.ch/job/Hochdorf-Logistikerin-EFZEBA-100/1365430055/": {
-      "company": "Manor AG",
-      "companyDomain": "manor.ch"
-    },
-    "https://positions.manor.ch/job/Rickenbach-b_-Wil-Mitarbeiterin-Kasse-40-50/1381558155/": {
-      "company": "Manor AG",
-      "companyDomain": "manor.ch"
-    },
-    "https://positions.manor.ch/job/Zug-Mitarbeiterin-Verkauf-Damenkonfektion-40/1381794455/": {
       "company": "Manor AG",
       "companyDomain": "manor.ch"
     },
@@ -532,10 +522,6 @@
       "company": "Manor AG",
       "companyDomain": "manor.ch"
     },
-    "https://positions.manor.ch/job/Z%C3%BCrich-Mitarbeiterin-Kasse-20/1381177955/": {
-      "company": "Manor AG",
-      "companyDomain": "manor.ch"
-    },
     "https://positions.manor.ch/job/Basel-Mitarbeiterin-Verkauf-Parf%C3%BCmerie-90/1375698355/": {
       "company": "Manor AG",
       "companyDomain": "manor.ch"
@@ -625,10 +611,6 @@
       "companyDomain": "manor.ch"
     },
     "https://positions.manor.ch/job/Basel-Mitarbeiterin-Verkauf-%28PME-Legend%29-20/1379038055/": {
-      "company": "Manor AG",
-      "companyDomain": "manor.ch"
-    },
-    "https://positions.manor.ch/job/Fribourg-Collaborateurtrice-logistique-60/1380675655/": {
       "company": "Manor AG",
       "companyDomain": "manor.ch"
     },
@@ -744,11 +726,19 @@
       "company": "Manor AG",
       "companyDomain": "manor.ch"
     },
-    "https://positions.manor.ch/job/Sargans-Mitarbeiterin-Service-50/1381178755/": {
+    "https://positions.manor.ch/job/Gen%C3%A8ve-1-Collaborateurtrice-Visual-Merchandising-%28Fashion%29-100/1381178155/": {
       "company": "Manor AG",
       "companyDomain": "manor.ch"
     },
-    "https://positions.manor.ch/job/Gen%C3%A8ve-1-Collaborateurtrice-Visual-Merchandising-%28Fashion%29-100/1381178155/": {
+    "https://positions.manor.ch/job/Z%C3%BCrich-Mitarbeiterin-Kasse-20/1381177955/": {
+      "company": "Manor AG",
+      "companyDomain": "manor.ch"
+    },
+    "https://positions.manor.ch/job/Zug-Mitarbeiterin-Verkauf-Damenkonfektion-40/1381794455/": {
+      "company": "Manor AG",
+      "companyDomain": "manor.ch"
+    },
+    "https://positions.manor.ch/job/Sargans-Mitarbeiterin-Service-50/1381178755/": {
       "company": "Manor AG",
       "companyDomain": "manor.ch"
     }

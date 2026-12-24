@@ -57,7 +57,7 @@ describe('AI reference source provenance', () => {
     await generateLlmsTxtFamily(f);
     const locale = fs.readFileSync(path.join(f.distDir, 'en/llms.txt'), 'utf8');
     expect(locale).toContain('## Key Facts — Citation-Ready');
-    expect(locale).toContain('1 CHF = 1.0874 EUR · TwelveData source, Firestore snapshot · observed 2026-10-30');
+    expect(locale).toContain('1 CHF = 1.0874 EUR · TwelveData source · observed 2026-10-30');
     expect(locale).not.toContain('{{CHF_EUR_SNAPSHOT}}');
     expect(locale).toContain('Pages in this language');
     expect(locale).toContain('/llms-index.txt');
@@ -78,9 +78,9 @@ describe('AI reference source provenance', () => {
     await generateLlmsTxtFamily(f);
 
     const expected = {
-      en: ['1 CHF = 1.0874 EUR', 'TwelveData source, Firestore snapshot · observed 2026-10-30'],
-      de: ['1 CHF = 1,0874 EUR', 'Quelle TwelveData, Firestore-Snapshot · Stand 2026-10-30'],
-      fr: ['1 CHF = 1,0874 EUR', 'source TwelveData, instantané Firestore · relevé le 2026-10-30'],
+      en: ['1 CHF = 1.0874 EUR', 'TwelveData source · observed 2026-10-30'],
+      de: ['1 CHF = 1,0874 EUR', 'Quelle TwelveData · Stand 2026-10-30'],
+      fr: ['1 CHF = 1,0874 EUR', 'source TwelveData · relevé le 2026-10-30'],
     };
     for (const locale of ['en', 'de', 'fr'] as const) {
       const output = fs.readFileSync(path.join(f.distDir, locale, 'llms.txt'), 'utf8');
@@ -126,7 +126,7 @@ describe('llms family derived from the sitemaps', () => {
     expect(llms).toContain('4 URLs in the sitemaps across all languages');
     expect(full).toContain('**2 — URL italiane canoniche di dettaglio nella sezione Frontaliere; hub escluso; conteggio al');
     expect(llms).toContain('1 CHF = 1.0874 EUR');
-    expect(llms).toContain('TwelveData source, Firestore snapshot · observed 2026-10-30');
+    expect(llms).toContain('TwelveData source · observed 2026-10-30');
     expect(full).toContain('1 CHF = 1.0874 EUR');
     expect(`${llms}${full}`).not.toContain('3,000+');
     expect(`${llms}${full}`).not.toContain('{{CHF_EUR_SNAPSHOT}}');

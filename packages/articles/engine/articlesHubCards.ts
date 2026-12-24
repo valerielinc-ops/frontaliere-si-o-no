@@ -31,6 +31,7 @@
  * (`tests/packages-articles-confinement.test.ts`).
  */
 
+import { CDN_BLOG_BASE } from './blogImageCdnFinalize';
 import { articleSourceDate } from './shared/sourceDates';
 import { stripMarkdownPlain } from './shared/stripMarkdownPlain';
 import { ARTICLE_HUB_CARD_LIMIT } from './shared/articleHubCardBudget.mjs';
@@ -143,6 +144,28 @@ function stripHubMarkdown(value: string): string {
 }
 
 /**
+ * A hero at the root of `/images/blog` (site-relative, or already on the site
+ * or CDN host). Only these have a 480w thumbnail
+ * (`scripts/generate-image-thumbnails.mjs`).
+ */
+const ROOT_BLOG_IMAGE = /^(?:https:\/\/(?:cdn\.)?frontaliereticino\.ch)?\/images\/blog\/([^/?#\s]+)\.(?:webp|png|jpe?g|avif)$/i;
+
+/**
+ * `srcset` over the two files that already exist per hero: nothing is encoded
+ * at build time. The thumbnail URL is absolute on the CDN, where the deploy
+ * offloads it. A missing thumbnail would leave a broken card (the browser does
+ * not fall back to `src` by itself), hence the `onerror`.
+ */
+function cardSrcSetAttrs(image: string): string {
+  const base = ROOT_BLOG_IMAGE.exec(image)?.[1];
+  if (!base) return '';
+  // Grid: one column, two from 640px, three from 1024px inside a 56rem shell.
+  return ` srcset="${CDN_BLOG_BASE}/thumbnails/${base}-480w.webp 480w, ${image} 1200w"`
+    + ' sizes="(min-width: 1024px) 280px, (min-width: 640px) 50vw, 100vw"'
+    + ` onerror="this.onerror=null;this.removeAttribute('srcset')"`;
+}
+
+/**
  * The inner HTML of `<div class="ssg-article-grid">` — cards only, no wrapper.
  *
  * The per-card styles are CSS classes rather than inline style attributes.
@@ -206,7 +229,7 @@ export function renderArticleHubCards(args: RenderArticleHubCardsArgs): string {
     // title-only aria-label would override that text as the accessible name
     // and fail WCAG 2.5.3 (Label in Name). Let visible descendants provide
     // the anchor's name instead.
-    return `<a href="${href}" class="ssg-art-card"><img src="${art.image}" alt="${title}" width="400" height="200" class="ssg-art-img"${imgLoadingAttrs}><div class="ssg-art-body"><span class="ssg-art-cat" style="${catColor}">${esc(catLabel)}</span>${dateHtml}<h3 class="ssg-art-title">${title}</h3>${desc ? `<p class="ssg-art-desc">${desc}</p>` : ''}</div></a>`;
+    return `<a href="${href}" class="ssg-art-card"><img src="${art.image}" alt="${title}" width="400" height="200" class="ssg-art-img"${cardSrcSetAttrs(art.image)}${imgLoadingAttrs}><div class="ssg-art-body"><span class="ssg-art-cat" style="${catColor}">${esc(catLabel)}</span>${dateHtml}<h3 class="ssg-art-title">${title}</h3>${desc ? `<p class="ssg-art-desc">${desc}</p>` : ''}</div></a>`;
   }).join('');
 }
 

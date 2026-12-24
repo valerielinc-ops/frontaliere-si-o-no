@@ -8,6 +8,7 @@ import { getLocaleTick, useTranslation } from '@/services/i18n';
 import { borderCrossings } from '@/data/borderCrossings';
 import { MUNICIPALITIES, findMunicipality, type Municipality } from '@/data/municipalities';
 import { calculateMunicipalityTaxImpact, type MunicipalityTaxResult } from '@/services/calculationService';
+import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
 import { useExchangeRate } from '@/services/exchangeRateService';
 import { CircleMarker, Popup } from 'react-leaflet';
 import MapCanvas from '@/components/shared/MapCanvas';
@@ -123,7 +124,7 @@ const BorderMunicipalitiesMap: React.FC<Props> = ({ userProfile }) => {
  const municipalitiesWithTax = useMemo<MunicipalityWithTax[]>(() => {
  return filtered.map(m => ({
  ...m,
- taxResult: calculateMunicipalityTaxImpact(deferredSalary, exchangeRate, m.irpefAddizionale, m.fascia),
+ taxResult: calculateMunicipalityTaxImpact(deferredSalary, exchangeRate, m.irpefAddizionale, m.fascia, undefined, defaultTicinoCalculatorTaxYear()),
  }));
  }, [filtered, deferredSalary, exchangeRate]);
 
@@ -157,7 +158,7 @@ const BorderMunicipalitiesMap: React.FC<Props> = ({ userProfile }) => {
 
  const compareTaxResult = useMemo(() => {
  if (!compareWith) return null;
- return calculateMunicipalityTaxImpact(deferredSalary, exchangeRate, compareWith.irpefAddizionale, compareWith.fascia);
+ return calculateMunicipalityTaxImpact(deferredSalary, exchangeRate, compareWith.irpefAddizionale, compareWith.fascia, undefined, defaultTicinoCalculatorTaxYear());
  }, [compareWith, deferredSalary, exchangeRate]);
 
  // Cheapest municipality

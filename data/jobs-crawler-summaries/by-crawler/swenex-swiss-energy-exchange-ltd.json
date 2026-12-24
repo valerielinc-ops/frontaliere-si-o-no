@@ -1,7 +1,7 @@
 {
   "key": "swenex-swiss-energy-exchange-ltd",
   "label": "swenex - swiss energy exchange Ltd",
-  "generatedAt": "2026-12-23T09:11:21.748Z",
+  "generatedAt": "2026-12-23T21:43:15.675Z",
   "total": 5,
   "discovered": 6,
   "parsed": 5,
@@ -74,10 +74,10 @@
   "updatedCount": 0,
   "removedCount": 0,
   "unchangedCount": 5,
-  "durationMs": 22109,
-  "avgDurationMs": 22109,
+  "durationMs": 13825,
+  "avgDurationMs": 13825,
   "durationHistory": [
-    22109
+    13825
   ],
   "newJobs": [],
   "updatedJobs": [],
@@ -95,7 +95,7 @@
       "url": "https://swenex.jobs.personio.com/job/2820850",
       "source": "swenex - swiss energy exchange Ltd Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:11:10.287Z",
+      "crawledAt": "2026-12-23T21:43:12.867Z",
       "addressLocality": "Kriens",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -118,7 +118,7 @@
       "salaryMax": 169500,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T09:11:10.287Z",
+      "validThrough": "2027-03-17T21:43:12.867Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -140,7 +140,7 @@
       "url": "https://swenex.jobs.personio.com/job/2907956",
       "source": "swenex - swiss energy exchange Ltd Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:11:10.284Z",
+      "crawledAt": "2026-12-23T21:43:12.866Z",
       "addressLocality": "Kriens",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -163,7 +163,7 @@
       "salaryMax": 106000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T09:11:10.284Z",
+      "validThrough": "2027-03-17T21:43:12.866Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -185,7 +185,7 @@
       "url": "https://swenex.jobs.personio.com/job/2917143",
       "source": "swenex - swiss energy exchange Ltd Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:11:10.280Z",
+      "crawledAt": "2026-12-23T21:43:12.864Z",
       "addressLocality": "Kriens",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -208,7 +208,7 @@
       "salaryMax": 119000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T09:11:10.280Z",
+      "validThrough": "2027-03-17T21:43:12.864Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -230,7 +230,7 @@
       "url": "https://swenex.jobs.personio.com/job/2917649",
       "source": "swenex - swiss energy exchange Ltd Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:11:10.276Z",
+      "crawledAt": "2026-12-23T21:43:12.862Z",
       "addressLocality": "Kriens",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -253,7 +253,7 @@
       "salaryMax": 195000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T09:11:10.276Z",
+      "validThrough": "2027-03-17T21:43:12.862Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -275,7 +275,7 @@
       "url": "https://swenex.jobs.personio.com/job/2881053",
       "source": "swenex - swiss energy exchange Ltd Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:11:10.272Z",
+      "crawledAt": "2026-12-23T21:43:12.860Z",
       "addressLocality": "Kriens",
       "addressRegion": "LU",
       "addressCountry": "CH",
@@ -298,7 +298,7 @@
       "salaryMax": 87600,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-17T09:11:10.272Z",
+      "validThrough": "2027-03-17T21:43:12.860Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 95,
       "_qualityBreakdown": {
@@ -309,5 +309,5 @@
       }
     }
   ],
-  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
+  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
 }

@@ -1,10 +1,10 @@
 {
   "key": "locarno-film-festival",
   "label": "Locarno Film Festival",
-  "generatedAt": "2026-12-23T15:09:16.122Z",
-  "total": 2,
+  "generatedAt": "2026-12-23T23:40:30.140Z",
+  "total": 3,
   "discovered": 4,
-  "parsed": 2,
+  "parsed": 3,
   "lastFetchOutcome": null,
   "fetchReceipt": {
     "specKey": "locarno-film-festival",
@@ -36,7 +36,7 @@
         "url": "https://www.locarnofestival.ch/it/dam/jcr:9d89be5b-87f6-4c9b-a0b7-24aa33ebb3f2/LFF80_F&B%20and%20Events%20Intern.pdf"
       },
       {
-        "status": 403,
+        "status": 200,
         "url": "https://www.locarnofestival.ch/it/dam/jcr:8babdf3f-a3ab-4d2c-ba9f-c23344d5f342/LFF80_Public%20Affairs%20Coordinator.pdf"
       }
     ],
@@ -50,23 +50,71 @@
   },
   "sourceBodyFailureCount": 0,
   "sourceBodyFailures": [],
-  "written": 2,
+  "written": 3,
   "detailCandidates": 4,
-  "detailGone": 1,
+  "detailGone": 0,
   "detailRejected": 1,
   "resurrectedJobs": 0,
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
-  "newCount": 2,
-  "updatedCount": 0,
+  "newCount": 1,
+  "updatedCount": 2,
   "removedCount": 0,
   "unchangedCount": 0,
-  "durationMs": 36750,
-  "avgDurationMs": 36750,
+  "durationMs": 31319,
+  "avgDurationMs": 31319,
   "durationHistory": [
-    36750
+    31319
   ],
   "newJobs": [
+    {
+      "id": "locarno-film-festival-fffde5263eb5",
+      "slug": "public-affairs-coordinator-locarno-con-possibilita-di-lavoro-parziale-da-remoto-locarno",
+      "company": "Locarno Film Festival",
+      "companyKey": "locarno-film-festival",
+      "companyDomain": "locarnofestival.ch",
+      "title": "Public Affairs Coordinator",
+      "location": "Locarno (con possibilità di lavoro parziale da remoto)",
+      "canton": "TI",
+      "url": "https://www.locarnofestival.ch/it/dam/jcr:8babdf3f-a3ab-4d2c-ba9f-c23344d5f342/lff80_public%20affairs%20coordinator.pdf",
+      "source": "Locarno Film Festival Dedicated Parser",
+      "sourceLang": "it",
+      "crawledAt": "2026-12-23T23:40:16.476Z",
+      "addressLocality": "Locarno",
+      "addressRegion": "TI",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "6600",
+      "streetAddress": "Locarno",
+      "category": "admin",
+      "contract": "other",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Altro",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://www.locarnofestival.ch/it/dam/jcr:8babdf3f-a3ab-4d2c-ba9f-c23344d5f342/lff80_public%20affairs%20coordinator.pdf",
+      "needsRetranslation": true,
+      "salaryMin": 49500,
+      "salaryMax": 75000,
+      "salarySource": "estimated",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-23T23:40:16.476Z",
+      "validThroughSource": "last-observed-window",
+      "firstSeenAt": "2026-12-23T23:40:16.476Z",
+      "_qualityScore": 89,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 20,
+        "translation": 21,
+        "completeness": 23
+      }
+    }
+  ],
+  "updatedJobs": [
     {
       "id": "locarno-film-festival-b44815fefdda",
       "slug": "f-object-object-b-and-events-intern-locarno-locarno-film-festival-ch",
@@ -79,7 +127,7 @@
       "url": "https://www.locarnofestival.ch/it/dam/jcr:9d89be5b-87f6-4c9b-a0b7-24aa33ebb3f2/lff80_f&b%20and%20events%20intern.pdf",
       "source": "Locarno Film Festival Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T15:09:10.963Z",
+      "crawledAt": "2026-12-23T23:40:16.473Z",
       "addressLocality": "Locarno",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -97,19 +145,19 @@
       "postedDate": "",
       "postingDateSource": "unknown",
       "applyUrl": "https://www.locarnofestival.ch/it/dam/jcr:9d89be5b-87f6-4c9b-a0b7-24aa33ebb3f2/lff80_f&b%20and%20events%20intern.pdf",
-      "needsRetranslation": true,
-      "salaryMin": 47658,
-      "salaryMax": 57200,
-      "salarySource": "reported",
-      "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T15:09:10.963Z",
-      "validThroughSource": "last-observed-window",
+      "needsRetranslation": false,
       "firstSeenAt": "2026-12-23T15:09:10.963Z",
-      "_qualityScore": 89,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
+      "salarySource": "estimated",
+      "streetAddressSource": "to-enrich",
+      "validThrough": "2027-03-23T23:40:16.473Z",
+      "validThroughSource": "last-observed-window",
+      "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 20,
-        "translation": 21,
+        "translation": 25,
         "completeness": 23
       }
     },
@@ -125,7 +173,7 @@
       "url": "https://www.locarnofestival.ch/it/dam/jcr:db841b92-c599-458e-8e0a-3b8a1fed7484/lff80_website%20&%20digital%20platforms%20assistant.pdf",
       "source": "Locarno Film Festival Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-23T15:09:10.960Z",
+      "crawledAt": "2026-12-23T23:40:16.470Z",
       "addressLocality": "Locarno",
       "addressRegion": "TI",
       "addressCountry": "CH",
@@ -144,6 +192,7 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://www.locarnofestival.ch/it/dam/jcr:db841b92-c599-458e-8e0a-3b8a1fed7484/lff80_website%20&%20digital%20platforms%20assistant.pdf",
       "needsRetranslation": true,
+      "firstSeenAt": "2026-12-23T15:09:10.960Z",
       "classifierHints": {
         "crossBorder": "unfit"
       },
@@ -151,20 +200,18 @@
       "salaryMax": 75000,
       "salarySource": "estimated",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T15:09:10.960Z",
+      "validThrough": "2027-03-23T23:40:16.470Z",
       "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-23T15:09:10.960Z",
-      "_qualityScore": 87,
+      "_qualityScore": 93,
       "_qualityBreakdown": {
         "cleanliness": 25,
         "richness": 20,
-        "translation": 19,
+        "translation": 25,
         "completeness": 23
       }
     }
   ],
-  "updatedJobs": [],
   "removedJobs": [],
   "unchangedJobs": [],
-  "codeCommit": "c80c889781c0f142c04cec19a86712d5064f0013"
+  "codeCommit": "8d4c7883fac76b83b8f11ec09ce2a1a5a6579ea9"
 }

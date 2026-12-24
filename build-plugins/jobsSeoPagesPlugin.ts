@@ -340,6 +340,12 @@ import {
 } from './shared/jobBoardCommuterContext';
 import { renderLatestPostingKicker, renderLatestPostingTime } from './shared/latestPostingDate';
 import { renderCompanyHubFrontalierContext } from './shared/companyHubFrontalierContext';
+import { publicEmployerHubCopy } from './shared/publicEmployerCopy';
+import { publicEmployerOfJobs } from './shared/publicEmployers';
+import { planPublicAdminCantons } from './shared/publicAdminCantons';
+import { publicAdminCantonLink, publicAdminEmployerLink } from './shared/publicAdminLinks';
+import { PUBLIC_ADMIN_SEGMENT, takesPublicAdminSlug } from './shared/publicAdminPaths';
+import { openListingDeadline } from './shared/publicSectorListings';
 import { companyFollowMountPlaceholder } from './shared/companyFollowMountPlaceholder';
 import { resolveHubCompanyKey } from './shared/companyFollowIdentity';
 import {
@@ -526,7 +532,7 @@ import { EXPIRED_SWEEP_PHASE, ExpiredSweepClock, startTimer, recordEmit, phaseTi
 import {
  employerProfilesFlushed,
  localeJobsSplitFlushed,
- recordEmittedEocTicinoHub,
+ recordEmittedEmployerJobHub,
  resolveJobsSeoPagesFlushed,
  shouldAwaitLocaleJobsSplitFlushed,
 } from './shared/buildSignals';
@@ -540,6 +546,7 @@ import { listJobsSeoAdapterFiles, listJobsSeoExpiredSliceFiles } from './shared/
 import type { EmittedEmployerProfile } from './shared/buildSignals';
 import { MIN_JOBS_FOR_CANTON_PAGE } from './weeklyEmployersData';
 import { EOC_COMPANY_KEY, hasConflictingEocJobIdentity, isAttestedEocJob } from './employerProfilePagesPlugin';
+import { dominant, hasMixedEmployerKeys } from './shared/employerProfileRecords.mjs';
 import { forceGc } from './shared/forceGc';
 import {
   resolveCantonSection as sharedResolveCantonSection,
@@ -1224,6 +1231,7 @@ export function buildReservedHubSlugs(): Set<string> {
   for (const slug of Object.values(HUB_SLUG_BY_LOCALE[locale])) reserved.add(slug);
  }
  for (const slug of SEO_HUB_RESERVED_SLUGS) reserved.add(slug);
+ for (const slug of Object.values(PUBLIC_ADMIN_SEGMENT)) reserved.add(slug);
  return reserved;
 }
 
@@ -3160,7 +3168,7 @@ export function jobsSeoPagesPlugin(rootDir: string, options: JobsSeoPagesPluginO
   }
   if (exclusionReason !== null) continue;
   const normalized = normalizeListingIdentity(rawJob);
-  if (normalized.slug) activeCandidates.push(normalized);
+  if (normalized.slug && !takesPublicAdminSlug(normalized)) activeCandidates.push(normalized);
  }
  let validJobs: NormalizedListingRecord[] = dedupeListingInventoryById(
   activeCandidates.sort(compareActiveJobsByStableOrder),
@@ -6098,6 +6106,21 @@ ${staticAnalyticsHtml}
  return [...set];
  };
 
+ const publicEmployerNow = Date.now();
+ // Which cantons have the «public administration» page: the same decision as
+ // the plugin that writes it. A ledger that cannot answer stops that plugin,
+ // so here it only costs the link.
+ const publicAdminPlan = planPublicAdminCantons(validJobs, {
+  now: publicEmployerNow,
+  isPublished: (paths) => {
+   try {
+    return trafficFilter.isPublished(paths);
+   } catch (err) {
+    console.warn('[jobs-seo-pages] public administration links: publication ledger unreadable', err);
+    return false;
+   }
+  },
+ });
  /**
   * Render a single open-role `<li>` card. Delegates to the SPA-matching
   * shared renderer (`build-plugins/shared/jobCardHtml.ts`) and injects the
@@ -6109,6 +6132,7 @@ ${staticAnalyticsHtml}
  job: any,
  locale: 'it' | 'en' | 'de' | 'fr',
  canonicalHref: string | null = activeCanonicalJobHref(job, locale),
+ withDeadline = false,
  ): string => {
  if (!canonicalHref) return '';
  const jHref = canonicalHref;
@@ -6124,6 +6148,7 @@ ${staticAnalyticsHtml}
  href: jHref,
  locale,
  linkifyLocation: linkifyCityInLocation,
+ applicationDeadline: withDeadline ? openListingDeadline(job, publicEmployerNow) : '',
  });
  return `<li class="s-hjzncp">${cardHtml}</li>`;
  };
@@ -6145,7 +6170,7 @@ ${staticAnalyticsHtml}
  // The wrapping `<ul class="s-0WjlyL">` is a plain block list (not a grid) →
  // no `spanFull` needed; the ad `<li>` is full-width.
  // eslint-disable-next-line @typescript-eslint/no-explicit-any
- const jobCardListBody = (jobs: ReadonlyArray<any>, locale: 'it' | 'en' | 'de' | 'fr'): string => {
+ const jobCardListBody = (jobs: ReadonlyArray<any>, locale: 'it' | 'en' | 'de' | 'fr', withDeadline = false): string => {
  const linkableJobs = jobs
   .map((job) => ({ job, href: activeCanonicalJobHref(job, locale) }))
   .filter((entry): entry is { job: any; href: string } => entry.href !== null);
@@ -6153,7 +6178,7 @@ ${staticAnalyticsHtml}
  return LOGO_FALLBACK_SCRIPT +
  linkableJobs
  .map(({ job, href }, i) => {
- const li = renderJobCardLi(job, locale, href);
+ const li = renderJobCardLi(job, locale, href, withDeadline);
  const ad =
  i + 1 < linkableJobs.length && shouldPlaceInfeedAd(i + 1)
  ? infeedAdListItemHtml()
@@ -6295,6 +6320,8 @@ ${staticAnalyticsHtml}
  // duplicating umbrella content (brand-dedup main-red #1247 / PR #1274).
  if (isBrandAlias(cSlug)) continue;
  const canAttestEocIdentity = cSlug === EOC_COMPANY_KEY && !companyJobs.some(hasConflictingEocJobIdentity);
+ const hubJobsCompanyKey = dominant(companyJobs, 'companyKey');
+ const companyKeyMixed = hasMixedEmployerKeys(companyJobs);
  for (const locale of localeList) {
   const prefix = companyRoutePrefix[locale];
   const section = sectionByLocale[locale];
@@ -6327,10 +6354,18 @@ ${staticAnalyticsHtml}
  const companyPrimaryCanton = [...new Set(companyJobs.map((j: any) => String(j.canton || DEFAULT_CANTON)).filter(Boolean))][0] || DEFAULT_CANTON;
  const companyDisplayCanton = getCantonDisplayLabel(companyPrimaryCanton, locale);
  const copy = getCompanyCopy(companyPrimaryCanton)[locale];
+ const publicEmployer = publicEmployerOfJobs(companyJobs);
+ const publicCopy = publicEmployer && publicEmployerHubCopy(publicEmployer, {
+ locale,
+ hubCanton: 'TI',
+ cantonDisplay: getCantonDisplayLabel('TI', locale),
+ jobs: companyJobs,
+ now: publicEmployerNow,
+ });
  // Tentative defaults — overridden below if a curated brand is registered.
  // F3a: title + description come from the shared CTR-optimized helpers so
  // the live job count is baked into both.
- let title = buildEmployerHubTitle({
+ let title = publicCopy?.headline ?? buildEmployerHubTitle({
  locale,
  companyDisplay: companyName,
  count: companyJobs.length,
@@ -6338,7 +6373,7 @@ ${staticAnalyticsHtml}
  // This hub lists Ticino jobs only (`companyMap` is filtered on 'TI').
  region: cantonPlacePhrase(getCantonDisplayLabel('TI', locale), locale),
  });
- let description = copy.description(companyName, companyJobs.length);
+ let description = publicCopy?.description ?? copy.description(companyName, companyJobs.length);
 
  const alternates = localeList.map((l) => {
  const lSlug = `${companyRoutePrefix[l]}-${cSlug}`;
@@ -6360,7 +6395,7 @@ ${staticAnalyticsHtml}
   const href = activeCanonicalJobHref(job, locale);
   return href !== null && jobSitemapLocOwner.get(href) === job;
  }) ? EOC_TICINO_JOBS_COPY[locale] : undefined;
- const jobListHtml = jobCardListBody(listedCompanyJobs, locale);
+ const jobListHtml = jobCardListBody(listedCompanyJobs, locale, !!publicEmployer);
 
  const breadcrumbLd = inlineScriptJson({
  '@context': 'https://schema.org',
@@ -6368,7 +6403,7 @@ ${staticAnalyticsHtml}
  itemListElement: [
  { '@type': 'ListItem', position: 1, name: homeLabel[locale], item: `${BASE_URL}${locale === 'it' ? '/' : `/${locale}/`}` },
  { '@type': 'ListItem', position: 2, name: copy.sectionName, item: `${BASE_URL}${withSlash(`${localePrefix[locale]}/${sectionSlug}`.replace(/\/+/g, '/'))}` },
- { '@type': 'ListItem', position: 3, name: companyName, item: canonicalUrl },
+ { '@type': 'ListItem', position: 3, name: publicCopy?.name ?? companyName, item: canonicalUrl },
  ],
  });
 
@@ -6625,7 +6660,7 @@ ${staticAnalyticsHtml}
  });
  const companyBodyHtml = `<div class="s-it71Rt">
  <nav class="s-ZVaIKh"><a class="s-uHD3iY" href="${withSlash(`${localePrefix[locale]}/${sectionSlug}`.replace(/\/+/g, '/'))}">&larr; ${esc(copy.allJobsLink)}</a></nav>
-${curatedBodyHtml ? curatedBodyHtml + '\n' : `<h1>${esc(eocJobsCopy?.heading ?? copy.heading(companyName))}</h1>\n<p>${esc(description)}</p>\n${companyProfileHtml}\n`}${curatedBodyHtml ? '' : (() => {
+${curatedBodyHtml ? curatedBodyHtml + '\n' : `<h1>${esc(eocJobsCopy?.heading ?? publicCopy?.headline ?? copy.heading(companyName))}</h1>\n<p>${esc(description)}</p>\n${companyProfileHtml}\n`}${curatedBodyHtml ? '' : (() => {
  // Collect location info from company jobs
  const companyLocations = [...new Set(companyJobs.map((j: any) => String(j.location || '')).filter(Boolean))];
  const companySectors = [...new Set(companyJobs.map((j: any) => String(j.category || j.sector || '')).filter(Boolean))];
@@ -6825,7 +6860,17 @@ ${companyFollowHtml}
  _md(np.dirname(flatFile));
  _qwFlat(flatFile, companyHtml);
  }
- if (eocJobsCopy && !isStubCompany) recordEmittedEocTicinoHub({ locale, path: canonicalPath });
+ if (!isStubCompany) {
+ recordEmittedEmployerJobHub({
+ locale,
+ canton: 'TI',
+ slug: cSlug,
+ path: canonicalPath,
+ companyKey: hubJobsCompanyKey,
+ ...(companyKeyMixed ? { companyKeyMixed: true } : {}),
+ ...(eocJobsCopy ? { attestedEocIdentity: true } : {}),
+ });
+ }
  // Redirect pages for raw slugs that differ from canonical (e.g. lidl-svizzera → lidl).
  // These are non-canonical alternate URLs that exist only so older inbound links
  // and crawler discoveries don't 404. We serve the SAME full canonical HTML at
@@ -9971,9 +10016,9 @@ ${staticAnalyticsHtml}
  for (const locale of localeList) {
  if (!shouldEmitLocale(locale) || !isIndexableLocalePage(locale, allIndexablePageLocales)) continue; // locale-shard render-skip (BUILD_LOCALE) — Fase 1b
  const sJobs = isAggregate ? sJobsByLocale?.get(locale) ?? [] : ownCantonSectorJobs(canton, sector, locale);
- const similar = !isAggregate && !sJobs.length
+ const similar = !isAggregate && sJobs.length < JOB_INTENT_MIN_INDEXABLE_JOBS
    ? findSimilarSectorJobs(canton, sector, (candidate, key) => ownCantonSectorJobs(candidate, key, locale)
-       .filter((job) => activeCanonicalJobHref(job, locale) !== null))
+       .filter((job) => activeCanonicalJobHref(job, locale) !== null), sJobs)
    : undefined;
  const sortSectorJobs = (jobs: typeof validJobs) => sortNewestJobs(jobs);
  const cappedJobs = sortSectorJobs(sJobs).slice(0, SECTOR_JOB_LIST_CAP);
@@ -10117,7 +10162,7 @@ ${staticAnalyticsHtml}
        locale,
      ))
    : '';
- const sectorListingsHtml = listHtml ? '<ul class="s-0WjlyL">' + listHtml + '</ul>' : similarHtml;
+ const sectorListingsHtml = (listHtml ? '<ul class="s-0WjlyL">' + listHtml + '</ul>' : '') + similarHtml;
  // Content-first hero: emoji eyebrow + lively colored stat grid + primary CTA,
  // propagated from the TI sector hubs (PR #1118). The H1/headline keyword stays
  // clean (emoji is aria-hidden, only in the eyebrow). Secondary tiles drop out
@@ -10449,7 +10494,15 @@ ${staticAnalyticsHtml}
  const canonicalPath = withSlash(`${localePrefix[locale]}/${sectionSlug}/${fullSlug}`.replace(/\/+/g, '/'));
  const canonicalUrl = `${BASE_URL}${canonicalPath}`;
  const cDisplay = cantonDisplayLocalComp(canton, locale);
- const pageTitle = buildEmployerHubTitle({
+ const publicEmployer = publicEmployerOfJobs(companyJobs);
+ const publicCopy = publicEmployer && publicEmployerHubCopy(publicEmployer, {
+ locale,
+ hubCanton: canton,
+ cantonDisplay: cDisplay,
+ jobs: companyJobs,
+ now: publicEmployerNow,
+ });
+ const pageTitle = publicCopy?.headline ?? buildEmployerHubTitle({
  locale,
  companyDisplay: companyName,
  location: cDisplay,
@@ -10457,14 +10510,14 @@ ${staticAnalyticsHtml}
  count: companyJobs.length,
  year: new Date().getFullYear(),
  });
- const pageDesc = locale === 'it' ? `${companyJobs.length} offerte di lavoro presso ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Annunci aggiornati quotidianamente.`
+ const pageDesc = publicCopy?.description ?? (locale === 'it' ? `${companyJobs.length} offerte di lavoro presso ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Annunci aggiornati quotidianamente.`
  : locale === 'en' ? `${companyJobs.length} job openings at ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Listings updated daily.`
  : locale === 'de' ? `${companyJobs.length} Stellenangebote bei ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Täglich aktualisiert.`
- : `${companyJobs.length} offres d'emploi chez ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Annonces mises à jour quotidiennement.`;
- const pageHeading = locale === 'it' ? `Offerte di lavoro presso ${companyName} ${cantonAtPhrase(cDisplay, locale)}`
+ : `${companyJobs.length} offres d'emploi chez ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Annonces mises à jour quotidiennement.`);
+ const pageHeading = publicCopy?.headline ?? (locale === 'it' ? `Offerte di lavoro presso ${companyName} ${cantonAtPhrase(cDisplay, locale)}`
  : locale === 'en' ? `Job openings at ${companyName} ${cantonAtPhrase(cDisplay, locale)}`
  : locale === 'de' ? `Stellenangebote bei ${companyName} ${cantonAtPhrase(cDisplay, locale)}`
- : `Offres d'emploi chez ${companyName} ${cantonAtPhrase(cDisplay, locale)}`;
+ : `Offres d'emploi chez ${companyName} ${cantonAtPhrase(cDisplay, locale)}`);
  const sectionRootUrl = `${BASE_URL}${withSlash(`${localePrefix[locale]}/${sectionSlug}`.replace(/\/+/g, '/'))}`;
  const itemListItems = mapCantonJobsToListItems(companyJobs, locale);
  const itemListLd = inlineScriptJson({
@@ -10478,7 +10531,7 @@ ${staticAnalyticsHtml}
  : locale === 'en' ? `View all jobs ${cantonAtPhrase(cDisplay, locale)}`
  : locale === 'de' ? `Alle Stellen ${cantonAtPhrase(cDisplay, locale)} ansehen`
  : `Voir toutes les offres ${cantonAtPhrase(cDisplay, locale)}`;
- const bodyHtml = `${COMPANY_CANTON_NOINDEX_BRIDGE_MARKER}<h1>${esc(pageHeading)}</h1>\n<p>${esc(pageDesc)}</p>\n<ul class="s-0WjlyL">${jobCardListBody(companyJobs, locale)}</ul>\n<p><a href="${sectionRootUrl}">${esc(allJobsLabel)}</a></p>`;
+ const bodyHtml = `${COMPANY_CANTON_NOINDEX_BRIDGE_MARKER}<h1>${esc(pageHeading)}</h1>\n<p>${esc(pageDesc)}</p>\n<ul class="s-0WjlyL">${jobCardListBody(companyJobs, locale, !!publicEmployer)}</ul>\n<p><a href="${sectionRootUrl}">${esc(allJobsLabel)}</a></p>${publicAdminEmployerLink(publicAdminPlan, locale, canton, fullSlug.slice(companyRoutePrefix[locale].length + 1))}`;
  const html = buildSeoPageHtml({
  locale,
  title: pageTitle,
@@ -10539,6 +10592,10 @@ ${staticAnalyticsHtml}
  // Keep the live total in the intro, but use one shared payload boundary for
  // cards and ItemList so structured data describes every visible card.
  const cappedJobs = sortedJobs.slice(0, COMPANY_JOB_PAYLOAD_CAP);
+ const hubJobsCompanyKey = dominant(companyJobs, 'companyKey');
+ const companyKeyMixed = hasMixedEmployerKeys(companyJobs);
+ const attestedEocIdentity = cSlug === EOC_COMPANY_KEY
+  && cappedJobs.some(isAttestedEocJob) && !companyJobs.some(hasConflictingEocJobIdentity);
  for (const locale of localeList) {
  if (!isIndexableLocalePage(locale, companyCantonPageLocales) || !shouldEmitLocale(locale)) continue; // locale-shard render-skip (BUILD_LOCALE) — Fase 1b
  const __tCompanyCanton = startTimer();
@@ -10549,7 +10606,15 @@ ${staticAnalyticsHtml}
  const canonicalUrl = `${BASE_URL}${canonicalPath}`;
  const cDisplay = cantonDisplayLocalComp(canton, locale);
  const year = new Date().getFullYear();
- const pageTitle = buildEmployerHubTitle({
+ const publicEmployer = publicEmployerOfJobs(companyJobs);
+ const publicCopy = publicEmployer && publicEmployerHubCopy(publicEmployer, {
+ locale,
+ hubCanton: canton,
+ cantonDisplay: cDisplay,
+ jobs: companyJobs,
+ now: publicEmployerNow,
+ });
+ const pageTitle = publicCopy?.headline ?? buildEmployerHubTitle({
  locale,
  companyDisplay: companyName,
  location: cDisplay,
@@ -10557,14 +10622,14 @@ ${staticAnalyticsHtml}
  count: companyJobs.length,
  year,
  });
- const pageDesc = locale === 'it' ? `${companyJobs.length} offerte di lavoro presso ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Annunci aggiornati quotidianamente. Candidati come frontaliere o residente.`
+ const pageDesc = publicCopy?.description ?? (locale === 'it' ? `${companyJobs.length} offerte di lavoro presso ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Annunci aggiornati quotidianamente. Candidati come frontaliere o residente.`
  : locale === 'en' ? `${companyJobs.length} job openings at ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Updated daily. Apply as cross-border worker or resident.`
  : locale === 'de' ? `${companyJobs.length} Stellenangebote bei ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Täglich aktualisiert. Bewerben Sie sich als Grenzgänger oder Einwohner.`
- : `${companyJobs.length} offres d'emploi chez ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Mises à jour quotidiennement. Candidatez comme frontalier ou résident.`;
- const pageHeading = locale === 'it' ? `Offerte di lavoro presso ${companyName} ${cantonAtPhrase(cDisplay, locale)}`
+ : `${companyJobs.length} offres d'emploi chez ${companyName} ${cantonAtPhrase(cDisplay, locale)}. Mises à jour quotidiennement. Candidatez comme frontalier ou résident.`);
+ const pageHeading = publicCopy?.headline ?? (locale === 'it' ? `Offerte di lavoro presso ${companyName} ${cantonAtPhrase(cDisplay, locale)}`
  : locale === 'en' ? `Job openings at ${companyName} ${cantonAtPhrase(cDisplay, locale)}`
  : locale === 'de' ? `Stellenangebote bei ${companyName} ${cantonAtPhrase(cDisplay, locale)}`
- : `Offres d'emploi chez ${companyName} ${cantonAtPhrase(cDisplay, locale)}`;
+ : `Offres d'emploi chez ${companyName} ${cantonAtPhrase(cDisplay, locale)}`);
  const altPairs = localeList.map((al) => {
  const alSection = sharedResolveCantonSection(al, canton);
  const alPrefix = companyRoutePrefix[al];
@@ -10585,7 +10650,7 @@ ${staticAnalyticsHtml}
  itemListElement: [
  { '@type': 'ListItem', position: 1, name: homeLabel[locale], item: `${BASE_URL}${locale === 'it' ? '/' : `/${locale}/`}` },
  { '@type': 'ListItem', position: 2, name: sectionLabel, item: sectionRootUrl },
- { '@type': 'ListItem', position: 3, name: pageHeading, item: canonicalUrl },
+ { '@type': 'ListItem', position: 3, name: publicCopy?.name ?? pageHeading, item: canonicalUrl },
  ],
  });
  const collectionLd = inlineScriptJson({
@@ -10639,7 +10704,7 @@ ${staticAnalyticsHtml}
  ...(companyHubLogo ? { logo: companyHubLogo } : {}),
  };
  const organizationLd = inlineScriptJson(orgLdObj);
- const listHtml = jobCardListBody(cappedJobs, locale);
+ const listHtml = jobCardListBody(cappedJobs, locale, !!publicEmployer);
  const marketSection = (() => {
  if (locale === 'it') return `<section class="s-7uP4UM"><h2>Lavorare presso ${esc(companyName)} ${esc(cantonPlacePhrase(cDisplay, 'it'))}</h2><p>${esc(companyName)} è una delle aziende che assumono ${esc(cantonPlacePhrase(cDisplay, 'it'))}. Per i lavoratori frontalieri con Permesso G, la Svizzera applica l'imposta alla fonte sul reddito lordo. Usa il nostro <a href="/">simulatore fiscale gratuito</a> per calcolare il tuo stipendio netto.</p></section>`;
  if (locale === 'en') return `<section class="s-7uP4UM"><h2>Working at ${esc(companyName)} in ${esc(cDisplay)}</h2><p>${esc(companyName)} is among the hiring companies in ${esc(cDisplay)}. For cross-border workers with a G Permit, Switzerland applies withholding tax on gross income. Use our <a href="/en/">free tax simulator</a> to calculate your net salary.</p></section>`;
@@ -10676,10 +10741,10 @@ ${staticAnalyticsHtml}
  companyCityCompanyHubIntro(locale, companyName),
  );
  const homeHref = locale === 'it' ? '/' : `/${locale}/`;
- const openingsHeading = locale === 'it' ? `Offerte aperte presso ${companyName}`
+ const openingsHeading = publicCopy?.openingsHeading ?? (locale === 'it' ? `Offerte aperte presso ${companyName}`
  : locale === 'en' ? `Open roles at ${companyName}`
  : locale === 'de' ? `Offene Stellen bei ${companyName}`
- : `Postes ouverts chez ${companyName}`;
+ : `Postes ouverts chez ${companyName}`);
  const openingsLede = locale === 'it' ? 'Apri un annuncio per leggere requisiti, sede, contratto e candidatura ufficiale.'
  : locale === 'en' ? 'Open a listing for requirements, location, contract details and the official application link.'
  : locale === 'de' ? 'Öffnen Sie eine Anzeige für Anforderungen, Arbeitsort, Vertrag und den offiziellen Bewerbungslink.'
@@ -10688,9 +10753,9 @@ ${staticAnalyticsHtml}
  const locationsLabel = locale === 'it' ? 'località' : locale === 'en' ? 'locations' : locale === 'de' ? 'Standorte' : 'localités';
  const refreshedLabel = locale === 'it' ? 'Aggiornate ogni giorno' : locale === 'en' ? 'Updated daily' : locale === 'de' ? 'Täglich aktualisiert' : 'Mises à jour quotidiennes';
  const heroCtaLabel = locale === 'it' ? 'Vedi le offerte' : locale === 'en' ? 'View open roles' : locale === 'de' ? 'Offene Stellen ansehen' : 'Voir les postes ouverts';
- const breadcrumbHtml = `<nav class="company-hub-breadcrumb" aria-label="breadcrumb"><a href="${homeHref}">${escHtml(homeLabel[locale])}</a><span aria-hidden="true">/</span><a href="${sectionRootUrl}">${escHtml(sectionLabel)}</a><span aria-hidden="true">/</span><span aria-current="page">${escHtml(companyName)}</span></nav>`;
+ const breadcrumbHtml = `<nav class="company-hub-breadcrumb" aria-label="breadcrumb"><a href="${homeHref}">${escHtml(homeLabel[locale])}</a><span aria-hidden="true">/</span><a href="${sectionRootUrl}">${escHtml(sectionLabel)}</a><span aria-hidden="true">/</span><span aria-current="page">${escHtml(publicCopy?.name ?? companyName)}</span></nav>`;
  const heroHtml = `<header class="company-hub-hero" aria-labelledby="company-hub-title"><div class="company-hub-hero-grid"><div class="company-hub-identity">${companyHubLogoHtml(companyName, companyHubLogoKey, cappedJobs)}<div class="company-hub-identity-copy"><h1 id="company-hub-title" class="company-hub-title">${esc(pageHeading)}</h1><p class="company-hub-lede">${esc(pageDesc)}</p><div class="company-hub-facts" role="list"><span class="company-hub-fact" role="listitem"><strong>${companyJobs.length}</strong> ${esc(activeLabel)}</span><span class="company-hub-fact" role="listitem"><strong>${companyLocations.length}</strong> ${esc(locationsLabel)} · ${esc(cDisplay)}</span><span class="company-hub-fact company-hub-fact-muted" role="listitem">${esc(refreshedLabel)}</span></div></div></div><div class="company-hub-hero-actions"><a class="company-hub-primary-action" href="#company-openings">${esc(heroCtaLabel)}</a>${companyFollowHtml}</div></div></header>`;
- const openingsHtml = `<section id="company-openings" class="company-hub-openings" aria-labelledby="company-openings-title"><div class="company-hub-openings-head"><div><h2 id="company-openings-title" class="company-hub-openings-title">${esc(openingsHeading)}</h2><p class="company-hub-openings-lede">${esc(openingsLede)}</p></div><span class="company-hub-results" aria-label="${escHtml(`${companyJobs.length} ${activeLabel}`)}">${companyJobs.length}</span></div><ul class="s-0WjlyL">${listHtml}</ul><p class="company-hub-more"><a class="company-hub-secondary-action" href="${sectionRootUrl}">${esc(openAllLabel)}</a></p></section>`;
+ const openingsHtml = `<section id="company-openings" class="company-hub-openings" aria-labelledby="company-openings-title"><div class="company-hub-openings-head"><div><h2 id="company-openings-title" class="company-hub-openings-title">${esc(openingsHeading)}</h2><p class="company-hub-openings-lede">${esc(openingsLede)}</p></div><span class="company-hub-results" aria-label="${escHtml(`${companyJobs.length} ${activeLabel}`)}">${companyJobs.length}</span></div><ul class="s-0WjlyL">${listHtml}</ul><p class="company-hub-more"><a class="company-hub-secondary-action" href="${sectionRootUrl}">${esc(openAllLabel)}</a></p>${publicAdminEmployerLink(publicAdminPlan, locale, canton, cSlug)}</section>`;
  const bodyHtml = `${breadcrumbHtml}\n${heroHtml}\n${openingsHtml}\n${companyLocationsHtml}\n${salaryBlockHtml}\n${alsoHiringHtml}\n${faqHtml}\n${marketSection}\n${wrapHubSeoContext(locale as 'it' | 'en' | 'de' | 'fr', renderJobBoardCommuterContext({ locale, location: cDisplay, omitCommute: true, cantonDisplay: cDisplay, cantonSlot: 'company-landing', cantonEntityName: companyName }))}`;
  // Use buildSeoPageHtml (NOT buildSimplePage) so the page emits
  // `<main class="seo-static-content">` OUTSIDE `<div id="root">` +
@@ -10720,6 +10785,15 @@ ${staticAnalyticsHtml}
  _qw(np.join(outDir, 'index.html'), html);
  const flatPath = canonicalPath.replace(/\/+$/, '');
  if (flatPath) { const flatFile = np.join(distDir, flatPath.slice(1) + '.html'); _md(np.dirname(flatFile)); _qwFlat(flatFile, html); }
+ recordEmittedEmployerJobHub({
+ locale,
+ canton,
+ slug: cSlug,
+ path: canonicalPath,
+ companyKey: hubJobsCompanyKey,
+ ...(companyKeyMixed ? { companyKeyMixed: true } : {}),
+ ...(attestedEocIdentity ? { attestedEocIdentity: true } : {}),
+ });
  companyCantonPagesCount++;
  recordEmit('company-canton-hub', __tCompanyCanton);
  await flushHubPageWritesIfNeeded();
@@ -10947,7 +11021,7 @@ ${staticAnalyticsHtml}
  ...(companyCityLogo ? { logo: companyCityLogo } : {}),
  };
  const organizationLd = inlineScriptJson(orgLdObj);
- const listHtml = jobCardListBody(cappedJobs, locale);
+ const listHtml = jobCardListBody(cappedJobs, locale, publicEmployerOfJobs(ccJobs) !== null);
  const intro = (() => {
  if (locale === 'it') return `<p>Sono attualmente disponibili <strong>${ccJobs.length} offerte di lavoro</strong> presso ${esc(companyName)} a ${esc(cityDisplay)} (Canton ${esc(cDisplay)}). Le offerte sono aggiornate quotidianamente dal nostro crawler automatico.</p>`;
  if (locale === 'en') return `<p>There are currently <strong>${ccJobs.length} job openings</strong> at ${esc(companyName)} in ${esc(cityDisplay)} (Canton of ${esc(cDisplay)}). Listings are refreshed daily by our automated crawler.</p>`;
@@ -12971,6 +13045,7 @@ ${staticAnalyticsHtml}
        // Every canton hub links the 72-hour recency hub (same anchor text and
        // href as the Ticino hub block, one definition in recencyHubLink).
        `<a class="s-_B_R2g" data-recency-hub-link href="${recencyHubPath(entry.locale)}">${esc(RECENCY_HUB_LINK_LABEL[entry.locale])}</a>` +
+       publicAdminCantonLink(publicAdminPlan, entry.locale, entry.key, 's-_B_R2g') +
        `</nav>`;
      // P6 — aggregator landing (`/cerca-lavoro-svizzera/`) lists every
      // canton section so the link graph fans out from one root URL.

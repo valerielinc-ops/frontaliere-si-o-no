@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "rows": [
+    {
+      "id": "be-232006",
+      "sourceKey": "BE",
+      "sourceRecordId": "232006",
+      "canton": "Berna",
+      "platePrefix": "BE",
+      "plateNumber": "301003",
+      "normalizedPlate": "BE301003",
+      "listingType": "auction",
+      "vehicleType": "car",
+      "auctionStatus": "closed",
+      "currentBidChf": 390,
+      "bidCount": 1,
+      "endsAt": "2026-12-23T20:00:00.000Z",
+      "closedAt": "2026-12-23T20:00:00.000Z",
+      "officialAuctionUrl": "https://auktion-be.ch/de/",
+      "officialDetailUrl": "https://auktion-be.ch/de/auction/232006",
+      "sourceFetchedAt": "2026-12-23T19:16:32.523Z",
+      "lastVerifiedAt": "2026-12-23T19:16:32.523Z",
+      "firstSeenAt": "2026-12-17T13:06:34.579Z",
+      "lastSeenAt": "2026-12-23T19:16:32.523Z",
+      "dataConfidence": "partial",
+      "rawSnapshotHash": "97c31e7e96f8"
+    }
+  ]
+}

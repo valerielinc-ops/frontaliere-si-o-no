@@ -1,7 +1,7 @@
 {
   "crawlerKey": "hpjob-ch",
-  "assembledAt": "2026-12-22T11:37:03.205Z",
-  "runId": "179793003629965500",
+  "assembledAt": "2026-12-23T22:02:00.062Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "hpjob-ch-ffb42b803bd0",
@@ -34,7 +34,7 @@
       "url": "https://hpjob.ch/jobs/maschineneinrichter-profilieranlage-im-tagesbetrieb-oberriet-sg-47d9f",
       "source": "HP Job GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:36:59.853Z",
+      "crawledAt": "2026-12-23T22:01:57.245Z",
       "addressLocality": "Oberriet SG",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -90,7 +90,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T11:36:59.853Z",
+      "validThrough": "2027-03-18T22:01:57.245Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -124,7 +124,7 @@
       "url": "https://hpjob.ch/jobs/maschinenfuehrer-inliner-fuer-wellkartonverpackungen-weinfelden-e2b94",
       "source": "HP Job GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:36:59.852Z",
+      "crawledAt": "2026-12-23T22:01:57.244Z",
       "addressLocality": "Weinfelden",
       "addressRegion": "TG",
       "addressCountry": "CH",
@@ -181,7 +181,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T11:36:59.852Z",
+      "validThrough": "2027-03-18T22:01:57.244Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -215,7 +215,7 @@
       "url": "https://hpjob.ch/jobs/werkzeugschaerfer-holzindustrie-gossau-sg-b4cd5",
       "source": "HP Job GmbH Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T11:36:59.850Z",
+      "crawledAt": "2026-12-23T22:01:57.242Z",
       "addressLocality": "Gossau SG",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -271,7 +271,7 @@
         }
       },
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T11:36:59.850Z",
+      "validThrough": "2027-03-18T22:01:57.242Z",
       "validThroughSource": "last-observed-window"
     }
   ]

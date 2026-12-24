@@ -1,7 +1,7 @@
 {
   "crawlerKey": "bucherer",
-  "assembledAt": "2026-12-22T22:10:32.379Z",
-  "runId": "179797323929966220",
+  "assembledAt": "2026-12-23T21:05:42.468Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "bucherer-16478c9c28ca",
@@ -34,7 +34,7 @@
       "url": "https://jobs.dayforcehcm.com/fr-FR/bucherer/CANDIDATEPORTAL/jobs/855",
       "source": "Bucherer Dedicated Parser (Dayforce CandidatePortal)",
       "sourceLang": "fr",
-      "crawledAt": "2026-12-22T22:10:16.803Z",
+      "crawledAt": "2026-12-23T21:05:38.388Z",
       "addressLocality": "Genève",
       "addressRegion": "GE",
       "streetAddress": "Rue du Rhône 45",
@@ -70,21 +70,21 @@
         ]
       },
       "firstSeenAt": "2026-09-26T13:58:00.355Z",
-      "salaryMin": 60500,
-      "salaryMax": 91500,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 60500,
-          "maxValue": 91500,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:10:16.803Z",
+      "validThrough": "2027-01-22T21:05:38.388Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://jobs.dayforcehcm.com/de-DE/bucherer/CANDIDATEPORTAL/jobs/1112",
       "source": "Bucherer Dedicated Parser (Dayforce CandidatePortal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:10:16.802Z",
+      "crawledAt": "2026-12-23T21:05:38.387Z",
       "addressLocality": "Basel",
       "addressRegion": "BS",
       "streetAddress": "Freie Str. 51",
@@ -154,7 +154,88 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-21T22:10:16.802Z",
+      "validThrough": "2027-01-22T21:05:38.387Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "bucherer-4bbbbda71b1c",
+      "slug": "client-consulente-80-m-w-d-st-gallen-bucherer-st-gallen",
+      "slugByLocale": {
+        "it": "client-consulente-80-m-w-d-st-gallen-bucherer-st-gallen",
+        "en": "client-advisor-80-m-w-d-st-gallen-bucherer-st-gallen",
+        "de": "client-advisor-80-m-w-d-st-gallen-bucherer-st-gallen",
+        "fr": "client-conseiller-80-m-w-d-st-gallen-bucherer-st-gallen"
+      },
+      "company": "Bucherer",
+      "companyKey": "bucherer",
+      "companyDomain": "bucherer.com",
+      "title": "Client Advisor 80 % (m/w/d) - St. Gallen",
+      "titleByLocale": {
+        "it": "Client Consulente 80 % (m/w/d) | St. Gallen",
+        "en": "Client Advisor 80% (m/f/d) | St. Gallen",
+        "de": "Client Advisor 80 % (m/w/d) - St. Gallen",
+        "fr": "Client Conseiller 80 % (m/w/d) | St. Gallen"
+      },
+      "description": "Ihre Rolle bei uns\n\n• Sie gestalten ein unvergessliches Einkaufserlebnis und entwickeln aktiv Kundenbeziehungen\n• Sie wirken mit Begeisterung als Brand Ambassador und positionieren unsere exklusiven Produkte mittels Ihrer versierten Fach- sowie Storytelling-Kompetenzen\n• Sie fördern eine inspirierende, innovative und moderne Kaufumgebung\n• Sie beraten und unterstützen Ihre Teamkollegen/-innen aktiv\n• Sie sind verantwortlich für tadellos präsentierende Verkaufsflächen, Schaufenster, Vitrinen und deren Dekoration\n• Sie verantworten das Erreichen der definierten Umsatzziele\n• Sie übernehmen administrative Arbeiten im Zusammenhang mit dem Verkauf sowie die Pflege des internen CRM-Systems\n• Sie unterstützen bei spezifischen Projekten und tragen zur erfolgreichen Umsetzung von Kundenevents bei\n\nDas bringen Sie mit\n\n• Ausbildung im Detailhandel, mit Schwerpunkt auf Uhren- und Schmuckbranche oder Goldschmied/in EFZ\n• Erfolgreiche Teilnahme an branchenspezifischen Weiterbildungen\n• Erfahrung im Luxussegment des Detailhandels sowie fundierte Fachkenntnisse im Uhrenbereich\n• Verhandlungssichere Deutsch- und Englischkenntnisse in Wort und Schrift (Deutsch als Muttersprache, mindestens C1 in Englisch)\n• IT-Affinität und Kenntnisse im Umgang mit relevanten Technologien\n• Offene und kundenorientierte Persönlichkeit mit ausgeprägter Dienstleistungsorientierung\n• Stilsicherheit, professionelles Erscheinungsbild sowie zuvorkommende Umgangsformen\n• Sie sind ein Teamplayer und verfügen über ausgeprägte interkulturelle Kompetenzen",
+      "descriptionByLocale": {
+        "it": "Il tuo ruolo con noi\n\n• Si crea un'esperienza di shopping indimenticabile e si sviluppa attivamente relazioni con i clienti\n• Potrai agire con entusiasmo come ambasciatore di marca e posizionare i nostri prodotti esclusivi con le tue competenze specialistiche e storytelling esperti\n• Promuovano un ambiente di acquisto stimolante, innovativo e moderno\n• Si consiglia e supporta attivamente i vostri compagni di squadra\n• Sei responsabile della presentazione impeccabile di aree di vendita, vetrine, vetrine e loro decorazione\n• Sei responsabile del raggiungimento degli obiettivi di vendita definiti\n• Si occupa di lavori amministrativi in relazione alla vendita e alla manutenzione del sistema CRM interno\n• Sosteni progetti specifici e contribuisci alla riuscita realizzazione degli eventi dei clienti\n\nQuesto è ciò che portano con loro.\n\n• Formazione nel commercio al dettaglio, con un focus sull'industria orologiera e gioielli o orafo / in EFZ\n• Partecipazione di successo alla formazione specifica del settore\n• Esperienza nel segmento di lusso del commercio al dettaglio e competenza approfondita nel settore orologiero\n• Conoscenza negoziabile del tedesco e dell'inglese in parole e scrittura (tedesco come lingua madre, almeno C1 in inglese)\n• L'affinità e la conoscenza IT nel trattare le tecnologie pertinenti\n• Personalità aperta e orientata al cliente con un forte orientamento al servizio\n• Sicurezza stilistica, aspetto professionale e maniere cortesi\n• Sei un giocatore di squadra e hai forti competenze interculturali",
+        "en": "Your role with us\n\n• You create an unforgettable shopping experience and actively develop customer relationships\n• You will enthusiastically act as a brand ambassador and position our exclusive products with your experienced specialist and storytelling skills\n• They promote an inspiring, innovative and modern buying environment\n• You actively advise and support your teammates\n• You are responsible for impeccably presenting sales areas, shop windows, display cases and their decoration\n• You are responsible for achieving the defined sales targets\n• You take over administrative work in connection with the sale and the maintenance of the internal CRM system\n• You support specific projects and contribute to the successful implementation of customer events\n\nThis is what they bring with them.\n\n• Training in the retail trade, with a focus on the watch and jewelry industry or goldsmith/in EFZ\n• Successful participation in industry-specific training\n• Experience in the luxury segment of the retail trade as well as in-depth expertise in the watch sector\n• Negotiable knowledge of German and English in words and writing (German as mother tongue, at least C1 in English)\n• IT affinity and knowledge in dealing with relevant technologies\n• Open and customer-oriented personality with a strong service orientation\n• Stylistic security, professional appearance and courteous manners\n• You are a team player and have strong intercultural skills",
+        "de": "Ihre Rolle bei uns\n\n• Sie gestalten ein unvergessliches Einkaufserlebnis und entwickeln aktiv Kundenbeziehungen\n• Sie wirken mit Begeisterung als Brand Ambassador und positionieren unsere exklusiven Produkte mittels Ihrer versierten Fach- sowie Storytelling-Kompetenzen\n• Sie fördern eine inspirierende, innovative und moderne Kaufumgebung\n• Sie beraten und unterstützen Ihre Teamkollegen/-innen aktiv\n• Sie sind verantwortlich für tadellos präsentierende Verkaufsflächen, Schaufenster, Vitrinen und deren Dekoration\n• Sie verantworten das Erreichen der definierten Umsatzziele\n• Sie übernehmen administrative Arbeiten im Zusammenhang mit dem Verkauf sowie die Pflege des internen CRM-Systems\n• Sie unterstützen bei spezifischen Projekten und tragen zur erfolgreichen Umsetzung von Kundenevents bei\n\nDas bringen Sie mit\n\n• Ausbildung im Detailhandel, mit Schwerpunkt auf Uhren- und Schmuckbranche oder Goldschmied/in EFZ\n• Erfolgreiche Teilnahme an branchenspezifischen Weiterbildungen\n• Erfahrung im Luxussegment des Detailhandels sowie fundierte Fachkenntnisse im Uhrenbereich\n• Verhandlungssichere Deutsch- und Englischkenntnisse in Wort und Schrift (Deutsch als Muttersprache, mindestens C1 in Englisch)\n• IT-Affinität und Kenntnisse im Umgang mit relevanten Technologien\n• Offene und kundenorientierte Persönlichkeit mit ausgeprägter Dienstleistungsorientierung\n• Stilsicherheit, professionelles Erscheinungsbild sowie zuvorkommende Umgangsformen\n• Sie sind ein Teamplayer und verfügen über ausgeprägte interkulturelle Kompetenzen",
+        "fr": "Votre rôle avec nous\n\n• Vous créez une expérience shopping inoubliable et développez activement des relations client\n• Vous agirez avec enthousiasme comme ambassadrice de la marque et positionnerez nos produits exclusifs avec vos compétences de spécialiste expérimenté et de narration\n• Ils favorisent un environnement d'achat inspirant, innovant et moderne\n• Vous conseillez et soutenez activement vos coéquipiers\n• Vous êtes responsable de la présentation impeccable des surfaces de vente, des vitrines, des vitrines et de leur décoration\n• Vous êtes responsable d'atteindre les objectifs de vente définis\n• Vous prenez en charge les travaux administratifs en rapport avec la vente et la maintenance du système CRM interne\n• Vous soutenez des projets spécifiques et contribuez à la mise en œuvre réussie des événements clients\n\nC'est ce qu'ils apportent avec eux.\n\n• Formation dans le commerce de détail, en mettant l'accent sur l'industrie horlogère et joaillerie ou orfèvre/dans EFZ\n• Participation réussie à une formation spécifique à l'industrie\n• Expérience dans le secteur du luxe du commerce de détail et expertise approfondie dans le secteur de l'horlogerie\n• Connaissance négociable de l'allemand et de l'anglais en mots et en écriture (allemand langue maternelle, au moins C1 en anglais)\n• affinité et connaissances en matière de TI dans le traitement des technologies pertinentes\n• Personnalité ouverte et orientée client avec une forte orientation service\n• Sécurité stylistique, apparence professionnelle et manières courtoises\n• Vous êtes un joueur d'équipe et avez de solides compétences interculturelles"
+      },
+      "location": "St. Gallen",
+      "canton": "SG",
+      "url": "https://jobs.dayforcehcm.com/de-DE/bucherer/CANDIDATEPORTAL/jobs/1259",
+      "source": "Bucherer Dedicated Parser (Dayforce CandidatePortal)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-23T21:05:38.386Z",
+      "addressLocality": "St. Gallen",
+      "addressRegion": "SG",
+      "streetAddress": "Multergasse 15",
+      "postalCode": "9000",
+      "addressCountry": "CH",
+      "country": "CH",
+      "category": "sales",
+      "contract": "full-time",
+      "employmentType": "OTHER",
+      "experienceLevel": "mid",
+      "sector": "Lusso / Orologeria e Gioielleria",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "2026-12-03T23:00:00+00:00",
+      "postedDate": "2026-12-03T23:00:00+00:00",
+      "postingDateSource": "reported",
+      "applyUrl": "https://jobs.dayforcehcm.com/de-DE/bucherer/CANDIDATEPORTAL/jobs/1259",
+      "jobReqId": 227,
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "client-advisor-80-m-w-d-st-gallen-bucherer-st-gallen"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "client-advisor-80-m-w-d-st-gallen-bucherer-st-gallen"
+        ],
+        "fr": [
+          "client-advisor-80-m-w-d-st-gallen-bucherer-st-gallen"
+        ]
+      },
+      "firstSeenAt": "2026-12-04T21:22:55.911Z",
+      "salaryMin": 54800,
+      "salaryMax": 84000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 54800,
+          "maxValue": 84000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-04T21:05:38.386Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -188,7 +269,7 @@
       "url": "https://jobs.dayforcehcm.com/de-DE/bucherer/CANDIDATEPORTAL/jobs/1256",
       "source": "Bucherer Dedicated Parser (Dayforce CandidatePortal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:10:16.801Z",
+      "crawledAt": "2026-12-23T21:05:38.386Z",
       "addressLocality": "Luzern",
       "addressRegion": "LU",
       "streetAddress": "Langensandstrasse 27",
@@ -266,88 +347,85 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T22:10:16.801Z",
+      "validThrough": "2027-03-03T21:05:38.386Z",
       "validThroughSource": "last-observed-window"
     },
     {
-      "id": "bucherer-4bbbbda71b1c",
-      "slug": "client-consulente-80-m-w-d-st-gallen-bucherer-st-gallen",
+      "id": "bucherer-4a72d72e9d67",
+      "slug": "esperto-di-servizi-per-orologi-100-m-f-d-zurigo-bucherer-zurich",
       "slugByLocale": {
-        "it": "client-consulente-80-m-w-d-st-gallen-bucherer-st-gallen",
-        "en": "client-advisor-80-m-w-d-st-gallen-bucherer-st-gallen",
-        "de": "client-advisor-80-m-w-d-st-gallen-bucherer-st-gallen",
-        "fr": "client-conseiller-80-m-w-d-st-gallen-bucherer-st-gallen"
+        "it": "esperto-di-servizi-per-orologi-100-m-f-d-zurigo-bucherer-zurich",
+        "en": "watch-services-expert-100-m-w-d-zurich-bucherer-zurich",
+        "de": "watch-services-expert-100-m-w-d-zurich-bucherer-zurich",
+        "fr": "watch-services-expert-100-m-w-d-zurich-bucherer-zurich"
       },
       "company": "Bucherer",
       "companyKey": "bucherer",
       "companyDomain": "bucherer.com",
-      "title": "Client Advisor 80 % (m/w/d) - St. Gallen",
+      "title": "Watch Services Expert 100 % (m/w/d) - Zürich",
       "titleByLocale": {
-        "it": "Client Consulente 80 % (m/w/d) | St. Gallen",
-        "en": "Client Advisor 80% (m/f/d) | St. Gallen",
-        "de": "Client Advisor 80 % (m/w/d) - St. Gallen",
-        "fr": "Client Conseiller 80 % (m/w/d) | St. Gallen"
+        "it": "Esperto di servizi per orologi 100 % (m/f/d) - Zurigo",
+        "en": "Watch Services Expert 100% (m/f/d) – Zurich",
+        "de": "Watch Services Expert 100 % (m/w/d) - Zürich",
+        "fr": "Expert en services horlogers 100 % (h/f/d) - Zurich"
       },
-      "description": "Ihre Rolle bei uns\n\n• Sie gestalten ein unvergessliches Einkaufserlebnis und entwickeln aktiv Kundenbeziehungen\n• Sie wirken mit Begeisterung als Brand Ambassador und positionieren unsere exklusiven Produkte mittels Ihrer versierten Fach- sowie Storytelling-Kompetenzen\n• Sie fördern eine inspirierende, innovative und moderne Kaufumgebung\n• Sie beraten und unterstützen Ihre Teamkollegen/-innen aktiv\n• Sie sind verantwortlich für tadellos präsentierende Verkaufsflächen, Schaufenster, Vitrinen und deren Dekoration\n• Sie verantworten das Erreichen der definierten Umsatzziele\n• Sie übernehmen administrative Arbeiten im Zusammenhang mit dem Verkauf sowie die Pflege des internen CRM-Systems\n• Sie unterstützen bei spezifischen Projekten und tragen zur erfolgreichen Umsetzung von Kundenevents bei\n\nDas bringen Sie mit\n\n• Ausbildung im Detailhandel, mit Schwerpunkt auf Uhren- und Schmuckbranche oder Goldschmied/in EFZ\n• Erfolgreiche Teilnahme an branchenspezifischen Weiterbildungen\n• Erfahrung im Luxussegment des Detailhandels sowie fundierte Fachkenntnisse im Uhrenbereich\n• Verhandlungssichere Deutsch- und Englischkenntnisse in Wort und Schrift (Deutsch als Muttersprache, mindestens C1 in Englisch)\n• IT-Affinität und Kenntnisse im Umgang mit relevanten Technologien\n• Offene und kundenorientierte Persönlichkeit mit ausgeprägter Dienstleistungsorientierung\n• Stilsicherheit, professionelles Erscheinungsbild sowie zuvorkommende Umgangsformen\n• Sie sind ein Teamplayer und verfügen über ausgeprägte interkulturelle Kompetenzen",
+      "description": "Ihre Rolle bei uns\n\n• Sie betreuen unsere anspruchsvolle lokale und internationale Kundschaft im Uhrenservice und bieten einen persönlichen Service auf höchstem Niveau\n• Sie führen einfache Wartungsarbeiten, Kontrollen und Einstellungen an hochwertigen Uhren durch\n• Sie wechseln Batterien und passen Uhrenarmbänder fachgerecht an\n• Sie erfassen und bearbeiten Service- und Reparaturaufträge in unserem internen System und stellen eine vollständige Dokumentation sicher\n• Sie koordinieren die administrative und logistische Abwicklung der Aufträge und verfolgen laufende Reparaturen nach\n• Sie organisieren den Versand und die Annahme von Uhren\n• Sie bestellen die benötigten Materialien und das Zubehör\n• Sie arbeiten eng mit dem Verkaufsteam zusammen und sorgen für einen reibungslosen Informationsfluss\n\nDas bringen Sie mit\n\n• Abgeschlossene Ausbildung als Uhrmacher/in EFZ oder Uhrenarbeiter/in EBA\n• Idealerweise mehrere Jahre Erfahrung im Uhrenservice oder in einer vergleichbaren Funktion\n• Fundierte Fachkenntnisse und Freude an praktischen Arbeiten\n• Ausgeprägte Service- und Kundenorientierung sowie Freude am persönlichen Kontakt mit unserer Kundschaft\n• Präzise, zuverlässige und selbstständige Arbeitsweise\n• Hohes Qualitätsbewusstsein und ein gutes Auge fürs Detail\n• IT-Affinität und sicherer Umgang mit digitalen Systemen\n• Sehr gute Deutschkenntnisse sowie gute Englischkenntnisse, weitere Sprachen sind von Vorteil\n• Hohes Verantwortungsbewusstsein, Teamgeist und Flexibilität\n• Professionelles Erscheinungsbild und zuvorkommende Umgangsformen",
       "descriptionByLocale": {
-        "it": "Il tuo ruolo con noi\n\n• Si crea un'esperienza di shopping indimenticabile e si sviluppa attivamente relazioni con i clienti\n• Potrai agire con entusiasmo come ambasciatore di marca e posizionare i nostri prodotti esclusivi con le tue competenze specialistiche e storytelling esperti\n• Promuovano un ambiente di acquisto stimolante, innovativo e moderno\n• Si consiglia e supporta attivamente i vostri compagni di squadra\n• Sei responsabile della presentazione impeccabile di aree di vendita, vetrine, vetrine e loro decorazione\n• Sei responsabile del raggiungimento degli obiettivi di vendita definiti\n• Si occupa di lavori amministrativi in relazione alla vendita e alla manutenzione del sistema CRM interno\n• Sosteni progetti specifici e contribuisci alla riuscita realizzazione degli eventi dei clienti\n\nQuesto è ciò che portano con loro.\n\n• Formazione nel commercio al dettaglio, con un focus sull'industria orologiera e gioielli o orafo / in EFZ\n• Partecipazione di successo alla formazione specifica del settore\n• Esperienza nel segmento di lusso del commercio al dettaglio e competenza approfondita nel settore orologiero\n• Conoscenza negoziabile del tedesco e dell'inglese in parole e scrittura (tedesco come lingua madre, almeno C1 in inglese)\n• L'affinità e la conoscenza IT nel trattare le tecnologie pertinenti\n• Personalità aperta e orientata al cliente con un forte orientamento al servizio\n• Sicurezza stilistica, aspetto professionale e maniere cortesi\n• Sei un giocatore di squadra e hai forti competenze interculturali",
-        "en": "Your role with us\n\n• You create an unforgettable shopping experience and actively develop customer relationships\n• You will enthusiastically act as a brand ambassador and position our exclusive products with your experienced specialist and storytelling skills\n• They promote an inspiring, innovative and modern buying environment\n• You actively advise and support your teammates\n• You are responsible for impeccably presenting sales areas, shop windows, display cases and their decoration\n• You are responsible for achieving the defined sales targets\n• You take over administrative work in connection with the sale and the maintenance of the internal CRM system\n• You support specific projects and contribute to the successful implementation of customer events\n\nThis is what they bring with them.\n\n• Training in the retail trade, with a focus on the watch and jewelry industry or goldsmith/in EFZ\n• Successful participation in industry-specific training\n• Experience in the luxury segment of the retail trade as well as in-depth expertise in the watch sector\n• Negotiable knowledge of German and English in words and writing (German as mother tongue, at least C1 in English)\n• IT affinity and knowledge in dealing with relevant technologies\n• Open and customer-oriented personality with a strong service orientation\n• Stylistic security, professional appearance and courteous manners\n• You are a team player and have strong intercultural skills",
-        "de": "Ihre Rolle bei uns\n\n• Sie gestalten ein unvergessliches Einkaufserlebnis und entwickeln aktiv Kundenbeziehungen\n• Sie wirken mit Begeisterung als Brand Ambassador und positionieren unsere exklusiven Produkte mittels Ihrer versierten Fach- sowie Storytelling-Kompetenzen\n• Sie fördern eine inspirierende, innovative und moderne Kaufumgebung\n• Sie beraten und unterstützen Ihre Teamkollegen/-innen aktiv\n• Sie sind verantwortlich für tadellos präsentierende Verkaufsflächen, Schaufenster, Vitrinen und deren Dekoration\n• Sie verantworten das Erreichen der definierten Umsatzziele\n• Sie übernehmen administrative Arbeiten im Zusammenhang mit dem Verkauf sowie die Pflege des internen CRM-Systems\n• Sie unterstützen bei spezifischen Projekten und tragen zur erfolgreichen Umsetzung von Kundenevents bei\n\nDas bringen Sie mit\n\n• Ausbildung im Detailhandel, mit Schwerpunkt auf Uhren- und Schmuckbranche oder Goldschmied/in EFZ\n• Erfolgreiche Teilnahme an branchenspezifischen Weiterbildungen\n• Erfahrung im Luxussegment des Detailhandels sowie fundierte Fachkenntnisse im Uhrenbereich\n• Verhandlungssichere Deutsch- und Englischkenntnisse in Wort und Schrift (Deutsch als Muttersprache, mindestens C1 in Englisch)\n• IT-Affinität und Kenntnisse im Umgang mit relevanten Technologien\n• Offene und kundenorientierte Persönlichkeit mit ausgeprägter Dienstleistungsorientierung\n• Stilsicherheit, professionelles Erscheinungsbild sowie zuvorkommende Umgangsformen\n• Sie sind ein Teamplayer und verfügen über ausgeprägte interkulturelle Kompetenzen",
-        "fr": "Votre rôle avec nous\n\n• Vous créez une expérience shopping inoubliable et développez activement des relations client\n• Vous agirez avec enthousiasme comme ambassadrice de la marque et positionnerez nos produits exclusifs avec vos compétences de spécialiste expérimenté et de narration\n• Ils favorisent un environnement d'achat inspirant, innovant et moderne\n• Vous conseillez et soutenez activement vos coéquipiers\n• Vous êtes responsable de la présentation impeccable des surfaces de vente, des vitrines, des vitrines et de leur décoration\n• Vous êtes responsable d'atteindre les objectifs de vente définis\n• Vous prenez en charge les travaux administratifs en rapport avec la vente et la maintenance du système CRM interne\n• Vous soutenez des projets spécifiques et contribuez à la mise en œuvre réussie des événements clients\n\nC'est ce qu'ils apportent avec eux.\n\n• Formation dans le commerce de détail, en mettant l'accent sur l'industrie horlogère et joaillerie ou orfèvre/dans EFZ\n• Participation réussie à une formation spécifique à l'industrie\n• Expérience dans le secteur du luxe du commerce de détail et expertise approfondie dans le secteur de l'horlogerie\n• Connaissance négociable de l'allemand et de l'anglais en mots et en écriture (allemand langue maternelle, au moins C1 en anglais)\n• affinité et connaissances en matière de TI dans le traitement des technologies pertinentes\n• Personnalité ouverte et orientée client avec une forte orientation service\n• Sécurité stylistique, apparence professionnelle et manières courtoises\n• Vous êtes un joueur d'équipe et avez de solides compétences interculturelles"
+        "it": "Il tuo ruolo con noi\n\n• Sostengono i nostri esigenti clienti locali e internazionali nel servizio di vigilanza e offrono un servizio personale al più alto livello\n• Eseguono semplici manutenzione, controlli e impostazioni su orologi di alta qualità\n• Cambiano le batterie e regolano le cinghie dell'orologio professionalmente\n• Registrare e elaborare gli ordini di servizio e riparazione nel nostro sistema interno e garantire la documentazione completa\n• Coordinano il trattamento amministrativo e logistico degli ordini e tracciano le riparazioni in corso\n• Organizzano la spedizione e l'accettazione degli orologi\n• Si ordinano i materiali e gli accessori richiesti\n• Lavorano a stretto contatto con il team di vendita e garantiscono un flusso regolare di informazioni\n\nQuesto è ciò che portano con loro.\n\n• Allenamento completo come orologiaio/EFZ o watch worker/EBA\n• Idealmente, diversi anni di esperienza nel servizio di orologi o in una funzione paragonabile\n• Esperienza sonora e godimento del lavoro pratico\n• Servizio pronunciato e orientamento al cliente e il piacere nel contatto personale con i nostri clienti\n• Metodi di lavoro precisi, affidabili e indipendenti\n• Sensibilizzazione di alta qualità e un buon occhio per i dettagli\n• affinità IT e gestione sicura dei sistemi digitali\n• Conoscenza molto buona del tedesco e buona conoscenza dell'inglese, altre lingue sono vantaggiose\n• Alto senso di responsabilità, spirito di squadra e flessibilità\n• Aspetto professionale e maniere cortesi",
+        "en": "Your role with us\n\n• They support our demanding local and international customers in watch service and offer a personal service at the highest level\n• They perform simple maintenance, controls and settings on high-quality watches\n• They change batteries and adjust watch straps professionally\n• You record and process service and repair orders in our internal system and ensure complete documentation\n• They coordinate the administrative and logistical processing of orders and track ongoing repairs\n• They organize the shipping and acceptance of watches\n• You order the required materials and accessories\n• They work closely with the sales team and ensure a smooth flow of information\n\nThis is what they bring with them.\n\n• Completed training as watchmaker/EFZ or watch worker/EBA\n• Ideally, several years of experience in watch service or in a comparable function\n• Sound expertise and enjoyment of practical work\n• Pronounced service and customer orientation as well as pleasure in personal contact with our customers\n• Precise, reliable and independent working methods\n• High quality awareness and a good eye for detail\n• IT affinity and secure handling of digital systems\n• Very good knowledge of German as well as good knowledge of English, other languages are advantageous\n• High sense of responsibility, team spirit and flexibility\n• Professional appearance and courteous manners",
+        "de": "Ihre Rolle bei uns\n\n• Sie betreuen unsere anspruchsvolle lokale und internationale Kundschaft im Uhrenservice und bieten einen persönlichen Service auf höchstem Niveau\n• Sie führen einfache Wartungsarbeiten, Kontrollen und Einstellungen an hochwertigen Uhren durch\n• Sie wechseln Batterien und passen Uhrenarmbänder fachgerecht an\n• Sie erfassen und bearbeiten Service- und Reparaturaufträge in unserem internen System und stellen eine vollständige Dokumentation sicher\n• Sie koordinieren die administrative und logistische Abwicklung der Aufträge und verfolgen laufende Reparaturen nach\n• Sie organisieren den Versand und die Annahme von Uhren\n• Sie bestellen die benötigten Materialien und das Zubehör\n• Sie arbeiten eng mit dem Verkaufsteam zusammen und sorgen für einen reibungslosen Informationsfluss\n\nDas bringen Sie mit\n\n• Abgeschlossene Ausbildung als Uhrmacher/in EFZ oder Uhrenarbeiter/in EBA\n• Idealerweise mehrere Jahre Erfahrung im Uhrenservice oder in einer vergleichbaren Funktion\n• Fundierte Fachkenntnisse und Freude an praktischen Arbeiten\n• Ausgeprägte Service- und Kundenorientierung sowie Freude am persönlichen Kontakt mit unserer Kundschaft\n• Präzise, zuverlässige und selbstständige Arbeitsweise\n• Hohes Qualitätsbewusstsein und ein gutes Auge fürs Detail\n• IT-Affinität und sicherer Umgang mit digitalen Systemen\n• Sehr gute Deutschkenntnisse sowie gute Englischkenntnisse, weitere Sprachen sind von Vorteil\n• Hohes Verantwortungsbewusstsein, Teamgeist und Flexibilität\n• Professionelles Erscheinungsbild und zuvorkommende Umgangsformen",
+        "fr": "Votre rôle avec nous\n\n• Ils soutiennent nos clients locaux et internationaux exigeants en service de montre et offrent un service personnel au plus haut niveau\n• Ils effectuent un entretien simple, des contrôles et des réglages sur des montres de haute qualité\n• Ils changent les batteries et ajuster les bracelets de montre professionnellement\n• Vous enregistrez et traitez les commandes de service et de réparation dans notre système interne et assurez la documentation complète\n• Ils coordonnent le traitement administratif et logistique des commandes et suivent les réparations en cours\n• Ils organisent l'expédition et l'acceptation des montres\n• Vous commandez les matériaux et accessoires requis\n• Ils travaillent en étroite collaboration avec l'équipe commerciale et assurent un flux d'informations en douceur\n\nC'est ce qu'ils apportent avec eux.\n\n• Formation complète en horlogerie/EFZ ou en horlogerie/EBA\n• Idéalement, plusieurs années d'expérience dans le service horloger ou dans une fonction comparable\n• Compétences solides et jouissance des travaux pratiques\n• Service annoncé et orientation client ainsi que plaisir dans le contact personnel avec nos clients\n• Méthodes de travail précises, fiables et indépendantes\n• Sensibilisation de haute qualité et un bon œil pour le détail\n• affinité informatique et gestion sécurisée des systèmes numériques\n• Très bonne connaissance de l'allemand ainsi que bonne connaissance de l'anglais, d'autres langues sont avantageuses\n• Haut sens des responsabilités, esprit d'équipe et flexibilité\n• Comparution professionnelle et manières courtoises"
       },
-      "location": "St. Gallen",
-      "canton": "SG",
-      "url": "https://jobs.dayforcehcm.com/de-DE/bucherer/CANDIDATEPORTAL/jobs/1259",
+      "location": "Zürich",
+      "canton": "ZH",
+      "url": "https://jobs.dayforcehcm.com/de-DE/bucherer/CANDIDATEPORTAL/jobs/1272",
       "source": "Bucherer Dedicated Parser (Dayforce CandidatePortal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:10:16.799Z",
-      "addressLocality": "St. Gallen",
-      "addressRegion": "SG",
-      "streetAddress": "Multergasse 15",
-      "postalCode": "9000",
+      "crawledAt": "2026-12-23T21:05:38.384Z",
+      "addressLocality": "Zürich",
+      "addressRegion": "ZH",
+      "streetAddress": "Bahnhofstrasse",
+      "postalCode": "8001",
       "addressCountry": "CH",
       "country": "CH",
-      "category": "sales",
+      "category": "Altro",
       "contract": "full-time",
       "employmentType": "OTHER",
       "experienceLevel": "mid",
       "sector": "Lusso / Orologeria e Gioielleria",
       "currency": "CHF",
       "featured": false,
-      "datePosted": "2026-12-03T23:00:00+00:00",
-      "postedDate": "2026-12-03T23:00:00+00:00",
+      "datePosted": "2026-12-14T23:00:00+00:00",
+      "postedDate": "2026-12-14T23:00:00+00:00",
       "postingDateSource": "reported",
-      "applyUrl": "https://jobs.dayforcehcm.com/de-DE/bucherer/CANDIDATEPORTAL/jobs/1259",
-      "jobReqId": 227,
+      "applyUrl": "https://jobs.dayforcehcm.com/de-DE/bucherer/CANDIDATEPORTAL/jobs/1272",
+      "jobReqId": 231,
       "requirements": [],
       "requirementsByLocale": {},
       "previousSlugs": [
-        "client-advisor-80-m-w-d-st-gallen-bucherer-st-gallen"
+        "watch-services-expert-100-m-w-d-zurich-bucherer-zurich"
       ],
       "previousSlugsByLocale": {
         "it": [
-          "client-advisor-80-m-w-d-st-gallen-bucherer-st-gallen"
-        ],
-        "fr": [
-          "client-advisor-80-m-w-d-st-gallen-bucherer-st-gallen"
+          "watch-services-expert-100-m-w-d-zurich-bucherer-zurich"
         ]
       },
-      "firstSeenAt": "2026-12-04T21:22:55.911Z",
-      "salaryMin": 54800,
-      "salaryMax": 84000,
+      "firstSeenAt": "2026-12-17T23:09:23.610Z",
+      "salaryMin": 73500,
+      "salaryMax": 111500,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 54800,
-          "maxValue": 84000,
+          "minValue": 73500,
+          "maxValue": 111500,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T22:10:16.799Z",
+      "validThrough": "2027-03-15T21:05:38.384Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -381,7 +459,7 @@
       "url": "https://jobs.dayforcehcm.com/de-DE/bucherer/CANDIDATEPORTAL/jobs/625",
       "source": "Bucherer Dedicated Parser (Dayforce CandidatePortal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:10:16.794Z",
+      "crawledAt": "2026-12-23T21:05:38.384Z",
       "addressLocality": "San Maurizio",
       "addressRegion": "GR",
       "streetAddress": "Via Maistra 17",
@@ -462,85 +540,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T22:10:16.794Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "bucherer-4a72d72e9d67",
-      "slug": "esperto-di-servizi-per-orologi-100-m-f-d-zurigo-bucherer-zurich",
-      "slugByLocale": {
-        "it": "esperto-di-servizi-per-orologi-100-m-f-d-zurigo-bucherer-zurich",
-        "en": "watch-services-expert-100-m-w-d-zurich-bucherer-zurich",
-        "de": "watch-services-expert-100-m-w-d-zurich-bucherer-zurich",
-        "fr": "watch-services-expert-100-m-w-d-zurich-bucherer-zurich"
-      },
-      "company": "Bucherer",
-      "companyKey": "bucherer",
-      "companyDomain": "bucherer.com",
-      "title": "Watch Services Expert 100 % (m/w/d) - Zürich",
-      "titleByLocale": {
-        "it": "Esperto di servizi per orologi 100 % (m/f/d) - Zurigo",
-        "en": "Watch Services Expert 100% (m/f/d) – Zurich",
-        "de": "Watch Services Expert 100 % (m/w/d) - Zürich",
-        "fr": "Expert en services horlogers 100 % (h/f/d) - Zurich"
-      },
-      "description": "Ihre Rolle bei uns\n\n• Sie betreuen unsere anspruchsvolle lokale und internationale Kundschaft im Uhrenservice und bieten einen persönlichen Service auf höchstem Niveau\n• Sie führen einfache Wartungsarbeiten, Kontrollen und Einstellungen an hochwertigen Uhren durch\n• Sie wechseln Batterien und passen Uhrenarmbänder fachgerecht an\n• Sie erfassen und bearbeiten Service- und Reparaturaufträge in unserem internen System und stellen eine vollständige Dokumentation sicher\n• Sie koordinieren die administrative und logistische Abwicklung der Aufträge und verfolgen laufende Reparaturen nach\n• Sie organisieren den Versand und die Annahme von Uhren\n• Sie bestellen die benötigten Materialien und das Zubehör\n• Sie arbeiten eng mit dem Verkaufsteam zusammen und sorgen für einen reibungslosen Informationsfluss\n\nDas bringen Sie mit\n\n• Abgeschlossene Ausbildung als Uhrmacher/in EFZ oder Uhrenarbeiter/in EBA\n• Idealerweise mehrere Jahre Erfahrung im Uhrenservice oder in einer vergleichbaren Funktion\n• Fundierte Fachkenntnisse und Freude an praktischen Arbeiten\n• Ausgeprägte Service- und Kundenorientierung sowie Freude am persönlichen Kontakt mit unserer Kundschaft\n• Präzise, zuverlässige und selbstständige Arbeitsweise\n• Hohes Qualitätsbewusstsein und ein gutes Auge fürs Detail\n• IT-Affinität und sicherer Umgang mit digitalen Systemen\n• Sehr gute Deutschkenntnisse sowie gute Englischkenntnisse, weitere Sprachen sind von Vorteil\n• Hohes Verantwortungsbewusstsein, Teamgeist und Flexibilität\n• Professionelles Erscheinungsbild und zuvorkommende Umgangsformen",
-      "descriptionByLocale": {
-        "it": "Il tuo ruolo con noi\n\n• Sostengono i nostri esigenti clienti locali e internazionali nel servizio di vigilanza e offrono un servizio personale al più alto livello\n• Eseguono semplici manutenzione, controlli e impostazioni su orologi di alta qualità\n• Cambiano le batterie e regolano le cinghie dell'orologio professionalmente\n• Registrare e elaborare gli ordini di servizio e riparazione nel nostro sistema interno e garantire la documentazione completa\n• Coordinano il trattamento amministrativo e logistico degli ordini e tracciano le riparazioni in corso\n• Organizzano la spedizione e l'accettazione degli orologi\n• Si ordinano i materiali e gli accessori richiesti\n• Lavorano a stretto contatto con il team di vendita e garantiscono un flusso regolare di informazioni\n\nQuesto è ciò che portano con loro.\n\n• Allenamento completo come orologiaio/EFZ o watch worker/EBA\n• Idealmente, diversi anni di esperienza nel servizio di orologi o in una funzione paragonabile\n• Esperienza sonora e godimento del lavoro pratico\n• Servizio pronunciato e orientamento al cliente e il piacere nel contatto personale con i nostri clienti\n• Metodi di lavoro precisi, affidabili e indipendenti\n• Sensibilizzazione di alta qualità e un buon occhio per i dettagli\n• affinità IT e gestione sicura dei sistemi digitali\n• Conoscenza molto buona del tedesco e buona conoscenza dell'inglese, altre lingue sono vantaggiose\n• Alto senso di responsabilità, spirito di squadra e flessibilità\n• Aspetto professionale e maniere cortesi",
-        "en": "Your role with us\n\n• They support our demanding local and international customers in watch service and offer a personal service at the highest level\n• They perform simple maintenance, controls and settings on high-quality watches\n• They change batteries and adjust watch straps professionally\n• You record and process service and repair orders in our internal system and ensure complete documentation\n• They coordinate the administrative and logistical processing of orders and track ongoing repairs\n• They organize the shipping and acceptance of watches\n• You order the required materials and accessories\n• They work closely with the sales team and ensure a smooth flow of information\n\nThis is what they bring with them.\n\n• Completed training as watchmaker/EFZ or watch worker/EBA\n• Ideally, several years of experience in watch service or in a comparable function\n• Sound expertise and enjoyment of practical work\n• Pronounced service and customer orientation as well as pleasure in personal contact with our customers\n• Precise, reliable and independent working methods\n• High quality awareness and a good eye for detail\n• IT affinity and secure handling of digital systems\n• Very good knowledge of German as well as good knowledge of English, other languages are advantageous\n• High sense of responsibility, team spirit and flexibility\n• Professional appearance and courteous manners",
-        "de": "Ihre Rolle bei uns\n\n• Sie betreuen unsere anspruchsvolle lokale und internationale Kundschaft im Uhrenservice und bieten einen persönlichen Service auf höchstem Niveau\n• Sie führen einfache Wartungsarbeiten, Kontrollen und Einstellungen an hochwertigen Uhren durch\n• Sie wechseln Batterien und passen Uhrenarmbänder fachgerecht an\n• Sie erfassen und bearbeiten Service- und Reparaturaufträge in unserem internen System und stellen eine vollständige Dokumentation sicher\n• Sie koordinieren die administrative und logistische Abwicklung der Aufträge und verfolgen laufende Reparaturen nach\n• Sie organisieren den Versand und die Annahme von Uhren\n• Sie bestellen die benötigten Materialien und das Zubehör\n• Sie arbeiten eng mit dem Verkaufsteam zusammen und sorgen für einen reibungslosen Informationsfluss\n\nDas bringen Sie mit\n\n• Abgeschlossene Ausbildung als Uhrmacher/in EFZ oder Uhrenarbeiter/in EBA\n• Idealerweise mehrere Jahre Erfahrung im Uhrenservice oder in einer vergleichbaren Funktion\n• Fundierte Fachkenntnisse und Freude an praktischen Arbeiten\n• Ausgeprägte Service- und Kundenorientierung sowie Freude am persönlichen Kontakt mit unserer Kundschaft\n• Präzise, zuverlässige und selbstständige Arbeitsweise\n• Hohes Qualitätsbewusstsein und ein gutes Auge fürs Detail\n• IT-Affinität und sicherer Umgang mit digitalen Systemen\n• Sehr gute Deutschkenntnisse sowie gute Englischkenntnisse, weitere Sprachen sind von Vorteil\n• Hohes Verantwortungsbewusstsein, Teamgeist und Flexibilität\n• Professionelles Erscheinungsbild und zuvorkommende Umgangsformen",
-        "fr": "Votre rôle avec nous\n\n• Ils soutiennent nos clients locaux et internationaux exigeants en service de montre et offrent un service personnel au plus haut niveau\n• Ils effectuent un entretien simple, des contrôles et des réglages sur des montres de haute qualité\n• Ils changent les batteries et ajuster les bracelets de montre professionnellement\n• Vous enregistrez et traitez les commandes de service et de réparation dans notre système interne et assurez la documentation complète\n• Ils coordonnent le traitement administratif et logistique des commandes et suivent les réparations en cours\n• Ils organisent l'expédition et l'acceptation des montres\n• Vous commandez les matériaux et accessoires requis\n• Ils travaillent en étroite collaboration avec l'équipe commerciale et assurent un flux d'informations en douceur\n\nC'est ce qu'ils apportent avec eux.\n\n• Formation complète en horlogerie/EFZ ou en horlogerie/EBA\n• Idéalement, plusieurs années d'expérience dans le service horloger ou dans une fonction comparable\n• Compétences solides et jouissance des travaux pratiques\n• Service annoncé et orientation client ainsi que plaisir dans le contact personnel avec nos clients\n• Méthodes de travail précises, fiables et indépendantes\n• Sensibilisation de haute qualité et un bon œil pour le détail\n• affinité informatique et gestion sécurisée des systèmes numériques\n• Très bonne connaissance de l'allemand ainsi que bonne connaissance de l'anglais, d'autres langues sont avantageuses\n• Haut sens des responsabilités, esprit d'équipe et flexibilité\n• Comparution professionnelle et manières courtoises"
-      },
-      "location": "Zürich",
-      "canton": "ZH",
-      "url": "https://jobs.dayforcehcm.com/de-DE/bucherer/CANDIDATEPORTAL/jobs/1272",
-      "source": "Bucherer Dedicated Parser (Dayforce CandidatePortal)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:10:16.790Z",
-      "addressLocality": "Zürich",
-      "addressRegion": "ZH",
-      "streetAddress": "Bahnhofstrasse",
-      "postalCode": "8001",
-      "addressCountry": "CH",
-      "country": "CH",
-      "category": "Altro",
-      "contract": "full-time",
-      "employmentType": "OTHER",
-      "experienceLevel": "mid",
-      "sector": "Lusso / Orologeria e Gioielleria",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "2026-12-14T23:00:00+00:00",
-      "postedDate": "2026-12-14T23:00:00+00:00",
-      "postingDateSource": "reported",
-      "applyUrl": "https://jobs.dayforcehcm.com/de-DE/bucherer/CANDIDATEPORTAL/jobs/1272",
-      "jobReqId": 231,
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "watch-services-expert-100-m-w-d-zurich-bucherer-zurich"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "watch-services-expert-100-m-w-d-zurich-bucherer-zurich"
-        ]
-      },
-      "firstSeenAt": "2026-12-17T23:09:23.610Z",
-      "salaryMin": 73500,
-      "salaryMax": 111500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 73500,
-          "maxValue": 111500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T22:10:16.790Z",
+      "validThrough": "2027-03-04T21:05:38.384Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -574,7 +574,7 @@
       "url": "https://jobs.dayforcehcm.com/de-DE/bucherer/CANDIDATEPORTAL/jobs/1275",
       "source": "Bucherer Dedicated Parser (Dayforce CandidatePortal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:10:16.788Z",
+      "crawledAt": "2026-12-23T21:05:38.383Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "streetAddress": "Marktgasse 2",
@@ -630,7 +630,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-16T22:10:16.788Z",
+      "validThrough": "2027-03-16T21:05:38.383Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -664,7 +664,7 @@
       "url": "https://jobs.dayforcehcm.com/de-DE/bucherer/CANDIDATEPORTAL/jobs/1291",
       "source": "Bucherer Dedicated Parser (Dayforce CandidatePortal)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-22T22:10:16.781Z",
+      "crawledAt": "2026-12-23T21:05:38.382Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "streetAddress": "Marktgasse 2",
@@ -697,21 +697,21 @@
         ]
       },
       "firstSeenAt": "2026-12-19T02:09:42.193Z",
-      "salaryMin": 61000,
-      "salaryMax": 93500,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 61000,
-          "maxValue": 93500,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T22:10:16.781Z",
+      "validThrough": "2027-03-18T21:05:38.382Z",
       "validThroughSource": "last-observed-window"
     }
   ]

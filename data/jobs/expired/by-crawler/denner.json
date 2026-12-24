@@ -568,19 +568,23 @@
         "technicien-ne-d-exploitation-aclens-denner-sa-aclens",
         "technicien-ne-d-exploitation-aclens-denner-sa-aclens-3k6zx9",
         "obiettivi-tecnici-operativi-denner-sa-aclens",
-        "technicien-ne-d-exploitation-aclens-denner"
+        "technicien-ne-d-exploitation-aclens-denner",
+        "technicien-ne-d-exploitation-aclens-denner-aclens"
       ],
       "en": [
         "technicien-ne-d-exploitation-aclens-denner-sa-aclens-3k6zx9",
-        "operating-technician-aclens-denner-sa-aclens"
+        "operating-technician-aclens-denner-sa-aclens",
+        "technicien-ne-d-exploitation-aclens-denner-aclens"
       ],
       "de": [
         "technicien-ne-d-exploitation-aclens-denner-sa-aclens-3k6zx9",
         "betriebstechniker-aclens-denner-sa-aclens",
-        "techniker-fur-die-aklensoperationen-denner-aclens"
+        "techniker-fur-die-aklensoperationen-denner-aclens",
+        "technicien-ne-d-exploitation-aclens-denner-aclens"
       ],
       "fr": [
-        "technicien-ne-d-exploitation-aclens-denner-sa-aclens-3k6zx9"
+        "technicien-ne-d-exploitation-aclens-denner-sa-aclens-3k6zx9",
+        "technicien-ne-d-exploitation-aclens-denner-aclens"
       ]
     },
     "postalCode": "1123",
@@ -997,7 +1001,6 @@
       "venditore-denner-ag-chur-038a31",
       "verkaufer-in-denner-ag-schluein",
       "verkaufer-in-denner-hinwil",
-      "verkaufer-in-denner-unterageri",
       "venditore-denner-zizers",
       "venditore-denner-beckenried",
       "venditore-a-denner-ag-frauenfeld",
@@ -1074,7 +1077,16 @@
       "salesperson-denner-ibach",
       "vendeur-denner-ag-ibach",
       "verkaufer-in-denner-51bd5f39",
-      "verkaufer-in-denner"
+      "verkaufer-in-denner-unterageri",
+      "verkaufer-in-denner",
+      "verkaufer-in-denner-unterageri-37959e61",
+      "verkaufer-in-denner-h50cu0",
+      "venditore-denner-jegenstorf",
+      "verkaufer-in-denner-13",
+      "verkaufer-in-denner-jegenstorf",
+      "verkaufer-in-denner-l6qqjc",
+      "shop-assistant-denner-jegenstorf",
+      "vendeur-denner-jegenstorf"
     ],
     "previousSlugsByLocale": {
       "de": [
@@ -1257,13 +1269,15 @@
         "venditore-denner-ag-chur-038a31",
         "verkaufer-in-denner-ag-schluein",
         "verkaufer-in-denner-hinwil",
-        "verkaufer-in-denner-unterageri",
+        "verkaufer-in-denner-unterageri-37959e61",
         "verkaufer-in-denner",
         "verkaufer-in-denner-richterswil",
         "verkaufer-in-denner-landquart",
         "verkaufer-in-denner-ag-hasle-b-burgdorf-3fw79h",
         "verkaufer-in-denner-ag-hasle-b-3fw79h",
-        "verkaufer-in-denner-ag-ibach"
+        "verkaufer-in-denner-ag-ibach",
+        "verkaufer-in-denner-h50cu0",
+        "verkaufer-in-denner-unterageri"
       ],
       "it": [
         "seller-denner-bern",
@@ -1493,7 +1507,7 @@
         "venditore-denner-landquart",
         "verkaufer-in-denner-landquart-41b897c7",
         "venditore-denner-unterageri",
-        "verkaufer-in-denner-unterageri",
+        "verkaufer-in-denner-unterageri-37959e61",
         "verkaufer-in-denner-xu3aqz",
         "addetto-a-alle-vendite-denner-zug",
         "verkaufer-in-denner",
@@ -1506,7 +1520,12 @@
         "verkaufer-in-denner-ag-hasle-b-burgdorf-3fw79h",
         "verkaufer-in-denner-landquart",
         "verkaufer-in-denner-grenchen",
-        "venditore-denner-ag-ibach"
+        "venditore-denner-ag-ibach",
+        "venditore-denner-jegenstorf",
+        "verkaufer-in-denner-13",
+        "verkaufer-in-denner-jegenstorf",
+        "verkaufer-in-denner-l6qqjc",
+        "verkaufer-in-denner-unterageri"
       ],
       "en": [
         "verkaufer-in-denner-5ef873bd",
@@ -1725,7 +1744,7 @@
         "shop-assistant-denner-landquart",
         "verkaufer-in-denner-landquart-41b897c7",
         "shop-assistant-denner-unterageri",
-        "verkaufer-in-denner-unterageri",
+        "verkaufer-in-denner-unterageri-37959e61",
         "sales-assistant-denner-richterswil",
         "verkaufer-in-denner-richterswil",
         "seller-denner-ag-hasle-b",
@@ -1738,6 +1757,9 @@
         "seller-denner-ag-ibach",
         "verkaufer-in-denner-ibach",
         "salesperson-denner-ibach",
+        "shop-assistant-denner-jegenstorf",
+        "verkaufer-in-denner-jegenstorf",
+        "verkaufer-in-denner-unterageri",
         "verkaufer-in-denner"
       ],
       "fr": [
@@ -1954,7 +1976,7 @@
         "vendeur-denner-landquart",
         "verkaufer-in-denner-landquart-41b897c7",
         "vendeur-denner-unterageri",
-        "verkaufer-in-denner-unterageri",
+        "verkaufer-in-denner-unterageri-37959e61",
         "vendeur-euse-denner-zug-589d20",
         "vendeur-euse-denner-richterswil",
         "verkaufer-in-denner-richterswil",
@@ -1967,6 +1989,9 @@
         "verkaufer-in-denner-51bd5f39",
         "vendeur-denner-ag-ibach",
         "verkaufer-in-denner-ibach",
+        "vendeur-denner-jegenstorf",
+        "verkaufer-in-denner-jegenstorf",
+        "verkaufer-in-denner-unterageri",
         "verkaufer-in-denner"
       ]
     },
@@ -3057,7 +3082,6 @@
         "verkaufer-in-denner-hinwil": "ZH",
         "venditore-denner-landquart": "GR",
         "venditore-denner-unterageri": "ZG",
-        "verkaufer-in-denner-unterageri": "ZG",
         "verkaufer-in-denner-xu3aqz": "ZG",
         "addetto-a-alle-vendite-denner-zug": "ZG",
         "addetto-a-alle-vendite-denner-richterswil": "ZH",
@@ -3067,7 +3091,11 @@
         "verkaufer-in-denner-ag-hasle-b-burgdorf": "BE",
         "verkaufer-in-denner-ag-hasle-b": "BE",
         "verkaufer-in-denner-ag-hasle-b-3fw79h": "BE",
-        "verkaufer-in-denner-ag-hasle-b-burgdorf-3fw79h": "BE"
+        "verkaufer-in-denner-ag-hasle-b-burgdorf-3fw79h": "BE",
+        "verkaufer-in-denner-13": "BE",
+        "verkaufer-in-denner-jegenstorf": "BE",
+        "verkaufer-in-denner-l6qqjc": "BE",
+        "verkaufer-in-denner-unterageri-37959e61": "ZG"
       },
       "en": {
         "verkaufer-in-denner-ag-flims-dorf-w0gyz7": "GR",
@@ -3285,7 +3313,6 @@
         "verkaufer-in-denner-hinwil": "ZH",
         "shop-assistant-denner-landquart": "GR",
         "shop-assistant-denner-unterageri": "ZG",
-        "verkaufer-in-denner-unterageri": "ZG",
         "sales-assistant-denner-richterswil": "ZH",
         "verkaufer-in-denner-richterswil": "ZH",
         "verkaufer-in-denner-landquart-41b897c7": "BE",
@@ -3293,7 +3320,10 @@
         "verkaufer-in-denner-ag-hasle-b-3fw79h": "BE",
         "verkaufer-in-denner-ag-hasle-b": "BE",
         "verkaufer-in-denner-ag-hasle-b-burgdorf-3fw79h": "BE",
-        "verkaufer-in-denner-51bd5f39": "BE"
+        "verkaufer-in-denner-51bd5f39": "BE",
+        "shop-assistant-denner-jegenstorf": "BE",
+        "verkaufer-in-denner-jegenstorf": "BE",
+        "verkaufer-in-denner-unterageri-37959e61": "ZG"
       },
       "de": {
         "verkaufer-in-denner-w0gyz7": "GR",
@@ -3475,10 +3505,11 @@
         "venditore-denner-ag-chur-038a31": "GR",
         "verkaufer-in-denner-ag-schluein": "GR",
         "verkaufer-in-denner-hinwil": "ZH",
-        "verkaufer-in-denner-unterageri": "ZG",
         "verkaufer-in-denner-richterswil": "ZH",
         "verkaufer-in-denner-ag-hasle-b-burgdorf-3fw79h": "BE",
-        "verkaufer-in-denner-ag-hasle-b-3fw79h": "BE"
+        "verkaufer-in-denner-ag-hasle-b-3fw79h": "BE",
+        "verkaufer-in-denner-h50cu0": "BE",
+        "verkaufer-in-denner-unterageri-37959e61": "ZG"
       },
       "fr": {
         "verkaufer-in-denner-ag-flims-dorf-w0gyz7": "GR",
@@ -3693,7 +3724,6 @@
         "verkaufer-in-denner-hinwil": "ZH",
         "vendeur-denner-landquart": "GR",
         "vendeur-denner-unterageri": "ZG",
-        "verkaufer-in-denner-unterageri": "ZG",
         "vendeur-euse-denner-zug-589d20": "ZG",
         "vendeur-euse-denner-richterswil": "ZH",
         "verkaufer-in-denner-richterswil": "ZH",
@@ -3702,7 +3732,10 @@
         "verkaufer-in-denner-ag-hasle-b-3fw79h": "BE",
         "verkaufer-in-denner-ag-hasle-b": "BE",
         "verkaufer-in-denner-ag-hasle-b-burgdorf-3fw79h": "BE",
-        "verkaufer-in-denner-51bd5f39": "BE"
+        "verkaufer-in-denner-51bd5f39": "BE",
+        "vendeur-denner-jegenstorf": "BE",
+        "verkaufer-in-denner-jegenstorf": "BE",
+        "verkaufer-in-denner-unterageri-37959e61": "ZG"
       }
     },
     "canton": "BE",
@@ -3754,6 +3787,30 @@
         "slug": "addetto-a-alle-vendite-denner-wetzikon",
         "path": "/fr/trouver-emploi-zurich/addetto-a-alle-vendite-denner-wetzikon",
         "canton": "ZH"
+      },
+      {
+        "locale": "it",
+        "slug": "venditore-denner-jegenstorf",
+        "path": "/cerca-lavoro-ticino/venditore-denner-jegenstorf",
+        "canton": "TI"
+      },
+      {
+        "locale": "en",
+        "slug": "venditore-denner-jegenstorf",
+        "path": "/en/find-jobs-bern/venditore-denner-jegenstorf",
+        "canton": "BE"
+      },
+      {
+        "locale": "de",
+        "slug": "venditore-denner-jegenstorf",
+        "path": "/de/jobs-in-bern/venditore-denner-jegenstorf",
+        "canton": "BE"
+      },
+      {
+        "locale": "fr",
+        "slug": "venditore-denner-jegenstorf",
+        "path": "/fr/trouver-emploi-berne/venditore-denner-jegenstorf",
+        "canton": "BE"
       }
     ]
   },
@@ -4384,6 +4441,7 @@
         "stv-filialleiter-in-denner-e1abb2c2",
         "stv-filialleiter-in-denner-c446b0bb",
         "stv-filialleiter-in-denner-ag-einsiedeln-jkrp0n",
+        "stv-filialleiter-in-denner-21eff75c",
         "stv-filialleiter-in-denner-ag-schaffhausen-w85cd4",
         "stv-filialleiter-in-denner-ag-richterswil-xb78n5",
         "stv-filialleiter-in-denner-abadc262",
@@ -7445,7 +7503,6 @@
       "assistent-in-filialleitung-denner-16",
       "assistant-branch-manager-denner-baar",
       "assistent-in-filialleitung-denner-baar",
-      "assistant-e-de-direction-de-succursale-denner-baar",
       "assistente-alla-direzione-della-filiale-denner-dielsdorf",
       "assistente-nella-direzione-della-filiale-denner-cham",
       "assistant-store-manager-denner-dielsdorf",
@@ -7500,7 +7557,9 @@
       "assistant-branch-manager-denner-zurich-a76a7a",
       "assistent-in-filialleitung-denner-ykzvq4",
       "assistant-e-de-la-direction-de-filiale-denner-buchs-ag",
-      "assistant-e-de-direction-de-filiale-denner-zurich-a76a7a"
+      "assistant-e-de-direction-de-filiale-denner-zurich-a76a7a",
+      "assistant-e-de-direction-de-succursale-denner-baar",
+      "assistant-e-de-direction-de-succursale-denner-baar-c4545339"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -7620,7 +7679,8 @@
         "assistent-in-filialleitung-denner-ag-appenzell-7f33c6e3",
         "assistente-alla-direzione-di-filiale-denner-weinfelden-0b1e7f",
         "assistente-responsabile-di-filiale-denner-buchs-ag",
-        "assistente-alla-direzione-della-filiale-denner-zurich-a76a7a"
+        "assistente-alla-direzione-della-filiale-denner-zurich-a76a7a",
+        "assistant-e-de-direction-de-succursale-denner-baar"
       ],
       "en": [
         "assistent-in-filialleitung-denner-11",
@@ -7724,7 +7784,8 @@
         "assistent-in-filialleitung-denner-ag-appenzell-7f33c6e3",
         "assistant-to-the-branch-manager-denner-weinfelden",
         "branch-manager-s-assistant-denner-buchs-ag",
-        "assistant-branch-manager-denner-zurich-a76a7a"
+        "assistant-branch-manager-denner-zurich-a76a7a",
+        "assistant-e-de-direction-de-succursale-denner-baar"
       ],
       "de": [
         "assistent-in-filialleitung-denner-langenthal",
@@ -7815,7 +7876,8 @@
         "vice-direttore-di-filiale-denner-ag-bremgarten-ag",
         "assistant-dans-la-gestion-des-succursales-denner-ag-biberist",
         "assistent-in-filialleitung-denner-ag-appenzell-7f33c6e3",
-        "assistent-in-filialleitung-denner-ykzvq4"
+        "assistent-in-filialleitung-denner-ykzvq4",
+        "assistant-e-de-direction-de-succursale-denner-baar"
       ],
       "fr": [
         "assistent-in-filialleitung-denner-11",
@@ -7888,7 +7950,7 @@
         "assistant-e-de-direction-de-succursale-denner-rorschach",
         "assistent-in-filialleitung-denner-18",
         "assistant-e-de-responsable-de-filiale-denner-weinfelden",
-        "assistant-e-de-direction-de-succursale-denner-baar",
+        "assistant-e-de-direction-de-succursale-denner-baar-c4545339",
         "assistent-in-filialleitung-denner-16",
         "assistant-e-de-direction-de-filiale-denner-dielsdorf",
         "assistant-e-de-direction-de-succursale-denner-cham",
@@ -7920,7 +7982,8 @@
         "assistent-in-filialleitung-denner-ag-appenzell-7f33c6e3",
         "assistant-e-a-la-direction-de-la-succursale-denner-weinfelden",
         "assistant-e-de-la-direction-de-filiale-denner-buchs-ag",
-        "assistant-e-de-direction-de-filiale-denner-zurich-a76a7a"
+        "assistant-e-de-direction-de-filiale-denner-zurich-a76a7a",
+        "assistant-e-de-direction-de-succursale-denner-baar"
       ]
     },
     "postalCode": "4900",
@@ -8693,7 +8756,6 @@
         "assistant-dans-la-gestion-de-la-succursale-denner-langnau-am-albis-7a660437": "BE",
         "assistent-in-filialleitung-denner-flims-dorf-gzl76k-760dbef3": "BE",
         "assistent-in-filialleitung-denner-flims-dorf-ced4882d": "BE",
-        "assistant-e-de-direction-de-succursale-denner-baar": "ZG",
         "assistent-in-filialleitung-denner-16": "ZG",
         "assistant-e-de-direction-de-filiale-denner-dielsdorf": "ZH",
         "assistant-e-de-direction-de-succursale-denner-cham": "ZG",
@@ -8725,7 +8787,8 @@
         "assistent-in-filialleitung-denner-ag-appenzell-7f33c6e3": "TG",
         "assistant-e-a-la-direction-de-la-succursale-denner-weinfelden": "TG",
         "assistant-e-de-la-direction-de-filiale-denner-buchs-ag": "AG",
-        "assistant-e-de-direction-de-filiale-denner-zurich-a76a7a": "ZH"
+        "assistant-e-de-direction-de-filiale-denner-zurich-a76a7a": "ZH",
+        "assistant-e-de-direction-de-succursale-denner-baar-c4545339": "ZG"
       },
       "de": {
         "assistent-in-filialleitung-denner-rorschach": "SG",
@@ -9776,6 +9839,7 @@
         "assistent-in-filialleitung-denner-10",
         "assistent-in-filialleitung-denner-5c703029",
         "assistent-in-filialleitung-denner",
+        "assistant-branch-manager-denner-schiers-4771ecac",
         "assistant-branch-manager-denner-schiers"
       ],
       "de": [
@@ -16199,6 +16263,7 @@
         "seller-denner-ag-basel-66c0e2",
         "verkaufer-in-denner-ag-basel-j9jhrv",
         "verkaufer-in-denner-basel",
+        "vendeur-denner-ag-basel-66c0e2-96a134a1",
         "seller-denner-ag-basel-25bcd4",
         "vendeur-denner-ag-basel-25bcd4",
         "seller-denner-ag-basel-129873",
@@ -77935,6 +78000,7 @@
         "assistent-in-filialleitung-denner-gossau-zh-9a054b28",
         "assistent-in-filialleitung-denner-13",
         "assistant-e-de-direction-de-succursale-denner-zug",
+        "assistant-branch-manager-denner-zug-f212ead4",
         "assistant-branch-manager-denner-zug"
       ],
       "fr": [
@@ -78138,6 +78204,7 @@
         "assistent-in-filialleitung-denner-gossau-zh-9a054b28",
         "assistent-in-filialleitung-denner-13",
         "assistant-branch-manager-denner-zug",
+        "assistant-e-de-direction-de-succursale-denner-zug-efa1ae72",
         "assistant-e-de-direction-de-succursale-denner-zug"
       ],
       "de": [
@@ -97503,7 +97570,6 @@
       "vendeur-vendeuse-denner-cabde0c6",
       "vendeur-vendeuse-denner-9d5898fd",
       "seller-seller-denner-chavannes-pres-renens",
-      "vendeur-vendeuse-denner-chavannes-pres-renens",
       "verkaufer-verkaufer-denner-chavannes-pres-renens",
       "vendeur-vendeuse-denner-198e8a98",
       "vendeur-vendeuse-denner-lausanne-ddfcd4f6",
@@ -97633,7 +97699,9 @@
       "venditore-venditrice-denner-nyon",
       "verkaufer-verkaufer-denner-lausanne",
       "vendeur-vendeuse-denner-lausanne-3f55e22156",
-      "seller-seller-denner-lausanne"
+      "seller-seller-denner-lausanne",
+      "vendeur-vendeuse-denner-chavannes-pres-renens",
+      "vendeur-vendeuse-denner-chavannes-pres-renens-2bfc6179"
     ],
     "previousSlugsByLocale": {
       "it": [
@@ -97771,12 +97839,13 @@
         "vendeur-vendeuse-denner-2-66216656",
         "vendeur-vendeuse-denner-avenches",
         "vendeur-vendeuse-denner-sierre",
-        "venditore-venditrice-denner-nyon"
+        "venditore-venditrice-denner-nyon",
+        "vendeur-vendeuse-denner-chavannes-pres-renens-2bfc6179"
       ],
       "en": [
         "vendeur-vendeuse-denner-2-8fe5363f",
         "seller-seller-denner-chavannes-pres-renens",
-        "vendeur-vendeuse-denner-chavannes-pres-renens",
+        "vendeur-vendeuse-denner-chavannes-pres-renens-2bfc6179",
         "seller-seller-denner-lausanne-02a5351c",
         "vendeur-vendeuse-denner-f50a2efd",
         "vendeur-vendeuse-denner-83f797d8",
@@ -97862,12 +97931,13 @@
         "vendeur-vendeuse-denner-2-66216656",
         "vendeur-vendeuse-denner-326f0dd7",
         "vendeur-vendeuse-denner-lausanne-3f55e22156",
-        "seller-seller-denner-lausanne-b7636030"
+        "seller-seller-denner-lausanne-b7636030",
+        "vendeur-vendeuse-denner-chavannes-pres-renens"
       ],
       "de": [
         "vendeur-vendeuse-denner-2-8fe5363f",
         "verkaufer-verkaufer-denner-chavannes-pres-renens",
-        "vendeur-vendeuse-denner-chavannes-pres-renens",
+        "vendeur-vendeuse-denner-chavannes-pres-renens-2bfc6179",
         "verkaufer-verkaufer-denner-lausanne-15b7a79a",
         "vendeur-vendeuse-denner-f50a2efd",
         "vendeur-vendeuse-denner-83f797d8",
@@ -97953,7 +98023,8 @@
         "vendeur-vendeuse-denner-2-66216656",
         "vendeur-vendeuse-denner-326f0dd7",
         "vendeur-vendeuse-denner-lausanne-3f55e22156",
-        "verkaufer-verkaufer-denner-lausanne-9be18d97"
+        "verkaufer-verkaufer-denner-lausanne-9be18d97",
+        "vendeur-vendeuse-denner-chavannes-pres-renens"
       ],
       "fr": [
         "vendeur-vendeuse-denner-nyon",
@@ -97995,7 +98066,8 @@
         "vendeur-vendeuse-denner-2-9d2dba27",
         "vendeur-vendeuse-denner-0fb3c0d3",
         "vendeur-vendeuse-denner-326f0dd7",
-        "vendeur-vendeuse-denner-lausanne-3f55e22156"
+        "vendeur-vendeuse-denner-lausanne-3f55e22156",
+        "vendeur-vendeuse-denner-chavannes-pres-renens-2bfc6179"
       ]
     },
     "postalCode": "1260",
@@ -98185,7 +98257,8 @@
         "vendeur-vendeuse-denner-2-d04715b4": "VD",
         "vendeur-vendeuse-denner-8a90ff33": "VD",
         "vendeur-vendeuse-denner-2-77462756": "VD",
-        "vendeur-vendeuse-denner-4ee528f2": "VD"
+        "vendeur-vendeuse-denner-4ee528f2": "VD",
+        "vendeur-vendeuse-denner-chavannes-pres-renens-2bfc6179": "VD"
       },
       "en": {
         "vendeur-vendeuse-denner-2-66216656": "VD",
@@ -98193,7 +98266,6 @@
         "seller-seller-denner-lausanne-b7636030": "VD",
         "vendeur-vendeuse-denner-2-8fe5363f": "VD",
         "seller-seller-denner-chavannes-pres-renens": "VD",
-        "vendeur-vendeuse-denner-chavannes-pres-renens": "VD",
         "seller-seller-denner-lausanne-02a5351c": "VD",
         "vendeur-vendeuse-denner-f50a2efd": "VD",
         "vendeur-vendeuse-denner-83f797d8": "VD",
@@ -98276,7 +98348,8 @@
         "vendeur-vendeuse-denner-8a90ff33": "VD",
         "vendeur-vendeuse-denner-2-77462756": "VD",
         "vendeur-vendeuse-denner-4ee528f2": "VD",
-        "vendeur-vendeuse-denner-lausanne-3f55e22156": "VD"
+        "vendeur-vendeuse-denner-lausanne-3f55e22156": "VD",
+        "vendeur-vendeuse-denner-chavannes-pres-renens-2bfc6179": "VD"
       },
       "de": {
         "vendeur-vendeuse-denner-2-66216656": "VD",
@@ -98284,7 +98357,6 @@
         "verkaufer-verkaufer-denner-lausanne-9be18d97": "VD",
         "vendeur-vendeuse-denner-2-8fe5363f": "VD",
         "verkaufer-verkaufer-denner-chavannes-pres-renens": "VD",
-        "vendeur-vendeuse-denner-chavannes-pres-renens": "VD",
         "verkaufer-verkaufer-denner-lausanne-15b7a79a": "VD",
         "vendeur-vendeuse-denner-f50a2efd": "VD",
         "vendeur-vendeuse-denner-83f797d8": "VD",
@@ -98367,7 +98439,8 @@
         "vendeur-vendeuse-denner-8a90ff33": "VD",
         "vendeur-vendeuse-denner-2-77462756": "VD",
         "vendeur-vendeuse-denner-4ee528f2": "VD",
-        "vendeur-vendeuse-denner-lausanne-3f55e22156": "VD"
+        "vendeur-vendeuse-denner-lausanne-3f55e22156": "VD",
+        "vendeur-vendeuse-denner-chavannes-pres-renens-2bfc6179": "VD"
       },
       "fr": {
         "vendeur-vendeuse-denner-nyon": "VD",
@@ -98409,7 +98482,8 @@
         "vendeur-vendeuse-denner-94452ea5": "VD",
         "vendeur-vendeuse-denner-2-9d2dba27": "VD",
         "vendeur-vendeuse-denner-0fb3c0d3": "VD",
-        "vendeur-vendeuse-denner-lausanne-3f55e22156": "VD"
+        "vendeur-vendeuse-denner-lausanne-3f55e22156": "VD",
+        "vendeur-vendeuse-denner-chavannes-pres-renens-2bfc6179": "VD"
       }
     }
   },
@@ -154255,7 +154329,8 @@
         "etudiant-etudiante-denner-le-mont-sur-lausanne",
         "studente-studentessa-denner-murten",
         "etudiant-etudiante-denner-sa-la-chaux-de-fonds-gmmleo",
-        "etudiant-etudiante-denner-yverdon-les-bains"
+        "etudiant-etudiante-denner-yverdon-les-bains",
+        "etudiant-etudiante-denner-becf41ef"
       ]
     },
     "postalCode": "3280",
@@ -281159,7 +281234,25 @@
       "it": [
         "ladenuberwacher-in-region-bern-biel-denner",
         "ladenuberwacher-in-region-bern-biel-denner-ag-biel-bienne",
-        "ladenuberwacher-in-region-bern-biel-denner-biel-bienne"
+        "ladenuberwacher-in-region-bern-biel-denner-biel-bienne",
+        "supervisore-regione-berna-biel-denner-biel-bienne",
+        "supervisor-region-bern-biel-denner-biel-bienne",
+        "superviseur-region-berne-bienne-denner-biel-bienne"
+      ],
+      "en": [
+        "supervisore-regione-berna-biel-denner-biel-bienne",
+        "supervisor-region-bern-biel-denner-biel-bienne",
+        "superviseur-region-berne-bienne-denner-biel-bienne"
+      ],
+      "de": [
+        "supervisore-regione-berna-biel-denner-biel-bienne",
+        "supervisor-region-bern-biel-denner-biel-bienne",
+        "superviseur-region-berne-bienne-denner-biel-bienne"
+      ],
+      "fr": [
+        "supervisore-regione-berna-biel-denner-biel-bienne",
+        "supervisor-region-bern-biel-denner-biel-bienne",
+        "superviseur-region-berne-bienne-denner-biel-bienne"
       ]
     },
     "postalCode": "2502",

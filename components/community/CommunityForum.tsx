@@ -22,6 +22,7 @@ import {
  MessageCircle, TrendingUp, Loader2, CheckCircle2,
 } from 'lucide-react';
 import { TELEGRAM_CHANNEL_URL, isTelegramChannelConfigured } from '@/services/telegramChannel';
+import { ToolTitle } from '@/components/shared/StaticPageFrame';
 
 // ─── Category Config ─────────────────────────────────────────
 
@@ -404,7 +405,7 @@ const CommunityForum: React.FC = () => {
  <div className="p-2 bg-success-subtle rounded-xl">
  <MessageSquare className="w-6 h-6 text-success" />
  </div>
- <h1 className="text-2xl font-bold font-display text-success">{t('forum.title')}</h1>
+ <ToolTitle className="text-2xl font-bold font-display text-success">{t('forum.title')}</ToolTitle>
  </div>
  <p className="text-success text-sm">{t('forum.subtitle')}</p>
  </div>

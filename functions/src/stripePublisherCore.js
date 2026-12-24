@@ -596,7 +596,7 @@ async function sendPublisherAttachedConfirmation(publisherUid, jobCount) {
         subject: 'Il tuo annuncio è in pubblicazione',
         html:
           `<h2>Annuncio ricevuto</h2>` +
-          `<p>${jobCount > 1 ? 'I tuoi annunci sono' : 'Il tuo annuncio è'} in pubblicazione, online di norma entro un'ora con pagina SEO dedicata.</p>` +
+          `<p>${jobCount > 1 ? 'I tuoi annunci sono' : 'Il tuo annuncio è'} in pubblicazione, online di norma entro 24 ore con pagina SEO dedicata.</p>` +
           `<p>Gestisci gli annunci e vedi le candidature dalla tua dashboard: ` +
           `<a href="https://frontaliereticino.ch/i-miei-annunci/">I miei annunci</a>.</p>`,
       },
@@ -944,7 +944,7 @@ async function sendPublisherConfirmation(publisherUid, jobCount) {
         subject: 'Pagamento confermato — il tuo annuncio sta per andare online',
         html:
           `<h2>Grazie, pagamento confermato</h2>` +
-          `<p>${jobCount > 1 ? 'I tuoi annunci saranno online' : 'Il tuo annuncio sarà online'} di norma entro un'ora con pagina SEO dedicata.</p>` +
+          `<p>${jobCount > 1 ? 'I tuoi annunci saranno online' : 'Il tuo annuncio sarà online'} di norma entro 24 ore con pagina SEO dedicata.</p>` +
           `<p>Gestisci gli annunci e vedi le candidature dalla tua dashboard: ` +
           `<a href="https://frontaliereticino.ch/i-miei-annunci/">I miei annunci</a>.</p>` +
           `<p style="font-size:12px;color:#666">La ricevuta/fattura ti arriva separatamente da Stripe. Abbonamento rinnovato ogni 30 giorni; disdici quando vuoi dalla dashboard.</p>`,
@@ -974,7 +974,7 @@ async function sendPublisherPrepaidConfirmation(publisherUid) {
         subject: 'Pagamento confermato — ora crea il tuo annuncio',
         html:
           `<h2>Grazie, pagamento confermato</h2>` +
-          `<p>Ora puoi creare il tuo annuncio: sarà online di norma entro un'ora con pagina SEO dedicata.</p>` +
+          `<p>Ora puoi creare il tuo annuncio: sarà online di norma entro 24 ore con pagina SEO dedicata.</p>` +
           `<p><a href="https://frontaliereticino.ch/pubblica-offerta/">Crea il tuo annuncio</a>.</p>` +
           `<p style="font-size:12px;color:#666">La ricevuta/fattura ti arriva separatamente da Stripe. Abbonamento rinnovato ogni 30 giorni; disdici quando vuoi dalla dashboard.</p>`,
       },

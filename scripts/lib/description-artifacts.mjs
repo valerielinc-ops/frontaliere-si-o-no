@@ -2,7 +2,9 @@
  * description-artifacts — the write-time clean-up every crawler description
  * goes through before it is stored (`writeJobsCrawlerSlice` in
  * scripts/assemble-jobs-dataset.mjs): artifact removal, then line-start
- * bullet recovery. Both are idempotent.
+ * bullet recovery. A second pass can still change a text the first one split: a
+ * comparison between a stored and a fresh text must clean both until stable
+ * (crawler-retranslation-baseline.mjs).
  *
  * Zero-dependency on purpose: crawler-retranslation-baseline.mjs hashes the
  * source text through these same two steps, and it is imported by

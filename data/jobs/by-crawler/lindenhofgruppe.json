@@ -1,7 +1,7 @@
 {
   "crawlerKey": "lindenhofgruppe",
-  "assembledAt": "2026-12-23T09:31:05.743Z",
-  "runId": "179801642829966940",
+  "assembledAt": "2026-12-23T21:50:11.997Z",
+  "runId": "179805961629967660",
   "jobs": [
     {
       "id": "lindenhofgruppe-57682446f41f",
@@ -34,7 +34,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/fachfrau-fachmann-hotellerie-hauswirtschaft-efz-in-ausbildung-schwerpunkt-hotellerie/8727df5a-af23-4ee7-848f-e2ccdbaedb98",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.829Z",
+      "crawledAt": "2026-12-23T21:46:28.120Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -69,22 +69,22 @@
       },
       "needsRetranslation": true,
       "firstSeenAt": "2026-06-11T23:02:32.992Z",
-      "salaryMin": 67500,
-      "salaryMax": 84500,
+      "salaryMin": 12200,
+      "salaryMax": 18600,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 67500,
-          "maxValue": 84500,
+          "minValue": 12200,
+          "maxValue": 18600,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:22:35.829Z",
+      "validThrough": "2027-01-22T21:46:28.120Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -118,7 +118,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-pflegefachfrau-mann-fh-hf/e510ac1f-cdc1-42ac-ae56-d88c48b6f4e8",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.823Z",
+      "crawledAt": "2026-12-23T21:46:28.118Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -182,7 +182,7 @@
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:22:35.823Z",
+      "validThrough": "2027-01-22T21:46:28.118Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -216,7 +216,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-pflegefachfrau-mann-fh-hf/791ceed8-d154-4785-8cfe-19f032d5baf6",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.816Z",
+      "crawledAt": "2026-12-23T21:46:28.116Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -266,7 +266,7 @@
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:22:35.816Z",
+      "validThrough": "2027-01-22T21:46:28.116Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -300,7 +300,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-pflegefachfrau-mann-fh-hf/17b5a6a9-54eb-410c-902d-3729d668ac6e",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.809Z",
+      "crawledAt": "2026-12-23T21:46:28.114Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -350,7 +350,7 @@
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:22:35.809Z",
+      "validThrough": "2027-01-22T21:46:28.114Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -384,7 +384,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-pflegefachfrau-mann-fachfrau-mann-gesundheit-fuer-unseren-pflegepool/3a285673-ab11-4c1b-9ae4-28fcb7c44d0f",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.802Z",
+      "crawledAt": "2026-12-23T21:46:28.112Z",
       "addressLocality": "Lindenhofgruppe",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -449,7 +449,7 @@
       },
       "streetAddress": "Lindenhofgruppe",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:22:35.802Z",
+      "validThrough": "2027-01-22T21:46:28.112Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -483,7 +483,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/pflegefachfrau-mann-hf-in-ausbildung-betriebsanstellung-herbst-2027/8a34afda-98fe-4d53-b4cf-f8de42c114fd",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.796Z",
+      "crawledAt": "2026-12-23T21:46:28.110Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -534,7 +534,7 @@
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:22:35.796Z",
+      "validThrough": "2027-01-22T21:46:28.110Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -568,7 +568,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/unterassistenzarzt-aerztin-medizinische-klinik/b062ead3-8ea2-4aa9-960d-b97f01f4e4df",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.789Z",
+      "crawledAt": "2026-12-23T21:46:28.108Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -626,7 +626,7 @@
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:22:35.789Z",
+      "validThrough": "2027-01-22T21:46:28.108Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -660,7 +660,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/nds-intensivpflege-weiterbildungsstelle/14584d68-0227-4b64-8de2-c908bc7e1c30",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.783Z",
+      "crawledAt": "2026-12-23T21:46:28.105Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -718,7 +718,7 @@
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:22:35.783Z",
+      "validThrough": "2027-01-22T21:46:28.105Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -752,7 +752,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-expertin-dipl-experte-notfallpflege/278f8287-b7c1-421b-8ba6-4f800dd90365",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.776Z",
+      "crawledAt": "2026-12-23T21:46:28.101Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -812,7 +812,7 @@
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:22:35.776Z",
+      "validThrough": "2027-01-22T21:46:28.101Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -846,7 +846,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/praktikant-in-pflege/03ec6256-7d80-4d3b-9cd6-d91104a9d88a",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.769Z",
+      "crawledAt": "2026-12-23T21:46:28.099Z",
       "addressLocality": "Lindenhofgruppe",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -880,22 +880,22 @@
         ]
       },
       "firstSeenAt": "2026-08-12T10:28:56.474Z",
-      "salaryMin": 76000,
-      "salaryMax": 106000,
+      "salaryMin": 25100,
+      "salaryMax": 30100,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 76000,
-          "maxValue": 106000,
+          "minValue": 25100,
+          "maxValue": 30100,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lindenhofgruppe",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:22:35.769Z",
+      "validThrough": "2027-01-22T21:46:28.099Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -929,7 +929,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/praktikant-in-cand-med/c1f70a97-5b77-41e2-9f90-ecbb0cbf1afb",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.762Z",
+      "crawledAt": "2026-12-23T21:46:28.096Z",
       "addressLocality": "Lindenhofgruppe",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -965,22 +965,22 @@
         ]
       },
       "firstSeenAt": "2026-08-12T10:28:56.451Z",
-      "salaryMin": 49500,
-      "salaryMax": 91500,
+      "salaryMin": 34500,
+      "salaryMax": 54000,
       "salarySource": "estimated",
       "baseSalary": {
         "@type": "MonetaryAmount",
         "currency": "CHF",
         "value": {
           "@type": "QuantitativeValue",
-          "minValue": 49500,
-          "maxValue": 91500,
+          "minValue": 34500,
+          "maxValue": 54000,
           "unitText": "YEAR"
         }
       },
       "streetAddress": "Lindenhofgruppe",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:22:35.762Z",
+      "validThrough": "2027-01-22T21:46:28.096Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1014,7 +1014,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-expertin-dipl-experte-anaesthesiepflege-nds-hf-sonnenhofspital/a4ccec17-8b63-4976-bcc4-074ad575719a",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.753Z",
+      "crawledAt": "2026-12-23T21:46:28.093Z",
       "addressLocality": "Sonnenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1074,7 +1074,7 @@
       },
       "streetAddress": "Sonnenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:22:35.753Z",
+      "validThrough": "2027-01-22T21:46:28.093Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1108,7 +1108,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/unterassistenzarzt-aerztin-notfallzentrum/5667c3e6-6f7a-4a12-9520-76b123eb1ea1",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.746Z",
+      "crawledAt": "2026-12-23T21:46:28.091Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1158,7 +1158,7 @@
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:22:35.746Z",
+      "validThrough": "2027-01-22T21:46:28.091Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1192,7 +1192,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-pflegefachfrau-mann-fh-hf/a26470cd-8f0d-4403-a2fe-cdaf7d3d4d77",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.739Z",
+      "crawledAt": "2026-12-23T21:46:28.089Z",
       "addressLocality": "Sonnenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1250,7 +1250,7 @@
       },
       "streetAddress": "Sonnenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:22:35.739Z",
+      "validThrough": "2027-01-22T21:46:28.089Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1284,7 +1284,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/bachelor-of-science-in-pflege-zusatzmodul-b/0f326b16-2d04-4d60-851e-0e16e8f2b9b1",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.733Z",
+      "crawledAt": "2026-12-23T21:46:28.087Z",
       "addressLocality": "Lindenhofgruppe",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1344,7 +1344,7 @@
       },
       "streetAddress": "Lindenhofgruppe",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:22:35.733Z",
+      "validThrough": "2027-01-22T21:46:28.087Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1378,7 +1378,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-pflegefachfrau-mann-fh-hf-orthopaedie/21b15185-6064-449e-9f39-ad60af1e94b1",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.727Z",
+      "crawledAt": "2026-12-23T21:46:28.084Z",
       "addressLocality": "Sonnenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1432,7 +1432,7 @@
       },
       "streetAddress": "Sonnenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:22:35.727Z",
+      "validThrough": "2027-01-22T21:46:28.084Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1466,7 +1466,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-pflegefachfrau-mann-hf-fh/c2d12c5e-1b4f-4284-a4ab-0e16b8f91134",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.720Z",
+      "crawledAt": "2026-12-23T21:46:28.081Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1518,7 +1518,7 @@
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:22:35.720Z",
+      "validThrough": "2027-01-22T21:46:28.081Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1552,7 +1552,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-pflegefachfrau-mann-mit-fachverantwortung-berufsbildung/267826dc-c131-4f8e-a9a6-30bd5330eafd",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.714Z",
+      "crawledAt": "2026-12-23T21:46:28.077Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1603,7 +1603,7 @@
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:22:35.714Z",
+      "validThrough": "2027-01-22T21:46:28.077Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1637,7 +1637,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-pflegefachfrau-mann-fh-hf/b1a36934-ddce-4b8a-b761-f5213c1b46da",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.707Z",
+      "crawledAt": "2026-12-23T21:46:28.075Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1663,7 +1663,53 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-ch",
-          "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-lindenhofspital"
+          "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-lindenhofspital",
+          "dipl-infermieristica-specialista-fh-hf-lindenhofgruppe-lindenhofspital",
+          "dipl-nursing-specialist-fh-hf-lindenhofgruppe-lindenhofspital",
+          "dipl-specialiste-en-soins-infirmiers-fh-hf-lindenhofgruppe-lindenhofspital",
+          "infermiere-a-diplomato-a-supsi-ssss-lindenhofgruppe-lindenhofspital",
+          "graduate-nurse-university-of-applied-sciences-higher-education-school-lindenhofgruppe-lindenhofspital",
+          "infirmier-infirmiere-diplome-e-hes-es-lindenhofgruppe-lindenhofspital",
+          "infermiere-a-diplomato-a-fh-hf-lindenhofgruppe-lindenhofspital",
+          "qualified-nurse-fh-hf-lindenhofgruppe-lindenhofspital",
+          "infirmiere-infirmier-diplome-e-hes-es-lindenhofgruppe-lindenhofspital",
+          "infirmiere-diplomee-fh-hf-lindenhofgruppe-lindenhofspital"
+        ],
+        "en": [
+          "dipl-infermieristica-specialista-fh-hf-lindenhofgruppe-lindenhofspital",
+          "dipl-nursing-specialist-fh-hf-lindenhofgruppe-lindenhofspital",
+          "dipl-specialiste-en-soins-infirmiers-fh-hf-lindenhofgruppe-lindenhofspital",
+          "infermiere-a-diplomato-a-supsi-ssss-lindenhofgruppe-lindenhofspital",
+          "graduate-nurse-university-of-applied-sciences-higher-education-school-lindenhofgruppe-lindenhofspital",
+          "infirmier-infirmiere-diplome-e-hes-es-lindenhofgruppe-lindenhofspital",
+          "infermiere-a-diplomato-a-fh-hf-lindenhofgruppe-lindenhofspital",
+          "qualified-nurse-fh-hf-lindenhofgruppe-lindenhofspital",
+          "infirmiere-infirmier-diplome-e-hes-es-lindenhofgruppe-lindenhofspital",
+          "infirmiere-diplomee-fh-hf-lindenhofgruppe-lindenhofspital"
+        ],
+        "de": [
+          "dipl-infermieristica-specialista-fh-hf-lindenhofgruppe-lindenhofspital",
+          "dipl-nursing-specialist-fh-hf-lindenhofgruppe-lindenhofspital",
+          "dipl-specialiste-en-soins-infirmiers-fh-hf-lindenhofgruppe-lindenhofspital",
+          "infermiere-a-diplomato-a-supsi-ssss-lindenhofgruppe-lindenhofspital",
+          "graduate-nurse-university-of-applied-sciences-higher-education-school-lindenhofgruppe-lindenhofspital",
+          "infirmier-infirmiere-diplome-e-hes-es-lindenhofgruppe-lindenhofspital",
+          "infermiere-a-diplomato-a-fh-hf-lindenhofgruppe-lindenhofspital",
+          "qualified-nurse-fh-hf-lindenhofgruppe-lindenhofspital",
+          "infirmiere-infirmier-diplome-e-hes-es-lindenhofgruppe-lindenhofspital",
+          "infirmiere-diplomee-fh-hf-lindenhofgruppe-lindenhofspital"
+        ],
+        "fr": [
+          "dipl-infermieristica-specialista-fh-hf-lindenhofgruppe-lindenhofspital",
+          "dipl-nursing-specialist-fh-hf-lindenhofgruppe-lindenhofspital",
+          "dipl-specialiste-en-soins-infirmiers-fh-hf-lindenhofgruppe-lindenhofspital",
+          "infermiere-a-diplomato-a-supsi-ssss-lindenhofgruppe-lindenhofspital",
+          "graduate-nurse-university-of-applied-sciences-higher-education-school-lindenhofgruppe-lindenhofspital",
+          "infirmier-infirmiere-diplome-e-hes-es-lindenhofgruppe-lindenhofspital",
+          "infermiere-a-diplomato-a-fh-hf-lindenhofgruppe-lindenhofspital",
+          "qualified-nurse-fh-hf-lindenhofgruppe-lindenhofspital",
+          "infirmiere-infirmier-diplome-e-hes-es-lindenhofgruppe-lindenhofspital",
+          "infirmiere-diplomee-fh-hf-lindenhofgruppe-lindenhofspital"
         ]
       },
       "needsRetranslation": true,
@@ -1683,7 +1729,7 @@
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:22:35.707Z",
+      "validThrough": "2027-01-22T21:46:28.075Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1717,7 +1763,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-expertin-dipl-experte-anaesthesiepflege-nds-hf-lindenhofspital/1dfe63bb-155b-41b4-af2e-04b519425988",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.694Z",
+      "crawledAt": "2026-12-23T21:46:28.073Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1766,7 +1812,7 @@
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:22:35.694Z",
+      "validThrough": "2027-01-22T21:46:28.073Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1800,7 +1846,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/weiterbildungsstelle-zur-dipl-expertin-zum-dipl-experten-notfallpflege-nds-hf/636bd7d1-65de-455f-aad1-f49308f316d8",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.683Z",
+      "crawledAt": "2026-12-23T21:46:28.071Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1849,7 +1895,7 @@
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:22:35.683Z",
+      "validThrough": "2027-01-22T21:46:28.071Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1883,7 +1929,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-pflegefachfrau-mann-fh-hf-urologie/4c608fd8-5910-458c-9166-d647b2825a69",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.673Z",
+      "crawledAt": "2026-12-23T21:46:28.068Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1934,7 +1980,7 @@
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:22:35.673Z",
+      "validThrough": "2027-01-22T21:46:28.068Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1968,7 +2014,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/pflegeassistent-in-sonnenhofspital/9905a3a0-d1a2-4b70-a0ee-fc61cb5448e5",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.666Z",
+      "crawledAt": "2026-12-23T21:46:28.066Z",
       "addressLocality": "Sonnenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2019,7 +2065,7 @@
       },
       "streetAddress": "Sonnenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:22:35.666Z",
+      "validThrough": "2027-01-22T21:46:28.066Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2053,7 +2099,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-pflegefachfrau-mann-fh-hf/b7b72a77-5bfa-41dc-ad60-8cd7c326d22b",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.659Z",
+      "crawledAt": "2026-12-23T21:46:28.064Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2079,7 +2125,61 @@
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-ch-2",
-          "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-lindenhofspital"
+          "dipl-pflegefachfrau-mann-fh-hf-lindenhofgruppe-lindenhofspital",
+          "dipl-infermieristica-specialista-fh-hf-lindenhofgruppe-lindenhofspital-cd61c5",
+          "dipl-nursing-specialist-fh-hf-lindenhofgruppe-lindenhofspital-cd61c5",
+          "dipl-specialiste-en-soins-infirmiers-fh-hf-lindenhofgruppe-lindenhofspital-cd61c5",
+          "infermiere-a-diplomato-a-supsi-ssss-lindenhofgruppe-lindenhofspital-cd61c5",
+          "graduate-nurse-university-of-applied-sciences-higher-education-school-lindenhofgruppe-lindenhofspital-cd61c5",
+          "infirmier-infirmiere-diplome-e-hes-es-lindenhofgruppe-lindenhofspital-cd61c5",
+          "infermiere-a-diplomato-a-fh-hf-lindenhofgruppe-lindenhofspital-cd61c5",
+          "qualified-nurse-fh-hf-lindenhofgruppe-lindenhofspital-cd61c5",
+          "infirmiere-infirmier-diplome-e-hes-es-lindenhofgruppe-lindenhofspital-cd61c5",
+          "infermiere-a-diplomato-a-sup-sup-lindenhofgruppe-lindenhofspital-cd61c5",
+          "qualified-nursing-specialist-fh-hf-lindenhofgruppe-lindenhofspital-cd61c5",
+          "dipl-infirmiere-infirmier-hes-hf-lindenhofgruppe-lindenhofspital-cd61c5"
+        ],
+        "en": [
+          "dipl-infermieristica-specialista-fh-hf-lindenhofgruppe-lindenhofspital-cd61c5",
+          "dipl-nursing-specialist-fh-hf-lindenhofgruppe-lindenhofspital-cd61c5",
+          "dipl-specialiste-en-soins-infirmiers-fh-hf-lindenhofgruppe-lindenhofspital-cd61c5",
+          "infermiere-a-diplomato-a-supsi-ssss-lindenhofgruppe-lindenhofspital-cd61c5",
+          "graduate-nurse-university-of-applied-sciences-higher-education-school-lindenhofgruppe-lindenhofspital-cd61c5",
+          "infirmier-infirmiere-diplome-e-hes-es-lindenhofgruppe-lindenhofspital-cd61c5",
+          "infermiere-a-diplomato-a-fh-hf-lindenhofgruppe-lindenhofspital-cd61c5",
+          "qualified-nurse-fh-hf-lindenhofgruppe-lindenhofspital-cd61c5",
+          "infirmiere-infirmier-diplome-e-hes-es-lindenhofgruppe-lindenhofspital-cd61c5",
+          "infermiere-a-diplomato-a-sup-sup-lindenhofgruppe-lindenhofspital-cd61c5",
+          "qualified-nursing-specialist-fh-hf-lindenhofgruppe-lindenhofspital-cd61c5",
+          "dipl-infirmiere-infirmier-hes-hf-lindenhofgruppe-lindenhofspital-cd61c5"
+        ],
+        "de": [
+          "dipl-infermieristica-specialista-fh-hf-lindenhofgruppe-lindenhofspital-cd61c5",
+          "dipl-nursing-specialist-fh-hf-lindenhofgruppe-lindenhofspital-cd61c5",
+          "dipl-specialiste-en-soins-infirmiers-fh-hf-lindenhofgruppe-lindenhofspital-cd61c5",
+          "infermiere-a-diplomato-a-supsi-ssss-lindenhofgruppe-lindenhofspital-cd61c5",
+          "graduate-nurse-university-of-applied-sciences-higher-education-school-lindenhofgruppe-lindenhofspital-cd61c5",
+          "infirmier-infirmiere-diplome-e-hes-es-lindenhofgruppe-lindenhofspital-cd61c5",
+          "infermiere-a-diplomato-a-fh-hf-lindenhofgruppe-lindenhofspital-cd61c5",
+          "qualified-nurse-fh-hf-lindenhofgruppe-lindenhofspital-cd61c5",
+          "infirmiere-infirmier-diplome-e-hes-es-lindenhofgruppe-lindenhofspital-cd61c5",
+          "infermiere-a-diplomato-a-sup-sup-lindenhofgruppe-lindenhofspital-cd61c5",
+          "qualified-nursing-specialist-fh-hf-lindenhofgruppe-lindenhofspital-cd61c5",
+          "dipl-infirmiere-infirmier-hes-hf-lindenhofgruppe-lindenhofspital-cd61c5"
+        ],
+        "fr": [
+          "dipl-infermieristica-specialista-fh-hf-lindenhofgruppe-lindenhofspital-cd61c5",
+          "dipl-nursing-specialist-fh-hf-lindenhofgruppe-lindenhofspital-cd61c5",
+          "dipl-specialiste-en-soins-infirmiers-fh-hf-lindenhofgruppe-lindenhofspital-cd61c5",
+          "infermiere-a-diplomato-a-supsi-ssss-lindenhofgruppe-lindenhofspital-cd61c5",
+          "graduate-nurse-university-of-applied-sciences-higher-education-school-lindenhofgruppe-lindenhofspital-cd61c5",
+          "infirmier-infirmiere-diplome-e-hes-es-lindenhofgruppe-lindenhofspital-cd61c5",
+          "infermiere-a-diplomato-a-fh-hf-lindenhofgruppe-lindenhofspital-cd61c5",
+          "qualified-nurse-fh-hf-lindenhofgruppe-lindenhofspital-cd61c5",
+          "infirmiere-infirmier-diplome-e-hes-es-lindenhofgruppe-lindenhofspital-cd61c5",
+          "infermiere-a-diplomato-a-sup-sup-lindenhofgruppe-lindenhofspital-cd61c5",
+          "qualified-nursing-specialist-fh-hf-lindenhofgruppe-lindenhofspital-cd61c5",
+          "dipl-infirmiere-infirmier-hes-hf-lindenhofgruppe-lindenhofspital-cd61c5"
         ]
       },
       "needsRetranslation": true,
@@ -2099,7 +2199,7 @@
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:22:35.659Z",
+      "validThrough": "2027-01-22T21:46:28.064Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2133,7 +2233,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/pflegeexpertin-pflegeexperte-apn-mit-schwerpunkt-cns-urologie-und-interdisziplinaeres-fachgebiet/125cc491-745b-4db4-a064-038edb7d4551",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.653Z",
+      "crawledAt": "2026-12-23T21:46:28.062Z",
       "addressLocality": "Lindenhofgruppe",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2184,7 +2284,7 @@
       },
       "streetAddress": "Lindenhofgruppe",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T09:22:35.653Z",
+      "validThrough": "2027-02-07T21:46:28.062Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2206,11 +2306,11 @@
         "de": "Dipl. Pflegefachfrau/-mann mit MAS in Palliative Care oder Master of Science in Nursing",
         "fr": "Expert en soins / expert en soins APN Soins palliatifs"
       },
-      "description": "## Was du bewirkst\n• Du sicherst und entwickelst die Pflegequalität gemeinsam mit Fachentwicklung, Pflegemanagement und Bildung weiter\n• Durch dein evidenzbasiertes Wissen bringst du Richtlinien, Coachings und Praxisbegleitung in den klinischen Alltag\n• Als Teil des Shared Leadership Teams und des interprofessionellen Palliative Care Konsiliardienst gestaltest du die Zusammenarbeit aktiv mit\n• Du berätst und begleitest Patientinnen und Patienten sowie ihre Nahestehenden personzentriert, insbesondere in komplexen Situationen\n• Du unterstützt die betreuenden Teams sowie interne und externe Netzwerkpartner mit deiner fachlichen Expertise und wirkst bei Qualitätssicherung, Evaluation und Audits mit\n• Zudem bringst du deine fachliche Expertise auch direkt in die Pflegepraxis ein und arbeitest regelmässig in der direkten Patientenversorgung mit.\n\n## Was dich auszeichnet\n• Du bist diplomierte Pflegefachperson mit Abschluss Master of Science in Nursing (MScN) und hast eine Weiterbildung in Palliative Care (DAS, HFPP Palliative Care oder MAS Palliative Care)\n• Berufserfahrung im Fachbereich Palliative Care sind erwünscht und du bringst von Vorteil Kenntnisse und Interesse im Fachgebiet Onkologie mit\n• Early Palliative Care ist für dich kein Fremdwort\n• Du brennst darauf, die spezialisierte Palliativ Care Abteilung aktiv mitzugestalten und in der Palliative Care und Onkologie neue Wege zu gehen\nFerien und Freizeit\n• Mind. 26 Tage Ferien\n• 7 zusätzliche freie Tage, welche auf Wunsch ausbezahlt werden können\n• Möglichkeit Ferienkauf\n• Beim Nachtdienst eine Zeitgutschrift von 30%\nBetriebliches Gesundheitsmanagement (BGM) – \"ZÄME GSUND\"\n• Massnahmen zur Stärkung der Gesundheit\n• Kader- und Teamworkshops mit Fokus Gesundheit\nArbeit und Familie\n• KITA – Bedürfnisorientierte Öffnungszeiten\n• 16 Wochen Mutterschaftsurlaub bei 100% Lohnfortzahlung, 15 Tage bezahlter Vaterschaftsurlaub\nVergünstigungen und Angebote\n• REKA-Checks mit 20% Rabatt\n• Vergünstigte Verpflegung im Personalrestaurant\n• Vergünstigte Parkplätze / PubliBike-Abos\n• Vielfältige Mitarbeitendenrabatte\nVorsorge\n• Halber Koordinationsabzug gemäss BVG\n• Grosszügige Lohnfortzahlungsregelung bei Krankheit und Unfall (3 Monate Lohnfortzahlung durch Arbeitgeberin zu 100%, danach Taggeldleistungen zu 90%)\n\n## Miteinander für Bern – professionell und mit Herz\nQualität und Ausbildung der Pflege haben bei der Lindenhofgruppe eine langjährige Tradition. Freue dich auf ein Umfeld, das von Offenheit, Kollegialität und wertschätzendem Umgang geprägt ist. Komm in unser Team.\nFür das Wohlergehen der Menschen\nWie du dazu beiträgst\nWas du bewirkst\nWas dich auszeichnet\n\n## Gut zu wissen\n• Eine abwechslungsreiche, spannende und verantwortungsvolle Tätigkeit mit Gestaltungsspielraum\n• Eine wertschätzende Arbeitsatmosphäre in einem engagierten, kollegialen Team\n• Attraktives Arbeitsumfeld in einem modernen Privatspital\n• Gezielte Förderung der persönlichen und fachlichen Weiterentwicklung\nErste Wahl für Bern\nGemeinsam Zufriedenheit fördern und Qualität steigern\nWelche Vorteile du geniesst\nDie Lindenhofgruppe: Top-Arbeitgeberin mit Expertise und Empathie\nFerien und Freizeit\nBetriebliches Gesundheitsmanagement (BGM) – «ZÄME GSUND»\nArbeit und Familie\nVergünstigungen und Angebote\n\n## Vorsorge\nWeitere Informationen: Unsere Anstellungsbedingungen und Benefits – Lindenhofgruppe AG als Arbeitgeberin\nDein neuer Arbeitsort\nWo du deine Fähigkeiten entfaltest\n\n## Lindenhofgruppe\nBremgartenstrasse 117\n3001 Bern\nSchweiz\nGemeinsam stark\n\n## Warum bei der Lindenhofgruppe arbeiten\nBei der Lindenhofgruppe erwarten dich Teamgeist, Verantwortung und echte Wertschätzung. Über 2'600 Mitarbeitende aus Medizin, Pflege und Verwaltung arbeiten Hand in Hand, um unseren Patientinnen und Patienten die bestmögliche Versorgung zu bieten – menschlich, kompetent und zukunftsorientiert.\nAn unseren Standorten in Bern verbinden wir moderne Infrastruktur mit einer persönlichen Atmosphäre, die den fachlichen und menschlichen Austausch fördert.\n184'000+: Patientinnen und Patienten pro Jahr\n2'600+: engagierte Mitarbeitende\n\n## 31'000+\nstationäre Behandlungen jährlich\nWerde Teil unseres engagierten Teams – gemeinsam setzen wir uns täglich für höchste Qualität und das Wohl unserer Patientinnen und Patienten ein.\nWir freuen uns auf deine Online-Bewerbung und darauf, dich kennenzulernen.\nStellen, die dich auch interessieren könnten: Alle offenen stellen",
+      "description": "## Was du bewirkst\n• Du sicherst und entwickelst die Pflegequalität gemeinsam mit Fachentwicklung, Pflegemanagement und Bildung weiter\n• Durch dein evidenzbasiertes Wissen bringst du Richtlinien, Coachings und Praxisbegleitung in den klinischen Alltag\n• Als Teil des Shared Leadership Teams und des interprofessionellen Palliative Care Konsiliardienst gestaltest du die Zusammenarbeit aktiv mit\n• Du berätst und begleitest Patientinnen und Patienten sowie ihre Nahestehenden personzentriert, insbesondere in komplexen Situationen\n• Du unterstützt die betreuenden Teams sowie interne und externe Netzwerkpartner mit deiner fachlichen Expertise und wirkst bei Qualitätssicherung, Evaluation und Audits mit\n• Zudem bringst du deine fachliche Expertise auch direkt in die Pflegepraxis ein und arbeitest regelmässig in der direkten Patientenversorgung mit.\n\n## Was dich auszeichnet\n• Du bist diplomierte Pflegefachperson mit Abschluss Master of Science in Nursing (MScN) oder du bist motiviert diesen zu absolvieren und hast eine Weiterbildung in Palliative Care (DAS, HFPP Palliative Care oder MAS Palliative Care)\n• Berufserfahrung im Fachbereich Palliative Care sind erwünscht und du bringst von Vorteil Kenntnisse und Interesse im Fachgebiet Onkologie mit\n• Early Palliative Care ist für dich kein Fremdwort\n• Du brennst darauf, die spezialisierte Palliativ Care Abteilung aktiv mitzugestalten und in der Palliative Care und Onkologie neue Wege zu gehen\nFerien und Freizeit\n• Mind. 26 Tage Ferien\n• 7 zusätzliche freie Tage, welche auf Wunsch ausbezahlt werden können\n• Möglichkeit Ferienkauf\n• Beim Nachtdienst eine Zeitgutschrift von 30%\nBetriebliches Gesundheitsmanagement (BGM) – \"ZÄME GSUND\"\n• Massnahmen zur Stärkung der Gesundheit\n• Kader- und Teamworkshops mit Fokus Gesundheit\nArbeit und Familie\n• KITA – Bedürfnisorientierte Öffnungszeiten\n• 16 Wochen Mutterschaftsurlaub bei 100% Lohnfortzahlung, 15 Tage bezahlter Vaterschaftsurlaub\nVergünstigungen und Angebote\n• REKA-Checks mit 20% Rabatt\n• Vergünstigte Verpflegung im Personalrestaurant\n• Vergünstigte Parkplätze / PubliBike-Abos\n• Vielfältige Mitarbeitendenrabatte\nVorsorge\n• Halber Koordinationsabzug gemäss BVG\n• Grosszügige Lohnfortzahlungsregelung bei Krankheit und Unfall (3 Monate Lohnfortzahlung durch Arbeitgeberin zu 100%, danach Taggeldleistungen zu 90%)\n\n## Miteinander für Bern – professionell und mit Herz\nQualität und Ausbildung der Pflege haben bei der Lindenhofgruppe eine langjährige Tradition. Freue dich auf ein Umfeld, das von Offenheit, Kollegialität und wertschätzendem Umgang geprägt ist. Komm in unser Team.\nFür das Wohlergehen der Menschen\nWie du dazu beiträgst\nWas du bewirkst\nWas dich auszeichnet\n\n## Gut zu wissen\n• Eine abwechslungsreiche, spannende und verantwortungsvolle Tätigkeit mit Gestaltungsspielraum\n• Eine wertschätzende Arbeitsatmosphäre in einem engagierten, kollegialen Team\n• Attraktives Arbeitsumfeld in einem modernen Privatspital\n• Gezielte Förderung der persönlichen und fachlichen Weiterentwicklung\nErste Wahl für Bern\nGemeinsam Zufriedenheit fördern und Qualität steigern\nWelche Vorteile du geniesst\nDie Lindenhofgruppe: Top-Arbeitgeberin mit Expertise und Empathie\nFerien und Freizeit\nBetriebliches Gesundheitsmanagement (BGM) – «ZÄME GSUND»\nArbeit und Familie\nVergünstigungen und Angebote\n\n## Vorsorge\nWeitere Informationen: Unsere Anstellungsbedingungen und Benefits – Lindenhofgruppe AG als Arbeitgeberin\nDein neuer Arbeitsort\nWo du deine Fähigkeiten entfaltest\n\n## Lindenhofgruppe\nBremgartenstrasse 117\n3001 Bern\nSchweiz\nGemeinsam stark\n\n## Warum bei der Lindenhofgruppe arbeiten\nBei der Lindenhofgruppe erwarten dich Teamgeist, Verantwortung und echte Wertschätzung. Über 2'600 Mitarbeitende aus Medizin, Pflege und Verwaltung arbeiten Hand in Hand, um unseren Patientinnen und Patienten die bestmögliche Versorgung zu bieten – menschlich, kompetent und zukunftsorientiert.\nAn unseren Standorten in Bern verbinden wir moderne Infrastruktur mit einer persönlichen Atmosphäre, die den fachlichen und menschlichen Austausch fördert.\n184'000+: Patientinnen und Patienten pro Jahr\n2'600+: engagierte Mitarbeitende\n\n## 31'000+\nstationäre Behandlungen jährlich\nWerde Teil unseres engagierten Teams – gemeinsam setzen wir uns täglich für höchste Qualität und das Wohl unserer Patientinnen und Patienten ein.\nWir freuen uns auf deine Online-Bewerbung und darauf, dich kennenzulernen.\nStellen, die dich auch interessieren könnten: Alle offenen stellen",
       "descriptionByLocale": {
         "it": "## Cosa fai\n• Garantisci e sviluppi la qualità della cura insieme allo sviluppo, la gestione e l'istruzione specialistici\n• Attraverso la vostra conoscenza basata sulle prove, portate linee guida, coaching e supporto pratica nella vita clinica quotidiana.\n• Nell'ambito del team di leadership condiviso e del servizio di consulenza di assistenza palliative interprofessionale, si forma attivamente la cooperazione con\n• Si consiglia e accompagna i pazienti e i loro cari concentrati, soprattutto in situazioni complesse\n• Supporti i team di supervisione e i partner di rete interni ed esterni con le tue competenze tecniche e contribuisci a garantire la qualità, la valutazione e gli audit\n• Inoltre, si porta la vostra esperienza professionale direttamente nella pratica di cura e regolarmente lavorare nella cura del paziente diretta.\n\n## Cosa ti distingue\n• Sei un'infermiera qualificata con un Master of Science in grado di infermieristica (MScN) e hai una formazione avanzata in cure palliative (DAS, HFPP assistenza palliativa o MAS assistenza palliativa)\n• L'esperienza professionale nel campo della cura palliativa è desiderata e si avvantaggia di portare conoscenza e interesse nel campo dell'oncologia\n• Early Palliative Care non è una parola straniera per voi\n• Siete desiderosi di plasmare attivamente il reparto di assistenza palliativa specializzata e rompere nuovo terreno in cure palliative e oncologia\nVacanze e tempo libero\n• Mente. 26 giorni di vacanza\n• 7 giorni gratuiti aggiuntivi, che possono essere pagati su richiesta\n• Possibilità di acquistare una vacanza\n• Al servizio notturno un tempo di credito del 30%\nGestione della salute sul lavoro (BGM) - \"ZÄME GSUND\"\n• Misure per rafforzare la salute\n• Laboratori di Cadre e Team con focus sulla salute\nLavoro e famiglia\n• KITA – orari di apertura orientati alle esigenze\n• 16 settimane di congedo di maternità con 100% paga continua, 15 giorni di congedo di paternità pagato\nVantaggi e offerte\n• REKA controlli con 20% di sconto\n• Cibo scontato nel ristorante del personale\n• Parcheggio sconto / Abbonamenti PubliBike\n• Vari sconti sui dipendenti\nPrecauzioni\n• Deduzione di metà coordinamento secondo BVG\n• Prospettive salariali generose in caso di malattia e infortunio (3 mesi di prosecuzione salariale da parte del datore di lavoro al 100%, poi indennità giornaliere al 90%)\n\n## Insieme per Berna – professionale e con cuore\nQualità e formazione della cura hanno una lunga tradizione al Gruppo Lindenhof. Attendere con ansia un ambiente caratterizzato da apertura, collegialità e interazione apprezzata. Unisciti alla nostra squadra.\nPer il benessere del popolo\nCome contribuire ad esso\nCosa fai\nCosa ti distingue\n\n## Buono a sapersi\n• Un'attività varia, emozionante e responsabile con lo scopo di progettare\n• Un'atmosfera di lavoro apprezzata in un team impegnato e collegiale\n• Ambiente di lavoro attraente in un moderno ospedale privato\n• Promozione mirata dello sviluppo personale e professionale\nPrima scelta per Berna\nLavorare insieme per promuovere la soddisfazione e aumentare la qualità\nQuali vantaggi ti piace\nGruppo Lindenhof: Top datore di lavoro con competenza ed empatia\nVacanze e tempo libero\nGestione della salute sul lavoro (BGM) – “ZÄME GSUND”\nLavoro e famiglia\nVantaggi e offerte\n\n## Precauzioni\nUlteriori informazioni: Le nostre condizioni di lavoro e benefici – Lindenhofgruppe AG come datore di lavoro\nIl tuo nuovo posto di lavoro\nDove sviluppare le tue competenze\n\n## Gruppo Lindenhof\nBremgartenstrasse 117\n3001 Berna\nSvizzera\nForte insieme\n\n## Perché lavorare al Gruppo Lindenhof\nAl gruppo Lindenhof, spirito di squadra, responsabilità e vero apprezzamento vi aspettano. Più di 2.600 dipendenti di medicina, assistenza e amministrazione lavorano di mano in mano per offrire ai nostri pazienti la migliore assistenza possibile – umana, competente e orientata al futuro.\nNelle nostre sedi a Berna, combiniamo l'infrastruttura moderna con un'atmosfera personale che promuove lo scambio professionale e umano.\n184.000+ pazienti all'anno\n2.600+: dipendenti impegnati\n\n## 31'000+\nTrattamento ospedaliero annuale\nEntrate nel nostro team dedicato – insieme lavoriamo ogni giorno per la massima qualità e il benessere dei nostri pazienti.\nNon vediamo l'ora della tua applicazione online e di conoscerti.\nLavori che potrebbero interessarti: Tutte le posizioni aperte",
         "en": "## What you do\n• You ensure and develop the quality of care together with specialist development, care management and education\n• Through your evidence-based knowledge, you bring guidelines, coaching and practice support into everyday clinical life.\n• As part of the shared leadership team and the interprofessional palliative care consultancy service, you actively shape the cooperation with\n• You advise and accompany patients and their loved ones person-centered, especially in complex situations\n• You support the supervising teams as well as internal and external network partners with your technical expertise and contribute to quality assurance, evaluation and audits\n• In addition, you bring your professional expertise directly into the nursing practice and regularly work in direct patient care.\n\n## What distinguishes you\n• You are a qualified nurse with a Master of Science in Nursing degree (MScN) and have advanced training in palliative care (DAS, HFPP palliative care or MAS palliative care)\n• Professional experience in the field of palliative care is desired and you advantageously bring knowledge and interest in the field of oncology\n• Early Palliative Care is not a foreign word for you\n• You are eager to actively shape the specialized palliative care department and to break new ground in palliative care and oncology\nHolidays and leisure\n• Mind. 26 days holiday\n• 7 additional free days, which can be paid out on request\n• Possibility to buy a holiday\n• At night service a time credit of 30%\nOccupational Health Management (BGM) - \"ZÄME GSUND\"\n• Measures to strengthen health\n• Cadre and team workshops with focus on health\nWork and family\n• KITA – needs-oriented opening hours\n• 16 weeks of maternity leave with 100% continued pay, 15 days of paid paternity leave\nAdvantages and offers\n• REKA checks with 20% discount\n• Discounted food in the staff restaurant\n• Discount parking / PubliBike subscriptions\n• Various employee discounts\nPrecautions\n• Half coordination deduction according to BVG\n• Generous wage continuation in case of illness and accident (3 months of wage continuation by employer to 100%, then daily allowances to 90%)\n\n## Together for Bern – professional and with heart\nQuality and training of care have a long tradition at the Lindenhof Group. Look forward to an environment that is characterized by openness, collegiality and appreciative interaction. Join our team.\nFor the welfare of the people\nHow you contribute to it\nWhat you do\nWhat distinguishes you\n\n## Good to know\n• A varied, exciting and responsible activity with scope for design\n• An appreciative working atmosphere in a committed, collegial team\n• Attractive working environment in a modern private hospital\n• Targeted promotion of personal and professional development\nFirst choice for Bern\nWorking together to promote satisfaction and increase quality\nWhat benefits you enjoy\nThe Lindenhof Group: Top employer with expertise and empathy\nHolidays and leisure\nOccupational Health Management (BGM) – “ZÄME GSUND”\nWork and family\nAdvantages and offers\n\n## Precautions\nFurther information: Our employment conditions and benefits – Lindenhofgruppe AG as an employer\nYour new place of work\nWhere you develop your skills\n\n## Lindenhof Group\nBremgartenstrasse 117\n3001 Bern\nSwitzerland\nStrong together\n\n## Why work at the Lindenhof Group\nAt the Lindenhof Group, team spirit, responsibility and real appreciation await you. More than 2,600 employees from medicine, care and administration work hand in hand to offer our patients the best possible care – human, competent and future-oriented.\nAt our locations in Bern, we combine modern infrastructure with a personal atmosphere that promotes professional and human exchange.\n184,000+ patients per year\n2,600+: committed employees\n\n## 31'000+\nInpatient treatment annually\nBecome part of our dedicated team – together we work every day for the highest quality and the well-being of our patients.\nWe look forward to your online application and getting to know you.\nJobs that might also interest you: All open positions",
-        "de": "## Was du bewirkst\n• Du sicherst und entwickelst die Pflegequalität gemeinsam mit Fachentwicklung, Pflegemanagement und Bildung weiter\n• Durch dein evidenzbasiertes Wissen bringst du Richtlinien, Coachings und Praxisbegleitung in den klinischen Alltag\n• Als Teil des Shared Leadership Teams und des interprofessionellen Palliative Care Konsiliardienst gestaltest du die Zusammenarbeit aktiv mit\n• Du berätst und begleitest Patientinnen und Patienten sowie ihre Nahestehenden personzentriert, insbesondere in komplexen Situationen\n• Du unterstützt die betreuenden Teams sowie interne und externe Netzwerkpartner mit deiner fachlichen Expertise und wirkst bei Qualitätssicherung, Evaluation und Audits mit\n• Zudem bringst du deine fachliche Expertise auch direkt in die Pflegepraxis ein und arbeitest regelmässig in der direkten Patientenversorgung mit.\n\n## Was dich auszeichnet\n• Du bist diplomierte Pflegefachperson mit Abschluss Master of Science in Nursing (MScN) und hast eine Weiterbildung in Palliative Care (DAS, HFPP Palliative Care oder MAS Palliative Care)\n• Berufserfahrung im Fachbereich Palliative Care sind erwünscht und du bringst von Vorteil Kenntnisse und Interesse im Fachgebiet Onkologie mit\n• Early Palliative Care ist für dich kein Fremdwort\n• Du brennst darauf, die spezialisierte Palliativ Care Abteilung aktiv mitzugestalten und in der Palliative Care und Onkologie neue Wege zu gehen\nFerien und Freizeit\n• Mind. 26 Tage Ferien\n• 7 zusätzliche freie Tage, welche auf Wunsch ausbezahlt werden können\n• Möglichkeit Ferienkauf\n• Beim Nachtdienst eine Zeitgutschrift von 30%\nBetriebliches Gesundheitsmanagement (BGM) – \"ZÄME GSUND\"\n• Massnahmen zur Stärkung der Gesundheit\n• Kader- und Teamworkshops mit Fokus Gesundheit\nArbeit und Familie\n• KITA – Bedürfnisorientierte Öffnungszeiten\n• 16 Wochen Mutterschaftsurlaub bei 100% Lohnfortzahlung, 15 Tage bezahlter Vaterschaftsurlaub\nVergünstigungen und Angebote\n• REKA-Checks mit 20% Rabatt\n• Vergünstigte Verpflegung im Personalrestaurant\n• Vergünstigte Parkplätze / PubliBike-Abos\n• Vielfältige Mitarbeitendenrabatte\nVorsorge\n• Halber Koordinationsabzug gemäss BVG\n• Grosszügige Lohnfortzahlungsregelung bei Krankheit und Unfall (3 Monate Lohnfortzahlung durch Arbeitgeberin zu 100%, danach Taggeldleistungen zu 90%)\n\n## Miteinander für Bern – professionell und mit Herz\nQualität und Ausbildung der Pflege haben bei der Lindenhofgruppe eine langjährige Tradition. Freue dich auf ein Umfeld, das von Offenheit, Kollegialität und wertschätzendem Umgang geprägt ist. Komm in unser Team.\nFür das Wohlergehen der Menschen\nWie du dazu beiträgst\nWas du bewirkst\nWas dich auszeichnet\n\n## Gut zu wissen\n• Eine abwechslungsreiche, spannende und verantwortungsvolle Tätigkeit mit Gestaltungsspielraum\n• Eine wertschätzende Arbeitsatmosphäre in einem engagierten, kollegialen Team\n• Attraktives Arbeitsumfeld in einem modernen Privatspital\n• Gezielte Förderung der persönlichen und fachlichen Weiterentwicklung\nErste Wahl für Bern\nGemeinsam Zufriedenheit fördern und Qualität steigern\nWelche Vorteile du geniesst\nDie Lindenhofgruppe: Top-Arbeitgeberin mit Expertise und Empathie\nFerien und Freizeit\nBetriebliches Gesundheitsmanagement (BGM) – «ZÄME GSUND»\nArbeit und Familie\nVergünstigungen und Angebote\n\n## Vorsorge\nWeitere Informationen: Unsere Anstellungsbedingungen und Benefits – Lindenhofgruppe AG als Arbeitgeberin\nDein neuer Arbeitsort\nWo du deine Fähigkeiten entfaltest\n\n## Lindenhofgruppe\nBremgartenstrasse 117\n3001 Bern\nSchweiz\nGemeinsam stark\n\n## Warum bei der Lindenhofgruppe arbeiten\nBei der Lindenhofgruppe erwarten dich Teamgeist, Verantwortung und echte Wertschätzung. Über 2'600 Mitarbeitende aus Medizin, Pflege und Verwaltung arbeiten Hand in Hand, um unseren Patientinnen und Patienten die bestmögliche Versorgung zu bieten – menschlich, kompetent und zukunftsorientiert.\nAn unseren Standorten in Bern verbinden wir moderne Infrastruktur mit einer persönlichen Atmosphäre, die den fachlichen und menschlichen Austausch fördert.\n184'000+: Patientinnen und Patienten pro Jahr\n2'600+: engagierte Mitarbeitende\n\n## 31'000+\nstationäre Behandlungen jährlich\nWerde Teil unseres engagierten Teams – gemeinsam setzen wir uns täglich für höchste Qualität und das Wohl unserer Patientinnen und Patienten ein.\nWir freuen uns auf deine Online-Bewerbung und darauf, dich kennenzulernen.\nStellen, die dich auch interessieren könnten: Alle offenen stellen",
+        "de": "## Was du bewirkst\n• Du sicherst und entwickelst die Pflegequalität gemeinsam mit Fachentwicklung, Pflegemanagement und Bildung weiter\n• Durch dein evidenzbasiertes Wissen bringst du Richtlinien, Coachings und Praxisbegleitung in den klinischen Alltag\n• Als Teil des Shared Leadership Teams und des interprofessionellen Palliative Care Konsiliardienst gestaltest du die Zusammenarbeit aktiv mit\n• Du berätst und begleitest Patientinnen und Patienten sowie ihre Nahestehenden personzentriert, insbesondere in komplexen Situationen\n• Du unterstützt die betreuenden Teams sowie interne und externe Netzwerkpartner mit deiner fachlichen Expertise und wirkst bei Qualitätssicherung, Evaluation und Audits mit\n• Zudem bringst du deine fachliche Expertise auch direkt in die Pflegepraxis ein und arbeitest regelmässig in der direkten Patientenversorgung mit.\n\n## Was dich auszeichnet\n• Du bist diplomierte Pflegefachperson mit Abschluss Master of Science in Nursing (MScN) oder du bist motiviert diesen zu absolvieren und hast eine Weiterbildung in Palliative Care (DAS, HFPP Palliative Care oder MAS Palliative Care)\n• Berufserfahrung im Fachbereich Palliative Care sind erwünscht und du bringst von Vorteil Kenntnisse und Interesse im Fachgebiet Onkologie mit\n• Early Palliative Care ist für dich kein Fremdwort\n• Du brennst darauf, die spezialisierte Palliativ Care Abteilung aktiv mitzugestalten und in der Palliative Care und Onkologie neue Wege zu gehen\nFerien und Freizeit\n• Mind. 26 Tage Ferien\n• 7 zusätzliche freie Tage, welche auf Wunsch ausbezahlt werden können\n• Möglichkeit Ferienkauf\n• Beim Nachtdienst eine Zeitgutschrift von 30%\nBetriebliches Gesundheitsmanagement (BGM) – \"ZÄME GSUND\"\n• Massnahmen zur Stärkung der Gesundheit\n• Kader- und Teamworkshops mit Fokus Gesundheit\nArbeit und Familie\n• KITA – Bedürfnisorientierte Öffnungszeiten\n• 16 Wochen Mutterschaftsurlaub bei 100% Lohnfortzahlung, 15 Tage bezahlter Vaterschaftsurlaub\nVergünstigungen und Angebote\n• REKA-Checks mit 20% Rabatt\n• Vergünstigte Verpflegung im Personalrestaurant\n• Vergünstigte Parkplätze / PubliBike-Abos\n• Vielfältige Mitarbeitendenrabatte\nVorsorge\n• Halber Koordinationsabzug gemäss BVG\n• Grosszügige Lohnfortzahlungsregelung bei Krankheit und Unfall (3 Monate Lohnfortzahlung durch Arbeitgeberin zu 100%, danach Taggeldleistungen zu 90%)\n\n## Miteinander für Bern – professionell und mit Herz\nQualität und Ausbildung der Pflege haben bei der Lindenhofgruppe eine langjährige Tradition. Freue dich auf ein Umfeld, das von Offenheit, Kollegialität und wertschätzendem Umgang geprägt ist. Komm in unser Team.\nFür das Wohlergehen der Menschen\nWie du dazu beiträgst\nWas du bewirkst\nWas dich auszeichnet\n\n## Gut zu wissen\n• Eine abwechslungsreiche, spannende und verantwortungsvolle Tätigkeit mit Gestaltungsspielraum\n• Eine wertschätzende Arbeitsatmosphäre in einem engagierten, kollegialen Team\n• Attraktives Arbeitsumfeld in einem modernen Privatspital\n• Gezielte Förderung der persönlichen und fachlichen Weiterentwicklung\nErste Wahl für Bern\nGemeinsam Zufriedenheit fördern und Qualität steigern\nWelche Vorteile du geniesst\nDie Lindenhofgruppe: Top-Arbeitgeberin mit Expertise und Empathie\nFerien und Freizeit\nBetriebliches Gesundheitsmanagement (BGM) – «ZÄME GSUND»\nArbeit und Familie\nVergünstigungen und Angebote\n\n## Vorsorge\nWeitere Informationen: Unsere Anstellungsbedingungen und Benefits – Lindenhofgruppe AG als Arbeitgeberin\nDein neuer Arbeitsort\nWo du deine Fähigkeiten entfaltest\n\n## Lindenhofgruppe\nBremgartenstrasse 117\n3001 Bern\nSchweiz\nGemeinsam stark\n\n## Warum bei der Lindenhofgruppe arbeiten\nBei der Lindenhofgruppe erwarten dich Teamgeist, Verantwortung und echte Wertschätzung. Über 2'600 Mitarbeitende aus Medizin, Pflege und Verwaltung arbeiten Hand in Hand, um unseren Patientinnen und Patienten die bestmögliche Versorgung zu bieten – menschlich, kompetent und zukunftsorientiert.\nAn unseren Standorten in Bern verbinden wir moderne Infrastruktur mit einer persönlichen Atmosphäre, die den fachlichen und menschlichen Austausch fördert.\n184'000+: Patientinnen und Patienten pro Jahr\n2'600+: engagierte Mitarbeitende\n\n## 31'000+\nstationäre Behandlungen jährlich\nWerde Teil unseres engagierten Teams – gemeinsam setzen wir uns täglich für höchste Qualität und das Wohl unserer Patientinnen und Patienten ein.\nWir freuen uns auf deine Online-Bewerbung und darauf, dich kennenzulernen.\nStellen, die dich auch interessieren könnten: Alle offenen stellen",
         "fr": "## Ce que vous faites\n• Vous assurez et développez la qualité des soins avec le développement spécialisé, la gestion des soins et l'éducation\n• Grâce à vos connaissances fondées sur des données probantes, vous apportez des lignes directrices, un encadrement et un soutien pratique dans la vie clinique quotidienne.\n• Dans le cadre de l'équipe de leadership partagée et du service de conseil interprofessionnel en soins palliatifs, vous façonnez activement la coopération avec\n• Vous conseillez et accompagnez les patients et leurs proches centrés sur la personne, en particulier dans des situations complexes\n• Vous accompagnez les équipes de supervision ainsi que les partenaires internes et externes du réseau avec votre expertise technique et contribuez à l'assurance de la qualité, à l'évaluation et aux audits\n• En outre, vous apportez votre expertise professionnelle directement dans la pratique infirmière et travaillez régulièrement dans les soins directs des patients.\n\n## Ce qui vous distingue\n• Vous êtes une infirmière qualifiée titulaire d'une maîtrise en sciences infirmières (MScN) et avez une formation avancée en soins palliatifs (DAS, HFPP soins palliatifs ou MAS soins palliatifs)\n• Une expérience professionnelle dans le domaine des soins palliatifs est souhaitée et vous apportez avantageusement connaissance et intérêt dans le domaine de l'oncologie\n• Les soins palliatifs précoces ne sont pas un mot étranger pour vous\n• Vous êtes impatient de façonner activement le département de soins palliatifs spécialisés et de percer de nouveaux horizons en soins palliatifs et en oncologie\nVacances et loisirs\n• Esprit. 26 jours de vacances\n• 7 jours gratuits supplémentaires, qui peuvent être payés sur demande\n• Possibilité d'acheter des vacances\n• Au service de nuit un crédit de temps de 30%\nGestion de la santé au travail (BGM) - \"ZÄME GSUND\"\n• Mesures visant à renforcer la santé\n• Ateliers sur les cadres et les équipes axés sur la santé\nTravail et famille\n• KITA – heures d'ouverture axées sur les besoins\n• 16 semaines de congé de maternité avec 100% de salaire continu, 15 jours de congé de paternité payé\nAvantages et offres\n• Reka vérifie avec 20% de réduction\n• Restauration à prix réduit dans le restaurant du personnel\n• Parking à rabais / PubliBike abonnements\n• Divers rabais aux employés\nPrécautions\n• Déduction pour demi-coordination selon BVG\n• Maintien d'un salaire généreux en cas de maladie et d'accident (3 mois de maintien d'un salaire par l'employeur à 100 %, puis indemnités journalières à 90 %)\n\n## Ensemble pour Berne – professionnel et avec cœur\nLa qualité et la formation des soins ont une longue tradition au sein du groupe Lindenhof. Prévoyez un environnement caractérisé par l'ouverture, la collégialité et l'interaction reconnaissante. Rejoignez notre équipe.\nPour le bien du peuple\nComment vous y contribuez\nCe que vous faites\nCe qui vous distingue\n\n## Bon à savoir\n• Une activité variée, passionnante et responsable avec des possibilités de conception\n• Une atmosphère de travail reconnaissante dans une équipe engagée et collégiale\n• Un environnement de travail attrayant dans un hôpital privé moderne\n• Promotion ciblée du perfectionnement personnel et professionnel\nPremier choix pour Berne\nTravailler ensemble pour promouvoir la satisfaction et améliorer la qualité\nQuels avantages vous appréciez\nLe groupe Lindenhof : meilleur employeur avec expertise et empathie\nVacances et loisirs\nGestion de la santé au travail (BGM) – -ZÄME GSUND\nTravail et famille\nAvantages et offres\n\n## Précautions\nInformations complémentaires: Nos conditions d'emploi et avantages sociaux – Lindenhofgruppe AG en tant qu'employeur\nVotre nouveau lieu de travail\nOù vous développez vos compétences\n\n## Groupe Lindenhof\nBremgartenstrasse 117\n3001 Berne\nSuisse\nForts ensemble\n\n## Pourquoi travailler au Lindenhof Group\nAu sein du groupe Lindenhof, esprit d'équipe, responsabilité et appréciation réelle vous attendent. Plus de 2600 employés de médecine, de soins et d'administration travaillent main dans la main pour offrir à nos patients les meilleurs soins possibles – humains, compétents et orientés vers l'avenir.\nChez nous, à Berne, nous associons une infrastructure moderne à une atmosphère personnelle qui favorise les échanges professionnels et humains.\n184 000 patients et plus par an\n2600+: employés engagés\n\n## 31'000+\nTraitement en établissement annuel\nFaites partie de notre équipe dédiée – ensemble, nous travaillons tous les jours pour la plus haute qualité et le bien-être de nos patients.\nNous nous réjouissons de votre candidature en ligne et de vous connaître.\nEmplois qui pourraient également vous intéresser: Tous les postes ouverts"
       },
       "location": "Lindenhofgruppe",
@@ -2218,7 +2318,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-pflegefachfrau-mann-mit-mas-in-palliative-care-oder-master-of-science-in-nursing/0c3905d9-eb91-4b81-b02a-af53834b58fc",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.647Z",
+      "crawledAt": "2026-12-23T21:46:28.060Z",
       "addressLocality": "Lindenhofgruppe",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2274,7 +2374,7 @@
       },
       "streetAddress": "Lindenhofgruppe",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-17T09:22:35.647Z",
+      "validThrough": "2027-02-16T21:46:28.060Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2308,7 +2408,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/medizinische-r-codierer-in/d32f2979-ad28-4e51-8cfa-b7cc7a1115af",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.640Z",
+      "crawledAt": "2026-12-23T21:46:28.057Z",
       "addressLocality": "Muristalden",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2367,7 +2467,7 @@
       },
       "streetAddress": "Muristalden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:22:35.640Z",
+      "validThrough": "2027-01-22T21:46:28.057Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2401,7 +2501,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-pflegefachfrau-mann-hf-fh-mit-zusatzfunktion-berufsbilder-in/32456c2d-bcc0-4859-8593-dcff8e13d958",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.633Z",
+      "crawledAt": "2026-12-23T21:46:28.054Z",
       "addressLocality": "Sonnenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2452,7 +2552,7 @@
       },
       "streetAddress": "Sonnenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-25T09:22:35.633Z",
+      "validThrough": "2027-02-24T21:46:28.054Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2486,7 +2586,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/lagerungspfleger-in-lindenhofspital/f4b32b93-4d14-4f20-b6de-669deb850c7e",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.623Z",
+      "crawledAt": "2026-12-23T21:46:28.052Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2535,7 +2635,7 @@
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-26T09:22:35.623Z",
+      "validThrough": "2027-02-25T21:46:28.052Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2569,7 +2669,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/techn-sterilisationsassistent-in-oder-mediziniproduktetechnologe-login-efz-sonnenhofspital/8fffe99f-28d1-43a2-be22-224385cc9366",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.616Z",
+      "crawledAt": "2026-12-23T21:46:28.050Z",
       "addressLocality": "Sonnenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2621,7 +2721,7 @@
       },
       "streetAddress": "Sonnenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-27T09:22:35.616Z",
+      "validThrough": "2027-02-26T21:46:28.050Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2655,7 +2755,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-pflegefachfrau-mann-hf-fh-onkologisches-ambulatorium/1c06475f-1946-49ab-a4fa-84cf1870f521",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.609Z",
+      "crawledAt": "2026-12-23T21:46:28.047Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2707,7 +2807,7 @@
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-03T09:22:35.609Z",
+      "validThrough": "2027-03-02T21:46:28.047Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2741,7 +2841,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/fachexperte-fachexpertin-infektionspraevention-in-ausbildung/4d256b3d-d871-4af5-98fe-23182079a0d0",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.597Z",
+      "crawledAt": "2026-12-23T21:46:28.043Z",
       "addressLocality": "Engeried",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2791,7 +2891,7 @@
       },
       "streetAddress": "Engeried",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T09:22:35.597Z",
+      "validThrough": "2027-03-03T21:46:28.043Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2825,7 +2925,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/fachfrau-mann-gesundheit-medizinische-praxisassistenz/5020b1a6-10a3-45bc-922b-a3eb5bdb5792",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.589Z",
+      "crawledAt": "2026-12-23T21:46:28.039Z",
       "addressLocality": "Sonnenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2877,7 +2977,7 @@
       },
       "streetAddress": "Sonnenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-08T09:22:35.589Z",
+      "validThrough": "2027-03-07T21:46:28.039Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2911,7 +3011,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-fachfrau-mann-operationstechnik-hf-lindenhofspital/109f65de-a096-4470-99bf-a78feaef7acb",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.581Z",
+      "crawledAt": "2026-12-23T21:46:28.037Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2962,7 +3062,7 @@
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-09T09:22:35.581Z",
+      "validThrough": "2027-03-09T21:46:28.037Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2996,7 +3096,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/fachfrau-mann-gesundheit-onkologie/146d4cb5-e0d4-44a4-aa08-47123fd1c6eb",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.574Z",
+      "crawledAt": "2026-12-23T21:46:28.034Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3047,7 +3147,7 @@
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T09:22:35.574Z",
+      "validThrough": "2027-03-18T21:46:28.034Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3081,7 +3181,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/it-security-professional/d7095c7b-1466-4a1f-894c-c1568263f1df",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.566Z",
+      "crawledAt": "2026-12-23T21:46:28.031Z",
       "addressLocality": "Lindenhofgruppe",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3128,7 +3228,7 @@
       },
       "streetAddress": "Lindenhofgruppe",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-18T09:22:35.566Z",
+      "validThrough": "2027-03-18T21:46:28.031Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3162,7 +3262,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/med-praxisassistent-in-mpa/de05fb76-27cb-4951-86f3-5b9ed17f96a8",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.558Z",
+      "crawledAt": "2026-12-23T21:46:28.027Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3212,7 +3312,7 @@
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-22T09:22:35.558Z",
+      "validThrough": "2027-03-21T21:46:28.027Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3246,7 +3346,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-pflegefachfrau-mann-fh-hf-baby-familie/193b3cb6-f3a1-4447-a3cb-80c5b0f933cb",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.551Z",
+      "crawledAt": "2026-12-23T21:46:28.025Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3278,12 +3378,12 @@
           "dipl-pflegefachfrau-mann-fh-hf-baby-familie-lindenhofgruppe-lindenhofspital",
           "dipl-pflegefachfrau-mann-fh-hf-baby-familie-lindenhofgruppe-ch"
         ],
+        "de": [
+          "dipl-pflegefachfrau-mann-fh-hf-baby-familie-lindenhofgruppe-lindenhofspital"
+        ],
         "fr": [
           "dipl-pflegefachfrau-mann-fh-hf-baby-familie-lindenhofgruppe-lindenhofspital",
           "dipl-pflegefachfrau-mann-fh-hf-baby-familie-lindenhofgruppe-ch"
-        ],
-        "de": [
-          "dipl-pflegefachfrau-mann-fh-hf-baby-familie-lindenhofgruppe-lindenhofspital"
         ]
       },
       "firstSeenAt": "2026-12-22T10:12:11.816Z",
@@ -3302,7 +3402,7 @@
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T09:22:35.551Z",
+      "validThrough": "2027-03-22T21:46:28.025Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3336,7 +3436,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/fachfrau-mann-gesundheit/be6c1d11-25f0-4878-bb65-1beffb7b1aeb",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.544Z",
+      "crawledAt": "2026-12-23T21:46:28.022Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3368,12 +3468,12 @@
           "fachfrau-mann-gesundheit-lindenhofgruppe-lindenhofspital",
           "fachfrau-mann-gesundheit-lindenhofgruppe-ch"
         ],
+        "de": [
+          "fachfrau-mann-gesundheit-lindenhofgruppe-lindenhofspital"
+        ],
         "fr": [
           "fachfrau-mann-gesundheit-lindenhofgruppe-lindenhofspital",
           "fachfrau-mann-gesundheit-lindenhofgruppe-ch"
-        ],
-        "de": [
-          "fachfrau-mann-gesundheit-lindenhofgruppe-lindenhofspital"
         ]
       },
       "firstSeenAt": "2026-10-08T09:51:23.572Z",
@@ -3392,7 +3492,7 @@
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-22T09:22:35.544Z",
+      "validThrough": "2027-01-22T21:46:28.022Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3426,7 +3526,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-pflegefachfrau-mann-fh-hf-onkologie/659945e1-832a-4886-a694-bbda223b5a32",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.536Z",
+      "crawledAt": "2026-12-23T21:46:28.019Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3458,12 +3558,12 @@
           "dipl-pflegefachfrau-mann-fh-hf-onkologie-lindenhofgruppe-lindenhofspital",
           "dipl-pflegefachfrau-mann-fh-hf-onkologie-lindenhofgruppe-ch"
         ],
+        "de": [
+          "dipl-pflegefachfrau-mann-fh-hf-onkologie-lindenhofgruppe-lindenhofspital"
+        ],
         "fr": [
           "dipl-pflegefachfrau-mann-fh-hf-onkologie-lindenhofgruppe-lindenhofspital",
           "dipl-pflegefachfrau-mann-fh-hf-onkologie-lindenhofgruppe-ch"
-        ],
-        "de": [
-          "dipl-pflegefachfrau-mann-fh-hf-onkologie-lindenhofgruppe-lindenhofspital"
         ]
       },
       "firstSeenAt": "2026-12-22T21:52:26.458Z",
@@ -3482,7 +3582,7 @@
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T09:22:35.536Z",
+      "validThrough": "2027-03-23T21:46:28.019Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3516,7 +3616,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/fachmitarbeiter-in-fakturierung-ambulant/3640a37d-a7b0-469a-bb07-47b87a904e8d",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.522Z",
+      "crawledAt": "2026-12-23T21:46:28.015Z",
       "addressLocality": "Muristalden",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3535,7 +3635,9 @@
       "applyUrl": "https://bewerben.lindenhofgruppe.ch/fachmitarbeiterin-patadmin-spezialgebiet-profil2-de-f3130.html?agid=20",
       "requirements": [],
       "requirementsByLocale": {},
-      "needsRetranslation": true,
+      "previousSlugs": [
+        "fachmitarbeiter-in-fakturierung-ambulant-lindenhofgruppe-ch"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "fachmitarbeiter-in-fakturierung-ambulant-lindenhofgruppe-ch"
@@ -3547,9 +3649,7 @@
           "fachmitarbeiter-in-fakturierung-ambulant-lindenhofgruppe-ch"
         ]
       },
-      "previousSlugs": [
-        "fachmitarbeiter-in-fakturierung-ambulant-lindenhofgruppe-ch"
-      ],
+      "needsRetranslation": true,
       "salaryMin": 85000,
       "salaryMax": 119000,
       "salarySource": "estimated",
@@ -3565,7 +3665,7 @@
       },
       "streetAddress": "Muristalden",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T09:22:35.522Z",
+      "validThrough": "2027-03-23T21:46:28.015Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -3599,7 +3699,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/dipl-pflegefachfrau-mann-mit-zusatzfunktion-berufsbildner-in/7857c9a7-78f5-409a-afab-1108f511a772",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.514Z",
+      "crawledAt": "2026-12-23T21:46:28.012Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3648,16 +3748,16 @@
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T09:22:35.514Z",
+      "validThrough": "2027-03-23T21:46:28.012Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "lindenhofgruppe-faef6eebca24",
       "slug": "responsabile-di-reparto-di-ginecologia-bebe-e-famiglia-e-neonatologia-lindenhofgruppe-lindenhofspital-8a83f6a297",
       "slugByLocale": {
-        "de": "abteilungsleiter-in-gynakologie-baby-familie-und-neonatologie-lindenhofgruppe-ch",
         "it": "responsabile-di-reparto-di-ginecologia-bebe-e-famiglia-e-neonatologia-lindenhofgruppe-lindenhofspital-8a83f6a297",
         "en": "head-of-department-gynecology-baby-family-and-neonatology-lindenhofgruppe-lindenhofspital",
+        "de": "abteilungsleiter-in-gynakologie-baby-familie-und-neonatologie-lindenhofgruppe-ch",
         "fr": "responsable-de-departement-de-gynecologie-bebe-famille-et-de-neonatologie-lindenhofgruppe-lindenhofspital"
       },
       "company": "Lindenhofgruppe",
@@ -3682,7 +3782,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/abteilungsleiter-in-gynaekologie-baby-familie-und-neonatologie/ef3816ea-0428-4dc0-b947-18b1d84586eb",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.508Z",
+      "crawledAt": "2026-12-23T21:46:28.009Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3701,6 +3801,10 @@
       "applyUrl": "https://bewerben.lindenhofgruppe.ch/abteilungsleitung-de-f3040.html?agid=20",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "abteilungsleiter-in-gynakologie-baby-familie-und-neonatologie-lindenhofgruppe-ch",
+        "responsabile-di-reparto-di-ginecologia-bebe-e-famiglia-e-neonatologia-lindenhofgruppe-lindenhofspital"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "abteilungsleiter-in-gynakologie-baby-familie-und-neonatologie-lindenhofgruppe-ch",
@@ -3710,18 +3814,15 @@
           "responsabile-di-reparto-di-ginecologia-bebe-e-famiglia-e-neonatologia-lindenhofgruppe-lindenhofspital",
           "abteilungsleiter-in-gynakologie-baby-familie-und-neonatologie-lindenhofgruppe-ch"
         ],
+        "de": [
+          "responsabile-di-reparto-di-ginecologia-bebe-e-famiglia-e-neonatologia-lindenhofgruppe-lindenhofspital"
+        ],
         "fr": [
           "responsabile-di-reparto-di-ginecologia-bebe-e-famiglia-e-neonatologia-lindenhofgruppe-lindenhofspital",
           "abteilungsleiter-in-gynakologie-baby-familie-und-neonatologie-lindenhofgruppe-ch"
-        ],
-        "de": [
-          "responsabile-di-reparto-di-ginecologia-bebe-e-famiglia-e-neonatologia-lindenhofgruppe-lindenhofspital"
         ]
       },
-      "previousSlugs": [
-        "abteilungsleiter-in-gynakologie-baby-familie-und-neonatologie-lindenhofgruppe-ch",
-        "responsabile-di-reparto-di-ginecologia-bebe-e-famiglia-e-neonatologia-lindenhofgruppe-lindenhofspital"
-      ],
+      "firstSeenAt": "2026-11-13T09:35:46.303Z",
       "salaryMin": 115000,
       "salaryMax": 160000,
       "salarySource": "estimated",
@@ -3737,17 +3838,16 @@
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-12T09:22:35.508Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-13T09:35:46.303Z"
+      "validThrough": "2027-02-11T21:46:28.009Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "lindenhofgruppe-65c49b7b0308",
       "slug": "capo-reparto-oncologia-e-cure-palliative-specializzate-lindenhofgruppe-lindenhofspital-e84014cfbf",
       "slugByLocale": {
-        "de": "abteilungsleiter-in-onkologie-und-spezialisierte-palliative-care-lindenhofgruppe-ch",
         "it": "capo-reparto-oncologia-e-cure-palliative-specializzate-lindenhofgruppe-lindenhofspital-e84014cfbf",
         "en": "head-of-department-oncology-and-specialised-palliative-care-lindenhofgruppe-lindenhofspital",
+        "de": "abteilungsleiter-in-onkologie-und-spezialisierte-palliative-care-lindenhofgruppe-ch",
         "fr": "chef-fe-de-service-en-oncologie-et-soins-palliatifs-specialises-lindenhofgruppe-lindenhofspital"
       },
       "company": "Lindenhofgruppe",
@@ -3772,7 +3872,7 @@
       "url": "https://karriere.lindenhofgruppe.ch/offene-stellen/abteilungsleiter-in-onkologie-und-spezialisierte-palliative-care/9f2b3d99-96c7-4d5e-aa57-5c3aae28b77f",
       "source": "Lindenhofgruppe Dedicated Parser (Prospective API)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-23T09:22:35.452Z",
+      "crawledAt": "2026-12-23T21:46:27.979Z",
       "addressLocality": "Lindenhofspital",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -3791,6 +3891,10 @@
       "applyUrl": "https://bewerben.lindenhofgruppe.ch/abteilungsleiterin-onkologie-und-spezialisierte-palliative-de-f3031.html?agid=20",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "abteilungsleiter-in-onkologie-und-spezialisierte-palliative-care-lindenhofgruppe-ch",
+        "capo-reparto-oncologia-e-cure-palliative-specializzate-lindenhofgruppe-lindenhofspital"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "abteilungsleiter-in-onkologie-und-spezialisierte-palliative-care-lindenhofgruppe-ch",
@@ -3800,18 +3904,15 @@
           "capo-reparto-oncologia-e-cure-palliative-specializzate-lindenhofgruppe-lindenhofspital",
           "abteilungsleiter-in-onkologie-und-spezialisierte-palliative-care-lindenhofgruppe-ch"
         ],
+        "de": [
+          "capo-reparto-oncologia-e-cure-palliative-specializzate-lindenhofgruppe-lindenhofspital"
+        ],
         "fr": [
           "capo-reparto-oncologia-e-cure-palliative-specializzate-lindenhofgruppe-lindenhofspital",
           "abteilungsleiter-in-onkologie-und-spezialisierte-palliative-care-lindenhofgruppe-ch"
-        ],
-        "de": [
-          "capo-reparto-oncologia-e-cure-palliative-specializzate-lindenhofgruppe-lindenhofspital"
         ]
       },
-      "previousSlugs": [
-        "abteilungsleiter-in-onkologie-und-spezialisierte-palliative-care-lindenhofgruppe-ch",
-        "capo-reparto-oncologia-e-cure-palliative-specializzate-lindenhofgruppe-lindenhofspital"
-      ],
+      "firstSeenAt": "2026-11-09T09:48:45.237Z",
       "salaryMin": 115000,
       "salaryMax": 160000,
       "salarySource": "estimated",
@@ -3827,9 +3928,8 @@
       },
       "streetAddress": "Lindenhofspital",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-08T09:22:35.452Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-11-09T09:48:45.237Z"
+      "validThrough": "2027-02-07T21:46:27.979Z",
+      "validThroughSource": "last-observed-window"
     },
     {
       "id": "lindenhofgruppe-786cee972fff",

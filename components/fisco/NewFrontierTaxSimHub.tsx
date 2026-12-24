@@ -15,8 +15,10 @@ const RelatedTools = lazyRetry(() => import('@/components/shared/RelatedTools'))
 import { buildPath } from '@/services/router';
 import { useLocale, type Locale } from '@/services/i18n';
 import { buildReferenceNetScenario } from '@/services/referenceNetScenario';
+import { defaultTicinoCalculatorTaxYear } from '@/services/ticinoTariffYear';
+import { ToolTitle } from '@/components/shared/StaticPageFrame';
 
-const EXAMPLE = buildReferenceNetScenario();
+const EXAMPLE = buildReferenceNetScenario(undefined, undefined, defaultTicinoCalculatorTaxYear());
 const hundreds = (value: number) => Math.round(value / 100) * 100;
 const exampleRate = EXAMPLE.rate.toFixed(4);
 const exampleRateComma = exampleRate.replace('.', ',');
@@ -50,13 +52,13 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  badge: 'Nuovo accordo 2024',
  title: 'Simulazione Tasse Nuovi Frontalieri',
  intro: 'Sei un nuovo frontaliere se lavori in Ticino, nei Grigioni o in Vallese, abiti in un comune italiano dell\'elenco, rientri di regola ogni giorno e non sei un vecchio frontaliere: cioè non lavoravi già da frontaliere tra il 31 dicembre 2018 e il 17 luglio 2023 abitando in un comune che il Cantone di lavoro riconosceva allora come di confine. Paghi le imposte sia in Svizzera sia in Italia: qui trovi come funzionano e come calcolare lo stipendio netto.',
- disclaimer: 'Le informazioni sono aggiornate all\'accordo fiscale Italia-Svizzera 2024 e alle tabelle Ticino 2026. Per casi particolari si consiglia di consultare un professionista fiscale.',
+ disclaimer: 'Le informazioni sono aggiornate all\'accordo fiscale Italia-Svizzera 2024 e alle tabelle Ticino ' + EXAMPLE.tariffYear + '. Per casi particolari si consiglia di consultare un professionista fiscale.',
  regimeTitle: 'Come funziona la tassazione dei nuovi frontalieri',
  regimeCards: [
  {
  icon: 'shield',
  title: 'Imposta alla fonte in Svizzera',
- body: 'Il datore di lavoro svizzero trattiene l\'imposta alla fonte direttamente dalla busta paga. Per i nuovi frontalieri in Ticino si legge la tariffa ufficiale 2026 R, S, T o U, che include già il tetto dell\'80% dell\'aliquota ordinaria, in base a stato civile, figli e reddito lordo annuo.',
+ body: 'Il datore di lavoro svizzero trattiene l\'imposta alla fonte direttamente dalla busta paga. Per i nuovi frontalieri in Ticino si legge la tariffa ufficiale ' + EXAMPLE.tariffYear + ' R, S, T o U, che include già il tetto dell\'80% dell\'aliquota ordinaria, in base a stato civile, figli e reddito lordo annuo.',
  },
  {
  icon: 'receipt',
@@ -78,7 +80,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  howSteps: [
  'Parti dallo stipendio lordo annuo in CHF indicato nel contratto svizzero.',
  'Sottrai i contributi sociali: AVS 5,3%, AC 1,1%, LAINF, IGM e LPP (sul salario coordinato, minimo legale).',
- 'Leggi l\'imposta alla fonte ticinese nella tariffa corretta: R, S, T o U per i nuovi frontalieri (già all\'80%), A, B, C o H negli altri casi.',
+ 'Leggi l\'imposta alla fonte ticinese nella tariffa corretta: R, S, T o U per i nuovi frontalieri (già all\'80%), A, B, C, H per i vecchi frontalieri; oltre 20 km W, X, Y, Z dal 2027.',
  'Converti lo stipendio in euro. Nella dichiarazione vale il cambio del giorno in cui lo hai ricevuto, o del giorno precedente più vicino. Solo se in quei giorni il cambio non è stato fissato si usa la media del mese.',
  'Calcola l\'IRPEF italiana sul reddito estero meno la franchigia di \u20AC10.000.',
  'Detrai il credito d\'imposta per le imposte svizzere già pagate.',
@@ -112,7 +114,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  },
  {
  question: 'Devo fare la dichiarazione dei redditi in Italia?',
- answer: 'Sì, con il modello 730 o con il modello Redditi Persone fisiche. Nel 730 lo stipendio va nel quadro C con il codice 4 e il credito per l\'imposta svizzera nel quadro G, rigo G4. Nel modello Redditi il credito va nel quadro CE. Chi sceglie l\'imposta sostitutiva italiana pari al 25% di quella svizzera, possibile solo in alcuni comuni, compila invece nel 730 il rigo M38.',
+ answer: 'Sì, con il modello 730 o con il modello Redditi Persone fisiche. Nel 730 lo stipendio va nel quadro C con il codice 4 e il credito per l\'imposta svizzera nel quadro G, rigo G4. Nel modello Redditi il credito va nel quadro CE. Chi sceglie l\'imposta sostitutiva italiana pari al 25% di quella svizzera, possibile solo in alcuni comuni, compila invece nel 730 il rigo M38. In Ticino chi sceglie questa opzione paga il 100% dell\'imposta alla fonte, non l\'80%: su 100 franchi di imposta ordinaria, 100 in Ticino e 25 in Italia.',
  },
  {
  question: 'Quanto costa usare il simulatore?',
@@ -121,7 +123,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  ],
  ctas: [
  {
- title: 'Simula il tuo netto 2026',
+ title: `Simula il tuo netto ${EXAMPLE.tariffYear}`,
  body: 'Calcola lo stipendio netto con il regime nuovi frontalieri in pochi click.',
  route: { activeTab: 'calculator' },
  },
@@ -141,13 +143,13 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  badge: 'New Agreement 2024',
  title: 'Tax Simulation for New Cross-Border Workers',
  intro: 'You are a new cross-border worker if you work in Ticino, Graubünden or Valais, live in an Italian municipality on the list, as a rule return home every day and are not an old cross-border worker: that is, you did not already work as a cross-border worker between 31 December 2018 and 17 July 2023 while living in a municipality that the canton where you worked recognised as a border municipality at the time. You pay tax in both Switzerland and Italy: this page explains how it works and how to calculate your net salary.',
- disclaimer: 'Information is based on the Italy-Switzerland fiscal agreement 2024 and Ticino 2026 tax tables. For complex cases, consult a tax professional.',
+ disclaimer: 'Information is based on the Italy-Switzerland fiscal agreement 2024 and Ticino ' + EXAMPLE.tariffYear + ' tax tables. For complex cases, consult a tax professional.',
  regimeTitle: 'How new cross-border worker taxation works',
  regimeCards: [
  {
  icon: 'shield',
  title: 'Withholding tax in Switzerland',
- body: 'Your Swiss employer withholds tax at source from your payslip. In Ticino, new cross-border workers are read in the official 2026 tariff R, S, T or U, which already includes the 80% cap on the ordinary rate, based on marital status, children, and gross annual income.',
+ body: 'Your Swiss employer withholds tax at source from your payslip. In Ticino, new cross-border workers are read in the official ' + EXAMPLE.tariffYear + ' tariff R, S, T or U, which already includes the 80% cap on the ordinary rate, based on marital status, children, and gross annual income.',
  },
  {
  icon: 'receipt',
@@ -169,7 +171,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  howSteps: [
  'Start from the gross annual salary in CHF stated in your Swiss contract.',
  'Deduct social contributions: AVS 5.3%, unemployment 1.1%, accident insurance, sickness benefits, and LPP (on the coordinated salary, legal minimum).',
- 'Read Ticino withholding tax in the right tariff: R, S, T or U for new cross-border workers (already at 80%), A, B, C or H in the other cases.',
+ 'Read Ticino withholding tax in the right tariff: R, S, T or U for new cross-border workers (already at 80%), A, B, C, H for old cross-border workers; beyond 20 km W, X, Y, Z from 2027.',
  'Convert the salary into euros. In the tax return, use the exchange rate of the day you received it, or of the closest previous day. Only if no rate was set on those days do you use the monthly average.',
  'Calculate Italian IRPEF on foreign income minus the EUR 10,000 franchise.',
  'Deduct the tax credit for Swiss taxes already paid.',
@@ -203,7 +205,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  },
  {
  question: 'Do I need to file a tax return in Italy?',
- answer: 'Yes, using form 730 or the Redditi Persone fisiche form. In form 730 the salary goes in section C with code 4 and the credit for the Swiss tax in section G, line G4. In the Redditi form the credit goes in section CE. Those who opt for the Italian substitute tax equal to 25% of the Swiss tax, possible only in certain municipalities, fill in line M38 of form 730 instead.',
+ answer: 'Yes, using form 730 or the Redditi Persone fisiche form. In form 730 the salary goes in section C with code 4 and the credit for the Swiss tax in section G, line G4. In the Redditi form the credit goes in section CE. Those who opt for the Italian substitute tax equal to 25% of the Swiss tax, possible only in certain municipalities, fill in line M38 of form 730 instead. In Ticino, anyone who chooses this option pays 100% of the tax at source, not 80%: for every CHF 100 of ordinary tax, 100 in Ticino and 25 in Italy.',
  },
  {
  question: 'How much does the simulator cost?',
@@ -212,7 +214,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  ],
  ctas: [
  {
- title: 'Simulate your 2026 net',
+ title: `Simulate your ${EXAMPLE.tariffYear} net`,
  body: 'Calculate your net salary under the new cross-border worker regime in a few clicks.',
  route: { activeTab: 'calculator' },
  },
@@ -232,13 +234,13 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  badge: 'Neues Abkommen 2024',
  title: 'Steuerberechnung für neue Grenzgänger',
  intro: 'Sie sind neuer Grenzgänger, wenn Sie im Tessin, in Graubünden oder im Wallis arbeiten, in einer italienischen Gemeinde der Liste wohnen, in der Regel täglich nach Hause zurückkehren und kein alter Grenzgänger sind, also nicht schon zwischen dem 31. Dezember 2018 und dem 17. Juli 2023 als Grenzgänger arbeiteten und dabei in einer Gemeinde wohnten, die der Arbeitskanton damals als Grenzgemeinde anerkannte. Sie zahlen Steuern in der Schweiz und in Italien: Hier lesen Sie, wie das funktioniert und wie Sie Ihren Nettolohn berechnen.',
- disclaimer: 'Die Angaben basieren auf dem Steuerabkommen Italien-Schweiz 2024 und den Tessiner Tabellen 2026. Bei besonderen Fällen empfehlen wir eine professionelle Steuerberatung.',
+ disclaimer: 'Die Angaben basieren auf dem Steuerabkommen Italien-Schweiz 2024 und den Tessiner Tabellen ' + EXAMPLE.tariffYear + '. Bei besonderen Fällen empfehlen wir eine professionelle Steuerberatung.',
  regimeTitle: 'So funktioniert die Besteuerung neuer Grenzgänger',
  regimeCards: [
  {
  icon: 'shield',
  title: 'Quellensteuer in der Schweiz',
- body: 'Ihr Schweizer Arbeitgeber zieht die Quellensteuer direkt vom Lohn ab. Im Tessin gilt für neue Grenzgänger der offizielle Tarif 2026 R, S, T oder U, der die 80%-Grenze des ordentlichen Satzes bereits enthält, nach Zivilstand, Kindern und Bruttojahreseinkommen.',
+ body: 'Ihr Schweizer Arbeitgeber zieht die Quellensteuer direkt vom Lohn ab. Im Tessin gilt für neue Grenzgänger der offizielle Tarif ' + EXAMPLE.tariffYear + ' R, S, T oder U, der die 80%-Grenze des ordentlichen Satzes bereits enthält, nach Zivilstand, Kindern und Bruttojahreseinkommen.',
  },
  {
  icon: 'receipt',
@@ -260,7 +262,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  howSteps: [
  'Ausgangspunkt ist das Bruttojahresgehalt in CHF laut Schweizer Vertrag.',
  'Sozialabzüge abziehen: AHV 5,3%, ALV 1,1%, UVG, KTG und BVG (auf dem koordinierten Lohn, gesetzliches Minimum).',
- 'Tessiner Quellensteuer im richtigen Tarif ablesen: R, S, T oder U für neue Grenzgänger (bereits zu 80%), A, B, C oder H in den anderen Fällen.',
+ 'Tessiner Quellensteuer im richtigen Tarif ablesen: R, S, T oder U für neue Grenzgänger (bereits zu 80%), A, B, C, H für alte Grenzgänger; über 20 km ab 2027 W, X, Y, Z.',
  'Lohn in Euro umrechnen. In der Steuererklärung gilt der Kurs des Tages, an dem Sie ihn erhalten haben, oder des nächstliegenden Vortages. Nur wenn an diesen Tagen kein Kurs festgelegt wurde, gilt der Monatsdurchschnitt.',
  'Italienische IRPEF auf das ausländische Einkommen abzüglich der EUR 10.000 Franchise berechnen.',
  'Steuergutschrift für bereits gezahlte Schweizer Steuern abziehen.',
@@ -294,7 +296,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  },
  {
  question: 'Muss ich in Italien eine Steuererklärung abgeben?',
- answer: 'Ja, mit dem Formular 730 oder dem Formular Redditi Persone fisiche. Im Formular 730 kommt der Lohn in den Abschnitt C mit Code 4 und die Anrechnung der Schweizer Steuer in den Abschnitt G, Zeile G4. Im Formular Redditi kommt die Anrechnung in den Abschnitt CE. Wer die italienische Ersatzsteuer in Höhe von 25 % der Schweizer Steuer wählt, was nur in bestimmten Gemeinden möglich ist, füllt im Formular 730 stattdessen die Zeile M38 aus.',
+ answer: 'Ja, mit dem Formular 730 oder dem Formular Redditi Persone fisiche. Im Formular 730 kommt der Lohn in den Abschnitt C mit Code 4 und die Anrechnung der Schweizer Steuer in den Abschnitt G, Zeile G4. Im Formular Redditi kommt die Anrechnung in den Abschnitt CE. Wer die italienische Ersatzsteuer in Höhe von 25 % der Schweizer Steuer wählt, was nur in bestimmten Gemeinden möglich ist, füllt im Formular 730 stattdessen die Zeile M38 aus. Wer diese Option wählt, zahlt im Tessin 100 % der Quellensteuer und nicht 80 %: Auf 100 Franken ordentliche Steuer kommen 100 im Tessin und 25 in Italien.',
  },
  {
  question: 'Kostet der Simulator etwas?',
@@ -303,7 +305,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  ],
  ctas: [
  {
- title: 'Netto 2026 simulieren',
+ title: `Netto ${EXAMPLE.tariffYear} simulieren`,
  body: 'Berechnen Sie Ihr Nettogehalt unter dem neuen Grenzgänger-Regime mit wenigen Klicks.',
  route: { activeTab: 'calculator' },
  },
@@ -323,13 +325,13 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  badge: 'Nouvel accord 2024',
  title: 'Simulation fiscale pour nouveaux frontaliers',
  intro: 'Vous êtes un nouveau frontalier si vous travaillez au Tessin, dans les Grisons ou en Valais, habitez dans une commune italienne de la liste, rentrez en principe chaque jour et n\'êtes pas un ancien frontalier : c\'est-à-dire que vous ne travailliez pas déjà comme frontalier entre le 31 décembre 2018 et le 17 juillet 2023 en habitant dans une commune que le canton de travail reconnaissait alors comme frontalière. Vous payez des impôts en Suisse et en Italie : cette page explique comment cela fonctionne et comment calculer votre salaire net.',
- disclaimer: 'Les informations sont basées sur l\'accord fiscal Italie-Suisse 2024 et les barèmes du Tessin 2026. Pour les cas complexes, consultez un professionnel fiscal.',
+ disclaimer: 'Les informations sont basées sur l\'accord fiscal Italie-Suisse 2024 et les barèmes du Tessin ' + EXAMPLE.tariffYear + '. Pour les cas complexes, consultez un professionnel fiscal.',
  regimeTitle: 'Comment fonctionne la taxation des nouveaux frontaliers',
  regimeCards: [
  {
  icon: 'shield',
  title: 'Impôt à la source en Suisse',
- body: 'Votre employeur suisse prélève l\'impôt à la source directement sur votre salaire. Au Tessin, les nouveaux frontaliers relèvent du barème officiel 2026 R, S, T ou U, qui inclut déjà le plafond de 80% du taux ordinaire, selon l\'état civil, les enfants et le revenu brut annuel.',
+ body: 'Votre employeur suisse prélève l\'impôt à la source directement sur votre salaire. Au Tessin, les nouveaux frontaliers relèvent du barème officiel ' + EXAMPLE.tariffYear + ' R, S, T ou U, qui inclut déjà le plafond de 80% du taux ordinaire, selon l\'état civil, les enfants et le revenu brut annuel.',
  },
  {
  icon: 'receipt',
@@ -351,7 +353,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  howSteps: [
  'Partez du salaire brut annuel en CHF indiqué dans votre contrat suisse.',
  'Déduisez les cotisations sociales : AVS 5,3%, AC 1,1%, LAA, IJM et LPP (sur le salaire coordonné, minimum légal).',
- 'Lisez l\'impôt à la source tessinois dans le bon barème : R, S, T ou U pour les nouveaux frontaliers (déjà à 80%), A, B, C ou H dans les autres cas.',
+ 'Lisez l\'impôt à la source tessinois dans le bon barème : R, S, T ou U pour les nouveaux frontaliers (déjà à 80%), A, B, C, H pour les anciens frontaliers ; au-delà de 20 km W, X, Y, Z dès 2027.',
  'Convertissez le salaire en euros. Dans la déclaration, on utilise le cours du jour où vous l\'avez reçu, ou du jour précédent le plus proche. La moyenne du mois ne sert que si aucun cours n\'a été fixé ces jours-là.',
  'Calculez l\'IRPEF italienne sur le revenu étranger moins la franchise de 10 000 EUR.',
  'Déduisez le crédit d\'impôt pour les impôts suisses déjà payés.',
@@ -385,7 +387,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  },
  {
  question: 'Dois-je faire une déclaration de revenus en Italie ?',
- answer: 'Oui, avec le formulaire 730 ou le formulaire Redditi Persone fisiche. Dans le 730, le salaire va dans le cadre C avec le code 4 et le crédit pour l\'impôt suisse dans le cadre G, ligne G4. Dans le formulaire Redditi, le crédit va dans le cadre CE. Ceux qui optent pour l\'impôt substitutif italien égal à 25 % de l\'impôt suisse, possible seulement dans certaines communes, remplissent plutôt la ligne M38 du 730.',
+ answer: 'Oui, avec le formulaire 730 ou le formulaire Redditi Persone fisiche. Dans le 730, le salaire va dans le cadre C avec le code 4 et le crédit pour l\'impôt suisse dans le cadre G, ligne G4. Dans le formulaire Redditi, le crédit va dans le cadre CE. Ceux qui optent pour l\'impôt substitutif italien égal à 25 % de l\'impôt suisse, possible seulement dans certaines communes, remplissent plutôt la ligne M38 du 730. Au Tessin, qui choisit cette option paie 100 % de l\'impôt à la source, et non 80 % : pour 100 francs d\'impôt ordinaire, 100 au Tessin et 25 en Italie.',
  },
  {
  question: 'Le simulateur est-il payant ?',
@@ -394,7 +396,7 @@ const COPY_BY_LOCALE: Record<Locale, Copy> = {
  ],
  ctas: [
  {
- title: 'Simuler votre net 2026',
+ title: `Simuler votre net ${EXAMPLE.tariffYear}`,
  body: 'Calculez votre salaire net sous le régime des nouveaux frontaliers en quelques clics.',
  route: { activeTab: 'calculator' },
  },
@@ -423,7 +425,7 @@ export default function NewFrontierTaxSimHub() {
  <span className="inline-block rounded-full bg-success-subtle text-success text-xs font-bold px-3 py-1 uppercase tracking-wide">
  {c.badge}
  </span>
- <h1 className="text-3xl sm:text-4xl font-extrabold font-display text-heading leading-tight">{c.title}</h1>
+ <ToolTitle className="text-3xl sm:text-4xl font-extrabold font-display text-heading leading-tight">{c.title}</ToolTitle>
  <p className="text-base sm:text-lg text-subtle leading-relaxed max-w-3xl">{c.intro}</p>
  <p className="text-xs text-muted italic">{c.disclaimer}</p>
  </header>

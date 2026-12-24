@@ -39,6 +39,20 @@ describe('canton sector recovery', () => {
       .toEqual({ jobs: [local], source: 'related' });
   });
 
+  it('adds suggestions to a short list without repeating the listed jobs', () => {
+    const listed = [{ id: 'ge-1' }, { id: 'ge-2' }];
+    const local = { id: 'ge-3' };
+    const neighbor = { id: 'vd' };
+    const related = (canton: string, sector: string) =>
+      canton === 'GE' && (sector === 'hotel' || sector === 'ristorazione') ? [listed[1], local] : [];
+    expect(findSimilarSectorJobs('GE', 'cuochi', related, listed)).toEqual({ jobs: [local], source: 'related' });
+    // A neighbor that only repeats listed jobs has nothing to add: the related sectors do.
+    expect(findSimilarSectorJobs('GE', 'cuochi', (c, s) => c === 'VD' ? [listed[0]] : related(c, s), listed))
+      .toEqual({ jobs: [local], source: 'related' });
+    expect(findSimilarSectorJobs('GE', 'cuochi', (c, s) => c === 'VD' ? [listed[0], neighbor] : related(c, s), listed))
+      .toEqual({ jobs: [neighbor], source: 'neighbors' });
+  });
+
   it.each([
     ['it', 'Annunci simili', 'cantoni confinanti', 'settori affini'],
     ['en', 'Similar job listings', 'neighboring cantons', 'related sectors'],
