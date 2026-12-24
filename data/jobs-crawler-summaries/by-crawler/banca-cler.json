@@ -1,19 +1,21 @@
 {
   "key": "banca-cler",
   "label": "Cler",
-  "generatedAt": "2026-12-24T10:05:39.362Z",
+  "generatedAt": "2026-12-24T22:24:33.305Z",
   "total": 3,
   "newCount": 0,
-  "updatedCount": 3,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 63504,
-  "avgDurationMs": 63504,
+  "unchangedCount": 3,
+  "durationMs": 55928,
+  "avgDurationMs": 55928,
   "durationHistory": [
-    63504
+    55928
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "title": "Kundenberaterin Basis Solothurn (w/m) 60%",
       "slug": "consulente-clienti-base-solothurn-60-m-f-bank-cler-solothurn",
@@ -38,10 +40,10 @@
       "datePosted": "2026-12-16",
       "postedDate": "2026-12-16",
       "postingDateSource": "reported",
-      "validThrough": "2027-03-16T10:05:29.781Z",
+      "validThrough": "2027-03-16T22:24:21.512Z",
       "employmentType": "full_time",
       "contractType": "permanent",
-      "crawledAt": "2026-12-24T10:05:29.781Z",
+      "crawledAt": "2026-12-24T22:24:21.512Z",
       "id": "company-uxeser",
       "contract": "part-time",
       "currency": "CHF",
@@ -89,10 +91,10 @@
       "datePosted": "2026-11-09",
       "postedDate": "2026-11-09",
       "postingDateSource": "reported",
-      "validThrough": "2027-02-07T10:05:29.781Z",
+      "validThrough": "2027-02-07T22:24:21.512Z",
       "employmentType": "full_time",
       "contractType": "permanent",
-      "crawledAt": "2026-12-24T10:05:29.781Z",
+      "crawledAt": "2026-12-24T22:24:21.512Z",
       "id": "company-4w98tr",
       "contract": "part-time",
       "currency": "CHF",
@@ -137,10 +139,10 @@
       "datePosted": "2026-10-19",
       "postedDate": "2026-10-19",
       "postingDateSource": "reported",
-      "validThrough": "2027-01-23T10:05:29.781Z",
+      "validThrough": "2027-01-23T22:24:21.512Z",
       "employmentType": "full_time",
       "contractType": "permanent",
-      "crawledAt": "2026-12-24T10:05:29.781Z",
+      "crawledAt": "2026-12-24T22:24:21.512Z",
       "id": "company-bjh1s",
       "contract": "full-time",
       "currency": "CHF",
@@ -162,7 +164,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
 }

@@ -1,7 +1,7 @@
 {
   "crawlerKey": "stadt-bern",
-  "assembledAt": "2026-12-24T10:02:27.549Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-24T22:21:07.452Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
       "id": "stadt-bern-0e9763db4b31",
@@ -35,7 +35,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/lehrstelle-recyclist-in/bbd72f61-aaa5-4057-ae57-e433e3a0f665",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:02:17.221Z",
+      "crawledAt": "2026-12-24T22:20:55.732Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -101,7 +101,91 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T10:02:17.221Z",
+      "validThrough": "2027-01-23T22:20:55.732Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "stadt-bern-2753097aa233",
+      "slug": "addetto-a-amministrativo-a-alle-procedure-di-autorizzazione-br-edilizia-stadt-bern-bern",
+      "slugByLocale": {
+        "it": "addetto-a-amministrativo-a-alle-procedure-di-autorizzazione-br-edilizia-stadt-bern-bern",
+        "en": "building-permit-process-administrator-stadt-bern-bern",
+        "de": "sachbearbeiter-in-baubewilligungs-br-verfahren-stadt-bern-bern",
+        "fr": "gestionnaire-des-procedures-d-autorisation-br-de-construire-stadt-bern-bern"
+      },
+      "company": "Stadt Bern",
+      "companyKey": "stadt-bern",
+      "companyDomain": "bern.ch",
+      "title": "Sachbearbeiter*in Baubewilligungs-<br/>verfahren",
+      "titleByLocale": {
+        "it": "Addetto/a amministrativo/a alle procedure di autorizzazione<br/>edilizia",
+        "en": "Building Permit Process Administrator",
+        "de": "Sachbearbeiter*in Baubewilligungs-<br/>verfahren",
+        "fr": "Gestionnaire des procédures d’autorisation<br/>de construire"
+      },
+      "description": "Per 1.Mai 2027 oder nach Vereinbarung suchen wir eine*n Sachbearbeiter*in Baubewilligungsverfahren.\n\nAufgaben:\n• Selbständiges Führen der Baubewilligungsverfahren bis zum Bauentscheid\n\n• Koordinieren der verschiedenen Amts- und Fachstellen mit Bereinigungsgesprächen\n\n• Erarbeiten der Entscheidungsgrundlagen für die Baubewilligungsbehörde\n\n• Erteilen von Auskünften\n\n• Beraten der Bauwilligen und Planenden\n\nAnforderungen:\n• Ausbildung als Architekt*in oder vergleichbare Ausbildung\n\n• Idealerweise Diplom als Bauverwalter*in oder Bereitschaft dieses zu erwerben\n\n• Mehrjährige Erfahrung auf einer Bauverwaltung mit Verfahrensleitung oder in einem Architekturbüro mit Baueingaben\n\n• Flair für das Anwenden von Rechtsgrundlagen\n\n• Sicheres Auftreten und klares Kommunizieren in mündlicher und schriftlicher Form\n\nWir bieten:\nFür Sinn & Stadtleben\n Bei uns veränderst du etwas. Du gestaltest das Stadtleben mit, trägst Verantwortung und machst Bern lebenswerter.\n\nIn der Stadt Bern arbeiten über 4'500 Menschen verteilt auf fünf Direktionen und mehr als 80 Berufsbilder zusammen. Wir engagieren uns mit Leidenschaft und Überzeugung für die Menschen, die hier leben, die hier arbeiten. Gemeinsam gestalten wir die Gemeinschaft und die Zukunft dieser Stadt – sichtbar, spürbar, nachhaltig. Für unsere Stadt. Für Bern.",
+      "descriptionByLocale": {
+        "it": "A partire dal 1o maggio 2027 o d'accordo, stiamo cercando un esperto nelle procedure di permesso di costruzione.\n\nCompiti:\n• Gestione indipendente delle procedure di permesso di costruzione fino alla decisione di costruzione\n\n• Coordinamento dei vari uffici e dipartimenti specializzati con colloqui di pulizia\n\n• Sviluppo delle basi decisionali per l'autorità per il permesso di costruzione\n\n• Disposizione delle informazioni\n\n• Consigliare i costruttori e i progettisti\n\nRequisiti\n• Formazione come architetto o formazione comparabile\n\n• Idealmente, il diploma come direttore di costruzione o la volontà di acquisire\n\n• Diversi anni di esperienza in un'amministrazione di edifici con gestione dei processi o in un ufficio architettonico con ingresso di costruzione\n\n• Flair per l'applicazione delle basi giuridiche\n\n• Aspetto sicuro e comunicazione chiara in forma orale e scritta\n\nOffriamo:\nPer senso e vita della città\nCon noi cambi qualcosa. Aiutate a plasmare la vita della città, assumete la responsabilità e rendete Berna più vivibile.\n\nNella città di Berna, più di 4.500 persone lavorano insieme in cinque directory e oltre 80 profili di lavoro. Ci impegniamo con passione e convinzione per le persone che vivono qui, che lavorano qui. Insieme formiamo la comunità e il futuro di questa città – visibile, tangibile, sostenibile. per la nostra città. Per Bern.",
+        "en": "As of 1 May 2027 or by agreement, we are looking for an expert in building permit procedures.\n\nTasks:\n• Independent management of the building permit procedures until the building decision\n\n• Coordinating the various offices and specialist departments with cleaning talks\n\n• Development of the decision-making basis for the building permit authority\n\n• Provision of information\n\n• Advise the builders and planners\n\nRequirements\n• Training as an architect or comparable training\n\n• Ideally, diploma as a construction manager or willingness to acquire it\n\n• Several years of experience in a building administration with process management or in an architectural office with building input\n\n• Flair for the application of legal bases\n\n• Safe appearance and clear communication in oral and written form\n\nWe offer:\nFor sense and city life\nWith us you change something. You help shape city life, carry responsibility and make Bern more liveable.\n\nIn the city of Bern, more than 4,500 people work together across five directorates and more than 80 job profiles. We are committed with passion and conviction to the people who live here, who work here. Together we shape the community and the future of this city – visible, tangible, sustainable. for our city. For Bern.",
+        "de": "Per 1.Mai 2027 oder nach Vereinbarung suchen wir eine*n Sachbearbeiter*in Baubewilligungsverfahren.\n\nAufgaben:\n• Selbständiges Führen der Baubewilligungsverfahren bis zum Bauentscheid\n\n• Koordinieren der verschiedenen Amts- und Fachstellen mit Bereinigungsgesprächen\n\n• Erarbeiten der Entscheidungsgrundlagen für die Baubewilligungsbehörde\n\n• Erteilen von Auskünften\n\n• Beraten der Bauwilligen und Planenden\n\nAnforderungen:\n• Ausbildung als Architekt*in oder vergleichbare Ausbildung\n\n• Idealerweise Diplom als Bauverwalter*in oder Bereitschaft dieses zu erwerben\n\n• Mehrjährige Erfahrung auf einer Bauverwaltung mit Verfahrensleitung oder in einem Architekturbüro mit Baueingaben\n\n• Flair für das Anwenden von Rechtsgrundlagen\n\n• Sicheres Auftreten und klares Kommunizieren in mündlicher und schriftlicher Form\n\nWir bieten:\nFür Sinn & Stadtleben\nBei uns veränderst du etwas. Du gestaltest das Stadtleben mit, trägst Verantwortung und machst Bern lebenswerter.\n\nIn der Stadt Bern arbeiten über 4'500 Menschen verteilt auf fünf Direktionen und mehr als 80 Berufsbilder zusammen. Wir engagieren uns mit Leidenschaft und Überzeugung für die Menschen, die hier leben, die hier arbeiten. Gemeinsam gestalten wir die Gemeinschaft und die Zukunft dieser Stadt – sichtbar, spürbar, nachhaltig. Für unsere Stadt. Für Bern.",
+        "fr": "Au 1er mai 2027 ou par accord, nous recherchons un expert en procédures de permis de construire.\n\nTâches :\n• Gestion indépendante des procédures de permis de construire jusqu'à la décision de construction\n\n• Coordination des différents bureaux et départements spécialisés avec les entretiens de nettoyage\n\n• Élaboration de la base de décision pour l ' autorité chargée des permis de construire\n\n• Communication d ' informations\n\n• Conseiller les constructeurs et les planificateurs\n\nExigences\n• Formation d'architecte ou formation comparable\n\n• Idéalement, diplôme en tant que directeur de la construction ou volonté de l'acquérir\n\n• Plusieurs années d'expérience dans l'administration d'un bâtiment avec la gestion des processus ou dans un bureau d'architecture avec l'apport du bâtiment\n\n• Flair pour l'application des bases juridiques\n\n• Aspect sûr et communication claire sous forme orale et écrite\n\nNous offrons:\nPour le sens et la vie urbaine\nAvec nous, tu changes quelque chose. Vous aidez à façonner la vie de la ville, à porter des responsabilités et à rendre Berne plus vivante.\n\nDans la ville de Berne, plus de 4 500 personnes travaillent ensemble dans cinq directions et plus de 80 profils d'emploi. Nous sommes engagés avec passion et conviction envers les gens qui vivent ici, qui travaillent ici. Ensemble, nous façonnons la communauté et l'avenir de cette ville – visible, tangible, durable. pour notre ville. Pour Bern."
+      },
+      "needsRetranslation": false,
+      "location": "Bern",
+      "canton": "BE",
+      "url": "https://jobs.bern.ch/offene-stellen/sachbearbeiter-in-baubewilligungs-verfahren/53ff786b-6015-4895-9629-0a8685b1cd8f",
+      "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T22:20:55.731Z",
+      "addressLocality": "Bern",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "3004",
+      "streetAddress": "Bundesgasse 38",
+      "category": "Amministrazione",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Amministrazione Pubblica",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.bern.ch/offene-stellen/sachbearbeiter-in-baubewilligungs-verfahren/53ff786b-6015-4895-9629-0a8685b1cd8f",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "sachbearbeiter-in-baubewilligungs-br-verfahren-stadt-bern-bern"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "sachbearbeiter-in-baubewilligungs-br-verfahren-stadt-bern-bern"
+        ],
+        "en": [
+          "sachbearbeiter-in-baubewilligungs-br-verfahren-stadt-bern-bern"
+        ],
+        "fr": [
+          "sachbearbeiter-in-baubewilligungs-br-verfahren-stadt-bern-bern"
+        ]
+      },
+      "firstSeenAt": "2026-12-02T14:51:17.428Z",
+      "salaryMin": 70500,
+      "salaryMax": 105500,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 70500,
+          "maxValue": 105500,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-02T22:20:55.731Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -136,7 +220,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/chauffeur-in-logistiker-in/4c8fbf75-fae9-4d61-a494-cbd0fe1d9992",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:02:17.220Z",
+      "crawledAt": "2026-12-24T22:20:55.731Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -187,7 +271,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T10:02:17.220Z",
+      "validThrough": "2027-03-02T22:20:55.731Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -222,7 +306,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/sozialarbeiter-in-beratungsteam/0a8a4f29-b2a9-44bd-b823-c4c13969ee04",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:02:17.219Z",
+      "crawledAt": "2026-12-24T22:20:55.730Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -271,91 +355,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T10:02:17.219Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "stadt-bern-2753097aa233",
-      "slug": "addetto-a-amministrativo-a-alle-procedure-di-autorizzazione-br-edilizia-stadt-bern-bern",
-      "slugByLocale": {
-        "it": "addetto-a-amministrativo-a-alle-procedure-di-autorizzazione-br-edilizia-stadt-bern-bern",
-        "en": "building-permit-process-administrator-stadt-bern-bern",
-        "de": "sachbearbeiter-in-baubewilligungs-br-verfahren-stadt-bern-bern",
-        "fr": "gestionnaire-des-procedures-d-autorisation-br-de-construire-stadt-bern-bern"
-      },
-      "company": "Stadt Bern",
-      "companyKey": "stadt-bern",
-      "companyDomain": "bern.ch",
-      "title": "Sachbearbeiter*in Baubewilligungs-<br/>verfahren",
-      "titleByLocale": {
-        "it": "Addetto/a amministrativo/a alle procedure di autorizzazione<br/>edilizia",
-        "en": "Building Permit Process Administrator",
-        "de": "Sachbearbeiter*in Baubewilligungs-<br/>verfahren",
-        "fr": "Gestionnaire des procédures d’autorisation<br/>de construire"
-      },
-      "description": "Per 1.Mai 2027 oder nach Vereinbarung suchen wir eine*n Sachbearbeiter*in Baubewilligungsverfahren.\n\nAufgaben:\n• Selbständiges Führen der Baubewilligungsverfahren bis zum Bauentscheid\n\n• Koordinieren der verschiedenen Amts- und Fachstellen mit Bereinigungsgesprächen\n\n• Erarbeiten der Entscheidungsgrundlagen für die Baubewilligungsbehörde\n\n• Erteilen von Auskünften\n\n• Beraten der Bauwilligen und Planenden\n\nAnforderungen:\n• Ausbildung als Architekt*in oder vergleichbare Ausbildung\n\n• Idealerweise Diplom als Bauverwalter*in oder Bereitschaft dieses zu erwerben\n\n• Mehrjährige Erfahrung auf einer Bauverwaltung mit Verfahrensleitung oder in einem Architekturbüro mit Baueingaben\n\n• Flair für das Anwenden von Rechtsgrundlagen\n\n• Sicheres Auftreten und klares Kommunizieren in mündlicher und schriftlicher Form\n\nWir bieten:\nFür Sinn & Stadtleben\n Bei uns veränderst du etwas. Du gestaltest das Stadtleben mit, trägst Verantwortung und machst Bern lebenswerter.\n\nIn der Stadt Bern arbeiten über 4'500 Menschen verteilt auf fünf Direktionen und mehr als 80 Berufsbilder zusammen. Wir engagieren uns mit Leidenschaft und Überzeugung für die Menschen, die hier leben, die hier arbeiten. Gemeinsam gestalten wir die Gemeinschaft und die Zukunft dieser Stadt – sichtbar, spürbar, nachhaltig. Für unsere Stadt. Für Bern.",
-      "descriptionByLocale": {
-        "it": "A partire dal 1o maggio 2027 o d'accordo, stiamo cercando un esperto nelle procedure di permesso di costruzione.\n\nCompiti:\n• Gestione indipendente delle procedure di permesso di costruzione fino alla decisione di costruzione\n\n• Coordinamento dei vari uffici e dipartimenti specializzati con colloqui di pulizia\n\n• Sviluppo delle basi decisionali per l'autorità per il permesso di costruzione\n\n• Disposizione delle informazioni\n\n• Consigliare i costruttori e i progettisti\n\nRequisiti\n• Formazione come architetto o formazione comparabile\n\n• Idealmente, il diploma come direttore di costruzione o la volontà di acquisire\n\n• Diversi anni di esperienza in un'amministrazione di edifici con gestione dei processi o in un ufficio architettonico con ingresso di costruzione\n\n• Flair per l'applicazione delle basi giuridiche\n\n• Aspetto sicuro e comunicazione chiara in forma orale e scritta\n\nOffriamo:\nPer senso e vita della città\nCon noi cambi qualcosa. Aiutate a plasmare la vita della città, assumete la responsabilità e rendete Berna più vivibile.\n\nNella città di Berna, più di 4.500 persone lavorano insieme in cinque directory e oltre 80 profili di lavoro. Ci impegniamo con passione e convinzione per le persone che vivono qui, che lavorano qui. Insieme formiamo la comunità e il futuro di questa città – visibile, tangibile, sostenibile. per la nostra città. Per Bern.",
-        "en": "As of 1 May 2027 or by agreement, we are looking for an expert in building permit procedures.\n\nTasks:\n• Independent management of the building permit procedures until the building decision\n\n• Coordinating the various offices and specialist departments with cleaning talks\n\n• Development of the decision-making basis for the building permit authority\n\n• Provision of information\n\n• Advise the builders and planners\n\nRequirements\n• Training as an architect or comparable training\n\n• Ideally, diploma as a construction manager or willingness to acquire it\n\n• Several years of experience in a building administration with process management or in an architectural office with building input\n\n• Flair for the application of legal bases\n\n• Safe appearance and clear communication in oral and written form\n\nWe offer:\nFor sense and city life\nWith us you change something. You help shape city life, carry responsibility and make Bern more liveable.\n\nIn the city of Bern, more than 4,500 people work together across five directorates and more than 80 job profiles. We are committed with passion and conviction to the people who live here, who work here. Together we shape the community and the future of this city – visible, tangible, sustainable. for our city. For Bern.",
-        "de": "Per 1.Mai 2027 oder nach Vereinbarung suchen wir eine*n Sachbearbeiter*in Baubewilligungsverfahren.\n\nAufgaben:\n• Selbständiges Führen der Baubewilligungsverfahren bis zum Bauentscheid\n\n• Koordinieren der verschiedenen Amts- und Fachstellen mit Bereinigungsgesprächen\n\n• Erarbeiten der Entscheidungsgrundlagen für die Baubewilligungsbehörde\n\n• Erteilen von Auskünften\n\n• Beraten der Bauwilligen und Planenden\n\nAnforderungen:\n• Ausbildung als Architekt*in oder vergleichbare Ausbildung\n\n• Idealerweise Diplom als Bauverwalter*in oder Bereitschaft dieses zu erwerben\n\n• Mehrjährige Erfahrung auf einer Bauverwaltung mit Verfahrensleitung oder in einem Architekturbüro mit Baueingaben\n\n• Flair für das Anwenden von Rechtsgrundlagen\n\n• Sicheres Auftreten und klares Kommunizieren in mündlicher und schriftlicher Form\n\nWir bieten:\nFür Sinn & Stadtleben\nBei uns veränderst du etwas. Du gestaltest das Stadtleben mit, trägst Verantwortung und machst Bern lebenswerter.\n\nIn der Stadt Bern arbeiten über 4'500 Menschen verteilt auf fünf Direktionen und mehr als 80 Berufsbilder zusammen. Wir engagieren uns mit Leidenschaft und Überzeugung für die Menschen, die hier leben, die hier arbeiten. Gemeinsam gestalten wir die Gemeinschaft und die Zukunft dieser Stadt – sichtbar, spürbar, nachhaltig. Für unsere Stadt. Für Bern.",
-        "fr": "Au 1er mai 2027 ou par accord, nous recherchons un expert en procédures de permis de construire.\n\nTâches :\n• Gestion indépendante des procédures de permis de construire jusqu'à la décision de construction\n\n• Coordination des différents bureaux et départements spécialisés avec les entretiens de nettoyage\n\n• Élaboration de la base de décision pour l ' autorité chargée des permis de construire\n\n• Communication d ' informations\n\n• Conseiller les constructeurs et les planificateurs\n\nExigences\n• Formation d'architecte ou formation comparable\n\n• Idéalement, diplôme en tant que directeur de la construction ou volonté de l'acquérir\n\n• Plusieurs années d'expérience dans l'administration d'un bâtiment avec la gestion des processus ou dans un bureau d'architecture avec l'apport du bâtiment\n\n• Flair pour l'application des bases juridiques\n\n• Aspect sûr et communication claire sous forme orale et écrite\n\nNous offrons:\nPour le sens et la vie urbaine\nAvec nous, tu changes quelque chose. Vous aidez à façonner la vie de la ville, à porter des responsabilités et à rendre Berne plus vivante.\n\nDans la ville de Berne, plus de 4 500 personnes travaillent ensemble dans cinq directions et plus de 80 profils d'emploi. Nous sommes engagés avec passion et conviction envers les gens qui vivent ici, qui travaillent ici. Ensemble, nous façonnons la communauté et l'avenir de cette ville – visible, tangible, durable. pour notre ville. Pour Bern."
-      },
-      "needsRetranslation": false,
-      "location": "Bern",
-      "canton": "BE",
-      "url": "https://jobs.bern.ch/offene-stellen/sachbearbeiter-in-baubewilligungs-verfahren/53ff786b-6015-4895-9629-0a8685b1cd8f",
-      "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:02:17.219Z",
-      "addressLocality": "Bern",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3004",
-      "streetAddress": "Bundesgasse 38",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Amministrazione Pubblica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.bern.ch/offene-stellen/sachbearbeiter-in-baubewilligungs-verfahren/53ff786b-6015-4895-9629-0a8685b1cd8f",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "sachbearbeiter-in-baubewilligungs-br-verfahren-stadt-bern-bern"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "sachbearbeiter-in-baubewilligungs-br-verfahren-stadt-bern-bern"
-        ],
-        "en": [
-          "sachbearbeiter-in-baubewilligungs-br-verfahren-stadt-bern-bern"
-        ],
-        "fr": [
-          "sachbearbeiter-in-baubewilligungs-br-verfahren-stadt-bern-bern"
-        ]
-      },
-      "firstSeenAt": "2026-12-02T14:51:17.428Z",
-      "salaryMin": 70500,
-      "salaryMax": 105500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 70500,
-          "maxValue": 105500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-03T10:02:17.219Z",
+      "validThrough": "2027-03-03T22:20:55.730Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -390,7 +390,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/sachbearbeiter-in-zentrale-abklaerungen/d75480eb-6335-4cc6-9e29-12573bf03066",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:02:17.218Z",
+      "crawledAt": "2026-12-24T22:20:55.729Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -452,7 +452,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T10:02:17.218Z",
+      "validThrough": "2027-03-15T22:20:55.729Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -487,7 +487,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/strassenbauer-in-maurer-in/c618373f-1600-44d0-b9f1-a1f4c06d1960",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:02:17.217Z",
+      "crawledAt": "2026-12-24T22:20:55.728Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -533,93 +533,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T10:02:17.217Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "stadt-bern-08c939a65cc2",
-      "slug": "specialista-in-energia-ed-edifici-stadt-bern-bern",
-      "slugByLocale": {
-        "it": "specialista-in-energia-ed-edifici-stadt-bern-bern",
-        "en": "energy-and-building-specialist-stadt-bern-bern",
-        "de": "fachspezialist-in-energie-und-gebaude-stadt-bern-bern",
-        "fr": "specialiste-en-energie-et-batiments-stadt-bern-bern"
-      },
-      "company": "Stadt Bern",
-      "companyKey": "stadt-bern",
-      "companyDomain": "bern.ch",
-      "title": "Fachspezialist*in Energie und Gebäude",
-      "titleByLocale": {
-        "it": "Specialista in energia ed edifici",
-        "en": "Energy and Building Specialist",
-        "de": "Fachspezialist*in Energie und Gebäude",
-        "fr": "Spécialiste en énergie et bâtiments"
-      },
-      "description": "Lüftungen und Kälteanlagen findest du auch im Winter interessant und Energieeffizienz begeistert dich? Du hast einen Blick fürs Ganze und prüfst aber gerne Details? Du möchtest bei städtischen Bauprojekten die Energie- und Klimaschutzperspektive vertreten und bei der Erarbeitung von Vorschriften mitarbeiten?\n\nAufgaben:\n• Vollzug der kantonalen Energiegesetzgebung in der Stadt Bern\n\n• Selbstständige Kontrolle von Baugesuchen sowie Baukontrollen vor Ort\n\n• Beratung und Information von Bauherrschaften und Planer*innen\n\n• Mitarbeit in stadtinternen Projektgruppen, Planungsverfahren und der Umsetzung der Energie- und Klimastrategie der Stadt Bern\n\nAnforderungen:\n• Berufsabschluss technischer oder handwerklicher Beruf (z.B.: HLKSE, PV, etc.) mit entsprechender Weiterbildung im Energiebereich, Abschluss HF oder FH\n\n• Berufserfahrung in technischem Beruf und/oder bei einer Vollzugsbehörde\n\n• Freude an der Arbeit im Team\n\n• Hohes Mass an Selbstständigkeit\n\n• Durchsetzungsvermögen bei Vollzugsaufgaben\n\nWir bieten:\nFür Sinn & Stadtleben\n Bei uns veränderst du etwas. Du gestaltest das Stadtleben mit, trägst Verantwortung und machst Bern lebenswerter.\n\nIn der Stadt Bern arbeiten über 4'500 Menschen verteilt auf fünf Direktionen und mehr als 80 Berufsbilder zusammen. Wir engagieren uns mit Leidenschaft und Überzeugung für die Menschen, die hier leben, die hier arbeiten. Gemeinsam gestalten wir die Gemeinschaft und die Zukunft dieser Stadt – sichtbar, spürbar, nachhaltig. Für unsere Stadt. Für Bern.",
-      "descriptionByLocale": {
-        "it": "Troverete anche sistemi di ventilazione e refrigerazione interessanti in inverno e l'efficienza energetica ti ispira? Hai un occhio per tutto e ti piace controllare i dettagli? Vorresti rappresentare la prospettiva energetica e di protezione del clima nei progetti di costruzione urbana e partecipare allo sviluppo delle normative?\n\nCompiti:\n• Attuazione della legislazione cantonale sull'energia nella città di Berna\n\n• Ispezione indipendente delle applicazioni di costruzione e delle ispezioni in loco\n\n• Consulenza e informazioni per costruttori e progettisti\n\n• Partecipazione a gruppi di progetto interni, procedure di pianificazione e l'attuazione della strategia energetica e climatica della città di Berna\n\nRequisiti\n• Professione tecnica o artigianale professionale (ad es.: HLKSE, PV, ecc.) con corrispondente ulteriore formazione nel settore energetico, grado HF o FH\n\n• Esperienza professionale nella professione tecnica e/o presso un'autorità di gestione\n\n• Il piacere di lavorare in una squadra\n\n• Alto grado di indipendenza\n\n• Capacità di forza\n\nOffriamo:\nPer senso e vita della città\nCon noi cambi qualcosa. Aiutate a plasmare la vita della città, assumete la responsabilità e rendete Berna più vivibile.\n\nNella città di Berna, più di 4.500 persone lavorano insieme in cinque directory e oltre 80 profili di lavoro. Ci impegniamo con passione e convinzione per le persone che vivono qui, che lavorano qui. Insieme formiamo la comunità e il futuro di questa città – visibile, tangibile, sostenibile. per la nostra città. Per Bern.",
-        "en": "You also find ventilation and refrigeration systems interesting in winter and energy efficiency inspires you? You have an eye for the whole and like to check the details? Would you like to represent the energy and climate protection perspective in urban construction projects and participate in the development of regulations?\n\nTasks:\n• Implementation of cantonal energy legislation in the city of Bern\n\n• Independent inspection of building applications and on-site inspections\n\n• Advice and information for builders and planners\n\n• Participation in internal project groups, planning procedures and the implementation of the energy and climate strategy of the city of Bern\n\nRequirements\n• Professional qualification technical or craft profession (e.g.: HLKSE, PV, etc.) with corresponding further training in the energy sector, degree HF or FH\n\n• Professional experience in technical profession and/or at a management authority\n\n• Enjoyment of working in a team\n\n• High degree of independence\n\n• Enforcement ability\n\nWe offer:\nFor sense and city life\nWith us you change something. You help shape city life, carry responsibility and make Bern more liveable.\n\nIn the city of Bern, more than 4,500 people work together across five directorates and more than 80 job profiles. We are committed with passion and conviction to the people who live here, who work here. Together we shape the community and the future of this city – visible, tangible, sustainable. for our city. For Bern.",
-        "de": "Lüftungen und Kälteanlagen findest du auch im Winter interessant und Energieeffizienz begeistert dich? Du hast einen Blick fürs Ganze und prüfst aber gerne Details? Du möchtest bei städtischen Bauprojekten die Energie- und Klimaschutzperspektive vertreten und bei der Erarbeitung von Vorschriften mitarbeiten?\n\nAufgaben:\n• Vollzug der kantonalen Energiegesetzgebung in der Stadt Bern\n\n• Selbstständige Kontrolle von Baugesuchen sowie Baukontrollen vor Ort\n\n• Beratung und Information von Bauherrschaften und Planer*innen\n\n• Mitarbeit in stadtinternen Projektgruppen, Planungsverfahren und der Umsetzung der Energie- und Klimastrategie der Stadt Bern\n\nAnforderungen:\n• Berufsabschluss technischer oder handwerklicher Beruf (z.B.: HLKSE, PV, etc.) mit entsprechender Weiterbildung im Energiebereich, Abschluss HF oder FH\n\n• Berufserfahrung in technischem Beruf und/oder bei einer Vollzugsbehörde\n\n• Freude an der Arbeit im Team\n\n• Hohes Mass an Selbstständigkeit\n\n• Durchsetzungsvermögen bei Vollzugsaufgaben\n\nWir bieten:\nFür Sinn & Stadtleben\nBei uns veränderst du etwas. Du gestaltest das Stadtleben mit, trägst Verantwortung und machst Bern lebenswerter.\n\nIn der Stadt Bern arbeiten über 4'500 Menschen verteilt auf fünf Direktionen und mehr als 80 Berufsbilder zusammen. Wir engagieren uns mit Leidenschaft und Überzeugung für die Menschen, die hier leben, die hier arbeiten. Gemeinsam gestalten wir die Gemeinschaft und die Zukunft dieser Stadt – sichtbar, spürbar, nachhaltig. Für unsere Stadt. Für Bern.",
-        "fr": "Vous trouvez également les systèmes de ventilation et de réfrigération intéressants en hiver et l'efficacité énergétique vous inspire? Tu as un œil pour l'ensemble et tu veux vérifier les détails ? Aimeriez-vous représenter la perspective de protection de l'énergie et du climat dans les projets de construction urbaine et participer à l'élaboration de règlements?\n\nTâches :\n• Mise en œuvre de la législation cantonale sur l'énergie dans la ville de Berne\n\n• Inspection indépendante des applications des bâtiments et des inspections sur place\n\n• Conseils et informations pour les constructeurs et les planificateurs\n\n• Participation aux groupes de projets internes, aux procédures de planification et à la mise en œuvre de la stratégie énergétique et climatique de la ville de Berne\n\nExigences\n• Formation professionnelle technique ou artisanale (par exemple: HLKSE, PV, etc.) avec formation complémentaire correspondante dans le secteur de l'énergie, diplôme HF ou FH\n\n• Expérience professionnelle dans la profession technique et/ou auprès d'une autorité de gestion\n\n• Appréciation de travailler en équipe\n\n• Haute indépendance\n\n• Capacité d'exécution\n\nNous offrons:\nPour le sens et la vie urbaine\nAvec nous, tu changes quelque chose. Vous aidez à façonner la vie de la ville, à porter des responsabilités et à rendre Berne plus vivante.\n\nDans la ville de Berne, plus de 4 500 personnes travaillent ensemble dans cinq directions et plus de 80 profils d'emploi. Nous sommes engagés avec passion et conviction envers les gens qui vivent ici, qui travaillent ici. Ensemble, nous façonnons la communauté et l'avenir de cette ville – visible, tangible, durable. pour notre ville. Pour Bern."
-      },
-      "needsRetranslation": false,
-      "location": "Bern",
-      "canton": "BE",
-      "url": "https://jobs.bern.ch/offene-stellen/fachspezialist-in-energie-und-gebaeude/96c23c5a-f22d-4046-b189-12b802d86ee2",
-      "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:02:17.214Z",
-      "addressLocality": "Bern",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3004",
-      "streetAddress": "Morgartenstrasse 2A",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Amministrazione Pubblica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.bern.ch/offene-stellen/fachspezialist-in-energie-und-gebaeude/96c23c5a-f22d-4046-b189-12b802d86ee2",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "fachspezialist-in-energie-und-gebaude-stadt-bern-bern",
-        "fachspezialist-in-energie-e-gebaude-stadt-bern"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "fachspezialist-in-energie-und-gebaude-stadt-bern-bern",
-          "fachspezialist-in-energie-e-gebaude-stadt-bern"
-        ],
-        "en": [
-          "fachspezialist-in-energie-und-gebaude-stadt-bern-bern"
-        ],
-        "fr": [
-          "fachspezialist-in-energie-und-gebaude-stadt-bern-bern"
-        ]
-      },
-      "firstSeenAt": "2026-12-04T09:21:44.286Z",
-      "salaryMin": 84000,
-      "salaryMax": 119000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 84000,
-          "maxValue": 119000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T10:02:17.214Z",
+      "validThrough": "2027-01-23T22:20:55.728Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -654,7 +568,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/sozialpaedagog-in/809e1706-2d76-4fcd-93c2-23209d6c3068",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:02:17.213Z",
+      "crawledAt": "2026-12-24T22:20:55.727Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -715,7 +629,93 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T10:02:17.213Z",
+      "validThrough": "2027-01-23T22:20:55.727Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "stadt-bern-08c939a65cc2",
+      "slug": "specialista-in-energia-ed-edifici-stadt-bern-bern",
+      "slugByLocale": {
+        "it": "specialista-in-energia-ed-edifici-stadt-bern-bern",
+        "en": "energy-and-building-specialist-stadt-bern-bern",
+        "de": "fachspezialist-in-energie-und-gebaude-stadt-bern-bern",
+        "fr": "specialiste-en-energie-et-batiments-stadt-bern-bern"
+      },
+      "company": "Stadt Bern",
+      "companyKey": "stadt-bern",
+      "companyDomain": "bern.ch",
+      "title": "Fachspezialist*in Energie und Gebäude",
+      "titleByLocale": {
+        "it": "Specialista in energia ed edifici",
+        "en": "Energy and Building Specialist",
+        "de": "Fachspezialist*in Energie und Gebäude",
+        "fr": "Spécialiste en énergie et bâtiments"
+      },
+      "description": "Lüftungen und Kälteanlagen findest du auch im Winter interessant und Energieeffizienz begeistert dich? Du hast einen Blick fürs Ganze und prüfst aber gerne Details? Du möchtest bei städtischen Bauprojekten die Energie- und Klimaschutzperspektive vertreten und bei der Erarbeitung von Vorschriften mitarbeiten?\n\nAufgaben:\n• Vollzug der kantonalen Energiegesetzgebung in der Stadt Bern\n\n• Selbstständige Kontrolle von Baugesuchen sowie Baukontrollen vor Ort\n\n• Beratung und Information von Bauherrschaften und Planer*innen\n\n• Mitarbeit in stadtinternen Projektgruppen, Planungsverfahren und der Umsetzung der Energie- und Klimastrategie der Stadt Bern\n\nAnforderungen:\n• Berufsabschluss technischer oder handwerklicher Beruf (z.B.: HLKSE, PV, etc.) mit entsprechender Weiterbildung im Energiebereich, Abschluss HF oder FH\n\n• Berufserfahrung in technischem Beruf und/oder bei einer Vollzugsbehörde\n\n• Freude an der Arbeit im Team\n\n• Hohes Mass an Selbstständigkeit\n\n• Durchsetzungsvermögen bei Vollzugsaufgaben\n\nWir bieten:\nFür Sinn & Stadtleben\n Bei uns veränderst du etwas. Du gestaltest das Stadtleben mit, trägst Verantwortung und machst Bern lebenswerter.\n\nIn der Stadt Bern arbeiten über 4'500 Menschen verteilt auf fünf Direktionen und mehr als 80 Berufsbilder zusammen. Wir engagieren uns mit Leidenschaft und Überzeugung für die Menschen, die hier leben, die hier arbeiten. Gemeinsam gestalten wir die Gemeinschaft und die Zukunft dieser Stadt – sichtbar, spürbar, nachhaltig. Für unsere Stadt. Für Bern.",
+      "descriptionByLocale": {
+        "it": "Troverete anche sistemi di ventilazione e refrigerazione interessanti in inverno e l'efficienza energetica ti ispira? Hai un occhio per tutto e ti piace controllare i dettagli? Vorresti rappresentare la prospettiva energetica e di protezione del clima nei progetti di costruzione urbana e partecipare allo sviluppo delle normative?\n\nCompiti:\n• Attuazione della legislazione cantonale sull'energia nella città di Berna\n\n• Ispezione indipendente delle applicazioni di costruzione e delle ispezioni in loco\n\n• Consulenza e informazioni per costruttori e progettisti\n\n• Partecipazione a gruppi di progetto interni, procedure di pianificazione e l'attuazione della strategia energetica e climatica della città di Berna\n\nRequisiti\n• Professione tecnica o artigianale professionale (ad es.: HLKSE, PV, ecc.) con corrispondente ulteriore formazione nel settore energetico, grado HF o FH\n\n• Esperienza professionale nella professione tecnica e/o presso un'autorità di gestione\n\n• Il piacere di lavorare in una squadra\n\n• Alto grado di indipendenza\n\n• Capacità di forza\n\nOffriamo:\nPer senso e vita della città\nCon noi cambi qualcosa. Aiutate a plasmare la vita della città, assumete la responsabilità e rendete Berna più vivibile.\n\nNella città di Berna, più di 4.500 persone lavorano insieme in cinque directory e oltre 80 profili di lavoro. Ci impegniamo con passione e convinzione per le persone che vivono qui, che lavorano qui. Insieme formiamo la comunità e il futuro di questa città – visibile, tangibile, sostenibile. per la nostra città. Per Bern.",
+        "en": "You also find ventilation and refrigeration systems interesting in winter and energy efficiency inspires you? You have an eye for the whole and like to check the details? Would you like to represent the energy and climate protection perspective in urban construction projects and participate in the development of regulations?\n\nTasks:\n• Implementation of cantonal energy legislation in the city of Bern\n\n• Independent inspection of building applications and on-site inspections\n\n• Advice and information for builders and planners\n\n• Participation in internal project groups, planning procedures and the implementation of the energy and climate strategy of the city of Bern\n\nRequirements\n• Professional qualification technical or craft profession (e.g.: HLKSE, PV, etc.) with corresponding further training in the energy sector, degree HF or FH\n\n• Professional experience in technical profession and/or at a management authority\n\n• Enjoyment of working in a team\n\n• High degree of independence\n\n• Enforcement ability\n\nWe offer:\nFor sense and city life\nWith us you change something. You help shape city life, carry responsibility and make Bern more liveable.\n\nIn the city of Bern, more than 4,500 people work together across five directorates and more than 80 job profiles. We are committed with passion and conviction to the people who live here, who work here. Together we shape the community and the future of this city – visible, tangible, sustainable. for our city. For Bern.",
+        "de": "Lüftungen und Kälteanlagen findest du auch im Winter interessant und Energieeffizienz begeistert dich? Du hast einen Blick fürs Ganze und prüfst aber gerne Details? Du möchtest bei städtischen Bauprojekten die Energie- und Klimaschutzperspektive vertreten und bei der Erarbeitung von Vorschriften mitarbeiten?\n\nAufgaben:\n• Vollzug der kantonalen Energiegesetzgebung in der Stadt Bern\n\n• Selbstständige Kontrolle von Baugesuchen sowie Baukontrollen vor Ort\n\n• Beratung und Information von Bauherrschaften und Planer*innen\n\n• Mitarbeit in stadtinternen Projektgruppen, Planungsverfahren und der Umsetzung der Energie- und Klimastrategie der Stadt Bern\n\nAnforderungen:\n• Berufsabschluss technischer oder handwerklicher Beruf (z.B.: HLKSE, PV, etc.) mit entsprechender Weiterbildung im Energiebereich, Abschluss HF oder FH\n\n• Berufserfahrung in technischem Beruf und/oder bei einer Vollzugsbehörde\n\n• Freude an der Arbeit im Team\n\n• Hohes Mass an Selbstständigkeit\n\n• Durchsetzungsvermögen bei Vollzugsaufgaben\n\nWir bieten:\nFür Sinn & Stadtleben\nBei uns veränderst du etwas. Du gestaltest das Stadtleben mit, trägst Verantwortung und machst Bern lebenswerter.\n\nIn der Stadt Bern arbeiten über 4'500 Menschen verteilt auf fünf Direktionen und mehr als 80 Berufsbilder zusammen. Wir engagieren uns mit Leidenschaft und Überzeugung für die Menschen, die hier leben, die hier arbeiten. Gemeinsam gestalten wir die Gemeinschaft und die Zukunft dieser Stadt – sichtbar, spürbar, nachhaltig. Für unsere Stadt. Für Bern.",
+        "fr": "Vous trouvez également les systèmes de ventilation et de réfrigération intéressants en hiver et l'efficacité énergétique vous inspire? Tu as un œil pour l'ensemble et tu veux vérifier les détails ? Aimeriez-vous représenter la perspective de protection de l'énergie et du climat dans les projets de construction urbaine et participer à l'élaboration de règlements?\n\nTâches :\n• Mise en œuvre de la législation cantonale sur l'énergie dans la ville de Berne\n\n• Inspection indépendante des applications des bâtiments et des inspections sur place\n\n• Conseils et informations pour les constructeurs et les planificateurs\n\n• Participation aux groupes de projets internes, aux procédures de planification et à la mise en œuvre de la stratégie énergétique et climatique de la ville de Berne\n\nExigences\n• Formation professionnelle technique ou artisanale (par exemple: HLKSE, PV, etc.) avec formation complémentaire correspondante dans le secteur de l'énergie, diplôme HF ou FH\n\n• Expérience professionnelle dans la profession technique et/ou auprès d'une autorité de gestion\n\n• Appréciation de travailler en équipe\n\n• Haute indépendance\n\n• Capacité d'exécution\n\nNous offrons:\nPour le sens et la vie urbaine\nAvec nous, tu changes quelque chose. Vous aidez à façonner la vie de la ville, à porter des responsabilités et à rendre Berne plus vivante.\n\nDans la ville de Berne, plus de 4 500 personnes travaillent ensemble dans cinq directions et plus de 80 profils d'emploi. Nous sommes engagés avec passion et conviction envers les gens qui vivent ici, qui travaillent ici. Ensemble, nous façonnons la communauté et l'avenir de cette ville – visible, tangible, durable. pour notre ville. Pour Bern."
+      },
+      "needsRetranslation": false,
+      "location": "Bern",
+      "canton": "BE",
+      "url": "https://jobs.bern.ch/offene-stellen/fachspezialist-in-energie-und-gebaeude/96c23c5a-f22d-4046-b189-12b802d86ee2",
+      "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T22:20:55.727Z",
+      "addressLocality": "Bern",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "3004",
+      "streetAddress": "Morgartenstrasse 2A",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "FULL_TIME",
+      "experienceLevel": "mid",
+      "sector": "Amministrazione Pubblica",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.bern.ch/offene-stellen/fachspezialist-in-energie-und-gebaeude/96c23c5a-f22d-4046-b189-12b802d86ee2",
+      "requirements": [],
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "fachspezialist-in-energie-und-gebaude-stadt-bern-bern",
+        "fachspezialist-in-energie-e-gebaude-stadt-bern"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "fachspezialist-in-energie-und-gebaude-stadt-bern-bern",
+          "fachspezialist-in-energie-e-gebaude-stadt-bern"
+        ],
+        "en": [
+          "fachspezialist-in-energie-und-gebaude-stadt-bern-bern"
+        ],
+        "fr": [
+          "fachspezialist-in-energie-und-gebaude-stadt-bern-bern"
+        ]
+      },
+      "firstSeenAt": "2026-12-04T09:21:44.286Z",
+      "salaryMin": 84000,
+      "salaryMax": 119000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 84000,
+          "maxValue": 119000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-03-04T22:20:55.727Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -749,7 +749,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/fachspezialist-in-fachstelle-gleichstellung-von-menschen-mit-behinderungen/12d2f12d-aea2-4560-807a-ee1cbc4d8b19",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:02:17.212Z",
+      "crawledAt": "2026-12-24T22:20:55.726Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -825,7 +825,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T10:02:17.212Z",
+      "validThrough": "2027-03-15T22:20:55.726Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -859,7 +859,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/gruppenleiter-in-leistungen/d2419603-d463-445c-83f9-41cd3e70826c",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:02:17.211Z",
+      "crawledAt": "2026-12-24T22:20:55.722Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -908,103 +908,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-21T10:02:17.211Z",
-      "validThroughSource": "last-observed-window"
-    },
-    {
-      "id": "stadt-bern-3dc059a98751",
-      "slug": "specialista-in-assistenza-terziaria-stadt-bern-bern",
-      "slugByLocale": {
-        "it": "specialista-in-assistenza-terziaria-stadt-bern-bern",
-        "en": "tertiary-care-specialist-stadt-bern-bern",
-        "de": "betreuungsfachperson-tertiar-stadt-bern-bern",
-        "fr": "specialiste-des-soins-tertiaires-stadt-bern-bern"
-      },
-      "company": "Stadt Bern",
-      "companyKey": "stadt-bern",
-      "companyDomain": "bern.ch",
-      "title": "Betreuungsfachperson tertiär",
-      "titleByLocale": {
-        "it": "Specialista in Assistenza Terziaria",
-        "en": "Tertiary care specialist",
-        "de": "Betreuungsfachperson tertiär",
-        "fr": "Spécialiste des soins tertiaires"
-      },
-      "description": "<br/>\n\nAufgaben:\n• Verantwortlich mit einer Co-Gruppenleitung für die Betreuung von Kindern im Alter von 6 – 8 Jahren am Mittagstisch sowie in vielfältigen Freizeitaktivitäten\n\n• Dialog mit Eltern, Erziehungsberechtigten und Lehrpersonen pflegen\n\n• Enge Zusammenarbeit mit Team und Leitung\n\n• Umsetzung des pädagogischen Konzepts und Planung der pädagogischen Arbeit\n\n• Organisation und Durchführung von kreativen und erlebnispädagogischen Freizeitaktivitäten\n\nAnforderungen:\n• Abschluss einer höheren Fachschule aus dem Bereich Pädagogik sowie mehrjährige Berufserfahrung mit Kindern\n\n• Ausgeprägte Kommunikations- und Konfliktfähigkeit\n\n• Lösungsorientierte, humorvolle und offene Persönlichkeit\n\n• Ressourcen im Bereich Bewegung, Spiel und Erlebnispädagogik\n\n• Professionelles Verständnis und Umgang mit Nähe und Distanz\n\nWir bieten:\nFür Sinn & Stadtleben\n Bei uns veränderst du etwas. Du gestaltest das Stadtleben mit, trägst Verantwortung und machst Bern lebenswerter.\n\nIn der Stadt Bern arbeiten über 4'500 Menschen verteilt auf fünf Direktionen und mehr als 80 Berufsbilder zusammen. Wir engagieren uns mit Leidenschaft und Überzeugung für die Menschen, die hier leben, die hier arbeiten. Gemeinsam gestalten wir die Gemeinschaft und die Zukunft dieser Stadt – sichtbar, spürbar, nachhaltig. Für unsere Stadt. Für Bern.",
-      "descriptionByLocale": {
-        "it": "Compiti:\n• Responsabile con un co-leader del gruppo per la cura dei bambini di età compresa tra 6 e 8 anni a pranzo e in una varietà di attività ricreative\n\n• Mantenere il dialogo con genitori, tutori e insegnanti\n\n• Stretta collaborazione con il team e il management\n\n• Implementazione del concetto pedagogico e pianificazione del lavoro pedagogico\n\n• Organizzazione e realizzazione di attività ricreative creative ed esperienziali\n\nRequisiti:\n• Diploma di scuola tecnica superiore nel campo della pedagogia e diversi anni di esperienza professionale con i bambini\n\n• Forti capacità di comunicazione e gestione dei conflitti\n\n• Personalità orientata alla soluzione, divertente e aperta\n\n• Risorse nelle aree del movimento, del gioco e dell'educazione esperienziale\n\n• Comprensione e gestione professionale della vicinanza e della distanza\n\nOffriamo:\nPer il significato e la vita cittadina\nCon noi cambi qualcosa. Contribuisci a modellare la vita cittadina, ti assumi la responsabilità e rendi Berna più vivibile.\n\nNella città di Berna lavorano insieme oltre 4.500 persone in cinque dipartimenti e più di 80 profili professionali. Ci impegniamo con passione e convinzione a favore delle persone che qui vivono e lavorano. Insieme diamo forma alla comunità e al futuro di questa città: visibile, evidente, sostenibile. Per la nostra città. Per Berna.",
-        "en": "Tasks:\n• Responsible with a co-group leader for looking after children aged 6 - 8 years at lunch and in a variety of leisure activities\n\n• Maintain dialogue with parents, guardians and teachers\n\n• Close collaboration with team and management\n\n• Implementation of the pedagogical concept and planning of the pedagogical work\n\n• Organization and implementation of creative and experiential leisure activities\n\nRequirements:\n• Degree from a higher technical school in the field of pedagogy and several years of professional experience with children\n\n• Strong communication and conflict management skills\n\n• Solution-oriented, humorous and open personality\n\n• Resources in the areas of movement, play and experiential education\n\n• Professional understanding and handling of closeness and distance\n\nWe offer:\nFor meaning & city life\nWith us you change something. You help shape city life, bear responsibility and make Bern more livable.\n\nIn the city of Bern, over 4,500 people work together across five departments and more than 80 job profiles. We are committed with passion and conviction to the people who live here and work here. Together we shape the community and the future of this city - visible, noticeable, sustainable. For our city. For Berne.",
-        "de": "<br/>\n\nAufgaben:\n• Verantwortlich mit einer Co-Gruppenleitung für die Betreuung von Kindern im Alter von 6 – 8 Jahren am Mittagstisch sowie in vielfältigen Freizeitaktivitäten\n\n• Dialog mit Eltern, Erziehungsberechtigten und Lehrpersonen pflegen\n\n• Enge Zusammenarbeit mit Team und Leitung\n\n• Umsetzung des pädagogischen Konzepts und Planung der pädagogischen Arbeit\n\n• Organisation und Durchführung von kreativen und erlebnispädagogischen Freizeitaktivitäten\n\nAnforderungen:\n• Abschluss einer höheren Fachschule aus dem Bereich Pädagogik sowie mehrjährige Berufserfahrung mit Kindern\n\n• Ausgeprägte Kommunikations- und Konfliktfähigkeit\n\n• Lösungsorientierte, humorvolle und offene Persönlichkeit\n\n• Ressourcen im Bereich Bewegung, Spiel und Erlebnispädagogik\n\n• Professionelles Verständnis und Umgang mit Nähe und Distanz\n\nWir bieten:\nFür Sinn & Stadtleben\nBei uns veränderst du etwas. Du gestaltest das Stadtleben mit, trägst Verantwortung und machst Bern lebenswerter.\n\nIn der Stadt Bern arbeiten über 4'500 Menschen verteilt auf fünf Direktionen und mehr als 80 Berufsbilder zusammen. Wir engagieren uns mit Leidenschaft und Überzeugung für die Menschen, die hier leben, die hier arbeiten. Gemeinsam gestalten wir die Gemeinschaft und die Zukunft dieser Stadt – sichtbar, spürbar, nachhaltig. Für unsere Stadt. Für Bern.",
-        "fr": "Tâches :\n• Responsable avec un co-animateur de la garde des enfants âgés de 6 à 8 ans au déjeuner et lors de diverses activités de loisirs\n\n• Entretenir le dialogue avec les parents, les tuteurs et les enseignants\n\n• Collaboration étroite avec l'équipe et la direction\n\n• Mise en œuvre du concept pédagogique et planification du travail pédagogique\n\n• Organisation et mise en œuvre d'activités de loisirs créatifs et expérientiels\n\nExigences:\n• Diplôme d'une école technique supérieure dans le domaine de la pédagogie et plusieurs années d'expérience professionnelle auprès des enfants\n\n• Solides compétences en communication et en gestion des conflits\n\n• Personnalité orientée solutions, humoristique et ouverte\n\n• Ressources dans les domaines du mouvement, du jeu et de l’éducation expérientielle\n\n• Compréhension et gestion professionnelles de la proximité et de la distance\n\nNous proposons :\nPour le sens et la vie en ville\nAvec nous, vous faites la différence. Vous contribuez à façonner la vie citadine, à assumer des responsabilités et à rendre Berne plus agréable à vivre.\n\nDans la ville de Berne, plus de 4 500 personnes travaillent ensemble à travers cinq directions et plus de 80 professions. Nous sommes passionnés et engagés envers les personnes qui vivent ici, qui y travaillent. Ensemble, nous façonnons la communauté et l'avenir de cette ville – visible, tangible, durable. Pour notre ville. Pour Berne."
-      },
-      "needsRetranslation": false,
-      "location": "Bern",
-      "canton": "BE",
-      "url": "https://jobs.bern.ch/offene-stellen/betreuungsfachperson-tertiaer/91c0156d-1fd8-49cd-a2bb-8653421f6768",
-      "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:02:17.210Z",
-      "addressLocality": "Bern",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3004",
-      "streetAddress": "Neufeldstrasse 20",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Amministrazione Pubblica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.bern.ch/offene-stellen/betreuungsfachperson-tertiaer/91c0156d-1fd8-49cd-a2bb-8653421f6768",
-      "requirements": [],
-      "requirementsByLocale": {
-        "it": [
-          "Organizzazione e realizzazione di attività ricreative creative ed esperienziali Requisiti:",
-          "Diploma di scuola tecnica superiore nel campo della pedagogia e diversi anni di esperienza professionale con i bambini"
-        ],
-        "en": [
-          "Organization and implementation of creative and experiential leisure activities Requirements:",
-          "Strong communication and conflict management skills"
-        ],
-        "fr": [
-          "Solides compétences en communication et en gestion des conflits"
-        ]
-      },
-      "previousSlugs": [
-        "betreuungsfachperson-tertiar-stadt-bern-bern"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "betreuungsfachperson-tertiar-stadt-bern-bern"
-        ],
-        "en": [
-          "betreuungsfachperson-tertiar-stadt-bern-bern"
-        ],
-        "fr": [
-          "betreuungsfachperson-tertiar-stadt-bern-bern"
-        ]
-      },
-      "firstSeenAt": "2026-11-06T21:19:36.479Z",
-      "salaryMin": 84000,
-      "salaryMax": 119000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 84000,
-          "maxValue": 119000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-05T10:02:17.210Z",
+      "validThrough": "2027-03-21T22:20:55.722Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1039,7 +943,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/fachangestellte-r-fundbuero-stadt-bern/4bdec49a-01e8-4663-bcde-eab6654f7612",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:02:17.209Z",
+      "crawledAt": "2026-12-24T22:20:55.721Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1103,7 +1007,103 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T10:02:17.209Z",
+      "validThrough": "2027-03-15T22:20:55.721Z",
+      "validThroughSource": "last-observed-window"
+    },
+    {
+      "id": "stadt-bern-3dc059a98751",
+      "slug": "specialista-in-assistenza-terziaria-stadt-bern-bern",
+      "slugByLocale": {
+        "it": "specialista-in-assistenza-terziaria-stadt-bern-bern",
+        "en": "tertiary-care-specialist-stadt-bern-bern",
+        "de": "betreuungsfachperson-tertiar-stadt-bern-bern",
+        "fr": "specialiste-des-soins-tertiaires-stadt-bern-bern"
+      },
+      "company": "Stadt Bern",
+      "companyKey": "stadt-bern",
+      "companyDomain": "bern.ch",
+      "title": "Betreuungsfachperson tertiär",
+      "titleByLocale": {
+        "it": "Specialista in Assistenza Terziaria",
+        "en": "Tertiary care specialist",
+        "de": "Betreuungsfachperson tertiär",
+        "fr": "Spécialiste des soins tertiaires"
+      },
+      "description": "<br/>\n\nAufgaben:\n• Verantwortlich mit einer Co-Gruppenleitung für die Betreuung von Kindern im Alter von 6 – 8 Jahren am Mittagstisch sowie in vielfältigen Freizeitaktivitäten\n\n• Dialog mit Eltern, Erziehungsberechtigten und Lehrpersonen pflegen\n\n• Enge Zusammenarbeit mit Team und Leitung\n\n• Umsetzung des pädagogischen Konzepts und Planung der pädagogischen Arbeit\n\n• Organisation und Durchführung von kreativen und erlebnispädagogischen Freizeitaktivitäten\n\nAnforderungen:\n• Abschluss einer höheren Fachschule aus dem Bereich Pädagogik sowie mehrjährige Berufserfahrung mit Kindern\n\n• Ausgeprägte Kommunikations- und Konfliktfähigkeit\n\n• Lösungsorientierte, humorvolle und offene Persönlichkeit\n\n• Ressourcen im Bereich Bewegung, Spiel und Erlebnispädagogik\n\n• Professionelles Verständnis und Umgang mit Nähe und Distanz\n\nWir bieten:\nFür Sinn & Stadtleben\n Bei uns veränderst du etwas. Du gestaltest das Stadtleben mit, trägst Verantwortung und machst Bern lebenswerter.\n\nIn der Stadt Bern arbeiten über 4'500 Menschen verteilt auf fünf Direktionen und mehr als 80 Berufsbilder zusammen. Wir engagieren uns mit Leidenschaft und Überzeugung für die Menschen, die hier leben, die hier arbeiten. Gemeinsam gestalten wir die Gemeinschaft und die Zukunft dieser Stadt – sichtbar, spürbar, nachhaltig. Für unsere Stadt. Für Bern.",
+      "descriptionByLocale": {
+        "it": "Compiti:\n• Responsabile con un co-leader del gruppo per la cura dei bambini di età compresa tra 6 e 8 anni a pranzo e in una varietà di attività ricreative\n\n• Mantenere il dialogo con genitori, tutori e insegnanti\n\n• Stretta collaborazione con il team e il management\n\n• Implementazione del concetto pedagogico e pianificazione del lavoro pedagogico\n\n• Organizzazione e realizzazione di attività ricreative creative ed esperienziali\n\nRequisiti:\n• Diploma di scuola tecnica superiore nel campo della pedagogia e diversi anni di esperienza professionale con i bambini\n\n• Forti capacità di comunicazione e gestione dei conflitti\n\n• Personalità orientata alla soluzione, divertente e aperta\n\n• Risorse nelle aree del movimento, del gioco e dell'educazione esperienziale\n\n• Comprensione e gestione professionale della vicinanza e della distanza\n\nOffriamo:\nPer il significato e la vita cittadina\nCon noi cambi qualcosa. Contribuisci a modellare la vita cittadina, ti assumi la responsabilità e rendi Berna più vivibile.\n\nNella città di Berna lavorano insieme oltre 4.500 persone in cinque dipartimenti e più di 80 profili professionali. Ci impegniamo con passione e convinzione a favore delle persone che qui vivono e lavorano. Insieme diamo forma alla comunità e al futuro di questa città: visibile, evidente, sostenibile. Per la nostra città. Per Berna.",
+        "en": "Tasks:\n• Responsible with a co-group leader for looking after children aged 6 - 8 years at lunch and in a variety of leisure activities\n\n• Maintain dialogue with parents, guardians and teachers\n\n• Close collaboration with team and management\n\n• Implementation of the pedagogical concept and planning of the pedagogical work\n\n• Organization and implementation of creative and experiential leisure activities\n\nRequirements:\n• Degree from a higher technical school in the field of pedagogy and several years of professional experience with children\n\n• Strong communication and conflict management skills\n\n• Solution-oriented, humorous and open personality\n\n• Resources in the areas of movement, play and experiential education\n\n• Professional understanding and handling of closeness and distance\n\nWe offer:\nFor meaning & city life\nWith us you change something. You help shape city life, bear responsibility and make Bern more livable.\n\nIn the city of Bern, over 4,500 people work together across five departments and more than 80 job profiles. We are committed with passion and conviction to the people who live here and work here. Together we shape the community and the future of this city - visible, noticeable, sustainable. For our city. For Berne.",
+        "de": "<br/>\n\nAufgaben:\n• Verantwortlich mit einer Co-Gruppenleitung für die Betreuung von Kindern im Alter von 6 – 8 Jahren am Mittagstisch sowie in vielfältigen Freizeitaktivitäten\n\n• Dialog mit Eltern, Erziehungsberechtigten und Lehrpersonen pflegen\n\n• Enge Zusammenarbeit mit Team und Leitung\n\n• Umsetzung des pädagogischen Konzepts und Planung der pädagogischen Arbeit\n\n• Organisation und Durchführung von kreativen und erlebnispädagogischen Freizeitaktivitäten\n\nAnforderungen:\n• Abschluss einer höheren Fachschule aus dem Bereich Pädagogik sowie mehrjährige Berufserfahrung mit Kindern\n\n• Ausgeprägte Kommunikations- und Konfliktfähigkeit\n\n• Lösungsorientierte, humorvolle und offene Persönlichkeit\n\n• Ressourcen im Bereich Bewegung, Spiel und Erlebnispädagogik\n\n• Professionelles Verständnis und Umgang mit Nähe und Distanz\n\nWir bieten:\nFür Sinn & Stadtleben\nBei uns veränderst du etwas. Du gestaltest das Stadtleben mit, trägst Verantwortung und machst Bern lebenswerter.\n\nIn der Stadt Bern arbeiten über 4'500 Menschen verteilt auf fünf Direktionen und mehr als 80 Berufsbilder zusammen. Wir engagieren uns mit Leidenschaft und Überzeugung für die Menschen, die hier leben, die hier arbeiten. Gemeinsam gestalten wir die Gemeinschaft und die Zukunft dieser Stadt – sichtbar, spürbar, nachhaltig. Für unsere Stadt. Für Bern.",
+        "fr": "Tâches :\n• Responsable avec un co-animateur de la garde des enfants âgés de 6 à 8 ans au déjeuner et lors de diverses activités de loisirs\n\n• Entretenir le dialogue avec les parents, les tuteurs et les enseignants\n\n• Collaboration étroite avec l'équipe et la direction\n\n• Mise en œuvre du concept pédagogique et planification du travail pédagogique\n\n• Organisation et mise en œuvre d'activités de loisirs créatifs et expérientiels\n\nExigences:\n• Diplôme d'une école technique supérieure dans le domaine de la pédagogie et plusieurs années d'expérience professionnelle auprès des enfants\n\n• Solides compétences en communication et en gestion des conflits\n\n• Personnalité orientée solutions, humoristique et ouverte\n\n• Ressources dans les domaines du mouvement, du jeu et de l’éducation expérientielle\n\n• Compréhension et gestion professionnelles de la proximité et de la distance\n\nNous proposons :\nPour le sens et la vie en ville\nAvec nous, vous faites la différence. Vous contribuez à façonner la vie citadine, à assumer des responsabilités et à rendre Berne plus agréable à vivre.\n\nDans la ville de Berne, plus de 4 500 personnes travaillent ensemble à travers cinq directions et plus de 80 professions. Nous sommes passionnés et engagés envers les personnes qui vivent ici, qui y travaillent. Ensemble, nous façonnons la communauté et l'avenir de cette ville – visible, tangible, durable. Pour notre ville. Pour Berne."
+      },
+      "needsRetranslation": false,
+      "location": "Bern",
+      "canton": "BE",
+      "url": "https://jobs.bern.ch/offene-stellen/betreuungsfachperson-tertiaer/91c0156d-1fd8-49cd-a2bb-8653421f6768",
+      "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
+      "sourceLang": "de",
+      "crawledAt": "2026-12-24T22:20:55.721Z",
+      "addressLocality": "Bern",
+      "addressRegion": "BE",
+      "addressCountry": "CH",
+      "country": "CH",
+      "postalCode": "3004",
+      "streetAddress": "Neufeldstrasse 20",
+      "category": "Sanità / Ospedali",
+      "contract": "full-time",
+      "employmentType": "PART_TIME",
+      "experienceLevel": "mid",
+      "sector": "Amministrazione Pubblica",
+      "currency": "CHF",
+      "featured": false,
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "applyUrl": "https://jobs.bern.ch/offene-stellen/betreuungsfachperson-tertiaer/91c0156d-1fd8-49cd-a2bb-8653421f6768",
+      "requirements": [],
+      "requirementsByLocale": {
+        "it": [
+          "Organizzazione e realizzazione di attività ricreative creative ed esperienziali Requisiti:",
+          "Diploma di scuola tecnica superiore nel campo della pedagogia e diversi anni di esperienza professionale con i bambini"
+        ],
+        "en": [
+          "Organization and implementation of creative and experiential leisure activities Requirements:",
+          "Strong communication and conflict management skills"
+        ],
+        "fr": [
+          "Solides compétences en communication et en gestion des conflits"
+        ]
+      },
+      "previousSlugs": [
+        "betreuungsfachperson-tertiar-stadt-bern-bern"
+      ],
+      "previousSlugsByLocale": {
+        "it": [
+          "betreuungsfachperson-tertiar-stadt-bern-bern"
+        ],
+        "en": [
+          "betreuungsfachperson-tertiar-stadt-bern-bern"
+        ],
+        "fr": [
+          "betreuungsfachperson-tertiar-stadt-bern-bern"
+        ]
+      },
+      "firstSeenAt": "2026-11-06T21:19:36.479Z",
+      "salaryMin": 84000,
+      "salaryMax": 119000,
+      "salarySource": "estimated",
+      "baseSalary": {
+        "@type": "MonetaryAmount",
+        "currency": "CHF",
+        "value": {
+          "@type": "QuantitativeValue",
+          "minValue": 84000,
+          "maxValue": 119000,
+          "unitText": "YEAR"
+        }
+      },
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-02-04T22:20:55.721Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1138,7 +1138,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/messtechniker-in-analytiker-in-lufthygiene-und-chemische-analytik/20c60459-f403-425f-a7d4-93f7b682dbd7",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:02:17.208Z",
+      "crawledAt": "2026-12-24T22:20:55.719Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1189,7 +1189,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-04T10:02:17.208Z",
+      "validThrough": "2027-03-04T22:20:55.719Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1224,7 +1224,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/sachbearbeiter-in-inkasso-2/5a609b4e-af7f-499a-a8b5-40aa468181f7",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:02:17.206Z",
+      "crawledAt": "2026-12-24T22:20:55.717Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1284,7 +1284,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T10:02:17.206Z",
+      "validThrough": "2027-03-15T22:20:55.717Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1318,7 +1318,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/portfoliomanager-in/445b8ca2-426b-4bfb-af80-981334d86410",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:02:17.205Z",
+      "crawledAt": "2026-12-24T22:20:55.716Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1377,7 +1377,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T10:02:17.205Z",
+      "validThrough": "2027-03-15T22:20:55.716Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1412,7 +1412,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/projektleiter-in-koordination/488dc060-e531-4a2b-85fd-d6ce33c6d7ea",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:02:17.203Z",
+      "crawledAt": "2026-12-24T22:20:55.714Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1480,7 +1480,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-15T10:02:17.203Z",
+      "validThrough": "2027-03-15T22:20:55.714Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1515,7 +1515,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/fachangestellte-r-kundenmanagement-einwohnerdienste-stadt-bern/6518c703-7c75-467e-b887-c13f8fc3644d",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:02:17.202Z",
+      "crawledAt": "2026-12-24T22:20:55.713Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1572,7 +1572,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-24T10:02:17.202Z",
+      "validThrough": "2027-03-24T22:20:55.713Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1606,7 +1606,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/praktikum-content-creation-tierpark-bern/763012ee-7782-4059-b497-eb5ea226226e",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:02:17.201Z",
+      "crawledAt": "2026-12-24T22:20:55.712Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1652,7 +1652,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T10:02:17.201Z",
+      "validThrough": "2027-03-18T22:20:55.712Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1687,7 +1687,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/bereichsleiter-in-business-services-mitglied-der-geschaeftsleitung/eeef7f27-a3be-44c2-ac40-5e7d36cf059f",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:02:17.200Z",
+      "crawledAt": "2026-12-24T22:20:55.711Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1736,7 +1736,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-18T10:02:17.200Z",
+      "validThrough": "2027-03-18T22:20:55.711Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1771,7 +1771,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/projektleiter-in-erhaltungsmanagement-strasse/683dc1e7-c9fa-4f15-8a01-d9eace9b1064",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:02:17.199Z",
+      "crawledAt": "2026-12-24T22:20:55.710Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1824,7 +1824,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-26T10:02:17.199Z",
+      "validThrough": "2027-01-26T22:20:55.710Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1858,7 +1858,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/lehrstelle-koch-koechin-efz/80a6a698-da7d-4f0f-88db-501a5ac51057",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:02:17.198Z",
+      "crawledAt": "2026-12-24T22:20:55.709Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1911,7 +1911,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-29T10:02:17.198Z",
+      "validThrough": "2027-01-28T22:20:55.709Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -1946,7 +1946,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/betreuungsfachperson-tertiaer/cf36123c-0634-4069-a5fa-94cee4e1fe8b",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:02:17.197Z",
+      "crawledAt": "2026-12-24T22:20:55.708Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -1981,7 +1981,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-05T10:02:17.197Z",
+      "validThrough": "2027-02-04T22:20:55.708Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2015,7 +2015,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/kinder-jugendbetreuer-in/24e29ae7-95f1-4040-ac59-a8a71ec4feb6",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:02:17.196Z",
+      "crawledAt": "2026-12-24T22:20:55.707Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2058,7 +2058,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-05T10:02:17.196Z",
+      "validThrough": "2027-02-04T22:20:55.707Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2093,7 +2093,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/projektleiter-in-verkehrsplanung/5ba96523-4a36-4e1d-b621-2d5d76755242",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:02:17.195Z",
+      "crawledAt": "2026-12-24T22:20:55.706Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2144,7 +2144,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T10:02:17.195Z",
+      "validThrough": "2027-03-21T22:20:55.706Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2179,7 +2179,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/schulleitung-zyklus-3/f90ea0e6-593f-4fe2-b46d-760e8fdf613f",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:02:17.193Z",
+      "crawledAt": "2026-12-24T22:20:55.704Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2228,7 +2228,7 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-22T10:02:17.193Z",
+      "validThrough": "2027-03-22T22:20:55.704Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -2263,7 +2263,7 @@
       "url": "https://jobs.bern.ch/offene-stellen/belader-in-mit-entwicklungsperspektive-lastwagenfahrer-in/2b52944d-7073-4dae-a3f5-6f195c77ad12",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:02:17.191Z",
+      "crawledAt": "2026-12-24T22:20:55.702Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2312,16 +2312,16 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-23T10:02:17.191Z",
+      "validThrough": "2027-03-22T22:20:55.702Z",
       "validThroughSource": "last-observed-window"
     },
     {
       "id": "stadt-bern-a48d4c5ebb93",
       "slug": "apprendistato-come-specialista-di-manutenzione-professionale-efz-stadt-bern-bern",
       "slugByLocale": {
-        "de": "lehrstelle-als-fachfrau-mann-betriebsunterhalt-efz-stadt-bern-bern",
         "it": "apprendistato-come-specialista-di-manutenzione-professionale-efz-stadt-bern-bern",
         "en": "apprenticeship-as-a-specialist-mann-business-maintenance-efz-stadt-bern-bern",
+        "de": "lehrstelle-als-fachfrau-mann-betriebsunterhalt-efz-stadt-bern-bern",
         "fr": "apprentissage-en-tant-que-specialiste-mann-business-maintenance-efz-stadt-bern-bern"
       },
       "company": "Stadt Bern",
@@ -2329,24 +2329,24 @@
       "companyDomain": "bern.ch",
       "title": "Lehrstelle als Fachfrau*mann Betriebsunterhalt EFZ",
       "titleByLocale": {
-        "de": "Lehrstelle als Fachfrau*mann Betriebsunterhalt EFZ",
         "it": "Apprendistato come Specialista di Manutenzione Professionale EFZ",
         "en": "Apprenticeship as a specialist*mann Business Maintenance EFZ",
+        "de": "Lehrstelle als Fachfrau*mann Betriebsunterhalt EFZ",
         "fr": "Apprentissage en tant que spécialiste*mann Business Maintenance EFZ"
       },
       "description": "In modernen und gut ausgerüsteten Schul-/Sportanlagen und Verwaltungsgebäuden freuen sich motivierte und gut ausgebildete Berufs- und Praxisbildende, unseren Lernenden ihr Wissen weiter zu geben. Individuelle Förderung wird bei uns GROSS geschrieben.\n\nAufgaben:\n• Du überwachst und wartest technische Anlagen\n\n• Du bist für die fachgerechte Reinigung und Pflege von Innen- und Aussenräumen zuständig\n\n• Du wartest, kontrollierst und bedienst Reinigungsmaschinen, Werkzeuge, Geräte und Maschinen\n\n• Du entsorgst fachgerecht verschiedenste Materialien\n\n• Du führst kleinere Schreiner-, Maler-, Schlosser- und Sanitärreparaturen aus\n\nAnforderungen:\n• Du hast die Sekundarschule oder die Realschule abgeschlossen\n\n• Du hast handwerkliches Geschick und technisches Verständnis\n\n• Du hast Freude an praktischen Tätigkeiten, drinnen und draussen\n\n• Du hast Freude am Umgang mit Menschen\n\n• Du bist motiviert, selbständig, zuverlässig und arbeitest gerne im Team\n\nWir bieten:\nVielfältig & fair\n Bei uns erwarten dich über 20 spannende Lehrberufe – von handwerklich bis administrativ. Als vielseitiger Ausbildungsbetrieb schätzen wir die unterschiedlichen Rollenbilder und zahlen allen Lehrberufen den gleichen Lohn – und Lernenden ab 25 sogar etwas mehr.\n\nDie Stadt Bern engagiert sich für eine nachhaltige Berufsbildung und bietet dir vielfältige Chancen für deinen Berufseinstieg. Rund 200 Lernende absolvieren aktuell ihre Ausbildung in über 20 verschiedenen Berufen – begleitet von mehr als 300 erfahrenen Mitarbeitenden, die ihr Wissen und ihre Begeisterung weitergeben. Bei uns erlernst du nicht nur deinen Traumberuf, sondern gestaltest auch das Leben in unserer Stadt aktiv mit. Werde Teil eines Teams, das mit Freude, Verantwortung und Herz für Bern arbeitet.",
       "descriptionByLocale": {
-        "de": "In modernen und gut ausgerüsteten Schul-/Sportanlagen und Verwaltungsgebäuden freuen sich motivierte und gut ausgebildete Berufs- und Praxisbildende, unseren Lernenden ihr Wissen weiter zu geben. Individuelle Förderung wird bei uns GROSS geschrieben.\n\nAufgaben:\n• Du überwachst und wartest technische Anlagen\n\n• Du bist für die fachgerechte Reinigung und Pflege von Innen- und Aussenräumen zuständig\n\n• Du wartest, kontrollierst und bedienst Reinigungsmaschinen, Werkzeuge, Geräte und Maschinen\n\n• Du entsorgst fachgerecht verschiedenste Materialien\n\n• Du führst kleinere Schreiner-, Maler-, Schlosser- und Sanitärreparaturen aus\n\nAnforderungen:\n• Du hast die Sekundarschule oder die Realschule abgeschlossen\n\n• Du hast handwerkliches Geschick und technisches Verständnis\n\n• Du hast Freude an praktischen Tätigkeiten, drinnen und draussen\n\n• Du hast Freude am Umgang mit Menschen\n\n• Du bist motiviert, selbständig, zuverlässig und arbeitest gerne im Team\n\nWir bieten:\nVielfältig & fair\n Bei uns erwarten dich über 20 spannende Lehrberufe – von handwerklich bis administrativ. Als vielseitiger Ausbildungsbetrieb schätzen wir die unterschiedlichen Rollenbilder und zahlen allen Lehrberufen den gleichen Lohn – und Lernenden ab 25 sogar etwas mehr.\n\nDie Stadt Bern engagiert sich für eine nachhaltige Berufsbildung und bietet dir vielfältige Chancen für deinen Berufseinstieg. Rund 200 Lernende absolvieren aktuell ihre Ausbildung in über 20 verschiedenen Berufen – begleitet von mehr als 300 erfahrenen Mitarbeitenden, die ihr Wissen und ihre Begeisterung weitergeben. Bei uns erlernst du nicht nur deinen Traumberuf, sondern gestaltest auch das Leben in unserer Stadt aktiv mit. Werde Teil eines Teams, das mit Freude, Verantwortung und Herz für Bern arbeitet.",
-        "it": "Nei moderni e ben attrezzati impianti scolastici/sport e edifici amministrativi, gli apprendisti professionali e pratici motivati e ben addestrati sono felici di trasmettere le loro conoscenze ai nostri studenti. Il supporto individuale è scritto GROSS con noi.\n\nCompiti:\n• Monitorare e mantenere le strutture tecniche\n\n• Sei responsabile della pulizia e della cura professionale degli spazi interni ed esterni\n\n• Manutenzione, controllo e funzionamento di macchine per la pulizia, utensili, attrezzature e macchine\n\n• Si dispone di materiali professionalmente diversi\n\n• Si esegue più piccole carpenteria, pittore, fabbro e sanitari riparazioni\n\nRequisiti\n• Hai completato la scuola secondaria o la scuola secondaria\n\n• Hai artigianato e comprensione tecnica\n\n• Goditi attività pratiche, dentro e fuori\n\n• Ti piace affrontare le persone\n\n• Siete motivati, indipendenti, affidabili e si divertono a lavorare in un team\n\nOffriamo:\nDiverso e giusto\n Più di 20 apprendisti vi aspettano con noi – dall’artigianato all’amministrazione. Come azienda di apprendistato versatile, valutiamo i diversi modelli di ruolo e paghiamo tutti gli apprendisti lo stesso salario – e gli studenti da 25 anche un po 'di più.\n\nLa città di Berna è impegnata nella formazione professionale sostenibile e vi offre una vasta gamma di opportunità per la vostra carriera. Circa 200 apprendisti stanno attualmente completando la loro formazione in oltre 20 professioni diverse – accompagnate da oltre 300 dipendenti esperti che trasmettono la loro conoscenza ed entusiasmo. Con noi non solo impari il tuo lavoro da sogno, ma anche forma attivamente la vita nella nostra città. Diventa parte di un team che lavora con gioia, responsabilità e cuore per Berna.",
-        "en": "In modern and well-equipped school/sports facilities and administrative buildings, motivated and well-trained vocational and practical trainees are happy to pass on their knowledge to our learners. Individual support is written GROSS with us.\n\nTasks:\n• You monitor and maintain technical facilities\n\n• You are responsible for the professional cleaning and care of interior and exterior spaces\n\n• You maintain, control and operate cleaning machines, tools, equipment and machines\n\n• You dispose of professionally different materials\n\n• You perform smaller carpentry, painter, locksmith and sanitary repairs\n\nRequirements\n• You have completed secondary school or secondary school\n\n• You have craftsmanship and technical understanding\n\n• You enjoy practical activities, inside and outside\n\n• You enjoy dealing with people\n\n• You are motivated, independent, reliable and enjoy working in a team\n\nWe offer:\nDiverse and fair\n More than 20 exciting apprenticeships await you with us – from crafts to administrative. As a versatile apprenticeship company, we value the different role models and pay all apprenticeships the same wage – and learners from 25 even a little more.\n\nThe city of Bern is committed to sustainable vocational training and offers you a wide range of opportunities for your career. Around 200 apprentices are currently completing their training in over 20 different professions – accompanied by more than 300 experienced employees who pass on their knowledge and enthusiasm. With us you not only learn your dream job, but also actively shape life in our city. Become part of a team that works with joy, responsibility and heart for Bern.",
-        "fr": "Dans des établissements scolaires/sportifs modernes et bien équipés et des bâtiments administratifs, des stagiaires professionnels et pratiques motivés et bien formés sont heureux de transmettre leurs connaissances à nos apprenants. Le support individuel est écrit GROSS avec nous.\n\nTâches :\n• Vous surveillez et maintenez des installations techniques\n\n• Vous êtes responsable du nettoyage professionnel et du soin des espaces intérieurs et extérieurs\n\n• Vous maintenez, contrôlez et actionnez des machines, outils, équipements et machines de nettoyage\n\n• Vous disposez de matériaux professionnels différents\n\n• Vous effectuez des travaux de menuiserie, de peintre, de serrurier et de réparation sanitaire\n\nExigences\n• Vous avez terminé vos études secondaires ou secondaires\n\n• Vous avez l'artisanat et la compréhension technique\n\n• Vous profitez d'activités pratiques, à l'intérieur et à l'extérieur\n\n• Vous aimez traiter avec les gens\n\n• Vous êtes motivé, indépendant, fiable et aimez travailler en équipe\n\nNous offrons:\nDivers et équitables\n Plus de 20 apprentissages passionnants vous attendent avec nous – de l'artisanat à l'administration. En tant qu'entreprise d'apprentissage polyvalente, nous valorisons les différents modèles et payons tous les apprentissages le même salaire – et les apprenants de 25 encore un peu plus.\n\nLa ville de Berne est engagée dans la formation professionnelle durable et vous offre un large éventail d'opportunités pour votre carrière. Environ 200 apprentis suivent actuellement leur formation dans plus de 20 professions différentes, accompagnés de plus de 300 employés expérimentés qui transmettent leurs connaissances et leur enthousiasme. Avec nous, vous apprenez non seulement votre travail de rêve, mais aussi façonner activement la vie dans notre ville. Devenez membre d'une équipe qui travaille avec joie, responsabilité et cœur pour Bern."
+        "it": "Nei moderni e ben attrezzati impianti scolastici/sport e edifici amministrativi, gli apprendisti professionali e pratici motivati e ben addestrati sono felici di trasmettere le loro conoscenze ai nostri studenti. Il supporto individuale è scritto GROSS con noi.\n\nCompiti:\n• Monitorare e mantenere le strutture tecniche\n\n• Sei responsabile della pulizia e della cura professionale degli spazi interni ed esterni\n\n• Manutenzione, controllo e funzionamento di macchine per la pulizia, utensili, attrezzature e macchine\n\n• Si dispone di materiali professionalmente diversi\n\n• Si esegue più piccole carpenteria, pittore, fabbro e sanitari riparazioni\n\nRequisiti\n• Hai completato la scuola secondaria o la scuola secondaria\n\n• Hai artigianato e comprensione tecnica\n\n• Goditi attività pratiche, dentro e fuori\n\n• Ti piace affrontare le persone\n\n• Siete motivati, indipendenti, affidabili e si divertono a lavorare in un team\n\nOffriamo:\nDiverso e giusto\nPiù di 20 apprendisti vi aspettano con noi – dall’artigianato all’amministrazione. Come azienda di apprendistato versatile, valutiamo i diversi modelli di ruolo e paghiamo tutti gli apprendisti lo stesso salario – e gli studenti da 25 anche un po 'di più.\n\nLa città di Berna è impegnata nella formazione professionale sostenibile e vi offre una vasta gamma di opportunità per la vostra carriera. Circa 200 apprendisti stanno attualmente completando la loro formazione in oltre 20 professioni diverse – accompagnate da oltre 300 dipendenti esperti che trasmettono la loro conoscenza ed entusiasmo. Con noi non solo impari il tuo lavoro da sogno, ma anche forma attivamente la vita nella nostra città. Diventa parte di un team che lavora con gioia, responsabilità e cuore per Berna.",
+        "en": "In modern and well-equipped school/sports facilities and administrative buildings, motivated and well-trained vocational and practical trainees are happy to pass on their knowledge to our learners. Individual support is written GROSS with us.\n\nTasks:\n• You monitor and maintain technical facilities\n\n• You are responsible for the professional cleaning and care of interior and exterior spaces\n\n• You maintain, control and operate cleaning machines, tools, equipment and machines\n\n• You dispose of professionally different materials\n\n• You perform smaller carpentry, painter, locksmith and sanitary repairs\n\nRequirements\n• You have completed secondary school or secondary school\n\n• You have craftsmanship and technical understanding\n\n• You enjoy practical activities, inside and outside\n\n• You enjoy dealing with people\n\n• You are motivated, independent, reliable and enjoy working in a team\n\nWe offer:\nDiverse and fair\nMore than 20 exciting apprenticeships await you with us – from crafts to administrative. As a versatile apprenticeship company, we value the different role models and pay all apprenticeships the same wage – and learners from 25 even a little more.\n\nThe city of Bern is committed to sustainable vocational training and offers you a wide range of opportunities for your career. Around 200 apprentices are currently completing their training in over 20 different professions – accompanied by more than 300 experienced employees who pass on their knowledge and enthusiasm. With us you not only learn your dream job, but also actively shape life in our city. Become part of a team that works with joy, responsibility and heart for Bern.",
+        "de": "In modernen und gut ausgerüsteten Schul-/Sportanlagen und Verwaltungsgebäuden freuen sich motivierte und gut ausgebildete Berufs- und Praxisbildende, unseren Lernenden ihr Wissen weiter zu geben. Individuelle Förderung wird bei uns GROSS geschrieben.\n\nAufgaben:\n• Du überwachst und wartest technische Anlagen\n\n• Du bist für die fachgerechte Reinigung und Pflege von Innen- und Aussenräumen zuständig\n\n• Du wartest, kontrollierst und bedienst Reinigungsmaschinen, Werkzeuge, Geräte und Maschinen\n\n• Du entsorgst fachgerecht verschiedenste Materialien\n\n• Du führst kleinere Schreiner-, Maler-, Schlosser- und Sanitärreparaturen aus\n\nAnforderungen:\n• Du hast die Sekundarschule oder die Realschule abgeschlossen\n\n• Du hast handwerkliches Geschick und technisches Verständnis\n\n• Du hast Freude an praktischen Tätigkeiten, drinnen und draussen\n\n• Du hast Freude am Umgang mit Menschen\n\n• Du bist motiviert, selbständig, zuverlässig und arbeitest gerne im Team\n\nWir bieten:\nVielfältig & fair\nBei uns erwarten dich über 20 spannende Lehrberufe – von handwerklich bis administrativ. Als vielseitiger Ausbildungsbetrieb schätzen wir die unterschiedlichen Rollenbilder und zahlen allen Lehrberufen den gleichen Lohn – und Lernenden ab 25 sogar etwas mehr.\n\nDie Stadt Bern engagiert sich für eine nachhaltige Berufsbildung und bietet dir vielfältige Chancen für deinen Berufseinstieg. Rund 200 Lernende absolvieren aktuell ihre Ausbildung in über 20 verschiedenen Berufen – begleitet von mehr als 300 erfahrenen Mitarbeitenden, die ihr Wissen und ihre Begeisterung weitergeben. Bei uns erlernst du nicht nur deinen Traumberuf, sondern gestaltest auch das Leben in unserer Stadt aktiv mit. Werde Teil eines Teams, das mit Freude, Verantwortung und Herz für Bern arbeitet.",
+        "fr": "Dans des établissements scolaires/sportifs modernes et bien équipés et des bâtiments administratifs, des stagiaires professionnels et pratiques motivés et bien formés sont heureux de transmettre leurs connaissances à nos apprenants. Le support individuel est écrit GROSS avec nous.\n\nTâches :\n• Vous surveillez et maintenez des installations techniques\n\n• Vous êtes responsable du nettoyage professionnel et du soin des espaces intérieurs et extérieurs\n\n• Vous maintenez, contrôlez et actionnez des machines, outils, équipements et machines de nettoyage\n\n• Vous disposez de matériaux professionnels différents\n\n• Vous effectuez des travaux de menuiserie, de peintre, de serrurier et de réparation sanitaire\n\nExigences\n• Vous avez terminé vos études secondaires ou secondaires\n\n• Vous avez l'artisanat et la compréhension technique\n\n• Vous profitez d'activités pratiques, à l'intérieur et à l'extérieur\n\n• Vous aimez traiter avec les gens\n\n• Vous êtes motivé, indépendant, fiable et aimez travailler en équipe\n\nNous offrons:\nDivers et équitables\nPlus de 20 apprentissages passionnants vous attendent avec nous – de l'artisanat à l'administration. En tant qu'entreprise d'apprentissage polyvalente, nous valorisons les différents modèles et payons tous les apprentissages le même salaire – et les apprenants de 25 encore un peu plus.\n\nLa ville de Berne est engagée dans la formation professionnelle durable et vous offre un large éventail d'opportunités pour votre carrière. Environ 200 apprentis suivent actuellement leur formation dans plus de 20 professions différentes, accompagnés de plus de 300 employés expérimentés qui transmettent leurs connaissances et leur enthousiasme. Avec nous, vous apprenez non seulement votre travail de rêve, mais aussi façonner activement la vie dans notre ville. Devenez membre d'une équipe qui travaille avec joie, responsabilité et cœur pour Bern."
       },
       "location": "Bern",
       "canton": "BE",
       "url": "https://jobs.bern.ch/offene-stellen/lehrstelle-als-fachfrau-mann-betriebsunterhalt-efz/edf43cf0-0bae-4f2a-88c5-b0890ee25f11",
       "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:02:17.182Z",
+      "crawledAt": "2026-12-24T22:20:55.693Z",
       "addressLocality": "Bern",
       "addressRegion": "BE",
       "addressCountry": "CH",
@@ -2365,9 +2365,11 @@
       "postingDateSource": "unknown",
       "applyUrl": "https://jobs.bern.ch/offene-stellen/lehrstelle-als-fachfrau-mann-betriebsunterhalt-efz/edf43cf0-0bae-4f2a-88c5-b0890ee25f11",
       "requirements": [],
-      "requirementsByLocale": {
-        "de": []
-      },
+      "requirementsByLocale": {},
+      "previousSlugs": [
+        "apprendistato-come-fachfrau-mann-betriebsunterhalt-cfc-stadt-bern",
+        "lehrstelle-als-fachfrau-mann-betriebsunterhalt-efz-stadt-bern-bern"
+      ],
       "previousSlugsByLocale": {
         "it": [
           "lehrstelle-als-fachfrau-mann-betriebsunterhalt-efz-stadt-bern-bern",
@@ -2377,18 +2379,15 @@
           "apprendistato-come-fachfrau-mann-betriebsunterhalt-cfc-stadt-bern",
           "lehrstelle-als-fachfrau-mann-betriebsunterhalt-efz-stadt-bern-bern"
         ],
+        "de": [
+          "apprendistato-come-fachfrau-mann-betriebsunterhalt-cfc-stadt-bern"
+        ],
         "fr": [
           "apprendistato-come-fachfrau-mann-betriebsunterhalt-cfc-stadt-bern",
           "lehrstelle-als-fachfrau-mann-betriebsunterhalt-efz-stadt-bern-bern"
-        ],
-        "de": [
-          "apprendistato-come-fachfrau-mann-betriebsunterhalt-cfc-stadt-bern"
         ]
       },
-      "previousSlugs": [
-        "apprendistato-come-fachfrau-mann-betriebsunterhalt-cfc-stadt-bern",
-        "lehrstelle-als-fachfrau-mann-betriebsunterhalt-efz-stadt-bern-bern"
-      ],
+      "firstSeenAt": "2026-12-24T10:02:17.182Z",
       "salaryMin": 7800,
       "salaryMax": 15600,
       "salarySource": "estimated",
@@ -2403,181 +2402,8 @@
         }
       },
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-24T10:02:17.182Z",
-      "validThroughSource": "last-observed-window",
-      "firstSeenAt": "2026-12-24T10:02:17.182Z"
-    },
-    {
-      "id": "stadt-bern-b7bad85e0344",
-      "slug": "controllore-dei-beni-amministrativi-stadt-bern-bern",
-      "slugByLocale": {
-        "it": "controllore-dei-beni-amministrativi-stadt-bern-bern",
-        "en": "controller-of-administrative-assets-stadt-bern-bern",
-        "de": "controller-in-verwaltungsvermogen-stadt-bern-bern",
-        "fr": "controleur-des-biens-administratifs-stadt-bern-bern"
-      },
-      "company": "Stadt Bern",
-      "companyKey": "stadt-bern",
-      "companyDomain": "bern.ch",
-      "title": "Controller*in Verwaltungsvermögen",
-      "titleByLocale": {
-        "it": "Controllore dei beni amministrativi",
-        "en": "Controller of Administrative Assets",
-        "de": "Controller*in Verwaltungsvermögen",
-        "fr": "Contrôleur des biens administratifs"
-      },
-      "description": "Bei uns arbeitest du nicht nur im Tagesgeschäft, sondern auch an Themen, die gerade entstehen: Wir führen für ausgewählte Liegenschaften die MWST-Option ein, bauen eine zentrale Datenbasis auf SAP S/4HANA und RE-FX auf und entwickeln unsere Finanzprozesse weiter. Im Zentrum deiner Stelle stehen das Controlling im Verwaltungsvermögen und die Mehrwertsteuer. Dafür suchen wir eine erfahrene Persönlichkeit, die Zahlen nicht nur liefert, sondern sie hinterfragt und Verantwortung übernimmt.\n\nAufgaben:\n• Du stellst die finanzielle Steuerung des Verwaltungsvermögens sicher und schaffst mit aussagekräftigen Berichten Transparenz für fundierte Entscheidungen.\n\n• Du steuerst den Jahresabschluss nach HRM2 und entwickelst Budget und Forecast weiter.\n\n• Du führst die Anlage- und Projektbuchhaltung und gewährleistest die korrekte finanzielle Abbildung von Investitionen.\n\n• Du bist die zentrale Ansprechperson für Mehrwertsteuerfragen und stellst die korrekte MWST-Abrechnung sicher.\n\n• Du übernimmst fachliche Führungsverantwortung, entwickelst das IKS weiter und unterstützt als Key User für SAP S/4HANA und RE-FX die Organisation.\n\nAnforderungen:\n• Ein abgeschlossenes Studium in Betriebswirtschaft (Universität, FH oder HF) oder eine Ausbildung als eidg. dipl. Expertin/Experte in Rechnungslegung und Controlling\n\n• Mehrjährige Berufserfahrung im Controlling, idealerweise im Immobilienbereich oder in der öffentlichen Verwaltung (Kenntnisse HRM2 von Vorteil)\n\n• Fundierte Kenntnisse der Mehrwertsteuer, inkl. Abrechnung; eine Weiterbildung im Bereich MWST ist von Vorteil\n\n• Sehr gute Kenntnisse in SAP S/4HANA; Erfahrung mit RE-FX ist ein Plus\n\n• Ausgeprägte analytische Fähigkeiten und sehr gute Datenkompetenz (Excel, idealerweise auch PowerBI)\n\nWir bieten:\nFür Sinn & Stadtleben\n Bei uns veränderst du etwas. Du gestaltest das Stadtleben mit, trägst Verantwortung und machst Bern lebenswerter.\n\nIn der Stadt Bern arbeiten über 4'500 Menschen verteilt auf fünf Direktionen und mehr als 80 Berufsbilder zusammen. Wir engagieren uns mit Leidenschaft und Überzeugung für die Menschen, die hier leben, die hier arbeiten. Gemeinsam gestalten wir die Gemeinschaft und die Zukunft dieser Stadt – sichtbar, spürbar, nachhaltig. Für unsere Stadt. Für Bern.",
-      "descriptionByLocale": {
-        "it": "Con noi, non lavorerai solo nel business quotidiano, ma anche su argomenti che stanno emergendo: Introduciamo l'opzione IVA per le proprietà selezionate, costruiamo un database centrale su SAP S/4HANA e RE-FX e sviluppiamo ulteriormente i nostri processi finanziari. Al centro del vostro lavoro sono il controllo in attività amministrative e IVA. Per questo siamo alla ricerca di una personalità esperta che non solo offre figure, ma anche li interroga e si assume responsabilità.\n\nCompiti:\n• Assicura la gestione finanziaria dei beni amministrativi e crea trasparenza per le decisioni informate con relazioni significative.\n\n• Si controlla i conti annuali secondo HRM2 e sviluppare budget e previsioni.\n\n• Mantenere l'investimento e la contabilità del progetto e garantire la corretta rappresentazione finanziaria degli investimenti.\n\n• Siete la persona centrale di contatto per le questioni IVA e assicuratevi la corretta fatturazione IVA.\n\n• Si assume responsabilità di leadership professionale, sviluppare ulteriormente l'ICKS e sostenere l'organizzazione come utente chiave per SAP S/4HANA e RE-FX.\n\nRequisiti\n• Una laurea completa in amministrazione aziendale (università, FH o HF) o un'educazione come dipl federale. Esperto in Contabilità e Controllo\n\n• Diversi anni di esperienza professionale nel controllo, idealmente nel settore immobiliare o nella pubblica amministrazione (conoscenza di HRM2 benefica)\n\n• una buona conoscenza dell'IVA, inclusa la fatturazione; un'ulteriore formazione nel settore dell'IVA è un vantaggio\n\n• Ottima conoscenza di SAP S/4HANA; Esperienza con RE-FX è un plus\n\n• Forte capacità analitiche e grande competenza dei dati (Excel, idealmente anche PowerBI)\n\nOffriamo:\nPer senso e vita della città\nCon noi cambi qualcosa. Aiutate a plasmare la vita della città, ad assumervi la responsabilità e a rendere Berna più vivibile.\n\nNella città di Berna, più di 4.500 persone lavorano insieme in cinque directory e più di 80 profili di lavoro. Ci impegniamo con passione e convinzione per le persone che vivono qui, che lavorano qui. Insieme formiamo la comunità e il futuro di questa città – visibile, tangibile, sostenibile. per la nostra città. Per Bern.",
-        "en": "With us, you will not only work in day-to-day business, but also on topics that are currently emerging: We introduce the VAT option for selected properties, build a central database on SAP S/4HANA and RE-FX and develop our financial processes further. At the heart of your job are controlling in administrative assets and VAT. For this we are looking for an experienced personality who not only delivers figures, but also questions them and takes responsibility.\n\nTasks:\n• You ensure the financial management of administrative assets and create transparency for informed decisions with meaningful reports.\n\n• You control the annual accounts according to HRM2 and develop budget and forecast.\n\n• You keep the investment and project accounting and ensure the correct financial representation of investments.\n\n• You are the central contact person for VAT issues and ensure the correct VAT billing.\n\n• You take on professional leadership responsibility, develop the IKS further and support the organization as a key user for SAP S/4HANA and RE-FX.\n\nRequirements\n• A completed degree in business administration (university, FH or HF) or an education as a federal dipl. Expert in Accounting and Controlling\n\n• Several years of professional experience in controlling, ideally in the real estate sector or in public administration (knowledge of HRM2 beneficial)\n\n• sound knowledge of VAT, including billing; further training in the field of VAT is an advantage\n\n• Very good knowledge of SAP S/4HANA; Experience with RE-FX is a plus\n\n• Strong analytical skills and very good data competence (Excel, ideally also PowerBI)\n\nWe offer:\nFor sense and city life\nWith us you change something. You help shape city life, carry responsibility and make Bern more liveable.\n\nIn the city of Bern, more than 4,500 people work together across five directorates and more than 80 job profiles. We are committed with passion and conviction to the people who live here, who work here. Together we shape the community and the future of this city – visible, tangible, sustainable. for our city. For Bern.",
-        "de": "Bei uns arbeitest du nicht nur im Tagesgeschäft, sondern auch an Themen, die gerade entstehen: Wir führen für ausgewählte Liegenschaften die MWST-Option ein, bauen eine zentrale Datenbasis auf SAP S/4HANA und RE-FX auf und entwickeln unsere Finanzprozesse weiter. Im Zentrum deiner Stelle stehen das Controlling im Verwaltungsvermögen und die Mehrwertsteuer. Dafür suchen wir eine erfahrene Persönlichkeit, die Zahlen nicht nur liefert, sondern sie hinterfragt und Verantwortung übernimmt.\n\nAufgaben:\n• Du stellst die finanzielle Steuerung des Verwaltungsvermögens sicher und schaffst mit aussagekräftigen Berichten Transparenz für fundierte Entscheidungen.\n\n• Du steuerst den Jahresabschluss nach HRM2 und entwickelst Budget und Forecast weiter.\n\n• Du führst die Anlage- und Projektbuchhaltung und gewährleistest die korrekte finanzielle Abbildung von Investitionen.\n\n• Du bist die zentrale Ansprechperson für Mehrwertsteuerfragen und stellst die korrekte MWST-Abrechnung sicher.\n\n• Du übernimmst fachliche Führungsverantwortung, entwickelst das IKS weiter und unterstützt als Key User für SAP S/4HANA und RE-FX die Organisation.\n\nAnforderungen:\n• Ein abgeschlossenes Studium in Betriebswirtschaft (Universität, FH oder HF) oder eine Ausbildung als eidg. dipl. Expertin/Experte in Rechnungslegung und Controlling\n\n• Mehrjährige Berufserfahrung im Controlling, idealerweise im Immobilienbereich oder in der öffentlichen Verwaltung (Kenntnisse HRM2 von Vorteil)\n\n• Fundierte Kenntnisse der Mehrwertsteuer, inkl. Abrechnung; eine Weiterbildung im Bereich MWST ist von Vorteil\n\n• Sehr gute Kenntnisse in SAP S/4HANA; Erfahrung mit RE-FX ist ein Plus\n\n• Ausgeprägte analytische Fähigkeiten und sehr gute Datenkompetenz (Excel, idealerweise auch PowerBI)\n\nWir bieten:\nFür Sinn & Stadtleben\nBei uns veränderst du etwas. Du gestaltest das Stadtleben mit, trägst Verantwortung und machst Bern lebenswerter.\n\nIn der Stadt Bern arbeiten über 4'500 Menschen verteilt auf fünf Direktionen und mehr als 80 Berufsbilder zusammen. Wir engagieren uns mit Leidenschaft und Überzeugung für die Menschen, die hier leben, die hier arbeiten. Gemeinsam gestalten wir die Gemeinschaft und die Zukunft dieser Stadt – sichtbar, spürbar, nachhaltig. Für unsere Stadt. Für Bern.",
-        "fr": "Avec nous, vous travaillerez non seulement dans les affaires quotidiennes, mais aussi sur des sujets qui émergent actuellement : Nous introduisons l'option TVA pour certains biens, construisons une base de données centrale sur SAP S/4HANA et RE-FX et développons nos processus financiers. Au cœur de votre travail, vous contrôlez les actifs administratifs et la TVA. Pour cela, nous recherchons une personnalité expérimentée qui non seulement livre des chiffres, mais aussi les interroge et prend la responsabilité.\n\nTâches :\n• Vous assurez la gestion financière des actifs administratifs et créez la transparence pour les décisions éclairées avec des rapports significatifs.\n\n• Vous contrôlez les comptes annuels selon HRM2 et développez le budget et les prévisions.\n\n• Vous gardez la comptabilité de l'investissement et du projet et vous assurez la représentation financière correcte des investissements.\n\n• Vous êtes la personne-ressource centrale pour les questions de TVA et assurez la facturation correcte de la TVA.\n\n• Vous assumez la responsabilité de leadership professionnel, développez l'IKS et soutenez l'organisation en tant qu'utilisateur clé pour SAP S/4HANA et RE-FX.\n\nExigences\n• Diplôme d'administration des affaires (université, FH ou HF) ou diplôme d'études secondaires. Expert en comptabilité et contrôle\n\n• Plusieurs années d'expérience professionnelle dans le contrôle, idéalement dans le secteur immobilier ou dans l'administration publique (connaissance de HRM2 bénéfique)\n\n• une bonne connaissance de la TVA, y compris la facturation; une formation complémentaire dans le domaine de la TVA est un avantage\n\n• Très bonne connaissance de SAP S/4HANA; Expérience avec RE-FX est un plus\n\n• Fortes compétences en analyse et très bonne compétence en données (Excel, idéalement aussi PowerBI)\n\nNous offrons:\nPour le sens et la vie en ville\nAvec nous, tu changes quelque chose. Vous aidez à façonner la vie de la ville, à porter la responsabilité et à rendre Berne plus vivante.\n\nDans la ville de Berne, plus de 4 500 personnes travaillent ensemble dans cinq directions et plus de 80 profils d'emploi. Nous sommes engagés avec passion et conviction envers les gens qui vivent ici, qui travaillent ici. Ensemble, nous façonnons la communauté et l'avenir de cette ville – visible, tangible, durable. pour notre ville. Pour Bern."
-      },
-      "needsRetranslation": false,
-      "location": "Bern",
-      "canton": "BE",
-      "url": "https://jobs.bern.ch/offene-stellen/controller-in-verwaltungsvermoegen/8a5c18a8-f34c-4140-863b-d42d9e2d6e99",
-      "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:27:11.435Z",
-      "addressLocality": "Bern",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3004",
-      "streetAddress": "Bundesgasse 33",
-      "category": "Amministrazione",
-      "contract": "full-time",
-      "employmentType": "FULL_TIME",
-      "experienceLevel": "mid",
-      "sector": "Amministrazione Pubblica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.bern.ch/offene-stellen/controller-in-verwaltungsvermoegen/8a5c18a8-f34c-4140-863b-d42d9e2d6e99",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "controller-in-verwaltungsvermogen-stadt-bern-bern"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "controller-in-verwaltungsvermogen-stadt-bern-bern"
-        ],
-        "en": [
-          "controller-in-verwaltungsvermogen-stadt-bern-bern"
-        ],
-        "fr": [
-          "controller-in-verwaltungsvermogen-stadt-bern-bern"
-        ]
-      },
-      "firstSeenAt": "2026-11-23T09:19:53.075Z",
-      "salaryMin": 70500,
-      "salaryMax": 105500,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 70500,
-          "maxValue": 105500,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-02-21T21:27:11.435Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T21:02:12.197Z"
-    },
-    {
-      "id": "stadt-bern-3a8c12e50761",
-      "slug": "responsabile-del-reparto-lavanderia-stadt-bern-bern",
-      "slugByLocale": {
-        "it": "responsabile-del-reparto-lavanderia-stadt-bern-bern",
-        "en": "laundry-department-supervisor-stadt-bern-bern",
-        "de": "fachleiter-in-waschsalon-stadt-bern-bern",
-        "fr": "responsable-de-laverie-stadt-bern-bern"
-      },
-      "company": "Stadt Bern",
-      "companyKey": "stadt-bern",
-      "companyDomain": "bern.ch",
-      "title": "Fachleiter*in Waschsalon",
-      "titleByLocale": {
-        "it": "Responsabile del reparto lavanderia",
-        "en": "Laundry Department Supervisor",
-        "de": "Fachleiter*in Waschsalon",
-        "fr": "Responsable de laverie"
-      },
-      "description": "Für die Begleitung und Förderung von lehrstellensuchenden jungen Erwachsenen auf dem Weg zur Grundarbeitsfähigkeit, der Suche nach einem Ausbildungsplatz und/oder einer geeigneten Anschlusslösung suchen wir in unserem SEMO eine engagierte und motivierte Fachperson.\n\nAufgaben:\n• Anleiten einer Gruppe von jungen Erwachsenen in der internen Wäscherei, bei externen Auftragseinsätzen sowie in der Bewerbungswerkstatt\n\n• Entwickeln von attraktiven Angeboten\n\n• Pflegen und Erweitern von Geschäftsbeziehungen/Aufträgen\n\n• Sicherstellen des Alltagsgeschäftes\n\n• Enge Zusammenarbeit in einem interdisziplinären Team mit Coaching- und Bildungsfachpersonen\n\nAnforderungen:\n• Abgeschlossene Berufsausbildung mit EFZ\n\n• Abschluss in Arbeitsagogik, Sozialpädagogik oder Erwachsenenbildung oder Bereitschaft zur entsprechenden Weiterbildung\n\n• Mehrjährige Berufserfahrung in der Arbeit mit jungen Erwachsenen\n\n• Selbstständige Arbeitsweise und Freude an der Zusammenarbeit in einem interdisziplinären Team\n\n• Ausdauernde, flexible und motivierende Persönlichkeit mit einer zugewandten Haltung\n\nWir bieten:\nFür Sinn & Stadtleben\n Bei uns veränderst du etwas. Du gestaltest das Stadtleben mit, trägst Verantwortung und machst Bern lebenswerter.\n\nIn der Stadt Bern arbeiten über 4'500 Menschen verteilt auf fünf Direktionen und mehr als 80 Berufsbilder zusammen. Wir engagieren uns mit Leidenschaft und Überzeugung für die Menschen, die hier leben, die hier arbeiten. Gemeinsam gestalten wir die Gemeinschaft und die Zukunft dieser Stadt – sichtbar, spürbar, nachhaltig. Für unsere Stadt. Für Bern.",
-      "descriptionByLocale": {
-        "it": "Per il sostegno e la promozione di giovani adulti in cerca di apprendistato sulla strada della capacità di lavoro di base, la ricerca di un luogo di formazione e/o una soluzione di follow-up adeguata, stiamo cercando uno specialista impegnato e motivato nel nostro SEMO.\n\nCompiti:\n• Regia di un gruppo di giovani adulti nella lavanderia interna, assegnazioni esterne e nel laboratorio di applicazione\n\n• Sviluppare offerte attraenti\n\n• Mantenere e ampliare le relazioni commerciali/ordini\n\n• Assicurare il business quotidiano\n\n• Una stretta collaborazione in un team interdisciplinare con i professionisti dell'istruzione e dell'istruzione\n\nRequisiti\n• Formazione professionale completa con EFZ\n\n• Completamento di una laurea in occupazione, istruzione sociale o istruzione per adulti o la volontà di perseguire tale formazione\n\n• Diversi anni di esperienza professionale lavorando con i giovani adulti\n\n• Lavoro indipendente e godimento del lavoro in un team interdisciplinare\n\n• Personalità durevole, flessibile e motivante con un atteggiamento avvicinante\n\nOffriamo:\nPer senso e vita della città\nCon noi cambi qualcosa. Aiutate a plasmare la vita della città, assumete la responsabilità e rendete Berna più vivibile.\n\nNella città di Berna, più di 4.500 persone lavorano insieme in cinque directory e oltre 80 profili di lavoro. Ci impegniamo con passione e convinzione per le persone che vivono qui, che lavorano qui. Insieme formiamo la comunità e il futuro di questa città – visibile, tangibile, sostenibile. per la nostra città. Per Bern.",
-        "en": "For the support and promotion of apprenticeship-seeking young adults on the way to basic working ability, the search for a training place and/or a suitable follow-up solution, we are looking for a committed and motivated specialist in our SEMO.\n\nTasks:\n• Directing a group of young adults in the internal laundry, external assignments and in the application workshop\n\n• Developing attractive offers\n\n• Maintaining and expanding business relationships/orders\n\n• Ensuring everyday business\n\n• Close cooperation in an interdisciplinary team with coaching and education professionals\n\nRequirements\n• Completed vocational training with EFZ\n\n• Completion of a degree in employment, social education or adult education or willingness to pursue such training\n\n• Several years of professional experience working with young adults\n\n• Independent work and enjoyment of working in an interdisciplinary team\n\n• Enduring, flexible and motivating personality with an approaching attitude\n\nWe offer:\nFor sense and city life\nWith us you change something. You help shape city life, carry responsibility and make Bern more liveable.\n\nIn the city of Bern, more than 4,500 people work together across five directorates and more than 80 job profiles. We are committed with passion and conviction to the people who live here, who work here. Together we shape the community and the future of this city – visible, tangible, sustainable. for our city. For Bern.",
-        "de": "Für die Begleitung und Förderung von lehrstellensuchenden jungen Erwachsenen auf dem Weg zur Grundarbeitsfähigkeit, der Suche nach einem Ausbildungsplatz und/oder einer geeigneten Anschlusslösung suchen wir in unserem SEMO eine engagierte und motivierte Fachperson.\n\nAufgaben:\n• Anleiten einer Gruppe von jungen Erwachsenen in der internen Wäscherei, bei externen Auftragseinsätzen sowie in der Bewerbungswerkstatt\n\n• Entwickeln von attraktiven Angeboten\n\n• Pflegen und Erweitern von Geschäftsbeziehungen/Aufträgen\n\n• Sicherstellen des Alltagsgeschäftes\n\n• Enge Zusammenarbeit in einem interdisziplinären Team mit Coaching- und Bildungsfachpersonen\n\nAnforderungen:\n• Abgeschlossene Berufsausbildung mit EFZ\n\n• Abschluss in Arbeitsagogik, Sozialpädagogik oder Erwachsenenbildung oder Bereitschaft zur entsprechenden Weiterbildung\n\n• Mehrjährige Berufserfahrung in der Arbeit mit jungen Erwachsenen\n\n• Selbstständige Arbeitsweise und Freude an der Zusammenarbeit in einem interdisziplinären Team\n\n• Ausdauernde, flexible und motivierende Persönlichkeit mit einer zugewandten Haltung\n\nWir bieten:\nFür Sinn & Stadtleben\nBei uns veränderst du etwas. Du gestaltest das Stadtleben mit, trägst Verantwortung und machst Bern lebenswerter.\n\nIn der Stadt Bern arbeiten über 4'500 Menschen verteilt auf fünf Direktionen und mehr als 80 Berufsbilder zusammen. Wir engagieren uns mit Leidenschaft und Überzeugung für die Menschen, die hier leben, die hier arbeiten. Gemeinsam gestalten wir die Gemeinschaft und die Zukunft dieser Stadt – sichtbar, spürbar, nachhaltig. Für unsere Stadt. Für Bern.",
-        "fr": "Pour le soutien et la promotion des jeunes adultes à la recherche d'un apprentissage sur la voie de la capacité de travail de base, de la recherche d'un lieu de formation et/ou d'une solution de suivi appropriée, nous recherchons un spécialiste engagé et motivé dans notre SEMO.\n\nTâches :\n• Diriger un groupe de jeunes adultes dans la buanderie interne, des missions externes et dans l'atelier d'application\n\n• Développer des offres attrayantes\n\n• Maintenir et élargir les relations d'affaires/ordres\n\n• Assurer les affaires quotidiennes\n\n• Coopération étroite dans une équipe interdisciplinaire avec des professionnels de l'encadrement et de l'éducation\n\nExigences\n• Formation professionnelle terminée avec EFZ\n\n• Achèvement d'un diplôme d'emploi, d'éducation sociale ou d'éducation des adultes ou volonté de poursuivre une telle formation\n\n• Plusieurs années d'expérience professionnelle avec des jeunes adultes\n\n• Travail indépendant et plaisir de travailler dans une équipe interdisciplinaire\n\n• Personnalité durable, flexible et motivante avec une attitude proche\n\nNous offrons:\nPour le sens et la vie urbaine\nAvec nous, tu changes quelque chose. Vous aidez à façonner la vie de la ville, à porter des responsabilités et à rendre Berne plus vivante.\n\nDans la ville de Berne, plus de 4 500 personnes travaillent ensemble dans cinq directions et plus de 80 profils d'emploi. Nous sommes engagés avec passion et conviction envers les gens qui vivent ici, qui travaillent ici. Ensemble, nous façonnons la communauté et l'avenir de cette ville – visible, tangible, durable. pour notre ville. Pour Bern."
-      },
-      "needsRetranslation": false,
-      "location": "Bern",
-      "canton": "BE",
-      "url": "https://jobs.bern.ch/offene-stellen/fachleiter-in-waschsalon/ff65fc79-d07f-4c71-ac7b-39f85c4b040b",
-      "source": "Stadt Bern Dedicated Parser (Prospective medium 1840)",
-      "sourceLang": "de",
-      "crawledAt": "2026-12-22T21:27:11.431Z",
-      "addressLocality": "Bern",
-      "addressRegion": "BE",
-      "addressCountry": "CH",
-      "country": "CH",
-      "postalCode": "3004",
-      "streetAddress": "Lorrainestrasse 52",
-      "category": "Sanità / Ospedali",
-      "contract": "full-time",
-      "employmentType": "PART_TIME",
-      "experienceLevel": "mid",
-      "sector": "Amministrazione Pubblica",
-      "currency": "CHF",
-      "featured": false,
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "applyUrl": "https://jobs.bern.ch/offene-stellen/fachleiter-in-waschsalon/ff65fc79-d07f-4c71-ac7b-39f85c4b040b",
-      "requirements": [],
-      "requirementsByLocale": {},
-      "previousSlugs": [
-        "fachleiter-in-waschsalon-stadt-bern-bern"
-      ],
-      "previousSlugsByLocale": {
-        "it": [
-          "fachleiter-in-waschsalon-stadt-bern-bern"
-        ],
-        "en": [
-          "fachleiter-in-waschsalon-stadt-bern-bern"
-        ],
-        "fr": [
-          "fachleiter-in-waschsalon-stadt-bern-bern"
-        ]
-      },
-      "firstSeenAt": "2026-12-02T14:51:17.426Z",
-      "salaryMin": 84000,
-      "salaryMax": 119000,
-      "salarySource": "estimated",
-      "baseSalary": {
-        "@type": "MonetaryAmount",
-        "currency": "CHF",
-        "value": {
-          "@type": "QuantitativeValue",
-          "minValue": 84000,
-          "maxValue": 119000,
-          "unitText": "YEAR"
-        }
-      },
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-03-02T21:27:11.431Z",
-      "validThroughSource": "last-observed-window",
-      "crawlerMissStreak": 1,
-      "crawlerMissAt": "2026-12-23T21:02:12.197Z"
+      "validThrough": "2027-03-24T22:20:55.693Z",
+      "validThroughSource": "last-observed-window"
     }
   ]
 }

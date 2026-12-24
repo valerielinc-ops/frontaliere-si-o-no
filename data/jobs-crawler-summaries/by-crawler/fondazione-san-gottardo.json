@@ -1,7 +1,7 @@
 {
   "key": "fondazione-san-gottardo",
   "label": "Fondazione San Gottardo",
-  "generatedAt": "2026-12-24T10:06:53.282Z",
+  "generatedAt": "2026-12-24T22:26:16.763Z",
   "total": 3,
   "discovered": 3,
   "parsed": 3,
@@ -14,16 +14,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 2,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 1,
-  "durationMs": 13346,
-  "avgDurationMs": 13346,
+  "unchangedCount": 3,
+  "durationMs": 20563,
+  "avgDurationMs": 20563,
   "durationHistory": [
-    13346
+    20563
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "fondazione-san-gottardo-99c00ffc1086",
       "slug": "pdf-scarica-il-bando-di-concorso-78-kb-lopagno-fondazione-san-gottardo-ch",
@@ -41,7 +43,7 @@
       "url": "https://www.fsangottardo.ch/concorsi/107-10-12-2026-concorso-vegliatrice-tore",
       "source": "Fondazione San Gottardo Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-24T10:06:43.308Z",
+      "crawledAt": "2026-12-24T22:25:58.945Z",
       "category": "Altro",
       "contract": "other",
       "employmentType": "OTHER",
@@ -60,7 +62,7 @@
       "salarySource": "estimated",
       "streetAddress": "Lopagno",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-15T10:06:43.308Z",
+      "validThrough": "2027-03-15T22:25:58.945Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -87,7 +89,7 @@
       "url": "https://www.fsangottardo.ch/concorsi/106-03-12-2026-concorso-cuoco-a-souschef",
       "source": "Fondazione San Gottardo Dedicated Parser",
       "sourceLang": "it",
-      "crawledAt": "2026-12-24T10:06:41.915Z",
+      "crawledAt": "2026-12-24T22:25:58.167Z",
       "category": "Altro",
       "contract": "other",
       "employmentType": "OTHER",
@@ -106,7 +108,7 @@
       "salarySource": "estimated",
       "streetAddress": "Lopagno",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-04T10:06:41.915Z",
+      "validThrough": "2027-03-03T22:25:58.167Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -115,10 +117,7 @@
         "translation": 25,
         "completeness": 23
       }
-    }
-  ],
-  "removedJobs": [],
-  "unchangedJobs": [
+    },
     {
       "id": "fondazione-san-gottardo-stage-4ffe280d419e",
       "slug": "stage-pre-supsi-9-mesi-lopagno-fondazione-san-gottardo-ch",
@@ -136,7 +135,7 @@
       "url": "https://www.fsangottardo.ch/lavoro",
       "source": "Fondazione San Gottardo Dedicated Parser (Internship Opportunity)",
       "sourceLang": "it",
-      "crawledAt": "2026-12-24T10:06:40.536Z",
+      "crawledAt": "2026-12-24T22:25:56.893Z",
       "category": "Altro",
       "contract": "internship",
       "employmentType": "INTERN",
@@ -154,7 +153,7 @@
       "salarySource": "estimated",
       "streetAddress": "Lopagno",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:06:40.536Z",
+      "validThrough": "2027-01-23T22:25:56.893Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 91,
       "_qualityBreakdown": {
@@ -165,5 +164,5 @@
       }
     }
   ],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
 }
