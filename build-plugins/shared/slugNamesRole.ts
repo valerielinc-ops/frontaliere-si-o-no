@@ -12,6 +12,19 @@ const NOISE = new Set((
   + 'object undefined nan null'
 ).split(' '));
 
+// Words of any job advert, in the four locales: they name no trade, so a shared
+// one proves nothing.
+const GENERIC = new Set((
+  'stelle stellen stellenangebot stellenangebote stellenausschreibung job jobs karriere arbeit angebot bewerbung vakanz '
+  + 'offene mitarbeiter mitarbeiterin mitarbeitende team personal '
+  + 'lavoro offerta offerte annuncio posizione posizioni posto impiego carriera candidatura opportunita '
+  + 'collaboratore collaboratrice collaboratori addetto addetta addetti personale '
+  + 'offer offers position positions vacancy vacancies career careers opening openings opportunity application '
+  + 'employee employees staff worker member hiring '
+  + 'emploi emplois offre offres poste postes travail annonce carriere recrutement candidature '
+  + 'collaborateur collaboratrice collaborateurs employe employes personnel'
+).split(' '));
+
 function words(value: unknown): string[] {
   return String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
     .split(/[^a-z0-9]+/)
@@ -52,11 +65,12 @@ export function postingRoleWords(job: RoleNamingPosting): { titles: string[][]; 
 }
 
 /**
- * True when most role words of `slug` (its words minus employer and place) are
- * in one of the current titles. A slug with no role word left proves nothing.
+ * True when most role words of `slug` (its words minus employer, place and
+ * advert boilerplate) are in one of the current titles. A slug with no role
+ * word left proves nothing.
  */
 export function slugNamesRole(slug: string, posting: ReturnType<typeof postingRoleWords>): boolean {
-  const role = [...new Set(words(slug))].filter((word) => !posting.surroundings.includes(word));
+  const role = [...new Set(words(slug))].filter((word) => !posting.surroundings.includes(word) && !GENERIC.has(word));
   return role.length > 0 && posting.titles.some((title) => (
     role.filter((word) => title.some((other) => sameWord(word, other))).length * 2 > role.length
   ));

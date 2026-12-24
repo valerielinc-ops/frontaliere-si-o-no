@@ -216,6 +216,11 @@ describe('pre-prep canonical owners', () => {
     ['the same trade renamed', 'infermiere-di-reparto-acme-bern', 'Infermiere di reparto', true],
     ['a repaired placeholder slug', 'website-object-object-digital-platforms-assistant-lakeside-con-possibilita-di-lavoro',
       'Website & Digital Platforms Assistant', true],
+    ['related trades that open with the same letters', 'verkaufer-acme-bern', 'Verkaufsberater', true],
+    ['an advert word shared with the title', 'stellenangebot-acme-bern', 'Stellenangebot Elektriker', false],
+    ['only advert words', 'offerta-lavoro-collaboratore-bern', 'Offerta di lavoro: collaboratore contabile', false],
+    ['nothing left after place and markers', 'bern-100-m-w-d', 'Elektriker Bern (m/w/d)', false],
+    ['another trade behind shared advert words', 'job-offer-electrician-bern', 'Job offer: plumber', false],
   ])('asks the old slug of a postingless URL to name the current role: %s', (_name, previous, title, admitted) => {
     const source = { id: 'careers-page-01', url: 'https://careers.example/jobs/open-position.pdf', canton: 'BE',
       slug: previous, slugByLocale: { de: previous } };
