@@ -1,7 +1,7 @@
 {
   "key": "schweizerhof-flims",
   "label": "Schweizerhof",
-  "generatedAt": "2026-12-24T10:36:09.920Z",
+  "generatedAt": "2026-12-24T22:01:08.514Z",
   "total": 1,
   "discovered": 28,
   "parsed": 1,
@@ -17,6 +17,10 @@
       {
         "status": 200,
         "url": "https://romantikhotels.hcm4all.de/list/?l=de"
+      },
+      {
+        "status": 200,
+        "url": "https://romantikhotels.hcm4all.de/list/1469"
       },
       {
         "status": 200,
@@ -57,10 +61,6 @@
       {
         "status": 200,
         "url": "https://romantikhotels.hcm4all.de/list/1463"
-      },
-      {
-        "status": 200,
-        "url": "https://romantikhotels.hcm4all.de/list/1469"
       },
       {
         "status": 200,
@@ -147,16 +147,18 @@
   "resurrectedWindowDays": 7,
   "authoritativeEmptySnapshot": false,
   "newCount": 0,
-  "updatedCount": 1,
+  "updatedCount": 0,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 40885,
-  "avgDurationMs": 40885,
+  "unchangedCount": 1,
+  "durationMs": 40642,
+  "avgDurationMs": 40642,
   "durationHistory": [
-    40885
+    40642
   ],
   "newJobs": [],
-  "updatedJobs": [
+  "updatedJobs": [],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "id": "schweizerhof-flims-f2f02441a96d",
       "slug": "housekeeping-collaboratore-trice-m-w-d-schweizerhof-flims",
@@ -169,7 +171,7 @@
       "url": "https://romantikhotels.hcm4all.de/list/18877",
       "source": "Schweizerhof Dedicated Parser",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:36:00.563Z",
+      "crawledAt": "2026-12-24T22:00:59.479Z",
       "addressLocality": "Flims",
       "addressRegion": "GR",
       "addressCountry": "CH",
@@ -192,7 +194,7 @@
       "salaryMax": 79000,
       "salarySource": "estimated",
       "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-23T10:36:00.563Z",
+      "validThrough": "2027-01-23T22:00:59.479Z",
       "validThroughSource": "last-observed-window",
       "_qualityScore": 97,
       "_qualityBreakdown": {
@@ -203,7 +205,5 @@
       }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
 }
