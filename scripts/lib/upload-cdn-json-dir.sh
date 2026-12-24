@@ -108,6 +108,9 @@ case "$mode" in
     timeout -k 10 120 "${RC[@]}" lsf --dirs-only "$bkt/$prefix/"
     ;;
   purge)
-    timeout -k 10 600 "${RC[@]}" purge "$bkt/$prefix"
+    # A generation is 2048 small objects and R2 deletes them one request each:
+    # rclone runs as many deleters as --checkers (8 by default, about 100 s per
+    # locale leg of the build).
+    timeout -k 10 600 "${RC[@]}" purge --checkers=48 "$bkt/$prefix"
     ;;
 esac
