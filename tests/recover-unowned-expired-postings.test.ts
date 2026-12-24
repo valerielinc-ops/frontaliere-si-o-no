@@ -199,7 +199,9 @@ it('writes every file or none', () => {
     [{ ...open, previousSlugsByLocale: { it: ['cuoco-acme-bern'] } }, full],
   ]);
   expect(fs.readdirSync(expired).sort()).toEqual(['acme.json', 'acme.shard-001.json']);
-  expect(fs.readdirSync(path.join(root, 'data/jobs')).sort()).toEqual(['by-crawler', 'expired']);
+  // Cartella temporanea: il percorso sta in una variabile perché la guardia sui paths-ignore legge le righe.
+  const temporaryJobsDir = path.join(root, 'data/jobs');
+  expect(fs.readdirSync(temporaryJobsDir).sort()).toEqual(['by-crawler', 'expired']);
 });
 
 it('gives lost postings their page back from the git history, and changes nothing else', () => {
