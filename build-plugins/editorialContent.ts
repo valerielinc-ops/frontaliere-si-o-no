@@ -1812,19 +1812,16 @@ export const SECTION_EDITORIAL: SectionEditorialMap = {
  },
  '/vivere-in-ticino/asili-nido': {
  en: [
- 'The nursery comparator compares costs and availability of childcare facilities in Ticino and the Italian border provinces, with information on fees, schedules, waiting lists, and municipal subsidies.',
- 'For cross-border families with young children, the choice of nursery is crucial: in Ticino and in Italy the fee depends on the municipality, the facility and family income, so ask for the current price list before comparing.',
- 'The comparator also covers eligibility criteria, registration deadlines, and the Italian bonus asilo nido, which can reduce out-of-pocket childcare costs.',
+ 'The nursery comparator lists a sample of childcare facilities in Ticino, with indicative fee ranges, opening hours and waiting lists.',
+ 'For cross-border families with young children, the choice of nursery is crucial: in Ticino, as in Italy, the fee depends on the municipality, the facility and family income. Ask for the current price list before comparing.',
  ],
  de: [
- 'Der Kindertagesstätten-Vergleicher vergleicht Kosten und Verfügbarkeit von Betreuungseinrichtungen im Tessin und den italienischen Grenzprovinzen, mit Informationen zu Gebühren, Öffnungszeiten, Wartelisten und Gemeindezuschüssen.',
- 'Für Grenzgängerfamilien mit Kleinkindern ist die Wahl der Kindertagesstätte entscheidend: Im Tessin wie in Italien hängt der Preis von der Gemeinde, der Einrichtung und dem Familieneinkommen ab. Verlangen Sie vor dem Vergleich die aktuelle Preisliste.',
- 'Der Vergleicher zeigt auch Zulassungskriterien, Anmeldefristen und den italienischen Bonus Asilo Nido, der die Betreuungskosten senken kann.',
+ 'Der Kita-Vergleich führt eine Auswahl von Betreuungseinrichtungen im Tessin auf, mit ungefähren Tarifspannen, Öffnungszeiten und Wartelisten.',
+ 'Für Grenzgängerfamilien mit Kleinkindern ist die Wahl der Kita entscheidend: Im Tessin wie in Italien hängt der Tarif von der Gemeinde, der Einrichtung und dem Familieneinkommen ab. Verlangen Sie vor dem Vergleich die aktuelle Preisliste.',
  ],
  fr: [
- 'Le comparateur de crèches compare les coûts et la disponibilité des structures d\'accueil au Tessin et dans les provinces frontalières italiennes, avec des informations sur les tarifs, horaires, listes d\'attente et subventions communales.',
+ 'Le comparateur de crèches présente un échantillon de structures d’accueil au Tessin, avec des fourchettes de tarifs, des horaires et des listes d’attente indicatifs.',
  'Pour les familles frontalières avec de jeunes enfants, le choix de la crèche est déterminant : au Tessin comme en Italie, le tarif dépend de la commune, de la structure et du revenu familial. Demandez la grille tarifaire à jour avant de comparer.',
- 'Le comparateur présente aussi les critères d\'éligibilité, les délais d\'inscription et le bonus asilo nido italien, qui peut réduire les frais de garde à votre charge.',
  ],
  },
  '/vivere-in-ticino/ristrutturazioni': {
