@@ -593,7 +593,7 @@ const enCore: Record<string, string> = {
  'fuelPrices.sourceSwitzerland': 'Switzerland data',
  'fuelPrices.sourceMemory': 'local cache',
  'fuelPrices.sourceStatic': 'static snapshot',
- 'fuelPrices.sourceFirestore': 'Firestore',
+ 'fuelPrices.sourceFirestore': 'online archive',
  'fuelPrices.statusCurrent': 'Current data',
  'fuelPrices.statusStale': 'Data may be out of date',
  'fuelPrices.statusError': 'Refresh failed; showing the latest available data',

@@ -596,7 +596,7 @@ const deCore: Record<string, string> = {
  'fuelPrices.sourceSwitzerland': 'Daten Schweiz',
  'fuelPrices.sourceMemory': 'lokaler Cache',
  'fuelPrices.sourceStatic': 'statischer Snapshot',
- 'fuelPrices.sourceFirestore': 'Firestore',
+ 'fuelPrices.sourceFirestore': 'Online-Archiv',
  'fuelPrices.statusCurrent': 'Aktuelle Daten',
  'fuelPrices.statusStale': 'Daten möglicherweise veraltet',
  'fuelPrices.statusError': 'Aktualisierung fehlgeschlagen; letzte verfügbare Daten',

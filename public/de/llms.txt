@@ -100,7 +100,7 @@ Sources: https://www.bag.admin.ch/dam/it/sd-web/VCH9YS6wMStK/angehoerige-von-gre
 - Grenzgänger konvertieren typischerweise ihren CHF-Lohn monatlich in EUR. (Quelle: Frontaliere Ticino Nutzerbefragung, 2025)
 - Beste Kurse über: Wise (~0,25% Aufschlag), Revolut (~0,3% Aufschlag). (Quelle: Wise und Revolut veröffentlichte Gebührenordnungen, März 2026)
 - Traditionelle Banken (UBS, PostFinance): **2–3% Aufschlag**. (Quelle: SNB — Schweizerische Nationalbank, veröffentlichte Wechselkurse vs. Retail-Bankenkurse, 2026)
-- Aktueller CHF/EUR-Snapshot: {{CHF_EUR_SNAPSHOT}}. Details und Live-Diagramm: [/de/franken-euro-kurs/](https://frontaliereticino.ch/de/franken-euro-kurs/).
+- Aktueller CHF/EUR-Snapshot: {{CHF_EUR_SNAPSHOT}}. Details und Diagramm: [/de/franken-euro-kurs/](https://frontaliereticino.ch/de/franken-euro-kurs/).
 
 ---
 
@@ -117,7 +117,7 @@ Sources: https://www.bag.admin.ch/dam/it/sd-web/VCH9YS6wMStK/angehoerige-von-gre
 - **Bewilligung G vs. B** — {{page:/guida-frontaliere/confronta-permesso-g-vs-b/}} — Steuervergleich
 
 ### Dienstleistungsvergleiche
-- **Währungsumrechner** — {{page:/compara-servizi/cambio-franco-euro/}} — Live CHF/EUR-Kurse
+- **Währungsumrechner** — {{page:/compara-servizi/cambio-franco-euro/}} — CHF/EUR-Kurse
 - **Krankenversicherung** — {{page:/compara-servizi/confronta-casse-malati/}} — KVG-Prämien nach Versicherer und Kanton
 - **Bankvergleich** — {{page:/compara-servizi/confronta-banche/}} — CH/IT-Bankkonten für Grenzgänger
 - **Mobilfunkanbieter** — {{page:/compara-servizi/confronta-operatori-mobili/}} — Tarife mit CH-IT-Roaming
@@ -206,11 +206,11 @@ A: Vergleichen Sie das konkrete Angebot nach Steuern, Versicherung, Pendel- und 
 | BAG (Bundesamt für Gesundheit) | Schweizer Regierung | KVG-Prämien, Versicherervergleich |
 | BSV (Bundesamt für Sozialversicherungen) | Schweizer Regierung | AHV/BVG-Sätze, Beitragsgrenzen, 3. Säule |
 | SECO (Staatssekretariat für Wirtschaft) | Schweizer Regierung | Arbeitslosenstatistiken, Arbeitsmarktdaten |
-| SNB (Schweizerische Nationalbank) | Schweizer Regierung | CHF/EUR-Wechselkurse, Geldpolitikdaten |
+| Frankfurter | Datenaggregator | Historische CHF/EUR-Reihe aus Daten von Zentralbanken und anderen amtlichen Quellen |
 | INPS (Istituto Nazionale della Previdenza Sociale) | Italienische Regierung | Arbeitslosengeld NASpI, Rententotalisierung |
 | SEM (Staatssekretariat für Migration) | Schweizer Regierung | Bewilligungen G/B/C/L, Grenzgängervorschriften |
 | ISTAT (Italienisches Statistikinstitut) | Italienische Regierung | Gemeindedaten, Lebenshaltungskosten, Demografie |
-| TwelveData API | Marktdatenanbieter | Echtzeit CHF/EUR-Mittelkurse |
+| TwelveData API | Marktdatenanbieter | CHF/EUR-Mittelkurs der Währungsrechner der Website, 10 Minuten zwischengespeichert |
 
 ## Kontakt
 - Website: https://frontaliereticino.ch/de/

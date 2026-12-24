@@ -244,6 +244,7 @@ const deCalculator: Record<string, string> = {
  'results.monthlyReservesChart': 'Monatliche Reserven-Grafik',
  'results.swissPayslipNet': 'Schweizer Nettolohn (Vor IT-Steuern)',
  'results.concurrentTax': 'Gleichzeitige Besteuerung (Abkommen 2023)',
+ 'results.concurrentTaxConvention': 'Gleichzeitige Besteuerung (Doppelbesteuerungsabkommen Italien-Schweiz, Art. 15)',
  'results.exclusiveSwissTax': 'Ausschließliche Schweizer Besteuerung',
  'results.switzerland': 'Schweiz',
  'results.italy': 'Italien',

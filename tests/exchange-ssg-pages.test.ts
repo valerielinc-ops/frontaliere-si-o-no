@@ -252,3 +252,29 @@ describe('exchange page generation', () => {
     }
   });
 });
+
+describe('fonte del tasso nelle pagine statiche', () => {
+  const footers = (source: string) => generateExchangePages({ snapshot: { ...SNAPSHOT, source } }).pages;
+
+  it('nomina TwelveData in tutte le pagine solo se lo snapshot lo registra', () => {
+    for (const page of footers('twelvedata')) {
+      expect(page.html, page.relPath).toMatch(/(Fonte del tasso|Rate source|Quelle des Kurses|Source du taux) ?: TwelveData/);
+    }
+  });
+
+  it.each(['firestore', ''])('senza fornitore registrato (%j) non ne attribuisce uno al tasso', (source) => {
+    for (const page of footers(source)) {
+      expect(page.html, page.relPath).not.toContain('TwelveData');
+      expect(page.html, page.relPath).not.toMatch(/Fonte del tasso|Rate source|Quelle des Kurses|Source du taux/);
+      // La serie storica resta attribuita: viene sempre da Frankfurter.
+      expect(page.html, page.relPath).toMatch(/(Serie storica|Historical series|Zeitreihe|Série historique) ?: Frankfurter/);
+    }
+  });
+
+  it('col tasso preso dalla serie nomina Frankfurter', () => {
+    for (const page of footers('frankfurter')) {
+      expect(page.html, page.relPath).not.toContain('TwelveData');
+      expect(page.html, page.relPath).toMatch(/(Fonte del tasso|Rate source|Quelle des Kurses|Source du taux) ?: Frankfurter/);
+    }
+  });
+});

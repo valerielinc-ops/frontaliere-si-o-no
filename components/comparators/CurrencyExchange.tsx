@@ -9,7 +9,8 @@ import AffiliateLink from '@/components/shared/AffiliateLink';
 import RevenueNote from '@/components/shared/RevenueNote';
 import PartnerRecommendations from '@/components/shared/PartnerRecommendations';
 import { DEFAULT_EXCHANGE_RATE, DEFAULT_EXCHANGE_RATE_DATE } from '@/constants';
-import { source as exchangeReferenceSource } from '@/data/exchange-rate-snapshot.json';
+import exchangeSnapshot from '@/data/exchange-rate-snapshot.json';
+import { snapshotRateProvider } from '@/scripts/lib/exchange-rate-provider.mjs';
 import { buildSpreadExample } from '@/services/spreadExample';
 import { reportCaughtError } from '@/services/errorReporter';
 import { lazyRetry } from '@/services/lazyRetry';
@@ -23,6 +24,7 @@ import {
 } from '@/services/exchangePartners';
 import { resolveGoHref, partnerDisclosureKey, type AffiliateLinkAttribution } from '@/services/affiliateService';
 import { ToolTitle } from '@/components/shared/StaticPageFrame';
+import ExchangeComparison from '@/components/comparators/ExchangeComparison';
 
 // Lazy-load Recharts to avoid 386KB vendor-charts blocking main thread (TBT fix)
 const LazyExchangeChart = lazyRetry(() =>
@@ -126,12 +128,6 @@ const providers: ExchangeProvider[] = [
  name: 'UBS',
  slug: 'ubs',
  color: 'from-danger-strong to-danger-strong',
- type: 'traditional'
- },
- {
- name: 'Credit Suisse',
- slug: 'credit-suisse',
- color: 'from-surface-muted to-surface-muted-hover',
  type: 'traditional'
  },
  {
@@ -248,7 +244,13 @@ const CurrencyExchange: React.FC = () => {
   ? feeCurrency === 'CHF' ? (amountChf - feeValue) * realRate : referenceEur - feeValue
   : null;
  const euro = new Intl.NumberFormat(locale, { style: 'currency', currency: 'EUR' });
- const sourceLabel = exchangeReferenceSource === 'frankfurter' ? 'Frankfurter' : 'Firestore';
+ // `source` dello snapshot dice chi pubblica il tasso di quel giorno. Un valore senza
+ // fornitore registrato (`firestore`, il nostro archivio) non ne nomina nessuno.
+ const rateProvider = snapshotRateProvider((exchangeSnapshot as { source?: string }).source);
+ const sourceLabel = rateProvider
+  ? t(rateProvider === 'twelvedata' ? 'currency.source_market' : 'currency.source_series')
+  : undefined;
+ const rateDate = DEFAULT_EXCHANGE_RATE_DATE.split('-').reverse().join('/');
 
  return (
  <div className="max-w-7xl mx-auto space-y-6">
@@ -341,7 +343,9 @@ const CurrencyExchange: React.FC = () => {
  />
  </div>
  <p className="text-sm text-muted text-right min-h-[16px]">
- {t('currency.reference_snapshot', { date: DEFAULT_EXCHANGE_RATE_DATE.split('-').reverse().join('/'), source: sourceLabel })}
+ {sourceLabel
+  ? t('currency.reference_snapshot', { date: rateDate, source: sourceLabel })
+  : t('currency.reference_date', { date: rateDate })}
  </p>
  </div>
  </div>
@@ -480,6 +484,9 @@ const CurrencyExchange: React.FC = () => {
  </div>
  )}
  {historyData.length <= 1 && <div className="min-h-[20px] mt-3" />}
+ {historyData.length > 0 && (
+  <p className="mt-2 text-xs text-muted" data-testid="exchange-history-source">{t('currency.history_source')}</p>
+ )}
  {/* Internal link to the static CHF/EUR SSG hub (epic #4452): plain <a>
      so it is crawlable pre-hydration; trailing slash by construction. */}
  <a
@@ -495,6 +502,8 @@ const CurrencyExchange: React.FC = () => {
 
  {/* Inline ad between comparison and educational section */}
  <Suspense fallback={<div style={{ ['--ad-mh']: `${AD_SLOTS.ARTICLE_INLINE_MOBILE.placeholderMinHeight}px` } as React.CSSProperties} className="my-6 min-h-[var(--ad-mh)] [contain:content]" />}><AdSenseBanner adSlot={AD_SLOTS.ARTICLE_INLINE_MOBILE.slot} adFormat={AD_SLOTS.ARTICLE_INLINE_MOBILE.format} adLayout={AD_SLOTS.ARTICLE_INLINE_MOBILE.layout} fullWidthResponsive={false} className="my-6" /></Suspense>
+
+ <ExchangeComparison />
 
  {/* Educational Section */}
  <div className="bg-gradient-to-br from-success-subtle to-info-subtle rounded-2xl border border-success-border p-6">

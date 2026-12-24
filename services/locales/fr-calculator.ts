@@ -244,6 +244,7 @@ const frCalculator: Record<string, string> = {
  'results.monthlyReservesChart': 'Graphique des réserves mensuelles',
  'results.swissPayslipNet': 'Net fiche de paie suisse (Avant impôts IT)',
  'results.concurrentTax': 'Taxation concurrente (Accord 2023)',
+ 'results.concurrentTaxConvention': 'Taxation concurrente (Convention Italie-Suisse, art. 15)',
  'results.exclusiveSwissTax': 'Taxation exclusive suisse',
  'results.switzerland': 'Suisse',
  'results.italy': 'Italie',

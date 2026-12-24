@@ -19,6 +19,7 @@ import { SalaryHubScenario, buildFullPath, getRelatedScenarios, LOCALE_CALC_PREF
 import { adSlotHtml } from './lib/adSlotHtml';
 import { BASE_URL } from './constants';
 import { DEFAULT_EXCHANGE_RATE_DATE } from '../constants';
+import exchangeSnapshot from '../data/exchange-rate-snapshot.json';
 import { buildSeoPageHtml } from './shared/seoPageShell';
 import { renderHreflangTags } from './shared/hreflang';
 import { renderAuthoritativeSourcesHtml } from './shared/authoritativeSources';
@@ -34,6 +35,9 @@ import {
 } from './shared/salaryLandingShell';
 
 type Locale = 'it' | 'en' | 'de' | 'fr';
+
+// Default import: a snapshot without `source` must not break the build, as a named import would.
+const EXCHANGE_RATE_SOURCE = (exchangeSnapshot as { source?: string }).source;
 
 // ── Number formatting ───────────────────────────────────────────
 
@@ -405,7 +409,7 @@ const IT: Labels = {
     const monthCH = r.chResident.netIncomeMonthly;
     const monthIT = r.itResident.netIncomeMonthly;
     const rate = r.exchangeRate;
-    return `Su base mensile, un residente in Svizzera con questo reddito netta circa CHF ${fmtCHF(monthCH)}, mentre un frontaliere italiano riceve uno stipendio netto svizzero che convertito corrisponde a circa EUR ${fmtEUR(monthIT * rate)}/mese (al cambio CHF/EUR ${rate.toFixed(4)}; ${formatExchangeRateAttribution(DEFAULT_EXCHANGE_RATE_DATE, 'it')}). ${verdictText(r, {
+    return `Su base mensile, un residente in Svizzera con questo reddito netta circa CHF ${fmtCHF(monthCH)}, mentre un frontaliere italiano riceve uno stipendio netto svizzero che convertito corrisponde a circa EUR ${fmtEUR(monthIT * rate)}/mese (al cambio CHF/EUR ${rate.toFixed(4)}; ${formatExchangeRateAttribution(DEFAULT_EXCHANGE_RATE_DATE, 'it', EXCHANGE_RATE_SOURCE)}). ${verdictText(r, {
       frontier: () => `La differenza mensile è di circa CHF ${fmtCHF(compareNet(r).gapCHF / 12)} a favore del frontaliere.`,
       resident: () => `La differenza mensile è di circa CHF ${fmtCHF(compareNet(r).gapCHF / 12)} a favore del residente.`,
       tie: () => 'Il netto mensile è praticamente lo stesso.',
@@ -524,7 +528,7 @@ const EN: Labels = {
       ? `As a married person${s.children > 0 ? ` with ${s.children} ${s.children === 1 ? 'child' : 'children'}` : ''}, table ${frontierTariffLetter(s, r.chResident.details.source?.includes('B') ? 'B' : 'C', r.ticinoWithholdingTaxYear)} applies with reduced rates, and the number of children is already part of the table code. Swiss family allowances amount to CHF ${fmtCHF(r.chResident.familyAllowance)}/year: they are subject to Swiss tax at source and are not Italian IRPEF income.`
       : `As a single person${s.children > 0 ? ` with ${s.children} ${s.children === 1 ? 'child' : 'children'}` : ''}, table ${frontierTariffLetter(s, s.children > 0 ? 'H' : 'A', r.ticinoWithholdingTaxYear)} applies. ${s.children > 0 ? `Swiss family allowances: CHF ${fmtCHF(r.chResident.familyAllowance)}/year, subject to Swiss tax at source and not Italian IRPEF income.` : 'No family allowances apply.'}`,
   budgetExplain: (s, r) =>
-    `Monthly, a Swiss resident nets approximately CHF ${fmtCHF(r.chResident.netIncomeMonthly)}, while an Italian cross-border worker receives about EUR ${fmtEUR(r.itResident.netIncomeMonthly * r.exchangeRate)}/month (at CHF/EUR ${r.exchangeRate.toFixed(4)}; ${formatExchangeRateAttribution(DEFAULT_EXCHANGE_RATE_DATE, 'en')}). ${verdictText(r, {
+    `Monthly, a Swiss resident nets approximately CHF ${fmtCHF(r.chResident.netIncomeMonthly)}, while an Italian cross-border worker receives about EUR ${fmtEUR(r.itResident.netIncomeMonthly * r.exchangeRate)}/month (at CHF/EUR ${r.exchangeRate.toFixed(4)}; ${formatExchangeRateAttribution(DEFAULT_EXCHANGE_RATE_DATE, 'en', EXCHANGE_RATE_SOURCE)}). ${verdictText(r, {
       frontier: () => `The monthly gap is about CHF ${fmtCHF(compareNet(r).gapCHF / 12)} in favour of the cross-border worker.`,
       resident: () => `The monthly gap is about CHF ${fmtCHF(compareNet(r).gapCHF / 12)} in favour of the Swiss resident.`,
       tie: () => 'Monthly net pay is practically the same.',
@@ -603,7 +607,7 @@ const DE: Labels = {
       : `Für ledige Personen${kids} gilt Tarif ${frontierTariffLetter(s, s.children > 0 ? 'H' : 'A', r.ticinoWithholdingTaxYear)}.${allowance}`;
   },
   budgetExplain: (s, r) =>
-    `Monatlich erzielt ein Einwohner der Schweiz rund CHF ${fmtCHF(r.chResident.netIncomeMonthly)} netto, ein italienischer Grenzgänger rund EUR ${fmtEUR(r.itResident.netIncomeMonthly * r.exchangeRate)} (Kurs CHF/EUR ${r.exchangeRate.toFixed(4)}; ${formatExchangeRateAttribution(DEFAULT_EXCHANGE_RATE_DATE, 'de')}). ${verdictText(r, {
+    `Monatlich erzielt ein Einwohner der Schweiz rund CHF ${fmtCHF(r.chResident.netIncomeMonthly)} netto, ein italienischer Grenzgänger rund EUR ${fmtEUR(r.itResident.netIncomeMonthly * r.exchangeRate)} (Kurs CHF/EUR ${r.exchangeRate.toFixed(4)}; ${formatExchangeRateAttribution(DEFAULT_EXCHANGE_RATE_DATE, 'de', EXCHANGE_RATE_SOURCE)}). ${verdictText(r, {
       frontier: () => `Die monatliche Differenz beträgt rund CHF ${fmtCHF(compareNet(r).gapCHF / 12)} zugunsten des Grenzgängers.`,
       resident: () => `Die monatliche Differenz beträgt rund CHF ${fmtCHF(compareNet(r).gapCHF / 12)} zugunsten des Einwohners.`,
       tie: () => 'Der monatliche Nettolohn ist praktisch gleich.',
@@ -711,7 +715,7 @@ const FR: Labels = {
       : `Pour une personne célibataire${kids}, le barème ${frontierTariffLetter(s, s.children > 0 ? 'H' : 'A', r.ticinoWithholdingTaxYear)} s'applique.${allowance}`;
   },
   budgetExplain: (s, r) =>
-    `Par mois, un résident suisse perçoit environ CHF ${fmtCHF(r.chResident.netIncomeMonthly)} nets, un frontalier italien environ EUR ${fmtEUR(r.itResident.netIncomeMonthly * r.exchangeRate)} (taux CHF/EUR ${r.exchangeRate.toFixed(4)} ; ${formatExchangeRateAttribution(DEFAULT_EXCHANGE_RATE_DATE, 'fr')}). ${verdictText(r, {
+    `Par mois, un résident suisse perçoit environ CHF ${fmtCHF(r.chResident.netIncomeMonthly)} nets, un frontalier italien environ EUR ${fmtEUR(r.itResident.netIncomeMonthly * r.exchangeRate)} (taux CHF/EUR ${r.exchangeRate.toFixed(4)} ; ${formatExchangeRateAttribution(DEFAULT_EXCHANGE_RATE_DATE, 'fr', EXCHANGE_RATE_SOURCE)}). ${verdictText(r, {
       frontier: () => `L'écart mensuel est d'environ CHF ${fmtCHF(compareNet(r).gapCHF / 12)} en faveur du frontalier.`,
       resident: () => `L'écart mensuel est d'environ CHF ${fmtCHF(compareNet(r).gapCHF / 12)} en faveur du résident.`,
       tie: () => 'Le net mensuel est pratiquement identique.',
@@ -959,7 +963,7 @@ function buildHubSalaryLandingData(
         tone: ({ frontier: 'success', resident: 'warning', tie: 'neutral' } as const)[comparison.winner],
       },
       {
-        label: `${pack.tileExchange} · ${formatExchangeRateAttribution(DEFAULT_EXCHANGE_RATE_DATE, locale)}`,
+        label: `${pack.tileExchange} · ${formatExchangeRateAttribution(DEFAULT_EXCHANGE_RATE_DATE, locale, EXCHANGE_RATE_SOURCE)}`,
         value: result.exchangeRate.toLocaleString(locale === 'it' ? 'it-IT' : locale === 'en' ? 'en-GB' : locale === 'de' ? 'de-DE' : 'fr-FR', { minimumFractionDigits: 4, maximumFractionDigits: 4 }),
         tone: 'neutral',
       },
