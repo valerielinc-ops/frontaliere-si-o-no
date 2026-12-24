@@ -1,7 +1,7 @@
 {
   "crawlerKey": "psgn",
-  "assembledAt": "2026-12-24T10:41:25.751Z",
-  "runId": "179810281829968380",
+  "assembledAt": "2026-12-24T22:12:27.494Z",
+  "runId": "179814601929969100",
   "jobs": [
     {
       "id": "psgn-fb41e2348bef",
@@ -35,7 +35,7 @@
       "url": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/gebaeudetechnik-projektleiterin-projektleiter/0d28710c-de03-4cbe-af75-7055206d523a",
       "source": "Psychiatrie St.Gallen Dedicated Parser (Prospective careercenter HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:21.680Z",
+      "crawledAt": "2026-12-24T22:12:14.450Z",
       "addressLocality": "Pfäfers",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -54,11 +54,12 @@
       "applyUrl": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/gebaeudetechnik-projektleiterin-projektleiter/0d28710c-de03-4cbe-af75-7055206d523a",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "gebaudetechnik-projektleiterin-projektleiter-psgn-pfafers",
+        "gebaudetechnik-projektleiterin-projektleiter-psychiatrie-st-gallen-pfafers",
+        "gebaudetechnik-projektleiterin-projektleiter-psgn-wil-sg"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "gebaudetechnik-projektleiterin-projektleiter-psgn-wil-sg",
-          "gebaudetechnik-projektleiterin-projektleiter-psgn-pfafers"
-        ],
         "it": [
           "gebaudetechnik-projektleiterin-projektleiter-psgn-pfafers",
           "gebaudetechnik-projektleiterin-projektleiter-psychiatrie-st-gallen-pfafers",
@@ -68,16 +69,15 @@
           "gebaudetechnik-projektleiterin-projektleiter-psychiatrie-st-gallen-pfafers",
           "gebaudetechnik-projektleiterin-projektleiter-psgn-pfafers"
         ],
+        "de": [
+          "gebaudetechnik-projektleiterin-projektleiter-psgn-wil-sg",
+          "gebaudetechnik-projektleiterin-projektleiter-psgn-pfafers"
+        ],
         "fr": [
           "gebaudetechnik-projektleiterin-projektleiter-psychiatrie-st-gallen-pfafers",
           "gebaudetechnik-projektleiterin-projektleiter-psgn-pfafers"
         ]
       },
-      "previousSlugs": [
-        "gebaudetechnik-projektleiterin-projektleiter-psgn-pfafers",
-        "gebaudetechnik-projektleiterin-projektleiter-psychiatrie-st-gallen-pfafers",
-        "gebaudetechnik-projektleiterin-projektleiter-psgn-wil-sg"
-      ],
       "firstSeenAt": "2026-12-19T00:02:23.189Z",
       "salaryMin": 65000,
       "salaryMax": 95000,
@@ -94,7 +94,7 @@
       },
       "streetAddress": "Pfäfers",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-19T10:41:21.680Z",
+      "validThrough": "2027-03-19T22:12:14.450Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -129,7 +129,7 @@
       "url": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/betriebswirtschaftliches-praktikum/d4085cfc-4d10-43bf-a78b-cb14e294988e",
       "source": "Psychiatrie St.Gallen Dedicated Parser (Prospective careercenter HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:21.239Z",
+      "crawledAt": "2026-12-24T22:12:14.021Z",
       "addressLocality": "Pfäfers",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -148,10 +148,11 @@
       "applyUrl": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/betriebswirtschaftliches-praktikum/d4085cfc-4d10-43bf-a78b-cb14e294988e",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "betriebswirtschaftliches-praktikum-psgn-pfafers",
+        "betriebswirtschaftliches-praktikum-psychiatrie-st-gallen-pfafers"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "betriebswirtschaftliches-praktikum-psgn-pfafers"
-        ],
         "it": [
           "betriebswirtschaftliches-praktikum-psgn-pfafers",
           "betriebswirtschaftliches-praktikum-psychiatrie-st-gallen-pfafers"
@@ -160,15 +161,14 @@
           "betriebswirtschaftliches-praktikum-psychiatrie-st-gallen-pfafers",
           "betriebswirtschaftliches-praktikum-psgn-pfafers"
         ],
+        "de": [
+          "betriebswirtschaftliches-praktikum-psgn-pfafers"
+        ],
         "fr": [
           "betriebswirtschaftliches-praktikum-psychiatrie-st-gallen-pfafers",
           "betriebswirtschaftliches-praktikum-psgn-pfafers"
         ]
       },
-      "previousSlugs": [
-        "betriebswirtschaftliches-praktikum-psgn-pfafers",
-        "betriebswirtschaftliches-praktikum-psychiatrie-st-gallen-pfafers"
-      ],
       "firstSeenAt": "2026-12-21T10:24:59.055Z",
       "salaryMin": 34500,
       "salaryMax": 54000,
@@ -185,7 +185,7 @@
       },
       "streetAddress": "Pfäfers",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-21T10:41:21.239Z",
+      "validThrough": "2027-03-21T22:12:14.021Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -219,7 +219,7 @@
       "url": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/dipl-pflegefachperson-hf-fh-nachtdienst/c527dc34-0c68-40e6-b67d-6fdaafa6cb2c",
       "source": "Psychiatrie St.Gallen Dedicated Parser (Prospective careercenter HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:20.828Z",
+      "crawledAt": "2026-12-24T22:12:13.607Z",
       "addressLocality": "Pfäfers",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -275,7 +275,7 @@
       },
       "streetAddress": "Pfäfers",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T10:41:20.828Z",
+      "validThrough": "2027-02-03T22:12:13.607Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -310,7 +310,7 @@
       "url": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/mitarbeiter-in-reinigung/2c334f1e-e123-4ed3-9ce1-b38e5787726b",
       "source": "Psychiatrie St.Gallen Dedicated Parser (Prospective careercenter HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:20.409Z",
+      "crawledAt": "2026-12-24T22:12:13.187Z",
       "addressLocality": "Wil",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -369,7 +369,7 @@
       },
       "streetAddress": "Wil",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T10:41:20.409Z",
+      "validThrough": "2027-03-22T22:12:13.187Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -404,7 +404,7 @@
       "url": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/fachperson-gesundheit/83f62aad-5260-4cbd-9fa8-60b020f15d85",
       "source": "Psychiatrie St.Gallen Dedicated Parser (Prospective careercenter HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:19.987Z",
+      "crawledAt": "2026-12-24T22:12:12.804Z",
       "addressLocality": "Pfäfers",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -453,7 +453,7 @@
       },
       "streetAddress": "Pfäfers",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T10:41:19.987Z",
+      "validThrough": "2027-03-22T22:12:12.804Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -488,7 +488,7 @@
       "url": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/dipl-pflegefachperson-hf-fh/cb428e21-50d9-479d-a9e0-9cb03a13f9c8",
       "source": "Psychiatrie St.Gallen Dedicated Parser (Prospective careercenter HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:19.569Z",
+      "crawledAt": "2026-12-24T22:12:12.324Z",
       "addressLocality": "Pfäfers",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -547,7 +547,7 @@
       },
       "streetAddress": "Pfäfers",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:41:19.569Z",
+      "validThrough": "2027-01-23T22:12:12.324Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -582,7 +582,7 @@
       "url": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/dipl-pflegefachperson-hf-fh/4e142c6e-afd5-42f1-b9a0-48aeccaa70f7",
       "source": "Psychiatrie St.Gallen Dedicated Parser (Prospective careercenter HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:19.139Z",
+      "crawledAt": "2026-12-24T22:12:11.860Z",
       "addressLocality": "Pfäfers",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -604,17 +604,20 @@
       "previousSlugs": [
         "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-694e4d9e5b",
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-2",
-        "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
+        "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
+        "dipl-pflegefachperson-hf-fh-psgn-pfafers"
       ],
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachperson-hf-fh-psgn-pfafers-2",
           "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
-          "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-694e4d9e5b"
+          "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-694e4d9e5b",
+          "dipl-pflegefachperson-hf-fh-psgn-pfafers"
         ],
         "en": [
           "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-694e4d9e5b",
-          "dipl-pflegefachperson-hf-fh-psgn-pfafers-2"
+          "dipl-pflegefachperson-hf-fh-psgn-pfafers-2",
+          "dipl-pflegefachperson-hf-fh-psgn-pfafers"
         ],
         "de": [
           "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-694e4d9e5b",
@@ -623,7 +626,8 @@
         ],
         "fr": [
           "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-694e4d9e5b",
-          "dipl-pflegefachperson-hf-fh-psgn-pfafers-2"
+          "dipl-pflegefachperson-hf-fh-psgn-pfafers-2",
+          "dipl-pflegefachperson-hf-fh-psgn-pfafers"
         ]
       },
       "firstSeenAt": "2026-09-21T15:58:38.959Z",
@@ -642,7 +646,7 @@
       },
       "streetAddress": "Pfäfers",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:41:19.139Z",
+      "validThrough": "2027-01-23T22:12:11.860Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -677,7 +681,7 @@
       "url": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/dipl-pflegefachperson-hf-fh/0ceda3e9-4420-4103-8fc5-0152b0009f00",
       "source": "Psychiatrie St.Gallen Dedicated Parser (Prospective careercenter HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:18.704Z",
+      "crawledAt": "2026-12-24T22:12:11.443Z",
       "addressLocality": "Pfäfers",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -699,26 +703,31 @@
       "previousSlugs": [
         "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-c0e909d963",
         "dipl-pflegefachperson-hf-fh-psgn-pfafers-3",
-        "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers"
+        "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
+        "dipl-pflegefachperson-hf-fh-psgn-pfafers-2"
       ],
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachperson-hf-fh-psgn-pfafers-3",
           "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
-          "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-c0e909d963"
+          "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-c0e909d963",
+          "dipl-pflegefachperson-hf-fh-psgn-pfafers-2"
         ],
         "en": [
           "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-c0e909d963",
-          "dipl-pflegefachperson-hf-fh-psgn-pfafers-3"
+          "dipl-pflegefachperson-hf-fh-psgn-pfafers-3",
+          "dipl-pflegefachperson-hf-fh-psgn-pfafers-2"
         ],
         "de": [
           "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-c0e909d963",
           "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers",
-          "dipl-pflegefachperson-hf-fh-psgn-pfafers-3"
+          "dipl-pflegefachperson-hf-fh-psgn-pfafers-3",
+          "dipl-pflegefachperson-hf-fh-psgn-pfafers-2"
         ],
         "fr": [
           "dipl-pflegefachperson-hf-fh-psychiatrie-st-gallen-pfafers-c0e909d963",
-          "dipl-pflegefachperson-hf-fh-psgn-pfafers-3"
+          "dipl-pflegefachperson-hf-fh-psgn-pfafers-3",
+          "dipl-pflegefachperson-hf-fh-psgn-pfafers-2"
         ]
       },
       "firstSeenAt": "2026-09-21T15:58:38.959Z",
@@ -737,7 +746,7 @@
       },
       "streetAddress": "Pfäfers",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-01-23T10:41:18.704Z",
+      "validThrough": "2027-01-23T22:12:11.443Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -772,7 +781,7 @@
       "url": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/peer-mitarbeiterin-mitarbeiter/abbd5f43-a3f1-4ae2-b53a-61bbe9ec26bc",
       "source": "Psychiatrie St.Gallen Dedicated Parser (Prospective careercenter HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:18.243Z",
+      "crawledAt": "2026-12-24T22:12:10.974Z",
       "addressLocality": "Pfäfers",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -791,11 +800,12 @@
       "applyUrl": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/peer-mitarbeiterin-mitarbeiter/abbd5f43-a3f1-4ae2-b53a-61bbe9ec26bc",
       "requirements": [],
       "requirementsByLocale": {},
+      "previousSlugs": [
+        "peer-mitarbeiterin-collaboratore-trice-psychiatrie-st-gallen-pfafers",
+        "peer-mitarbeiterin-mitarbeiter-psgn-pfafers",
+        "peer-mitarbeiterin-mitarbeiter-psychiatrie-st-gallen-pfafers"
+      ],
       "previousSlugsByLocale": {
-        "de": [
-          "peer-mitarbeiterin-collaboratore-trice-psychiatrie-st-gallen-pfafers",
-          "peer-mitarbeiterin-mitarbeiter-psgn-pfafers"
-        ],
         "it": [
           "peer-mitarbeiterin-mitarbeiter-psgn-pfafers",
           "peer-mitarbeiterin-collaboratore-trice-psychiatrie-st-gallen-pfafers"
@@ -805,17 +815,16 @@
           "peer-mitarbeiterin-mitarbeiter-psgn-pfafers",
           "peer-mitarbeiterin-mitarbeiter-psychiatrie-st-gallen-pfafers"
         ],
+        "de": [
+          "peer-mitarbeiterin-collaboratore-trice-psychiatrie-st-gallen-pfafers",
+          "peer-mitarbeiterin-mitarbeiter-psgn-pfafers"
+        ],
         "fr": [
           "peer-mitarbeiterin-collaboratore-trice-psychiatrie-st-gallen-pfafers",
           "peer-mitarbeiterin-mitarbeiter-psgn-pfafers",
           "peer-mitarbeiterin-mitarbeiter-psychiatrie-st-gallen-pfafers"
         ]
       },
-      "previousSlugs": [
-        "peer-mitarbeiterin-collaboratore-trice-psychiatrie-st-gallen-pfafers",
-        "peer-mitarbeiterin-mitarbeiter-psgn-pfafers",
-        "peer-mitarbeiterin-mitarbeiter-psychiatrie-st-gallen-pfafers"
-      ],
       "firstSeenAt": "2026-12-22T21:38:02.015Z",
       "salaryMin": 81000,
       "salaryMax": 114500,
@@ -832,7 +841,7 @@
       },
       "streetAddress": "Pfäfers",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-03-23T10:41:18.243Z",
+      "validThrough": "2027-03-22T22:12:10.974Z",
       "validThroughSource": "last-observed-window"
     },
     {
@@ -866,7 +875,7 @@
       "url": "https://jobs.psychiatrie-sg.ch/karriere/offene-stellen/dipl-pflegefachperson-hf-fh-nachtdienst/2ed4beba-183e-40b6-afb6-99d511f2d71e",
       "source": "Psychiatrie St.Gallen Dedicated Parser (Prospective careercenter HTML)",
       "sourceLang": "de",
-      "crawledAt": "2026-12-24T10:41:17.779Z",
+      "crawledAt": "2026-12-24T22:12:10.511Z",
       "addressLocality": "Pfäfers",
       "addressRegion": "SG",
       "addressCountry": "CH",
@@ -887,22 +896,26 @@
       "requirementsByLocale": {},
       "previousSlugs": [
         "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers",
-        "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers-2"
+        "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers-2",
+        "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers"
       ],
       "previousSlugsByLocale": {
         "it": [
           "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers-2",
-          "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers"
+          "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers",
+          "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers"
         ],
         "en": [
-          "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers-2"
+          "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers-2",
+          "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers"
         ],
         "de": [
           "dipl-pflegefachperson-hf-fh-nachtdienst-psychiatrie-st-gallen-pfafers",
           "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers-2"
         ],
         "fr": [
-          "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers-2"
+          "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers-2",
+          "dipl-pflegefachperson-hf-fh-nachtdienst-psgn-pfafers"
         ]
       },
       "firstSeenAt": "2026-11-05T21:15:15.819Z",
@@ -921,7 +934,7 @@
       },
       "streetAddress": "Pfäfers",
       "streetAddressSource": "to-enrich",
-      "validThrough": "2027-02-04T10:41:17.779Z",
+      "validThrough": "2027-02-03T22:12:10.511Z",
       "validThroughSource": "last-observed-window"
     }
   ]

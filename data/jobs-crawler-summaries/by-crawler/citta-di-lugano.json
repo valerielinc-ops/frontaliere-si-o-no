@@ -1,19 +1,69 @@
 {
   "key": "citta-di-lugano",
   "label": "Città di Lugano",
-  "generatedAt": "2026-12-24T10:43:37.809Z",
+  "generatedAt": "2026-12-24T22:14:58.435Z",
   "total": 3,
   "newCount": 0,
-  "updatedCount": 3,
+  "updatedCount": 1,
   "removedCount": 0,
-  "unchangedCount": 0,
-  "durationMs": 6849,
-  "avgDurationMs": 6849,
+  "unchangedCount": 2,
+  "durationMs": 5717,
+  "avgDurationMs": 5717,
   "durationHistory": [
-    6849
+    5717
   ],
   "newJobs": [],
   "updatedJobs": [
+    {
+      "title": "un/a support manager, 80%-100%, presso Lugano airport",
+      "company": "Città di Lugano",
+      "companyKey": "citta-di-lugano",
+      "url": "https://www.lugano.ch/downloadConcorsi?name=Allegato1.pdf&unid=D50EC042EEB48962C1258EC2002A1A8F",
+      "applyUrl": "https://www.lugano.ch/downloadConcorsi?name=Allegato1.pdf&unid=D50EC042EEB48962C1258EC2002A1A8F",
+      "location": "Lugano",
+      "canton": "TI",
+      "country": "CH",
+      "addressLocality": "Lugano",
+      "addressRegion": "TI",
+      "addressCountry": "CH",
+      "postalCode": "6900",
+      "streetAddress": "Piazza della Riforma",
+      "employmentType": "FULL_TIME",
+      "category": "administration",
+      "datePosted": "",
+      "postedDate": "",
+      "postingDateSource": "unknown",
+      "crawledAt": "2026-12-24T22:14:58.041Z",
+      "source": "company-website",
+      "slug": "un-a-support-manager-80-100-presso-lugano-airport-citta-di-lugano",
+      "sourceLang": "it",
+      "deadline": "2027-01-04",
+      "_targetScope": {
+        "canton": "TI",
+        "location": "Lugano"
+      },
+      "experienceLevel": "senior",
+      "id": "citta-di-lugano-21e030d7459e",
+      "salaryMin": 49500,
+      "salaryMax": 74500,
+      "currency": "CHF",
+      "salarySource": "estimated",
+      "streetAddressSource": "listing-source",
+      "validThrough": "2027-01-04T23:59:59.999Z",
+      "validThroughSource": "source",
+      "firstSeenAt": "2026-12-19T21:09:01.776Z",
+      "needsRetranslation": true,
+      "_qualityScore": 94,
+      "_qualityBreakdown": {
+        "cleanliness": 25,
+        "richness": 24,
+        "translation": 25,
+        "completeness": 20
+      }
+    }
+  ],
+  "removedJobs": [],
+  "unchangedJobs": [
     {
       "title": "un/a capogruppo (grado di sergente maggiore) al 100% presso la Centrale Operativa (CEOP) della Polizia Città di Lugano",
       "company": "Città di Lugano",
@@ -33,7 +83,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-24T10:43:37.443Z",
+      "crawledAt": "2026-12-24T22:14:58.041Z",
       "source": "company-website",
       "slug": "un-a-capogruppo-grado-di-sergente-maggiore-al-100-presso-la-centrale-operativa-ceop-della-polizia-citta-di-lugano-citta-di-lugano",
       "sourceLang": "it",
@@ -82,7 +132,7 @@
       "datePosted": "",
       "postedDate": "",
       "postingDateSource": "unknown",
-      "crawledAt": "2026-12-24T10:43:37.443Z",
+      "crawledAt": "2026-12-24T22:14:58.041Z",
       "source": "company-website",
       "slug": "il-la-responsabile-contenuti-e-campagne-di-comunicazione-80-100-presso-la-divisione-amministrazione-generale-citta-di-lugano",
       "sourceLang": "it",
@@ -108,56 +158,7 @@
         "translation": 25,
         "completeness": 20
       }
-    },
-    {
-      "title": "un/a support manager, 80%-100%, presso Lugano airport",
-      "company": "Città di Lugano",
-      "companyKey": "citta-di-lugano",
-      "url": "https://www.lugano.ch/downloadConcorsi?name=Allegato1.pdf&unid=D50EC042EEB48962C1258EC2002A1A8F",
-      "applyUrl": "https://www.lugano.ch/downloadConcorsi?name=Allegato1.pdf&unid=D50EC042EEB48962C1258EC2002A1A8F",
-      "location": "Lugano",
-      "canton": "TI",
-      "country": "CH",
-      "addressLocality": "Lugano",
-      "addressRegion": "TI",
-      "addressCountry": "CH",
-      "postalCode": "6900",
-      "streetAddress": "Piazza della Riforma",
-      "employmentType": "FULL_TIME",
-      "category": "administration",
-      "datePosted": "",
-      "postedDate": "",
-      "postingDateSource": "unknown",
-      "crawledAt": "2026-12-24T10:43:37.443Z",
-      "source": "company-website",
-      "slug": "un-a-support-manager-80-100-presso-lugano-airport-citta-di-lugano",
-      "sourceLang": "it",
-      "deadline": "2027-01-04",
-      "_targetScope": {
-        "canton": "TI",
-        "location": "Lugano"
-      },
-      "experienceLevel": "senior",
-      "id": "citta-di-lugano-21e030d7459e",
-      "salaryMin": 49500,
-      "salaryMax": 74500,
-      "currency": "CHF",
-      "salarySource": "estimated",
-      "streetAddressSource": "listing-source",
-      "validThrough": "2027-01-04T23:59:59.999Z",
-      "validThroughSource": "source",
-      "firstSeenAt": "2026-12-19T21:09:01.776Z",
-      "needsRetranslation": true,
-      "_qualityScore": 94,
-      "_qualityBreakdown": {
-        "cleanliness": 25,
-        "richness": 24,
-        "translation": 25,
-        "completeness": 20
-      }
     }
   ],
-  "removedJobs": [],
-  "unchangedJobs": [],
-  "codeCommit": "5c944608556a8ef99480f30f8986ee98c2039721"
+  "codeCommit": "121fc416a9ec727fab0bfa8c8f07655c99d218eb"
 }
