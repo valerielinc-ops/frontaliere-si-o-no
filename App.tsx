@@ -4231,6 +4231,18 @@ const App: React.FC = () => {
  {t('blog.title')}
  </a>
  <span className="text-edge">·</span>
+ {/* Static pages served from R2, Italian only: a plain link, no SPA navigation. */}
+ {locale === 'it' && (
+ <>
+ <a
+ href="/video/"
+ className="inline-flex items-center gap-1 text-xs text-subtle hover:text-accent transition-colors no-underline"
+ >
+ Video
+ </a>
+ <span className="text-edge">·</span>
+ </>
+ )}
  <a
  href={buildPath({ activeTab: 'glossario' })}
  onClick={(e) => { e.preventDefault(); navigateTo('glossario' as any); }}

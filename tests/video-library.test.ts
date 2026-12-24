@@ -40,7 +40,7 @@ describe('video library', () => {
     expect(videos).toHaveLength(1);
     expect(videos[0]).toMatchObject({
       slug: `permesso-g-${day}`,
-      title: 'Permesso G (video)',
+      title: 'Permesso G',
       sourceUrl: PAGE,
       videoUrl: `https://cdn.frontaliereticino.ch/videos/web/permesso-g-${day}-aaaaaaaa.mp4`,
       posterUrl: `https://cdn.frontaliereticino.ch/videos/web/permesso-g-${day}-aaaaaaaa.jpg`,
@@ -79,7 +79,7 @@ describe('video library', () => {
 
     expect(second.videos).toHaveLength(1);
     expect(second.videos[0].slug).toBe(first.videos[0].slug);
-    expect(second.videos[0].title).toBe('Permesso G, nuove regole (video)');
+    expect(second.videos[0].title).toBe('Permesso G, nuove regole');
     expect(second.videos[0].sha256).toBe('b'.repeat(64));
     // An older manifest still on disk must not win back.
     const third = await merge([manifest({ day: daysAgo(9) })], second);
